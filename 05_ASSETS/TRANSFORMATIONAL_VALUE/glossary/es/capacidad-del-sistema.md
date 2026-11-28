@@ -27,9 +27,13 @@ Aptitud del sistema, considerado como conjunto, para realizar una acción o alca
 
 ## Distinción y uso
 
-Distingue la capacidad del sistema de una competencia individual, de un recurso y de la capacidad nominal de un componente.
+- Se refiere a la aptitud del sistema considerado como conjunto; no necesariamente a la capacidad de un elemento o componente individual.
+- No equivale a disponer de recursos: estos, por sí solos, no garantizan que el sistema pueda realizar una acción o alcanzar un resultado.
+- No debe confundirse con una competencia individual; la capacidad del sistema puede depender de la combinación y coordinación de varias competencias.
+- La existencia de una capacidad no implica que esté disponible o pueda ejercerse efectivamente en cualquier momento o condición.
+- Capacidad y rendimiento observado son conceptos distintos; el rendimiento depende también de las condiciones concretas de operación.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos aceptados está pendiente; la ausencia de sinónimos registrados no constituye una decisión de rechazo ni confirma que no existan variantes equivalentes.
 
 ## Primera explicación en el libro
 
