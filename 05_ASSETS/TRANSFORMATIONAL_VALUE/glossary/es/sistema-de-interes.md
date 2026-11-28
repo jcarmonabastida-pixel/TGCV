@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-002
 language_pair_id: TV-TERM-002
-title: "sistema de interés"
+title: "Sistema de interés"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Sistema que se selecciona como objeto de interés para un análisis o una descripción determinados"
+summary: "Definición canónica de sistema de interés."
 concepts: []
 related_terms: [TV-TERM-003, TV-TERM-004, TV-TERM-005]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# sistema de interés
+# Sistema de interés
 
 ## Definición
 
@@ -27,7 +27,7 @@ Sistema que se selecciona como objeto de interés para un análisis o una descri
 
 ## Distinción y uso
 
-Distinguish the system of interest from the unit of analysis and the analytical perspective.
+Distingue el sistema de interés de la unidad de análisis y de la perspectiva analítica.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
