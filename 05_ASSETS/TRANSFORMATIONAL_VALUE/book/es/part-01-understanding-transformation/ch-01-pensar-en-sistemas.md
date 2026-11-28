@@ -520,7 +520,7 @@ La influencia también puede producirse en sentido inverso. Las decisiones y ope
 
 Una descripción del sistema tomada en un momento concreto no explica necesariamente su funcionamiento a lo largo del tiempo. Los estados, las relaciones, los recursos disponibles y las condiciones del entorno pueden cambiar. Para comprender un sistema dinámico necesitamos observar no solo cómo está configurado, sino también cómo evoluciona.
 
-Conviene distinguir tres referencias temporales que están relacionadas, pero no son intercambiables:
+Conviene distinguir tres referencias temporales relacionadas, pero no intercambiables:
 
 - **Momento de observación:** cuándo se obtiene una medición o se registra un estado.
 - **Periodo cubierto por los datos:** intervalo temporal del que procede la evidencia utilizada en el análisis.
@@ -538,7 +538,7 @@ Estas escalas no son universales ni tienen duraciones fijas. Una variación que 
 
 ### Respuesta al cambio, adaptación y transformación
 
-Los sistemas pueden responder de distintas maneras ante cambios del entorno o perturbaciones. Una **respuesta al cambio** es una modificación del estado o del comportamiento del sistema ante una variación interna o externa. Puede consistir en absorber una perturbación, ajustar el funcionamiento, reorganizar elementos o perder la capacidad de prestar el servicio esperado.
+Los sistemas pueden responder de distintas maneras ante cambios del entorno o perturbaciones. Una **respuesta al cambio** es una modificación del estado o del comportamiento del sistema ante un cambio interno o externo. Puede consistir en absorber una perturbación, ajustar el funcionamiento, reorganizar elementos o perder la capacidad de prestar el servicio esperado.
 
 La **adaptación** implica una respuesta que modifica características, capacidades, relaciones o formas de funcionamiento para afrontar condiciones cambiantes. No toda respuesta constituye una adaptación, y esta no tiene por qué ser exitosa, beneficiosa o intencional. Puede resultar insuficiente, fallar o producir consecuencias no deseadas; también puede surgir de ajustes distribuidos o procesos no planificados.
 
