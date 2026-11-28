@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-004
 language_pair_id: TV-TERM-004
-title: "environment"
+title: "Environment"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "The set of elements, systems and conditions outside the selected boundary that interact with, influence or are affected by the system of interest."
+summary: "Canonical definition of environment."
 concepts: []
 related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-005]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# environment
+# Environment
 
 ## Definition
 
@@ -27,7 +27,7 @@ The set of elements, systems and conditions outside the selected boundary that i
 
 ## Distinction and use
 
-Chapter 1 editorial convention. The term is used in a specific operational distinction from context; this distinction is not claimed to be universal across disciplines.
+Chapter 1 editorial convention: the term is used in a specific operational distinction from context; this distinction is not claimed to be universal across disciplines.
 
 No approved synonyms are currently recorded for this entry.
 
