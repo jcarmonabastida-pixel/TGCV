@@ -29,7 +29,7 @@ The deliberate exclusion of a known or recognised element, relationship, process
 
 Distinguish from information that is unknown, unavailable or not yet examined; absence from a model does not establish non-existence.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
 ## First explanation in the book
 
