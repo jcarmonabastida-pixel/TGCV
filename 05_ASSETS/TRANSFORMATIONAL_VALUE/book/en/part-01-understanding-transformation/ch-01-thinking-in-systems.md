@@ -252,7 +252,7 @@ The choice of decomposition level matters. A pumping station may be treated as a
 
 A **state** describes the condition of a system or one of its elements at a specified reference time, using the variables relevant to the analysis.
 
-In a water network, the state of a reservoir may be described by its level; the state of a pump by its operating condition and regime; and the state of a network section by pressure and flow. To describe the state of the network as a whole, we select variables that represent the aspects of its configuration and operation relevant to the question.
+In a water network, the state of a reservoir may be described by its level; the state of a pump by its operating state and operating mode; and the state of a network section by pressure and flow. To describe the state of the network as a whole, we select variables that represent the aspects of its configuration and operation relevant to the question.
 
 A state is a selective representation, not a complete account of everything that exists. We should therefore state which variables are used, how they are observed or estimated and the time to which they refer.
 
@@ -264,7 +264,7 @@ A **property** is a characteristic attributed to an element or system. A **varia
 
 For example, the diameter of a pipe or the rated capacity of a pump are properties of the equipment. The flow delivered at a particular time is a variable that helps describe an operating condition. Rated capacity characterises the pump under specified conditions; it is not the same as the flow it is delivering at that moment.
 
-Not every property needs to be represented by a variable. In turn, a variable may be used to observe how a property or condition changes over time. The choice depends on the question, the availability of information and the quality of the evidence. If a variable is estimated rather than measured directly, that should be made clear when it affects interpretation.
+Not every property needs to be represented by a variable. In turn, a variable may be used to observe how a property or condition changes over time. The choice depends on the question, the availability of information and the quality of the evidence. A variable may come from direct measurement, estimation or a calculated representation; its provenance should be made clear when it affects interpretation.
 
 ### Behaviours: patterns, responses and changes
 
@@ -287,9 +287,9 @@ The same observation may have different explanations if the configuration change
 A sound description does not need to include every possible property, but it should distinguish between two different situations:
 
 - **Unknown or unavailable information:** we do not have sufficient information or accessible evidence about an aspect of the system.
-- **Deliberate omissions:** we know or recognise an aspect but intentionally exclude it because of the purpose, scope or level of detail of the description.
+- **Deliberate omission:** we know or recognise an aspect but intentionally exclude it because of the purpose, scope or level of detail of the description.
 
-The absence of an aspect from a description does not demonstrate that it does not exist. Nor should an unknown dependency be presented as if it had been deliberately excluded. When these limitations may affect interpretation or conclusions, they should be documented and their relevance explained.
+The absence of an aspect from a description does not demonstrate that it does not exist. Nor should an unknown dependency be presented as if it had been deliberately excluded. Unknown or unavailable information may limit the analysis, but it does not in itself constitute a deliberate omission; the two situations may affect confidence in conclusions in different ways. When these limitations may affect interpretation or conclusions, they should be documented and their relevance explained.
 
 ### Choosing what to describe
 
