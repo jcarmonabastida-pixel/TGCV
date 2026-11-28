@@ -2510,3 +2510,24 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Integration:** Updated the bilingual distinctions, first-use guidance and metadata review status in `metadata/terminology.yml`; updated the Spanish and English glossary entries; preserved the existing canonical definitions and related-term links.
 
 **Disposition:** Metadata treatment author-approved and integrated on `strategy/transformational-value-learning`. The terminology record and glossary entries remain `draft`; native-language and cross-language editorial review and the separate synonym review remain pending. No change was made to `main`.
+
+### 5.106 — TV-TERM-011 author approval of metadata treatment
+
+**Decision:** The author approved the proposed metadata treatment for TV-TERM-011 — Omisión deliberada / Deliberate omission. The canonical bilingual definition, previously approved and present in both Chapter 1 manuscripts, remains unchanged.
+
+**Approved distinctions to preserve:**
+- Deliberate omission differs from unknown or unavailable information: omission is a conscious exclusion of something known or recognised; lack of information does not itself imply an exclusion decision.
+- Absence from a description or model does not establish non-existence or absence of effects on the system.
+- Omission differs from an assumption: leaving an aspect unrepresented is not the same as adopting a proposition about it.
+- An omission may be justified by purpose, scope or level of detail, but should be made explicit when it may affect interpretation of results.
+- Omission differs from the system boundary: the boundary determines what is considered inside or outside the system of interest; omission determines which known aspect is not represented in a description, analysis or model.
+
+**Source check:** The first explanation remains Chapter 1 §1.7, “Omisiones: lo que el modelo no representa” / “Omissions: what the model does not represent”. The canonical definition is retained in both language manuscripts.
+
+**Integration on `strategy/transformational-value-learning`:**
+- Recorded the approved bilingual distinctions, first-use guidance and author-approved metadata status in `metadata/terminology.yml`.
+- Updated the Spanish and English glossary entries with the five distinctions.
+- Kept synonym review pending; this decision neither accepts nor rejects synonyms.
+- Preserved the lifecycle status `draft` pending native-language and cross-language editorial review.
+
+**Disposition:** Metadata treatment author-approved and integrated. No change was made to `main`; no publication approval is implied.
