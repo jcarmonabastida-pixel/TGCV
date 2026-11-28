@@ -27,9 +27,13 @@ A condition, limit or rule, originating within or outside the system, that reduc
 
 ## Distinction and use
 
-A constraint is not necessarily the dominant limiting factor or a bottleneck.
+- A constraint reduces the available alternatives, actions or operating conditions; its effect depends on the purpose and conditions of the analysis.
+- Not every constraint is a bottleneck: a bottleneck significantly limits performance in relation to a specified outcome and conditions.
+- A constraint defines what is possible; a requirement states a condition that must be met for a solution to be acceptable.
+- A preference guides a choice but does not necessarily rule out alternatives.
+- A constraint conditions the system or decision; an assumption is a proposition adopted for constructing, using or interpreting a model.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
 ## First explanation in the book
 
