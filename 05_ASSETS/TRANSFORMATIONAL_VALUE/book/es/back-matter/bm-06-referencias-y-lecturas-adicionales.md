@@ -36,7 +36,7 @@ license: null
 
 # Referencias y lecturas adicionales
 
-Este apéndice reúne las referencias citadas o recomendadas en los capítulos del manuscrito disponibles en esta fase. Las referencias se mantienen también en los capítulos correspondientes, donde su relación con el contenido puede entenderse en contexto. El identificador estable entre corchetes permite reconocer la misma fuente en ambos lugares y remite al registro bibliográfico central. La calidad de las fuentes no se reduce a una puntuación uniforme: se indica su tipo, procedencia, pertinencia y las limitaciones conocidas, sin atribuirles una calificación no documentada.
+Este apéndice reúne las referencias citadas o recomendadas en los capítulos del manuscrito disponibles en esta fase. Las referencias se presentan mediante citas autor–año y se recopilan aquí para su consulta. Sus datos bibliográficos se mantienen también en el registro central del proyecto. La calidad de las fuentes no se reduce a una puntuación uniforme: se indica su tipo, procedencia, pertinencia y las limitaciones conocidas, sin atribuirles una calificación no documentada.
 
 ## Pensamiento sistémico e ingeniería de sistemas
 
