@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-009
 language_pair_id: TV-TERM-009
-title: "bucle de realimentación"
+title: "Bucle de realimentación"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Estructura de relaciones causales cerrada en la que los efectos de un proceso, directa o indirectamente, vuelven a influir en las condiciones o procesos que contribuyeron a generarlos, afectando así al comportamiento posterior del sistema"
+summary: "Definición canónica de bucle de realimentación."
 concepts: []
 related_terms: [TV-TERM-006]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# bucle de realimentación
+# Bucle de realimentación
 
 ## Definición
 
@@ -27,7 +27,7 @@ Estructura de relaciones causales cerrada en la que los efectos de un proceso, d
 
 ## Distinción y uso
 
-A return arrow alone does not establish a feedback loop; loops may reinforce or counteract change.
+Una flecha de retorno, por sí sola, no demuestra que exista un bucle de realimentación; los bucles pueden reforzar o contrarrestar el cambio.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
