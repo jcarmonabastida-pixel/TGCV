@@ -27,9 +27,14 @@ Criterio o prioridad que expresa qué atributos, condiciones o resultados se val
 
 ## Distinción y uso
 
-Se utiliza para comparar alternativas que cumplen los requisitos obligatorios aplicables; las preferencias no prevalecen por sí solas sobre esos requisitos.
+- La preferencia expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas; no define por sí misma las condiciones mínimas de aceptabilidad.
+- Se aplica a alternativas que cumplen los requisitos aplicables; una preferencia no sustituye ni deja sin efecto un requisito obligatorio.
+- Las preferencias pueden tener distinta importancia y ser cualitativas o cuantificables; no todas requieren una métrica numérica.
+- Las preferencias pueden entrar en conflicto y generar compromisos entre alternativas; hacer explícitas esas tensiones ayuda a comprender la decisión.
+- Una preferencia se distingue de un objetivo de rendimiento: la primera expresa una prioridad comparativa, mientras que el segundo expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar.
+- Una preferencia no constituye necesariamente una condición obligatoria de aceptación, aunque un marco de decisión puede establecer reglas específicas para ponderarlas o aplicarlas.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
