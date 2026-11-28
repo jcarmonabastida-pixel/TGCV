@@ -2461,3 +2461,33 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.104 — Integral Chapter 1 reconciliation, bilingual terminology and reference architecture
+
+**Scope:** Reconcile the Spanish and English Chapter 1 manuscripts, the shared terminology register, all fifteen paired glossary entries (TV-TERM-002–TV-TERM-016), the content registry, the central reference registry and the back-matter structure defined in the Detailed TOC and Content Model.
+
+**Terminology and glossary findings:**
+- The fifteen definition blocks in each Chapter 1 manuscript were checked against the corresponding Spanish and English definitions in `metadata/terminology.yml`. All 30 manuscript definitions match the canonical register text exactly.
+- All fifteen Spanish glossary definitions and all fifteen English glossary definitions were checked against the same register. All 30 glossary definitions match exactly.
+- First-explanation locators were checked in both language glossaries and against the manuscripts: TV-TERM-002 §1.1; TV-TERM-003–005 §1.2; TV-TERM-006 §1.3; TV-TERM-007–008 §1.4; TV-TERM-009 §1.5; TV-TERM-010–011 §1.7; and TV-TERM-012–016 §1.8.
+- The terminology register was completed so all fifteen records contain structured fields for accepted synonyms, distinctions to preserve, first-use guidance, source/review status and an explicit `draft` lifecycle status.
+- Synonym review remains pending for all fifteen terms. The two glossary pages for TV-TERM-002 and TV-TERM-011 previously stated that no approved synonyms were recorded; this could be read as a completed negative finding. Both were corrected to state explicitly that synonym review is pending and that absence of a recorded synonym does not imply non-existence.
+- Historical review-log entries §5.69 and §5.78 record author approval of the definitions for TV-TERM-002 and TV-TERM-011. The more recent review sequence did not approve the additional metadata treatment for those two terms. Their records therefore distinguish the historical definition-review record from the still-pending author review of the metadata treatment; no new approval of synonyms or distinctions is inferred.
+- TV-TERM-012–016 were restored to explicit `draft` status and supplied with first-use guidance and source/review metadata. The earlier additions to these five records had inadvertently omitted their lifecycle status, first-use guidance and source/review fields; this reconciliation repairs that omission and restores their explanatory notes.
+- TV-TERM-006 now also has explicit structured synonym-review and distinction fields, consistent with the Content Model.
+
+**Chapter manuscript structure and language parity:**
+- The definition blocks in §1.8 were reordered in both languages to follow the conceptual dependencies: constraint before bottleneck; requirement before performance objective; performance objective before preference. The canonical definitions themselves were not changed.
+- No substantive definition mismatch was found between the two manuscripts and the terminology register. Both manuscripts remain in `draft`.
+
+**References and BM.6:**
+- The Detailed TOC includes `BM.6 — References and further reading`. The Content Model requires stable central reference IDs and allows chapter-level references. Chapter 1's manuscript front matter already listed TV-REF-007–TV-REF-009, but its content-registry record did not; the registry was corrected. The corresponding Chapter 3 record was also aligned with its existing TV-REF-001, TV-REF-002, TV-REF-003 and TV-REF-006 front-matter references.
+- Chapter 1's contextual citations to Meadows, INCOSE and NASA now carry the stable IDs TV-REF-007, TV-REF-008 and TV-REF-009 respectively. The local bibliographies remain in both chapters and now carry stable IDs and access links.
+- Stable IDs were added to the existing Chapter 3 local bibliography for TV-REF-001, TV-REF-002, TV-REF-003 and TV-REF-006.
+- Created paired draft back-matter pages for `TV-BM-06 — Referencias y lecturas adicionales / References and further reading`, grouped by topic. The appendix consolidates the seven sources cited in the currently available Chapter 1 and Chapter 3 manuscripts (TV-REF-001, TV-REF-002, TV-REF-003, TV-REF-006, TV-REF-007, TV-REF-008 and TV-REF-009). TV-REF-004 and TV-REF-005 remain in the central registry but are not included in BM.6 because they are not currently cited in the available book manuscripts.
+- Added the `back_matter` content type and `TV-BM-NN` identity pattern to the Content Model, and registered the paired BM.6 pages and their reference relationships in `content-registry.yml`. The TOC already contains BM.6 and did not require a change.
+
+**Verification:** all fifteen term IDs occur as definition blocks in both Chapter 1 manuscripts; all fifteen paired glossary pages match the terminology register; first-use locators were checked; the chapter and appendix reference relationships are present in the content registry; both BM.6 files exist and contain the seven currently cited reference IDs; the Content Model recognises the back-matter item type; and the bilingual §1.8 definition order is aligned.
+
+**Disposition:** the reconciliation corrections are integrated and verified on `strategy/transformational-value-learning`. The terminology records, glossary pages, Chapter 1 and Chapter 3 manuscripts, and BM.6 pages remain `draft`. Native-language editorial review, full cross-language editorial review, and any pending author decisions for TV-TERM-002 and TV-TERM-011 metadata remain open. No publication approval is implied. No change was made to `main`.
