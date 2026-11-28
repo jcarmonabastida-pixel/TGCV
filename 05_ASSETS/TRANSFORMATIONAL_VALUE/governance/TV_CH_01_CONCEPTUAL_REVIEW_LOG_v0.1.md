@@ -2294,3 +2294,22 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.96 — Author approval and terminology-record completion for TV-TERM-008
+
+**Decision:** the author approved the treatment of TV-TERM-008 — Dependencia / Dependency, including the previously approved revised canonical definition.
+
+**Conceptual distinctions preserved:**
+- Dependency is more specific than a generic relationship; not every relationship is a dependency.
+- A dependency exists when a contribution, service, state or condition provided by another element conditions operation, availability or the ability to achieve an outcome.
+- Dependencies may be total or partial, critical or substitutable.
+- Dependency does not necessarily imply reciprocity; the relationship may be asymmetric.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.4.
+- Recorded the source and author-review status in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
