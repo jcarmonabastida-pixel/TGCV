@@ -36,7 +36,7 @@ La revisión de posibles sinónimos aceptados está pendiente; la ausencia de si
 
 ## Primera explicación en el libro
 
-[Pensar en sistemas, §1.3](../../book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md)
+[Pensar en sistemas, §1.1](../../book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md)
 
 ## Términos relacionados
 
