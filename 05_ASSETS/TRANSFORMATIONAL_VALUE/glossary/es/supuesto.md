@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-010
 language_pair_id: TV-TERM-010
-title: "supuesto"
+title: "Supuesto"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Proposición adoptada explícitamente como válida para construir, utilizar o interpretar una descripción, análisis o modelo, aunque su validez no haya sido establecida como un hecho para ese propósito"
+summary: "Definición canónica de supuesto."
 concepts: []
 related_terms: [TV-TERM-011]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# supuesto
+# Supuesto
 
 ## Definición
 
@@ -27,7 +27,7 @@ Proposición adoptada explícitamente como válida para construir, utilizar o in
 
 ## Distinción y uso
 
-A measured, estimated or specified input or parameter is not automatically an assumption; distinguish assumptions from quantified uncertainty.
+Una entrada o parámetro medido, estimado o especificado no es automáticamente un supuesto; distingue los supuestos de la incertidumbre cuantificada.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
