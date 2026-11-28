@@ -356,7 +356,7 @@ Tampoco debemos confundir recursos y capacidades. Un equipo de diagnóstico es u
 
 > **Definición — TV-TERM-008: Dependencia**
 >
-> Relación en la que el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una condición, recurso, capacidad o contribución de otro elemento, proceso o sistema. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
+> Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
 
 Existe una **dependencia** cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento.
 
