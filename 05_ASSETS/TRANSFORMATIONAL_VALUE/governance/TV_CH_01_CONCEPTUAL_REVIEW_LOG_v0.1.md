@@ -2558,3 +2558,18 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Integration:** Applied the approved bilingual clarifications to the Spanish and English Chapter 1 manuscripts. The canonical definitions and glossary entries for TV-TERM-003, TV-TERM-004 and TV-TERM-005 remain unchanged. No change was required to the terminology register or glossary.
 
 **Verification status:** Post-write retrieval of all three files is required before this item can be marked verified. The manuscripts remain in `draft`; this section-level decision does not complete the Chapter 1 editorial gate. No change to `main` is authorised or implied.
+
+### 5.109 — Chapter 1 §1.3 conceptual review: decisions and integration
+
+**Author decision:** The author approved all five proposed treatments for §1.3.
+
+**Findings and resolutions**
+- **CH1-1.3-01 — Elements and components:** retain the flexible distinction and the pumping-station decomposition example; no rigid universal taxonomy or new canonical glossary entry is introduced.
+- **CH1-1.3-02 — Properties, variables and states:** retain the existing distinctions and clarify in both manuscripts that a variable may derive from direct measurement, estimation or a calculated representation. Its provenance should be made clear when relevant to interpretation.
+- **CH1-1.3-03 — State and behaviour:** retain the distinction and the qualified treatment of evidence. Repeated observations are not made a universal requirement; evidence must be appropriate to the phenomenon and question.
+- **CH1-1.3-04 — Unknown/unavailable information and deliberate omission:** clarify that missing or unavailable information may limit analysis but is not itself a deliberate omission; the two situations can affect confidence in conclusions differently. Preserve the distinction from non-existence.
+- **CH1-1.3-05 — English wording:** use the canonical singular label “Deliberate omission” and improve the pump-state phrase to “operating state and operating mode”.
+
+**Integration:** Applied the approved clarifications and wording adjustments to the Spanish and English Chapter 1 manuscripts. No canonical terminology definitions or glossary entries were changed. The definition of emergent behaviour remains established in §1.1 and is not redundantly repeated here.
+
+**Verification status:** Post-write retrieval of all three files is required before this item can be marked verified. The manuscripts remain in `draft`; this section-level decision does not complete the Chapter 1 editorial gate. No change to `main` is authorised or implied.
