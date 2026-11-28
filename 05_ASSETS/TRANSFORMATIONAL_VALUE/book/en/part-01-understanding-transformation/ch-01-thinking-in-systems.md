@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.12
+version: 1.13
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -483,7 +483,7 @@ Choose a system you know and draw its main elements and connections. Distinguish
 
 A system can be bounded for the purpose of analysis without being isolated from everything outside that boundary. To understand its relationship with its environment, we need to identify the exchanges that matter to the analytical question.
 
-Openness is not an absolute property independent of how the system is delimited. The exchanges considered relevant depend on the selected boundary and the purpose of the analysis. Rather than imposing a rigid classification of systems as open or closed, this section focuses on identifying what crosses the boundary and why it matters to the operation we want to understand.
+Openness is not an absolute property independent of how the system is delimited. The exchanges considered relevant depend on the selected boundary and the purpose of the analysis. The boundary determines whether an exchange is treated as internal or external in the description; it does not create or eliminate the material, energy or information exchanges that actually take place. Rather than imposing a rigid classification of systems as open or closed, this section focuses on identifying what crosses the boundary and why it matters to the operation we want to understand.
 
 Consider an organisation that includes several facilities. When we analyse it as a whole, exchanges among its facilities are internal to the bounded system. If we then examine one particular facility, some of those same exchanges—for example, energy supply, shared services or operating instructions from another unit—cross the boundary of the system of interest. The exchange itself has not necessarily changed; the analytical boundary from which we observe it has.
 
@@ -506,7 +506,7 @@ The table illustrates this distinction. It is not intended as a universal or exh
 
 This way of organising exchanges avoids confusing their direction with the nature of what is exchanged. In some systems, financial, regulatory, biological or social flows may also be relevant. Their inclusion should be justified by the analytical question.
 
-Nor should receiving an input be confused with having the conditions required to use it effectively. A facility may receive an electricity supply and still be unable to operate because personnel are unavailable, its control system is faulty or an operational constraint prevents its use. The existence of an exchange does not, by itself, demonstrate that the system can access, integrate or make use of that input to perform its functions.
+Nor should receiving an input be confused with having the conditions required to use it effectively. A facility may receive an electricity supply and still be unable to operate because personnel are unavailable, its control system is faulty or an operational constraint prevents its use. Receiving an input, therefore, is not the same as having the conditions required to use it. It is useful to distinguish between receiving an input, having it effectively available, integrating it into the system's operation, and using it to perform a function or achieve an outcome. The existence of an exchange does not, by itself, demonstrate that the system can complete this sequence.
 
 ### The environment can change
 
@@ -514,7 +514,7 @@ A system's environment is not necessarily stable. Demand, resource availability,
 
 In a water network, a prolonged drought may reduce water availability; a heatwave may increase demand; a regulatory change may require additional monitoring; and a power outage may temporarily limit pumping. Such external changes can alter the conditions under which the system operates even when its internal configuration has not changed.
 
-Influence can also run in the opposite direction. A system's decisions and operations may affect its environment: infrastructure can influence land use, energy consumption or nearby ecosystems. The relationship between a system and its environment is therefore not always one-way.
+Influence can also run in the opposite direction. A system's decisions and operations may affect its environment: infrastructure can influence land use, energy consumption or nearby ecosystems. These effects may be direct or indirect, intended or unintended, and may emerge over different time scales. The relationship between a system and its environment is therefore not always one-way.
 
 ### Time is part of the description
 
@@ -555,7 +555,7 @@ A system can be described through a representation of its configuration at a par
 
 A snapshot of the water network may show which reservoirs, pumps and pipes are available at a particular time. A time-based description may show how reservoir levels, demand, energy use and incidents vary over a week or a season.
 
-A temporal account should also state when data were collected, which period they cover and the horizon to which the conclusions apply. Without this information, we may attribute to the system's structure what is actually due to a temporary condition or an external disturbance.
+A temporal account should also state when data were collected, which period they cover and the horizon to which the conclusions apply. An observed or reconstructed trajectory describes changes that occurred during the period covered by the evidence; it does not, by itself, predict what will happen next. Without this information, we may attribute to the system's structure what is actually due to a temporary condition or an external disturbance.
 
 ### Key idea
 
