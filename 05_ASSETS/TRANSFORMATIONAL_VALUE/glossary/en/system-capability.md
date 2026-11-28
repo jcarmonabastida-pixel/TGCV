@@ -27,9 +27,13 @@ The ability of the system, considered as a whole, to perform an action or achiev
 
 ## Distinction and use
 
-Distinguish system capability from an individual competence, a resource and a component's nominal capacity.
+- It refers to the ability of the system considered as a whole, not necessarily the capability of an individual element or component.
+- It is not equivalent to having resources: resources alone do not guarantee that the system can perform an action or achieve an outcome.
+- It should not be confused with an individual competence; system capability may depend on the combination and coordination of several competencies.
+- The existence of a capability does not mean that it is available or can be exercised effectively under every condition or at every moment.
+- Capability and observed performance are distinct; performance also depends on the specific operating conditions.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible accepted synonyms is pending; the absence of recorded synonyms is neither a rejection decision nor confirmation that no equivalent variants exist.
 
 ## First explanation in the book
 
