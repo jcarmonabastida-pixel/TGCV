@@ -234,19 +234,19 @@ Elige un servicio o una instalación que conozcas y formula una pregunta concret
 
 ### Describir la composición y el funcionamiento de un sistema
 
-Una vez definido el sistema de interés, necesitamos describir los elementos que lo forman y las características relevantes para la pregunta que queremos responder. No todos los elementos tienen la misma naturaleza ni necesitamos representarlos con el mismo nivel de detalle. La descripción debe ser selectiva y coherente con el propósito del análisis.
+Una vez definido el sistema de interés, necesitamos describir los elementos que lo forman y las características relevantes para la pregunta que queremos responder. No todos los elementos tienen la misma naturaleza ni es necesario representarlos con el mismo nivel de detalle. La descripción debe ser selectiva y coherente con el propósito del análisis.
 
-Una red de suministro de agua puede incluir depósitos, bombas, tuberías, válvulas, sensores, equipos de control y puntos de consumo. También depende de procedimientos, reglas de operación e información utilizada para tomar decisiones. En sistemas socio-técnicos, las personas, los equipos y las organizaciones deben formar parte de la descripción cuando sus acciones, decisiones o responsabilidades influyen en el comportamiento estudiado.
+Una red de suministro de agua puede incluir depósitos, bombas, tuberías, válvulas, sensores, equipos de control y puntos de consumo. También depende de procedimientos, reglas de operación y de la información que se utiliza para tomar decisiones. En sistemas socio-técnicos, las personas, los equipos y las organizaciones deben formar parte de la descripción cuando sus acciones, decisiones o responsabilidades influyen en el comportamiento estudiado.
 
 El objetivo no es elaborar un inventario exhaustivo de todo lo que existe, sino identificar las partes necesarias para comprender los aspectos relevantes del sistema.
 
 ### Elementos y componentes
 
-Utilizaremos **elemento** como término general para cualquier parte o entidad relevante que distinguimos al analizar un sistema. Según el sistema y el nivel de análisis, puede tratarse de una persona, un grupo, una organización, un proceso, un recurso, información, un subsistema o una parte física.
+Utilizaremos **elemento** como término general para cualquier parte o entidad relevante que identificamos al analizar un sistema. Según el sistema y el nivel de análisis, puede tratarse de una persona, un grupo, una organización, un proceso, un recurso, información, un subsistema o una parte física.
 
-El término **componente** puede utilizarse de forma más específica, especialmente en sistemas técnicos o de ingeniería, para referirse a una parte constituyente del sistema. La distinción no constituye una taxonomía rígida: cuando el contexto disciplinar no requiera diferenciarlos, ambos términos pueden aparecer próximos en su significado. En este capítulo, elemento será el término general.
+El término **componente** puede utilizarse de forma más específica, especialmente en sistemas técnicos o de ingeniería, para referirse a una parte constituyente del sistema. La distinción no constituye una taxonomía rígida: cuando el contexto disciplinar no requiera diferenciarlos, ambos términos pueden utilizarse con significados próximos. En este capítulo, elemento será el término general.
 
-La elección del nivel de descomposición importa. Una estación de bombeo puede tratarse como un único elemento al estudiar el funcionamiento general de la red. Si analizamos su consumo energético o su fiabilidad, quizá necesitemos distinguir motores, bombas, sensores, alimentación eléctrica y equipos de control. Una descripción útil ofrece el detalle necesario para responder a la pregunta sin ocultar las relaciones relevantes bajo un inventario excesivamente minucioso.
+La elección del nivel de descomposición es importante. Una estación de bombeo puede tratarse como un único elemento al estudiar el funcionamiento general de la red. Si analizamos su consumo energético o su fiabilidad, quizá necesitemos distinguir motores, bombas, sensores, alimentación eléctrica y equipos de control. Una descripción útil ofrece el detalle necesario para responder a la pregunta sin ocultar las relaciones relevantes bajo un inventario excesivamente minucioso.
 
 ### Estados: la condición en un momento de referencia
 
@@ -260,15 +260,15 @@ Cuando recogemos observaciones durante un intervalo, obtenemos una secuencia o t
 
 ### Propiedades y variables
 
-Una **propiedad** es una característica que atribuimos a un elemento o sistema. Una **variable** es una cantidad o representación que utilizamos para describir o seguir una característica o condición relevante.
+Una **propiedad** es una característica que atribuimos a un elemento o sistema. Una **variable** es una magnitud o representación que utilizamos para describir una característica o condición relevante y seguir su evolución.
 
 Por ejemplo, el diámetro de una tubería o la capacidad nominal de una bomba son propiedades del equipamiento. El caudal entregado en un momento determinado es una variable que permite describir una condición de funcionamiento. La capacidad nominal caracteriza la bomba bajo unas condiciones especificadas; no equivale al caudal que está suministrando en ese instante.
 
-No todas las propiedades necesitan representarse mediante una variable. A su vez, una variable puede utilizarse para observar cómo cambia una propiedad o condición a lo largo del tiempo. La elección depende de la pregunta, la disponibilidad de información y la calidad de la evidencia. Una variable puede proceder de una medición directa, de una estimación o de una representación calculada; cuando esta procedencia afecte a la interpretación, debe quedar clara.
+No todas las propiedades necesitan representarse mediante una variable. A su vez, una variable puede utilizarse para observar cómo cambia una propiedad o condición a lo largo del tiempo. La elección depende de la pregunta, la disponibilidad de información y la calidad de la evidencia. Una variable puede proceder de una medición directa, de una estimación o de un cálculo; cuando esta procedencia afecte a la interpretación, debe quedar clara.
 
 ### Comportamientos: pautas, respuestas y cambios
 
-El **comportamiento** describe las pautas de funcionamiento, respuestas o cambios de un sistema o de sus elementos bajo determinadas condiciones. Se caracteriza a partir de observaciones o inferencias sobre cómo evolucionan sus estados y variables.
+El **comportamiento** describe las pautas de funcionamiento, respuestas o cambios de un sistema o de sus elementos bajo determinadas condiciones. Lo caracterizamos a partir de observaciones o inferencias sobre la evolución de sus estados y variables.
 
 En la red de agua, podemos examinar cómo cambia la presión cuando aumenta la demanda, cómo responde el control cuando desciende el nivel de un depósito o cómo se recupera el servicio después de una avería. Una lectura aislada de presión puede describir un estado, pero normalmente no basta por sí sola para establecer una pauta de comportamiento. Para caracterizarla suelen ser necesarias observaciones repetidas u otras evidencias adecuadas al fenómeno y a la pregunta.
 
@@ -276,11 +276,11 @@ Esto no constituye una regla absoluta: el tipo y la cantidad de evidencia depend
 
 ### Relacionar elementos, propiedades, estados y comportamientos
 
-Estas dimensiones adquieren sentido cuando se consideran conjuntamente. Identificamos los elementos relevantes, describimos algunas de sus propiedades, utilizamos variables para representar condiciones y estados, y examinamos las pautas de funcionamiento que aparecen a lo largo del tiempo.
+Estas dimensiones se comprenden mejor cuando se consideran conjuntamente. Identificamos los elementos relevantes, describimos algunas de sus propiedades, utilizamos variables para representar condiciones y estados, y examinamos las pautas de funcionamiento que aparecen a lo largo del tiempo.
 
 Supongamos que aumenta el consumo de agua en una zona. Podemos observar cambios en el caudal y la presión, identificar las bombas y válvulas que están operando y examinar la respuesta del sistema de control. Para explicar lo que sucede necesitamos relacionar las variables observadas con los elementos, las conexiones y las condiciones de operación de la red.
 
-Una misma observación puede admitir explicaciones distintas si cambia la configuración o si falta información sobre elementos relevantes. Describir un sistema no consiste, por tanto, en reunir valores aislados, sino en organizarlos de modo que permitan interpretar su funcionamiento.
+Una misma observación puede admitir distintas explicaciones según la configuración del sistema y la información disponible sobre sus elementos relevantes. Describir un sistema no consiste, por tanto, en reunir valores aislados, sino en organizarlos de modo que permitan interpretar su funcionamiento.
 
 ### Información disponible y omisiones deliberadas
 
@@ -310,7 +310,7 @@ Para describir un sistema identificamos elementos relevantes, atribuimos propied
 
 ### Pregunta de reflexión
 
-Piensa en una instalación o un servicio que conozcas. Elige uno de sus elementos y distingue una propiedad del equipo de una variable que permita observar su condición. ¿Qué estado podrías describir en un momento concreto? ¿Qué observaciones necesitarías para caracterizar su comportamiento? ¿Qué información podría faltar y qué aspectos podrías decidir omitir por el propósito de tu análisis?
+Piensa en una instalación o un servicio que conozcas. Elige uno de sus elementos y distingue una propiedad de ese elemento de una variable que permita describir su condición. ¿Qué estado podrías describir en un momento concreto? ¿Qué observaciones necesitarías para caracterizar su comportamiento? ¿Qué información podría faltar y qué aspectos podrías decidir omitir por el propósito de tu análisis?
 
 ## 1.4. Actores, capacidades, recursos y dependencias
 
