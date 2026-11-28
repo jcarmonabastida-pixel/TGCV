@@ -27,9 +27,13 @@ Condición, límite o regla, de origen interno o externo al sistema, que reduce 
 
 ## Distinción y uso
 
-Una restricción no es necesariamente el factor limitante dominante ni un cuello de botella.
+- Una restricción reduce las alternativas, acciones o condiciones disponibles; su efecto depende del propósito y las condiciones del análisis.
+- No toda restricción es un cuello de botella: este último limita significativamente el rendimiento respecto de un resultado y unas condiciones determinados.
+- Una restricción delimita lo posible; un requisito expresa una condición que debe satisfacerse para que una solución sea aceptable.
+- Una preferencia orienta una elección, pero no necesariamente excluye alternativas.
+- Una restricción condiciona el sistema o la decisión; un supuesto es una proposición adoptada para construir, utilizar o interpretar un modelo.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
