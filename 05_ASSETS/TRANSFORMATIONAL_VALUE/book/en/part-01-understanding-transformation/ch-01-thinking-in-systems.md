@@ -356,7 +356,7 @@ Resources should not be confused with capabilities. Diagnostic equipment is a re
 
 > **Definition — TV-TERM-008: Dependency**
 >
-> A relationship in which the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a condition, resource, capability or contribution from another element, process or system. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship.
+> A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship.
 
 A **dependency** exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element.
 
