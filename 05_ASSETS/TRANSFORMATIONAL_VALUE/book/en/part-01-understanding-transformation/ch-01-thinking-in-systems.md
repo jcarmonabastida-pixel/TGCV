@@ -336,9 +336,9 @@ Autonomous systems, software agents and other non-human elements may also form p
 >
 > The ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. This capability depends on the combination and coordination of its resources, competencies, relationships and operating conditions. The existence of a capability does not mean that it is always available or can be exercised effectively in every situation.
 
-A **capability** is the ability or possibility to perform an activity or fulfil a function under specified conditions. It may belong to an individual actor, a component or the organised system as a whole.
+In a general sense, a **capability** is the ability or possibility to perform an activity or fulfil a function under specified conditions. It may be attributed to an actor or component; when it refers to the system considered as a whole, we use the more specific term **system capability**, as defined above.
 
-Three related ideas should be distinguished. **Competence** refers to the knowledge and skills a person or organisation has to perform an activity. **Capability** also takes into account the means and conditions required to perform it. **Effective availability** indicates whether that capability can actually be exercised at a particular time and in a particular context, considering factors such as authority, access, resources, workload and operational state.
+Three related ideas should be distinguished. **Competence** refers to the knowledge and skills a person or organisation has to perform an activity. **Capability** also takes into account the means and conditions required to perform it. **Effective availability** is not a separate capability; it is a condition for exercising a particular capability. It indicates whether that capability can actually be exercised at a given time and in a given context, considering factors such as authority, access, resources, workload and operational state.
 
 For example, a technician may have the knowledge and skills needed to repair a pump but lack authorisation or the required tools. The technician has the competence, but does not have the conditions needed to exercise that capability effectively at that time.
 
@@ -364,7 +364,7 @@ A **dependency** exists when the operation, availability or ability of an elemen
 
 For example, a repair may depend on spare parts being available, maintenance personnel having access to the site, and the possibility of temporarily interrupting supply. The operation of a pumping station may depend on electricity, water availability and the functioning of its control systems.
 
-A dependency is not the same as a generic relationship. Two elements may be related without one requiring the other in order to function or achieve an outcome. Dependencies may also be conditional, substitutable, reciprocal or time-sensitive, and they do not all have the same degree of criticality.
+A dependency is not the same as a generic relationship. Two elements may be related without one requiring the other in order to function or achieve an outcome. Dependencies can be described through dimensions that may combine rather than form mutually exclusive categories: for example, a dependency may be partial, critical, substitutable, conditional, reciprocal or time-sensitive. The specific contribution, service, state or condition involved should always be identified, together with the circumstances under which it is required.
 
 A **constraint** should also be distinguished from a dependency. A dependency identifies a contribution or condition that is required; a constraint sets a limit or condition that reduces the options or ways in which an activity can be performed. Both may coexist: a pumping station may depend on the electricity supply while also being subject to consumption limits, regulatory requirements or safety conditions.
 
