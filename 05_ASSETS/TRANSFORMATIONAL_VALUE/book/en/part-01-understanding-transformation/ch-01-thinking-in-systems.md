@@ -418,6 +418,8 @@ In a water network, a pipe physically connects two parts of the infrastructure a
 
 Not every relationship involves continuous interaction. A dependency may exist even if it becomes active only under particular circumstances. Conversely, a one-off interaction does not necessarily produce a lasting change in the system's structure.
 
+These descriptions should be distinguished from causal claims. Identifying a relationship or an interaction does not, by itself, demonstrate that one element causes a change in another. A causal claim requires a justified mechanism and an account of the conditions under which the influence occurs; a connection, temporal coincidence or correlation between variables is not enough.
+
 ### Flows, connections and coordination mechanisms
 
 Relationships take different forms. Common examples include:
@@ -446,11 +448,11 @@ A local change may also improve the performance of one component while making th
 >
 > A closed structure of causal relationships in which the effects of a process, directly or indirectly, feed back to influence the conditions or processes that contributed to generating them, thereby affecting the subsequent behaviour of the system. Feedback loops may be reinforcing, when they amplify a trend or change, or balancing, when they counteract a deviation or contribute to regulating a variable. These terms describe the behaviour of the loop, not whether it is beneficial or harmful.
 
-A **feedback loop** exists when a closed chain of influences causes an outcome of the system to affect its subsequent operation or regulation.
+To identify a feedback loop, it must be possible to trace a chain of causal relationships that closes: the outcome of a process directly or indirectly influences one or more of the conditions or processes that contributed to producing it. A return connection in a diagram does not, by itself, demonstrate that such a mechanism exists. The chain may represent a well-established causal relationship or a causal hypothesis that still needs testing; the model should make its status clear.
 
-In a water network, a sensor may detect a pressure drop; the control system interprets the signal and adjusts a pump; the change in pumping affects pressure, which is measured again. Information about the result thus influences a subsequent decision or action and closes the chain of influences.
+In a water network, a control loop can be represented as follows: a system variable—pressure—is measured; the measurement is transmitted to the control system; the controller compares the reading with the set point and changes a pump's operation; the change in pumping affects pressure; and the new pressure is measured again. The chain closes because the outcome of the action informs a subsequent decision. This is an example of control feedback; how the loop is classified depends on the control logic and the system's response.
 
-A return arrow pointing to an earlier element in a diagram is not, by itself, enough to identify feedback: there must be a chain of influences that closes the loop. Feedback loops may be reinforcing, when they amplify a trend or change, or balancing, when they counteract a deviation or contribute to regulating a variable. Their effects depend on the relationships, delays, control rules and operating conditions involved.
+A loop is **reinforcing** when its causal structure amplifies a trend or change. It is **balancing** when it counteracts a deviation or contributes to regulating a variable. In the example above, the loop would be balancing if the control action reduces the deviation from the set point; the mere presence of measurement and adjustment is not enough to establish this. These terms describe the behaviour of the loop, not whether its effects are beneficial or harmful. Moreover, a balancing loop does not guarantee that the system reaches a stable equilibrium: delays, limits, control rules and other relationships may produce oscillations or unwanted responses.
 
 ### Measuring and representing structure without losing meaning
 
@@ -458,7 +460,7 @@ Measurements help us observe how a system operates, but an isolated reading is n
 
 A diagram can help reveal connections and distinguish types of relationships, but every representation selects part of reality. An infrastructure schematic may emphasise physical flows and omit responsibilities; a control diagram may show signals and commands without representing water distribution; an organisational chart may show authority and coordination but not technical constraints.
 
-A diagram should therefore be read in relation to its purpose, scope and legend. It is important to state what the nodes and connections represent, which relationships have been omitted, and whether arrows indicate flow direction, information transfer or influence.
+A diagram should therefore be read in relation to its purpose, scope and legend. It is important to state what the nodes and connections represent, which relationships have been omitted, and whether arrows indicate flow direction, information transfer or influence. When causal relationships are represented, it should also be clear which variable or condition influences which, and whether the relationship is a hypothesis or is supported by evidence sufficient for the analysis. An arrow should not automatically be interpreted as a physical flow or as evidence of causality.
 
 The supporting diagram in this section uses a simplified water supply network to distinguish physical flows, information and control signals, and selected external dependencies. It is not an engineering drawing and does not attempt to represent every possible relationship in a real installation.
 
@@ -466,13 +468,14 @@ For further discussion of relationships and feedback, see Meadows (2008) [TV-REF
 
 ### Key idea
 
-A system's structure is the configuration of relevant relationships among its elements; interactions are the actions, exchanges and influences occurring through them. Understanding flows, dependencies, coordination and feedback helps explain the behaviour of the whole.
+A system's structure is the configuration of relevant relationships among its elements; interactions are the actions, exchanges and influences occurring through them. Understanding flows, dependencies, coordination and feedback helps explain the behaviour of the whole, provided observed connections are distinguished from justified causal hypotheses.
 
 ### Reflection
 
-Choose a system you know and draw its main elements and connections. Distinguish physical flows from information exchanges and dependencies. Which behaviour would be difficult to explain if you ignored one of those relationships? Which important connections are missing from your representation?
+Choose a system you know and draw its main elements and connections. Distinguish physical flows from information exchanges and dependencies. If you represent a causal relationship, what mechanism justifies it and what evidence would you need to support it? Which important connections are missing from your representation?
 
 **Supporting diagram:** [TV-DIA-002 — Relationships and structure in a water supply network](../../../assets/diagrams/TV-DIA-002/README.md)
+
 
 ## 1.6. Open Systems, Changing Environments and Time
 
