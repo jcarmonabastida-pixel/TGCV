@@ -230,10 +230,29 @@ terms:
     definition:
       es: "Estructura de relaciones causales cerrada en la que los efectos de un proceso, directa o indirectamente, vuelven a influir en las condiciones o procesos que contribuyeron a generarlos, afectando así al comportamiento posterior del sistema. Los bucles de realimentación pueden ser reforzadores, cuando amplifican una tendencia o cambio, o compensadores, cuando contrarrestan una desviación o contribuyen a regular una variable. Estas denominaciones describen el comportamiento del bucle, no su carácter beneficioso o perjudicial."
       en: "A closed structure of causal relationships in which the effects of a process, directly or indirectly, feed back to influence the conditions or processes that contributed to generating them, thereby affecting the subsequent behaviour of the system. Feedback loops may be reinforcing, when they amplify a trend or change, or balancing, when they counteract a deviation or contribute to regulating a variable. These terms describe the behaviour of the loop, not whether it is beneficial or harmful."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Un bucle de realimentación es una estructura cerrada de relaciones causales; una flecha de retorno aislada no basta para demostrar su existencia."
+        - "«Reforzador» y «compensador» describen el comportamiento del bucle, no si sus efectos son beneficiosos o perjudiciales."
+        - "Un bucle compensador contrarresta una desviación o contribuye a regular una variable, pero ello no implica necesariamente que el sistema alcance un equilibrio estable."
+      en:
+        - "A feedback loop is a closed structure of causal relationships; an isolated return arrow is not sufficient to establish that one exists."
+        - "“Reinforcing” and “balancing” describe the behaviour of the loop, not whether its effects are beneficial or harmful."
+        - "A balancing loop counteracts a deviation or contributes to regulating a variable, but this does not necessarily mean that the system reaches a stable equilibrium."
+    first_use_guidance:
+      es: "Introducir en §1.5 al explicar cómo las relaciones causales cerradas hacen que los efectos de los procesos vuelvan a influir en las condiciones que los generan. Distinguir los bucles reforzadores de los compensadores sin atribuirles automáticamente un valor positivo o negativo."
+      en: "Introduce in §1.5 when explaining how closed causal relationships cause the effects of processes to feed back into the conditions that generate them. Distinguish reinforcing from balancing loops without automatically assigning positive or negative value to either."
+    source_and_review:
+      source: "Chapter 1, §1.5"
+      review_status: author_approved
     related_terms: [TV-TERM-006]
     status: draft
-    notes: "Chapter 1. A return arrow alone does not establish a feedback loop; loops may reinforce or counteract change."
-
+    notes: "Chapter 1. Preserve the causal-closure criterion; reinforcing/balancing describe loop behaviour, not desirability. Balancing does not by itself establish stable equilibrium."
+  
   - term_id: TV-TERM-010
     concept: assumption
     preferred:
