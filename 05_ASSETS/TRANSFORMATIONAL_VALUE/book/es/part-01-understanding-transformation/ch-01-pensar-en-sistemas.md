@@ -264,7 +264,7 @@ Una **propiedad** es una característica que atribuimos a un elemento o sistema.
 
 Por ejemplo, el diámetro de una tubería o la capacidad nominal de una bomba son propiedades del equipamiento. El caudal entregado en un momento determinado es una variable que permite describir una condición de funcionamiento. La capacidad nominal caracteriza la bomba bajo unas condiciones especificadas; no equivale al caudal que está suministrando en ese instante.
 
-No todas las propiedades necesitan representarse mediante una variable. A su vez, una variable puede utilizarse para observar cómo cambia una propiedad o condición a lo largo del tiempo. La elección depende de la pregunta, la disponibilidad de información y la calidad de la evidencia. Cuando una variable se estima en lugar de medirse directamente, esa circunstancia debe quedar clara si afecta a la interpretación.
+No todas las propiedades necesitan representarse mediante una variable. A su vez, una variable puede utilizarse para observar cómo cambia una propiedad o condición a lo largo del tiempo. La elección depende de la pregunta, la disponibilidad de información y la calidad de la evidencia. Una variable puede proceder de una medición directa, de una estimación o de una representación calculada; cuando esta procedencia afecte a la interpretación, debe quedar clara.
 
 ### Comportamientos: pautas, respuestas y cambios
 
@@ -289,7 +289,7 @@ Una descripción rigurosa no necesita incluir todas las propiedades posibles, pe
 - **Información desconocida o no disponible:** no contamos con información suficiente o con evidencia accesible sobre un aspecto del sistema.
 - **Omisiones deliberadas:** conocemos o reconocemos un aspecto, pero decidimos excluirlo por el propósito, el alcance o el nivel de detalle de la descripción.
 
-La ausencia de un aspecto en una descripción no demuestra que ese aspecto no exista. Tampoco debemos presentar una dependencia desconocida como si la hubiéramos excluido deliberadamente. Cuando estas limitaciones puedan afectar a la interpretación o a las conclusiones, conviene documentarlas y explicar su relevancia.
+La ausencia de un aspecto en una descripción no demuestra que ese aspecto no exista. Tampoco debemos presentar una dependencia desconocida como si la hubiéramos excluido deliberadamente. La información desconocida o no disponible puede limitar el análisis, pero no constituye por sí misma una omisión deliberada; ambas situaciones pueden afectar de manera diferente a la confianza en las conclusiones. Cuando estas limitaciones puedan afectar a la interpretación o a las conclusiones, conviene documentarlas y explicar su relevancia.
 
 ### Elegir qué describir
 
