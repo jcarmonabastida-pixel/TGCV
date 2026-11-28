@@ -2680,8 +2680,19 @@ The update preserves the surrounding explanation that not every constraint is a 
 - **Terminology:** The chapter metadata links TV-TERM-002 through TV-TERM-016. The paired Spanish and English glossary directories contain corresponding entries for the term set, while TV-TERM-001 remains outside Chapter 1's concept list as appropriate to its later subject matter. The chapter's first-use sequence follows the register guidance: system of interest (§1.1), boundary/environment/context (§1.2), emergent behaviour (§1.1), capability/dependency (§1.4), feedback loop (§1.5), assumption/deliberate omission (§1.7), and constraint/bottleneck/requirement/performance objective/preference (§1.8). No canonical terminology definitions or glossary files were changed in this reconciliation.
 - **References:** Chapter 1's metadata lists TV-REF-007, TV-REF-008 and TV-REF-009; all three are present in the central references.yml registry and cited in both language manuscripts. Both BM.6 language files include these three sources, alongside references used elsewhere in the available book material. The TOC requirement to contextualise sources in chapters and consolidate them in BM.6 is therefore met for Chapter 1. No new reference record or bibliography entry was needed.
 - **Review-state correction:** The §5.115 entry now records the post-write retrieval and verification as completed, matching the actual verification performed.
-- **Open editorial-policy conflict:** The Content Model §22.2–§22.4 restricts reader-facing internal identifiers unless a documented exception is approved. The Chapter 1 citation markers and BM.6 currently display identifiers such as [TV-REF-007]; BM.6 also explains their use. This is inconsistent with the default reader-facing identifier rule unless the owner explicitly approves an exception. No exception has been assumed and no citation identifiers have been removed pending an author decision.
+- **Reader-facing reference policy resolved:** The author approved conventional author–date citations in the chapter and BM.6, with TV-REF identifiers retained only in internal metadata and the central bibliography. Visible [TV-REF-xxx] markers were removed from both language manuscripts and both BM.6 files. Bibliographic metadata and stable reference records were preserved.
 
 **Reconciliation status:** Structural and conceptual section review, bilingual integration and repository persistence checks are complete for §1.1–§1.9. The chapter is not editorially complete or publishable: native-language editorial review, subject-matter review where applicable, resolution of the reader-facing reference-identifier policy, and final cross-language editorial approval remain outstanding. Manuscript status remains draft.
 
 **Repository boundary:** No changes were made to main, the Detailed TOC, Content Model, Master Architecture, canonical terminology register, glossary definitions or central reference records during this reconciliation.
+
+
+### 5.117 — Author decision and implementation: reader-facing reference identifiers
+
+**Decision:** The author approved conventional author–date citations for reader-facing content, retaining stable TV-REF identifiers only in internal metadata and the central reference registry.
+
+**Implementation:** Removed visible [TV-REF-xxx] markers from the Spanish and English Chapter 1 manuscripts and from both BM.6 reference appendices. Author–date citations, bibliographic entries, source URLs, and internal reference metadata were preserved.
+
+**Verification:** Post-write retrieval of all four files confirmed that no visible TV-REF markers remain and that author–date citation text and bibliography entries remain present. Internal reference metadata continues to identify TV-REF-007, TV-REF-008 and TV-REF-009.
+
+**Status:** The reader-facing identifier conflict recorded in §5.116 is resolved. Native-language review and final editorial approval remain outstanding.
