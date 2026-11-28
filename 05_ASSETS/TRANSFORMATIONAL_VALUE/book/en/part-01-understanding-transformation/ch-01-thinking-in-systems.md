@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.13
+version: 1.14
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -569,7 +569,7 @@ Choose a system you know. First define the boundary and purpose of your analysis
 
 ### Describing a system is not the same as reproducing reality
 
-A description of a system is not the system itself. It is a selective representation deliberately constructed to help us understand particular aspects of it, answer a question or support a task. In this chapter, we use **model** in this broad sense: it may take the form of prose, a diagram, a table, a set of variables, or a mathematical or computational model. It need not be expressed through equations or implemented in software to function as a model.
+A description of a system is not the system itself. It is a selective representation deliberately constructed to help us understand particular aspects of it, answer a question or support a task. In this chapter, we use **model** in this broad sense: it may take the form of prose, a diagram, a table, a set of variables, or a mathematical or computational model. It need not be expressed through equations or implemented in software to function as a model. In this sense, the model is the conceptual construction that organises the selected aspects; prose, a diagram, a table or a set of equations is a way of describing or expressing it. A particular representation may show only part of the model and need not capture all its dimensions.
 
 Every representation selects what to show and what to leave out. Even a highly detailed description simplifies reality: it cannot include every possible element, relationship, state, event and condition. This does not automatically make it a poor description. The question is whether its simplifications are appropriate to the purpose of the analysis and whether its limits are made explicit.
 
@@ -606,13 +606,13 @@ A model may use inputs or parameter values that come from different sources. The
 
 For example, a flow rate measured at a point in the network is an observed value; future demand may be an estimate; a pump's rated capacity may come from its technical specification; and treating the pump as available throughout the analysis period is an assumption.
 
-Assumptions are conditions adopted for the purpose of analysis. Some simplify complexity; others establish starting conditions or specify relationships when sufficient information is unavailable. They should be distinguished both from observed facts and from quantified uncertainty: the latter expresses a range or distribution of possible values, rather than a condition simply taken as given.
+Assumptions are conditions adopted for the purpose of analysis. Some simplify complexity; others establish starting conditions or specify relationships when sufficient information is unavailable. They should be distinguished both from observed facts and from quantified uncertainty: the latter expresses a range or distribution of possible values, rather than a condition simply taken as given. An analysis may also rely on premises that influence its results without having been consciously identified or examined. These should be made visible: some may be confirmed as explicit assumptions, while others may require further information or investigation before they can be accepted.
 
 For example, an analysis of the network might assume that demand remains constant over an interval, that certain items of equipment are available or that pipe characteristics do not change during the period under study. Such assumptions may be reasonable for a particular question and a limited time horizon, but not under other circumstances.
 
 If we do not know whether a pump will be available, we should record that condition as unknown or explicitly formulate an assumption. We cannot present it as confirmed data simply because the model requires a starting condition.
 
-Assumptions that may influence results should be recorded, their rationale explained and the conditions under which they would no longer be acceptable identified. Where possible, we can examine how conclusions change when the most relevant assumptions are varied.
+Assumptions that may influence results should be recorded, their rationale explained and the conditions under which they would no longer be acceptable identified. To make them open to examination and revision, it is useful to document how each assumption is formulated, why it is adopted, which part of the analysis and which conditions it applies to, and what information or change might lead to its revision. Where possible, we can examine how conclusions change when the most relevant assumptions are varied.
 
 ### Omissions: what the model does not represent
 
@@ -628,7 +628,7 @@ Leaving out a detail that is irrelevant to the question can make a model clearer
 
 Imagine a model that represents the pumps, pipes and reservoirs in a network but excludes the stations' dependence on electricity supply. It may describe certain hydraulic behaviours under normal conditions adequately, yet prove insufficient for analysing service continuity during a power outage.
 
-Therefore, alongside asking what a representation includes, we should ask what it excludes and what consequences that absence may have. An omission becomes especially important when it could change the interpretation, decisions or conclusions of the analysis.
+Therefore, alongside asking what a representation includes, we should ask what it excludes and what consequences that absence may have. An omission becomes especially important when including the excluded aspect could change the interpretation, results, decisions or conclusions of the analysis, or alter the conditions under which the model can be used. The practical question is not whether something has been omitted — every representation omits something — but whether that absence may change what we can reasonably infer or decide.
 
 ### Suitability and limits of use
 
@@ -653,7 +653,7 @@ A model should not be treated as final. It may need to be adjusted when the purp
 
 If the objective shifts from studying water flow to assessing service resilience, we may need to include energy dependencies, recovery capabilities, staff, procedures and coordination with suppliers. This is not simply a matter of adding detail: the aspects relevant to answering the new question have changed.
 
-It may also be necessary to maintain several complementary representations. A hydraulic model and a socio-technical model may describe different dimensions of the same infrastructure. Before combining them, it is worth checking whether their boundaries, assumptions, time horizons, terminology and levels of detail are compatible. Otherwise, combining them may create an appearance of coherence between representations that cover different scopes or rely on incompatible choices.
+It may also be necessary to maintain several complementary representations. A hydraulic model and a socio-technical model may describe different dimensions of the same infrastructure. Before combining them, it is worth checking whether their boundaries, assumptions, time horizons, terminology, units of measurement, temporal references and levels of detail are compatible, and whether the relationships represented concern system aspects that can be connected coherently. Otherwise, combining them may create an appearance of coherence between representations that cover different scopes or rely on incompatible choices. Bringing several models together does not, by itself, guarantee a more complete or consistent description.
 
 ### Key idea
 
