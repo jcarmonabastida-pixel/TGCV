@@ -128,9 +128,31 @@ terms:
     definition:
       es: "Comportamiento o patrón del sistema que surge de las interacciones entre sus elementos y de la forma en que están organizados, y que no puede explicarse adecuadamente considerando esos elementos de manera aislada. Aunque puede resultar difícil de anticipar a partir de las características de cada elemento, no es necesariamente imprevisible ni inexplicable."
       en: "System behaviour or a pattern that arises from interactions among its elements and the way they are organised, and that cannot be adequately explained by considering those elements in isolation. Although it may be difficult to anticipate from the characteristics of individual elements, it is not necessarily unpredictable or inexplicable."
+    synonyms:
+      accepted:
+        es: []
+        en: []
+      review_status: pending
+    distinctions_to_preserve:
+      es:
+        - "Se refiere al comportamiento o patrón del sistema considerado como conjunto, no simplemente a la conducta aislada de uno de sus componentes."
+        - "Surge de las interacciones y de la organización del sistema; la mera simultaneidad de varias acciones no basta para identificar emergencia."
+        - "Emergente no significa necesariamente imprevisible, inexplicable, aleatorio o espontáneo."
+        - "Su explicación requiere considerar las relaciones y la configuración del conjunto, además de las propiedades de sus elementos."
+      en:
+        - "It refers to the behaviour or pattern of the system considered as a whole, not merely the isolated conduct of one component."
+        - "It arises from the system's interactions and organisation; the mere simultaneity of several actions is not sufficient to identify emergence."
+        - "Emergent does not necessarily mean unpredictable, inexplicable, random or spontaneous."
+        - "Explaining it requires considering the relationships and configuration of the whole, as well as the properties of its elements."
+    first_use_guidance:
+      es: "Introducir en §1.3 al explicar la relación entre elementos, propiedades, estados y comportamientos. Evitar presentarlo como un fenómeno misterioso o, por definición, inexplicable."
+      en: "Introduce in §1.3 when explaining the relationship between elements, properties, states and behaviours. Avoid presenting it as mysterious or, by definition, inexplicable."
+    source_and_review:
+      source: "Chapter 1, §1.3"
+      review_status: author_approved
     related_terms: []
     status: draft
-    notes: "Chapter 1. Do not use as a synonym for system behaviour in general."
+    notes: "Chapter 1. Explain emergence through interactions and system organisation; do not conflate it with isolated component behaviour or assume that emergent behaviour is inherently unpredictable or inexplicable."
 
   - term_id: TV-TERM-007
     concept: system_capability
