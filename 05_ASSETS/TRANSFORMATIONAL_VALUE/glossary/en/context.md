@@ -29,7 +29,7 @@ The set of relevant circumstances, relationships and conditions that provide the
 
 Chapter 1 editorial convention: preserve the distinction from environment without implying that it is universally standardised.
 
-No approved synonyms are currently recorded for this entry.
+No accepted synonyms have been established; review of possible synonyms remains pending.
 
 ## First explanation in the book
 
