@@ -2393,3 +2393,26 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.101 — Author approval and terminology-record completion for TV-TERM-014
+
+**Decision:** the author approved the treatment of TV-TERM-014 — Requisito / Requirement, retaining the canonical bilingual definition already present in the terminology register and both Chapter 1 manuscripts.
+
+**Source check:** the first explanation is in §1.8, under “Requisitos, objetivos de rendimiento y preferencias” / “Requirements, performance objectives and preferences”. Both manuscripts include the definition and distinguish requirements from performance objectives and preferences.
+
+**Conceptual distinctions preserved:**
+- A requirement states a condition, capability or characteristic that must be met for a solution or alternative to be acceptable under the applicable decision framework and criteria.
+- Whether a requirement is mandatory depends on the decision framework and relevant conditions; requirements should not all be assumed to have the same normative status.
+- A performance objective expresses an outcome or level intended to be achieved or improved and allows for different degrees of attainment; it is not necessarily an acceptance condition.
+- A preference helps compare alternatives that meet applicable requirements but involve different trade-offs.
+- Failure to meet an applicable mandatory requirement is not automatically offset by stronger performance on other indicators.
+- A requirement expresses an acceptance condition, whereas a constraint limits available alternatives, actions or operating conditions.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.8.
+- Recorded the author-approved treatment in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
