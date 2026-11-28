@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-006
 language_pair_id: TV-TERM-006
-title: "emergent behaviour"
+title: "Emergent behaviour"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "System behaviour or a pattern that arises from interactions among its elements and the way they are organised, and that cannot be adequately explained by considering those elements in isolation"
+summary: "Canonical definition of emergent behaviour."
 concepts: []
 related_terms: []
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# emergent behaviour
+# Emergent behaviour
 
 ## Definition
 
@@ -37,4 +37,4 @@ No approved synonyms are currently recorded for this entry.
 
 ## Related terms
 
-No se han identificado términos relacionados para esta entrada.
+No related terms have been identified for this entry.
