@@ -29,7 +29,7 @@ The system selected as the object of interest for a particular analysis or descr
 
 Distinguish the system of interest from the unit of analysis and the analytical perspective.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
 ## First explanation in the book
 
