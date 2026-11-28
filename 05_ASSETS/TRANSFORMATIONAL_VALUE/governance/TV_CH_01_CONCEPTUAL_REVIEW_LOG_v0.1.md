@@ -2545,3 +2545,16 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Integration:** Applied the accepted clarifications to both original manuscripts, updated the TV-TERM-006 first-use guidance and source location in `metadata/terminology.yml`, and corrected the Spanish and English glossary links. The canonical definition of emergent behaviour and the definition of system were not changed.
 
 **Verification status:** Post-write retrieval of all six files is required before this item can be marked verified. The manuscripts and glossary records remain in `draft`; this section-level decision does not complete the Chapter 1 editorial gate. No change to `main` is authorised or implied.
+
+### 5.108 — Chapter 1 §1.2 conceptual review: decisions and integration
+
+**Author decision:** The author approved all three proposed treatments for §1.2.
+
+**Findings and resolutions**
+- **CH1-1.2-01 — Purpose distinctions:** retain the existing distinction among the purpose of the analysis, the purpose of the system, functions and objectives. No additional canonical terminology or glossary entry is required.
+- **CH1-1.2-02 — Environment and context overlap:** clarify in both manuscripts that a single circumstance may be considered both as part of the environment (because of its relationship with the system) and as part of the context (because of its relevance to interpreting the problem). These are distinct analytical roles, not necessarily mutually exclusive categories.
+- **CH1-1.2-03 — Environment operational wording:** align the explanatory sentence in both languages with the complete canonical definition: external elements, systems and conditions may interact with the system of interest, influence it or be affected by it.
+
+**Integration:** Applied the approved bilingual clarifications to the Spanish and English Chapter 1 manuscripts. The canonical definitions and glossary entries for TV-TERM-003, TV-TERM-004 and TV-TERM-005 remain unchanged. No change was required to the terminology register or glossary.
+
+**Verification status:** Post-write retrieval of all three files is required before this item can be marked verified. The manuscripts remain in `draft`; this section-level decision does not complete the Chapter 1 editorial gate. No change to `main` is authorised or implied.
