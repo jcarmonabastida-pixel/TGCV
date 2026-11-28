@@ -261,10 +261,33 @@ terms:
     definition:
       es: "Proposición adoptada explícitamente como válida para construir, utilizar o interpretar una descripción, análisis o modelo, aunque su validez no haya sido establecida como un hecho para ese propósito. Los supuestos delimitan las condiciones bajo las que se desarrolla el trabajo y pueden revisarse cuando cambia la información disponible o se cuestiona su validez."
       en: "A proposition explicitly adopted as valid for constructing, using or interpreting a description, analysis or model, even though its validity has not been established as fact for that purpose. Assumptions define the conditions under which the work is carried out and may be revised when available information changes or their validity is questioned."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Un supuesto es una proposición adoptada para el análisis, no un hecho demostrado por el mero hecho de utilizarse."
+        - "Debe hacerse explícito cuando pueda condicionar la descripción, el análisis o la interpretación de los resultados."
+        - "Puede ser necesario para delimitar o simplificar el trabajo, pero también introducir incertidumbre o sesgo."
+        - "Puede y debe revisarse cuando cambia la información disponible o se cuestiona su validez."
+        - "Una entrada o parámetro medido, estimado o especificado no es automáticamente un supuesto; tampoco debe confundirse un supuesto con la incertidumbre cuantificada."
+      en:
+        - "An assumption is a proposition adopted for the analysis, not a fact demonstrated merely by being used."
+        - "It should be made explicit when it may condition the description, analysis or interpretation of results."
+        - "It may be necessary to delimit or simplify the work, but it may also introduce uncertainty or bias."
+        - "It can and should be revised when available information changes or its validity is questioned."
+        - "A measured, estimated or specified input or parameter is not automatically an assumption; an assumption should also be distinguished from quantified uncertainty."
+    first_use_guidance:
+      es: "Introducir en §1.7 al explicar que las descripciones y modelos dependen de proposiciones adoptadas explícitamente para delimitar y desarrollar el análisis. Distinguir los supuestos de los hechos establecidos, de los datos medidos o estimados y de la incertidumbre cuantificada."
+      en: "Introduce in §1.7 when explaining that descriptions and models depend on propositions explicitly adopted to delimit and conduct the analysis. Distinguish assumptions from established facts, measured or estimated data, and quantified uncertainty."
+    source_and_review:
+      source: "Chapter 1, §1.7"
+      review_status: author_approved
     related_terms: [TV-TERM-011]
     status: draft
-    notes: "Chapter 1. A measured, estimated or specified input or parameter is not automatically an assumption; distinguish assumptions from quantified uncertainty."
-
+    notes: "Chapter 1. Make consequential assumptions explicit; do not conflate them with measured/estimated inputs or quantified uncertainty. Assumptions may simplify the analysis while also introducing uncertainty or bias."
+  
   - term_id: TV-TERM-011
     concept: deliberate_omission
     preferred:
