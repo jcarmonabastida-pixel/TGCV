@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.11
+version: 1.12
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -87,6 +87,10 @@ No es necesario que todos los elementos interactúen directamente ni que el sist
 
 ### Sistema de interés y perspectiva de análisis
 
+> **Definición — TV-TERM-002: Sistema de interés**
+>
+> Sistema que se selecciona como objeto de interés para un análisis o una descripción determinados. Los aspectos que se consideran parte del sistema y su delimitación se establecen en función del propósito y de la pregunta que orientan el trabajo.
+
 Conviene distinguir el **sistema de interés** de la **unidad de análisis** y de la **perspectiva analítica**.
 
 El sistema de interés es el sistema concreto que queremos comprender. La unidad de análisis indica sobre qué realizamos observaciones o análisis: puede ser el sistema completo, un subsistema, un actor o una interacción. La perspectiva analítica es el enfoque desde el que lo examinamos, por ejemplo, funcional, operativo, organizativo o temporal.
@@ -94,6 +98,10 @@ El sistema de interés es el sistema concreto que queremos comprender. La unidad
 Así, podemos estudiar una red de agua como sistema de interés y centrar una investigación en una estación de bombeo como unidad de análisis. También podemos examinar esa misma red desde una perspectiva hidráulica, energética, organizativa o de continuidad del servicio. Estas elecciones no cambian necesariamente el sistema de interés, pero sí determinan qué aspectos observamos y qué conclusiones podemos sostener.
 
 ### Comportamiento del sistema y comportamiento emergente
+
+> **Definición — TV-TERM-006: Comportamiento emergente**
+>
+> Comportamiento o patrón del sistema que surge de las interacciones entre sus elementos y de la forma en que están organizados, y que no puede explicarse adecuadamente considerando esos elementos de manera aislada. Aunque puede resultar difícil de anticipar a partir de las características de cada elemento, no es necesariamente imprevisible ni inexplicable.
 
 El **comportamiento del sistema** comprende las pautas de funcionamiento, respuestas o cambios que podemos observar o inferir. El **comportamiento emergente** es un caso más específico: aparece como resultado de las interacciones y de la organización del conjunto, y no puede explicarse adecuadamente examinando cada elemento por separado.
 
@@ -153,6 +161,10 @@ El propósito del análisis es otra cosa: podemos estudiar esa red para comprend
 
 ### La frontera y sus interfaces
 
+> **Definición — TV-TERM-003: Frontera del sistema**
+>
+> Delimitación que establece qué elementos, relaciones, procesos y aspectos se consideran dentro del sistema de interés y cuáles quedan fuera, en función del propósito y de la pregunta del análisis. Puede considerar interfaces y dimensiones físicas, funcionales, operativas o temporales, y revisarse cuando resulte necesario. No tiene por qué coincidir con un perímetro físico o administrativo.
+
 La **frontera del sistema** establece qué elementos y relaciones se consideran dentro o fuera del sistema de interés. Es una decisión analítica que debe justificarse, no necesariamente un límite físico o administrativo.
 
 La frontera también debe permitir identificar las **interfaces relevantes**: los puntos en los que el sistema se conecta o intercambia algo con otros elementos o sistemas. En una estación de bombeo, por ejemplo, pueden ser relevantes la conexión con el suministro eléctrico, los sistemas de control, la infraestructura que aporta el agua y las conducciones que la reciben.
@@ -165,6 +177,10 @@ La frontera tampoco tiene por qué ser definitiva. Puede revisarse si el anális
 
 ### El entorno: elementos y condiciones externos relevantes
 
+> **Definición — TV-TERM-004: Entorno**
+>
+> Conjunto de elementos, sistemas y condiciones situados fuera de la frontera seleccionada que interactúan con el sistema de interés, influyen en él o reciben sus efectos.
+
 En este libro utilizaremos **entorno** para referirnos a los elementos, sistemas y condiciones externos a la frontera que interactúan con el sistema de interés o pueden verse afectados por él.
 
 En una red de agua, el entorno puede incluir la disponibilidad de agua en las fuentes de captación, las condiciones meteorológicas, el suministro eléctrico, las normas aplicables y los cambios en la demanda. Estos factores pueden permanecer fuera de la frontera y, aun así, influir de forma significativa en el funcionamiento de la red.
@@ -172,6 +188,10 @@ En una red de agua, el entorno puede incluir la disponibilidad de agua en las fu
 La frontera no implica aislamiento. Parte del análisis consiste precisamente en identificar los intercambios, influencias e interfaces que la atraviesan: materia, energía, información, recursos, servicios, demandas, restricciones o efectos.
 
 ### El contexto: circunstancias desde las que interpretamos el sistema
+
+> **Definición — TV-TERM-005: Contexto**
+>
+> Conjunto de circunstancias, relaciones y condiciones relevantes que permiten situar y comprender el problema, propósito o situación objeto de análisis. Puede incluir actores, otros sistemas y condiciones de operación, tanto dentro como fuera de la frontera del sistema de interés.
 
 Utilizaremos **contexto** para referirnos al conjunto de circunstancias, relaciones y condiciones desde las que se define e interpreta el problema y el sistema de interés. Puede incluir aspectos técnicos, económicos, sociales, institucionales, ambientales, históricos y temporales.
 
@@ -310,6 +330,10 @@ Los sistemas autónomos, los agentes de software y otros elementos no humanos ta
 
 ### Capacidades: qué puede hacer cada elemento y qué puede lograr el sistema
 
+> **Definición — TV-TERM-007: Capacidad del sistema**
+>
+> Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Esta capacidad depende de la combinación y coordinación de sus recursos, competencias, relaciones y condiciones operativas. Que exista una capacidad no implica que esté siempre disponible o pueda ejercerse efectivamente en cualquier situación.
+
 Una **capacidad** expresa la posibilidad de realizar una actividad o desempeñar una función bajo determinadas condiciones. Puede corresponder a un actor, a un componente o al sistema organizado en su conjunto.
 
 Conviene distinguir tres ideas relacionadas. La **competencia** se refiere a los conocimientos y habilidades que una persona u organización posee para realizar una actividad. La **capacidad** considera también los medios y las condiciones necesarios para poder realizarla. La **disponibilidad efectiva** indica si esa capacidad puede ejercerse realmente en un momento y contexto concretos, teniendo en cuenta factores como la autoridad, el acceso, los recursos, la carga de trabajo o el estado operativo.
@@ -329,6 +353,10 @@ La existencia de un recurso no garantiza que esté disponible para cualquier uso
 Tampoco debemos confundir recursos y capacidades. Un equipo de diagnóstico es un recurso; saber utilizarlo e interpretar sus resultados forma parte de la competencia y capacidad necesarias para realizar la actividad. Una tarea puede requerir ambos.
 
 ### Dependencias y restricciones: qué se necesita y qué limita la actuación
+
+> **Definición — TV-TERM-008: Dependencia**
+>
+> Relación en la que el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una condición, recurso, capacidad o contribución de otro elemento, proceso o sistema. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
 
 Existe una **dependencia** cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento.
 
@@ -411,6 +439,10 @@ Imaginemos que una conducción principal queda fuera de servicio. El efecto no s
 También puede ocurrir que una modificación local mejore el funcionamiento de un componente y, sin embargo, perjudique el resultado del conjunto. Por ejemplo, aumentar el caudal impulsado por una estación puede elevar el consumo energético o superar límites de presión en otros tramos. Para comprender estas consecuencias hay que analizar las relaciones relevantes y no solo el componente intervenido.
 
 ### Bucles de realimentación
+
+> **Definición — TV-TERM-009: Bucle de realimentación**
+>
+> Estructura de relaciones causales cerrada en la que los efectos de un proceso, directa o indirectamente, vuelven a influir en las condiciones o procesos que contribuyeron a generarlos, afectando así al comportamiento posterior del sistema. Los bucles de realimentación pueden ser reforzadores, cuando amplifican una tendencia o cambio, o compensadores, cuando contrarrestan una desviación o contribuyen a regular una variable. Estas denominaciones describen el comportamiento del bucle, no su carácter beneficioso o perjudicial.
 
 Un **bucle de realimentación** existe cuando una cadena cerrada de influencias hace que un resultado del sistema afecte a su funcionamiento posterior o a su regulación.
 
@@ -561,6 +593,10 @@ Las representaciones de la tabla no son intercambiables. Cada una hace visibles 
 
 ### Supuestos: lo que damos por válido para poder analizar
 
+> **Definición — TV-TERM-010: Supuesto**
+>
+> Proposición adoptada explícitamente como válida para construir, utilizar o interpretar una descripción, análisis o modelo, aunque su validez no haya sido establecida como un hecho para ese propósito. Los supuestos delimitan las condiciones bajo las que se desarrolla el trabajo y pueden revisarse cuando cambia la información disponible o se cuestiona su validez.
+
 Para construir un modelo podemos utilizar valores de entrada o parámetros cuyo origen no es siempre el mismo. Pueden proceder de mediciones, estimaciones, especificaciones técnicas o supuestos adoptados. Por tanto, un valor introducido en un modelo no es necesariamente un supuesto.
 
 Por ejemplo, el caudal medido en un punto de la red es un valor observado; la demanda futura puede ser una estimación; la capacidad nominal de una bomba puede proceder de su especificación técnica; y considerar que la bomba estará disponible durante todo el periodo de análisis constituye un supuesto.
@@ -574,6 +610,10 @@ Si no sabemos si una bomba estará disponible, debemos registrar esa condición 
 Conviene registrar los supuestos que puedan influir en los resultados, explicar por qué se adoptan y señalar bajo qué condiciones dejarían de ser aceptables. Cuando sea posible, podemos comprobar cómo cambian las conclusiones al modificar los supuestos más relevantes.
 
 ### Omisiones: lo que el modelo no representa
+
+> **Definición — TV-TERM-011: Omisión deliberada**
+>
+> Exclusión consciente de un elemento, relación, proceso o aspecto conocido o reconocido de una descripción, análisis o modelo, en función de su propósito, alcance, nivel de detalle o criterio de simplificación. La omisión puede justificarse por las necesidades del trabajo, pero no implica que el aspecto excluido no exista o carezca de efectos sobre el sistema. Cuando pueda afectar a la interpretación de los resultados, debe hacerse explícita.
 
 Las omisiones son inevitables, pero conviene distinguir entre una **omisión deliberada** y la **información desconocida o no disponible**, como ya se explicó en el apartado 1.3. La primera corresponde a un aspecto conocido o reconocido que se excluye intencionadamente por razones de alcance, propósito o simplicidad. La segunda se refiere a un aspecto para el que no disponemos de información o evidencia suficiente.
 
@@ -644,6 +684,14 @@ No se trata de elegir siempre el nivel más amplio. Se trata de seleccionar el n
 
 ### Restricciones, cuellos de botella e interdependencias
 
+> **Definición — TV-TERM-013: Cuello de botella**
+>
+> Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
+
+> **Definición — TV-TERM-012: Restricción**
+>
+> Condición, límite o regla, de origen interno o externo al sistema, que reduce las alternativas, acciones o condiciones de operación disponibles, o limita el rendimiento o los resultados que pueden alcanzarse en una situación determinada. Su efecto debe interpretarse en relación con el propósito y las condiciones del análisis.
+
 Una **restricción** es una condición que limita las alternativas disponibles, el rendimiento o los resultados posibles. Un **cuello de botella** es un elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento. Puede haber restricciones que no sean el factor limitante dominante, y un cuello de botella puede desplazarse cuando cambia la configuración del sistema.
 
 Las mejoras locales pueden modificar las condiciones de funcionamiento de otras partes, incluso si estas no se intervienen directamente. A través de las relaciones, interfaces y dependencias, pueden cambiar los flujos, las cargas, la distribución de recursos o las necesidades de coordinación. Estos efectos pueden generar beneficios, costes o nuevos compromisos; también pueden producir sinergias y no deben suponerse necesariamente negativos.
@@ -653,6 +701,18 @@ En la red de agua, aumentar la capacidad de bombeo puede aliviar una limitación
 Por ello, conviene identificar qué elementos y funciones pueden verse afectados, qué dependencias condicionan el resultado, qué recursos adicionales podrían necesitarse y qué efectos indirectos podrían aparecer. No toda mejora local desplaza necesariamente un cuello de botella ni toda interdependencia produce un efecto adverso.
 
 ### Requisitos, objetivos de rendimiento y preferencias
+
+> **Definición — TV-TERM-016: Preferencia**
+>
+> Criterio o prioridad que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables. Las preferencias pueden tener distinta importancia, ser cualitativas o cuantificables y entrar en conflicto entre sí, dando lugar a compromisos entre alternativas. Por sí mismas, no constituyen necesariamente condiciones obligatorias de aceptación.
+
+> **Definición — TV-TERM-015: Objetivo de rendimiento**
+>
+> Resultado o nivel de rendimiento que se pretende alcanzar o mejorar en un sistema, solución o alternativa. Su grado de consecución puede evaluarse mediante criterios o indicadores apropiados y variar entre alternativas, sin que el objetivo constituya necesariamente una condición obligatoria de aceptación.
+
+> **Definición — TV-TERM-014: Requisito**
+>
+> Condición, capacidad o característica especificada que una solución, sistema o alternativa debe satisfacer para considerarse aceptable dentro de un marco de decisión determinado, de acuerdo con los criterios de aceptación aplicables.
 
 El rendimiento de un sistema rara vez se resume en una única medida. Una red de agua puede evaluarse por la continuidad del suministro, la calidad, la presión, el consumo energético, los costes de operación, el tiempo de recuperación y los efectos ambientales. Mejorar un criterio puede perjudicar otro.
 
