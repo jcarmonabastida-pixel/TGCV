@@ -392,8 +392,24 @@ terms:
       es: "Resultado o nivel de rendimiento que se pretende alcanzar o mejorar en un sistema, solución o alternativa. Su grado de consecución puede evaluarse mediante criterios o indicadores apropiados y variar entre alternativas, sin que el objetivo constituya necesariamente una condición obligatoria de aceptación."
       en: "An outcome or level of performance that a system, solution or alternative is intended to achieve or improve. Its degree of attainment may be assessed using appropriate criteria or indicators and may vary across alternatives, without the objective necessarily constituting a mandatory acceptance condition."
     related_terms: [TV-TERM-014, TV-TERM-016]
-    status: draft
-    notes: "Chapter 1. Distinguish from requirements that define acceptability and from preferences used to compare alternatives."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Un objetivo de rendimiento expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar; no establece por sí mismo una condición de aceptación."
+        - "Se distingue de un requisito, que determina una condición, capacidad o característica que debe satisfacerse para que una solución sea aceptable."
+        - "Se distingue de una preferencia, que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables."
+        - "Establecer un objetivo no demuestra que se haya alcanzado; el grado de consecución debe evaluarse mediante criterios o indicadores apropiados."
+        - "Un objetivo puede admitir distintos grados de consecución. No debe interpretarse automáticamente como un umbral obligatorio de aceptación."
+      en:
+        - "A performance objective expresses an outcome or level of performance intended to be achieved or improved; it does not by itself establish an acceptance condition."
+        - "It differs from a requirement, which specifies a condition, capability or characteristic that must be met for a solution to be acceptable."
+        - "It differs from a preference, which expresses which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements."
+        - "Setting an objective does not demonstrate that it has been achieved; the degree of attainment must be assessed using appropriate criteria or indicators."
+        - "An objective may allow for different degrees of attainment. It should not automatically be interpreted as a mandatory acceptance threshold."
+
 
   - term_id: TV-TERM-016
     concept: preference
