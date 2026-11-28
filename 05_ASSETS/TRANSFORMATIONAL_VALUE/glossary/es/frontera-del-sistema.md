@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-003
 language_pair_id: TV-TERM-003
-title: "frontera del sistema"
+title: "Frontera del sistema"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Delimitación que establece qué elementos, relaciones, procesos y aspectos se consideran dentro del sistema de interés y cuáles quedan fuera, en función del propósito y de la pregunta del análisis"
+summary: "Definición canónica de frontera del sistema."
 concepts: []
 related_terms: [TV-TERM-002, TV-TERM-004, TV-TERM-005]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# frontera del sistema
+# Frontera del sistema
 
 ## Definición
 
@@ -27,7 +27,7 @@ Delimitación que establece qué elementos, relaciones, procesos y aspectos se c
 
 ## Distinción y uso
 
-The boundary is purpose-dependent and may be revised when relevant dependencies or interfaces become apparent.
+La frontera depende del propósito y puede revisarse cuando se hacen visibles dependencias o interfaces relevantes.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
