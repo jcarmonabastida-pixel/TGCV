@@ -36,7 +36,7 @@ license: null
 
 # References and further reading
 
-This appendix consolidates the references cited or recommended in the chapter manuscripts available at this stage. References remain in their respective chapters, where their relationship to the discussion can be understood in context. The stable identifier in square brackets connects each local citation to the same source record in the central bibliography. Source quality is not reduced to a single uniform score: source type, provenance, relevance and known limitations are described without assigning an undocumented rating.
+This appendix consolidates the references cited or recommended in the chapter manuscripts available at this stage. References are presented using author–date citations and collected here for consultation. Their bibliographic records are also maintained in the project's central reference registry. Source quality is not reduced to a single uniform score: source type, provenance, relevance and known limitations are described without assigning an undocumented rating.
 
 ## Systems thinking and systems engineering
 
