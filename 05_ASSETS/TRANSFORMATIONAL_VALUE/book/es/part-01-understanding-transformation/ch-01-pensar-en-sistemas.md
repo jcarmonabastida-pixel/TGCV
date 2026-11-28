@@ -571,13 +571,13 @@ Elige un sistema que conozcas. Define primero la frontera y el propósito de tu 
 
 Una descripción de un sistema no es el sistema mismo. Es una representación selectiva construida deliberadamente para comprender determinados aspectos de él, responder a una pregunta o apoyar una tarea. En este capítulo utilizamos el término **modelo** en este sentido amplio: puede adoptar la forma de un texto, un diagrama, una tabla, un conjunto de variables o un modelo matemático o computacional. No tiene que estar expresado mediante ecuaciones ni implementado en un programa para funcionar como modelo. En este sentido, el modelo es la construcción conceptual que organiza los aspectos seleccionados; un texto, diagrama, tabla o conjunto de ecuaciones es una forma de describirlo o expresarlo. Una representación concreta puede mostrar solo una parte del modelo y no tiene por qué recoger todas sus dimensiones.
 
-Toda representación selecciona qué mostrar y qué dejar fuera. Incluso una descripción muy detallada simplifica la realidad: no incluye todos los elementos, relaciones, estados, acontecimientos y condiciones posibles. Esto no la convierte automáticamente en una descripción deficiente. La cuestión es si las decisiones de simplificación son adecuadas para el propósito del análisis y si sus límites se hacen explícitos.
+Toda representación selecciona qué aspectos mostrar y cuáles dejar fuera. Incluso una descripción muy detallada simplifica la realidad: no incluye todos los elementos, relaciones, estados, acontecimientos y condiciones posibles. Esto no la convierte automáticamente en una descripción deficiente. La cuestión es si las decisiones de simplificación son adecuadas para el propósito del análisis y si sus límites se hacen explícitos.
 
 En una red de suministro de agua, por ejemplo, un esquema de tuberías puede ser suficiente para estudiar la conectividad entre depósitos y zonas de consumo. No bastará necesariamente para analizar la respuesta ante una interrupción eléctrica, la organización del mantenimiento o los efectos de una variación prolongada de la demanda.
 
 ### El propósito determina el alcance del modelo
 
-Un modelo es una representación selectiva del sistema, construida para responder a una pregunta o apoyar una tarea. Para describir sus decisiones conviene distinguir tres aspectos relacionados, pero no equivalentes:
+Un modelo es una construcción conceptual selectiva del sistema, elaborada para responder a una pregunta o apoyar una tarea. Para describir sus decisiones conviene distinguir tres aspectos relacionados, pero no equivalentes:
 
 - **Alcance de la representación:** los aspectos del sistema que el modelo pretende cubrir para responder a la pregunta planteada.
 - **Frontera del sistema:** qué se considera dentro y fuera del sistema de interés para el análisis.
@@ -612,7 +612,7 @@ Por ejemplo, un análisis de la red podría suponer que la demanda permanece con
 
 Si no sabemos si una bomba estará disponible, debemos registrar esa condición como desconocida o formular explícitamente un supuesto. No podemos presentarla como un dato confirmado simplemente porque el modelo necesite una condición de partida.
 
-Conviene registrar los supuestos que puedan influir en los resultados, explicar por qué se adoptan y señalar bajo qué condiciones dejarían de ser aceptables. Para que puedan examinarse y revisarse, resulta útil documentar cómo se formula cada supuesto, por qué se adopta, a qué parte del análisis y a qué condiciones se aplica, y qué información o cambio podría llevar a revisarlo. Cuando sea posible, podemos comprobar cómo cambian las conclusiones al modificar los supuestos más relevantes.
+Conviene registrar los supuestos que puedan influir en los resultados, justificar por qué se adoptan y señalar en qué condiciones dejarían de ser aceptables. Para que puedan examinarse y revisarse, resulta útil documentar cómo se formula cada supuesto, por qué se adopta, a qué parte del análisis y a qué condiciones se aplica, y qué información o cambio podría llevar a revisarlo. Cuando sea posible, podemos comprobar cómo cambian las conclusiones al modificar los supuestos más relevantes.
 
 ### Omisiones: lo que el modelo no representa
 
