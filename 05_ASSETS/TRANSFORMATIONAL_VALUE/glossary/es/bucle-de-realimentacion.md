@@ -27,9 +27,11 @@ Estructura de relaciones causales cerrada en la que los efectos de un proceso, d
 
 ## Distinción y uso
 
-Una flecha de retorno, por sí sola, no demuestra que exista un bucle de realimentación; los bucles pueden reforzar o contrarrestar el cambio.
+- Un bucle de realimentación es una estructura cerrada de relaciones causales; una flecha de retorno aislada no basta para demostrar su existencia.
+- «Reforzador» y «compensador» describen el comportamiento del bucle, no si sus efectos son beneficiosos o perjudiciales.
+- Un bucle compensador contrarresta una desviación o contribuye a regular una variable, pero ello no implica necesariamente que el sistema alcance un equilibrio estable.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos aceptados está pendiente; la ausencia de sinónimos registrados no constituye una decisión de rechazo ni confirma que no existan variantes equivalentes.
 
 ## Primera explicación en el libro
 
