@@ -139,7 +139,7 @@ Piensa en una instalación, un servicio o una organización que conozcas. ¿Qué
 
 ### Decidir qué sistema queremos comprender
 
-Antes de analizar un sistema debemos establecer qué queremos comprender y qué vamos a considerar como parte del objeto de estudio. Los límites físicos de una máquina o un edificio pueden parecer evidentes, pero la frontera de un sistema de interés no siempre coincide con el perímetro de una instalación, una organización o un contrato. Depende de la pregunta que guía el análisis.
+Antes de analizar un sistema debemos establecer qué queremos comprender y qué consideraremos parte del objeto de estudio. Los límites físicos de una máquina o un edificio pueden parecer evidentes, pero la frontera de un sistema de interés no siempre coincide con el perímetro de una instalación, una organización o un contrato. Depende de la pregunta que guía el análisis.
 
 En una red de suministro de agua, un estudio del comportamiento hidráulico puede centrarse en depósitos, estaciones de bombeo, tuberías, válvulas y conexiones. Si queremos comprender la continuidad del servicio, también pueden ser relevantes los equipos de mantenimiento, los procedimientos de respuesta y los sistemas de control. Si investigamos cómo la demanda afecta a la disponibilidad, tendremos que considerar los puntos de consumo y los patrones de uso.
 
@@ -147,7 +147,7 @@ Son distintas delimitaciones de un mismo sistema de interés, seleccionadas para
 
 ### Propósito, función y objetivos
 
-El **propósito del análisis** expresa qué queremos comprender, explicar o evaluar. Orienta la selección del sistema de interés, la frontera, el nivel de detalle y la información necesaria.
+El **propósito del análisis** establece qué queremos comprender, explicar o evaluar. Orienta la selección del sistema de interés, la frontera, el nivel de detalle y la información necesaria.
 
 No debe confundirse con el **propósito del sistema**, que es la razón de existencia declarada o atribuida al sistema. Tampoco debemos utilizar como sinónimos propósito, función y objetivos:
 
@@ -167,7 +167,7 @@ El propósito del análisis es otra cosa: podemos estudiar esa red para comprend
 
 La **frontera del sistema** establece qué elementos y relaciones se consideran dentro o fuera del sistema de interés. Es una decisión analítica que debe justificarse, no necesariamente un límite físico o administrativo.
 
-La frontera también debe permitir identificar las **interfaces relevantes**: los puntos en los que el sistema se conecta o intercambia algo con otros elementos o sistemas. En una estación de bombeo, por ejemplo, pueden ser relevantes la conexión con el suministro eléctrico, los sistemas de control, la infraestructura que aporta el agua y las conducciones que la reciben.
+La frontera también debe permitir identificar las **interfaces relevantes**: los puntos en los que el sistema se conecta con otros elementos o sistemas o intercambia algo con ellos. En una estación de bombeo, por ejemplo, pueden ser relevantes la conexión con el suministro eléctrico, los sistemas de control, la infraestructura que aporta el agua y las conducciones que la reciben.
 
 La frontera puede tener dimensiones físicas, funcionales, operativas y temporales. Una instalación puede estar físicamente delimitada, pero su funcionamiento depender de servicios externos, reglas operativas o procesos que quedan fuera de ese perímetro.
 
@@ -183,7 +183,7 @@ La frontera tampoco tiene por qué ser fija. Puede revisarse si el análisis o l
 
 En este libro utilizaremos **entorno** para referirnos a los elementos, sistemas y condiciones externos a la frontera que interactúan con el sistema de interés, influyen en él o reciben sus efectos.
 
-En una red de agua, el entorno puede incluir la disponibilidad de agua en las fuentes de captación, las condiciones meteorológicas, el suministro eléctrico, las normas aplicables y los cambios en la demanda. Estos factores pueden permanecer fuera de la frontera y, aun así, influir de forma significativa en el funcionamiento de la red.
+En una red de agua, el entorno puede incluir la disponibilidad de agua en las fuentes de captación, las condiciones meteorológicas, el suministro eléctrico, las normas aplicables y los cambios en la demanda. Aunque estos factores queden fuera de la frontera, pueden influir significativamente en el funcionamiento de la red.
 
 La frontera no implica aislamiento. Parte del análisis consiste precisamente en identificar los intercambios, influencias e interfaces que la atraviesan: materia, energía, información, recursos, servicios, demandas, restricciones o efectos.
 
@@ -193,7 +193,7 @@ La frontera no implica aislamiento. Parte del análisis consiste precisamente en
 >
 > Conjunto de circunstancias, relaciones y condiciones relevantes que permiten situar y comprender el problema, propósito o situación objeto de análisis. Puede incluir actores, otros sistemas y condiciones de operación, tanto dentro como fuera de la frontera del sistema de interés.
 
-Utilizaremos **contexto** para referirnos al conjunto de circunstancias, relaciones y condiciones a partir de las cuales se definen e interpretan el problema y el sistema de interés. Puede incluir aspectos técnicos, económicos, sociales, institucionales, ambientales, históricos y temporales.
+Utilizaremos **contexto** para referirnos al conjunto de circunstancias, relaciones y condiciones que permiten definir e interpretar el problema y el sistema de interés. Puede incluir aspectos técnicos, económicos, sociales, institucionales, ambientales, históricos y temporales.
 
 Entorno y contexto están relacionados, pero cumplen funciones distintas en esta convención editorial. El entorno identifica elementos, sistemas y condiciones externos que interactúan con el sistema o pueden verse afectados por él. El contexto sitúa la pregunta y ayuda a interpretar qué aspectos son relevantes y por qué.
 
@@ -207,7 +207,7 @@ Esta distinción es una convención de trabajo adoptada en este libro para facil
 
 Propósito, frontera, entorno y contexto están conectados. El propósito del análisis orienta la frontera; la frontera distingue el sistema de interés de los elementos y condiciones externos; y el contexto permite interpretar el problema y las condiciones bajo las que observamos el comportamiento.
 
-Estas decisiones afectan a la evidencia que recogemos, las relaciones que examinamos y el alcance de nuestras conclusiones. Dos análisis pueden llegar a resultados diferentes porque han delimitado sistemas de interés distintos o han respondido a preguntas diferentes. Para interpretar sus conclusiones debemos conocer esas decisiones.
+Estas decisiones condicionan la evidencia que recogemos, las relaciones que examinamos y el alcance de nuestras conclusiones. Dos análisis pueden llegar a resultados diferentes porque han delimitado sistemas de interés distintos o han respondido a preguntas diferentes. Para interpretar sus conclusiones debemos conocer esas decisiones.
 
 Una descripción rigurosa debería indicar:
 
