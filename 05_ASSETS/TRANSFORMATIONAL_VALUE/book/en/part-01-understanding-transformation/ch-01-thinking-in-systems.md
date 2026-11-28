@@ -76,7 +76,7 @@ For the purposes of this book, we will use the following definition:
 
 > A system is a delimitable set of related and organised elements that interact or maintain relevant dependencies, and whose behaviour can be understood by considering both its elements and the relationships between them, within a given context and over a given period.
 
-This is an introductory working definition, not a universal definition that applies without qualification across all disciplines. It directs attention to four aspects:
+This is an introductory working definition, not a universal definition that applies without qualification across all disciplines. Being delimitable does not mean that a system has a single, natural or invariant boundary: its delimitation depends on the purpose and question guiding the analysis, as the next section explains. It directs attention to four aspects:
 
 - **Elements:** the parts, entities or components we distinguish as relevant to the system of interest.
 - **Organisation:** the configuration through which those elements are arranged and coordinated.
@@ -93,7 +93,7 @@ Not every element needs to interact directly, and a system does not necessarily 
 
 It is useful to distinguish the **system of interest** from the **unit of analysis** and the **analytical perspective**.
 
-The system of interest is the particular system we want to understand. The unit of analysis identifies what observations or analyses are performed on: it may be the whole system, a subsystem, an actor or an interaction. The analytical perspective is the approach from which we examine it, such as a functional, operational, organisational or temporal perspective.
+The system of interest is the particular system we want to understand. The unit of analysis identifies the entity or level on which observations are made or analysis is conducted: it may be the whole system, a subsystem, an actor or an interaction. The analytical perspective is the approach from which we examine it, such as a functional, operational, organisational or temporal perspective.
 
 For example, we may take a water network as the system of interest while focusing an investigation on one pumping station as the unit of analysis. We may also examine the same network from hydraulic, energy, organisational or service-continuity perspectives. These choices do not necessarily change the system of interest, but they determine which aspects we observe and which conclusions we can support.
 
