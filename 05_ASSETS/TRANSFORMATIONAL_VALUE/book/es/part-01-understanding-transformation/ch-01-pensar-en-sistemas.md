@@ -232,7 +232,7 @@ Elige un servicio o una instalación que conozcas y formula una pregunta concret
 
 ## 1.3. Elementos, estados, propiedades y comportamientos
 
-### Describir qué forma un sistema y cómo funciona
+### Describir la composición y el funcionamiento de un sistema
 
 Una vez definido el sistema de interés, necesitamos describir los elementos que lo forman y las características relevantes para la pregunta que queremos responder. No todos los elementos tienen la misma naturaleza ni necesitamos representarlos con el mismo nivel de detalle. La descripción debe ser selectiva y coherente con el propósito del análisis.
 
@@ -282,7 +282,7 @@ Supongamos que aumenta el consumo de agua en una zona. Podemos observar cambios 
 
 Una misma observación puede admitir explicaciones distintas si cambia la configuración o si falta información sobre elementos relevantes. Describir un sistema no consiste, por tanto, en reunir valores aislados, sino en organizarlos de modo que permitan interpretar su funcionamiento.
 
-### Información disponible y aspectos omitidos
+### Información disponible y omisiones deliberadas
 
 Una descripción rigurosa no necesita incluir todas las propiedades posibles, pero debe distinguir entre dos situaciones diferentes:
 
