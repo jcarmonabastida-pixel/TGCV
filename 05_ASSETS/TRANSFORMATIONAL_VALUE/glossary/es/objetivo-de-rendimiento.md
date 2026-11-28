@@ -27,9 +27,13 @@ Resultado o nivel de rendimiento que se pretende alcanzar o mejorar en un sistem
 
 ## Distinción y uso
 
-Distingue el objetivo de rendimiento de los requisitos que determinan la aceptabilidad y de las preferencias utilizadas para comparar alternativas.
+- Un objetivo de rendimiento expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar; no establece por sí mismo una condición de aceptación.
+- Se distingue de un requisito, que determina una condición, capacidad o característica que debe satisfacerse para que una solución sea aceptable.
+- Se distingue de una preferencia, que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables.
+- Establecer un objetivo no demuestra que se haya alcanzado; el grado de consecución debe evaluarse mediante criterios o indicadores apropiados.
+- Un objetivo puede admitir distintos grados de consecución. No debe interpretarse automáticamente como un umbral obligatorio de aceptación.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
