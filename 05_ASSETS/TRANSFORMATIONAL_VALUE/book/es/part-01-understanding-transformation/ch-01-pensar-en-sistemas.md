@@ -402,17 +402,17 @@ Piensa en un servicio o una instalación que conozcas. Elige una actividad impor
 
 ### Un sistema no es solo un conjunto de elementos
 
-Identificar los elementos de un sistema es necesario, pero no suficiente para comprender cómo funciona. También necesitamos describir cómo se relacionan, qué intercambios mantienen y cómo esas relaciones configuran el comportamiento del conjunto.
+Identificar los elementos de un sistema es necesario, pero no suficiente para comprender cómo funciona. También necesitamos describir cómo se relacionan sus elementos, qué intercambios se producen entre ellos y cómo esas relaciones configuran el comportamiento del conjunto.
 
 En una red de suministro de agua, los depósitos, las estaciones de tratamiento, las bombas, las conducciones y los puntos de consumo no operan de forma aislada. El agua circula entre ellos; los sensores transmiten información; los sistemas de control ajustan equipos; y las actividades de mantenimiento condicionan la disponibilidad de la infraestructura. El sistema se caracteriza tanto por sus componentes como por la configuración de las relaciones que los conectan y coordinan.
 
-La **estructura del sistema** es la configuración de las relaciones relevantes entre sus elementos. No se limita a su disposición física: incluye también conexiones funcionales, flujos de información, dependencias y mecanismos de coordinación. Puede ser relativamente estable, pero no es necesariamente fija o inmutable.
+La **estructura del sistema** es la configuración de las relaciones relevantes entre sus elementos. No se limita a su disposición física: incluye también conexiones funcionales, flujos de información, dependencias y mecanismos de coordinación. Puede mantener cierta estabilidad y, al mismo tiempo, cambiar con el tiempo.
 
 ### Relaciones e interacciones
 
-Una **relación** expresa un vínculo relevante entre dos o más elementos. Puede representar una conexión física, una dependencia, una relación de autoridad, un intercambio de información o cualquier otra asociación necesaria para describir el sistema.
+Una **relación** expresa un vínculo relevante entre dos o más elementos. Puede representar una conexión física, una dependencia, una relación de autoridad, un intercambio de información u otro vínculo relevante para describir el sistema.
 
-Una **interacción** es una acción, intercambio o influencia que se produce entre elementos relacionados. Puede ser unidireccional, recíproca o asimétrica: no requiere que la influencia se ejerza de manera equivalente en ambas direcciones.
+Una **interacción** es una acción, un intercambio o una influencia que se produce entre elementos relacionados. Puede ser unidireccional, recíproca o asimétrica: no requiere que la influencia se ejerza de manera equivalente en ambas direcciones.
 
 En la red de agua, una tubería conecta físicamente dos partes de la infraestructura y permite el flujo de agua. Un sensor transmite una medición a un sistema de supervisión; un sistema de control envía una orden a una bomba; y una decisión de quien tiene responsabilidad sobre el equipo puede modificar su actividad. Son ejemplos de interacciones cuya dirección y naturaleza dependen de la relación considerada.
 
@@ -430,13 +430,13 @@ Las relaciones pueden adoptar formas diferentes. Algunas de las más habituales 
 - **Dependencias:** relaciones estructurales en las que un elemento requiere una contribución o condición de otro. El significado operativo de dependencia se ha definido en el apartado 1.4.
 - **Relaciones de coordinación y autoridad:** asignación de responsabilidades, permisos y decisiones entre actores.
 
-Estas formas son perspectivas analíticas, no categorías mutuamente excluyentes. Una misma relación puede combinar, por ejemplo, una conexión funcional, un flujo físico y una dependencia. Una relación de autoridad puede incluir también intercambios de información. Lo importante es identificar qué significado tiene cada vínculo en la representación concreta.
+Estas formas son perspectivas de análisis, no categorías mutuamente excluyentes. Una misma relación puede combinar, por ejemplo, una conexión funcional, un flujo físico y una dependencia. Una relación de autoridad puede incluir también intercambios de información. Lo importante es identificar qué significado tiene cada vínculo en la representación concreta.
 
 Para evitar confusiones, conviene indicar qué representa cada conexión en un modelo. Una línea puede significar flujo físico, transferencia de información, dependencia o influencia; si no se explica, el lector puede atribuirle un significado que no se pretendía.
 
 ### La estructura y las interacciones condicionan el comportamiento
 
-La estructura describe la configuración de las relaciones relevantes; las interacciones describen las acciones, intercambios e influencias que se producen a través de ellas. Ambas dimensiones están conectadas: las interacciones pueden reproducir las relaciones existentes o, en determinadas circunstancias, modificarlas. Por tanto, la estructura puede condicionar el comportamiento del sistema y también cambiar como consecuencia de su funcionamiento.
+La estructura describe la configuración de las relaciones relevantes; las interacciones describen las acciones, intercambios e influencias que se producen a través de ellas. Ambas dimensiones están relacionadas: las interacciones pueden mantener las relaciones existentes o, en determinadas circunstancias, modificarlas. Por tanto, la estructura puede condicionar el comportamiento del sistema y también cambiar como consecuencia de su funcionamiento.
 
 Imaginemos que una conducción principal queda fuera de servicio. El efecto no se limita al tramo averiado: puede cambiar la distribución de caudales, reducir la presión en determinadas zonas y exigir ajustes de bombeo o maniobras de válvulas. La magnitud y extensión de esos efectos dependen de la estructura de la red, de las conexiones alternativas y de las condiciones de operación.
 
@@ -448,7 +448,7 @@ También puede ocurrir que una modificación local mejore el funcionamiento de u
 >
 > Estructura de relaciones causales cerrada en la que los efectos de un proceso, directa o indirectamente, vuelven a influir en las condiciones o procesos que contribuyeron a generarlos, afectando así al comportamiento posterior del sistema. Los bucles de realimentación pueden ser reforzadores, cuando amplifican una tendencia o cambio, o compensadores, cuando contrarrestan una desviación o contribuyen a regular una variable. Estas denominaciones describen el comportamiento del bucle, no su carácter beneficioso o perjudicial.
 
-Para reconocer un bucle de realimentación hay que poder seguir una cadena de relaciones causales que se cierra: el resultado de un proceso influye, directa o indirectamente, en alguna de las condiciones o procesos que contribuyeron a producirlo. La existencia de una conexión de retorno en un dibujo no demuestra por sí sola que exista ese mecanismo. La cadena puede representar una relación causal bien establecida o una hipótesis causal que todavía necesita contrastarse; el modelo debe dejar claro cuál es su estatus.
+Para reconocer un bucle de realimentación hay que poder seguir una cadena cerrada de relaciones causales: el resultado de un proceso influye, directa o indirectamente, en alguna de las condiciones o procesos que contribuyeron a producirlo. La existencia de una conexión de retorno en un dibujo no demuestra por sí sola que exista ese mecanismo. La cadena puede representar una relación causal bien establecida o una hipótesis causal que todavía necesita contrastarse; el modelo debe dejar claro cuál es su estatus.
 
 En una red de agua puede representarse un bucle de control mediante esta secuencia: una variable del sistema —la presión— se mide; la medición se transmite al sistema de control; el control compara la lectura con la consigna y modifica la actuación de una bomba; el cambio de bombeo afecta a la presión; y la presión resultante vuelve a medirse. La cadena se cierra porque el resultado de la actuación informa una decisión posterior. Se trata de un ejemplo de realimentación de control; la clasificación del bucle depende de la lógica de control y de la respuesta del sistema.
 
@@ -456,11 +456,11 @@ Un bucle es **reforzador** cuando la estructura causal amplifica una tendencia o
 
 ### Medir y representar la estructura sin perder el significado
 
-Las mediciones ayudan a observar el funcionamiento del sistema, pero una lectura aislada no equivale a su estado completo. Una medición proporciona información sobre una variable o condición concreta. Combinada con otras mediciones, observaciones y conocimiento del funcionamiento, puede utilizarse para monitorizar o inferir las condiciones operativas de la red. Por sí sola no representa todas las dimensiones relevantes del estado del sistema.
+Las mediciones ayudan a observar el funcionamiento del sistema, pero una lectura aislada no equivale a su estado completo. Una medición proporciona información sobre una variable o condición concreta. Al combinarla con otras mediciones, observaciones y conocimientos sobre el funcionamiento, podemos utilizarla para monitorizar o inferir las condiciones operativas de la red. Por sí sola no representa todas las dimensiones relevantes del estado del sistema.
 
 Un diagrama puede ayudar a reconocer conexiones y distinguir tipos de relación, pero toda representación selecciona una parte de la realidad. Un esquema de infraestructura puede destacar flujos físicos y omitir responsabilidades; un diagrama de control puede mostrar señales y órdenes sin representar la distribución del agua; un mapa organizativo puede reflejar autoridad y coordinación, pero no las restricciones técnicas.
 
-Por ello, el diagrama debe leerse junto con su propósito, alcance y leyenda. Es necesario aclarar qué representan los nodos y las conexiones, qué relaciones se han omitido y si las flechas indican dirección de flujo, transferencia de información o influencia. Cuando se representan relaciones causales, también debe quedar claro qué variable o condición influye sobre cuál y si la relación es una hipótesis o está respaldada por evidencia suficiente para el análisis. Una flecha no debe interpretarse automáticamente como flujo físico ni como causalidad.
+Por ello, el diagrama debe interpretarse teniendo en cuenta su propósito, alcance y leyenda. Es necesario aclarar qué representan los nodos y las conexiones, qué relaciones se han omitido y si las flechas indican dirección de flujo, transferencia de información o influencia. Cuando se representan relaciones causales, también debe quedar claro qué variable o condición influye sobre cuál y si la relación es una hipótesis o está respaldada por evidencia suficiente para el análisis. Una flecha no debe interpretarse automáticamente como flujo físico ni como causalidad.
 
 El esquema de apoyo de este apartado utiliza una red de suministro simplificada para distinguir los flujos físicos, las señales de información y control, y algunas dependencias externas. No pretende ser un plano de ingeniería ni representar todas las relaciones posibles de una instalación real.
 
@@ -468,7 +468,7 @@ Para ampliar el tratamiento de las relaciones y la realimentación, véase Meado
 
 ### Idea clave
 
-La estructura de un sistema es la configuración de las relaciones relevantes entre sus elementos; las interacciones son las acciones, intercambios e influencias que se producen a través de ellas. Comprender los flujos, las dependencias, la coordinación y la realimentación permite explicar mejor el comportamiento del conjunto, siempre que se distinga entre conexiones observadas e hipótesis causales justificadas.
+La estructura de un sistema es la configuración de las relaciones relevantes entre sus elementos; las interacciones son las acciones, intercambios e influencias que se producen a través de ellas. Comprender los flujos, las dependencias, la coordinación y la realimentación ayuda a explicar el comportamiento del conjunto, siempre que se distinga entre conexiones observadas e hipótesis causales justificadas.
 
 ### Pregunta de reflexión
 
