@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.14
+version: 1.15
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -677,7 +677,7 @@ La optimización de componentes sigue siendo necesaria. El problema aparece cuan
 
 La **optimización local** busca mejorar uno o varios criterios de un componente o subsistema. El **razonamiento a escala de sistema** examina las consecuencias de las decisiones para el conjunto relevante, sus dependencias y el entorno que resulte pertinente para la decisión.
 
-Razonar a escala de sistema no significa necesariamente resolver un problema matemático de optimización global. Tampoco implica que todos los criterios puedan maximizarse simultáneamente: algunos pueden entrar en conflicto.
+Razonar a escala de sistema no significa necesariamente resolver un problema matemático de optimización global. Es, ante todo, una perspectiva para analizar y decidir que considera las consecuencias relevantes en el conjunto y en los niveles conectados, incluso cuando no es posible definir una única función objetivo ni calcular un óptimo global. Tampoco implica que todos los criterios puedan maximizarse simultáneamente: algunos pueden entrar en conflicto.
 
 | Foco de la decisión | Pregunta principal | Riesgo si se analiza de forma aislada |
 |---|---|---|
@@ -697,9 +697,9 @@ No se trata de elegir siempre el nivel más amplio. Se trata de seleccionar el n
 >
 > Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
-Una **restricción** es una condición que limita las alternativas disponibles, el rendimiento o los resultados posibles. Un **cuello de botella** es un elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento. Puede haber restricciones que no sean el factor limitante dominante, y un cuello de botella puede desplazarse cuando cambia la configuración del sistema.
+Una **restricción** es una condición que limita las alternativas disponibles, las acciones o las condiciones de operación, o el rendimiento y los resultados posibles. Un **cuello de botella** es un elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Por tanto, no toda restricción constituye un cuello de botella: para identificarlo hay que precisar qué resultado se examina y bajo qué condiciones. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
-Las mejoras locales pueden modificar las condiciones de funcionamiento de otras partes, incluso si estas no se intervienen directamente. A través de las relaciones, interfaces y dependencias, pueden cambiar los flujos, las cargas, la distribución de recursos o las necesidades de coordinación. Estos efectos pueden generar beneficios, costes o nuevos compromisos; también pueden producir sinergias y no deben suponerse necesariamente negativos.
+Las mejoras locales pueden modificar las condiciones de funcionamiento de otras partes, incluso si estas no se intervienen directamente. A través de las relaciones, interfaces y dependencias, pueden cambiar los flujos, las cargas, la distribución de recursos o las necesidades de coordinación. Estos efectos pueden propagarse entre partes del sistema y producir beneficios, costes o nuevos compromisos; también pueden generar sinergias. Una intervención puede aliviar una limitación y hacer visible otra, modificar la distribución de efectos o mejorar varias prestaciones a la vez. No debe suponerse que las interdependencias producen necesariamente efectos negativos ni que toda mejora desplaza una limitación.
 
 En la red de agua, aumentar la capacidad de bombeo puede aliviar una limitación en la estación y hacer más relevante la capacidad de una conducción, una válvula o un depósito. También puede mejorar el suministro en una zona y, al mismo tiempo, aumentar el consumo energético o las necesidades de mantenimiento. El efecto depende de la configuración y de las relaciones entre las partes.
 
@@ -727,7 +727,7 @@ Para comparar alternativas conviene distinguir:
 - **Objetivos de rendimiento:** resultados que se busca alcanzar o mejorar, con distintos grados posibles de consecución.
 - **Preferencias:** criterios utilizados para comparar alternativas que cumplen los requisitos aplicables, pero presentan compromisos diferentes.
 
-Estas categorías no son intercambiables. El incumplimiento de un requisito obligatorio aplicable no queda compensado simplemente por mejores resultados en otros indicadores. Que un requisito sea obligatorio depende del marco de decisión y de las condiciones pertinentes.
+Estas categorías no son intercambiables. Los requisitos se evalúan conforme a sus criterios de aceptación y a las condiciones en las que resultan aplicables; los objetivos permiten valorar distintos grados de consecución; y las preferencias sirven para ordenar alternativas admisibles según la importancia atribuida a determinados atributos. Una preferencia no debe convertirse implícitamente en un requisito obligatorio durante la comparación. El incumplimiento de un requisito obligatorio aplicable no queda compensado simplemente por mejores resultados en otros indicadores. Que un requisito sea obligatorio depende del marco de decisión y de las condiciones pertinentes.
 
 Por ejemplo, mantener presiones elevadas puede facilitar el suministro en determinadas zonas, pero aumentar las pérdidas por fugas y el consumo energético. Reducir los costes de mantenimiento puede mejorar un indicador financiero a corto plazo y elevar el riesgo de interrupciones futuras. La decisión exige hacer explícitos los resultados buscados, las restricciones que deben respetarse y los compromisos aceptables.
 
@@ -737,7 +737,8 @@ Al evaluar una intervención, es útil distinguir entre:
 
 - **Efectos directos:** consecuencias que se producen en el elemento o subsistema modificado.
 - **Efectos indirectos:** consecuencias que aparecen en otras partes del sistema a través de relaciones, interfaces o dependencias.
-- **Efectos no deseados:** consecuencias que perjudican resultados relevantes o generan riesgos que no se habían previsto, sean directas o indirectas.
+- **Efectos no deseados:** consecuencias que se consideran desfavorables respecto de los resultados o criterios relevantes, sean directas o indirectas y se hayan anticipado o no.
+- **Efectos imprevistos:** consecuencias que no se habían anticipado, sean favorables, desfavorables o neutras.
 
 Estas categorías pueden solaparse. Un efecto no deseado puede ser directo o indirecto. El análisis permite identificar consecuencias plausibles, pero no garantiza que todas puedan anticiparse; la observación posterior puede revelar efectos adicionales.
 
@@ -755,7 +756,7 @@ Estos horizontes son referencias analíticas, no intervalos universales. Su dura
 
 Razonar a escala de sistema no exige analizar todos los elementos, relaciones y consecuencias posibles. Exige identificar y examinar aquellos que son relevantes para la decisión. Para determinar la profundidad y amplitud necesarias, conviene considerar la importancia de los resultados afectados, la magnitud y probabilidad de las consecuencias, la incertidumbre de la información disponible, la reversibilidad de la intervención y las consecuencias de una decisión equivocada.
 
-El análisis debe ser proporcional a la importancia y al riesgo de la decisión. También debe hacer explícitos la frontera y el alcance considerados, así como las incertidumbres que permanecen abiertas. Una intervención menor puede requerir una comprobación sencilla; un cambio crítico puede exigir un análisis más amplio y pruebas más rigurosas. Ampliar la frontera no siempre mejora el análisis: debe hacerse cuando aporta información relevante para la decisión.
+El análisis debe ser proporcional a la importancia y al riesgo de la decisión. También debe hacer explícitos la frontera y el alcance considerados, así como las incertidumbres que permanecen abiertas. Una intervención menor puede requerir una comprobación sencilla; un cambio crítico puede exigir un análisis más amplio y pruebas más rigurosas. Ampliar la frontera no siempre mejora el análisis: debe hacerse cuando aporta información relevante para la decisión. Después de la intervención, conviene comparar los resultados observados con los esperados, revisar los supuestos que condicionaban la evaluación e identificar efectos emergentes. La profundidad de esta comprobación debe guardar proporción con la importancia de los resultados, el riesgo asumido y la reversibilidad de la decisión.
 
 ### Razonar a escala de sistema
 
