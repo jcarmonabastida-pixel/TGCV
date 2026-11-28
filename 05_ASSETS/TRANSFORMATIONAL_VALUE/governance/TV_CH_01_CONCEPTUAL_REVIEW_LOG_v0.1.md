@@ -2253,3 +2253,16 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages so they explicitly leave possible synonym review pending rather than implying a completed synonym decision.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+### 5.93 — Author approval and terminology-record completion for TV-TERM-005
+
+**Decision:** the author approved the proposed treatment of TV-TERM-005 — Contexto / Context.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured accepted-synonym status (review pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions: context supports understanding and interpretation of the problem, purpose or situation; it may include factors both inside and outside the system boundary; it is not interchangeable with environment.
+- Explicitly preserved the distinction between context and environment as an editorial convention of this book, not a universal disciplinary distinction.
+- Added first-use guidance for Chapter 1 §1.2 in both languages and recorded the source and author-review status.
+- Revised both glossary pages so possible synonym review remains explicitly pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
