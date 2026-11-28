@@ -27,9 +27,14 @@ A criterion or priority expressing which attributes, conditions or outcomes are 
 
 ## Distinction and use
 
-Use to compare alternatives that meet applicable mandatory requirements; preferences do not by themselves override those requirements.
+- A preference expresses which attributes, conditions or outcomes are valued more when comparing alternatives; it does not by itself define minimum acceptability conditions.
+- It applies to alternatives that meet the applicable requirements; a preference does not replace or waive a mandatory requirement.
+- Preferences may differ in importance and be qualitative or quantifiable; they do not all require a numerical metric.
+- Preferences may conflict and create trade-offs between alternatives; making these tensions explicit helps clarify the decision.
+- A preference differs from a performance objective: the former expresses a comparative priority, whereas the latter expresses an outcome or level of performance intended to be achieved or improved.
+- A preference does not necessarily constitute a mandatory acceptance condition, although a decision framework may establish specific rules for weighting or applying preferences.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
 ## First explanation in the book
 
