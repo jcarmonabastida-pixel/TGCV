@@ -2491,3 +2491,22 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Verification:** all fifteen term IDs occur as definition blocks in both Chapter 1 manuscripts; all fifteen paired glossary pages match the terminology register; first-use locators were checked; the chapter and appendix reference relationships are present in the content registry; both BM.6 files exist and contain the seven currently cited reference IDs; the Content Model recognises the back-matter item type; and the bilingual §1.8 definition order is aligned.
 
 **Disposition:** the reconciliation corrections are integrated and verified on `strategy/transformational-value-learning`. The terminology records, glossary pages, Chapter 1 and Chapter 3 manuscripts, and BM.6 pages remain `draft`. Native-language editorial review, full cross-language editorial review, and any pending author decisions for TV-TERM-002 and TV-TERM-011 metadata remain open. No publication approval is implied. No change was made to `main`.
+
+
+### 5.105 — TV-TERM-002 author approval of metadata treatment
+
+**Decision:** The author approved the proposed metadata treatment for TV-TERM-002 — Sistema de interés / System of interest.
+
+**Approved treatment:**
+- Preferred terms remain `Sistema de interés` / `System of interest`.
+- The canonical bilingual definition remains unchanged.
+- The distinction from the unit of analysis is explicit: the system of interest is the system selected for study; the unit of analysis is the unit on which observation, measurement or analysis is performed.
+- The distinction from the analytical perspective is explicit: the system is what is studied; the perspective is the approach from which it is examined.
+- Selection of the system of interest does not by itself settle every system boundary; the boundary is established in relation to the purpose and analytical question.
+- Context helps explain the situation in which the system is studied but is not necessarily part of the system.
+- Possible synonyms remain under review. No synonym has been accepted or rejected by this decision.
+- First explanation remains Chapter 1 §1.1.
+
+**Integration:** Updated the bilingual distinctions, first-use guidance and metadata review status in `metadata/terminology.yml`; updated the Spanish and English glossary entries; preserved the existing canonical definitions and related-term links.
+
+**Disposition:** Metadata treatment author-approved and integrated on `strategy/transformational-value-learning`. The terminology record and glossary entries remain `draft`; native-language and cross-language editorial review and the separate synonym review remain pending. No change was made to `main`.
