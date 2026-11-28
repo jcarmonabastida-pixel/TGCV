@@ -2266,3 +2266,16 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages so possible synonym review remains explicitly pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.94 — Author approval and terminology-record completion for TV-TERM-006
+
+**Decision:** the author approved the proposed treatment of TV-TERM-006 — Comportamiento emergente / Emergent behaviour.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions to preserve: emergence concerns system-level behaviour or patterns; it arises from interactions and organisation; it is not synonymous with isolated component behaviour; and it is not inherently unpredictable, inexplicable, random or spontaneous.
+- Added first-use guidance for Chapter 1 §1.3 in both languages and recorded the source and author-review status.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
