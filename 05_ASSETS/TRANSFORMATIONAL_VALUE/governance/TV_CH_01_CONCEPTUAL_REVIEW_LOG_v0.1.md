@@ -2531,3 +2531,17 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Preserved the lifecycle status `draft` pending native-language and cross-language editorial review.
 
 **Disposition:** Metadata treatment author-approved and integrated. No change was made to `main`; no publication approval is implied.
+
+### 5.107 — Chapter 1 §1.1 conceptual review: decisions and integration
+
+**Author decision:** The author approved all four proposed treatments for §1.1.
+
+**Findings and resolutions**
+- **CH1-1.1-01 — System of interest, unit of analysis and analytical perspective:** retain the existing explanation and water-network example. Do not create a new canonical glossary entry for unit of analysis.
+- **CH1-1.1-02 — Emergent behaviour first explanation:** §1.1 contains the canonical definition, explanatory distinction and example; it is the first substantive explanation, not merely an advance mention. Update the terminology record and both glossary first-explanation links from §1.3 to §1.1. §1.3 may deepen the topic without unnecessarily repeating the definition.
+- **CH1-1.1-03 — English wording:** replace the awkward sentence about the unit of analysis with: “The unit of analysis identifies the entity or level on which observations are made or analysis is conducted: it may be the whole system, a subsystem, an actor or an interaction.”
+- **CH1-1.1-04 — Definition of system and transition to §1.2:** retain the canonical working definition and clarify in both manuscripts that “delimitable” does not imply a single, natural or invariant boundary; delimitation depends on the purpose and question guiding the analysis.
+
+**Integration:** Applied the accepted clarifications to both original manuscripts, updated the TV-TERM-006 first-use guidance and source location in `metadata/terminology.yml`, and corrected the Spanish and English glossary links. The canonical definition of emergent behaviour and the definition of system were not changed.
+
+**Verification status:** Post-write retrieval of all six files is required before this item can be marked verified. The manuscripts and glossary records remain in `draft`; this section-level decision does not complete the Chapter 1 editorial gate. No change to `main` is authorised or implied.
