@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-008
 language_pair_id: TV-TERM-008
-title: "dependency"
+title: "Dependency"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element"
+summary: "Canonical definition of dependency."
 concepts: []
 related_terms: [TV-TERM-007]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# dependency
+# Dependency
 
 ## Definition
 
