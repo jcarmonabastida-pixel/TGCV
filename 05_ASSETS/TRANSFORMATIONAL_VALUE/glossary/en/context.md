@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-005
 language_pair_id: TV-TERM-005
-title: "context"
+title: "Context"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "The set of relevant circumstances, relationships and conditions that provide the setting for understanding the problem, purpose or situation being analysed"
+summary: "Canonical definition of context."
 concepts: []
 related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-004]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# context
+# Context
 
 ## Definition
 
@@ -27,7 +27,7 @@ The set of relevant circumstances, relationships and conditions that provide the
 
 ## Distinction and use
 
-Chapter 1 editorial convention. Preserve the distinction from environment without implying that it is universally standardised.
+Chapter 1 editorial convention: preserve the distinction from environment without implying that it is universally standardised.
 
 No approved synonyms are currently recorded for this entry.
 
