@@ -2619,3 +2619,19 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel. The changes preserve conceptual equivalence while using natural language in each version. Both manuscripts remain draft; this author approval does not constitute native-language editorial approval or publication approval.
 
 **Verification:** Retrieved both updated manuscripts from strategy/transformational-value-learning after the writes and checked the §1.6 passages, bilingual additions and chapter version metadata. No changes were made to the Detailed TOC, Content Model, canonical terminology register, glossary or main.
+
+
+### 5.113 — Chapter 1 §1.7 author approval and bilingual integration
+
+**Decision:** The author approved the five proposed editorial treatments for §1.7 — *Las descripciones de sistemas son modelos: alcance, supuestos y omisiones / System Descriptions Are Models: Scope, Assumptions and Omissions*.
+
+**Approved treatments integrated:**
+- **CH1-1.7-01 — Model, representation and description:** clarified that the model is the conceptual construction organising selected aspects, while prose, diagrams, tables and equations are ways of expressing it; a particular representation may show only part of a model.
+- **CH1-1.7-02 — Assumption traceability:** strengthened the practical guidance to record each relevant assumption's formulation, rationale, scope of application and conditions or information that may require its revision.
+- **CH1-1.7-03 — Unexamined premises:** added a distinction between explicit assumptions and premises that influence analysis without having been consciously identified or examined; these should be surfaced and either made explicit or investigated.
+- **CH1-1.7-04 — Significance of omissions:** clarified that an omission's significance depends on whether including the excluded aspect could change interpretation, results, decisions, conclusions or conditions of model use.
+- **CH1-1.7-05 — Compatibility of complementary models:** expanded compatibility checks to include units of measurement, temporal references and coherence of represented relationships, and clarified that combining models does not automatically produce a more complete or consistent description.
+
+**Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel. Canonical definitions TV-TERM-010 and TV-TERM-011 were retained unchanged. No new terminology entries were created. Both manuscripts remain draft pending the remaining editorial workflow, including native-language review.
+
+**Verification:** Retrieved both updated manuscripts after the writes and checked the five corresponding additions, bilingual consistency and chapter version metadata. No changes were made to the Detailed TOC, Content Model, terminology register, glossary or main.
