@@ -29,7 +29,7 @@ Conjunto de elementos, sistemas y condiciones situados fuera de la frontera sele
 
 Convención editorial del capítulo 1: se utiliza el término para distinguir operativamente el entorno del contexto; esta distinción no se presenta como universal entre disciplinas.
 
-No se han registrado sinónimos aprobados para esta entrada.
+No se han establecido sinónimos aceptados; la revisión de posibles sinónimos sigue pendiente.
 
 ## Primera explicación en el libro
 
