@@ -2416,3 +2416,25 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.102 — Author approval and terminology-record completion for TV-TERM-015
+
+**Decision:** the author approved the treatment of TV-TERM-015 — Objetivo de rendimiento / Performance objective, retaining the canonical bilingual definition already present in the terminology register and both Chapter 1 manuscripts.
+
+**Source check:** the first explanation is in §1.8, under “Requisitos, objetivos de rendimiento y preferencias” / “Requirements, performance objectives and preferences”. Both manuscripts include the definition and distinguish performance objectives from requirements and preferences.
+
+**Conceptual distinctions preserved:**
+- A performance objective expresses an outcome or level of performance intended to be achieved or improved; it does not by itself establish an acceptance condition.
+- It differs from a requirement, which specifies a condition, capability or characteristic that must be met for a solution to be acceptable.
+- It differs from a preference, which expresses what is valued more when comparing alternatives that meet applicable requirements.
+- Setting an objective does not demonstrate that it has been achieved; attainment must be assessed using appropriate criteria or indicators.
+- An objective may allow for different degrees of attainment and should not automatically be interpreted as a mandatory acceptance threshold.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.8.
+- Recorded the author-approved treatment in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
