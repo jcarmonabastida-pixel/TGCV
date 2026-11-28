@@ -181,7 +181,7 @@ The boundary need not be definitive. It may be revised if analysis or evidence r
 >
 > The set of elements, systems and conditions outside the selected boundary that interact with, influence or are affected by the system of interest.
 
-In this book, **environment** refers to the elements, systems and conditions outside the boundary that interact with the system of interest or may be affected by it.
+In this book, **environment** refers to the elements, systems and conditions outside the boundary that interact with, influence or are affected by the system of interest.
 
 For a water network, the environment may include the availability of water at source, weather conditions, electricity supply, applicable regulations and changes in demand. These factors may remain outside the selected boundary while still having a significant influence on the network's operation.
 
@@ -196,6 +196,8 @@ A boundary does not imply isolation. Part of the analysis is precisely to identi
 We use **context** to refer to the set of circumstances, relationships and conditions from which the problem and system of interest are defined and interpreted. It may include technical, economic, social, institutional, environmental, historical and temporal aspects.
 
 Environment and context are related, but they serve different purposes in this editorial convention. The environment identifies external elements, systems and conditions that interact with the system or may be affected by it. Context situates the question and helps us interpret which aspects are relevant and why.
+
+The same circumstance may be considered from both perspectives: as part of the environment because of its relationship with the system, and as part of the context because of its relevance to interpreting the problem. The distinction concerns its analytical role, not necessarily mutually exclusive categories.
 
 For example, the availability of water at a source may be an environmental condition. A prolonged drought, a seasonal rise in demand and particular regulatory restrictions form contextual circumstances that matter when interpreting the network's response.
 
