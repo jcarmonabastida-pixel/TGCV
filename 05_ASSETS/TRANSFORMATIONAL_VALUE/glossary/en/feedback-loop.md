@@ -27,9 +27,11 @@ A closed structure of causal relationships in which the effects of a process, di
 
 ## Distinction and use
 
-A return arrow alone does not establish a feedback loop; loops may reinforce or counteract change.
+- A feedback loop is a closed structure of causal relationships; an isolated return arrow is not sufficient to establish that one exists.
+- “Reinforcing” and “balancing” describe the behaviour of the loop, not whether its effects are beneficial or harmful.
+- A balancing loop counteracts a deviation or contributes to regulating a variable, but this does not necessarily mean that the system reaches a stable equilibrium.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible accepted synonyms is pending; the absence of recorded synonyms is neither a rejection decision nor confirmation that no equivalent variants exist.
 
 ## First explanation in the book
 
