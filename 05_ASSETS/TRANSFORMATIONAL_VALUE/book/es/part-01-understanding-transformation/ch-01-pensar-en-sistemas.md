@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.12
+version: 1.13
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -483,7 +483,7 @@ Elige un sistema que conozcas y dibuja sus principales elementos y conexiones. D
 
 Un sistema puede delimitarse para estudiarlo, pero eso no significa que esté aislado de todo lo que queda fuera de su frontera. Para comprender su relación con el entorno, conviene identificar los intercambios que resultan relevantes para la pregunta de análisis.
 
-La apertura no es una propiedad absoluta, independiente de cómo se delimita el sistema. Los intercambios que consideramos relevantes dependen de la frontera seleccionada y del propósito del análisis. Por eso, en lugar de establecer una clasificación rígida entre sistemas abiertos y cerrados, nos centraremos en identificar qué cruza la frontera y por qué importa para el funcionamiento que queremos comprender.
+La apertura no es una propiedad absoluta, independiente de cómo se delimita el sistema. Los intercambios que consideramos relevantes dependen de la frontera seleccionada y del propósito del análisis. La frontera determina si un intercambio se considera interno o externo en la descripción, pero no crea ni elimina los intercambios materiales, energéticos o informativos que se producen efectivamente. Por eso, en lugar de establecer una clasificación rígida entre sistemas abiertos y cerrados, nos centraremos en identificar qué cruza la frontera y por qué importa para el funcionamiento que queremos comprender.
 
 Consideremos una organización que incluye varias instalaciones. Si la analizamos como un conjunto, los intercambios entre sus instalaciones son internos al sistema delimitado. Si después estudiamos una instalación concreta, algunos de esos mismos intercambios —por ejemplo, el suministro de energía, los servicios compartidos o las instrucciones operativas procedentes de otra unidad— pasan a cruzar la frontera del sistema de interés. No ha cambiado necesariamente el intercambio: ha cambiado la delimitación desde la que lo observamos.
 
@@ -506,7 +506,7 @@ La siguiente tabla muestra esa distinción. No pretende ser una clasificación u
 
 Esta forma de organizar los intercambios evita confundir la dirección con la naturaleza de lo intercambiado. En algunos sistemas también pueden ser relevantes los flujos financieros, normativos, biológicos o sociales. Su inclusión debe justificarse por la pregunta de análisis.
 
-Tampoco debemos confundir la recepción de una entrada con la disponibilidad efectiva de las condiciones necesarias para utilizarla. Una instalación puede recibir suministro eléctrico y, sin embargo, no estar en condiciones de operar porque no hay personal disponible, el sistema de control está averiado o existe una restricción operativa que impide utilizarlo. La existencia de un intercambio no demuestra por sí sola que el sistema pueda acceder a él, integrarlo o aprovecharlo para realizar sus funciones.
+Tampoco debemos confundir la recepción de una entrada con la disponibilidad efectiva de las condiciones necesarias para utilizarla. Una instalación puede recibir suministro eléctrico y, sin embargo, no estar en condiciones de operar porque no hay personal disponible, el sistema de control está averiado o existe una restricción operativa que impide utilizarlo. La recepción de una entrada, por tanto, no equivale a disponer de las condiciones para utilizarla. Conviene distinguir entre recibirla, tenerla efectivamente disponible, integrarla en el funcionamiento del sistema y utilizarla para realizar una función o alcanzar un resultado. La existencia de un intercambio no demuestra por sí sola que el sistema pueda completar esa secuencia.
 
 ### El entorno puede cambiar
 
@@ -514,7 +514,7 @@ El entorno de un sistema no es necesariamente estable. Pueden variar la demanda,
 
 En una red de agua, una sequía prolongada puede reducir la disponibilidad de recursos hídricos; una ola de calor puede elevar la demanda; una modificación normativa puede exigir nuevos controles; y una interrupción del suministro eléctrico puede limitar temporalmente el bombeo. Estos cambios externos pueden alterar las condiciones en las que el sistema opera, incluso cuando su configuración interna no haya cambiado.
 
-La influencia también puede producirse en sentido inverso. Las decisiones y operaciones del sistema pueden modificar su entorno: una infraestructura puede afectar a los usos del suelo, al consumo energético o a los ecosistemas próximos. Por tanto, la relación entre sistema y entorno no siempre es unidireccional.
+La influencia también puede producirse en sentido inverso. Las decisiones y operaciones del sistema pueden modificar su entorno: una infraestructura puede afectar a los usos del suelo, al consumo energético o a los ecosistemas próximos. Estos efectos pueden ser directos o indirectos, intencionados o no intencionados, y manifestarse en escalas temporales distintas. Por tanto, la relación entre sistema y entorno no siempre es unidireccional.
 
 ### El tiempo forma parte de la descripción
 
@@ -555,7 +555,7 @@ Podemos describir un sistema mediante una representación de su configuración e
 
 Una descripción puntual de la red de agua puede mostrar qué depósitos, bombas y conducciones están disponibles en un momento determinado. Una descripción temporal puede mostrar cómo varían los niveles de los depósitos, la demanda, el consumo energético y las incidencias durante una semana o una estación.
 
-La perspectiva temporal también obliga a declarar cuándo se recogieron los datos, qué periodo cubren y a qué horizonte se refieren las conclusiones. Sin esa información, podemos atribuir a la estructura del sistema lo que en realidad se debe a una condición temporal o a una perturbación externa.
+La perspectiva temporal también obliga a declarar cuándo se recogieron los datos, qué periodo cubren y a qué horizonte se refieren las conclusiones. Una trayectoria observada o reconstruida describe cambios ocurridos durante el periodo cubierto por la evidencia; no constituye por sí sola una predicción de lo que ocurrirá después. Sin esa información, podemos atribuir a la estructura del sistema lo que en realidad se debe a una condición temporal o a una perturbación externa.
 
 ### Idea clave
 
