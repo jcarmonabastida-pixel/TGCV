@@ -481,7 +481,7 @@ Elige un sistema que conozcas y dibuja sus principales elementos y conexiones. D
 
 ### La apertura depende de la frontera y del propósito del análisis
 
-Un sistema puede delimitarse para estudiarlo, pero eso no significa que esté aislado de todo lo que queda fuera de su frontera. Para comprender su relación con el entorno, conviene identificar los intercambios que resultan relevantes para la pregunta de análisis.
+Un sistema puede delimitarse para estudiarlo, pero eso no significa que esté aislado de todo lo que queda fuera de su frontera. Para comprender cómo se relaciona con el entorno, conviene identificar los intercambios relevantes para la pregunta que guía el análisis.
 
 La apertura no es una propiedad absoluta, independiente de cómo se delimita el sistema. Los intercambios que consideramos relevantes dependen de la frontera seleccionada y del propósito del análisis. La frontera determina si un intercambio se considera interno o externo en la descripción, pero no crea ni elimina los intercambios materiales, energéticos o informativos que se producen efectivamente. Por eso, en lugar de establecer una clasificación rígida entre sistemas abiertos y cerrados, nos centraremos en identificar qué cruza la frontera y por qué importa para el funcionamiento que queremos comprender.
 
@@ -489,11 +489,11 @@ Consideremos una organización que incluye varias instalaciones. Si la analizamo
 
 ### Entradas, salidas y tipos de intercambio
 
-Para describir la relación entre un sistema y aquello que queda fuera de su frontera, debemos distinguir dos dimensiones:
+Para describir la relación entre un sistema y aquello que queda fuera de su frontera, debemos distinguir la dirección y la naturaleza de los intercambios:
 
 - **Entradas:** aquello que cruza la frontera hacia el sistema de interés.
 - **Salidas:** aquello que cruza la frontera desde el sistema de interés hacia su entorno.
-- **Tipos de intercambio:** la naturaleza de lo que se intercambia, como materia, energía, información, recursos o servicios. Cualquiera de estos tipos puede constituir una entrada o una salida, según el sistema y la frontera seleccionada.
+- **Tipos de intercambio:** la naturaleza de lo que se intercambia, como materia, energía, información, recursos o servicios. Cada uno de estos tipos puede constituir una entrada o una salida, según el sistema y la frontera seleccionada.
 
 La siguiente tabla muestra esa distinción. No pretende ser una clasificación universal ni exhaustiva; los ejemplos dependen del propósito y del nivel de detalle del análisis.
 
@@ -504,7 +504,7 @@ La siguiente tabla muestra esa distinción. No pretende ser una clasificación u
 | Información | Datos de sensores, previsiones, instrucciones recibidas | Avisos, mediciones, informes o información de servicio |
 | Recursos y servicios | Repuestos, asistencia técnica o servicios especializados | Servicios prestados o recursos transferidos a otros sistemas |
 
-Esta forma de organizar los intercambios evita confundir la dirección con la naturaleza de lo intercambiado. En algunos sistemas también pueden ser relevantes los flujos financieros, normativos, biológicos o sociales. Su inclusión debe justificarse por la pregunta de análisis.
+Esta distinción evita confundir la dirección del intercambio con la naturaleza de lo que se intercambia. En algunos sistemas también pueden ser relevantes los flujos financieros, normativos, biológicos o sociales. Su inclusión debe justificarse por la pregunta de análisis.
 
 Tampoco debemos confundir la recepción de una entrada con la disponibilidad efectiva de las condiciones necesarias para utilizarla. Una instalación puede recibir suministro eléctrico y, sin embargo, no estar en condiciones de operar porque no hay personal disponible, el sistema de control está averiado o existe una restricción operativa que impide utilizarlo. La recepción de una entrada, por tanto, no equivale a disponer de las condiciones para utilizarla. Conviene distinguir entre recibirla, tenerla efectivamente disponible, integrarla en el funcionamiento del sistema y utilizarla para realizar una función o alcanzar un resultado. La existencia de un intercambio no demuestra por sí sola que el sistema pueda completar esa secuencia.
 
@@ -512,7 +512,7 @@ Tampoco debemos confundir la recepción de una entrada con la disponibilidad efe
 
 El entorno de un sistema no es necesariamente estable. Pueden variar la demanda, la disponibilidad de recursos, las condiciones físicas, las tecnologías, las normas y las expectativas de quienes utilizan el sistema.
 
-En una red de agua, una sequía prolongada puede reducir la disponibilidad de recursos hídricos; una ola de calor puede elevar la demanda; una modificación normativa puede exigir nuevos controles; y una interrupción del suministro eléctrico puede limitar temporalmente el bombeo. Estos cambios externos pueden alterar las condiciones en las que el sistema opera, incluso cuando su configuración interna no haya cambiado.
+En una red de agua, una sequía prolongada puede reducir la disponibilidad de recursos hídricos; una ola de calor puede elevar la demanda; una modificación normativa puede exigir nuevos controles; y una interrupción del suministro eléctrico puede limitar temporalmente el bombeo. Estos cambios externos pueden alterar las condiciones de operación del sistema, incluso si su configuración interna permanece sin cambios.
 
 La influencia también puede producirse en sentido inverso. Las decisiones y operaciones del sistema pueden modificar su entorno: una infraestructura puede afectar a los usos del suelo, al consumo energético o a los ecosistemas próximos. Estos efectos pueden ser directos o indirectos, intencionados o no intencionados, y manifestarse en escalas temporales distintas. Por tanto, la relación entre sistema y entorno no siempre es unidireccional.
 
@@ -526,7 +526,7 @@ Conviene distinguir tres referencias temporales relacionadas, pero no intercambi
 - **Periodo cubierto por los datos:** intervalo temporal del que procede la evidencia utilizada en el análisis.
 - **Horizonte de las conclusiones:** periodo al que se refieren las interpretaciones o conclusiones.
 
-Una medición puntual puede describir una condición en el momento observado, pero no demuestra por sí sola que esa condición o un determinado comportamiento se mantenga durante meses. Las conclusiones deben ser proporcionales a la cobertura temporal y a la naturaleza de la evidencia disponible.
+Una medición puntual puede describir una condición en el momento observado, pero no demuestra por sí sola que esa condición o un determinado comportamiento se mantenga durante meses. El alcance de las conclusiones debe ser proporcional al periodo cubierto y a la naturaleza de la evidencia disponible.
 
 También puede ser útil distinguir escalas temporales para organizar el análisis:
 
@@ -538,7 +538,7 @@ Estas escalas no son universales ni tienen duraciones fijas. Una variación que 
 
 ### Respuesta al cambio, adaptación y transformación
 
-Los sistemas pueden responder de distintas maneras ante cambios del entorno o perturbaciones. Una **respuesta al cambio** es una modificación del estado o del comportamiento del sistema ante un cambio interno o externo. Puede consistir en absorber una perturbación, ajustar el funcionamiento, reorganizar elementos o perder la capacidad de prestar el servicio esperado.
+Los sistemas pueden responder de distintas maneras ante cambios del entorno o perturbaciones. Una **respuesta al cambio** es una modificación del estado o del comportamiento del sistema ante una variación de sus condiciones internas o externas. Puede consistir en absorber una perturbación, ajustar el funcionamiento, reorganizar elementos o perder la capacidad de prestar el servicio esperado.
 
 La **adaptación** implica una respuesta que modifica características, capacidades, relaciones o formas de funcionamiento para afrontar condiciones cambiantes. No toda respuesta constituye una adaptación, y esta no tiene por qué ser exitosa, beneficiosa o intencional. Puede resultar insuficiente, fallar o producir consecuencias no deseadas; también puede surgir de ajustes distribuidos o procesos no planificados.
 
@@ -555,7 +555,7 @@ Podemos describir un sistema mediante una representación de su configuración e
 
 Una descripción puntual de la red de agua puede mostrar qué depósitos, bombas y conducciones están disponibles en un momento determinado. Una descripción temporal puede mostrar cómo varían los niveles de los depósitos, la demanda, el consumo energético y las incidencias durante una semana o una estación.
 
-La perspectiva temporal también obliga a declarar cuándo se recogieron los datos, qué periodo cubren y a qué horizonte se refieren las conclusiones. Una trayectoria observada o reconstruida describe cambios ocurridos durante el periodo cubierto por la evidencia; no constituye por sí sola una predicción de lo que ocurrirá después. Sin esa información, podemos atribuir a la estructura del sistema lo que en realidad se debe a una condición temporal o a una perturbación externa.
+La perspectiva temporal también obliga a declarar cuándo se recogieron los datos, qué periodo cubren y a qué horizonte se refieren las conclusiones. Una trayectoria observada o reconstruida describe los cambios producidos durante el periodo que abarca la evidencia, pero no predice por sí sola lo que ocurrirá después. Sin esa información, podemos atribuir a la estructura del sistema lo que en realidad se debe a una condición temporal o a una perturbación externa.
 
 ### Idea clave
 
