@@ -2602,3 +2602,20 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Integration:** Applied the approved conceptual clarifications to both original-language manuscripts. TV-TERM-009 and its canonical definition were not changed. The existing references TV-REF-007 and TV-REF-008 were retained; their bibliographic completeness and inclusion in the central reference registry and BM.6 remain part of the chapter-level reference reconciliation.
 
 **Verification status:** Both modified manuscript sections were retrieved after writing and checked against the approved treatments. The manuscripts remain in draft; this section-level decision does not complete the Chapter 1 editorial gate. No change to main is authorised or implied.
+
+
+### 5.112 — Chapter 1 §1.6 author approval and bilingual integration
+
+**Decision:** The author approved the six proposed editorial treatments for §1.6 — *Sistemas abiertos, entornos cambiantes y tiempo / Open Systems, Changing Environments and Time*.
+
+**Approved treatments integrated:**
+- **CH1-1.6-01 — System openness and boundary:** clarified that the analytical boundary determines whether an exchange is described as internal or external, but does not create or eliminate the material, energy or information exchanges that actually occur.
+- **CH1-1.6-02 — Inputs and effective use:** made explicit the sequence between receiving an input, having the conditions for its effective availability, integrating it into system operation and using it to perform a function or achieve an outcome. Receipt alone does not establish effective use.
+- **CH1-1.6-03 — System and environment:** strengthened the reciprocal relationship and specified that effects may be direct or indirect, intended or unintended, and emerge over different time scales.
+- **CH1-1.6-04 — Temporal references:** retained and clarified the distinction among observation time, data coverage period and conclusion horizon; conclusions must remain proportionate to the temporal evidence.
+- **CH1-1.6-05 — Response, adaptation and transformation:** retained the distinctions and clarified that adaptation need not be successful, beneficial or intentional, and that transformation is distinguished by nature and scope rather than duration.
+- **CH1-1.6-06 — Snapshot, trajectory and evidence:** retained the distinction between a point-in-time configuration and a time-based trajectory, and made explicit that an observed or reconstructed trajectory does not, by itself, predict what will happen next.
+
+**Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel. The changes preserve conceptual equivalence while using natural language in each version. Both manuscripts remain draft; this author approval does not constitute native-language editorial approval or publication approval.
+
+**Verification:** Retrieved both updated manuscripts from strategy/transformational-value-learning after the writes and checked the §1.6 passages, bilingual additions and chapter version metadata. No changes were made to the Detailed TOC, Content Model, canonical terminology register, glossary or main.
