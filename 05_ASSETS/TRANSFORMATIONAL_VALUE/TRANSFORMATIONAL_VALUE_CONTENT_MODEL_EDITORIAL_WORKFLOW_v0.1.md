@@ -121,6 +121,7 @@ Suggested patterns:
 | Section page | `TV-CH-NN-SNN` | `TV-CH-03-S02` |
 | Glossary term | `TV-TERM-NNN` | `TV-TERM-014` |
 | Learning resource | `TV-LR-NNN` | `TV-LR-003` |
+| Back matter item | `TV-BM-NN` | `TV-BM-06` |
 | Case study | `TV-CASE-NNN` | `TV-CASE-001` |
 | Diagram | `TV-DIA-NNN` | `TV-DIA-006` |
 
@@ -152,6 +153,7 @@ The first content model supports:
 - learning resource;
 - case study;
 - reference record;
+- back matter item (including appendices and consolidated reference collections);
 - diagram or other reusable asset record.
 
 A chapter may be a single page or a parent grouping several section pages. The content registry defines its position and relationships.
