@@ -336,9 +336,9 @@ Los sistemas autónomos, los agentes de software y otros elementos no humanos ta
 >
 > Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Esta capacidad depende de la combinación y coordinación de sus recursos, competencias, relaciones y condiciones operativas. Que exista una capacidad no implica que esté siempre disponible o pueda ejercerse efectivamente en cualquier situación.
 
-Una **capacidad** expresa la posibilidad de realizar una actividad o desempeñar una función bajo determinadas condiciones. Puede corresponder a un actor, a un componente o al sistema organizado en su conjunto.
+En sentido general, una **capacidad** expresa la aptitud o posibilidad de realizar una actividad o desempeñar una función bajo determinadas condiciones. Puede atribuirse a un actor o componente; cuando se refiere al sistema considerado como conjunto, hablamos específicamente de **capacidad del sistema**, conforme a la definición anterior.
 
-Conviene distinguir tres ideas relacionadas. La **competencia** se refiere a los conocimientos y habilidades que una persona u organización posee para realizar una actividad. La **capacidad** considera también los medios y las condiciones necesarios para poder realizarla. La **disponibilidad efectiva** indica si esa capacidad puede ejercerse realmente en un momento y contexto concretos, teniendo en cuenta factores como la autoridad, el acceso, los recursos, la carga de trabajo o el estado operativo.
+Conviene distinguir tres ideas relacionadas. La **competencia** se refiere a los conocimientos y habilidades que una persona u organización posee para realizar una actividad. La **capacidad** considera también los medios y las condiciones necesarios para poder realizarla. La **disponibilidad efectiva** no es una capacidad distinta, sino una condición de posibilidad para ejercer una capacidad concreta: indica si puede ejercerse realmente en un momento y contexto determinados, teniendo en cuenta factores como la autoridad, el acceso, los recursos, la carga de trabajo o el estado operativo.
 
 Por ejemplo, un técnico puede tener los conocimientos y habilidades necesarios para reparar una bomba, pero carecer de autorización o de las herramientas requeridas. Tiene la competencia, pero no dispone de las condiciones para ejercer efectivamente esa capacidad en ese momento.
 
@@ -364,7 +364,7 @@ Existe una **dependencia** cuando el funcionamiento, la disponibilidad o la capa
 
 Por ejemplo, una reparación puede depender de que haya repuestos disponibles, de que el equipo de mantenimiento tenga acceso a la instalación y de que se pueda interrumpir temporalmente el suministro. La operación de una estación de bombeo puede depender de la energía eléctrica, de la disponibilidad de agua y del funcionamiento de sus sistemas de control.
 
-Una dependencia no es lo mismo que una relación genérica. Dos elementos pueden estar relacionados sin que uno necesite del otro para funcionar o alcanzar un resultado. Además, las dependencias pueden ser condicionales, sustituibles, recíprocas o sensibles al tiempo, y no todas tienen el mismo grado de criticidad.
+Una dependencia no es lo mismo que una relación genérica. Dos elementos pueden estar relacionados sin que uno necesite del otro para funcionar o alcanzar un resultado. Las dependencias pueden describirse mediante dimensiones que pueden combinarse, no como categorías necesariamente excluyentes: por ejemplo, una dependencia puede ser parcial, crítica, sustituible, condicional, recíproca o sensible al tiempo. Conviene especificar siempre qué contribución, servicio, estado o condición concreta está implicada y bajo qué circunstancias resulta necesaria.
 
 También conviene distinguir una dependencia de una **restricción**. La dependencia identifica una contribución o condición necesaria; la restricción establece un límite o condición que reduce las opciones o formas en que puede realizarse una actividad. Ambas pueden coexistir: una estación puede depender del suministro eléctrico y, al mismo tiempo, estar sujeta a límites de consumo, requisitos regulatorios o condiciones de seguridad.
 
