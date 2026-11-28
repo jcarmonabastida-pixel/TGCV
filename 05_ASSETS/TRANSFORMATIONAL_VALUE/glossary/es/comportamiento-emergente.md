@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-006
 language_pair_id: TV-TERM-006
-title: "comportamiento emergente"
+title: "Comportamiento emergente"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Comportamiento o patrón del sistema que surge de las interacciones entre sus elementos y de la forma en que están organizados, y que no puede explicarse adecuadamente considerando esos elementos de manera aislada"
+summary: "Definición canónica de comportamiento emergente."
 concepts: []
 related_terms: []
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# comportamiento emergente
+# Comportamiento emergente
 
 ## Definición
 
@@ -27,7 +27,7 @@ Comportamiento o patrón del sistema que surge de las interacciones entre sus el
 
 ## Distinción y uso
 
-Do not use as a synonym for system behaviour in general.
+No debe utilizarse como sinónimo de comportamiento del sistema en general.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
