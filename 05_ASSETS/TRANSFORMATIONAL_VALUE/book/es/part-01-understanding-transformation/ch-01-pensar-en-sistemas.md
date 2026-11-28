@@ -792,17 +792,17 @@ Piensa en una mejora realizada o propuesta en un componente de un sistema que co
 
 ### Comprender un sistema como una configuración relacionada
 
-Comprender un sistema no consiste únicamente en identificar sus componentes. Requiere relacionar el propósito que orienta su análisis con los elementos, actores, recursos y capacidades que intervienen; con las relaciones, interacciones y dependencias que los conectan; y con las condiciones del entorno y del contexto en las que el sistema opera. Estas dimensiones se condicionan mutuamente: una capacidad depende de recursos y relaciones, mientras que una modificación en una parte puede alterar las condiciones de otras.
+Comprender un sistema no consiste únicamente en identificar sus componentes. Requiere relacionar el propósito que orienta su análisis con los elementos, actores, recursos y capacidades que intervienen; con las relaciones, interacciones y dependencias que los conectan; y con las condiciones del entorno y del contexto en las que el sistema opera. Estas dimensiones se condicionan mutuamente: una capacidad depende de los recursos y las relaciones, y una modificación en una parte puede alterar las condiciones de funcionamiento de otras.
 
-Esta comprensión siempre se construye desde una perspectiva y para una pregunta determinadas. Por eso, describir un sistema exige decidir qué queda dentro y fuera de la frontera, qué interfaces e intercambios son relevantes, qué periodo se considera y qué nivel de detalle resulta adecuado. La representación selecciona información y puede combinar observaciones, estimaciones, especificaciones y supuestos. Distinguir lo conocido de lo desconocido y de lo omitido deliberadamente permite interpretar sus resultados sin atribuirle más alcance del que tiene.
+Esta comprensión siempre se construye desde una perspectiva y para una pregunta determinadas. Por eso, describir un sistema exige decidir qué queda dentro y fuera de la frontera, qué interfaces e intercambios son relevantes, qué periodo se considera y qué nivel de detalle resulta adecuado. Toda representación selecciona información y puede combinar observaciones, estimaciones, especificaciones y supuestos. Distinguir lo conocido de lo desconocido y de lo omitido deliberadamente permite interpretar sus resultados sin atribuirle más alcance del que tiene.
 
-El comportamiento se entiende observando cómo cambian los estados y cómo las relaciones entre las partes condicionan esos cambios a lo largo del tiempo. Del mismo modo, evaluar una intervención requiere ir más allá del componente modificado: hay que considerar dependencias, restricciones, efectos directos e indirectos, posibles compromisos entre criterios y consecuencias que pueden aparecer en distintos horizontes temporales. La profundidad del análisis debe ser proporcionada a la decisión y sus límites deben quedar explícitos.
+Para comprender el comportamiento, hay que observar cómo cambian los estados y cómo las relaciones entre las partes condicionan su evolución a lo largo del tiempo. Del mismo modo, evaluar una intervención requiere ir más allá del componente modificado: hay que considerar dependencias, restricciones, efectos directos e indirectos, posibles compromisos entre criterios y consecuencias que pueden aparecer en distintos horizontes temporales. La profundidad del análisis debe ser proporcionada a la decisión y sus límites deben quedar explícitos.
 
-Como orientación, este razonamiento puede recorrerse en una secuencia flexible: partir de la pregunta y el propósito; delimitar el sistema y situarlo en su entorno y contexto; identificar sus elementos, actores, recursos, capacidades y relaciones; examinar cómo esa configuración condiciona su comportamiento y evolución; y valorar las consecuencias de las posibles intervenciones sobre el conjunto. El orden y la profundidad de estos pasos dependen del problema: no constituyen un procedimiento universal ni sustituyen el juicio analítico.
+Como orientación, este razonamiento puede seguir una secuencia flexible: partir de la pregunta y el propósito; delimitar el sistema y situarlo en su entorno y contexto; identificar sus elementos, actores, recursos, capacidades y relaciones; examinar cómo esa configuración condiciona su comportamiento y evolución; y valorar las consecuencias de las posibles intervenciones sobre el conjunto. El orden y la profundidad de estos pasos dependen del problema: no constituyen un procedimiento universal ni sustituyen el juicio analítico.
 
 ### Una visión integrada
 
-La tabla reúne dimensiones que conviene mantener conectadas al describir y analizar un sistema. Las preguntas orientan la exploración; la última columna muestra vínculos relevantes entre dimensiones. No es una lista exhaustiva ni un procedimiento obligatorio: su utilidad depende del sistema y del propósito del análisis.
+La tabla reúne las dimensiones que conviene considerar conjuntamente al describir y analizar un sistema. Las preguntas orientan la exploración; la última columna muestra vínculos relevantes entre dimensiones. No es una lista exhaustiva ni un procedimiento obligatorio: su utilidad depende del sistema y del propósito del análisis.
 
 | Dimensión | Pregunta orientadora | Qué ayuda a observar | Relación con otras dimensiones |
 |---|---|---|---|
@@ -816,14 +816,14 @@ La tabla reúne dimensiones que conviene mantener conectadas al describir y anal
 
 ### Aplicar la perspectiva a un sistema conocido
 
-Elige un sistema que conozcas —una instalación, un servicio, un proceso organizativo o una infraestructura— y prepara una descripción breve que permita a otra persona comprenderlo. No es necesario construir un modelo formal ni evaluar exhaustivamente el sistema. Explicita:
+Elige un sistema que conozcas —una instalación, un servicio, un proceso organizativo o una infraestructura— y prepara una descripción breve que permita a otra persona comprenderlo. No es necesario construir un modelo formal ni evaluar el sistema exhaustivamente. Explicita los siguientes aspectos:
 
 1. **Propósito y pregunta:** para qué elaboras la descripción y qué cuestión quieres responder.
 2. **Frontera y contexto:** qué incluyes, qué dejas fuera y qué elementos, actores, relaciones o condiciones consideras relevantes.
 3. **Conocimiento y supuestos:** qué información tienes disponible, qué valores o relaciones estás suponiendo y qué información falta o todavía no has examinado.
 4. **Alcance y límites:** qué permite comprender tu descripción y qué conclusiones no sería válido extraer de ella.
 
-Lo importante es justificar las decisiones de análisis y distinguir lo observado o respaldado de lo estimado, supuesto o todavía desconocido. Añade una comprobación: si cambia una condición relevante, una dependencia o una relación, ¿qué otras partes del sistema podrían verse afectadas y por qué?
+Lo importante es justificar las decisiones de análisis y distinguir entre lo observado o respaldado por la evidencia y lo que se estima, se supone o todavía se desconoce. Como comprobación adicional, considera lo siguiente: si cambia una condición relevante, una dependencia o una relación, ¿qué otras partes del sistema podrían verse afectadas y por qué?
 
 ### Preguntas de reflexión
 
@@ -835,7 +835,7 @@ Lo importante es justificar las decisiones de análisis y distinguir lo observad
 
 ### Cierre del capítulo
 
-Pensar en sistemas significa comprender los componentes en relación con las capacidades, las interacciones y las condiciones que hacen posible su funcionamiento. La configuración de elementos, recursos y relaciones condiciona lo que un sistema puede hacer, así como las opciones de cambio que tiene a su alcance. Una descripción útil permite razonar sobre esas posibilidades sin confundir lo que se conoce con lo que se supone ni ocultar los límites del análisis.
+Pensar en sistemas significa comprender los componentes en relación con las capacidades, las interacciones y las condiciones que hacen posible su funcionamiento. La configuración de sus elementos, recursos y relaciones condiciona tanto lo que un sistema puede hacer como las opciones de cambio que tiene a su alcance. Una descripción útil permite razonar sobre esas posibilidades sin confundir lo que se conoce con lo que se supone ni ocultar los límites del análisis.
 
 El capítulo siguiente examinará la transformación como una cuestión relacionada con la capacidad del sistema: cómo puede cambiar y qué determina las transformaciones que están realmente a su alcance. No todo cambio constituye necesariamente una transformación, ni toda transformación genera por sí misma valor.
 
