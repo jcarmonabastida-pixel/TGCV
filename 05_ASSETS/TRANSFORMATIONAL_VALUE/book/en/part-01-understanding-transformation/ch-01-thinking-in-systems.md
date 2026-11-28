@@ -571,13 +571,13 @@ Choose a system you know. First define the boundary and purpose of your analysis
 
 A description of a system is not the system itself. It is a selective representation deliberately constructed to help us understand particular aspects of it, answer a question or support a task. In this chapter, we use **model** in this broad sense: it may take the form of prose, a diagram, a table, a set of variables, or a mathematical or computational model. It need not be expressed through equations or implemented in software to function as a model. In this sense, the model is the conceptual construction that organises the selected aspects; prose, a diagram, a table or a set of equations is a way of describing or expressing it. A particular representation may show only part of the model and need not capture all its dimensions.
 
-Every representation selects what to show and what to leave out. Even a highly detailed description simplifies reality: it cannot include every possible element, relationship, state, event and condition. This does not automatically make it a poor description. The question is whether its simplifications are appropriate to the purpose of the analysis and whether its limits are made explicit.
+Every representation selects which aspects to show and which to leave out. Even a highly detailed description simplifies reality: it cannot include every possible element, relationship, state, event and condition. This does not automatically make it a poor description. The question is whether its simplifications are appropriate to the purpose of the analysis and whether its limits are made explicit.
 
 In a water supply network, for example, a pipe layout may be sufficient to examine connectivity between reservoirs and consumption areas. It may not be sufficient to analyse the effects of a power interruption, the organisation of maintenance or the consequences of a prolonged change in demand.
 
 ### Purpose determines model scope
 
-A model is a selective representation of a system, constructed to answer a question or support a task. Three related but distinct aspects help describe the choices involved:
+A model is a selective conceptual construction of the system, developed to answer a question or support a task. Three related but distinct aspects help describe the choices involved:
 
 - **Scope of the representation:** the aspects of the system the model is intended to cover in order to address the question.
 - **System boundary:** what is treated as inside and outside the system of interest for the analysis.
@@ -612,7 +612,7 @@ For example, an analysis of the network might assume that demand remains constan
 
 If we do not know whether a pump will be available, we should record that condition as unknown or explicitly formulate an assumption. We cannot present it as confirmed data simply because the model requires a starting condition.
 
-Assumptions that may influence results should be recorded, their rationale explained and the conditions under which they would no longer be acceptable identified. To make them open to examination and revision, it is useful to document how each assumption is formulated, why it is adopted, which part of the analysis and which conditions it applies to, and what information or change might lead to its revision. Where possible, we can examine how conclusions change when the most relevant assumptions are varied.
+Assumptions that may influence results should be recorded, their rationale explained, and the conditions under which they would no longer be acceptable specified. To make them open to examination and revision, it is useful to document how each assumption is formulated, why it is adopted, which part of the analysis and which conditions it applies to, and what information or change might lead to its revision. Where possible, we can examine how conclusions change when the most relevant assumptions are varied.
 
 ### Omissions: what the model does not represent
 
