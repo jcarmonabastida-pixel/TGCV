@@ -103,7 +103,7 @@ Así, podemos estudiar una red de agua como sistema de interés y centrar una in
 >
 > Comportamiento o patrón del sistema que surge de las interacciones entre sus elementos y de la forma en que están organizados, y que no puede explicarse adecuadamente considerando esos elementos de manera aislada. Aunque puede resultar difícil de anticipar a partir de las características de cada elemento, no es necesariamente imprevisible ni inexplicable.
 
-El **comportamiento del sistema** comprende las pautas de funcionamiento, respuestas o cambios que podemos observar o inferir. El **comportamiento emergente** es un caso más específico: aparece como resultado de las interacciones y de la organización del conjunto, y no puede explicarse adecuadamente examinando cada elemento por separado.
+El **comportamiento del sistema** comprende las pautas de funcionamiento, respuestas o cambios que podemos observar o inferir. El **comportamiento emergente** es un caso más específico: surge de las interacciones entre los elementos y de la organización del conjunto, y no puede explicarse adecuadamente examinando cada elemento por separado.
 
 Por ejemplo, una variación de presión en una tubería puede explicarse en gran medida por las condiciones locales. En cambio, la capacidad de una red para mantener el suministro en distintas zonas durante un aumento de demanda puede depender de la interacción entre depósitos, bombas, conexiones, controles y patrones de consumo. No debemos llamar emergente a cualquier comportamiento del sistema: el término resulta útil cuando la organización y las interacciones del conjunto son esenciales para explicar el fenómeno.
 
