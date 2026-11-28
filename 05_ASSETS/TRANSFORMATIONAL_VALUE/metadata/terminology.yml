@@ -162,9 +162,32 @@ terms:
     definition:
       es: "Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Esta capacidad depende de la combinación y coordinación de sus recursos, competencias, relaciones y condiciones operativas. Que exista una capacidad no implica que esté siempre disponible o pueda ejercerse efectivamente en cualquier situación."
       en: "The ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. This capability depends on the combination and coordination of its resources, competencies, relationships and operating conditions. The existence of a capability does not mean that it is always available or can be exercised effectively in every situation."
-    related_terms: []
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "La capacidad corresponde al sistema considerado como conjunto, no necesariamente a un elemento o componente individual."
+        - "No equivale a disponer de recursos; estos, por sí solos, no garantizan que el sistema pueda realizar una acción o alcanzar un resultado."
+        - "No debe confundirse con una competencia individual; la capacidad del sistema puede depender de la combinación y coordinación de varias competencias."
+        - "La existencia de una capacidad no implica que esté disponible o pueda ejercerse efectivamente en cualquier momento o condición."
+        - "Capacidad y rendimiento observado son conceptos distintos; el rendimiento depende también de las condiciones concretas de operación."
+      en:
+        - "System capability concerns the system considered as a whole, not necessarily an individual element or component."
+        - "It is not equivalent to having resources; resources alone do not guarantee that the system can perform an action or achieve an outcome."
+        - "It should not be confused with an individual competence; system capability may depend on the combination and coordination of several competencies."
+        - "The existence of a capability does not mean that it is available or can be exercised effectively under every condition or at every moment."
+        - "Capability and observed performance are distinct; performance also depends on the specific operating conditions."
+    first_use_guidance:
+      es: "Introducir en §1.4 al explicar qué pueden hacer los elementos y qué puede lograr el sistema mediante la combinación y coordinación de recursos, competencias, relaciones y condiciones operativas."
+      en: "Introduce in §1.4 when explaining what elements can do and what the system can achieve through the combination and coordination of resources, competencies, relationships and operating conditions."
+    source_and_review:
+      source: "Chapter 1, §1.4"
+      review_status: author_approved
+    related_terms: [TV-TERM-008]
     status: draft
-    notes: "Chapter 1. Distinguish system capability from an individual competence, a resource and a component's nominal capacity."
+    notes: "Chapter 1. Distinguish system capability from individual competence, resources, component-level capability and observed performance. Capability is conditional and does not imply continuous availability."
 
   - term_id: TV-TERM-008
     concept: dependency
