@@ -29,7 +29,7 @@ Conjunto de circunstancias, relaciones y condiciones relevantes que permiten sit
 
 Convención editorial del capítulo 1: se preserva la distinción respecto de entorno sin afirmar que esté normalizada universalmente.
 
-No se han registrado sinónimos aprobados para esta entrada.
+No se han establecido sinónimos aceptados; la revisión de posibles sinónimos sigue pendiente.
 
 ## Primera explicación en el libro
 
