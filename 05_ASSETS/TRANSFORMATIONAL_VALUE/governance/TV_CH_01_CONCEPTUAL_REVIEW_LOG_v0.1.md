@@ -2146,3 +2146,25 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Both files were re-fetched after the updates; the exact approved definitions were found in section 1.8.
 
 **Disposition:** inconsistency corrected, integrated and verified. This is a targeted cross-section consistency correction, not completion of the full-chapter editorial, subject-matter or cross-language approval gates. Both manuscripts remain `draft`.
+
+
+### 5.87 — Integration of the complete canonical definitions TV-TERM-002–TV-TERM-016
+
+**Decision:** accepted and integrated following explicit author approval on 2026-11-28.
+
+**Scope:** The complete Spanish and English definitions for all fifteen Chapter 1 terms, TV-TERM-002 through TV-TERM-016, have been incorporated into the first relevant explanatory occurrence in the paired chapter manuscripts. Each definition is presented as a clearly identified definition block with its stable term ID. The original explanatory discussion and examples have been retained to develop the concepts rather than replace them with glossary-only entries.
+
+**Placement:** The definitions are placed in the corresponding first-use subsections across Sections 1.1–1.8: system of interest and emergent behaviour; boundary, environment and context; system capability and dependency; feedback loops; assumptions and deliberate omissions; constraints, bottlenecks, requirements, performance objectives and preferences.
+
+**Specific control:** TV-TERM-013 uses the expanded, condition-dependent and system-relative definition previously approved by the author. The full canonical wording is included in both manuscripts. TV-TERM-007 retains the approved English preferred term “system capability”.
+
+**Manuscript updates:**
+
+| Language | Path | Version | Verified blob SHA |
+|---|---|---:|---|
+| Spanish | `book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md` | 1.12 | `0a7085d4d7735644b34a09d37928ba843f43b653` |
+| English | `book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md` | 1.12 | `8d5d002f46803e9a32b35dc387e38bd5a31f4b5b` |
+
+**Verification:** Both updated files were fetched again from the working branch after the commits. Each contains fifteen identified definition blocks, one for every ID from TV-TERM-002 through TV-TERM-016; both contain the expanded TV-TERM-013 definition; and both retain the intended TV-TERM-007 terminology. The paired files remain in `draft` status. This integration does not approve the terminology register for publication or satisfy the remaining chapter-level editorial, subject-matter, cross-language or publication gates.
+
+**Disposition:** integrated and verified for this defined scope.
