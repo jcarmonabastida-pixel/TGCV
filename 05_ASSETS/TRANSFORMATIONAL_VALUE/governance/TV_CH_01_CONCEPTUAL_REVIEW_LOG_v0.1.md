@@ -2229,3 +2229,15 @@ The update preserves the surrounding explanation that not every constraint is a 
 4. The present checks establish structural completeness and definition-text consistency, not native-language editorial quality or conceptual equivalence. Those require a dedicated bilingual editorial review; draft status is therefore retained.
 
 **Disposition:** the mechanical first-use correction is integrated and the paired pages remain drafts. The glossary is not yet ready for editorial approval or publication. Next work should resolve the terminology-record gaps and then conduct the substantive ES/EN review, without inventing synonyms or distinctions.
+
+### 5.91 — Author approval and terminology-record completion for TV-TERM-003
+
+**Decision:** the author approved the proposed treatment of TV-TERM-003 — Frontera del sistema / System boundary.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured accepted-synonym status (review pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual terms-to-avoid/distinctions, preserving the distinction between system boundary and environment and avoiding an assumption of a fixed physical or administrative perimeter.
+- Added first-use guidance for Chapter 1 §1.2 in both languages and recorded the source and author-review status.
+- Revised both glossary pages so they no longer imply that the absence of a recorded synonym is a completed synonym decision.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
