@@ -2371,3 +2371,25 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.100 — Author approval and terminology-record completion for TV-TERM-013
+
+**Decision:** the author approved the treatment of TV-TERM-013 — Cuello de botella / Bottleneck, retaining the canonical bilingual definition already present in the terminology register and both Chapter 1 manuscripts.
+
+**Conceptual distinctions preserved:**
+- A bottleneck is identified relative to a specified outcome and operating conditions; it is not an absolute property of an element.
+- Not every constraint is a bottleneck. The limitation must significantly constrain system performance relative to the outcome under consideration.
+- Low performance by an element alone does not establish that it is a bottleneck; its effect on the performance of the whole must be examined.
+- The bottleneck may shift when system capabilities, configuration or operating conditions change.
+- A local improvement may ease one bottleneck and make another limitation dominant.
+
+**Source check:** the bilingual Chapter 1 manuscripts place the definition in the subsection “Restricciones, cuellos de botella e interdependencias” / “Constraints, bottlenecks and interdependencies”, immediately following the discussion of local optimisation and system-level reasoning. The first-explanation reference remains §1.8.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.8.
+- Recorded the author-approved treatment in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
