@@ -2667,4 +2667,4 @@ The update preserves the surrounding explanation that not every constraint is a 
 
 **Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel, preserving the approved configuration proposition and the chapter's existing structure. Both manuscripts remain draft pending the remaining editorial workflow, including native-language review.
 
-**Verification:** Post-write retrieval of both manuscripts and this review record is required to confirm the five treatments and version metadata. No changes to the Detailed TOC, Content Model, terminology register, glossary or main are authorised or implied.
+**Verification:** Post-write retrieval of both manuscripts and this review record was completed. The five treatments, bilingual correspondence and version metadata were checked in the retrieved files. No changes were made to the Detailed TOC, Content Model, terminology register, glossary or main.
