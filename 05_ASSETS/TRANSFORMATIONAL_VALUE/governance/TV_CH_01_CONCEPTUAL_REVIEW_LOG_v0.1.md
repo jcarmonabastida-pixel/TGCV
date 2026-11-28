@@ -2313,3 +2313,21 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.97 — Author approval and terminology-record completion for TV-TERM-009
+
+**Decision:** the author approved the treatment of TV-TERM-009 — Bucle de realimentación / Feedback loop.
+
+**Conceptual distinctions preserved:**
+- A feedback loop is a closed structure of causal relationships; an isolated return arrow does not establish one.
+- Reinforcing and balancing describe the behaviour of the loop, not whether its effects are beneficial or harmful.
+- A balancing loop counteracts a deviation or contributes to regulating a variable; it does not necessarily establish that the system reaches a stable equilibrium.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.5.
+- Recorded the source and author-review status in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
