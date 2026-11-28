@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-002
 language_pair_id: TV-TERM-002
-title: "system of interest"
+title: "System of interest"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "The system selected as the object of interest for a particular analysis or description"
+summary: "Canonical definition of system of interest."
 concepts: []
 related_terms: [TV-TERM-003, TV-TERM-004, TV-TERM-005]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# system of interest
+# System of interest
 
 ## Definition
 
