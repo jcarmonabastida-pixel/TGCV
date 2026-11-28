@@ -27,9 +27,13 @@ An element, capability or process whose limitation significantly constrains syst
 
 ## Distinction and use
 
-A bottleneck is defined relative to a result and may shift when the system changes; not every constraint is a bottleneck.
+- A bottleneck is identified in relation to a specified outcome and conditions; it is not an absolute property of an element.
+- Not every constraint is a bottleneck: to qualify, its limitation must significantly constrain system performance relative to the outcome being considered.
+- An element's low performance alone is not sufficient; the effect of its limitation on the performance of the whole must be examined.
+- Its location may change when the system's capabilities, configuration or operating conditions are modified.
+- A local improvement may ease one bottleneck and make another limitation the dominant one.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
 ## First explanation in the book
 
