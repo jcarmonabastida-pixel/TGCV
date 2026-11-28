@@ -27,9 +27,14 @@ A specified condition, capability or characteristic that a solution, system or a
 
 ## Distinction and use
 
-Whether a requirement is mandatory depends on the applicable decision framework and conditions; stronger performance elsewhere does not automatically compensate for failure to meet a mandatory requirement.
+- A requirement states a condition, capability or characteristic that must be met for a solution or alternative to be acceptable under the applicable decision framework and criteria.
+- Whether it is mandatory depends on the decision framework and relevant conditions; not every requirement should be assumed to have the same normative status.
+- A performance objective expresses an outcome or level intended to be achieved or improved and allows for different degrees of attainment; it is not necessarily an acceptance condition.
+- A preference helps compare alternatives that meet the applicable requirements but involve different trade-offs.
+- Failure to meet an applicable mandatory requirement is not automatically offset by stronger performance on other indicators.
+- A requirement expresses an acceptance condition; a constraint limits the available alternatives, actions or operating conditions.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
 ## First explanation in the book
 
