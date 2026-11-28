@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-007
 language_pair_id: TV-TERM-007
-title: "system capability"
+title: "System capability"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "The ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions"
+summary: "Canonical definition of system capability."
 concepts: []
 related_terms: []
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# system capability
+# System capability
 
 ## Definition
 
@@ -37,4 +37,4 @@ No approved synonyms are currently recorded for this entry.
 
 ## Related terms
 
-No se han identificado términos relacionados para esta entrada.
+No related terms have been identified for this entry.
