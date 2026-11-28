@@ -2586,3 +2586,19 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Integration:** Applied the approved clarifications to the Spanish and English Chapter 1 manuscripts. No canonical terminology definitions, glossary entries, TOC or Content Model changes were required.
 
 **Verification status:** Post-write retrieval of all three files is required before this item can be marked verified. The manuscripts remain in draft; this section-level decision does not complete the Chapter 1 editorial gate. No change to main is authorised or implied.
+
+
+### 5.111 — Chapter 1 §1.5 conceptual review: decisions and integration
+
+**Author decision:** The author approved all five proposed treatments for §1.5.
+
+**Findings and resolutions**
+- **CH1-1.5-01 — Relationships, interactions and causality:** clarify that identifying a relationship or interaction does not by itself establish causation. Causal claims require a justified mechanism and specified conditions; connection, temporal coincidence or correlation alone is insufficient.
+- **CH1-1.5-02 — Feedback-loop explanation:** retain the canonical TV-TERM-009 definition and remove the redundant restatement. Use the explanatory text to clarify causal closure and the evidential status of the proposed causal chain.
+- **CH1-1.5-03 — Control-feedback example:** make the pressure-measurement, signal transmission, comparison with set point, pump adjustment, pressure response and renewed measurement sequence explicit. Clarify that classification as balancing depends on the actual control logic and system response.
+- **CH1-1.5-04 — Spanish/English terminology parity:** retain the preferred Spanish term “bucle compensador” and English term “balancing loop”, preserving the distinction between counteracting a deviation and guaranteeing stable equilibrium.
+- **CH1-1.5-05 — Causal diagrams:** clarify that diagrams should identify the direction and meaning of represented influences and distinguish causal hypotheses from relationships sufficiently supported for the analysis. Arrows must not automatically be read as physical flows or causal evidence.
+
+**Integration:** Applied the approved conceptual clarifications to both original-language manuscripts. TV-TERM-009 and its canonical definition were not changed. The existing references TV-REF-007 and TV-REF-008 were retained; their bibliographic completeness and inclusion in the central reference registry and BM.6 remain part of the chapter-level reference reconciliation.
+
+**Verification status:** Both modified manuscript sections were retrieved after writing and checked against the approved treatments. The manuscripts remain in draft; this section-level decision does not complete the Chapter 1 editorial gate. No change to main is authorised or implied.
