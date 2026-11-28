@@ -2168,3 +2168,26 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Verification:** Both updated files were fetched again from the working branch after the commits. Each contains fifteen identified definition blocks, one for every ID from TV-TERM-002 through TV-TERM-016; both contain the expanded TV-TERM-013 definition; and both retain the intended TV-TERM-007 terminology. The paired files remain in `draft` status. This integration does not approve the terminology register for publication or satisfy the remaining chapter-level editorial, subject-matter, cross-language or publication gates.
 
 **Disposition:** integrated and verified for this defined scope.
+
+### 5.88 — Reconciliation of TV-TERM-008 across manuscripts and terminology register
+
+**Decision:** apply the previously approved revised first sentence for TV-TERM-008 — Dependency / Dependencia consistently across the Spanish manuscript, English manuscript and shared terminology register.
+
+**Finding:** the three sources had remained mutually consistent with one another but still contained the superseded wording. Internal consistency alone had therefore not confirmed alignment with the approved conceptual decision.
+
+**Correction:** the approved formulation now reads:
+
+- **ES:** “Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento.” The previously retained qualification on total or partial, critical or substitutable dependencies, and non-reciprocity, follows this sentence.
+- **EN:** “A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element.” The previously retained qualification on total or partial, critical or substitutable dependencies, and non-reciprocity, follows this sentence.
+
+**Updated files and commits:**
+
+| File | Commit |
+|---|---|
+| Spanish Chapter 1 manuscript | `02062da94509c9cf57a70f231faa2889d771b4a1` |
+| English Chapter 1 manuscript | `cda7b4f68849d86459c72e7201b14ef40309ff7e` |
+| Shared terminology register | `a216fea7bec8d8c3577515301c6dca58b54cac42` |
+
+**Verification:** all three files were fetched again. The Spanish and English chapter manuscripts each contain fifteen definition blocks (TV-TERM-002–TV-TERM-016). For all fifteen terms, the definition text in each manuscript matches the corresponding language definition in `metadata/terminology.yml`. TV-TERM-008 now matches the approved wording in both languages.
+
+**Disposition:** corrected and verified for cross-source terminology consistency. This does not constitute approval of the glossary pages for publication, nor does it complete the wider chapter review or publication gates.
