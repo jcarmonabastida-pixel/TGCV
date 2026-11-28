@@ -2635,3 +2635,20 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel. Canonical definitions TV-TERM-010 and TV-TERM-011 were retained unchanged. No new terminology entries were created. Both manuscripts remain draft pending the remaining editorial workflow, including native-language review.
 
 **Verification:** Retrieved both updated manuscripts after the writes and checked the five corresponding additions, bilingual consistency and chapter version metadata. No changes were made to the Detailed TOC, Content Model, terminology register, glossary or main.
+
+
+### 5.114 — Chapter 1 §1.8 author approval and bilingual integration
+
+**Decision:** The author approved the six proposed editorial treatments for §1.8 — *De la optimización de componentes al razonamiento a escala de sistema / From Component Optimisation to System-Level Reasoning*.
+
+**Approved treatments integrated:**
+- **CH1-1.8-01 — System-level reasoning and global optimisation:** clarified that system-level reasoning is an analytical and decision-making perspective that considers relevant consequences across the whole and connected levels; it does not require a mathematically defined global objective or a computable global optimum.
+- **CH1-1.8-02 — Constraints and bottlenecks:** sharpened the distinction and made explicit that a bottleneck must be identified in relation to a specified outcome and conditions; not every constraint is a bottleneck.
+- **CH1-1.8-03 — Interdependencies:** strengthened the treatment of propagation, shifted limitations, synergies and simultaneous effects, avoiding the presumption that interdependencies are necessarily negative.
+- **CH1-1.8-04 — Requirements, objectives and preferences:** clarified their different decision roles and acceptance logic, including that preferences must not silently become mandatory requirements during comparison.
+- **CH1-1.8-05 — Undesirable and unanticipated effects:** separated effects that are unfavourable from effects that were not anticipated; either category may overlap with the other, and unanticipated effects may be favourable, unfavourable or neutral.
+- **CH1-1.8-06 — Proportionate follow-up:** added comparison of observed and expected outcomes, review of relevant assumptions and identification of emerging effects, with follow-up depth proportionate to outcome importance, risk and reversibility.
+
+**Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel. Canonical definitions TV-TERM-012 through TV-TERM-016 were retained unchanged. No new terminology entries were created. Both manuscripts remain draft pending the remaining editorial workflow, including native-language review.
+
+**Verification:** Both updated manuscripts were retrieved after the writes and checked for the six corresponding treatments and version metadata. No changes were made to the Detailed TOC, Content Model, terminology register, glossary or main. Reference TV-REF-009 remains subject to the planned bibliographic reconciliation, including collection in BM.6 if required by the TOC.
