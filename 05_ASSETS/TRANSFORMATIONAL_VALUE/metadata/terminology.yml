@@ -372,115 +372,43 @@ terms:
         - "A preference guides a choice but does not necessarily rule out alternatives."
         - "A constraint conditions the system or decision; an assumption is a proposition adopted for constructing, using or interpreting a model."
 
-  - term_id: TV-TERM-013
-    concept: bottleneck
-    preferred:
-      es: "cuello de botella"
-      en: "bottleneck"
-    definition:
-      es: "Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento."
-      en: "An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified."
-    related_terms: [TV-TERM-012, TV-TERM-007]
-    accepted_synonyms:
-      es: []
-      en: []
-      review_status: pending
-    avoid_or_distinctions:
-      es:
-        - "Un cuello de botella se identifica en relación con un resultado y unas condiciones determinados; no es una propiedad absoluta de un elemento."
-        - "No toda restricción es un cuello de botella: para serlo, su limitación debe restringir de manera significativa el rendimiento del sistema respecto del resultado considerado."
-        - "No basta con que un elemento tenga un rendimiento bajo; debe examinarse cómo su limitación afecta al rendimiento del conjunto."
-        - "Su localización puede cambiar cuando se modifican las capacidades, la configuración o las condiciones de funcionamiento del sistema."
-        - "Una mejora local puede aliviar un cuello de botella y hacer que otra limitación pase a ser la dominante."
-      en:
-        - "A bottleneck is identified in relation to a specified outcome and conditions; it is not an absolute property of an element."
-        - "Not every constraint is a bottleneck: to qualify, its limitation must significantly constrain system performance relative to the outcome being considered."
-        - "An element's low performance alone is not sufficient; the effect of its limitation on the performance of the whole must be examined."
-        - "Its location may change when the system's capabilities, configuration or operating conditions are modified."
-        - "A local improvement may ease one bottleneck and make another limitation the dominant one."
+    first_use_guidance:
+      es: "Introducir en §1.8 dentro de «Restricciones, cuellos de botella e interdependencias», distinguiéndola de cuello de botella, requisito, preferencia y supuesto."
+      en: "Introduce in §1.8 under “Constraints, bottlenecks and interdependencies”, distinguishing it from bottleneck, requirement, preference and assumption."
+    source_and_review:
+      source: "Chapter 1, §1.8"
+      review_status: author_approved
+    status: draft
 
-  - term_id: TV-TERM-014
-    concept: requirement
-    preferred:
-      es: "requisito"
-      en: "requirement"
-    definition:
-      es: "Condición, capacidad o característica especificada que una solución, sistema o alternativa debe satisfacer para considerarse aceptable dentro de un marco de decisión determinado, de acuerdo con los criterios de aceptación aplicables."
-      en: "A specified condition, capability or characteristic that a solution, system or alternative must satisfy to be considered acceptable within a given decision framework, in accordance with the applicable acceptance criteria."
-    related_terms: [TV-TERM-015, TV-TERM-016, TV-TERM-012]
-    accepted_synonyms:
-      es: []
-      en: []
-      review_status: pending
-    avoid_or_distinctions:
-      es:
-        - "Un requisito establece una condición, capacidad o característica que debe satisfacerse para que una solución o alternativa sea aceptable según el marco de decisión y los criterios aplicables."
-        - "Su carácter obligatorio depende del marco de decisión y de las condiciones pertinentes; no debe suponerse que todo requisito tiene idéntico carácter normativo."
-        - "Un objetivo de rendimiento expresa un resultado o nivel que se pretende alcanzar o mejorar y admite distintos grados de consecución; no constituye necesariamente una condición de aceptación."
-        - "Una preferencia permite comparar alternativas que cumplen los requisitos aplicables, pero presentan compromisos diferentes."
-        - "El incumplimiento de un requisito obligatorio aplicable no queda compensado automáticamente por un rendimiento superior en otros indicadores."
-        - "Un requisito expresa una condición de aceptación; una restricción delimita las alternativas, acciones o condiciones disponibles."
-      en:
-        - "A requirement states a condition, capability or characteristic that must be met for a solution or alternative to be acceptable under the applicable decision framework and criteria."
-        - "Whether it is mandatory depends on the decision framework and relevant conditions; not every requirement should be assumed to have the same normative status."
-        - "A performance objective expresses an outcome or level intended to be achieved or improved and allows for different degrees of attainment; it is not necessarily an acceptance condition."
-        - "A preference helps compare alternatives that meet the applicable requirements but involve different trade-offs."
-        - "Failure to meet an applicable mandatory requirement is not automatically offset by stronger performance on other indicators."
-        - "A requirement expresses an acceptance condition; a constraint limits the available alternatives, actions or operating conditions."
+    first_use_guidance:
+      es: "Introducir en §1.8 dentro de «Restricciones, cuellos de botella e interdependencias», después de explicar la diferencia entre restricción y cuello de botella."
+      en: "Introduce in §1.8 under “Constraints, bottlenecks and interdependencies”, after explaining the difference between a constraint and a bottleneck."
+    source_and_review:
+      source: "Chapter 1, §1.8"
+      review_status: author_approved
+    status: draft
 
-  - term_id: TV-TERM-015
-    concept: performance_objective
-    preferred:
-      es: "objetivo de rendimiento"
-      en: "performance objective"
-    definition:
-      es: "Resultado o nivel de rendimiento que se pretende alcanzar o mejorar en un sistema, solución o alternativa. Su grado de consecución puede evaluarse mediante criterios o indicadores apropiados y variar entre alternativas, sin que el objetivo constituya necesariamente una condición obligatoria de aceptación."
-      en: "An outcome or level of performance that a system, solution or alternative is intended to achieve or improve. Its degree of attainment may be assessed using appropriate criteria or indicators and may vary across alternatives, without the objective necessarily constituting a mandatory acceptance condition."
-    related_terms: [TV-TERM-014, TV-TERM-016]
-    accepted_synonyms:
-      es: []
-      en: []
-      review_status: pending
-    avoid_or_distinctions:
-      es:
-        - "Un objetivo de rendimiento expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar; no establece por sí mismo una condición de aceptación."
-        - "Se distingue de un requisito, que determina una condición, capacidad o característica que debe satisfacerse para que una solución sea aceptable."
-        - "Se distingue de una preferencia, que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables."
-        - "Establecer un objetivo no demuestra que se haya alcanzado; el grado de consecución debe evaluarse mediante criterios o indicadores apropiados."
-        - "Un objetivo puede admitir distintos grados de consecución. No debe interpretarse automáticamente como un umbral obligatorio de aceptación."
-      en:
-        - "A performance objective expresses an outcome or level of performance intended to be achieved or improved; it does not by itself establish an acceptance condition."
-        - "It differs from a requirement, which specifies a condition, capability or characteristic that must be met for a solution to be acceptable."
-        - "It differs from a preference, which expresses which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements."
-        - "Setting an objective does not demonstrate that it has been achieved; the degree of attainment must be assessed using appropriate criteria or indicators."
-        - "An objective may allow for different degrees of attainment. It should not automatically be interpreted as a mandatory acceptance threshold."
+    first_use_guidance:
+      es: "Introducir en §1.8 dentro de «Requisitos, objetivos de rendimiento y preferencias», antes de distinguirlo de los objetivos y las preferencias."
+      en: "Introduce in §1.8 under “Requirements, performance objectives and preferences”, before distinguishing it from objectives and preferences."
+    source_and_review:
+      source: "Chapter 1, §1.8"
+      review_status: author_approved
+    status: draft
 
+    first_use_guidance:
+      es: "Introducir en §1.8 dentro de «Requisitos, objetivos de rendimiento y preferencias», junto al requisito y la preferencia."
+      en: "Introduce in §1.8 under “Requirements, performance objectives and preferences”, alongside requirement and preference."
+    source_and_review:
+      source: "Chapter 1, §1.8"
+      review_status: author_approved
+    status: draft
 
-  - term_id: TV-TERM-016
-    concept: preference
-    preferred:
-      es: "preferencia"
-      en: "preference"
-    definition:
-      es: "Criterio o prioridad que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables. Las preferencias pueden tener distinta importancia, ser cualitativas o cuantificables y entrar en conflicto entre sí, dando lugar a compromisos entre alternativas. Por sí mismas, no constituyen necesariamente condiciones obligatorias de aceptación."
-      en: "A criterion or priority expressing which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements. Preferences may differ in importance, be qualitative or quantifiable, and conflict with one another, resulting in trade-offs between alternatives. In themselves, they do not necessarily constitute mandatory acceptance conditions."
-    related_terms: [TV-TERM-014, TV-TERM-015]
-    accepted_synonyms:
-      es: []
-      en: []
-      review_status: pending
-    avoid_or_distinctions:
-      es:
-        - "La preferencia expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas; no define por sí misma las condiciones mínimas de aceptabilidad."
-        - "Se aplica a alternativas que cumplen los requisitos aplicables; una preferencia no sustituye ni deja sin efecto un requisito obligatorio."
-        - "Las preferencias pueden tener distinta importancia y ser cualitativas o cuantificables; no todas requieren una métrica numérica."
-        - "Las preferencias pueden entrar en conflicto y generar compromisos entre alternativas; hacer explícitas esas tensiones ayuda a comprender la decisión."
-        - "Una preferencia se distingue de un objetivo de rendimiento: la primera expresa una prioridad comparativa, mientras que el segundo expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar."
-        - "Una preferencia no constituye necesariamente una condición obligatoria de aceptación, aunque un marco de decisión puede establecer reglas específicas para ponderarlas o aplicarlas."
-      en:
-        - "A preference expresses which attributes, conditions or outcomes are valued more when comparing alternatives; it does not by itself define minimum acceptability conditions."
-        - "It applies to alternatives that meet the applicable requirements; a preference does not replace or waive a mandatory requirement."
-        - "Preferences may differ in importance and be qualitative or quantifiable; they do not all require a numerical metric."
-        - "Preferences may conflict and create trade-offs between alternatives; making these tensions explicit helps clarify the decision."
-        - "A preference differs from a performance objective: the former expresses a comparative priority, whereas the latter expresses an outcome or level of performance intended to be achieved or improved."
-        - "A preference does not necessarily constitute a mandatory acceptance condition, although a decision framework may establish specific rules for weighting or applying preferences."
+    first_use_guidance:
+      es: "Introducir en §1.8 dentro de «Requisitos, objetivos de rendimiento y preferencias», como criterio comparativo entre alternativas que cumplen los requisitos aplicables."
+      en: "Introduce in §1.8 under “Requirements, performance objectives and preferences”, as a comparative criterion among alternatives that meet applicable requirements."
+    source_and_review:
+      source: "Chapter 1, §1.8"
+      review_status: author_approved
+    status: draft
+    notes: "Chapter 1. Use to compare alternatives that meet applicable requirements; preferences do not by themselves override mandatory requirements."
