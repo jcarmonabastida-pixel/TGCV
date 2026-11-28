@@ -2331,3 +2331,23 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.98 — Author approval and terminology-record completion for TV-TERM-010
+
+**Decision:** the author approved the treatment of TV-TERM-010 — Supuesto / Assumption. The canonical bilingual definition already present in the terminology register was retained; the integration adds the approved distinctions and guidance rather than replacing that definition with the shorter paraphrase used in the review prompt.
+
+**Conceptual distinctions preserved:**
+- An assumption is explicitly adopted for constructing, using or interpreting a description, analysis or model; its use does not establish it as fact.
+- Consequential assumptions should be made explicit because they condition the work and the interpretation of results.
+- Assumptions may be needed to delimit or simplify an analysis, while also introducing uncertainty or bias.
+- Assumptions may be revised when information changes or their validity is questioned.
+- Measured, estimated or specified inputs are not automatically assumptions; assumptions are also distinguished from quantified uncertainty.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.7.
+- Recorded the source and author-review status in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
