@@ -125,7 +125,7 @@ An initial system description should answer at least three questions:
 
 The first question helps us build an inventory. The other two allow us to begin explaining how the whole operates.
 
-For complementary reading on systems thinking and its relationship to systems engineering, see Meadows (2008) [TV-REF-007] and INCOSE (2023) [TV-REF-008].
+For complementary reading on systems thinking and its relationship to systems engineering, see Meadows (2008) and INCOSE (2023).
 
 ### Key idea
 
@@ -220,7 +220,7 @@ A sound system description should state:
 
 There is no single boundary that is correct for every question. There is a boundary that is more or less appropriate and defensible for a particular analytical purpose, and it may be revised if relevant reasons emerge.
 
-The delimitation of the system of interest and the identification of its interfaces are also addressed by INCOSE (2023) [TV-REF-008] and NASA's systems engineering guidance (2016) [TV-REF-009].
+The delimitation of the system of interest and the identification of its interfaces are also addressed by INCOSE (2023) and NASA's systems engineering guidance (2016).
 
 ### Key idea
 
@@ -464,7 +464,7 @@ A diagram should therefore be read in relation to its purpose, scope and legend.
 
 The supporting diagram in this section uses a simplified water supply network to distinguish physical flows, information and control signals, and selected external dependencies. It is not an engineering drawing and does not attempt to represent every possible relationship in a real installation.
 
-For further discussion of relationships and feedback, see Meadows (2008) [TV-REF-007]; INCOSE (2023) [TV-REF-008] also provides a systems-engineering perspective on these concepts.
+For further discussion of relationships and feedback, see Meadows (2008); INCOSE (2023) also provides a systems-engineering perspective on these concepts.
 
 ### Key idea
 
@@ -778,7 +778,7 @@ A technical improvement becomes meaningful when related to the outcomes the syst
 
 Likewise, an improvement to the whole need not maximise every indicator. It may consist of reaching a defensible balance among different outcomes, constraints and needs. Making these trade-offs explicit allows alternatives to be compared without presenting one particular preference as a universal solution.
 
-The evaluation of alternatives and decision analysis in systems engineering are developed, among other sources, in NASA (2016, §6.8) [TV-REF-009].
+The evaluation of alternatives and decision analysis in systems engineering are developed, among other sources, in NASA (2016, §6.8).
 
 ### Key idea
 
@@ -842,8 +842,8 @@ The next chapter will examine transformation in relation to system capability: h
 
 ## References and Further Reading
 
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/ [TV-REF-007]
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290 [TV-REF-008]
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761 [TV-REF-009]
+- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/
+- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761
 
 These sources provide complementary foundations and further reading. They do not imply that every working definition or editorial distinction in this chapter is prescribed by the cited publications.
