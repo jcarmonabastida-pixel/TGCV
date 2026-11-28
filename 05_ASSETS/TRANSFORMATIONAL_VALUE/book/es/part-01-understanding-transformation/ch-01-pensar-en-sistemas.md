@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.13
+version: 1.14
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -569,7 +569,7 @@ Elige un sistema que conozcas. Define primero la frontera y el propósito de tu 
 
 ### Describir no es reproducir toda la realidad
 
-Una descripción de un sistema no es el sistema mismo. Es una representación selectiva construida deliberadamente para comprender determinados aspectos de él, responder a una pregunta o apoyar una tarea. En este capítulo utilizamos el término **modelo** en este sentido amplio: puede adoptar la forma de un texto, un diagrama, una tabla, un conjunto de variables o un modelo matemático o computacional. No tiene que estar expresado mediante ecuaciones ni implementado en un programa para funcionar como modelo.
+Una descripción de un sistema no es el sistema mismo. Es una representación selectiva construida deliberadamente para comprender determinados aspectos de él, responder a una pregunta o apoyar una tarea. En este capítulo utilizamos el término **modelo** en este sentido amplio: puede adoptar la forma de un texto, un diagrama, una tabla, un conjunto de variables o un modelo matemático o computacional. No tiene que estar expresado mediante ecuaciones ni implementado en un programa para funcionar como modelo. En este sentido, el modelo es la construcción conceptual que organiza los aspectos seleccionados; un texto, diagrama, tabla o conjunto de ecuaciones es una forma de describirlo o expresarlo. Una representación concreta puede mostrar solo una parte del modelo y no tiene por qué recoger todas sus dimensiones.
 
 Toda representación selecciona qué mostrar y qué dejar fuera. Incluso una descripción muy detallada simplifica la realidad: no incluye todos los elementos, relaciones, estados, acontecimientos y condiciones posibles. Esto no la convierte automáticamente en una descripción deficiente. La cuestión es si las decisiones de simplificación son adecuadas para el propósito del análisis y si sus límites se hacen explícitos.
 
@@ -606,13 +606,13 @@ Para construir un modelo podemos utilizar valores de entrada o parámetros cuyo 
 
 Por ejemplo, el caudal medido en un punto de la red es un valor observado; la demanda futura puede ser una estimación; la capacidad nominal de una bomba puede proceder de su especificación técnica; y considerar que la bomba estará disponible durante todo el periodo de análisis constituye un supuesto.
 
-Los supuestos son condiciones que adoptamos para poder analizar. Algunos simplifican la complejidad; otros fijan condiciones de partida o establecen relaciones cuando no contamos con información suficiente. Deben distinguirse tanto de los hechos observados como de la incertidumbre cuantificada: esta última expresa un rango o distribución de valores posibles, no una condición que damos simplemente por válida.
+Los supuestos son condiciones que adoptamos para poder analizar. Algunos simplifican la complejidad; otros fijan condiciones de partida o establecen relaciones cuando no contamos con información suficiente. Deben distinguirse tanto de los hechos observados como de la incertidumbre cuantificada: esta última expresa un rango o distribución de valores posibles, no una condición que damos simplemente por válida. También pueden existir premisas que influyen en el análisis sin haber sido identificadas ni examinadas conscientemente. Conviene hacerlas visibles: algunas podrán confirmarse como supuestos explícitos, mientras que otras requerirán información adicional o investigación antes de aceptarse.
 
 Por ejemplo, un análisis de la red podría suponer que la demanda permanece constante durante un intervalo, que determinados equipos están disponibles o que las características de las tuberías no cambian durante el periodo estudiado. Estos supuestos pueden ser razonables para una pregunta concreta y un horizonte temporal limitado, pero dejarían de serlo en otras circunstancias.
 
 Si no sabemos si una bomba estará disponible, debemos registrar esa condición como desconocida o formular explícitamente un supuesto. No podemos presentarla como un dato confirmado simplemente porque el modelo necesite una condición de partida.
 
-Conviene registrar los supuestos que puedan influir en los resultados, explicar por qué se adoptan y señalar bajo qué condiciones dejarían de ser aceptables. Cuando sea posible, podemos comprobar cómo cambian las conclusiones al modificar los supuestos más relevantes.
+Conviene registrar los supuestos que puedan influir en los resultados, explicar por qué se adoptan y señalar bajo qué condiciones dejarían de ser aceptables. Para que puedan examinarse y revisarse, resulta útil documentar cómo se formula cada supuesto, por qué se adopta, a qué parte del análisis y a qué condiciones se aplica, y qué información o cambio podría llevar a revisarlo. Cuando sea posible, podemos comprobar cómo cambian las conclusiones al modificar los supuestos más relevantes.
 
 ### Omisiones: lo que el modelo no representa
 
@@ -628,7 +628,7 @@ Dejar fuera deliberadamente un detalle irrelevante para la pregunta puede hacer 
 
 Imaginemos que un modelo representa las bombas, tuberías y depósitos de una red, pero no incluye la dependencia de las estaciones respecto al suministro eléctrico. Puede describir adecuadamente ciertos comportamientos hidráulicos en condiciones normales y, sin embargo, resultar insuficiente para analizar la continuidad del servicio durante un apagón.
 
-Por eso, además de preguntar qué incluye una representación, debemos preguntar qué no incluye y qué consecuencias puede tener esa ausencia. Una omisión se vuelve especialmente relevante cuando podría cambiar la interpretación, las decisiones o las conclusiones del análisis.
+Por eso, además de preguntar qué incluye una representación, debemos preguntar qué no incluye y qué consecuencias puede tener esa ausencia. Una omisión se vuelve especialmente relevante cuando incorporar el aspecto excluido podría cambiar la interpretación, los resultados, las decisiones o las conclusiones del análisis, o modificar las condiciones bajo las que el modelo puede utilizarse. La pregunta práctica no es si se ha omitido algo —toda representación lo hace—, sino si esa ausencia puede alterar lo que razonablemente podemos inferir o decidir.
 
 ### Adecuación y límites de uso
 
@@ -653,7 +653,7 @@ Un modelo no debe considerarse definitivo. Puede necesitar ajustes cuando cambia
 
 Si el objetivo pasa de estudiar el flujo de agua a evaluar la resiliencia del servicio, quizá debamos incorporar dependencias energéticas, capacidades de recuperación, personal, procedimientos y coordinación con proveedores. No se trata simplemente de añadir detalle: cambia qué aspectos son relevantes para responder a la nueva pregunta.
 
-También puede ser necesario mantener varias representaciones complementarias. Un modelo hidráulico y otro socio-técnico pueden describir dimensiones diferentes de la misma infraestructura. Antes de combinarlos conviene comprobar que sus fronteras, supuestos, horizontes temporales, terminología y niveles de detalle son compatibles. De lo contrario, la combinación puede crear una apariencia de coherencia entre representaciones que cubren alcances distintos o se apoyan en decisiones incompatibles.
+También puede ser necesario mantener varias representaciones complementarias. Un modelo hidráulico y otro socio-técnico pueden describir dimensiones diferentes de la misma infraestructura. Antes de combinarlos conviene comprobar que sus fronteras, supuestos, horizontes temporales, terminología, unidades de medida, referencias temporales y niveles de detalle son compatibles, y que las relaciones representadas se refieren a aspectos del sistema que pueden conectarse de forma coherente. De lo contrario, la combinación puede crear una apariencia de coherencia entre representaciones que cubren alcances distintos o se apoyan en decisiones incompatibles. Reunir varios modelos no garantiza, por sí solo, una descripción más completa ni más consistente.
 
 ### Idea clave
 
