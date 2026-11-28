@@ -29,7 +29,7 @@ The delimitation that establishes which elements, relationships, processes and a
 
 The boundary is purpose-dependent and may be revised when relevant dependencies or interfaces become apparent.
 
-No approved synonyms are currently recorded for this entry.
+No accepted synonyms have been established; review of possible synonyms remains pending.
 
 ## First explanation in the book
 
