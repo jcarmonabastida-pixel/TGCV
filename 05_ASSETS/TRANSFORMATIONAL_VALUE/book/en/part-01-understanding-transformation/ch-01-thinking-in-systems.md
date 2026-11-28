@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.14
+version: 1.15
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -677,7 +677,7 @@ Component optimisation remains necessary. The problem arises when local performa
 
 **Local optimisation** seeks to improve one or more criteria for a component or subsystem. **System-level reasoning** examines the consequences of decisions for the relevant whole, its dependencies and the environment insofar as these matter to the decision.
 
-System-level reasoning does not necessarily mean solving a mathematical global optimisation problem. Nor does it imply that every criterion can be maximised at the same time: some criteria may conflict.
+System-level reasoning does not necessarily mean solving a mathematical global optimisation problem. Above all, it is a perspective for analysis and decision-making that considers relevant consequences for the whole and connected levels, even when it is not possible to define a single objective function or calculate a global optimum. Nor does it imply that every criterion can be maximised at the same time: some criteria may conflict.
 
 | Decision focus | Main question | Risk if considered in isolation |
 |---|---|---|
@@ -697,9 +697,9 @@ The point is not always to choose the broadest level. It is to select the level 
 >
 > An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 
-A **constraint** is a condition that limits available alternatives, performance or possible outcomes. A **bottleneck** is an element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified. Some constraints may not be the dominant limiting factor, and a bottleneck may shift as the system configuration changes.
+A **constraint** is a condition that limits available alternatives, actions or operating conditions, or the performance and outcomes that may be achieved. A **bottleneck** is an element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Not every constraint is therefore a bottleneck: identifying one requires specifying the outcome being considered and the conditions under which it is assessed. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 
-Local improvements may change the operating conditions of other parts, including parts that are not directly modified. Through relationships, interfaces and dependencies, they may alter flows, loads, resource distribution or coordination requirements. These effects may create benefits, costs or new trade-offs; they may also produce synergies and should not automatically be assumed to be negative.
+Local improvements may change the operating conditions of other parts, including parts that are not directly modified. Through relationships, interfaces and dependencies, they may alter flows, loads, resource distribution or coordination requirements. These effects may propagate among parts of the system and create benefits, costs or new trade-offs; they may also produce synergies. An intervention may ease one limitation and make another more visible, change how effects are distributed or improve several aspects of performance at once. Interdependencies should not be assumed to produce negative effects, nor should every improvement be assumed to shift a limitation.
 
 In the water network, increasing pumping capacity may ease a limitation at the station and make the capacity of a pipe, valve or storage tank more significant. It may also improve supply in one area while increasing energy consumption or maintenance needs. The effect depends on the configuration and relationships among the parts.
 
@@ -727,7 +727,7 @@ When comparing alternatives, it is useful to distinguish:
 - **Performance objectives:** outcomes that a decision seeks to achieve or improve, allowing for different degrees of attainment.
 - **Preferences:** criteria used to compare alternatives that meet the applicable requirements but involve different trade-offs.
 
-These categories are not interchangeable. Failure to meet an applicable mandatory requirement cannot simply be compensated for by better results on other indicators. Whether a requirement is mandatory depends on the decision framework and relevant conditions.
+These categories are not interchangeable. Requirements are assessed against their acceptance criteria and the conditions under which they apply; objectives allow different degrees of attainment to be evaluated; and preferences help rank admissible alternatives according to the importance assigned to particular attributes. A preference should not implicitly become a mandatory requirement during comparison. Failure to meet an applicable mandatory requirement cannot simply be compensated for by better results on other indicators. Whether a requirement is mandatory depends on the decision framework and relevant conditions.
 
 For example, maintaining high pressure may help supply certain areas but increase leakage losses and energy use. Reducing maintenance costs may improve a short-term financial indicator while increasing the risk of future interruptions. A decision requires making explicit the outcomes sought, the constraints that must be respected and the trade-offs that are acceptable.
 
@@ -737,7 +737,8 @@ When assessing an intervention, it is useful to distinguish among:
 
 - **Direct effects:** consequences occurring in the element or subsystem being changed.
 - **Indirect effects:** consequences arising elsewhere in the system through relationships, interfaces or dependencies.
-- **Unintended effects:** consequences that harm relevant outcomes or create risks that were not anticipated, whether direct or indirect.
+- **Undesirable effects:** consequences considered unfavourable in relation to relevant outcomes or criteria, whether direct or indirect and whether anticipated or not.
+- **Unanticipated effects:** consequences that were not anticipated, whether favourable, unfavourable or neutral.
 
 These categories can overlap. An unintended effect may be direct or indirect. Analysis can identify plausible consequences, but it cannot guarantee that every effect will be anticipated; subsequent observation may reveal additional effects.
 
@@ -755,7 +756,7 @@ These horizons are analytical references, not universal time intervals. Their du
 
 System-level reasoning does not require analysing every possible element, relationship and consequence. It requires identifying and examining those relevant to the decision. To determine the necessary depth and breadth, consider the importance of the outcomes affected, the magnitude and likelihood of potential consequences, uncertainty in the available information, the reversibility of the intervention and the consequences of an incorrect decision.
 
-The analysis should be proportionate to the importance and risk of the decision. It should also make explicit the boundary and scope considered, as well as the uncertainties that remain unresolved. A minor intervention may require a simple check; a critical change may call for broader analysis and more rigorous testing. Widening the boundary does not always improve an analysis: it should be done when it provides information relevant to the decision.
+The analysis should be proportionate to the importance and risk of the decision. It should also make explicit the boundary and scope considered, as well as the uncertainties that remain unresolved. A minor intervention may require a simple check; a critical change may call for broader analysis and more rigorous testing. Widening the boundary does not always improve an analysis: it should be done when it provides information relevant to the decision. After the intervention, it is useful to compare observed outcomes with expected ones, review the assumptions that shaped the evaluation and identify emerging effects. The depth of this check should be proportionate to the importance of the outcomes, the risk involved and the reversibility of the decision.
 
 ### Reasoning at system level
 
