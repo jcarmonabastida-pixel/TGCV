@@ -684,13 +684,13 @@ No se trata de elegir siempre el nivel más amplio. Se trata de seleccionar el n
 
 ### Restricciones, cuellos de botella e interdependencias
 
-> **Definición — TV-TERM-013: Cuello de botella**
->
-> Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
-
 > **Definición — TV-TERM-012: Restricción**
 >
 > Condición, límite o regla, de origen interno o externo al sistema, que reduce las alternativas, acciones o condiciones de operación disponibles, o limita el rendimiento o los resultados que pueden alcanzarse en una situación determinada. Su efecto debe interpretarse en relación con el propósito y las condiciones del análisis.
+
+> **Definición — TV-TERM-013: Cuello de botella**
+>
+> Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
 Una **restricción** es una condición que limita las alternativas disponibles, el rendimiento o los resultados posibles. Un **cuello de botella** es un elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento. Puede haber restricciones que no sean el factor limitante dominante, y un cuello de botella puede desplazarse cuando cambia la configuración del sistema.
 
@@ -702,17 +702,17 @@ Por ello, conviene identificar qué elementos y funciones pueden verse afectados
 
 ### Requisitos, objetivos de rendimiento y preferencias
 
-> **Definición — TV-TERM-016: Preferencia**
+> **Definición — TV-TERM-014: Requisito**
 >
-> Criterio o prioridad que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables. Las preferencias pueden tener distinta importancia, ser cualitativas o cuantificables y entrar en conflicto entre sí, dando lugar a compromisos entre alternativas. Por sí mismas, no constituyen necesariamente condiciones obligatorias de aceptación.
+> Condición, capacidad o característica especificada que una solución, sistema o alternativa debe satisfacer para considerarse aceptable dentro de un marco de decisión determinado, de acuerdo con los criterios de aceptación aplicables.
 
 > **Definición — TV-TERM-015: Objetivo de rendimiento**
 >
 > Resultado o nivel de rendimiento que se pretende alcanzar o mejorar en un sistema, solución o alternativa. Su grado de consecución puede evaluarse mediante criterios o indicadores apropiados y variar entre alternativas, sin que el objetivo constituya necesariamente una condición obligatoria de aceptación.
 
-> **Definición — TV-TERM-014: Requisito**
+> **Definición — TV-TERM-016: Preferencia**
 >
-> Condición, capacidad o característica especificada que una solución, sistema o alternativa debe satisfacer para considerarse aceptable dentro de un marco de decisión determinado, de acuerdo con los criterios de aceptación aplicables.
+> Criterio o prioridad que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables. Las preferencias pueden tener distinta importancia, ser cualitativas o cuantificables y entrar en conflicto entre sí, dando lugar a compromisos entre alternativas. Por sí mismas, no constituyen necesariamente condiciones obligatorias de aceptación.
 
 El rendimiento de un sistema rara vez se resume en una única medida. Una red de agua puede evaluarse por la continuidad del suministro, la calidad, la presión, el consumo energético, los costes de operación, el tiempo de recuperación y los efectos ambientales. Mejorar un criterio puede perjudicar otro.
 
