@@ -76,7 +76,7 @@ A efectos de este libro, utilizaremos la siguiente definición:
 
 > Un sistema es un conjunto delimitable de elementos relacionados y organizados que interactúan o mantienen dependencias relevantes, y cuyo comportamiento puede comprenderse considerando tanto sus elementos como las relaciones entre ellos, dentro de un contexto y durante un periodo determinados.
 
-Esta definición es una herramienta introductoria de trabajo, no una definición universal aplicable sin matices a todas las disciplinas. Que el sistema sea delimitable no significa que tenga una frontera única, natural o invariable: la delimitación depende del propósito y de la pregunta que orientan el análisis, como veremos en la sección siguiente. Nos permite orientar el análisis hacia cuatro aspectos:
+Esta definición es una herramienta introductoria de trabajo, no una definición universal aplicable sin matices a todas las disciplinas. Que el sistema sea delimitable no significa que tenga una frontera única, natural o invariable: la delimitación depende del propósito y de la pregunta que orientan el análisis, como veremos en la sección siguiente. Esta definición permite orientar el análisis hacia cuatro aspectos:
 
 - **Elementos:** las partes, entidades o componentes que distinguimos como relevantes para el sistema de interés.
 - **Organización:** la configuración mediante la que esos elementos se disponen y coordinan.
@@ -93,9 +93,9 @@ No es necesario que todos los elementos interactúen directamente ni que el sist
 
 Conviene distinguir el **sistema de interés** de la **unidad de análisis** y de la **perspectiva analítica**.
 
-El sistema de interés es el sistema concreto que queremos comprender. La unidad de análisis indica sobre qué realizamos observaciones o análisis: puede ser el sistema completo, un subsistema, un actor o una interacción. La perspectiva analítica es el enfoque desde el que lo examinamos, por ejemplo, funcional, operativo, organizativo o temporal.
+El sistema de interés es el sistema concreto que queremos comprender. La unidad de análisis identifica la entidad o el nivel sobre el que se realizan las observaciones o el análisis: puede ser el sistema completo, un subsistema, un actor o una interacción. La perspectiva analítica es el enfoque desde el que lo examinamos, por ejemplo, funcional, operativo, organizativo o temporal.
 
-Así, podemos estudiar una red de agua como sistema de interés y centrar una investigación en una estación de bombeo como unidad de análisis. También podemos examinar esa misma red desde una perspectiva hidráulica, energética, organizativa o de continuidad del servicio. Estas elecciones no cambian necesariamente el sistema de interés, pero sí determinan qué aspectos observamos y qué conclusiones podemos sostener.
+Así, podemos estudiar una red de agua como sistema de interés y centrar la investigación en una estación de bombeo, que sería la unidad de análisis. También podemos examinar esa misma red desde una perspectiva hidráulica, energética, organizativa o de continuidad del servicio. Estas elecciones no cambian necesariamente el sistema de interés, pero sí determinan qué aspectos observamos y qué conclusiones podemos sostener.
 
 ### Comportamiento del sistema y comportamiento emergente
 
@@ -105,7 +105,7 @@ Así, podemos estudiar una red de agua como sistema de interés y centrar una in
 
 El **comportamiento del sistema** comprende las pautas de funcionamiento, respuestas o cambios que podemos observar o inferir. El **comportamiento emergente** es un caso más específico: surge de las interacciones entre los elementos y de la organización del conjunto, y no puede explicarse adecuadamente examinando cada elemento por separado.
 
-Por ejemplo, una variación de presión en una tubería puede explicarse en gran medida por las condiciones locales. En cambio, la capacidad de una red para mantener el suministro en distintas zonas durante un aumento de demanda puede depender de la interacción entre depósitos, bombas, conexiones, controles y patrones de consumo. No debemos llamar emergente a cualquier comportamiento del sistema: el término resulta útil cuando la organización y las interacciones del conjunto son esenciales para explicar el fenómeno.
+Por ejemplo, una variación de presión en una tubería puede explicarse en gran medida por las condiciones locales. En cambio, la capacidad de una red para mantener el suministro en distintas zonas durante un aumento de demanda puede depender de la interacción entre depósitos, bombas, conexiones, controles y patrones de consumo. No debemos calificar de emergente cualquier comportamiento del sistema: el término resulta útil cuando la organización y las interacciones del conjunto son esenciales para explicar el fenómeno.
 
 ### El alcance del concepto de sistema
 
@@ -115,7 +115,7 @@ También podemos utilizar sistemas conceptuales como representaciones o construc
 
 ### Por qué importa el conjunto
 
-Las propiedades de los componentes siguen siendo importantes, pero su contribución depende de la configuración en la que operan. En la red de agua, la capacidad nominal de una bomba o el diámetro de una tubería no bastan para determinar el servicio que recibe cada zona. También importan la topología de la red, la localización y el momento de la demanda, las condiciones de presión y caudal, las reglas de operación y las dependencias de energía y control.
+Las propiedades de los componentes siguen siendo importantes, pero su contribución depende de la configuración en la que operan. En la red de agua, la capacidad nominal de una bomba o el diámetro de una tubería no bastan para determinar el servicio que recibe cada zona. También importan la topología de la red, la localización de la demanda y el momento en que se produce, las condiciones de presión y caudal, las reglas de operación y las dependencias de energía y control.
 
 Una descripción inicial debería responder, al menos, a tres preguntas:
 
@@ -125,7 +125,7 @@ Una descripción inicial debería responder, al menos, a tres preguntas:
 
 La primera pregunta ayuda a construir un inventario. Las otras dos permiten empezar a explicar el funcionamiento del conjunto.
 
-Como lecturas complementarias para ampliar la perspectiva de pensamiento sistémico y su relación con la ingeniería de sistemas, pueden consultarse Meadows (2008) e INCOSE (2023).
+Como lecturas complementarias para profundizar en el pensamiento sistémico y en su relación con la ingeniería de sistemas, pueden consultarse Meadows (2008) e INCOSE (2023).
 
 ### Idea clave
 
