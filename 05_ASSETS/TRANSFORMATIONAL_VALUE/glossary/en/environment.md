@@ -29,7 +29,7 @@ The set of elements, systems and conditions outside the selected boundary that i
 
 Chapter 1 editorial convention: the term is used in a specific operational distinction from context; this distinction is not claimed to be universal across disciplines.
 
-No approved synonyms are currently recorded for this entry.
+No accepted synonyms have been established; review of possible synonyms remains pending.
 
 ## First explanation in the book
 
