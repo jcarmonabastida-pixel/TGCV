@@ -29,7 +29,7 @@ Exclusión consciente de un elemento, relación, proceso o aspecto conocido o re
 
 Distingue la omisión deliberada de la información desconocida, no disponible o aún no examinada; la ausencia en un modelo no demuestra inexistencia.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
