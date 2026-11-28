@@ -27,9 +27,14 @@ Condición, capacidad o característica especificada que una solución, sistema 
 
 ## Distinción y uso
 
-El carácter obligatorio de un requisito depende del marco de decisión y de las condiciones aplicables; un mejor rendimiento en otros aspectos no compensa automáticamente el incumplimiento de un requisito obligatorio.
+- Un requisito establece una condición, capacidad o característica que debe satisfacerse para que una solución o alternativa sea aceptable según el marco de decisión y los criterios aplicables.
+- Su carácter obligatorio depende del marco de decisión y de las condiciones pertinentes; no debe suponerse que todo requisito tiene idéntico carácter normativo.
+- Un objetivo de rendimiento expresa un resultado o nivel que se pretende alcanzar o mejorar y admite distintos grados de consecución; no constituye necesariamente una condición de aceptación.
+- Una preferencia permite comparar alternativas que cumplen los requisitos aplicables, pero presentan compromisos diferentes.
+- El incumplimiento de un requisito obligatorio aplicable no queda compensado automáticamente por un rendimiento superior en otros indicadores.
+- Un requisito expresa una condición de aceptación; una restricción delimita las alternativas, acciones o condiciones disponibles.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
