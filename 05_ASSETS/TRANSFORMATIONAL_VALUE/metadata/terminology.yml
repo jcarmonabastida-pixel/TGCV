@@ -339,20 +339,29 @@ terms:
       en: []
       review_status: pending
     avoid_or_distinctions:
-      es: []
-      en: []
-      review_status: pending
+      es:
+        - "Distinguir la omisión deliberada de la información desconocida o no disponible: la primera supone excluir conscientemente algo conocido o reconocido; la segunda no implica una decisión de exclusión."
+        - "La ausencia de un elemento, relación o proceso en una descripción o modelo no demuestra que no exista ni que carezca de efectos sobre el sistema."
+        - "Distinguir la omisión de un supuesto: omitir un aspecto no equivale a adoptar una proposición sobre ese aspecto para construir, utilizar o interpretar un modelo."
+        - "Una omisión puede estar justificada por el propósito, alcance o nivel de detalle del trabajo; cuando pueda afectar a la interpretación de los resultados, debe hacerse explícita."
+        - "Distinguir la omisión de la frontera del sistema: la frontera delimita qué se considera dentro o fuera del sistema de interés; la omisión determina qué aspecto conocido no se representa en una descripción, análisis o modelo."
+      en:
+        - "Distinguish deliberate omission from unknown or unavailable information: the former involves consciously excluding something known or recognised; the latter does not imply a decision to exclude it."
+        - "The absence of an element, relationship or process from a description or model does not demonstrate that it does not exist or has no effects on the system."
+        - "Distinguish omission from an assumption: omitting an aspect is not the same as adopting a proposition about that aspect for constructing, using or interpreting a model."
+        - "An omission may be justified by the purpose, scope or level of detail of the work; where it may affect the interpretation of results, it should be made explicit."
+        - "Distinguish omission from the system boundary: the boundary determines what is considered inside or outside the system of interest; omission determines which known aspect is not represented in a description, analysis or model."
+      review_status: author_approved
     first_use_guidance:
-      es: "Introducir y explicar el término en §1.7, siguiendo el bloque de definición y el contexto del manuscrito; no añadir distinciones terminológicas no aprobadas."
-      en: "Introduce and explain the term in §1.7, following the definition block and manuscript context; do not add unapproved terminological distinctions."
+      es: "Introducir y explicar el término en §1.7, siguiendo el bloque de definición y el contexto del manuscrito. Distinguirlo de información desconocida o no disponible, inexistencia, supuesto y frontera del sistema, sin convertir estas distinciones en definiciones equivalentes."
+      en: "Introduce and explain the term in §1.7, following the definition block and manuscript context. Distinguish it from unknown or unavailable information, non-existence, assumptions and the system boundary without treating these distinctions as equivalent definitions."
     source_and_review:
       source: "Chapter 1, §1.7"
       historical_definition_review: "Previously recorded as author-approved in review log §5.78."
-      metadata_review_status: pending_author_review
-    related_terms: [TV-TERM-010]
+      metadata_review_status: author_approved
+    related_terms: [TV-TERM-003, TV-TERM-010]
     status: draft
-    notes: "Chapter 1. Distinguish from information that is unknown, unavailable or not yet examined; absence from a model does not establish non-existence."
-
+    notes: "Chapter 1. Preserve the distinction between deliberate exclusion and lack of knowledge or availability; absence from a model does not establish non-existence."
   - term_id: TV-TERM-012
     concept: constraint
     preferred:
