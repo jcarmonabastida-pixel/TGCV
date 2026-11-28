@@ -2351,3 +2351,23 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.99 — Author approval and terminology-record completion for TV-TERM-012
+
+**Decision:** the author approved the treatment of TV-TERM-012 — Restricción / Constraint, retaining the canonical bilingual definition already present in the terminology register.
+
+**Conceptual distinctions preserved:**
+- A constraint reduces available alternatives, actions or operating conditions; its effect is interpreted in relation to the purpose and conditions of the analysis.
+- A constraint is not necessarily a bottleneck; a bottleneck significantly limits system performance relative to a specified outcome and conditions.
+- A constraint defines what is possible, whereas a requirement states a condition that must be met for a solution to be acceptable.
+- A preference guides a choice but does not necessarily exclude alternatives.
+- A constraint conditions the system or decision, whereas an assumption is a proposition adopted for constructing, using or interpreting a model.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.8.
+- Recorded the author-approved treatment in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
