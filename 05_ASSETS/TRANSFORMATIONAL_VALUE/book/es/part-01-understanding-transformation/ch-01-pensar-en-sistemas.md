@@ -76,7 +76,7 @@ A efectos de este libro, utilizaremos la siguiente definición:
 
 > Un sistema es un conjunto delimitable de elementos relacionados y organizados que interactúan o mantienen dependencias relevantes, y cuyo comportamiento puede comprenderse considerando tanto sus elementos como las relaciones entre ellos, dentro de un contexto y durante un periodo determinados.
 
-Esta definición es una herramienta introductoria de trabajo, no una definición universal aplicable sin matices a todas las disciplinas. Nos permite orientar el análisis hacia cuatro aspectos:
+Esta definición es una herramienta introductoria de trabajo, no una definición universal aplicable sin matices a todas las disciplinas. Que el sistema sea delimitable no significa que tenga una frontera única, natural o invariable: la delimitación depende del propósito y de la pregunta que orientan el análisis, como veremos en la sección siguiente. Nos permite orientar el análisis hacia cuatro aspectos:
 
 - **Elementos:** las partes, entidades o componentes que distinguimos como relevantes para el sistema de interés.
 - **Organización:** la configuración mediante la que esos elementos se disponen y coordinan.
