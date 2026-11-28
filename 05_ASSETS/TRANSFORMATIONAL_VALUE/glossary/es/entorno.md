@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-004
 language_pair_id: TV-TERM-004
-title: "entorno"
+title: "Entorno"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Conjunto de elementos, sistemas y condiciones situados fuera de la frontera seleccionada que interactúan con el sistema de interés, influyen en él o reciben sus efectos."
+summary: "Definición canónica de entorno."
 concepts: []
 related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-005]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# entorno
+# Entorno
 
 ## Definición
 
@@ -27,7 +27,7 @@ Conjunto de elementos, sistemas y condiciones situados fuera de la frontera sele
 
 ## Distinción y uso
 
-Chapter 1 editorial convention. The term is used in a specific operational distinction from context; this distinction is not claimed to be universal across disciplines.
+Convención editorial del capítulo 1: se utiliza el término para distinguir operativamente el entorno del contexto; esta distinción no se presenta como universal entre disciplinas.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
