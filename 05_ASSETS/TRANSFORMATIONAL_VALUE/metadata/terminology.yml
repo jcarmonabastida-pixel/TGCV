@@ -97,6 +97,25 @@ terms:
     definition:
       es: "Conjunto de circunstancias, relaciones y condiciones relevantes que permiten situar y comprender el problema, propósito o situación objeto de análisis. Puede incluir actores, otros sistemas y condiciones de operación, tanto dentro como fuera de la frontera del sistema de interés."
       en: "The set of relevant circumstances, relationships and conditions that provide the setting for understanding the problem, purpose or situation being analysed. It may include actors, other systems and operating conditions, both inside and outside the boundary of the system of interest."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No utilizar contexto como sinónimo de entorno: contexto permite situar e interpretar el problema, propósito o situación analizada."
+        - "No reducir el contexto a los factores externos; puede incluir actores, sistemas y condiciones dentro y fuera de la frontera del sistema de interés."
+        - "La separación terminológica respecto de entorno es una convención editorial de este libro, no una distinción universal entre disciplinas."
+      en:
+        - "Do not use context as a synonym for environment: context provides the setting for interpreting the problem, purpose or situation being analysed."
+        - "Do not reduce context to external factors; it may include actors, systems and conditions both inside and outside the system-of-interest boundary."
+        - "The terminological distinction from environment is an editorial convention of this book, not a universal disciplinary distinction."
+    first_use_guidance:
+      es: "Introducir en §1.2 como el conjunto de circunstancias, relaciones y condiciones relevantes para situar y comprender el problema, propósito o situación analizada. Aclarar que puede incluir factores internos y externos a la frontera del sistema y distinguirlo del entorno según la convención editorial del libro."
+      en: "Introduce in §1.2 as the set of relevant circumstances, relationships and conditions for situating and understanding the problem, purpose or situation being analysed. Clarify that it may include factors both inside and outside the system boundary, and distinguish it from environment according to the book's editorial convention."
+    source_and_review:
+      source: "Chapter 1, §1.2"
+      review_status: author_approved
     related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-004]
     status: draft
     notes: "Chapter 1 editorial convention. Preserve the distinction from environment without implying that it is universally standardised."
