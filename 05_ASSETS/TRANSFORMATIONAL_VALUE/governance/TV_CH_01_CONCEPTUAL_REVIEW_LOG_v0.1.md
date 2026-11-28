@@ -2279,3 +2279,18 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.95 — Author approval and terminology-record completion for TV-TERM-007
+
+**Decision:** the author approved the proposed treatment of TV-TERM-007 — Capacidad del sistema / System capability.
+
+**Source alignment correction:** the initial review proposal indicated §1.3 as the first explanation. Inspection of the Chapter 1 manuscript and Detailed TOC confirms that TV-TERM-007 is introduced and defined in §1.4, “Actores, capacidades, recursos y dependencias” / “Actors, capabilities, resources and dependencies”. The terminology record and glossary references therefore retain §1.4. This corrects the proposed locator without changing the approved conceptual treatment.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions: system-level capability versus individual element/component capability; capability versus resources and individual competencies; conditional exercise and availability; and capability versus observed performance.
+- Added first-use guidance for Chapter 1 §1.4 in both languages and recorded the source and author-review status.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
