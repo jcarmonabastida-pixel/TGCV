@@ -316,7 +316,7 @@ Think of an installation or service you know. Choose one of its elements and dis
 
 ### Who takes part, and what makes their contribution possible?
 
-So far, we have described a system in terms of its elements, states and behaviours. In many real-world systems—particularly those combining technology, people and organisations—we also need to understand who takes part, what they can do, which means they can draw on and what other contributions their activities rely on.
+So far, we have described a system in terms of its elements, states and behaviours. In many real-world systems—particularly those combining technology, people and organisations—we also need to understand who takes part, what they can do, what resources they can draw on and what other contributions their activities rely on.
 
 A water supply network illustrates this well. Its operation requires infrastructure and equipment, but it also relies on operators who monitor the installation, maintenance personnel who respond to incidents, decision-makers who authorise action, and organisations that provide energy, materials or specialist services. The physical infrastructure alone cannot explain how the service is sustained.
 
@@ -340,7 +340,7 @@ In a general sense, a **capability** is the ability or possibility to perform an
 
 Three related ideas should be distinguished. **Competence** refers to the knowledge and skills a person or organisation has to perform an activity. **Capability** also takes into account the means and conditions required to perform it. **Effective availability** is not a separate capability; it is a condition for exercising a particular capability. It indicates whether that capability can actually be exercised at a given time and in a given context, considering factors such as authority, access, resources, workload and operational state.
 
-For example, a technician may have the knowledge and skills needed to repair a pump but lack authorisation or the required tools. The technician has the competence, but does not have the conditions needed to exercise that capability effectively at that time.
+For example, a technician may have the knowledge and skills needed to repair a pump but lack authorisation or the required tools. The technician has the necessary competence but lacks the conditions needed to exercise that capability effectively at that time.
 
 We should also distinguish between the capability of an individual element and **system capability**. An operator may interpret signals, a pump may move water and a control system may regulate its operation. Yet maintaining service continuity may require these contributions to be combined and coordinated through suitable procedures, interfaces, resources and operating conditions. System-level capability is not simply the sum of individual capabilities: it depends on how the elements are integrated and coordinated.
 
@@ -372,7 +372,7 @@ A **constraint** should also be distinguished from a dependency. A dependency id
 
 Actors, capabilities, resources and dependencies describe complementary dimensions of how an activity is sustained within a system. It is not enough for each element to exist separately: the necessary contributions must be available and coordinated under suitable conditions.
 
-Imagine a failure in a main water pipe. Detecting it may require sensors and monitoring systems; interpreting it requires people with technical knowledge; planning the intervention requires decision-makers with the authority to act; and carrying out the repair requires tools, spare parts, access and time. The response depends on the required competence and capability being effectively available, resources being mobilisable and dependencies being satisfied.
+Imagine a failure in a main water pipe. Detecting it may require sensors and monitoring systems; interpreting it requires people with technical knowledge; planning the intervention requires decision-makers with the authority to act; and carrying out the repair requires tools, spare parts, access and time. The response depends on the required competencies and capabilities being effectively available, resources being mobilisable and dependencies being satisfied.
 
 To understand the system's operational capability, we need to ask which activities it can perform, which actors take part, which individual and collective capabilities are required, what resources are available, which contributions or conditions are needed, and which constraints shape the response.
 
@@ -381,7 +381,7 @@ To understand the system's operational capability, we need to ask which activiti
 When analysing a system involving people or organisations, it may be useful to record:
 
 - which actors are involved, where they are located in relation to the boundary and what roles they perform;
-- which competences and capabilities matter to the activities under study;
+- which competencies and capabilities matter to the activities under study;
 - whether those capabilities are effectively available under the operating conditions being considered;
 - which resources the activities require, which exist and which can be mobilised;
 - which contributions, services or conditions the activities depend on;
@@ -391,7 +391,7 @@ This does not mean producing an organisation chart or exhaustive resource invent
 
 ### Key idea
 
-A system's operation may depend on the actors involved, the competences and capabilities they can bring to bear, the resources available and the dependencies and constraints that shape their actions. System-level capability arises from integrating and coordinating these contributions, not merely adding them together.
+A system's operation may depend on the actors involved, the competencies and capabilities they can bring to bear, the resources available and the dependencies and constraints that shape their actions. System-level capability arises from integrating and coordinating these contributions, not merely adding them together.
 
 ### Reflection
 
