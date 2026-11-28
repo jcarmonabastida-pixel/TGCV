@@ -29,7 +29,7 @@ Delimitación que establece qué elementos, relaciones, procesos y aspectos se c
 
 La frontera depende del propósito y puede revisarse cuando se hacen visibles dependencias o interfaces relevantes.
 
-No se han registrado sinónimos aprobados para esta entrada.
+No se han establecido sinónimos aceptados; la revisión de posibles sinónimos sigue pendiente.
 
 ## Primera explicación en el libro
 
