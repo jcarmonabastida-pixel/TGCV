@@ -420,5 +420,22 @@ terms:
       es: "Criterio o prioridad que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables. Las preferencias pueden tener distinta importancia, ser cualitativas o cuantificables y entrar en conflicto entre sí, dando lugar a compromisos entre alternativas. Por sí mismas, no constituyen necesariamente condiciones obligatorias de aceptación."
       en: "A criterion or priority expressing which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements. Preferences may differ in importance, be qualitative or quantifiable, and conflict with one another, resulting in trade-offs between alternatives. In themselves, they do not necessarily constitute mandatory acceptance conditions."
     related_terms: [TV-TERM-014, TV-TERM-015]
-    status: draft
-    notes: "Chapter 1. Use to compare alternatives that meet applicable mandatory requirements; preferences do not by themselves override those requirements."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "La preferencia expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas; no define por sí misma las condiciones mínimas de aceptabilidad."
+        - "Se aplica a alternativas que cumplen los requisitos aplicables; una preferencia no sustituye ni deja sin efecto un requisito obligatorio."
+        - "Las preferencias pueden tener distinta importancia y ser cualitativas o cuantificables; no todas requieren una métrica numérica."
+        - "Las preferencias pueden entrar en conflicto y generar compromisos entre alternativas; hacer explícitas esas tensiones ayuda a comprender la decisión."
+        - "Una preferencia se distingue de un objetivo de rendimiento: la primera expresa una prioridad comparativa, mientras que el segundo expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar."
+        - "Una preferencia no constituye necesariamente una condición obligatoria de aceptación, aunque un marco de decisión puede establecer reglas específicas para ponderarlas o aplicarlas."
+      en:
+        - "A preference expresses which attributes, conditions or outcomes are valued more when comparing alternatives; it does not by itself define minimum acceptability conditions."
+        - "It applies to alternatives that meet the applicable requirements; a preference does not replace or waive a mandatory requirement."
+        - "Preferences may differ in importance and be qualitative or quantifiable; they do not all require a numerical metric."
+        - "Preferences may conflict and create trade-offs between alternatives; making these tensions explicit helps clarify the decision."
+        - "A preference differs from a performance objective: the former expresses a comparative priority, whereas the latter expresses an outcome or level of performance intended to be achieved or improved."
+        - "A preference does not necessarily constitute a mandatory acceptance condition, although a decision framework may establish specific rules for weighting or applying preferences."
