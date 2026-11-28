@@ -183,10 +183,10 @@ terms:
         - "Emergent does not necessarily mean unpredictable, inexplicable, random or spontaneous."
         - "Explaining it requires considering the relationships and configuration of the whole, as well as the properties of its elements."
     first_use_guidance:
-      es: "Introducir en §1.3 al explicar la relación entre elementos, propiedades, estados y comportamientos. Evitar presentarlo como un fenómeno misterioso o, por definición, inexplicable."
-      en: "Introduce in §1.3 when explaining the relationship between elements, properties, states and behaviours. Avoid presenting it as mysterious or, by definition, inexplicable."
+      es: "Introducir y definir en §1.1 al distinguir el comportamiento del sistema del comportamiento emergente; §1.3 puede profundizar en la relación entre elementos, propiedades, estados y comportamientos sin repetir innecesariamente la definición canónica. Evitar presentarlo como un fenómeno misterioso o, por definición, inexplicable."
+      en: "Introduce and define in §1.1 when distinguishing system behaviour from emergent behaviour; §1.3 may develop the relationship among elements, properties, states and behaviours without unnecessarily repeating the canonical definition. Avoid presenting it as mysterious or, by definition, inexplicable."
     source_and_review:
-      source: "Chapter 1, §1.3"
+      source: "Chapter 1, §1.1"
       review_status: author_approved
     related_terms: []
     status: draft
