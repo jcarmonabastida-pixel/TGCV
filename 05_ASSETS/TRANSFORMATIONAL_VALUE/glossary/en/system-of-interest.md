@@ -27,7 +27,10 @@ The system selected as the object of interest for a particular analysis or descr
 
 ## Distinction and use
 
-Distinguish the system of interest from the unit of analysis and the analytical perspective.
+- **System of interest and unit of analysis:** the system of interest is the system selected for understanding or study; the unit of analysis is the unit on which an observation, measurement or analysis is performed.
+- **System of interest and analytical perspective:** the system is what is studied; the perspective determines the approach from which it is examined.
+- **System of interest and system boundary:** selecting the system of interest does not by itself determine all its limits; the boundary is established in relation to the purpose and question of the analysis.
+- **System of interest and context:** context helps explain the situation in which the system is studied but is not necessarily part of the system.
 
 Review of possible synonyms is pending; the absence of recorded synonyms does not imply that none exist.
 
