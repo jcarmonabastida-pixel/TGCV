@@ -2652,3 +2652,19 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel. Canonical definitions TV-TERM-012 through TV-TERM-016 were retained unchanged. No new terminology entries were created. Both manuscripts remain draft pending the remaining editorial workflow, including native-language review.
 
 **Verification:** Both updated manuscripts were retrieved after the writes and checked for the six corresponding treatments and version metadata. No changes were made to the Detailed TOC, Content Model, terminology register, glossary or main. Reference TV-REF-009 remains subject to the planned bibliographic reconciliation, including collection in BM.6 if required by the TOC.
+
+
+### 5.115 — Chapter 1 §1.9 author approval and bilingual integration
+
+**Decision:** The author approved all five proposed editorial treatments for §1.9 — *Síntesis y preguntas de reflexión / Chapter Synthesis and Reflection Questions*.
+
+**Approved treatments integrated:**
+- **CH1-1.9-01 — Integrated reasoning sequence:** added a flexible, connected sequence linking purpose and question, boundary and context, system elements and capabilities, relationships and behaviour over time, and assessment of intervention consequences. It is explicitly presented as guidance rather than a universal procedure.
+- **CH1-1.9-02 — Configuration and possibilities for action:** retained the approved concluding proposition in both languages, connecting configuration, system capability and available options for change without pre-empting later chapters.
+- **CH1-1.9-03 — Integrative table:** refined the overall-performance row to include preferences alongside requirements, objectives, constraints, bottlenecks, trade-offs and indirect effects; clarified the distinction between mandatory conditions and comparison criteria. The table remains an orienting synthesis, not a closed taxonomy.
+- **CH1-1.9-04 — Practical application:** added an explicit prompt to consider how changes in a relevant condition, dependency or relationship may affect other parts of the system.
+- **CH1-1.9-05 — Reflection and transition:** retained five distinct reflection questions covering purpose/boundary, capability/dependency, model/evidence/time, interdependencies/performance and intervention/evaluation. The closing transition frames the next chapter around system capability and transformations within reach, without implying that every change is a transformation or that every transformation creates value.
+
+**Bilingual integration:** Updated the Spanish and English Chapter 1 manuscripts in parallel, preserving the approved configuration proposition and the chapter's existing structure. Both manuscripts remain draft pending the remaining editorial workflow, including native-language review.
+
+**Verification:** Post-write retrieval of both manuscripts and this review record is required to confirm the five treatments and version metadata. No changes to the Detailed TOC, Content Model, terminology register, glossary or main are authorised or implied.
