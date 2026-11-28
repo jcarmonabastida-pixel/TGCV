@@ -520,11 +520,11 @@ Influence can also run in the opposite direction. A system's decisions and opera
 
 A description of a system at a particular moment does not necessarily explain how it operates over time. States, relationships, available resources and environmental conditions may change. To understand a dynamic system, we need to examine not only how it is configured but also how it evolves.
 
-Three temporal references should be distinguished. They are related, but they are not interchangeable:
+It is useful to distinguish three related but non-interchangeable temporal references:
 
 - **Observation time:** when a measurement is taken or a system state is recorded.
 - **Data coverage period:** the time interval from which the evidence used in the analysis is drawn.
-- **Conclusion horizon:** the period to which the analysis's interpretations or conclusions apply.
+- **Time horizon of the conclusions:** the period to which the analysis's interpretations or conclusions apply.
 
 A point measurement may describe a condition at the time of observation, but it does not, by itself, show that the condition or a particular behaviour persists for months. Conclusions should be proportionate to the temporal coverage and nature of the available evidence.
 
@@ -538,7 +538,7 @@ These scales are not universal and have no fixed durations. A variation that is 
 
 ### Response to change, adaptation and transformation
 
-Systems can respond in different ways to environmental changes or disturbances. A **response to change** is a modification in the system's state or behaviour following an internal or external variation. It may involve absorbing a disturbance, adjusting operations, reorganising elements or losing the ability to provide the expected service.
+Systems can respond in different ways to environmental changes or disturbances. A **response to change** is a modification in the system's state or behaviour in response to an internal or external change. It may involve absorbing a disturbance, adjusting operations, reorganising elements or losing the ability to provide the expected service.
 
 **Adaptation** involves a response that modifies characteristics, capabilities, relationships or ways of operating so that the system can cope with changing conditions. Not every response is an adaptation, and adaptation is not necessarily successful, beneficial or intentional. It may be insufficient, fail or produce unintended consequences; it may also emerge through distributed adjustments or unplanned processes.
 
@@ -553,7 +553,7 @@ For example, temporarily changing a pump's operating set-points may be an operat
 
 A system can be described through a representation of its configuration at a particular moment, or through another representation showing how its conditions and behaviour change over time. Both perspectives are useful, but they answer different questions.
 
-A snapshot of the water network may show which reservoirs, pumps and pipes are available at a particular time. A time-based description may show how reservoir levels, demand, energy use and incidents vary over a week or a season.
+A snapshot of the water network may show which reservoirs, pumps and pipes are available at a particular time. A temporal description may show how reservoir levels, demand, energy use and incidents vary over a week or a season.
 
 A temporal account should also state when data were collected, which period they cover and the horizon to which the conclusions apply. An observed or reconstructed trajectory describes changes that occurred during the period covered by the evidence; it does not, by itself, predict what will happen next. Without this information, we may attribute to the system's structure what is actually due to a temporary condition or an external disturbance.
 
