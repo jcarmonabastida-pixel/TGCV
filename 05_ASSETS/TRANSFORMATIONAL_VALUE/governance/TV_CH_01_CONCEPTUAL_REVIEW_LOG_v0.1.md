@@ -2438,3 +2438,26 @@ The update preserves the surrounding explanation that not every constraint is a 
 - Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
 
 **Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
+
+
+### 5.103 — Author approval and terminology-record completion for TV-TERM-016
+
+**Decision:** the author approved the treatment of TV-TERM-016 — Preferencia / Preference, retaining the canonical bilingual definition already present in the terminology register and both Chapter 1 manuscripts.
+
+**Source check:** the first explanation is in §1.8, under “Requisitos, objetivos de rendimiento y preferencias” / “Requirements, performance objectives and preferences”. Both manuscripts include the definition and distinguish preferences from requirements and performance objectives.
+
+**Conceptual distinctions preserved:**
+- A preference expresses which attributes, conditions or outcomes are valued more when comparing alternatives; it does not by itself define minimum acceptability conditions.
+- It applies to alternatives that meet applicable requirements; a preference does not replace or waive a mandatory requirement.
+- Preferences may differ in importance and be qualitative or quantifiable; they do not all require a numerical metric.
+- Preferences may conflict and create trade-offs between alternatives; making these tensions explicit helps clarify the decision.
+- A preference differs from a performance objective: the former expresses a comparative priority, whereas the latter expresses an outcome or level of performance intended to be achieved or improved.
+- A preference does not necessarily constitute a mandatory acceptance condition, although a decision framework may establish specific rules for weighting or applying preferences.
+
+**Integrated on `strategy/transformational-value-learning`:**
+- Added structured synonym-review status (pending; no synonym is being asserted as rejected or non-existent).
+- Added bilingual distinctions and first-use guidance for Chapter 1 §1.8.
+- Recorded the author-approved treatment in the shared terminology register.
+- Revised both glossary pages to reflect the approved distinctions and explicitly leave possible synonym review pending.
+
+**Disposition:** the treatment is author-approved; the glossary pages and terminology record remain `draft`. Native-language and cross-language editorial review, and any separate synonym assessment, remain pending. No change was made to `main`.
