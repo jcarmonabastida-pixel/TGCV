@@ -27,7 +27,10 @@ Sistema que se selecciona como objeto de interés para un análisis o una descri
 
 ## Distinción y uso
 
-Distingue el sistema de interés de la unidad de análisis y de la perspectiva analítica.
+- **Sistema de interés y unidad de análisis:** el sistema de interés es el sistema seleccionado para comprender o estudiar; la unidad de análisis es la unidad sobre la que se realiza una observación, medición o análisis.
+- **Sistema de interés y perspectiva analítica:** el sistema es aquello que se estudia; la perspectiva determina desde qué enfoque se examina.
+- **Sistema de interés y frontera del sistema:** seleccionar el sistema de interés no determina por sí solo todos sus límites; la frontera se establece en función del propósito y de la pregunta de análisis.
+- **Sistema de interés y contexto:** el contexto permite comprender la situación en la que se estudia el sistema, pero no es necesariamente parte de él.
 
 La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
