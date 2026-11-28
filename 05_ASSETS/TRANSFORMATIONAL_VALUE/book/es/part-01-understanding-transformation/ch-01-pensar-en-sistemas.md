@@ -697,7 +697,7 @@ No se trata de elegir siempre el nivel más amplio. Se trata de seleccionar el n
 >
 > Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
-Una **restricción** es una condición que limita las alternativas disponibles, las acciones o las condiciones de operación, o el rendimiento y los resultados posibles. Un **cuello de botella** es un elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Por tanto, no toda restricción constituye un cuello de botella: para identificarlo hay que precisar qué resultado se examina y bajo qué condiciones. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
+La distinción es importante: una restricción puede limitar las alternativas, las acciones o los resultados posibles sin constituir por ello un cuello de botella. Para identificar este último hay que precisar qué resultado se examina y bajo qué condiciones. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
 Las mejoras locales pueden modificar las condiciones de funcionamiento de otras partes, incluso si estas no se intervienen directamente. A través de las relaciones, interfaces y dependencias, pueden cambiar los flujos, las cargas, la distribución de recursos o las necesidades de coordinación. Estos efectos pueden propagarse entre partes del sistema y producir beneficios, costes o nuevos compromisos; también pueden generar sinergias. Una intervención puede aliviar una limitación y hacer visible otra, modificar la distribución de efectos o mejorar varias prestaciones a la vez. No debe suponerse que las interdependencias producen necesariamente efectos negativos ni que toda mejora desplaza una limitación.
 
@@ -758,7 +758,7 @@ Razonar a escala de sistema no exige analizar todos los elementos, relaciones y 
 
 El análisis debe ser proporcional a la importancia y al riesgo de la decisión. También debe hacer explícitos la frontera y el alcance considerados, así como las incertidumbres que permanecen abiertas. Una intervención menor puede requerir una comprobación sencilla; un cambio crítico puede exigir un análisis más amplio y pruebas más rigurosas. Ampliar la frontera no siempre mejora el análisis: debe hacerse cuando aporta información relevante para la decisión. Después de la intervención, conviene comparar los resultados observados con los esperados, revisar los supuestos que condicionaban la evaluación e identificar efectos emergentes. La profundidad de esta comprobación debe guardar proporción con la importancia de los resultados, el riesgo asumido y la reversibilidad de la decisión.
 
-### Razonar a escala de sistema
+### Razonamiento a escala de sistema
 
 Un razonamiento a escala de sistema sitúa el detalle técnico dentro de una configuración de relaciones, objetivos, restricciones y condiciones de operación. Como orientación, puede seguir estas preguntas:
 
