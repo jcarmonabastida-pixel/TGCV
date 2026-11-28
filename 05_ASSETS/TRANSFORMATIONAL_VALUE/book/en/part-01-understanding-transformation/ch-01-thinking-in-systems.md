@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.11
+version: 1.12
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -87,6 +87,10 @@ Not every element needs to interact directly, and a system does not necessarily 
 
 ### System of interest and analytical perspective
 
+> **Definition — TV-TERM-002: System of interest**
+>
+> The system selected as the object of interest for a particular analysis or description. The aspects considered part of the system and its delimitation are established in relation to the purpose and question guiding the work.
+
 It is useful to distinguish the **system of interest** from the **unit of analysis** and the **analytical perspective**.
 
 The system of interest is the particular system we want to understand. The unit of analysis identifies what observations or analyses are performed on: it may be the whole system, a subsystem, an actor or an interaction. The analytical perspective is the approach from which we examine it, such as a functional, operational, organisational or temporal perspective.
@@ -94,6 +98,10 @@ The system of interest is the particular system we want to understand. The unit 
 For example, we may take a water network as the system of interest while focusing an investigation on one pumping station as the unit of analysis. We may also examine the same network from hydraulic, energy, organisational or service-continuity perspectives. These choices do not necessarily change the system of interest, but they determine which aspects we observe and which conclusions we can support.
 
 ### System behaviour and emergent behaviour
+
+> **Definition — TV-TERM-006: Emergent behaviour**
+>
+> System behaviour or a pattern that arises from interactions among its elements and the way they are organised, and that cannot be adequately explained by considering those elements in isolation. Although it may be difficult to anticipate from the characteristics of individual elements, it is not necessarily unpredictable or inexplicable.
 
 **System behaviour** includes the patterns of operation, responses or changes that we can observe or infer. **Emergent behaviour** is more specific: it arises from the interactions and organisation of the whole and cannot be adequately explained by examining each element in isolation.
 
@@ -153,6 +161,10 @@ The purpose of the analysis is different: we may study the network to understand
 
 ### The boundary and its interfaces
 
+> **Definition — TV-TERM-003: System boundary**
+>
+> The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may account for interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter.
+
 The **system boundary** establishes which elements and relationships are treated as inside or outside the system of interest. It is an analytical decision that needs justification, not necessarily a physical or administrative limit.
 
 The boundary should also help identify relevant **interfaces**: points at which the system connects or exchanges something with other elements or systems. For a pumping station, relevant interfaces may include its connection to the electricity supply, control systems, infrastructure providing incoming water and the pipes that carry water away.
@@ -165,6 +177,10 @@ The boundary need not be definitive. It may be revised if analysis or evidence r
 
 ### The environment: relevant external elements and conditions
 
+> **Definition — TV-TERM-004: Environment**
+>
+> The set of elements, systems and conditions outside the selected boundary that interact with, influence or are affected by the system of interest.
+
 In this book, **environment** refers to the elements, systems and conditions outside the boundary that interact with the system of interest or may be affected by it.
 
 For a water network, the environment may include the availability of water at source, weather conditions, electricity supply, applicable regulations and changes in demand. These factors may remain outside the selected boundary while still having a significant influence on the network's operation.
@@ -172,6 +188,10 @@ For a water network, the environment may include the availability of water at so
 A boundary does not imply isolation. Part of the analysis is precisely to identify the exchanges, influences and interfaces that cross it: matter, energy, information, resources, services, demand, constraints or effects.
 
 ### Context: the circumstances from which we interpret the system
+
+> **Definition — TV-TERM-005: Context**
+>
+> The set of relevant circumstances, relationships and conditions that provide the setting for understanding the problem, purpose or situation being analysed. It may include actors, other systems and operating conditions, both inside and outside the boundary of the system of interest.
 
 We use **context** to refer to the set of circumstances, relationships and conditions from which the problem and system of interest are defined and interpreted. It may include technical, economic, social, institutional, environmental, historical and temporal aspects.
 
@@ -310,6 +330,10 @@ Autonomous systems, software agents and other non-human elements may also form p
 
 ### Capabilities: what an element can do and what the system can achieve
 
+> **Definition — TV-TERM-007: System capability**
+>
+> The ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. This capability depends on the combination and coordination of its resources, competencies, relationships and operating conditions. The existence of a capability does not mean that it is always available or can be exercised effectively in every situation.
+
 A **capability** is the ability or possibility to perform an activity or fulfil a function under specified conditions. It may belong to an individual actor, a component or the organised system as a whole.
 
 Three related ideas should be distinguished. **Competence** refers to the knowledge and skills a person or organisation has to perform an activity. **Capability** also takes into account the means and conditions required to perform it. **Effective availability** indicates whether that capability can actually be exercised at a particular time and in a particular context, considering factors such as authority, access, resources, workload and operational state.
@@ -329,6 +353,10 @@ The existence of a resource does not guarantee that it is available for every pu
 Resources should not be confused with capabilities. Diagnostic equipment is a resource; knowing how to use it and interpret its results forms part of the competence and capability required to perform the activity. A task may require both.
 
 ### Dependencies and constraints: what is required and what limits action
+
+> **Definition — TV-TERM-008: Dependency**
+>
+> A relationship in which the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a condition, resource, capability or contribution from another element, process or system. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship.
 
 A **dependency** exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element.
 
@@ -411,6 +439,10 @@ Imagine that a main pipe is taken out of service. The effect is not confined to 
 A local change may also improve the performance of one component while making the overall system perform worse. Increasing the output of a pumping station, for instance, may raise energy consumption or exceed pressure limits elsewhere in the network. Understanding such consequences requires us to examine relevant relationships rather than focusing only on the component being changed.
 
 ### Feedback loops
+
+> **Definition — TV-TERM-009: Feedback loop**
+>
+> A closed structure of causal relationships in which the effects of a process, directly or indirectly, feed back to influence the conditions or processes that contributed to generating them, thereby affecting the subsequent behaviour of the system. Feedback loops may be reinforcing, when they amplify a trend or change, or balancing, when they counteract a deviation or contribute to regulating a variable. These terms describe the behaviour of the loop, not whether it is beneficial or harmful.
 
 A **feedback loop** exists when a closed chain of influences causes an outcome of the system to affect its subsequent operation or regulation.
 
@@ -561,6 +593,10 @@ The representations in the table are not interchangeable. Each makes certain asp
 
 ### Assumptions: what we take as given in order to analyse
 
+> **Definition — TV-TERM-010: Assumption**
+>
+> A proposition explicitly adopted as valid for constructing, using or interpreting a description, analysis or model, even though its validity has not been established as fact for that purpose. Assumptions define the conditions under which the work is carried out and may be revised when available information changes or their validity is questioned.
+
 A model may use inputs or parameter values that come from different sources. They may be measured, estimated, specified in technical documentation or adopted as assumptions. A value entered into a model is therefore not necessarily an assumption.
 
 For example, a flow rate measured at a point in the network is an observed value; future demand may be an estimate; a pump's rated capacity may come from its technical specification; and treating the pump as available throughout the analysis period is an assumption.
@@ -574,6 +610,10 @@ If we do not know whether a pump will be available, we should record that condit
 Assumptions that may influence results should be recorded, their rationale explained and the conditions under which they would no longer be acceptable identified. Where possible, we can examine how conclusions change when the most relevant assumptions are varied.
 
 ### Omissions: what the model does not represent
+
+> **Definition — TV-TERM-011: Deliberate omission**
+>
+> The deliberate exclusion of a known or recognised element, relationship, process or aspect from a description, analysis or model, according to its purpose, scope, level of detail or simplification criterion. The omission may be justified by the needs of the work, but it does not imply that the excluded aspect does not exist or has no effects on the system. Where it may affect the interpretation of results, it should be made explicit.
 
 Omissions are inevitable, but it is important to distinguish a **deliberate omission** from **unknown or unavailable information**, as discussed in section 1.3. A deliberate omission is an aspect that is known or recognised but intentionally excluded for reasons of scope, purpose or simplicity. Unknown or unavailable information concerns an aspect for which sufficient information or evidence is not available.
 
@@ -644,6 +684,14 @@ The point is not always to choose the broadest level. It is to select the level 
 
 ### Constraints, bottlenecks and interdependencies
 
+> **Definition — TV-TERM-013: Bottleneck**
+>
+> An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
+
+> **Definition — TV-TERM-012: Constraint**
+>
+> A condition, limit or rule, originating within or outside the system, that reduces the available alternatives, actions or operating conditions, or constrains the performance or outcomes that can be achieved in a given situation. Its effect must be interpreted in relation to the purpose and conditions of the analysis.
+
 A **constraint** is a condition that limits available alternatives, performance or possible outcomes. A **bottleneck** is an element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified. Some constraints may not be the dominant limiting factor, and a bottleneck may shift as the system configuration changes.
 
 Local improvements may change the operating conditions of other parts, including parts that are not directly modified. Through relationships, interfaces and dependencies, they may alter flows, loads, resource distribution or coordination requirements. These effects may create benefits, costs or new trade-offs; they may also produce synergies and should not automatically be assumed to be negative.
@@ -653,6 +701,18 @@ In the water network, increasing pumping capacity may ease a limitation at the s
 It is therefore useful to identify which elements and functions may be affected, which dependencies condition the outcome, which additional resources may be needed and which indirect effects may arise. Not every local improvement necessarily shifts a bottleneck, and not every interdependency produces an adverse effect.
 
 ### Requirements, performance objectives and preferences
+
+> **Definition — TV-TERM-016: Preference**
+>
+> A criterion or priority expressing which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements. Preferences may differ in importance, be qualitative or quantifiable, and conflict with one another, resulting in trade-offs between alternatives. In themselves, they do not necessarily constitute mandatory acceptance conditions.
+
+> **Definition — TV-TERM-015: Performance objective**
+>
+> An outcome or level of performance that a system, solution or alternative is intended to achieve or improve. Its degree of attainment may be assessed using appropriate criteria or indicators and may vary across alternatives, without the objective necessarily constituting a mandatory acceptance condition.
+
+> **Definition — TV-TERM-014: Requirement**
+>
+> A specified condition, capability or characteristic that a solution, system or alternative must satisfy to be considered acceptable within a given decision framework, in accordance with the applicable acceptance criteria.
 
 System performance is rarely captured by a single measure. A water network may be assessed in terms of supply continuity, quality, pressure, energy consumption, operating costs, recovery time and environmental effects. Improving one criterion may worsen another.
 
