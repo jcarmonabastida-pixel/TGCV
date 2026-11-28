@@ -363,8 +363,25 @@ terms:
       es: "Condición, capacidad o característica especificada que una solución, sistema o alternativa debe satisfacer para considerarse aceptable dentro de un marco de decisión determinado, de acuerdo con los criterios de aceptación aplicables."
       en: "A specified condition, capability or characteristic that a solution, system or alternative must satisfy to be considered acceptable within a given decision framework, in accordance with the applicable acceptance criteria."
     related_terms: [TV-TERM-015, TV-TERM-016, TV-TERM-012]
-    status: draft
-    notes: "Chapter 1. Whether a requirement is mandatory depends on the applicable decision framework and conditions; stronger performance elsewhere does not automatically compensate for failure to meet a mandatory requirement."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Un requisito establece una condición, capacidad o característica que debe satisfacerse para que una solución o alternativa sea aceptable según el marco de decisión y los criterios aplicables."
+        - "Su carácter obligatorio depende del marco de decisión y de las condiciones pertinentes; no debe suponerse que todo requisito tiene idéntico carácter normativo."
+        - "Un objetivo de rendimiento expresa un resultado o nivel que se pretende alcanzar o mejorar y admite distintos grados de consecución; no constituye necesariamente una condición de aceptación."
+        - "Una preferencia permite comparar alternativas que cumplen los requisitos aplicables, pero presentan compromisos diferentes."
+        - "El incumplimiento de un requisito obligatorio aplicable no queda compensado automáticamente por un rendimiento superior en otros indicadores."
+        - "Un requisito expresa una condición de aceptación; una restricción delimita las alternativas, acciones o condiciones disponibles."
+      en:
+        - "A requirement states a condition, capability or characteristic that must be met for a solution or alternative to be acceptable under the applicable decision framework and criteria."
+        - "Whether it is mandatory depends on the decision framework and relevant conditions; not every requirement should be assumed to have the same normative status."
+        - "A performance objective expresses an outcome or level intended to be achieved or improved and allows for different degrees of attainment; it is not necessarily an acceptance condition."
+        - "A preference helps compare alternatives that meet the applicable requirements but involve different trade-offs."
+        - "Failure to meet an applicable mandatory requirement is not automatically offset by stronger performance on other indicators."
+        - "A requirement expresses an acceptance condition; a constraint limits the available alternatives, actions or operating conditions."
 
   - term_id: TV-TERM-015
     concept: performance_objective
