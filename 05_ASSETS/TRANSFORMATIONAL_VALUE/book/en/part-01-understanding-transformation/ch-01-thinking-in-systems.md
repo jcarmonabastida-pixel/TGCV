@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.15
+version: 1.16
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -798,6 +798,8 @@ This understanding is always developed from a particular perspective and in resp
 
 Behaviour is understood by examining how states change and how relationships among parts shape those changes over time. Similarly, assessing an intervention requires looking beyond the component being modified. Dependencies, constraints, direct and indirect effects, trade-offs among criteria and consequences emerging over different time horizons all matter. The depth of analysis should be proportionate to the decision, and its limits should be made explicit.
 
+As a flexible guide, this reasoning can follow a connected sequence: start with the question and purpose; define the system boundary and situate the system in its environment and context; identify its elements, actors, resources, capabilities and relationships; examine how this configuration shapes behaviour and change over time; and assess the consequences of possible interventions across the whole. The order and depth of these steps depend on the problem. They are not a universal procedure and do not replace analytical judgement.
+
 ### Bringing the dimensions together
 
 The table connects dimensions that should remain in view when describing and analysing a system. The questions guide inquiry, while the final column highlights relevant links among dimensions. It is neither an exhaustive checklist nor a mandatory procedure: its usefulness depends on the system and the purpose of the analysis.
@@ -810,7 +812,7 @@ The table connects dimensions that should remain in view when describing and ana
 | Boundary and environment | What is included in the analysis, and which exchanges cross its boundaries? | Inputs, outputs, external dependencies and relevant impacts | Determines which relationships are treated as internal or external and which context matters |
 | Time and change | What varies, how does the system respond and over what horizon? | States, trajectories, disturbances, responses and trends | Supports interpretation of behaviour and evaluation of intervention effects over time |
 | Model and evidence | What does the description represent, what is it based on and what does it leave out? | Fitness for purpose, data, estimates, assumptions, omissions and uncertainty | Makes explicit the limits within which the other dimensions should be interpreted |
-| Overall performance | How do decisions affect system outcomes and connected parts? | Requirements, objectives, constraints, bottlenecks, trade-offs and indirect effects | Integrates capabilities, interdependencies, evaluation criteria and time horizons |
+| Overall performance | How do decisions affect system outcomes and connected parts? | Requirements, objectives, preferences, constraints, bottlenecks, trade-offs and indirect effects | Integrates capabilities, interdependencies, evaluation criteria and time horizons; distinguishes mandatory conditions from comparison criteria |
 
 ### Applying the perspective to a familiar system
 
@@ -821,7 +823,7 @@ Choose a system you know — a facility, a service, an organisational process or
 3. **Knowledge and assumptions:** what information you know, which values or relationships you are assuming, and what information is missing or has not yet been examined.
 4. **Scope and limits:** what your description helps explain and which conclusions it would not justify.
 
-The important task is to justify your analytical choices and distinguish what has been observed or supported from what is estimated, assumed or still unknown.
+The important task is to justify your analytical choices and distinguish what has been observed or supported from what is estimated, assumed or still unknown. Add one further check: if a relevant condition, dependency or relationship changed, which other parts of the system might be affected, and why?
 
 ### Reflection questions
 
