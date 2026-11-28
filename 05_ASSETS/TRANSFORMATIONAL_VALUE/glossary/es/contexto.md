@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-005
 language_pair_id: TV-TERM-005
-title: "contexto"
+title: "Contexto"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Conjunto de circunstancias, relaciones y condiciones relevantes que permiten situar y comprender el problema, propósito o situación objeto de análisis"
+summary: "Definición canónica de contexto."
 concepts: []
 related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-004]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# contexto
+# Contexto
 
 ## Definición
 
@@ -27,7 +27,7 @@ Conjunto de circunstancias, relaciones y condiciones relevantes que permiten sit
 
 ## Distinción y uso
 
-Chapter 1 editorial convention. Preserve the distinction from environment without implying that it is universally standardised.
+Convención editorial del capítulo 1: se preserva la distinción respecto de entorno sin afirmar que esté normalizada universalmente.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
