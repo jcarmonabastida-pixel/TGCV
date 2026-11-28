@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-007
 language_pair_id: TV-TERM-007
-title: "capacidad del sistema"
+title: "Capacidad del sistema"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones"
+summary: "Definición canónica de capacidad del sistema."
 concepts: []
 related_terms: []
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# capacidad del sistema
+# Capacidad del sistema
 
 ## Definición
 
@@ -27,7 +27,7 @@ Aptitud del sistema, considerado como conjunto, para realizar una acción o alca
 
 ## Distinción y uso
 
-Distinguish system capability from an individual competence, a resource and a component's nominal capacity.
+Distingue la capacidad del sistema de una competencia individual, de un recurso y de la capacidad nominal de un componente.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
