@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-009
 language_pair_id: TV-TERM-009
-title: "feedback loop"
+title: "Feedback loop"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "A closed structure of causal relationships in which the effects of a process, directly or indirectly, feed back to influence the conditions or processes that contributed to generating them, thereby affecting the subsequent behaviour of the system"
+summary: "Canonical definition of feedback loop."
 concepts: []
 related_terms: [TV-TERM-006]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# feedback loop
+# Feedback loop
 
 ## Definition
 
