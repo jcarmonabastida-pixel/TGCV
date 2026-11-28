@@ -33,7 +33,7 @@ No approved synonyms are currently recorded for this entry.
 
 ## First explanation in the book
 
-[Thinking in Systems, §1.1](../../book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md)
+[Thinking in Systems, §1.3](../../book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md)
 
 ## Related terms
 
