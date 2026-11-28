@@ -27,9 +27,13 @@ A proposition explicitly adopted as valid for constructing, using or interpretin
 
 ## Distinction and use
 
-A measured, estimated or specified input or parameter is not automatically an assumption; distinguish assumptions from quantified uncertainty.
+- An assumption is a proposition adopted for the analysis, not a fact demonstrated merely by being used.
+- It should be made explicit when it may condition the description, analysis or interpretation of results.
+- It may be necessary to delimit or simplify the work, but it may also introduce uncertainty or bias.
+- It can and should be revised when available information changes or its validity is questioned.
+- A measured, estimated or specified input or parameter is not automatically an assumption; an assumption should also be distinguished from quantified uncertainty.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible accepted synonyms is pending; the absence of recorded synonyms is neither a rejection decision nor confirmation that no equivalent variants exist.
 
 ## First explanation in the book
 
