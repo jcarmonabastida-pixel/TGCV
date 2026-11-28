@@ -798,7 +798,7 @@ This understanding is always developed from a particular perspective and in resp
 
 Behaviour is understood by examining how states change and how relationships among parts shape those changes over time. Similarly, assessing an intervention requires looking beyond the component being modified. Dependencies, constraints, direct and indirect effects, trade-offs among criteria and consequences emerging over different time horizons all matter. The depth of analysis should be proportionate to the decision, and its limits should be made explicit.
 
-As a flexible guide, this reasoning can follow a flexible sequence: start with the question and purpose; define the system boundary and situate the system in its environment and context; identify its elements, actors, resources, capabilities and relationships; examine how this configuration shapes behaviour and change over time; and assess the consequences of possible interventions across the whole. The order and depth of these steps depend on the problem. They are not a universal procedure and do not replace analytical judgement.
+As a guide, this reasoning can follow a flexible sequence: start with the question and purpose; define the system boundary and situate the system in its environment and context; identify its elements, actors, resources, capabilities and relationships; examine how this configuration shapes behaviour and change over time; and assess the consequences of possible interventions across the whole. The order and depth of these steps depend on the problem. They are not a universal procedure and do not replace analytical judgement.
 
 ### Bringing the dimensions together
 
