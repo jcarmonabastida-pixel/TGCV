@@ -94,3 +94,183 @@ content:
     references:
       - TV-REF-006
     epistemic_status: bounded_structural_empirical_evidence
+
+  - content_id: TV-TERM-002
+    content_type: glossary_entry
+    term:
+      es: "sistema de interés"
+      en: "system of interest"
+    paths:
+      es: glossary/es/sistema-de-interes.md
+      en: glossary/en/system-of-interest.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-003
+    content_type: glossary_entry
+    term:
+      es: "frontera del sistema"
+      en: "system boundary"
+    paths:
+      es: glossary/es/frontera-del-sistema.md
+      en: glossary/en/system-boundary.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-004
+    content_type: glossary_entry
+    term:
+      es: "entorno"
+      en: "environment"
+    paths:
+      es: glossary/es/entorno.md
+      en: glossary/en/environment.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-005
+    content_type: glossary_entry
+    term:
+      es: "contexto"
+      en: "context"
+    paths:
+      es: glossary/es/contexto.md
+      en: glossary/en/context.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-006
+    content_type: glossary_entry
+    term:
+      es: "comportamiento emergente"
+      en: "emergent behaviour"
+    paths:
+      es: glossary/es/comportamiento-emergente.md
+      en: glossary/en/emergent-behaviour.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-007
+    content_type: glossary_entry
+    term:
+      es: "capacidad del sistema"
+      en: "system capability"
+    paths:
+      es: glossary/es/capacidad-del-sistema.md
+      en: glossary/en/system-capability.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-008
+    content_type: glossary_entry
+    term:
+      es: "dependencia"
+      en: "dependency"
+    paths:
+      es: glossary/es/dependencia.md
+      en: glossary/en/dependency.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-009
+    content_type: glossary_entry
+    term:
+      es: "bucle de realimentación"
+      en: "feedback loop"
+    paths:
+      es: glossary/es/bucle-de-realimentacion.md
+      en: glossary/en/feedback-loop.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-010
+    content_type: glossary_entry
+    term:
+      es: "supuesto"
+      en: "assumption"
+    paths:
+      es: glossary/es/supuesto.md
+      en: glossary/en/assumption.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-011
+    content_type: glossary_entry
+    term:
+      es: "omisión deliberada"
+      en: "deliberate omission"
+    paths:
+      es: glossary/es/omision-deliberada.md
+      en: glossary/en/deliberate-omission.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-012
+    content_type: glossary_entry
+    term:
+      es: "restricción"
+      en: "constraint"
+    paths:
+      es: glossary/es/restriccion.md
+      en: glossary/en/constraint.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-013
+    content_type: glossary_entry
+    term:
+      es: "cuello de botella"
+      en: "bottleneck"
+    paths:
+      es: glossary/es/cuello-de-botella.md
+      en: glossary/en/bottleneck.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-014
+    content_type: glossary_entry
+    term:
+      es: "requisito"
+      en: "requirement"
+    paths:
+      es: glossary/es/requisito.md
+      en: glossary/en/requirement.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-015
+    content_type: glossary_entry
+    term:
+      es: "objetivo de rendimiento"
+      en: "performance objective"
+    paths:
+      es: glossary/es/objetivo-de-rendimiento.md
+      en: glossary/en/performance-objective.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-016
+    content_type: glossary_entry
+    term:
+      es: "preferencia"
+      en: "preference"
+    paths:
+      es: glossary/es/preferencia.md
+      en: glossary/en/preference.md
+    status:
+      es: draft
+      en: draft
