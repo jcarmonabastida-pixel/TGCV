@@ -2573,3 +2573,16 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Integration:** Applied the approved clarifications and wording adjustments to the Spanish and English Chapter 1 manuscripts. No canonical terminology definitions or glossary entries were changed. The definition of emergent behaviour remains established in §1.1 and is not redundantly repeated here.
 
 **Verification status:** Post-write retrieval of all three files is required before this item can be marked verified. The manuscripts remain in `draft`; this section-level decision does not complete the Chapter 1 editorial gate. No change to `main` is authorised or implied.
+### 5.110 — Chapter 1 §1.4 conceptual review: decisions and integration
+
+**Author decision:** The author approved all four proposed treatments for §1.4.
+
+**Findings and resolutions**
+- **CH1-1.4-01 — General capability and system capability:** distinguish capability in the general sense, which may be attributed to an actor or component, from system capability, which refers to the system considered as a whole and retains the canonical meaning of TV-TERM-007.
+- **CH1-1.4-02 — Effective availability:** clarify that effective availability is not a separate capability category; it describes whether a given capability can be exercised under specific temporal and contextual conditions.
+- **CH1-1.4-03 — Actors and resources:** preserve the distinction between people as actors and the specific contributions they provide (such as time, knowledge, experience, skills or availability). Do not describe people as interchangeable resources.
+- **CH1-1.4-04 — Dependency dimensions and examples:** present dependency attributes as combinable dimensions rather than mutually exclusive types, and require examples to identify the specific contribution, service, state or condition on which an activity depends and the circumstances in which it is required.
+
+**Integration:** Applied the approved clarifications to the Spanish and English Chapter 1 manuscripts. No canonical terminology definitions, glossary entries, TOC or Content Model changes were required.
+
+**Verification status:** Post-write retrieval of all three files is required before this item can be marked verified. The manuscripts remain in draft; this section-level decision does not complete the Chapter 1 editorial gate. No change to main is authorised or implied.
