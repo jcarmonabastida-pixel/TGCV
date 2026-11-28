@@ -684,13 +684,13 @@ The point is not always to choose the broadest level. It is to select the level 
 
 ### Constraints, bottlenecks and interdependencies
 
-> **Definition — TV-TERM-013: Bottleneck**
->
-> An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
-
 > **Definition — TV-TERM-012: Constraint**
 >
 > A condition, limit or rule, originating within or outside the system, that reduces the available alternatives, actions or operating conditions, or constrains the performance or outcomes that can be achieved in a given situation. Its effect must be interpreted in relation to the purpose and conditions of the analysis.
+
+> **Definition — TV-TERM-013: Bottleneck**
+>
+> An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 
 A **constraint** is a condition that limits available alternatives, performance or possible outcomes. A **bottleneck** is an element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified. Some constraints may not be the dominant limiting factor, and a bottleneck may shift as the system configuration changes.
 
@@ -702,17 +702,17 @@ It is therefore useful to identify which elements and functions may be affected,
 
 ### Requirements, performance objectives and preferences
 
-> **Definition — TV-TERM-016: Preference**
+> **Definition — TV-TERM-014: Requirement**
 >
-> A criterion or priority expressing which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements. Preferences may differ in importance, be qualitative or quantifiable, and conflict with one another, resulting in trade-offs between alternatives. In themselves, they do not necessarily constitute mandatory acceptance conditions.
+> A specified condition, capability or characteristic that a solution, system or alternative must satisfy to be considered acceptable within a given decision framework, in accordance with the applicable acceptance criteria.
 
 > **Definition — TV-TERM-015: Performance objective**
 >
 > An outcome or level of performance that a system, solution or alternative is intended to achieve or improve. Its degree of attainment may be assessed using appropriate criteria or indicators and may vary across alternatives, without the objective necessarily constituting a mandatory acceptance condition.
 
-> **Definition — TV-TERM-014: Requirement**
+> **Definition — TV-TERM-016: Preference**
 >
-> A specified condition, capability or characteristic that a solution, system or alternative must satisfy to be considered acceptable within a given decision framework, in accordance with the applicable acceptance criteria.
+> A criterion or priority expressing which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements. Preferences may differ in importance, be qualitative or quantifiable, and conflict with one another, resulting in trade-offs between alternatives. In themselves, they do not necessarily constitute mandatory acceptance conditions.
 
 System performance is rarely captured by a single measure. A water network may be assessed in terms of supply continuity, quality, pressure, energy consumption, operating costs, recovery time and environmental effects. Improving one criterion may worsen another.
 
