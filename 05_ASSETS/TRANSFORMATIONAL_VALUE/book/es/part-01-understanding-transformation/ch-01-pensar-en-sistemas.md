@@ -125,7 +125,7 @@ Una descripción inicial debería responder, al menos, a tres preguntas:
 
 La primera pregunta ayuda a construir un inventario. Las otras dos permiten empezar a explicar el funcionamiento del conjunto.
 
-Como lecturas complementarias para ampliar la perspectiva de pensamiento sistémico y su relación con la ingeniería de sistemas, pueden consultarse Meadows (2008) [TV-REF-007] e INCOSE (2023) [TV-REF-008].
+Como lecturas complementarias para ampliar la perspectiva de pensamiento sistémico y su relación con la ingeniería de sistemas, pueden consultarse Meadows (2008) e INCOSE (2023).
 
 ### Idea clave
 
@@ -220,7 +220,7 @@ Una descripción rigurosa debería indicar:
 
 No existe una frontera correcta para todas las preguntas. Existe una delimitación más o menos adecuada y defendible para un propósito concreto, que puede revisarse si aparecen razones relevantes para hacerlo.
 
-La delimitación del sistema de interés y la identificación de sus interfaces también se abordan en INCOSE (2023) [TV-REF-008] y en la guía de ingeniería de sistemas de NASA (2016) [TV-REF-009].
+La delimitación del sistema de interés y la identificación de sus interfaces también se abordan en INCOSE (2023) y en la guía de ingeniería de sistemas de NASA (2016).
 
 ### Idea clave
 
@@ -464,7 +464,7 @@ Por ello, el diagrama debe leerse junto con su propósito, alcance y leyenda. Es
 
 El esquema de apoyo de este apartado utiliza una red de suministro simplificada para distinguir los flujos físicos, las señales de información y control, y algunas dependencias externas. No pretende ser un plano de ingeniería ni representar todas las relaciones posibles de una instalación real.
 
-Para ampliar el tratamiento de las relaciones y la realimentación, véase Meadows (2008) [TV-REF-007]; INCOSE (2023) [TV-REF-008] ofrece además una perspectiva de ingeniería de sistemas sobre estos conceptos.
+Para ampliar el tratamiento de las relaciones y la realimentación, véase Meadows (2008); INCOSE (2023) ofrece además una perspectiva de ingeniería de sistemas sobre estos conceptos.
 
 ### Idea clave
 
@@ -778,7 +778,7 @@ Una mejora técnica adquiere sentido cuando se relaciona con los resultados que 
 
 Del mismo modo, una mejora del conjunto no tiene por qué maximizar todos los indicadores. Puede consistir en alcanzar un equilibrio justificable entre resultados, restricciones y necesidades diferentes. Hacer explícitos esos compromisos permite comparar alternativas sin presentar una preferencia particular como si fuera una solución universal.
 
-La evaluación de alternativas y el análisis de decisiones en ingeniería de sistemas se desarrollan, entre otras fuentes, en NASA (2016, §6.8) [TV-REF-009].
+La evaluación de alternativas y el análisis de decisiones en ingeniería de sistemas se desarrollan, entre otras fuentes, en NASA (2016, §6.8).
 
 ### Idea clave
 
@@ -842,8 +842,8 @@ El capítulo siguiente examinará la transformación como una cuestión relacion
 
 ## Fuentes y lecturas complementarias
 
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/ [TV-REF-007]
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290 [TV-REF-008]
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761 [TV-REF-009]
+- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/
+- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761
 
 These sources provide complementary foundations and further reading. They do not imply that every working definition or editorial distinction in this chapter is prescribed by the cited publications.
