@@ -242,7 +242,7 @@ The aim is not to produce an exhaustive inventory of everything that exists, but
 
 ### Elements and components
 
-We use **element** as the general term for any relevant part or entity distinguished when analysing a system. Depending on the system and level of analysis, an element may be a person, group, organisation, process, resource, item of information, subsystem or physical part.
+We use **element** as the general term for any relevant part or entity distinguished when analysing a system. Depending on the system and level of analysis, an element may be a person, group, organisation, process, resource, information, subsystem or physical part.
 
 The term **component** may be used more specifically, particularly in technical and engineering systems, to refer to a constituent part of the system. This distinction is flexible rather than a rigid taxonomy: where the disciplinary context does not require a distinction, the terms may have closely related meanings. In this chapter, element is the general term.
 
@@ -270,13 +270,13 @@ Not every property needs to be represented by a variable. In turn, a variable ma
 
 **Behaviour** describes patterns of operation, responses or changes in a system or its elements under specified conditions. It is characterised through observations or inferences about how states and variables evolve.
 
-In a water network, we may examine how pressure changes when demand rises, how the control system responds when a reservoir level falls or how service is restored after a failure. A single pressure reading may describe a state, but it is not normally sufficient on its own to establish a pattern of behaviour. Repeated observations or other evidence appropriate to the phenomenon and question are generally needed.
+In a water network, we may examine how pressure changes when demand rises, how the control system responds when a reservoir level falls or how service is restored after a failure. A single pressure reading may describe a state, but it is generally insufficient on its own to establish a pattern of behaviour. Repeated observations or other evidence appropriate to the phenomenon and question are generally needed.
 
 This is not an absolute rule: the type and amount of evidence depend on what we want to understand. The important point is not to present a single observation as if it demonstrated a stable pattern.
 
 ### Connecting elements, properties, states and behaviours
 
-These dimensions become meaningful when considered together. We identify relevant elements, describe some of their properties, use variables to represent conditions and states, and examine patterns of operation over time.
+These dimensions are most useful when considered together. We identify relevant elements, describe some of their properties, use variables to represent conditions and states, and examine patterns of operation over time.
 
 Suppose water consumption increases in one area. We may observe changes in flow and pressure, identify which pumps and valves are operating and examine the response of the control system. To explain what happens, we need to relate the observed variables to the elements, connections and operating conditions of the network.
 
