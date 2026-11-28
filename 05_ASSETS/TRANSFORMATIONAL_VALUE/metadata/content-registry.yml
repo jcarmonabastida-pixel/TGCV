@@ -12,6 +12,22 @@ content:
     status:
       es: draft
       en: draft
+    glossary_terms:
+      - TV-TERM-002
+      - TV-TERM-003
+      - TV-TERM-004
+      - TV-TERM-005
+      - TV-TERM-006
+      - TV-TERM-007
+      - TV-TERM-008
+      - TV-TERM-009
+      - TV-TERM-010
+      - TV-TERM-011
+      - TV-TERM-012
+      - TV-TERM-013
+      - TV-TERM-014
+      - TV-TERM-015
+      - TV-TERM-016
   - content_id: TV-CH-03
     content_type: chapter
     title:
