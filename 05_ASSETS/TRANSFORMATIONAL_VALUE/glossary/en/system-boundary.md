@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-003
 language_pair_id: TV-TERM-003
-title: "system boundary"
+title: "System boundary"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis"
+summary: "Canonical definition of system boundary."
 concepts: []
 related_terms: [TV-TERM-002, TV-TERM-004, TV-TERM-005]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# system boundary
+# System boundary
 
 ## Definition
 
