@@ -143,7 +143,7 @@ Antes de analizar un sistema debemos establecer qué queremos comprender y qué 
 
 En una red de suministro de agua, un estudio del comportamiento hidráulico puede centrarse en depósitos, estaciones de bombeo, tuberías, válvulas y conexiones. Si queremos comprender la continuidad del servicio, también pueden ser relevantes los equipos de mantenimiento, los procedimientos de respuesta y los sistemas de control. Si investigamos cómo la demanda afecta a la disponibilidad, tendremos que considerar los puntos de consumo y los patrones de uso.
 
-Son delimitaciones distintas de un mismo sistema de interés, seleccionadas para responder a preguntas diferentes.
+Son distintas delimitaciones de un mismo sistema de interés, seleccionadas para responder a preguntas diferentes.
 
 ### Propósito, función y objetivos
 
@@ -173,7 +173,7 @@ La frontera puede tener dimensiones físicas, funcionales, operativas y temporal
 
 Una frontera demasiado amplia puede hacer que el análisis resulte inmanejable; una demasiado estrecha puede excluir dependencias o interfaces necesarias para explicar el comportamiento. Por ello, debemos seleccionar una frontera adecuada a la pregunta, hacer explícitas las exclusiones relevantes y justificar el nivel de detalle elegido.
 
-La frontera tampoco tiene por qué ser definitiva. Puede revisarse si el análisis o la evidencia revelan dependencias, interfaces o efectos relevantes que inicialmente quedaron fuera. Esa revisión debe justificarse por su relación con el problema, no convertirse en una ampliación arbitraria del sistema de interés.
+La frontera tampoco tiene por qué ser fija. Puede revisarse si el análisis o la evidencia revelan dependencias, interfaces o efectos relevantes que inicialmente quedaron fuera. Esa revisión debe justificarse por su relación con el problema, no convertirse en una ampliación arbitraria del sistema de interés.
 
 ### El entorno: elementos y condiciones externos relevantes
 
@@ -193,7 +193,7 @@ La frontera no implica aislamiento. Parte del análisis consiste precisamente en
 >
 > Conjunto de circunstancias, relaciones y condiciones relevantes que permiten situar y comprender el problema, propósito o situación objeto de análisis. Puede incluir actores, otros sistemas y condiciones de operación, tanto dentro como fuera de la frontera del sistema de interés.
 
-Utilizaremos **contexto** para referirnos al conjunto de circunstancias, relaciones y condiciones desde las que se define e interpreta el problema y el sistema de interés. Puede incluir aspectos técnicos, económicos, sociales, institucionales, ambientales, históricos y temporales.
+Utilizaremos **contexto** para referirnos al conjunto de circunstancias, relaciones y condiciones a partir de las cuales se definen e interpretan el problema y el sistema de interés. Puede incluir aspectos técnicos, económicos, sociales, institucionales, ambientales, históricos y temporales.
 
 Entorno y contexto están relacionados, pero cumplen funciones distintas en esta convención editorial. El entorno identifica elementos, sistemas y condiciones externos que interactúan con el sistema o pueden verse afectados por él. El contexto sitúa la pregunta y ayuda a interpretar qué aspectos son relevantes y por qué.
 
@@ -218,7 +218,7 @@ Una descripción rigurosa debería indicar:
 - qué circunstancias forman el contexto de interpretación; y
 - qué exclusiones pueden limitar el análisis o sus conclusiones.
 
-No existe una frontera correcta para todas las preguntas. Existe una delimitación más o menos adecuada y defendible para un propósito concreto, que puede revisarse si aparecen razones relevantes para hacerlo.
+No existe una frontera correcta para todas las preguntas. Lo que cabe establecer es una delimitación más o menos adecuada y defendible para un propósito concreto, que puede revisarse si aparecen razones relevantes para hacerlo.
 
 La delimitación del sistema de interés y la identificación de sus interfaces también se abordan en INCOSE (2023) y en la guía de ingeniería de sistemas de NASA (2016).
 
