@@ -27,9 +27,12 @@ Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacida
 
 ## Distinción y uso
 
-Es un concepto más específico que una relación genérica; no toda relación constituye una dependencia.
+- Es más específica que una relación genérica: no toda relación constituye una dependencia.
+- Existe dependencia cuando una contribución, servicio, estado o condición proporcionada por otro elemento condiciona el funcionamiento, la disponibilidad o la capacidad para alcanzar un resultado.
+- Puede ser total o parcial, crítica o sustituible.
+- No implica necesariamente reciprocidad: un elemento puede depender de otro sin que exista una dependencia equivalente en sentido inverso.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos aceptados está pendiente; la ausencia de sinónimos registrados no constituye una decisión de rechazo ni confirma que no existan variantes equivalentes.
 
 ## Primera explicación en el libro
 
