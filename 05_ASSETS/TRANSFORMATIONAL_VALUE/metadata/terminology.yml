@@ -197,10 +197,31 @@ terms:
     definition:
       es: "Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca."
       en: "A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Es más específica que una relación genérica: no toda relación constituye una dependencia."
+        - "Existe dependencia cuando una contribución, servicio, estado o condición proporcionada por otro elemento condiciona el funcionamiento, la disponibilidad o la capacidad para alcanzar un resultado."
+        - "Puede ser total o parcial, crítica o sustituible."
+        - "No implica necesariamente reciprocidad: un elemento puede depender de otro sin que exista una dependencia equivalente en sentido inverso."
+      en:
+        - "More specific than a generic relationship: not every relationship constitutes a dependency."
+        - "A dependency exists when a contribution, service, state or condition provided by another element conditions operation, availability or the ability to achieve an outcome."
+        - "It may be total or partial, critical or substitutable."
+        - "It does not necessarily imply reciprocity: one element may depend on another without an equivalent dependency in the reverse direction."
+    first_use_guidance:
+      es: "Introducir en §1.4 al explicar cómo las capacidades y el funcionamiento de actores, elementos o procesos pueden estar condicionados por contribuciones, servicios, estados o condiciones proporcionados por otros elementos."
+      en: "Introduce in §1.4 when explaining how the capabilities and operation of actors, elements or processes may be conditioned by contributions, services, states or conditions provided by other elements."
+    source_and_review:
+      source: "Chapter 1, §1.4"
+      review_status: author_approved
     related_terms: [TV-TERM-007]
     status: draft
-    notes: "Chapter 1. More specific than a generic relationship; do not treat every relationship as a dependency."
-
+    notes: "Chapter 1. Dependency is more specific than a generic relationship, may be asymmetric, and may vary in extent, criticality and substitutability."
+  
   - term_id: TV-TERM-009
     concept: feedback_loop
     preferred:
