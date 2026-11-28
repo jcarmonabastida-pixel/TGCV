@@ -404,7 +404,7 @@ Think of a service or installation you know. Choose an activity that is importan
 
 Identifying a system's elements is necessary, but it is not enough to understand how the system operates. We also need to describe how those elements are related, what they exchange and how those relationships shape the behaviour of the whole.
 
-In a water supply network, reservoirs, treatment facilities, pumps, pipes and points of use do not operate in isolation. Water flows between them; sensors transmit information; control systems adjust equipment; and maintenance activities affect infrastructure availability. The system is defined not only by its components, but also by the configuration of the relationships that connect and coordinate them.
+In a water supply network, reservoirs, treatment facilities, pumps, pipes and points of use do not operate in isolation. Water flows between them; sensors transmit information; control systems adjust equipment; and maintenance activities affect infrastructure availability. The system is characterised not only by its components, but also by the configuration of the relationships that connect and coordinate them.
 
 The **structure of a system** is the configuration of the relevant relationships among its elements. It is not limited to physical layout: it also includes functional connections, information flows, dependencies and coordination mechanisms. Structure may be relatively stable, but it is not necessarily fixed or immutable.
 
@@ -414,7 +414,7 @@ A **relationship** is a relevant link between two or more elements. It may repre
 
 An **interaction** is an action, exchange or influence occurring between related elements. It may be unidirectional, reciprocal or asymmetric; it does not require influence to be exerted equally in both directions.
 
-In a water network, a pipe physically connects two parts of the infrastructure and allows water to flow. A sensor transmits a reading to a monitoring system; a control system sends a command to a pump; and a manager's decision may change a team's activity. These are examples of interactions whose direction and nature depend on the relationship being considered.
+In a water network, a pipe physically connects two parts of the infrastructure and allows water to flow. A sensor transmits a reading to a monitoring system; a control system sends a command to a pump; and a decision by someone responsible for the team may change its activity. These are examples of interactions whose direction and nature depend on the relationship being considered.
 
 Not every relationship involves continuous interaction. A dependency may exist even if it becomes active only under particular circumstances. Conversely, a one-off interaction does not necessarily produce a lasting change in the system's structure.
 
@@ -450,7 +450,7 @@ A local change may also improve the performance of one component while making th
 
 To identify a feedback loop, it must be possible to trace a chain of causal relationships that closes: the outcome of a process directly or indirectly influences one or more of the conditions or processes that contributed to producing it. A return connection in a diagram does not, by itself, demonstrate that such a mechanism exists. The chain may represent a well-established causal relationship or a causal hypothesis that still needs testing; the model should make its status clear.
 
-In a water network, a control loop can be represented as follows: a system variable—pressure—is measured; the measurement is transmitted to the control system; the controller compares the reading with the set point and changes a pump's operation; the change in pumping affects pressure; and the new pressure is measured again. The chain closes because the outcome of the action informs a subsequent decision. This is an example of control feedback; how the loop is classified depends on the control logic and the system's response.
+In a water network, a control loop can be represented as follows: a system variable—pressure—is measured; the measurement is transmitted to the control system; the controller compares the reading with the set point and changes a pump's operation; the change in pumping affects pressure; and the resulting pressure is measured again. The chain closes because the outcome of the action informs a subsequent decision. This is an example of control feedback; how the loop is classified depends on the control logic and the system's response.
 
 A loop is **reinforcing** when its causal structure amplifies a trend or change. It is **balancing** when it counteracts a deviation or contributes to regulating a variable. In the example above, the loop would be balancing if the control action reduces the deviation from the set point; the mere presence of measurement and adjustment is not enough to establish this. These terms describe the behaviour of the loop, not whether its effects are beneficial or harmful. Moreover, a balancing loop does not guarantee that the system reaches a stable equilibrium: delays, limits, control rules and other relationships may produce oscillations or unwanted responses.
 
