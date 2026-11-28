@@ -30,16 +30,24 @@ terms:
       en: []
       review_status: pending
     avoid_or_distinctions:
-      es: []
-      en: []
-      review_status: pending
+      es:
+        - "Distinguir el sistema de interés de la unidad de análisis: el primero es el sistema seleccionado para comprender o estudiar; la segunda es la unidad sobre la que se realiza una observación, medición o análisis."
+        - "Distinguir el sistema de interés de la perspectiva analítica: el sistema es aquello que se estudia; la perspectiva determina desde qué enfoque se examina."
+        - "La selección del sistema de interés no determina por sí sola todos sus límites; la frontera debe establecerse en función del propósito y de la pregunta de análisis."
+        - "Distinguir el sistema de interés del contexto: el contexto permite comprender la situación en la que se estudia el sistema, pero no es necesariamente parte de él."
+      en:
+        - "Distinguish the system of interest from the unit of analysis: the former is the system selected for understanding or study; the latter is the unit on which an observation, measurement or analysis is performed."
+        - "Distinguish the system of interest from the analytical perspective: the system is what is studied; the perspective determines the approach from which it is examined."
+        - "Selecting the system of interest does not by itself determine all its limits; the system boundary must be established in relation to the purpose and question of the analysis."
+        - "Distinguish the system of interest from the context: context helps explain the situation in which the system is studied but is not necessarily part of the system."
+      review_status: author_approved
     first_use_guidance:
-      es: "Introducir y explicar el término en §1.1, siguiendo el bloque de definición y el contexto del manuscrito; no añadir distinciones terminológicas no aprobadas."
-      en: "Introduce and explain the term in §1.1, following the definition block and manuscript context; do not add unapproved terminological distinctions."
+      es: "Introducir y explicar el término en §1.1. Distinguirlo de unidad de análisis, perspectiva analítica, frontera del sistema y contexto, sin presentar estas distinciones como definiciones equivalentes."
+      en: "Introduce and explain the term in §1.1. Distinguish it from the unit of analysis, analytical perspective, system boundary and context without presenting these distinctions as equivalent definitions."
     source_and_review:
       source: "Chapter 1, §1.1"
       historical_definition_review: "Previously recorded as author-approved in review log §5.69."
-      metadata_review_status: pending_author_review
+      metadata_review_status: author_approved
     related_terms: [TV-TERM-003, TV-TERM-004, TV-TERM-005]
     status: draft
     notes: "Chapter 1. Distinguish the system of interest from the unit of analysis and the analytical perspective."
