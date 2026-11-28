@@ -2210,3 +2210,22 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Scope and limitations:** this is the initial editorial implementation of the Chapter 1 glossary entries, not approval for publication. The entries remain drafts; synonyms are not invented where the register contains none; distinction notes are based on the terminology register's existing notes. A dedicated glossary editorial review, cross-language review and link/build validation remain pending.
 
 **Disposition:** created, registered and content-checked for definition consistency. No change was made to `main`.
+
+### 5.90 — Initial editorial audit of the Chapter 1 glossary
+
+**Governing structure:** the Detailed TOC identifies BM.1 — Glossary as back matter. Its stated scope is canonical definitions, preferred terms, synonyms, distinctions to preserve and links to first-use explanations. The Content Model requires paired Spanish/English glossary pages, shared stable IDs, native authorship and conceptual-equivalence review.
+
+**Checks completed:**
+- Confirmed the existence of fifteen paired entries (TV-TERM-002–TV-TERM-016), thirty pages in total.
+- Confirmed the pages declare language and shared language-pair identity and remain in draft status.
+- Confirmed the definition text in each language matches the corresponding entry in `metadata/terminology.yml`.
+- Checked the first-explanation references against the Chapter 1 manuscripts.
+- Identified and corrected the first-explanation reference for TV-TERM-006 — Emergent behaviour / Comportamiento emergente. Both language pages now point to §1.3, where the concept is introduced, rather than §1.1.
+
+**Outstanding Content Model gaps:**
+1. The current terminology records for TV-TERM-002–TV-TERM-016 do not provide structured accepted-synonym data, terms-to-avoid data, or explicit first-use guidance as separate fields, although the Content Model identifies these as expected elements of the shared terminology control point.
+2. The glossary pages currently state that no synonyms have been approved. That statement is not yet substantiated by an explicit synonym review/record; absence of synonym data in the register must not be interpreted as a decision that no synonyms exist or are acceptable.
+3. The records do not consistently expose a source/review basis for each term beyond the general Chapter 1 note. The provenance and review status should be made explicit before approval.
+4. The present checks establish structural completeness and definition-text consistency, not native-language editorial quality or conceptual equivalence. Those require a dedicated bilingual editorial review; draft status is therefore retained.
+
+**Disposition:** the mechanical first-use correction is integrated and the paired pages remain drafts. The glossary is not yet ready for editorial approval or publication. Next work should resolve the terminology-record gaps and then conduct the substantive ES/EN review, without inventing synonyms or distinctions.
