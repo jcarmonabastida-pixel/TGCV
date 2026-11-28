@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-010
 language_pair_id: TV-TERM-010
-title: "assumption"
+title: "Assumption"
 language: en
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "A proposition explicitly adopted as valid for constructing, using or interpreting a description, analysis or model, even though its validity has not been established as fact for that purpose"
+summary: "Canonical definition of assumption."
 concepts: []
 related_terms: [TV-TERM-011]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# assumption
+# Assumption
 
 ## Definition
 
