@@ -309,8 +309,23 @@ terms:
       es: "Condición, límite o regla, de origen interno o externo al sistema, que reduce las alternativas, acciones o condiciones de operación disponibles, o limita el rendimiento o los resultados que pueden alcanzarse en una situación determinada. Su efecto debe interpretarse en relación con el propósito y las condiciones del análisis."
       en: "A condition, limit or rule, originating within or outside the system, that reduces the available alternatives, actions or operating conditions, or constrains the performance or outcomes that can be achieved in a given situation. Its effect must be interpreted in relation to the purpose and conditions of the analysis."
     related_terms: [TV-TERM-013, TV-TERM-014, TV-TERM-015, TV-TERM-016]
-    status: draft
-    notes: "Chapter 1. A constraint is not necessarily the dominant limiting factor or a bottleneck."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Una restricción reduce las alternativas, acciones o condiciones disponibles; su efecto depende del propósito y las condiciones del análisis."
+        - "No toda restricción es un cuello de botella: este último limita significativamente el rendimiento respecto de un resultado y unas condiciones determinados."
+        - "Una restricción delimita lo posible; un requisito expresa una condición que debe satisfacerse para que una solución sea aceptable."
+        - "Una preferencia orienta una elección, pero no necesariamente excluye alternativas."
+        - "Una restricción condiciona el sistema o la decisión; un supuesto es una proposición adoptada para construir, utilizar o interpretar un modelo."
+      en:
+        - "A constraint reduces the available alternatives, actions or operating conditions; its effect depends on the purpose and conditions of the analysis."
+        - "Not every constraint is a bottleneck: a bottleneck significantly limits performance in relation to a specified outcome and conditions."
+        - "A constraint defines what is possible; a requirement states a condition that must be met for a solution to be acceptable."
+        - "A preference guides a choice but does not necessarily rule out alternatives."
+        - "A constraint conditions the system or decision; an assumption is a proposition adopted for constructing, using or interpreting a model."
 
   - term_id: TV-TERM-013
     concept: bottleneck
