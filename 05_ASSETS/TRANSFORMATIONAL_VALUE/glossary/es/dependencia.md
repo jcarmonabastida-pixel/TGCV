@@ -1,7 +1,7 @@
 ---
 content_id: TV-TERM-008
 language_pair_id: TV-TERM-008
-title: "dependencia"
+title: "Dependencia"
 language: es
 content_type: glossary_entry
 status: draft
@@ -10,7 +10,7 @@ created: 2026-11-28
 updated: 2026-11-28
 authors: []
 reviewers: []
-summary: "Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento"
+summary: "Definición canónica de dependencia."
 concepts: []
 related_terms: [TV-TERM-007]
 references: []
@@ -19,7 +19,7 @@ epistemic_status:
 license: null
 ---
 
-# dependencia
+# Dependencia
 
 ## Definición
 
@@ -27,7 +27,7 @@ Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacida
 
 ## Distinción y uso
 
-More specific than a generic relationship; do not treat every relationship as a dependency.
+Es un concepto más específico que una relación genérica; no toda relación constituye una dependencia.
 
 No se han registrado sinónimos aprobados para esta entrada.
 
