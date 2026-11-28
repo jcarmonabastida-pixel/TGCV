@@ -163,17 +163,17 @@ The purpose of the analysis is different: we may study the network to understand
 
 > **Definition — TV-TERM-003: System boundary**
 >
-> The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may account for interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter.
+> The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may take account of interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter.
 
 The **system boundary** establishes which elements and relationships are treated as inside or outside the system of interest. It is an analytical decision that needs justification, not necessarily a physical or administrative limit.
 
-The boundary should also help identify relevant **interfaces**: points at which the system connects or exchanges something with other elements or systems. For a pumping station, relevant interfaces may include its connection to the electricity supply, control systems, infrastructure providing incoming water and the pipes that carry water away.
+The boundary should also help identify relevant **interfaces**: points at which the system connects or exchanges something with other elements or systems. For a pumping station, relevant interfaces may include its connection to the electricity supply, control systems, infrastructure supplying water to the station and the pipes that carry water away.
 
 A boundary may have physical, functional, operational and temporal dimensions. An installation may be physically bounded while its operation depends on external services, operating rules or processes beyond that perimeter.
 
 A boundary that is too broad may make an analysis unwieldy; one that is too narrow may exclude dependencies or interfaces needed to explain the behaviour. We should therefore select a boundary appropriate to the question, make relevant exclusions explicit and justify the chosen level of detail.
 
-The boundary need not be definitive. It may be revised if analysis or evidence reveals relevant dependencies, interfaces or effects that were initially excluded. Such a revision should be justified by its relevance to the problem, rather than becoming an arbitrary expansion of the system of interest.
+The boundary need not be fixed. It may be revised if analysis or evidence reveals relevant dependencies, interfaces or effects that were initially excluded. Such a revision should be justified by its relevance to the problem, rather than becoming an arbitrary expansion of the system of interest.
 
 ### The environment: relevant external elements and conditions
 
@@ -183,7 +183,7 @@ The boundary need not be definitive. It may be revised if analysis or evidence r
 
 In this book, **environment** refers to the elements, systems and conditions outside the boundary that interact with, influence or are affected by the system of interest.
 
-For a water network, the environment may include the availability of water at source, weather conditions, electricity supply, applicable regulations and changes in demand. These factors may remain outside the selected boundary while still having a significant influence on the network's operation.
+For a water network, the environment may include the availability of water at the sources of abstraction, weather conditions, electricity supply, applicable regulations and changes in demand. These factors may remain outside the selected boundary while still having a significant influence on the network's operation.
 
 A boundary does not imply isolation. Part of the analysis is precisely to identify the exchanges, influences and interfaces that cross it: matter, energy, information, resources, services, demand, constraints or effects.
 
@@ -199,7 +199,7 @@ Environment and context are related, but they serve different purposes in this e
 
 The same circumstance may be considered from both perspectives: as part of the environment because of its relationship with the system, and as part of the context because of its relevance to interpreting the problem. The distinction concerns its analytical role, not necessarily mutually exclusive categories.
 
-For example, the availability of water at a source may be an environmental condition. A prolonged drought, a seasonal rise in demand and particular regulatory restrictions form contextual circumstances that matter when interpreting the network's response.
+For example, the availability of water at a source may be an environmental condition. A prolonged drought, a seasonal rise in demand and particular regulatory restrictions provide important context for interpreting the network's response.
 
 This distinction is a working convention adopted in this book to support analysis; it is not intended as a universal separation used in the same way across all disciplines.
 
@@ -218,7 +218,7 @@ A sound system description should state:
 - which circumstances form the interpretive context; and
 - which exclusions may limit the analysis or its conclusions.
 
-There is no single boundary that is correct for every question. There is a boundary that is more or less appropriate and defensible for a particular analytical purpose, and it may be revised if relevant reasons emerge.
+There is no single boundary that is correct for every question. What matters is establishing a boundary that is appropriate and defensible for a particular analytical purpose; it may be revised if relevant reasons emerge.
 
 The delimitation of the system of interest and the identification of its interfaces are also addressed by INCOSE (2023) and NASA's systems engineering guidance (2016).
 
