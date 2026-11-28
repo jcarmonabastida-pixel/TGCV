@@ -27,9 +27,12 @@ Comportamiento o patrón del sistema que surge de las interacciones entre sus el
 
 ## Distinción y uso
 
-No debe utilizarse como sinónimo de comportamiento del sistema en general.
+- Se refiere al comportamiento o patrón del sistema considerado como conjunto, no simplemente a la conducta aislada de uno de sus componentes.
+- Surge de las interacciones y de la organización del sistema; la mera simultaneidad de varias acciones no basta para identificar emergencia.
+- «Emergente» no significa necesariamente imprevisible, inexplicable, aleatorio o espontáneo.
+- Su explicación requiere considerar las relaciones y la configuración del conjunto, además de las propiedades de sus elementos.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos aceptados está pendiente; la ausencia de sinónimos registrados no constituye una decisión de rechazo ni confirma que no existan variantes equivalentes.
 
 ## Primera explicación en el libro
 
