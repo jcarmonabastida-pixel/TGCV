@@ -39,6 +39,7 @@ references:
   - TV-REF-007
   - TV-REF-008
   - TV-REF-009
+  - TV-REF-009
 epistemic_status:
   - established_external_knowledge
 source_assets:
