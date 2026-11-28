@@ -153,7 +153,7 @@ The first content model supports:
 - learning resource;
 - case study;
 - reference record;
-- back matter item (including appendices and consolidated reference collections);
+- `back_matter` item (including appendices and consolidated reference collections);
 - diagram or other reusable asset record.
 
 A chapter may be a single page or a parent grouping several section pages. The content registry defines its position and relationships.
