@@ -2696,3 +2696,20 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Verification:** Post-write retrieval of all four files confirmed that no visible TV-REF markers remain and that author–date citation text and bibliography entries remain present. Internal reference metadata continues to identify TV-REF-007, TV-REF-008 and TV-REF-009.
 
 **Status:** The reader-facing identifier conflict recorded in §5.116 is resolved. Native-language review and final editorial approval remain outstanding.
+
+
+### 5.118 — Chapter 1 bilingual editorial reconciliation and residual corrections
+
+**Scope:** Completed the cross-section editorial reconciliation following the author-approved bilingual reviews of §§1.1–1.9. Checked the Spanish and English Chapter 1 manuscripts, the Detailed TOC, Content Model & Editorial Workflow, Learning Master Architecture, canonical terminology register, central reference registry and both BM.6 reference appendices.
+
+**Findings and corrections approved by the author:**
+- **§1.9 English repetition:** removed the redundant repetition in “As a flexible guide, this reasoning can follow a flexible sequence” by revising it to “As a guide, this reasoning can follow a flexible sequence.”
+- **BM.6 reference policy:** revised the introductory paragraphs in both language appendices to describe the reader-facing author–date citation system and the central bibliographic registry. Removed the obsolete explanation that visible bracketed identifiers connect local citations to the central registry.
+- **BM.6 punctuation:** corrected seven instances of duplicated full stops before URLs in each language appendix. Bibliographic metadata, titles, identifiers and URLs were otherwise preserved.
+- **Review traceability:** this entry records the section-by-section editorial approvals, bilingual integrations and post-write checks completed for §§1.1–1.9, together with the residual reconciliation corrections and their verification.
+
+**Verification still required:** Retrieve the four modified content files and this log after the writes; confirm the revised §1.9 sentence, both BM.6 introductions, zero duplicated full stops before URLs, preservation of bibliography records and URLs, and this entry's persistence.
+
+**Editorial status:** Chapter 1 remains draft. The reconciliation and author-approved editorial corrections do not constitute native-language editorial approval, specialist review where applicable, or final publication approval. No conceptual decisions or canonical definitions were reopened.
+
+**Repository boundary:** All changes are confined to strategy/transformational-value-learning. No changes were made to main, the Detailed TOC, Content Model, Master Architecture, canonical terminology register, glossary definitions or central reference records.
