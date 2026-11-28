@@ -66,6 +66,25 @@ terms:
     definition:
       es: "Conjunto de elementos, sistemas y condiciones situados fuera de la frontera seleccionada que interactúan con el sistema de interés, influyen en él o reciben sus efectos."
       en: "The set of elements, systems and conditions outside the selected boundary that interact with, influence or are affected by the system of interest."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir entorno con contexto; la distinción es una convención editorial operativa del capítulo 1, no una separación universal entre disciplinas."
+        - "No asumir que todos los elementos o condiciones externos interactúan directamente con el sistema o influyen en él."
+        - "No confundir el entorno con lo que queda incluido dentro de la frontera seleccionada."
+      en:
+        - "Do not conflate environment with context; the distinction is an operational editorial convention in Chapter 1, not a universal disciplinary separation."
+        - "Do not assume that every external element or condition directly interacts with or influences the system."
+        - "Do not conflate the environment with what is included within the selected system boundary."
+    first_use_guidance:
+      es: "Introducir en §1.2 como los elementos, sistemas y condiciones externos a la frontera seleccionada que interactúan con el sistema, influyen en él o reciben sus efectos. Aclarar que no todos los factores externos tienen necesariamente una relación directa y que la distinción respecto de contexto es una convención editorial del libro."
+      en: "Introduce in §1.2 as the elements, systems and conditions outside the selected boundary that interact with, influence or are affected by the system. Clarify that not every external factor necessarily has a direct relationship, and that the distinction from context is an editorial convention of the book."
+    source_and_review:
+      source: "Chapter 1, §1.2"
+      review_status: author_approved
     related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-005]
     status: draft
     notes: "Chapter 1 editorial convention. The term is used in a specific operational distinction from context; this distinction is not claimed to be universal across disciplines."
