@@ -181,7 +181,7 @@ La frontera tampoco tiene por qué ser definitiva. Puede revisarse si el anális
 >
 > Conjunto de elementos, sistemas y condiciones situados fuera de la frontera seleccionada que interactúan con el sistema de interés, influyen en él o reciben sus efectos.
 
-En este libro utilizaremos **entorno** para referirnos a los elementos, sistemas y condiciones externos a la frontera que interactúan con el sistema de interés o pueden verse afectados por él.
+En este libro utilizaremos **entorno** para referirnos a los elementos, sistemas y condiciones externos a la frontera que interactúan con el sistema de interés, influyen en él o reciben sus efectos.
 
 En una red de agua, el entorno puede incluir la disponibilidad de agua en las fuentes de captación, las condiciones meteorológicas, el suministro eléctrico, las normas aplicables y los cambios en la demanda. Estos factores pueden permanecer fuera de la frontera y, aun así, influir de forma significativa en el funcionamiento de la red.
 
@@ -196,6 +196,8 @@ La frontera no implica aislamiento. Parte del análisis consiste precisamente en
 Utilizaremos **contexto** para referirnos al conjunto de circunstancias, relaciones y condiciones desde las que se define e interpreta el problema y el sistema de interés. Puede incluir aspectos técnicos, económicos, sociales, institucionales, ambientales, históricos y temporales.
 
 Entorno y contexto están relacionados, pero cumplen funciones distintas en esta convención editorial. El entorno identifica elementos, sistemas y condiciones externos que interactúan con el sistema o pueden verse afectados por él. El contexto sitúa la pregunta y ayuda a interpretar qué aspectos son relevantes y por qué.
+
+Una misma circunstancia puede considerarse desde ambas perspectivas: como parte del entorno, por su relación con el sistema, y como parte del contexto, por su relevancia para interpretar el problema. La distinción se refiere a la función analítica que desempeña, no necesariamente a categorías mutuamente excluyentes.
 
 Por ejemplo, la disponibilidad de agua en una fuente de captación puede ser una condición del entorno. Una sequía prolongada, un aumento estacional de la demanda y determinadas restricciones regulatorias conforman circunstancias contextuales importantes para interpretar la respuesta de la red.
 
