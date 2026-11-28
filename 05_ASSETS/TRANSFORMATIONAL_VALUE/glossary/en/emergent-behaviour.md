@@ -27,9 +27,12 @@ System behaviour or a pattern that arises from interactions among its elements a
 
 ## Distinction and use
 
-Do not use as a synonym for system behaviour in general.
+- It refers to the behaviour or pattern of the system considered as a whole, not merely the isolated conduct of one component.
+- It arises from the system's interactions and organisation; the mere simultaneity of several actions is not sufficient to identify emergence.
+- “Emergent” does not necessarily mean unpredictable, inexplicable, random or spontaneous.
+- Explaining it requires considering the relationships and configuration of the whole, as well as the properties of its elements.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible accepted synonyms is pending; the absence of recorded synonyms is neither a rejection decision nor confirmation that no equivalent variants exist.
 
 ## First explanation in the book
 
