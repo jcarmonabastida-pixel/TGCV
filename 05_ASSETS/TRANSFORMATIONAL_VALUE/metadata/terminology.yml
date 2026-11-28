@@ -37,6 +37,23 @@ terms:
     definition:
       es: "Delimitación que establece qué elementos, relaciones, procesos y aspectos se consideran dentro del sistema de interés y cuáles quedan fuera, en función del propósito y de la pregunta del análisis. Puede considerar interfaces y dimensiones físicas, funcionales, operativas o temporales, y revisarse cuando resulte necesario. No tiene por qué coincidir con un perímetro físico o administrativo."
       en: "The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may account for interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No usar «entorno» como equivalente de «frontera del sistema»."
+        - "No tratar la frontera como un perímetro necesariamente físico, administrativo o inmutable."
+      en:
+        - "Do not use “environment” as an equivalent of “system boundary”."
+        - "Do not treat the boundary as necessarily physical, administrative or immutable."
+    first_use_guidance:
+      es: "Introducir en §1.2 como la delimitación, dependiente del propósito y de la pregunta de análisis, entre lo que se incluye en el sistema de interés y lo que queda fuera; distinguirla del entorno."
+      en: "Introduce in §1.2 as the purpose- and question-dependent delimitation between what is included in the system of interest and what lies outside it; distinguish it from the environment."
+    source_and_review:
+      source: "Chapter 1, §1.2"
+      review_status: author_approved
     related_terms: [TV-TERM-002, TV-TERM-004, TV-TERM-005]
     status: draft
     notes: "Chapter 1. The boundary is purpose-dependent and may be revised when relevant dependencies or interfaces become apparent."
