@@ -798,7 +798,7 @@ This understanding is always developed from a particular perspective and in resp
 
 Behaviour is understood by examining how states change and how relationships among parts shape those changes over time. Similarly, assessing an intervention requires looking beyond the component being modified. Dependencies, constraints, direct and indirect effects, trade-offs among criteria and consequences emerging over different time horizons all matter. The depth of analysis should be proportionate to the decision, and its limits should be made explicit.
 
-As a flexible guide, this reasoning can follow a connected sequence: start with the question and purpose; define the system boundary and situate the system in its environment and context; identify its elements, actors, resources, capabilities and relationships; examine how this configuration shapes behaviour and change over time; and assess the consequences of possible interventions across the whole. The order and depth of these steps depend on the problem. They are not a universal procedure and do not replace analytical judgement.
+As a flexible guide, this reasoning can follow a flexible sequence: start with the question and purpose; define the system boundary and situate the system in its environment and context; identify its elements, actors, resources, capabilities and relationships; examine how this configuration shapes behaviour and change over time; and assess the consequences of possible interventions across the whole. The order and depth of these steps depend on the problem. They are not a universal procedure and do not replace analytical judgement.
 
 ### Bringing the dimensions together
 
@@ -820,7 +820,7 @@ Choose a system you know — a facility, a service, an organisational process or
 
 1. **Purpose and question:** why you are preparing the description and what question it is intended to answer.
 2. **Boundary and context:** what you include, what you leave out, and which elements, actors, relationships or conditions you consider relevant.
-3. **Knowledge and assumptions:** what information you know, which values or relationships you are assuming, and what information is missing or has not yet been examined.
+3. **Knowledge and assumptions:** what information is available to you, which values or relationships you are assuming, and what information is missing or has not yet been examined.
 4. **Scope and limits:** what your description helps explain and which conclusions it would not justify.
 
 The important task is to justify your analytical choices and distinguish what has been observed or supported from what is estimated, assumed or still unknown. Add one further check: if a relevant condition, dependency or relationship changed, which other parts of the system might be affected, and why?
@@ -831,7 +831,7 @@ The important task is to justify your analytical choices and distinguish what ha
 2. **Capabilities and dependencies:** If an organisation has qualified staff and suitable equipment but depends on an external supplier for a critical resource, what would support the claim that it can deliver the service, and what conditions might limit that capability?
 3. **Model, evidence and time:** A system description is based on measurements collected over one week. Which aspects of its behaviour might it represent adequately, and which might remain hidden because of the observation period, assumptions or missing information?
 4. **Interdependencies and performance:** A water network increases pumping capacity to improve supply in one area. Which other parts might be affected, and how would you compare the benefits with changes in pressure, energy use, maintenance and operating constraints?
-5. **Intervention and time-based evaluation:** Before concluding that an intervention has improved the system, which outcomes and criteria should be observed, over what time horizons, and with what uncertainties or indirect effects in mind? What evidence would distinguish an initial improvement from a sustained one?
+5. **Intervention and time-based evaluation:** Before concluding that an intervention has improved the system, which outcomes should be observed, against which criteria they should be assessed, over what time horizons, and with which uncertainties or indirect effects in mind? What evidence would distinguish an initial improvement from a sustained one?
 
 ### Closing the chapter
 
