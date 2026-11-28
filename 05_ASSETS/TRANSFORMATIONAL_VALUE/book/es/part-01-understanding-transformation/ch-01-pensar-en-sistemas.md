@@ -820,7 +820,7 @@ Elige un sistema que conozcas —una instalación, un servicio, un proceso organ
 
 1. **Propósito y pregunta:** para qué elaboras la descripción y qué cuestión quieres responder.
 2. **Frontera y contexto:** qué incluyes, qué dejas fuera y qué elementos, actores, relaciones o condiciones consideras relevantes.
-3. **Conocimiento y supuestos:** qué información conoces, qué valores o relaciones estás suponiendo y qué información falta o todavía no has examinado.
+3. **Conocimiento y supuestos:** qué información tienes disponible, qué valores o relaciones estás suponiendo y qué información falta o todavía no has examinado.
 4. **Alcance y límites:** qué permite comprender tu descripción y qué conclusiones no sería válido extraer de ella.
 
 Lo importante es justificar las decisiones de análisis y distinguir lo observado o respaldado de lo estimado, supuesto o todavía desconocido. Añade una comprobación: si cambia una condición relevante, una dependencia o una relación, ¿qué otras partes del sistema podrían verse afectadas y por qué?
@@ -831,7 +831,7 @@ Lo importante es justificar las decisiones de análisis y distinguir lo observad
 2. **Capacidades y dependencias:** Si una organización dispone de personal cualificado y equipos adecuados, pero depende de un proveedor externo para un recurso crítico, ¿qué permite afirmar que puede prestar el servicio y qué condiciones podrían limitar esa capacidad?
 3. **Modelo, evidencia y tiempo:** Una descripción de un sistema se ha elaborado a partir de mediciones tomadas durante una semana. ¿Qué aspectos de su comportamiento podría representar adecuadamente y cuáles podrían quedar ocultos por el periodo observado, los supuestos o la información ausente?
 4. **Interdependencias y rendimiento:** En una red de agua se aumenta la capacidad de bombeo para mejorar el suministro de una zona. ¿Qué otras partes podrían verse afectadas y cómo compararías los beneficios con los cambios en presión, consumo energético, mantenimiento y restricciones operativas?
-5. **Intervención y evaluación temporal:** Antes de concluir que una intervención ha mejorado el sistema, ¿qué resultados y criterios habría que observar, durante qué horizontes temporales y con qué incertidumbres o efectos indirectos? ¿Qué evidencia permitiría distinguir una mejora inicial de una mejora sostenida?
+5. **Intervención y evaluación temporal:** Antes de concluir que una intervención ha mejorado el sistema, ¿qué resultados habría que observar, con qué criterios evaluarlos, durante qué horizontes temporales y teniendo en cuenta qué incertidumbres o efectos indirectos? ¿Qué evidencia permitiría distinguir una mejora inicial de una mejora sostenida?
 
 ### Cierre del capítulo
 
