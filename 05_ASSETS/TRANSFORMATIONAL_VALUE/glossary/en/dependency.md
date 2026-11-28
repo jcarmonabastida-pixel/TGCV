@@ -27,9 +27,12 @@ A dependency exists when the operation, availability or ability of an element, p
 
 ## Distinction and use
 
-More specific than a generic relationship; do not treat every relationship as a dependency.
+- More specific than a generic relationship: not every relationship constitutes a dependency.
+- A dependency exists when a contribution, service, state or condition provided by another element conditions operation, availability or the ability to achieve an outcome.
+- It may be total or partial, critical or substitutable.
+- It does not necessarily imply reciprocity: one element may depend on another without an equivalent dependency in the reverse direction.
 
-No approved synonyms are currently recorded for this entry.
+Review of possible accepted synonyms is pending; the absence of recorded synonyms is neither a rejection decision nor confirmation that no equivalent variants exist.
 
 ## First explanation in the book
 
