@@ -2191,3 +2191,22 @@ The update preserves the surrounding explanation that not every constraint is a 
 **Verification:** all three files were fetched again. The Spanish and English chapter manuscripts each contain fifteen definition blocks (TV-TERM-002–TV-TERM-016). For all fifteen terms, the definition text in each manuscript matches the corresponding language definition in `metadata/terminology.yml`. TV-TERM-008 now matches the approved wording in both languages.
 
 **Disposition:** corrected and verified for cross-source terminology consistency. This does not constitute approval of the glossary pages for publication, nor does it complete the wider chapter review or publication gates.
+
+### 5.89 — Creation and registration of the Chapter 1 glossary entries
+
+**Decision:** create the bilingual glossary entries for the fifteen selected Chapter 1 terms, TV-TERM-002 through TV-TERM-016, following the paired-page model in the Content Model and the existing TV-TERM-001 entry.
+
+**Structure:** each term has one Spanish and one English Markdown page, paired by the shared `content_id` and `language_pair_id`. Each page contains the canonical definition from `metadata/terminology.yml`, a distinction-and-use note, a first-explanation link to the relevant Chapter 1 section, related-term links where applicable, and an explicit indication that no synonyms have been approved where none are recorded. All pages remain `draft`.
+
+**Registration:** the fifteen bilingual entries have been added to `metadata/content-registry.yml`; the Chapter 1 record now lists TV-TERM-002–TV-TERM-016 under `glossary_terms`. The existing TV-TERM-001 entry is preserved and is not included in the Chapter 1 selection.
+
+**Verification:**
+- All fifteen Spanish glossary pages and all fifteen English glossary pages were fetched from the working branch.
+- Every page has the expected term ID, language, definition section and first-use reference.
+- The definition text in all fifteen Spanish pages matches the Spanish definition in `metadata/terminology.yml`; the same check passed for all fifteen English pages.
+- The content registry contains all fifteen new glossary records and links all fifteen terms from TV-CH-01.
+- The paired language pages use shared term IDs and language-specific paths/slugs as required by the Content Model.
+
+**Scope and limitations:** this is the initial editorial implementation of the Chapter 1 glossary entries, not approval for publication. The entries remain drafts; synonyms are not invented where the register contains none; distinction notes are based on the terminology register's existing notes. A dedicated glossary editorial review, cross-language review and link/build validation remain pending.
+
+**Disposition:** created, registered and content-checked for definition consistency. No change was made to `main`.
