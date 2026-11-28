@@ -28,6 +28,10 @@ content:
       - TV-TERM-014
       - TV-TERM-015
       - TV-TERM-016
+    references:
+      - TV-REF-007
+      - TV-REF-008
+      - TV-REF-009
   - content_id: TV-CH-03
     content_type: chapter
     title:
@@ -45,6 +49,11 @@ content:
     assets:
       - TV-DIA-001
       - TV-DIA-002
+    references:
+      - TV-REF-001
+      - TV-REF-002
+      - TV-REF-003
+      - TV-REF-006
   - content_id: TV-TERM-001
     content_type: glossary_entry
     term:
@@ -290,3 +299,26 @@ content:
     status:
       es: draft
       en: draft
+
+  - content_id: TV-BM-06
+    content_type: back_matter
+    title:
+      es: "Referencias y lecturas adicionales"
+      en: "References and further reading"
+    paths:
+      es: book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md
+      en: book/en/back-matter/bm-06-references-and-further-reading.md
+    status:
+      es: draft
+      en: draft
+    related:
+      - TV-CH-01
+      - TV-CH-03
+    references:
+      - TV-REF-001
+      - TV-REF-002
+      - TV-REF-003
+      - TV-REF-006
+      - TV-REF-007
+      - TV-REF-008
+      - TV-REF-009
