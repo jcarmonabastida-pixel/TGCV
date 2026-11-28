@@ -316,15 +316,15 @@ Piensa en una instalación o un servicio que conozcas. Elige uno de sus elemento
 
 ### Quién interviene y qué hace posible su intervención
 
-Hasta ahora hemos descrito los elementos de un sistema, sus estados y comportamientos. En muchos sistemas reales, especialmente en los que combinan tecnología, personas y organizaciones, también necesitamos comprender quién interviene, qué puede hacer, con qué medios cuenta y de qué contribuciones depende.
+Hasta ahora hemos descrito los elementos de un sistema, sus estados y comportamientos. En muchos sistemas reales, especialmente en los que combinan tecnología, personas y organizaciones, también necesitamos comprender quién interviene, qué puede hacer, de qué medios dispone y qué contribuciones necesita.
 
 Una red de suministro de agua lo ilustra bien. Su funcionamiento requiere infraestructuras y equipos, pero también operadores que supervisan la instalación, personal de mantenimiento que responde ante incidencias, responsables que toman decisiones y organizaciones que proporcionan energía, materiales o servicios especializados. La infraestructura física, por sí sola, no explica cómo se mantiene el servicio.
 
 ### Actores: personas, grupos y organizaciones que intervienen
 
-En este capítulo utilizamos **actor** en sentido socio-organizativo: una persona, grupo u organización que participa en el sistema o influye de manera relevante en su funcionamiento. Sus papeles pueden ser operativos, técnicos, decisorios, reguladores, proveedores o usuarios, entre otros.
+En este capítulo utilizamos **actor** en sentido socio-organizativo: una persona, grupo u organización que participa en el sistema o influye de manera relevante en su funcionamiento. Pueden desempeñar funciones operativas, técnicas, decisorias, reguladoras, de provisión o de uso, entre otras.
 
-En la red de agua, los operadores supervisan alarmas y ajustan parámetros; el personal de mantenimiento inspecciona y repara equipos; los responsables establecen prioridades y autorizan intervenciones; los proveedores suministran equipos y repuestos; y los usuarios generan patrones de demanda y pueden comunicar incidencias.
+En la red de agua, los operadores supervisan alarmas y ajustan parámetros; el personal de mantenimiento inspecciona y repara equipos; los responsables establecen prioridades y autorizan intervenciones; los proveedores suministran equipos y repuestos; y los usuarios determinan patrones de demanda y pueden comunicar incidencias.
 
 Un actor puede encontrarse dentro o fuera de la frontera del sistema de interés. Su inclusión en la descripción depende de que mantenga una interacción, influencia o dependencia relevante para el problema analizado, no simplemente de su ubicación física u organizativa. Estar fuera de la frontera no convierte automáticamente a un actor en parte del entorno en cualquier modelo: esa clasificación depende de cómo se haya delimitado el sistema y del propósito del análisis.
 
@@ -336,9 +336,9 @@ Los sistemas autónomos, los agentes de software y otros elementos no humanos ta
 >
 > Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Esta capacidad depende de la combinación y coordinación de sus recursos, competencias, relaciones y condiciones operativas. Que exista una capacidad no implica que esté siempre disponible o pueda ejercerse efectivamente en cualquier situación.
 
-En sentido general, una **capacidad** expresa la aptitud o posibilidad de realizar una actividad o desempeñar una función bajo determinadas condiciones. Puede atribuirse a un actor o componente; cuando se refiere al sistema considerado como conjunto, hablamos específicamente de **capacidad del sistema**, conforme a la definición anterior.
+En sentido general, una **capacidad** expresa la aptitud para realizar una actividad o desempeñar una función bajo determinadas condiciones. Puede atribuirse a un actor o componente; cuando se refiere al sistema considerado como conjunto, hablamos específicamente de **capacidad del sistema**, conforme a la definición anterior.
 
-Conviene distinguir tres ideas relacionadas. La **competencia** se refiere a los conocimientos y habilidades que una persona u organización posee para realizar una actividad. La **capacidad** considera también los medios y las condiciones necesarios para poder realizarla. La **disponibilidad efectiva** no es una capacidad distinta, sino una condición de posibilidad para ejercer una capacidad concreta: indica si puede ejercerse realmente en un momento y contexto determinados, teniendo en cuenta factores como la autoridad, el acceso, los recursos, la carga de trabajo o el estado operativo.
+Conviene distinguir tres ideas relacionadas. La **competencia** se refiere a los conocimientos y habilidades que una persona u organización posee para realizar una actividad. La **capacidad** considera también los medios y las condiciones necesarios para poder realizarla. La **disponibilidad efectiva** no constituye una capacidad distinta, sino que indica si una capacidad concreta puede ejercerse en determinadas condiciones: si puede ejercerse realmente en un momento y contexto determinados, teniendo en cuenta factores como la autoridad, el acceso, los recursos, la carga de trabajo o el estado operativo.
 
 Por ejemplo, un técnico puede tener los conocimientos y habilidades necesarios para reparar una bomba, pero carecer de autorización o de las herramientas requeridas. Tiene la competencia, pero no dispone de las condiciones para ejercer efectivamente esa capacidad en ese momento.
 
@@ -348,7 +348,7 @@ También debemos distinguir entre la capacidad de un elemento individual y la **
 
 Los **recursos** son los medios que pueden utilizarse para realizar actividades y sostener el funcionamiento del sistema. Pueden ser materiales, energéticos, financieros, informativos o temporales, entre otros.
 
-En la red de agua encontramos recursos físicos como bombas, herramientas, repuestos e instalaciones; recursos energéticos como el suministro eléctrico; y recursos informativos como planos, registros de operación, mediciones y documentación técnica. Las personas son actores del sistema, no recursos intercambiables. No obstante, pueden aportar medios necesarios para una actividad mediante su tiempo, conocimientos, experiencia, habilidades o disponibilidad. Conviene identificar esas contribuciones concretas sin confundirlas con la condición de las personas como actores.
+En la red de agua encontramos recursos físicos como bombas, herramientas, repuestos e instalaciones; recursos energéticos como el suministro eléctrico; y recursos informativos como planos, registros de operación, mediciones y documentación técnica. Las personas son actores del sistema, no recursos intercambiables. No obstante, pueden aportar a una actividad medios necesarios, como tiempo, conocimientos, experiencia, habilidades o disponibilidad. Conviene identificar esas contribuciones concretas sin confundirlas con la condición de las personas como actores.
 
 La existencia de un recurso no garantiza que esté disponible para cualquier uso. Puede estar comprometido en otra actividad, encontrarse fuera de servicio, no ser accesible cuando se necesita o requerir autorización. Por tanto, al describir los recursos conviene distinguir entre los que existen, los que están disponibles y los que pueden movilizarse para una tarea concreta.
 
@@ -358,13 +358,13 @@ Tampoco debemos confundir recursos y capacidades. Un equipo de diagnóstico es u
 
 > **Definición — TV-TERM-008: Dependencia**
 >
-> Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
+> En la práctica, identificar una dependencia exige precisar qué contribución, servicio, estado o condición aporta un elemento y cómo condiciona el funcionamiento o los resultados de otro. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
 
 Existe una **dependencia** cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento.
 
 Por ejemplo, una reparación puede depender de que haya repuestos disponibles, de que el equipo de mantenimiento tenga acceso a la instalación y de que se pueda interrumpir temporalmente el suministro. La operación de una estación de bombeo puede depender de la energía eléctrica, de la disponibilidad de agua y del funcionamiento de sus sistemas de control.
 
-Una dependencia no es lo mismo que una relación genérica. Dos elementos pueden estar relacionados sin que uno necesite del otro para funcionar o alcanzar un resultado. Las dependencias pueden describirse mediante dimensiones que pueden combinarse, no como categorías necesariamente excluyentes: por ejemplo, una dependencia puede ser parcial, crítica, sustituible, condicional, recíproca o sensible al tiempo. Conviene especificar siempre qué contribución, servicio, estado o condición concreta está implicada y bajo qué circunstancias resulta necesaria.
+Una dependencia no es lo mismo que una relación genérica. Dos elementos pueden estar relacionados sin que uno necesite del otro para funcionar o alcanzar un resultado. Las dependencias pueden describirse mediante distintas dimensiones, que pueden combinarse y no son necesariamente excluyentes: por ejemplo, una dependencia puede ser parcial, crítica, sustituible, condicional, recíproca o sensible al tiempo. Conviene especificar siempre qué contribución, servicio, estado o condición concreta está implicada y bajo qué circunstancias resulta necesaria.
 
 También conviene distinguir una dependencia de una **restricción**. La dependencia identifica una contribución o condición necesaria; la restricción establece un límite o condición que reduce las opciones o formas en que puede realizarse una actividad. Ambas pueden coexistir: una estación puede depender del suministro eléctrico y, al mismo tiempo, estar sujeta a límites de consumo, requisitos regulatorios o condiciones de seguridad.
 
@@ -372,7 +372,7 @@ También conviene distinguir una dependencia de una **restricción**. La depende
 
 Actores, capacidades, recursos y dependencias describen dimensiones complementarias de cómo se sostiene una actividad dentro del sistema. No basta con que cada elemento exista por separado: las contribuciones necesarias deben estar disponibles y coordinadas bajo las condiciones adecuadas.
 
-Imaginemos una avería en una conducción principal. Detectarla puede requerir sensores y sistemas de supervisión; interpretarla, personas con conocimientos técnicos; planificar la intervención, responsables con autoridad para tomar decisiones; y repararla, herramientas, repuestos, acceso y tiempo. La respuesta depende de que las competencias y capacidades necesarias puedan ejercerse efectivamente, de que los recursos puedan movilizarse y de que las dependencias estén satisfechas.
+Imaginemos una avería en una conducción principal. Detectarla puede requerir sensores y sistemas de supervisión; interpretarla, personas con conocimientos técnicos; planificar la intervención, responsables con autoridad para tomar decisiones; y repararla, herramientas, repuestos, acceso y tiempo. La respuesta depende de que puedan ejercerse las competencias y capacidades necesarias, movilizarse los recursos y cumplirse las condiciones de las que depende la intervención.
 
 Para comprender la capacidad operativa del sistema debemos preguntar qué actividades puede realizar, qué actores intervienen, qué capacidades individuales y colectivas requiere, con qué recursos cuenta, qué contribuciones necesita y qué restricciones condicionan su actuación.
 
@@ -387,7 +387,7 @@ Al analizar un sistema con participación humana u organizativa, puede resultar 
 - de qué contribuciones, servicios o condiciones dependen;
 - qué restricciones, responsabilidades o autorizaciones condicionan su intervención.
 
-No se trata de elaborar por defecto un organigrama o un inventario exhaustivo de recursos. Se trata de incluir la información necesaria para explicar cómo se realizan las actividades y dónde pueden aparecer limitaciones o dependencias críticas.
+No se trata de elaborar sistemáticamente un organigrama o un inventario exhaustivo de recursos. Se trata de incluir la información necesaria para explicar cómo se realizan las actividades y dónde pueden aparecer limitaciones o dependencias críticas.
 
 ### Idea clave
 
