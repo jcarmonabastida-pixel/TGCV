@@ -29,7 +29,7 @@ Sistema que se selecciona como objeto de interés para un análisis o una descri
 
 Distingue el sistema de interés de la unidad de análisis y de la perspectiva analítica.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
