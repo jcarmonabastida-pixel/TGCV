@@ -27,9 +27,13 @@ Elemento, capacidad o proceso cuya limitación restringe de manera significativa
 
 ## Distinción y uso
 
-El cuello de botella se define en relación con un resultado y puede desplazarse cuando cambia el sistema; no toda restricción es un cuello de botella.
+- Un cuello de botella se identifica en relación con un resultado y unas condiciones determinados; no es una propiedad absoluta de un elemento.
+- No toda restricción es un cuello de botella: para serlo, su limitación debe restringir de manera significativa el rendimiento del sistema respecto del resultado considerado.
+- No basta con que un elemento tenga un rendimiento bajo; debe examinarse cómo su limitación afecta al rendimiento del conjunto.
+- Su localización puede cambiar cuando se modifican las capacidades, la configuración o las condiciones de funcionamiento del sistema.
+- Una mejora local puede aliviar un cuello de botella y hacer que otra limitación pase a ser la dominante.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos está pendiente; la ausencia de sinónimos registrados no implica que no existan.
 
 ## Primera explicación en el libro
 
