@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.15
+version: 1.16
 created: 2026-11-27
 updated: 2026-11-28
 authors: []
@@ -798,6 +798,8 @@ Esta comprensión siempre se construye desde una perspectiva y para una pregunta
 
 El comportamiento se entiende observando cómo cambian los estados y cómo las relaciones entre las partes condicionan esos cambios a lo largo del tiempo. Del mismo modo, evaluar una intervención requiere ir más allá del componente modificado: hay que considerar dependencias, restricciones, efectos directos e indirectos, posibles compromisos entre criterios y consecuencias que pueden aparecer en distintos horizontes temporales. La profundidad del análisis debe ser proporcionada a la decisión y sus límites deben quedar explícitos.
 
+Como orientación, este razonamiento puede recorrerse en una secuencia flexible: partir de la pregunta y el propósito; delimitar el sistema y situarlo en su entorno y contexto; identificar sus elementos, actores, recursos, capacidades y relaciones; examinar cómo esa configuración condiciona su comportamiento y evolución; y valorar las consecuencias de las posibles intervenciones sobre el conjunto. El orden y la profundidad de estos pasos dependen del problema: no constituyen un procedimiento universal ni sustituyen el juicio analítico.
+
 ### Una visión integrada
 
 La tabla reúne dimensiones que conviene mantener conectadas al describir y analizar un sistema. Las preguntas orientan la exploración; la última columna muestra vínculos relevantes entre dimensiones. No es una lista exhaustiva ni un procedimiento obligatorio: su utilidad depende del sistema y del propósito del análisis.
@@ -810,7 +812,7 @@ La tabla reúne dimensiones que conviene mantener conectadas al describir y anal
 | Frontera y entorno | ¿Qué incluimos en el análisis y qué intercambios cruzan sus límites? | Entradas, salidas, dependencias externas e impactos relevantes | Determina qué relaciones se consideran internas o externas y qué contexto resulta pertinente |
 | Tiempo y cambio | ¿Qué varía, cómo responde el sistema y en qué horizonte? | Estados, trayectorias, perturbaciones, respuestas y tendencias | Permite interpretar comportamientos y evaluar efectos de intervenciones a lo largo del tiempo |
 | Modelo y evidencia | ¿Qué representa la descripción, en qué se basa y qué deja fuera? | Adecuación al propósito, datos, estimaciones, supuestos, omisiones e incertidumbre | Hace explícitos los límites con los que deben interpretarse las demás dimensiones |
-| Rendimiento del conjunto | ¿Cómo afectan las decisiones a los resultados del sistema y a sus partes conectadas? | Requisitos, objetivos, restricciones, cuellos de botella, compromisos y efectos indirectos | Integra capacidades, interdependencias, criterios de evaluación y horizontes temporales |
+| Rendimiento del conjunto | ¿Cómo afectan las decisiones a los resultados del sistema y a sus partes conectadas? | Requisitos, objetivos, preferencias, restricciones, cuellos de botella, compromisos y efectos indirectos | Integra capacidades, interdependencias, criterios de evaluación y horizontes temporales; distingue condiciones obligatorias de criterios de comparación |
 
 ### Aplicar la perspectiva a un sistema conocido
 
@@ -821,7 +823,7 @@ Elige un sistema que conozcas —una instalación, un servicio, un proceso organ
 3. **Conocimiento y supuestos:** qué información conoces, qué valores o relaciones estás suponiendo y qué información falta o todavía no has examinado.
 4. **Alcance y límites:** qué permite comprender tu descripción y qué conclusiones no sería válido extraer de ella.
 
-Lo importante es justificar las decisiones de análisis y distinguir lo observado o respaldado de lo estimado, supuesto o todavía desconocido.
+Lo importante es justificar las decisiones de análisis y distinguir lo observado o respaldado de lo estimado, supuesto o todavía desconocido. Añade una comprobación: si cambia una condición relevante, una dependencia o una relación, ¿qué otras partes del sistema podrían verse afectadas y por qué?
 
 ### Preguntas de reflexión
 
