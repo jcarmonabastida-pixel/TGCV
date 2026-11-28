@@ -27,9 +27,13 @@ Proposición adoptada explícitamente como válida para construir, utilizar o in
 
 ## Distinción y uso
 
-Una entrada o parámetro medido, estimado o especificado no es automáticamente un supuesto; distingue los supuestos de la incertidumbre cuantificada.
+- Un supuesto es una proposición adoptada para el análisis, no un hecho demostrado por el mero hecho de utilizarse.
+- Debe hacerse explícito cuando pueda condicionar la descripción, el análisis o la interpretación de los resultados.
+- Puede ser necesario para delimitar o simplificar el trabajo, pero también introducir incertidumbre o sesgo.
+- Puede y debe revisarse cuando cambia la información disponible o se cuestiona su validez.
+- Una entrada o parámetro medido, estimado o especificado no es automáticamente un supuesto; tampoco debe confundirse un supuesto con la incertidumbre cuantificada.
 
-No se han registrado sinónimos aprobados para esta entrada.
+La revisión de posibles sinónimos aceptados está pendiente; la ausencia de sinónimos registrados no constituye una decisión de rechazo ni confirma que no existan variantes equivalentes.
 
 ## Primera explicación en el libro
 
