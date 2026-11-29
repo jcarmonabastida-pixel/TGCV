@@ -4085,3 +4085,68 @@ La auditoría se limitará a las distribuciones y resúmenes ya disponibles. Com
 - main, RMA, Evidence→Claim Matrix y STATUS: sin cambios.
 
 **Siguiente operación:** completar la explicación operativa de la ley M/R y comparar conceptualmente las alternativas de remuestreo, con foco en centrado y cobertura. Mantener el análisis breve y orientado a decisiones; no añadir desarrollos matemáticos que no cambien una decisión metodológica.
+
+
+## 392. Comparación conceptual de alternativas para revisar el bootstrap (2026-11-29)
+
+**Estado:** OPTIONS_REVIEWED / NO_METHOD_SELECTED / NO_CODE_CHANGE / NO_NEW_EXECUTION.
+
+La comparación se mantiene deliberadamente breve. El objetivo no es elegir el método más sofisticado, sino evitar una corrección local que arregle un síntoma y desplace el problema a otro componente.
+
+### 392.1. Ajustar solo la varianza intra: no es suficiente
+
+Una opción inmediata sería compensar el factor de reducción observado en el remuestreo interior multiplicando cada varianza remuestreada por R/(R−1).
+
+Es fácil de implementar y corrige el centro de esa estadística aislada. Pero **no debe adoptarse como solución completa**: las medias de mundo también se generan a partir de las muestras interiores remuestreadas. Si se corrige únicamente la varianza intra después del remuestreo, la variabilidad que ya entró en las medias de mundo no recibe un tratamiento coherente y puede desplazarse la estimación entre bruta.
+
+Conclusión: útil como diagnóstico de sensibilidad, no como corrección aprobada del método M/R.
+
+### 392.2. Intervalo básico o recentrado: candidato sencillo, con alcance limitado
+
+En vez de tomar directamente los percentiles de los estimadores bootstrap, puede construirse un intervalo a partir de los errores bootstrap respecto al estimador observado. Es una forma sencilla de corregir un desplazamiento de localización.
+
+Ventaja: conserva la versión 1.2 como referencia y permite comprobar si parte del fallo procede del centrado de los cuantiles.
+
+Límite: no corrige por sí solo una distribución bootstrap con forma, dispersión o comportamiento de frontera incorrectos. Tampoco resuelve automáticamente el componente entre mundos ni la abstención MCSE.
+
+Conclusión: merece figurar como **comparador de intervalos**, no como solución presumida.
+
+### 392.3. Bootstrap jerárquico paramétrico: referencia alternativa, más dependiente del modelo
+
+En F1 puede generarse una nueva muestra respetando explícitamente la estructura de dos niveles: variación entre mundos y variación dentro de cada mundo. Esto evita depender exclusivamente del remuestreo de pequeñas muestras empíricas.
+
+Ventaja: ofrece una referencia coherente con el modelo gaussiano usado en F1 y permite comprobar si el problema procede de la ley no paramétrica anidada.
+
+Límite: depende de que el modelo generador esté bien especificado. No debe trasladarse automáticamente a F5; la fixture beta-binomial necesita conservar su propia estructura discreta y su referencia correspondiente.
+
+Conclusión: buen **comparador metodológico en F1**, acompañado de un tratamiento específico para F5; no es una sustitución universal.
+
+### 392.4. Studentización o BCa: no son el primer paso
+
+Los intervalos studentizados y BCa pueden mejorar la cobertura en determinadas condiciones, pero añaden estimaciones auxiliares y requisitos de regularidad. No solucionan por sí mismos una ley de remuestreo mal alineada con la estructura M/R.
+
+Conclusión: no priorizarlos hasta que el remuestreo básico tenga un comportamiento coherente y se haya identificado la fuente dominante del error.
+
+### 392.5. Decisión de trabajo
+
+La secuencia más proporcionada es:
+
+1. Mantener el percentil 1.2 como línea base, sin tocarlo.
+2. Evaluar el intervalo básico/recentrado como comparación sencilla, sin asumir que corrige el método.
+3. Contrastar F1 con un bootstrap jerárquico paramétrico que respete sus dos niveles.
+4. Definir para F5 una comparación compatible con su estructura beta-binomial, sin forzar el modelo gaussiano.
+5. Comparar cobertura, anchura, sesgo y frecuencia de abstención MCSE por separado.
+
+No se selecciona todavía una nueva versión. La decisión debe apoyarse en resultados comparativos y en una explicación clara de los supuestos.
+
+### 392.6. Salvaguardas
+
+- Método 1.2, protocolo v002 y resultados Tier A: intactos; **NOT VALIDATED**.
+- Ajuste R/(R−1): no adoptado.
+- Intervalo básico/recentrado: candidato de comparación, no implementado.
+- Bootstrap jerárquico paramétrico: candidato de comparación, no implementado.
+- BCa/studentizado: no priorizados.
+- Tier B y ejecución científica C10-S: no autorizados ni ejecutados.
+- No se crean fixtures ni se repiten simulaciones en esta fase.
+
+**Siguiente operación:** revisar las definiciones de los estimandos y la ley M/R para precisar un protocolo comparativo mínimo, usando solo el código y los artefactos ya existentes. Mantener el documento orientado a decisiones y evitar derivaciones que no cambien la selección metodológica.
