@@ -43,6 +43,9 @@ class FunctionalHistoryRule:
     trajectory_target_state: str | None = None
     trajectory_field: Literal["trajectory_status", "execution_state"] | None = None
     trajectory_value: object | None = None
+    # Legacy trajectory rules default to the D2 potential axis; g_A rules
+    # must declare their axis explicitly to avoid cross-path contamination.
+    trajectory_axis: Literal["D2", "G_A"] = "D2"
     suborder: int | None = None
 
     def validate(self) -> None:
@@ -92,6 +95,8 @@ class FunctionalHistoryRule:
                     or self.trajectory_field is not None or self.trajectory_value is not None):
                 raise ContractError("G_M rule requires only an explicit Boolean factor_m_value predicate")
         elif self.source == "TRAJECTORY":
+            if self.trajectory_axis not in ("D2", "G_A"):
+                raise ContractError("trajectory rule must declare the D2 or G_A potential axis")
             if (not self.trajectory_target_state
                     or self.trajectory_field not in ("trajectory_status", "execution_state")
                     or self.trajectory_value is None):
@@ -165,8 +170,9 @@ def _apply_rules(
         if r.source == source
         or (source == "G_A" and r.source == "G_M")
         or (source == "G_A" and r.source == "TRAJECTORY"
-            and trajectories_by_target is not None)
-        or (source == "D2" and r.source == "TRAJECTORY")
+            and r.trajectory_axis == "G_A" and trajectories_by_target is not None)
+        or (source == "D2" and r.source == "TRAJECTORY"
+            and r.trajectory_axis == "D2")
     )
     for rule in sorted(
         selected_rules,
@@ -276,7 +282,10 @@ def generate_d2_event_history_potentials(
     expected = {(unit.unit_id, z) for unit in world.units for z in (0, 1)}
     if set(initial_state_by_unit_z) != expected:
         raise ContractError("D2 initial functional states must cover exact unit × Z potential roster")
-    trajectory_rules = tuple(rule for rule in config.rules if rule.source == "TRAJECTORY")
+    trajectory_rules = tuple(
+        rule for rule in config.rules
+        if rule.source == "TRAJECTORY" and rule.trajectory_axis == "D2"
+    )
     trajectories_by_unit_z: dict[tuple[str, int], dict[str, D2PotentialTrajectory]] = {}
     if trajectory_rules:
         if trajectories_by_unit_z_target is None:
@@ -456,7 +465,10 @@ def generate_g_a_event_history_potentials(
             raise ContractError("each g_A policy must cover target q_X* histories exactly")
         policy_maps.append(mapping)
 
-    trajectory_rules = tuple(rule for rule in config.rules if rule.source == "TRAJECTORY")
+    trajectory_rules = tuple(
+        rule for rule in config.rules
+        if rule.source == "TRAJECTORY" and rule.trajectory_axis == "G_A"
+    )
     source_refs = {row.history_ref for row in world.q_x}
     trajectory_by_history_vector: dict[tuple[str, str, str], dict[str, object]] = {}
     expected_source_trajectory_keys = set()
