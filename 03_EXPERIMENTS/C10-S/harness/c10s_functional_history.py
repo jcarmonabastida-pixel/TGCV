@@ -357,7 +357,10 @@ def generate_factorial_event_history_potentials(
            or not cert.g_a0_fingerprint or cert.g_a0_fingerprint != cert.g_a1_fingerprint
            for cert in certs.values()):
         raise ContractError("factorial generation requires certified common fixed r_common")
-    trajectory_rules = tuple(rule for rule in config.rules if rule.source == "TRAJECTORY")
+    trajectory_rules = tuple(
+        rule for rule in config.rules
+        if rule.source == "TRAJECTORY" and rule.trajectory_axis == "G_A"
+    )
     trajectories_by_history_vector: dict[tuple[str, str, str], dict[str, object]] = {}
     expected_trajectory_keys = set()
     for history_ref in sorted(expected_refs):
