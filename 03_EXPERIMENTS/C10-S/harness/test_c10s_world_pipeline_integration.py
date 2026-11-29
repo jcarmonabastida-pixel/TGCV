@@ -1154,6 +1154,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             set_admission="NO_ADMISSION",
             trajectory_target_state="TARGET",
             trajectory_field="trajectory_status",
+            trajectory_axis="G_A",
             trajectory_value="COMPLETED",
         )
         dual_functional_config = replace(
