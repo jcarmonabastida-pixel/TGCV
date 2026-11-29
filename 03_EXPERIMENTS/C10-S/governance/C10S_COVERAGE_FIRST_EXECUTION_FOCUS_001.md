@@ -1,6 +1,6 @@
 # C10-S — Coverage-first execution focus 001
 
-**Status:** ACTIVE RESEARCH DIRECTION — DESIGN/RECOVERY ONLY PENDING CANONICAL ROUTING AND AUTHORIZATION  
+**Status:** CLOSED — SUPERSEDED BY C10S_COVERAGE_INSTRUMENTATION_CLOSURE_001.md  
 **Date:** 2026-11-27  
 **Branch:** `research/c10s-coverage-first-focus-20261127`  
 **Parent:** `research/c10s-instrumental-autonomous-workpackage-20261126`  
