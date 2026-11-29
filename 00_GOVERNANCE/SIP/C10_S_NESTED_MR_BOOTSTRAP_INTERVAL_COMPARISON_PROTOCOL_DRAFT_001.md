@@ -50,10 +50,11 @@ For each of the eight cells and each component, report percentile and basic inte
 
 1. empirical coverage against the existing analytical truth;
 2. 95% Wilson interval for coverage;
-3. mean interval width;
-4. count of intervals containing the truth;
-5. count of intervals with endpoints outside the nonnegative region, reported descriptively and never treated as a reason to truncate;
-6. paired dataset-level change in coverage (basic minus percentile) and width (basic minus percentile).
+3. count of intervals containing the truth;
+4. count of intervals with endpoints outside the nonnegative region, reported descriptively and never treated as a reason to truncate;
+5. paired dataset-level change in coverage (basic minus percentile).
+
+The interval width is mathematically identical for percentile and basic intervals because both endpoints are reflected around the same point estimate. Report width once as an integrity check, not as a comparative performance measure. Any non-zero paired width difference indicates a calculation or data error.
 
 Use the existing v002 coverage rule unchanged: coverage in [0.93, 0.97] and the 95% Wilson interval contains 0.95. Adjudicate every cell/component separately. Do not average across cells or components.
 
