@@ -4150,3 +4150,63 @@ No se selecciona todavía una nueva versión. La decisión debe apoyarse en resu
 - No se crean fixtures ni se repiten simulaciones en esta fase.
 
 **Siguiente operación:** revisar las definiciones de los estimandos y la ley M/R para precisar un protocolo comparativo mínimo, usando solo el código y los artefactos ya existentes. Mantener el documento orientado a decisiones y evitar derivaciones que no cambien la selección metodológica.
+
+
+## 393. Protocolo comparativo mínimo para alternativas del bootstrap (2026-11-29)
+
+**Estado:** COMPARISON_DESIGN_DRAFT / NO_NEW_AUTHORIZATION / NO_CODE_CHANGE / NO_EXECUTION.
+
+### 393.1. Pregunta de comparación
+
+Determinar si una alternativa mejora la calibración de los intervalos de los componentes intra y entre mundos sin cambiar sus estimandos, ocultar valores negativos ni empeorar de forma no explicada la precisión o la disponibilidad de MCSE.
+
+La comparación no busca demostrar una teoría general del bootstrap ni seleccionar de antemano un ganador.
+
+### 393.2. Métodos que se compararían
+
+- **Referencia:** método percentil 1.2, sin modificación.
+- **Alternativa sencilla:** intervalo básico/recentrado construido a partir de las mismas réplicas bootstrap que la referencia. Así se aísla el efecto del tipo de intervalo.
+- **Referencia estructural F1:** bootstrap paramétrico jerárquico compatible con el generador gaussiano de dos niveles. Se identificará expresamente como comparador dependiente del modelo, no como prueba de validez universal.
+- **Referencia estructural F5:** comparador beta-binomial que conserve la estructura discreta de la fixture. No se trasladará a F5 el modelo gaussiano de F1.
+
+El ajuste aislado R/(R−1), BCa y los intervalos studentizados quedan fuera de esta primera comparación.
+
+### 393.3. Diseño de comparación
+
+Si una ejecución posterior recibe autorización específica, se conservarán las ocho celdas Tier A y el diseño K=1.000, B=1.000 del protocolo v002. Los métodos se compararán sobre los mismos datasets reproducibles, derivados del calendario de semillas existente. Cada método tendrá una secuencia bootstrap identificable y separada.
+
+No se crearán nuevas celdas ni se alterarán M, R, K, B, tolerancias, oráculos o criterios de aceptación. La comparación de métodos será pareada por dataset; no se mezclarán resultados de distintas celdas para ocultar fallos particulares.
+
+Los registros bootstrap individuales necesarios se generarán y auditarán en esa ejecución futura. No se afirmará que pueden recuperarse de los resúmenes Tier A ya existentes.
+
+### 393.4. Qué se medirá
+
+Para cada celda y cada componente, por separado:
+
+1. **Cobertura del intervalo:** proporción de datasets cuyo intervalo contiene el valor verdadero, con el intervalo Wilson y el criterio de aceptación ya definido en v002.
+2. **Anchura:** anchura media del intervalo, para detectar mejoras aparentes obtenidas a costa de intervalos excesivamente amplios.
+3. **Sesgo y error:** sesgo medio y RMSE del estimador puntual; la alternativa no debe cambiar el estimando.
+4. **Frontera:** frecuencia de estimaciones entre brutas negativas y frecuencia de réplicas bootstrap que cruzan cero.
+5. **MCSE:** disponibilidad, cobertura cuando se emite una proyección y motivos de abstención, informados por separado.
+6. **Integridad:** número de datasets y réplicas válidas, semillas, hashes y reproducibilidad.
+
+No se definirá una puntuación agregada que permita compensar el fallo de una celda con el buen resultado de otra.
+
+### 393.5. Regla de decisión
+
+Una alternativa solo podrá considerarse candidata a sustituir al percentil 1.2 si:
+- satisface el criterio de cobertura ya congelado para los componentes y celdas aplicables;
+- mantiene los estimandos y la definición de la varianza entre bruta;
+- no mejora cobertura mediante truncamiento, descarte selectivo o condicionamiento oculto;
+- informa íntegramente de anchura, sesgo, fronteras y abstención MCSE;
+- supera la auditoría de integridad y una revisión de sus supuestos.
+
+La anchura, el sesgo y la disponibilidad se utilizarán para interpretar y comparar resultados; esta sección no inventa umbrales nuevos para ellos. Si ninguna alternativa satisface las condiciones, el resultado será **NO ALTERNATIVE VALIDATED** y el método 1.2 seguirá **NOT VALIDATED**.
+
+### 393.6. Límites y autorización
+
+Esta sección define únicamente el diseño de comparación. No autoriza generar datasets, ejecutar bootstrap, calibrar, hacer holdout, ejecutar Tier B ni iniciar ejecución científica C10-S. La autorización Tier A anterior se limita al método y protocolo que identificaba y no se extiende a alternativas.
+
+La gobernanza general vigente mantiene el entorno local como capa de ejecución. Cualquier propuesta de ejecución remota deberá reconciliarse expresamente con esa regla antes de solicitar o activar una ejecución.
+
+**Siguiente operación:** revisión estática del diseño comparativo y de los estimandos; después, decidir si el diseño está suficientemente definido para preparar una implementación experimental separada. Mantener el trabajo breve y orientado a decisiones.
