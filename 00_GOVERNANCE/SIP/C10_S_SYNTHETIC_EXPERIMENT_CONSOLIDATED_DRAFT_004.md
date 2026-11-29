@@ -4511,3 +4511,32 @@ Los 8.000 registros Tier A contienen estimadores, M/R y límites percentiles. Po
 **Dictamen:** diseño algebraicamente especificado; no implementado ni ejecutado. No se cambia método 1.2, protocolo v002, código, fixtures, semillas ni estado de Tier A. Tier A permanece **NOT VALIDATED**; Tier B y la ejecución científica C10-S siguen sin autorización.
 
 **Siguiente operación:** solicitar autorización exclusiva para la comparación descriptiva post-hoc de las dos variantes recentradas sobre los 8.000 registros Tier A existentes, sin generar datos ni remuestreos.
+
+## 403. Comparación post-hoc de recentrado W/B sobre Tier A (2026-11-29)
+
+**Estado:** POST_HOC_COMPARISON_COMPLETE / RECENTERING_W_NOT_VALIDATED / RECENTERING_B_NOT_VALIDATED / TIER_A_GLOBAL_NOT_VALIDATED / NO_METHOD_CHANGE.
+
+Tras autorización explícita, se compararon las dos traslaciones definidas en §402 sobre los 8.000 registros originales de Tier A. Se reutilizó el artifact `15246882314` del run `46104676103`; el SHA-256 recalculado del ZIP coincide con el digest de GitHub y los 18 hashes internos coinciden. Los ocho JSONL contienen 1.000 registros cada uno, con índices completos, semillas únicas y 1.000 réplicas bootstrap válidas por registro. Los 16 recuentos percentiles originales se reconciliaron con los summary originales.
+
+Se calcularon por registro los límites W recentrados con `c_W=estimate_within/R` y los límites B recentrados con `c_B=(estimate_between_raw+estimate_within/R)/M-estimate_within/R`. Se compararon con percentil v1.2 y con el intervalo básico/reflejado. Se aplicó sin cambios la regla v002: cobertura empírica 93–97% y Wilson bilateral del 95% que contenga 95%. No se generaron datos ni remuestreos.
+
+**Resultado por aceptación:**
+
+- Percentil v1.2 original: 6/16 comparaciones PASS.
+- Recentrado W/B: 2/16 PASS (solo F5 beta22 M30/R20, en ambos componentes).
+- Intervalo básico: 0/16 PASS.
+
+**Hallazgos:**
+
+1. **Within/W:** la cobertura empírica aumenta en las ocho celdas, con 546 casos que pasan a cubrir frente a 74 que dejan de cubrir (cambio neto +472). Sin embargo, varias celdas sobrepasan el límite superior del 97%, otras permanecen por debajo, y solo una de las ocho comparaciones within pasa v002. El desplazamiento conocido queda compensado, pero la cobertura no queda calibrada de forma general.
+2. **Between/B:** el comportamiento es heterogéneo: 211 casos pasan a cubrir y 134 dejan de hacerlo (cambio neto +77). En F1 low-between M30/R20 la cobertura sube de 87,8% a 98,9%, una sobrecorrección; en otras celdas la cobertura disminuye o cambia poco. Solo una de las ocho comparaciones between pasa v002.
+3. **Anchura:** las traslaciones conservan la anchura del intervalo hasta precisión de máquina. Por tanto, el resultado confirma que corregir el centro no basta para resolver los problemas de calibración.
+4. **Básico:** vuelve a fallar en las 16 comparaciones, coherente con la auditoría previa.
+
+**Dictamen:** las variantes W y B no se validan en Tier A y no se selecciona ninguna como sustituta. El percentil v1.2 permanece como referencia histórica, pero Tier A global continúa **NOT VALIDATED**. El resultado no refuta las identidades algebraicas de centrado; demuestra que el centrado por sí solo no basta para obtener cobertura nominal en estas fixtures.
+
+**Límites:** no se modificaron método v1.2, protocolo v002, código, fixtures, semillas ni datos. No hubo simulaciones, bootstrap nuevo, Tier B, Generator/Analyzer/Evaluator C10-S, análisis causal ni análisis de Value. Tier B y la ejecución científica C10-S siguen sin autorización.
+
+**Informe detallado:** `03_EXPERIMENTS/C10-S/audits/C10S_NESTED_MR_RECENTERING_COMPARISON_AUDIT_001.md`.
+
+**Siguiente operación:** detener la exploración de traslaciones sobre Tier A. Revisar, por separado para `within` y `between_raw`, la forma y la construcción de cuantiles de las distribuciones bootstrap, y formular una hipótesis de calibración que pueda contrastarse con evidencia independiente antes de cualquier cambio de método.
