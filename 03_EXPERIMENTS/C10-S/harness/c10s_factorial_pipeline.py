@@ -239,7 +239,8 @@ def materialize_c10s_factorial_world_from_dgp(
     if set(interval_monitor_seeds_by_unit) != {unit.unit_id for unit in world.units}:
         raise ContractError("factorial interval-monitor seeds must cover the exact world roster")
     trajectory_rules_declared = any(
-        rule.source == "TRAJECTORY" for rule in functional_history_config.rules
+        rule.source == "TRAJECTORY" and rule.trajectory_axis == "D2"
+        for rule in functional_history_config.rules
     )
     trajectory_map = {
         (row.unit_id, row.z, row.target_state): row
@@ -267,7 +268,8 @@ def materialize_c10s_factorial_world_from_dgp(
         world, factorial_reach, reach_config, trajectory_config,
     )
     trajectory_rules_declared = any(
-        rule.source == "TRAJECTORY" for rule in functional_history_config.rules
+        rule.source == "TRAJECTORY" and rule.trajectory_axis == "G_A"
+        for rule in functional_history_config.rules
     )
     factorial_trajectory_map = factorial_trajectories if trajectory_rules_declared else None
     potentials, assignments, realized, selection = materialize_factorial_potentials(
