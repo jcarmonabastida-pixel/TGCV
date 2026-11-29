@@ -57,6 +57,8 @@ For each of the eight cells and each component, report percentile and basic inte
 
 Use the existing v002 coverage rule unchanged: coverage in [0.93, 0.97] and the 95% Wilson interval contains 0.95. Adjudicate every cell/component separately. Do not average across cells or components.
 
+The ZIP artifact locator and workflow-run/artifact identity must be bound in the audit record before analysis. The current research branch tree contains the protocol and harness source but no Tier A result ZIP or 8,000-record dataset file. The previously reported SHA-256 and manifest checks are not a substitute for locating and retrieving the actual artifact. If the artifact cannot be retrieved from its original GitHub Actions run or supplied through an authorized project file, classify the comparison as NOT EVALUABLE; do not reconstruct the records.
+
 Point-estimate bias and RMSE are unchanged by construction; report them once from the original records as context, not as evidence that one interval is superior.
 
 The projected MCSE interval and its availability/abstention rule are out of scope for this interval comparison. Preserve and report their original v002 results separately; do not derive a basic MCSE interval or alter the rule that any negative raw-between bootstrap draw triggers abstention.
@@ -80,4 +82,4 @@ A coverage improvement alone does not establish that the nested bootstrap law is
 - This draft does not itself authorize even the post-hoc comparison audit. A separate explicit authorization is required before producing or publishing its comparative result.
 
 **Disposition:** DESIGN_DRAFT / NOT_EXECUTED / NO_METHOD_CHANGE.  
-**Next gate:** static review of this protocol, then obtain explicit authorization for the deterministic post-hoc audit of the existing Tier A records only.
+**Next gate:** bind and retrieve the original Tier A ZIP artifact, complete a read-only integrity preflight, then obtain explicit authorization for the deterministic post-hoc audit of the existing records only.
