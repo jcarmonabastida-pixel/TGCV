@@ -37,12 +37,11 @@ The independent Evaluator reports matching oracle truth, correct adjudication, a
 - Original Actions artifact: `c10s-m1-positive-n32-46302296131.zip`.
 - Artifact SHA-256: `e17c0fcdae2eb52b7fb26481984c63311b738753dd8168e33a7e278a2a3870a5`.
 - Original `result.json` SHA-256: `797f19e480d76320115715cff3fe4ea0a3e9dcdd0cbbba670ad29c9aa4a86065`.
-- Normalized JSON SHA-256 (terminal literal `\\n` removed only): `6969a3cffdac43c49ed4c0227cb4fd7bfdec02b63caa3927a9b4127f93ba2fed`.
 - Analyzer input SHA-256: `413d52bba7132023db0136821486d0b78082b4c6f3cf35267557e63d0f1b1a81`.
 - Analyzer output SHA-256: `0ca71b24655da96662df98d0ba9c06fbf37f8988ccdaf895f858de067702c33e`.
 - Structural support SHA-256: `cd3f672ae0e47e6be874b9aad532796bdea30416d4cce3cbce6d2bd8b78f9f04`.
 
-The original uploaded artifact's `result.json` ended with the two literal characters `\\n`, so it was not valid JSON as emitted. The adjacent machine-readable record is a normalized copy with only that trailing serialization defect removed; no scientific values were changed. The original artifact and its digest remain identified above.
+The original uploaded artifact's `result.json` ended with the two literal characters `\\n`, so it was not valid JSON as emitted. The adjacent machine-readable JSON is a parsed and re-serialized representation with the serialization defect corrected; no scientific fields or values were changed. The original artifact and its digest remain identified above.
 
 ## Interpretation and limits
 
