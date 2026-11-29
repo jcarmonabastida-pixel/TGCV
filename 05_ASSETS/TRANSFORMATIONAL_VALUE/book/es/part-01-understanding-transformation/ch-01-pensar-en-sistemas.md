@@ -7,7 +7,7 @@ content_type: chapter
 status: draft
 version: 1.16
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 authors: []
 reviewers: []
 summary: "Introduce los fundamentos para comprender y describir sistemas como conjuntos organizados de elementos y relaciones."
@@ -846,4 +846,4 @@ El capítulo siguiente examinará la transformación como una cuestión relacion
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290
 - Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761
 
-These sources provide complementary foundations and further reading. They do not imply that every working definition or editorial distinction in this chapter is prescribed by the cited publications.
+Estas fuentes ofrecen fundamentos complementarios y lecturas adicionales. Su inclusión no implica que las publicaciones citadas establezcan todas las definiciones operativas o distinciones editoriales adoptadas en este capítulo.
