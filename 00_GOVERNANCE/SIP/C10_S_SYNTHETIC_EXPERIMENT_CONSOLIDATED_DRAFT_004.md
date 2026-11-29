@@ -4471,3 +4471,43 @@ La pregunta metodológica se concreta: antes de ensayar BCa, studentización u o
 La corrección no se implementa ni se valida en esta revisión. Cualquier comparación requerirá un protocolo nuevo y autorización específica. Se mantienen intactos el método 1.2, protocolo v002, código, fixtures, semillas y dictamen Tier A **NOT VALIDATED**. Tier B y la ejecución científica C10-S continúan sin autorización.
 
 **Siguiente operación propuesta:** formular un diseño analítico mínimo de corrección de centrado, con una variante específica para `within` y otra para `between_raw`; comprobar sus propiedades algebraicas y sus riesgos antes de autorizar cualquier cálculo sobre datos o nueva simulación.
+
+## 402. Diseño analítico de recentrado diferenciado del bootstrap within/between (2026-11-29)
+
+**Estado:** RECENTERING_DESIGN_CANDIDATE / ALGEBRAIC_IDENTITIES_DERIVED / NOT_IMPLEMENTED / NOT_EXECUTED / POST_HOC_COMPARISON_NOT_AUTHORIZED.
+
+Se concreta la propuesta de §401 en dos traslaciones aditivas independientes, derivadas de la esperanza condicional del bootstrap jerárquico ya implementado. La ley de remuestreo no cambia.
+
+### Variante W — within
+
+Para cada mundo, la varianza muestral de una remuestra de tamaño R extraída con reemplazo de la distribución empírica tiene esperanza `(R−1)/R` veces la varianza muestral original. Al promediar mundos:
+
+`E*(MSW*) = ((R−1)/R) MSW`
+
+La constante de recentrado es `c_W = MSW/R`; cada réplica bootstrap se trasladaría por esa cantidad. Los límites percentiles pasarían de `[L_W,U_W]` a `[L_W+c_W,U_W+c_W]`.
+
+### Variante B — between_raw
+
+Sea `S²_q̄` la varianza muestral de las medias de mundo observadas. La varianza empírica de esas medias usa divisor M; la contribución de la remuestra intramundo se cancela en esperanza con el término `MSW*/R` sustraído en el estimador raw. Así:
+
+`E*(between_raw*) = ((M−1)/M) S²_q̄`
+
+La constante de recentrado es `c_B = S²_q̄/M − MSW/R`; los límites pasarían a `[L_B+c_B,U_B+c_B]`. Como `S²_q̄ = between_raw + MSW/R`, esta constante puede calcularse a partir de los estimadores y M/R ya registrados, sin recuperar las observaciones elementales.
+
+### Propiedades y salvaguardas
+
+- Las dos correcciones son traslaciones, no reflexiones. Mantienen la anchura, dispersión, asimetría y orden de la distribución bootstrap.
+- La corrección de `between_raw` puede ser positiva o negativa; no presupone varianza entre mundos pequeña.
+- No se truncan estimadores, réplicas ni límites. Se preservan los valores negativos de `between_raw`.
+- No cambian los estimadores puntuales ni corrigen su posible sesgo frente a la verdad.
+- No garantizan cobertura nominal: eliminan únicamente el desplazamiento condicional conocido; no corrigen colas, dispersión, discreción ni falta de regularidad.
+- Las identidades no requieren normalidad, pero en F5 la traslación puede situar límites fuera del rango natural. No se recortan en esta variante; el recorte sería otra modificación.
+- El alcance se limita a los intervalos de componentes y no altera las reglas de frontera/proyección MCSE de §382.3.
+
+Los 8.000 registros Tier A contienen estimadores, M/R y límites percentiles. Por ello, las constantes pueden calcularse por registro y los límites ajustarse mediante traslación, sin reconstruir ni generar réplicas bootstrap. Una comparación post-hoc contra percentil v1.2 y el intervalo básico es técnicamente posible, pero **requiere autorización específica** y no se realiza en esta etapa.
+
+**Registro de diseño:** `00_GOVERNANCE/SIP/C10S_NESTED_MR_BOOTSTRAP_RECENTERING_DESIGN_NOTE_001.md`.
+
+**Dictamen:** diseño algebraicamente especificado; no implementado ni ejecutado. No se cambia método 1.2, protocolo v002, código, fixtures, semillas ni estado de Tier A. Tier A permanece **NOT VALIDATED**; Tier B y la ejecución científica C10-S siguen sin autorización.
+
+**Siguiente operación:** solicitar autorización exclusiva para la comparación descriptiva post-hoc de las dos variantes recentradas sobre los 8.000 registros Tier A existentes, sin generar datos ni remuestreos.
