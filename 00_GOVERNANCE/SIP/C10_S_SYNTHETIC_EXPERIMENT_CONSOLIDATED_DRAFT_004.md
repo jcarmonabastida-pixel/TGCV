@@ -4390,3 +4390,35 @@ Se ha redactado `C10_S_NESTED_MR_INTERVAL_FAILURE_DIAGNOSTIC_PROTOCOL_DRAFT_001.
 **Límites:** esto es un diagnóstico de diseño, no una explicación causal confirmada. La nueva auditoría requiere autorización explícita separada. No se modifican método 1.2, protocolo v002, estimandos, fixtures, semillas ni código. Tier B y la ejecución científica C10-S permanecen fuera de alcance y no autorizados.
 
 **Siguiente operación:** revisión del protocolo diagnóstico y, si se acepta, autorización exclusiva para calcular esas cuatro descripciones sobre el artefacto Tier A existente.
+
+## 400. Resultado del diagnóstico post-hoc de fallos de cobertura Tier A (2026-11-29)
+
+**Estado:** POST_HOC_DIAGNOSTIC_COMPLETE / DESCRIPTIVE_ONLY / NO_METHOD_CHANGE / TIER_A_NOT_VALIDATED.
+
+Tras autorización explícita, se completó el diagnóstico descriptivo definido en §399 sobre los 8.000 registros originales del Artifact ID `15246882314` (workflow run `46104676103`). Se conservaron las ocho celdas, los dos componentes y todos los registros, incluidos los valores negativos de `between_raw`. No se generaron datos, semillas, réplicas bootstrap ni simulaciones.
+
+**Hallazgos principales:**
+
+1. **Dirección de los fallos — within:** los fallos del intervalo percentil son predominantemente por el lado inferior en las ocho celdas. El centro del intervalo percentil queda por debajo del estimador puntual en las ocho.
+2. **Dirección de los fallos — between_raw:** el intervalo básico empeora la cobertura en las ocho celdas. El patrón aparece también en F1 equilibrado y high-between; por tanto, no puede explicarse únicamente por una varianza entre mundos pequeña o próxima a cero.
+3. **Error puntual:** los errores medios del estimador son generalmente pequeños, aunque las medianas y medias difieren en algunos escenarios. El error puntual firmado no explica por sí solo el patrón de cobertura.
+4. **Transiciones pareadas:** en `between_raw`, el cambio al intervalo básico genera más pérdidas que recuperaciones de cobertura en las ocho celdas. En `within`, el básico mejora seis celdas y empeora las dos F5.
+
+**Lectura metodológica acotada:**
+
+- Para `within`, la combinación de fallos inferiores y desplazamiento negativo del centro sugiere investigar la relación entre el centrado del bootstrap interior, el tamaño R y la forma de su distribución.
+- Para `between_raw`, los resultados muestran que reflejar el intervalo percentil alrededor del estimador no corrige la cobertura y puede desplazar los fallos de un lado al otro. La investigación debe considerar la distribución del estimador de diferencia de varianzas y su comportamiento en F1 y F5, sin reducir la explicación a la proximidad a cero.
+- Son asociaciones descriptivas. No identifican la causa exacta de la descalibración ni justifican seleccionar BCa, studentización u otro método.
+
+**Preguntas de diseño para la siguiente revisión (sin implementación):**
+
+- **Within:** ¿qué propiedad del procedimiento de remuestreo/centrado explica el desplazamiento sistemático del centro percentil respecto al estimador, y cómo distinguirla del efecto de la forma asimétrica de la distribución?
+- **Between raw:** ¿qué construcción de intervalo puede representar adecuadamente la distribución de un estimador de diferencia de varianzas, incluidos sus valores negativos y los escenarios gaussianos y beta-binomial, sin imponer simetría alrededor del estimador puntual?
+
+Estas preguntas son distintas y no presuponen que ambos componentes deban compartir una misma corrección. Antes de diseñar una alternativa será necesario revisar las fórmulas exactas del estimador y del bootstrap implementado, y comprobar qué parte del patrón puede derivarse analíticamente. No se autoriza todavía implementar, simular, remuestrear, comparar nuevos métodos ni ejecutar Tier B.
+
+**Registro detallado:** `03_EXPERIMENTS/C10-S/audits/C10S_NESTED_MR_INTERVAL_FAILURE_DIAGNOSTIC_AUDIT_001.md`.
+
+**Dictamen:** el diagnóstico queda completo; el intervalo básico/recentrado no se valida. El percentil 1.2 permanece como referencia histórica, y Tier A continúa **NOT VALIDATED** globalmente. No hay cambio en método 1.2, protocolo v002, estimandos, fixtures, semillas, código, workflows, estado científico C10-S ni claims de Value.
+
+**Siguiente operación:** revisión analítica de las fórmulas del estimador y del bootstrap existentes, por separado para `within` y `between_raw`, para determinar si las dos preguntas de diseño pueden responderse con propiedades conocidas antes de proponer cualquier cambio metodológico.
