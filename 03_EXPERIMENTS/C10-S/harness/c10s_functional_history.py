@@ -404,17 +404,37 @@ def generate_factorial_event_history_potentials(
     return result
 
 
+@dataclass(frozen=True)
+class UnidentifiedTrajectoryPotential:
+    """Explicit UNKNOWN placeholder for target histories outside source support.
+
+    It carries no realized route or execution claim. Trajectory-driven rules
+    therefore cannot fire for a structurally unsupported target history.
+    """
+    history_ref: str
+    unit_id: str
+    vector_sha256: str
+    r_common_fingerprint: str
+    target_state: str
+    trajectory_status: str = "UNKNOWN"
+    execution_state: str = "?"
+
+
 def generate_g_a_event_history_potentials(
     world: SyntheticWorldBundle, config: FunctionalHistoryDGPConfig,
     g_a0: Sequence[JointPolicyHistory], g_a1: Sequence[JointPolicyHistory],
     r_common_certificates: Sequence[RCommonPairCertificate],
     initial_state_by_history: dict[str, FunctionalState],
     *, unit_id_by_history: dict[str, str] | None = None,
+    trajectories_by_history_vector_target: dict[tuple[str, str, str, str], object] | None = None,
 ) -> dict[tuple[str, str, str], EventHistory]:
     """Generate one functional potential per supported joint vector and common regime.
 
     Keys match the existing theta_A oracle contract:
-    (history_ref, digest(vector), r_common_fingerprint).
+    (history_ref, digest(vector), r_common_fingerprint). Structural trajectories
+    are keyed by (history_ref, vector_sha, r_common_fingerprint, target_state).
+    Target-only histories receive an explicit UNKNOWN trajectory placeholder;
+    no route or execution is imputed beyond source support.
     """
     config.validate(world)
     expected_refs = set(initial_state_by_history)
@@ -428,32 +448,73 @@ def generate_g_a_event_history_potentials(
         raise ContractError("g_A target unit identities must cover exact target-history support")
     certs = {row.history_ref: row for row in r_common_certificates}
     if len(certs) != len(r_common_certificates) or set(certs) != expected_refs:
-        raise ContractError("g_A generation requires one r_common certificate per q_X* history")
+        raise ContractError("g_A generation requires one r_common certificate per target q_X* history")
     policy_maps = []
     for policy_rows in (g_a0, g_a1):
         mapping = {row.history_ref: row for row in policy_rows}
         if len(mapping) != len(policy_rows) or set(mapping) != expected_refs:
-            raise ContractError("each g_A policy must cover q_X* histories exactly")
+            raise ContractError("each g_A policy must cover target q_X* histories exactly")
         policy_maps.append(mapping)
+
+    trajectory_rules = tuple(rule for rule in config.rules if rule.source == "TRAJECTORY")
+    source_refs = {row.history_ref for row in world.q_x}
+    trajectory_by_history_vector: dict[tuple[str, str, str], dict[str, object]] = {}
+    expected_source_trajectory_keys = set()
+    vectors_by_history: dict[str, dict[str, Vector4]] = {}
+    for history_ref in sorted(expected_refs):
+        vectors = {}
+        for policy_map in policy_maps:
+            for vector, probability in policy_map[history_ref].distribution:
+                if probability > 0:
+                    vectors[digest(vector)] = vector
+        vectors_by_history[history_ref] = vectors
+        if history_ref in source_refs:
+            for vector_sha in vectors:
+                for rule in trajectory_rules:
+                    expected_source_trajectory_keys.add((
+                        history_ref, vector_sha, certs[history_ref].g_a0_fingerprint,
+                        rule.trajectory_target_state,
+                    ))
+
+    if trajectory_rules:
+        if trajectories_by_history_vector_target is None:
+            raise ContractError("trajectory-driven g_A EventHistory requires structural potential trajectories")
+        if set(trajectories_by_history_vector_target) != expected_source_trajectory_keys:
+            raise ContractError(
+                "structural trajectory inputs must cover exact source q_X × supported vector × r_common × target support"
+            )
+        for key, trajectory in trajectories_by_history_vector_target.items():
+            if (trajectory.history_ref, trajectory.vector_sha256,
+                    trajectory.r_common_fingerprint, trajectory.target_state) != key:
+                raise ContractError("structural trajectory identity differs from its declared g_A potential key")
+            trajectory_by_history_vector.setdefault(key[:3], {})[key[3]] = trajectory
+    elif trajectories_by_history_vector_target is not None:
+        raise ContractError("structural trajectories supplied without a declared TRAJECTORY EventHistory rule")
+
     result = {}
     for history_ref in sorted(expected_refs):
         cert = certs[history_ref]
         if cert.status != "COMMON_FIXED" or not cert.regime_id or not cert.regime_version:
             raise ContractError("functional g_A generation requires a certified common fixed regime")
         unit_id = unit_ids[history_ref]
-        vectors = {}
-        for policy_map in policy_maps:
-            for vector, probability in policy_map[history_ref].distribution:
-                if probability > 0:
-                    vectors[digest(vector)] = vector
-        for vector_sha, vector in sorted(vectors.items()):
+        for vector_sha, vector in sorted(vectors_by_history[history_ref].items()):
             key = (history_ref, vector_sha, cert.g_a0_fingerprint)
+            trajectories = trajectory_by_history_vector.get(key)
+            if trajectory_rules and history_ref not in source_refs:
+                trajectories = {
+                    rule.trajectory_target_state: UnidentifiedTrajectoryPotential(
+                        history_ref, unit_id, vector_sha, cert.g_a0_fingerprint,
+                        rule.trajectory_target_state,
+                    )
+                    for rule in trajectory_rules
+                }
             history = _materialize(
                 world=world, config=config, unit_id=unit_id,
                 potential_id=f"{unit_id}:G_A:{vector_sha}:{cert.g_a0_fingerprint}",
                 history_id=f"{config.run_id}:{unit_id}:G_A:{vector_sha}",
                 initial_state=initial_state_by_history[history_ref],
                 source="G_A", mechanism=vector,
+                trajectories_by_target=trajectories,
             )
             result[key] = history
     return result
