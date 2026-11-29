@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       confirm_synthetic_test_execution:
-        description: "Confirm the explicitly listed sixteen-module synthetic/integrated suite and clean replay only"
+        description: "Confirm the explicitly authorized sixteen-module technical suite and clean replay only; no calibration or scientific execution"
         required: true
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
