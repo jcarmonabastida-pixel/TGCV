@@ -18,6 +18,10 @@ from c10s_synthetic_components import (
     D2ReachGenerationConfig,
     D2StructuralGenerationConfig,
     D2TrajectoryGenerationConfig,
+    GAStructuralTransitionRule,
+    generate_factorial_structural_potentials,
+    evaluate_factorial_structural_reachability,
+    evaluate_factorial_potential_trajectories,
     EventHistory,
     FunctionalState,
     IntervalGrid,
@@ -464,6 +468,9 @@ def materialize_c10s_complete_world_from_dgp(
     theta_a_unit_id_by_history: dict[str, str] | None = None,
     theta_a_structural_support_contract: ThetaAStructuralSupportContract | None = None,
     theta_a_target_history_materializations: Sequence[SyntheticThetaATargetHistory] = (),
+    g_a_structural_rules: Sequence[GAStructuralTransitionRule] = (),
+    g_a_structural_mapping_id: str | None = None,
+    g_a_structural_mapping_version: str | None = None,
 ) -> C10SCompleteWorldResult:
     """Generate D2 and direct-g_A potential EventHistories inside the DGP pipeline.
 
@@ -486,6 +493,37 @@ def materialize_c10s_complete_world_from_dgp(
         world, functional_history_config, initial_state_by_unit_z,
         trajectories_by_unit_z_target=trajectory_map if trajectory_rules_declared else None,
     )
+    if (g_a_structural_mapping_id is None) != (g_a_structural_mapping_version is None):
+        raise ContractError("g_A structural mapping identity and version must be supplied together")
+    g_a_trajectory_map = None
+    if g_a_structural_mapping_id is not None:
+        source_refs = {row.history_ref for row in world.q_x}
+        source_g_a0 = tuple(row for row in g_a0 if row.history_ref in source_refs)
+        source_g_a1 = tuple(row for row in g_a1 if row.history_ref in source_refs)
+        source_feasible = {
+            history_ref: vectors for history_ref, vectors in feasible_vectors_by_history.items()
+            if history_ref in source_refs
+        }
+        source_r_common = tuple(
+            row for row in r_common_certificates if row.history_ref in source_refs
+        )
+        structural_potentials = generate_factorial_structural_potentials(
+            world, structural_config, source_g_a0, source_g_a1,
+            source_feasible, source_r_common, g_a_structural_rules,
+            mapping_id=g_a_structural_mapping_id,
+            mapping_version=g_a_structural_mapping_version,
+        )
+        reach_potentials = evaluate_factorial_structural_reachability(
+            world, structural_potentials, reach_config,
+        )
+        trajectory_potentials = evaluate_factorial_potential_trajectories(
+            world, reach_potentials, reach_config, trajectory_config,
+        )
+        g_a_trajectory_map = trajectory_potentials
+    elif any(rule.source == "TRAJECTORY" for rule in functional_history_config.rules):
+        raise ContractError(
+            "trajectory-driven g_A EventHistory requires versioned g_A structural mapping inputs"
+        )
     if (theta_a_q_x is None) != (theta_a_unit_id_by_history is None):
         raise ContractError("independent target q_X and target-unit identities must be supplied together")
     target_unit_ids = theta_a_unit_id_by_history or {
@@ -539,6 +577,7 @@ def materialize_c10s_complete_world_from_dgp(
         world, functional_history_config, g_a0, g_a1,
         r_common_certificates, initial_state_by_history,
         unit_id_by_history=policy_unit_ids,
+        trajectories_by_history_vector_target=g_a_trajectory_map,
     )
     return materialize_c10s_complete_world(
         world_config=world_config, d2_config=d2_config,
