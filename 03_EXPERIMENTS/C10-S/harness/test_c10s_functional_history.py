@@ -112,6 +112,7 @@ class FunctionalHistoryRuleTests(unittest.TestCase):
             provenance_ref="DGP-CONFIG#TRAJ-GA-01",
             set_admission="NO_ADMISSION", trajectory_target_state="TARGET-B",
             trajectory_field="execution_state", trajectory_value=1,
+            trajectory_axis="G_A",
         )
         completed = SimpleNamespace(
             history_ref="HX1", vector_sha256="a" * 64,
