@@ -228,6 +228,7 @@ class ThetaACalibrationDGPFactory:
                                 causal_family="ALTERNATIVE_FUNCTIONAL_PATH",
                                 provenance_ref="FUNCTIONAL-DGP#GA-ALTERNATIVE-DISABLES-ADMISSION",
                                 set_enabled=False,
+                                set_admission="NO_ADMISSION",
                                 vector_index=1,
                                 vector_value=1.0,
                             ),)
