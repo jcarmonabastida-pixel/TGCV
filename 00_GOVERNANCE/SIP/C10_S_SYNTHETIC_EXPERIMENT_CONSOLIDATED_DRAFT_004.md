@@ -4422,3 +4422,52 @@ Estas preguntas son distintas y no presuponen que ambos componentes deban compar
 **Dictamen:** el diagnóstico queda completo; el intervalo básico/recentrado no se valida. El percentil 1.2 permanece como referencia histórica, y Tier A continúa **NOT VALIDATED** globalmente. No hay cambio en método 1.2, protocolo v002, estimandos, fixtures, semillas, código, workflows, estado científico C10-S ni claims de Value.
 
 **Siguiente operación:** revisión analítica de las fórmulas del estimador y del bootstrap existentes, por separado para `within` y `between_raw`, para determinar si las dos preguntas de diseño pueden responderse con propiedades conocidas antes de proponer cualquier cambio metodológico.
+
+## 401. Revisión analítica del centrado del bootstrap anidado (2026-11-29)
+
+**Estado:** STATIC_FORMULA_REVIEW_COMPLETE / FINITE_RESAMPLE_CENTERING_EFFECT_IDENTIFIED / NO_IMPLEMENTATION / NO_EXECUTION.
+
+Se revisaron las fórmulas efectivamente implementadas en `03_EXPERIMENTS/C10-S/harness/theta_a_nested_mc_precision.py` (blob SHA `e009ff1a95eef58ed746e2b8d47e5b19c9c503e8`), junto con las fixtures y el runner Tier A. La revisión confirma que el bootstrap es de dos etapas: selecciona M mundos observados con reemplazo y, dentro de cada mundo seleccionado, selecciona R observaciones con reemplazo. En cada réplica vuelve a calcular los dos componentes y construye los intervalos con los percentiles 2,5 y 97,5.
+
+### 1. Componente within
+
+El estimador original es el promedio de las varianzas muestrales dentro de cada mundo. Al volver a extraer R observaciones con reemplazo de una muestra empírica de tamaño R, la varianza muestral esperada de cada remuestra es `(R−1)/R` veces la varianza observada en ese mundo.
+
+Por tanto, condicionado a los datos originales:
+
+- con R=5, el centro esperado de la distribución bootstrap de `within` queda un 20% por debajo del estimador observado;
+- con R=20, queda un 5% por debajo.
+
+Esto ofrece una explicación mecánica y directamente derivada del código para el desplazamiento negativo observado en las ocho celdas `within`. No es necesario atribuirlo inicialmente a una asimetría desconocida: el propio remuestreo con reemplazo introduce ese desplazamiento de centrado. La forma de la distribución sigue siendo relevante para la cobertura y no queda resuelta por esta identidad.
+
+### 2. Componente between_raw
+
+El código calcula el estimador original como:
+
+`between_raw = S²(world_means) − MSW/R`
+
+donde `S²(world_means)` es la varianza muestral de las medias de los M mundos y `MSW` es el promedio de las varianzas muestrales intra-mundo.
+
+En el bootstrap anidado, la variabilidad adicional de las medias remuestreadas dentro de cada mundo se cancela, en esperanza, con la sustracción de `MSW*/R`. La esperanza condicional resultante es:
+
+`E*(between_raw*) = ((M−1)/M) × S²(world_means)`
+
+Su diferencia respecto al estimador original es:
+
+`E*(between_raw*) − between_raw = MSW/R − S²(world_means)/M`
+
+Esta expresión depende de los dos componentes y del tamaño M. Puede ser positiva o negativa; por ello, el desplazamiento no tiene por qué seguir una única dirección entre escenarios. También explica por qué el problema no se limita a las fixtures de varianza entre pequeña.
+
+### 3. Qué queda explicado y qué no
+
+La revisión identifica un **efecto de centrado finito del bootstrap**, distinto para `within` y `between_raw`, que es una propiedad del procedimiento implementado y no un defecto del artefacto Tier A.
+
+No demuestra por sí solo que ese efecto explique toda la pérdida de cobertura. La cobertura también depende de la dispersión y forma de las distribuciones bootstrap, de la variabilidad entre datasets y del comportamiento de `between_raw` cuando toma valores negativos. La mediana del desplazamiento de los puntos medios percentiles del informe §400 tampoco es idéntica a la esperanza condicional bootstrap derivada aquí; no deben equipararse.
+
+### 4. Consecuencia para el diseño
+
+La pregunta metodológica se concreta: antes de ensayar BCa, studentización u otros intervalos, conviene evaluar si una corrección explícita del **centrado de las distribuciones bootstrap** puede eliminar este efecto finito conocido, manteniendo separadas las dos fórmulas y sin truncar `between_raw`.
+
+La corrección no se implementa ni se valida en esta revisión. Cualquier comparación requerirá un protocolo nuevo y autorización específica. Se mantienen intactos el método 1.2, protocolo v002, código, fixtures, semillas y dictamen Tier A **NOT VALIDATED**. Tier B y la ejecución científica C10-S continúan sin autorización.
+
+**Siguiente operación propuesta:** formular un diseño analítico mínimo de corrección de centrado, con una variante específica para `within` y otra para `between_raw`; comprobar sus propiedades algebraicas y sus riesgos antes de autorizar cualquier cálculo sobre datos o nueva simulación.
