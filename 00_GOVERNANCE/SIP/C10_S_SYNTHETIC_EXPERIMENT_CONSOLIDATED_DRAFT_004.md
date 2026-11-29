@@ -4293,3 +4293,19 @@ La operación no modifica la ley bootstrap, los estimandos, el método 1.2, el p
 **Salvaguardas:** Tier B y ejecución científica C10-S siguen sin autorización; no hay cambios de código, fixtures, semillas ni workflows.
 
 **Siguiente operación:** revisión estática del protocolo comparativo y, si no quedan discrepancias, solicitar autorización exclusiva para el análisis determinista post-hoc de los registros Tier A existentes. No repetir Tier A.
+
+
+## 396. Revisión estática del protocolo de intervalos: invariancia de anchura y localización del artefacto (2026-11-29)
+
+**Estado:** STATIC_REVIEW_PARTIAL / WIDTH_INVARIANCE_CORRECTED / ARTIFACT_LOCATOR_OPEN / NO_EXECUTION.
+
+La revisión de §395 y del protocolo comparativo detecta dos precisiones necesarias:
+
+1. **Anchura:** el intervalo básico refleja los dos extremos percentiles alrededor del mismo estimador puntual. Por construcción, conserva exactamente la anchura del intervalo percentil. La anchura no puede actuar como criterio de mejora entre ambos métodos; se registra una sola vez como comprobación de integridad. Una diferencia calculada indicaría un error.
+2. **Artefacto:** la inspección recursiva del árbol Git de `research/c10-s-consolidation-draft` encuentra el código y los protocolos, pero no localiza el ZIP Tier A ni un fichero con los 8.000 registros. Por tanto, aunque el informe de auditoría previo describe hashes y reconstrucción verificados, esta revisión no ha podido enlazar esos resultados con un artefacto recuperable y una identidad concreta de workflow-run/artifact.
+
+El protocolo comparativo se ha corregido para retirar la anchura como resultado comparativo y exigir que se vinculen el ZIP original, el run y el artifact ID antes de analizar. Si no puede recuperarse el artefacto original, el resultado será **NOT EVALUABLE**; no se reconstruirán registros ni se repetirá Tier A.
+
+**Estado de la comparación:** no ejecutada. La revisión estática queda parcialmente resuelta; la disponibilidad/procedencia del artefacto es un bloqueo documental pendiente.
+
+**Siguiente operación:** recuperar el ZIP original desde su ejecución GitHub Actions y verificar su identidad e integridad en modo lectura. Solo después, solicitar autorización explícita para la auditoría post-hoc. No se inicia ninguna ejecución numérica, Tier B ni ejecución científica C10-S.
