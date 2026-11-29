@@ -497,7 +497,11 @@ def materialize_c10s_complete_world_from_dgp(
     if (g_a_structural_mapping_id is None) != (g_a_structural_mapping_version is None):
         raise ContractError("g_A structural mapping identity and version must be supplied together")
     g_a_trajectory_map = None
-    if g_a_structural_mapping_id is not None:
+    g_a_trajectory_rules_declared = any(
+        rule.source == "TRAJECTORY" and rule.trajectory_axis == "G_A"
+        for rule in functional_history_config.rules
+    )
+    if g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared:
         source_refs = {row.history_ref for row in world.q_x}
         source_g_a0 = tuple(row for row in g_a0 if row.history_ref in source_refs)
         source_g_a1 = tuple(row for row in g_a1 if row.history_ref in source_refs)
@@ -521,7 +525,7 @@ def materialize_c10s_complete_world_from_dgp(
             world, reach_potentials, reach_config, trajectory_config,
         )
         g_a_trajectory_map = trajectory_potentials
-    elif any(rule.source == "TRAJECTORY" for rule in functional_history_config.rules):
+    elif g_a_trajectory_rules_declared:
         raise ContractError(
             "trajectory-driven g_A EventHistory requires versioned g_A structural mapping inputs"
         )
