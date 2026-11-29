@@ -13,7 +13,7 @@ jobs:
       - run: echo "Workflow registered. No scientific execution on push."
 
   positive-n32:
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     name: One positive DGP run (N=32)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
