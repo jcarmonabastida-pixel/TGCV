@@ -205,6 +205,7 @@ jobs:
             "03_EXPERIMENTS/C10-S/harness/theta_a_evaluator.py",
             "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py",
             "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_dgp.py",
+            "03_EXPERIMENTS/C10-S/harness/theta_a_nested_mc_precision.py",
             "03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py",
             "03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py",
             "03_EXPERIMENTS/C10-S/harness/theta_a_interval_observation.py",
