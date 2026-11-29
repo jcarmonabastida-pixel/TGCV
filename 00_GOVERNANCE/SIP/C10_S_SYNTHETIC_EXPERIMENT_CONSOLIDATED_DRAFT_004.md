@@ -4344,3 +4344,29 @@ El manifiesto declara Tier A y excluye expresamente la ejecución del Generator,
 **Límite:** no se ha calculado la comparación percentil frente a básico/recentrado. La descarga, hash y comprobaciones estructurales son preflight de integridad, no la auditoría comparativa. Esa auditoría post-hoc sigue pendiente de autorización específica según el protocolo comparativo. No se repitió Tier A ni se ejecutó Tier B o C10-S científico.
 
 **Siguiente operación:** solicitar autorización exclusiva para el análisis determinista post-hoc de los 8.000 registros del Artifact ID `15246882314`, limitado al contraste percentil 1.2 frente a básico/recentrado, sin generar datos ni remuestreos.
+
+
+## 398. Resultado de auditoría post-hoc: percentil 1.2 frente a intervalo básico (2026-11-29)
+
+**Estado:** POST_HOC_COMPARISON_COMPLETE / BASIC_INTERVAL_NOT_VALIDATED / TIER_A_GLOBAL_NOT_VALIDATED / NO_METHOD_CHANGE.
+
+Tras autorización explícita, se ejecutó el análisis determinista post-hoc sobre los 8.000 registros originales del Artifact ID `15246882314` (run `46104676103`), sin generar datos ni remuestreos.
+
+**Integridad:** PASS. El SHA-256 del ZIP coincide con el digest de GitHub; los 18 hashes internos, los ocho ficheros de 1.000 registros, índices, semillas, identidad de run/commit/protocolo y 1.000 réplicas válidas por registro fueron verificados. Los 16 resultados percentiles recalculados coinciden con los resúmenes originales.
+
+**Comparación:** se derivó el intervalo básico reflejando los extremos percentiles alrededor del estimador puntual. Se conservaron todos los registros y extremos negativos. La anchura se mantuvo idéntica a precisión de máquina.
+
+**Resultado bajo el criterio v002 congelado (cobertura [0.93, 0.97] y Wilson 95% conteniendo 0.95):**
+- Percentil 1.2: 6/16 combinaciones celda/componente PASS.
+- Básico/recentrado: 0/16 PASS.
+- Within: el básico mejora cobertura en 6/8 celdas y empeora en 2/8.
+- Between raw: el básico empeora cobertura en las 8/8 celdas.
+- La mayor caída aparece en F1_low_between_M10_R5, between raw: 98.2% a 68.7%.
+
+**Dictamen:** el intervalo básico/recentrado queda **NOT VALIDATED** para el alcance Tier A y no se selecciona como sustituto. El resultado del percentil 1.2 y el dictamen global Tier A **NOT VALIDATED** permanecen sin cambios. Esta comparación no diagnostica por sí sola la ley de remuestreo ni autoriza a cambiarla.
+
+Registro detallado: `03_EXPERIMENTS/C10-S/audits/C10S_NESTED_MR_INTERVAL_COMPARISON_AUDIT_001.md`.
+
+**Límites:** sin cambios de código, estimandos, ley bootstrap, fixtures, semillas, protocolo v002 o workflows. No se repitió Tier A. No se ejecutó MCSE adicional, Tier B, Generator/Analyzer/Evaluator C10-S, análisis causal ni análisis de Value.
+
+**Siguiente operación:** revisar el patrón de fallos por componente y familia de fixtures para decidir qué diagnóstico metodológico mínimo aporta información. No introducir BCa, studentización ni una nueva ley bootstrap hasta que el diagnóstico justifique una pregunta concreta y un protocolo separado.
