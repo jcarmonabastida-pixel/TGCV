@@ -4370,3 +4370,23 @@ Registro detallado: `03_EXPERIMENTS/C10-S/audits/C10S_NESTED_MR_INTERVAL_COMPARI
 **Límites:** sin cambios de código, estimandos, ley bootstrap, fixtures, semillas, protocolo v002 o workflows. No se repitió Tier A. No se ejecutó MCSE adicional, Tier B, Generator/Analyzer/Evaluator C10-S, análisis causal ni análisis de Value.
 
 **Siguiente operación:** revisar el patrón de fallos por componente y familia de fixtures para decidir qué diagnóstico metodológico mínimo aporta información. No introducir BCa, studentización ni una nueva ley bootstrap hasta que el diagnóstico justifique una pregunta concreta y un protocolo separado.
+
+
+## 399. Diagnóstico estático del patrón de cobertura y diseño del siguiente análisis mínimo (2026-11-29)
+
+**Estado:** STATIC_DIAGNOSIS_RECORDED / NEXT_POST_HOC_DIAGNOSTIC_DESIGNED / NOT_AUTHORIZED_FOR_EXECUTION.
+
+La reconstrucción del fixture y del estimador permite una lectura prudente del resultado §398:
+
+- F1 contiene tres escenarios gaussianos de intercepto aleatorio: equilibrado, between bajo y between alto. El estimador `between_raw` es una diferencia entre la variabilidad observada de las medias de mundo y la contribución within/R; por definición puede ser negativo.
+- F5 usa probabilidades de mundo Beta(2,2), con verdad within 0.20 y between 0.05; introduce una distribución acotada y discreta.
+- La cobertura del intervalo básico cae en los ocho casos `between_raw`, incluidos los escenarios F1 equilibrado y high-between. Por ello, no basta atribuir el patrón exclusivamente a una señal between próxima a cero o a la frontera.
+- El patrón es compatible con sensibilidad a la asimetría y al centrado de la distribución bootstrap, pero los agregados de cobertura no permiten demostrar esa explicación.
+
+No se selecciona BCa, studentización ni una nueva ley bootstrap. Antes de proponer una modificación se necesita saber en qué dirección fallan los intervalos y cómo se relacionan esos fallos con el error del estimador y el desplazamiento del centro percentil.
+
+Se ha redactado `C10_S_NESTED_MR_INTERVAL_FAILURE_DIAGNOSTIC_PROTOCOL_DRAFT_001.md` (ID `C10S-NESTED-MR-INTERVAL-DIAGNOSTIC-001`). El análisis previsto es deliberadamente pequeño: dirección de los fallos, error firmado del estimador, desplazamiento del centro percentil y transiciones pareadas de cobertura. Reutiliza únicamente los campos ya presentes en los 8.000 registros originales; no genera datos ni réplicas.
+
+**Límites:** esto es un diagnóstico de diseño, no una explicación causal confirmada. La nueva auditoría requiere autorización explícita separada. No se modifican método 1.2, protocolo v002, estimandos, fixtures, semillas ni código. Tier B y la ejecución científica C10-S permanecen fuera de alcance y no autorizados.
+
+**Siguiente operación:** revisión del protocolo diagnóstico y, si se acepta, autorización exclusiva para calcular esas cuatro descripciones sobre el artefacto Tier A existente.
