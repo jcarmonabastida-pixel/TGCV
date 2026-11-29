@@ -4015,3 +4015,73 @@ La revisión detectó la incompatibilidad antes de incorporar el ITT-D2 a `C10SC
 No se ha añadido O-CONF al código: su ficha, predicados, mapping, evento terminal y oráculo siguen sin cierre. No se han ejecutado Generator, Analyzer, Evaluator, DGP, calibración, Monte Carlo ni experimento científico. `main`, RMA, Evidence→Claim Matrix, STATUS y TGCV Core permanecen intactos. PR #116 sigue Draft. `scientific_execution=false`; `execution_authorized=false`.
 
 **Siguiente operación:** revisión estática del diff de los dos módulos D2 y de la regresión añadida; después, solicitar autorización separada para ejecutar únicamente las pruebas técnicas afectadas. No iniciar calibración ni ejecución científica.
+
+
+## 391. Revisión matemática acotada del bootstrap N/M/R tras Tier A (2026-11-29)
+
+**Estado:** DESIGN_REVIEW_RECORDED / METHOD_1_2_NOT_VALIDATED / NO_CODE_CHANGE / NO_NEW_EXECUTION.
+
+### 391.1. Propósito y nivel de detalle
+
+Esta sección registra el diagnóstico necesario para decidir cómo revisar el bootstrap. No pretende desarrollar una teoría general del remuestreo ni convertir el expediente C10-S en un tratado matemático. Se limita a explicar, en términos operativos, qué comportamiento observado requiere atención y qué debe demostrar una eventual versión posterior.
+
+Se mantienen intactos el protocolo v002, el método 1.2, sus resultados Tier A y su dictamen **NOT VALIDATED**. No se reabren las celdas, K/B, semillas, tolerancias ni criterios de adjudicación.
+
+### 391.2. Hallazgo principal: el remuestreo interior no queda centrado en el estimador observado
+
+En el nivel R, el método extrae con reemplazo una nueva muestra del conjunto de contribuciones observado y calcula su varianza muestral. Ese procedimiento hace que el centro esperado de las varianzas remuestreadas sea inferior a la varianza observada: el factor es (R−1)/R.
+
+En términos prácticos:
+- con R=5, el centro esperado queda en el 80% del valor observado;
+- con R=20, el centro esperado queda en el 95%.
+
+Este desplazamiento es una propiedad del remuestreo empírico con reemplazo combinado con la corrección muestral usada por el estimador. No es, por sí solo, una prueba de que toda la cobertura deficiente se explique por una única causa. Sí identifica una incompatibilidad que debe abordarse antes de considerar calibrados los intervalos.
+
+En el nivel M, el comportamiento de la varianza entre mundos depende conjuntamente del remuestreo exterior y de la variabilidad introducida por el remuestreo interior. No debe analizarse como si fuera un bootstrap simple aplicado únicamente a las medias de mundo. La revisión de cualquier alternativa deberá estudiar la cadena completa y conservar la definición de la varianza entre **bruta**, incluidos sus valores negativos.
+
+### 391.3. Qué explican —y qué no— los resultados Tier A
+
+Los momentos empíricos de los estimadores puntuales F1 son compatibles, en general, con sus referencias analíticas. Esto reduce la sospecha de un error elemental en las fórmulas puntuales, pero no valida los intervalos.
+
+La cobertura percentil de Tier A no alcanza el criterio conjunto. Los fallos tienen direcciones distintas según el componente y el régimen. La revisión debe explicar esas diferencias, no limitarse a proponer un ajuste uniforme.
+
+F5 dispone de una referencia beta-binomial para contrastar momentos, pero sus resultados tampoco permiten declarar validada la cobertura. La revisión debe conservar la diferencia entre comprobar momentos y validar intervalos.
+
+La disponibilidad MCSE es otra cuestión separada: la regla vigente de abstención se activa si aparece al menos una réplica con varianza entre bruta negativa. Por ello, disponibilidad y cobertura condicionada a que se emita una proyección deben seguir informándose por separado. Esta regla no se modifica en esta sección.
+
+### 391.4. Requisitos para evaluar una futura alternativa
+
+Antes de implementar una nueva versión deberán quedar respondidas, con una explicación breve y verificable, estas cuestiones:
+
+1. **Centrado:** ¿el remuestreo reproduce adecuadamente el estimador y la estructura de dos niveles que se quieren inferir?
+2. **Varianza intra:** ¿se evita el desplazamiento artificial detectado sin alterar el estimando?
+3. **Varianza entre bruta:** ¿se conserva su definición, incluidos los valores negativos, sin truncarlos para mejorar la cobertura?
+4. **Intervalos:** ¿la alternativa ofrece una justificación clara para sus límites y demuestra cobertura en las fixtures regulares?
+5. **Fronteras y abstención:** ¿distingue entre una estimación no regular, una réplica negativa y una falta de soporte, sin ocultarlas ni descartarlas selectivamente?
+6. **MCSE:** ¿informa por separado disponibilidad, cobertura cuando se emite y motivos de abstención?
+7. **F5:** ¿la alternativa se contrasta también con la referencia discreta beta-binomial, no solo con F1?
+
+No se presupone que una corrección concreta —por ejemplo, un ajuste de escala, una recentración o un cambio de intervalo— sea la solución. Las opciones deberán compararse antes de seleccionar una, porque cada una puede cambiar el comportamiento inferencial.
+
+### 391.5. Secuencia de trabajo y límites
+
+La continuidad queda ordenada así:
+
+- **Primero:** completar la derivación y revisión conceptual de la ley bootstrap M/R, usando el código y los artefactos ya existentes.
+- **Después:** documentar una propuesta de método alternativo, sus supuestos, ventajas, riesgos y criterios de comparación, sin modificar la versión 1.2.
+- **Luego:** someter esa propuesta a revisión estática y, si procede, definir una versión experimental separada y un protocolo de validación previo a cualquier ejecución.
+- **Solo tras ese cierre:** solicitar una autorización específica para la validación numérica de la nueva versión. La autorización Tier A anterior no se extiende a ella.
+
+La auditoría se limitará a las distribuciones y resúmenes ya disponibles. Como los artefactos Tier A no contienen todas las realizaciones bootstrap individuales, no se afirmará que pueden reconstruirse sus distribuciones completas ni sus cuantiles a posteriori.
+
+### 391.6. Estado y salvaguardas
+
+- Método 1.2 y resultados Tier A: preservados; **NOT VALIDATED**.
+- Protocolo v002: preservado; no se modifican sus criterios.
+- Nueva versión del bootstrap: no diseñada ni implementada todavía.
+- Tier B: no autorizado y no ejecutado.
+- Ejecución científica C10-S: no autorizada y no ejecutada.
+- Código, fixtures, semillas y workflows: sin cambios en esta operación.
+- main, RMA, Evidence→Claim Matrix y STATUS: sin cambios.
+
+**Siguiente operación:** completar la explicación operativa de la ley M/R y comparar conceptualmente las alternativas de remuestreo, con foco en centrado y cobertura. Mantener el análisis breve y orientado a decisiones; no añadir desarrollos matemáticos que no cambien una decisión metodológica.
