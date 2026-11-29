@@ -87,7 +87,7 @@ No es necesario que todos los elementos interactúen directamente ni que el sist
 
 ### Sistema de interés y perspectiva de análisis
 
-> **Definición — : Sistema de interés**
+> **Definición — Sistema de interés**
 >
 > Sistema que se selecciona como objeto de interés para un análisis o una descripción determinados. Los aspectos que se consideran parte del sistema y su delimitación se establecen en función del propósito y de la pregunta que orientan el trabajo.
 
@@ -99,7 +99,7 @@ Así, podemos estudiar una red de agua como sistema de interés y centrar la inv
 
 ### Comportamiento del sistema y comportamiento emergente
 
-> **Definición — : Comportamiento emergente**
+> **Definición — Comportamiento emergente**
 >
 > Comportamiento o patrón del sistema que surge de las interacciones entre sus elementos y de la forma en que están organizados, y que no puede explicarse adecuadamente considerando esos elementos de manera aislada. Aunque puede resultar difícil de anticipar a partir de las características de cada elemento, no es necesariamente imprevisible ni inexplicable.
 
@@ -161,7 +161,7 @@ El propósito del análisis es otra cosa: podemos estudiar esa red para comprend
 
 ### La frontera y sus interfaces
 
-> **Definición — : Frontera del sistema**
+> **Definición — Frontera del sistema**
 >
 > Delimitación que establece qué elementos, relaciones, procesos y aspectos se consideran dentro del sistema de interés y cuáles quedan fuera, en función del propósito y de la pregunta del análisis. Puede considerar interfaces y dimensiones físicas, funcionales, operativas o temporales, y revisarse cuando resulte necesario. No tiene por qué coincidir con un perímetro físico o administrativo.
 
@@ -177,7 +177,7 @@ La frontera tampoco tiene por qué ser fija. Puede revisarse si el análisis o l
 
 ### El entorno: elementos y condiciones externos relevantes
 
-> **Definición — : Entorno**
+> **Definición — Entorno**
 >
 > Conjunto de elementos, sistemas y condiciones situados fuera de la frontera seleccionada que interactúan con el sistema de interés, influyen en él o reciben sus efectos.
 
@@ -189,7 +189,7 @@ La frontera no implica aislamiento. Parte del análisis consiste precisamente en
 
 ### El contexto: circunstancias desde las que interpretamos el sistema
 
-> **Definición — : Contexto**
+> **Definición — Contexto**
 >
 > Conjunto de circunstancias, relaciones y condiciones relevantes que permiten situar y comprender el problema, propósito o situación objeto de análisis. Puede incluir actores, otros sistemas y condiciones de operación, tanto dentro como fuera de la frontera del sistema de interés.
 
@@ -332,7 +332,7 @@ Los sistemas autónomos, los agentes de software y otros elementos no humanos ta
 
 ### Capacidades: qué puede hacer cada elemento y qué puede lograr el sistema
 
-> **Definición — : Capacidad del sistema**
+> **Definición — Capacidad del sistema**
 >
 > Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Esta capacidad depende de la combinación y coordinación de sus recursos, competencias, relaciones y condiciones operativas. Que exista una capacidad no implica que esté siempre disponible o pueda ejercerse efectivamente en cualquier situación.
 
@@ -356,7 +356,7 @@ Tampoco debemos confundir recursos y capacidades. Un equipo de diagnóstico es u
 
 ### Dependencias y restricciones: qué se necesita y qué limita la actuación
 
-> **Definición — : Dependencia**
+> **Definición — Dependencia**
 >
 > En la práctica, identificar una dependencia exige precisar qué contribución, servicio, estado o condición aporta un elemento y cómo condiciona el funcionamiento o los resultados de otro. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
 
@@ -444,7 +444,7 @@ También puede ocurrir que una modificación local mejore el funcionamiento de u
 
 ### Bucles de realimentación
 
-> **Definición — : Bucle de realimentación**
+> **Definición — Bucle de realimentación**
 >
 > Estructura de relaciones causales cerrada en la que los efectos de un proceso, directa o indirectamente, vuelven a influir en las condiciones o procesos que contribuyeron a generarlos, afectando así al comportamiento posterior del sistema. Los bucles de realimentación pueden ser reforzadores, cuando amplifican una tendencia o cambio, o compensadores, cuando contrarrestan una desviación o contribuyen a regular una variable. Estas denominaciones describen el comportamiento del bucle, no su carácter beneficioso o perjudicial.
 
@@ -598,7 +598,7 @@ Las representaciones de la tabla no son intercambiables. Cada una hace visibles 
 
 ### Supuestos: lo que damos por válido para poder analizar
 
-> **Definición — : Supuesto**
+> **Definición — Supuesto**
 >
 > Proposición adoptada explícitamente como válida para construir, utilizar o interpretar una descripción, análisis o modelo, aunque su validez no haya sido establecida como un hecho para ese propósito. Los supuestos delimitan las condiciones bajo las que se desarrolla el trabajo y pueden revisarse cuando cambia la información disponible o se cuestiona su validez.
 
@@ -616,7 +616,7 @@ Conviene registrar los supuestos que puedan influir en los resultados, justifica
 
 ### Omisiones: lo que el modelo no representa
 
-> **Definición — : Omisión deliberada**
+> **Definición — Omisión deliberada**
 >
 > Exclusión consciente de un elemento, relación, proceso o aspecto conocido o reconocido de una descripción, análisis o modelo, en función de su propósito, alcance, nivel de detalle o criterio de simplificación. La omisión puede justificarse por las necesidades del trabajo, pero no implica que el aspecto excluido no exista o carezca de efectos sobre el sistema. Cuando pueda afectar a la interpretación de los resultados, debe hacerse explícita.
 
@@ -689,11 +689,11 @@ No se trata de elegir siempre el nivel más amplio. Se trata de seleccionar el n
 
 ### Restricciones, cuellos de botella e interdependencias
 
-> **Definición — : Restricción**
+> **Definición — Restricción**
 >
 > Condición, límite o regla, de origen interno o externo al sistema, que reduce las alternativas, acciones o condiciones de operación disponibles, o limita el rendimiento o los resultados que pueden alcanzarse en una situación determinada. Su efecto debe interpretarse en relación con el propósito y las condiciones del análisis.
 
-> **Definición — : Cuello de botella**
+> **Definición — Cuello de botella**
 >
 > Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
@@ -707,15 +707,15 @@ Por ello, conviene identificar qué elementos y funciones pueden verse afectados
 
 ### Requisitos, objetivos de rendimiento y preferencias
 
-> **Definición — : Requisito**
+> **Definición — Requisito**
 >
 > Condición, capacidad o característica especificada que una solución, sistema o alternativa debe satisfacer para considerarse aceptable dentro de un marco de decisión determinado, de acuerdo con los criterios de aceptación aplicables.
 
-> **Definición — : Objetivo de rendimiento**
+> **Definición — Objetivo de rendimiento**
 >
 > Resultado o nivel de rendimiento que se pretende alcanzar o mejorar en un sistema, solución o alternativa. Su grado de consecución puede evaluarse mediante criterios o indicadores apropiados y variar entre alternativas, sin que el objetivo constituya necesariamente una condición obligatoria de aceptación.
 
-> **Definición — : Preferencia**
+> **Definición — Preferencia**
 >
 > Criterio o prioridad que expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas que cumplen los requisitos aplicables. Las preferencias pueden tener distinta importancia, ser cualitativas o cuantificables y entrar en conflicto entre sí, dando lugar a compromisos entre alternativas. Por sí mismas, no constituyen necesariamente condiciones obligatorias de aceptación.
 
