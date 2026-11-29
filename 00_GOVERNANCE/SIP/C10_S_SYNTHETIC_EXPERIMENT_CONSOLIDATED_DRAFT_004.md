@@ -4210,3 +4210,64 @@ Esta sección define únicamente el diseño de comparación. No autoriza generar
 La gobernanza general vigente mantiene el entorno local como capa de ejecución. Cualquier propuesta de ejecución remota deberá reconciliarse expresamente con esa regla antes de solicitar o activar una ejecución.
 
 **Siguiente operación:** revisión estática del diseño comparativo y de los estimandos; después, decidir si el diseño está suficientemente definido para preparar una implementación experimental separada. Mantener el trabajo breve y orientado a decisiones.
+
+
+## 394. Reconciliación estática de estimandos y diseño comparativo (2026-11-29)
+
+**Estado:** STATIC_RECONCILIATION / ESTIMANDS_PRESERVED / COMPARISON_DESIGN_CORRECTED / NO_CODE_CHANGE / NO_EXECUTION.
+
+### 394.1. Estimandos: no se modifican
+
+La revisión de §§381–383 y del código 1.2 confirma que la comparación debe conservar exactamente:
+
+- **Within:** media de las varianzas muestrales intramundo de las contribuciones R.
+- **Between raw:** varianza de las medias de mundo menos el componente within dividido por R.
+- **Unidad exterior:** mundo M completo.
+- **Unidad interior:** registro completo de asignación R dentro del mundo seleccionado.
+- **Frontera:** between raw se conserva con su signo; no se trunca para construir intervalos ni para mejorar cobertura.
+
+El bootstrap determina cómo se representa la incertidumbre de esos estimandos; no autoriza a redefinirlos. Un ajuste de escala aplicado a las estimaciones puntuales o al componente between raw cambiaría el contrato y queda descartado.
+
+### 394.2. Método primario: decisión histórica preservada
+
+§382 seleccionó el bootstrap jerárquico no paramétrico como método primario candidato. §383 cerró su contrato para implementación. §388 corrigió la retención de réplicas exteriores y congeló el método 1.2 y el protocolo numérico v002. El run Tier A posterior evaluó esa versión y obtuvo **NOT VALIDATED** en cobertura global.
+
+Por tanto:
+- el método 1.2 sigue siendo la referencia histórica, sin modificaciones;
+- el bootstrap paramétrico queda únicamente como sensibilidad, conforme a §382.2;
+- no se reabre la selección del método primario ni se sustituye por un método paramétrico;
+- la falta de cobertura de 1.2 justifica estudiar una alternativa de inferencia, no alterar retrospectivamente el resultado.
+
+### 394.3. Comparación mínima corregida
+
+La primera comparación debe aislar una sola cuestión:
+
+1. conservar exactamente las mismas estimaciones puntuales y las mismas réplicas generadas por el bootstrap 1.2;
+2. comparar el intervalo percentil actual con el intervalo básico/recentrado calculado a partir de esas réplicas;
+3. comparar cobertura y anchura por componente y por celda, manteniendo el criterio Wilson congelado como referencia de adjudicación;
+4. informar por separado frontera, degeneración y disponibilidad/cobertura MCSE.
+
+Esta comparación permite saber si cambiar únicamente la construcción del intervalo mejora la cobertura. No demuestra que la ley bootstrap esté completamente corregida ni que la alternativa sea válida fuera de estas fixtures.
+
+Solo si esa comparación no resuelve el problema se justificará estudiar cambios en la ley de remuestreo. Cualquier alternativa de ley deberá conservar las unidades M/R y los estimandos anteriores, y someterse a revisión propia antes de implementación.
+
+### 394.4. Reconciliación del protocolo y de las alternativas
+
+El protocolo v002 permanece congelado y describe la validación del percentil 1.2. No debe reutilizarse como si ya autorizara la comparación de un intervalo diferente. La comparación básica/recentrada requerirá una versión nueva y separada del protocolo, con el mismo inventario de celdas y criterios congelados, identificando explícitamente qué cambia y qué permanece inalterado.
+
+F1 y F5 mantienen sus respectivos oráculos analíticos. Los análisis paramétricos podrán servir como sensibilidad cuando sus supuestos sean adecuados, pero no se convierten en método primario ni sustituyen la fixture F5 beta-binomial.
+
+Esta sección corrige cualquier lectura de §§392–393 que pudiera sugerir una reapertura del método primario o una autorización implícita para ejecutar comparadores bajo v002.
+
+### 394.5. Estado y siguiente operación
+
+- Estimandos y unidades M/R: preservados.
+- Bootstrap no paramétrico 1.2: preservado como referencia; **NOT VALIDATED** en cobertura Tier A.
+- Protocolo v002: congelado y limitado a la validación de 1.2.
+- Intervalo básico/recentrado: primer comparador propuesto; no implementado.
+- Bootstrap paramétrico: sensibilidad, no método primario.
+- Nueva ley de remuestreo: no seleccionada.
+- Código, fixtures, semillas y workflows: sin cambios.
+- Tier B y ejecución científica C10-S: no autorizados ni ejecutados.
+
+**Siguiente operación:** redactar la versión comparativa del protocolo limitada al percentil 1.2 frente al intervalo básico/recentrado, conservando el inventario Tier A y sus criterios sin ampliarlos. La redacción y revisión documental no autorizan su ejecución; cualquier ejecución requerirá autorización específica posterior.
