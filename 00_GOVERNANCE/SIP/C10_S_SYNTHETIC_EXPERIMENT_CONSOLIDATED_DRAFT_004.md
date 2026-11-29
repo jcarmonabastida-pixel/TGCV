@@ -4540,3 +4540,34 @@ Se calcularon por registro los límites W recentrados con `c_W=estimate_within/R
 **Informe detallado:** `03_EXPERIMENTS/C10-S/audits/C10S_NESTED_MR_RECENTERING_COMPARISON_AUDIT_001.md`.
 
 **Siguiente operación:** detener la exploración de traslaciones sobre Tier A. Revisar, por separado para `within` y `between_raw`, la forma y la construcción de cuantiles de las distribuciones bootstrap, y formular una hipótesis de calibración que pueda contrastarse con evidencia independiente antes de cualquier cambio de método.
+
+## 404. Diagnóstico analítico exacto de F1 within sobre Tier A (2026-11-29)
+
+**Estado:** POST_HOC_ANALYTICAL_DIAGNOSTIC_COMPLETE / F1_WITHIN_R5_BOOTSTRAP_COVERAGE_FAILURE_CONFIRMED / NO_METHOD_CHANGE / TIER_A_GLOBAL_NOT_VALIDATED.
+
+Tras autorización explícita, se analizaron los seis JSONL F1 Tier A (6.000 registros originales), sin generar datos, remuestreos ni simulaciones. Se verificó el ZIP original del run `46104676103` / artifact `15246882314`: SHA-256 recalculado coincide con GitHub y los 18 hashes internos coinciden. El código de la fixture confirma interceptos aleatorios gaussianos y errores intramundo normales independientes; el estimador `within_ms` es el promedio de varianzas muestrales intramundo con divisor R−1.
+
+Bajo ese contrato, `df=M(R−1)` y existe una referencia exacta chi-cuadrado para la varianza intramundo. Se calculó su intervalo del 95% para cada registro a partir de `estimate_within`, M y R, y se comparó la cobertura con los límites percentiles v1.2 ya registrados.
+
+**Cobertura percentil v1.2 frente a referencia exacta:**
+
+- F1 balanced M10/R5: 84,0% frente a 95,6%.
+- F1 high-between M10/R5: 84,3% frente a 95,4%.
+- F1 low-between M10/R5: 79,9% frente a 94,6%.
+- F1 balanced M30/R20: 94,9% frente a 94,6%.
+- F1 high-between M30/R20: 93,8% frente a 95,4%.
+- F1 low-between M30/R20: 95,5% frente a 94,6%.
+
+Las seis referencias exactas cumplen los dos criterios de cobertura de v002 (93–97% y Wilson 95% que contiene el 95%). Las tres celdas con R=5 presentan una pérdida severa de cobertura bootstrap; las tres con R=20 quedan cerca del nivel nominal.
+
+El sesgo medio del estimador `within_ms` es pequeño en las seis celdas (entre −0,0154 y +0,0034). En la comparación pareada de 6.000 registros, 511 casos son cubiertos por la referencia exacta pero no por el intervalo percentil; 133 presentan la transición contraria. La posición de los límites percentiles está desplazada hacia abajo respecto a los exactos, de forma marcada con R=5.
+
+**Interpretación:** el problema F1 `within_ms` con R=5 no se explica por la fixture low-between ni por un sesgo material del estimador puntual. Dentro del contrato gaussiano F1, la referencia exacta aplicada al mismo estimador alcanza la cobertura esperada. El fallo queda localizado en la aproximación del intervalo percentil bootstrap v1.2 para R pequeño. El resultado no identifica una causa matemática única ni justifica cambiar el método.
+
+**Límites:** solo F1 gaussianas Tier A y `within_ms`; no se analizan `between_raw`, F5 ni distribuciones no gaussianas. No se modificaron método v1.2, protocolo v002, código, fixtures, semillas ni datos. No hubo bootstrap nuevo, Tier B, Generator/Analyzer/Evaluator C10-S ni ejecución científica.
+
+**Dictamen:** `F1_WITHIN_R5_BOOTSTRAP_COVERAGE_FAILURE_CONFIRMED` / `EXACT_GAUSSIAN_REFERENCE_COVERAGE_COMPATIBLE_WITH_95_PERCENT` / `NO_METHOD_CHANGE` / `TIER_A_GLOBAL_NOT_VALIDATED`.
+
+**Informe detallado:** `03_EXPERIMENTS/C10-S/audits/C10S_NESTED_MR_F1_WITHIN_EXACT_CHISQUARE_DIAGNOSTIC_001.md`.
+
+**Siguiente operación:** investigar `between_raw` por separado bajo el modelo gaussiano F1. La referencia chi-cuadrado simple de `within_ms` no es aplicable directamente a esa diferencia de componentes; primero debe establecerse si los registros conservan información suficiente para una referencia analítica post-hoc válida.
