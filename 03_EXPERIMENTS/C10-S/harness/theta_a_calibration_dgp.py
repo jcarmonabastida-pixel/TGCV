@@ -209,34 +209,41 @@ class ThetaACalibrationDGPFactory:
                 *(
                     (
                         FunctionalHistoryRule(
-                            rule_id="GA-ALTERNATIVE-DISABLES-ADMISSION",
-                            source="G_A",
-                            event_time=Decimal("0.5"),
-                            causal_family="ALTERNATIVE_FUNCTIONAL_PATH",
-                            provenance_ref="FUNCTIONAL-DGP#GA-ALTERNATIVE-DISABLES-ADMISSION",
-                            set_enabled=False,
-                            vector_index=1,
-                            vector_value=1.0,
-                        ),
-                        FunctionalHistoryRule(
-                            rule_id="GA-FOCAL-ONLY-WHEN-ALTERNATIVE-ABSENT",
-                            source="G_A",
+                            rule_id="GA-FOCAL-UNREACHABLE-INTERRUPTS-ADMISSION",
+                            source="TRAJECTORY",
                             event_time=Decimal("1"),
-                            causal_family="FOCAL_BY_ALTERNATIVE_INTERACTION",
-                            provenance_ref="FUNCTIONAL-DGP#GA-FOCAL-ONLY-WHEN-ALTERNATIVE-ABSENT",
+                            causal_family="FOCAL_REACHABILITY_TO_FUNCTIONAL_ADMISSION",
+                            provenance_ref="FUNCTIONAL-DGP#GA-FOCAL-UNREACHABLE-INTERRUPTS-ADMISSION",
                             set_admission="NO_ADMISSION",
-                            vector_predicates=((0, 0.0), (1, 0.0)),
+                            trajectory_target_state="TARGET",
+                            trajectory_field="trajectory_status",
+                            trajectory_value="NOT_REACHABLE",
+                        ),
+                        *(
+                            (FunctionalHistoryRule(
+                                rule_id="GA-ALTERNATIVE-DISABLES-ADMISSION",
+                                source="G_A",
+                                event_time=Decimal("0.5"),
+                                causal_family="ALTERNATIVE_FUNCTIONAL_PATH",
+                                provenance_ref="FUNCTIONAL-DGP#GA-ALTERNATIVE-DISABLES-ADMISSION",
+                                set_enabled=False,
+                                vector_index=1,
+                                vector_value=1.0,
+                            ),)
+                            if theta_a_mode == "alternative" else ()
                         ),
                     )
                     if theta_a_mode in ("positive", "alternative")
                     else (() if theta_a_mode == "null" else (FunctionalHistoryRule(
-                        rule_id=f"GA-VECTOR-INTERRUPTS-ADMISSION-{scenario}",
-                        source="G_A",
+                        rule_id=f"GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-{scenario}",
+                        source="TRAJECTORY",
                         event_time=Decimal("1"),
-                        causal_family="DIRECT_GA_FUNCTIONAL_ADMISSION",
-                        provenance_ref=f"FUNCTIONAL-DGP#GA-VECTOR-INTERRUPTS-ADMISSION-{scenario}",
+                        causal_family="FOCAL_TRAJECTORY_TO_FUNCTIONAL_ADMISSION",
+                        provenance_ref=f"FUNCTIONAL-DGP#GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-{scenario}",
                         set_admission="NO_ADMISSION",
-                        vector_predicates=((0, 1.0), (1, 0.0)),
+                        trajectory_target_state="TARGET",
+                        trajectory_field="trajectory_status",
+                        trajectory_value="COMPLETED",
                     ),))
                 ),
             ),
@@ -362,6 +369,9 @@ class ThetaACalibrationDGPFactory:
             g_a1=fixture["g_a1"],
             feasible_vectors_by_history=fixture["feasible"],
             r_common_certificates=fixture["r_common"],
+            g_a_structural_rules=fixture["g_a_structural_rules"],
+            g_a_structural_mapping_id=fixture["g_a_structural_mapping_id"],
+            g_a_structural_mapping_version=fixture["g_a_structural_mapping_version"],
             assignment_config=fixture["assignment_config"],
             estimand_version="1",
             outcome_version="VCONT-B1-1",
