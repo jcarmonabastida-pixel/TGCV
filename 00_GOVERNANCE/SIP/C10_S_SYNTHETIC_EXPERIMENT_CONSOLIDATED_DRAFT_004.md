@@ -4309,3 +4309,38 @@ El protocolo comparativo se ha corregido para retirar la anchura como resultado 
 **Estado de la comparación:** no ejecutada. La revisión estática queda parcialmente resuelta; la disponibilidad/procedencia del artefacto es un bloqueo documental pendiente.
 
 **Siguiente operación:** recuperar el ZIP original desde su ejecución GitHub Actions y verificar su identidad e integridad en modo lectura. Solo después, solicitar autorización explícita para la auditoría post-hoc. No se inicia ninguna ejecución numérica, Tier B ni ejecución científica C10-S.
+
+
+## 397. Localización y preflight de integridad del artefacto Tier A (2026-11-29)
+
+**Estado:** ORIGINAL_ARTIFACT_LOCATED / READ_ONLY_PREFLIGHT_PASS / COMPARATIVE_AUDIT_NOT_RUN.
+
+Se ha localizado el artefacto original en GitHub Actions y recuperado en modo lectura:
+
+- Workflow run: `46104676103` — `C10-S nested M/R numerical validation — authorization gated`.
+- Resultado del run: `completed / success`; job `numerical-validation` completado.
+- Rama de autorización: `research/c10s-nested-mr-auth-TGCV-C10S-NMR-A-20261128-001`.
+- Commit de código aprobado: `6406d22ab5d94ca4db05bdd37cef5d5b37b39dc7`.
+- Artifact ID: `15246882314`.
+- Nombre: `c10s-nested-mr-validation-6406d22ab5d94ca4db05bdd37cef5d5b37b39dc7-A`.
+- Digest publicado por GitHub: `sha256:dfd0c0ebbc5a567db92328015762905b37a6dcc07b3014151e264103f7c5c20a`.
+- SHA-256 recalculado sobre el ZIP descargado: coincide exactamente.
+- Caducidad publicada: 2027-02-26.
+
+La inspección de solo lectura confirma:
+- ZIP íntegro y legible; 19 ficheros.
+- Ocho ficheros JSONL, con 1.000 registros cada uno: 8.000 registros.
+- 1.000 índices de réplica completos por celda (0–999).
+- 1.000 semillas de dataset y 1.000 semillas bootstrap distintas por celda; 8.000 distintas en cada familia de semillas en el conjunto.
+- K=1.000 y B=1.000 en las ocho celdas; 1.000 réplicas bootstrap válidas en todos los registros.
+- Los 18 hashes del manifiesto interno coinciden con sus ficheros.
+- Commit, run ID, versión del método 1.2, protocolo v002 y sus hashes son consistentes entre manifiesto y registros.
+- No se detectaron ficheros o registros faltantes.
+
+El manifiesto declara Tier A y excluye expresamente la ejecución del Generator, Analyzer y Evaluator de C10-S, así como DGP, calibración, contrastes causales y claims de Value. El run terminó en aproximadamente 2 min 51 s, dentro del límite autorizado de 360 minutos.
+
+**Resultado del preflight:** PASS. El artefacto original ya no es un bloqueo.
+
+**Límite:** no se ha calculado la comparación percentil frente a básico/recentrado. La descarga, hash y comprobaciones estructurales son preflight de integridad, no la auditoría comparativa. Esa auditoría post-hoc sigue pendiente de autorización específica según el protocolo comparativo. No se repitió Tier A ni se ejecutó Tier B o C10-S científico.
+
+**Siguiente operación:** solicitar autorización exclusiva para el análisis determinista post-hoc de los 8.000 registros del Artifact ID `15246882314`, limitado al contraste percentil 1.2 frente a básico/recentrado, sin generar datos ni remuestreos.
