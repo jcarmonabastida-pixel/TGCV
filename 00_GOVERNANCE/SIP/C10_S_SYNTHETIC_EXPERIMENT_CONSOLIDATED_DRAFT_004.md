@@ -4271,3 +4271,25 @@ Esta sección corrige cualquier lectura de §§392–393 que pudiera sugerir una
 - Tier B y ejecución científica C10-S: no autorizados ni ejecutados.
 
 **Siguiente operación:** redactar la versión comparativa del protocolo limitada al percentil 1.2 frente al intervalo básico/recentrado, conservando el inventario Tier A y sus criterios sin ampliarlos. La redacción y revisión documental no autorizan su ejecución; cualquier ejecución requerirá autorización específica posterior.
+
+
+## 395. Protocolo comparativo de intervalos percentil y básico (2026-11-29)
+
+**Estado:** DESIGN_DRAFT_RECORDED / EXISTING_TIER_A_REUSE_ONLY / NOT_APPROVED_FOR_EXECUTION.
+
+Se ha redactado el protocolo específico `C10_S_NESTED_MR_BOOTSTRAP_INTERVAL_COMPARISON_PROTOCOL_DRAFT_001.md` (ID `C10S-NESTED-MR-INTERVAL-COMPARISON-001`, versión 001).
+
+La comparación queda limitada a una transformación de los intervalos ya registrados:
+- conservar el estimador puntual y el intervalo percentil 1.2;
+- derivar el intervalo básico reflejando sus extremos alrededor del estimador puntual;
+- aplicar la operación por separado a within y between raw;
+- mantener negativos y no truncar ni seleccionar registros;
+- comparar cobertura, Wilson y anchura por cada celda/componente.
+
+El protocolo reutiliza los 8.000 registros Tier A existentes, siempre que se vuelvan a verificar sus hashes, estructura, semillas e identidad v002. No requiere regenerar datasets ni bootstrap individuales porque los registros contienen estimadores puntuales y extremos percentiles. MCSE queda fuera de esta comparación y conserva íntegra la adjudicación v002.
+
+La operación no modifica la ley bootstrap, los estimandos, el método 1.2, el protocolo v002 ni el dictamen Tier A **NOT VALIDATED**. Tampoco autoriza la auditoría post-hoc: requiere autorización explícita separada antes de producir resultados comparativos.
+
+**Salvaguardas:** Tier B y ejecución científica C10-S siguen sin autorización; no hay cambios de código, fixtures, semillas ni workflows.
+
+**Siguiente operación:** revisión estática del protocolo comparativo y, si no quedan discrepancias, solicitar autorización exclusiva para el análisis determinista post-hoc de los registros Tier A existentes. No repetir Tier A.
