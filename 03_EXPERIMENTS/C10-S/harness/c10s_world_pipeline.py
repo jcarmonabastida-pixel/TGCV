@@ -483,7 +483,8 @@ def materialize_c10s_complete_world_from_dgp(
         world_config, d2_config, structural_config, reach_config, trajectory_config,
     )
     trajectory_rules_declared = any(
-        rule.source == "TRAJECTORY" for rule in functional_history_config.rules
+        rule.source == "TRAJECTORY" and rule.trajectory_axis == "D2"
+        for rule in functional_history_config.rules
     )
     trajectory_map = {
         (row.unit_id, row.z, row.target_state): row
