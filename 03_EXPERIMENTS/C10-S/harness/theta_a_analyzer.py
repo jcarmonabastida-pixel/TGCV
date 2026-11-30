@@ -378,11 +378,17 @@ class ThetaAObservationAnalyzer:
                 raise ContractError("interval evidence must use one common grid across q_X units")
             if first["coverage_mode"] != "CONTINUOUS_EVENT_COVERAGE":
                 raise ContractError("interval evidence lacks certified continuous coverage")
-            successes = sum(row["observed_compliance"] is True for row in ordered)
-            missing = sum(row["observation_status"] == "MISSING" for row in ordered)
-            if any(row["observation_status"] == "OBSERVED" and type(row["observed_compliance"]) is not bool
+            if any(row["observation_status"] not in ("OBSERVED", "MISSING", "DELAYED", "INVALID")
                    for row in ordered):
-                raise ContractError("observed interval compliance must be Boolean")
+                raise ContractError("invalid interval observation status")
+            if any((row["observation_status"] == "OBSERVED") != (type(row["observed_compliance"]) is bool)
+                   for row in ordered):
+                raise ContractError("only admissible OBSERVED intervals may carry point compliance")
+            successes = sum(
+                row["observation_status"] == "OBSERVED" and row["observed_compliance"] is True
+                for row in ordered
+            )
+            missing = sum(row["observation_status"] != "OBSERVED" for row in ordered)
             n = len(ordered)
             if n == 0:
                 raise ContractError("each q_X unit must have a non-empty interval record sequence")
