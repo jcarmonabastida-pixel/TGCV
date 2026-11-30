@@ -192,3 +192,12 @@ Alcance autorizado:
 Límites no autorizados: no invocar Generator/DGP, no generar mundos, no ejecutar asignaciones, no llamar a Analyzer/Evaluator, no calibrar, no ejecutar Monte Carlo, no iniciar el experimento científico, no modificar código científico, no escribir en `main` ni promover cambios.
 
 La autorización de workflow dispatch es **exclusiva de este workflow y de esta única operación**; no modifica la autorización general de otros workflows de C10-S. Se consume cuando la ejecución autorizada termine o falle. Cualquier reintento requiere nueva autorización explícita. El workflow debe fallar de forma cerrada si la rama, el commit fuente, el diseño, el número de registros o la validación no coinciden con lo declarado.
+
+
+### 8.8 Reautorización operativa y corrección del dispatch (2026-11-30)
+
+Tras los Runs #46341516073, #46341850789 y #46341940398, el usuario ordenó expresamente corregir el workflow para resolver el bloqueo del formulario. Se registra una nueva autorización puntual para **un único dispatch adicional** del workflow de evaluation seed bank, exclusivamente en `research/c10-s-consolidation-draft`, bajo el mismo alcance y baseline de §8.7.
+
+La corrección elimina el input booleano redundante `confirm_evaluation_seed_bank_generation`, que estaba llegando como `false` y bloqueaba el job antes del checkout. La protección permanece en el preflight obligatorio de rama: solo se permite `refs/heads/research/c10-s-consolidation-draft`; el checkout científico sigue fijado a `2ba8871dafde89da1943e052e3e2fb09073409e4`. La definición del workflow en `main` se actualizó únicamente para retirar el input obsoleto del formulario de dispatch y conservar la misma validación fail-closed de rama; no se modificó código científico ni se ejecutará el job desde `main`.
+
+Esta reautorización cubre una sola ejecución del builder y validador del banco `evaluation`, y se consume cuando termine o falle. No autoriza calibración, generación de mundos, asignaciones, Analyzer/Evaluator, Monte Carlo ni ejecución científica. El siguiente dispatch debe seleccionar `research/c10-s-consolidation-draft`; el formulario ya no debe mostrar casilla de confirmación.
