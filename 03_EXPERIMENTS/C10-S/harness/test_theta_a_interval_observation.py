@@ -76,7 +76,7 @@ class IntervalObservationTests(unittest.TestCase):
         )
         missing = tuple(
             IntervalS3Emission(None, None, profile, "MISSING", "MISSING", "OBSERVED")
-            for _, _, profile in truth
+            for interval in truth for profile in [tuple(state[2] for state in interval)]
         )
         config = self._config_for(self.history, emitted=missing)
         a = project_interval_s3(self.history, self.grid, config, seed=42)
@@ -92,10 +92,10 @@ class IntervalObservationTests(unittest.TestCase):
             )
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
-        self.assertEqual(truth[0][1], "NO_ADMISSION")
+        self.assertEqual(truth[0][0][1], "NO_ADMISSION")
         emitted = (
-            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED"),
-            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission((True,), ("ADMIT",), ("STANDARD",), "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission((True,), ("ADMIT",), ("STANDARD",), "OBSERVED", "OBSERVED", "OBSERVED"),
         )
         config = self._config_for(self.history, emitted=emitted)
         records = project_interval_s3(self.history, self.grid, config, seed=3)
@@ -115,7 +115,7 @@ class IntervalObservationTests(unittest.TestCase):
             for e, a, p in truth
         )
         path_b = (
-            IntervalS3Emission(None, None, "STANDARD", "MISSING", "MISSING", "OBSERVED"),
+            IntervalS3Emission(None, None, ("STANDARD",), "MISSING", "MISSING", "OBSERVED"),
             IntervalS3Emission(None, None, None, "CENSORED", "CENSORED", "CENSORED"),
         )
         config = self._config_for(
@@ -142,8 +142,8 @@ class IntervalObservationTests(unittest.TestCase):
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
         censored = tuple(
-            IntervalS3Emission(None, None, profile, "CENSORED", "CENSORED", "OBSERVED")
-            for _, _, profile in truth
+            IntervalS3Emission(None, None, tuple(state[2] for state in interval), "CENSORED", "CENSORED", "OBSERVED")
+            for interval in truth
         )
         config = self._config_for(self.history, emitted=censored)
         records = project_interval_s3(self.history, self.grid, config, seed=7)
@@ -202,9 +202,9 @@ class IntervalObservationTests(unittest.TestCase):
                     ingestion_time=end + Decimal("0.2"),
                     monitor_id="MONITOR", monitor_version="1",
                     grid_id="GRID", grid_version="1",
-                    enabled_observed=(None if value is None else True),
-                    admission_behavior_observed=(None if value is None else ("ADMIT" if value else "NO_ADMISSION")),
-                    profile_value_observed="STANDARD",
+                    enabled_observed=(None if value is None else (True,)),
+                    admission_behavior_observed=(None if value is None else (("ADMIT" if value else "NO_ADMISSION"),)),
+                    profile_value_observed=("STANDARD",),
                     enabled_status=("MISSING" if value is None else "OBSERVED"),
                     admission_status=("MISSING" if value is None else "OBSERVED"),
                     profile_status="OBSERVED", censoring_status="NOT_CENSORED",
