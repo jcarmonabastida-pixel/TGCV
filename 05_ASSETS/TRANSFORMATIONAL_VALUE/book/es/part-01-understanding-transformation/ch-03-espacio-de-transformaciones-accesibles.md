@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.21
+version: 0.22
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -129,13 +129,36 @@ Esta secuencia representa una organización analítica de las observaciones, no 
 
 ## 3.4 Capacidad, recursos, conocimiento y preparación operativa
 
-- **Capacidad y conocimiento:** el sistema dispone de las competencias o del conocimiento necesarios.
-- **Recursos:** existen los medios materiales, financieros, energéticos o informativos requeridos.
-- **Preparación operativa:** la transformación puede llevarse a cabo en las condiciones reales del caso, no solo en teoría.
+La accesibilidad práctica depende, entre otras condiciones, de que el sistema pueda movilizar las capacidades, los recursos y el conocimiento necesarios y de que estos estén disponibles de una forma operativamente utilizable. No basta con que esos elementos existan en algún lugar: importa si pueden combinarse, coordinarse y ponerse a disposición de la transformación considerada, en el momento y bajo las condiciones relevantes.
+
+La **capacidad** se refiere a la aptitud del sistema, considerado en su conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Puede depender de competencias distribuidas entre personas, equipos, procesos y otros sistemas relacionados. Por ello, no debe inferirse únicamente de la capacidad aislada de un componente. Tampoco debe confundirse la existencia de una capacidad con su disponibilidad efectiva en cualquier circunstancia: una capacidad puede estar limitada por dependencias, prioridades concurrentes, restricciones temporales o falta de coordinación.
+
+Los **recursos** comprenden los medios materiales, financieros, energéticos, informativos y de infraestructura que requiere la transformación. La evaluación debe considerar su suficiencia, disponibilidad en el momento necesario, estado, ubicación, compatibilidad y posibilidad efectiva de uso. Un recurso puede existir y, sin embargo, no estar accesible para el sistema: puede encontrarse comprometido en otra actividad, fuera de servicio, ser incompatible o depender de un proveedor o actor externo. La disponibilidad nominal no equivale, por tanto, a disponibilidad operativa.
+
+El **conocimiento** incluye información, experiencia y saber hacer necesarios para comprender, preparar y ejecutar las operaciones implicadas. Puede ser explícito o tácito y estar distribuido entre distintos actores. Conviene preguntar quién lo posee, si puede compartirse, si está actualizado y si existen procedimientos o competencias para aplicarlo. La presencia de documentación no demuestra por sí sola que el conocimiento pueda utilizarse correctamente en la situación concreta.
+
+La **preparación operativa** reúne las condiciones que permiten pasar de una capacidad potencial a una posibilidad practicable en el contexto evaluado. Puede incluir personal disponible y habilitado, equipos preparados, procedimientos compatibles, interfaces coordinadas, mantenimiento al día, secuencias viables y condiciones de seguridad adecuadas. No es una afirmación de que la transformación se haya seleccionado o ejecutado; es parte de la evaluación ex ante de si está al alcance del sistema.
+
+Estas dimensiones se relacionan, pero no son intercambiables. Un sistema puede disponer de recursos sin contar con el conocimiento necesario, tener conocimiento sin autoridad para actuar, o poseer capacidad técnica sin preparación operativa suficiente. El análisis debe identificar qué condiciones son relevantes para cada transformación candidata y qué evidencia permite establecer si se cumplen. Cuando la información no permite determinarlo, la clasificación debe permanecer indeterminada, en lugar de convertir la falta de evidencia en una conclusión de inaccesibilidad.
 
 ## 3.5 Permisos, autoridad, reglas y condiciones institucionales
 
-- **Permisos y autoridad:** las reglas e instituciones permiten realizar la transformación.
+Una transformación puede ser técnicamente viable y contar con recursos suficientes, pero no estar disponible para el sistema si faltan las autorizaciones, los derechos de acceso o las condiciones institucionales necesarias. La accesibilidad práctica no depende únicamente de lo que un sistema puede hacer desde el punto de vista técnico u operativo; también depende de lo que está legitimado y autorizado a hacer en el contexto considerado.
+
+Conviene distinguir varias dimensiones:
+
+- **Permisos y derechos de acceso:** determinan si los actores pueden utilizar instalaciones, datos, equipos, espacios, servicios o recursos que no controlan directamente. La existencia física de un recurso no concede automáticamente el derecho a utilizarlo.
+- **Autoridad y responsabilidad:** establecen quién puede decidir, autorizar o supervisar una transformación y quién responde por sus consecuencias. La capacidad de proponer o realizar una operación no implica necesariamente autoridad para aprobarla.
+- **Reglas y procedimientos:** incluyen requisitos legales, regulatorios, contractuales, técnicos, organizativos y de seguridad que condicionan la actuación. Pueden definir obligaciones, límites, secuencias de aprobación o condiciones de cumplimiento.
+- **Condiciones institucionales:** comprenden acuerdos, estructuras de coordinación, relaciones entre organizaciones, mecanismos de gobernanza y prácticas reconocidas que hacen posible —o impiden— la cooperación necesaria.
+
+Estas condiciones pueden proceder de dentro o de fuera de la frontera analítica del sistema. Una autorización puede depender de una entidad reguladora, un propietario, un cliente, una autoridad pública o un socio cuya participación sea necesaria. Por ello, el análisis debe hacer visibles las dependencias institucionales relevantes, sin atribuir automáticamente al sistema de interés el control sobre ellas.
+
+Las reglas tampoco tienen que operar siempre como prohibiciones absolutas. Pueden permitir una transformación bajo condiciones, exigir salvaguardas, limitar su alcance o establecer un proceso de autorización. La pregunta analítica no es simplemente si existe una regla, sino qué exige, a quién corresponde cumplirla y si las condiciones requeridas están satisfechas en el contexto evaluado.
+
+La ausencia de una autorización necesaria puede impedir que una transformación esté actualmente al alcance del sistema, aunque este disponga de capacidad y recursos. Sin embargo, la falta de información sobre quién tiene autoridad o sobre el estado de un permiso no demuestra que la autorización no exista. Como en las demás dimensiones, hay que distinguir la condición real de la evidencia disponible para evaluarla.
+
+La accesibilidad se determina para una transformación concreta y unas condiciones especificadas. No debe confundirse con la conveniencia de realizarla, con la decisión de hacerlo ni con la autorización operativa que pudiera emitirse después dentro de un proceso de intervención. La evaluación de permisos y autoridad forma parte de la descripción de las condiciones existentes; no sustituye los procedimientos de decisión y control que correspondan.
 
 ## 3.6 Viabilidad técnica frente a accesibilidad práctica
 
