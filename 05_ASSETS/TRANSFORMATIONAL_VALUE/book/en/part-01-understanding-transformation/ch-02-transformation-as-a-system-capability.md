@@ -345,7 +345,7 @@ It is therefore useful to distinguish between dependencies specified in the desi
 
 ### Key idea
 
-Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions that condition this operation. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section distinguishes between intended, unintended and emergent transformations.
+Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions that condition this operation. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section examines transformations through the dimensions of intention, anticipation and desirability, and considers emergence as an explanatory property of patterns arising from system interactions.
 
 
 ## 2.6 Intention, anticipation, desirability and emergence in transformations
@@ -416,7 +416,7 @@ Intention indicates whether actors sought to produce an outcome; anticipation, w
 
 A transformation does not necessarily affect an entire system in the same way. It may modify a component, alter the coordination of a subsystem or change the behaviour of the system considered as a whole. It may also unfold across different spatial and temporal scales. To understand its scope, it is necessary to state which system level is transformed, which other levels are affected and over what interval the change is observed.
 
-Levels and scales are not interchangeable. A level refers to the position of an element or group within a system organisation—for example, component, subsystem or system. A scale refers to the extent or resolution at which a phenomenon is examined, which may be spatial, temporal or functional. The same transformation may be analysed at several levels and scales, and the resulting description may vary with the chosen perspective.
+Levels and scales are not interchangeable. A level refers to the position of an element or group within a system organisation—for example, component, subsystem or system. A scale refers to the extent or resolution at which a phenomenon is examined and may be spatial or temporal. Functional scope, by contrast, defines the functions or aspects of system operation included in the analysis. The same transformation may be analysed at several levels and scales, and the resulting description may vary with the chosen perspective.
 
 ### Levels: component, subsystem and system
 
@@ -459,7 +459,7 @@ Before drawing a conclusion, it is useful to clarify:
 - Which system is being considered, and where are its boundaries?
 - At which level does the modification occur: component, subsystem or system?
 - Which other levels may be affected, and through which relationships?
-- Which spatial or functional extent is relevant?
+- Which spatial extent and functional scope are relevant?
 - What time horizon makes it possible to distinguish the operation, the outcome and its effects?
 - Which aspects have been directly observed, and which are inferred or remain unverified?
 
@@ -467,7 +467,7 @@ These questions help align the scope of the description with the evidence and av
 
 ### Key idea
 
-A transformation should be described by stating the system level at which it occurs and the relevant spatial, functional and temporal scales. Changes in components, subsystems and systems may be related, but they are not automatically equivalent and do not necessarily propagate. The next section distinguishes between a transformation being possible for a system and its having actually been executed.
+A transformation should be described by stating the system level at which it occurs, the relevant spatial and temporal scales, and the functional scope considered. Changes in components, subsystems and systems may be related, but they are not automatically equivalent and do not necessarily propagate. The next section distinguishes between a transformation being possible for a system and its having actually been executed.
 
 
 ## 2.8 Distinguishing a possible transformation from an executed one
@@ -555,7 +555,7 @@ The distinctions introduced throughout the chapter can be summarised as follows:
 - **The ability to transform** is a system aptitude supported by the combination and coordination of resources, competencies, relationships and operating conditions. Possibility is a conditional claim about a particular transformation; accessibility, developed in Chapter 3, systematically analyses the set of transformations within the system's reach. None of these notions by itself implies execution.
 - **Mechanisms and dependencies** help explain how a transformation occurs and which contributions or conditions enable, condition or constrain it.
 - **Intention, anticipation, desirability and emergence** are distinct dimensions: they indicate, respectively, whether actors sought an outcome, whether they had anticipated it, how they assess it and whether a pattern arises from system interactions. They may combine and must be situated within a particular perspective and level of analysis.
-- **Levels and scales** matter: a modification in a component may be related to changes in a subsystem or the system as a whole, but such propagation should not be assumed. Spatial, functional and temporal scales must also be considered.
+- **Levels, scales and functional scope** matter: a modification in a component may be related to changes in a subsystem or the system as a whole, but such propagation should not be assumed. Spatial and temporal scales must be considered, and the functional scope of the analysis must be defined.
 - **Possibility, planning, attempt, execution and outcome confirmation** are distinct claims. Each requires appropriate evidence and wording proportionate to what is actually known.
 
 Taken together, these ideas provide a discipline for description and analysis. Before explaining why a change has occurred or assessing its consequences, it is useful to clarify which system is being examined, what modification is under consideration, under which conditions it could take place, what operations occurred and what outcome can be supported by the available evidence.
@@ -568,7 +568,7 @@ The following sequence can be used as a guide when examining a particular transf
 2. **Describe the initial situation:** identify the starting states and conditions that matter to the modification.
 3. **Specify the transformation:** state which condition, configuration or behaviour is intended to change.
 4. **Examine capability and conditions:** identify the relevant resources, competencies, relationships, mechanisms and dependencies.
-5. **Distinguish intention from activity:** establish whether the transformation was intended, planned, authorised, attempted or executed.
+5. **Distinguish intention from activity:** distinguish whether the outcome was anticipated and whether the transformation was intended, planned, authorised, attempted or executed.
 6. **Examine the outcome:** describe the state reached or observed, its scope and duration, and possible effects at other levels.
 7. **Assess the evidence:** distinguish observations, inferences and undetermined aspects, without extending conclusions beyond their support.
 
