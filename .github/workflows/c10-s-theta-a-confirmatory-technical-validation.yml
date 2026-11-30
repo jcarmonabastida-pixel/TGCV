@@ -61,6 +61,7 @@ jobs:
         working-directory: 03_EXPERIMENTS/C10-S/harness
         run: |
           python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_theta_a_performance_diagnostic.py').read_text(encoding='utf-8'))"
+          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_runner_overhead_diagnostic.py').read_text(encoding='utf-8'))"
 
       - name: Install hash-locked EP-02 dependencies
         run: |
@@ -169,6 +170,19 @@ jobs:
             --n-units 738 \
             --output "$RUNNER_TEMP/c10s-theta-a-preflight/performance-profile.json"
 
+      - name: Test non-confirmatory runner persistence benchmark
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -B -m unittest -v test_c10s_runner_overhead_diagnostic
+
+      - name: Profile non-confirmatory synthetic runner loop and checkpoint I/O
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: |
+          set -euo pipefail
+          python -B c10s_runner_overhead_diagnostic.py \
+            --output "$RUNNER_TEMP/c10s-theta-a-preflight/runner-overhead-profile.json"
+
       - name: Upload technical validation and performance reports
         uses: actions/upload-artifact@v4
         with:
@@ -177,5 +191,6 @@ jobs:
             ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
             ${{ runner.temp }}/c10s-theta-a-preflight/checkpoint-recovery-audit.json
             ${{ runner.temp }}/c10s-theta-a-preflight/performance-profile.json
+            ${{ runner.temp }}/c10s-theta-a-preflight/runner-overhead-profile.json
           if-no-files-found: error
           retention-days: 30
