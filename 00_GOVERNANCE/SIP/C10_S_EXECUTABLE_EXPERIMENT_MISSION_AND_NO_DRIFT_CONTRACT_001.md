@@ -585,3 +585,21 @@ This change is a dispatchability/syntax simplification, not a verified successfu
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.12 Align technical-validation launcher with repository's established dispatch-registration pattern (2026-11-30)
+
+The previous `workflow_dispatch`-only variants remained unavailable to the operator in the expected launch panel. Inspection of the existing working repository launcher `.github/workflows/c10-s-theta-a-preflight-launch.yml` showed the repository's established pattern: `on: [push, workflow_dispatch]`, with a harmless `register` job restricted to `push` and the actual preflight job restricted to `workflow_dispatch`. The technical-validation workflow lacked this registration pattern. It has now been aligned to it.
+
+Updated existing file `.github/workflows/c10-s-theta-a-confirmatory-technical-validation.yml` identically in both branches (blob SHA `152198b78afacd0e31dbb40cd746bdca76d1ed2e`):
+
+- `main` commit `32b1f642116c766e853ed50d61f90d39a7e86a56`;
+- `research/c10-s-consolidation-draft` commit `13486d3ea669a1a31750473f5848b368154f9b29`.
+
+The `push` event only runs `register`, which prints a message and performs no checkout, tests, artifact download, preflight or scientific execution. The `validate` job runs only for `workflow_dispatch` on the exact research branch. It retains the hash-locked dependency install, false-by-default scientific authorization checks, six-partition roster check, focused tests, exact frozen-bank download and runner `--preflight-only` invocation.
+
+This change is grounded in the repository's extant `c10-s-theta-a-preflight-launch.yml` pattern. It is intended to make GitHub register the workflow consistently in the Actions panel; successful manual dispatch is not yet verified. No scientific execution or assignment has been authorized or performed.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
