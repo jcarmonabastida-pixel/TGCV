@@ -471,3 +471,23 @@ The research-branch confirmatory workflow now passes the same sidecar to each pa
 `scientific_execution=false`  
 `execution_authorized=false`  
 `seed_bank_regeneration_authorized=false`
+
+
+## 8.13.6 First decision-bound preflight attempt — test-fixture defect and correction (2026-11-30)
+
+GitHub Actions Run 46354749841 executed on research/c10-s-consolidation-draft at source commit d57691fb9c98e4f1127b025193dd421f0166e2de and failed in the focused unit-test step before downloading the seed-bank artifact or invoking runner preflight.
+
+- Branch guard, exact checkout, CPython 3.12.16 setup and hash-locked EP-02 dependency installation passed.
+- Four decision-binding tests errored because the test module's fixture helper referenced DGP/world-pipeline identity constants that were not imported; the acceptance test also passed undefined local DGP/pipeline variables.
+- The remaining five tests in the module passed.
+- The bank download, read-only runner validation and report upload were skipped. No confirmatory worlds or assignments were generated or executed.
+
+Corrected only 03_EXPERIMENTS/C10-S/harness/test_theta_a_confirmatory_runner.py in commit 8232f2193836ed061caa51dd18d618ea41234553: import the already-frozen DGP/world-pipeline identity constants and use the repository's exact DGP/pipeline source files in positive fixture validation; drift tests use mutated temporary copies. No runner, sidecar, DGP, pipeline, protocol, bank, workflow or scientific definition was changed.
+
+The main and research preflight workflow files were independently re-read and are byte-identical (blob 125a7a240e47e991230fb909431dec3c7e35a142). The canonical decision record on main remains byte-identical to the sidecar's recorded blob 81f32aabddb1ff943801f63c041c481d2540032f.
+
+Current state: test-fixture correction IMPLEMENTED — NOT YET EXECUTED; decision-bound read-only preflight PENDING; seed-bank integrity from prior Run 46351890174 remains PASS within its earlier scope only. The next operation is a new workflow_dispatch on research/c10-s-consolidation-draft, followed by audit of all focused tests, sidecar validation, original frozen-bank hashes and report artifact. Scientific execution remains unauthorized.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
