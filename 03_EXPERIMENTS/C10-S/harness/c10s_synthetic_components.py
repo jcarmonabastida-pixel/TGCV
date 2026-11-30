@@ -8,7 +8,7 @@ support/grid, S3 calibration, or downstream TGCV Value rules.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, replace
+from dataclasses import dataclass, fields, replace
 from decimal import Decimal
 import hashlib
 import json
@@ -29,7 +29,10 @@ def _normalise(value):
     if isinstance(value, Decimal):
         return str(value)
     if hasattr(value, "__dataclass_fields__"):
-        return _normalise(asdict(value))
+        return {
+            item.name: _normalise(getattr(value, item.name))
+            for item in fields(value)
+        }
     if isinstance(value, dict):
         return {str(k): _normalise(v) for k, v in sorted(value.items(), key=lambda x: str(x[0]))}
     if isinstance(value, (tuple, list)):
@@ -1528,8 +1531,11 @@ class FactorialStructuralPotential:
     evidence_baseline: EvidenceStateSnapshot
     evidence_post: EvidenceStateSnapshot
 
-    def validate(self, world: "SyntheticWorldBundle") -> None:
-        world.validate()
+    def validate(
+        self, world: "SyntheticWorldBundle", *, world_validated: bool = False,
+    ) -> None:
+        if not world_validated:
+            world.validate()
         self.baseline.validate()
         self.post.validate()
         self.delta.validate()
@@ -1707,7 +1713,7 @@ def generate_factorial_structural_potentials(
                 mapping_id, mapping_version, mapping_sha256,
                 baseline, post, delta, evidence_base, evidence_post,
             )
-            potential.validate(world)
+            potential.validate(world, world_validated=True)
             result[(history_ref, vector_sha, cert.g_a0_fingerprint)] = potential
     expected_support = {
         (history_ref, digest(vector), certs[history_ref].g_a0_fingerprint)
@@ -1786,7 +1792,7 @@ def evaluate_factorial_structural_reachability(
     engine = StructuralReachabilityEngine()
     results = {}
     for key, potential in sorted(structural_potentials.items()):
-        potential.validate(world)
+        potential.validate(world, world_validated=True)
         if key != (potential.history_ref, potential.vector_sha256, potential.r_common_fingerprint):
             raise ContractError("factorial structural potential dictionary key mismatch")
         if potential.history_ref not in expected_refs or unit_by_history[potential.history_ref] != potential.unit_id:

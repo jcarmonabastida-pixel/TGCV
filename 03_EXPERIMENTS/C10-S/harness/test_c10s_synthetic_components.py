@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import asdict
 from decimal import Decimal
 
 from vcont_integrated_harness import (Analyzer, EvidenceCandidate, Evaluator, Generator,
@@ -29,6 +30,10 @@ from c10s_synthetic_components import (
 
 
 class SyntheticComponentTests(unittest.TestCase):
+    def test_digest_dataclass_matches_legacy_asdict_canonicalization(self):
+        history = self.history()
+        self.assertEqual(digest(history), digest(asdict(history)))
+
     def history(self, transitions=(), *, initial=None, complete=True):
         return EventHistory(
             history_id="EH-001", history_version="001", run_id="RUN-001",
