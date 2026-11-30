@@ -213,12 +213,7 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/c10s-theta-a-real-resume"
-          python -B c10s_real_checkpoint_aggregation_rehearsal.py \\
-            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \\
-            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \\
-            --checkpoint-audit "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json" \\
-            --artifact-root "$root/artifacts" \\
-            --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-prefix-aggregation-rehearsal.json"
+          python -B c10s_real_checkpoint_aggregation_rehearsal.py --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" --checkpoint-audit "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json" --artifact-root "$root/artifacts" --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-prefix-aggregation-rehearsal.json"
       - name: Run one bounded non-confirmatory N=738 pipeline profile
         working-directory: 03_EXPERIMENTS/C10-S/harness
         run: |
