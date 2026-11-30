@@ -346,66 +346,70 @@ It is therefore useful to distinguish between dependencies specified in the desi
 Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions that condition this operation. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section distinguishes between intended, unintended and emergent transformations.
 
 
-## 2.6 Intended, unintended and emergent transformations
+## 2.6 Intention, anticipation, desirability and emergence in transformations
 
-Not all system transformations occur in the same way or bear the same relationship to the intentions of those who design, operate or use the system. Some are deliberately sought; others arise as unwanted effects of an intervention or of ordinary operation; and still others emerge from interactions among multiple elements, without being straightforwardly attributable to an individual decision or action. Distinguishing these cases helps describe rigorously what transformation has occurred and how it relates to initial expectations.
+Transformations can be examined along several dimensions that should be kept separate. One concerns the **intention** of actors: whether or not they sought to produce the modification. Another concerns **anticipation**: whether the outcome was included in their expectations, models or forecasts. A third concerns **desirability**: whether the outcome is judged compatible with the objectives, constraints or preferences of the affected actors. Finally, **emergence** describes how certain patterns or behaviours arise from interactions among elements of the system.
 
-The categories are not necessarily mutually exclusive. A transformation may be intended at one level and generate unintended effects at another. It may also be intentional with respect to its overall objective while producing an emergent configuration or pattern that was not specified in advance. It is therefore useful to identify who held an intention, what outcome was expected and from which system level the transformation is being examined.
+These dimensions are neither equivalent nor mutually exclusive categories. A transformation may be intended and anticipated, intended but accompanied by unanticipated effects, or unintended even though it had been anticipated as a risk. It may also be desired by some actors and undesired by others. Emergence, in turn, is not simply another label for intention or prediction: it concerns the explanation of the observed pattern and the interactions from which it arises.
 
-### Intended transformations
+To use these distinctions rigorously, it is necessary to identify who held the intention or expectation, which outcome is being assessed, which actors apply the desirability criterion, and at what system level and time horizon the system is being examined.
 
-A transformation is intended when it forms part of an explicit intention, plan, design or decision to modify the system. It may be documented in requirements, specifications, operating procedures or intervention plans. Stating the intention makes it possible to establish what change is sought, under which conditions and against which criteria the outcome will be assessed.
+### Intention: intended and unintended transformations
 
-In the water supply network, deliberately diverting flow to isolate a pipeline that requires maintenance is an intended transformation. The plan may specify which valves are to be operated, which section is to be isolated and which pressure and supply conditions must be maintained during the operation.
+A transformation is **intended** when one or more actors seek to produce it as part of a decision, design, plan or intervention. It is **unintended** when it is not the outcome those actors sought to produce. Intention should be attributed to identifiable actors and situated in relation to the specific outcome being examined; it should not be inferred merely because an operation took place.
 
-The fact that a transformation is intended does not guarantee that it will be executed or that the expected outcome will be achieved. The plan may change, the operation may be interrupted or actual conditions may prevent completion. Intention, execution and observation of the outcome must therefore remain distinct, as established in section 2.3.
+In the water supply network, deliberately diverting flow to isolate a pipeline that requires maintenance is an intended transformation on the part of the team planning the manoeuvre. An additional pressure variation in another area may be unintended, even though the manoeuvre that triggered it was intended.
 
-### Unintended or undesired transformations
+The intention to produce a transformation does not guarantee that it will be executed or that the intended outcome will be achieved. The plan may change, the operation may be interrupted or actual conditions may prevent completion. Intention, execution and observation of the outcome must therefore remain distinct, as established in section 2.3.
 
-An unintended transformation is a modification that was not included in the expectations or forecasts relevant to the analysis. It may arise during a planned intervention, as a consequence of ordinary operation or because of changes in the surrounding environment. An undesired transformation, by contrast, is one whose outcome conflicts with the objectives, constraints or preferences of one or more actors.
+### Anticipation: anticipated and unanticipated outcomes
 
-The two expressions are related but do not mean the same thing. An effect may be unintended yet acceptable or even beneficial. An effect may also have been anticipated and consciously accepted, while remaining undesired. The assessment depends on the expectations and criteria of the actors involved, which may not coincide.
+An outcome is **anticipated** when it was included in the relevant expectations, models, analyses, requirements or forecasts before it occurred. It is **unanticipated** when it was not included in that prior reference. Anticipation is not the same as intention: an actor may foresee a consequence without seeking it, just as an actor may pursue an outcome without anticipating all its effects.
 
-In the supply network, a planned manoeuvre to divert flow could cause a pressure variation in another area that had not been anticipated. The variation would be unintended relative to the initial analysis; if it compromises service or exceeds operating limits, it might also be considered undesired. By contrast, if it had been identified and accepted as a controllable temporary consequence, it would not be unintended, even if it remained an undesired effect.
+In the supply network, a pressure variation may have been identified in the prior analysis as a likely consequence of a manoeuvre. If it occurs, it is an anticipated outcome even though it was not the objective of the intervention. By contrast, an oscillation not included in the models or plan is unanticipated relative to those references, even if it can be explained afterwards.
 
-Identifying an unintended effect requires comparison with an explicit reference: the design, model, plan, requirements or documented expectations. Without such a reference, "unintended" risks becoming a retrospective label applied to any outcome that surprises a particular observer.
+This classification requires identifying the temporal and documentary reference being used. An effect should not be labelled unanticipated merely because it surprises an observer: it is necessary to specify which model, plan, analysis or set of expectations is being used as the reference. Expectations may differ across design, operations, maintenance, users and other actors.
 
-### Emergent transformations
+### Desirability: desired and undesired outcomes
 
-An emergent transformation occurs when a pattern, behaviour or configuration of the system arises from interactions among its elements and cannot be adequately explained by the isolated action of any one of them. The outcome depends on how multiple contributions combine and on the relationships that develop across the whole.
+**Desirability** expresses an assessment against objectives, constraints or preferences. An outcome is desired from the perspective of an actor or group when it is considered compatible with those criteria; it is undesired when it conflicts with them. This assessment cannot be inferred from whether the outcome was intended or anticipated.
 
-In a supply network, local control decisions in different zones may interact with variations in demand, pressure and response times. Under certain conditions, these interactions could produce a collective pattern of oscillations or successive adjustments that was not specified as a system behaviour. Determining whether this is an emergent phenomenon would require analysis of the interactions and dynamics of the whole, rather than identifying a valve or controller as a sufficient origin.
+An effect may be intended and anticipated but undesired by another affected group. It may also be unintended and unanticipated yet prove acceptable or even beneficial. In the supply network, a temporary pressure reduction may have been anticipated and accepted by the operations team, while users in one area consider it undesired because it affects service. Both assessments may coexist and should be attributed to their respective perspectives.
+
+When describing desirability, it is therefore useful to state who assesses the outcome, against which objectives or criteria, and over what time horizon. The term should not be used as a synonym for failure, objective harm or absence of value: it expresses a situated assessment that may be plural and sometimes conflicting.
+
+### Emergence: patterns arising from interactions
+
+A pattern or behaviour is **emergent** when it arises from interactions among system elements and cannot be adequately explained by the isolated action of any one of them. The outcome depends on how multiple contributions combine and on the relationships that develop across the whole. Emergence therefore concerns a property of the observed behaviour or configuration and its system-level explanation; it does not, by itself, determine whether the outcome was intended, anticipated or desired.
+
+In a supply network, local control decisions in different zones may interact with variations in demand, pressure and response times. Under certain conditions, these interactions could produce a collective pattern of oscillations or successive adjustments that cannot be explained by examining a single controller or valve. The pattern may have been anticipated or not, and may be desired or undesired by operators and users.
 
 Emergence does not simply mean that something is accidental, unexpected or unplanned. Emergent behaviour may be known, modelled and even deliberately harnessed once understood. Likewise, the fact that an effect was not anticipated does not demonstrate that it is emergent: it may result from an isolated failure, an omitted external condition or a local mechanism that has not yet been identified.
 
-Attributing emergence therefore requires an adequate explanation of the relevant interactions and of the system level at which the pattern appears. When the evidence does not support such an explanation, it is preferable to describe the outcome as unintended or insufficiently explained rather than prematurely classifying it as emergent.
+Attributing emergence requires evidence and an adequate explanation of the relevant interactions and of the system level at which the pattern appears. When the evidence does not support such an explanation, it is preferable to describe the outcome as unanticipated or insufficiently explained rather than prematurely classifying it as emergent.
 
-### Perspective, level and time horizon
+### Combining the dimensions when analysing a transformation
 
-The classification of a transformation depends on the perspective from which it is analysed. A change may be intended by the design team but not by those operating a subsystem; it may be desirable to one group of users and harmful to another. It may also appear unintended in the short term while being included in a long-term behaviour model.
+The dimensions can be combined without reducing one to another. For example:
 
-The level of analysis matters as well. An intervention may produce the intended outcome in a component while generating an undesired modification in the subsystem or the system as a whole. Consequently, a transformation should not be classified without indicating the scope, actors and time horizon being considered.
+- A flow-diversion manoeuvre may be intended and anticipated; its effects may be desired by the operations team.
+- A pressure variation may be unintended but anticipated in the prior analysis as a likely consequence.
+- An unintended and unanticipated effect may be acceptable to some actors and undesired by others.
+- An emergent pattern may be anticipated through a model or first detected during operation; it may also be desired or undesired according to the criteria applied.
 
-These categories do not, by themselves, express the significance or value of a transformation. An intended transformation may prove harmful; an unintended one may be beneficial; an emergent one may improve or deteriorate system behaviour. The classification describes the relationship between the outcome, intentions, expectations and interactions, not an automatic assessment of its consequences.
+When documenting a case, it is useful to record separately:
 
-### Documenting these transformations
+- what outcome each relevant actor sought to produce;
+- which outcomes and effects were anticipated, and according to which prior model, plan or expectation;
+- which outcomes were observed and which could not be confirmed;
+- which actors consider those outcomes desired or undesired, and according to which criteria;
+- whether sufficient evidence exists to explain any pattern as emergent and which interactions support that explanation.
 
-When analysing a transformation, it is useful to record at least:
-
-- what outcome or modification was intended, and by whom;
-- what was actually executed and under which conditions;
-- what outcome was observed, at which level and over what time horizon;
-- which effects were not included in the relevant models, plans or expectations;
-- which actors consider each effect desirable or undesired, and according to which criteria;
-- whether sufficient evidence exists to explain a pattern as emergent or whether its mechanism remains undetermined.
-
-This documentation makes it possible to review expectations without confusing them with observed facts. It also avoids attributing intention to outcomes that arose from distributed interactions or presenting every effect whose explanation is still unknown as emergent.
+This separation makes it possible to review expectations and intentions without confusing them with observed facts or their assessment. It also avoids attributing intention to outcomes that arose from distributed interactions or presenting every effect whose explanation is still unknown as emergent.
 
 ### Key idea
 
-Intended transformations relate to intentions and plans; unintended transformations relate to outcomes not included in the relevant expectations; undesired transformations conflict with particular objectives or preferences; and emergent transformations involve patterns arising from system interactions. These categories may overlap and depend on the perspective, level and time horizon of the analysis. The next section examines how a transformation may affect different system levels and scales.
-
-
+Intention indicates whether actors sought to produce an outcome; anticipation, whether they had included it in their expectations or models; desirability, how they assess it against their objectives and preferences; and emergence, whether a pattern arises from system interactions. These are distinct dimensions that may combine and should be analysed from an explicit perspective, system level and time horizon. The next section examines how a transformation may affect different system levels and scales.
 ## 2.7 Transformation at different system levels and scales
 
 A transformation does not necessarily affect an entire system in the same way. It may modify a component, alter the coordination of a subsystem or change the behaviour of the system considered as a whole. It may also unfold across different spatial and temporal scales. To understand its scope, it is necessary to state which system level is transformed, which other levels are affected and over what interval the change is observed.
@@ -548,7 +552,7 @@ The distinctions introduced throughout the chapter can be summarised as follows:
 - **A transformation description** should make explicit the system and its scope, initial conditions, the modification being examined, the operation or process, the resulting state and the available evidence, including its limitations.
 - **The ability to transform** depends on the combination and coordination of resources, competencies, relationships and operating conditions. It cannot be reduced to the availability of isolated resources, nor does it imply that the capability is available or can be exercised in every circumstance.
 - **Mechanisms and dependencies** help explain how a transformation occurs and which contributions or conditions enable, condition or constrain it.
-- **Intended, unintended, undesired and emergent transformations** describe different relationships between intentions, expectations, outcomes and interactions. They are not mutually exclusive categories and must be situated within a particular perspective and level of analysis.
+- **Intention, anticipation, desirability and emergence** are distinct dimensions: they indicate, respectively, whether actors sought an outcome, whether they had anticipated it, how they assess it and whether a pattern arises from system interactions. They may combine and must be situated within a particular perspective and level of analysis.
 - **Levels and scales** matter: a modification in a component may be related to changes in a subsystem or the system as a whole, but such propagation should not be assumed. Spatial, functional and temporal scales must also be considered.
 - **Possibility, planning, attempt, execution and outcome confirmation** are distinct claims. Each requires appropriate evidence and wording proportionate to what is actually known.
 
@@ -576,8 +580,8 @@ The following questions provide an opportunity to check and deepen understanding
 2. Why do an isolated action or the availability of a resource not, by themselves, demonstrate that a system has the capability to transform its state?
 3. In a water supply network, what initial conditions and evidence would be needed to describe a flow-diversion manoeuvre?
 4. How would you distinguish the mechanism that produces a modification from the dependencies that condition its operation?
-5. Can a transformation be intended at one system level and generate unintended effects at another? Construct an example and explain what would need to be observed.
-6. What evidence would support the claim that a behaviour pattern is emergent rather than simply unexpected or insufficiently explained?
+5. How may actors' intentions, anticipation of an effect and its desirability differ? Construct an example in which the three dimensions do not coincide.
+6. What evidence would support the claim that a behaviour pattern is emergent rather than simply unanticipated or insufficiently explained? Could that pattern have been anticipated?
 7. Why does a change in one component not necessarily imply an equivalent change in the system as a whole? Which relationships would need to be examined?
 8. What is the difference between demonstrating that a transformation is possible under specified conditions and demonstrating that it was executed and produced the expected outcome?
 9. How would you describe a transformation that was initiated, interrupted and subsequently reversed? Which states and moments would need to be documented?
