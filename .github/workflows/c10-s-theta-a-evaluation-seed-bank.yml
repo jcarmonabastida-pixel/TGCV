@@ -117,8 +117,8 @@ jobs:
                    r.outer_world_id, r.assignment_replicate) for r in rows]
           if len(keys) != len(set(keys)):
               raise SystemExit("FAIL_CLOSED: duplicate scenario×N×M×R identity")
-          if len({(r.world_family_id, r.outer_world_id, r.world_seed) for r in rows}) != 8:
-              raise SystemExit("FAIL_CLOSED: expected eight distinct base-world seeds")
+          if len({(r.world_family_id, r.outer_world_id, r.world_seed) for r in rows}) != 6:
+              raise SystemExit("FAIL_CLOSED: expected six distinct base-world seeds")
           for scenario in scenarios:
               selected = [r for r in rows if r.scenario_id == scenario.scenario_id]
               if len(selected) != 2000 or {r.outer_world_id for r in selected} != {
@@ -193,7 +193,7 @@ jobs:
                   "builder_completed": True,
                   "independent_bank_validator_completed": True,
                   "unique_scenario_n_world_r_keys": len(set(keys)),
-                  "distinct_base_world_seed_identities": 8,
+                  "distinct_base_world_seed_identities": 6,
                   "rows_per_scenario": 2000,
                   "calibration_bank_supplied": False,
               },
