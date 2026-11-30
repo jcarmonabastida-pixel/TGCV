@@ -176,4 +176,4 @@ Las tasas de recuperación direccional y falsa atribución son **criterios opera
 
 El umbral de falsa atribución no se presenta como un procedimiento formal de contraste: `Type-I error` y `power` inferenciales siguen `NOT_DEFINED_NO_TEST_PROCEDURE`. Las métricas puntuales se mantienen descriptivas; no se introduce una tolerancia de point-recovery.
 
-Esta aceptación de las reglas **no modifica** las autorizaciones de la sección 6: no autoriza generar el seed bank, calibrar, ejecutar Monte Carlo, ejecutar el experimento científico, activar workflows ni promover a `main`.
+La autorización explícita del usuario del 2026-11-30 permite **una única operación técnica local**: ejecutar `build_theta_a_seed_bank()` en el baseline `2ba8871dafde89da1943e052e3e2fb09073409e4`, materializar exclusivamente el banco `evaluation` y verificar su manifiesto/hashes. Esta autorización no permite calibración, generación/ejecución de mundos, asignaciones R, Monte Carlo, ejecución científica, activación de workflows ni promoción a `main`. Se consume al completar o fallar esta operación puntual.
