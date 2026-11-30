@@ -102,6 +102,9 @@ class D2ITTZEvaluator:
         if not evidence_units.issubset(assignments_by_unit):
             raise ContractError("D2 S3 evidence contains units outside the randomized assignment roster")
         manifest = evidence.manifest
+        if (manifest.get("schema") != "C10S-D2-Z-S3-INTERVAL-005"
+                or manifest.get("sealer_version") != "c10s-d2-interval-sealer-0.5"):
+            raise ContractError("D2 evaluator requires the current versioned S3 evidence contract")
         if (manifest.get("grid_id"), manifest.get("grid_version"),
                 manifest.get("monitor_id"), manifest.get("monitor_version")) != (
                 contract.grid_id, contract.grid_version,
