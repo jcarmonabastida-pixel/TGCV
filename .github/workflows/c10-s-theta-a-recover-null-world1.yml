@@ -1,0 +1,228 @@
+name: C10-S recover only NULL world 1 and aggregate preserved partitions
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_partition_recovery:
+        description: "Explicitly authorize recovery of the sole failed NULL world 1 partition"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: c10s-theta-a-null-world1-recovery
+  cancel-in-progress: false
+
+jobs:
+  recovery-preflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_partition_recovery == true }}
+    name: Verify the five immutable completed outputs and the one historical NULL checkpoint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact authorized research source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Verify source commit and frozen authorization inputs
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "75e7864898908110622712610e42427129a48d80"
+
+      - name: Download and verify frozen bank, pending partition checkpoint, and five completed outputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-recovery-preflight"
+          mkdir -p "$root"
+          download_verified() {
+            local artifact_id="$1"
+            local expected_name="$2"
+            local expected_sha="$3"
+            local expected_run="$4"
+            local expected_commit="$5"
+            local metadata="$root/$artifact_id.metadata.json"
+            local archive="$root/$artifact_id.zip"
+            [[ "$expected_sha" =~ ^[0-9a-f]{64}$ ]]
+            curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --output "$metadata"
+            jq -e --arg name "$expected_name" --arg digest "sha256:$expected_sha" --arg commit "$expected_commit" '.expired == false and .name == $name and .digest == $digest and .workflow_run.id == '"$expected_run"' and .workflow_run.head_sha == $commit' "$metadata" >/dev/null
+            curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" --output "$archive"
+            printf '%s  %s\n' "$expected_sha" "$archive" | sha256sum --check
+          }
+
+          bank="$root/evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" --output "$bank"
+          printf '%s  %s\n' "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f" "$bank" | sha256sum --check
+
+          download_verified "15384863438" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001" "e139dc5588179c955aad7289400ce1b038649f6695014136e14eb3da79fc2873" 46406849827 "d16f4255a57393f75319b1e51b39a853cfaf24a3"
+
+          download_verified "15420069385" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000000" "05ba131c1e2cfe0e57292a1a54642d146d9d4e07ef6dd70da4d8c88f4a9515c0" 46484902243 "75e7864898908110622712610e42427129a48d80"
+          download_verified "15422235931" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000001" "75e2484ed33e03d6f9ac42aae8101fa1e625325211057c121dd7cc585c04c39a" 46484902243 "75e7864898908110622712610e42427129a48d80"
+          download_verified "15413271926" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000000" "c6b750421bc0e01756345eac6eb93101075b914318655598d85897f24959b60c" 46484902243 "75e7864898908110622712610e42427129a48d80"
+          download_verified "15409674806" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000001" "4eeab8dec2da1300e07a6e7bfbdaf696c718130d53ce62b9c25fc537c48bb4ac" 46484902243 "75e7864898908110622712610e42427129a48d80"
+          download_verified "15412695202" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000000" "8791aea66528b9f1cda2c627b9c9952c392974449899acacda17edccf2979e7e" 46484902243 "75e7864898908110622712610e42427129a48d80"
+
+          echo "PASS: frozen bank, exact NULL world 1 historical checkpoint, and five exact completed outputs verified."
+          echo "No partition assignment was executed by this preflight."
+
+  recover-null-world1:
+    needs: recovery-preflight
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_partition_recovery == true }}
+    name: Recover only THETA_A_NULL_BASE_V1 / outer-000001 (425 pending assignments)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    steps:
+      - name: Check out exact authorized research source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download and verify frozen seed bank and exact historical NULL world 1 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bank="$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" --output "$bank"
+          printf '%s  %s\n' "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f" "$bank" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/c10s-seed-bank"
+          unzip -q "$bank" -d "$RUNNER_TEMP/c10s-seed-bank"
+
+          artifact_id="15384863438"
+          expected_sha="e139dc5588179c955aad7289400ce1b038649f6695014136e14eb3da79fc2873"
+          metadata="$RUNNER_TEMP/checkpoint-$artifact_id.metadata.json"
+          archive="$RUNNER_TEMP/checkpoint-$artifact_id.zip"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --output "$metadata"
+          jq -e '.expired == false and .name == "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001" and .workflow_run.id == 46406849827 and .workflow_run.head_sha == "d16f4255a57393f75319b1e51b39a853cfaf24a3"' "$metadata" >/dev/null
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" --output "$archive"
+          printf '%s  %s\n' "$expected_sha" "$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/c10s-theta-a-resume"
+          unzip -q "$archive" -d "$RUNNER_TEMP/c10s-theta-a-resume"
+
+      - name: Execute only the 425 pending NULL world 1 assignments from its 575-record prefix
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
+          PARTITION_OUTPUT: ${{ runner.temp }}/c10s-theta-a-partition
+          RESUME_DIR: ${{ runner.temp }}/c10s-theta-a-resume
+        run: |
+          set -euo pipefail
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --output-dir "$PARTITION_OUTPUT" \
+            --partition-family "THETA_A_NULL_BASE_V1" \
+            --outer-world-id "outer-000001" \
+            --resume-dir "$RESUME_DIR" \
+            --confirm-scientific-execution
+
+      - name: Upload recovered NULL world 1 partition (preserving original artifact separately)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001
+          path: ${{ runner.temp }}/c10s-theta-a-partition/*
+          if-no-files-found: warn
+          retention-days: 30
+
+  aggregate-preserved-and-recovered-results:
+    needs: recover-null-world1
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_partition_recovery == true }}
+    name: Aggregate five preserved outputs plus the recovered sixth partition
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact authorized research source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download recovered sixth partition from this run
+        uses: actions/download-artifact@v4
+        with:
+          name: c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001
+          path: ${{ runner.temp }}/c10s-theta-a-partitions
+          merge-multiple: true
+
+      - name: Download and verify the five immutable successful partition artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-theta-a-partitions"
+          download_and_extract() {
+            local artifact_id="$1"
+            local expected_name="$2"
+            local expected_sha="$3"
+            local metadata="$RUNNER_TEMP/$artifact_id.metadata.json"
+            local archive="$RUNNER_TEMP/$artifact_id.zip"
+            curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --output "$metadata"
+            jq -e --arg name "$expected_name" --arg digest "sha256:$expected_sha" '.expired == false and .name == $name and .digest == $digest and .workflow_run.id == 46484902243 and .workflow_run.head_sha == "75e7864898908110622712610e42427129a48d80"' "$metadata" >/dev/null
+            curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" --output "$archive"
+            printf '%s  %s\n' "$expected_sha" "$archive" | sha256sum --check
+            unzip -oq "$archive" -d "$root"
+          }
+
+          download_and_extract "15420069385" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000000" "05ba131c1e2cfe0e57292a1a54642d146d9d4e07ef6dd70da4d8c88f4a9515c0"
+          download_and_extract "15422235931" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000001" "75e2484ed33e03d6f9ac42aae8101fa1e625325211057c121dd7cc585c04c39a"
+          download_and_extract "15413271926" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000000" "c6b750421bc0e01756345eac6eb93101075b914318655598d85897f24959b60c"
+          download_and_extract "15409674806" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000001" "4eeab8dec2da1300e07a6e7bfbdaf696c718130d53ce62b9c25fc537c48bb4ac"
+          download_and_extract "15412695202" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000000" "8791aea66528b9f1cda2c627b9c9952c392974449899acacda17edccf2979e7e"
+
+      - name: Aggregate all six real partition outputs against the frozen bank
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
+          PARTITION_ROOT: ${{ runner.temp }}/c10s-theta-a-partitions
+          RESULT_OUTPUT: ${{ runner.temp }}/c10s-theta-a-confirmatory-result
+        run: |
+          set -euo pipefail
+          bank="$SEED_BANK_ZIP"
+          curl --fail --location --retry 3 --header "Authorization: Bearer ${{ github.token }}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" --output "$bank"
+          printf '%s  %s\n' "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f" "$bank" | sha256sum --check
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --aggregate-partitions "$PARTITION_ROOT" \
+            --output-dir "$RESULT_OUTPUT"
+
+      - name: Upload complete six-partition confirmatory result package
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10s-theta-a-confirmatory-result-recovered-null-world1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/c10s-theta-a-confirmatory-result/
+            ${{ runner.temp }}/c10s-theta-a-confirmatory-result.zip
+          if-no-files-found: error
+          retention-days: 30
