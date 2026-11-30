@@ -1426,6 +1426,8 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         partial_contract = replace(
             result.d2_analysis_contract,
             monitor_version=imperfect_monitor.monitor_version,
+            kernel_sha256=imperfect_monitor.joint_kernel_sha256,
+            measurement_mode=imperfect_monitor.measurement_mode,
         )
         partial_analysis = D2ITTZAnalyzer().analyze(
             partial_evidence, partial_contract,
@@ -1577,7 +1579,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         # Combined nonresponse: one unit is wholly absent and another has
         # an interval missing. The two mechanisms must remain distinguishable.
         combined_rows = [
-            dict(row) for row in observed_subset
+            dict(row) for row in source_rows
             if row["unit_id"] != omitted_unit
         ]
         combined_rows[0]["enabled_observed"] = None
@@ -1595,20 +1597,27 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             )
         )
         combined_analysis = D2ITTZAnalyzer().analyze(
-            combined_evidence, result.d2_analysis_contract,
+            combined_evidence, partial_contract,
         )
-        self.assertEqual(combined_analysis.identification, "PARTIALLY_IDENTIFIED")
-        self.assertIn("UNIT_NONRESPONSE_AND_INTERVAL_MISSINGNESS",
-                      combined_analysis.abstention_reason)
+        self.assertEqual(combined_analysis.identification, "INDETERMINATE")
+        self.assertEqual(
+            combined_analysis.abstention_reason,
+            "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED",
+        )
+        self.assertGreater(combined_analysis.missing_interval_count, 0)
+        self.assertIn(
+            original_bundle.assignments[-1].history_ref,
+            combined_analysis.missing_target_histories,
+        )
         combined_evaluation = D2ITTZEvaluator().evaluate(
             world=result.d2_world, truth=result.d2_vcont_truth,
             assignments=original_bundle, evidence=combined_evidence,
-            contract=result.d2_analysis_contract, result=combined_analysis,
+            contract=partial_contract, result=combined_analysis,
             tolerance=0.25,
         )
         self.assertEqual(
             combined_evaluation.disposition,
-            "CORRECT_ABSTENTION_MEASUREMENT_AND_UNIT_NONRESPONSE",
+            "CORRECT_ABSTENTION_SUPPORT_INCOMPLETE",
         )
 
         # Zero-response edge: retain the complete randomized assignment roster
@@ -1630,6 +1639,8 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             monitor_id=monitor.monitor_id,
             monitor_version=monitor.monitor_version,
             interval_bounds=tuple(zip(boundaries, boundaries[1:])),
+            kernel_sha256=monitor.joint_kernel_sha256,
+            measurement_mode=monitor.measurement_mode,
             assignment_bundle_sha256=original_bundle.result_sha256,
             assignment_mechanism_id=original_bundle.mechanism_id,
             assignment_mechanism_version=original_bundle.mechanism_version,
