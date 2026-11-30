@@ -115,3 +115,25 @@ The user acceptance selected the narrow estimand boundary and Option A was subse
 
 `scientific_execution=false`  
 `execution_authorized=false`
+
+
+## 9. Supersession by accepted bounded-reference Decision Record
+
+This reconciliation was drafted before the explicit canonical decision on main.
+Its earlier statement that user acceptance did not override the AB-06/07
+execution boundary is superseded, for the exact first theta_A confirmation
+only, by main Decision Record
+`00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md`
+(`DEC-C10-S-THETAA-REF-001`, accepted 2026-11-30).
+
+The accepted decision permits the already defined five-scenario synthetic
+reference DGP under the exact frozen design and identities. The deterministic
+D2 values and all-true joint C_dep point mass are stipulated synthetic
+boundary conditions, not empirical observations or calibrated probabilities.
+AB-06/07 remain OPEN for broader material-system claims. No additional AB-06/07
+inputs, scenarios, sensitivity families or empirical materializations are
+required for this bounded synthetic execution.
+
+This supersession does not alter the remainder of the AB crosswalk or close
+any broader AB gate. In any conflict concerning this bounded theta_A run, the
+accepted main Decision Record governs.
