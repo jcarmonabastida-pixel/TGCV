@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.22
+version: 0.23
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -162,13 +162,23 @@ La accesibilidad se determina para una transformación concreta y unas condicion
 
 ## 3.6 Viabilidad técnica frente a accesibilidad práctica
 
-La viabilidad técnica no basta por sí sola para establecer que una transformación sea accesible en la práctica. También deben concurrir las condiciones operativas y contextuales necesarias.
+La viabilidad técnica responde a una pregunta delimitada: si la transformación puede realizarse de acuerdo con los principios, componentes, interfaces y restricciones técnicas considerados. La accesibilidad práctica plantea una pregunta más amplia: si el sistema puede disponer de esa transformación bajo las condiciones concretas de estado, contexto, recursos, operación y autoridad que se han especificado.
 
-- **Condiciones técnicas:** los componentes, interfaces e infraestructuras necesarios funcionan conjuntamente.
+Una solución puede ser técnicamente viable en abstracto y, sin embargo, no estar al alcance del sistema en el momento evaluado. Puede requerir equipos que no están disponibles, personal con competencias específicas, coordinación con otros actores, una ventana temporal que ya ha pasado o permisos que todavía no se han obtenido. En esos casos, la limitación no refuta necesariamente la viabilidad técnica; muestra que no concurren todas las condiciones necesarias para la accesibilidad práctica.
 
-Estas dimensiones no constituyen una lista universal ni una fórmula automática. Su relevancia depende de la transformación y del sistema. Una opción técnicamente viable puede no ser prácticamente accesible si faltan autorización, coordinación, recursos o disponibilidad temporal. A la inversa, una transformación puede estar disponible aunque el sistema no la haya elegido todavía.
+A la inversa, la accesibilidad no exige que la transformación ya haya sido seleccionada, planificada o ejecutada. Una transformación puede estar al alcance del sistema aunque nadie haya decidido utilizarla. La evaluación debe mantenerse independiente de la elección posterior y de los resultados observados, tal como se establece en §3.2.
 
-Por eso es importante declarar el criterio de accesibilidad antes de examinar los resultados. El análisis debe explicar qué cuenta como transformación, qué condiciones son necesarias y cómo se determina que se cumplen.
+Para evitar confusiones, conviene examinar al menos estas dimensiones:
+
+- **Viabilidad técnica:** los componentes, interfaces e infraestructuras pueden realizar conjuntamente la operación descrita, dentro de las especificaciones y límites técnicos relevantes.
+- **Disponibilidad de capacidades y recursos:** las competencias, el conocimiento y los medios necesarios pueden movilizarse en el momento requerido (§3.4).
+- **Preparación operativa:** los procedimientos, la coordinación, la secuencia de actividades, el mantenimiento y las condiciones de seguridad permiten llevar a cabo la transformación en el caso concreto (§3.4).
+- **Permiso y autoridad:** los derechos de acceso, las autorizaciones y las reglas aplicables permiten realizarla (§3.5).
+- **Condiciones contextuales y temporales:** las dependencias externas, las condiciones ambientales y la ventana temporal son compatibles con la transformación.
+
+No todas las dimensiones tienen la misma relevancia en todos los dominios. Tampoco forman una lista universal que pueda aplicarse sin adaptación. El análisis debe justificar cuáles son necesarias para cada transformación candidata y qué criterio permite evaluar su cumplimiento. Si una condición relevante no se ha investigado o la evidencia es insuficiente, corresponde mantener la evaluación como indeterminada, no asumir que la condición se cumple ni que está ausente.
+
+La distinción puede resumirse así: la viabilidad técnica es una dimensión de la evaluación; la accesibilidad práctica depende de la concurrencia de las condiciones necesarias definidas para el sistema y la transformación considerados. Confundir ambas puede llevar tanto a sobreestimar las posibilidades reales del sistema como a descartar opciones que serían accesibles bajo otras condiciones.
 
 ## 3.7 Transformaciones latentes, recién accesibles y que dejan de serlo
 
@@ -296,8 +306,6 @@ La diferencia también opera en sentido inverso. Una transformación puede ser a
 En algunos dominios también es necesario distinguir la **adopción o utilización** de un servicio o una capacidad de su disponibilidad estructural. Que una infraestructura o un servicio estén disponibles no significa que las personas u organizaciones los utilicen. La utilización observada puede ser relevante para estudiar una trayectoria o un resultado, pero no debe emplearse automáticamente para definir qué transformaciones eran accesibles.
 
 Esta separación evita dos errores simétricos: tratar toda posibilidad como si fuera una acción y tratar toda acción observada como si agotara las posibilidades del sistema.
-
-### Supuestos y decisiones de representación
 
 ### Decisiones de representación y operacionalización
 
