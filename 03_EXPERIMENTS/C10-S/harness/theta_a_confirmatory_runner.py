@@ -1,0 +1,591 @@
+"""Manifest-bound C10-S confirmatory evaluation runner.
+
+The default command is read-only preflight. Scientific execution requires the
+explicit --confirm-scientific-execution flag and execution_authorized=True.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import statistics
+import subprocess
+import sys
+import time
+import zipfile
+
+from theta_a_calibration_protocol import (
+    OuterWorldSamplingContract,
+    ThetaACalibrationDesign,
+    ThetaASeedAssignment,
+    build_theta_a_candidate_scenario_roster,
+    run_theta_a_calibration_replicates,
+    summarize_theta_a_calibration,
+    validate_theta_a_seed_banks,
+)
+from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
+
+
+EXPECTED_BANK_ZIP_SHA256 = "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f"
+EXPECTED_BANK_MANIFEST_SHA256 = "d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1"
+EXPECTED_BANK_PAYLOAD_SHA256 = "c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6"
+EXPECTED_SOURCE_COMMIT = "2ba8871dafde89da1943e052e3e2fb09073409e4"
+EXPECTED_PROTOCOL_BLOB = "5076df64cb2c9a486d1855600699bcc1a824210e"
+EXPECTED_SEED_BANK_RUN_ID = "46342504124"
+EXPECTED_SEED_BANK_WORKFLOW_COMMIT = "958420815c511d4273d3b89b6a3bd1be2604c38c"
+EXPECTED_SCENARIO_IDS = (
+    "THETA_A_POSITIVE_V1",
+    "THETA_A_NULL_V1",
+    "THETA_A_NEGATIVE_V1",
+    "THETA_A_ALTERNATIVE_COMMON_V1",
+    "THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1",
+)
+
+
+class ConfirmatoryRunnerError(ValueError):
+    """Invalid seed-bank archive, confirmatory result or execution request."""
+
+
+def _sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _canonical_json(value) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def build_confirmatory_design() -> ThetaACalibrationDesign:
+    scenarios = build_theta_a_candidate_scenario_roster()
+    if tuple(item.scenario_id for item in scenarios) != EXPECTED_SCENARIO_IDS:
+        raise ConfirmatoryRunnerError("candidate scenario roster differs from the frozen confirmatory roster")
+    design = ThetaACalibrationDesign(
+        scenario_specs=scenarios,
+        n_grid=(738,),
+        outer_worlds_m=2,
+        assignment_replicates_r=1000,
+        confidence_level=0.95,
+        namespace="C10S-THETA-A-CONFIRMATORY-V1",
+        outer_world_sampling=OuterWorldSamplingContract(
+            mode="FIXED_FINITE_SET",
+            contract_id="C10S-THETA-A-FIXED-FINITE-SET",
+            contract_version="1.0",
+            target_distribution_id="C10S-THETA-A-M2-NAMED-WORLD-SET",
+            target_distribution_version="1.0",
+        ),
+    )
+    design.validate()
+    return design
+
+
+def verify_evaluation_seed_bank_archive(archive_path: str | Path):
+    """Verify the exact frozen evaluation-bank ZIP, manifest, payload and rows."""
+    path = Path(archive_path)
+    if not path.is_file():
+        raise ConfirmatoryRunnerError("evaluation seed-bank ZIP does not exist")
+    zip_sha = _sha256_file(path)
+    if zip_sha != EXPECTED_BANK_ZIP_SHA256:
+        raise ConfirmatoryRunnerError("evaluation seed-bank ZIP SHA-256 differs from the frozen §8.10 artifact")
+
+    try:
+        with zipfile.ZipFile(path, "r") as archive:
+            names = tuple(sorted(archive.namelist()))
+            if names != ("evaluation_seed_bank.jsonl", "manifest.json"):
+                raise ConfirmatoryRunnerError("evaluation seed-bank ZIP has unexpected members")
+            manifest_bytes = archive.read("manifest.json")
+            payload_bytes = archive.read("evaluation_seed_bank.jsonl")
+    except (OSError, zipfile.BadZipFile, KeyError) as exc:
+        raise ConfirmatoryRunnerError(f"evaluation seed-bank ZIP cannot be read: {exc}") from exc
+
+    manifest_sha = _sha256_bytes(manifest_bytes)
+    payload_sha = _sha256_bytes(payload_bytes)
+    if manifest_sha != EXPECTED_BANK_MANIFEST_SHA256:
+        raise ConfirmatoryRunnerError("evaluation seed-bank manifest SHA-256 differs from §8.10")
+    if payload_sha != EXPECTED_BANK_PAYLOAD_SHA256:
+        raise ConfirmatoryRunnerError("evaluation seed-bank payload SHA-256 differs from §8.10")
+
+    try:
+        manifest = json.loads(manifest_bytes)
+        raw_rows = [json.loads(line) for line in payload_bytes.splitlines() if line.strip()]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ConfirmatoryRunnerError(f"evaluation seed-bank JSON is invalid: {exc}") from exc
+
+    design = build_confirmatory_design()
+    expected_scope = {
+        "evaluation_bank_only": True,
+        "world_generation": False,
+        "assignment_execution": False,
+        "analyzer_or_evaluator": False,
+        "calibration": False,
+        "monte_carlo": False,
+        "scientific_execution": False,
+    }
+    if manifest.get("schema") != "TGCV-C10S-THETA-A-EVALUATION-SEED-BANK-1":
+        raise ConfirmatoryRunnerError("unexpected evaluation seed-bank schema")
+    if manifest.get("operation") != "seed_derivation_and_validation_only":
+        raise ConfirmatoryRunnerError("seed-bank manifest does not declare seed derivation only")
+    if manifest.get("scope") != expected_scope:
+        raise ConfirmatoryRunnerError("seed-bank manifest scope differs from the authorized seed-only operation")
+    source = manifest.get("source", {})
+    if (
+        source.get("repository") != "jcarmonabastida-pixel/TGCV"
+        or source.get("commit") != EXPECTED_SOURCE_COMMIT
+        or source.get("protocol_git_blob_sha") != EXPECTED_PROTOCOL_BLOB
+        or source.get("protocol_path") != "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py"
+    ):
+        raise ConfirmatoryRunnerError("seed-bank source provenance differs from the frozen baseline")
+    workflow = manifest.get("workflow", {})
+    if (
+        workflow.get("run_id") != EXPECTED_SEED_BANK_RUN_ID
+        or workflow.get("commit") != EXPECTED_SEED_BANK_WORKFLOW_COMMIT
+        or workflow.get("ref") != "refs/heads/research/c10-s-consolidation-draft"
+    ):
+        raise ConfirmatoryRunnerError("seed-bank workflow provenance differs from Run #46342504124")
+    payload_meta = manifest.get("artifact_payload", {})
+    if (
+        payload_meta.get("file") != "evaluation_seed_bank.jsonl"
+        or payload_meta.get("row_count") != 10000
+        or payload_meta.get("size_bytes") != len(payload_bytes)
+        or payload_meta.get("sha256") != EXPECTED_BANK_PAYLOAD_SHA256
+    ):
+        raise ConfirmatoryRunnerError("seed-bank payload metadata does not bind the exact JSONL bytes")
+
+    expected_design = manifest.get("design", {})
+    if (
+        expected_design.get("namespace") != design.namespace
+        or expected_design.get("scenario_count") != 5
+        or expected_design.get("n_grid") != [738]
+        or expected_design.get("outer_worlds_m") != 2
+        or expected_design.get("assignment_replicates_r") != 1000
+        or expected_design.get("confidence_level") != 0.95
+        or expected_design.get("expected_rows") != 10000
+        or expected_design.get("outer_world_sampling") != asdict(design.outer_world_sampling)
+    ):
+        raise ConfirmatoryRunnerError("seed-bank design envelope differs from the frozen confirmatory design")
+    manifest_scenarios = tuple(
+        (row.get("scenario_id"), row.get("scenario_version"),
+         row.get("dgp_id"), row.get("world_family_id"),
+         row.get("expected_identification"), row.get("dgp_profile_sha256"))
+        for row in expected_design.get("scenarios", ())
+    )
+    design_scenarios = tuple(
+        (row.scenario_id, row.scenario_version, row.dgp_id,
+         row.world_family_id, row.expected_identification, row.dgp_profile_sha256)
+        for row in design.scenario_specs
+    )
+    if manifest_scenarios != design_scenarios:
+        raise ConfirmatoryRunnerError("seed-bank scenario/profile manifest differs from the frozen roster")
+
+    try:
+        assignments = tuple(ThetaASeedAssignment(**row) for row in raw_rows)
+    except (TypeError, KeyError) as exc:
+        raise ConfirmatoryRunnerError(f"seed-bank row schema is invalid: {exc}") from exc
+    if len(assignments) != 10000:
+        raise ConfirmatoryRunnerError("evaluation bank must contain exactly 10,000 rows")
+    validate_theta_a_seed_banks((), assignments, design=design)
+
+    keys = [
+        (row.scenario_id, row.scenario_version, row.n_units,
+         row.outer_world_id, row.assignment_replicate)
+        for row in assignments
+    ]
+    if len(keys) != len(set(keys)):
+        raise ConfirmatoryRunnerError("evaluation bank contains duplicate scenario×N×M×R keys")
+    if len({row.randomization_salt for row in assignments}) != 10000:
+        raise ConfirmatoryRunnerError("evaluation bank does not contain 10,000 unique assignment streams")
+    if len({row.s3_seed for row in assignments}) != 10000:
+        raise ConfirmatoryRunnerError("evaluation bank does not contain 10,000 unique S3 streams")
+    world_identities = {
+        (row.world_family_id, row.outer_world_id, row.world_id,
+         row.roster_id, row.world_seed, row.unit_id_prefix)
+        for row in assignments
+    }
+    if len(world_identities) != 6:
+        raise ConfirmatoryRunnerError("evaluation bank does not contain the six declared shared base-world identities")
+
+    return design, assignments, manifest, {
+        "zip_sha256": zip_sha,
+        "manifest_sha256": manifest_sha,
+        "payload_sha256": payload_sha,
+        "payload_size_bytes": len(payload_bytes),
+        "row_count": len(assignments),
+        "world_family_m_count": len(world_identities),
+    }
+
+
+def _binomial_mcse(rate: float, denominator: int) -> float:
+    return math.sqrt(rate * (1.0 - rate) / denominator)
+
+
+def _decision_row(scenario_id, outer_world_id, metric, event, numerator,
+                  denominator, threshold, operator, valid, mcse=None):
+    if not valid:
+        rate = None
+        status = "NOT_EVALUABLE"
+        mcse_value = None
+    else:
+        rate = numerator / denominator
+        mcse_value = _binomial_mcse(rate, denominator) if mcse is None else mcse
+        passed = rate >= threshold if operator == ">=" else rate <= threshold
+        status = "PASS" if passed else "FAIL"
+    return {
+        "scenario_id": scenario_id,
+        "outer_world_id": outer_world_id,
+        "metric": metric,
+        "event": event,
+        "numerator": numerator if valid else None,
+        "denominator_planned_R": denominator,
+        "rate": rate,
+        "mcse_binomial_within_fixed_world": mcse_value,
+        "threshold": threshold,
+        "operator": operator,
+        "status": status,
+        "denominator_rule": "ALL_PLANNED_R; no complete-case denominator substitution",
+    }
+
+
+def compute_confirmatory_decisions(design, assignments, records):
+    """Apply §8.6 rules independently within each named fixed world."""
+    assignment_map = {
+        (row.scenario_id, row.scenario_version, row.n_units,
+         row.outer_world_id, row.assignment_replicate): row
+        for row in assignments
+    }
+    record_map = {
+        (row.scenario_id, row.scenario_version, row.n_units,
+         row.outer_world_id, row.assignment_replicate): row
+        for row in records
+    }
+    if len(record_map) != len(records) or set(record_map) != set(assignment_map):
+        raise ConfirmatoryRunnerError("result records do not match every planned evaluation-bank assignment exactly")
+
+    decision_specs = {
+        "THETA_A_POSITIVE_V1": (
+            "directional_recovery_rate", "Hoeffding lower bound > 0",
+            lambda row: row.inference_lower_bound is not None and row.inference_lower_bound > 0.0,
+            0.95, ">=",
+        ),
+        "THETA_A_NEGATIVE_V1": (
+            "directional_recovery_rate", "Hoeffding upper bound < 0",
+            lambda row: row.inference_upper_bound is not None and row.inference_upper_bound < 0.0,
+            0.95, ">=",
+        ),
+        "THETA_A_NULL_V1": (
+            "false_directional_attribution_rate",
+            "Hoeffding interval excludes zero in either direction",
+            lambda row: (
+                row.inference_lower_bound is not None
+                and row.inference_upper_bound is not None
+                and (row.inference_upper_bound < 0.0 or row.inference_lower_bound > 0.0)
+            ),
+            0.05, "<=",
+        ),
+        "THETA_A_ALTERNATIVE_COMMON_V1": (
+            "false_direct_attribution_rate",
+            "Hoeffding interval excludes zero in either direction",
+            lambda row: (
+                row.inference_lower_bound is not None
+                and row.inference_upper_bound is not None
+                and (row.inference_upper_bound < 0.0 or row.inference_lower_bound > 0.0)
+            ),
+            0.05, "<=",
+        ),
+    }
+    scenario_map = {(row.scenario_id, row.scenario_version): row for row in design.scenario_specs}
+    output = []
+    within_world_metrics = []
+    for scenario in design.scenario_specs:
+        for m in range(design.outer_worlds_m):
+            outer_id = f"outer-{m:06d}"
+            group = [
+                record_map[(scenario.scenario_id, scenario.scenario_version,
+                            design.n_grid[0], outer_id, r)]
+                for r in range(design.assignment_replicates_r)
+            ]
+            denominator = design.assignment_replicates_r
+            if len(group) != denominator:
+                raise ConfirmatoryRunnerError("planned R denominator is incomplete")
+            if scenario.scenario_id in decision_specs:
+                metric, event, predicate, threshold, operator = decision_specs[scenario.scenario_id]
+                intervals_valid = all(
+                    row.analyzer_identification == "IDENTIFIED"
+                    and row.inference_lower_bound is not None
+                    and row.inference_upper_bound is not None
+                    and math.isfinite(row.inference_lower_bound)
+                    and math.isfinite(row.inference_upper_bound)
+                    and row.inference_covered is not None
+                    for row in group
+                )
+                numerator = sum(bool(predicate(row)) for row in group) if intervals_valid else 0
+                output.append(_decision_row(
+                    scenario.scenario_id, outer_id, metric, event, numerator,
+                    denominator, threshold, operator, intervals_valid,
+                ))
+                if intervals_valid:
+                    coverage_n = sum(bool(row.inference_covered) for row in group)
+                    coverage_rate = coverage_n / denominator
+                    output.append(_decision_row(
+                        scenario.scenario_id, outer_id, "interval_coverage_rate",
+                        "reserved theta_A truth lies within the Hoeffding interval",
+                        coverage_n, denominator, None, "REPORT_ONLY", True,
+                    ))
+                    errors = [float(row.point_estimate) - row.truth for row in group]
+                    widths = [float(row.inference_width) for row in group]
+                    squared_errors = [value * value for value in errors]
+                    rmse = math.sqrt(statistics.mean(squared_errors))
+                    continuous = {
+                        "point_bias": errors,
+                        "point_mae": [abs(value) for value in errors],
+                        "interval_width": widths,
+                        "point_mse": squared_errors,
+                    }
+                    values = {}
+                    for name, samples in continuous.items():
+                        values[name] = {
+                            "mean": statistics.mean(samples),
+                            "mcse_sd_over_sqrt_R": (
+                                statistics.stdev(samples) / math.sqrt(denominator)
+                            ),
+                        }
+                    values["point_rmse"] = {
+                        "mean": rmse,
+                        "mcse_delta_method": (
+                            values["point_mse"]["mcse_sd_over_sqrt_R"] / (2.0 * rmse)
+                            if rmse > 0.0 else None
+                        ),
+                        "mcse_basis": "delta method applied to the within-world MSE MCSE",
+                    }
+                    within_world_metrics.append({
+                        "scenario_id": scenario.scenario_id,
+                        "outer_world_id": outer_id,
+                        "planned_R": denominator,
+                        "metrics": values,
+                    })
+                else:
+                    within_world_metrics.append({
+                        "scenario_id": scenario.scenario_id,
+                        "outer_world_id": outer_id,
+                        "planned_R": denominator,
+                        "status": "NOT_EVALUABLE_MISSING_OR_NONIDENTIFIED_INTERVAL",
+                        "metrics": {},
+                    })
+            else:
+                expected_reason = scenario.dgp_profile.expected_abstention_reason
+                correct = [
+                    row.analyzer_identification == "NOT_IDENTIFIED"
+                    and row.observed_abstention_reason == expected_reason
+                    for row in group
+                ]
+                numerator = sum(correct)
+                output.append(_decision_row(
+                    scenario.scenario_id, outer_id, "correct_abstention_rate",
+                    f"NOT_IDENTIFIED with exact cause {expected_reason}",
+                    numerator, denominator, 1.0, ">=", True,
+                ))
+                within_world_metrics.append({
+                    "scenario_id": scenario.scenario_id,
+                    "outer_world_id": outer_id,
+                    "planned_R": denominator,
+                    "metrics": {
+                        "correct_abstention_rate": {
+                            "mean": numerator / denominator,
+                            "mcse_binomial_within_fixed_world": _binomial_mcse(numerator / denominator, denominator),
+                        }
+                    },
+                })
+    return {
+        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-DECISIONS-1",
+        "scope": "per-world procedure-performance criteria on the five fixed DGP scenarios",
+        "world_aggregation": "none for decisions; equal-weight M=2 summaries are descriptive only",
+        "type_i_error": "NOT_DEFINED_NO_TEST_PROCEDURE",
+        "power": "NOT_DEFINED_NO_TEST_PROCEDURE",
+        "decisions": output,
+        "within_world_metrics": within_world_metrics,
+    }
+
+
+def run_confirmatory_evaluation(
+    archive_path: str | Path,
+    output_dir: str | Path,
+    *,
+    execution_authorized: bool = False,
+):
+    if execution_authorized is not True:
+        raise ConfirmatoryRunnerError("scientific evaluation requires explicit execution_authorized=True")
+    design, assignments, bank_manifest, bank_identity = verify_evaluation_seed_bank_archive(archive_path)
+    factory = ThetaACalibrationDGPFactory()
+    started = time.perf_counter()
+    records = run_theta_a_calibration_replicates(
+        design, assignments, factory.execute_calibration_scenario,
+        bank="evaluation", execution_authorized=True,
+    )
+    elapsed = time.perf_counter() - started
+    summaries = summarize_theta_a_calibration(
+        design, assignments, records, bank="evaluation",
+    )
+    decisions = compute_confirmatory_decisions(design, assignments, records)
+    if len(factory._world_bundle_cache) != 6:
+        raise ConfirmatoryRunnerError(
+            "execution did not materialize exactly one base world per shared world-family×M"
+        )
+    return write_result_package(
+        output_dir, design, assignments, records, summaries, decisions,
+        bank_manifest, bank_identity, elapsed,
+        base_world_bundle_materializations=len(factory._world_bundle_cache),
+    )
+
+
+def write_result_package(
+    output_dir, design, assignments, records, summaries, decisions,
+    bank_manifest, bank_identity, elapsed_seconds, *,
+    base_world_bundle_materializations,
+):
+    target = Path(output_dir)
+    target.mkdir(parents=True, exist_ok=False)
+    records_path = target / "replicate_records.jsonl"
+    with records_path.open("w", encoding="utf-8", newline="\n") as stream:
+        for row in records:
+            stream.write(_canonical_json(asdict(row)) + "\n")
+    summaries_path = target / "descriptive_summaries.json"
+    summaries_path.write_text(
+        json.dumps([asdict(row) for row in summaries], sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    decisions_path = target / "confirmatory_decisions.json"
+    decisions_path.write_text(
+        json.dumps(decisions, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    deterministic_outputs = {
+        records_path.name: _sha256_file(records_path),
+        summaries_path.name: _sha256_file(summaries_path),
+        decisions_path.name: _sha256_file(decisions_path),
+    }
+    manifest = {
+        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-1",
+        "source_baseline_commit": EXPECTED_SOURCE_COMMIT,
+        "evaluation_seed_bank": bank_identity,
+        "design": {
+            "namespace": design.namespace,
+            "scenario_ids": [row.scenario_id for row in design.scenario_specs],
+            "n_grid": list(design.n_grid),
+            "outer_worlds_m": design.outer_worlds_m,
+            "assignment_replicates_r": design.assignment_replicates_r,
+            "confidence_level": design.confidence_level,
+            "outer_world_sampling": asdict(design.outer_world_sampling),
+        },
+        "execution_counts": {
+            "planned_assignments": len(assignments),
+            "captured_replicate_records": len(records),
+            "scenario_world_cells": 10,
+            "shared_world_family_m_cells": 6,
+            "base_world_bundle_materializations": base_world_bundle_materializations,
+        },
+        "decision_contract": {
+            "positive": "lower_bound > 0 in at least 95% of planned R",
+            "negative": "upper_bound < 0 in at least 95% of planned R",
+            "null": "interval excludes zero in at most 5% of planned R",
+            "alternative": "interval excludes zero in at most 5% of planned R",
+            "nonidentified": "exact structural abstention in 100% of planned R",
+            "type_i_error": "NOT_DEFINED_NO_TEST_PROCEDURE",
+            "power": "NOT_DEFINED_NO_TEST_PROCEDURE",
+        },
+        "replay_comparison": {
+            "method": "compare SHA-256 of deterministic output files; exclude run-specific metadata",
+            "deterministic_outputs": deterministic_outputs,
+        },
+        "sampling_boundary": {
+            "within_world_R_mcse": "reported conditionally within each fixed world",
+            "between_world_M_mcse": "not computed; M=2 is FIXED_FINITE_SET",
+            "world_average": "descriptive only",
+            "bootstrap": "not used",
+        },
+    }
+    manifest_path = target / "result_manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    run_metadata = {
+        "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+        "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "workflow_sha": os.environ.get("GITHUB_SHA"),
+        "actor": os.environ.get("GITHUB_ACTOR"),
+        "elapsed_seconds": elapsed_seconds,
+    }
+    (target / "run_metadata.json").write_text(
+        json.dumps(run_metadata, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    package_path = target.with_suffix(".zip")
+    with zipfile.ZipFile(package_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name in (
+            "replicate_records.jsonl", "descriptive_summaries.json",
+            "confirmatory_decisions.json", "result_manifest.json", "run_metadata.json",
+        ):
+            archive.write(target / name, arcname=name)
+    return {
+        "status": "PASS",
+        "result_directory": str(target),
+        "result_package": str(package_path),
+        "replicate_records": len(records),
+        "base_world_bundle_materializations": base_world_bundle_materializations,
+        "elapsed_seconds": elapsed_seconds,
+        "deterministic_output_sha256": deterministic_outputs,
+    }
+
+
+def run_preflight(archive_path: str | Path):
+    design, assignments, manifest, identity = verify_evaluation_seed_bank_archive(archive_path)
+    return {
+        "status": "PASS",
+        "execution_performed": False,
+        "scientific_execution_authorized": False,
+        "design": {
+            "scenario_count": len(design.scenario_specs),
+            "n": design.n_grid[0],
+            "m": design.outer_worlds_m,
+            "r": design.assignment_replicates_r,
+            "planned_assignments": len(assignments),
+            "outer_world_sampling": design.outer_world_sampling.mode,
+        },
+        "seed_bank": identity,
+        "manifest_workflow_run_id": manifest["workflow"]["run_id"],
+        "next_gate": "technical suite and clean replay require separate one-off authorization",
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Manifest-bound C10-S confirmatory runner")
+    parser.add_argument("--seed-bank-zip", required=True)
+    parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--confirm-scientific-execution", action="store_true")
+    args = parser.parse_args(argv)
+    if args.preflight_only:
+        if args.confirm_scientific_execution:
+            parser.error("--preflight-only cannot be combined with scientific execution confirmation")
+        result = run_preflight(args.seed_bank_zip)
+    else:
+        if not args.confirm_scientific_execution:
+            parser.error("scientific execution requires --confirm-scientific-execution")
+        result = run_confirmatory_evaluation(
+            args.seed_bank_zip, args.output_dir, execution_authorized=True,
+        )
+    print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
