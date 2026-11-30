@@ -345,7 +345,7 @@ Conviene distinguir, por tanto, entre dependencias especificadas en el diseño, 
 
 ### Idea clave
 
-Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones que condicionan ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección distinguirá entre transformaciones previstas, imprevistas y emergentes.
+Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones que condicionan ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección examina las transformaciones desde las dimensiones de intención, anticipación y deseabilidad, y considera la emergencia como una propiedad explicativa de los patrones que surgen de las interacciones del sistema.
 
 
 ## 2.6 Intención, anticipación, deseabilidad y emergencia en las transformaciones
@@ -416,7 +416,7 @@ La intención indica si los actores buscaban producir un resultado; la anticipac
 
 Una transformación no afecta necesariamente a todo un sistema de la misma manera. Puede modificar un componente, alterar la coordinación de un subsistema o cambiar el comportamiento del sistema considerado en conjunto. También puede desarrollarse en escalas espaciales y temporales diferentes. Para comprender su alcance es necesario indicar qué nivel del sistema se transforma, qué otros niveles resultan afectados y durante qué intervalo se observa el cambio.
 
-Los niveles y las escalas no son intercambiables. Un nivel se refiere a la posición de un elemento o conjunto dentro de una organización sistémica —por ejemplo, componente, subsistema o sistema—. Una escala se refiere a la extensión o resolución con la que se examina un fenómeno, que puede ser espacial, temporal o funcional. Una misma transformación puede analizarse en varios niveles y escalas, y la descripción obtenida puede variar según la perspectiva elegida.
+Los niveles y las escalas no son intercambiables. Un nivel se refiere a la posición de un elemento o conjunto dentro de una organización sistémica —por ejemplo, componente, subsistema o sistema—. Una escala se refiere a la extensión o resolución con la que se examina un fenómeno y puede ser espacial o temporal. El alcance funcional, en cambio, delimita las funciones o aspectos del funcionamiento incluidos en el análisis. Una misma transformación puede analizarse en varios niveles y escalas, y la descripción obtenida puede variar según la perspectiva elegida.
 
 ### Niveles: componente, subsistema y sistema
 
@@ -459,7 +459,7 @@ Antes de formular una conclusión, conviene precisar:
 - ¿Qué sistema se está considerando y dónde se sitúan sus límites?
 - ¿En qué nivel ocurre la modificación: componente, subsistema o sistema?
 - ¿Qué otros niveles pueden verse afectados y mediante qué relaciones?
-- ¿Qué extensión espacial o funcional es relevante?
+- ¿Qué extensión espacial y qué alcance funcional son relevantes?
 - ¿Qué horizonte temporal permite distinguir la operación, el resultado y sus efectos?
 - ¿Qué aspectos se han observado directamente y cuáles se infieren o permanecen sin verificar?
 
@@ -467,7 +467,7 @@ Estas preguntas permiten ajustar el alcance de la descripción y evitar generali
 
 ### Idea clave
 
-Una transformación debe describirse indicando el nivel del sistema en el que ocurre y las escalas espaciales, funcionales y temporales relevantes. Los cambios en componentes, subsistemas y sistemas pueden estar relacionados, pero no son automáticamente equivalentes ni se propagan de forma necesaria. La siguiente sección distinguirá entre que una transformación sea posible para un sistema y que haya sido efectivamente ejecutada.
+Una transformación debe describirse indicando el nivel del sistema en el que ocurre, las escalas espaciales y temporales pertinentes y el alcance funcional considerado. Los cambios en componentes, subsistemas y sistemas pueden estar relacionados, pero no son automáticamente equivalentes ni se propagan de forma necesaria. La siguiente sección distinguirá entre que una transformación sea posible para un sistema y que haya sido efectivamente ejecutada.
 
 
 ## 2.8 Transformación posible frente a transformación ejecutada
@@ -555,7 +555,7 @@ Las distinciones introducidas a lo largo del capítulo pueden resumirse en los s
 - **La capacidad de transformar** es una aptitud del sistema sustentada en la combinación y coordinación de recursos, competencias, relaciones y condiciones operativas. La posibilidad es una afirmación condicional sobre una transformación concreta; la accesibilidad, que se desarrollará en el capítulo 3, analiza sistemáticamente el conjunto de transformaciones al alcance del sistema. Ninguna de estas nociones implica por sí sola ejecución.
 - **Los mecanismos y las dependencias** ayudan a explicar cómo se produce una transformación y qué contribuciones o condiciones la hacen posible, la condicionan o la limitan.
 - **La intención, la anticipación, la deseabilidad y la emergencia** son dimensiones distintas: indican, respectivamente, si los actores buscaban un resultado, si lo habían contemplado, cómo lo valoran y si un patrón surge de las interacciones del sistema. Pueden combinarse y deben situarse en una perspectiva y un nivel de análisis determinados.
-- **Los niveles y las escalas** importan: una modificación en un componente puede relacionarse con cambios en un subsistema o en el sistema completo, pero esa propagación no debe darse por supuesta. También deben considerarse las escalas espaciales, funcionales y temporales.
+- **Los niveles, las escalas y el alcance funcional** importan: una modificación en un componente puede relacionarse con cambios en un subsistema o en el sistema completo, pero esa propagación no debe darse por supuesta. Deben considerarse las escalas espaciales y temporales y delimitarse el alcance funcional del análisis.
 - **La posibilidad, la planificación, el intento, la ejecución y la confirmación del resultado** son afirmaciones distintas. Cada una requiere evidencia adecuada y una formulación proporcionada a lo que realmente se conoce.
 
 En conjunto, estas ideas ofrecen una disciplina de descripción y análisis. Antes de explicar por qué se ha producido un cambio o valorar sus consecuencias, conviene aclarar qué sistema se examina, qué modificación se considera, bajo qué condiciones podría realizarse, qué operaciones tuvieron lugar y qué resultado puede sostenerse con la evidencia disponible.
@@ -568,7 +568,7 @@ Ante una transformación concreta, puede utilizarse la siguiente secuencia como 
 2. **Describir la situación inicial:** identificar los estados y condiciones de partida que importan para la modificación.
 3. **Precisar la transformación:** expresar qué condición, configuración o comportamiento se pretende modificar.
 4. **Examinar la capacidad y las condiciones:** identificar recursos, competencias, relaciones, mecanismos y dependencias pertinentes.
-5. **Distinguir intención y actividad:** establecer si la transformación fue prevista, planificada, autorizada, intentada o ejecutada.
+5. **Distinguir intención y actividad:** distinguir si el resultado fue anticipado y si la transformación fue intencionada, planificada, autorizada, intentada o ejecutada.
 6. **Examinar el resultado:** describir el estado alcanzado u observado, su alcance, duración y posibles efectos en otros niveles.
 7. **Valorar la evidencia:** separar observaciones, inferencias y aspectos no determinados, sin extender las conclusiones más allá de su soporte.
 
