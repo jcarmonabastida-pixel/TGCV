@@ -350,12 +350,24 @@ class D2IntervalSealer:
                     raise ContractError("invalid D2 interval vector-channel status")
                 if (vector_status == "OBSERVED") != (vector_value is not None):
                     raise ContractError("D2 interval vector-channel value/status mismatch")
-                if vector_value is not None and vector_value not in allowed_values:
+                if vector_value is not None and (
+                    not isinstance(vector_value, tuple) or not vector_value
+                    or any(item not in allowed_values for item in vector_value)
+                ):
                     raise ContractError("invalid D2 interval vector-channel value")
+            if row["enabled_observed"] is not None and row["admission_behavior_observed"] is not None:
+                if len(row["enabled_observed"]) != len(row["admission_behavior_observed"]):
+                    raise ContractError("D2 interval ENABLED/admission vector lengths differ")
+            if row["profile_value_observed"] is not None and row["enabled_observed"] is not None:
+                if len(row["profile_value_observed"]) != len(row["enabled_observed"]):
+                    raise ContractError("D2 interval PROFILE vector is not aligned to ENABLED")
             vector_available = all(status == "OBSERVED" for status in vector_statuses[:2])
             derived_compliance = (
-                (row["enabled_observed"] is True and row["admission_behavior_observed"] == "ADMIT")
-                or (row["enabled_observed"] is False and row["admission_behavior_observed"] == "NO_ADMISSION")
+                all(
+                    (enabled and behavior == "ADMIT")
+                    or (not enabled and behavior == "NO_ADMISSION")
+                    for enabled, behavior in zip(row["enabled_observed"], row["admission_behavior_observed"])
+                ) if len(row["enabled_observed"]) == len(row["admission_behavior_observed"]) else False
             ) if vector_available else None
             if row["observed_compliance"] != derived_compliance:
                 raise ContractError("D2 interval compliance must derive from observed vector channels")
