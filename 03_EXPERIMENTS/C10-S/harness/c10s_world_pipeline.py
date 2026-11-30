@@ -255,8 +255,11 @@ def materialize_c10s_complete_world(
     """
     if not estimand_version or not outcome_version:
         raise ContractError("estimand and outcome versions must be explicit")
+    # The builder is also the deterministic V_cont truth evaluator. Keep
+    # an instance in both paths; a prebuilt bundle skips generation, not truth
+    # evaluation. Instantiation alone does not materialize or regenerate a world.
+    builder = SyntheticWorldBuilder()
     if prebuilt_world_bundle is None:
-        builder = SyntheticWorldBuilder()
         world_bundle = builder.generate_complete_with_trajectories(
             world_config, d2_config, structural_config,
             reach_config, trajectory_config,
