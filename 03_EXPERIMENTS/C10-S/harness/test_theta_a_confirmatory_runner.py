@@ -246,7 +246,11 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / "runner.py"
+            dgp = root / "theta_a_calibration_dgp.py"
+            pipeline = root / "c10s_world_pipeline.py"
             runner.write_text("exact runner source\\n", encoding="utf-8")
+            dgp.write_text("exact dgp source\\n", encoding="utf-8")
+            pipeline.write_text("exact pipeline source\\n", encoding="utf-8")
             payload = self._decision_binding_fixture(root, runner)
             sidecar = root / "decision-binding.json"
             identity = {
@@ -270,7 +274,11 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / "runner.py"
+            dgp = root / "theta_a_calibration_dgp.py"
+            pipeline = root / "c10s_world_pipeline.py"
             runner.write_text("changed runner source\\n", encoding="utf-8")
+            dgp.write_text("exact dgp source\\n", encoding="utf-8")
+            pipeline.write_text("exact pipeline source\\n", encoding="utf-8")
             payload = self._decision_binding_fixture(root, runner)
             payload["runner_implementation"]["git_blob_sha1"] = "0" * 40
             sidecar = root / "decision-binding.json"
