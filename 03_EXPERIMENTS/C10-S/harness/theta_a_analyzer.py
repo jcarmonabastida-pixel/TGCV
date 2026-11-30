@@ -135,7 +135,7 @@ def _canonical_hash(value: Any) -> str:
 class ThetaAObservationAnalyzer:
     """Analyze sealed focal observations without access to DGP truth."""
 
-    version = "c10s-theta-a-observation-analyzer-0.2"
+    version = "c10s-theta-a-observation-analyzer-0.3"
 
     def analyze(self, evidence: SealedThetaAEvidence,
                 contract: ThetaAObservationAnalysisContract) -> ThetaAObservationAnalysisResult:
