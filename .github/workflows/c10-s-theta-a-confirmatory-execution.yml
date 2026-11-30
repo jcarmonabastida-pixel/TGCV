@@ -10,10 +10,10 @@ on:
         type: boolean
         default: false
       resume_from_run_id:
-        description: "Optional previous cancelled run ID whose identity-matched partition checkpoints should be resumed"
-        required: false
+        description: "Pinned historical checkpoint source run (must be 46406849827)"
+        required: true
         type: string
-        default: ""
+        default: "46406849827"
 
 permissions:
   actions: read
@@ -43,16 +43,28 @@ jobs:
         include:
           - world_family_id: THETA_A_INTERACTION_BASE_V1
             outer_world_id: outer-000000
+            checkpoint_artifact_id: "15386000577"
+            checkpoint_archive_sha256: "3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc"
           - world_family_id: THETA_A_INTERACTION_BASE_V1
             outer_world_id: outer-000001
+            checkpoint_artifact_id: "15384959020"
+            checkpoint_archive_sha256: "14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f"
           - world_family_id: THETA_A_NULL_BASE_V1
             outer_world_id: outer-000000
+            checkpoint_artifact_id: "15384559263"
+            checkpoint_archive_sha256: "70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f"
           - world_family_id: THETA_A_NULL_BASE_V1
             outer_world_id: outer-000001
+            checkpoint_artifact_id: "15384863438"
+            checkpoint_archive_sha256: "e139dc5588179c955aad728940ce1b038649f6695014136e14eb3da79fc2873"
           - world_family_id: THETA_A_NEGATIVE_BASE_V1
             outer_world_id: outer-000000
+            checkpoint_artifact_id: "15384083591"
+            checkpoint_archive_sha256: "ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb"
           - world_family_id: THETA_A_NEGATIVE_BASE_V1
             outer_world_id: outer-000001
+            checkpoint_artifact_id: "15385265384"
+            checkpoint_archive_sha256: "a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d"
     steps:
       - name: Check out exact authorized research-branch source
         uses: actions/checkout@v4
@@ -84,15 +96,25 @@ jobs:
           echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank_zip" | sha256sum --check
           unzip -q "$bank_zip" -d "$RUNNER_TEMP/c10s-seed-bank"
 
-      - name: Download prior partition checkpoint when requested
-        if: ${{ inputs.resume_from_run_id != '' }}
-        uses: actions/download-artifact@v4
-        with:
-          name: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
-          path: ${{ runner.temp }}/c10s-theta-a-resume
-          run-id: ${{ inputs.resume_from_run_id }}
-          github-token: ${{ github.token }}
-
+      - name: Download and verify the exact pinned historical checkpoint artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_FROM_RUN_ID: ${{ inputs.resume_from_run_id }}
+          CHECKPOINT_ARTIFACT_ID: ${{ matrix.checkpoint_artifact_id }}
+          CHECKPOINT_ARCHIVE_SHA256: ${{ matrix.checkpoint_archive_sha256 }}
+          CHECKPOINT_ARTIFACT_NAME: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
+        run: |
+          set -euo pipefail
+          test "$RESUME_FROM_RUN_ID" = "46406849827"
+          metadata="$RUNNER_TEMP/checkpoint-artifact-$CHECKPOINT_ARTIFACT_ID.json"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$CHECKPOINT_ARTIFACT_ID" --output "$metadata"
+          jq -e --arg name "$CHECKPOINT_ARTIFACT_NAME" '.expired == false and .name == $name and .workflow_run.id == 46406849827' "$metadata" >/dev/null
+          archive="$RUNNER_TEMP/checkpoint-$CHECKPOINT_ARTIFACT_ID.zip"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$CHECKPOINT_ARTIFACT_ID/zip" --output "$archive"
+          echo "$CHECKPOINT_ARCHIVE_SHA256  $archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/c10s-theta-a-resume"
+          unzip -q "$archive" -d "$RUNNER_TEMP/c10s-theta-a-resume"
       - name: Execute exactly one shared-world × M partition
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
