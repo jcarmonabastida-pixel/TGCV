@@ -91,6 +91,27 @@ class CheckpointRecoveryTests(unittest.TestCase):
                         decision_binding=binding, source_commit=source,
                     )
 
+    def test_v1_rejects_a_valid_record_that_is_not_the_next_prefix_assignment(self):
+        assignment, record, payload, bank, binding, manifest = fixture()
+        later_assignment = dict(
+            assignment, assignment_replicate=1, randomization_salt="salt-1", run_id="RUN-1",
+        )
+        later_record = dict(record, assignment_replicate=1, run_id="RUN-1")
+        later_record["assignment_randomization_sha256"] = hashlib.sha256(
+            canonical("salt-1").encode()
+        ).hexdigest()
+        later_payload = (canonical(later_record) + "\\n").encode()
+        later_manifest = dict(
+            manifest, completed_record_count=1, record_file_bytes=len(later_payload),
+            record_file_sha256=hashlib.sha256(later_payload).hexdigest(),
+        )
+        with self.assertRaises(CheckpointRecoveryError):
+            validate_legacy_checkpoint_v1(
+                later_manifest, later_payload, [assignment, later_assignment],
+                world_family_id="FAMILY", outer_world_id="outer-000000",
+                bank_identity=bank, decision_binding=binding, source_commit="8" * 40,
+            )
+
     def test_v1_rejects_duplicate_and_undeclared_assignments(self):
         assignment, record, payload, bank, binding, manifest = fixture()
         duplicate = (canonical(record) + "\n" + canonical(record) + "\n").encode()
