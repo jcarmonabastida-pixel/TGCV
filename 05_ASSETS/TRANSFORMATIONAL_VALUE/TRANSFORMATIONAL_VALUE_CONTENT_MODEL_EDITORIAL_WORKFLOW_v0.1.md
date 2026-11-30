@@ -440,11 +440,15 @@ For substantive book chapters, editorial review must include a distinct conceptu
 5. **Integrate accepted corrections into both original manuscripts.** Apply agreed changes to the Spanish and English texts, composing each naturally in its own language. Neither language is the translation source of the other.
 6. **Verify the integration.** Re-read the modified passages in both manuscripts; confirm every accepted finding has been addressed; check conceptual equivalence, examples, qualifications, references and terminology. Record intentionally different expression and deferred items.
 7. **Verify repository persistence.** Re-fetch or otherwise inspect the committed files. A review record marked resolved does not prove that the manuscript was updated; manuscript changes are not complete until the canonical files have been verified.
-8. **Continue the editorial workflow.** Only after this cycle is complete for the chapter should it proceed to the remaining applicable editorial, subject-matter and cross-language review gates. Completion of one section's review does not complete the whole chapter.
+8. **Continue the editorial workflow.** Once this cycle is complete, the author may make the chapter available as a clearly labelled draft / work in progress. Independent subject-matter review may be invited in parallel or after publication; it is not a general publication prerequisite. Completion of one section's review does not complete the whole chapter.
 
 The cycle may be iterative: later sections can reveal dependencies that require revisiting earlier findings. Preserve the review history and record superseded decisions rather than erasing their rationale.
 
-**Status distinction:** reviewed means findings have been recorded; decided means relevant choices have been resolved; integrated means accepted corrections have been applied to the canonical manuscript(s); verified means committed manuscripts have been re-read and checked. These states must not be conflated. The chapter remains in draft/review until its applicable gates are satisfied.
+**Status distinction:** reviewed means findings have been recorded; decided means relevant choices have been resolved; integrated means accepted corrections have been applied to the canonical manuscript(s); verified means committed manuscripts have been re-read and checked. These states must not be conflated.
+
+**Solo-author and community-publication rule:** the book is currently authored and maintained by a solo author. Independent subject-matter review, external editorial approval and community participation are desirable quality-enhancement paths, not prerequisites or stoppers for making the work available on the TGCV website in an openly identified draft / work-in-progress state. The author performs and records a proportionate self-review, including conceptual, editorial and cross-language checks. The absence of an independent reviewer must be stated honestly but must not prevent progress or public access. Community feedback is invited after publication and handled through the contribution workflow in §12.
+
+This rule does not waive scientific governance, source traceability, legal/licensing obligations, privacy, safety or other material risk controls. It does not convert an unreviewed claim into an established result. Where specialist verification is unavailable, material claims must be appropriately qualified, their epistemic status and limitations made visible, and unresolved questions recorded. A genuinely high-risk legal, safety, privacy or rights issue may block the affected content or asset, not automatically the entire chapter or book.
 
 Review for:
 - clarity, structure and didactic progression;
@@ -455,28 +459,37 @@ Review for:
 - duplication or contradiction with other pages;
 - appropriate links and references.
 
-### 11.4 Subject-matter review
+### 11.4 Subject-matter review and epistemic safeguards
 
-Route review according to content:
-- TGCV scientific claims: current TGCV scientific governance and relevant evidence owners.
-- VALUE methodology: current VALUE methodology governance and source specification.
-- Systems engineering or external technical material: suitable domain review.
-- Legal, licensing, privacy or safety claims: competent specialist review where required.
+Route specialist review according to content and risk:
+- TGCV scientific claims: preserve the current TGCV scientific governance, evidence hierarchy, claim boundaries and authorised evidence sources.
+- VALUE methodology: preserve current VALUE methodology governance and source specifications.
+- Systems engineering or external technical material: invite suitable domain review where available.
+- Legal, licensing, privacy or safety claims: obtain competent specialist advice where required before making claims or taking actions that create material exposure.
 
-Editorial approval cannot substitute for these reviews.
+**Independent specialist review is not a blanket gate for public draft publication.** When no specialist is available, the author must not imply that such review occurred. Instead, qualify claims, cite traceable sources, distinguish established external knowledge from TGCV findings, hypotheses and proposals, and record unresolved issues. Where the lack of verification creates a material legal, safety, privacy or rights risk, withhold or qualify only the affected claim, asset or passage until the risk is addressed.
+
+Editorial review cannot change scientific status, approve a scientific execution, or substitute for TGCV or VALUE governance. Public availability is not scientific validation.
 
 ### 11.5 Cross-language review
 
-Check both versions for equivalent scope and meaning, then separately check that each reads naturally. A bilingual reviewer may coordinate this stage, but native-language quality must be represented.
+The author checks both versions for equivalent scope, meaning, claims, examples, qualifications, references and terminology, then separately checks that each reads naturally. A bilingual community reviewer may contribute additional feedback, but their participation is optional and must not be represented as having occurred when it has not. If one language is materially less complete, disclose that clearly rather than claiming bilingual completeness.
 
-### 11.6 Approval and publication
+### 11.6 Editorial readiness and public release
 
-- Record the approval rationale and required reviewers.
-- Confirm that all required assets, links, references and metadata are present.
-- Confirm language publication policy for the release.
-- Publish through a controlled website release process.
-- Record the published edition and date.
-- Retain the source history and prior published content.
+For the current solo-author phase, use the following readiness check before making a chapter publicly available:
+
+- The author has completed and recorded a proportionate conceptual and editorial self-review.
+- The Spanish and English versions have been checked for equivalent scope and material claims; any known asymmetry is disclosed.
+- Required learning-design elements, canonical definitions, glossary links, references and metadata have been checked.
+- Claims are traceable and their epistemic status, limitations and open questions are represented accurately.
+- No unresolved material legal, licensing, privacy, safety or third-party rights issue affects the content being released.
+- The page is visibly labelled with its editorial state (for example, **Draft / Work in progress — community review welcome**) and an update date.
+- A clear route exists for readers to submit corrections, questions and proposals.
+
+A chapter meeting this check may be published as a public draft without independent subject-matter approval. Public draft publication is not final editorial approval, does not imply community endorsement, and does not change scientific or methodological status.
+
+For a later curated edition, the author may record a distinct editorial release decision based on the accumulated review and contribution history. External specialist review can strengthen that decision but is not a universal prerequisite. Record reviewers and approvals only when they have actually occurred.
 
 ## 12. GitHub contribution workflow
 
@@ -504,15 +517,18 @@ A substantive PR should state:
 - whether the counterpart language version is included or needs follow-up;
 - review path required.
 
-### 12.3 Review routing
+### 12.3 Review routing and community participation
 
-- Editorial-only changes: editorial review.
-- Technical/domain claims: relevant subject reviewer.
-- VALUE method changes: VALUE method authority/reviewers.
-- TGCV scientific claims: TGCV scientific governance; no approval by ordinary editorial merge.
-- Cross-cutting changes: all relevant review paths.
+- Editorial-only changes: author/editor review; community suggestions are welcome.
+- Technical/domain claims: route to a suitable subject reviewer when available; if not, retain explicit qualifications and unresolved status.
+- VALUE method changes: follow VALUE method governance and authorised source specifications.
+- TGCV scientific claims: follow TGCV scientific governance; an ordinary editorial merge or community comment cannot change scientific status or authorise execution.
+- Cross-cutting changes: apply the relevant governance paths proportionately.
+- Legal, licensing, privacy, safety and third-party rights: do not publish materially risky claims or assets until the relevant issue is resolved.
 
-A contribution must not be merged merely because automated checks pass. Automated checks validate structure, not truth or methodological authority.
+Community members may report errors, suggest improvements, provide references, propose alternative explanations or submit pull requests. Contributions are proposals until reviewed and accepted by the author/editor. A contributor's participation does not automatically confer endorsement or approval.
+
+A contribution must not be merged merely because automated checks pass. Automated checks validate structure, not truth or methodological authority. Equally, the absence of an external reviewer must not by itself block publication of a clearly labelled public draft.
 
 ## 13. Versioning model
 
@@ -580,7 +596,7 @@ This is a requirements list, not a decision to use Starlight or another specific
 | CM06 | Glossary | Shared term IDs with paired native definitions | Proposed |
 | CM07 | References | Central reference registry with stable IDs | Proposed |
 | CM08 | Assets | Shared asset library with paired captions/alt text | Proposed |
-| CM09 | Editorial workflow | Draft, editorial, subject, cross-language, approval, publication | Proposed |
+| CM09 | Editorial workflow | Solo-author self-review; optional community/specialist review; public draft release with epistemic and risk safeguards; later curated editorial release | Updated for solo-author/community phase |
 | CM10 | Contributions | GitHub PRs with category-based review routing | Future proposal |
 | CM11 | Versioning | Separate page, book edition, source and website versions | Proposed |
 | CM12 | Licensing | Separate decision by content class; no licence presumed | Open |
