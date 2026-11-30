@@ -1082,4 +1082,27 @@ N=738 is the smallest integer satisfying `r_N <= 0.20` under those conditions. T
 
 The fifth scenario is structurally NOT_IDENTIFIED; `theta_a_pipeline_inference_options(...)` intentionally suppresses its point-estimation interval. N=738 is retained only for comparable world size.
 
-This decision does **not** freeze the five-scenario roster or the complete confirmatory design. M, R, any outer-world MCSE target, calibration/evaluation banks and the final preflight remain open. The N=32/M=2/R=2 values above are test fixtures only. No seed bank, calibration, Monte Carlo or scientific execution is authorized by this record.
+### Accepted confirmatory design envelope — 2026-11-30
+
+The user accepted the following bounded first confirmatory design for the direct-\`g_A\` \theta_A path:
+
+- Five current candidate scenarios, without adding scenarios:
+  - \`THETA_A_POSITIVE_V1\`: identified, truth +0.5.
+  - \`THETA_A_NULL_V1\`: identified, truth 0.
+  - \`THETA_A_NEGATIVE_V1\`: identified, truth -0.5.
+  - \`THETA_A_ALTERNATIVE_COMMON_V1\`: identified, direct-\`g_A\` truth 0 under the alternative pathway.
+  - \`THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1\`: structurally NOT_IDENTIFIED; expected abstention \`TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT\`.
+- N=738 source units per world/scenario; N is total across both randomized arms, not per arm.
+- M=2 fixed outer worlds per scenario, interpreted as a named finite set, not a sample from a population of worlds.
+- R=1,000 independently seeded joint-policy assignment replicates per fixed world.
+- Confidence level 95%; the implemented Hoeffding radius target is ≤0.20 for the four identified scenarios. The nonidentified scenario receives no point-estimation interval.
+- Primary measurement: continuous interval S3 with \`IDEAL_PERFECT_COMPLETE\`. Imperfect/missing/censored S3 cases remain separate adversarial robustness tests and are not mixed into the primary confirmatory estimand.
+- Outer-world mode: \`FIXED_FINITE_SET\`; no MCSE, confidence interval or inferential claim across M. The equal-weight mean across the two named worlds is descriptive only.
+- Within each fixed world, R-level randomization variability is summarized separately: binomial MCSE for proportions and sample-SD/\`sqrt(R)\` for continuous replicate contributions. This is conditional on that fixed world and is not world-population inference. The existing nested bootstrap module is explicitly excluded.
+- Type-I error and power remain undefined because no separate hypothesis-test procedure is specified. Do not report power or Type-I claims.
+
+The current scenario contracts intentionally share base worlds: positive, alternative-common and target-support-nonidentified share the \`THETA_A_INTERACTION_BASE_V1\` family; null and negative each have their own family. Therefore the design has 10 scenario×M cells but 8 distinct base-world seeds (two per world family). This pairing is preserved by the existing seed-bank validator and is not an accidental seed collision.
+
+For deterministic future materialization, the accepted namespace is \`C10S-THETA-A-CONFIRMATORY-V1\`, using the existing seed derivation at code baseline \`2ba8871dafde89da1943e052e3e2fb09073409e4\` and the \`evaluation\` bank only. No calibration bank is planned. The seed bank itself has **not** been generated or hashed.
+
+The design envelope is accepted, but the complete confirmatory pre-specification is not yet frozen: metric-level decision thresholds / point-recovery tolerance and the exact generated evaluation seed-bank hash remain pending. The test fixture N=32/M=2/R=2 remains integration-only. This acceptance does not authorize seed-bank generation, calibration, Monte Carlo, scientific execution or main promotion.
