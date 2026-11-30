@@ -161,6 +161,7 @@ jobs:
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --artifact-dir "$RUNNER_TEMP/c10s-theta-a-checkpoints" \
             --output "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json"
+          python -B -c "import json, pathlib; p=json.loads(pathlib.Path('$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json').read_text()); assert p['committed_record_count']==3350; assert p['unique_assignment_key_count']==3350; assert p['pending_record_count']==6650; assert p['scientific_assignments_executed']==0; print('PASS: 3,350 committed, 6,650 pending, no assignments executed')"
 
       - name: Run one bounded non-confirmatory N=738 pipeline profile
         working-directory: 03_EXPERIMENTS/C10-S/harness
