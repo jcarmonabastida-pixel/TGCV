@@ -2,23 +2,28 @@ name: C10-S integrated synthetic contract suite
 
 on:
   workflow_dispatch:
-    inputs:
-      confirm_synthetic_test_execution:
-        description: "Confirm the explicitly authorized sixteen-module technical suite and clean replay only; no calibration or scientific execution"
-        required: true
-        type: boolean
-        default: true
 
 permissions:
   contents: read
 
 jobs:
   integrated-synthetic-contract-tests:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_synthetic_test_execution == true
+    if: github.event_name == 'workflow_dispatch'
     name: Explicitly authorized integrated synthetic contract suite
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
+      - name: Validate dispatch branch
+        shell: bash
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]]; then
+            echo "::error::FAIL_CLOSED: dispatch must target research/c10-s-consolidation-draft"
+            exit 1
+          fi
+
       - name: Check out exact research-branch commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
