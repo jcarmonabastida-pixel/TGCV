@@ -1,24 +1,37 @@
 name: C10-S confirmatory technical validation
 
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
+  register:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register workflow without running validation
+        run: echo "Workflow registered. No preflight or scientific execution on push."
+
   validate:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' }}
     name: Read-only validation (research branch only)
-    if: github.ref == 'refs/heads/research/c10-s-consolidation-draft'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    permissions:
-      actions: read
-      contents: read
     steps:
       - name: Verify selected branch
-        run: test "$GITHUB_REF" = "refs/heads/research/c10-s-consolidation-draft"
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          test "$WORKFLOW_REF" = "refs/heads/research/c10-s-consolidation-draft"
 
       - name: Checkout selected commit
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Python 3.12
