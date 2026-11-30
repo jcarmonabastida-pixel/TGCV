@@ -3,7 +3,7 @@
 **Record ID:** TV-CH-01-03-FRR-001  
 **Date:** 2026-11-30  
 **Branch:** `strategy/transformational-value-learning`  
-**Status:** REVIEW PACKAGE PREPARED — REVIEWERS NOT YET ASSIGNED; NO FINAL APPROVAL RECORDED
+**Status:** REVIEW PACKAGE REFRAMED FOR SOLO-AUTHOR / OPEN-COMMUNITY PHASE — INDEPENDENT REVIEW OPTIONAL, NOT A PUBLICATION STOPPER
 
 ## 1. Purpose
 
@@ -15,15 +15,15 @@ It is a routing and readiness record. It does not claim that an independent subj
 
 | Chapter | Conceptual review record | Conceptual and bilingual status | Current manuscript versions (ES / EN) | Remaining gates |
 |---|---|---|---|---|
-| TV-CH-01 — Pensar en sistemas / Thinking in Systems | `TV-CH-01_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§1.1–1.9 recorded; no blocking issue identified in that pass | 1.17 / 1.17 | Final editorial approval; systems-engineering subject review |
-| TV-CH-02 — La transformación como capacidad del sistema / Transformation as a System Capability | `TV-CH-02_CONCEPTUAL_REVIEW_v0.1.md` | Chapter-level conceptual review and author decisions integrated; manuscript traceability refreshed | 0.3 / 0.3 | Final editorial approval; systems-engineering / transformation subject review |
-| TV-CH-03 — El espacio de transformaciones accesibles / The Space of Accessible Transformations | `TV-CH-03_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§3.1–3.10 recorded; CR-01/02 resolved, CR-03 withdrawn, CR-04/05 integrated and verified | 0.23 / 1.5 | Final editorial approval; systems-engineering and TGCV scientific subject review |
+| TV-CH-01 — Pensar en sistemas / Thinking in Systems | `TV-CH-01_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§1.1–1.9 recorded; no blocking issue identified in that pass | 1.17 / 1.17 | Author self-review recorded; community and specialist feedback invited (optional) |
+| TV-CH-02 — La transformación como capacidad del sistema / Transformation as a System Capability | `TV-CH-02_CONCEPTUAL_REVIEW_v0.1.md` | Chapter-level conceptual review and author decisions integrated; manuscript traceability refreshed | 0.3 / 0.3 | Author self-review and traceability refresh recorded; community and specialist feedback invited (optional) |
+| TV-CH-03 — El espacio de transformaciones accesibles / The Space of Accessible Transformations | `TV-CH-03_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§3.1–3.10 recorded; CR-01/02 resolved, CR-03 withdrawn, CR-04/05 integrated and verified | 0.23 / 1.5 | Author self-review recorded; community feedback invited; scientific claims remain governed and qualified |
 
 The canonical manuscript blob SHAs are recorded in the corresponding chapter review records. They must be refreshed if either manuscript changes before the relevant reviewer begins.
 
-## 3. Final editorial approval — common checklist
+## 3. Author self-review and public-draft readiness — common checklist
 
-The final editorial approver should confirm, for both language versions:
+The author should confirm, for both language versions, before public draft release:
 
 1. The chapter purpose and sequence match the Detailed TOC v0.4.
 2. Learning objectives, synthesis, reflection questions and a distinct practical exercise are present.
@@ -35,13 +35,13 @@ The final editorial approver should confirm, for both language versions:
 8. The exact manuscript versions and SHAs being approved are identified.
 9. Any accepted editorial change is integrated in both language versions and verified after persistence.
 
-Approval must be recorded with the approver, date, exact manuscript SHAs, rationale, conditions (if any), and the language versions covered. Approval must not be inferred from this routing record or from automated checks.
+The author records the self-review date, exact manuscript SHAs, findings, accepted corrections and known limitations. This is an author self-review, not an independent approval. A later curated edition may record a separate editorial release decision.
 
-## 4. Subject-matter review routing
+## 4. Optional specialist and community review routing
 
 ### TV-CH-01 — Systems thinking foundations
 
-**Required competence:** an independent reviewer with demonstrable experience in systems engineering, systems thinking or systems science, and familiarity with system boundaries, models, structure, interactions, open systems and system-level reasoning.
+**Useful reviewer competence (optional at this phase):** an independent reviewer with demonstrable experience in systems engineering, systems thinking or systems science, and familiarity with system boundaries, models, structure, interactions, open systems and system-level reasoning.
 
 **Review scope:** §§1.1–1.9 in Spanish and English, including definitions and the water-supply illustration.
 
@@ -73,7 +73,7 @@ Approval must be recorded with the approver, date, exact manuscript SHAs, ration
 
 ### TV-CH-03 — Accessible transformation space
 
-**Required competence:** two review perspectives are required, which may be provided by separate reviewers:
+**Useful review perspectives (optional at this phase):** two perspectives are recommended, which may be provided by separate reviewers:
 
 1. **Systems-engineering / systems-science reviewer:** capability, constraints, operational readiness, technical feasibility, modelling and comparison of transformation spaces.
 2. **TGCV scientific reviewer or authorised evidence owner:** consistency of TGCV-specific definitions, empirical descriptions, inferential boundaries and references with the current canonical scientific governance and Evidence→Claim Matrix.
@@ -99,7 +99,7 @@ Approval must be recorded with the approver, date, exact manuscript SHAs, ration
 
 ## 5. Reviewer independence and assignment
 
-No reviewer names, credentials or independent approvals are recorded in this repository entry. Reviewer assignment remains open and must be explicit. The author/editor may coordinate the process but should not represent their own review as an independent subject-matter approval.
+No reviewer names, credentials or independent approvals are recorded in this repository entry. Community and specialist reviewers may participate voluntarily. Their absence does not block public draft publication. The author/editor must not represent self-review as independent subject-matter approval.
 
 For each reviewer, record:
 - name and role;
@@ -111,7 +111,7 @@ For each reviewer, record:
 - whether a follow-up review was required;
 - final disposition.
 
-## 6. Review sequence
+## 6. Solo-author and community review sequence
 
 1. Confirm exact manuscript SHAs and freeze the review copies for the review window.
 2. Complete the final editorial approval checklist for each paired chapter.
