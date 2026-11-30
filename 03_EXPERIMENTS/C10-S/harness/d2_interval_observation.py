@@ -508,7 +508,11 @@ class D2IntervalSealer:
         ):
             raise ContractError("D2 interval evidence must bind one explicit measurement mode")
         if "IDEAL_PERFECT_COMPLETE" in measurement_modes and any(
-            row["observation_status"] != "OBSERVED" or row["censoring_status"] == "CENSORED"
+            row["observation_status"] != "OBSERVED"
+            or row["enabled_status"] != "OBSERVED"
+            or row["admission_status"] != "OBSERVED"
+            or row["profile_status"] != "OBSERVED"
+            or row["censoring_status"] == "CENSORED"
             for row in normalised
         ):
             raise ContractError("ideal complete S3 evidence cannot contain missing/delayed/invalid/censored rows")
