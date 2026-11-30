@@ -63,6 +63,7 @@ jobs:
           python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_theta_a_performance_diagnostic.py').read_text(encoding='utf-8'))"
           python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_runner_overhead_diagnostic.py').read_text(encoding='utf-8'))"
           python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_real_checkpoint_resume_rehearsal.py').read_text(encoding='utf-8'))"
+          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_real_checkpoint_aggregation_rehearsal.py').read_text(encoding='utf-8'))"
 
       - name: Install hash-locked EP-02 dependencies
         run: |
@@ -205,6 +206,19 @@ jobs:
             --artifact-root "$root/artifacts" \
             --output-root "$root/outputs" \
             --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-resume-rehearsal.json"
+      - name: Reconcile real historical prefixes with synthetic suffixes through the actual aggregator (non-confirmatory)
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-theta-a-real-resume"
+          python -B c10s_real_checkpoint_aggregation_rehearsal.py \\
+            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \\
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \\
+            --checkpoint-audit "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json" \\
+            --artifact-root "$root/artifacts" \\
+            --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-prefix-aggregation-rehearsal.json"
       - name: Run one bounded non-confirmatory N=738 pipeline profile
         working-directory: 03_EXPERIMENTS/C10-S/harness
         run: |
@@ -236,5 +250,6 @@ jobs:
             ${{ runner.temp }}/c10s-theta-a-preflight/performance-profile.json
             ${{ runner.temp }}/c10s-theta-a-preflight/runner-overhead-profile.json
             ${{ runner.temp }}/c10s-theta-a-preflight/real-resume-rehearsal.json
+            ${{ runner.temp }}/c10s-theta-a-preflight/real-prefix-aggregation-rehearsal.json
           if-no-files-found: error
           retention-days: 30
