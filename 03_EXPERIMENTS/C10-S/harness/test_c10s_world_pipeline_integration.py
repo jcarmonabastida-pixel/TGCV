@@ -702,9 +702,10 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             self.assertIsNone(target_metrics[metric].mean)
 
     def test_confirmatory_factory_reuses_static_dgp_components_across_r_with_run_identity_rebinding(self):
-        scenario = build_theta_a_candidate_scenario_roster()[0]
+        roster = build_theta_a_candidate_scenario_roster()
+        scenario = roster[0]
         design = ThetaACalibrationDesign(
-            scenario_specs=(scenario,),
+            scenario_specs=roster,
             n_grid=(32,),
             outer_worlds_m=2,
             assignment_replicates_r=2,
@@ -712,12 +713,18 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             namespace="theta-a-static-cache-equivalence-test-v1",
         )
         assignments = build_theta_a_seed_bank(design, "evaluation")
+        selected = tuple(
+            row for row in assignments
+            if row.scenario_id == scenario.scenario_id
+            and row.outer_world_id == "outer-000000"
+        )
+        self.assertEqual(len(selected), 2)
         inference_options = theta_a_pipeline_inference_options(design, scenario)
         first = self.dgp_factory.execute_calibration_scenario(
-            assignments[0], scenario, inference_options,
+            selected[0], scenario, inference_options,
         )
         second = self.dgp_factory.execute_calibration_scenario(
-            assignments[1], scenario, inference_options,
+            selected[1], scenario, inference_options,
         )
 
         self.assertEqual(len(self.dgp_factory._world_bundle_cache), 1)
