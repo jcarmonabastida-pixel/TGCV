@@ -30,6 +30,7 @@ from c10s_synthetic_components import (
     S3ObservationConfig,
     S3SequenceKernelRow,
 )
+from theta_a_interval_observation import IntervalS3Emission, IntervalS3KernelRow
 from theta_a_analyzer import ThetaAStructuralSupportRow, ThetaAStructuralSupportContract
 from c10s_functional_history import (
     FunctionalHistoryDGPConfig,
@@ -1377,6 +1378,36 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         # reconstructs the measurement-completion bounds rather than trusting
         # the Analyzer's declared interval.
         source_rows = [dict(row) for row in result.d2_observed_lane.sealed_evidence.rows]
+        # The missingness fixture must carry a kernel whose declared mode and
+        # emission support actually permit the unavailable vector channel.
+        base_monitor = next(iter(fixture["monitor_configs"].values()))
+        imperfect_kernel = tuple(
+            IntervalS3KernelRow(
+                truth_sequence=kernel_row.truth_sequence,
+                observed_sequences=tuple(
+                    (sequence, 0.9),
+                    + (tuple(
+                        replace(
+                            emission, enabled=None, enabled_status="MISSING",
+                            observation_status="MISSING",
+                        ) if index == 0 else emission
+                        for index, emission in enumerate(sequence)
+                    ), 0.1)
+                    for sequence, _probability in kernel_row.observed_sequences
+                ),
+            )
+            for kernel_row in base_monitor.joint_kernel
+        )
+        imperfect_monitor = replace(
+            base_monitor,
+            monitor_version="2-vector-kernel-imperfect-missing-fixture",
+            measurement_mode="IMPERFECT_UNCALIBRATED",
+            joint_kernel=imperfect_kernel,
+        )
+        for row in source_rows:
+            row["monitor_version"] = imperfect_monitor.monitor_version
+            row["kernel_sha256"] = imperfect_monitor.joint_kernel_sha256
+            row["measurement_mode"] = imperfect_monitor.measurement_mode
         source_rows[0]["enabled_observed"] = None
         source_rows[0]["enabled_status"] = "MISSING"
         source_rows[0]["observed_compliance"] = None
