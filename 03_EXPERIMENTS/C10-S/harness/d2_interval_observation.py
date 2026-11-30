@@ -81,9 +81,9 @@ class D2IntervalObservationRecord:
     grid_id: str
     grid_version: str
     temporal_resolution: str = "INTERVAL_LEVEL"
-    enabled_observed: bool | None = None
-    admission_behavior_observed: str | None = None
-    profile_value_observed: str | None = None
+    enabled_observed: tuple[bool, ...] | None = None
+    admission_behavior_observed: tuple[str, ...] | None = None
+    profile_value_observed: tuple[str, ...] | None = None
     enabled_status: str = "MISSING"
     admission_status: str = "MISSING"
     profile_status: str = "MISSING"
