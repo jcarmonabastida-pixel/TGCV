@@ -71,6 +71,7 @@ class D2IntervalObservationRecord:
     interval_index: int
     interval_start: Decimal
     interval_end: Decimal
+    observation_time: Decimal
     observed_compliance: bool | None
     observation_status: str
     coverage_mode: str
@@ -81,9 +82,9 @@ class D2IntervalObservationRecord:
     grid_id: str
     grid_version: str
     temporal_resolution: str = "INTERVAL_LEVEL"
-    enabled_observed: tuple[bool, ...] | None = None
-    admission_behavior_observed: tuple[str, ...] | None = None
-    profile_value_observed: tuple[str, ...] | None = None
+    enabled_observed: bool | None = None
+    admission_behavior_observed: str | None = None
+    profile_value_observed: str | None = None
     enabled_status: str = "MISSING"
     admission_status: str = "MISSING"
     profile_status: str = "MISSING"
@@ -180,6 +181,7 @@ def compose_d2_interval_s3_records(
                 interval_index=observation.interval_index,
                 interval_start=observation.interval_start,
                 interval_end=observation.interval_end,
+                observation_time=observation.observation_time,
                 observed_compliance=observation.observed_compliance,
                 observation_status=observation.observation_status,
                 coverage_mode=observation.coverage_mode,
