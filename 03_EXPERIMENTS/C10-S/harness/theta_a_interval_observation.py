@@ -329,6 +329,8 @@ def validate_interval_s3_observations(
                 raise ContractError("interval S3 channel value/status mismatch")
             if value is not None and value not in valid_values:
                 raise ContractError("invalid interval S3 channel signal")
+        if row.observation_status not in ("OBSERVED", "MISSING", "DELAYED", "INVALID"):
+            raise ContractError("invalid interval S3 aggregate observation status")
         available = all(status == "OBSERVED" for status in statuses[:2])
         expected_compliance = (
             (row.enabled_observed is True and row.admission_behavior_observed == "ADMIT")
