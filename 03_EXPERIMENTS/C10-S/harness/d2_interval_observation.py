@@ -327,7 +327,7 @@ class D2IntervalSealer:
                 "assignment_uniform_sha256", "selected_potential_id", "history_id",
                 "history_version", "history_content_sha256", "observation_id",
                 "monitor_id", "monitor_version", "grid_id", "grid_version",
-                "profile_config_id", "profile_config_version", "kernel_sha256",
+                "profile_config_id", "profile_config_version", "kernel_sha256", "measurement_mode",
             )
             if any(not isinstance(row[k], str) or not row[k] for k in strings):
                 raise ContractError("D2 S3 identity/version/provenance fields are mandatory")
