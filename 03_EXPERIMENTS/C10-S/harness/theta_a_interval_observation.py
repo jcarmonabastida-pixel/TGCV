@@ -46,6 +46,7 @@ class IntervalMonitorConfig:
     observation_lag: Decimal
     capture_lag: Decimal
     ingestion_lag: Decimal
+    measurement_mode: Literal["IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"]
     joint_kernel: tuple[IntervalS3KernelRow, ...] = ()
 
     def validate(self) -> None:
@@ -62,6 +63,8 @@ class IntervalMonitorConfig:
                 or not self.ingestion_lag.is_finite()
                 or self.observation_lag < 0 or self.capture_lag < 0 or self.ingestion_lag < 0):
             raise ContractError("interval observation/capture/ingestion lags must be non-negative Decimal values")
+        if self.measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"):
+            raise ContractError("interval S3 measurement mode must be explicit")
         if not self.joint_kernel:
             raise ContractError("interval S3 requires an explicit versioned joint vector-emission kernel")
         keys = [row.truth_sequence for row in self.joint_kernel]
@@ -111,6 +114,19 @@ class IntervalMonitorConfig:
                         raise ContractError("MISSING interval S3 requires an unavailable compliance signal")
             if abs(total - 1.0) > 1e-12:
                 raise ContractError("interval S3 joint emission probabilities must sum to one")
+        if self.measurement_mode == "IDEAL_PERFECT_COMPLETE":
+            for row in self.joint_kernel:
+                if len(row.observed_sequences) != 1 or abs(row.observed_sequences[0][1] - 1.0) > 1e-12:
+                    raise ContractError("ideal interval S3 requires one deterministic joint emission path")
+                for index, emission in enumerate(row.observed_sequences[0][0]):
+                    expected = summarize_interval_truth_path(row.truth_sequence[index])
+                    if (
+                        emission.observation_status != "OBSERVED"
+                        or emission.enabled_status != "OBSERVED"
+                        or emission.admission_status != "OBSERVED"
+                        or (emission.enabled, emission.admission_behavior, emission.profile_value) != expected
+                    ):
+                        raise ContractError("ideal interval S3 must be perfect and complete by explicit kernel construction")
 
 
     @property
@@ -149,6 +165,7 @@ class IntervalS3Observation:
     profile_config_id: str
     profile_config_version: str
     kernel_sha256: str
+    measurement_mode: str
 
 
 def _interval_truth_vector(
@@ -274,6 +291,7 @@ def project_interval_s3(
             profile_config_id=history.profile_config_id,
             profile_config_version=history.profile_config_version,
             kernel_sha256=config.joint_kernel_sha256,
+            measurement_mode=config.measurement_mode,
         ))
     return tuple(records)
 
@@ -340,6 +358,8 @@ def validate_interval_s3_observations(
             raise ContractError("interval S3 PROFILE configuration identity/version mismatch")
         if row.kernel_sha256 != config.joint_kernel_sha256:
             raise ContractError("interval S3 observation is detached from the configured joint kernel hash")
+        if row.measurement_mode != config.measurement_mode:
+            raise ContractError("interval S3 measurement mode differs from the configured monitor")
         if (row.observation_time != row.interval_end + config.observation_lag
                 or row.capture_time != row.observation_time + config.capture_lag
                 or row.ingestion_time != row.capture_time + config.ingestion_lag):
