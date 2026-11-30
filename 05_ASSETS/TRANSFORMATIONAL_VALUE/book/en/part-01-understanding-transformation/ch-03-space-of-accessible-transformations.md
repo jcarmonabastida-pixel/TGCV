@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.2
+version: 1.3
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -69,6 +69,11 @@ By the end of this chapter, you should be able to:
 
 ## 3.1 From a catalogue of actions to a space of possibilities
 
+
+> **Candidate transformation**
+>
+> A sufficiently concrete description of a possible change in a system, formulated as an object of analysis to determine its feasibility or accessibility. Its status as a candidate does not demonstrate that the system can perform it or that it is available for realisation.
+
 A catalogue of actions can provide a useful starting point for examining a system. It helps identify what its actors or elements do, which operations they perform, and which interventions are available. However, that inventory is not, in itself, a transformation space. An action describes something an actor or element does; a transformation describes a change in the state or configuration of the system of interest. There is therefore no necessary one-to-one correspondence between actions and transformations: several actions may contribute to the same transformation, an action may produce no relevant change in the system, and a transformation may depend on the interaction of multiple actions and conditions.
 
 The analysis must therefore move from an inventory of actions to the identification of system changes that merit examination. These changes are formulated as **candidate transformations**: sufficiently concrete descriptions of a possible change in the system, treated as objects of analysis. Their status as candidates does not imply that they are technically feasible, possible under specified conditions, or accessible to the system. Those questions require subsequent assessment.
@@ -76,6 +81,11 @@ The analysis must therefore move from an inventory of actions to the identificat
 The purpose of this step is not to assert in advance what the system can do, but to construct an explicit set of transformations that can be examined systematically. Distinguishing candidate transformations from [accessible transformations](../../../glossary/en/accessible-transformation.md) prevents the initial formulation of an alternative from being mistaken for evidence that the transformation is within the system's reach.
 
 ## 3.2 Candidate transformations and accessible transformations
+
+
+> **Accessible transformation**
+>
+> A candidate transformation that, under a specified system state and specified contextual conditions, constraints, resources and operating conditions, satisfies an explicit accessibility criterion and is available for realisation. Accessibility is assessed independently of subsequent selection, planning, attempt, execution and outcomes.
 
 A candidate transformation is accessible when, under specified conditions, it is within the system's reach: that is, when the system state, context, and relevant constraints, resources and operating conditions make it available for realisation. Accessibility is a conditional assessment of that availability; it does not mean that the transformation has been selected, planned, attempted, executed or realised. In the current analytical model, the space is represented as a function of system state and relevant conditions and constraints:
 

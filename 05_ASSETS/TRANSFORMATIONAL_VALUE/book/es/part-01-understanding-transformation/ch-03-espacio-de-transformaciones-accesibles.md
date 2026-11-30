@@ -5,7 +5,7 @@ title: "El espacio de [transformaciones accesibles](../../../glossary/es/transfo
 language: es
 content_type: chapter
 status: draft
-version: 0.20
+version: 0.21
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -69,6 +69,11 @@ Al finalizar este capítulo, podrás:
 
 ## 3.1 Del catálogo de acciones al espacio de posibilidades
 
+
+> **Transformación candidata**
+>
+> Descripción suficientemente concreta de un posible cambio en el sistema, formulada como objeto de análisis para determinar su viabilidad o accesibilidad. Su condición de candidata no demuestra que el sistema pueda realizarla ni que esté disponible para su realización.
+
 Un catálogo de acciones puede ser un punto de partida útil para examinar un sistema. Permite identificar qué hacen sus actores o elementos, qué operaciones realizan y qué intervenciones están disponibles. Sin embargo, ese inventario no constituye por sí mismo un espacio de transformaciones. Una acción describe algo que un actor o elemento hace; una transformación describe un cambio en el estado o la configuración del sistema de interés. Por tanto, no existe necesariamente una correspondencia directa entre acciones y transformaciones: varias acciones pueden contribuir a una misma transformación, una acción puede no producir ningún cambio relevante en el sistema, y una transformación puede depender de la interacción de múltiples acciones y condiciones.
 
 El análisis requiere, por ello, pasar del inventario de acciones a la identificación de cambios del sistema que merecen ser examinados. Estos cambios se formulan como **transformaciones candidatas**: descripciones suficientemente concretas de un posible cambio en el sistema, consideradas como objetos de análisis. Su condición de candidatas no implica que sean técnicamente viables, posibles bajo unas condiciones especificadas o accesibles para el sistema. Esas cuestiones requieren una evaluación posterior.
@@ -76,6 +81,11 @@ El análisis requiere, por ello, pasar del inventario de acciones a la identific
 El propósito de este paso no es afirmar de antemano qué puede hacer el sistema, sino construir un conjunto explícito de transformaciones que puedan examinarse de manera sistemática. La distinción entre transformaciones candidatas y transformaciones accesibles permite evitar que la formulación inicial de una alternativa se confunda con la demostración de que está al alcance del sistema.
 
 ## 3.2 Transformaciones candidatas y transformaciones accesibles
+
+
+> **Transformación accesible**
+>
+> Transformación candidata que, bajo un estado del sistema y unas condiciones contextuales, restricciones, recursos y condiciones operativas especificados, satisface un criterio explícito de accesibilidad y está disponible para su realización. La accesibilidad se evalúa independientemente de la selección, planificación, intento, ejecución y resultados posteriores.
 
 Una transformación candidata es accesible cuando, dadas unas condiciones especificadas, está al alcance del sistema: es decir, cuando el estado del sistema, el contexto y las restricciones, los recursos y las condiciones operativas pertinentes permiten considerarla disponible para su realización. La accesibilidad expresa una evaluación condicionada de esa disponibilidad; no significa que la transformación haya sido seleccionada, planificada, intentada, ejecutada o realizada. En el modelo analítico actual, el espacio se representa como una función del estado del sistema y de las condiciones y restricciones pertinentes:
 

@@ -5,7 +5,7 @@ title: "La transformación como capacidad del sistema"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -61,6 +61,11 @@ La distinción no pretende imponer una terminología universal a todas las disci
 
 ### Cambio: una diferencia entre situaciones
 
+
+> **Cambio**
+>
+> Diferencia entre dos momentos o situaciones comparables en una propiedad, condición, relación o configuración del sistema, de uno de sus elementos o de su entorno.
+
 En su sentido más general, hay cambio cuando una propiedad, condición, relación o configuración presenta una diferencia entre dos momentos o situaciones de comparación. El cambio puede afectar al propio sistema, a uno de sus elementos o al entorno en el que opera.
 
 No todo cambio es producido por una acción del sistema. Puede deberse a una perturbación externa, a la evolución de las condiciones ambientales, al desgaste, a una variación de la demanda o a la interacción de varios factores. Tampoco todo cambio tiene que ser significativo para la pregunta que guía el análisis: su relevancia depende de qué se observa, durante qué periodo y con qué propósito.
@@ -68,6 +73,11 @@ No todo cambio es producido por una acción del sistema. Puede deberse a una per
 Por ejemplo, si aumenta la demanda de agua en una zona de una red de suministro, ese aumento es un cambio en una condición de contexto. Si, como consecuencia, disminuye la presión en un punto de la red, observamos además un cambio en el comportamiento del sistema. Describir esas diferencias todavía no explica qué acción se ha realizado ni si el sistema ha cambiado su configuración.
 
 ### Acción: algo que un actor o elemento hace
+
+
+> **Acción**
+>
+> Actividad realizada por un actor o elemento, deliberadamente o como parte de una respuesta automática. Describe lo que hace ese actor o elemento, pero no demuestra por sí sola que se haya producido un cambio o una transformación del sistema.
 
 Una acción es algo que realiza un actor o un elemento: abrir una válvula, activar una bomba, emitir una orden de control, inspeccionar una conducción o comunicar una incidencia. Las acciones pueden ser deliberadas o formar parte de una respuesta automática; pueden ejecutarse individualmente o coordinarse con otras.
 
@@ -77,6 +87,11 @@ En la red de suministro, un controlador puede emitir una orden para modificar la
 
 ### Operación: actividad organizada del sistema
 
+
+> **Operación**
+>
+> Actividad organizada mediante la cual un sistema desarrolla una función o presta un servicio, integrando acciones, recursos, elementos y relaciones coordinados bajo determinadas condiciones.
+
 Una operación es una actividad organizada mediante la cual el sistema desarrolla una función o presta un servicio. Puede integrar numerosas acciones, recursos, elementos y relaciones que deben coordinarse bajo determinadas condiciones.
 
 En una red de suministro, captar agua, tratarla, almacenarla, bombearla, regular presiones y distribuirla forman parte de las operaciones que permiten prestar el servicio. Algunas operaciones producen cambios de estado; otras mantienen condiciones dentro de límites requeridos. La continuidad del servicio, por tanto, no exige que el sistema esté cambiando constantemente su configuración.
@@ -84,6 +99,11 @@ En una red de suministro, captar agua, tratarla, almacenarla, bombearla, regular
 Una operación tampoco debe confundirse con una acción aislada. Una orden de apertura puede ser una acción; la regulación coordinada de caudales y presiones forma parte de una operación más amplia. La frontera entre ambos niveles depende del propósito y del nivel de análisis, por lo que la descripción debe dejar claro qué se considera acción y qué actividad organizada se está examinando.
 
 ### Transformación: modificación identificable de una condición o configuración
+
+
+> **Transformación**
+>
+> Modificación del estado, la configuración o una condición relevante del sistema de interés, descrita mediante la comparación entre una situación inicial y otra resultante. No implica por sí sola intención, deseabilidad, ejecución completa ni creación de valor.
 
 En este capítulo utilizaremos *transformación* para referirnos a una modificación identificable de la condición, el estado o la configuración de un sistema, de uno de sus elementos o de una relación relevante entre ellos. La transformación se describe comparando una situación de partida con otra resultante y especificando qué aspecto se ha modificado.
 
@@ -126,6 +146,11 @@ Cambio, acción, operación y transformación no son términos intercambiables. 
 
 ### Describir un sistema mediante estados
 
+
+> **Estado del sistema**
+>
+> Descripción selectiva de las propiedades, condiciones, relaciones y configuraciones del sistema relevantes en un momento o intervalo para responder a una pregunta de análisis. No representa todo lo que existe en el sistema y depende del propósito, alcance y nivel de detalle elegidos.
+
 Para comprender cómo cambia un sistema conviene disponer de una descripción de su situación en un momento o intervalo determinado. En este capítulo llamaremos [*estado*](../../../glossary/es/estado-del-sistema.md) a esa descripción, construida a partir de las propiedades, condiciones, relaciones y configuraciones que resultan relevantes para el análisis.
 
 Un estado no es una representación completa de todo lo que existe en el sistema. Es una selección explícita de aspectos que permite responder a una pregunta. En una red de suministro de agua, por ejemplo, puede interesar describir qué depósitos están operativos, qué bombas se encuentran disponibles, cómo están configuradas determinadas válvulas, qué caudales circulan y qué niveles de presión se observan. Para estudiar otro problema podrían ser relevantes otras propiedades, como la calidad del agua, el consumo energético o la condición de mantenimiento.
@@ -133,6 +158,11 @@ Un estado no es una representación completa de todo lo que existe en el sistema
 Por tanto, la descripción de un estado depende del propósito, de los límites del sistema y del nivel de detalle elegido. Dos descripciones pueden ser compatibles aunque no incluyan exactamente las mismas variables, siempre que indiquen qué aspectos cubren y no oculten diferencias importantes para la cuestión examinada.
 
 ### De un estado a otro: la transición
+
+
+> **Transición**
+>
+> Paso de una situación descrita como un estado del sistema a otra descrita mediante criterios comparables. Expresa la relación entre los estados, pero no explica automáticamente por qué ocurrió ni demuestra por sí sola causalidad.
 
 Una [*transición*](../../../glossary/es/transicion.md) es el paso de una situación descrita como estado a otra situación descrita con criterios comparables. Permite expresar que una o varias propiedades, relaciones o configuraciones han cambiado entre una situación inicial y otra posterior.
 

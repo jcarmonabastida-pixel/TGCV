@@ -5,7 +5,7 @@ title: "Transformation as a System Capability"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -61,6 +61,11 @@ This distinction is not intended to impose universal terminology on every discip
 
 ### Change: a difference between situations
 
+
+> **Change**
+>
+> A difference between two comparable moments or situations in a property, condition, relationship or configuration of the system, one of its elements or its environment.
+
 In its broadest sense, change occurs when a property, condition, relationship or configuration differs between two moments or situations being compared. Change may affect the system itself, one of its elements or the environment in which it operates.
 
 Not every change is produced by an action of the system. It may result from an external disturbance, evolving environmental conditions, wear, a variation in demand or the interaction of several factors. Nor must every change be relevant to the question guiding the analysis: relevance depends on what is observed, over what period and for what purpose.
@@ -68,6 +73,11 @@ Not every change is produced by an action of the system. It may result from an e
 For example, if water demand increases in one area of a supply network, that increase is a change in a contextual condition. If pressure at a point in the network subsequently falls, we also observe a change in system behaviour. Describing these differences does not yet explain what action was taken or whether the system changed its configuration.
 
 ### Action: something an actor or element does
+
+
+> **Action**
+>
+> An activity performed by an actor or element, deliberately or as part of an automated response. It describes what that actor or element does, but does not by itself demonstrate that a change or transformation of the system has occurred.
 
 An action is something performed by an actor or an element: opening a valve, activating a pump, issuing a control command, inspecting a pipeline or reporting an incident. Actions may be deliberate or part of an automated response; they may be performed individually or coordinated with others.
 
@@ -77,6 +87,11 @@ In the supply network, a controller may issue a command to change a valve openin
 
 ### Operation: organised system activity
 
+
+> **Operation**
+>
+> An organised activity through which a system performs a function or provides a service, integrating actions, resources, elements and relationships coordinated under specified conditions.
+
 An operation is an organised activity through which a system performs a function or provides a service. It may integrate numerous actions, resources, elements and relationships that must be coordinated under specified conditions.
 
 In a supply network, water abstraction, treatment, storage, pumping, pressure regulation and distribution form part of the operations that enable the service to be provided. Some operations produce changes of state; others maintain conditions within required limits. Continuity of service therefore does not require the system to change its configuration constantly.
@@ -84,6 +99,11 @@ In a supply network, water abstraction, treatment, storage, pumping, pressure re
 An operation should not be confused with an isolated action either. A valve-opening command may be an action; the coordinated regulation of flows and pressures is part of a broader operation. The boundary between these levels depends on the purpose and level of analysis, so the description should make clear what is being treated as an action and what organised activity is under examination.
 
 ### Transformation: an identifiable modification of a condition or configuration
+
+
+> **Transformation**
+>
+> A modification of the state, configuration or a relevant condition of the system of interest, described by comparing an initial situation with a resulting one. It does not by itself imply intention, desirability, complete execution or value creation.
 
 In this chapter, *transformation* refers to an identifiable modification of the condition, state or configuration of a system, one of its elements or a relevant relationship between them. A transformation is described by comparing a starting situation with a resulting one and specifying what has been modified.
 
@@ -126,6 +146,11 @@ Change, action, operation and transformation are not interchangeable terms. Dist
 
 ### Describing a system through states
 
+
+> **System state**
+>
+> A selective description of the system's properties, conditions, relationships and configurations that are relevant at a particular moment or interval for answering an analytical question. It does not represent everything that exists in the system and depends on the chosen purpose, scope and level of detail.
+
 To understand how a system changes, it is useful to describe its situation at a particular moment or over a defined interval. In this chapter, a [*state*](../../../glossary/en/system-state.md) is such a description, constructed from the properties, conditions, relationships and configurations that are relevant to the analysis.
 
 A state is not a complete representation of everything that exists in the system. It is an explicit selection of aspects that helps answer a question. In a water-supply network, for example, it may be useful to describe which reservoirs are operating, which pumps are available, how particular valves are configured, what flows are present and what pressure levels are observed. A different problem may require other properties, such as water quality, energy consumption or maintenance condition.
@@ -133,6 +158,11 @@ A state is not a complete representation of everything that exists in the system
 A state description therefore depends on the purpose, the system boundary and the level of detail selected. Two descriptions may be compatible even if they do not include exactly the same variables, provided that they state what they cover and do not conceal differences that matter to the question being examined.
 
 ### From one state to another: the transition
+
+
+> **Transition**
+>
+> The passage from a situation described as one system state to another described using comparable criteria. It expresses the relationship between the states, but does not automatically explain why it occurred or by itself demonstrate causality.
 
 A [*transition*](../../../glossary/en/transition.md) is the passage from a situation described as one state to another situation described using comparable criteria. It expresses that one or more properties, relationships or configurations have changed between an initial situation and a subsequent one.
 
