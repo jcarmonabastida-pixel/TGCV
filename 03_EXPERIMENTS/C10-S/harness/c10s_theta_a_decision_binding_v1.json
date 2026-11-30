@@ -23,8 +23,8 @@
   },
   "runner_implementation": {
     "path": "03_EXPERIMENTS/C10-S/harness/theta_a_confirmatory_runner.py",
-    "commit_sha": "16256be1aa0fea98d44001d8b6c7ee86e41336b1",
-    "git_blob_sha1": "1725f3ee3fd1c8feab56cb22df4fbf97db414713"
+    "commit_sha": "64a7be78f009edf5cec9aac97e6327dde62be645",
+    "git_blob_sha1": "331221288957266579917010123d3f0ac490c796"
   },
   "confirmatory_design": {
     "scenario_ids": [
@@ -49,5 +49,15 @@
     "transportability_claim": false,
     "causal_delta_t_acc_to_delta_v_claim": false,
     "empirical_calibration_claim": false
+  },
+  "dgp_implementation": {
+    "path": "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_dgp.py",
+    "commit_sha": "79393337723775c166f3fcdfc1e8fa18ea55c5e6",
+    "git_blob_sha1": "ca48e92fd06831e80798a1928694b43399356e40"
+  },
+  "world_pipeline_implementation": {
+    "path": "03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py",
+    "commit_sha": "bb89e8ad0b836fccb6d9d45832e64095316c7f19",
+    "git_blob_sha1": "56ef585f0c96141f415a05e84538cefd70761c87"
   }
 }
