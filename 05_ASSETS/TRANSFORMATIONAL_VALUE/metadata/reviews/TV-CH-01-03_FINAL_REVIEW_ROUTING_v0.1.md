@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-This record consolidates author self-review, public-draft readiness and optional community/specialist feedback for the first three chapters of *TRANSFORMATIONAL VALUE*. It follows §11 of the Content Model & Editorial Workflow v0.7 and the current Master Architecture v0.7 and Detailed TOC v0.4.
+This record consolidates author self-review, whole-book public-release readiness and optional community/specialist feedback for the first three chapters of *TRANSFORMATIONAL VALUE*. It follows §11 of the Content Model & Editorial Workflow v0.7 and the current Master Architecture v0.7 and Detailed TOC v0.4.
 
 It is a routing and readiness record. It does not claim that an independent subject-matter review has occurred, does not approve the chapters, and does not change their `draft` status.
 
