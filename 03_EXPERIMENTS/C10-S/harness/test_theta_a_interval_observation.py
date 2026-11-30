@@ -326,6 +326,19 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertEqual(result.missing_interval_count, 1)
         self.assertEqual(result.total_interval_count, 4)
 
+    def test_ideal_sealer_rejects_missing_profile_channel(self):
+        rows = list(self._focal_records())
+        rows[0] = ThetaAIntervalObservationRecord(
+            **{
+                **rows[0].__dict__,
+                "profile_value_observed": None,
+                "profile_status": "MISSING",
+            },
+        )
+        candidate = candidate_from_theta_a_interval_records(tuple(rows))
+        with self.assertRaises(ContractError):
+            ThetaAIntervalSealer().seal(candidate)
+
     def test_interval_sealer_rejects_mixed_grid_identity(self):
         rows = list(self._focal_records())
         rows[-1] = ThetaAIntervalObservationRecord(
