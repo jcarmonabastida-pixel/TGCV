@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.0
+version: 1.1
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -20,7 +20,8 @@ tags:
   - systems-engineering
 concepts:
   - TV-TERM-001
-prerequisites: []
+prerequisites:
+  - TV-CH-02
 related:
   - TV-CH-02
   - TV-CH-04
