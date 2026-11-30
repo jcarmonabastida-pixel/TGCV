@@ -62,6 +62,8 @@ content:
       es: draft
       en: draft
     source_readiness: bounded_drafting_ready
+    prerequisites:
+      - TV-CH-02
     glossary_terms:
       - TV-TERM-001
     assets:
