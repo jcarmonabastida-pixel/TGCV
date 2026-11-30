@@ -30,6 +30,15 @@ from theta_a_calibration_protocol import (
     validate_theta_a_seed_banks,
 )
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
+from c10s_checkpoint_recovery import (
+    V1_SCHEMA as CHECKPOINT_V1_SCHEMA,
+    V2_SCHEMA as CHECKPOINT_V2_SCHEMA,
+    CheckpointRecoveryError,
+    build_checkpoint_v2_manifest,
+    extend_checkpoint_v2_manifest,
+    validate_checkpoint_v2_manifest,
+    validate_legacy_checkpoint_v1,
+)
 
 
 EXPECTED_BANK_ZIP_SHA256 = "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f"
@@ -645,6 +654,7 @@ def run_confirmatory_partition(
     }
     records_by_key = {}
     prior_elapsed = 0.0
+    checkpoint_v2_state = None
     if resume_dir is not None:
         resume_root = Path(resume_dir)
         resume_record = resume_root / record_name
@@ -654,56 +664,55 @@ def run_confirmatory_partition(
                 raise ConfirmatoryRunnerError("resume artifact must contain both checkpoint manifest and replicate records")
             try:
                 checkpoint = json.loads(resume_checkpoint.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError) as exc:
-                raise ConfirmatoryRunnerError(f"resume checkpoint manifest is unreadable: {exc}") from exc
-            if (
-                checkpoint.get("schema") != "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-1"
-                or checkpoint.get("world_family_id") != world_family_id
-                or checkpoint.get("outer_world_id") != outer_world_id
-                or checkpoint.get("evaluation_seed_bank") != bank_identity
-                or checkpoint.get("decision_binding") != decision_binding
-                or checkpoint.get("execution_source_commit") != source_commit
-                or checkpoint.get("record_file") != record_name
-            ):
-                raise ConfirmatoryRunnerError("resume checkpoint identity differs from the current frozen partition contract")
-            resume_bytes = resume_record.read_bytes()
-            committed_bytes = checkpoint.get("record_file_bytes")
-            if type(committed_bytes) is not int or committed_bytes < 0 or len(resume_bytes) < committed_bytes:
-                raise ConfirmatoryRunnerError("resume record payload is shorter than its last committed checkpoint")
-            committed_payload = resume_bytes[:committed_bytes]
-            if hashlib.sha256(committed_payload).hexdigest() != checkpoint.get("record_file_sha256"):
-                raise ConfirmatoryRunnerError("resume checkpoint record SHA-256 differs")
-            try:
-                for line in committed_payload.decode("utf-8").splitlines():
-                    if not line.strip():
-                        continue
-                    row = ThetaAReplicateRecord(**json.loads(line))
+                resume_bytes = resume_record.read_bytes()
+                if checkpoint.get("schema") == CHECKPOINT_V1_SCHEMA:
+                    historical_source_commit = checkpoint.get("execution_source_commit")
+                    recovered = validate_legacy_checkpoint_v1(
+                        checkpoint, resume_bytes, selected,
+                        world_family_id=world_family_id,
+                        outer_world_id=outer_world_id,
+                        bank_identity=bank_identity,
+                        decision_binding=decision_binding,
+                        source_commit=historical_source_commit,
+                    )
+                    checkpoint_v2_state = build_checkpoint_v2_manifest(
+                        legacy_manifest=checkpoint, recovery=recovered,
+                    )
+                    committed_payload = recovered["committed_payload"]
+                    prior_elapsed = float(checkpoint.get("elapsed_seconds_accumulated", 0.0))
+                elif checkpoint.get("schema") == CHECKPOINT_V2_SCHEMA:
+                    recovered = validate_checkpoint_v2_manifest(
+                        checkpoint, resume_bytes, selected,
+                        world_family_id=world_family_id,
+                        outer_world_id=outer_world_id,
+                        bank_identity=bank_identity,
+                        decision_binding=decision_binding,
+                    )
+                    checkpoint_v2_state = dict(checkpoint)
+                    committed_payload = recovered["committed_payload"]
+                else:
+                    raise ConfirmatoryRunnerError("resume checkpoint schema is not a supported v1/v2 contract")
+                for row_data in recovered["records"]:
+                    row = ThetaAReplicateRecord(**row_data) if isinstance(row_data, dict) else row_data
                     row.validate()
                     key = (row.scenario_id, row.scenario_version, row.n_units,
                            row.outer_world_id, row.assignment_replicate)
                     if key not in expected_keys or key in records_by_key:
                         raise ConfirmatoryRunnerError("resume records contain an undeclared or duplicate assignment")
-                    assignment = next(item for item in selected if (
-                        item.scenario_id, item.scenario_version, item.n_units,
-                        item.outer_world_id, item.assignment_replicate,
-                    ) == key)
-                    expected_salt_sha256 = hashlib.sha256(
-                        _canonical_json(assignment.randomization_salt).encode("utf-8")
-                    ).hexdigest()
-                    if (
-                        row.world_id != assignment.world_id
-                        or row.run_id != assignment.run_id
-                        or row.dgp_profile_sha256 != assignment.dgp_profile_sha256
-                        or row.assignment_randomization_sha256 != expected_salt_sha256
-                    ):
-                        raise ConfirmatoryRunnerError("resume record does not reproduce its exact frozen seed-bank world/run/randomization identity")
                     records_by_key[key] = row
-            except (UnicodeDecodeError, json.JSONDecodeError, TypeError) as exc:
-                raise ConfirmatoryRunnerError(f"resume record payload is invalid: {exc}") from exc
-            if len(records_by_key) != checkpoint.get("completed_record_count"):
-                raise ConfirmatoryRunnerError("resume checkpoint count differs from its committed record payload")
-            prior_elapsed = float(checkpoint.get("elapsed_seconds_accumulated", 0.0))
-            record_path.write_bytes(committed_payload)
+                if len(records_by_key) != recovered["record_count"]:
+                    raise ConfirmatoryRunnerError("resume checkpoint count differs from its committed record payload")
+                record_path.write_bytes(committed_payload)
+            except CheckpointRecoveryError as exc:
+                raise ConfirmatoryRunnerError(f"resume checkpoint failed v1/v2 recovery validation: {exc}") from exc
+            except (OSError, json.JSONDecodeError, UnicodeDecodeError, TypeError, ValueError) as exc:
+                if isinstance(exc, ConfirmatoryRunnerError):
+                    raise
+                raise ConfirmatoryRunnerError(f"resume checkpoint is unreadable or invalid: {exc}") from exc
+    resumed_record_count = len(records_by_key)
+    if not record_path.exists():
+        record_path.write_text("", encoding="utf-8")
+
     resumed_record_count = len(records_by_key)
     if not record_path.exists():
         record_path.write_text("", encoding="utf-8")
@@ -712,28 +721,58 @@ def run_confirmatory_partition(
     started = time.perf_counter()
 
     def write_checkpoint(elapsed_current):
+        nonlocal checkpoint_v2_state
         with record_path.open("rb") as checkpoint_stream:
             committed_payload = checkpoint_stream.read()
-        checkpoint_payload = {
-            "schema": "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-1",
-            "world_family_id": world_family_id,
-            "outer_world_id": outer_world_id,
-            "planned_record_count": expected_count,
-            "completed_record_count": len(records_by_key),
-            "elapsed_seconds_accumulated": prior_elapsed + elapsed_current,
-            "decision_binding": decision_binding,
-            "evaluation_seed_bank": bank_identity,
-            "record_file": record_name,
-            "record_file_bytes": len(committed_payload),
-            "record_file_sha256": hashlib.sha256(committed_payload).hexdigest(),
-            "execution_source_commit": source_commit,
-        }
+        if checkpoint_v2_state is not None:
+            previous_count = checkpoint_v2_state["completed_record_count"]
+            new_count = len(records_by_key) - previous_count
+            if new_count < 0:
+                raise ConfirmatoryRunnerError("v2 checkpoint count cannot move backwards")
+            if new_count:
+                recovery_module = Path(__file__).with_name("c10s_checkpoint_recovery.py")
+                segment = {
+                    "source_commit": source_commit,
+                    "runner_commit": source_commit,
+                    "runner_blob_sha1": _git_blob_sha1(__file__),
+                    "adapter_sha256": _sha256_file(recovery_module),
+                    "provenance_kind": "RECOVERY_IMPLEMENTATION",
+                }
+                try:
+                    checkpoint_v2_state = extend_checkpoint_v2_manifest(
+                        checkpoint_v2_state, committed_payload,
+                        new_record_count=new_count, new_segment=segment,
+                    )
+                except CheckpointRecoveryError as exc:
+                    raise ConfirmatoryRunnerError(f"cannot extend v2 checkpoint without changing its historical prefix: {exc}") from exc
+            checkpoint_payload = dict(checkpoint_v2_state)
+            checkpoint_payload["elapsed_seconds_accumulated"] = prior_elapsed + elapsed_current
+        else:
+            checkpoint_payload = {
+                "schema": CHECKPOINT_V1_SCHEMA,
+                "world_family_id": world_family_id,
+                "outer_world_id": outer_world_id,
+                "planned_record_count": expected_count,
+                "completed_record_count": len(records_by_key),
+                "elapsed_seconds_accumulated": prior_elapsed + elapsed_current,
+                "decision_binding": decision_binding,
+                "evaluation_seed_bank": bank_identity,
+                "record_file": record_name,
+                "record_file_bytes": len(committed_payload),
+                "record_file_sha256": hashlib.sha256(committed_payload).hexdigest(),
+                "execution_source_commit": source_commit,
+            }
         temporary = checkpoint_path.with_suffix(".json.tmp")
         temporary.write_text(
             json.dumps(checkpoint_payload, sort_keys=True, indent=2, allow_nan=False) + "\n",
             encoding="utf-8",
         )
         os.replace(temporary, checkpoint_path)
+
+    if checkpoint_v2_state is not None:
+        # Publish the validated v2 wrapper before doing new work. An interruption
+        # during the next batch can therefore never leave only an unwrapped v1 prefix.
+        write_checkpoint(0.0)
 
     with record_path.open("a", encoding="utf-8", newline="\n") as stream:
         for assignment in selected:
