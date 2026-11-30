@@ -182,7 +182,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             },
             "runner_implementation": {
                 "path": EXPECTED_RUNNER_PATH,
-                "commit_sha": "16256be1aa0fea98d44001d8b6c7ee86e41336b1",
+                "commit_sha": "64a7be78f009edf5cec9aac97e6327dde62be645",
                 "git_blob_sha1": runner_blob,
             },
             "dgp_implementation": {
