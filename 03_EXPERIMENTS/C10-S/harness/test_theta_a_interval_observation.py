@@ -80,8 +80,8 @@ class IntervalObservationTests(unittest.TestCase):
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
         missing = tuple(
-            IntervalS3Emission(None, None, profile, "MISSING", "MISSING", "OBSERVED")
-            for interval in truth for profile in [tuple(state[2] for state in interval)]
+            IntervalS3Emission(None, None, tuple(state[2] for state in interval), "MISSING", "MISSING", "OBSERVED")
+            for interval in truth
         )
         config = self._config_for(self.history, emitted=missing)
         a = project_interval_s3(self.history, self.grid, config, seed=42)
@@ -97,7 +97,7 @@ class IntervalObservationTests(unittest.TestCase):
             )
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
-        self.assertEqual(truth[0][0][1], "NO_ADMISSION")
+        self.assertEqual(truth[0][1][1], "NO_ADMISSION")
         emitted = (
             IntervalS3Emission(
                 (True, True, True), ("ADMIT", "ADMIT", "ADMIT"),
