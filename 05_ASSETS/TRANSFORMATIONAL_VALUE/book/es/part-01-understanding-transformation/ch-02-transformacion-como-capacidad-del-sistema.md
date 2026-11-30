@@ -345,6 +345,66 @@ Conviene distinguir, por tanto, entre dependencias especificadas en el diseño, 
 
 Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones que condicionan ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección distinguirá entre transformaciones previstas, imprevistas y emergentes.
 
+
+## 2.6 Transformaciones previstas, imprevistas y emergentes
+
+No todas las transformaciones de un sistema se producen del mismo modo ni mantienen la misma relación con las intenciones de quienes lo diseñan, operan o utilizan. Algunas se buscan deliberadamente; otras aparecen como efectos no deseados de una intervención o de la operación ordinaria; y otras surgen de las interacciones entre múltiples elementos, sin que puedan atribuirse de forma simple a una decisión o acción individual. Distinguir estos casos ayuda a describir con rigor qué transformación se ha producido y cómo se relaciona con las expectativas iniciales.
+
+Las categorías no son necesariamente excluyentes. Una transformación puede ser prevista en un nivel y generar efectos imprevistos en otro. También puede ser intencionada en cuanto a su objetivo general, pero producir una configuración o un patrón emergente que no estaba especificado de antemano. Por ello, conviene identificar siempre quién tenía una intención, qué resultado esperaba y desde qué nivel del sistema se está examinando la transformación.
+
+### Transformaciones previstas
+
+Una transformación es prevista cuando forma parte de una intención, un plan, un diseño o una decisión explícita de modificar el sistema. Puede estar recogida en requisitos, especificaciones, procedimientos operativos o planes de intervención. La previsión permite establecer qué cambio se busca, bajo qué condiciones y con qué criterios se evaluará el resultado.
+
+En la red de suministro de agua, desviar deliberadamente el caudal para aislar una conducción que requiere mantenimiento constituye una transformación prevista. El plan puede especificar qué válvulas deben accionarse, qué tramo debe quedar aislado y qué condiciones de presión y suministro deben mantenerse durante la operación.
+
+Que una transformación esté prevista no garantiza que llegue a ejecutarse ni que se obtenga el resultado esperado. El plan puede modificarse, la operación puede interrumpirse o las condiciones reales pueden impedir que se complete. Por eso deben mantenerse separadas la intención, la ejecución y la observación del resultado, tal como se ha establecido en la sección 2.3.
+
+### Transformaciones imprevistas o no deseadas
+
+Una transformación imprevista es una modificación que no estaba contemplada en las expectativas o previsiones relevantes para el análisis. Puede aparecer durante una intervención planificada, como consecuencia de la operación habitual o por cambios en las condiciones del entorno. Una transformación no deseada, por su parte, es aquella cuyo resultado entra en conflicto con los objetivos, restricciones o preferencias de uno o varios actores.
+
+Ambas expresiones están relacionadas, pero no significan lo mismo. Un efecto puede ser imprevisto y, sin embargo, resultar aceptable o incluso favorable. También puede haberse anticipado un efecto y decidirse asumirlo, aunque siga siendo no deseado. La valoración depende de las expectativas y de los criterios de los actores implicados, que pueden no coincidir.
+
+En la red de suministro, una maniobra prevista para desviar el caudal podría generar una variación de presión en otro sector que no se había anticipado. La variación sería imprevista respecto del análisis inicial; si compromete el servicio o supera los límites operativos, también podría considerarse no deseada. En cambio, si se había identificado y aceptado como una consecuencia temporal controlable, no sería imprevista, aunque pudiera seguir siendo un efecto no deseado.
+
+La identificación de un efecto imprevisto exige comparar lo observado con una referencia explícita: el diseño, el modelo, el plan, los requisitos o las expectativas documentadas. Sin esa referencia, «imprevisto» corre el riesgo de convertirse en una etiqueta retrospectiva aplicada a cualquier resultado inesperado para un observador particular.
+
+### Transformaciones emergentes
+
+Una transformación emergente se produce cuando un patrón, comportamiento o configuración del sistema aparece a partir de las interacciones entre sus elementos y no queda explicado adecuadamente por la acción aislada de uno de ellos. El resultado depende de cómo se combinan múltiples contribuciones y de las relaciones que se desarrollan en el conjunto.
+
+En una red de suministro, las decisiones locales de control sobre distintas zonas pueden interactuar con variaciones de demanda, presiones y tiempos de respuesta. Bajo determinadas condiciones, esas interacciones podrían producir un patrón colectivo de oscilaciones o ajustes sucesivos que no estaba especificado como comportamiento del sistema. Para determinar si se trata de un fenómeno emergente habría que analizar las interacciones y la dinámica del conjunto, no limitarse a señalar una válvula o un controlador como origen suficiente.
+
+Emergencia no significa simplemente que algo sea accidental, inesperado o no planificado. Un comportamiento emergente puede ser conocido, modelado e incluso aprovechado deliberadamente una vez comprendido. Del mismo modo, que un efecto no haya sido previsto no demuestra que sea emergente: podría deberse a un fallo puntual, a una condición externa omitida o a un mecanismo local todavía no identificado.
+
+La atribución de emergencia requiere, por tanto, una explicación adecuada de las interacciones relevantes y del nivel del sistema en el que aparece el patrón. Cuando la evidencia no permite establecerlo, es preferible describir el resultado como no previsto o insuficientemente explicado, sin elevarlo prematuramente a la categoría de emergente.
+
+### Perspectiva, nivel y horizonte temporal
+
+La clasificación de una transformación depende de la perspectiva desde la que se analiza. Un cambio puede estar previsto por el equipo de diseño, pero no por quienes operan un subsistema; puede ser deseado por un grupo de usuarios y perjudicial para otro. También puede parecer imprevisto a corto plazo y estar contemplado en un modelo de comportamiento a largo plazo.
+
+El nivel de análisis importa igualmente. Una intervención puede producir el resultado previsto en un componente y, al mismo tiempo, generar una modificación no deseada en el subsistema o en el sistema completo. En consecuencia, no basta con clasificar una transformación sin indicar el alcance, los actores y el horizonte temporal considerados.
+
+Estas categorías tampoco expresan por sí mismas la importancia o el valor de una transformación. Una transformación prevista puede resultar perjudicial; una imprevista puede ser beneficiosa; una emergente puede mejorar o deteriorar el comportamiento del sistema. La clasificación describe la relación entre el resultado, las intenciones, las expectativas y las interacciones, no una valoración automática de sus consecuencias.
+
+### Cómo documentar estas transformaciones
+
+Al analizar una transformación conviene registrar, al menos:
+
+- qué resultado o modificación se había previsto y por quién;
+- qué se ejecutó realmente y bajo qué condiciones;
+- qué resultado se observó, en qué nivel y durante qué horizonte temporal;
+- qué efectos no estaban contemplados en los modelos, planes o expectativas relevantes;
+- qué actores consideran deseable o no deseable cada efecto y con qué criterios;
+- si existe evidencia suficiente para explicar un patrón como emergente o si su mecanismo sigue sin determinarse.
+
+Esta documentación permite revisar las previsiones sin confundirlas con los hechos observados. También evita atribuir intencionalidad a resultados que surgieron de interacciones distribuidas o presentar como emergente cualquier efecto cuya explicación todavía se desconoce.
+
+### Idea clave
+
+Las transformaciones previstas se relacionan con intenciones y planes; las imprevistas, con resultados que no estaban contemplados en las expectativas relevantes; las no deseadas, con resultados que entran en conflicto con determinados objetivos o preferencias; y las emergentes, con patrones que surgen de las interacciones del sistema. Estas categorías pueden solaparse y dependen de la perspectiva, el nivel y el horizonte temporal del análisis. La siguiente sección examina cómo una transformación puede afectar a distintos niveles y escalas del sistema.
+
 ## Referencias
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
