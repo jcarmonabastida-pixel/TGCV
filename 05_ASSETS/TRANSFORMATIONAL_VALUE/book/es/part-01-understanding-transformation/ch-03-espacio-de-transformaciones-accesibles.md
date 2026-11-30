@@ -65,7 +65,7 @@ El propósito de este paso no es afirmar de antemano qué puede hacer el sistema
 
 ## 3.2 Transformaciones candidatas y transformaciones accesibles
 
-Una transformación es accesible cuando se satisfacen las condiciones relevantes para su realización. En el modelo analítico actual, el espacio se representa como una función del estado del sistema y de las condiciones y restricciones pertinentes:
+Una transformación candidata es accesible cuando, dadas unas condiciones especificadas, está al alcance del sistema: es decir, cuando el estado del sistema, el contexto y las restricciones, los recursos y las condiciones operativas pertinentes permiten considerarla disponible para su realización. La accesibilidad expresa una evaluación condicionada de esa disponibilidad; no significa que la transformación haya sido seleccionada, planificada, intentada, ejecutada o realizada. En el modelo analítico actual, el espacio se representa como una función del estado del sistema y de las condiciones y restricciones pertinentes:
 
 \[
 T_{acc}=F(S,C,L)
@@ -81,7 +81,7 @@ Para cada transformación candidata puede definirse un predicado de accesibilida
 
 El predicado debe establecerse de manera independiente de los resultados posteriores. No sería válido definir una transformación como accesible simplemente porque observamos que tuvo éxito, ni concluir que estaba disponible porque el sistema acabó obteniendo un resultado favorable. Eso introduciría razonamiento retrospectivo y confundiría las condiciones de partida con lo que ocurrió después.
 
-El predicado expresa una condición de accesibilidad, pero la evidencia disponible puede no permitir evaluarla de forma concluyente. En la práctica, el análisis debe distinguir entre una transformación cuya accesibilidad se ha establecido, otra cuya falta de accesibilidad se ha establecido y una tercera cuya condición no puede determinarse con la información disponible. Esta última situación no equivale a asignar al predicado un valor de cero: indica que no se ha podido establecer si la condición se cumple. La ausencia de evidencia suficiente no debe interpretarse automáticamente como evidencia de ausencia de accesibilidad.
+El predicado expresa una condición binaria de accesibilidad para una transformación candidata y unas condiciones de evaluación especificadas: se cumple o no se cumple. Esta condición de verdad es distinta de la capacidad del analista para determinarla a partir de la evidencia disponible. Por ello, la evaluación puede concluir que la accesibilidad está establecida, que la falta de accesibilidad está establecida o que la situación es indeterminada. «Indeterminada» describe aquí el estado del conocimiento y los límites de la evidencia; no constituye un tercer valor de verdad del predicado ni equivale a asignarle cero. La ausencia de evidencia suficiente no debe interpretarse automáticamente como evidencia de ausencia de accesibilidad.
 
 ## 3.3 Accesibilidad condicional, contextual y temporal
 
