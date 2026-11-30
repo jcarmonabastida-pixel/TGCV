@@ -107,3 +107,55 @@ La ruta directa `g_A` sí materializa `ThetaAVContTruthBundle` desde las histori
 La fórmula del Analyzer/Evaluator es `r_N = sqrt(0.5 * sum_i(width_i^2) * ln(2/alpha))`, con `width_i=q_i*(1/p_i+1/(1-p_i))`. Para `q_i=1/N`, `p_i=0,5` y `alpha=0,05`, se reduce a `sqrt(8*ln(40)/N)`; N=738 es el menor entero que satisface el objetivo. La garantía depende de la independencia entre unidades y ausencia de interferencia declaradas en los perfiles DGP, pesos q_X fijos, propensiones correctas y observación completa bajo el resultado binario [0,1]. La independencia es una hipótesis del DGP, no un resultado empírico.
 
 Esta aceptación **no congela todavía** el roster candidato ni el diseño confirmatorio completo. M, R, MCSE de mundos externos, bancos de calibración/evaluación y preflight final permanecen abiertos. No autoriza generar bancos, calibrar, ejecutar Monte Carlo ni realizar ejecución científica. Las autorizaciones de la sección 6 permanecen sin cambios.
+
+
+## 8. Diseño confirmatorio directo θ_A — envelope aceptado, preespecificación aún no congelada (2026-11-30)
+
+El usuario aceptó el siguiente alcance acotado para la primera evaluación confirmatoria sintética del estimando directo `THETA_A_QX_GA_RCOMMON_VCONT`:
+
+### 8.1 Escenarios y verdad DGP
+
+Se conservan exactamente los cinco perfiles actuales de `build_theta_a_candidate_scenario_roster()`, sin ampliación:
+
+| Scenario ID | Clase esperada | Verdad DGP / condición |
+|---|---|---|
+| `THETA_A_POSITIVE_V1` | IDENTIFIED | θ_A=+0.5 |
+| `THETA_A_NULL_V1` | IDENTIFIED | θ_A=0 |
+| `THETA_A_NEGATIVE_V1` | IDENTIFIED | θ_A=−0.5 |
+| `THETA_A_ALTERNATIVE_COMMON_V1` | IDENTIFIED | θ_A=0 bajo vía alternativa |
+| `THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1` | NOT_IDENTIFIED | soporte objetivo fuera del soporte fuente; abstención `TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT` |
+
+Los escenarios positivo, alternativo y target-support comparten la familia base `THETA_A_INTERACTION_BASE_V1`; nulo y negativo mantienen familias propias. Por tanto, M=2 implica diez celdas escenario×mundo, pero ocho mundos base distintos: dos por cada una de las cuatro familias. La reutilización pareada de mundos dentro de la familia es intencional y conserva la validación del seed-bank protocol.
+
+### 8.2 Dimensionamiento y asignación
+
+- N=738 unidades fuente por mundo/escenario, **total entre ambos brazos**, no 738 por brazo.
+- M=2 mundos externos fijos por escenario.
+- R=1.000 asignaciones conjuntas independientes y con semillas diferenciadas por cada mundo fijo.
+- La semilla/identidad del mundo permanece constante a través de R; cada R recibe su propio randomization salt y S3 seed.
+- Confianza 95%; radio Hoeffding objetivo ≤0,20 en los cuatro escenarios identificados.
+- El escenario no identificado mantiene N=738 por comparabilidad, pero no recibe intervalo puntual.
+
+### 8.3 Interpretación de M y R
+
+El contrato de mundos externos será `FIXED_FINITE_SET`: los dos mundos constituyen un conjunto finito nombrado, no una muestra IID de una población de mundos. No se calculará MCSE inferencial ni se formularán intervalos/generalizaciones entre mundos. El promedio con igual peso de M=2 será exclusivamente descriptivo.
+
+La variabilidad de R se reportará dentro de cada mundo fijo, sin bootstrap: MCSE binomial `sqrt(p_hat*(1-p_hat)/R)` para proporciones y `sd(x_r)/sqrt(R)` para contribuciones continuas. Estas cantidades son condicionales al mundo fijo y no justifican inferencia sobre una población de mundos. El módulo nested M/R bootstrap queda expresamente excluido.
+
+Type-I error y power permanecen `NOT_DEFINED_NO_TEST_PROCEDURE`; no se afirmarán ni inferirán sin un procedimiento formal de contraste separado.
+
+### 8.4 Medición primaria y robustez
+
+El análisis primario usa S3 continuo por intervalos en modo `IDEAL_PERFECT_COMPLETE`. Missingness, censura, demora, medición imperfecta y demás degradaciones S3 se mantienen como pruebas adversariales/robustez separadas; no se mezclan con el estimando primario ni alteran su denominador.
+
+### 8.5 Reproducibilidad y límite de autorización
+
+- Namespace determinista aceptado: `C10S-THETA-A-CONFIRMATORY-V1`.
+- Baseline de código para la derivación de seeds y el DGP: `2ba8871dafde89da1943e052e3e2fb09073409e4`.
+- Se utilizará únicamente el banco `evaluation`; no se planifica banco de calibración ni ajuste/tuning previo.
+- El seed bank no se ha materializado ni hasheado. La derivación determinista será la del `build_theta_a_seed_bank()` vigente; el manifiesto deberá fijar todos los IDs, seeds, salts, hashes y la versión exacta antes del preflight.
+- El Run #880 (N=32/M=2/R=2) sigue siendo únicamente evidencia de integración de software, no ejecución del diseño N=738/M=2/R=1.000.
+
+**Pendiente para congelar la preespecificación completa:** reglas cuantitativas de decisión por métrica (incluida cualquier tolerancia de point-recovery) y materialización/hash del evaluation seed bank. El protocolo actual tiene registry de 16 métricas y reglas de denominador, pero no tiene targets confirmatorios ni point-recovery tolerance fijados. No se deben inventar resultados ni asignar umbrales por defecto.
+
+Esta aceptación del envelope **no modifica** las autorizaciones de la sección 6: no autoriza generar el seed bank, calibrar, ejecutar Monte Carlo, ejecutar el experimento científico, activar workflows ni promover a `main`.
