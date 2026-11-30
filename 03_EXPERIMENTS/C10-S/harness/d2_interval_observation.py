@@ -502,6 +502,9 @@ class D2IntervalSealer:
             assignment_context = tuple(getattr(candidate, field) for field in assignment_fields)
         if not all(isinstance(value, str) and value for value in assignment_context):
             raise ContractError("D2 evidence requires explicit assignment bundle/mechanism/q_X provenance")
+        kernel_hashes = {row["kernel_sha256"] for row in normalised}
+        if normalised and (len(kernel_hashes) != 1 or any(len(value) != 64 for value in kernel_hashes)):
+            raise ContractError("D2 interval evidence must bind one SHA-256 joint-kernel identity")
         manifest = {
             "run_id": candidate.run_id, "schema": SCHEMA,
             "sealer_version": self.version, "row_count": len(normalised),
@@ -518,6 +521,7 @@ class D2IntervalSealer:
             "q_x_sha256": assignment_context[3],
             "interval_count_per_unit": len(common_bounds),
             "interval_bounds": tuple(common_bounds),
+            "kernel_sha256": next(iter(kernel_hashes)) if kernel_hashes else None,
         }
         return SealedD2IntervalEvidence(
             candidate.run_id, tuple(normalised), manifest,
