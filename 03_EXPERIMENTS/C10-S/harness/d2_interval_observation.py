@@ -377,8 +377,8 @@ class D2IntervalSealer:
             if row["observation_status"] not in ("OBSERVED", "MISSING"):
                 raise ContractError("invalid D2 interval observation status")
             value = row["observed_compliance"]
-            if (row["observation_status"] == "MISSING") != (value is None):
-                raise ContractError("D2 interval observation value and missingness status disagree")
+            if (row["observation_status"] == "OBSERVED") != (type(value) is bool):
+                raise ContractError("only OBSERVED D2 interval rows may carry point compliance")
             if value is not None and type(value) is not bool:
                 raise ContractError("D2 interval compliance must be Boolean or missing")
             if type(row["interval_index"]) is not int or row["interval_index"] < 0:
