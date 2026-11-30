@@ -214,7 +214,8 @@ Tras el fallo del Run #46342227687, el usuario autoriza **una única ejecución 
 
 - Estado GitHub Actions: `completed / success`; job `Build and verify evaluation seed bank only` completado.
 - Rama: `research/c10-s-consolidation-draft`.
-- Commit del workflow y misión: `958420815c511d4273d3b89b6a3bd1be2604c38c`.
+- Commit del workflow ejecutado en Run #46342504124: `958420815c511d4273d3b89b6a3bd1be2604c38c`.
+- Commit posterior que incorporó este registro a la misión: `784855a852de8278007a5fa34db5172c606138fa`.
 - Baseline de código científico/protocolo: `2ba8871dafde89da1943e052e3e2fb09073409e4`.
 - Protocolo: `03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py`; Git blob `5076df64cb2c9a486d1855600699bcc1a824210e`; SHA-256 `bd18bd0110ea8f769427c1958af02bd44f47624a75c1cdb094532cb9b75df6da`.
 - Roster: cinco escenarios; N=738; M=2; R=1.000; namespace `C10S-THETA-A-CONFIRMATORY-V1`; `FIXED_FINITE_SET`.
