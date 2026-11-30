@@ -269,11 +269,15 @@ class ThetaACalibrationDGPFactory:
         # this particular fixture selects the identity emission for deterministic
         # pipeline checks. Error, missingness and censoring are exercised in
         # adversarial observation tests, not silently defaulted here.
-        vector_states = (
-            ((True, "ADMIT", "STANDARD"),),
-            ((True, "NO_ADMISSION", "STANDARD"),),
-            ((False, "NO_ADMISSION", "STANDARD"),),
-            ((False, "ADMIT", "STANDARD"),),
+        atomic_vectors = (
+            (True, "ADMIT", "STANDARD"),
+            (True, "NO_ADMISSION", "STANDARD"),
+            (False, "NO_ADMISSION", "STANDARD"),
+            (False, "ADMIT", "STANDARD"),
+        )
+        interval_paths = (
+            tuple((state,) for state in atomic_vectors)
+            + tuple((left, right) for left in atomic_vectors for right in atomic_vectors)
         )
         interval_kernel = tuple(
             IntervalS3KernelRow(
@@ -296,7 +300,7 @@ class ThetaACalibrationDGPFactory:
                     1.0,
                 ),),
             )
-            for left in vector_states for right in vector_states
+            for left in interval_paths for right in interval_paths
         )
         monitor = IntervalMonitorConfig(
             monitor_id="MONITOR-INTEGRATION",
