@@ -1,0 +1,85 @@
+name: C10-S theta_A read-only preflight launch
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/c10-s-theta-a-preflight-launch.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  c10s-theta-a-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Register workflow on main without running preflight
+        if: github.event_name == 'push'
+        run: echo "Registered. No preflight or scientific execution."
+
+      - name: Validate selected research branch
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]; then
+            echo "FAIL_CLOSED: select research/c10-s-consolidation-draft"
+            exit 1
+          fi
+
+      - name: Checkout selected research commit
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked EP-02 dependencies
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download frozen evaluation seed-bank artifact
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
+            -o "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+
+      - name: Verify frozen seed bank without scientific execution
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c10s-theta-a-preflight"
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
+            --output-dir "$RUNNER_TEMP/c10s-theta-a-preflight/unused-output" \
+            --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-preflight/preflight-report.json"
+
+      - name: Upload preflight report
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-theta-a-read-only-preflight-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
+          if-no-files-found: error
+          retention-days: 30
