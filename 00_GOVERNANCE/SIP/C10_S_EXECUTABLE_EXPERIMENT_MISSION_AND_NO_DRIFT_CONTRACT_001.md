@@ -603,3 +603,76 @@ This change is grounded in the repository's extant `c10-s-theta-a-preflight-laun
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.13 Accepted bounded-reference decision propagation and final read-only preflight (2026-11-30)
+
+The canonical main Decision Record
+`DEC-C10-S-THETAA-REF-001` is the governing exception for the first five-scenario
+theta_A confirmation. The scope remains exactly
+`BOUNDED_SYNTHETIC_REFERENCE_CASE`: five frozen scenarios; N=738; M=2 named
+fixed worlds; R=1,000 assignments per world; the existing evaluation bank;
+`THETA_A_QX_GA_RCOMMON_VCONT`; B1 scalar VCONT; and primary
+`IDEAL_PERFECT_COMPLETE` S3. No scenario, DGP parameter, estimator,
+denominator, seed, threshold or acceptance criterion is expanded or changed.
+
+The original evaluation seed-bank ZIP, original manifest and JSONL payload
+remain byte-identical and frozen. The external
+`harness/c10s_theta_a_decision_binding_v1.json` is the companion
+decision-bound seed-bank manifest. It binds the canonical decision ID and
+scope to the exact seed-bank artifact ID/run, ZIP/manifest/payload SHA-256
+hashes and row count, source baseline, runner/DGP/world-pipeline identities,
+confirmatory design and interpretation limits. This preserves the original
+bank hashes rather than rewriting the frozen artifact.
+
+The runner now propagates the complete validated binding into partition
+manifests and the final result manifest. The result manifest also records the
+governing decision identity/scope and explicit interpretation limits and
+synthetic stipulations: deterministic D2 and the all-true joint C_dep point
+mass are synthetic boundary conditions only; primary ideal S3 is a
+measurement stipulation, not validation; M=2 is descriptive only; no
+general Value, empirical calibration, transportability or causal
+`Delta T_acc -> Delta V` claim follows. AB-06/07 remain OPEN for broader
+material-system claims and are not additional requirements for this bounded
+synthetic experiment.
+
+The research implementation is pinned as follows:
+- Runner commit `3e1d66e229a4ec5eaf5e94238c1f94ddc8249236`, blob
+  `588aa3973510de5033832c46d01869d1c3b98844`.
+- Decision-binding sidecar blob
+  `053166ad0e6bd66deb5031a981c54234371ee94d`; validated sidecar SHA-256
+  `f1e5b85253297afee8f169811644d4a22a51c8d8ec639688063194f5f17a49a7`.
+- Result-manifest propagation regression test added to
+  `test_theta_a_confirmatory_runner.py`.
+- Historical AB reconciliation draft now explicitly records that its
+  pre-decision conflict interpretation is superseded for this exact bounded
+  run by the accepted main Decision Record.
+- Harness README documents the companion-manifest and result-manifest
+  provenance contract.
+
+Read-only technical validation on research commit
+`d79a107252edd89c49ef98e402c6c49327fa966e` completed as GitHub Actions Run
+`46358305177` — PASS:
+- 10/10 focused runner tests PASS, including result-manifest propagation,
+  exact decision/seed-bank binding and drift rejection;
+- false-by-default scientific authorization and six-partition workflow
+  structure checks PASS;
+- exact frozen evaluation seed-bank artifact downloaded and verified;
+- runner `--preflight-only` PASS, reporting 10,000 rows, five scenarios,
+  N=738, M=2, R=1,000 and six base-world identities;
+- uploaded read-only report artifact ID `15349311892`, digest
+  `sha256:16a97e58db0010c25f5a0d0420b439c1fd75eaf0b27fd6db0cb5d73bf470f0f9`.
+
+This run executed no world generation, assignment, Analyzer/Evaluator
+replication, calibration, Monte Carlo or scientific analysis. It is a
+technical/preflight PASS only. The original seed bank is not regenerated or
+modified. Main remains unchanged by these research implementation commits.
+
+**Current state:** bounded design, implementation and decision/seed-bank/result
+provenance reconciled; read-only technical validation and preflight PASS;
+confirmatory assignment execution remains NOT AUTHORIZED. A separate explicit
+scientific-execution authorization is still required.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
