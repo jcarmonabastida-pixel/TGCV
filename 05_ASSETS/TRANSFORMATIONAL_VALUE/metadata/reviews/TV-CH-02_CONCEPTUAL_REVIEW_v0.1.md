@@ -13,8 +13,8 @@ The review covers the complete paired chapter, sections §2.1–§2.9, including
 
 | Language | Canonical manuscript | Reviewed blob SHA |
 |---|---|---|
-| Spanish | `book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md` | `016f7bb6ec08f99de5939e22ae65564c135d4585` |
-| English | `book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md` | `c1a148a756372099a30603d665aed825a6da01de` |
+| Spanish | `book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md` | `da84cdd5aa232eb7bc2a7610b27b2be4da8867c5` |
+| English | `book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md` | `ded8e4284d55336fa8dcac5434334f0920f6b018` |
 
 Governing editorial sources reviewed:
 - `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md` (v0.7)
@@ -136,9 +136,9 @@ The earlier wording treated the function or set of functions examined as a “fu
 |---|---|---|---|
 | CR-01 | Option C adopted by author | Integrated in ES, EN, TOC and §2.9 | Verified by post-write retrieval on 2026-11-30 |
 | CR-02 | Clarification accepted and integrated | ES and EN §§2.4, 2.8 and §2.9 synthesis | Verified by post-write retrieval on 2026-11-30 |
-| CR-03 | Author confirmation recommended | Not started | Not applicable |
+| CR-03 | Author decision accepted: functional scope | ES and EN §2.7 | Verified by post-write retrieval on 2026-11-30 |
 
-The author decision authorises integration of Option C. The original rationale is retained above; the decision and verification status are recorded below.
+The author decisions for CR-01, CR-02 and CR-03 are integrated. Their original rationales and decision records are retained above; the integration and verification status is summarised in the table.
 
 ## 7. Governing status statement
 
@@ -171,4 +171,4 @@ This record establishes that the author decisions for CR-01, CR-02 and CR-03 hav
 
 **Integration scope:** Spanish and English §2.7 subsection heading, definition and closing paragraph.
 
-**Post-write verification:** pending retrieval of the updated manuscripts and this review record.
+**Post-write verification:** both updated manuscripts and this review record were retrieved after integration. The Spanish and English headings and definitions were checked; the former terms “escala funcional” and “functional scale” no longer occur in the respective manuscripts.
