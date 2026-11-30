@@ -332,7 +332,14 @@ def materialize_c10s_complete_world(
         raise ContractError("prebuilt structural pairs do not cover the exact world unit×Z roster")
     reachability.validate(world)
     trajectories.validate(world, reachability, reach_config)
-    need_truth = materialize_need_prez_truth(world, need_pre_z_stipulations)
+    need_truth_fingerprint = digest((
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        need_pre_z_stipulations,
+    ))
+    need_truth = _cached_static_component(
+        static_component_cache, "need_pre_z_truth", need_truth_fingerprint,
+        lambda: materialize_need_prez_truth(world, need_pre_z_stipulations),
+    )
     expected_d2 = {(unit.unit_id, z) for unit in world.units for z in (0, 1)}
     if set(d2_histories_by_unit_z) != expected_d2:
         raise ContractError("D2 EventHistory inputs must cover every world unit × Z potential exactly")
@@ -345,7 +352,14 @@ def materialize_c10s_complete_world(
     ):
         raise ContractError("D2 EventHistory identity differs from its exact world/unit/Z potential")
     d2_truth = builder.evaluate_complete_vcont_truth(world, d2_histories_by_unit_z, grid)
-    structural_deltas = evaluate_d2_structural_deltas(world, structural_pairs)
+    structural_delta_fingerprint = digest((
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        structural_pairs,
+    ))
+    structural_deltas = _cached_static_component(
+        static_component_cache, "d2_structural_deltas", structural_delta_fingerprint,
+        lambda: evaluate_d2_structural_deltas(world, structural_pairs),
+    )
 
     target_q_x = tuple(theta_a_q_x) if theta_a_q_x is not None else world.q_x
     target_unit_ids = theta_a_unit_id_by_history or {
@@ -566,7 +580,8 @@ def materialize_c10s_complete_world_from_dgp(
         trajectory_fingerprint = digest((
             prebuilt_world.world_id, prebuilt_world.world_version,
             prebuilt_world.dgp_id, prebuilt_world.dgp_version,
-            reach_config, trajectory_config,
+            structural_config, reach_config, trajectory_config,
+            digest(reachability),
         ))
         trajectory_bundle = _cached_static_component(
             static_component_cache, "d2_potential_trajectories",
