@@ -105,13 +105,6 @@ There may not be enough information to answer every question. In that case, iden
 
 Change, action, operation and transformation are not interchangeable terms. Distinguishing them makes it possible to describe what happens, what the system does and what modification has occurred without confusing observation, activity and outcome. This precision prepares the analysis of states and the transitions between them, addressed in the next section.
 
-## References
-
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
-
-These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
 
 ## 2.2 States and transitions
 
@@ -172,3 +165,76 @@ The table is not a hydraulic model and does not demonstrate that reconfiguration
 ### Key idea
 
 A state is a selective, situated description of a system's condition; a transition expresses the passage between two comparable states. Distinguishing these concepts makes it possible to describe what changed without confusing observation with causal explanation. The next section uses this foundation to specify more precisely the initial conditions, the operation and the resulting state of a transformation.
+
+## References
+
+- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
+- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
+
+These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
+
+## 2.3 Transformation descriptions: starting conditions, operation and resulting state
+
+Describing a transformation requires more than stating that a system has changed. It is necessary to define the starting situation, the modification being examined and the situation obtained afterwards. This structure makes it possible to communicate a transformation precisely enough to analyse it, compare it with others or investigate how it occurred. Its first purpose is to make explicit what is being compared and what is considered to have changed; it does not replace an explanation of mechanisms or establish causality by itself.
+
+### Starting conditions: where the system begins
+
+Starting conditions describe the relevant situation of the system before the transformation under consideration. They include the state of the elements involved, the configuration of their relationships, available resources and environmental conditions that may affect the modification.
+
+In the supply-network example, if the subject is diverting flow through an alternative route, the starting conditions might include the main route being in service, the availability of the alternative route, valve positions, the pumping regime and demand conditions. It is not necessary to describe every aspect of the network: the description should select those that help explain the transformation being analysed.
+
+Known starting conditions should be distinguished from those that are assumed or have not been observed. A rigorous description must not fill information gaps with invented values or present an inference as an established fact. When a relevant condition is unknown, that uncertainty should be stated.
+
+### Operation or process of modification
+
+In this context, the operation describes the activity or set of activities through which the modification under consideration is produced—or attempted. It may include actors' actions, component behaviour, control sequences, resource exchanges and coordination between elements.
+
+In the example, the modification may involve isolating the affected pipeline, operating particular valves, adjusting pumping and routing flow through an alternative path. The order of these activities may be recorded when known and relevant, but the description should not assume that every transformation follows a linear sequence or that every planned action was actually carried out.
+
+It is also important to separate the planned operation from the operation that was actually performed. A manoeuvre plan or control command expresses what was intended; execution records and observations help establish which activities took place. If such evidence is unavailable, the distinction should remain open.
+
+### Resulting state: what situation is obtained
+
+The resulting state describes the system's situation after the modification under examination, using criteria comparable with those used for the initial description. It should make it possible to identify which properties, relationships or configurations changed, which remained and which aspects cannot be determined.
+
+In the supply network, the resulting state might show the main route isolated, the alternative route in service and a different distribution of flow. It may also include pressure conditions, equipment availability or continuity of service, provided those aspects fall within the scope of the description and information is available to characterise them.
+
+The resulting state should not be assumed to match the desired state. The transformation may have been only partially completed, may have produced effects different from those intended or may have left the system in a transitional condition. It is therefore useful to distinguish the observed result from the objective that motivated the intervention.
+
+### A minimum description structure
+
+As a practical guide, a transformation description can be organised around the following elements:
+
+| Element | What it should specify | Guiding question |
+|---|---|---|
+| System and scope | The system, subsystem or element considered and relevant boundaries | Which part of the system is being described? |
+| Starting conditions | Relevant state and conditions before the modification | From what situation does it begin? |
+| Modification under consideration | The property, relationship or configuration intended to change or observed to have changed | What changes? |
+| Operation or process | Relevant activities and actions, distinguishing planned from executed | How was the modification attempted or brought about? |
+| Resulting state | Subsequent situation described using comparable criteria | What situation was obtained? |
+| Evidence and limitations | Available observations, uncertainties and undetermined aspects | What is known and what remains uncertain? |
+
+This structure is deliberately descriptive. By itself, it does not establish that the operation was the sole cause of the resulting state or that the transformation was effective. Such conclusions require further analysis appropriate to the system and the question.
+
+### Comparing what was intended, executed and observed
+
+In practice, three descriptions may differ and should be kept separate:
+
+- **Intended transformation:** the modification that is desired or planned.
+- **Executed transformation:** the modification actually carried out through actions and operations.
+- **Observed transformation:** the modification that can be established from the available observations and records.
+
+The three may coincide, but they do not necessarily do so. An intervention may be planned but not executed; it may be carried out incompletely; or a modification may have occurred that available instruments cannot observe in sufficient detail. Conversely, an observed difference does not by itself identify the operation that produced it.
+
+In the supply network, an operator may plan to divert the flow, but a valve may fail to respond to the command. The operation performed will then differ from the planned one, and the resulting state may not match the expected state. It is also possible for reconfiguration to be completed while available measurements are insufficient to confirm all its effects. The description should reflect these differences rather than reducing them to a single statement of success or failure.
+
+### Limits of the description
+
+A clear description is a necessary condition for reasoning about a transformation, but it does not resolve every question. On its own, it does not determine which mechanism explains the change, which conditions were indispensable, whether the system had sufficient capability to perform it or whether the modification produced an improvement.
+
+Nor does it automatically establish that the transformation was accessible before it was executed, that it was selected from among alternatives or that it generated value. Those questions require specific concepts, criteria and analyses developed elsewhere in the book.
+
+### Key idea
+
+A transformation is described by comparing starting conditions with the resulting state and identifying the modification and the operation associated with it. Separating what was intended, executed and observed avoids confusing intention, activity and outcome, while making the limits of available information explicit. The next section addresses system capabilities and the possibility of performing transformations.
