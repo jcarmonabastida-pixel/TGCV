@@ -676,3 +676,22 @@ scientific-execution authorization is still required.
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.14 Confirmatory partition runtime and interruption-recovery correction — implementation only (2026-11-30)
+
+After confirmatory Run `46361098929` was cancelled at the 180-minute job limit before any partition completed, the research implementation was corrected without changing the frozen estimand, DGP, seed bank, five scenarios, N=738, M=2, R=1,000, S3 primary condition, denominators, decision thresholds or interpretation limits.
+
+**Deterministic DGP reuse:** the partition-local `ThetaACalibrationDGPFactory` cache is now passed into the complete-world materializer. Exact input fingerprints guard reuse of invariant components across R: Need_preZ truth, D2 structural deltas, D2 potential trajectories, D2 EventHistory potentials, g_A structural potentials, g_A Reach, g_A potential trajectories and g_A EventHistory potentials. R-specific assignment randomization, run identity, S3 seeds/observations, sealing, Analyzer and Evaluator remain per assignment. Cached EventHistory objects are rebound to the current run/history identity, with transition IDs recomputed under the existing canonical history-ID digest rule; the functional state path and causal provenance are preserved. Per-component build/hit counts are recorded in each partition manifest.
+
+**Recoverable partition checkpoints:** each partition now appends replicate records incrementally, flushes/fsyncs them, and atomically updates a checkpoint manifest every 25 completed records (and after the first). The checkpoint binds the exact partition, decision sidecar, frozen seed-bank identity, source commit, committed byte length and SHA-256. A resumed run truncates any uncommitted tail and resumes only after all identities, record hashes, keys and counts validate. A changed source commit, seed bank, decision binding or partition identity is rejected. The workflow attempts to upload the latest checkpoint even when the partition step fails/cancels; an optional `resume_from_run_id` input retrieves the corresponding previous partition artifact. The six existing world-family×M partitions and max-parallel six remain unchanged.
+
+Regression tests were added for (a) deterministic component reuse with distinct run identities and unchanged functional histories, and (b) identity-bound recovery after an interrupted partition. The workflow's main-branch copy received only the optional dispatch-input declaration needed to expose the resume field; no scientific implementation or seed-bank artifact was promoted to main.
+
+**Status:** implementation and regression tests WRITTEN — NOT YET EXECUTED. No technical test, preflight, world generation, assignment, Analyzer/Evaluator replication, aggregation or scientific execution was performed as part of this correction. The cancelled Run `46361098929` remains incomplete and contributes no confirmatory result. The original frozen evaluation seed-bank ZIP, manifest and payload remain unchanged. No AB-06/07 requirements were added to this bounded synthetic experiment.
+
+Next operation: obtain the specific technical-test authorization required by the current execution boundary, run the focused cache/checkpoint regressions and existing C10-S integration suite, audit exact output equivalence and workflow syntax, and only then consider a new separately authorized scientific dispatch.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
