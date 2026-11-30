@@ -34,7 +34,7 @@ class D2ITTZEvaluation:
 class D2ITTZEvaluator:
     """The only component in this lane allowed to inspect reserved D2 truth."""
 
-    version = "c10s-d2-ittz-evaluator-0.4"
+    version = "c10s-d2-ittz-evaluator-0.5"
 
     def evaluate(
         self,
@@ -112,6 +112,9 @@ class D2ITTZEvaluator:
                 contract.assignment_bundle_sha256, contract.assignment_mechanism_id,
                 contract.assignment_mechanism_version, contract.q_x_sha256):
             raise ContractError("D2 sealed assignment provenance differs from independent analysis contract")
+        if (manifest.get("kernel_sha256"), manifest.get("measurement_mode")) != (
+                contract.kernel_sha256, contract.measurement_mode):
+            raise ContractError("D2 sealed S3 kernel/mode differs from independent measurement contract")
         if any((row.get("grid_id"), row.get("grid_version"),
                 row.get("monitor_id"), row.get("monitor_version")) != (
                 contract.grid_id, contract.grid_version,
@@ -133,7 +136,8 @@ class D2ITTZEvaluator:
                 or not isinstance(manifest.get("interval_count_per_unit"), int)
                 or manifest.get("interval_count_per_unit") < 1
                 or not all(isinstance(manifest.get(key), str) and manifest.get(key)
-                           for key in ("grid_id", "grid_version", "monitor_id", "monitor_version"))):
+                           for key in ("grid_id", "grid_version", "monitor_id", "monitor_version",
+                                       "kernel_sha256", "measurement_mode"))):
             raise ContractError("D2 sealed manifest does not describe the complete randomized roster and observed interval subset")
         if (evidence.run_id != truth.run_id
                 or (manifest.get("grid_id"), manifest.get("grid_version"))
@@ -190,16 +194,17 @@ class D2ITTZEvaluator:
                     ) for row in ordered):
                 raise ContractError("D2 interval rows disagree on history or randomized assignment")
             if any(row["coverage_mode"] != "CONTINUOUS_EVENT_COVERAGE"
-                   or row["observation_status"] not in ("OBSERVED", "MISSING")
-                   or ((row["observation_status"] == "MISSING") != (row["observed_compliance"] is None))
-                   or (row["observation_status"] == "OBSERVED"
-                       and type(row["observed_compliance"]) is not bool)
+                   or row["observation_status"] not in ("OBSERVED", "MISSING", "DELAYED", "INVALID")
+                   or ((row["observation_status"] == "OBSERVED") != (type(row["observed_compliance"]) is bool))
                    for row in ordered):
                 raise ContractError("D2 interval observations violate strict S3 missingness/value semantics")
             # Independently reconstruct DEC-C10-100's equal-weight
             # interval mean, preserving [0,1] completion for missing slots.
             successes = sum(row["observed_compliance"] is True for row in ordered)
-            missing = sum(row["observation_status"] == "MISSING" for row in ordered)
+            # MISSING, DELAYED and INVALID remain distinct in sealed S3,
+            # but all are unavailable for strict point compliance and enter
+            # the same conservative [0,1] completion envelope.
+            missing = sum(row["observation_status"] != "OBSERVED" for row in ordered)
             n_intervals = len(ordered)
             y_lower = successes / n_intervals
             y_upper = (successes + missing) / n_intervals
@@ -227,26 +232,41 @@ class D2ITTZEvaluator:
         mu_upper = [sum(w * hi for w, lo, hi in values) for values in arm_terms]
         expected_lower = mu_lower[1] - mu_upper[0]
         expected_upper = mu_upper[1] - mu_lower[0]
-        if missing_interval_count or expected_missing_unit_ids:
-            expected_identification = "PARTIALLY_IDENTIFIED"
+        measurement_mode = manifest.get("measurement_mode")
+        if measurement_mode == "IMPERFECT_UNCALIBRATED":
+            # Uncalibrated error can affect apparently observed vector values;
+            # interval-completion bounds cannot repair that identification gap.
+            expected_identification = "INDETERMINATE"
             expected_estimate = None
-            reasons = []
-            if expected_missing_unit_ids:
-                reasons.append("UNIT_NONRESPONSE")
-            if missing_interval_count:
-                reasons.append("INTERVAL_MISSINGNESS")
-            expected_reason = "_AND_".join(reasons) + "_PREVENTS_STRICT_VCONT_POINT_RECOVERY"
+            expected_lower, expected_upper = -1.0, 1.0
+            expected_reason = "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED"
+            expected_bound_scope = "NO_POINT_IDENTIFICATION_UNDER_UNCALIBRATED_MEASUREMENT"
+        elif measurement_mode == "IDEAL_PERFECT_COMPLETE":
+            if missing_interval_count or expected_missing_unit_ids:
+                expected_identification = "PARTIALLY_IDENTIFIED"
+                expected_estimate = None
+                reasons = []
+                if expected_missing_unit_ids:
+                    reasons.append("UNIT_NONRESPONSE")
+                if missing_interval_count:
+                    reasons.append("INTERVAL_MISSINGNESS")
+                expected_reason = "_AND_".join(reasons) + "_PREVENTS_STRICT_VCONT_POINT_RECOVERY"
+                expected_bound_scope = "REALIZED_HT_MEASUREMENT_COMPLETION"
+            else:
+                expected_identification = "IDENTIFIED"
+                expected_estimate = mu_lower[1] - mu_lower[0]
+                expected_reason = ""
+                expected_bound_scope = "NONE"
         else:
-            expected_identification = "IDENTIFIED"
-            expected_estimate = mu_lower[1] - mu_lower[0]
-            expected_reason = ""
+            raise ContractError("D2 evaluator requires an explicit supported S3 measurement mode")
         if (result.identification != expected_identification
                 or not math.isclose(result.lower_bound, expected_lower,
                                     rel_tol=1e-10, abs_tol=1e-12)
                 or not math.isclose(result.upper_bound, expected_upper,
                                     rel_tol=1e-10, abs_tol=1e-12)
                 or result.point_estimate != expected_estimate
-                or result.abstention_reason != expected_reason):
+                or result.abstention_reason != expected_reason
+                or result.bound_scope != expected_bound_scope):
             raise ContractError("D2 Analyzer identification status/measurement bounds do not reproduce independently from sealed S3")
         # Recompute the assignment-bundle digest independently. The Analyzer
         # only sees the opaque digest; the Evaluator verifies its full contents.
@@ -376,8 +396,16 @@ class D2ITTZEvaluator:
                 else "CORRECT_ABSTENTION_MEASUREMENT_INCOMPLETE"
             )
         elif result.identification == "INDETERMINATE":
-            if result.point_estimate is not None or not result.abstention_reason:
-                raise ContractError("indeterminate ITT-Z result must abstain explicitly")
+            if (measurement_mode != "IMPERFECT_UNCALIBRATED"
+                    or result.point_estimate is not None
+                    or result.lower_bound != -1.0 or result.upper_bound != 1.0
+                    or result.abstention_reason != "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED"
+                    or result.bound_scope != "NO_POINT_IDENTIFICATION_UNDER_UNCALIBRATED_MEASUREMENT"
+                    or any(value is not None for value in (
+                        result.randomization_lower_bound, result.randomization_upper_bound,
+                        result.hoeffding_radius, result.randomization_confidence_level,
+                    ))):
+                raise ContractError("indeterminate ITT-Z result does not reproduce the uncalibrated S3 abstention contract")
             error, covers = None, None
             correct = True
             disposition = "CORRECT_ABSTENTION_SUPPORT_INCOMPLETE"
