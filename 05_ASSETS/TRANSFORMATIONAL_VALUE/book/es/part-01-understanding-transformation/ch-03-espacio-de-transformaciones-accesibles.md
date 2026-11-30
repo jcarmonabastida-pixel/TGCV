@@ -84,7 +84,9 @@ El predicado expresa una condición de accesibilidad, pero la evidencia disponib
 
 La accesibilidad no es una propiedad absoluta de una transformación considerada al margen del sistema. Se establece en relación con un estado o configuración, unas condiciones contextuales y unas restricciones y condiciones operativas determinadas. Por ello, una misma transformación candidata puede ser accesible en una configuración y no serlo en otra.
 
-La dimensión temporal forma parte de esta evaluación. Las condiciones relevantes pueden cambiar, y una transformación que hoy está disponible puede dejar de estarlo —o suceder lo contrario— cuando cambian el estado del sistema, el contexto o las condiciones operativas. La secuencia siguiente organiza esta relación temporal sin presuponer una dinámica universal:
+La dimensión temporal forma parte de esta evaluación. Las condiciones relevantes pueden cambiar, y una transformación que hoy está disponible puede dejar de estarlo —o suceder lo contrario— cuando cambian el estado del sistema, el contexto o las condiciones operativas.
+
+Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
 
 \[
 (S_t,C_t,L_t)\rightarrow T_{acc,t}
@@ -99,14 +101,6 @@ T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
 \]
 
 Esta secuencia representa una organización analítica de las observaciones, no una dinámica universal ni una afirmación de que toda transición de estado proceda exclusivamente de una transformación realizada dentro del sistema. Los cambios contextuales y las condiciones externas también pueden modificar el espacio accesible.
-
-Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
-
-
-
-Esta secuencia representa una organización analítica de las observaciones, no una dinámica universal ni una afirmación de que toda transición de estado proceda exclusivamente de una transformación realizada dentro del sistema. Los cambios contextuales y las condiciones externas también pueden modificar el espacio accesible.
-
-Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
 
 ## 3.4 Capacidad, recursos, conocimiento y preparación operativa
 
