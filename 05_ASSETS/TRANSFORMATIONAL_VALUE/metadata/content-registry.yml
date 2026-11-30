@@ -1,6 +1,24 @@
 schema_version: 0.1
 book: transformational-value
 content:
+  - content_id: TV-CH-02
+    content_type: chapter
+    title:
+      es: "La transformación como capacidad del sistema"
+      en: "Transformation as a System Capability"
+    paths:
+      es: book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md
+      en: book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md
+    status:
+      es: draft
+      en: draft
+    glossary_terms:
+      - TV-TERM-007
+      - TV-TERM-008
+    references:
+      - TV-REF-007
+      - TV-REF-008
+      - TV-REF-009
   - content_id: TV-CH-01
     content_type: chapter
     title:
