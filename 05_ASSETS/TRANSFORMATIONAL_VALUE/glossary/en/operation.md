@@ -5,7 +5,7 @@ title: "operation"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,5 +20,6 @@ license: null
 
 # operation
 
-An organised activity through which a system performs a function or provides a service, integrating actions, resources, elements and relationships coordinated under specified conditions.
+It is organised system activity that may integrate several actions and resources. It may maintain existing conditions or produce changes; it is not itself equivalent to the resulting transformation.
 
+**Key distinction:** An isolated action may form part of an operation; describing the operation does not automatically identify all modifications produced.

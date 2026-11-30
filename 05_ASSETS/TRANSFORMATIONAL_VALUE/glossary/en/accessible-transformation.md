@@ -5,7 +5,7 @@ title: "accessible transformation"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,5 +20,6 @@ license: null
 
 # accessible transformation
 
-A candidate transformation that, under a specified system state and specified contextual conditions, constraints, resources and operating conditions, satisfies an explicit accessibility criterion and is available for realisation. Accessibility is assessed independently of subsequent selection, planning, attempt, execution and outcomes.
+It is a candidate transformation that satisfies an explicit criterion under specified conditions. The condition is assessed independently of what is subsequently selected, attempted, executed or achieved.
 
+**Key distinction:** Accessibility does not imply selection or realisation; insufficient evidence produces an undetermined state of knowledge, not an automatic assignment of inaccessibility.

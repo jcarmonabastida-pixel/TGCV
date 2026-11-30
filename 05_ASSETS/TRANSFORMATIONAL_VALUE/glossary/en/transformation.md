@@ -5,7 +5,7 @@ title: "transformation"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,5 +20,6 @@ license: null
 
 # transformation
 
-A modification of the state, configuration or a relevant condition of the system of interest, described by comparing an initial situation with a resulting one. It does not by itself imply intention, desirability, complete execution or value creation.
+It refers to an identifiable system modification described by comparing an initial and a resulting situation. It is not synonymous with any observed change, action or operation.
 
+**Key distinction:** It does not imply that the outcome is desired, beneficial, permanent or value-creating.

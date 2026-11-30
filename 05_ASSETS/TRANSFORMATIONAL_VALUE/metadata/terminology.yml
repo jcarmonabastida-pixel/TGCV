@@ -555,9 +555,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir cambio con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "Distinguish it from a system transformation: it may affect an element or the environment and does not imply a system action or identify its cause."
       en:
-        - "Do not conflate change with related concepts; preserve the distinction established in the source chapter."
+        - "Una diferencia entre situaciones no demuestra por sí sola que el sistema se haya transformado ni explica la causa del cambio."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -582,9 +582,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir acción con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "An action describes activity by an actor or element, not a system outcome. It may not be executed or may fail to produce the expected effect; several actions may be integrated into an operation."
       en:
-        - "Do not conflate action with related concepts; preserve the distinction established in the source chapter."
+        - "No equivale a una operación organizada ni garantiza que se produzca una transformación."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -609,9 +609,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir operación con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "It is organised system activity that may integrate several actions and resources. It may maintain existing conditions or produce changes; it is not itself equivalent to the resulting transformation."
       en:
-        - "Do not conflate operation with related concepts; preserve the distinction established in the source chapter."
+        - "Una acción aislada puede formar parte de una operación; describir la operación no identifica automáticamente todas las modificaciones producidas."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -636,9 +636,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir transformación con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "It refers to an identifiable system modification described by comparing an initial and a resulting situation. It is not synonymous with any observed change, action or operation."
       en:
-        - "Do not conflate transformation with related concepts; preserve the distinction established in the source chapter."
+        - "No implica que el resultado sea deseado, beneficioso, permanente o creador de valor."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 2, §§2.1–2.3; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §§2.1–2.3; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -663,9 +663,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir estado del sistema con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "It is a selective, purpose-dependent description, not a complete representation of the system. It must be distinguished from observations used to understand it; an unknown value is not equivalent to zero."
       en:
-        - "Do not conflate system state with related concepts; preserve the distinction established in the source chapter."
+        - "El estado describe la situación analizada; los datos y registros son evidencia sobre esa situación, no el estado mismo."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -690,9 +690,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir transición con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "It expresses the passage between states described using comparable criteria. It does not automatically identify the mechanism or cause that produced the passage."
       en:
-        - "Do not conflate transition with related concepts; preserve the distinction established in the source chapter."
+        - "Una secuencia temporal de estados no demuestra por sí sola causalidad."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -717,9 +717,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir transformación candidata con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "It is an analytical object formulated with sufficient specificity. Identifying it does not demonstrate technical feasibility, possibility under specified conditions or accessibility."
       en:
-        - "Do not conflate candidate transformation with related concepts; preserve the distinction established in the source chapter."
+        - "No debe confundirse una alternativa formulada con una transformación que el sistema pueda realizar en las condiciones consideradas."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 3, §3.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 3, §3.1; link to this canonical definition and preserve the distinction in subsequent uses."
@@ -744,9 +744,9 @@ terms:
       review_status: pending
     avoid_or_distinctions:
       es:
-        - "No confundir transformación accesible con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+        - "It is a candidate transformation that satisfies an explicit criterion under specified conditions. The condition is assessed independently of what is subsequently selected, attempted, executed or achieved."
       en:
-        - "Do not conflate accessible transformation with related concepts; preserve the distinction established in the source chapter."
+        - "Accesibilidad no implica selección ni realización; además, la falta de evidencia suficiente produce un estado de conocimiento indeterminado, no una asignación automática de inaccesibilidad."
     first_use_guidance:
       es: "Introducir y explicar en Chapter 3, §3.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 3, §3.2; link to this canonical definition and preserve the distinction in subsequent uses."

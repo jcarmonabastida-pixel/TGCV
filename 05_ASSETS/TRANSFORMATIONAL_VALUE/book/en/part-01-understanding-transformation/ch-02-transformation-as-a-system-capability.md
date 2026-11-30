@@ -126,7 +126,7 @@ Change, action, operation and transformation are not interchangeable terms. Dist
 
 ### Describing a system through states
 
-To understand how a system changes, it is useful to describe its situation at a particular moment or over a defined interval. In this chapter, a *state* is such a description, constructed from the properties, conditions, relationships and configurations that are relevant to the analysis.
+To understand how a system changes, it is useful to describe its situation at a particular moment or over a defined interval. In this chapter, a [*state*](../../../glossary/en/system-state.md) is such a description, constructed from the properties, conditions, relationships and configurations that are relevant to the analysis.
 
 A state is not a complete representation of everything that exists in the system. It is an explicit selection of aspects that helps answer a question. In a water-supply network, for example, it may be useful to describe which reservoirs are operating, which pumps are available, how particular valves are configured, what flows are present and what pressure levels are observed. A different problem may require other properties, such as water quality, energy consumption or maintenance condition.
 

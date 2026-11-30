@@ -5,7 +5,7 @@ title: "transformación candidata"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,5 +20,6 @@ license: null
 
 # transformación candidata
 
-Descripción suficientemente concreta de un posible cambio en el sistema, formulada como objeto de análisis para determinar su viabilidad o accesibilidad. Su condición de candidata no demuestra que el sistema pueda realizarla ni que esté disponible para su realización.
+Es un objeto de análisis formulado con suficiente concreción. Su identificación no demuestra viabilidad técnica, posibilidad bajo condiciones especificadas ni accesibilidad.
 
+**Distinción clave:** No debe confundirse una alternativa formulada con una transformación que el sistema pueda realizar en las condiciones consideradas.

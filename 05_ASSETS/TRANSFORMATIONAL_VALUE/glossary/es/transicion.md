@@ -5,7 +5,7 @@ title: "transición"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,5 +20,6 @@ license: null
 
 # transición
 
-Paso de una situación descrita como un estado del sistema a otra descrita mediante criterios comparables. Expresa la relación entre los estados, pero no explica automáticamente por qué ocurrió ni demuestra por sí sola causalidad.
+Expresa el paso entre estados descritos con criterios comparables. No identifica automáticamente el mecanismo o la causa que produjo el paso.
 
+**Distinción clave:** Una secuencia temporal de estados no demuestra por sí sola causalidad.

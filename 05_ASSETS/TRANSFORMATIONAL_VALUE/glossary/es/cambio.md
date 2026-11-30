@@ -5,7 +5,7 @@ title: "cambio"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,5 +20,6 @@ license: null
 
 # cambio
 
-Diferencia entre dos momentos o situaciones comparables en una propiedad, condición, relación o configuración del sistema, de uno de sus elementos o de su entorno.
+Diferenciarlo de una transformación del sistema: puede afectar a un elemento o al entorno y no implica una acción del sistema ni identifica su causa.
 
+**Distinción clave:** Una diferencia entre situaciones no demuestra por sí sola que el sistema se haya transformado ni explica la causa del cambio.
