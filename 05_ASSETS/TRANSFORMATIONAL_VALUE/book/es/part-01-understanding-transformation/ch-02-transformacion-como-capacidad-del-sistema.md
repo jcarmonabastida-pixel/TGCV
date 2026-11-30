@@ -105,13 +105,6 @@ No siempre habrá información suficiente para responder a todas las preguntas. 
 
 Cambio, acción, operación y transformación no son términos intercambiables. Distinguirlos permite describir qué sucede, qué hace el sistema y qué modificación se ha producido sin confundir observación, actividad y resultado. Esta precisión prepara el análisis de los estados y las transiciones entre ellos, que se aborda en la siguiente sección.
 
-## Referencias
-
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
-
-Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.
 
 ## 2.2 Estados y transiciones
 
@@ -172,3 +165,76 @@ La tabla no constituye un modelo hidráulico ni demuestra que la reconfiguració
 ### Idea clave
 
 Un estado es una descripción selectiva y situada de la condición de un sistema; una transición expresa el paso entre dos estados comparables. Distinguir ambos conceptos permite describir qué ha cambiado sin confundir la observación con su explicación causal. La siguiente sección utilizará esta base para especificar con mayor precisión las condiciones iniciales, la operación y el estado resultante de una transformación.
+
+## Referencias
+
+- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
+- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
+
+Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.
+
+## 2.3 Descripción de transformaciones: condiciones iniciales, operación y estado resultante
+
+Describir una transformación requiere algo más que señalar que un sistema ha cambiado. Es necesario delimitar la situación de partida, la modificación examinada y la situación obtenida después. Esta estructura permite comunicar la transformación con precisión para analizarla, compararla o investigar cómo se produjo. Su primera función es hacer explícito qué se compara y qué se considera que ha cambiado; no sustituye la explicación de los mecanismos ni demuestra por sí misma una relación causal.
+
+### Condiciones iniciales: desde dónde parte el sistema
+
+Las condiciones iniciales describen la situación relevante del sistema antes de la transformación. Incluyen el estado de los elementos implicados, la configuración de sus relaciones, los recursos disponibles y las condiciones del entorno que puedan afectar a la modificación.
+
+En la red de suministro, si se estudia el desvío de caudal por una ruta alternativa, las condiciones iniciales podrían incluir la ruta principal en servicio, la disponibilidad de la ruta alternativa, las posiciones de las válvulas, el régimen de bombeo y las condiciones de demanda. No es necesario describir todos los aspectos de la red: deben seleccionarse los que permiten comprender la transformación examinada.
+
+Conviene distinguir las condiciones conocidas de aquellas que se suponen o no se han podido observar. Una descripción rigurosa no debe completar lagunas con valores inventados ni presentar como hecho una condición inferida. Cuando una condición relevante es desconocida, esa incertidumbre debe quedar indicada.
+
+### Operación o proceso de modificación
+
+La operación describe la actividad o conjunto de actividades mediante las cuales se produce —o se intenta producir— la modificación considerada. Puede incluir acciones de actores, funcionamiento de componentes, secuencias de control, intercambios de recursos y coordinación entre elementos.
+
+En el ejemplo, la modificación puede implicar aislar la conducción afectada, accionar determinadas válvulas, ajustar el bombeo y conducir el caudal por una ruta alternativa. Puede registrarse el orden de esas actividades cuando sea conocido y relevante, pero no debe presuponerse que toda transformación responde a una secuencia lineal ni que cada acción prevista llegó a ejecutarse.
+
+También es importante separar la operación prevista de la efectivamente desarrollada. Un plan de maniobra o una orden de control expresa lo que se pretendía hacer; los registros de ejecución y las observaciones permiten establecer qué actividades tuvieron lugar. Si no se dispone de esa evidencia, la diferencia debe mantenerse abierta.
+
+### Estado resultante: qué situación se obtiene
+
+El estado resultante describe la situación del sistema después de la modificación examinada, utilizando criterios comparables con los de la descripción inicial. Debe permitir identificar qué propiedades, relaciones o configuraciones cambiaron, cuáles permanecieron y qué aspectos no pueden determinarse.
+
+En la red de suministro, el estado resultante podría mostrar la ruta principal aislada, la ruta alternativa en servicio y una distribución de caudal distinta. También puede incluir condiciones de presión, disponibilidad de equipos o continuidad del servicio, siempre que esos aspectos formen parte del alcance y exista información para caracterizarlos.
+
+No debe suponerse que el estado resultante coincide con el estado deseado. La transformación puede haberse completado solo parcialmente, producir efectos distintos de los previstos o dejar al sistema en una situación transitoria. Es útil diferenciar el resultado observado del objetivo que motivó la intervención.
+
+### Una estructura mínima de descripción
+
+Como guía práctica, una descripción de transformación puede organizarse mediante los siguientes elementos:
+
+| Elemento | Qué debe especificar | Pregunta orientadora |
+|---|---|---|
+| Sistema y alcance | Sistema, subsistema o elemento considerado y límites relevantes | ¿Qué parte del sistema se describe? |
+| Condiciones iniciales | Estado y condiciones relevantes antes de la modificación | ¿Desde qué situación parte? |
+| Modificación examinada | Propiedad, relación o configuración que se pretende modificar o se observa modificada | ¿Qué cambia? |
+| Operación o proceso | Actividades y acciones relevantes, distinguiendo lo previsto de lo ejecutado | ¿Cómo se intentó o se produjo la modificación? |
+| Estado resultante | Situación posterior descrita con criterios comparables | ¿Qué situación se obtuvo? |
+| Evidencia y límites | Observaciones disponibles, incertidumbres y aspectos no determinados | ¿Qué sabemos y qué permanece incierto? |
+
+Esta estructura es deliberadamente descriptiva. No establece por sí sola que la operación sea la causa única del estado resultante ni que la transformación haya sido eficaz. Para sostener esas conclusiones se necesitaría un análisis adicional, adecuado al sistema y a la pregunta.
+
+### Comparar lo previsto, lo ejecutado y lo observado
+
+En la práctica, pueden existir diferencias entre tres descripciones que conviene mantener separadas:
+
+- **Transformación prevista:** modificación que se desea o se planifica realizar.
+- **Transformación ejecutada:** modificación que efectivamente se lleva a cabo mediante acciones y operaciones.
+- **Transformación observada:** modificación que puede establecerse a partir de las observaciones y registros disponibles.
+
+Las tres pueden coincidir, pero no necesariamente. Una intervención puede planificarse y no ejecutarse; puede ejecutarse de manera incompleta; o puede haberse producido una modificación que los instrumentos disponibles no permiten observar con suficiente detalle. A la inversa, una diferencia observada no identifica por sí misma la operación que la produjo.
+
+En la red de suministro, el operador puede planificar desviar el caudal, pero una válvula puede no responder a la orden. La operación ejecutada diferirá entonces de la prevista y el estado resultante puede no corresponder al esperado. También es posible que la reconfiguración se complete, pero que las mediciones disponibles no permitan confirmar todos sus efectos. La descripción debe reflejar esas diferencias en lugar de reducirlas a una única afirmación de éxito o fracaso.
+
+### Límites de la descripción
+
+Una descripción clara es una condición necesaria para razonar sobre una transformación, pero no resuelve todas las preguntas. Por sí sola no determina qué mecanismo explica el cambio, qué condiciones fueron indispensables, si el sistema tenía capacidad suficiente para realizarlo o si la modificación produjo una mejora.
+
+Tampoco permite inferir automáticamente que la transformación fuera accesible antes de ejecutarse, que fuera elegida entre otras alternativas o que generase valor. Esas cuestiones requieren conceptos, criterios y análisis específicos que se desarrollan en otras partes del libro.
+
+### Idea clave
+
+Una transformación se describe comparando condiciones iniciales y estado resultante, e identificando la modificación y la operación relacionada con ella. Separar lo previsto, lo ejecutado y lo observado evita confundir intención, actividad y resultado, y hace explícitos los límites de la información disponible. La siguiente sección aborda las capacidades del sistema y la posibilidad de realizar transformaciones.
