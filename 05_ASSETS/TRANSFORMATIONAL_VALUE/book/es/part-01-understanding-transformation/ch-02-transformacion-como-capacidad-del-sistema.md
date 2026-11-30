@@ -53,7 +53,7 @@ Al finalizar este capítulo, podrás:
 4. Analizar la capacidad del sistema para transformar, identificando recursos, competencias, relaciones, mecanismos, dependencias y condiciones.
 5. Separar posibilidad, planificación, intento, ejecución y confirmación del resultado, así como intención, anticipación, deseabilidad y emergencia.
 
-Un sistema no se comprende únicamente por los elementos que lo componen o por el servicio que presta. También importa qué puede hacer, cómo desarrolla sus operaciones y de qué manera puede modificar su propia configuración o condición. Para razonar sobre esas posibilidades conviene distinguir cuatro ideas que en el lenguaje cotidiano a veces se utilizan como si fueran equivalentes: cambio, acción, operación y transformación.
+Un sistema no se comprende únicamente por los elementos que lo componen o por el servicio que presta. También importa qué puede hacer, cómo desarrolla sus operaciones y de qué manera puede modificar su propia configuración o condición. Para razonar sobre esas posibilidades conviene distinguir cuatro ideas que en el lenguaje cotidiano a veces se utilizan como si fueran equivalentes: [cambio](../../../glossary/es/cambio.md), [acción](../../../glossary/es/accion.md), [operación](../../../glossary/es/operacion.md) y [transformación](../../../glossary/es/transformacion.md).
 
 La distinción no pretende imponer una terminología universal a todas las disciplinas. Es una herramienta analítica para describir con mayor precisión qué sucede en un sistema y qué parte de ese comportamiento depende de su capacidad.
 
@@ -126,7 +126,7 @@ Cambio, acción, operación y transformación no son términos intercambiables. 
 
 ### Describir un sistema mediante estados
 
-Para comprender cómo cambia un sistema conviene disponer de una descripción de su situación en un momento o intervalo determinado. En este capítulo llamaremos *estado* a esa descripción, construida a partir de las propiedades, condiciones, relaciones y configuraciones que resultan relevantes para el análisis.
+Para comprender cómo cambia un sistema conviene disponer de una descripción de su situación en un momento o intervalo determinado. En este capítulo llamaremos [*estado*](../../../glossary/es/estado-del-sistema.md) a esa descripción, construida a partir de las propiedades, condiciones, relaciones y configuraciones que resultan relevantes para el análisis.
 
 Un estado no es una representación completa de todo lo que existe en el sistema. Es una selección explícita de aspectos que permite responder a una pregunta. En una red de suministro de agua, por ejemplo, puede interesar describir qué depósitos están operativos, qué bombas se encuentran disponibles, cómo están configuradas determinadas válvulas, qué caudales circulan y qué niveles de presión se observan. Para estudiar otro problema podrían ser relevantes otras propiedades, como la calidad del agua, el consumo energético o la condición de mantenimiento.
 
@@ -134,7 +134,7 @@ Por tanto, la descripción de un estado depende del propósito, de los límites 
 
 ### De un estado a otro: la transición
 
-Una *transición* es el paso de una situación descrita como estado a otra situación descrita con criterios comparables. Permite expresar que una o varias propiedades, relaciones o configuraciones han cambiado entre una situación inicial y otra posterior.
+Una [*transición*](../../../glossary/es/transicion.md) es el paso de una situación descrita como estado a otra situación descrita con criterios comparables. Permite expresar que una o varias propiedades, relaciones o configuraciones han cambiado entre una situación inicial y otra posterior.
 
 En la red de suministro, un estado inicial podría describir una ruta principal en servicio, una válvula abierta y un determinado patrón de presión. Tras una incidencia en una conducción, la red puede pasar a una situación en la que esa ruta queda aislada y el caudal se distribuye por una ruta alternativa. La comparación entre ambos estados permite identificar qué ha cambiado en la configuración y en las condiciones de operación.
 

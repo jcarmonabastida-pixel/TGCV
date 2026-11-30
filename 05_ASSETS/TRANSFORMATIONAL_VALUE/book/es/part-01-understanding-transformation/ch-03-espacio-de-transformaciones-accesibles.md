@@ -1,7 +1,7 @@
 ---
 content_id: TV-CH-03
 language_pair_id: TV-CH-03
-title: "El espacio de transformaciones accesibles"
+title: "El espacio de [transformaciones accesibles](../../../glossary/es/transformacion-accesible.md)"
 language: es
 content_type: chapter
 status: draft
@@ -61,7 +61,7 @@ license: null
 
 Al finalizar este capítulo, podrás:
 
-1. Construir un universo de transformaciones candidatas a partir de un catálogo de acciones.
+1. Construir un universo de [transformaciones candidatas](../../../glossary/es/transformacion-candidata.md) a partir de un catálogo de acciones.
 2. Evaluar la accesibilidad mediante un criterio explícito basado en el estado, el contexto y las restricciones, recursos y condiciones operativas.
 3. Distinguir la condición de accesibilidad de la evidencia disponible, incluida la situación indeterminada.
 4. Comparar espacios accesibles en distintos momentos, identificando transformaciones incorporadas, retiradas y persistentes.

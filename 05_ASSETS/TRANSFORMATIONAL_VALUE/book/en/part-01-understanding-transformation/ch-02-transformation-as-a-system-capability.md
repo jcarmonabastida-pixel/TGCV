@@ -53,7 +53,7 @@ By the end of this chapter, you should be able to:
 4. Analyse a system's capability to transform by identifying resources, competencies, relationships, mechanisms, dependencies and conditions.
 5. Separate possibility, planning, attempt, execution and outcome confirmation, as well as intention, anticipation, desirability and emergence.
 
-A system is understood not only through the elements of which it is composed or the service it provides. It also matters what it can do, how it carries out its operations and how it can modify its own configuration or condition. Reasoning about these possibilities requires distinguishing four ideas that everyday language sometimes treats as interchangeable: change, action, operation and transformation.
+A system is understood not only through the elements of which it is composed or the service it provides. It also matters what it can do, how it carries out its operations and how it can modify its own configuration or condition. Reasoning about these possibilities requires distinguishing four ideas that everyday language sometimes treats as interchangeable: [change](../../../glossary/en/change.md), [action](../../../glossary/en/action.md), [operation](../../../glossary/en/operation.md) and [transformation](../../../glossary/en/transformation.md).
 
 This distinction is not intended to impose universal terminology on every discipline. It is an analytical aid for describing more precisely what happens in a system and which aspects of that behaviour depend on its capability.
 
@@ -134,7 +134,7 @@ A state description therefore depends on the purpose, the system boundary and th
 
 ### From one state to another: the transition
 
-A *transition* is the passage from a situation described as one state to another situation described using comparable criteria. It expresses that one or more properties, relationships or configurations have changed between an initial situation and a subsequent one.
+A [*transition*](../../../glossary/en/transition.md) is the passage from a situation described as one state to another situation described using comparable criteria. It expresses that one or more properties, relationships or configurations have changed between an initial situation and a subsequent one.
 
 In the supply network, an initial state might describe a main route in service, a valve in the open position and a particular pressure pattern. Following an incident in a pipeline, the network may move to a situation in which that route is isolated and flow is distributed through an alternative route. Comparing the two states makes it possible to identify what changed in the configuration and operating conditions.
 

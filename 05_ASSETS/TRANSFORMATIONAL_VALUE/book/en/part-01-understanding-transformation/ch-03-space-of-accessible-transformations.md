@@ -61,7 +61,7 @@ license: null
 
 By the end of this chapter, you should be able to:
 
-1. Construct a universe of candidate transformations from an action catalogue.
+1. Construct a universe of [candidate transformations](../../../glossary/en/candidate-transformation.md) from an action catalogue.
 2. Assess accessibility using an explicit criterion based on state, context, constraints, resources and operating conditions.
 3. Distinguish the accessibility condition from the available evidence, including an undetermined status.
 4. Compare accessible spaces over time, identifying added, removed and persistent transformations.
@@ -73,7 +73,7 @@ A catalogue of actions can provide a useful starting point for examining a syste
 
 The analysis must therefore move from an inventory of actions to the identification of system changes that merit examination. These changes are formulated as **candidate transformations**: sufficiently concrete descriptions of a possible change in the system, treated as objects of analysis. Their status as candidates does not imply that they are technically feasible, possible under specified conditions, or accessible to the system. Those questions require subsequent assessment.
 
-The purpose of this step is not to assert in advance what the system can do, but to construct an explicit set of transformations that can be examined systematically. Distinguishing candidate transformations from accessible transformations prevents the initial formulation of an alternative from being mistaken for evidence that the transformation is within the system's reach.
+The purpose of this step is not to assert in advance what the system can do, but to construct an explicit set of transformations that can be examined systematically. Distinguishing candidate transformations from [accessible transformations](../../../glossary/en/accessible-transformation.md) prevents the initial formulation of an alternative from being mistaken for evidence that the transformation is within the system's reach.
 
 ## 3.2 Candidate transformations and accessible transformations
 
