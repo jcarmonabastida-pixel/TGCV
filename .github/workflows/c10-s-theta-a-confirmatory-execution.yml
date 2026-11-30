@@ -1,6 +1,7 @@
 name: C10-S theta_A confirmatory evaluation
 
 on:
+  push:
   workflow_dispatch:
     inputs:
       confirm_scientific_execution:
@@ -18,6 +19,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  register:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register workflow without running the experiment
+        run: echo "Workflow registered. Push events never execute scientific assignments."
+
   execute-partition:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true
     name: Execute ${{ matrix.world_family_id }} / ${{ matrix.outer_world_id }}
