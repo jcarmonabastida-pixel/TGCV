@@ -232,6 +232,70 @@ Nor does it automatically establish that the transformation was accessible befor
 
 A transformation is described by comparing starting conditions with the resulting state and identifying the modification and the operation associated with it. Separating what was intended, executed and observed avoids confusing intention, activity and outcome, while making the limits of available information explicit. The next section addresses system capabilities and the possibility of performing transformations.
 
+
+## 2.4 Capabilities and the ability to transform
+
+Describing a transformation makes it possible to identify what is modified and compare the initial situation with the resulting one. A different question remains, however: what enables a system to perform a modification of this kind? Addressing it requires consideration of system capabilities and, within them, the ability to transform the system's own state, configuration or way of operating.
+
+A capability does not necessarily reside in a single component. In a system considered as a whole, it depends on how resources, competencies, relationships and operating conditions are combined and coordinated. Having a piece of equipment, a technology or a person with specific knowledge therefore does not, by itself, demonstrate that the system can complete a transformation. Compatible interfaces, sufficient information, procedures, energy, coordination and suitable operating conditions may also be required.
+
+### From resources to system capability
+
+Resources contribute to a capability, but they are not equivalent to it. A pump installed in a water supply network, for example, provides a function and physical means. For the network to change the distribution of flow by using that pump, it may also need suitable connections, power, operating controls, information about network conditions and coordination with valves and other equipment.
+
+Capability is therefore found in the combined configuration that enables an action to be performed or an outcome to be achieved under specified conditions. It may depend on several elements that could not produce the outcome individually. It may also be limited by a single critical component or relationship, even when the remaining resources are available.
+
+This perspective prevents the capability of an individual component from being attributed automatically to the system. The fact that a valve can be opened does not mean that the network can be reconfigured safely; the existence of an alternative route does not mean that it can be used under every circumstance. The capability of the whole depends on the conditions and coordination required for its parts to contribute to the outcome under consideration.
+
+### The ability to transform
+
+The ability to transform can be understood as the system's aptitude for modifying its state, configuration, relationships or mode of operation. It is not necessarily a separate capability or an additional resource: it is usually supported by a combination of more specific capabilities and by the way they are integrated.
+
+In the supply network, the ability to divert flow through an alternative route may require the pipeline to be connected and suitable, valves to be operable, pumping to provide sufficient conditions, the control system to coordinate the manoeuvres and information to be available for monitoring the result. The ability to make the modification does not depend on a single component, but on the configuration of the system as a whole.
+
+Nor does the ability to transform mean that the system can modify any aspect of itself. Its scope is limited by its design, resources, internal relationships, environmental conditions and operating constraints. A system may be able to perform some modifications but not others; even a technically feasible transformation may fall outside its effective capability under certain conditions.
+
+### Capability, availability and performance
+
+Three questions that are often confused should be distinguished:
+
+- **Capability:** the system's aptitude for performing an action or achieving an outcome under specified conditions.
+- **Availability:** whether the necessary elements, resources or services can be relied upon in a particular context and at a particular time.
+- **Observed performance:** the behaviour or result the system displays during a particular operation.
+
+A capability may exist without being available at all times. A pump may be part of the configuration that can support a reconfiguration but be temporarily out of service. Likewise, the availability of resources does not guarantee that the capability can be exercised effectively: coordination, information or suitable operating conditions may be missing.
+
+Nor is observed performance a direct and complete measure of capability. A system may perform below expectations because of adverse conditions even though it retains the relevant capability; conversely, a good result in one situation does not demonstrate that the system can reproduce it under other conditions. Interpreting performance requires knowledge of the context and conditions in which it occurred.
+
+### Capability is not the same as an executed transformation
+
+The fact that a system has the ability to transform does not mean that a transformation will take place. Capability describes an aptitude; execution means that specific actions and operations are carried out. Decisions, priorities, authorisations, timing and constraints may intervene between the two. These matters should not be treated as resolved merely because the capability exists.
+
+In the supply network, the configuration may allow flow to be diverted, but operators may decide to keep the current route, wait for a maintenance window or refrain from carrying out the manoeuvre because demand conditions are unsuitable. In each case, the system's capability and the transformation actually performed are different questions.
+
+A capability may also be exercisable only within a limited range of conditions. When describing it, the relevant conditions and limits should be stated where they are known. It is not enough to claim that a system "can" perform a transformation without specifying the circumstances under which that claim holds.
+
+### Examining a transformation capability
+
+To examine whether a system can perform a particular transformation, it is useful to ask:
+
+- What modification of state, configuration, relationships or mode of operation is being considered?
+- Which elements, resources and competencies must contribute?
+- Which relationships, interfaces and coordination mechanisms are necessary?
+- Which operating and environmental conditions must be met?
+- Which constraints or dependencies could prevent or limit the modification?
+- What information supports the claim that the system has this capability, and under which conditions?
+
+These questions guide the analysis without assuming that every identified capability is always available or that the transformation will be executed. They also help distinguish a capability supported under specified conditions from a possibility that is merely assumed.
+
+### Limits of this notion
+
+Identifying a system's ability to perform a transformation does not yet determine which other transformations may be within its reach, how those possibilities vary with context or what changes when its conditions change. Nor does it establish that a transformation is desirable, authorised or valuable. These questions require further analysis and will be addressed progressively in subsequent chapters.
+
+### Key idea
+
+The ability to transform is an aptitude of the system considered as a whole, supported by the combination and coordination of resources, competencies, relationships and operating conditions. It is not equivalent to having resources, having them available at a particular moment, displaying a given level of performance or executing a transformation. The next section examines the mechanisms and dependencies involved in producing transformations.
+
 ## References
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
