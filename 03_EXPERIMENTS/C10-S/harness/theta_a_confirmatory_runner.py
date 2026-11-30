@@ -142,6 +142,7 @@ def verify_evaluation_seed_bank_archive(archive_path: str | Path):
         source.get("repository") != "jcarmonabastida-pixel/TGCV"
         or source.get("commit") != EXPECTED_SOURCE_COMMIT
         or source.get("protocol_git_blob_sha") != EXPECTED_PROTOCOL_BLOB
+        or source.get("protocol_sha256") != "bd18bd0110ea8f769427c1958af02bd44f47624a75c1cdb094532cb9b75df6da"
         or source.get("protocol_path") != "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py"
     ):
         raise ConfirmatoryRunnerError("seed-bank source provenance differs from the frozen baseline")
@@ -237,8 +238,11 @@ def _decision_row(scenario_id, outer_world_id, metric, event, numerator,
     else:
         rate = numerator / denominator
         mcse_value = _binomial_mcse(rate, denominator) if mcse is None else mcse
-        passed = rate >= threshold if operator == ">=" else rate <= threshold
-        status = "PASS" if passed else "FAIL"
+        if operator == "REPORT_ONLY":
+            status = "REPORTED"
+        else:
+            passed = rate >= threshold if operator == ">=" else rate <= threshold
+            status = "PASS" if passed else "FAIL"
     return {
         "scenario_id": scenario_id,
         "outer_world_id": outer_world_id,
@@ -475,6 +479,7 @@ def write_result_package(
     manifest = {
         "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-1",
         "source_baseline_commit": EXPECTED_SOURCE_COMMIT,
+        "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "evaluation_seed_bank": bank_identity,
         "design": {
             "namespace": design.namespace,
