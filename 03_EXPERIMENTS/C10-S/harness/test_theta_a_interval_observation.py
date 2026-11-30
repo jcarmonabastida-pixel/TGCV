@@ -210,7 +210,7 @@ class IntervalObservationTests(unittest.TestCase):
             project_interval_s3(self.history, self.grid, config, seed=1)
 
 
-    def _focal_records(self, missing_arm1=False):
+    def _focal_records(self, missing_arm1=False, measurement_mode=None):
         rows = []
         for unit, history, arm, values in (
             ("U0", "H0", 0, (True, True)),
@@ -245,12 +245,12 @@ class IntervalObservationTests(unittest.TestCase):
                     profile_status="OBSERVED", censoring_status="NOT_CENSORED",
                     profile_config_id="B1-PROFILE", profile_config_version="001",
                     kernel_sha256="a" * 64,
-                    measurement_mode=("IMPERFECT_UNCALIBRATED" if missing_arm1 else "IDEAL_PERFECT_COMPLETE"),
+                    measurement_mode=(measurement_mode or ("IMPERFECT_UNCALIBRATED" if missing_arm1 else "IDEAL_PERFECT_COMPLETE")),
                 ))
         return tuple(rows)
 
-    def _focal_analysis(self, missing_arm1=False, confidence_level=None):
-        records = self._focal_records(missing_arm1)
+    def _focal_analysis(self, missing_arm1=False, confidence_level=None, measurement_mode=None):
+        records = self._focal_records(missing_arm1, measurement_mode)
         candidate = candidate_from_theta_a_interval_records(records)
         sealed = ThetaAIntervalSealer().seal(candidate)
         contract = ThetaAObservationAnalysisContract(
@@ -289,6 +289,29 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertIsNone(result.inference_method)
         self.assertIsNone(result.inference_lower_bound)
         self.assertIsNone(result.inference_upper_bound)
+
+    def test_ideal_mode_rejects_a_misclassified_joint_emission(self):
+        truth = tuple(
+            _interval_truth_vector(
+                self.history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
+        )
+        wrong = (
+            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED"),
+        )
+        config = self._config_for(self.history, emitted=wrong)
+        with self.assertRaises(ContractError):
+            config.validate()
+
+    def test_uncalibrated_measurement_mode_forces_analyzer_abstention(self):
+        _, result = self._focal_analysis(measurement_mode="IMPERFECT_UNCALIBRATED")
+        self.assertEqual(result.identification, "INDETERMINATE")
+        self.assertIsNone(result.point_estimate)
+        self.assertEqual(result.abstention_reason, "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED")
+        self.assertIsNone(result.measurement_lower_bound)
+        self.assertIsNone(result.measurement_upper_bound)
 
     def test_interval_missingness_abstains_and_reports_measurement_only_bounds(self):
         sealed, result = self._focal_analysis(missing_arm1=True)
