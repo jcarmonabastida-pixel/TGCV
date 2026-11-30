@@ -832,6 +832,7 @@ class FactorialTruthBundle:
     grid_id: str
     grid_version: str
     event_history_manifest: tuple[tuple[str, str, str, int, str, str], ...]
+    q_x_mass_by_history: tuple[tuple[str, float], ...]
     evaluator_only: bool
     result_sha256: str
 
@@ -852,6 +853,13 @@ class FactorialTruthBundle:
                 or len({row[4] for row in self.event_history_manifest}) != len(self.event_history_manifest)
                 or any(row[3] not in (0, 1) for row in self.event_history_manifest)):
             raise ContractError("factorial truth requires unique, explicitly indexed M potential histories")
+        qx_mass = dict(self.q_x_mass_by_history)
+        manifest_refs = {row[0] for row in self.event_history_manifest}
+        if (not qx_mass or len(qx_mass) != len(self.q_x_mass_by_history)
+                or set(qx_mass) != manifest_refs
+                or any(not __import__("math").isfinite(v) or v <= 0 for v in qx_mass.values())
+                or abs(sum(qx_mass.values()) - 1.0) > 1e-10):
+            raise ContractError("factorial truth must reserve the exact normalized q_X* mass by history")
         mu00, mu10, mu01, mu11 = self.cell_means
         expected = (mu10 - mu00, mu11 - mu01, (mu11 - mu01) - (mu10 - mu00))
         actual = (self.theta_a_given_m0, self.theta_a_given_m1, self.theta_am_interaction)
@@ -875,6 +883,7 @@ def _factorial_truth_payload(truth: FactorialTruthBundle) -> dict:
         "g_a1_sha256": truth.g_a1_sha256, "r_common_sha256": truth.r_common_sha256,
         "grid_id": truth.grid_id, "grid_version": truth.grid_version,
         "event_history_manifest": truth.event_history_manifest,
+        "q_x_mass_by_history": truth.q_x_mass_by_history,
         "evaluator_only": truth.evaluator_only,
     }
 
@@ -980,7 +989,9 @@ def compute_factorial_vcont_truth_from_event_histories(
         "g_a1_sha256": digest(tuple(g_a1)),
         "r_common_sha256": digest(tuple(r_common_certificates)),
         "grid_id": grid.grid_id, "grid_version": grid.grid_version,
-        "event_history_manifest": tuple(manifest), "evaluator_only": True,
+        "event_history_manifest": tuple(manifest),
+        "q_x_mass_by_history": tuple((row.history_ref, row.mass) for row in q_x),
+        "evaluator_only": True,
     }
     truth = FactorialTruthBundle(
         world.world_id, world.world_version, world.dgp_id, world.dgp_version,
@@ -988,7 +999,8 @@ def compute_factorial_vcont_truth_from_event_histories(
         mu10 - mu00, mu11 - mu01, (mu11 - mu01) - (mu10 - mu00),
         digest(tuple(q_x)), digest(tuple(g_a0)), digest(tuple(g_a1)),
         digest(tuple(r_common_certificates)), grid.grid_id, grid.grid_version,
-        tuple(manifest), True, _canonical_sha256(payload),
+        tuple(manifest), tuple((row.history_ref, row.mass) for row in q_x),
+        True, _canonical_sha256(payload),
     )
     truth.validate()
     return truth
@@ -1092,34 +1104,93 @@ def evaluate_factorial_analysis(
     )
     if tuple(row.estimand_id for row in result.contrasts) != expected_estimands:
         raise ContractError("factorial Analyzer must report both simple effects and interaction in canonical order")
+    # Independently reconstruct the Analyzer's HT measurement envelope from
+    # sealed interval evidence and evaluator-reserved q_X* masses. These bounds
+    # describe unresolved measurement/missingness, not causal identification.
+    qx_mass = dict(truth.q_x_mass_by_history)
+    cell_items = {cell: [] for cell in ("00", "10", "01", "11")}
+    by_unit = {}
+    for row in evidence.rows:
+        by_unit.setdefault(row["unit_id"], []).append(row)
+    for unit_id, rows in by_unit.items():
+        first = rows[0]
+        if first["history_ref"] not in qx_mass:
+            raise ContractError("factorial evidence history is outside reserved q_X* truth support")
+        ordered = sorted(rows, key=lambda row: row["interval_index"])
+        if [row["interval_index"] for row in ordered] != list(range(len(ordered))):
+            raise ContractError("Evaluator found incomplete factorial interval indices")
+        if any(row["unit_id"] != unit_id or row["history_ref"] != first["history_ref"]
+               or row["assigned_cell"] != first["assigned_cell"]
+               or row["assignment_probability"] != first["assignment_probability"]
+               for row in ordered):
+            raise ContractError("Evaluator found within-unit factorial assignment drift")
+        observed_failure = any(
+            row["observation_status"] == "OBSERVED" and row["observed_compliance"] is False
+            for row in ordered
+        )
+        missing = any(row["observation_status"] == "MISSING" for row in ordered)
+        lo, hi = ((0.0, 0.0) if observed_failure else
+                  (0.0, 1.0) if missing else (1.0, 1.0))
+        cell_items[first["assigned_cell"]].append(
+            (qx_mass[first["history_ref"]] / first["assignment_probability"], lo, hi)
+        )
+    cell_lower, cell_upper, cell_point = [], [], []
+    for cell in ("00", "10", "01", "11"):
+        items = cell_items[cell]
+        if not items:
+            cell_lower.append(None); cell_upper.append(None); cell_point.append(None)
+        else:
+            lower = sum(weight * lo for weight, lo, hi in items)
+            upper = sum(weight * hi for weight, lo, hi in items)
+            cell_lower.append(lower); cell_upper.append(upper)
+            cell_point.append(lower if abs(lower - upper) <= 1e-12 else None)
+    contrast_terms = (
+        ((1, 1), (0, -1)),
+        ((3, 1), (2, -1)),
+        ((3, 1), (2, -1), (1, -1), (0, 1)),
+    )
+    reconstructed = []
+    for terms in contrast_terms:
+        indices = tuple(index for index, _ in terms)
+        if any(cell_items[("00", "10", "01", "11")[index]] == [] for index in indices):
+            reconstructed.append(("NOT_IDENTIFIED", None, None, None))
+            continue
+        lower = sum(cell_lower[i] if sign > 0 else -cell_upper[i] for i, sign in terms)
+        upper = sum(cell_upper[i] if sign > 0 else -cell_lower[i] for i, sign in terms)
+        identified = all(cell_point[i] is not None for i in indices)
+        reconstructed.append((
+            "IDENTIFIED" if identified else "PARTIALLY_IDENTIFIED",
+            lower, upper,
+            sum(sign * cell_point[i] for i, sign in terms) if identified else None,
+        ))
     truth_values = (truth.theta_a_given_m0, truth.theta_a_given_m1, truth.theta_am_interaction)
     errors = []
     correct = True
-    for expected, contrast in zip(truth_values, result.contrasts):
-        has_bounds = contrast.lower_bound is not None and contrast.upper_bound is not None
-        if has_bounds and (
-            not math.isfinite(contrast.lower_bound)
-            or not math.isfinite(contrast.upper_bound)
-            or contrast.lower_bound > contrast.upper_bound
-        ):
-            raise ContractError("factorial Analyzer returned invalid measurement-envelope bounds")
-        if contrast.identification == "IDENTIFIED":
-            if not has_bounds or contrast.point_estimate is None or not math.isfinite(contrast.point_estimate):
-                raise ContractError("identified factorial contrast must have a finite point estimate and measurement envelope")
-            error = abs(contrast.point_estimate - expected)
-            item_correct = error <= tolerance
-        elif contrast.identification == "PARTIALLY_IDENTIFIED":
-            error = None
-            item_correct = contrast.point_estimate is None and has_bounds
-        elif contrast.identification == "NOT_IDENTIFIED":
-            error = None
+    for expected, contrast, rebuilt in zip(truth_values, result.contrasts, reconstructed):
+        status, lower, upper, point = rebuilt
+        if contrast.identification != status:
+            correct = False
+        if status == "NOT_IDENTIFIED":
             item_correct = (
-                contrast.point_estimate is None
-                and contrast.lower_bound is None
+                contrast.point_estimate is None and contrast.lower_bound is None
                 and contrast.upper_bound is None
             )
+            error = None
         else:
-            raise ContractError("unsupported factorial identification status")
+            bounds_match = (
+                contrast.lower_bound is not None and contrast.upper_bound is not None
+                and math.isfinite(contrast.lower_bound) and math.isfinite(contrast.upper_bound)
+                and abs(contrast.lower_bound - lower) <= 1e-12
+                and abs(contrast.upper_bound - upper) <= 1e-12
+            )
+            if status == "IDENTIFIED":
+                error = (abs(contrast.point_estimate - expected)
+                         if contrast.point_estimate is not None and math.isfinite(contrast.point_estimate)
+                         else None)
+                item_correct = bounds_match and point is not None and error is not None and error <= tolerance
+            else:
+                error = None
+                item_correct = bounds_match and contrast.point_estimate is None
         errors.append(error)
         correct = correct and item_correct
     disposition = "CORRECT_RECOVERY_OR_ABSTENTION" if correct else "INCORRECT_FACTORIAL_ADJUDICATION"
