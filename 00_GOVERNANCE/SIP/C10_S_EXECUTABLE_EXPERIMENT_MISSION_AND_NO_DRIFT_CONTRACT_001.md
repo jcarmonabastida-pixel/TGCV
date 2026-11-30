@@ -407,8 +407,10 @@ It binds:
 - canonical Decision Record `DEC-C10-S-THETAA-REF-001`, path `00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md`, decision commit `2faf2de48cd8bf13f577dd89913214bf3952753e`, decision blob `81f32aabddb1ff943801f63c041c481d2540032f`;
 - scope `BOUNDED_SYNTHETIC_REFERENCE_CASE`;
 - frozen seed-bank artifact ID `15341979150`, originating Run `46342504124`, ZIP SHA-256 `1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f`, embedded manifest SHA-256 `d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1`, payload SHA-256 `c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6`, and 10,000 rows;
-- source baseline `2ba8871dafde89da1943e052e3e2fb09073409e4` and protocol Git blob `5076df64cb2c9a486d1855600699bcc1a824210e`;
-- exact runner implementation commit `16256be1aa0fea98d44001d8b6c7ee86e41336b1` and runner Git blob `1725f3ee3fd1c8feab56cb22df4fbf97db414713`;
+- source baseline `2ba8871dafde89da1943e052e3e2fb09073409e4` and protocol Git blob `5076df64cb2c9a486d1855600699bcc1a824210e`, with the current protocol file itself checked against that blob;
+- DGP implementation `theta_a_calibration_dgp.py`, commit `79393337723775c166f3fcdfc1e8fa18ea55c5e6`, blob `ca48e92fd06831e80798a1928694b43399356e40`;
+- world-pipeline implementation `c10s_world_pipeline.py`, commit `bb89e8ad0b836fccb6d9d45832e64095316c7f19`, blob `56ef585f0c96141f415a05e84538cefd70761c87`;
+- exact runner implementation commit `973a1c6c80c62e1bbd1ecc6c488f13b811cd40de` and runner Git blob `0c9b377691136d415eb26c4a23e0ccf96646eecb`;
 - five fixed scenarios, N=738, M=2, R=1,000, 95% confidence, estimand `THETA_A_QX_GA_RCOMMON_VCONT`, B1 scalar VCONT, primary `IDEAL_PERFECT_COMPLETE` S3 and `FIXED_FINITE_SET` world sampling;
 - AB-06/07 remain OPEN for broader material-system claims; no general Value, transportability, causal ΔT_acc→ΔV or empirical-calibration claim.
 
@@ -419,7 +421,8 @@ The sidecar is external to the frozen seed-bank ZIP. The original ZIP, embedded 
 Runner `theta_a_confirmatory_runner.py` now requires `--decision-binding-sidecar` for preflight, each confirmatory partition and aggregation. It validates:
 - sidecar schema and exact canonical decision path/commit/blob/status/scope;
 - exact frozen seed-bank artifact identity and ZIP/manifest/payload hashes/row count;
-- source baseline and protocol blob;
+- source baseline and the current protocol file blob;
+- exact current DGP factory and world-pipeline file blobs, each bound to its recorded implementation commit;
 - current runner Git blob against the sidecar's runner implementation identity;
 - exact five-scenario/N/M/R/estimand/outcome/S3 design;
 - explicit interpretation limits preserving broader AB-06/07 OPEN status.
@@ -432,9 +435,9 @@ The runner adds the validated decision binding and sidecar SHA-256 to:
 Partition aggregation rejects any partition whose decision binding differs from the current canonical sidecar.
 
 Implementation identities:
-- runner commit `16256be1aa0fea98d44001d8b6c7ee86e41336b1`, blob `1725f3ee3fd1c8feab56cb22df4fbf97db414713`;
-- focused tests commit `30c811701f128d6b267370b5a989f44c97c939ae`, blob `d051689539926af31a47616453d2f06ff2a63da5`;
-- sidecar commit `b03416771d995d74b4e39233a61ab7fae9603808`, blob `a9b8a0a5778be0eaae5800a5146b576f02128fdf`.
+- runner commit `973a1c6c80c62e1bbd1ecc6c488f13b811cd40de`, blob `0c9b377691136d415eb26c4a23e0ccf96646eecb`;
+- focused tests commit `1673b7bba0db29e7141fe603ebaaa81ba1e8ff4f`, blob `977fb199da403f4991609cfb1bf4d78e4796b658`;
+- sidecar commit `70fcdac8dbd8e6474705affd5a3f27adedc0b26d`, blob `b059efc0938b4c35685043b9010d5a5bb2b9f293`.
 
 Three focused unit tests were added for exact sidecar acceptance, scope/bank drift rejection and runner-blob drift rejection. These tests are implemented but have not yet been executed.
 
