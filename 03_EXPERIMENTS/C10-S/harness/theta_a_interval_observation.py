@@ -155,6 +155,19 @@ def _interval_truth_vector(history: EventHistory, left: Decimal, right: Decimal,
     return enabled_any, behavior, states[-1].profile
 
 
+def interval_truth_sequence(history: EventHistory, grid: IntervalGrid) -> tuple[tuple[bool, str, str], ...]:
+    """Return Generator-side interval vectors for building a sealed synthetic kernel."""
+    history.validate(require_complete=True)
+    grid.validate()
+    if grid.boundaries[0] != history.support_start or grid.boundaries[-1] != history.support_end:
+        raise ContractError("interval monitor grid must cover exact EventHistory support")
+    final_index = len(grid.boundaries) - 2
+    return tuple(
+        _interval_truth_vector(history, left, right, final=(index == final_index))
+        for index, (left, right) in enumerate(zip(grid.boundaries, grid.boundaries[1:]))
+    )
+
+
 def project_interval_s3(
     history: EventHistory,
     grid: IntervalGrid,
@@ -174,11 +187,7 @@ def project_interval_s3(
     config.validate()
     if grid.boundaries[0] != history.support_start or grid.boundaries[-1] != history.support_end:
         raise ContractError("interval monitor grid must cover exact EventHistory support")
-    final_index = len(grid.boundaries) - 2
-    truth_sequence = tuple(
-        _interval_truth_vector(history, left, right, final=(index == final_index))
-        for index, (left, right) in enumerate(zip(grid.boundaries, grid.boundaries[1:]))
-    )
+    truth_sequence = interval_truth_sequence(history, grid)
     kernel = {row.truth_sequence: row.observed_sequences for row in config.joint_kernel}
     outcomes = kernel.get(truth_sequence)
     if outcomes is None:
