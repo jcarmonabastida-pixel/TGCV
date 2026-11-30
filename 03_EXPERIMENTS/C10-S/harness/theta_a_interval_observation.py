@@ -21,12 +21,13 @@ from c10s_synthetic_components import (
 @dataclass(frozen=True)
 class IntervalS3Emission:
     """One passive vector emission; missingness and censoring are distinct."""
-    enabled: tuple[bool, ...] | None
-    admission_behavior: tuple[str, ...] | None
-    profile_value: tuple[str, ...] | None
+    enabled: bool | None
+    admission_behavior: str | None
+    profile_value: str | None
     enabled_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     admission_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     profile_status: Literal["OBSERVED", "MISSING", "CENSORED"]
+    observation_status: Literal["OBSERVED", "MISSING", "DELAYED", "INVALID"]
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,7 @@ class IntervalMonitorConfig:
     monitor_version: str
     coverage_mode: Literal["CONTINUOUS_EVENT_COVERAGE"]
     missing_probability: float
+    observation_lag: Decimal
     capture_lag: Decimal
     ingestion_lag: Decimal
     joint_kernel: tuple[IntervalS3KernelRow, ...] = ()
@@ -53,11 +55,13 @@ class IntervalMonitorConfig:
             raise ContractError("strict V_cont requires certified continuous event coverage")
         if self.missing_probability != 0.0:
             raise ContractError("legacy independent missing_probability is retired; encode missingness in the joint S3 kernel")
-        if (not isinstance(self.capture_lag, Decimal)
+        if (not isinstance(self.observation_lag, Decimal)
+                or not isinstance(self.capture_lag, Decimal)
                 or not isinstance(self.ingestion_lag, Decimal)
-                or not self.capture_lag.is_finite() or not self.ingestion_lag.is_finite()
-                or self.capture_lag < 0 or self.ingestion_lag < 0):
-            raise ContractError("interval capture/ingestion lags must be non-negative Decimal values")
+                or not self.observation_lag.is_finite() or not self.capture_lag.is_finite()
+                or not self.ingestion_lag.is_finite()
+                or self.observation_lag < 0 or self.capture_lag < 0 or self.ingestion_lag < 0):
+            raise ContractError("interval observation/capture/ingestion lags must be non-negative Decimal values")
         if not self.joint_kernel:
             raise ContractError("interval S3 requires an explicit versioned joint vector-emission kernel")
         keys = [row.truth_sequence for row in self.joint_kernel]
@@ -85,29 +89,26 @@ class IntervalMonitorConfig:
                     for value, status, allowed, label in (
                         (emission.enabled, emission.enabled_status, (True, False), "ENABLED"),
                         (emission.admission_behavior, emission.admission_status, ("ADMIT", "NO_ADMISSION"), "admission"),
-                        (emission.profile_value, emission.profile_status, ("STANDARD", "READ_ONLY", "DISABLED"), "PROFILE"),
+                        (emission.profile_value, emission.profile_status, ("STANDARD", "READ_ONLY", "DISABLED", "MIXED"), "PROFILE"),
                     ):
                         if status not in ("OBSERVED", "MISSING", "CENSORED"):
                             raise ContractError(f"invalid {label} observation status")
                         if (status == "OBSERVED") != (value is not None):
                             raise ContractError(f"{label} value/status mismatch in joint kernel")
-                        if value is not None and (
-                            not isinstance(value, tuple) or not value
-                            or any(item not in allowed for item in value)
-                        ):
-                            raise ContractError(f"invalid observed {label} vector")
+                        if value is not None and value not in allowed:
+                            raise ContractError(f"invalid observed {label} signal")
             for sequence, _probability in row.observed_sequences:
-                for interval_index, emission in enumerate(sequence):
-                    expected_length = len(row.truth_sequence[interval_index])
-                    if emission.enabled is not None and len(emission.enabled) != expected_length:
-                        raise ContractError("joint kernel ENABLED vector does not preserve within-interval cadence")
-                    if emission.admission_behavior is not None and len(emission.admission_behavior) != expected_length:
-                        raise ContractError("joint kernel admission vector does not preserve within-interval cadence")
-                    if emission.profile_value is not None and len(emission.profile_value) != expected_length:
-                        raise ContractError("joint kernel PROFILE vector does not preserve within-interval cadence")
-                    if emission.enabled is not None and emission.admission_behavior is not None:
-                        if len(emission.enabled) != len(emission.admission_behavior):
-                            raise ContractError("joint kernel ENABLED/admission vector lengths differ")
+                for emission in sequence:
+                    if emission.observation_status not in ("OBSERVED", "MISSING", "DELAYED", "INVALID"):
+                        raise ContractError("invalid interval S3 record status")
+                    if emission.observation_status == "OBSERVED" and (
+                        emission.enabled_status != "OBSERVED" or emission.admission_status != "OBSERVED"
+                    ):
+                        raise ContractError("OBSERVED interval S3 requires observed ENABLED and admission signals")
+                    if emission.observation_status == "MISSING" and (
+                        emission.enabled_status == "OBSERVED" and emission.admission_status == "OBSERVED"
+                    ):
+                        raise ContractError("MISSING interval S3 requires an unavailable compliance signal")
             if abs(total - 1.0) > 1e-12:
                 raise ContractError("interval S3 joint emission probabilities must sum to one")
 
@@ -128,8 +129,9 @@ class IntervalS3Observation:
     interval_index: int
     interval_start: Decimal
     interval_end: Decimal
+    observation_time: Decimal
     observed_compliance: bool | None
-    observation_status: Literal["OBSERVED", "MISSING"]
+    observation_status: Literal["OBSERVED", "MISSING", "DELAYED", "INVALID"]
     coverage_mode: Literal["CONTINUOUS_EVENT_COVERAGE"]
     capture_time: Decimal
     ingestion_time: Decimal
@@ -137,9 +139,9 @@ class IntervalS3Observation:
     monitor_version: str
     grid_id: str
     grid_version: str
-    enabled_observed: tuple[bool, ...] | None
-    admission_behavior_observed: tuple[str, ...] | None
-    profile_value_observed: tuple[str, ...] | None
+    enabled_observed: bool | None
+    admission_behavior_observed: str | None
+    profile_value_observed: str | None
     enabled_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     admission_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     profile_status: Literal["OBSERVED", "MISSING", "CENSORED"]
@@ -152,7 +154,7 @@ class IntervalS3Observation:
 def _interval_truth_vector(
     history: EventHistory, left: Decimal, right: Decimal, *, final: bool,
 ) -> tuple[tuple[bool, str, str], ...]:
-    """Retain every within-interval state as an ENABLED/admission/PROFILE vector."""
+    """Generator-only within-interval state path; never copied to S3 evidence."""
     current = history.initial_post_z_state
     for event in history.transitions:
         if event.event_time < left:
@@ -169,10 +171,27 @@ def _interval_truth_vector(
     states.extend(event.state_after for event in interval_events)
     if not states:
         states = [current]
-    return tuple(
-        (state.enabled, state.admission_behavior, state.profile)
-        for state in states
+    return tuple((state.enabled, state.admission_behavior, state.profile) for state in states)
+
+
+def summarize_interval_truth_path(
+    states: tuple[tuple[bool, str, str], ...],
+) -> tuple[bool, str, str]:
+    """Project a complete latent path to fixed-width ENABLED/admission/PROFILE signals."""
+    if not states:
+        raise ContractError("interval truth path cannot be empty")
+    enabled_any = any(state[0] for state in states)
+    all_admission_rules_hold = all(
+        (enabled and behavior == "ADMIT") or (not enabled and behavior == "NO_ADMISSION")
+        for enabled, behavior, _profile in states
     )
+    if all_admission_rules_hold:
+        behavior = "ADMIT" if enabled_any else "NO_ADMISSION"
+    else:
+        behavior = "NO_ADMISSION" if enabled_any else "ADMIT"
+    profiles = {state[2] for state in states}
+    profile = next(iter(profiles)) if len(profiles) == 1 else "MIXED"
+    return enabled_any, behavior, profile
 
 def interval_truth_sequence(history: EventHistory, grid: IntervalGrid) -> tuple[tuple[tuple[bool, str, str], ...], ...]:
     """Return Generator-side interval vectors for building a sealed synthetic kernel."""
@@ -224,17 +243,14 @@ def project_interval_s3(
     for index, (left, right, emission) in enumerate(zip(grid.boundaries, grid.boundaries[1:], selected)):
         channel_statuses = (emission.enabled_status, emission.admission_status, emission.profile_status)
         available = all(status == "OBSERVED" for status in channel_statuses[:2])
+        observation_status = emission.observation_status
         observed_compliance = (
-            all(
-                (enabled and behavior == "ADMIT")
-                or (not enabled and behavior == "NO_ADMISSION")
-                for enabled, behavior in zip(emission.enabled, emission.admission_behavior)
-            )
-            if len(emission.enabled) == len(emission.admission_behavior) else False
-        ) if available else None
-        observation_status = "OBSERVED" if available else "MISSING"
+            (emission.enabled is True and emission.admission_behavior == "ADMIT")
+            or (emission.enabled is False and emission.admission_behavior == "NO_ADMISSION")
+        ) if available and observation_status == "OBSERVED" else None
         censoring_status = "CENSORED" if "CENSORED" in channel_statuses else "NOT_CENSORED"
-        capture_time = right + config.capture_lag
+        observation_time = right + config.observation_lag
+        capture_time = observation_time + config.capture_lag
         ingestion_time = capture_time + config.ingestion_lag
         identity = digest((
             history.run_id, history.unit_id, history.history_id, config.monitor_id,
@@ -244,6 +260,7 @@ def project_interval_s3(
             observation_id=f"IS3-{identity}", unit_id=history.unit_id,
             history_id=history.history_id, history_version=history.history_version,
             interval_index=index, interval_start=left, interval_end=right,
+            observation_time=observation_time,
             observed_compliance=observed_compliance, observation_status=observation_status,
             coverage_mode=config.coverage_mode, capture_time=capture_time,
             ingestion_time=ingestion_time, monitor_id=config.monitor_id,
@@ -305,23 +322,23 @@ def validate_interval_s3_observations(
                 raise ContractError("observed PROFILE vector is not aligned to ENABLED observations")
         available = all(status == "OBSERVED" for status in statuses[:2])
         expected_compliance = (
-            all(
-                (enabled and behavior == "ADMIT")
-                or (not enabled and behavior == "NO_ADMISSION")
-                for enabled, behavior in zip(row.enabled_observed, row.admission_behavior_observed)
-            )
-            if available and len(row.enabled_observed) == len(row.admission_behavior_observed)
-            else (False if available else None)
-        )
-        if row.observed_compliance != expected_compliance:
-            raise ContractError("interval compliance must be derived from observed ENABLED/admission vector")
-        if row.observation_status != ("OBSERVED" if available else "MISSING"):
-            raise ContractError("interval aggregate availability status disagrees with vector channels")
+            (row.enabled_observed is True and row.admission_behavior_observed == "ADMIT")
+            or (row.enabled_observed is False and row.admission_behavior_observed == "NO_ADMISSION")
+        ) if available else None
+        if row.observation_status == "OBSERVED":
+            if not available or row.observed_compliance != expected_compliance:
+                raise ContractError("OBSERVED interval compliance must derive from available ENABLED/admission signals")
+        elif row.observed_compliance is not None:
+            raise ContractError("MISSING/DELAYED/INVALID interval records are not admissible for point analysis")
+        if row.observation_status == "MISSING" and available:
+            raise ContractError("MISSING interval status requires an unavailable compliance signal")
         expected_censoring = "CENSORED" if "CENSORED" in statuses else "NOT_CENSORED"
         if row.censoring_status != expected_censoring:
             raise ContractError("interval censoring status must remain distinct from missingness")
-        if (row.capture_time < row.interval_end or row.ingestion_time < row.capture_time):
-            raise ContractError("interval S3 capture/ingestion chronology is invalid")
+        if (row.observation_time < row.interval_end
+                or row.capture_time < row.observation_time
+                or row.ingestion_time < row.capture_time):
+            raise ContractError("interval S3 observation/capture/ingestion chronology is invalid")
         if (row.monitor_id, row.monitor_version, row.grid_id, row.grid_version) != (
             config.monitor_id, config.monitor_version, grid.grid_id, grid.grid_version
         ):
@@ -332,7 +349,8 @@ def validate_interval_s3_observations(
             raise ContractError("interval S3 PROFILE configuration identity/version mismatch")
         if row.kernel_sha256 != config.joint_kernel_sha256:
             raise ContractError("interval S3 observation is detached from the configured joint kernel hash")
-        if (row.capture_time != row.interval_end + config.capture_lag
+        if (row.observation_time != row.interval_end + config.observation_lag
+                or row.capture_time != row.observation_time + config.capture_lag
                 or row.ingestion_time != row.capture_time + config.ingestion_lag):
             raise ContractError("interval S3 capture/ingestion lags differ from monitor config")
 
