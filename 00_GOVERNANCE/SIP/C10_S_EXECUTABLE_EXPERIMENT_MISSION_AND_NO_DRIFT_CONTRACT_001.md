@@ -109,7 +109,7 @@ La fórmula del Analyzer/Evaluator es `r_N = sqrt(0.5 * sum_i(width_i^2) * ln(2/
 Esta aceptación **no congela todavía** el roster candidato ni el diseño confirmatorio completo. M, R, MCSE de mundos externos, bancos de calibración/evaluación y preflight final permanecen abiertos. No autoriza generar bancos, calibrar, ejecutar Monte Carlo ni realizar ejecución científica. Las autorizaciones de la sección 6 permanecen sin cambios.
 
 
-## 8. Diseño confirmatorio directo θ_A — envelope aceptado, preespecificación aún no congelada (2026-11-30)
+## 8. Diseño confirmatorio directo θ_A — preespecificación aceptada; seed bank pendiente (2026-11-30)
 
 El usuario aceptó el siguiente alcance acotado para la primera evaluación confirmatoria sintética del estimando directo `THETA_A_QX_GA_RCOMMON_VCONT`:
 
