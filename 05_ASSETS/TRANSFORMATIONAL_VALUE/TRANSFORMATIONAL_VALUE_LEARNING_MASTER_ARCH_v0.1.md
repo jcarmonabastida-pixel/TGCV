@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 0.7  
+**Version:** 0.8  
 **Date:** 2026-11-26  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -230,7 +230,9 @@ The detailed table of contents should:
 
 ### 5.1 Product concept
 
-Learning is the public learning environment on the TGCV website. It initially publishes the reference work, but its architecture should permit additional learning resources later.
+Learning is the public learning environment on the TGCV website. Its initial public release will present the **complete reference work as one coherent book edition**, in Spanish and English. The book will not be published chapter by chapter or as sequential partial instalments. Its architecture should permit additional learning resources later.
+
+Website and publishing preparation may proceed in parallel with manuscript development, including a non-public preview and the implementation of navigation, templates, metadata and contribution routes. These preparations do not authorise public release of incomplete book content.
 
 It should combine:
 - the coherence and progressive reading experience of an online technical book;
@@ -389,7 +391,7 @@ This is a governing editorial requirement, not merely a future localisation opti
 - Translation tools may assist review, terminology checks or drafting, but machine translation or post-hoc translation must not substitute for native editorial authorship and review.
 - Both language versions must share a stable content ID and have explicit language metadata, while retaining language-specific filenames, URLs and publication status.
 - The content model must support language parity tracking: draft, editorial review, subject review, approved and published, independently for each language.
-- A section should not be represented as fully bilingual when only one language version is complete. Where publication is staged, the availability and status of each language must be clear.
+- A section should not be represented as fully bilingual when only one language version is complete. Internal drafting and readiness may progress at different rates, but the public launch is a coordinated whole-book release: both complete language editions must be ready together. Do not publish partial chapter batches while the remainder of the book is unfinished.
 - Spanish and English versions must be reviewed for conceptual equivalence, technical accuracy, tone, terminology and evidence qualifications.
 - A shared terminology register should record preferred terms, definitions, approved equivalents, terms intentionally retained in English and names that must not be translated.
 - Official names, product names, framework labels, lifecycle phase names and other explicitly approved proper names must remain exactly as approved. Explanatory prose and descriptive headings should be written naturally in the language of the page.
@@ -399,7 +401,7 @@ The final repository layout and metadata schema will be defined in the content-m
 
 ### 6.5 Bilingual strategy
 
-The website is intended to support Spanish and English. Learning should be designed for bilingual publication from the beginning, even if both language versions are not ready simultaneously.
+The website is intended to support Spanish and English. Learning should be designed for bilingual publication from the beginning. Work on the two language editions may progress asynchronously, but both complete editions must be ready for the same initial public launch.
 
 - Each language version should have a stable relationship to its counterpart.
 - Translation must preserve meaning, technical precision and epistemic qualifications.
@@ -578,9 +580,10 @@ The exact position of Learning in the global navigation, its relationship to Exp
 - Implement responsive sidebar, content layout, search and cross-links.
 - Connect the site to canonical GitHub content.
 - Test accessibility, navigation, performance and bilingual behaviour.
-- Publish only after content and destination checks.
+- Prepare and test the complete book experience while manuscript development continues.
+- Release the complete Spanish and English book editions together only after whole-book content, bilingual, navigation, rights and destination checks pass; do not stage the public launch by chapter.
 
-**Exit condition:** a usable, accessible and maintainable Learning experience.
+**Exit condition:** a usable, accessible and maintainable Learning experience prepared to release the complete bilingual book as one coherent edition; no partial public chapter release.
 
 ### Phase 4 — Community evolution
 - Observe actual readership and usage.
@@ -773,3 +776,8 @@ The detailed operational procedure is defined in §11.3 of the Content Model & E
 ### Version history
 
 - **v0.7 — 2026-11-27:** Established section-by-section conceptual review, persistent findings, explicit decisions, bilingual manuscript integration and post-commit verification as required chapter-development discipline.
+
+
+## Change history
+
+- **v0.8 — 2026-11-30:** Clarified that the initial public Learning launch is a coordinated release of the complete book in Spanish and English; chapter-level drafting and readiness remain internal, while website preparation may proceed in parallel.
