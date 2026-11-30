@@ -79,3 +79,10 @@ The following remain open before the chapter can be considered approved for publ
 The paired conceptual and cross-language review recorded here does not constitute external subject-matter approval, scientific validation, publication clearance or a change from `draft`.
 
 **Review conclusion:** §§1.1–1.9 have been conceptually reviewed in both original language versions. No blocking conceptual issue was identified in this pass. Chapter status remains `draft` pending the remaining gates above.
+
+
+## 8. Editorial phase policy update — 2026-11-30
+
+The Content Model & Editorial Workflow v0.7 has been updated for the current solo-author and open-community phase. The earlier reference in this record to final editorial approval and independent subject-matter review as remaining gates is superseded as a publication condition. These reviews are desirable, optional quality-enhancement activities and are not stoppers for making a clearly labelled public draft available on the TGCV website.
+
+The author remains responsible for proportionate self-review, accurate epistemic qualification, source traceability, cross-language checks and material legal/licensing/privacy/safety controls. Community feedback is invited and will be recorded and considered. No independent approval or community endorsement is implied. Chapter status remains `draft`; this policy update does not validate scientific claims or alter TGCV scientific governance.
