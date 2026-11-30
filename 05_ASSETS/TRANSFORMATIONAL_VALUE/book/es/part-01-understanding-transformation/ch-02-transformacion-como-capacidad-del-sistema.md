@@ -543,7 +543,7 @@ Una transformación posible expresa lo que un sistema podría realizar bajo dete
 
 ## 2.9 Síntesis del capítulo y preguntas de reflexión
 
-Este capítulo ha desarrollado la transformación como una modificación que puede realizar un sistema, describiendo las condiciones, capacidades, operaciones y relaciones que intervienen. El propósito ha sido construir una base conceptual para analizar qué puede cambiar en un sistema y cómo describir ese cambio con precisión, sin confundirlo con cualquier diferencia observada ni dar por realizado aquello que solo es posible o está previsto.
+Este capítulo ha desarrollado la transformación como una modificación que puede realizar un sistema, describiendo las condiciones, capacidades, operaciones y relaciones que intervienen. El propósito ha sido construir una base conceptual para analizar qué puede cambiar en un sistema y cómo describir ese cambio con precisión, sin confundirlo con cualquier diferencia observada ni dar por realizado aquello que solo es posible, anticipado o planificado.
 
 ### Síntesis de las ideas principales
 
@@ -568,7 +568,7 @@ Ante una transformación concreta, puede utilizarse la siguiente secuencia como 
 2. **Describir la situación inicial:** identificar los estados y condiciones de partida que importan para la modificación.
 3. **Precisar la transformación:** expresar qué condición, configuración o comportamiento se pretende modificar.
 4. **Examinar la capacidad y las condiciones:** identificar recursos, competencias, relaciones, mecanismos y dependencias pertinentes.
-5. **Distinguir intención y actividad:** distinguir si el resultado fue anticipado y si la transformación fue intencionada, planificada, autorizada, intentada o ejecutada.
+5. **Separar las dimensiones y los estados de la transformación:** identificar si el resultado fue anticipado y si la transformación fue intencionada; registrar por separado si fue planificada, autorizada, intentada o ejecutada.
 6. **Examinar el resultado:** describir el estado alcanzado u observado, su alcance, duración y posibles efectos en otros niveles.
 7. **Valorar la evidencia:** separar observaciones, inferencias y aspectos no determinados, sin extender las conclusiones más allá de su soporte.
 
