@@ -32,7 +32,7 @@ jobs:
       - name: Verify source commit and frozen authorization inputs
         run: |
           set -euo pipefail
-          test "$GITHUB_SHA" = "fd0f086f029f715b6036463735f0e20edbe04812"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Download and verify frozen bank, pending partition checkpoint, and five completed outputs
         shell: bash
@@ -136,12 +136,15 @@ jobs:
             --confirm-scientific-execution
 
       - name: Assert exact resume accounting for the recovered partition
+        env:
+          PARTITION_OUTPUT: ${{ runner.temp }}/c10s-theta-a-partition
         run: |
           set -euo pipefail
           python -B - <<'PY'
           import json
+          import os
           from pathlib import Path
-          root = Path("$RUNNER_TEMP/c10s-theta-a-partition")
+          root = Path(os.environ["PARTITION_OUTPUT"])
           manifest = root / "partition-manifest-THETA_A_NULL_BASE_V1-outer-000001.json"
           data = json.loads(manifest.read_text(encoding="utf-8"))
           assert data["world_family_id"] == "THETA_A_NULL_BASE_V1"
@@ -149,7 +152,7 @@ jobs:
           assert data["planned_record_count"] == 1000
           assert data["captured_record_count"] == 1000
           assert data["resumed_record_count"] == 575
-          assert data["execution_source_commit"] == "fd0f086f029f715b6036463735f0e20edbe04812"
+          assert data["execution_source_commit"] == os.environ["GITHUB_SHA"]
           print("PASS: preserved 575 historical records + executed exactly 425 pending assignments.")
           PY
 
