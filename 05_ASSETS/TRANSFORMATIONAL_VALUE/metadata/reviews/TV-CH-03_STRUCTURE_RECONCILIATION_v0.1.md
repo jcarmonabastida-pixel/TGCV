@@ -136,3 +136,11 @@ The retrieval check prompted two small placement refinements in both language ve
 ## 11. Final §3.3 sequence cleanup — 2026-11-30
 
 Post-write retrieval exposed duplicated temporal introductory wording in §3.3. The section has been consolidated in both languages into a single sequence: conditional/contextual framing, temporal dependence, the introductory sentence, the three analytical relations, and the qualification on external/contextual change. No evidence or substantive content has been removed.
+
+## 12. Prerequisite decision and metadata integration — 2026-11-30
+
+**Editorial decision:** `TV-CH-02` is a formal prerequisite for `TV-CH-03`. Chapter 3 relies on the conceptual distinctions established in Chapter 2, particularly transformation, system capability, conditions, dependencies, and the difference between capability and execution.
+
+**Integrated metadata:** `prerequisites: [TV-CH-02]` has been recorded in both Spanish and English Chapter 3 front matter and in the `TV-CH-03` entry of `metadata/content-registry.yml`. The chapter remains `draft`; the prerequisite declaration expresses the learning sequence and does not imply editorial approval or publication readiness.
+
+**Verification:** post-write retrieval verification completed.
