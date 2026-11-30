@@ -183,9 +183,9 @@ Conviene distinguir las condiciones conocidas de aquellas que se suponen o no se
 
 La operación describe la actividad o conjunto de actividades mediante las cuales se produce —o se intenta producir— la modificación considerada. Puede incluir acciones de actores, funcionamiento de componentes, secuencias de control, intercambios de recursos y coordinación entre elementos.
 
-En el ejemplo, la modificación puede implicar aislar la conducción afectada, accionar determinadas válvulas, ajustar el bombeo y conducir el caudal por una ruta alternativa. Puede registrarse el orden de esas actividades cuando sea conocido y relevante, pero no debe presuponerse que toda transformación responde a una secuencia lineal ni que cada acción prevista llegó a ejecutarse.
+En el ejemplo, la modificación puede implicar aislar la conducción afectada, accionar determinadas válvulas, ajustar el bombeo y conducir el caudal por una ruta alternativa. Puede registrarse el orden de esas actividades cuando sea conocido y relevante, pero no debe presuponerse que toda transformación responde a una secuencia lineal ni que cada acción planificada llegó a ejecutarse.
 
-También es importante separar la operación prevista de la efectivamente desarrollada. Un plan de maniobra o una orden de control expresa lo que se pretendía hacer; los registros de ejecución y las observaciones permiten establecer qué actividades tuvieron lugar. Si no se dispone de esa evidencia, la diferencia debe mantenerse abierta.
+También es importante separar la operación planificada de la efectivamente desarrollada. Un plan de maniobra o una orden de control expresa lo que se pretendía hacer; los registros de ejecución y las observaciones permiten establecer qué actividades tuvieron lugar. Si no se dispone de esa evidencia, la diferencia debe mantenerse abierta.
 
 ### Estado resultante: qué situación se obtiene
 
@@ -210,17 +210,17 @@ Como guía práctica, una descripción de transformación puede organizarse medi
 
 Esta estructura es deliberadamente descriptiva. No establece por sí sola que la operación sea la causa única del estado resultante ni que la transformación haya sido eficaz. Para sostener esas conclusiones se necesitaría un análisis adicional, adecuado al sistema y a la pregunta.
 
-### Comparar lo previsto, lo ejecutado y lo observado
+### Comparar lo planificado, lo ejecutado y lo observado
 
 En la práctica, pueden existir diferencias entre tres descripciones que conviene mantener separadas:
 
-- **Transformación prevista:** modificación que se desea o se planifica realizar.
+- **Transformación planificada:** modificación cuya realización se ha incorporado a un plan o procedimiento. La planificación no demuestra que haya sido autorizada, intentada ni ejecutada.
 - **Transformación ejecutada:** modificación que efectivamente se lleva a cabo mediante acciones y operaciones.
 - **Transformación observada:** modificación que puede establecerse a partir de las observaciones y registros disponibles.
 
 Las tres pueden coincidir, pero no necesariamente. Una intervención puede planificarse y no ejecutarse; puede ejecutarse de manera incompleta; o puede haberse producido una modificación que los instrumentos disponibles no permiten observar con suficiente detalle. A la inversa, una diferencia observada no identifica por sí misma la operación que la produjo.
 
-En la red de suministro, el operador puede planificar desviar el caudal, pero una válvula puede no responder a la orden. La operación ejecutada diferirá entonces de la prevista y el estado resultante puede no corresponder al esperado. También es posible que la reconfiguración se complete, pero que las mediciones disponibles no permitan confirmar todos sus efectos. La descripción debe reflejar esas diferencias en lugar de reducirlas a una única afirmación de éxito o fracaso.
+En la red de suministro, el operador puede planificar desviar el caudal, pero una válvula puede no responder a la orden. La operación ejecutada diferirá entonces de la planificada y el estado resultante puede no corresponder al esperado. También es posible que la reconfiguración se complete, pero que las mediciones disponibles no permitan confirmar todos sus efectos. La descripción debe reflejar esas diferencias en lugar de reducirlas a una única afirmación de éxito o fracaso.
 
 ### Límites de la descripción
 
@@ -230,7 +230,7 @@ Tampoco permite inferir automáticamente que la transformación fuera accesible 
 
 ### Idea clave
 
-Una transformación se describe comparando condiciones iniciales y estado resultante, e identificando la modificación y la operación relacionada con ella. Separar lo previsto, lo ejecutado y lo observado evita confundir intención, actividad y resultado, y hace explícitos los límites de la información disponible. La siguiente sección aborda las capacidades del sistema y la posibilidad de realizar transformaciones.
+Una transformación se describe comparando condiciones iniciales y estado resultante, e identificando la modificación y la operación relacionada con ella. Separar lo planificado, lo ejecutado y lo observado evita confundir planificación, actividad y resultado, y hace explícitos los límites de la información disponible. La siguiente sección aborda las capacidades del sistema y la posibilidad de realizar transformaciones.
 
 
 ## 2.4 Capacidades y capacidad de transformar
@@ -303,7 +303,7 @@ La capacidad de transformar es una aptitud del sistema considerado como conjunto
 
 La capacidad de un sistema para realizar una transformación depende de algo más que la presencia de recursos y competencias. Es necesario comprender cómo intervienen sus elementos, cómo se coordinan y qué condiciones permiten que sus interacciones produzcan la modificación considerada. Para ello conviene distinguir entre los mecanismos mediante los que se desarrolla una transformación y las dependencias que condicionan su funcionamiento.
 
-Ambas perspectivas están relacionadas, pero no son equivalentes. Un mecanismo ayuda a explicar cómo se produce una modificación mediante la actuación e interacción de determinados elementos. Una dependencia identifica que el funcionamiento, la disponibilidad o la capacidad de alcanzar un resultado está condicionada por una contribución, un servicio, un estado o una condición proporcionada por otro elemento. Describir una dependencia no explica por sí solo todo el mecanismo; describir una secuencia de actividades tampoco permite identificar automáticamente todas las dependencias relevantes.
+Ambas perspectivas están relacionadas, pero no son equivalentes. Un mecanismo ayuda a explicar cómo se produce una modificación mediante la actuación e interacción de determinados elementos. Una dependencia identifica las contribuciones, servicios, estados o condiciones proporcionados por otros elementos de los que depende el funcionamiento considerado. Describir una dependencia no explica por sí solo todo el mecanismo; describir una secuencia de actividades tampoco permite identificar automáticamente todas las dependencias relevantes.
 
 ### Cómo intervienen los mecanismos
 
@@ -345,7 +345,7 @@ Conviene distinguir, por tanto, entre dependencias especificadas en el diseño, 
 
 ### Idea clave
 
-Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones que condicionan ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección examina las transformaciones desde las dimensiones de intención, anticipación y deseabilidad, y considera la emergencia como una propiedad explicativa de los patrones que surgen de las interacciones del sistema.
+Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones de las que depende ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección examina las transformaciones desde las dimensiones de intención, anticipación y deseabilidad, y considera la emergencia como una propiedad explicativa de los patrones que surgen de las interacciones del sistema.
 
 
 ## 2.6 Intención, anticipación, deseabilidad y emergencia en las transformaciones
