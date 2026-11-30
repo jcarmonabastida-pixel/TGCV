@@ -94,6 +94,15 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python -B -m unittest -v test_c10s_checkpoint_recovery
 
+      - name: Test canonical digest compatibility and synthetic component contracts
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -m unittest -v test_c10s_synthetic_components
+          python -B -m unittest -v test_c10s_world_pipeline_integration
+
       - name: Download exact frozen evaluation seed-bank artifact
         env:
           GH_TOKEN: ${{ github.token }}
