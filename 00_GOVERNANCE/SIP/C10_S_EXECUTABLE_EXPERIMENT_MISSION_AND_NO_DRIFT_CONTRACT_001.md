@@ -549,3 +549,23 @@ The main-branch change is limited to this dispatch launcher; no scientific code,
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.10 Repair of technical-validation workflow dispatchability (2026-11-30)
+
+Following the operator's report that the workflow appeared in Actions but the push-created runs failed before any job was instantiated, the existing `.github/workflows/c10-s-theta-a-confirmatory-technical-validation.yml` was simplified in place. The prior version used an embedded Python heredoc inside a YAML block scalar for static workflow inspection. The replacement removes that nested heredoc and uses straightforward Bash `grep`/count assertions; it also gives the job a simple stable ID (`validate`) and explicitly declares `shell: bash` on multi-line shell steps.
+
+The corrected file is byte-identical across branches (blob SHA `1a81c3c59ae5176f00972171edaed56d5aa1341c`):
+
+- `main`: commit `c25901c642508eec03713c8779b8f243effc57b1`;
+- `research/c10-s-consolidation-draft`: commit `edc71cf1c68210c20b36b5288546f818511fbe67`.
+
+The workflow remains `workflow_dispatch` only and its sole job is gated to the exact research branch. It checks the confirmatory workflow's false-by-default authorization input, both scientific-job gates, six frozen partitions, max-parallel six, sidecar argument, runs the nine focused decision-binding unit tests, downloads the exact frozen seed-bank artifact, and calls the runner exclusively with `--preflight-only` before uploading a report. It contains no scientific execution or aggregation job.
+
+Historical failure classification: the three previous workflow runs (`46355613529`, `46355617998`, `46355653624`) were push events and ended before jobs were instantiated; they were not valid manual-dispatch attempts and provide no technical-validation result. The exact parser error is not exposed by the available run-job endpoint, so this repair is a conservative simplification of the YAML rather than a claim that a particular syntax token was conclusively identified as the cause.
+
+No scientific code, DGP, estimator, sidecar, seed bank, roster, thresholds, N/M/R or scientific execution workflow was modified by this repair. No manual dispatch has yet been performed. Next operation: manually dispatch this existing workflow from the Actions panel, selecting `research/c10-s-consolidation-draft`. Scientific execution remains unauthorized.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
