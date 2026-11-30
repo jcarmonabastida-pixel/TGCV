@@ -426,13 +426,13 @@ En la red de suministro de agua, el accionamiento de una válvula puede constitu
 
 Estos niveles no describen necesariamente tres transformaciones independientes. Pueden ser distintas descripciones de una misma secuencia de modificaciones relacionadas. Sin embargo, tampoco debe suponerse que todo cambio local se traduzca en un cambio relevante del sistema completo. El efecto a niveles superiores depende de las conexiones, las interacciones, las restricciones y las condiciones operativas.
 
-### Escalas espaciales y funcionales
+### Escala espacial y alcance funcional
 
-La escala espacial indica la extensión física considerada. Una modificación puede afectar a un punto de la red, a una zona de distribución, a una ciudad o a una infraestructura regional. La escala funcional, por su parte, delimita la función o conjunto de funciones examinadas: por ejemplo, el control de presión, la distribución de caudal o la continuidad del suministro.
+La escala espacial indica la extensión física considerada. Una modificación puede afectar a un punto de la red, a una zona de distribución, a una ciudad o a una infraestructura regional. El **alcance funcional**, por su parte, delimita la función o el conjunto de funciones incluidas en el análisis: por ejemplo, el control de presión, la distribución de caudal o la continuidad del suministro. No constituye una escala adicional en el mismo sentido que la extensión espacial o la resolución temporal; especifica qué aspectos del funcionamiento del sistema se examinan.
 
 Una modificación localizada puede tener un efecto amplio si afecta a un punto crítico o a una conexión compartida. En cambio, una modificación físicamente extensa puede tener consecuencias funcionales limitadas si existen rutas alternativas o mecanismos de aislamiento. La extensión geográfica de una transformación no determina por sí sola su importancia para el funcionamiento del sistema.
 
-La escala elegida debe corresponder a la pregunta que se intenta responder. Analizar una válvula puede ser suficiente para verificar una maniobra concreta, pero no para concluir que la red mantiene el nivel de servicio esperado. Para esa conclusión será necesario observar o modelar las zonas y funciones relevantes, además de explicitar los límites de la evaluación.
+La escala espacial y el alcance funcional elegidos deben corresponder a la pregunta que se intenta responder. Analizar una válvula puede ser suficiente para verificar una maniobra concreta, pero no para concluir que la red mantiene el nivel de servicio esperado. Para esa conclusión será necesario observar o modelar las zonas y funciones relevantes, además de explicitar los límites de la evaluación.
 
 ### Escalas temporales: duración, secuencia y efectos diferidos
 
