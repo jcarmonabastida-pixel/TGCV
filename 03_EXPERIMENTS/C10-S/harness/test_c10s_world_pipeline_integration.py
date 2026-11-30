@@ -51,7 +51,7 @@ from d2_interval_observation import D2IntervalEvidenceCandidate, D2IntervalSeale
 from theta_am_factorial import (
     FactorialAssignmentConfig, FactorialIntervalSealer,
     FactorialObservationAnalyzer, evaluate_factorial_analysis,
-    factorial_candidate_from_records,
+    factorial_candidate_from_records, _factorial_result_payload, _canonical_sha256,
 )
 from theta_a_interval_observation import IntervalMonitorConfig
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
@@ -1046,6 +1046,28 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             result.assignment_bundle, tolerance=0.25,
         )
         self.assertTrue(partial_evaluation.correct_adjudication)
+
+        # A forged but correctly re-hashed partial envelope must be rejected:
+        # the Evaluator independently reconstructs bounds from sealed records.
+        forged_contrasts = tuple(
+            replace(row, lower_bound=100.0, upper_bound=101.0)
+            for row in partial_analysis.contrasts
+        )
+        forged_partial = replace(
+            partial_analysis, contrasts=forged_contrasts, output_sha256="",
+        )
+        forged_partial = replace(
+            forged_partial,
+            output_sha256=_canonical_sha256(_factorial_result_payload(forged_partial)),
+        )
+        forged_evaluation = evaluate_factorial_analysis(
+            result.reserved_truth, missing_evidence, forged_partial,
+            result.assignment_bundle, tolerance=0.25,
+        )
+        self.assertFalse(forged_evaluation.correct_adjudication)
+        self.assertEqual(
+            forged_evaluation.disposition, "INCORRECT_FACTORIAL_ADJUDICATION",
+        )
 
         # Null-M negative control: the same factorial assignment and world,
         # but no G_M functional rule, must recover zero interaction.
