@@ -238,20 +238,20 @@ class D2ITTZAnalyzer:
             expected_p = first["probability_z1"] if z else first["probability_z0"]
             if abs(p - expected_p) > 1e-12:
                 raise ContractError("ITT-Z realized assignment probability mismatch")
-            if any(row["observation_status"] not in ("OBSERVED", "MISSING") for row in ordered):
+            if any(row["observation_status"] not in ("OBSERVED", "MISSING", "DELAYED", "INVALID") for row in ordered):
                 raise ContractError("ITT-Z invalid interval observation status")
-            if any((row["observation_status"] == "MISSING") != (row["observed_compliance"] is None)
+            if any((row["observation_status"] == "OBSERVED") != (type(row["observed_compliance"]) is bool)
                    for row in ordered):
-                raise ContractError("ITT-Z interval missingness/value mismatch")
-            if any(row["observation_status"] == "OBSERVED" and type(row["observed_compliance"]) is not bool
-                   for row in ordered):
-                raise ContractError("ITT-Z observed compliance must be Boolean")
+                raise ContractError("ITT-Z only admissible OBSERVED intervals may carry point compliance")
             # DEC-C10-100 defines V_cont as the equal-weight mean of
             # interval-level A_B1 states. Missing intervals contribute [0,1]
             # completion bounds; one failed interval does not erase the
             # contribution of the other observed intervals.
-            successes = sum(row["observed_compliance"] is True for row in ordered)
-            missing = sum(row["observation_status"] == "MISSING" for row in ordered)
+            successes = sum(
+                row["observation_status"] == "OBSERVED" and row["observed_compliance"] is True
+                for row in ordered
+            )
+            missing = sum(row["observation_status"] != "OBSERVED" for row in ordered)
             n_intervals = len(ordered)
             y_lower = successes / n_intervals
             y_upper = (successes + missing) / n_intervals
