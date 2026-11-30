@@ -551,6 +551,15 @@ def aggregate_confirmatory_partitions(
             raise ConfirmatoryRunnerError("partition is not bound to the exact frozen evaluation seed bank")
         if partition.get("base_world_bundle_materializations") != 1:
             raise ConfirmatoryRunnerError("partition did not materialize exactly one base world")
+        expected_scenario_ids = [
+            row.scenario_id for row in design.scenario_specs
+            if row.world_family_id == key[0]
+        ]
+        if (
+            partition.get("scenario_ids") != expected_scenario_ids
+            or partition.get("planned_R_per_scenario") != design.assignment_replicates_r
+        ):
+            raise ConfirmatoryRunnerError("partition scenario roster or planned R differs from the frozen design")
         expected_rows = assignment_groups.get(key, [])
         expected_count = len(expected_rows)
         record_name = partition.get("record_file")
@@ -663,6 +672,11 @@ def write_result_package(
         "source_baseline_commit": EXPECTED_SOURCE_COMMIT,
         "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "evaluation_seed_bank": bank_identity,
+        "evaluation_seed_bank_provenance": {
+            "source": bank_manifest.get("source"),
+            "workflow": bank_manifest.get("workflow"),
+            "artifact_payload": bank_manifest.get("artifact_payload"),
+        },
         "design": {
             "namespace": design.namespace,
             "scenario_ids": [row.scenario_id for row in design.scenario_specs],
