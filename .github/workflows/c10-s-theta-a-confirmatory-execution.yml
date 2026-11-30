@@ -1,0 +1,162 @@
+name: C10-S theta_A confirmatory evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_scientific_execution:
+        description: "Explicitly authorize the frozen 10,000-assignment C10-S confirmatory evaluation"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: c10s-theta-a-confirmatory-evaluation
+  cancel-in-progress: false
+
+jobs:
+  execute-partition:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true
+    name: Execute ${{ matrix.world_family_id }} / ${{ matrix.outer_world_id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - world_family_id: THETA_A_INTERACTION_BASE_V1
+            outer_world_id: outer-000000
+          - world_family_id: THETA_A_INTERACTION_BASE_V1
+            outer_world_id: outer-000001
+          - world_family_id: THETA_A_NULL_BASE_V1
+            outer_world_id: outer-000000
+          - world_family_id: THETA_A_NULL_BASE_V1
+            outer_world_id: outer-000001
+          - world_family_id: THETA_A_NEGATIVE_BASE_V1
+            outer_world_id: outer-000000
+          - world_family_id: THETA_A_NEGATIVE_BASE_V1
+            outer_world_id: outer-000001
+    steps:
+      - name: Check out exact authorized research-branch source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download and independently verify the frozen evaluation seed-bank artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bank_zip="$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
+            --output "$bank_zip"
+          echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank_zip" | sha256sum --check
+          unzip -q "$bank_zip" -d "$RUNNER_TEMP/c10s-seed-bank"
+
+      - name: Execute exactly one shared-world × M partition
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
+          PARTITION_OUTPUT: ${{ runner.temp }}/c10s-theta-a-partition
+          WORLD_FAMILY_ID: ${{ matrix.world_family_id }}
+          OUTER_WORLD_ID: ${{ matrix.outer_world_id }}
+        run: |
+          set -euo pipefail
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --output-dir "$PARTITION_OUTPUT" \
+            --partition-family "$WORLD_FAMILY_ID" \
+            --outer-world-id "$OUTER_WORLD_ID" \
+            --confirm-scientific-execution
+
+      - name: Upload immutable partition records and manifest
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
+          path: ${{ runner.temp }}/c10s-theta-a-partition/*
+          if-no-files-found: error
+          retention-days: 30
+
+  aggregate-results:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true
+    needs: execute-partition
+    name: Reconcile six partitions and seal result package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact authorized research-branch source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download six completed partition artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: c10s-theta-a-partition-*
+          path: ${{ runner.temp }}/c10s-theta-a-partitions
+          merge-multiple: true
+
+      - name: Download and independently verify the frozen evaluation seed-bank artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bank_zip="$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
+            --output "$bank_zip"
+          echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank_zip" | sha256sum --check
+
+      - name: Aggregate, adjudicate and serialize the complete result
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
+          PARTITION_ROOT: ${{ runner.temp }}/c10s-theta-a-partitions
+          RESULT_OUTPUT: ${{ runner.temp }}/c10s-theta-a-confirmatory-result
+        run: |
+          set -euo pipefail
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --aggregate-partitions "$PARTITION_ROOT" \
+            --output-dir "$RESULT_OUTPUT"
+
+      - name: Upload complete confirmatory result package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-theta-a-confirmatory-result-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/c10s-theta-a-confirmatory-result/
+            ${{ runner.temp }}/c10s-theta-a-confirmatory-result.zip
+          if-no-files-found: error
+          retention-days: 30
