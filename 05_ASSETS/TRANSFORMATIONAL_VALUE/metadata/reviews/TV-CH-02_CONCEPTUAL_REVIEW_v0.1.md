@@ -232,3 +232,10 @@ The paired manuscripts were re-fetched after the previously recorded terminology
 **Current governing editorial sources:** Master Architecture v0.7; Detailed TOC v0.4; Content Model & Editorial Workflow v0.7. The existing conceptual findings and accepted corrections remain applicable. The manuscripts retain nine corresponding sections, the six new paired definition blocks, the two reused canonical definitions, and the chapter's reference set TV-REF-007/008/009.
 
 **Status:** traceability refreshed by post-write retrieval. No manuscript changes were made in this operation. Chapter status remains `draft`; final editorial approval and any applicable subject-matter review remain open.
+
+
+## 15. Editorial phase policy update — 2026-11-30
+
+The Content Model & Editorial Workflow v0.7 now defines the current solo-author and open-community workflow. The earlier statement that final editorial approval and subject-matter review remain open is historical traceability, not a publication blocker. Independent specialist review is optional and may be invited before or after public draft release. The author performs and records proportionate self-review; the community is invited to submit corrections and improvements.
+
+The chapter remains `draft`. Any later curated editorial release may have a separate author/editor decision. Scientific and methodological governance, source traceability, epistemic qualifications and material legal/licensing/privacy/safety controls remain binding. This update does not imply independent review or scientific validation.
