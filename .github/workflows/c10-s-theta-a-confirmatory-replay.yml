@@ -191,6 +191,9 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
           AUDIT_ROOT: ${{ runner.temp }}/c10s-audit-replay
+          # The replay checks out the exact execution commit, not the dispatch commit.
+          # The runner uses GITHUB_SHA as its execution-source identity.
+          GITHUB_SHA: 75e7864898908110622712610e42427129a48d80
         run: |
           set -euo pipefail
           mkdir -p "$AUDIT_ROOT/replay-output"
