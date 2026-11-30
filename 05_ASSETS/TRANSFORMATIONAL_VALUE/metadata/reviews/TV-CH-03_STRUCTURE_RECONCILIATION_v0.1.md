@@ -114,3 +114,17 @@ Before restructuring either manuscript, the responsible editor should decide:
 After those decisions, the approved structure should be recorded against the Detailed TOC and both manuscripts reorganised in parallel. The full chapter-level conceptual review cycle in Content Model §§11.1–11.3 must then be completed, including section-by-section bilingual verification and post-commit retrieval.
 
 **Overall conclusion:** the current Chapter 3 contains most of the subject matter envisaged by Detailed TOC v0.3, but its structure and progression are not yet reconciled. The current TOC is itself a proposal under structural review; therefore, this finding calls for an explicit editorial decision, not automatic manuscript renumbering. Chapter 3 remains `draft`.
+
+## 9. Structural decision and bilingual reorganisation — 2026-11-30
+
+**Editorial decision recorded:** retain the ten-section structure in Detailed TOC v0.3. The bounded evidence material is retained as a nested subsection under §3.8; assumptions, representation decisions, limits of observation and inference, and open scientific questions are retained under §3.9. No evidence, qualifications or research-note links were intentionally removed.
+
+**Reorganisation integrated:** both language manuscripts have been reorganised to match the ten TOC learning steps: (1) catalogue/actions to candidate possibility space; (2) candidate and accessible transformations; (3) conditional, contextual and time-dependent accessibility; (4) capability, resources, knowledge and readiness; (5) permissions, authority and institutional conditions; (6) technical feasibility versus practical accessibility; (7) latent, newly accessible and no-longer-accessible transformations; (8) description/comparison of spaces, including temporal descriptors and bounded evidence; (9) non-implications of accessibility, including execution/adoption/value and nested assumptions/limits/open questions; (10) synthesis and reflection.
+
+**Preservation and editorial treatment:** existing material from the former §§1–9 has been redistributed. The former §2 condition list has been separated across §§3.4–3.6. Temporal framing from former §6 has been brought into §3.3; remaining dynamics/descriptors are in §3.8. The evidence summaries remain intact in substance under §3.8. The former §8 limitations and open questions remain under §3.9. The chapter's analytical scope, equations, bounded claims, caveats and companion research-note links are retained.
+
+**Metadata:** both versions continue to list `prerequisites: []`. Chapter 2 remains in `related`; whether it should also be a formal prerequisite is a separate editorial decision and has not been inferred from approval of the structural reorganisation.
+
+**TOC:** no TOC content change was necessary because the approved ten-section sequence already matches Detailed TOC v0.3. The TOC document's overall approval status remains governed by its own editorial process.
+
+**Status:** manuscript reorganisation integrated and verified by post-write retrieval. Chapter remains `draft`; this structural integration is not final conceptual or publication approval.
