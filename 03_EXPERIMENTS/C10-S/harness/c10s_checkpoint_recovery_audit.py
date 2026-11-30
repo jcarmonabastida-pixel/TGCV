@@ -31,6 +31,17 @@ EXPECTED = {
 }
 
 
+def _stable_decision_binding(binding: dict) -> dict:
+    """Scientific identity, excluding implementation and sidecar provenance."""
+    return {key: value for key, value in binding.items()
+            if key not in {"runner_implementation", "sidecar_sha256"}}
+
+
+def same_scientific_binding(historical: dict, current: dict) -> bool:
+    """Require exact decision/design/bank/DGP/pipeline identity across revisions."""
+    return _stable_decision_binding(historical) == _stable_decision_binding(current)
+
+
 def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
     _, assignments, _, bank_identity = verify_evaluation_seed_bank_archive(seed_bank_zip)
     decision_binding = validate_decision_binding_sidecar(sidecar, bank_identity)
@@ -51,14 +62,16 @@ def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
                 raise ValueError(f"artifact {artifact_id} has an unexpected ZIP inventory")
             manifest = json.loads(archive.read(manifest_names[0]))
             record_bytes = archive.read(record_names[0])
+        historical_binding = manifest.get("decision_binding")
         if (
             manifest.get("world_family_id") != family
             or manifest.get("outer_world_id") != outer
             or manifest.get("completed_record_count") != expected_count
-            or manifest.get("decision_binding") != decision_binding
+            or not isinstance(historical_binding, dict)
+            or not same_scientific_binding(historical_binding, decision_binding)
             or manifest.get("execution_source_commit") != SOURCE_COMMIT
         ):
-            raise ValueError(f"artifact {artifact_id} manifest differs from its pinned partition identity")
+            raise ValueError(f"artifact {artifact_id} manifest differs from its pinned partition/scientific identity")
         selected = tuple(
             row for row in assignments
             if row.world_family_id == family and row.outer_world_id == outer
@@ -66,7 +79,7 @@ def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
         recovered = validate_legacy_checkpoint_v1(
             manifest, record_bytes, selected,
             world_family_id=family, outer_world_id=outer,
-            bank_identity=bank_identity, decision_binding=decision_binding,
+            bank_identity=bank_identity, decision_binding=historical_binding,
             source_commit=SOURCE_COMMIT,
         )
         keys = {

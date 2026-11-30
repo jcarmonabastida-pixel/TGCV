@@ -4,6 +4,8 @@ import hashlib
 import json
 import unittest
 
+from c10s_checkpoint_recovery_audit import same_scientific_binding
+
 from c10s_checkpoint_recovery import (
     CheckpointRecoveryError,
     V1_SCHEMA,
@@ -49,6 +51,20 @@ def fixture():
         "record_file": "replicate-records-FAMILY-outer-000000.jsonl", "planned_record_count": 2,
     }
     return assignment, record, payload, bank, binding, manifest
+
+
+class HistoricalBindingCompatibilityTests(unittest.TestCase):
+    def test_historical_runner_and_sidecar_are_preserved_but_scientific_identity_matches(self):
+        historical = {"decision_id": "DEC-C10-S-THETAA-REF-001", "scope_label": "BOUNDED_SYNTHETIC_REFERENCE_CASE", "confirmatory_design": {"n": 738, "m": 2, "r": 1000}, "evaluation_seed_bank": {"payload_sha256": "a" * 64}, "runner_implementation": {"commit_sha": "1" * 40}, "sidecar_sha256": "2" * 64, "dgp_implementation": {"git_blob_sha1": "3" * 40}, "world_pipeline_implementation": {"git_blob_sha1": "4" * 40}}
+        current = {**historical, "runner_implementation": {"commit_sha": "5" * 40}, "sidecar_sha256": "6" * 64}
+        self.assertTrue(same_scientific_binding(historical, current))
+
+    def test_historical_binding_rejects_decision_design_or_bank_drift(self):
+        baseline = {"decision_id": "DEC-C10-S-THETAA-REF-001", "confirmatory_design": {"n": 738, "m": 2, "r": 1000}, "evaluation_seed_bank": {"payload_sha256": "a" * 64}, "runner_implementation": {"commit_sha": "1" * 40}, "sidecar_sha256": "2" * 64}
+        candidates = [{**baseline, "decision_id": "OTHER"}, {**baseline, "confirmatory_design": {"n": 739, "m": 2, "r": 1000}}, {**baseline, "evaluation_seed_bank": {"payload_sha256": "b" * 64}}]
+        for candidate in candidates:
+            with self.subTest(candidate=candidate):
+                self.assertFalse(same_scientific_binding(baseline, candidate))
 
 
 class CheckpointRecoveryTests(unittest.TestCase):
