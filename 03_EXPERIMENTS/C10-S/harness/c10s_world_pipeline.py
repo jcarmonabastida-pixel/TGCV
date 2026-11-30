@@ -288,6 +288,7 @@ def materialize_c10s_complete_world(
     theta_a_unit_id_by_history: dict[str, str] | None = None,
     theta_a_structural_support_contract: ThetaAStructuralSupportContract | None = None,
     prebuilt_world_bundle: tuple | None = None,
+    static_component_cache: dict | None = None,
 ) -> C10SCompleteWorldResult:
     """Materialize one coherent world through D2/ΔT_acc*/Reach/trajectory and
     the direct-g_A → EventHistory → S3 → Sealer → Analyzer → Evaluator path.
@@ -314,6 +315,11 @@ def materialize_c10s_complete_world(
         world_bundle = prebuilt_world_bundle
     world, structural_pairs, reachability, trajectories = world_bundle
     world.validate()
+    world_cache_identity = (
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        world.configuration_sha256, world.seed_commitment_sha256,
+        world.d2_mechanism_sha256, digest(world.q_x),
+    )
     if (
         world.world_id != world_config.world_id
         or world.world_version != world_config.world_version
@@ -794,4 +800,5 @@ def materialize_c10s_complete_world_from_dgp(
         theta_a_unit_id_by_history=target_unit_ids,
         theta_a_structural_support_contract=theta_a_structural_support_contract,
         prebuilt_world_bundle=world_bundle,
+        static_component_cache=static_component_cache,
     )
