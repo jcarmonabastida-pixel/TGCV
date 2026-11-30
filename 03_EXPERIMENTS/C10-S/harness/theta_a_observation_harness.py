@@ -178,36 +178,28 @@ class ThetaAIntervalSealer:
                 row["enabled_status"], row["admission_status"], row["profile_status"],
             )
             vector_allowed = (
-                (True, False), ("ADMIT", "NO_ADMISSION"), ("STANDARD", "READ_ONLY", "DISABLED"),
+                (True, False), ("ADMIT", "NO_ADMISSION"), ("STANDARD", "READ_ONLY", "DISABLED", "MIXED"),
             )
             for value, status, allowed_values in zip(vector_values, vector_statuses, vector_allowed):
                 if status not in ("OBSERVED", "MISSING", "CENSORED"):
                     raise ContractError("invalid interval S3 vector-channel status")
                 if (status == "OBSERVED") != (value is not None):
                     raise ContractError("interval S3 vector-channel value/status mismatch")
-                if value is not None and (
-                    not isinstance(value, tuple) or not value
-                    or any(item not in allowed_values for item in value)
-                ):
-                    raise ContractError("invalid interval S3 vector-channel value")
-            if row["enabled_observed"] is not None and row["admission_behavior_observed"] is not None:
-                if len(row["enabled_observed"]) != len(row["admission_behavior_observed"]):
-                    raise ContractError("interval ENABLED/admission vector lengths differ")
-            if row["profile_value_observed"] is not None and row["enabled_observed"] is not None:
-                if len(row["profile_value_observed"]) != len(row["enabled_observed"]):
-                    raise ContractError("interval PROFILE vector is not aligned to ENABLED")
+                if value is not None and value not in allowed_values:
+                    raise ContractError("invalid interval S3 channel signal")
             vector_available = all(status == "OBSERVED" for status in vector_statuses[:2])
             derived_compliance = (
-                all(
-                    (enabled and behavior == "ADMIT")
-                    or (not enabled and behavior == "NO_ADMISSION")
-                    for enabled, behavior in zip(row["enabled_observed"], row["admission_behavior_observed"])
-                ) if len(row["enabled_observed"]) == len(row["admission_behavior_observed"]) else False
-            ) if vector_available else None
+                (row["enabled_observed"] is True and row["admission_behavior_observed"] == "ADMIT")
+                or (row["enabled_observed"] is False and row["admission_behavior_observed"] == "NO_ADMISSION")
+            ) if vector_available and row["observation_status"] == "OBSERVED" else None
             if row["observed_compliance"] != derived_compliance:
-                raise ContractError("interval compliance is not derived from sealed ENABLED/admission vector")
-            if row["observation_status"] != ("OBSERVED" if vector_available else "MISSING"):
-                raise ContractError("interval aggregate availability status disagrees with vector channels")
+                raise ContractError("interval compliance is not derived from admissible ENABLED/admission signals")
+            if row["observation_status"] not in ("OBSERVED", "MISSING", "DELAYED", "INVALID"):
+                raise ContractError("invalid interval S3 record status")
+            if row["observation_status"] == "OBSERVED" and not vector_available:
+                raise ContractError("OBSERVED interval status requires observed ENABLED/admission channels")
+            if row["observation_status"] == "MISSING" and vector_available:
+                raise ContractError("MISSING interval status requires an unavailable compliance channel")
             expected_censoring = "CENSORED" if "CENSORED" in vector_statuses else "NOT_CENSORED"
             if row["censoring_status"] != expected_censoring:
                 raise ContractError("interval censoring must remain distinct from missingness")
@@ -220,10 +212,10 @@ class ThetaAIntervalSealer:
                 raise ContractError("interval compliance observation must be Boolean or missing")
             if type(row["interval_index"]) is not int or row["interval_index"] < 0:
                 raise ContractError("interval index must be a non-negative integer")
-            times = (row["interval_start"], row["interval_end"], row["capture_time"], row["ingestion_time"])
+            times = (row["interval_start"], row["interval_end"], row["observation_time"], row["capture_time"], row["ingestion_time"])
             if any(not isinstance(t, Decimal) or not t.is_finite() for t in times):
                 raise ContractError("interval observation times must be finite Decimal values")
-            if not times[0] < times[1] <= times[2] <= times[3]:
+            if not times[0] < times[1] <= times[2] <= times[3] <= times[4]:
                 raise ContractError("interval/capture/ingestion chronology is invalid")
             if row["observation_id"] in seen_ids:
                 raise ContractError("duplicate interval observation ID")
