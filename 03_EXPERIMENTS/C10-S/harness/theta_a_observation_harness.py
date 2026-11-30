@@ -185,12 +185,24 @@ class ThetaAIntervalSealer:
                     raise ContractError("invalid interval S3 vector-channel status")
                 if (status == "OBSERVED") != (value is not None):
                     raise ContractError("interval S3 vector-channel value/status mismatch")
-                if value is not None and value not in allowed_values:
+                if value is not None and (
+                    not isinstance(value, tuple) or not value
+                    or any(item not in allowed_values for item in value)
+                ):
                     raise ContractError("invalid interval S3 vector-channel value")
+            if row["enabled_observed"] is not None and row["admission_behavior_observed"] is not None:
+                if len(row["enabled_observed"]) != len(row["admission_behavior_observed"]):
+                    raise ContractError("interval ENABLED/admission vector lengths differ")
+            if row["profile_value_observed"] is not None and row["enabled_observed"] is not None:
+                if len(row["profile_value_observed"]) != len(row["enabled_observed"]):
+                    raise ContractError("interval PROFILE vector is not aligned to ENABLED")
             vector_available = all(status == "OBSERVED" for status in vector_statuses[:2])
             derived_compliance = (
-                (row["enabled_observed"] is True and row["admission_behavior_observed"] == "ADMIT")
-                or (row["enabled_observed"] is False and row["admission_behavior_observed"] == "NO_ADMISSION")
+                all(
+                    (enabled and behavior == "ADMIT")
+                    or (not enabled and behavior == "NO_ADMISSION")
+                    for enabled, behavior in zip(row["enabled_observed"], row["admission_behavior_observed"])
+                ) if len(row["enabled_observed"]) == len(row["admission_behavior_observed"]) else False
             ) if vector_available else None
             if row["observed_compliance"] != derived_compliance:
                 raise ContractError("interval compliance is not derived from sealed ENABLED/admission vector")
