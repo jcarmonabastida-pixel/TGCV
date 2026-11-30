@@ -125,7 +125,7 @@ Se conservan exactamente los cinco perfiles actuales de `build_theta_a_candidate
 | `THETA_A_ALTERNATIVE_COMMON_V1` | IDENTIFIED | θ_A=0 bajo vía alternativa |
 | `THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1` | NOT_IDENTIFIED | soporte objetivo fuera del soporte fuente; abstención `TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT` |
 
-Los escenarios positivo, alternativo y target-support comparten la familia base `THETA_A_INTERACTION_BASE_V1`; nulo y negativo mantienen familias propias. Por tanto, M=2 implica diez celdas escenario×mundo, pero ocho mundos base distintos: dos por cada una de las cuatro familias. La reutilización pareada de mundos dentro de la familia es intencional y conserva la validación del seed-bank protocol.
+Los escenarios positivo, alternativo y target-support comparten la familia base `THETA_A_INTERACTION_BASE_V1`; nulo y negativo mantienen familias propias. Por tanto, existen tres familias de mundos. Con M=2 se obtienen diez celdas escenario×mundo, pero seis identidades de mundo base distintas: dos por cada una de las tres familias. Los tres escenarios de la familia de interacción reutilizan, para cada M, la misma identidad y semilla de mundo; esta reutilización pareada es intencional y exigida por `validate_theta_a_seed_banks()`.
 
 ### 8.2 Dimensionamiento y asignación
 
@@ -201,3 +201,10 @@ Tras los Runs #46341516073, #46341850789 y #46341940398, el usuario ordenó expr
 La corrección elimina el input booleano redundante `confirm_evaluation_seed_bank_generation`, que estaba llegando como `false` y bloqueaba el job antes del checkout. La protección permanece en el preflight obligatorio de rama: solo se permite `refs/heads/research/c10-s-consolidation-draft`; el checkout científico sigue fijado a `2ba8871dafde89da1943e052e3e2fb09073409e4`. La definición del workflow en `main` se actualizó únicamente para retirar el input obsoleto del formulario de dispatch y conservar la misma validación fail-closed de rama; no se modificó código científico ni se ejecutará el job desde `main`.
 
 Esta reautorización cubre una sola ejecución del builder y validador del banco `evaluation`, y se consume cuando termine o falle. No autoriza calibración, generación de mundos, asignaciones, Analyzer/Evaluator, Monte Carlo ni ejecución científica. El siguiente dispatch debe seleccionar `research/c10-s-consolidation-draft`; el formulario ya no debe mostrar casilla de confirmación.
+
+
+### 8.9 Reconciliación de cardinalidad y reautorización puntual (2026-11-30)
+
+La cardinalidad correcta del seed bank es **10.000 registros** (5 escenarios × 1 valor N × 2 mundos M × 1.000 asignaciones R), distribuidos en diez celdas escenario×mundo y **seis identidades de mundo base**. El roster canónico define tres familias: `THETA_A_INTERACTION_BASE_V1` (positivo, alternativo y target-support), `THETA_A_NULL_BASE_V1` y `THETA_A_NEGATIVE_BASE_V1`. Los tres escenarios de la primera familia comparten intencionadamente identidad/semilla para cada M, tal como exige el validador del protocolo. La afirmación anterior de cuatro familias/ocho identidades era incorrecta y queda sustituida por esta reconciliación.
+
+Tras el fallo del Run #46342227687, el usuario autoriza **una única ejecución adicional** del workflow de evaluation seed bank para corregir exclusivamente la aserción del workflow y su manifiesto de ocho identidades base, sustituyéndolos por seis, y generar/validar el mismo banco `evaluation`. Se mantiene sin cambios el baseline científico `2ba8871dafde89da1943e052e3e2fb09073409e4`, namespace, roster de cinco escenarios, N=738, M=2, R=1.000, `FIXED_FINITE_SET` y todas las restricciones de §8.7. No se modifica código científico ni DGP; no se ejecutan Generator/DGP, mundos, asignaciones, Analyzer/Evaluator, calibración, Monte Carlo ni ejecución científica. La autorización se consume al terminar o fallar este único intento; cualquier reintento requiere nueva autorización explícita.
