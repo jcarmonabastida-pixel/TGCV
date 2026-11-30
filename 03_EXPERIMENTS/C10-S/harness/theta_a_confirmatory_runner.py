@@ -784,6 +784,7 @@ def run_confirmatory_partition(
         "outer_world_id": outer_world_id,
         "scenario_count": len(family_scenarios),
         "records": len(records),
+        "resumed_record_count": resumed_record_count,
         "base_world_bundle_materializations": len(factory._world_bundle_cache),
         "static_component_cache": static_cache_stats,
         "elapsed_seconds": elapsed,
@@ -1068,12 +1069,12 @@ def main(argv=None):
     parser.add_argument("--confirm-scientific-execution", action="store_true")
     args = parser.parse_args(argv)
     if args.preflight_only:
-        if args.confirm_scientific_execution or args.partition_family or args.aggregate_partitions:
-            parser.error("--preflight-only cannot be combined with execution or aggregation options")
+        if args.confirm_scientific_execution or args.partition_family or args.aggregate_partitions or args.resume_dir:
+            parser.error("--preflight-only cannot be combined with execution, resume or aggregation options")
         result = run_preflight(args.seed_bank_zip, args.decision_binding_sidecar)
     elif args.aggregate_partitions:
-        if args.confirm_scientific_execution or args.partition_family or args.outer_world_id:
-            parser.error("partition aggregation cannot be combined with scientific execution options")
+        if args.confirm_scientific_execution or args.partition_family or args.outer_world_id or args.resume_dir:
+            parser.error("partition aggregation cannot be combined with scientific execution or resume options")
         result = aggregate_confirmatory_partitions(
             args.seed_bank_zip, args.aggregate_partitions, args.output_dir,
             args.decision_binding_sidecar,
