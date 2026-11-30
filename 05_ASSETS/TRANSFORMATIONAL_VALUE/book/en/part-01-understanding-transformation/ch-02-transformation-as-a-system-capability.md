@@ -345,6 +345,66 @@ It is therefore useful to distinguish between dependencies specified in the desi
 
 Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions that condition this operation. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section distinguishes between intended, unintended and emergent transformations.
 
+
+## 2.6 Intended, unintended and emergent transformations
+
+Not all system transformations occur in the same way or bear the same relationship to the intentions of those who design, operate or use the system. Some are deliberately sought; others arise as unwanted effects of an intervention or of ordinary operation; and still others emerge from interactions among multiple elements, without being straightforwardly attributable to an individual decision or action. Distinguishing these cases helps describe rigorously what transformation has occurred and how it relates to initial expectations.
+
+The categories are not necessarily mutually exclusive. A transformation may be intended at one level and generate unintended effects at another. It may also be intentional with respect to its overall objective while producing an emergent configuration or pattern that was not specified in advance. It is therefore useful to identify who held an intention, what outcome was expected and from which system level the transformation is being examined.
+
+### Intended transformations
+
+A transformation is intended when it forms part of an explicit intention, plan, design or decision to modify the system. It may be documented in requirements, specifications, operating procedures or intervention plans. Stating the intention makes it possible to establish what change is sought, under which conditions and against which criteria the outcome will be assessed.
+
+In the water supply network, deliberately diverting flow to isolate a pipeline that requires maintenance is an intended transformation. The plan may specify which valves are to be operated, which section is to be isolated and which pressure and supply conditions must be maintained during the operation.
+
+The fact that a transformation is intended does not guarantee that it will be executed or that the expected outcome will be achieved. The plan may change, the operation may be interrupted or actual conditions may prevent completion. Intention, execution and observation of the outcome must therefore remain distinct, as established in section 2.3.
+
+### Unintended or undesired transformations
+
+An unintended transformation is a modification that was not included in the expectations or forecasts relevant to the analysis. It may arise during a planned intervention, as a consequence of ordinary operation or because of changes in the surrounding environment. An undesired transformation, by contrast, is one whose outcome conflicts with the objectives, constraints or preferences of one or more actors.
+
+The two expressions are related but do not mean the same thing. An effect may be unintended yet acceptable or even beneficial. An effect may also have been anticipated and consciously accepted, while remaining undesired. The assessment depends on the expectations and criteria of the actors involved, which may not coincide.
+
+In the supply network, a planned manoeuvre to divert flow could cause a pressure variation in another area that had not been anticipated. The variation would be unintended relative to the initial analysis; if it compromises service or exceeds operating limits, it might also be considered undesired. By contrast, if it had been identified and accepted as a controllable temporary consequence, it would not be unintended, even if it remained an undesired effect.
+
+Identifying an unintended effect requires comparison with an explicit reference: the design, model, plan, requirements or documented expectations. Without such a reference, "unintended" risks becoming a retrospective label applied to any outcome that surprises a particular observer.
+
+### Emergent transformations
+
+An emergent transformation occurs when a pattern, behaviour or configuration of the system arises from interactions among its elements and cannot be adequately explained by the isolated action of any one of them. The outcome depends on how multiple contributions combine and on the relationships that develop across the whole.
+
+In a supply network, local control decisions in different zones may interact with variations in demand, pressure and response times. Under certain conditions, these interactions could produce a collective pattern of oscillations or successive adjustments that was not specified as a system behaviour. Determining whether this is an emergent phenomenon would require analysis of the interactions and dynamics of the whole, rather than identifying a valve or controller as a sufficient origin.
+
+Emergence does not simply mean that something is accidental, unexpected or unplanned. Emergent behaviour may be known, modelled and even deliberately harnessed once understood. Likewise, the fact that an effect was not anticipated does not demonstrate that it is emergent: it may result from an isolated failure, an omitted external condition or a local mechanism that has not yet been identified.
+
+Attributing emergence therefore requires an adequate explanation of the relevant interactions and of the system level at which the pattern appears. When the evidence does not support such an explanation, it is preferable to describe the outcome as unintended or insufficiently explained rather than prematurely classifying it as emergent.
+
+### Perspective, level and time horizon
+
+The classification of a transformation depends on the perspective from which it is analysed. A change may be intended by the design team but not by those operating a subsystem; it may be desirable to one group of users and harmful to another. It may also appear unintended in the short term while being included in a long-term behaviour model.
+
+The level of analysis matters as well. An intervention may produce the intended outcome in a component while generating an undesired modification in the subsystem or the system as a whole. Consequently, a transformation should not be classified without indicating the scope, actors and time horizon being considered.
+
+These categories do not, by themselves, express the significance or value of a transformation. An intended transformation may prove harmful; an unintended one may be beneficial; an emergent one may improve or deteriorate system behaviour. The classification describes the relationship between the outcome, intentions, expectations and interactions, not an automatic assessment of its consequences.
+
+### Documenting these transformations
+
+When analysing a transformation, it is useful to record at least:
+
+- what outcome or modification was intended, and by whom;
+- what was actually executed and under which conditions;
+- what outcome was observed, at which level and over what time horizon;
+- which effects were not included in the relevant models, plans or expectations;
+- which actors consider each effect desirable or undesired, and according to which criteria;
+- whether sufficient evidence exists to explain a pattern as emergent or whether its mechanism remains undetermined.
+
+This documentation makes it possible to review expectations without confusing them with observed facts. It also avoids attributing intention to outcomes that arose from distributed interactions or presenting every effect whose explanation is still unknown as emergent.
+
+### Key idea
+
+Intended transformations relate to intentions and plans; unintended transformations relate to outcomes not included in the relevant expectations; undesired transformations conflict with particular objectives or preferences; and emergent transformations involve patterns arising from system interactions. These categories may overlap and depend on the perspective, level and time horizon of the analysis. The next section examines how a transformation may affect different system levels and scales.
+
 ## References
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
