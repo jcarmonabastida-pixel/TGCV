@@ -1385,15 +1385,18 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             IntervalS3KernelRow(
                 truth_sequence=kernel_row.truth_sequence,
                 observed_sequences=tuple(
-                    (sequence, 0.9),
-                    + (tuple(
-                        replace(
-                            emission, enabled=None, enabled_status="MISSING",
-                            observation_status="MISSING",
-                        ) if index == 0 else emission
-                        for index, emission in enumerate(sequence)
-                    ), 0.1)
+                    outcome
                     for sequence, _probability in kernel_row.observed_sequences
+                    for outcome in (
+                        (sequence, 0.9),
+                        (tuple(
+                            replace(
+                                emission, enabled=None, enabled_status="MISSING",
+                                observation_status="MISSING",
+                            ) if index == 0 else emission
+                            for index, emission in enumerate(sequence)
+                        ), 0.1),
+                    )
                 ),
             )
             for kernel_row in base_monitor.joint_kernel
