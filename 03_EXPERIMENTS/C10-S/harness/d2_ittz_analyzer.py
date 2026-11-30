@@ -163,9 +163,11 @@ class D2ITTZAnalyzer:
             if row.get("run_id") != evidence.run_id:
                 raise ContractError("ITT-Z evidence contains a foreign run identity")
             if (row.get("grid_id"), row.get("grid_version"),
-                    row.get("monitor_id"), row.get("monitor_version")) != (
+                    row.get("monitor_id"), row.get("monitor_version"),
+                    row.get("kernel_sha256"), row.get("measurement_mode")) != (
                     manifest.get("grid_id"), manifest.get("grid_version"),
-                    manifest.get("monitor_id"), manifest.get("monitor_version")
+                    manifest.get("monitor_id"), manifest.get("monitor_version"),
+                    manifest.get("kernel_sha256"), manifest.get("measurement_mode")
                     ):
                 raise ContractError("ITT-Z row grid/monitor identity differs from sealed manifest")
             if (row.get("assignment_bundle_sha256") != contract.assignment_bundle_sha256
