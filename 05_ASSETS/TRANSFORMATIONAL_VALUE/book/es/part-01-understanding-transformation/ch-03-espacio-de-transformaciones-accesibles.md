@@ -78,7 +78,7 @@ Un catálogo de acciones puede ser un punto de partida útil para examinar un si
 
 El análisis requiere, por ello, pasar del inventario de acciones a la identificación de cambios del sistema que merecen ser examinados. Estos cambios se formulan como **transformaciones candidatas**: descripciones suficientemente concretas de un posible cambio en el sistema, consideradas como objetos de análisis. Su condición de candidatas no implica que sean técnicamente viables, posibles bajo unas condiciones especificadas o accesibles para el sistema. Esas cuestiones requieren una evaluación posterior.
 
-El propósito de este paso no es afirmar de antemano qué puede hacer el sistema, sino construir un conjunto explícito de transformaciones que puedan examinarse de manera sistemática. La distinción entre transformaciones candidatas y transformaciones accesibles permite evitar que la formulación inicial de una alternativa se confunda con la demostración de que está al alcance del sistema.
+El propósito de este paso no es afirmar de antemano qué puede hacer el sistema, sino construir un conjunto explícito de transformaciones que puedan examinarse de manera sistemática. La distinción entre transformaciones candidatas y [transformaciones accesibles](../../../glossary/es/transformacion-accesible.md) permite evitar que la formulación inicial de una alternativa se confunda con la demostración de que está al alcance del sistema.
 
 ## 3.2 Transformaciones candidatas y transformaciones accesibles
 
