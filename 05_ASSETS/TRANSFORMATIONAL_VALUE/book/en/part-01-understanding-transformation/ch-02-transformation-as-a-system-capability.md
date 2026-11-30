@@ -405,6 +405,64 @@ This documentation makes it possible to review expectations without confusing th
 
 Intended transformations relate to intentions and plans; unintended transformations relate to outcomes not included in the relevant expectations; undesired transformations conflict with particular objectives or preferences; and emergent transformations involve patterns arising from system interactions. These categories may overlap and depend on the perspective, level and time horizon of the analysis. The next section examines how a transformation may affect different system levels and scales.
 
+
+## 2.7 Transformation at different system levels and scales
+
+A transformation does not necessarily affect an entire system in the same way. It may modify a component, alter the coordination of a subsystem or change the behaviour of the system considered as a whole. It may also unfold across different spatial and temporal scales. To understand its scope, it is necessary to state which system level is transformed, which other levels are affected and over what interval the change is observed.
+
+Levels and scales are not interchangeable. A level refers to the position of an element or group within a system organisation—for example, component, subsystem or system. A scale refers to the extent or resolution at which a phenomenon is examined, which may be spatial, temporal or functional. The same transformation may be analysed at several levels and scales, and the resulting description may vary with the chosen perspective.
+
+### Levels: component, subsystem and system
+
+In a hierarchical description, a component forms part of a subsystem, which may in turn be integrated into a larger system. The boundary depends on the purpose of the analysis: what is treated as a system in one study may be treated as a subsystem within a wider one. It is therefore important to state the system boundary and the relationship between the level being observed and the larger whole of which it forms part.
+
+In a water supply network, operating a valve may constitute a transformation at component level: its state changes from closed to open. If that manoeuvre changes the flow route together with other valves and equipment, the transformation affects the configuration of a distribution subsystem. If the new configuration alters the continuity, capacity or supply pattern of the entire network, it may also have consequences at system level.
+
+These levels do not necessarily describe three independent transformations. They may be different descriptions of the same sequence of related modifications. However, it should not be assumed that every local change translates into a relevant change in the system as a whole. Effects at higher levels depend on connections, interactions, constraints and operating conditions.
+
+### Spatial and functional scales
+
+Spatial scale indicates the physical extent being considered. A modification may affect a point in the network, a distribution zone, a city or a regional infrastructure. Functional scale, in turn, defines the function or set of functions being examined: for example, pressure control, flow distribution or continuity of supply.
+
+A localised modification may have a wide-ranging effect if it affects a critical point or a shared connection. Conversely, a geographically extensive modification may have limited functional consequences if alternative routes or isolation mechanisms exist. The geographical extent of a transformation does not, by itself, determine its significance for system operation.
+
+The chosen scale should correspond to the question being addressed. Analysing a valve may be sufficient to verify a particular manoeuvre, but not to conclude that the network maintains the expected level of service. That conclusion requires observing or modelling the relevant zones and functions, as well as stating the limits of the assessment.
+
+### Temporal scales: duration, sequence and delayed effects
+
+Transformations also differ in temporal scale. Some occur in seconds or minutes, such as a control manoeuvre; others require hours or days, such as an operational reconfiguration or maintenance intervention; and others unfold over months or years, such as the progressive replacement of infrastructure or the adaptation of an organisation.
+
+The duration of an operation does not necessarily match the duration of its effects. A brief manoeuvre may change the network configuration for a long time; a prolonged intervention may produce a change that is reversed when it ends. Delayed effects may also arise when an initial modification changes conditions that influence the system's subsequent behaviour.
+
+Describing a transformation therefore requires stating the relevant time horizon: when it begins, how long the operation lasts, when the resulting state is observed and how long its effects persist. A single observation may be insufficient to distinguish a stable change from a temporary fluctuation.
+
+### Interactions and effects across levels
+
+A transformation at one level may enable, constrain or modify the behaviour of other levels. Relationships between components may accumulate and alter subsystem operation; in turn, conditions at system level may restrict what a component can do. Influence may operate in both directions, although not necessarily with equal strength or at the same time.
+
+In the supply network, a local change to a valve may redistribute pressures and flow rates across several zones. These variations may affect the operation of other equipment and require further adjustments. Conversely, a supply constraint at regional scale may limit the manoeuvres available in a particular zone. Understanding these effects requires tracing the relevant relationships across levels, without assuming that a local modification always propagates or that its consequences are proportional to its initial magnitude.
+
+It is also useful to distinguish between the direct change in the element being modified and effects that appear in other elements or levels. The latter may be intended, unintended or require further investigation. The description should avoid automatically attributing them to a single action when several conditions and mechanisms are involved.
+
+### Choosing an appropriate level and scale
+
+There is no universally correct level or scale for describing every transformation. The choice depends on the purpose, the behaviour to be understood and the available evidence. An analysis that is too narrow may omit relevant effects on the whole; one that is too broad may obscure the specific mechanisms that explain the modification.
+
+Before drawing a conclusion, it is useful to clarify:
+
+- Which system is being considered, and where are its boundaries?
+- At which level does the modification occur: component, subsystem or system?
+- Which other levels may be affected, and through which relationships?
+- Which spatial or functional extent is relevant?
+- What time horizon makes it possible to distinguish the operation, the outcome and its effects?
+- Which aspects have been directly observed, and which are inferred or remain unverified?
+
+These questions help align the scope of the description with the evidence and avoid generalisations that the evidence cannot support. They also make it possible to compare transformations described at different scales, provided that differences in boundaries, resolution and conditions are made explicit.
+
+### Key idea
+
+A transformation should be described by stating the system level at which it occurs and the relevant spatial, functional and temporal scales. Changes in components, subsystems and systems may be related, but they are not automatically equivalent and do not necessarily propagate. The next section distinguishes between a transformation being possible for a system and its having actually been executed.
+
 ## References
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
