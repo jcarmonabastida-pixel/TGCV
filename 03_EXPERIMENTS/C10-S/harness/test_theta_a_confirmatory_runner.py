@@ -415,6 +415,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             "decision_id": "DEC-C10-S-THETAA-REF-001",
             "scope": "BOUNDED_SYNTHETIC_REFERENCE_CASE",
             "runner_implementation": {"commit_sha": "d" * 40, "git_blob_sha1": "e" * 40},
+            "sidecar_sha256": "4" * 64,
             "dgp_implementation": {"commit_sha": "f" * 40, "git_blob_sha1": "1" * 40},
             "world_pipeline_implementation": {"commit_sha": "2" * 40, "git_blob_sha1": "3" * 40},
         }
@@ -474,12 +475,17 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            current_binding = {
+                **binding,
+                "runner_implementation": {"commit_sha": "c" * 40, "git_blob_sha1": "5" * 40},
+                "sidecar_sha256": "6" * 64,
+            }
             with (
                 mock.patch.dict("os.environ", {"GITHUB_SHA": "b" * 40}),
                 mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
                                     return_value=(design, assignments, {}, identity)),
                 mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
-                                    return_value=binding),
+                                    return_value=current_binding),
                 mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
                 mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
                                     return_value={"theta_a_confidence_level": 0.95}),
@@ -520,7 +526,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
                            return_value=(design, assignments, {}, identity)),
                 mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
-                           return_value=binding),
+                           return_value=current_binding),
                 mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
                 mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
                            return_value={"theta_a_confidence_level": 0.95}),

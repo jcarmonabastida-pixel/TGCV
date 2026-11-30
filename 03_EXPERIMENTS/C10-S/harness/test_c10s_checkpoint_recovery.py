@@ -4,7 +4,6 @@ import hashlib
 import json
 import unittest
 
-from c10s_checkpoint_recovery_audit import same_scientific_binding
 
 from c10s_checkpoint_recovery import (
     CheckpointRecoveryError,
@@ -14,6 +13,7 @@ from c10s_checkpoint_recovery import (
     validate_checkpoint_v2_manifest,
     validate_execution_segments,
     validate_legacy_checkpoint_v1,
+    same_scientific_binding,
 )
 
 
