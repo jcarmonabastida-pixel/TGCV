@@ -23,8 +23,8 @@
   },
   "runner_implementation": {
     "path": "03_EXPERIMENTS/C10-S/harness/theta_a_confirmatory_runner.py",
-    "commit_sha": "3e1d66e229a4ec5eaf5e94238c1f94ddc8249236",
-    "git_blob_sha1": "588aa3973510de5033832c46d01869d1c3b98844"
+    "commit_sha": "4b0081f0800ab0a9396f58fb311b48bd292623c7",
+    "git_blob_sha1": "c575dfb141e384f8858e906e53f27a8e87556ab5"
   },
   "confirmatory_design": {
     "scenario_ids": [
@@ -52,12 +52,12 @@
   },
   "dgp_implementation": {
     "path": "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_dgp.py",
-    "commit_sha": "79393337723775c166f3fcdfc1e8fa18ea55c5e6",
-    "git_blob_sha1": "ca48e92fd06831e80798a1928694b43399356e40"
+    "commit_sha": "a8bbde66fad7d05c18f28bf438bea0691fb69b4a",
+    "git_blob_sha1": "d0bc590158d7592e510a280648da009fbbc4f644"
   },
   "world_pipeline_implementation": {
     "path": "03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py",
-    "commit_sha": "bb89e8ad0b836fccb6d9d45832e64095316c7f19",
-    "git_blob_sha1": "56ef585f0c96141f415a05e84538cefd70761c87"
+    "commit_sha": "229c3eaf3958ba6d2af0e9afe8385aca58285647",
+    "git_blob_sha1": "ee875ac60c0b5921fe5931ca15d1793f01dd9bda"
   }
 }
