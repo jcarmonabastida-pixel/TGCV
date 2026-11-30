@@ -305,3 +305,85 @@ Runs #46346450068 and #46346570656 were both skipped because the workflow_dispat
 The user explicitly authorized the seventeen-module technical suite and clean replay on 2026-11-30. Runs #46346450068 and #46346570656 were both `SKIPPED` before any test step because the boolean `confirm_synthetic_test_execution` dispatch input evaluated false. Historical reconstruction found the same defect and its accepted correction in seed-bank workflow commit `9e08b720f048f3a03ed6ba7dff9ea6f1350f4e19`. The research-branch technical workflow now uses that proven pattern in commit `2eead4418e66733677d459366c51de6f242cd786`; the default-branch copy received only the required workflow-dispatch/branch-validation shim in commit `0b58014e32511344789bf6d3f05248f4e0fb97f5`, while retaining its legacy sixteen-module body. This does not broaden authorization: the next permitted operation remains only the seventeen-module technical suite and clean replay, and only on `research/c10-s-consolidation-draft`. It must not invoke the confirmatory runner, generate N=738 worlds, or execute assignments. After a technical PASS, perform a read-only preflight of the dispatch path and review the performance/runtime boundary. The primary 10,000-assignment evaluation remains a separate scientific operation requiring new, explicit user authorization. A scientific replay and final audit remain subsequent gates. No calibration bank, calibration, Monte Carlo sizing, nested bootstrap or scientific execution is authorized by this record.
 
 Implementation commits on `research/c10-s-consolidation-draft` include pipeline bundle reuse `efe6118b71a7ced5899aa1c516742a360fdbf33a`, DGP fixture caching `79393337723775c166f3fcdfc1e8fa18ea55c5e6`, runner/partition aggregation and removal of the unpartitioned execution path through `55c41219c71cc5f54460309db5671b0307112bba`, focused tests `bbe5a6415af3e42f8498ef3dfe992f2c3dab043f`, seventeen-module technical workflow with fail-closed default `07b1632789545d0d87a5a7b3643fea8749e6b2ed`, and the research-branch execution workflow `b0107357ea6e62f1bcbf9ea41e683090baa8a72f`. These commits are implementation records only; they are not test or execution evidence.
+
+
+## 8.12 Technical-suite closure, read-only seed-bank preflight and bounded-reference decision propagation status (2026-11-30)
+
+This section supersedes only the stale current-gate statements in §8.11.4. Historical run records and prior authorizations remain unchanged.
+
+### 8.12.1 Technical suite and replay — PASS
+
+GitHub Actions Run #885 (46348442519) completed successfully on research/c10-s-consolidation-draft, exact source commit c5c3f8db0247d853ca96f011191bb275632e4330.
+
+- Seventeen-module primary suite: **340/340 PASS**, 53.903 s.
+- Clean replay of the same seventeen-module suite: **340/340 PASS**, 54.210 s.
+- The cached-trajectory regression test test_d2_trajectory_execution_explicitly_drives_b1_vcont_history passes in both executions.
+- The five-scenario complete-world N×M×R capture integration test passes in both executions.
+- Primary/replay source materializations were asserted equivalent; compilation, dependency lock, branch guard and bytecode-clean checks passed.
+- Payload artifact ID 15344674596, SHA-256 6922b83bf3489cb245541037a97d0aaadc42863ed026b62bde09dd09bb646f47.
+- Manifest artifact ID 15345720408, SHA-256 b72a181b53f646d390a9072cad0dc6fb2c587a5ab40d5d94ac40cfd6613143e0.
+
+**Interpretation:** this closes the authorized technical software-contract suite and replay only. The manifest's consumption=not_observed caveat remains: materialization/inventory does not prove individual file consumption. No confirmatory DGP world, N=738 assignment, Analyzer/Evaluator production run, calibration, Monte Carlo or scientific execution was performed.
+
+### 8.12.2 Read-only evaluation-bank preflight — PASS, bank integrity scope only
+
+GitHub Actions Run 46351890174 completed successfully:
+
+- Workflow: .github/workflows/c10-s-theta-a-preflight-launch.yml.
+- Branch: research/c10-s-consolidation-draft.
+- Exact source commit: d4456545b03eae03293af2e4bd6becc010bd81a1.
+- Branch validation, exact checkout, CPython 3.12 setup, hash-locked EP-02 installation, exact evaluation-bank artifact download, runner --preflight-only validation and report upload: all PASS.
+- Preflight report artifact ID 15346159009, SHA-256 bd51008da41f5de1d8e1db0ed175e52e9adcc0d80303dcbd149aa7cdb8e1646c.
+
+This confirms the frozen evaluation-bank ZIP, manifest, payload, roster and 10,000 planned assignment rows pass the runner's existing read-only integrity checks. It does **not** execute those assignments or generate confirmatory worlds. This run is not yet a decision-bound preflight for DEC-C10-S-THETAA-REF-001, because the runner and its preflight report schema do not yet bind that Decision Record or its scope label.
+
+### 8.12.3 Canonical bounded-reference decision adopted; propagation remains incomplete
+
+Canonical main now contains:
+
+- 00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md, status ACCEPTED — BOUNDED REFERENCE-CASE EXCEPTION ONLY.
+- §11 in C10_S_AB_RESIDUAL_INPUT_CLOSURE_LEDGER_DRAFT_001.md, preserving broader AB-06/07 inputs and evidence as OPEN.
+
+The accepted scope is BOUNDED_SYNTHETIC_REFERENCE_CASE, limited to the five declared scenarios, two fixed worlds, N=738, M=2, R=1,000, the direct-g_A estimand THETA_A_QX_GA_RCOMMON_VCONT, B1 scalar VCONT and primary IDEAL_PERFECT_COMPLETE S3. No broader AB closure or inference to general Value or causal ΔT_acc → ΔV is permitted.
+
+A fresh source inspection identifies a remaining propagation gap:
+
+1. This mission does not yet record DEC-C10-S-THETAA-REF-001 or the scope label.
+2. theta_a_confirmatory_runner.py does not yet bind the decision ID/scope in its preflight report, partition manifests or final result-package manifest.
+3. The frozen seed-bank ZIP's embedded manifest.json predates the decision and does not contain its ID/scope. Modifying the embedded manifest would change the frozen ZIP and manifest hashes, violating the decision's requirement not to alter the seed bank.
+4. The preflight workflow therefore verifies the old frozen bank correctly but cannot yet establish that the bank is explicitly bound to the newly adopted bounded-reference decision.
+
+### 8.12.4 Minimum non-destructive reconciliation proposed
+
+Preserve the existing seed-bank ZIP, JSONL, embedded manifest, artifact ID and all three hashes unchanged. Do not regenerate or rewrite the seed bank.
+
+Use a separate, versioned **decision-binding sidecar** on the research branch. It should bind, by exact identity:
+- DEC-C10-S-THETAA-REF-001 and BOUNDED_SYNTHETIC_REFERENCE_CASE;
+- canonical decision-record path and blob/commit identity;
+- seed-bank artifact ID 15341979150, ZIP SHA-256 1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f, embedded manifest SHA-256 d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1, and payload SHA-256 c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6;
+- source baseline 2ba8871dafde89da1943e052e3e2fb09073409e4, protocol blob 5076df64cb2c9a486d1855600699bcc1a824210e, and exact runner/protocol commit identities;
+- the fixed five-scenario, N/M/R, estimand, measurement and interpretation boundaries in the canonical decision.
+
+After a separate explicit implementation authorization, the minimal runner change would validate this sidecar read-only and propagate its decision ID/scope into preflight, partition and final result manifests. The seed-bank archive itself remains byte-identical. The mission and result schema would be updated in the same research-branch change. A new read-only preflight would then validate both the original bank and the sidecar against the canonical decision.
+
+This is a proposed technical resolution of the manifest-binding constraint, not an implemented change or an authorization.
+
+### 8.12.5 Current gate and authorization
+
+| Gate | State |
+|---|---|
+| Five-scenario DGP / runner technical suite + clean replay | PASS — 340/340 primary and replay |
+| Frozen evaluation seed-bank integrity | PASS — read-only preflight Run 46351890174 |
+| Canonical bounded-reference decision | ACCEPTED on main |
+| Mission propagation of decision/scope | OPEN |
+| Runner/preflight/result-manifest decision binding | OPEN — implementation not authorized |
+| Seed-bank decision binding without changing frozen bytes | OPEN — sidecar proposed |
+| Decision-bound read-only preflight | NOT RUN |
+| Confirmatory world generation / 10,000 assignment execution | NOT AUTHORIZED |
+| Scientific execution | NOT AUTHORIZED |
+| Scientific replay / final audit | NOT AUTHORIZED |
+
+scientific_execution=false  
+execution_authorized=false  
+implementation_authorized=false  
+seed_bank_regeneration_authorized=false
