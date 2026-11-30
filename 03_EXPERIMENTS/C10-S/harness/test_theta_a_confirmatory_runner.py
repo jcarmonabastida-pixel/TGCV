@@ -15,7 +15,7 @@ from theta_a_confirmatory_runner import (
     ConfirmatoryRunnerError,
     _decision_row,
     compute_confirmatory_decisions,
-    run_confirmatory_evaluation,
+    run_confirmatory_partition,
     verify_evaluation_seed_bank_archive,
 )
 
@@ -138,8 +138,10 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
-            run_confirmatory_evaluation(
+            run_confirmatory_partition(
                 "missing-seed-bank.zip", "unused-output",
+                world_family_id="THETA_A_INTERACTION_BASE_V1",
+                outer_world_id="outer-000000",
                 execution_authorized=False,
             )
 
