@@ -35,6 +35,7 @@ from c10s_world_pipeline import (
 )
 from theta_a_interval_observation import (
     IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
+    summarize_interval_truth_path,
 )
 from theta_a_calibration_protocol import ThetaACalibrationScenario, ThetaASeedAssignment, s3_seeds_by_unit
 
@@ -285,16 +286,12 @@ class ThetaACalibrationDGPFactory:
                 observed_sequences=((
                     (
                         IntervalS3Emission(
-                            tuple(state[0] for state in left),
-                            tuple(state[1] for state in left),
-                            tuple(state[2] for state in left),
-                            "OBSERVED", "OBSERVED", "OBSERVED",
+                            *summarize_interval_truth_path(left),
+                            "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
                         ),
                         IntervalS3Emission(
-                            tuple(state[0] for state in right),
-                            tuple(state[1] for state in right),
-                            tuple(state[2] for state in right),
-                            "OBSERVED", "OBSERVED", "OBSERVED",
+                            *summarize_interval_truth_path(right),
+                            "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
                         ),
                     ),
                     1.0,
@@ -307,6 +304,7 @@ class ThetaACalibrationDGPFactory:
             monitor_version="2-vector-kernel",
             coverage_mode="CONTINUOUS_EVENT_COVERAGE",
             missing_probability=0.0,
+            observation_lag=Decimal("0"),
             capture_lag=Decimal("0.1"),
             ingestion_lag=Decimal("0.2"),
             joint_kernel=interval_kernel,
