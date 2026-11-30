@@ -79,7 +79,7 @@ references:
     isbn: "978-1-60358-055-7"
     url: "https://www.chelseagreen.com/product/thinking-in-systems/"
     language: en
-    note: "Introductory systems-thinking reference, particularly relevant to relationships, feedback and system behaviour. Recommended as complementary reading for Chapter 1; it is not the authority for every working definition adopted in the chapter."
+    note: "Introductory systems-thinking reference, particularly relevant to relationships, feedback and system behaviour. Recommended as complementary background reading for Chapters 1 and 2, particularly for relationships, feedback, system behaviour and interaction patterns; it is not the authority for every working definition adopted in either chapter."
   - id: TV-REF-008
     type: technical_handbook
     authors:
@@ -100,7 +100,7 @@ references:
     isbn: "978-1-119-81429-0"
     url: "https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290"
     language: en
-    note: "Core systems-engineering reference for system concepts, system boundary and system of interest, emergence, interfacing systems, states and modes, and systems thinking. Recommended for selective use across Chapter 1; working definitions in the chapter remain editorial formulations."
+    note: "Core systems-engineering reference for system concepts, system boundary and system of interest, emergence, interfacing systems, states and modes, and systems thinking. Relevant as a general systems-engineering reference across Chapters 1 and 2, including system concepts, states, modes, interfaces and system behaviour. Working definitions in the chapters remain editorial formulations."
   - id: TV-REF-009
     type: technical_handbook
     authors:
@@ -114,4 +114,4 @@ references:
     url: "https://ntrs.nasa.gov/citations/20170001761"
     full_text_url: "https://ntrs.nasa.gov/api/citations/20170001761/downloads/20170001761.pdf"
     language: en
-    note: "NASA systems-engineering handbook relevant to fundamentals, stakeholder expectations, interface management and decision analysis. The report identifier carries 2016; the NASA Technical Reports Server catalogue records a publication date of 2017-02-17."
+    note: "NASA systems-engineering handbook relevant to systems-engineering fundamentals, interfaces, operational processes and decision analysis across Chapters 1 and 2. The report identifier carries 2016; the NASA Technical Reports Server catalogue records a publication date of 2017-02-17."
