@@ -161,7 +161,7 @@ class ThetaAIntervalSealer:
                        "history_id", "history_version", "history_content_sha256",
                        "observation_id", "monitor_id", "monitor_version",
                        "grid_id", "grid_version", "profile_config_id",
-                       "profile_config_version", "kernel_sha256")
+                       "profile_config_version", "kernel_sha256", "measurement_mode")
             if any(not isinstance(row[k], str) or not row[k] for k in strings):
                 raise ContractError("interval theta_A identity/version fields are mandatory")
             if type(row["assigned_arm"]) is not int or row["assigned_arm"] not in (0, 1):
@@ -250,13 +250,22 @@ class ThetaAIntervalSealer:
             if any(a[1] != b[0] for a, b in zip(bounds, bounds[1:])):
                 raise ContractError("interval coverage must be contiguous without gaps or overlaps")
         kernel_hashes = {row["kernel_sha256"] for row in normalised}
+        measurement_modes = {row["measurement_mode"] for row in normalised}
         if len(kernel_hashes) != 1 or any(len(value) != 64 for value in kernel_hashes):
             raise ContractError("interval theta_A evidence must bind one SHA-256 joint-kernel identity")
+        if len(measurement_modes) != 1 or not measurement_modes.issubset({"IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"}):
+            raise ContractError("interval theta_A evidence must bind one explicit measurement mode")
+        if "IDEAL_PERFECT_COMPLETE" in measurement_modes and any(
+            row["observation_status"] != "OBSERVED" or row["censoring_status"] == "CENSORED"
+            for row in normalised
+        ):
+            raise ContractError("ideal complete S3 evidence cannot contain missing/delayed/invalid/censored rows")
         manifest = {"run_id": candidate.run_id, "schema": "C10S-THETA-A-S3-INTERVAL-002",
                     "sealer_version": self.version, "row_count": len(normalised),
                     "unit_count": len(units), "temporal_resolution": "INTERVAL_LEVEL",
                     "grid_id": common_grid[0], "grid_version": common_grid[1],
                     "interval_count_per_unit": len(common_intervals),
-                    "kernel_sha256": next(iter(kernel_hashes))}
+                    "kernel_sha256": next(iter(kernel_hashes)),
+                    "measurement_mode": next(iter(measurement_modes))}
         payload = {"manifest": manifest, "rows": normalised}
         return SealedThetaAEvidence(candidate.run_id, tuple(normalised), manifest, _hash(payload))
