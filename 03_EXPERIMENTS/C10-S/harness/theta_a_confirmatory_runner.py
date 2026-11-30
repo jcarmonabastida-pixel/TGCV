@@ -716,12 +716,12 @@ def run_confirmatory_partition(
         }
         temporary = checkpoint_path.with_suffix(".json.tmp")
         temporary.write_text(
-            json.dumps(checkpoint_payload, sort_keys=True, indent=2, allow_nan=False) + "\\n",
+            json.dumps(checkpoint_payload, sort_keys=True, indent=2, allow_nan=False) + "\n",
             encoding="utf-8",
         )
         os.replace(temporary, checkpoint_path)
 
-    with record_path.open("a", encoding="utf-8", newline="\\n") as stream:
+    with record_path.open("a", encoding="utf-8", newline="\n") as stream:
         for assignment in selected:
             key = (assignment.scenario_id, assignment.scenario_version,
                    assignment.n_units, assignment.outer_world_id,
@@ -736,7 +736,7 @@ def run_confirmatory_partition(
                 requested_confidence_level=inference_options["theta_a_confidence_level"],
             )
             records_by_key[key] = row
-            stream.write(_canonical_json(asdict(row)) + "\\n")
+            stream.write(_canonical_json(asdict(row)) + "\n")
             stream.flush()
             if len(records_by_key) == 1 or len(records_by_key) % 25 == 0:
                 write_checkpoint(time.perf_counter() - started)
