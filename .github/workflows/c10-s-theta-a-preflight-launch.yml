@@ -1,6 +1,8 @@
 name: C10-S theta_A confirmatory execution
 
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 
 permissions:
   actions: read
