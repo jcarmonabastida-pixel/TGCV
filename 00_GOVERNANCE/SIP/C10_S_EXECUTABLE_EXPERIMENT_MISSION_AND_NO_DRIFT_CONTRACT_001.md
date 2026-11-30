@@ -513,3 +513,19 @@ Current state: decision-bound read-only preflight PASS; confirmatory scientific 
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.8 Confirmatory workflow runtime compatibility repair — implementation only, not dispatched (2026-11-30)
+
+Following the successful read-only decision-bound preflight (Run 46355074620), inspection of the research confirmatory workflow found stale action commit references and a Python patch-version pin that did not match the validated preflight environment. The workflow was updated in research only:
+
+- commit `8afd05a3edd73874a4c179d626049eca981068d7` aligned checkout/setup-python/upload/download-artifact actions to the same supported major-version references used by the passing preflight workflow and changed Python `3.12.10` to `3.12`;
+- a subsequent documentation-only workflow label correction names CPython 3.12 accurately (see branch head after this entry).
+
+Post-change inspection confirms the workflow still has `workflow_dispatch` only; the scientific confirmation input remains required with default `false`; both execution and aggregation jobs remain gated on `inputs.confirm_scientific_execution == true` and the exact research branch; the six-partition matrix is unchanged; the canonical decision-binding sidecar is passed to partition execution and aggregation. No DGP, estimator, roster, seed, design, runner, bank or scientific criterion was changed. No workflow dispatch, world generation or assignment execution was performed.
+
+This is a runtime-compatibility workflow repair, not validation of the confirmatory execution workflow itself. A separate technical-only workflow validation (without setting the scientific confirmation input true) is still required before any execution authorization is considered. The read-only decision-bound preflight Run 46355074620 remains PASS. Scientific execution remains unauthorized.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
