@@ -35,5 +35,10 @@ jobs:
         with:
           python-version: '3.12.10'
       - name: Install hash-locked EP-02 dependencies
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+        run: |
+          cd 03_EXPERIMENTS/C10-S/harness
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+      - name: Confirm read-only runner interface
+        run: |
+          cd 03_EXPERIMENTS/C10-S/harness
+          python -B theta_a_confirmatory_runner.py --help
