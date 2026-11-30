@@ -1420,8 +1420,15 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             D2IntervalEvidenceCandidate(result.d2_observed_lane.sealed_evidence.run_id,
                                         tuple(source_rows))
         )
+        # The independent Analyzer contract must identify the same monitor
+        # version as the sealed imperfect evidence; retain all other frozen
+        # assignment, grid, q_X and estimand identities unchanged.
+        partial_contract = replace(
+            result.d2_analysis_contract,
+            monitor_version=imperfect_monitor.monitor_version,
+        )
         partial_analysis = D2ITTZAnalyzer().analyze(
-            partial_evidence, result.d2_analysis_contract,
+            partial_evidence, partial_contract,
         )
         self.assertEqual(partial_analysis.identification, "INDETERMINATE")
         self.assertEqual(
@@ -1431,7 +1438,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         partial_evaluation = D2ITTZEvaluator().evaluate(
             world=result.d2_world, truth=result.d2_vcont_truth,
             assignments=original_bundle, evidence=partial_evidence,
-            contract=result.d2_analysis_contract, result=partial_analysis,
+            contract=partial_contract, result=partial_analysis,
             tolerance=0.25,
         )
         self.assertEqual(
@@ -1449,7 +1456,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             D2ITTZEvaluator().evaluate(
                 world=result.d2_world, truth=result.d2_vcont_truth,
                 assignments=original_bundle, evidence=partial_evidence,
-                contract=result.d2_analysis_contract, result=tampered_partial,
+                contract=partial_contract, result=tampered_partial,
                 tolerance=0.25,
             )
 
