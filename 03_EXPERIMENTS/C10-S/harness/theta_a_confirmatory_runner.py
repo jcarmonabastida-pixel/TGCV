@@ -96,6 +96,7 @@ def validate_decision_binding_sidecar(
     runner_file_path: str | Path | None = None,
     dgp_file_path: str | Path | None = None,
     world_pipeline_file_path: str | Path | None = None,
+    protocol_file_path: str | Path | None = None,
 ) -> dict:
     """Validate the external decision-binding record without changing the frozen bank."""
     path = Path(sidecar_path)
@@ -140,8 +141,9 @@ def validate_decision_binding_sidecar(
         baseline.get("commit_sha") != EXPECTED_SOURCE_COMMIT
         or baseline.get("protocol_path") != EXPECTED_PROTOCOL_PATH
         or baseline.get("protocol_git_blob_sha") != EXPECTED_PROTOCOL_BLOB
+        or _git_blob_sha1(protocol_file_path or Path(__file__).with_name("theta_a_calibration_protocol.py")) != EXPECTED_PROTOCOL_BLOB
     ):
-        raise ConfirmatoryRunnerError("sidecar source baseline or protocol identity differs from the frozen bank")
+        raise ConfirmatoryRunnerError("current protocol or sidecar source baseline differs from the frozen bank")
 
     runner = sidecar.get("runner_implementation", {})
     if runner.get("path") != EXPECTED_RUNNER_PATH:
@@ -891,6 +893,7 @@ def run_preflight(archive_path: str | Path, decision_binding_path: str | Path):
     return {
         "schema": "TGCV-C10S-THETA-A-READ-ONLY-PREFLIGHT-2",
         "decision_binding": decision_binding,
+        "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "status": "PASS",
         "execution_performed": False,
         "scientific_execution_authorized": False,
