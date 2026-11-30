@@ -107,46 +107,22 @@ Integrated into §3.2 of both Spanish and English manuscripts. The opening defin
 
 Post-write retrieval verification completed for both language versions and this review record. The equations, outcome-independence requirement, and analytical roles of (S), (C) and (L) were retained. Chapter status remains `draft`; resolving CR-02 does not constitute approval of the whole chapter.
 
-## CR-03 — §3.3: temporal comparison of accessible transformation spaces
+## CR-03 — §3.3: revisión de accesibilidad condicional, contextual y temporal
 
-**Status:** OPEN — finding recorded; owner decision required before manuscript correction  
+**Status:** WITHDRAWN — previous correction to the analytical sequence acknowledged; no additional correction authorised or required from this review pass  
 **Languages:** Spanish and English  
 **Location:**
 - ES: `book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md`, §3.3
 - EN: `book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md`, §3.3
 
-### Finding
+### Review clarification
 
-The section correctly presents accessibility as conditional and time-dependent, and it explicitly qualifies the sequence as an analytical organisation rather than a universal or exclusively internal causal dynamic. Two clarifications would make the temporal account more precise and easier to follow:
+The initial CR-03 proposal incorrectly reopened the analytical sequence as though it were a new unresolved issue. The owner clarified that this sequence had already been corrected in the chapter. The proposed CR-03 additions are therefore withdrawn; they must not be treated as an outstanding manuscript correction or as a decision the owner is expected to make.
 
-1. **Comparability across time.** Comparing (T_{acc,t}) with (T_{acc,t+1}) is meaningful only if the system boundary, analytical scope, candidate-transformation descriptions and accessibility criteria remain sufficiently consistent across the two assessments. If any of these are changed, the change must be made explicit; otherwise, an apparent expansion, contraction or reconfiguration may reflect a change in the way the system or candidates were described rather than a change in accessibility.
-2. **Meaning of (T_{real,t}).** The sequence uses (T_{real,t}) without defining it in the chapter. The symbol is used in the TGCV candidate formal specification for the transformation actually realised at time (t), distinct from the full accessible space (T_{acc,t}). A reader should not have to infer this meaning from the equation. It should be explained briefly in prose, without importing the detailed formalism or implying that every accessible transformation is realised.
+The current §3.3 passages in both languages have been retrieved and checked against the detailed TOC, Master Architecture and Content Model. They address conditionality by system state and conditions, contextual dependence, temporal change in accessibility, comparison of accessible spaces at successive moments, and the qualification that the sequence is an analytical organisation rather than a universal or exclusively internal causal dynamic. Contextual and external changes are explicitly retained.
 
-The current caveat about external/contextual changes should be retained. The section should also avoid implying that every observed successor-state change is necessarily caused by one realised transformation alone.
+This review pass does not authorise further changes to the sequence or additional formalisation. Any genuinely new issue must be grounded in a specific passage and a demonstrated conflict with the governing documents, not inferred merely because an elaboration could be added.
 
-### Rationale and governing sources
+### Resolution
 
-- Detailed TOC v0.3, Chapter 3 purpose and §3.3: accessibility is conditional, contextual and time-dependent.
-- Master Architecture v0.7, §2.2: possibility, accessibility, decision, authorisation, execution, adoption, outcome and value must remain distinct; no universal causal chain is implied.
-- Content Model & Editorial Workflow v0.6, §§7 and 11.3: preserve bilingual conceptual equivalence and resolve substantive choices before manuscript integration.
-- Chapter 2 §2.8 (ES/EN): possibility under specified conditions is distinct from execution and confirmed result.
-- Chapter 3 §3.2 (ES/EN): accessibility is assessed ex ante and independently of downstream outcomes.
-- `03_EXPERIMENTS/TR-131/execution/TR131_TRANSFORMATION_SPACE_DYNAMICS_FORMAL_SPEC_001.md` §3–4 (main): candidate formal specification defines (T_{real,t}) as the transformation actually realised at (t), and explicitly characterises the transition formalism as descriptive rather than causal. This source is used only to clarify the symbol already present in §3.3; its candidate status does not confer scientific or ontological status on the book's exposition.
-
-### Proposed treatment
-
-Retain the three-part temporal sequence and the existing qualification that it is descriptive, not a universal dynamic or causal law. In both language versions:
-
-1. Add a concise explanation that (T_{real,t}) denotes the transformation actually realised at time (t), if any, and is distinct from the set or space of transformations accessible at that time. Do not imply that all accessible transformations are realised.
-2. Add a concise comparability condition before interpreting temporal differences: the system boundary, analytical scope, candidate descriptions and accessibility criteria should remain consistent enough across assessments to support comparison. If they change, record the change and qualify the comparison.
-3. Preserve the point that context and external conditions may also change the accessible space, and that an observed state transition should not automatically be attributed to a single internal transformation.
-
-Do not add a universal metric for (Delta T_{acc}), a new ontological primitive, or a causal claim. Keep the Spanish and English texts independently and naturally authored.
-
-### Decision
-
-Pending explicit owner decision. No manuscript changes have been made for CR-03.
-
-### Integration and verification
-
-Not started. To be completed only after the decision is recorded.
+No manuscript changes. CR-03 is withdrawn and closed as a duplicate/reopened issue. The chapter remains in `draft`; this closure is not chapter approval.
