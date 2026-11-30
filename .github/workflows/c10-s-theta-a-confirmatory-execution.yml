@@ -82,6 +82,7 @@ jobs:
           set -euo pipefail
           python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$SEED_BANK_ZIP" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \\
             --output-dir "$PARTITION_OUTPUT" \
             --partition-family "$WORLD_FAMILY_ID" \
             --outer-world-id "$OUTER_WORLD_ID" \
@@ -148,6 +149,7 @@ jobs:
           set -euo pipefail
           python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$SEED_BANK_ZIP" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \\
             --aggregate-partitions "$PARTITION_ROOT" \
             --output-dir "$RESULT_OUTPUT"
 
