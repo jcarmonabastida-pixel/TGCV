@@ -1024,3 +1024,15 @@ The calibration protocol now has one exhaustive `THETA_A_METRIC_REGISTRY` (16 me
 A nonempty `metric_targets` collection now requires a versioned target-manifest ID/version. The summary carries the manifest SHA-256, and the registry rejects targets assigned to an incompatible identification class. Test-only target thresholds remain test-only; no confirmatory precision target or point-recovery tolerance is selected by this change.
 
 Regression definitions assert registry exhaustiveness, denominator/applicability declarations, target-manifest identity and summary provenance. They are authored but **not executed**. No scientific values, N/M/R, power or Type-I procedure are promoted.
+
+### EP-02 Run 880 — integrated contract suite and clean replay (2026-11-30)
+
+- **Run:** [GitHub Actions 46336468141](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46336468141), run number 880.
+- **Exact source:** commit `2ba8871dafde89da1943e052e3e2fb09073409e4`, branch `research/c10-s-consolidation-draft`; the branch head at audit time is this exact commit.
+- **Compilation:** PASS for the workflow's exact source/test allowlist.
+- **Integrated suite:** 335/335 tests PASS in primary (43.200 s).
+- **Clean replay:** 335/335 tests PASS (43.523 s) from an independently materialized, byte-identical source closure. Primary/replay test outcomes and ordering match; only the reported elapsed-time line differs.
+- **Artifacts:** payload ID `15340700799`, ZIP SHA-256 `bf26c81098be5d9debd9a79628365643544e60dd3ac1301a2b32a75f7b0741ba`; manifest ID `15340850179`, ZIP SHA-256 `58e62edaf8b8ff3dd9d4d497fb7a924584d48fe3a5393f40158ad67f594493b4`.
+- **Manifest binding:** profile `EP-02-INTEGRATED-SYNTHETIC-CONTRACTS`; event `workflow_dispatch`; explicit confirmation `true`; scope is exactly the sixteen-module suite and clean replay.
+- **Audit limitation:** the manifest inventories 43 materialized files with SHA-256 identities but records each file's individual consumption as `not_observed`. This is not evidence that each listed source file was independently consumed by the test process.
+- **Boundary:** technical software-contract validation only. No calibration/evaluation bank, Monte Carlo calibration, or scientific experiment was run. The five-scenario roster remains `NOT_FROZEN`; N/M/R and precision/MCSE targets remain unselected. No C10 scientific status or claim is changed.
