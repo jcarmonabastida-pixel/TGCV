@@ -172,3 +172,19 @@ This record establishes that CR-01, CR-02 and CR-03 have been resolved and integ
 **Integration scope:** Spanish and English §2.7 subsection heading, definition and closing paragraph.
 
 **Post-write verification:** both updated manuscripts and this review record were retrieved after integration. The Spanish and English headings and definitions were checked; the former terms “escala funcional” and “functional scale” no longer occur in the respective manuscripts.
+
+
+## 11. Integral reconciliation against governing editorial sources — 2026-11-30
+
+**Sources retrieved from GitHub:** Master Architecture v0.7, Detailed TOC v0.3, Content Model & Editorial Workflow v0.6, content registry, both Chapter 2 manuscripts and this review record.
+
+**Structural and metadata result:** §§2.1–2.9 are present in the same order in both language versions and match the Chapter 2 sequence in the Detailed TOC. The chapter retains the water-supply network as its illustrative system. Both manuscripts contain the same three references at the end. The registry continues to identify TV-CH-02 as draft in Spanish and English, with the existing glossary and reference links. No new glossary terms or registry status changes are required.
+
+**Residual inconsistencies found and corrected:**
+- The §2.5-to-§2.6 transition now points to intention, anticipation and desirability, while treating emergence as an explanatory property of interaction patterns.
+- Section §2.7 now consistently distinguishes spatial and temporal scales from functional scope, including its explanatory paragraph, guiding question, closing paragraph and synthesis in §2.9.
+- The §2.9 reasoning sequence now separates anticipation of an outcome from intention, planning, authorisation, attempt and execution.
+
+**Editorial alignment:** The corrections preserve the Master Architecture's measured systems-engineering voice, the Content Model's requirement for original paired language versions and equivalent conceptual scope, and the Detailed TOC's chapter structure. No new claims of validation, causality or value are introduced.
+
+**Status:** Integral reconciliation corrections integrated and verified by post-write retrieval. The chapter remains draft; this record does not grant final editorial approval or publication clearance.
