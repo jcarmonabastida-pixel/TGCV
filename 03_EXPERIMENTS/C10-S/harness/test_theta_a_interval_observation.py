@@ -105,6 +105,7 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertEqual([row.observed_compliance for row in records], [True, True])
         self.assertEqual(records[0].admission_behavior_observed, "ADMIT")
         self.assertFalse(hasattr(records[0], "truth_sequence"))
+        self.assertFalse(hasattr(records[0], "event_time"))
 
     def test_joint_kernel_preserves_temporal_and_cross_signal_dependence(self):
         truth = tuple(
