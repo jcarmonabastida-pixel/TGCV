@@ -51,9 +51,18 @@ jobs:
       - name: Install pinned actionlint
         run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
 
-      - name: Lint the exact confirmatory execution workflow
+      - name: Lint the exact confirmatory and diagnostic workflows
         run: |
+          set -euo pipefail
           "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-execution.yml
+          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-performance-diagnostic.yml
+          grep -Fq 'workflow_dispatch:' .github/workflows/c10-s-theta-a-performance-diagnostic.yml
+          ! grep -Eq '^  push:' .github/workflows/c10-s-theta-a-performance-diagnostic.yml
+
+      - name: Syntax-check the non-confirmatory profiler without executing it
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: |
+          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_theta_a_performance_diagnostic.py').read_text(encoding='utf-8'))"
 
       - name: Install hash-locked EP-02 dependencies
         run: |
