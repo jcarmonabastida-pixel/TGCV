@@ -387,3 +387,84 @@ scientific_execution=false
 execution_authorized=false  
 implementation_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13 Decision-binding sidecar implementation — authorized scope completed; preflight pending (2026-11-30)
+
+This section supersedes the proposed/not-authorized implementation status in §§8.12.4–8.12.5. It does not authorize or report scientific execution.
+
+### 8.13.1 Authorization and implementation scope
+
+The user explicitly authorized the bounded implementation on 2026-11-30: create a decision-binding sidecar; make the runner validate it read-only; propagate decision identity into preflight, partition and final result manifests; update the relevant workflows and mission; then run a new read-only preflight. The authorization explicitly excluded DGP, estimator, scenarios, seed-bank contents, N/M/R, assignment execution and scientific execution.
+
+### 8.13.2 Sidecar and exact identities
+
+Created research-branch sidecar:
+
+`03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json`
+
+It binds:
+- canonical Decision Record `DEC-C10-S-THETAA-REF-001`, path `00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md`, decision commit `2faf2de48cd8bf13f577dd89913214bf3952753e`, decision blob `81f32aabddb1ff943801f63c041c481d2540032f`;
+- scope `BOUNDED_SYNTHETIC_REFERENCE_CASE`;
+- frozen seed-bank artifact ID `15341979150`, originating Run `46342504124`, ZIP SHA-256 `1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f`, embedded manifest SHA-256 `d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1`, payload SHA-256 `c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6`, and 10,000 rows;
+- source baseline `2ba8871dafde89da1943e052e3e2fb09073409e4` and protocol Git blob `5076df64cb2c9a486d1855600699bcc1a824210e`;
+- exact runner implementation commit `16256be1aa0fea98d44001d8b6c7ee86e41336b1` and runner Git blob `1725f3ee3fd1c8feab56cb22df4fbf97db414713`;
+- five fixed scenarios, N=738, M=2, R=1,000, 95% confidence, estimand `THETA_A_QX_GA_RCOMMON_VCONT`, B1 scalar VCONT, primary `IDEAL_PERFECT_COMPLETE` S3 and `FIXED_FINITE_SET` world sampling;
+- AB-06/07 remain OPEN for broader material-system claims; no general Value, transportability, causal ΔT_acc→ΔV or empirical-calibration claim.
+
+The sidecar is external to the frozen seed-bank ZIP. The original ZIP, embedded manifest, JSONL payload, artifact identity and hashes have not been rewritten or regenerated.
+
+### 8.13.3 Runner and manifest propagation
+
+Runner `theta_a_confirmatory_runner.py` now requires `--decision-binding-sidecar` for preflight, each confirmatory partition and aggregation. It validates:
+- sidecar schema and exact canonical decision path/commit/blob/status/scope;
+- exact frozen seed-bank artifact identity and ZIP/manifest/payload hashes/row count;
+- source baseline and protocol blob;
+- current runner Git blob against the sidecar's runner implementation identity;
+- exact five-scenario/N/M/R/estimand/outcome/S3 design;
+- explicit interpretation limits preserving broader AB-06/07 OPEN status.
+
+The runner adds the validated decision binding and sidecar SHA-256 to:
+- read-only preflight report (schema `TGCV-C10S-THETA-A-READ-ONLY-PREFLIGHT-2`);
+- each partition manifest (schema `TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-2`);
+- final result manifest (schema `TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-2`).
+
+Partition aggregation rejects any partition whose decision binding differs from the current canonical sidecar.
+
+Implementation identities:
+- runner commit `16256be1aa0fea98d44001d8b6c7ee86e41336b1`, blob `1725f3ee3fd1c8feab56cb22df4fbf97db414713`;
+- focused tests commit `30c811701f128d6b267370b5a989f44c97c939ae`, blob `d051689539926af31a47616453d2f06ff2a63da5`;
+- sidecar commit `b03416771d995d74b4e39233a61ab7fae9603808`, blob `a9b8a0a5778be0eaae5800a5146b576f02128fdf`.
+
+Three focused unit tests were added for exact sidecar acceptance, scope/bank drift rejection and runner-blob drift rejection. These tests are implemented but have not yet been executed.
+
+### 8.13.4 Workflow propagation
+
+The read-only preflight workflow was updated identically on main and research branch (workflow blob `125a7a240e47e991230fb909431dec3c7e35a142`):
+- main workflow commit `a158c73f7ce47ce70e00258b94dc020f294efa5b`;
+- research workflow commit `eb948ba4ae1bcb1c93b7ce7081230ffcfa7036f1`.
+
+It now runs the focused `test_theta_a_confirmatory_runner` unit suite, then performs the existing read-only seed-bank verification with the exact decision-binding sidecar, and uploads the enriched preflight report. It does not invoke partition execution.
+
+The research-branch confirmatory workflow now passes the same sidecar to each partition and to aggregation (workflow commit `aff2825cd89fbbc981bc7249c4bbb4647288af4f`). This is wiring only: the existing explicit boolean confirmation remains false by default; no dispatch or scientific execution has been authorized. No change was made to main's scientific workflow availability.
+
+### 8.13.5 Current gates
+
+| Gate | State |
+|---|---|
+| Canonical bounded-reference decision | ACCEPTED on main |
+| Frozen seed bank and original hashes | PRESERVED — unchanged |
+| Decision-binding sidecar | IMPLEMENTED |
+| Runner sidecar validation and manifest propagation | IMPLEMENTED |
+| Focused sidecar unit tests | IMPLEMENTED — NOT YET EXECUTED |
+| Read-only workflow updated on main and research | IMPLEMENTED |
+| Confirmatory workflow partition/result binding | IMPLEMENTED — NOT AUTHORIZED FOR DISPATCH |
+| Decision-bound read-only preflight | PENDING USER DISPATCH |
+| Confirmatory worlds / 10,000 assignments | NOT AUTHORIZED |
+| Scientific execution | NOT AUTHORIZED |
+
+**Next operation:** user dispatches the updated read-only preflight workflow on `research/c10-s-consolidation-draft`. Audit the focused tests and enriched report, including the sidecar SHA and all frozen seed-bank hashes. If any identity check fails, stop and correct only the technical binding. Do not dispatch the confirmatory execution workflow.
+
+`scientific_execution=false`  
+`execution_authorized=false`  
+`seed_bank_regeneration_authorized=false`
