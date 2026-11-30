@@ -92,6 +92,7 @@ class D2IntervalObservationRecord:
     profile_config_id: str = ""
     profile_config_version: str = ""
     kernel_sha256: str = ""
+    measurement_mode: str = ""
 
 
 @dataclass(frozen=True)
@@ -200,6 +201,7 @@ def compose_d2_interval_s3_records(
                 profile_config_id=observation.profile_config_id,
                 profile_config_version=observation.profile_config_version,
                 kernel_sha256=observation.kernel_sha256,
+                measurement_mode=observation.measurement_mode,
             ))
     return tuple(records)
 
