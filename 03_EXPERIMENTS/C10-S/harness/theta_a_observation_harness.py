@@ -206,8 +206,8 @@ class ThetaAIntervalSealer:
             if row["observation_status"] not in ("OBSERVED", "MISSING"):
                 raise ContractError("invalid interval observation status")
             value = row["observed_compliance"]
-            if (row["observation_status"] == "MISSING") != (value is None):
-                raise ContractError("interval observed value and missingness status disagree")
+            if (row["observation_status"] == "OBSERVED") != (type(value) is bool):
+                raise ContractError("only OBSERVED interval records may carry point compliance")
             if value is not None and type(value) is not bool:
                 raise ContractError("interval compliance observation must be Boolean or missing")
             if type(row["interval_index"]) is not int or row["interval_index"] < 0:
