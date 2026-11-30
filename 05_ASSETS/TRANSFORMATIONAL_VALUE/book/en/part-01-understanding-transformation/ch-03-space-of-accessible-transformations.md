@@ -84,7 +84,9 @@ The predicate expresses an accessibility condition, but the available evidence m
 
 Accessibility is not an absolute property of a transformation considered independently of the system. It is assessed in relation to a particular state or configuration, contextual conditions, and relevant constraints and operational conditions. The same candidate transformation may therefore be accessible under one configuration and inaccessible under another.
 
-The temporal dimension is part of this assessment. Relevant conditions may change, and a transformation that is available now may cease to be available—or the reverse—when the system state, context or operating conditions change. The following sequence organises this temporal relationship without presupposing a universal dynamic:
+The temporal dimension is part of this assessment. Relevant conditions may change, and a transformation that is available now may cease to be available—or the reverse—when the system state, context or operating conditions change.
+
+To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
 
 \[
 (S_t,C_t,L_t)\rightarrow T_{acc,t}
@@ -99,14 +101,6 @@ T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
 \]
 
 This sequence provides an analytical organisation of observations, not a universal dynamic or a claim that every state transition results exclusively from a transformation realised within the system. Changes in context and external conditions may also modify the accessible space.
-
-To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
-
-
-
-This sequence provides an analytical organisation of observations, not a universal dynamic or a claim that every state transition results exclusively from a transformation realised within the system. Changes in context and external conditions may also modify the accessible space.
-
-To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
 
 ## 3.4 Capability, resources, knowledge and operational readiness
 
