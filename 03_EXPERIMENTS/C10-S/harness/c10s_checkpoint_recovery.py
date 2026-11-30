@@ -49,6 +49,12 @@ def _validate_records(payload: bytes, count: int, expected: Mapping, family: str
         raise CheckpointRecoveryError(f"committed JSONL prefix is invalid: {exc}") from exc
     if len(rows) != count:
         raise CheckpointRecoveryError("manifest count differs from committed JSONL record count")
+    expected_order = list(expected)
+    if count > len(expected_order):
+        raise CheckpointRecoveryError("committed count exceeds the declared partition assignment roster")
+    actual_order = [_assignment_key(row) for row in rows if isinstance(row, dict)]
+    if actual_order != expected_order[:count]:
+        raise CheckpointRecoveryError("committed records are not the exact ordered prefix of the frozen partition plan")
     seen = set()
     for row in rows:
         if not isinstance(row, dict):
@@ -128,8 +134,11 @@ def validate_execution_segments(segments: Iterable[Mapping[str, Any]], record_co
             if not isinstance(value, str) or len(value) != 40 or any(c not in "0123456789abcdef" for c in value):
                 raise CheckpointRecoveryError(f"execution segment has invalid {field}")
         value = row.get("adapter_sha256")
-        if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
-            raise CheckpointRecoveryError("execution segment has invalid adapter_sha256")
+        if row.get("provenance_kind") == "HISTORICAL_CHECKPOINT_V1":
+            if value is not None:
+                raise CheckpointRecoveryError("historical v1 segment must not claim a recovery adapter")
+        elif not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+            raise CheckpointRecoveryError("new execution segment requires a valid adapter_sha256")
         cursor = end
     if cursor != record_count:
         raise CheckpointRecoveryError("execution segments do not cover the committed record prefix exactly")
