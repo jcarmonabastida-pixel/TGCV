@@ -65,7 +65,7 @@ The purpose of this step is not to assert in advance what the system can do, but
 
 ## 3.2 Candidate transformations and accessible transformations
 
-A transformation is accessible when the relevant conditions for its realisation are satisfied. In the current analytical model, the space is represented as a function of system state and relevant conditions and constraints:
+A candidate transformation is accessible when, under specified conditions, it is within the system's reach: that is, when the system state, context, and relevant constraints, resources and operating conditions make it available for realisation. Accessibility is a conditional assessment of that availability; it does not mean that the transformation has been selected, planned, attempted, executed or realised. In the current analytical model, the space is represented as a function of system state and relevant conditions and constraints:
 
 \[
 T_{acc}=F(S,C,L)
@@ -81,7 +81,7 @@ An accessibility predicate can be defined for each candidate transformation:
 
 The predicate must be specified independently of downstream outcomes. It would be invalid to define a transformation as accessible simply because we observe that it succeeded, or to conclude that it was available because the system eventually achieved a favourable result. That would introduce retrospective reasoning and confuse starting conditions with what happened afterwards.
 
-The predicate expresses an accessibility condition, but the available evidence may not allow it to be assessed conclusively. In practice, the analysis must distinguish between a transformation whose accessibility has been established, one whose inaccessibility has been established, and one whose status cannot be determined from the available information. The latter does not mean assigning the predicate a value of zero: it means that whether the condition is satisfied has not been established. Insufficient evidence must not automatically be interpreted as evidence that accessibility is absent.
+The predicate expresses a binary accessibility condition for a candidate transformation under specified assessment conditions: it is either satisfied or not satisfied. This truth condition is distinct from the analyst's ability to determine it from the available evidence. The assessment may therefore conclude that accessibility has been established, that inaccessibility has been established, or that the status is undetermined. Here, “undetermined” describes the state of knowledge and the limits of the evidence; it is not a third truth value of the predicate and is not equivalent to assigning it zero. Insufficient evidence must not automatically be interpreted as evidence that accessibility is absent.
 
 ## 3.3 Accessibility as conditional, contextual and time-dependent
 
