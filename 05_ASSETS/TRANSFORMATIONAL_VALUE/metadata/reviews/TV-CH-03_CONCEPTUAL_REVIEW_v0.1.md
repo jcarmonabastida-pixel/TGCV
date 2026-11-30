@@ -57,6 +57,48 @@ Integrated into both Spanish and English §3.1. The revised text explains (a) th
 
 Post-write retrieval verification completed. The two manuscripts were retrieved from the editorial branch and checked for the approved conceptual distinctions and section boundaries. Chapter status remains `draft`; resolving CR-01 does not constitute approval of the whole chapter.
 
+## CR-02 — §3.2: meaning and assessment of accessibility
+
+**Status:** OPEN — decision required  
+**Languages:** Spanish and English  
+**Location:**
+- ES: `book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md`, §3.2
+- EN: `book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md`, §3.2
+
+### Finding
+
+The section already contains the essential analytical structure: `T_acc = F(S,C,L)`, a candidate-specific predicate, the separation from downstream outcomes, and a distinction between established accessibility, established inaccessibility and an undetermined assessment. These elements should be retained.
+
+Two points nevertheless need greater precision:
+
+1. **Accessibility versus realisation.** The opening sentence defines accessibility as the satisfaction of conditions “for its realisation” / “for its realisation”. That wording may be read as if accessibility were a claim that the transformation has been or will be realised. Chapter 2 §2.8 has already established that a transformation may be possible under specified conditions without being planned, attempted, executed or confirmed. §3.2 should therefore define accessibility as a present, condition-dependent assessment of whether a candidate transformation is within the system's reach—not as a statement that it has been realised.
+2. **Predicate truth versus evidential determination.** The predicate is written as binary (`P_τ(S,C,L)=1` for membership), while the following paragraph correctly notes that available evidence may be insufficient to determine its status. The section should state explicitly that the predicate's truth condition is distinct from the analyst's ability to establish its truth from available evidence. “Undetermined” is an epistemic assessment, not a third truth value silently added to the predicate and not equivalent to zero.
+
+A related wording point should be checked while editing: `C` and `L` must remain analytically distinguishable. `C` denotes contextual conditions; `L` gathers relevant constraints, resources and operating conditions for the assessment. The text should not suggest that these are independent ontological primitives or that their categories are necessarily mutually exclusive in every application.
+
+### Rationale and governing sources
+
+- Detailed TOC v0.3, Chapter 3 purpose and §3.2: distinguish candidate transformations from accessible transformations.
+- Master Architecture v0.7, Part I and claim boundaries: possibility, accessibility, decision, authorisation, execution, adoption, outcome and value must remain distinct.
+- Content Model & Editorial Workflow v0.6, §11: review both original language versions as a paired content unit; resolve conceptual choices before integration.
+- Chapter 2 §2.8 (ES/EN): possibility under specified conditions is distinct from planning, authorisation, attempt, execution and confirmed result.
+- Chapter 3 §3.1 (ES/EN): candidate status does not establish feasibility, conditional possibility or accessibility.
+
+### Proposed treatment
+
+Retain the equation and the candidate-specific predicate. Refine the opening definition so that accessibility is described as the system's condition-dependent reachability of a candidate transformation under the specified state, context and relevant constraints/resources/operating conditions; explicitly state that this does not mean the transformation has been selected, attempted, executed or realised.
+
+Add a concise clarification that:
+- the predicate expresses a binary condition for a defined candidate and specified assessment context;
+- the evidence-based classification of that condition may be established as satisfied, established as not satisfied, or undetermined;
+- undetermined describes the limits of the assessment evidence, not a third predicate truth value and not a value of zero.
+
+Preserve the ex-ante/outcome-independent requirement. Keep `S` as the ontological starting point and `C` and `L` as analytical inputs to the accessibility assessment, not additional ontological primitives. Do not introduce the detailed operational rules of a particular empirical domain or duplicate Chapter 4's treatment of conditions and constraints.
+
+### Decision
+
+Pending explicit owner decision on the proposed treatment. No manuscript changes have been made for CR-02.
+
 ### Integration and verification
 
 Not started. To be completed only after the decision is recorded.
