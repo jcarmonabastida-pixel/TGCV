@@ -156,6 +156,24 @@ El análisis primario usa S3 continuo por intervalos en modo `IDEAL_PERFECT_COMP
 - El seed bank no se ha materializado ni hasheado. La derivación determinista será la del `build_theta_a_seed_bank()` vigente; el manifiesto deberá fijar todos los IDs, seeds, salts, hashes y la versión exacta antes del preflight.
 - El Run #880 (N=32/M=2/R=2) sigue siendo únicamente evidencia de integración de software, no ejecución del diseño N=738/M=2/R=1.000.
 
-**Pendiente para congelar la preespecificación completa:** reglas cuantitativas de decisión por métrica (incluida cualquier tolerancia de point-recovery) y materialización/hash del evaluation seed bank. El protocolo actual tiene registry de 16 métricas y reglas de denominador, pero no tiene targets confirmatorios ni point-recovery tolerance fijados. No se deben inventar resultados ni asignar umbrales por defecto.
+**Estado de preespecificación:** las reglas primarias de decisión se aceptaron el 2026-11-30 y se detallan en §8.6. No se adopta una tolerancia de point-recovery: las métricas puntuales (bias, MAE, RMSE y point-recovery) se informarán descriptivamente, sin umbrales confirmatorios. El evaluation seed bank sigue sin materializarse ni hashearse.
 
-Esta aceptación del envelope **no modifica** las autorizaciones de la sección 6: no autoriza generar el seed bank, calibrar, ejecutar Monte Carlo, ejecutar el experimento científico, activar workflows ni promover a `main`.
+### 8.6 Reglas de decisión confirmatorias aceptadas (2026-11-30)
+
+Las tasas se calculan y evalúan **por separado en cada mundo fijo** (R=1.000); no se agrupan los dos mundos para decidir. El promedio con igual peso de M=2 permanece descriptivo.
+
+| Escenario | Regla de decisión por mundo |
+|---|---|
+| `THETA_A_POSITIVE_V1` (θ_A=+0,5) | Recuperación direccional: límite inferior del intervalo Hoeffding > 0 en al menos el 95 % de las R réplicas válidas. |
+| `THETA_A_NEGATIVE_V1` (θ_A=−0,5) | Recuperación direccional: límite superior del intervalo Hoeffding < 0 en al menos el 95 % de las R réplicas válidas. |
+| `THETA_A_NULL_V1` (θ_A=0) | Falsa atribución direccional (intervalo completamente por encima o por debajo de cero) en no más del 5 % de las R réplicas válidas. |
+| `THETA_A_ALTERNATIVE_COMMON_V1` (θ_A=0 por vía alternativa) | Falsa atribución directa en no más del 5 % de las R réplicas válidas. |
+| `THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1` | Abstención correcta con causa `TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT` en el 100 % de las R réplicas. |
+
+La cobertura del intervalo Hoeffding y su MCSE binomial se informarán por mundo en los cuatro escenarios identificados. Para las proporciones se reportará MCSE binomial `sqrt(p_hat*(1-p_hat)/R)`; para métricas continuas, `sd(x_r)/sqrt(R)`. No se calculará MCSE inferencial entre mundos ni se aplicará bootstrap.
+
+Las tasas de recuperación direccional y falsa atribución son **criterios operativos de rendimiento del procedimiento sobre los mundos y DGP fijados**, no una garantía derivada automáticamente del nivel nominal de cobertura Hoeffding. El incumplimiento se reportará como tal; no se cambiarán escenarios, DGP, umbrales ni denominadores después de observar resultados.
+
+El umbral de falsa atribución no se presenta como un procedimiento formal de contraste: `Type-I error` y `power` inferenciales siguen `NOT_DEFINED_NO_TEST_PROCEDURE`. Las métricas puntuales se mantienen descriptivas; no se introduce una tolerancia de point-recovery.
+
+Esta aceptación de las reglas **no modifica** las autorizaciones de la sección 6: no autoriza generar el seed bank, calibrar, ejecutar Monte Carlo, ejecutar el experimento científico, activar workflows ni promover a `main`.
