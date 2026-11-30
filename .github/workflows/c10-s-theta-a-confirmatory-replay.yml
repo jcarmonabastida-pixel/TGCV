@@ -130,7 +130,11 @@ jobs:
                       assert result[field] == seed[field], (k, field)
               assert result["outcome_id"] == "V_CONT"
               assert result["n_units"] == 738
-              assert result["requested_confidence_level"] == 0.95
+              if seed["scenario_id"] == "THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1":
+                  # Structural non-identification has no point interval and no requested confidence level.
+                  assert result["requested_confidence_level"] is None
+              else:
+                  assert result["requested_confidence_level"] == 0.95
           assert hashlib.sha256(bank_path.read_bytes()).hexdigest() == "c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6"
           assert bank_manifest["artifact_payload"]["row_count"] == 10000
           assert manifest["schema"] == "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-2"
