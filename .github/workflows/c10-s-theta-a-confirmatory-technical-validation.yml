@@ -98,6 +98,30 @@ jobs:
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
             -o "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
 
+      - name: Download and hash-check all six historical checkpoint artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          checkpoint_dir="$RUNNER_TEMP/c10s-theta-a-checkpoints"
+          mkdir -p "$checkpoint_dir"
+          while read -r artifact_id expected_sha; do
+            file="$checkpoint_dir/checkpoint-$artifact_id.zip"
+            curl --fail --location --silent --show-error \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" \
+              -o "$file"
+            echo "$expected_sha  $file" | sha256sum --check
+          done <<'EOF'
+15384083591 ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb
+15385265384 a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d
+15384559263 70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f
+15384863438 e139dc5588179c955aad7289400ce1b038649f6695014136e14eb3da79fc2873
+15386000577 3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc
+15384959020 14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f
+EOF
+
       - name: Verify seed bank and decision binding (read-only)
         run: |
           set -euo pipefail
@@ -109,10 +133,24 @@ jobs:
             --output-dir "$RUNNER_TEMP/c10s-theta-a-preflight/unused-output" \
             --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-preflight/preflight-report.json"
 
+      - name: Audit the six committed checkpoint prefixes (read-only; no assignments)
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B c10s_checkpoint_recovery_audit.py \
+            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --artifact-dir "$RUNNER_TEMP/c10s-theta-a-checkpoints" \
+            --output "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json"
+
       - name: Upload preflight report
         uses: actions/upload-artifact@v4
         with:
           name: c10s-theta-a-confirmatory-technical-validation-${{ github.sha }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
+          path: |
+            ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
+            ${{ runner.temp }}/c10s-theta-a-preflight/checkpoint-recovery-audit.json
           if-no-files-found: error
           retention-days: 30
