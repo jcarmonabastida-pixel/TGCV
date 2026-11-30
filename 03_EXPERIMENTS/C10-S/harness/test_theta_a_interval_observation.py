@@ -159,6 +159,33 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertTrue(all(row.censoring_status == "CENSORED" for row in records))
         self.assertTrue(all(row.observed_compliance is None for row in records))
 
+    def test_delayed_and_invalid_observations_keep_distinct_status_and_timing(self):
+        truth = tuple(
+            _interval_truth_vector(
+                self.history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
+        )
+        delayed_invalid = tuple(
+            IntervalS3Emission(
+                *summarize_interval_truth_path(interval),
+                "OBSERVED", "OBSERVED", "OBSERVED",
+                ("DELAYED" if index == 0 else "INVALID"),
+            )
+            for index, interval in enumerate(truth)
+        )
+        config = self._config_for(
+            self.history, emitted=delayed_invalid,
+            measurement_mode="IMPERFECT_UNCALIBRATED",
+        )
+        records = project_interval_s3(self.history, self.grid, config, seed=9)
+        validate_interval_s3_observations(records, self.history, self.grid, config)
+        self.assertEqual([row.observation_status for row in records], ["DELAYED", "INVALID"])
+        self.assertTrue(all(row.observed_compliance is None for row in records))
+        self.assertEqual(records[0].observation_time, records[0].interval_end)
+        self.assertEqual(records[0].capture_time, records[0].observation_time + Decimal("0.1"))
+        self.assertEqual(records[0].ingestion_time, records[0].capture_time + Decimal("0.2"))
+
     def test_sealer_rejects_compliance_not_derived_from_vector(self):
         rows = list(self._focal_records())
         rows[0] = ThetaAIntervalObservationRecord(
