@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-This record consolidates the remaining review gates for the first three chapters of *TRANSFORMATIONAL VALUE*. It follows §11 of the Content Model & Editorial Workflow v0.7 and the current Master Architecture v0.7 and Detailed TOC v0.4.
+This record consolidates author self-review, public-draft readiness and optional community/specialist feedback for the first three chapters of *TRANSFORMATIONAL VALUE*. It follows §11 of the Content Model & Editorial Workflow v0.7 and the current Master Architecture v0.7 and Detailed TOC v0.4.
 
 It is a routing and readiness record. It does not claim that an independent subject-matter review has occurred, does not approve the chapters, and does not change their `draft` status.
 
@@ -19,7 +19,7 @@ It is a routing and readiness record. It does not claim that an independent subj
 | TV-CH-02 — La transformación como capacidad del sistema / Transformation as a System Capability | `TV-CH-02_CONCEPTUAL_REVIEW_v0.1.md` | Chapter-level conceptual review and author decisions integrated; manuscript traceability refreshed | 0.3 / 0.3 | Author self-review and traceability refresh recorded; community and specialist feedback invited (optional) |
 | TV-CH-03 — El espacio de transformaciones accesibles / The Space of Accessible Transformations | `TV-CH-03_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§3.1–3.10 recorded; CR-01/02 resolved, CR-03 withdrawn, CR-04/05 integrated and verified | 0.23 / 1.5 | Author self-review recorded; community feedback invited; scientific claims remain governed and qualified |
 
-The canonical manuscript blob SHAs are recorded in the corresponding chapter review records. They must be refreshed if either manuscript changes before the relevant reviewer begins.
+The canonical manuscript blob SHAs are recorded in the corresponding chapter review records. Refresh them whenever either manuscript changes, so community contributors and any optional reviewer can identify the exact text they are commenting on.
 
 ## 3. Author self-review and public-draft readiness — common checklist
 
@@ -32,7 +32,7 @@ The author should confirm, for both language versions, before public draft relea
 5. Examples are labelled accurately as illustrative or fictional where applicable.
 6. Spanish and English versions have equivalent conceptual scope and each reads naturally in its own language.
 7. No unresolved blocking editorial finding remains in the chapter review record.
-8. The exact manuscript versions and SHAs being approved are identified.
+8. The exact manuscript versions and SHAs covered by the self-review are identified.
 9. Any accepted editorial change is integrated in both language versions and verified after persistence.
 
 The author records the self-review date, exact manuscript SHAs, findings, accepted corrections and known limitations. This is an author self-review, not an independent approval. A later curated edition may record a separate editorial release decision.
@@ -56,7 +56,7 @@ The author records the self-review date, exact manuscript SHAs, findings, accept
 
 ### TV-CH-02 — Transformation as a system capability
 
-**Required competence:** an independent systems-engineering or systems-science reviewer with experience in system capability, states, transitions, operations, mechanisms, dependencies and transformation/change analysis.
+**Useful reviewer competence (optional):** an independent systems-engineering or systems-science reviewer with experience in system capability, states, transitions, operations, mechanisms, dependencies and transformation/change analysis.
 
 **Review scope:** §§2.1–2.9 in both languages, with particular attention to the distinctions among change, action, operation, transformation, state, transition, capability, mechanism, dependency, possibility and execution.
 
@@ -97,7 +97,7 @@ The author records the self-review date, exact manuscript SHAs, findings, accept
 
 **Mandatory boundary:** this review must not be used to change scientific status, reopen or close C10, or authorise scientific execution. Any proposed scientific correction must be routed through the relevant TGCV governance and evidence owner. Editorial approval cannot substitute for that process.
 
-## 5. Reviewer independence and assignment
+## 5. Optional reviewer participation and attribution
 
 No reviewer names, credentials or independent approvals are recorded in this repository entry. Community and specialist reviewers may participate voluntarily. Their absence does not block public draft publication. The author/editor must not represent self-review as independent subject-matter approval.
 
