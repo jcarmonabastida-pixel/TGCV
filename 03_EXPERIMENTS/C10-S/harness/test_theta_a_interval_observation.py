@@ -218,6 +218,7 @@ class IntervalObservationTests(unittest.TestCase):
                     profile_status="OBSERVED", censoring_status="NOT_CENSORED",
                     profile_config_id="B1-PROFILE", profile_config_version="001",
                     kernel_sha256="a" * 64,
+                    measurement_mode=("IMPERFECT_UNCALIBRATED" if missing_arm1 else "IDEAL_PERFECT_COMPLETE"),
                 ))
         return tuple(rows)
 
@@ -266,11 +267,11 @@ class IntervalObservationTests(unittest.TestCase):
         sealed, result = self._focal_analysis(missing_arm1=True)
         self.assertEqual(result.identification, "INDETERMINATE")
         self.assertIsNone(result.point_estimate)
-        self.assertEqual(result.abstention_reason, "INTERVAL_MISSINGNESS_REQUIRES_ABSTENTION")
+        self.assertEqual(result.abstention_reason, "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED")
         self.assertEqual(result.lower_bound, -1.0)
         self.assertEqual(result.upper_bound, 1.0)
-        self.assertEqual(result.measurement_lower_bound, -0.5)
-        self.assertEqual(result.measurement_upper_bound, 0.0)
+        self.assertIsNone(result.measurement_lower_bound)
+        self.assertIsNone(result.measurement_upper_bound)
         self.assertEqual(result.missing_interval_count, 1)
         self.assertEqual(result.total_interval_count, 4)
 
