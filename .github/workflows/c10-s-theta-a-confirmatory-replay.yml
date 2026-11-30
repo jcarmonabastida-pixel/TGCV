@@ -191,7 +191,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$AUDIT_ROOT/replay-output"
           python -B theta_a_confirmatory_runner.py \
-            --seed-bank-zip "$AUDIT_ROOT"/bank/evaluation_seed_bank.jsonl \
+            --seed-bank-zip "$AUDIT_ROOT/15341979150.zip" \
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --aggregate-partitions "$AUDIT_ROOT/partitions" \
             --output-dir "$AUDIT_ROOT/replay-output"
