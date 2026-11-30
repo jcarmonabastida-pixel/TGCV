@@ -185,7 +185,7 @@ In this context, the operation describes the activity or set of activities throu
 
 In the example, the modification may involve isolating the affected pipeline, operating particular valves, adjusting pumping and routing flow through an alternative path. The order of these activities may be recorded when known and relevant, but the description should not assume that every transformation follows a linear sequence or that every planned action was actually carried out.
 
-It is also important to separate the planned operation from the operation that was actually performed. A manoeuvre plan or control command expresses what was intended; execution records and observations help establish which activities took place. If such evidence is unavailable, the distinction should remain open.
+It is also important to distinguish the planned operation from the operation that was actually performed. A manoeuvre plan or control command expresses what was intended; execution records and observations help establish which activities took place. If such evidence is unavailable, the distinction should remain open.
 
 ### Resulting state: what situation is obtained
 
@@ -210,11 +210,11 @@ As a practical guide, a transformation description can be organised around the f
 
 This structure is deliberately descriptive. By itself, it does not establish that the operation was the sole cause of the resulting state or that the transformation was effective. Such conclusions require further analysis appropriate to the system and the question.
 
-### Comparing what was intended, executed and observed
+### Comparing what was planned, executed and observed
 
 In practice, three descriptions may differ and should be kept separate:
 
-- **Intended transformation:** the modification that is desired or planned.
+- **Planned transformation:** a modification whose implementation has been incorporated into a plan or procedure. Planning does not establish that it was authorised, attempted or executed.
 - **Executed transformation:** the modification actually carried out through actions and operations.
 - **Observed transformation:** the modification that can be established from the available observations and records.
 
@@ -230,7 +230,7 @@ Nor does it automatically establish that the transformation was accessible befor
 
 ### Key idea
 
-A transformation is described by comparing starting conditions with the resulting state and identifying the modification and the operation associated with it. Separating what was intended, executed and observed avoids confusing intention, activity and outcome, while making the limits of available information explicit. The next section addresses system capabilities and the possibility of performing transformations.
+A transformation is described by comparing starting conditions with the resulting state and identifying the modification and the operation associated with it. Separating what was planned, executed and observed avoids confusing planning, activity and outcome, while making the limits of available information explicit. The next section addresses system capabilities and the possibility of performing transformations.
 
 
 ## 2.4 Capabilities and the ability to transform
@@ -345,7 +345,7 @@ It is therefore useful to distinguish between dependencies specified in the desi
 
 ### Key idea
 
-Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions that condition this operation. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section examines transformations through the dimensions of intention, anticipation and desirability, and considers emergence as an explanatory property of patterns arising from system interactions.
+Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions on which this operation depends. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section examines transformations through the dimensions of intention, anticipation and desirability, and considers emergence as an explanatory property of patterns arising from system interactions.
 
 
 ## 2.6 Intention, anticipation, desirability and emergence in transformations
