@@ -114,7 +114,7 @@ class IntervalMonitorConfig:
 
     @property
     def joint_kernel_sha256(self) -> str:
-        payload = asdict(self.joint_kernel)
+        payload = tuple(asdict(row) for row in self.joint_kernel)
         raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -379,6 +379,7 @@ class ThetaAIntervalObservationRecord:
     censoring_status: str = "NOT_CENSORED"
     profile_config_id: str = ""
     profile_config_version: str = ""
+    kernel_sha256: str = ""
 
 
 def compose_theta_a_interval_s3_records(
@@ -444,6 +445,7 @@ def compose_theta_a_interval_s3_records(
                 profile_status=row.profile_status, censoring_status=row.censoring_status,
                 profile_config_id=row.profile_config_id,
                 profile_config_version=row.profile_config_version,
+                kernel_sha256=row.kernel_sha256,
             ))
     return tuple(records)
 
