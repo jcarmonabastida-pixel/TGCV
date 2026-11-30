@@ -50,32 +50,27 @@ jobs:
           set -euo pipefail
           python - <<'PY'
           from pathlib import Path
-          import re
           import os
           source = Path(os.environ["WORKFLOW_FILE"]).read_text(encoding="utf-8")
-          required = [
-              "confirm_scientific_execution:",
-              "default: false",
-              "inputs.confirm_scientific_execution == true",
-              "--confirm-scientific-execution",
-              "max-parallel: 6",
-              "decision-binding-sidecar",
-          ]
+          required = ["confirm_scientific_execution:", "default: false", "inputs.confirm_scientific_execution == true", "--confirm-scientific-execution", "max-parallel: 6", "decision-binding-sidecar"]
           missing = [item for item in required if item not in source]
           if missing:
               raise SystemExit(f"missing confirmatory workflow invariant(s): {missing}")
-          execute = re.search(r"(?ms)^  execute-partition:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", source)
-          aggregate = re.search(r"(?ms)^  aggregate-results:\n(.*?)(?=^  [A-Za-z0-9_-]+:\n|\Z)", source)
-          if not execute or "inputs.confirm_scientific_execution == true" not in execute.group(1):
+          lines = source.splitlines()
+          def job_block(name):
+              start = lines.index(f"  {name}:")
+              end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("  ") and not lines[i].startswith("    ") and lines[i].endswith(":")), len(lines))
+              return lines[start:end]
+          execute = job_block("execute-partition")
+          aggregate = job_block("aggregate-results")
+          if not any("inputs.confirm_scientific_execution == true" in line for line in execute):
               raise SystemExit("execute-partition is not gated by explicit true confirmation")
-          if not aggregate or "inputs.confirm_scientific_execution == true" not in aggregate.group(1):
+          if not any("inputs.confirm_scientific_execution == true" in line for line in aggregate):
               raise SystemExit("aggregate-results is not gated by explicit true confirmation")
-          matrix = execute.group(1).split("matrix:", 1)[-1]
-          cells = re.findall(r"^\s{10}- world_family_id:", matrix, flags=re.M)
-          if len(cells) != 6:
-              raise SystemExit(f"expected exactly six execution partitions, found {len(cells)}")
-          if "THETA_A_INTERACTION_BASE_V1" not in matrix or "THETA_A_NULL_BASE_V1" not in matrix or "THETA_A_NEGATIVE_BASE_V1" not in matrix:
-              raise SystemExit("six-partition roster does not contain all three frozen world families")
+          if sum(line.startswith("          - world_family_id:") for line in execute) != 6:
+              raise SystemExit("expected exactly six execution partitions")
+          if not all(token in "\n".join(execute) for token in ("THETA_A_INTERACTION_BASE_V1", "THETA_A_NULL_BASE_V1", "THETA_A_NEGATIVE_BASE_V1")):
+              raise SystemExit("execution roster differs from the three frozen world families")
           print("PASS: default false; execution and aggregation gated; exact six-partition roster; sidecar wired")
           PY
       - name: Run focused decision-binding tests (no scientific execution)
@@ -88,21 +83,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl --fail --location --silent --show-error \\
-            -H "Authorization: Bearer $GH_TOKEN" \\
-            -H "Accept: application/vnd.github+json" \\
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \\
-            -o "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" -o "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
       - name: Verify frozen bank and decision binding in read-only mode
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/c10s-theta-a-technical-validation"
           cd 03_EXPERIMENTS/C10-S/harness
-          python -B theta_a_confirmatory_runner.py \\
-            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \\
-            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \\
-            --output-dir "$RUNNER_TEMP/c10s-theta-a-technical-validation/unused-output" \\
-            --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-technical-validation/preflight-report.json"
+          python -B theta_a_confirmatory_runner.py --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" --output-dir "$RUNNER_TEMP/c10s-theta-a-technical-validation/unused-output" --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-technical-validation/preflight-report.json"
       - name: Upload technical-validation report
         uses: actions/upload-artifact@v4
         with:
