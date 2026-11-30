@@ -57,9 +57,11 @@ license: null
 
 ## 3.1 From a catalogue of actions to a space of possibilities
 
-The starting point is a set of candidate transformations. We use \(\tau\) to denote a candidate: an identifiable change that could occur in the system. It must be specified clearly enough to ask what conditions would allow it to be realised.
+A catalogue of actions can provide a useful starting point for examining a system. It helps identify what its actors or elements do, which operations they perform, and which interventions are available. However, that inventory is not, in itself, a transformation space. An action describes something an actor or element does; a transformation describes a change in the state or configuration of the system of interest. There is therefore no necessary one-to-one correspondence between actions and transformations: several actions may contribute to the same transformation, an action may produce no relevant change in the system, and a transformation may depend on the interaction of multiple actions and conditions.
 
-Not every imaginable transformation belongs in the analysis. The candidate universe is delimited according to the system under study, the research question and the required level of detail. The candidate universe must also be defined in terms of the system boundary, the time horizon and the granularity used to describe each transformation. These parameters determine which alternatives are included in the analysis and how they can be compared. In some cases, the relevant alternatives can be enumerated. In others, it may be sufficient to define a family of transformations and an explicit procedure for identifying which ones meet the accessibility conditions.
+The analysis must therefore move from an inventory of actions to the identification of system changes that merit examination. These changes are formulated as **candidate transformations**: sufficiently concrete descriptions of a possible change in the system, treated as objects of analysis. Their status as candidates does not imply that they are technically feasible, possible under specified conditions, or accessible to the system. Those questions require subsequent assessment.
+
+The purpose of this step is not to assert in advance what the system can do, but to construct an explicit set of transformations that can be examined systematically. Distinguishing candidate transformations from accessible transformations prevents the initial formulation of an alternative from being mistaken for evidence that the transformation is within the system's reach.
 
 ## 3.2 Candidate transformations and accessible transformations
 
