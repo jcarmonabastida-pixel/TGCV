@@ -71,7 +71,7 @@ The technical-validation source commit is `785913f349f2ef0ae5edff82624baf233a936
 
 This authorization is **not permission to dispatch the currently registered workflow unchanged**.
 
-The current execution workflow declares `resume_from_run_id`, and the runner accepts `--resume-dir`, but the workflow at the reviewed source does not yet connect the input to retrieval and identity-bound delivery of the six historical artifacts. A dispatch in that state could repeat already committed assignments.
+The current execution workflow already has basic `resume_from_run_id` → artifact-download → `--resume-dir` plumbing. However, the original path selects checkpoints by artifact name rather than the six pinned artifact IDs and archive digests; it also lacks a mandatory execution-time read-only reconciliation of all 3,350 committed and 6,650 pending identities. In addition, the runner's v1 recovery path must compare the stable scientific identity while preserving the historical runner/sidecar provenance, rather than requiring historical implementation identity to equal the current one. The bounded implementation authorized below closes these gaps; until it is validated, a dispatch remains prohibited.
 
 Before any scientific dispatch, all of the following must be implemented on the research branch and pass a separate technical validation. The present decision does not itself authorize that implementation; a narrowly scoped technical implementation authorization must be obtained first:
 
@@ -114,7 +114,7 @@ This decision does not authorize:
 
 ```text
 design_change_authorized=false
-implementation_change_authorized=false  # requires a separate explicit technical authorization
+implementation_change_authorized=true  # user explicitly approved the bounded resume integration on 2026-11-30
 seed_bank_regeneration_authorized=false
 historical_checkpoint_mutation_authorized=false
 scientific_execution_authorized=true    # only the 6,650 uncommitted identities, after §5 PASS
