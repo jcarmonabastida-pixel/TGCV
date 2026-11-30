@@ -202,14 +202,38 @@ def validate_decision_binding_sidecar(
     ):
         raise ConfirmatoryRunnerError("sidecar interpretation limits do not preserve the canonical decision boundary")
 
+    # This validated sidecar is the immutable companion decision manifest for
+    # the frozen seed-bank artifact. The original ZIP/manifest/payload stay byte-identical.
     return {
         "decision_id": EXPECTED_DECISION_ID,
         "scope_label": EXPECTED_SCOPE_LABEL,
-        "decision_record_path": EXPECTED_DECISION_PATH,
-        "decision_commit_sha": EXPECTED_DECISION_COMMIT,
-        "decision_blob_sha": EXPECTED_DECISION_BLOB,
-        "runner_implementation_commit_sha": commit_sha,
-        "runner_git_blob_sha1": blob_sha,
+        "decision_record": {
+            "path": EXPECTED_DECISION_PATH,
+            "commit_sha": EXPECTED_DECISION_COMMIT,
+            "blob_sha": EXPECTED_DECISION_BLOB,
+        },
+        "evaluation_seed_bank": {
+            "artifact_id": str(bank["artifact_id"]),
+            "workflow_run_id": bank["workflow_run_id"],
+            "zip_sha256": bank["zip_sha256"],
+            "manifest_sha256": bank["manifest_sha256"],
+            "payload_sha256": bank["payload_sha256"],
+            "row_count": bank["row_count"],
+        },
+        "source_baseline": {
+            "commit_sha": baseline["commit_sha"],
+            "protocol_path": baseline["protocol_path"],
+            "protocol_git_blob_sha": baseline["protocol_git_blob_sha"],
+        },
+        "runner_implementation": {
+            "path": runner["path"],
+            "commit_sha": commit_sha,
+            "git_blob_sha1": blob_sha,
+        },
+        "dgp_implementation": dict(dgp),
+        "world_pipeline_implementation": dict(world_pipeline),
+        "confirmatory_design": dict(design),
+        "interpretation_limits": dict(limits),
         "sidecar_sha256": _sha256_bytes(raw),
     }
 
@@ -808,6 +832,22 @@ def write_result_package(
     manifest = {
         "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-2",
         "decision_binding": decision_binding,
+        "governing_decision": {
+            "decision_id": decision_binding["decision_id"],
+            "scope_label": decision_binding["scope_label"],
+            "decision_record": decision_binding["decision_record"],
+        },
+        "interpretation_limits": decision_binding["interpretation_limits"],
+        "synthetic_reference_case_stipulations": {
+            "d2_upstream_values": "DETERMINISTIC_SYNTHETIC_BOUNDARY_CONDITION_ONLY",
+            "c_dep_joint_vector": "ALL_TRUE_POINT_MASS_PROBABILITY_1_SYNTHETIC_ONLY",
+            "primary_s3": "IDEAL_PERFECT_COMPLETE_MEASUREMENT_STIPULATION_NOT_VALIDATION",
+            "m2": "FIXED_FINITE_SET_DESCRIPTIVE_ONLY",
+            "general_material_system_claim": False,
+            "general_value_claim": False,
+            "transportability_claim": False,
+            "causal_delta_t_acc_to_delta_v_claim": False,
+        },
         "source_baseline_commit": EXPECTED_SOURCE_COMMIT,
         "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "evaluation_seed_bank": bank_identity,
