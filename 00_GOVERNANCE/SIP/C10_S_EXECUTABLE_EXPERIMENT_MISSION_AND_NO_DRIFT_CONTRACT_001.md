@@ -90,3 +90,20 @@ Esta directriz fija el propósito y la disciplina de trabajo; no modifica estima
 - main_promotion_authorized=false
 
 La directriz prevalece sobre la inercia conversacional: la continuidad debe recuperarse desde este registro y el código del repositorio. El siguiente trabajo es el siguiente bloque ejecutable pendiente, no otra ronda de documentación.
+
+
+## 7. Reconciliación de implementación y dimensionamiento provisional — 2026-11-30
+
+La advertencia histórica de que `vcont_integrated_harness.py` no materializa `theta_a_truth` se refiere exclusivamente al harness integrado V_cont / ITT-Z / ITT-G de Gates 87–88. El antiguo `focal_harness.py`/P178 es también un contrato separado. Ninguna de esas dos rutas debe confundirse con la ruta posterior de intervención directa `g_A`.
+
+La ruta directa `g_A` sí materializa `ThetaAVContTruthBundle` desde las historias funcionales generadas por el DGP y compone Generator → EventHistory → S3 → Sealer → Analyzer → Evaluator. La verdad queda reservada al Evaluator; el Analyzer opera sobre evidencia sellada. La prueba `test_five_scenario_candidate_roster_runs_complete_world_nmr_capture` recorre los cinco escenarios y verifica sus verdades/respuestas de identificación. El Run #880 (commit `2ba8871dafde89da1943e052e3e2fb09073409e4`) ejecutó esta prueba dentro de la suite EP-02: 335/335 PASS en primary y 335/335 PASS en clean replay. La fixture de esa prueba es N=32, M=2, R=2; es evidencia de integración de software, no calibración ni ejecución científica.
+
+**Decisión provisional aceptada por el usuario (2026-11-30):**
+- Confianza: 95%.
+- Precisión conservadora: radio Hoeffding ≤0,20 para θ_A en los cuatro escenarios identificados.
+- N=738 unidades totales por mundo/escenario, distribuidas entre ambos brazos con propensión histórica p_i=0,5; no son 738 unidades por brazo.
+- El escenario estructuralmente no identificado comparte N=738 por comparabilidad, pero no recibe intervalo puntual y debe producir abstención correcta.
+
+La fórmula del Analyzer/Evaluator es `r_N = sqrt(0.5 * sum_i(width_i^2) * ln(2/alpha))`, con `width_i=q_i*(1/p_i+1/(1-p_i))`. Para `q_i=1/N`, `p_i=0,5` y `alpha=0,05`, se reduce a `sqrt(8*ln(40)/N)`; N=738 es el menor entero que satisface el objetivo. La garantía depende de la independencia entre unidades y ausencia de interferencia declaradas en los perfiles DGP, pesos q_X fijos, propensiones correctas y observación completa bajo el resultado binario [0,1]. La independencia es una hipótesis del DGP, no un resultado empírico.
+
+Esta aceptación **no congela todavía** el roster candidato ni el diseño confirmatorio completo. M, R, MCSE de mundos externos, bancos de calibración/evaluación y preflight final permanecen abiertos. No autoriza generar bancos, calibrar, ejecutar Monte Carlo ni realizar ejecución científica. Las autorizaciones de la sección 6 permanecen sin cambios.
