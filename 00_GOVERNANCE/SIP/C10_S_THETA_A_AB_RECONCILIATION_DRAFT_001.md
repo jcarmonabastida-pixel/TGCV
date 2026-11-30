@@ -92,7 +92,7 @@ The blockers should be separated rather than reopening already resolved design d
 - AB-08 target population, strata, q_X*, positivity/support and interference topology beyond the finite synthetic fixture.
 - AB-09 exhaustive alternative universe, truth/observed coverage and adversarial measurement/interference cases.
 
-These broader gates must not be represented as automatically closed by the theta_A experiment. The user has accepted the narrow boundary described in §9, so material AB-01/02 instantiation, executable four-route AB-03 and broader material-evidence requirements are excluded from the first theta_A estimand. That scope acceptance is recorded only on this research branch; it does not amend the canonical AB ledger on main. The unresolved AB-06/07 authorization conflict and point-mass DGP divergence must be explicitly resolved through the canonical governance route before any confirmatory assignments are run.
+These broader gates must not be represented as automatically closed by the theta_A experiment. The user has accepted the narrow boundary described in §9, so material AB-01/02 instantiation, executable four-route AB-03 and broader material-evidence requirements are excluded from the first theta_A estimand. That scope acceptance is recorded only on this research branch; it does not amend the canonical AB ledger on main. The AB-06/07 point-mass divergence is now resolved for this bounded reference case by canonical DEC-C10-S-THETAA-REF-001 on main. Broader AB-06/07 inputs and evidence remain OPEN. The decision does not authorize implementation or execution.
 
 undefined
 
@@ -109,9 +109,9 @@ undefined
 - authorizes this point-mass DGP as a deliberately restricted reference case for the theta_A estimand, without treating it as satisfying the broader AB-06/07 input requirements; or
 - requires a different DGP consistent with the accepted AB-06/07 joint-distribution design before execution.
 
-The user acceptance above selects the narrow estimand boundary, but does not itself select or authorize a change to the canonical AB-06/07 contract. That conflict must be resolved by an explicit governance decision on the canonical route before execution.
+The user acceptance selected the narrow estimand boundary and Option A was subsequently adopted canonically by DEC-C10-S-THETAA-REF-001 on main. The canonical AB ledger §11 records the scoped exception while preserving the general 16-cell distribution and evidence requirements as OPEN.
 
-**Next operation:** prepare a minimal Decision Record proposal on the research branch that presents the two alternatives and recommends the bounded reference-case exception, preserving the AB-06/07 broader requirements as OPEN. No scientific execution or assignment run is authorized.
+**Next operation:** reconcile the governing C10-S mission/protocol, runner manifest, result schema and seed-bank identity to DEC-C10-S-THETAA-REF-001 and `BOUNDED_SYNTHETIC_REFERENCE_CASE`; then perform a read-only integrity preflight. This is preparation only. No scientific execution or assignment run is authorized.
 
 `scientific_execution=false`  
 `execution_authorized=false`
