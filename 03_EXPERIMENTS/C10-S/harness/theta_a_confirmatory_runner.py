@@ -878,7 +878,7 @@ def run_preflight(archive_path: str | Path, decision_binding_path: str | Path):
         },
         "seed_bank": identity,
         "manifest_workflow_run_id": manifest["workflow"]["run_id"],
-        "next_gate": "technical suite and clean replay require separate one-off authorization",
+        "next_gate": "decision-bound read-only preflight completed; scientific execution requires separate explicit authorization",
     }
 
 
