@@ -90,6 +90,7 @@ class D2IntervalObservationRecord:
     censoring_status: str = "NOT_CENSORED"
     profile_config_id: str = ""
     profile_config_version: str = ""
+    kernel_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -196,6 +197,7 @@ def compose_d2_interval_s3_records(
                 censoring_status=observation.censoring_status,
                 profile_config_id=observation.profile_config_id,
                 profile_config_version=observation.profile_config_version,
+                kernel_sha256=observation.kernel_sha256,
             ))
     return tuple(records)
 
