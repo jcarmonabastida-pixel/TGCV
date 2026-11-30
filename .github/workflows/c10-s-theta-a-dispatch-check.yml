@@ -1,6 +1,14 @@
 name: C10-S theta_A dispatch visibility check
 
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      confirm_scientific_execution:
+        description: "Explicit authorization flag; diagnostic workflow performs no science"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,7 +21,7 @@ jobs:
       - run: echo "Dispatch workflow registered; no scientific work on push."
 
   manual-check:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_scientific_execution == true }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Manual dispatch received."
+      - run: echo "Manual dispatch received with explicit authorization flag."
