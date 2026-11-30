@@ -609,6 +609,9 @@ class D2ObservedIntervalLaneResult:
         }):
             raise ContractError("D2 sealed evidence digest does not match its contents")
         manifest = self.sealed_evidence.manifest
+        if (manifest.get("schema") != SCHEMA
+                or manifest.get("sealer_version") != D2IntervalSealer.version):
+            raise ContractError("D2 observed lane requires the current versioned S3 evidence contract")
         expected_missing = tuple(sorted(expected_units - record_units))
         expected_assignments = tuple(sorted(
             (row.unit_id, row.history_ref, row.assigned_z,
