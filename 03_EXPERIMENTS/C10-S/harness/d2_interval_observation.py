@@ -566,6 +566,12 @@ class D2ObservedIntervalLaneResult:
     assignments: D2ObservedAssignmentBundle
     interval_records: tuple[D2IntervalObservationRecord, ...]
     sealed_evidence: SealedD2IntervalEvidence
+    # Retained from the independently declared monitor configuration. These
+    # identities remain available when the realized S3 row set is empty.
+    monitor_id: str
+    monitor_version: str
+    kernel_sha256: str
+    measurement_mode: str
 
     def validate(
         self,
@@ -618,12 +624,25 @@ class D2ObservedIntervalLaneResult:
              row.probability_z0, row.probability_z1)
             for row in self.assignments.assignments
         ))
-        kernel_hashes = {row.kernel_sha256 for row in self.interval_records}
-        measurement_modes = {row.measurement_mode for row in self.interval_records}
+        declared_s3_context = (
+            self.monitor_id, self.monitor_version,
+            self.kernel_sha256, self.measurement_mode,
+        )
         if (
-            len(kernel_hashes) != 1 or len(measurement_modes) != 1
-            or manifest.get("kernel_sha256") != next(iter(kernel_hashes))
-            or manifest.get("measurement_mode") != next(iter(measurement_modes))
+            any(not isinstance(value, str) or not value for value in declared_s3_context)
+            or len(self.kernel_sha256) != 64
+            or any(char not in "0123456789abcdef" for char in self.kernel_sha256)
+            or self.measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED")
+            or (manifest.get("monitor_id"), manifest.get("monitor_version"),
+                manifest.get("kernel_sha256"), manifest.get("measurement_mode"))
+                != declared_s3_context
+            or (manifest.get("grid_id"), manifest.get("grid_version"))
+                != (grid.grid_id, grid.grid_version)
+            or any(
+                (row.monitor_id, row.monitor_version, row.kernel_sha256, row.measurement_mode)
+                != declared_s3_context
+                for row in self.interval_records
+            )
             or manifest.get("unit_count") != len(record_units)
             or manifest.get("row_count") != len(self.interval_records)
             or manifest.get("expected_unit_count") != len(expected_units)
@@ -668,6 +687,24 @@ def materialize_d2_observed_interval_lane(
               for row in assignments.assignments),
     )
     sealed = D2IntervalSealer().seal(candidate)
-    result = D2ObservedIntervalLaneResult(assignments, records, sealed)
+    monitor_configs = (
+        {unit.d2_baseline.baseline_history_ref: monitor_config_by_history_ref for unit in world.units}
+        if isinstance(monitor_config_by_history_ref, IntervalMonitorConfig)
+        else dict(monitor_config_by_history_ref)
+    )
+    monitor_contexts = {
+        (config.monitor_id, config.monitor_version,
+         config.joint_kernel_sha256, config.measurement_mode)
+        for config in monitor_configs.values()
+    }
+    if len(monitor_contexts) != 1:
+        raise ContractError(
+            "D2 observed lane requires one independently declared monitor/version/kernel/measurement context"
+        )
+    monitor_id, monitor_version, kernel_sha256, measurement_mode = next(iter(monitor_contexts))
+    result = D2ObservedIntervalLaneResult(
+        assignments, records, sealed, monitor_id, monitor_version,
+        kernel_sha256, measurement_mode,
+    )
     result.validate(world, truth, histories_by_unit_z, grid)
     return result
