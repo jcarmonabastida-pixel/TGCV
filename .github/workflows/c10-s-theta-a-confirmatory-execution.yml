@@ -104,13 +104,17 @@ jobs:
           RESUME_DIR: ${{ runner.temp }}/c10s-theta-a-resume
         run: |
           set -euo pipefail
+          resume_args=()
+          if [[ -d "$RESUME_DIR" ]]; then
+            resume_args+=(--resume-dir "$RESUME_DIR")
+          fi
           python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$SEED_BANK_ZIP" \
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --output-dir "$PARTITION_OUTPUT" \
             --partition-family "$WORLD_FAMILY_ID" \
             --outer-world-id "$OUTER_WORLD_ID" \
-            $(if [[ -d "$RESUME_DIR" ]]; then printf '%s' "--resume-dir $RESUME_DIR"; fi) \
+            "${resume_args[@]}" \
             --confirm-scientific-execution
 
       - name: Upload partition records and latest recoverable checkpoint
