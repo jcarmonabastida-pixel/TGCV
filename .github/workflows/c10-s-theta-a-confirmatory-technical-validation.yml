@@ -1,4 +1,4 @@
-name: C10-S confirmatory technical validation
+name: C10-S theta_A read-only confirmatory technical validation
 
 on: [push, workflow_dispatch]
 
@@ -11,39 +11,43 @@ jobs:
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Register workflow without running validation
-        run: echo "Workflow registered. No preflight or scientific execution on push."
+      - run: echo "Workflow registered. No preflight or scientific execution on push."
 
-  validate:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' }}
-    name: Read-only validation (research branch only)
-    runs-on: ubuntu-24.04
+  preflight:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    name: Verify confirmatory setup (read-only)
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Verify selected branch
+      - name: Require research branch
         env:
           WORKFLOW_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          test "$WORKFLOW_REF" = "refs/heads/research/c10-s-consolidation-draft"
+          if [ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]; then
+            echo "::error::Select research/c10-s-consolidation-draft"
+            exit 1
+          fi
 
-      - name: Checkout selected commit
+      - name: Checkout selected research commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.ref }}
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Set up Python 3.12
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
-      - name: Install locked dependencies
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+      - name: Install hash-locked EP-02 dependencies
+        run: |
+          set -euo pipefail
+          cd 03_EXPERIMENTS/C10-S/harness
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
 
-      - name: Verify scientific workflow remains explicitly gated
+      - name: Check scientific execution remains gated
         shell: bash
         run: |
           set -euo pipefail
@@ -55,39 +59,40 @@ jobs:
           test "$(grep -c '^          - world_family_id:' "$f")" -eq 6
           grep -Fq -- '--confirm-scientific-execution' "$f"
           grep -Fq -- '--decision-binding-sidecar' "$f"
-          echo "PASS: scientific execution remains gated; six partitions intact"
+          echo "PASS: false-by-default authorization and six partitions preserved"
 
-      - name: Run decision-binding tests
+      - name: Test decision-binding validation without scientific execution
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
-          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONDONTWRITEBYTECODE: '1'
         run: python -B -m unittest -v test_theta_a_confirmatory_runner
 
-      - name: Download frozen evaluation seed bank
+      - name: Download exact frozen evaluation seed-bank artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 --silent --show-error \
+          curl --fail --location --silent --show-error \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
             -o "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
 
-      - name: Run read-only preflight
-        working-directory: 03_EXPERIMENTS/C10-S/harness
+      - name: Verify seed bank and decision binding (read-only)
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c10s-theta-a-preflight"
+          cd 03_EXPERIMENTS/C10-S/harness
           python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
-            --output-dir "$RUNNER_TEMP/c10s-theta-a-technical-validation" \
-            --preflight-only
+            --output-dir "$RUNNER_TEMP/c10s-theta-a-preflight/unused-output" \
+            --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-preflight/preflight-report.json"
 
       - name: Upload preflight report
         uses: actions/upload-artifact@v4
         with:
-          name: c10s-theta-a-technical-validation-${{ github.run_id }}
-          path: ${{ runner.temp }}/c10s-theta-a-technical-validation
+          name: c10s-theta-a-confirmatory-technical-validation-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
           if-no-files-found: error
           retention-days: 30
