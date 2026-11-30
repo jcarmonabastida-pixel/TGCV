@@ -7,7 +7,7 @@ on:
         description: "Confirm the explicitly authorized seventeen-module technical suite and clean replay only; no calibration or scientific execution"
         required: true
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
