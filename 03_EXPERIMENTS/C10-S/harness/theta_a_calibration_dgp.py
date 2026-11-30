@@ -270,18 +270,28 @@ class ThetaACalibrationDGPFactory:
         # pipeline checks. Error, missingness and censoring are exercised in
         # adversarial observation tests, not silently defaulted here.
         vector_states = (
-            (True, "ADMIT", "STANDARD"),
-            (True, "NO_ADMISSION", "STANDARD"),
-            (False, "NO_ADMISSION", "STANDARD"),
-            (False, "ADMIT", "STANDARD"),
+            ((True, "ADMIT", "STANDARD"),),
+            ((True, "NO_ADMISSION", "STANDARD"),),
+            ((False, "NO_ADMISSION", "STANDARD"),),
+            ((False, "ADMIT", "STANDARD"),),
         )
         interval_kernel = tuple(
             IntervalS3KernelRow(
                 truth_sequence=(left, right),
                 observed_sequences=((
                     (
-                        IntervalS3Emission(left[0], left[1], left[2], "OBSERVED", "OBSERVED", "OBSERVED"),
-                        IntervalS3Emission(right[0], right[1], right[2], "OBSERVED", "OBSERVED", "OBSERVED"),
+                        IntervalS3Emission(
+                            tuple(state[0] for state in left),
+                            tuple(state[1] for state in left),
+                            tuple(state[2] for state in left),
+                            "OBSERVED", "OBSERVED", "OBSERVED",
+                        ),
+                        IntervalS3Emission(
+                            tuple(state[0] for state in right),
+                            tuple(state[1] for state in right),
+                            tuple(state[2] for state in right),
+                            "OBSERVED", "OBSERVED", "OBSERVED",
+                        ),
                     ),
                     1.0,
                 ),),
