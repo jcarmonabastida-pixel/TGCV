@@ -307,6 +307,7 @@ class ThetaACalibrationDGPFactory:
             observation_lag=Decimal("0"),
             capture_lag=Decimal("0.1"),
             ingestion_lag=Decimal("0.2"),
+            measurement_mode="IDEAL_PERFECT_COMPLETE",
             joint_kernel=interval_kernel,
         )
         fixture_need_states = (
