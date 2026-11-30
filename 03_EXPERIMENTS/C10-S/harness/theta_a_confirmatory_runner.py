@@ -738,6 +738,7 @@ def run_confirmatory_partition(
             records_by_key[key] = row
             stream.write(_canonical_json(asdict(row)) + "\n")
             stream.flush()
+            os.fsync(stream.fileno())
             if len(records_by_key) == 1 or len(records_by_key) % 25 == 0:
                 write_checkpoint(time.perf_counter() - started)
     elapsed = prior_elapsed + time.perf_counter() - started
