@@ -639,6 +639,10 @@ def run_confirmatory_partition(
             requested_confidence_level=inference_options["theta_a_confidence_level"],
         ))
     elapsed = time.perf_counter() - started
+    static_cache_stats = {
+        name: dict(values)
+        for name, values in factory._static_component_cache.get("__stats__", {}).items()
+    }
     if len(factory._world_bundle_cache) != 1:
         raise ConfirmatoryRunnerError("partition did not reuse exactly one immutable base world across its R assignments")
     if len(records) != expected_count:
@@ -662,6 +666,7 @@ def run_confirmatory_partition(
         "planned_record_count": expected_count,
         "captured_record_count": len(records),
         "base_world_bundle_materializations": len(factory._world_bundle_cache),
+        "static_component_cache": static_cache_stats,
         "evaluation_seed_bank": bank_identity,
         "record_file": record_name,
         "record_file_sha256": _sha256_file(record_path),
@@ -682,6 +687,7 @@ def run_confirmatory_partition(
         "scenario_count": len(family_scenarios),
         "records": len(records),
         "base_world_bundle_materializations": len(factory._world_bundle_cache),
+        "static_component_cache": static_cache_stats,
         "elapsed_seconds": elapsed,
         "record_file": record_name,
         "manifest_file": manifest_name,
