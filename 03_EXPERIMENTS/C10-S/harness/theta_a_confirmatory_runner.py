@@ -38,6 +38,7 @@ from c10s_checkpoint_recovery import (
     extend_checkpoint_v2_manifest,
     validate_checkpoint_v2_manifest,
     validate_legacy_checkpoint_v1,
+    same_scientific_binding,
 )
 
 
@@ -667,12 +668,18 @@ def run_confirmatory_partition(
                 resume_bytes = resume_record.read_bytes()
                 if checkpoint.get("schema") == CHECKPOINT_V1_SCHEMA:
                     historical_source_commit = checkpoint.get("execution_source_commit")
+                    historical_binding = checkpoint.get("decision_binding")
+                    if (not isinstance(historical_binding, dict)
+                            or not same_scientific_binding(historical_binding, decision_binding)):
+                        raise ConfirmatoryRunnerError(
+                            "historical checkpoint decision/design/bank/DGP/pipeline identity differs from current binding"
+                        )
                     recovered = validate_legacy_checkpoint_v1(
                         checkpoint, resume_bytes, selected,
                         world_family_id=world_family_id,
                         outer_world_id=outer_world_id,
                         bank_identity=bank_identity,
-                        decision_binding=decision_binding,
+                        decision_binding=historical_binding,
                         source_commit=historical_source_commit,
                     )
                     checkpoint_v2_state = build_checkpoint_v2_manifest(
