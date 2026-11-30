@@ -314,7 +314,7 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertIsNone(result.measurement_lower_bound)
         self.assertIsNone(result.measurement_upper_bound)
 
-    def test_interval_missingness_abstains_and_reports_measurement_only_bounds(self):
+    def test_interval_missingness_abstains_under_uncalibrated_s3(self):
         sealed, result = self._focal_analysis(missing_arm1=True)
         self.assertEqual(result.identification, "INDETERMINATE")
         self.assertIsNone(result.point_estimate)
