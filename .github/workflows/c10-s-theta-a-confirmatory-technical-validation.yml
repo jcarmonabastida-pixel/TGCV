@@ -1,4 +1,4 @@
-name: C10-S theta_A read-only confirmatory technical validation
+name: C10-S theta_A technical validation and bounded non-confirmatory performance profile
 
 on:
   push:
@@ -16,10 +16,10 @@ jobs:
       - run: echo "Workflow registered. No preflight or scientific execution on push."
 
   preflight:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     name: Verify confirmatory setup (read-only)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Require research branch
         env:
@@ -55,9 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-execution.yml
-          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-performance-diagnostic.yml
-          grep -Fq 'workflow_dispatch:' .github/workflows/c10-s-theta-a-performance-diagnostic.yml
-          ! grep -Eq '^  push:' .github/workflows/c10-s-theta-a-performance-diagnostic.yml
+          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-technical-validation.yml
 
       - name: Syntax-check the non-confirmatory profiler without executing it
         working-directory: 03_EXPERIMENTS/C10-S/harness
@@ -154,12 +152,23 @@ jobs:
             --artifact-dir "$RUNNER_TEMP/c10s-theta-a-checkpoints" \
             --output "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json"
 
-      - name: Upload preflight report
+      - name: Run one bounded non-confirmatory N=738 pipeline profile
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: |
+          set -euo pipefail
+          python -B c10s_theta_a_performance_diagnostic.py \
+            --n-units 738 \
+            --output "$RUNNER_TEMP/c10s-theta-a-preflight/performance-profile.json"
+
+      - name: Upload technical validation and performance reports
         uses: actions/upload-artifact@v4
         with:
-          name: c10s-theta-a-confirmatory-technical-validation-${{ github.sha }}-${{ github.run_id }}
+          name: c10s-theta-a-technical-validation-${{ github.sha }}-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
             ${{ runner.temp }}/c10s-theta-a-preflight/checkpoint-recovery-audit.json
+            ${{ runner.temp }}/c10s-theta-a-preflight/performance-profile.json
+          if-no-files-found: error
+          retention-days: 30
           if-no-files-found: error
           retention-days: 30
