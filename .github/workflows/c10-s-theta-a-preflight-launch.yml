@@ -70,7 +70,7 @@ jobs:
           cd 03_EXPERIMENTS/C10-S/harness
           python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
-            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \\
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --output-dir "$RUNNER_TEMP/c10s-theta-a-preflight/unused-output" \
             --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-preflight/preflight-report.json"
 
