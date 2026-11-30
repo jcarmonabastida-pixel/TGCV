@@ -170,6 +170,48 @@ class CheckpointRecoveryTests(unittest.TestCase):
         self.assertEqual(checked["segments"][0]["source_commit"], "8" * 40)
         self.assertEqual(checked["segments"][1]["source_commit"], "9" * 40)
 
+    def test_v2_extension_rejects_declared_count_mismatch_and_invalid_jsonl(self):
+        assignment, payload, _, _, legacy, recovered = self._recover()
+        v2 = build_checkpoint_v2_manifest(legacy_manifest=legacy, recovery=recovered)
+        _, record, _, _, _, _ = fixture()
+        second_record = dict(record, assignment_replicate=1, run_id="RUN-1")
+        second_record["assignment_randomization_sha256"] = hashlib.sha256(
+            canonical("salt-1").encode()
+        ).hexdigest()
+        valid_line = (canonical(second_record) + "\\n").encode()
+        segment = {
+            "source_commit": "9" * 40, "runner_commit": "a" * 40,
+            "runner_blob_sha1": "b" * 40, "adapter_sha256": "c" * 64,
+            "provenance_kind": "RECOVERY_IMPLEMENTATION",
+        }
+        with self.assertRaises(CheckpointRecoveryError):
+            extend_checkpoint_v2_manifest(
+                v2, payload + valid_line, new_record_count=2, new_segment=segment,
+            )
+        with self.assertRaises(CheckpointRecoveryError):
+            extend_checkpoint_v2_manifest(
+                v2, payload + b'not-json\\n', new_record_count=1, new_segment=segment,
+            )
+
+    def test_historical_segment_cannot_claim_a_recovery_adapter(self):
+        _, payload, _, _, legacy, recovered = self._recover()
+        v2 = build_checkpoint_v2_manifest(legacy_manifest=legacy, recovery=recovered)
+        corrupted = dict(v2)
+        corrupted["execution_segments"] = [
+            dict(v2["execution_segments"][0], adapter_sha256="c" * 64)
+        ]
+        assignment, *_ = fixture()
+        second = dict(
+            assignment, assignment_replicate=1, randomization_salt="salt-1", run_id="RUN-1",
+        )
+        with self.assertRaises(CheckpointRecoveryError):
+            validate_checkpoint_v2_manifest(
+                corrupted, payload, [assignment, second],
+                world_family_id="FAMILY", outer_world_id="outer-000000",
+                bank_identity=legacy["evaluation_seed_bank"],
+                decision_binding=legacy["decision_binding"],
+            )
+
     def test_v2_rejects_legacy_prefix_rewrite_and_segment_gap(self):
         _, payload, _, _, legacy, recovered = self._recover()
         v2 = build_checkpoint_v2_manifest(legacy_manifest=legacy, recovery=recovered)
