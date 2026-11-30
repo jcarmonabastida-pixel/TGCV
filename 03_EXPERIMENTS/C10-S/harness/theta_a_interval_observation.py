@@ -303,23 +303,14 @@ def validate_interval_s3_observations(
             raise ContractError("interval S3 coverage declaration differs from monitor config")
         statuses = (row.enabled_status, row.admission_status, row.profile_status)
         values = (row.enabled_observed, row.admission_behavior_observed, row.profile_value_observed)
-        allowed = ((True, False), ("ADMIT", "NO_ADMISSION"), ("STANDARD", "READ_ONLY", "DISABLED"))
+        allowed = ((True, False), ("ADMIT", "NO_ADMISSION"), ("STANDARD", "READ_ONLY", "DISABLED", "MIXED"))
         for value, status, valid_values in zip(values, statuses, allowed):
             if status not in ("OBSERVED", "MISSING", "CENSORED"):
                 raise ContractError("invalid interval S3 channel status")
             if (status == "OBSERVED") != (value is not None):
                 raise ContractError("interval S3 channel value/status mismatch")
-            if value is not None and (
-                not isinstance(value, tuple) or not value
-                or any(item not in valid_values for item in value)
-            ):
-                raise ContractError("invalid interval S3 channel vector")
-        if row.enabled_observed is not None and row.admission_behavior_observed is not None:
-            if len(row.enabled_observed) != len(row.admission_behavior_observed):
-                raise ContractError("observed ENABLED/admission vectors have different within-interval lengths")
-        if row.profile_value_observed is not None and row.enabled_observed is not None:
-            if len(row.profile_value_observed) != len(row.enabled_observed):
-                raise ContractError("observed PROFILE vector is not aligned to ENABLED observations")
+            if value is not None and value not in valid_values:
+                raise ContractError("invalid interval S3 channel signal")
         available = all(status == "OBSERVED" for status in statuses[:2])
         expected_compliance = (
             (row.enabled_observed is True and row.admission_behavior_observed == "ADMIT")
