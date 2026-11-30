@@ -5,7 +5,7 @@
 **Scope:** Section-by-section conceptual review of the paired Spanish and English originals  
 **Branch:** `strategy/transformational-value-learning`  
 **Review started:** 2026-11-30  
-**Status:** IN PROGRESS — CR-01 resolved; CR-02 owner-approved, integrated and verified
+**Status:** CONCEPTUAL REVIEW OF §§3.1–3.10 COMPLETED — CR-01/CR-02 RESOLVED; CR-03 WITHDRAWN; CR-04/CR-05 INTEGRATED AND VERIFIED
 
 ## Review protocol
 
@@ -126,3 +126,71 @@ This review pass does not authorise further changes to the sequence or additiona
 ### Resolution
 
 No manuscript changes. CR-03 is withdrawn and closed as a duplicate/reopened issue. The chapter remains in `draft`; this closure is not chapter approval.
+
+
+## CR-04 — §§3.4–3.5: development of capability, resources, knowledge and institutional conditions
+
+**Status:** INTEGRATED AND VERIFIED  
+**Languages:** Spanish and English
+
+### Finding
+
+The original §3.4 consisted of three short bullets naming capability/knowledge, resources and operational readiness. It did not explain how these dimensions contribute to the accessibility assessment, how they differ, or why nominal possession does not establish operational availability. Section §3.5 contained only a single bullet on permission and authority and did not develop rules or institutional conditions. The two sections therefore did not fulfil the explanatory purpose promised by the Detailed TOC.
+
+### Proposed treatment and scope
+
+Develop both sections as explanatory prose in the paired originals:
+- §3.4 explains system-level capability, resource sufficiency and availability, explicit and tacit knowledge, and operational readiness.
+- §3.5 distinguishes permissions/access rights, authority/responsibility, rules/procedures and institutional conditions, including dependencies on actors outside the analytical boundary.
+- Both sections distinguish the actual condition from the evidence available to assess it and preserve an undetermined classification where evidence is insufficient.
+- The additions must not redefine the formal accessibility predicate, conflate accessibility with selection or execution, or present the dimensions as a universal checklist.
+
+### Integration and verification
+
+The treatment was integrated into both manuscripts. Post-write retrieval confirmed the expanded sections and their conceptual equivalence. The Spanish manuscript is version 0.22 at the intermediate integration and the English manuscript 1.4; subsequent §3.6 integration advanced the current versions further, as recorded below.
+
+## CR-05 — §3.6 and §3.9: technical feasibility distinction and duplicate empty heading
+
+**Status:** INTEGRATED AND VERIFIED  
+**Languages:** Spanish and English
+
+### Finding
+
+Section §3.6 was too compressed to explain the distinction between technical feasibility and practical accessibility or how it relates to §§3.4–3.5. In §3.9, an empty heading (“Supuestos y decisiones de representación” / “Assumptions and representation decisions”) immediately preceded a second heading covering the same subject, creating a duplicate structural label.
+
+### Decision and treatment
+
+Expand §3.6 to distinguish technical feasibility from the wider, condition-dependent assessment of practical accessibility. Cross-reference the capability/resource/readiness and permission/authority dimensions in §§3.4–3.5. Clarify that relevant dimensions depend on the domain and candidate transformation, and that insufficient evidence remains undetermined. Remove only the empty duplicate heading in §3.9; retain the substantive representation and operationalisation discussion.
+
+### Integration and verification
+
+Both language versions were updated. Post-write retrieval verified:
+- the expanded §3.6 explanation and its references to §§3.4–3.5;
+- preservation of the distinction between accessibility, selection, planning and execution;
+- removal of the duplicate empty heading in both languages;
+- preservation of the substantive §3.7–§3.10 content and the bounded evidence qualifications.
+
+## 14. Review of §§3.4–3.10 and paired-language reconciliation — 2026-11-30
+
+The paired Spanish and English sections were reviewed against the Detailed TOC v0.4, Master Architecture v0.7, Content Model & Editorial Workflow v0.7, and the existing CR-01/CR-02 decisions.
+
+- **§3.4:** the new explanation distinguishes system-level capability, resources, knowledge and operational readiness. It does not equate resource existence with availability or capability with execution.
+- **§3.5:** permissions, authority, rules and institutional conditions are distinguished; external institutional dependencies are not automatically attributed to the system's control.
+- **§3.6:** technical feasibility is treated as one dimension of practical accessibility, not as its synonym. The section preserves the ex-ante and evidence-sensitive assessment.
+- **§3.7:** expansion, contraction, reconfiguration and substitution remain distinct; latent accessibility is not treated as an ungrounded or merely imaginable possibility.
+- **§3.8:** the set/structural representation, identity comparisons and scalar descriptors remain qualified. Cardinality is not treated as a complete measure of structure or capability. The bounded evidence passages retain their different inferential scopes.
+- **§3.9:** accessibility, realisation, trajectory, outcome and value remain separate; the representation and inference limitations are preserved. The duplicate empty heading was removed as recorded in CR-05.
+- **§3.10:** synthesis, reflection questions, fictional application exercise and transition to Chapter 4 remain aligned with the chapter's purpose and the preceding sections.
+
+The Spanish and English originals retain equivalent conceptual scope and the same sequence. Each version is independently phrased. No further conceptual correction was identified in §§3.7–3.10 in this pass. CR-03 remains withdrawn and closed; no changes were made to §3.3 or its already-corrected analytical sequence.
+
+## 15. Current manuscript identity and remaining gates
+
+| Language | Current canonical manuscript SHA | Version |
+|---|---|---|
+| Spanish | `0793f2c5925f60ed34885021fda368c314c03239` | 0.23 |
+| English | `d6c46866a04cda2f0d452788f362dce4b602f0f1` | 1.5 |
+
+**Review outcome:** the previously resolved CR-01 and CR-02 remain closed; CR-03 remains withdrawn; CR-04 and CR-05 are integrated and verified. The paired conceptual review now covers §§3.1–3.10.
+
+**Remaining gates:** final editorial approval; specialist review of the chapter's TGCV scientific and empirical claims under the relevant scientific governance; and any applicable subject-matter and publication checks. The chapter remains `draft`. This record does not establish causal, predictive, universal or value claims beyond the bounded evidence already described.
