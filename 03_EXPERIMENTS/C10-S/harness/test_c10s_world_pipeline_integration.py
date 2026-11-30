@@ -701,6 +701,60 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             )
             self.assertIsNone(target_metrics[metric].mean)
 
+    def test_confirmatory_factory_reuses_static_dgp_components_across_r_with_run_identity_rebinding(self):
+        scenario = build_theta_a_candidate_scenario_roster()[0]
+        design = ThetaACalibrationDesign(
+            scenario_specs=(scenario,),
+            n_grid=(32,),
+            outer_worlds_m=1,
+            assignment_replicates_r=2,
+            confidence_level=0.95,
+            namespace="theta-a-static-cache-equivalence-test-v1",
+        )
+        assignments = build_theta_a_seed_bank(design, "evaluation")
+        inference_options = theta_a_pipeline_inference_options(design, scenario)
+        first = self.dgp_factory.execute_calibration_scenario(
+            assignments[0], scenario, inference_options,
+        )
+        second = self.dgp_factory.execute_calibration_scenario(
+            assignments[1], scenario, inference_options,
+        )
+
+        self.assertEqual(len(self.dgp_factory._world_bundle_cache), 1)
+        stats = self.dgp_factory._static_component_cache["__stats__"]
+        expected_components = {
+            "d2_potential_trajectories",
+            "d2_event_history_potentials",
+            "g_a_structural_potentials",
+            "g_a_structural_reachability",
+            "g_a_potential_trajectories",
+            "g_a_event_history_potentials",
+        }
+        self.assertEqual(set(stats), expected_components)
+        for component in expected_components:
+            self.assertEqual(stats[component]["builds"], 1, component)
+            self.assertEqual(stats[component]["hits"], 1, component)
+
+        first_d2 = dict(first.d2_histories_by_unit_z)
+        second_d2 = dict(second.d2_histories_by_unit_z)
+        self.assertEqual(set(first_d2), set(second_d2))
+        for key in first_d2:
+            self.assertNotEqual(first_d2[key].run_id, second_d2[key].run_id)
+            self.assertNotEqual(first_d2[key].history_id, second_d2[key].history_id)
+            self.assertEqual(
+                tuple((row.event_time, row.state_before, row.state_after,
+                       row.causal_family, row.provenance_ref, row.suborder)
+                      for row in first_d2[key].transitions),
+                tuple((row.event_time, row.state_before, row.state_after,
+                       row.causal_family, row.provenance_ref, row.suborder)
+                      for row in second_d2[key].transitions),
+            )
+            first_d2[key].validate(require_complete=True)
+            second_d2[key].validate(require_complete=True)
+
+        self.assertNotEqual(first.sealed_evidence.sha256, second.sealed_evidence.sha256)
+        self.assertEqual(first.trajectories, second.trajectories)
+
     def test_point_s3_world_pipeline_abstains_with_truth_covered(self):
         fixture = self._fixture("positive")
         result = self._run_pipeline(fixture, point_s3=True)
