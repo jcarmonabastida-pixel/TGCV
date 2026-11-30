@@ -1,8 +1,11 @@
 """Passive, vectorial and imperfect interval S3 projection for focal theta_A.
 
-The monitor emits ENABLED/admission/PROFILE signals through a versioned joint
-sequence kernel. It never exports EventHistory transitions, potential outcomes,
-or interval adjudication objects. Missingness and censoring remain distinct.
+The monitor emits fixed-width ENABLED/admission/PROFILE interval summaries through
+a versioned joint sequence kernel. Latent EventHistory paths remain Generator-only;
+event_time is not exported as an S3 signal. observation_time, capture_time and
+ingestion_time are distinct. Missingness, censoring, delay and invalidity remain
+separate observation-channel states. Uncalibrated imperfect measurement forces
+Analyzer abstention; only the explicitly ideal complete fixture supports point analysis.
 """
 from __future__ import annotations
 
