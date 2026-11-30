@@ -296,6 +296,55 @@ Identificar la capacidad de un sistema para realizar una transformación no dete
 
 La capacidad de transformar es una aptitud del sistema considerado como conjunto, sustentada en la combinación y coordinación de recursos, competencias, relaciones y condiciones operativas. No equivale a disponer de recursos, tenerlos disponibles en un momento dado, mostrar un rendimiento determinado ni ejecutar una transformación. La siguiente sección examina los mecanismos y dependencias que intervienen en la producción de transformaciones.
 
+
+## 2.5 Mecanismos de transformación y dependencias
+
+La capacidad de un sistema para realizar una transformación depende de algo más que la presencia de recursos y competencias. Es necesario comprender cómo intervienen sus elementos, cómo se coordinan y qué condiciones permiten que sus interacciones produzcan la modificación considerada. Para ello conviene distinguir entre los mecanismos mediante los que se desarrolla una transformación y las dependencias que condicionan su funcionamiento.
+
+Ambas perspectivas están relacionadas, pero no son equivalentes. Un mecanismo ayuda a explicar cómo se produce una modificación mediante la actuación e interacción de determinados elementos. Una dependencia identifica que el funcionamiento, la disponibilidad o la capacidad de alcanzar un resultado está condicionada por una contribución, un servicio, un estado o una condición proporcionada por otro elemento. Describir una dependencia no explica por sí solo todo el mecanismo; describir una secuencia de actividades tampoco permite identificar automáticamente todas las dependencias relevantes.
+
+### Cómo intervienen los mecanismos
+
+En el análisis de sistemas, un mecanismo de transformación puede examinarse como la organización de acciones, procesos e interacciones mediante la que una modificación llega a producirse. Puede incluir fenómenos físicos, operaciones de componentes, señales de control, decisiones de actores y coordinación entre subsistemas. Su descripción debe mostrar cómo se relacionan esas contribuciones, y no limitarse a enumerar los elementos presentes.
+
+En una red de suministro de agua, desviar el caudal por una conducción alternativa puede implicar una secuencia coordinada: aislar un tramo, modificar la posición de determinadas válvulas, ajustar el bombeo y supervisar las presiones y los caudales. La transformación no se explica simplemente porque existan válvulas y bombas. Es necesario comprender cómo sus estados e interacciones permiten modificar la ruta del agua y mantener el comportamiento requerido de la red.
+
+El mecanismo puede incluir actividades simultáneas, ciclos de control, retroalimentación y ajustes durante la operación. Por tanto, no debe suponerse que toda transformación responde a una cadena lineal y completamente predeterminada. En sistemas complejos, distintas interacciones pueden contribuir al mismo resultado, y una misma acción puede producir efectos diferentes según las condiciones en las que se desarrolla.
+
+### Dependencias que condicionan una transformación
+
+Una dependencia existe cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. No toda relación entre elementos constituye una dependencia: debe existir una condición efectiva sobre el funcionamiento o el resultado considerado.
+
+En el ejemplo de la red, la posibilidad de utilizar una conducción alternativa puede depender de que una válvula pueda accionarse, de que exista alimentación eléctrica para los equipos de bombeo o de que el sistema de control disponga de información fiable. También puede depender de condiciones externas, como una presión de entrada suficiente o la disponibilidad de una fuente de suministro. Cada dependencia debe describirse respecto del resultado y del contexto concretos; no es una propiedad absoluta desligada de las condiciones de operación.
+
+Las dependencias pueden ser totales o parciales, críticas o sustituibles, y no tienen por qué ser recíprocas. Si una función depende de un único equipo sin alternativa disponible, su indisponibilidad puede impedir la transformación. Si existe un equipo redundante o una ruta alternativa operativa, la dependencia respecto de un elemento concreto puede ser sustituible. La sustitución, sin embargo, no debe darse por supuesta: la alternativa debe ser compatible, estar disponible y poder cumplir la función requerida bajo las condiciones pertinentes.
+
+### La relación entre mecanismos y dependencias
+
+Los mecanismos y las dependencias ofrecen perspectivas complementarias. El mecanismo describe cómo se articulan las acciones e interacciones que producen una modificación; las dependencias muestran qué contribuciones o condiciones son necesarias para que determinados elementos del mecanismo puedan funcionar o alcanzar el resultado esperado.
+
+Por ejemplo, la secuencia de maniobras para desviar el caudal forma parte de la descripción del mecanismo. La necesidad de disponer de energía para accionar una bomba, de comunicación entre el sistema de control y los actuadores, o de una presión suficiente en la conducción de entrada expresa dependencias que condicionan el funcionamiento de ese mecanismo. Si una de ellas deja de cumplirse, el mecanismo puede no operar, hacerlo de forma parcial o producir un resultado distinto del previsto.
+
+Esta distinción ayuda a localizar puntos sensibles de una transformación. También permite identificar dónde puede ser necesario introducir redundancia, modificar una interfaz, cambiar una secuencia operativa o revisar las condiciones de funcionamiento. No obstante, reconocer una dependencia no demuestra que sea la causa única de un resultado ni que eliminarla garantice que la transformación se complete.
+
+### Dependencias críticas, alternativas y propagación de efectos
+
+No todas las dependencias tienen la misma importancia. Algunas condicionan una función esencial y carecen de sustitutos disponibles; otras admiten alternativas o pueden compensarse mediante una configuración diferente. Su criticidad depende del alcance de la transformación, del estado del sistema y de las condiciones concretas en que se pretende realizarla.
+
+Una dependencia puede además transmitir restricciones o perturbaciones entre elementos. Si falla el suministro eléctrico, por ejemplo, pueden quedar limitados los equipos de bombeo y, a través de ellos, la capacidad de mantener determinados caudales o presiones. El efecto puede extenderse a otras partes de la red que dependen de esos servicios. La extensión y magnitud de esa propagación dependerán de la arquitectura del sistema, de sus protecciones, de las alternativas disponibles y de las condiciones existentes en ese momento.
+
+Por ello, el análisis no debe detenerse en la identificación de una dependencia directa. Cuando sea relevante, conviene examinar dependencias indirectas, posibles sustitutos, restricciones compartidas y efectos que puedan propagarse a través de varias relaciones. Esto no implica que toda perturbación se propague necesariamente ni que su consecuencia pueda determinarse sin analizar el contexto.
+
+### Qué permite afirmar el análisis
+
+La identificación de mecanismos y dependencias mejora la explicación técnica de una transformación, pero sus conclusiones deben ajustarse a la evidencia disponible. Una representación funcional o un procedimiento de operación puede mostrar cómo se espera que actúe el sistema; no demuestra por sí solo que el mecanismo funcione como se ha descrito en todas las condiciones. Del mismo modo, un fallo observado puede revelar una dependencia no considerada, pero será necesario investigar si esa dependencia explica el resultado y bajo qué circunstancias.
+
+Conviene distinguir, por tanto, entre dependencias especificadas en el diseño, dependencias identificadas durante el análisis y dependencias observadas durante la operación. También deben señalarse las hipótesis, las condiciones no verificadas y las alternativas cuya disponibilidad no se haya confirmado. La explicación de un mecanismo puede ser parcial cuando faltan datos sobre el comportamiento de algún componente o sobre las interacciones entre subsistemas.
+
+### Idea clave
+
+Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones que condicionan ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección distinguirá entre transformaciones previstas, imprevistas y emergentes.
+
 ## Referencias
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
