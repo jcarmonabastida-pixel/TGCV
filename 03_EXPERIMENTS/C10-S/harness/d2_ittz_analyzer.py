@@ -22,6 +22,8 @@ class D2ITTZAnalysisContract:
     grid_version: str
     monitor_id: str
     monitor_version: str
+    kernel_sha256: str
+    measurement_mode: str
     estimand_id: str = "ITT_Z_D2_VCONT_QX"
     estimand_version: str = "1.0"
     confidence_level: float = 0.95
@@ -39,8 +41,13 @@ class D2ITTZAnalysisContract:
         if not all((self.q_x_sha256, self.assignment_bundle_sha256,
                     self.assignment_mechanism_id, self.assignment_mechanism_version,
                     self.grid_id, self.grid_version, self.monitor_id, self.monitor_version,
+                    self.kernel_sha256, self.measurement_mode,
                     self.estimand_id, self.estimand_version)):
-            raise ContractError("ITT-Z analysis requires assignment/q_X/estimand provenance")
+            raise ContractError("ITT-Z analysis requires assignment/q_X/S3 measurement/estimand provenance")
+        if (len(self.kernel_sha256) != 64
+                or any(char not in "0123456789abcdef" for char in self.kernel_sha256)
+                or self.measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED")):
+            raise ContractError("ITT-Z analysis requires a valid joint-kernel hash and explicit S3 measurement mode")
 
 
 @dataclass(frozen=True)
@@ -96,7 +103,7 @@ def _output_hash(payload: dict[str, Any]) -> str:
 class D2ITTZAnalyzer:
     """Estimate the randomized D2 package ITT; no potential truth is accepted."""
 
-    version = "c10s-d2-ittz-analyzer-0.5"
+    version = "c10s-d2-ittz-analyzer-0.6"
 
     def analyze(
         self,
@@ -119,6 +126,9 @@ class D2ITTZAnalyzer:
                 contract.assignment_bundle_sha256, contract.assignment_mechanism_id,
                 contract.assignment_mechanism_version, contract.q_x_sha256):
             raise ContractError("ITT-Z sealed assignment provenance differs from independent analysis contract")
+        if (manifest.get("kernel_sha256"), manifest.get("measurement_mode")) != (
+                contract.kernel_sha256, contract.measurement_mode):
+            raise ContractError("ITT-Z sealed S3 kernel/mode differs from the independent measurement contract")
         if (manifest.get("row_count") != len(evidence.rows)
                 or not isinstance(manifest.get("unit_count"), int)
                 or manifest.get("unit_count") < 0
@@ -289,6 +299,8 @@ class D2ITTZAnalyzer:
         measurement_mode = manifest.get("measurement_mode")
         if measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"):
             raise ContractError("ITT-Z requires explicit sealed S3 measurement mode")
+        if measurement_mode != contract.measurement_mode:
+            raise ContractError("ITT-Z sealed measurement mode differs from the independent analysis contract")
         if measurement_mode == "IMPERFECT_UNCALIBRATED":
             identification, estimate = "INDETERMINATE", None
             lower, upper = -1.0, 1.0
@@ -339,6 +351,8 @@ def analysis_contract_from_world(
     grid_version: str,
     monitor_id: str,
     monitor_version: str,
+    kernel_sha256: str,
+    measurement_mode: str,
 ) -> D2ITTZAnalysisContract:
     world.validate()
     return D2ITTZAnalysisContract(
@@ -349,4 +363,5 @@ def analysis_contract_from_world(
         assignment_mechanism_version=assignment_mechanism_version,
         grid_id=grid_id, grid_version=grid_version,
         monitor_id=monitor_id, monitor_version=monitor_version,
+        kernel_sha256=kernel_sha256, measurement_mode=measurement_mode,
     )
