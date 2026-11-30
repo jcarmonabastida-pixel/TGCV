@@ -219,11 +219,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / "runner.py"
-            dgp = root / "theta_a_calibration_dgp.py"
-            pipeline = root / "c10s_world_pipeline.py"
             runner.write_text("exact runner source\\n", encoding="utf-8")
-            dgp.write_text("exact dgp source\\n", encoding="utf-8")
-            pipeline.write_text("exact pipeline source\\n", encoding="utf-8")
             sidecar = root / "decision-binding.json"
             sidecar.write_text(
                 __import__("json").dumps(self._decision_binding_fixture(root, runner)),
@@ -246,11 +242,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / "runner.py"
-            dgp = root / "theta_a_calibration_dgp.py"
-            pipeline = root / "c10s_world_pipeline.py"
             runner.write_text("exact runner source\\n", encoding="utf-8")
-            dgp.write_text("exact dgp source\\n", encoding="utf-8")
-            pipeline.write_text("exact pipeline source\\n", encoding="utf-8")
             payload = self._decision_binding_fixture(root, runner)
             sidecar = root / "decision-binding.json"
             identity = {
@@ -262,23 +254,19 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             payload["canonical_decision"]["scope_label"] = "UNBOUNDED"
             sidecar.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
             payload = self._decision_binding_fixture(root, runner)
             sidecar.write_text(json.dumps(payload), encoding="utf-8")
             identity["payload_sha256"] = "0" * 64
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
 
     def test_decision_binding_sidecar_rejects_runner_blob_drift(self):
         import json
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / "runner.py"
-            dgp = root / "theta_a_calibration_dgp.py"
-            pipeline = root / "c10s_world_pipeline.py"
             runner.write_text("changed runner source\\n", encoding="utf-8")
-            dgp.write_text("exact dgp source\\n", encoding="utf-8")
-            pipeline.write_text("exact pipeline source\\n", encoding="utf-8")
             payload = self._decision_binding_fixture(root, runner)
             payload["runner_implementation"]["git_blob_sha1"] = "0" * 40
             sidecar = root / "decision-binding.json"
@@ -290,7 +278,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 "row_count": 10000,
             }
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
