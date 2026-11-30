@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import math
+import json
+from dataclasses import dataclass
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,6 +12,7 @@ from theta_a_calibration_protocol import (
     OuterWorldSamplingContract,
     ThetaACalibrationDesign,
     build_theta_a_candidate_scenario_roster,
+    build_theta_a_seed_bank,
 )
 from theta_a_confirmatory_runner import (
     ConfirmatoryRunnerError,
@@ -376,6 +379,103 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                     sidecar, identity, runner_file_path=runner,
                     dgp_file_path=dgp, world_pipeline_file_path=changed_pipeline,
                 )
+
+    def test_partition_checkpoint_resumes_only_identity_matched_committed_records(self):
+        @dataclass(frozen=True)
+        class CheckpointRecord:
+            scenario_id: str
+            scenario_version: str
+            n_units: int
+            outer_world_id: str
+            assignment_replicate: int
+
+            def validate(self):
+                if not self.scenario_id or not self.scenario_version or self.n_units <= 0:
+                    raise ValueError("invalid checkpoint test record")
+
+        class FakeFactory:
+            def __init__(self):
+                self._world_bundle_cache = {"one-world": object()}
+                self._static_component_cache = {}
+
+            def execute_calibration_scenario(self, assignment, scenario, options):
+                return object()
+
+        design = self._design()
+        assignments = build_theta_a_seed_bank(design, "evaluation")
+        identity = {"zip_sha256": "bank-zip-test", "row_count": len(assignments)}
+        binding = {"decision_id": "DEC-C10-S-THETAA-REF-001", "scope": "BOUNDED_SYNTHETIC_REFERENCE_CASE"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first_output = root / "first-attempt"
+            resumed_output = root / "resumed-attempt"
+            selected = [
+                row for row in assignments
+                if row.world_family_id == "THETA_A_INTERACTION_BASE_V1"
+                and row.outer_world_id == "outer-000000"
+            ]
+            first_assignment = selected[0]
+
+            def make_record(_result, assignment, _scenario, requested_confidence_level):
+                return CheckpointRecord(
+                    assignment.scenario_id, assignment.scenario_version,
+                    assignment.n_units, assignment.outer_world_id,
+                    assignment.assignment_replicate,
+                )
+
+            with (
+                unittest.mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
+                                    return_value=(design, assignments, {}, identity)),
+                unittest.mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
+                                    return_value=binding),
+                unittest.mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
+                unittest.mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
+                                    return_value={"theta_a_confidence_level": 0.95}),
+                unittest.mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate",
+                                    side_effect=[make_record(None, first_assignment, None, 0.95), RuntimeError("simulated interruption")]),
+                unittest.mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "simulated interruption"):
+                    run_confirmatory_partition(
+                        "unused-bank.zip", first_output,
+                        world_family_id="THETA_A_INTERACTION_BASE_V1",
+                        outer_world_id="outer-000000",
+                        execution_authorized=True,
+                        decision_binding_path="unused-sidecar.json",
+                    )
+
+            checkpoint_files = list(first_output.glob("checkpoint-manifest-*.json"))
+            record_files = list(first_output.glob("replicate-records-*.jsonl"))
+            self.assertEqual(len(checkpoint_files), 1)
+            self.assertEqual(len(record_files), 1)
+            checkpoint = json.loads(checkpoint_files[0].read_text(encoding="utf-8"))
+            self.assertEqual(checkpoint["completed_record_count"], 1)
+
+            with (
+                unittest.mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
+                                    return_value=(design, assignments, {}, identity)),
+                unittest.mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
+                                    return_value=binding),
+                unittest.mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
+                unittest.mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
+                                    return_value={"theta_a_confidence_level": 0.95}),
+                unittest.mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate", side_effect=make_record),
+                unittest.mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
+            ):
+                result = run_confirmatory_partition(
+                    "unused-bank.zip", resumed_output,
+                    world_family_id="THETA_A_INTERACTION_BASE_V1",
+                    outer_world_id="outer-000000",
+                    execution_authorized=True,
+                    decision_binding_path="unused-sidecar.json",
+                    resume_dir=first_output,
+                )
+
+            manifest_path = next(resumed_output.glob("partition-manifest-*.json"))
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(result["records"], 6)
+            self.assertEqual(manifest["captured_record_count"], 6)
+            self.assertEqual(manifest["resumed_record_count"], 1)
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
