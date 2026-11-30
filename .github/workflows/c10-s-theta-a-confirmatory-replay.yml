@@ -37,7 +37,7 @@ jobs:
 
       - name: Install hash-locked C10-S dependencies
         working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: "python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock"
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
 
       - name: Download and verify the frozen bank, six real partition artifacts, and original result package
         shell: bash
