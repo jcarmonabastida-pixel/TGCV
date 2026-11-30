@@ -62,6 +62,7 @@ jobs:
         run: |
           python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_theta_a_performance_diagnostic.py').read_text(encoding='utf-8'))"
           python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_runner_overhead_diagnostic.py').read_text(encoding='utf-8'))"
+          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_real_checkpoint_resume_rehearsal.py').read_text(encoding='utf-8'))"
 
       - name: Install hash-locked EP-02 dependencies
         run: |
@@ -163,6 +164,44 @@ jobs:
             --output "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json"
           python -B -c "import json, pathlib; p=json.loads(pathlib.Path('$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json').read_text()); assert p['committed_record_count']==3350; assert p['unique_assignment_key_count']==3350; assert p['pending_record_count']==6650; assert p['scientific_assignments_executed']==0; print('PASS: 3,350 committed, 6,650 pending, no assignments executed')"
 
+      - name: Materialize the six verified checkpoint archives for read-only runner rehearsal
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-theta-a-real-resume"
+          mkdir -p "$root/artifacts" "$root/outputs"
+          for id in 15384083591 15385265384 15384559263 15384863438 15386000577 15384959020; do
+            mkdir -p "$root/artifacts/$id"
+            unzip -q "$RUNNER_TEMP/c10s-theta-a-checkpoints/checkpoint-$id.zip" -d "$root/artifacts/$id"
+          done
+          python -B - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("$RUNNER_TEMP/c10s-theta-a-real-resume/artifacts")
+          audit = json.loads(pathlib.Path("$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json").read_text())
+          for row in audit["partitions"]:
+              artifact = root / str(row["artifact_id"])
+              for name in (f"checkpoint-manifest-{row['world_family_id']}-{row['outer_world_id']}.json",
+                           f"replicate-records-{row['world_family_id']}-{row['outer_world_id']}.jsonl"):
+                  source = artifact / name
+                  if not source.is_file():
+                      raise SystemExit(f"missing {source}")
+                  target = root / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(source.read_bytes())
+          PY
+      - name: Rehearse all six real checkpoints through the runner without executing assignments
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-theta-a-real-resume"
+          python -B c10s_real_checkpoint_resume_rehearsal.py \
+            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --checkpoint-audit "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json" \
+            --artifact-root "$root/artifacts" \
+            --output-root "$root/outputs" \
+            --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-resume-rehearsal.json"
       - name: Run one bounded non-confirmatory N=738 pipeline profile
         working-directory: 03_EXPERIMENTS/C10-S/harness
         run: |
@@ -193,5 +232,6 @@ jobs:
             ${{ runner.temp }}/c10s-theta-a-preflight/checkpoint-recovery-audit.json
             ${{ runner.temp }}/c10s-theta-a-preflight/performance-profile.json
             ${{ runner.temp }}/c10s-theta-a-preflight/runner-overhead-profile.json
+            ${{ runner.temp }}/c10s-theta-a-preflight/real-resume-rehearsal.json
           if-no-files-found: error
           retention-days: 30
