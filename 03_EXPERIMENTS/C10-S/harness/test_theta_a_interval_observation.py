@@ -85,6 +85,82 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertTrue(all(row.observation_status == "MISSING" for row in a))
         self.assertTrue(all(row.observed_compliance is None for row in a))
 
+    def test_joint_kernel_can_misclassify_vector_without_exporting_truth(self):
+        truth = tuple(
+            _interval_truth_vector(
+                self.history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
+        )
+        self.assertEqual(truth[0][1], "NO_ADMISSION")
+        emitted = (
+            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED"),
+        )
+        config = self._config_for(self.history, emitted=emitted)
+        records = project_interval_s3(self.history, self.grid, config, seed=3)
+        self.assertEqual([row.observed_compliance for row in records], [True, True])
+        self.assertEqual(records[0].admission_behavior_observed, "ADMIT")
+        self.assertFalse(hasattr(records[0], "truth_sequence"))
+
+    def test_joint_kernel_preserves_temporal_and_cross_signal_dependence(self):
+        truth = tuple(
+            _interval_truth_vector(
+                self.history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
+        )
+        path_a = tuple(
+            IntervalS3Emission(e, a, p, "OBSERVED", "OBSERVED", "OBSERVED")
+            for e, a, p in truth
+        )
+        path_b = (
+            IntervalS3Emission(None, None, "STANDARD", "MISSING", "MISSING", "OBSERVED"),
+            IntervalS3Emission(None, None, None, "CENSORED", "CENSORED", "CENSORED"),
+        )
+        config = self._config_for(
+            self.history,
+            outcomes=((path_a, 0.5), (path_b, 0.5)),
+        )
+        first = project_interval_s3(self.history, self.grid, config, seed=1)
+        replay = project_interval_s3(self.history, self.grid, config, seed=1)
+        second = project_interval_s3(self.history, self.grid, config, seed=2)
+        self.assertEqual(first, replay)
+        self.assertEqual(first[0].enabled_status, "MISSING")
+        self.assertEqual(first[0].admission_status, "MISSING")
+        self.assertEqual(first[1].enabled_status, "CENSORED")
+        self.assertEqual(first[1].censoring_status, "CENSORED")
+        self.assertEqual(second[0].enabled_status, "OBSERVED")
+        self.assertEqual(second[1].enabled_status, "OBSERVED")
+        self.assertTrue(all(row.censoring_status == "NOT_CENSORED" for row in second))
+
+    def test_censoring_is_not_collapsed_into_missingness(self):
+        truth = tuple(
+            _interval_truth_vector(
+                self.history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
+        )
+        censored = tuple(
+            IntervalS3Emission(None, None, profile, "CENSORED", "CENSORED", "OBSERVED")
+            for _, _, profile in truth
+        )
+        config = self._config_for(self.history, emitted=censored)
+        records = project_interval_s3(self.history, self.grid, config, seed=7)
+        validate_interval_s3_observations(records, self.history, self.grid, config)
+        self.assertTrue(all(row.observation_status == "MISSING" for row in records))
+        self.assertTrue(all(row.censoring_status == "CENSORED" for row in records))
+        self.assertTrue(all(row.observed_compliance is None for row in records))
+
+    def test_sealer_rejects_compliance_not_derived_from_vector(self):
+        rows = list(self._focal_records())
+        rows[0] = ThetaAIntervalObservationRecord(
+            **{**rows[0].__dict__, "observed_compliance": False},
+        )
+        candidate = candidate_from_theta_a_interval_records(tuple(rows))
+        with self.assertRaises(ContractError):
+            ThetaAIntervalSealer().seal(candidate)
+
     def test_contract_rejects_incomplete_or_misaligned_interval_coverage(self):
         records = project_interval_s3(self.history, self.grid, self.config, seed=5)
         validate_interval_s3_observations(records, self.history, self.grid, self.config)
