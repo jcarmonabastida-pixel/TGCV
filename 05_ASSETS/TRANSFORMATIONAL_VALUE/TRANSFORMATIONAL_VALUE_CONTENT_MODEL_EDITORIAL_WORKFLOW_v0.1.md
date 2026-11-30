@@ -475,21 +475,26 @@ Editorial review cannot change scientific status, approve a scientific execution
 
 The author checks both versions for equivalent scope, meaning, claims, examples, qualifications, references and terminology, then separately checks that each reads naturally. A bilingual community reviewer may contribute additional feedback, but their participation is optional and must not be represented as having occurred when it has not. If one language is materially less complete, disclose that clearly rather than claiming bilingual completeness.
 
-### 11.6 Editorial readiness and public release
+### 11.6 Whole-book readiness and coordinated public release
 
-For the current solo-author phase, use the following readiness check before making a chapter publicly available:
+**Publication unit:** the complete book edition, not individual chapters or sequential chapter batches. Chapters may be drafted, reviewed, corrected and marked internally ready one by one, but they are not to be released publicly as standalone instalments while the rest of the book remains unfinished. The public Learning experience will launch the complete book as one coherent edition, in Spanish and English.
 
-- The author has completed and recorded a proportionate conceptual and editorial self-review.
-- The Spanish and English versions have been checked for equivalent scope and material claims; any known asymmetry is disclosed.
-- Required learning-design elements, canonical definitions, glossary links, references and metadata have been checked.
+This does not prevent preparation of the website, navigation, templates, bilingual routes, metadata, contribution mechanisms or a non-public preview while the manuscript is being completed. Such preparation must not expose partial book content as the public release.
+
+Before the complete book edition is released, the author checks:
+
+- All chapters and required front matter, back matter, glossary, references, exercises and shared assets included in the edition are present and internally coherent.
+- The author has completed and recorded proportionate conceptual and editorial self-review across the complete book, not only isolated chapters.
+- Spanish and English editions have equivalent scope, depth, structure, examples, references, learning objectives and epistemic qualifications.
+- Canonical definitions, term IDs, glossary entries, bibliography, internal links, navigation and metadata have been checked across the complete work.
 - Claims are traceable and their epistemic status, limitations and open questions are represented accurately.
-- No unresolved material legal, licensing, privacy, safety or third-party rights issue affects the content being released.
-- The page is visibly labelled with its editorial state (for example, **Draft / Work in progress — community review welcome**) and an update date.
-- A clear route exists for readers to submit corrections, questions and proposals.
+- No unresolved material legal, licensing, privacy, safety or third-party rights issue affects any content or asset included in the release.
+- The website presents the book as one complete edition with a clear edition identifier, publication/update date and an explicit editorial status (for example, **First public edition — work in progress; community review welcome**).
+- A visible and functional route exists for readers to submit corrections, questions, references and proposals.
 
-A chapter meeting this check may be published as a public draft without independent subject-matter approval. Public draft publication is not final editorial approval, does not imply community endorsement, and does not change scientific or methodological status.
+Independent subject-matter review and external editorial approval are desirable but are not general prerequisites for this solo-author public release. The absence of such review must not be concealed. Public release does not imply community endorsement, finality, scientific validation or a change in TGCV/VALUE governance.
 
-For a later curated edition, the author may record a distinct editorial release decision based on the accumulated review and contribution history. External specialist review can strengthen that decision but is not a universal prerequisite. Record reviewers and approvals only when they have actually occurred.
+After launch, individual chapters and supporting resources may be updated through the documented contribution and change process. Such maintenance does not turn the initial publication into a chapter-by-chapter release. A later curated edition may receive a new edition identifier and an explicit author/editor release decision. Record reviewers and approvals only when they have actually occurred.
 
 ## 12. GitHub contribution workflow
 
@@ -596,7 +601,7 @@ This is a requirements list, not a decision to use Starlight or another specific
 | CM06 | Glossary | Shared term IDs with paired native definitions | Proposed |
 | CM07 | References | Central reference registry with stable IDs | Proposed |
 | CM08 | Assets | Shared asset library with paired captions/alt text | Proposed |
-| CM09 | Editorial workflow | Solo-author self-review; optional community/specialist review; public draft release with epistemic and risk safeguards; later curated editorial release | Updated for solo-author/community phase |
+| CM09 | Editorial workflow | Solo-author self-review; optional community/specialist review; coordinated whole-book bilingual release; post-publication community feedback | Updated for solo-author/community whole-book release phase |
 | CM10 | Contributions | GitHub PRs with category-based review routing | Future proposal |
 | CM11 | Versioning | Separate page, book edition, source and website versions | Proposed |
 | CM12 | Licensing | Separate decision by content class; no licence presumed | Open |
