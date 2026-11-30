@@ -19,11 +19,17 @@ concurrency:
 
 jobs:
   primary-audit-and-replay:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_read_only_replay == true }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_read_only_replay == true }}
     name: Audit the actual 10,000-record package and replay aggregation only
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
+      - name: Enforce research-branch-only replay dispatch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/research/c10-s-consolidation-draft"
+          echo "PASS: replay is restricted to the designated research branch."
+
       - name: Checkout the exact execution and aggregation source
         uses: actions/checkout@v4
         with:
@@ -196,6 +202,8 @@ jobs:
           # write_result_package creates its target with exist_ok=False; create only
           # the parent so the replay output directory is initially absent.
           mkdir -p "$AUDIT_ROOT"
+          test ! -e "$AUDIT_ROOT/replay-output"
+          echo "PASS: replay output target is absent before runner invocation."
           # Mirror the already successful aggregation invocation: derive source identity
           # from the checked-out execution commit, not the workflow-dispatch commit.
           env -u GITHUB_SHA python -B theta_a_confirmatory_runner.py \
@@ -218,6 +226,29 @@ jobs:
           original_manifest = json.loads((original / "result_manifest.json").read_text())
           replay_manifest = json.loads((replay / "result_manifest.json").read_text())
           expected = original_manifest["replay_comparison"]["deterministic_outputs"]
+          replay_expected = replay_manifest["replay_comparison"]["deterministic_outputs"]
+          assert isinstance(expected, dict) and expected
+          assert set(replay_expected) == set(expected), (
+              "deterministic output roster differs",
+              sorted(expected),
+              sorted(replay_expected),
+          )
+          # Compare stable scientific/design/provenance identity fields while
+          # intentionally excluding run-specific metadata and replay report fields.
+          stable_fields = (
+              "schema", "decision_binding", "governing_decision",
+              "interpretation_limits", "synthetic_reference_case_stipulations",
+              "source_baseline_commit", "execution_source_commit",
+              "evaluation_seed_bank", "design", "execution_counts",
+              "decision_contract", "sampling_boundary",
+          )
+          for field in stable_fields:
+              assert field in original_manifest and field in replay_manifest, (
+                  "required manifest identity field missing", field
+              )
+              assert original_manifest[field] == replay_manifest[field], (
+                  "stable manifest identity differs", field
+              )
           report = json.loads((root / "primary-audit-report.json").read_text())
           comparisons = {}
           for name, expected_sha in expected.items():
@@ -232,6 +263,8 @@ jobs:
               "method": "re-run production aggregate_confirmatory_partitions over the same six immutable partition artifacts; no assignment execution",
               "comparisons": comparisons
           }
+          assert set(comparisons) == set(expected), "not every deterministic output was compared"
+          report["replay"]["deterministic_output_roster"] = sorted(expected)
           (root / "primary-audit-report.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
           print("PASS: all deterministic outputs match byte-for-byte across original aggregation and replay.")
           PY
