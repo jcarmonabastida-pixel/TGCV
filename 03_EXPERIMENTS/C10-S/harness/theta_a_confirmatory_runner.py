@@ -702,7 +702,8 @@ def write_result_package(
         "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "workflow_sha": os.environ.get("GITHUB_SHA"),
         "actor": os.environ.get("GITHUB_ACTOR"),
-        "elapsed_seconds": elapsed_seconds,
+        "max_partition_elapsed_seconds": elapsed_seconds,
+        "elapsed_interpretation": "maximum individual partition duration; not workflow wall-clock duration",
     }
     (target / "run_metadata.json").write_text(
         json.dumps(run_metadata, sort_keys=True, indent=2, allow_nan=False) + "\n",
@@ -721,7 +722,7 @@ def write_result_package(
         "result_package": str(package_path),
         "replicate_records": len(records),
         "base_world_bundle_materializations": base_world_bundle_materializations,
-        "elapsed_seconds": elapsed_seconds,
+        "max_partition_elapsed_seconds": elapsed_seconds,
         "deterministic_output_sha256": deterministic_outputs,
     }
 
