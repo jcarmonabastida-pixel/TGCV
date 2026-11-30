@@ -16,3 +16,5 @@ jobs:
         shard: [one, two]
     steps:
       - run: echo "Matrix syntax works."
+
+# workflow registration validation
