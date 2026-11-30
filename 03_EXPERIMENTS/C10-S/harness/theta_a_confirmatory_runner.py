@@ -79,7 +79,7 @@ def _canonical_json(value) -> str:
 
 def _git_blob_sha1(path: str | Path) -> str:
     payload = Path(path).read_bytes()
-    framed = b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload
+    framed = b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload
     return hashlib.sha1(framed).hexdigest()
 
 
