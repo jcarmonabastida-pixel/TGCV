@@ -23,8 +23,8 @@
   },
   "runner_implementation": {
     "path": "03_EXPERIMENTS/C10-S/harness/theta_a_confirmatory_runner.py",
-    "commit_sha": "c85679b1a6e80137bcb70eed8f374fc80725824a",
-    "git_blob_sha1": "277459f1517c563fe1d57aa1cb3f4030a0f394ca"
+    "commit_sha": "16256be1aa0fea98d44001d8b6c7ee86e41336b1",
+    "git_blob_sha1": "1725f3ee3fd1c8feab56cb22df4fbf97db414713"
   },
   "confirmatory_design": {
     "scenario_ids": [
