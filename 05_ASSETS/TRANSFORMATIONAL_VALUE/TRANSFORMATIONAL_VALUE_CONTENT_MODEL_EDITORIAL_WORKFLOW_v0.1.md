@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.6  
+**Version:** 0.7  
 **Date:** 2026-11-26  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -164,7 +164,7 @@ A normal chapter or learning page should use:
 1. YAML front matter;
 2. a single H1 matching the page title;
 3. a short opening that establishes purpose and context;
-4. learning objectives where appropriate;
+4. learning objectives where appropriate to the content type;
 5. the explanatory content;
 6. examples and diagrams where they add learning value;
 7. limitations or common misunderstandings where relevant;
@@ -172,7 +172,22 @@ A normal chapter or learning page should use:
 9. reflection/application questions where appropriate;
 10. related content and references.
 
-This is a reusable guide, not a compulsory template for every content type.
+This is a reusable guide, not a compulsory template for every content type. The mandatory minimum for substantive book chapters is specified in §5.2.
+
+### 5.2 Mandatory learning-design requirements for every substantive book chapter
+
+Every substantive chapter in the book, in both Spanish and English, must include the following elements. These are minimum requirements, not optional suggestions:
+
+1. **Learning objectives at the beginning.** State explicitly what the reader should understand, distinguish, explain or be able to do by the end of the chapter. Objectives must be specific to the chapter and aligned across the two language versions.
+2. **A chapter-end application exercise.** Include at least one practical exercise that asks the reader to apply the chapter's concepts to a case, system, situation or set of information. State the task clearly and make the expected output or form of reasoning understandable. Label fictional, synthetic, anonymised or real material accurately. An exercise is not satisfied by reflection questions alone.
+3. **A closing synthesis and reflection/application questions.** Summarise the essential learning and include questions that encourage the reader to test understanding, transfer concepts and reason critically. These questions complement, and do not replace, the application exercise.
+4. **Terminology and glossary traceability.** Identify the chapter's canonical concepts, explain each at first meaningful use, reuse existing term IDs where applicable, and register any genuinely new or materially revised canonical definition in `metadata/terminology.yml`. Link the chapter to the corresponding paired Spanish and English glossary entries and register those links in `metadata/content-registry.yml`.
+
+The application exercise may be concise and its format may vary with the chapter's subject. It may use a worked or fictional case, a structured analysis, a comparison, a diagramming task or another suitable activity. Do not force an artificial exercise where the chapter's content does not support one: in that exceptional case, record the rationale and obtain explicit editorial approval before the chapter can pass its learning-design gate.
+
+For terminology, do not create a glossary entry for every technical-sounding word. Register concepts that function as canonical definitions in the book, are needed for consistent use across chapters, or preserve a distinction essential to the reader's understanding. Do not duplicate an existing concept under a new ID. The terminology register is the persistent definition log and the source of truth; chapter-local notes or review records may identify candidates, but do not replace the register.
+
+A substantive chapter cannot pass editorial completion until these requirements have been checked in both language versions. The check must confirm equivalent learning intent and exercise difficulty, natural language-specific wording, correct glossary links, and consistency between the terminology register, glossary pages and content registry.
 
 ## 6. Metadata model
 
@@ -313,6 +328,16 @@ Each term record should contain:
 - source and review status.
 
 The glossary pages themselves are paired Spanish and English content units. Definitions should be authored natively and then checked for conceptual equivalence.
+
+For each chapter, terminology work must follow a persistent sequence:
+1. identify candidate canonical concepts during drafting and review;
+2. check whether each concept already has a term ID and reuse it where appropriate;
+3. record each accepted new or materially revised definition in this register, including native Spanish and English definitions, first-use guidance, related terms, source and review status;
+4. create or update the paired glossary pages and their entries in the content registry;
+5. link the chapter to those term IDs in its front matter and content-registry record;
+6. verify that the chapter's first-use explanation, register definition and glossary entry agree conceptually.
+
+The terminology register is the definition log. Do not maintain a separate informal list as the only record, and do not treat a term as glossary-ready merely because it appears in chapter prose.
 
 The register must explicitly preserve distinctions such as:
 - transformation versus change, action or outcome;
@@ -735,3 +760,4 @@ This editorial gate controls reader-facing clarity and traceability. It does not
 - **v0.4 — 2026-11-26:** Expanded the rule to every reader-facing surface, defined internal identifiers and permitted exceptions, distinguished technical notation from repository codes, and introduced a mandatory independently recorded bilingual approval gate supported by automated checks and human review.
 - **v0.5 — 2026-11-26:** Added a bilingual `learning-resources/research-notes/` structure for reader-facing evidence notes, with independent language status, descriptive public titles and internal provenance retained only in metadata.
 - **v0.6 — 2026-11-27:** Added a mandatory chapter-level conceptual review and correction cycle, including persistent findings, explicit resolution of open decisions, integration into both native-language manuscripts, and post-commit verification.
+- **v0.7 — 2026-11-30:** Made learning objectives, a chapter-end application exercise, synthesis/reflection questions and terminology-to-glossary traceability mandatory minimums for every substantive book chapter; established the terminology register as the persistent definition log and specified its integration workflow.
