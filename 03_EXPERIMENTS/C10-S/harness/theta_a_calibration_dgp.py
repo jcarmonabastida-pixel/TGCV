@@ -3,6 +3,7 @@
 This module constructs only the declared synthetic world and complete pipeline
 result. It does not create seed banks, authorize execution, or run calibration.
 """
+from dataclasses import replace
 from decimal import Decimal
 
 from c10s_synthetic_components import (
@@ -41,7 +42,17 @@ from theta_a_calibration_protocol import ThetaACalibrationScenario, ThetaASeedAs
 
 
 class ThetaACalibrationDGPFactory:
-    def build_fixture(self, theta_a_mode="positive", seed_assignment=None, n_units=None):
+    def __init__(self):
+        # A family×N×M key owns exactly one immutable world/trajectory bundle.
+        # Scenario fixtures and R-specific streams are layered over that bundle.
+        self._world_bundle_cache = {}
+        self._world_identity_cache = {}
+        self._fixture_cache = {}
+
+    def build_fixture(
+        self, theta_a_mode="positive", seed_assignment=None, n_units=None,
+        prebuilt_world_bundle=None,
+    ):
         if theta_a_mode not in ("positive", "null", "negative", "alternative"):
             raise ValueError("unsupported focal theta_A scenario")
         # Positive and alternative regimes share one base DGP/population.
@@ -131,7 +142,29 @@ class ThetaACalibrationDGPFactory:
             step_execution_probability=(("TAU-FOCAL", 1.0),),
             randomization_salt="TRAJECTORY-SALT",
         )
-        world = SyntheticWorldBuilder().generate(world_config, d2_config)
+        if prebuilt_world_bundle is None:
+            world_bundle = SyntheticWorldBuilder().generate_complete_with_trajectories(
+                world_config, d2_config, structural_config, reach_config, trajectory_config,
+            )
+        else:
+            if not isinstance(prebuilt_world_bundle, tuple) or len(prebuilt_world_bundle) != 4:
+                raise ValueError("prebuilt world bundle must contain world, structural pairs, reachability and trajectories")
+            world_bundle = prebuilt_world_bundle
+        world, _, _, _ = world_bundle
+        world.validate()
+        if (
+            world.world_id != world_config.world_id
+            or world.world_version != world_config.world_version
+            or world.dgp_id != world_config.dgp_id
+            or world.dgp_version != world_config.dgp_version
+            or world.roster_id != world_config.roster_id
+            or world.roster_version != world_config.roster_version
+            or len(world.units) != world_config.n_units
+            or world.configuration_sha256 != digest(world_config)
+            or world.seed_commitment_sha256 != digest({"seed": world_config.seed})
+            or world.d2_mechanism_sha256 != digest(d2_config)
+        ):
+            raise ValueError("cached world bundle differs from the declared scenario×N×M DGP identity")
         alternative_active = theta_a_mode == "alternative"
         zero_vector = (0.0, 1.0, 0.0, 0.0) if alternative_active else (0.0, 0.0, 0.0, 0.0)
         one_vector = (1.0, 1.0, 0.0, 0.0) if alternative_active else (1.0, 0.0, 0.0, 0.0)
@@ -315,6 +348,7 @@ class ThetaACalibrationDGPFactory:
         )
         return {
             "world": world,
+            "world_bundle": world_bundle,
             "world_config": world_config,
             "need_pre_z_stipulations": tuple(
                 NeedPreZStipulation(
@@ -396,6 +430,7 @@ class ThetaACalibrationDGPFactory:
         )
         return materialize_c10s_complete_world_from_dgp(
             world_config=fixture["world_config"],
+            prebuilt_world_bundle=fixture["world_bundle"],
             d2_config=fixture["d2_config"],
             structural_config=fixture["structural_config"],
             reach_config=fixture["reach_config"],
@@ -502,27 +537,65 @@ class ThetaACalibrationDGPFactory:
         if profile is None or profile.generator_variant is None:
             raise ValueError("canonical calibration execution requires a typed generator variant")
         mode = "positive" if profile.generator_variant == "positive_target_only" else profile.generator_variant
-        fixture = self.build_fixture(mode, seed_assignment=assignment)
-        if profile.support_relation == "TARGET_HAS_UNSUPPORTED_HISTORIES":
-            fixture = self.configure_target_only_support_fixture(fixture, scenario)
-        elif profile.support_relation == "EQUAL":
-            world = fixture["world"]
-            probabilities = dict(fixture["assignment_config"].probability_a1_by_history)
-            support = ThetaAStructuralSupportContract(
-                profile.structural_support_contract_id,
-                profile.structural_support_contract_version,
-                digest(world.q_x), digest(world.q_x),
-                tuple(
-                    ThetaAStructuralSupportRow(
-                        row.history_ref, row.mass, row.mass,
-                        True, True, True, probabilities[row.history_ref],
-                    ) for row in world.q_x
-                ),
+        world_key = (
+            assignment.world_family_id, assignment.n_units, assignment.outer_world_id,
+        )
+        world_identity = (
+            assignment.world_id, assignment.roster_id, assignment.world_seed,
+            assignment.world_version, assignment.dgp_id, assignment.dgp_version,
+            assignment.roster_version, assignment.unit_id_prefix,
+        )
+        prior_identity = self._world_identity_cache.get(world_key)
+        if prior_identity is not None and prior_identity != world_identity:
+            raise ValueError("shared world-family×M assignments do not carry one identical world identity")
+
+        fixture_key = (
+            assignment.scenario_id, assignment.scenario_version,
+            assignment.n_units, assignment.outer_world_id,
+        )
+        fixture_template = self._fixture_cache.get(fixture_key)
+        if fixture_template is None:
+            fixture = self.build_fixture(
+                mode, seed_assignment=assignment,
+                prebuilt_world_bundle=self._world_bundle_cache.get(world_key),
             )
-            fixture["theta_a_population_args"] = {
-                "theta_a_structural_support_contract": support,
-            }
+            self._world_bundle_cache.setdefault(world_key, fixture["world_bundle"])
+            self._world_identity_cache.setdefault(world_key, world_identity)
+            if profile.support_relation == "TARGET_HAS_UNSUPPORTED_HISTORIES":
+                fixture = self.configure_target_only_support_fixture(fixture, scenario)
+            elif profile.support_relation == "EQUAL":
+                world = fixture["world"]
+                probabilities = dict(fixture["assignment_config"].probability_a1_by_history)
+                support = ThetaAStructuralSupportContract(
+                    profile.structural_support_contract_id,
+                    profile.structural_support_contract_version,
+                    digest(world.q_x), digest(world.q_x),
+                    tuple(
+                        ThetaAStructuralSupportRow(
+                            row.history_ref, row.mass, row.mass,
+                            True, True, True, probabilities[row.history_ref],
+                        ) for row in world.q_x
+                    ),
+                )
+                fixture["theta_a_population_args"] = {
+                    "theta_a_structural_support_contract": support,
+                }
+            else:
+                raise ValueError("candidate calibration factory does not materialize this support relation")
+            self._fixture_cache[fixture_key] = fixture
         else:
-            raise ValueError("candidate calibration factory does not materialize this support relation")
+            fixture = dict(fixture_template)
+            fixture["assignment_config"] = replace(
+                fixture_template["assignment_config"],
+                randomization_salt=assignment.randomization_salt,
+            )
+            fixture["functional_config"] = replace(
+                fixture_template["functional_config"],
+                run_id=assignment.run_id,
+            )
+            fixture["monitor_seeds"] = s3_seeds_by_unit(
+                assignment.s3_seed,
+                tuple(unit.unit_id for unit in fixture_template["world"].units),
+            )
         return self.run_pipeline(fixture, **inference_options)
 
