@@ -129,7 +129,7 @@ class D2ITTZAnalyzer:
                 or not isinstance(manifest.get("interval_count_per_unit"), int)
                 or manifest.get("interval_count_per_unit") < 1
                 or not all(isinstance(manifest.get(key), str) and manifest.get(key)
-                           for key in ("grid_id", "grid_version", "monitor_id", "monitor_version"))):
+                           for key in ("grid_id", "grid_version", "monitor_id", "monitor_version", "kernel_sha256", "measurement_mode"))):
             raise ContractError("ITT-Z sealed manifest counts/roster are missing or inconsistent")
         interval_bounds = tuple(tuple(row) for row in manifest.get("interval_bounds", ()))
         if (len(interval_bounds) != manifest["interval_count_per_unit"]
@@ -218,7 +218,7 @@ class D2ITTZAnalyzer:
                 "probability_z1", "assignment_probability", "assignment_uniform_sha256",
                 "selected_potential_id", "history_id", "history_version",
                 "history_content_sha256", "grid_id", "grid_version", "monitor_id",
-                "monitor_version",
+                "monitor_version", "kernel_sha256", "measurement_mode",
             )
             if any(any(row.get(k) != first.get(k) for k in invariant) for row in rows):
                 raise ContractError("ITT-Z unit has inconsistent assignment/history provenance")
@@ -284,7 +284,15 @@ class D2ITTZAnalyzer:
         mu_upper = [sum(w * hi for w, lo, hi in values) for values in arm]
         lower = mu_lower[1] - mu_upper[0]
         upper = mu_upper[1] - mu_lower[0]
-        if missing_count or missing_unit_ids:
+        measurement_mode = manifest.get("measurement_mode")
+        if measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"):
+            raise ContractError("ITT-Z requires explicit sealed S3 measurement mode")
+        if measurement_mode == "IMPERFECT_UNCALIBRATED":
+            identification, estimate = "INDETERMINATE", None
+            lower, upper = -1.0, 1.0
+            reason = "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED"
+            bound_scope = "NO_POINT_IDENTIFICATION_UNDER_UNCALIBRATED_MEASUREMENT"
+        elif missing_count or missing_unit_ids:
             identification, estimate = "PARTIALLY_IDENTIFIED", None
             reasons = []
             if missing_unit_ids:
