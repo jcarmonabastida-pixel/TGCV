@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.3
+version: 1.4
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -129,13 +129,36 @@ This sequence provides an analytical organisation of observations, not a univers
 
 ## 3.4 Capability, resources, knowledge and operational readiness
 
-- **Capability and knowledge:** the system has the skills or knowledge required.
-- **Resources:** the necessary material, financial, energy or information resources are available.
-- **Operational readiness:** the transformation can be carried out under the actual conditions of the case, not merely in theory.
+Practical accessibility depends, among other conditions, on whether the system can mobilise the capabilities, resources and knowledge required, and whether they are available in a form that can be used operationally. It is not enough for these elements to exist somewhere: what matters is whether they can be combined, coordinated and made available for the transformation under consideration, at the relevant time and in the relevant conditions.
+
+**Capability** refers to the ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. It may depend on competencies distributed across people, equipment, processes and other connected systems. It should therefore not be inferred solely from the capability of an individual component. Nor should the existence of a capability be confused with its effective availability in every circumstance: it may be limited by dependencies, competing priorities, time constraints or lack of coordination.
+
+**Resources** include the material, financial, energy, information and infrastructure means required for the transformation. Their assessment should consider sufficiency, availability when needed, condition, location, compatibility and effective usability. A resource may exist without being accessible to the system: it may be committed to another activity, out of service, incompatible, or dependent on an external provider or actor. Nominal existence is therefore not equivalent to operational availability.
+
+**Knowledge** includes the information, experience and know-how needed to understand, prepare and perform the operations involved. It may be explicit or tacit and distributed among different actors. Relevant questions include who holds it, whether it can be shared, whether it is current, and whether procedures or competencies exist to apply it. The presence of documentation alone does not demonstrate that knowledge can be used correctly in the situation at hand.
+
+**Operational readiness** brings together the conditions that allow a potential capability to become practicable in the context being assessed. These may include available and qualified personnel, prepared equipment, compatible procedures, coordinated interfaces, up-to-date maintenance, feasible sequencing and adequate safety conditions. It does not assert that the transformation has been selected or executed; it forms part of the ex-ante assessment of whether it is within the system's reach.
+
+These dimensions are related but not interchangeable. A system may have resources without the required knowledge, possess knowledge without authority to act, or have technical capability without sufficient operational readiness. The analysis should identify which conditions matter for each candidate transformation and what evidence can establish whether they are met. Where the information is insufficient, the classification should remain undetermined rather than turning a lack of evidence into a conclusion of inaccessibility.
 
 ## 3.5 Permissions, authority, rules and institutional conditions
 
-- **Permission and authority:** rules and institutions permit the transformation.
+A transformation may be technically feasible and sufficiently resourced, yet remain unavailable to the system if the necessary permissions, access rights or institutional conditions are absent. Practical accessibility depends not only on what a system can do technically or operationally, but also on what it is entitled and authorised to do in the context being assessed.
+
+Several dimensions should be distinguished:
+
+- **Permissions and access rights:** determine whether actors may use facilities, data, equipment, spaces, services or resources that they do not directly control. The physical existence of a resource does not automatically confer the right to use it.
+- **Authority and responsibility:** establish who may decide, authorise or oversee a transformation and who is accountable for its consequences. The ability to propose or perform an operation does not necessarily confer authority to approve it.
+- **Rules and procedures:** include legal, regulatory, contractual, technical, organisational and safety requirements that condition action. They may define obligations, limits, approval sequences or compliance conditions.
+- **Institutional conditions:** include agreements, coordination structures, inter-organisational relationships, governance mechanisms and recognised practices that make the required cooperation possible—or prevent it.
+
+These conditions may originate inside or outside the analytical boundary of the system. An authorisation may depend on a regulator, owner, customer, public authority or partner whose participation is necessary. The analysis should therefore make relevant institutional dependencies visible without automatically attributing control over them to the system of interest.
+
+Rules do not always operate as absolute prohibitions. They may permit a transformation subject to conditions, require safeguards, limit its scope or establish an authorisation process. The analytical question is not simply whether a rule exists, but what it requires, who is responsible for meeting it and whether the required conditions are satisfied in the context being assessed.
+
+The absence of a necessary authorisation may prevent a transformation from currently being within the system's reach, even when capability and resources are present. However, missing information about who holds authority or the status of a permission does not demonstrate that the authorisation is absent. As with the other dimensions, the actual condition must be distinguished from the evidence available to assess it.
+
+Accessibility is assessed for a specific transformation under specified conditions. It should not be confused with whether performing the transformation is desirable, with a decision to proceed, or with the operational authorisation that may subsequently be issued within an intervention process. Assessing existing permissions and authority is part of describing current conditions; it does not replace the applicable decision and control procedures.
 
 ## 3.6 Technical feasibility versus practical accessibility
 
