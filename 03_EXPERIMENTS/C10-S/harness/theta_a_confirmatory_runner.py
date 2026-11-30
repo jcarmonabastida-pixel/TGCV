@@ -22,7 +22,10 @@ from theta_a_calibration_protocol import (
     OuterWorldSamplingContract,
     ThetaACalibrationDesign,
     ThetaASeedAssignment,
+    ThetaAReplicateRecord,
     build_theta_a_candidate_scenario_roster,
+    capture_theta_a_replicate,
+    theta_a_pipeline_inference_options,
     run_theta_a_calibration_replicates,
     summarize_theta_a_calibration,
     validate_theta_a_seed_banks,
@@ -419,6 +422,185 @@ def compute_confirmatory_decisions(design, assignments, records):
     }
 
 
+def run_confirmatory_partition(
+    archive_path: str | Path,
+    output_dir: str | Path,
+    *,
+    world_family_id: str,
+    outer_world_id: str,
+    execution_authorized: bool = False,
+):
+    """Execute one immutable world-family×M partition for six-way Actions fan-out."""
+    if execution_authorized is not True:
+        raise ConfirmatoryRunnerError("partition execution requires explicit execution_authorized=True")
+    design, assignments, manifest, bank_identity = verify_evaluation_seed_bank_archive(archive_path)
+    scenarios = {
+        (row.scenario_id, row.scenario_version): row for row in design.scenario_specs
+    }
+    selected = tuple(
+        row for row in assignments
+        if row.world_family_id == world_family_id and row.outer_world_id == outer_world_id
+    )
+    family_scenarios = tuple(
+        row for row in design.scenario_specs if row.world_family_id == world_family_id
+    )
+    if not family_scenarios or outer_world_id not in {
+        f"outer-{index:06d}" for index in range(design.outer_worlds_m)
+    }:
+        raise ConfirmatoryRunnerError("requested partition is outside the frozen world-family×M plan")
+    expected_count = len(family_scenarios) * design.assignment_replicates_r
+    if len(selected) != expected_count:
+        raise ConfirmatoryRunnerError("partition row count differs from the exact scenario×R plan")
+    if {row.scenario_id for row in selected} != {row.scenario_id for row in family_scenarios}:
+        raise ConfirmatoryRunnerError("partition scenario roster differs from its declared world family")
+
+    factory = ThetaACalibrationDGPFactory()
+    records = []
+    started = time.perf_counter()
+    for assignment in selected:
+        scenario = scenarios[(assignment.scenario_id, assignment.scenario_version)]
+        inference_options = theta_a_pipeline_inference_options(design, scenario)
+        result = factory.execute_calibration_scenario(assignment, scenario, inference_options)
+        records.append(capture_theta_a_replicate(
+            result, assignment, scenario,
+            requested_confidence_level=inference_options["theta_a_confidence_level"],
+        ))
+    elapsed = time.perf_counter() - started
+    if len(factory._world_bundle_cache) != 1:
+        raise ConfirmatoryRunnerError("partition did not reuse exactly one immutable base world across its R assignments")
+    if len(records) != expected_count:
+        raise ConfirmatoryRunnerError("partition failed to capture its exact planned record count")
+
+    target = Path(output_dir)
+    target.mkdir(parents=True, exist_ok=False)
+    suffix = f"{world_family_id}-{outer_world_id}"
+    record_name = f"replicate-records-{suffix}.jsonl"
+    record_path = target / record_name
+    with record_path.open("w", encoding="utf-8", newline="\n") as stream:
+        for row in records:
+            stream.write(_canonical_json(asdict(row)) + "\n")
+    partition_manifest = {
+        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-1",
+        "world_family_id": world_family_id,
+        "outer_world_id": outer_world_id,
+        "scenario_ids": [row.scenario_id for row in family_scenarios],
+        "planned_R_per_scenario": design.assignment_replicates_r,
+        "planned_record_count": expected_count,
+        "captured_record_count": len(records),
+        "base_world_bundle_materializations": len(factory._world_bundle_cache),
+        "evaluation_seed_bank": bank_identity,
+        "record_file": record_name,
+        "record_file_sha256": _sha256_file(record_path),
+        "elapsed_seconds": elapsed,
+        "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip(),
+    }
+    manifest_name = f"partition-manifest-{suffix}.json"
+    (target / manifest_name).write_text(
+        json.dumps(partition_manifest, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "status": "PASS",
+        "world_family_id": world_family_id,
+        "outer_world_id": outer_world_id,
+        "scenario_count": len(family_scenarios),
+        "records": len(records),
+        "base_world_bundle_materializations": len(factory._world_bundle_cache),
+        "elapsed_seconds": elapsed,
+        "record_file": record_name,
+        "manifest_file": manifest_name,
+    }
+
+
+def aggregate_confirmatory_partitions(
+    archive_path: str | Path,
+    partition_root: str | Path,
+    output_dir: str | Path,
+):
+    """Validate six partition outputs, then create the complete reproducible package."""
+    design, assignments, bank_manifest, bank_identity = verify_evaluation_seed_bank_archive(archive_path)
+    root = Path(partition_root)
+    manifests = sorted(root.glob("partition-manifest-*.json"))
+    expected_partitions = {
+        (scenario.world_family_id, f"outer-{m:06d}")
+        for scenario in design.scenario_specs
+        for m in range(design.outer_worlds_m)
+    }
+    if len(manifests) != len(expected_partitions):
+        raise ConfirmatoryRunnerError("aggregator requires exactly six world-family×M partition manifests")
+    assignment_groups = {}
+    for row in assignments:
+        assignment_groups.setdefault((row.world_family_id, row.outer_world_id), []).append(row)
+    record_rows = []
+    partition_times = []
+    observed_partitions = set()
+    for manifest_path in manifests:
+        try:
+            partition = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ConfirmatoryRunnerError(f"partition manifest is unreadable: {manifest_path.name}: {exc}") from exc
+        key = (partition.get("world_family_id"), partition.get("outer_world_id"))
+        if key in observed_partitions or key not in expected_partitions:
+            raise ConfirmatoryRunnerError("duplicate or undeclared world-family×M partition")
+        observed_partitions.add(key)
+        if partition.get("schema") != "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-1":
+            raise ConfirmatoryRunnerError("unexpected confirmatory partition schema")
+        if partition.get("evaluation_seed_bank") != bank_identity:
+            raise ConfirmatoryRunnerError("partition is not bound to the exact frozen evaluation seed bank")
+        if partition.get("base_world_bundle_materializations") != 1:
+            raise ConfirmatoryRunnerError("partition did not materialize exactly one base world")
+        expected_rows = assignment_groups.get(key, [])
+        expected_count = len(expected_rows)
+        record_name = partition.get("record_file")
+        if not isinstance(record_name, str) or Path(record_name).name != record_name:
+            raise ConfirmatoryRunnerError("partition record filename is invalid")
+        record_path = root / record_name
+        if not record_path.is_file() or _sha256_file(record_path) != partition.get("record_file_sha256"):
+            raise ConfirmatoryRunnerError("partition record file is missing or its SHA-256 differs")
+        try:
+            rows = [
+                ThetaAReplicateRecord(**json.loads(line))
+                for line in record_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+        except (OSError, json.JSONDecodeError, TypeError) as exc:
+            raise ConfirmatoryRunnerError(f"partition record payload is invalid: {exc}") from exc
+        if len(rows) != expected_count or partition.get("captured_record_count") != expected_count:
+            raise ConfirmatoryRunnerError("partition records do not match the planned family×M assignments")
+        expected_keys = {
+            (row.scenario_id, row.scenario_version, row.n_units,
+             row.outer_world_id, row.assignment_replicate)
+            for row in expected_rows
+        }
+        actual_keys = {
+            (row.scenario_id, row.scenario_version, row.n_units,
+             row.outer_world_id, row.assignment_replicate)
+            for row in rows
+        }
+        if actual_keys != expected_keys or len(actual_keys) != len(rows):
+            raise ConfirmatoryRunnerError("partition records differ from the exact seed-bank assignment identities")
+        for row in rows:
+            row.validate()
+        record_rows.extend(rows)
+        partition_times.append(float(partition.get("elapsed_seconds", 0.0)))
+    if observed_partitions != expected_partitions:
+        raise ConfirmatoryRunnerError("one or more required world-family×M partitions are absent")
+    if len(record_rows) != len(assignments):
+        raise ConfirmatoryRunnerError("combined partition record count differs from the complete evaluation bank")
+
+    summaries = summarize_theta_a_calibration(
+        design, assignments, record_rows, bank="evaluation",
+    )
+    decisions = compute_confirmatory_decisions(design, assignments, record_rows)
+    return write_result_package(
+        output_dir, design, assignments, record_rows, summaries, decisions,
+        bank_manifest, bank_identity, max(partition_times, default=0.0),
+        base_world_bundle_materializations=len(expected_partitions),
+    )
+
+
 def run_confirmatory_evaluation(
     archive_path: str | Path,
     output_dir: str | Path,
@@ -576,17 +758,31 @@ def main(argv=None):
     parser.add_argument("--seed-bank-zip", required=True)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--partition-family")
+    parser.add_argument("--outer-world-id")
+    parser.add_argument("--aggregate-partitions")
     parser.add_argument("--confirm-scientific-execution", action="store_true")
     args = parser.parse_args(argv)
     if args.preflight_only:
-        if args.confirm_scientific_execution:
-            parser.error("--preflight-only cannot be combined with scientific execution confirmation")
+        if args.confirm_scientific_execution or args.partition_family or args.aggregate_partitions:
+            parser.error("--preflight-only cannot be combined with execution or aggregation options")
         result = run_preflight(args.seed_bank_zip)
+    elif args.aggregate_partitions:
+        if args.confirm_scientific_execution or args.partition_family or args.outer_world_id:
+            parser.error("partition aggregation cannot be combined with scientific execution options")
+        result = aggregate_confirmatory_partitions(
+            args.seed_bank_zip, args.aggregate_partitions, args.output_dir,
+        )
     else:
         if not args.confirm_scientific_execution:
             parser.error("scientific execution requires --confirm-scientific-execution")
-        result = run_confirmatory_evaluation(
-            args.seed_bank_zip, args.output_dir, execution_authorized=True,
+        if not args.partition_family or not args.outer_world_id:
+            parser.error("scientific execution must target one explicit world-family×M partition")
+        result = run_confirmatory_partition(
+            args.seed_bank_zip, args.output_dir,
+            world_family_id=args.partition_family,
+            outer_world_id=args.outer_world_id,
+            execution_authorized=True,
         )
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
     return 0
