@@ -8,7 +8,7 @@ from c10s_synthetic_components import (
 )
 from theta_a_interval_observation import (
     IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
-    ThetaAIntervalObservationRecord, _interval_truth_vector,
+    ThetaAIntervalObservationRecord, _interval_truth_vector, summarize_interval_truth_path,
     candidate_from_theta_a_interval_records, project_interval_s3,
     validate_interval_s3_observations,
 )
@@ -51,17 +51,15 @@ class IntervalObservationTests(unittest.TestCase):
         if emitted is None:
             emitted = tuple(
                 IntervalS3Emission(
-                    tuple(state[0] for state in interval),
-                    tuple(state[1] for state in interval),
-                    tuple(state[2] for state in interval),
-                    "OBSERVED", "OBSERVED", "OBSERVED",
+                    *summarize_interval_truth_path(interval),
+                    "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
                 )
                 for interval in truth
             )
         joint_outcomes = outcomes or ((tuple(emitted), 1.0),)
         return IntervalMonitorConfig(
             "MONITOR", "2-vector-kernel", "CONTINUOUS_EVENT_COVERAGE", 0.0,
-            Decimal("0.1"), Decimal("0.2"),
+            Decimal("0"), Decimal("0.1"), Decimal("0.2"),
             (IntervalS3KernelRow(truth, joint_outcomes),),
         )
 
@@ -80,7 +78,7 @@ class IntervalObservationTests(unittest.TestCase):
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
         missing = tuple(
-            IntervalS3Emission(None, None, tuple(state[2] for state in interval), "MISSING", "MISSING", "OBSERVED")
+            IntervalS3Emission(None, None, summarize_interval_truth_path(interval)[2], "MISSING", "MISSING", "OBSERVED", "MISSING")
             for interval in truth
         )
         config = self._config_for(self.history, emitted=missing)
@@ -97,19 +95,15 @@ class IntervalObservationTests(unittest.TestCase):
             )
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
-        self.assertEqual(truth[0][1][1], "NO_ADMISSION")
+        self.assertEqual(summarize_interval_truth_path(truth[0])[1], "NO_ADMISSION")
         emitted = (
-            IntervalS3Emission(
-                (True, True, True), ("ADMIT", "ADMIT", "ADMIT"),
-                ("STANDARD", "STANDARD", "STANDARD"),
-                "OBSERVED", "OBSERVED", "OBSERVED",
-            ),
-            IntervalS3Emission((True,), ("ADMIT",), ("STANDARD",), "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED"),
         )
         config = self._config_for(self.history, emitted=emitted)
         records = project_interval_s3(self.history, self.grid, config, seed=3)
         self.assertEqual([row.observed_compliance for row in records], [True, True])
-        self.assertEqual(records[0].admission_behavior_observed, ("ADMIT", "ADMIT", "ADMIT"))
+        self.assertEqual(records[0].admission_behavior_observed, "ADMIT")
         self.assertFalse(hasattr(records[0], "truth_sequence"))
 
     def test_joint_kernel_preserves_temporal_and_cross_signal_dependence(self):
@@ -121,16 +115,14 @@ class IntervalObservationTests(unittest.TestCase):
         )
         path_a = tuple(
             IntervalS3Emission(
-                tuple(state[0] for state in interval),
-                tuple(state[1] for state in interval),
-                tuple(state[2] for state in interval),
-                "OBSERVED", "OBSERVED", "OBSERVED",
+                *summarize_interval_truth_path(interval),
+                "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
             )
             for interval in truth
         )
         path_b = (
-            IntervalS3Emission(None, None, None, "MISSING", "MISSING", "MISSING"),
-            IntervalS3Emission(None, None, None, "CENSORED", "CENSORED", "CENSORED"),
+            IntervalS3Emission(None, None, None, "MISSING", "MISSING", "MISSING", "MISSING"),
+            IntervalS3Emission(None, None, None, "CENSORED", "CENSORED", "CENSORED", "MISSING"),
         )
         config = self._config_for(
             self.history,
@@ -156,7 +148,7 @@ class IntervalObservationTests(unittest.TestCase):
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
         censored = tuple(
-            IntervalS3Emission(None, None, tuple(state[2] for state in interval), "CENSORED", "CENSORED", "OBSERVED")
+            IntervalS3Emission(None, None, summarize_interval_truth_path(interval)[2], "CENSORED", "CENSORED", "OBSERVED", "MISSING")
             for interval in truth
         )
         config = self._config_for(self.history, emitted=censored)
@@ -184,7 +176,7 @@ class IntervalObservationTests(unittest.TestCase):
     def test_point_sampling_cannot_be_declared_continuous_monitoring(self):
         config = IntervalMonitorConfig(
             "MONITOR", "1", "POINT_SAMPLE", 0.0,
-            Decimal("0"), Decimal("0"),
+            Decimal("0"), Decimal("0"), Decimal("0"),
         )
         with self.assertRaises(ContractError):
             project_interval_s3(self.history, self.grid, config, seed=1)
@@ -209,6 +201,7 @@ class IntervalObservationTests(unittest.TestCase):
                     history_id=f"HISTORY-{unit}", history_version="1",
                     history_content_sha256=f"HASH-{unit}", observation_id=f"OBS-{unit}-{index}",
                     interval_index=index, interval_start=start, interval_end=end,
+                    observation_time=end,
                     observed_compliance=value,
                     observation_status="MISSING" if value is None else "OBSERVED",
                     coverage_mode="CONTINUOUS_EVENT_COVERAGE",
@@ -216,9 +209,9 @@ class IntervalObservationTests(unittest.TestCase):
                     ingestion_time=end + Decimal("0.2"),
                     monitor_id="MONITOR", monitor_version="1",
                     grid_id="GRID", grid_version="1",
-                    enabled_observed=(None if value is None else (True,)),
-                    admission_behavior_observed=(None if value is None else (("ADMIT" if value else "NO_ADMISSION"),)),
-                    profile_value_observed=("STANDARD",),
+                    enabled_observed=(None if value is None else True),
+                    admission_behavior_observed=(None if value is None else ("ADMIT" if value else "NO_ADMISSION")),
+                    profile_value_observed="STANDARD",
                     enabled_status=("MISSING" if value is None else "OBSERVED"),
                     admission_status=("MISSING" if value is None else "OBSERVED"),
                     profile_status="OBSERVED", censoring_status="NOT_CENSORED",
