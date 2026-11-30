@@ -794,6 +794,9 @@ def run_confirmatory_partition(
             os.fsync(stream.fileno())
             if len(records_by_key) == 1 or len(records_by_key) % 25 == 0:
                 write_checkpoint(time.perf_counter() - started)
+    # Always commit the final prefix. This is essential when a resumed partition
+    # completes fewer than 25 new assignments after its historical checkpoint.
+    write_checkpoint(time.perf_counter() - started)
     elapsed = prior_elapsed + time.perf_counter() - started
     records = [records_by_key[key] for key in (
         (row.scenario_id, row.scenario_version, row.n_units,
