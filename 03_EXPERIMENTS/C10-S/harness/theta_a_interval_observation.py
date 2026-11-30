@@ -97,13 +97,17 @@ class IntervalMonitorConfig:
                         ):
                             raise ContractError(f"invalid observed {label} vector")
             for sequence, _probability in row.observed_sequences:
-                for emission in sequence:
+                for interval_index, emission in enumerate(sequence):
+                    expected_length = len(row.truth_sequence[interval_index])
+                    if emission.enabled is not None and len(emission.enabled) != expected_length:
+                        raise ContractError("joint kernel ENABLED vector does not preserve within-interval cadence")
+                    if emission.admission_behavior is not None and len(emission.admission_behavior) != expected_length:
+                        raise ContractError("joint kernel admission vector does not preserve within-interval cadence")
+                    if emission.profile_value is not None and len(emission.profile_value) != expected_length:
+                        raise ContractError("joint kernel PROFILE vector does not preserve within-interval cadence")
                     if emission.enabled is not None and emission.admission_behavior is not None:
                         if len(emission.enabled) != len(emission.admission_behavior):
                             raise ContractError("joint kernel ENABLED/admission vector lengths differ")
-                    if emission.profile_value is not None and emission.enabled is not None:
-                        if len(emission.profile_value) != len(emission.enabled):
-                            raise ContractError("joint kernel PROFILE vector is not aligned to ENABLED")
             if abs(total - 1.0) > 1e-12:
                 raise ContractError("interval S3 joint emission probabilities must sum to one")
 
