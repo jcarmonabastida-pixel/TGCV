@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import os
 import json
 import hashlib
 from dataclasses import dataclass
@@ -15,12 +16,14 @@ from theta_a_calibration_protocol import (
     ThetaACalibrationDesign,
     build_theta_a_candidate_scenario_roster,
     build_theta_a_seed_bank,
+    ThetaAReplicateRecord,
 )
 from theta_a_confirmatory_runner import (
     ConfirmatoryRunnerError,
     _decision_row,
     _canonical_json,
     compute_confirmatory_decisions,
+    aggregate_confirmatory_partitions,
     write_result_package,
     run_confirmatory_partition,
     verify_evaluation_seed_bank_archive,
@@ -558,6 +561,150 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 outer_world_id="outer-000000",
                 execution_authorized=False,
             )
+
+    def test_nonconfirmatory_aggregation_reconciles_all_10000_assignment_identities(self):
+        """Exercise the real six-partition aggregator with a synthetic 10k identity bank."""
+        import hashlib
+        import json
+        from dataclasses import asdict
+
+        design = ThetaACalibrationDesign(
+            scenario_specs=build_theta_a_candidate_scenario_roster(),
+            n_grid=(4,),
+            outer_worlds_m=2,
+            assignment_replicates_r=1000,
+            confidence_level=0.95,
+            namespace="NONCONFIRMATORY-AGGREGATION-RECONCILIATION",
+            outer_world_sampling=OuterWorldSamplingContract(
+                mode="FIXED_FINITE_SET",
+                contract_id="TEST-FIXED-WORLDS",
+                contract_version="1",
+                target_distribution_id="TEST-M2",
+                target_distribution_version="1",
+            ),
+        )
+        assignments = build_theta_a_seed_bank(design, "evaluation")
+        self.assertEqual(len(assignments), 10000)
+        bank_identity = {"synthetic_fixture": True, "row_count": 10000}
+        bank_manifest = {"source": {}, "workflow": {}, "artifact_payload": {}}
+        binding = {"decision_id": EXPECTED_DECISION_ID, "scope_label": EXPECTED_SCOPE_LABEL}
+        source_commit = "NONCONFIRMATORY-AGGREGATION-TEST-COMMIT"
+        hash_value = "a" * 64
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "partitions"
+            root.mkdir()
+            groups = {}
+            for assignment in assignments:
+                groups.setdefault(
+                    (assignment.world_family_id, assignment.outer_world_id), []
+                ).append(assignment)
+
+            for (family, outer_id), expected_rows in groups.items():
+                record_name = f"records-{family}-{outer_id}.jsonl"
+                record_path = root / record_name
+                rows = []
+                for assignment in expected_rows:
+                    rows.append(ThetaAReplicateRecord(
+                        scenario_id=assignment.scenario_id,
+                        scenario_version=assignment.scenario_version,
+                        n_units=assignment.n_units,
+                        outer_world_id=assignment.outer_world_id,
+                        assignment_replicate=assignment.assignment_replicate,
+                        world_id=f"synthetic-{outer_id}",
+                        run_id=assignment.run_id,
+                        estimand_id="THETA_A_QX_GA_RCOMMON_VCONT",
+                        estimand_version="1",
+                        outcome_id="B1_SCALAR_VCONT",
+                        outcome_version="1",
+                        expected_identification="IDENTIFIED",
+                        analyzer_identification="IDENTIFIED",
+                        truth=0.1,
+                        point_estimate=0.1,
+                        inference_lower_bound=0.0,
+                        inference_upper_bound=0.2,
+                        inference_covered=True,
+                        inference_width=0.2,
+                        requested_confidence_level=0.95,
+                        world_configuration_sha256=hash_value,
+                        policy_design_sha256=hash_value,
+                        assignment_randomization_sha256=hash_value,
+                        evidence_sha256=hash_value,
+                        analyzer_output_sha256=hash_value,
+                        dgp_profile_sha256=hash_value,
+                        target_q_x_sha256=hash_value,
+                        source_q_x_sha256=hash_value,
+                        structural_support_contract_sha256=None,
+                        expected_abstention_reason=None,
+                        observed_abstention_reason=None,
+                        target_unsupported_mass=0.0,
+                        evaluator_truth_within_bounds=True,
+                        evaluator_correct_adjudication=True,
+                        evaluator_disposition="POINT_RECOVERED",
+                    ))
+                payload = "".join(
+                    json.dumps(asdict(row), sort_keys=True, separators=(",", ":")) + "\n"
+                    for row in rows
+                )
+                record_path.write_text(payload, encoding="utf-8")
+                scenario_ids = [
+                    spec.scenario_id for spec in design.scenario_specs
+                    if spec.world_family_id == family
+                ]
+                manifest = {
+                    "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-2",
+                    "world_family_id": family,
+                    "outer_world_id": outer_id,
+                    "evaluation_seed_bank": bank_identity,
+                    "decision_binding": binding,
+                    "base_world_bundle_materializations": 1,
+                    "scenario_ids": scenario_ids,
+                    "planned_R_per_scenario": design.assignment_replicates_r,
+                    "record_file": record_name,
+                    "record_file_sha256": hashlib.sha256(record_path.read_bytes()).hexdigest(),
+                    "planned_record_count": len(expected_rows),
+                    "captured_record_count": len(rows),
+                    "elapsed_seconds": 1.0,
+                    "execution_source_commit": source_commit,
+                }
+                (root / f"partition-manifest-{family}-{outer_id}.json").write_text(
+                    json.dumps(manifest, sort_keys=True), encoding="utf-8"
+                )
+
+            output = Path(directory) / "result"
+            with (
+                mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
+                           return_value=(design, assignments, bank_manifest, bank_identity)),
+                mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
+                           return_value=binding),
+                mock.patch("theta_a_confirmatory_runner.summarize_theta_a_calibration",
+                           return_value=[]),
+                mock.patch("theta_a_confirmatory_runner.compute_confirmatory_decisions",
+                           return_value={"decisions": []}),
+                mock.patch.dict(os.environ, {"GITHUB_SHA": source_commit}),
+            ):
+                result = aggregate_confirmatory_partitions(
+                    "synthetic-bank.zip", root, output, "synthetic-sidecar.json"
+                )
+
+            self.assertEqual(result["status"], "PASS")
+            self.assertEqual(result["replicate_records"], 10000)
+            self.assertEqual(result["base_world_bundle_materializations"], 6)
+            manifest = json.loads((output / "result_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["execution_counts"]["planned_assignments"], 10000)
+            self.assertEqual(manifest["execution_counts"]["captured_replicate_records"], 10000)
+            self.assertEqual(manifest["execution_source_commit"], source_commit)
+            combined = [
+                json.loads(line)
+                for line in (output / "replicate_records.jsonl").read_text(encoding="utf-8").splitlines()
+            ]
+            identity_keys = {
+                (row["scenario_id"], row["scenario_version"], row["n_units"],
+                 row["outer_world_id"], row["assignment_replicate"])
+                for row in combined
+            }
+            self.assertEqual(len(combined), 10000)
+            self.assertEqual(len(identity_keys), 10000)
 
     def test_wrong_archive_hash_is_rejected_before_parsing(self):
         with tempfile.TemporaryDirectory() as directory:
