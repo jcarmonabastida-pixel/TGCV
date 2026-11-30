@@ -31,7 +31,69 @@ jobs:
       - name: Register workflow without running the experiment
         run: echo "Workflow registered. Push events never execute scientific assignments."
 
+  resume-preflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true }}
+    name: Verify pinned 3,350 historical records and exact 6,650 pending identities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Require the authorized historical source run
+        env:
+          RESUME_FROM_RUN_ID: ${{ inputs.resume_from_run_id }}
+        run: |
+          set -euo pipefail
+          test "$RESUME_FROM_RUN_ID" = "46406849827"
+      - name: Check out exact authorized research-branch source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+      - name: Download and verify frozen bank and all six pinned checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-resume-preflight"
+          mkdir -p "$root/checkpoints"
+          bank="$root/evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" -o "$bank"
+          echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank" | sha256sum --check
+          while read -r artifact_id expected_sha expected_name; do
+            metadata="$root/checkpoints/$artifact_id.metadata.json"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" -o "$metadata"
+            jq -e --arg name "$expected_name" '.expired == false and .name == $name and .workflow_run.id == 46406849827' "$metadata" >/dev/null
+            archive="$root/checkpoints/checkpoint-$artifact_id.zip"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" -o "$archive"
+            echo "$expected_sha  $archive" | sha256sum --check
+          done <<'EOF'
+          15384083591 ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000000
+          15385265384 a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000001
+          15384559263 70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000000
+          15384863438 e139dc5588179c955aad728940ce1b038649f6695014136e14eb3da79fc2873 c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001
+          15386000577 3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000000
+          15384959020 14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000001
+          EOF
+      - name: Audit exact historical and pending identity sets (read-only)
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B c10s_checkpoint_recovery_audit.py \
+            --seed-bank-zip "$RUNNER_TEMP/c10s-resume-preflight/evaluation-seed-bank.zip" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --artifact-dir "$RUNNER_TEMP/c10s-resume-preflight/checkpoints" \
+            --output "$RUNNER_TEMP/c10s-resume-preflight/resume-plan.json"
+          python -B -c "import json, pathlib; p=json.loads(pathlib.Path('$RUNNER_TEMP/c10s-resume-preflight/resume-plan.json').read_text()); assert p['committed_record_count']==3350; assert p['unique_assignment_key_count']==3350; assert p['pending_record_count']==6650; assert p['scientific_assignments_executed']==0; print('PASS: 3,350 historical + 6,650 exact pending identities; zero assignments executed')"
   execute-partition:
+    needs: resume-preflight
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true }}
     name: Execute ${{ matrix.world_family_id }} / ${{ matrix.outer_world_id }}
     runs-on: ubuntu-24.04
