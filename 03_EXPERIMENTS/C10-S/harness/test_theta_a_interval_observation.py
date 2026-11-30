@@ -41,7 +41,7 @@ class IntervalObservationTests(unittest.TestCase):
         ))
         self.config = self._config_for(self.history)
 
-    def _config_for(self, history, *, emitted=None, outcomes=None):
+    def _config_for(self, history, *, emitted=None, outcomes=None, measurement_mode="IDEAL_PERFECT_COMPLETE"):
         truth = tuple(
             _interval_truth_vector(
                 history, left, right, final=(i == len(self.grid.boundaries) - 2),
@@ -59,7 +59,7 @@ class IntervalObservationTests(unittest.TestCase):
         joint_outcomes = outcomes or ((tuple(emitted), 1.0),)
         return IntervalMonitorConfig(
             "MONITOR", "2-vector-kernel", "CONTINUOUS_EVENT_COVERAGE", 0.0,
-            Decimal("0"), Decimal("0.1"), Decimal("0.2"),
+            Decimal("0"), Decimal("0.1"), Decimal("0.2"), measurement_mode,
             (IntervalS3KernelRow(truth, joint_outcomes),),
         )
 
@@ -81,7 +81,7 @@ class IntervalObservationTests(unittest.TestCase):
             IntervalS3Emission(None, None, summarize_interval_truth_path(interval)[2], "MISSING", "MISSING", "OBSERVED", "MISSING")
             for interval in truth
         )
-        config = self._config_for(self.history, emitted=missing)
+        config = self._config_for(self.history, emitted=missing, measurement_mode="IMPERFECT_UNCALIBRATED")
         a = project_interval_s3(self.history, self.grid, config, seed=42)
         b = project_interval_s3(self.history, self.grid, config, seed=42)
         self.assertEqual(a, b)
@@ -100,7 +100,7 @@ class IntervalObservationTests(unittest.TestCase):
             IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED"),
             IntervalS3Emission(True, "ADMIT", "STANDARD", "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED"),
         )
-        config = self._config_for(self.history, emitted=emitted)
+        config = self._config_for(self.history, emitted=emitted, measurement_mode="IMPERFECT_UNCALIBRATED")
         records = project_interval_s3(self.history, self.grid, config, seed=3)
         self.assertEqual([row.observed_compliance for row in records], [True, True])
         self.assertEqual(records[0].admission_behavior_observed, "ADMIT")
@@ -127,6 +127,7 @@ class IntervalObservationTests(unittest.TestCase):
         config = self._config_for(
             self.history,
             outcomes=((path_a, 0.5), (path_b, 0.5)),
+            measurement_mode="IMPERFECT_UNCALIBRATED",
         )
         first = project_interval_s3(self.history, self.grid, config, seed=1)
         replay = project_interval_s3(self.history, self.grid, config, seed=1)
@@ -151,7 +152,7 @@ class IntervalObservationTests(unittest.TestCase):
             IntervalS3Emission(None, None, summarize_interval_truth_path(interval)[2], "CENSORED", "CENSORED", "OBSERVED", "MISSING")
             for interval in truth
         )
-        config = self._config_for(self.history, emitted=censored)
+        config = self._config_for(self.history, emitted=censored, measurement_mode="IMPERFECT_UNCALIBRATED")
         records = project_interval_s3(self.history, self.grid, config, seed=7)
         validate_interval_s3_observations(records, self.history, self.grid, config)
         self.assertTrue(all(row.observation_status == "MISSING" for row in records))
@@ -176,7 +177,7 @@ class IntervalObservationTests(unittest.TestCase):
     def test_point_sampling_cannot_be_declared_continuous_monitoring(self):
         config = IntervalMonitorConfig(
             "MONITOR", "1", "POINT_SAMPLE", 0.0,
-            Decimal("0"), Decimal("0"), Decimal("0"),
+            Decimal("0"), Decimal("0"), Decimal("0"), "IDEAL_PERFECT_COMPLETE",
         )
         with self.assertRaises(ContractError):
             project_interval_s3(self.history, self.grid, config, seed=1)
