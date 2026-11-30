@@ -520,3 +520,24 @@ Cada escenario declarará truth DGP, parámetros modificados, invariantes, mecan
 **OPEN:** ley upstream y valores θ; definición operativa de H/estratos; ceros estructurales; soporte; dependencia; amplitudes de sensibilidad; calibración; medición/adjudicación; interferencia y aislamiento material de B.
 
 No se declara parametrización numérica completa ni cierre AB-06/07. No se crean datos, fixtures ni simulaciones. scientific_execution=false; execution_authorized=false.
+
+
+## 11. Scoped exception — theta_A bounded synthetic reference DGP (DEC-C10-S-THETAA-REF-001, 2026-11-30)
+
+**Canonical decision:** `00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md` — ACCEPTED on `main`.
+
+A narrowly scoped exception is accepted for the first five-scenario theta_A synthetic confirmation. The existing deterministic D2 stage values and all-true joint C_dep point mass may be designated `BOUNDED_SYNTHETIC_REFERENCE_CASE` solely for the exact theta_A DGP/protocol identity specified in the Decision Record.
+
+This exception is limited to the direct-`g_A` estimand `THETA_A_QX_GA_RCOMMON_VCONT`, B1 scalar VCONT, the five declared scenarios, two named fixed worlds, N=738, M=2, R=1,000, the existing evaluation seed bank, and primary `IDEAL_PERFECT_COMPLETE` S3 condition. No parameter, roster, seed, estimator, denominator, criterion or observation design may be altered after results are observed.
+
+**No broader AB-06/07 closure follows.** The 16-cell conditional C_dep distribution (or validated equivalent), upstream event protocol/evidence, numerical inputs, provenance, calibration rationale, structural-zero justification and sensitivity remain OPEN for all broader AB/C10 material-system claims. The point mass is a single explicit synthetic reference condition, not a general probability model, empirical rate, calibration, independence assumption or evidence of material success.
+
+The exception does not close AB-01…AB-09; does not instantiate material AB-01/02 schemas/IAM or executable four-route AB-03; does not validate measurement; does not establish a population of worlds; and does not support general Value, transportability or causal `ΔT_acc → ΔV` claims.
+
+**Interpretation boundary:** results, if separately authorized and executed, may be interpreted only as evidence about the behavior/performance of the declared direct theta_A procedure on B1 scalar VCONT within the named synthetic DGPs and assumptions. The alternative-common direct-policy scenario is not AB route A1/A2. M=2 summaries remain descriptive.
+
+**Execution boundary unchanged:** this exception is a design-scope decision only. It does not authorize implementation, seed-bank regeneration, calibration, world generation, assignment execution, scientific execution or workflow dispatch. Before any execution, the mission/protocol, runner manifest, result schema and seed-bank identity must carry DEC-C10-S-THETAA-REF-001 and the bounded-reference-case label, and a read-only preflight must verify the exact identities. A separate explicit execution authorization remains mandatory.
+
+This §11 is a scoped superseding addendum to the general prohibition in §§1 and 10 only for designation of the existing theta_A DGP as the bounded reference case described above. All other prohibitions and all broader AB-06/07 requirements remain in force.
+
+`scientific_execution=false`; `execution_authorized=false`; `implementation_authorized=false`.
