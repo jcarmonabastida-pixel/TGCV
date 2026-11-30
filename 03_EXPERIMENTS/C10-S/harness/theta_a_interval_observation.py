@@ -1,10 +1,8 @@
-"""Continuous interval-monitor S3 projection for focal theta_A.
+"""Passive, vectorial and imperfect interval S3 projection for focal theta_A.
 
-The monitor emits only per-interval compliance observations. It never exports
-EventHistory transitions, potential outcomes, or interval adjudication objects.
-The initial instrument is explicitly perfect when coverage is certified and
-allows interval-level missingness; imperfect detection is a separate future
-measurement model, not silently assumed.
+The monitor emits ENABLED/admission/PROFILE signals through a versioned joint
+sequence kernel. It never exports EventHistory transitions, potential outcomes,
+or interval adjudication objects. Missingness and censoring remain distinct.
 """
 from __future__ import annotations
 
@@ -288,6 +286,10 @@ def validate_interval_s3_observations(
             config.monitor_id, config.monitor_version, grid.grid_id, grid.grid_version
         ):
             raise ContractError("interval S3 monitor/grid identity mismatch")
+        if (row.profile_config_id, row.profile_config_version) != (
+            history.profile_config_id, history.profile_config_version
+        ):
+            raise ContractError("interval S3 PROFILE configuration identity/version mismatch")
         if (row.capture_time != row.interval_end + config.capture_lag
                 or row.ingestion_time != row.capture_time + config.ingestion_lag):
             raise ContractError("interval S3 capture/ingestion lags differ from monitor config")
