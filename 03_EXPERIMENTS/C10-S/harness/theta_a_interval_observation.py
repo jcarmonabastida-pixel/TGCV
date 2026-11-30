@@ -369,8 +369,9 @@ class ThetaAIntervalObservationRecord:
     interval_index: int
     interval_start: Decimal
     interval_end: Decimal
+    observation_time: Decimal
     observed_compliance: bool | None
-    observation_status: Literal["OBSERVED", "MISSING"]
+    observation_status: Literal["OBSERVED", "MISSING", "DELAYED", "INVALID"]
     coverage_mode: Literal["CONTINUOUS_EVENT_COVERAGE"]
     capture_time: Decimal
     ingestion_time: Decimal
@@ -379,9 +380,9 @@ class ThetaAIntervalObservationRecord:
     grid_id: str
     grid_version: str
     temporal_resolution: Literal["INTERVAL_LEVEL"] = "INTERVAL_LEVEL"
-    enabled_observed: tuple[bool, ...] | None = None
-    admission_behavior_observed: tuple[str, ...] | None = None
-    profile_value_observed: tuple[str, ...] | None = None
+    enabled_observed: bool | None = None
+    admission_behavior_observed: str | None = None
+    profile_value_observed: str | None = None
     enabled_status: str = "MISSING"
     admission_status: str = "MISSING"
     profile_status: str = "MISSING"
@@ -442,7 +443,8 @@ def compose_theta_a_interval_s3_records(
                 history_id=history.history_id, history_version=history.history_version,
                 history_content_sha256=history.content_sha256, observation_id=row.observation_id,
                 interval_index=row.interval_index, interval_start=row.interval_start,
-                interval_end=row.interval_end, observed_compliance=row.observed_compliance,
+                interval_end=row.interval_end, observation_time=row.observation_time,
+                observed_compliance=row.observed_compliance,
                 observation_status=row.observation_status, coverage_mode=row.coverage_mode,
                 capture_time=row.capture_time, ingestion_time=row.ingestion_time,
                 monitor_id=row.monitor_id, monitor_version=row.monitor_version,
