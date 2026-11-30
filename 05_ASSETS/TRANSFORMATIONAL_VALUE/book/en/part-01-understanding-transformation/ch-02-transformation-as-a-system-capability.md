@@ -463,6 +463,77 @@ These questions help align the scope of the description with the evidence and av
 
 A transformation should be described by stating the system level at which it occurs and the relevant spatial, functional and temporal scales. Changes in components, subsystems and systems may be related, but they are not automatically equivalent and do not necessarily propagate. The next section distinguishes between a transformation being possible for a system and its having actually been executed.
 
+
+## 2.8 Distinguishing a possible transformation from an executed one
+
+Throughout this chapter, we have examined system states, the transformations that can be described between them, the capabilities that support them, and the mechanisms and dependencies involved. These distinctions make it possible to address a fundamental question: the fact that a transformation is possible does not mean that it has taken place. Confusing the two leads to attributing to a system changes that were only within its capability, had been planned or were considered technically feasible.
+
+A possible transformation is one that the system could perform under a specified set of conditions. An executed transformation is one for which the relevant actions and operations have been carried out. To claim that the transformation has occurred, it is also necessary to examine the resulting state and the evidence that distinguishes it from the initial state. Possibility, execution and observed outcome are therefore different claims and require different grounds.
+
+### From possibility to execution
+
+The possibility of a transformation may be supported by the system design, known capabilities, resource availability, established procedures or technical analyses. These elements do not, however, demonstrate that the transformation was executed on a particular occasion. Decisions, authorisations, priorities, coordination, timing and operating conditions may intervene between possibility and execution.
+
+In the water supply network, a configuration may allow flow to be diverted through an alternative pipeline. The existence of suitable valves, operational equipment and compatible procedures supports the claim that the manoeuvre is possible under certain conditions. But until the relevant operations are performed, flow continues to follow the current configuration. The ability to change the route is not the same as having changed it.
+
+Even when a manoeuvre is initiated, it should not be assumed to have been completed. It may be interrupted, only partially carried out or fail to produce the intended change. It is therefore important to distinguish between a transformation considered possible, one that has been attempted, an operation that has been executed and a modification of the system state that has been confirmed.
+
+### A sequence of distinct claims
+
+To describe the relationship between possibility and execution precisely, it is useful to distinguish at least five situations:
+
+1. **Possible under specified conditions:** there is a basis for claiming that the system could perform the transformation if certain conditions are met.
+2. **Planned or authorised:** a decision has been made to perform it and a relevant plan or authorisation exists.
+3. **Attempted or initiated:** the actions intended to produce it have begun.
+4. **Executed:** the operations defined as necessary for the intervention have been carried out.
+5. **Outcome confirmed:** the available evidence supports the claim that the system reached the resulting state under consideration.
+
+These situations do not always form a linear progression. A transformation may be possible without being planned; an intervention may begin and then stop; and completing all planned operations may fail to produce the expected state. Confirming the outcome requires observation criteria appropriate to the system and transformation being examined.
+
+Terminology should be used carefully. In some contexts, "executed" means that the operating procedure was completed; in others, it may be understood to mean that the transformation actually occurred. Where this distinction matters, it is useful to specify whether the claim concerns completed operations or a verified change of state. This precision prevents a statement about activity from being interpreted as evidence of an outcome.
+
+### Conditions mediating between possibility and execution
+
+The fact that a transformation is possible under certain conditions does not imply that those conditions are present when it is considered for execution. A resource may be missing, equipment may be unavailable, authorisation may not exist, demand may have changed or a constraint may arise that makes the intervention unsuitable.
+
+In the supply network, an alternative route may be technically usable but unavailable during a repair, unable to carry the required flow or impossible to activate without compromising service in another area. The assessment must refer to specific conditions at a particular time, not to an abstract possibility detached from context.
+
+Conditions may also change between planning and execution. A transformation that was initially feasible may cease to be so; another that was not practicable may become possible after a repair, a configuration change or the availability of new information. This does not retrospectively alter what the system could do at the earlier time: it means that each claim must be situated in its temporal context.
+
+### Partial execution, interruption and reversal
+
+Transformations are not always executed completely. An operation may achieve only part of the intended state, stop because of a safety condition or require an additional sequence that is never carried out. In such cases, describing the intervention simply as "completed" may conceal important differences between the expected and achieved outcomes.
+
+In the network example, the intended pipeline may be isolated while the opening of the alternative route is not completed. A temporary configuration may also restore supply and later be reversed. Each case represents a different history of operations and states and should be documented according to what actually occurred.
+
+Reversal does not necessarily mean that no transformation took place. A temporary change may have occurred and subsequently been undone. Describing it requires identifying the temporal sequence: initial state, intermediate modification, subsequent state and, where relevant, a return to an earlier configuration. The duration of the change and the persistence of its effects are part of the description.
+
+### Evidence proportionate to the claim
+
+Claims about possibility, execution and outcome require different kinds of evidence. A design or model may support a possibility under specified assumptions; a procedure and operating log may show that actions were carried out; measurements, inspections or observations of the system may help confirm the resulting state. No source should be interpreted beyond what it can establish.
+
+For example, a manoeuvre order shows that an intervention was requested or authorised, not that it was executed. An actuation record may show that a command was sent to a valve, but not necessarily that it reached the required position. A flow measurement may show a change consistent with the diversion, although interpreting it may require additional information about the rest of the network. The strength of the conclusion depends on the quality, coverage and relevance of the evidence.
+
+When the outcome cannot be confirmed, that limitation should be stated. The absence of evidence of execution does not, by itself, demonstrate that the transformation was impossible; similarly, the absence of an observed change does not automatically establish that the operation was not attempted. It is necessary to distinguish what is known, what is inferred and what remains undetermined.
+
+### A discipline for describing what is possible and what has occurred
+
+When documenting a transformation, it is useful to answer explicitly:
+
+- What transformation is considered possible, and under which conditions?
+- What evidence supports that possibility?
+- Was it planned, authorised, attempted or initiated?
+- Which operations were completed, and which remained pending or were interrupted?
+- What resulting state was expected, and what was observed?
+- What evidence supports confirmation of the outcome, and what are its limitations?
+- Was the change temporary, partial, reversed or persistent?
+
+This discipline makes it possible to compare capability and activity without confusing them and prevents plans from being presented as achievements or partial execution from being described as a complete transformation.
+
+### Key idea
+
+A possible transformation expresses what a system could perform under specified conditions; an executed transformation concerns the operations actually carried out; and a confirmed outcome requires evidence that the system reached the state under consideration. Keeping these claims separate is essential to describing systems rigorously and to avoiding the presentation of capabilities, plans or attempts as changes that have supposedly occurred. The final section synthesises the chapter and offers questions to consolidate these distinctions.
+
 ## References
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
