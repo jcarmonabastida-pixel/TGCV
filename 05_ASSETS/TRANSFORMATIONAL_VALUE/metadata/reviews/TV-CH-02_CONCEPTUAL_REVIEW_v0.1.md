@@ -188,3 +188,19 @@ This record establishes that CR-01, CR-02 and CR-03 have been resolved and integ
 **Editorial alignment:** The corrections preserve the Master Architecture's measured systems-engineering voice, the Content Model's requirement for original paired language versions and equivalent conceptual scope, and the Detailed TOC's chapter structure. No new claims of validation, causality or value are introduced.
 
 **Status:** Integral reconciliation corrections integrated and verified by post-write retrieval. The chapter remains draft; this record does not grant final editorial approval or publication clearance.
+
+## 12. Editorial style and didactic quality pass — 2026-11-30
+
+**Scope reviewed:** Sections 2.1–2.9 in the Spanish and English manuscripts, including transitions, examples, synthesis, reflection questions and references. The review considered clarity, progression, redundancy, continuity of the water-supply network example, conceptual precision and naturalness of the English version.
+
+**Overall assessment:** The chapter follows a coherent learning progression from distinguishing change/action/operation/transformation, through states and transformation description, to capability, mechanisms/dependencies, interpretive dimensions, levels/scales, and the distinction between possibility and execution. The recurring water-supply network example supports continuity and is explicitly illustrative. The synthesis and reflection questions reinforce the chapter's distinctions and prepare the transition to Chapter 3 without introducing its formal analysis prematurely.
+
+**Corrections integrated in both language versions:**
+- The opening of §2.9 now distinguishes a transformation being possible, anticipated or planned, avoiding ambiguity between anticipation and intention.
+- The practical reasoning sequence in §2.9 now separates the intention and anticipation dimensions from the distinct statuses of planning, authorisation, attempt and execution.
+- In English §2.5, dependency wording was revised for naturalness and precision, including alignment with the canonical definition; redundant wording around dependencies that “condition” operation was removed.
+- The English synthesis wording was tightened to avoid the redundant sequence “enable, condition or constrain”.
+
+**No structural changes:** The TOC sequence, chapter scope, glossary, reference set and content-registry status were not changed. No new claims or concepts were introduced.
+
+**Status:** This style and didactic pass has been integrated and is verified by post-write retrieval. Chapter status remains draft; this pass does not constitute final approval or publication clearance.
