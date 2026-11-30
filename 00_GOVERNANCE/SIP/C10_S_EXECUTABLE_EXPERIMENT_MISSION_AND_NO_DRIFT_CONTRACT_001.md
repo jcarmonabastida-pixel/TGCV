@@ -228,16 +228,62 @@ Tras el fallo del Run #46342227687, el usuario autoriza **una única ejecución 
 **Límite:** este PASS acredita materialización, identidad, integridad y validación estructural del banco de seeds. No acredita ejecución del DGP, desempeño del estimador, calibración, resultados confirmatorios ni cierre de C10-S. Cualquier operación posterior conserva sus propias autorizaciones explícitas.
 
 
-### 8.11 Integrity preflight — static review after evaluation-bank materialization (2026-11-30)
+### 8.11 Integrity preflight and execution-package implementation status (2026-11-30)
 
-**Disposition: BLOCKED — execution package is not yet ready.** This is a read-only source review against baseline `2ba8871dafde89da1943e052e3e2fb09073409e4`; no code was executed, no synthetic world was generated, and no scientific execution occurred.
+**Disposition: BLOCKED_PENDING_TECHNICAL_SUITE_AND_RUNTIME_PREFLIGHT.** The evaluation bank is independently verified. The runner, world-cache path, decision rules and a six-partition GitHub Actions workflow are now authored on the research branch. They have not yet been executed or technically validated. No synthetic world, assignment, Analyzer/Evaluator call, calibration, Monte Carlo or scientific execution has been run under this implementation.
 
-Findings:
+#### 8.11.1 Historical finding and corrected cost model
 
-1. **Seed-bank integrity is closed:** Run #46342504124 and §8.10 establish the 10,000-row evaluation bank, 10 scenario×M cells, six base-world identities and validated payload/manifest/ZIP hashes.
-2. **Core execution components exist:** `run_theta_a_calibration_replicates()` requires explicit `execution_authorized=True`; `ThetaACalibrationDGPFactory.execute_calibration_scenario()` supplies the complete-world executor. However, the baseline repository contains no dedicated confirmatory runner/CLI that loads the artifact, binds its manifest, executes the exact evaluation plan, serializes the 10,000 replicate records and final summaries, and emits a replay-comparable result package.
-3. **Fixed-world computation is more heavily repeated than the first static count indicated:** each call to `execute_calibration_scenario()` calls `build_fixture()`, which invokes `SyntheticWorldBuilder.generate()` once. `run_pipeline()` then enters `materialize_c10s_complete_world_from_dgp()`, which invokes `generate_complete_with_trajectories()`; that function subsequently calls the lower-level `materialize_c10s_complete_world()`, which independently invokes `generate_complete_with_trajectories()` a second time. Thus the current path performs three world-generator invocations per assignment: 10,000 simple `generate()` calls plus 20,000 complete world/trajectory bundle generations (30,000 generator invocations total) for the 10,000-row plan. The generic runner also iterates the assignments sequentially. No runtime evidence establishes compliance with the user's preferred ≤3-hour execution window. Do not launch the full plan on this path as-is.
-4. **Accepted decision rules are not implemented in the aggregator:** the current 16-metric registry and `summarize_theta_a_calibration()` report identification, abstention, interval availability/coverage/width, evaluator adjudication and descriptive point metrics, but do not calculate the §8.6 per-world directional-recovery rate for positive/negative scenarios or false-directional/false-direct attribution rates for null/alternative scenarios. Correct abstention is present as a metric, but the 100% decision threshold is not adjudicated as a confirmatory rule. The user confirmed on 2026-11-30 that false direct attribution in `THETA_A_ALTERNATIVE_COMMON_V1` is the event that the Hoeffding interval excludes zero in either direction (`upper_bound < 0` or `lower_bound > 0`), identical to the false-directional-attribution predicate for the null scenario. This is an operational procedure-performance rate, not a formal hypothesis test; Type-I error and power remain `NOT_DEFINED_NO_TEST_PROCEDURE`.
-5. **No production N=738 performance preflight or scientific result exists.** Run #880 is N=32/M=2/R=2 software integration only; the seed-bank workflow performs seed derivation/validation only.
+The initial source review understated the repeated materialization. The prior execution path performed three generator invocations per assignment:
 
-Required next implementation, within the already authorized research-branch software scope: (a) reuse one immutable base-world materialization per shared world-family×M across R while regenerating only R-specific assignment/EventHistory/S3/evidence paths; (b) add the exact evaluation-bank runner and immutable output/manifest serialization; (c) implement §8.6 per-world decision rates, strict planned-R denominators, and binomial MCSE; (d) add focused regression tests and static provenance checks. After implementation, request a separate one-off technical-test authorization before running tests. A further explicit scientific-execution authorization remains mandatory after the execution package passes preflight. No calibration bank, calibration, Monte Carlo sizing, nested bootstrap, or scientific execution is authorized by this record.
+- one simple `SyntheticWorldBuilder.generate()` in `build_fixture()`;
+- one `generate_complete_with_trajectories()` in `materialize_c10s_complete_world_from_dgp()`;
+- a second `generate_complete_with_trajectories()` in the lower-level `materialize_c10s_complete_world()`.
+
+For 10,000 assignments this was 10,000 simple world generations plus 20,000 complete world/trajectory generations. This correction supersedes the earlier 20,000-total count.
+
+#### 8.11.2 Authored implementation — not yet executed
+
+1. **One immutable base-world bundle per shared world-family×M.** `c10s_world_pipeline.py` now accepts an optional prebuilt four-part bundle (world, structural pairs, reachability and trajectories) at both DGP and lower-level composition boundaries. It validates world identity, configuration/seed/D2 fingerprints, structural-pair coverage, reachability and trajectory bindings before reuse. The DGP entrypoint passes the same bundle to the lower-level composer rather than regenerating it.
+
+2. **R-specific fixture reuse.** `ThetaACalibrationDGPFactory` now caches the immutable world bundle by world-family×N×M and scenario fixture by scenario×N×M. Across R, it replaces only the assignment randomization salt, run identity and S3 seed map. The frozen bank therefore maps to six intended base-world materializations across the six world-family×M partitions. Runtime enforcement requires exactly one materialization per partition and six after full aggregation. This is an authored invariant, not yet a tested result.
+
+3. **Manifest-bound confirmatory runner.** New `theta_a_confirmatory_runner.py`:
+   - verifies the exact §8.10 ZIP, manifest, payload hashes, source baseline, workflow provenance, five-scenario roster and complete N×M×R seed plan;
+   - defaults to read-only preflight; scientific execution is guarded by both an explicit API authorization argument and `--confirm-scientific-execution`;
+   - executes one world-family×M partition at a time and aggregates exactly six partition outputs;
+   - serializes canonical replicate JSONL, descriptive summaries, per-world decisions, provenance manifest and run metadata; deterministic result-file hashes are exposed for a later replay comparison.
+
+4. **§8.6 decision adjudication.** The runner implements, separately for each fixed M:
+   - positive: Hoeffding lower bound > 0 in at least 95% of planned R;
+   - negative: Hoeffding upper bound < 0 in at least 95% of planned R;
+   - null: interval excludes zero in either direction in no more than 5% of planned R;
+   - alternative-common: the same interval-excludes-zero event, confirmed by the user on 2026-11-30, in no more than 5% of planned R;
+   - nonidentified: exact `NOT_IDENTIFIED` abstention with `TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT` in 100% of planned R.
+
+   Planned R is the denominator; missing/nonidentified intervals in identified scenarios make the relevant decision `NOT_EVALUABLE`, rather than silently changing the denominator. Binomial MCSE is reported per world for decision proportions and interval coverage. Continuous within-world metrics report `sd(x_r)/sqrt(R)`; point RMSE uses an explicitly labelled delta-method MCSE from MSE. No between-world MCSE or bootstrap is used. Type-I error and power remain `NOT_DEFINED_NO_TEST_PROCEDURE`.
+
+5. **Six-way execution route.** New `.github/workflows/c10-s-theta-a-confirmatory-execution.yml` defines six world-family×M jobs, up to six in parallel, each with a 180-minute timeout, followed by strict partition reconciliation. The dispatch confirmation defaults to false. The workflow file currently exists only on the research branch; because GitHub manual dispatch requires the workflow to exist on the default branch, it is not yet a launchable workflow from the Actions UI. No change has been made to `main`.
+
+6. **Technical regression scope.** New `test_theta_a_confirmatory_runner.py` covers the five decision classes, the alternative/null event equivalence, strict planned-R fail-closed behaviour, report-only coverage and the execution guard. The existing technical workflow now includes this module in a seventeen-module primary suite and clean replay.
+
+#### 8.11.3 Independent seed-bank audit
+
+Run #46342504124 was independently inspected through GitHub: completed/success, exact source baseline `2ba8871dafde89da1943e052e3e2fb09073409e4), artifact ID `15341979150`. The ZIP was downloaded and inspected. Its SHA-256 `1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f` matches GitHub's artifact digest; its JSONL and manifest hashes match §8.10. Independent archive inspection confirmed 10,000 rows, 2,000 per scenario, ten scenario×M cells, six world-family×M base identities, 10,000 unique assignment salts and 10,000 unique S3 seeds.
+
+#### 8.11.4 Current gates and authorization boundary
+
+| Gate | State |
+|---|---|
+| Evaluation-bank identity/integrity | `PASS — independently verified` |
+| World-bundle reuse and R fixture cache | `IMPLEMENTED — untested` |
+| Manifest-bound runner and output serialization | `IMPLEMENTED — untested` |
+| §8.6 decision rates and within-world MCSE | `IMPLEMENTED — untested` |
+| Seventeen-module primary suite + clean replay | `PENDING — requires one-off technical-test authorization` |
+| Six-partition runtime / ≤3-hour performance | `NOT_ESTABLISHED` |
+| Primary scientific execution | `NOT_AUTHORIZED` |
+| Scientific replay and final audit | `NOT_AUTHORIZED` |
+
+The next permitted operation is the explicitly authorized seventeen-module technical suite and clean replay only. That operation must not invoke the confirmatory runner, generate N=738 worlds, or execute assignments. After a technical PASS, perform a read-only preflight of the dispatch path and review the performance/runtime boundary. The primary 10,000-assignment evaluation remains a separate scientific operation requiring a new, explicit user authorization. A scientific replay and final audit remain subsequent gates. No calibration bank, calibration, Monte Carlo sizing, nested bootstrap, main-branch change or scientific execution is authorized by this record.
+
+Implementation commits on `research/c10-s-consolidation-draft` include pipeline bundle reuse `efe6118b71a7ced5899aa1c516742a360fdbf33a`, DGP fixture caching `79393337723775c166f3fcdfc1e8fa18ea55c5e6`, runner and partition aggregation through `a02e713a43ca14949dc97a7242589de422dfe4d6`, focused tests `b5f6830f9e78698643910e9d6952e5b10c39918c`, seventeen-module test workflow updates `1e01a2f62016b6dd998ca4e15b56f8fab696b480`, and the research-branch execution workflow `b0107357ea6e62f1bcbf9ea41e683090baa8a72f`. These commits are implementation records only; they are not test or execution evidence.
