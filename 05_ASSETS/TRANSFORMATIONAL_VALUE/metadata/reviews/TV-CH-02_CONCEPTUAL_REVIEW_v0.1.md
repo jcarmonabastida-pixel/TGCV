@@ -103,7 +103,7 @@ The earlier wording treated the function or set of functions examined as a “fu
 
 **Integration:** Both language versions now use equivalent headings and definitions. The closing paragraph of the subsection explicitly distinguishes the chosen spatial scale from the chosen functional scope.
 
-**Post-write verification:** pending retrieval of both manuscripts and this review record.
+**Post-write verification:** both updated manuscripts and this review record were retrieved after integration. The Spanish and English headings and definitions were checked; the former terms “escala funcional” and “functional scale” no longer occur in the respective manuscripts.
 
 ## 4. Section-by-section review summary
 
@@ -142,7 +142,7 @@ The author decisions for CR-01, CR-02 and CR-03 are integrated. Their original r
 
 ## 7. Governing status statement
 
-This record establishes that the author decisions for CR-01, CR-02 and CR-03 have been integrated into both manuscripts, with the relevant Detailed TOC update for CR-01. The chapter remains a draft. Final editorial approval, complete cross-language proofing and any required content-model/registry checks remain separate steps; this review does not itself authorise approval or publication.
+This record establishes that CR-01, CR-02 and CR-03 have been resolved and integrated into both manuscripts, with the relevant Detailed TOC update for CR-01. The chapter remains a draft. Final editorial approval, complete cross-language proofing and any required content-model/registry checks remain separate steps; this review does not itself authorise approval or publication.
 
 
 ## 8. Author decision and integration record — 2026-11-30
