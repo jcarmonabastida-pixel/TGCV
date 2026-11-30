@@ -463,6 +463,77 @@ Estas preguntas permiten ajustar el alcance de la descripción y evitar generali
 
 Una transformación debe describirse indicando el nivel del sistema en el que ocurre y las escalas espaciales, funcionales y temporales relevantes. Los cambios en componentes, subsistemas y sistemas pueden estar relacionados, pero no son automáticamente equivalentes ni se propagan de forma necesaria. La siguiente sección distinguirá entre que una transformación sea posible para un sistema y que haya sido efectivamente ejecutada.
 
+
+## 2.8 Transformación posible frente a transformación ejecutada
+
+A lo largo de este capítulo se han examinado los estados de un sistema, las transformaciones que pueden describirse entre ellos, las capacidades que las sustentan y los mecanismos y dependencias que intervienen. Estas distinciones permiten abordar una cuestión fundamental: que una transformación sea posible no significa que se haya realizado. Confundir ambas situaciones lleva a atribuir al sistema cambios que solo estaban dentro de su capacidad, que se habían planificado o que se consideraban técnicamente viables.
+
+Una transformación posible es aquella que el sistema podría realizar bajo un conjunto determinado de condiciones. Una transformación ejecutada es aquella para la que se han llevado a cabo las acciones y operaciones pertinentes. Para afirmar que se ha producido, además, es necesario examinar el estado resultante y la evidencia que permite distinguirlo del estado inicial. La posibilidad, la ejecución y el resultado observado son, por tanto, afirmaciones diferentes y requieren fundamentos distintos.
+
+### De la posibilidad a la ejecución
+
+La posibilidad de una transformación puede sustentarse en el diseño del sistema, en sus capacidades conocidas, en la disponibilidad de recursos, en procedimientos establecidos o en análisis técnicos. Sin embargo, esos elementos no demuestran que la transformación se haya ejecutado en una ocasión concreta. Entre la posibilidad y la ejecución pueden intervenir decisiones, autorizaciones, prioridades, coordinación, oportunidad y condiciones operativas.
+
+En la red de suministro de agua, una configuración puede permitir desviar el caudal por una conducción alternativa. La existencia de válvulas adecuadas, equipos operativos y procedimientos compatibles sustenta que la maniobra sea posible bajo ciertas condiciones. Pero mientras no se realicen las operaciones correspondientes, el caudal continúa siguiendo la configuración vigente. La capacidad de cambiar la ruta no equivale a haberla cambiado.
+
+Incluso cuando se inicia una maniobra, no debe suponerse que se ha completado. Puede interrumpirse, ejecutarse solo parcialmente o no producir el cambio previsto. Por ello, es importante distinguir entre una transformación considerada posible, una transformación intentada, una operación ejecutada y una modificación confirmada del estado del sistema.
+
+### Una secuencia de afirmaciones distintas
+
+Para describir con precisión la relación entre posibilidad y ejecución conviene separar al menos cinco situaciones:
+
+1. **Posible bajo condiciones especificadas:** existe una base para sostener que el sistema podría realizar la transformación si se cumplen determinadas condiciones.
+2. **Planificada o autorizada:** se ha decidido realizarla y existe un plan o una autorización pertinente.
+3. **Intentada o iniciada:** se han comenzado las acciones destinadas a producirla.
+4. **Ejecutada:** se han llevado a cabo las operaciones definidas como necesarias para la intervención.
+5. **Resultado confirmado:** la evidencia disponible permite afirmar que el sistema alcanzó el estado resultante considerado.
+
+Estas situaciones no forman siempre una progresión lineal. Una transformación puede ser posible sin haber sido planificada; una intervención puede iniciarse y detenerse; y la ejecución de todas las operaciones previstas puede no producir el estado esperado. La confirmación del resultado requiere criterios de observación adecuados al sistema y a la transformación examinada.
+
+La terminología debe utilizarse con cuidado. En algunos contextos, «ejecutada» se refiere a que se completó el procedimiento operativo; en otros, puede entenderse como que la transformación se produjo efectivamente. Cuando esa diferencia sea relevante, conviene especificar si se habla de operaciones completadas o de un cambio de estado verificado. Esta precisión evita que una afirmación sobre actividad se interprete como evidencia de resultado.
+
+### Condiciones que median entre posibilidad y ejecución
+
+Que una transformación sea posible bajo ciertas condiciones no implica que esas condiciones estén presentes en el momento en que se considera realizarla. Puede faltar un recurso, no estar disponible un equipo, no existir autorización, haber cambiado la demanda o aparecer una restricción que haga inadecuada la intervención.
+
+En la red de suministro, una ruta alternativa puede ser técnicamente utilizable, pero no estar disponible durante una reparación, no admitir el caudal requerido o no poder activarse sin comprometer el servicio en otra zona. La evaluación debe referirse a condiciones concretas y temporalmente situadas, no a una posibilidad abstracta desligada del contexto.
+
+También puede ocurrir que las condiciones cambien entre la planificación y la ejecución. Una transformación inicialmente viable puede dejar de serlo; otra que no era practicable puede volverse posible tras una reparación, una modificación de configuración o la disponibilidad de nueva información. Esto no altera retrospectivamente lo que el sistema podía hacer en el momento anterior: obliga a situar cada afirmación en su contexto temporal.
+
+### Ejecución parcial, interrupción y reversión
+
+Las transformaciones no siempre se ejecutan de forma completa. Una operación puede alcanzar solo parte del estado previsto, detenerse por una condición de seguridad o requerir una secuencia adicional que no llega a realizarse. En tales casos, describir la intervención simplemente como «realizada» puede ocultar diferencias importantes entre el resultado esperado y el alcanzado.
+
+En el ejemplo de la red, puede aislarse la conducción prevista, pero no completarse la apertura de la ruta alternativa. También puede restablecerse temporalmente el suministro mediante una configuración provisional que después se revierte. Cada caso supone una historia distinta de operaciones y estados, y debe documentarse de acuerdo con lo que realmente ocurrió.
+
+La reversión tampoco significa necesariamente que no haya habido transformación. Puede haberse producido un cambio temporal que posteriormente se deshizo. Para describirlo es necesario identificar la secuencia temporal: estado inicial, modificación intermedia, estado posterior y, cuando corresponda, retorno a una configuración anterior. La duración del cambio y la persistencia de sus efectos forman parte de la descripción.
+
+### Evidencia proporcional a la afirmación
+
+Las afirmaciones sobre posibilidad, ejecución y resultado requieren evidencias diferentes. Un diseño o modelo puede respaldar una posibilidad bajo determinadas hipótesis; un procedimiento y un registro operativo pueden mostrar que se llevaron a cabo acciones; mediciones, inspecciones u observaciones del sistema pueden ayudar a confirmar el estado resultante. Ninguna fuente debe interpretarse más allá de lo que permite establecer.
+
+Por ejemplo, una orden de maniobra demuestra que se solicitó o autorizó una intervención, no que se ejecutara. Un registro de accionamiento puede demostrar que se envió una orden a una válvula, pero no necesariamente que alcanzó la posición requerida. Una medición de caudal puede mostrar una modificación compatible con el desvío, aunque su interpretación puede requerir información adicional sobre el resto de la red. La fuerza de la conclusión depende de la calidad, cobertura y pertinencia de la evidencia.
+
+Cuando no sea posible confirmar el resultado, debe indicarse esa limitación. La ausencia de evidencia de ejecución no demuestra por sí sola que la transformación fuera imposible; del mismo modo, la ausencia de un cambio observado no permite concluir automáticamente que no se intentara la operación. Es necesario distinguir lo que se conoce, lo que se infiere y lo que permanece sin determinar.
+
+### Una disciplina para describir lo posible y lo realizado
+
+Al documentar una transformación conviene responder de forma explícita:
+
+- ¿Qué transformación se considera posible y bajo qué condiciones?
+- ¿Qué evidencia sustenta esa posibilidad?
+- ¿Fue planificada, autorizada, intentada o iniciada?
+- ¿Qué operaciones se completaron y cuáles quedaron pendientes o se interrumpieron?
+- ¿Qué estado resultante se esperaba y cuál se observó?
+- ¿Qué evidencia permite confirmar el resultado y cuáles son sus límites?
+- ¿El cambio fue temporal, parcial, revertido o persistente?
+
+Esta disciplina permite comparar capacidad y actividad sin confundirlas, y evita que los planes se presenten como logros o que una ejecución parcial se describa como una transformación completa.
+
+### Idea clave
+
+Una transformación posible expresa lo que un sistema podría realizar bajo determinadas condiciones; una transformación ejecutada se refiere a las operaciones efectivamente llevadas a cabo; y un resultado confirmado requiere evidencia de que se alcanzó el estado considerado. Mantener separadas estas afirmaciones es esencial para describir sistemas con rigor y para no convertir capacidades, planes o intentos en cambios supuestamente realizados. La sección final sintetiza el capítulo y plantea preguntas para consolidar estas distinciones.
+
 ## Referencias
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
