@@ -9,12 +9,25 @@ Analyzer abstention; only the explicitly ideal complete fixture supports point a
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, fields, is_dataclass
 from decimal import Decimal
 import hashlib
 import json
 import random
 from typing import Literal
+
+
+
+def _json_value_without_deepcopy(value):
+    """Match dataclasses.asdict's JSON shape without recursively deep-copying leaves."""
+    if is_dataclass(value) and not isinstance(value, type):
+        return {item.name: _json_value_without_deepcopy(getattr(value, item.name)) for item in fields(value)}
+    if isinstance(value, dict):
+        return type(value)((_json_value_without_deepcopy(key), _json_value_without_deepcopy(item)) for key, item in value.items())
+    if isinstance(value, (tuple, list)):
+        converted = (_json_value_without_deepcopy(item) for item in value)
+        return type(value)(*converted) if isinstance(value, tuple) and hasattr(value, "_fields") else type(value)(converted)
+    return value
 
 from c10s_synthetic_components import (
     ContractError, EventHistory, IntervalGrid, digest,
@@ -134,7 +147,7 @@ class IntervalMonitorConfig:
 
     @property
     def joint_kernel_sha256(self) -> str:
-        payload = tuple(asdict(row) for row in self.joint_kernel)
+        payload = tuple(_json_value_without_deepcopy(row) for row in self.joint_kernel)
         raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 

@@ -1,5 +1,8 @@
 """Regressions for continuous interval S3 measurement."""
 from decimal import Decimal
+from dataclasses import asdict
+import hashlib
+import json
 import unittest
 
 from c10s_synthetic_components import (
@@ -62,6 +65,15 @@ class IntervalObservationTests(unittest.TestCase):
             Decimal("0"), Decimal("0.1"), Decimal("0.2"), measurement_mode,
             (IntervalS3KernelRow(truth, joint_outcomes),),
         )
+
+    def test_joint_kernel_hash_matches_legacy_asdict_serialization(self):
+        legacy_payload = tuple(asdict(row) for row in self.config.joint_kernel)
+        legacy_raw = json.dumps(
+            legacy_payload, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False, allow_nan=False,
+        )
+        expected = hashlib.sha256(legacy_raw.encode("utf-8")).hexdigest()
+        self.assertEqual(self.config.joint_kernel_sha256, expected)
 
     def test_continuous_monitor_detects_transient_interruption_missed_by_endpoints(self):
         records = project_interval_s3(self.history, self.grid, self.config, seed=17)
