@@ -426,13 +426,13 @@ In a water supply network, operating a valve may constitute a transformation at 
 
 These levels do not necessarily describe three independent transformations. They may be different descriptions of the same sequence of related modifications. However, it should not be assumed that every local change translates into a relevant change in the system as a whole. Effects at higher levels depend on connections, interactions, constraints and operating conditions.
 
-### Spatial and functional scales
+### Spatial scale and functional scope
 
-Spatial scale indicates the physical extent being considered. A modification may affect a point in the network, a distribution zone, a city or a regional infrastructure. Functional scale, in turn, defines the function or set of functions being examined: for example, pressure control, flow distribution or continuity of supply.
+Spatial scale indicates the physical extent being considered. A modification may affect a point in the network, a distribution zone, a city or a regional infrastructure. **Functional scope**, in turn, defines the function or set of functions included in the analysis: for example, pressure control, flow distribution or continuity of supply. It is not an additional scale in the same sense as spatial extent or temporal resolution; it specifies which aspects of system operation are being examined.
 
 A localised modification may have a wide-ranging effect if it affects a critical point or a shared connection. Conversely, a geographically extensive modification may have limited functional consequences if alternative routes or isolation mechanisms exist. The geographical extent of a transformation does not, by itself, determine its significance for system operation.
 
-The chosen scale should correspond to the question being addressed. Analysing a valve may be sufficient to verify a particular manoeuvre, but not to conclude that the network maintains the expected level of service. That conclusion requires observing or modelling the relevant zones and functions, as well as stating the limits of the assessment.
+The chosen spatial scale and functional scope should correspond to the question being addressed. Analysing a valve may be sufficient to verify a particular manoeuvre, but not to conclude that the network maintains the expected level of service. That conclusion requires observing or modelling the relevant zones and functions, as well as stating the limits of the assessment.
 
 ### Temporal scales: duration, sequence and delayed effects
 
