@@ -46,7 +46,7 @@ def fixture():
         "decision_binding": binding, "execution_source_commit": "8" * 40,
         "completed_record_count": 1, "record_file_bytes": len(payload),
         "record_file_sha256": hashlib.sha256(payload).hexdigest(),
-        "record_file": "records.jsonl", "planned_record_count": 2,
+        "record_file": "replicate-records-FAMILY-outer-000000.jsonl", "planned_record_count": 2,
     }
     return assignment, record, payload, bank, binding, manifest
 
@@ -54,8 +54,11 @@ def fixture():
 class CheckpointRecoveryTests(unittest.TestCase):
     def _recover(self):
         assignment, _, payload, bank, binding, manifest = fixture()
+        second = dict(
+            assignment, assignment_replicate=1, randomization_salt="salt-1", run_id="RUN-1",
+        )
         recovered = validate_legacy_checkpoint_v1(
-            manifest, payload, [assignment], world_family_id="FAMILY",
+            manifest, payload, [assignment, second], world_family_id="FAMILY",
             outer_world_id="outer-000000", bank_identity=bank,
             decision_binding=binding, source_commit="8" * 40,
         )
@@ -65,7 +68,9 @@ class CheckpointRecoveryTests(unittest.TestCase):
         assignment, _, payload, bank, binding, manifest = fixture()
         tail = b'{"uncommitted":true}\n'
         result = validate_legacy_checkpoint_v1(
-            manifest, payload + tail, [assignment], world_family_id="FAMILY",
+            manifest, payload + tail, [assignment, dict(
+                assignment, assignment_replicate=1, randomization_salt="salt-1", run_id="RUN-1",
+            )], world_family_id="FAMILY",
             outer_world_id="outer-000000", bank_identity=bank,
             decision_binding=binding, source_commit="8" * 40,
         )
@@ -86,7 +91,9 @@ class CheckpointRecoveryTests(unittest.TestCase):
             with self.subTest(source=source, count=candidate["completed_record_count"]):
                 with self.assertRaises(CheckpointRecoveryError):
                     validate_legacy_checkpoint_v1(
-                        candidate, raw, [assignment], world_family_id="FAMILY",
+                        candidate, raw, [assignment, dict(
+                            assignment, assignment_replicate=1, randomization_salt="salt-1", run_id="RUN-1",
+                        )], world_family_id="FAMILY",
                         outer_world_id="outer-000000", bank_identity=bank,
                         decision_binding=binding, source_commit=source,
                     )
@@ -100,7 +107,7 @@ class CheckpointRecoveryTests(unittest.TestCase):
         later_record["assignment_randomization_sha256"] = hashlib.sha256(
             canonical("salt-1").encode()
         ).hexdigest()
-        later_payload = (canonical(later_record) + "\\n").encode()
+        later_payload = (canonical(later_record) + "\n").encode()
         later_manifest = dict(
             manifest, completed_record_count=1, record_file_bytes=len(later_payload),
             record_file_sha256=hashlib.sha256(later_payload).hexdigest(),
@@ -121,7 +128,9 @@ class CheckpointRecoveryTests(unittest.TestCase):
         )
         with self.assertRaises(CheckpointRecoveryError):
             validate_legacy_checkpoint_v1(
-                duplicate_manifest, duplicate, [assignment], world_family_id="FAMILY",
+                duplicate_manifest, duplicate, [assignment, dict(
+                    assignment, assignment_replicate=1, randomization_salt="salt-1", run_id="RUN-1",
+                )], world_family_id="FAMILY",
                 outer_world_id="outer-000000", bank_identity=bank,
                 decision_binding=binding, source_commit="8" * 40,
             )
