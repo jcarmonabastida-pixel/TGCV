@@ -405,6 +405,64 @@ Esta documentación permite revisar las previsiones sin confundirlas con los hec
 
 Las transformaciones previstas se relacionan con intenciones y planes; las imprevistas, con resultados que no estaban contemplados en las expectativas relevantes; las no deseadas, con resultados que entran en conflicto con determinados objetivos o preferencias; y las emergentes, con patrones que surgen de las interacciones del sistema. Estas categorías pueden solaparse y dependen de la perspectiva, el nivel y el horizonte temporal del análisis. La siguiente sección examina cómo una transformación puede afectar a distintos niveles y escalas del sistema.
 
+
+## 2.7 Transformación en distintos niveles y escalas
+
+Una transformación no afecta necesariamente a todo un sistema de la misma manera. Puede modificar un componente, alterar la coordinación de un subsistema o cambiar el comportamiento del sistema considerado en conjunto. También puede desarrollarse en escalas espaciales y temporales diferentes. Para comprender su alcance es necesario indicar qué nivel del sistema se transforma, qué otros niveles resultan afectados y durante qué intervalo se observa el cambio.
+
+Los niveles y las escalas no son intercambiables. Un nivel se refiere a la posición de un elemento o conjunto dentro de una organización sistémica —por ejemplo, componente, subsistema o sistema—. Una escala se refiere a la extensión o resolución con la que se examina un fenómeno, que puede ser espacial, temporal o funcional. Una misma transformación puede analizarse en varios niveles y escalas, y la descripción obtenida puede variar según la perspectiva elegida.
+
+### Niveles: componente, subsistema y sistema
+
+En una descripción jerárquica, un componente forma parte de un subsistema y este, a su vez, puede integrarse en un sistema de mayor alcance. La delimitación depende del propósito del análisis: lo que se considera un sistema en un estudio puede tratarse como un subsistema dentro de otro más amplio. Por ello, es importante declarar el límite del sistema y la relación entre el nivel observado y el conjunto del que forma parte.
+
+En la red de suministro de agua, el accionamiento de una válvula puede constituir una transformación en el nivel del componente: cambia su estado de cerrado a abierto. Si esa maniobra modifica la ruta del caudal junto con otras válvulas y equipos, la transformación afecta a la configuración de un subsistema de distribución. Si la nueva configuración altera la continuidad, capacidad o patrón de suministro de toda la red, también puede tener consecuencias en el nivel del sistema.
+
+Estos niveles no describen necesariamente tres transformaciones independientes. Pueden ser distintas descripciones de una misma secuencia de modificaciones relacionadas. Sin embargo, tampoco debe suponerse que todo cambio local se traduzca en un cambio relevante del sistema completo. El efecto a niveles superiores depende de las conexiones, las interacciones, las restricciones y las condiciones operativas.
+
+### Escalas espaciales y funcionales
+
+La escala espacial indica la extensión física considerada. Una modificación puede afectar a un punto de la red, a una zona de distribución, a una ciudad o a una infraestructura regional. La escala funcional, por su parte, delimita la función o conjunto de funciones examinadas: por ejemplo, el control de presión, la distribución de caudal o la continuidad del suministro.
+
+Una modificación localizada puede tener un efecto amplio si afecta a un punto crítico o a una conexión compartida. En cambio, una modificación físicamente extensa puede tener consecuencias funcionales limitadas si existen rutas alternativas o mecanismos de aislamiento. La extensión geográfica de una transformación no determina por sí sola su importancia para el funcionamiento del sistema.
+
+La escala elegida debe corresponder a la pregunta que se intenta responder. Analizar una válvula puede ser suficiente para verificar una maniobra concreta, pero no para concluir que la red mantiene el nivel de servicio esperado. Para esa conclusión será necesario observar o modelar las zonas y funciones relevantes, además de explicitar los límites de la evaluación.
+
+### Escalas temporales: duración, secuencia y efectos diferidos
+
+Las transformaciones también se distinguen por su escala temporal. Algunas ocurren en segundos o minutos, como una maniobra de control; otras requieren horas o días, como una reconfiguración operativa o una intervención de mantenimiento; y otras se desarrollan durante meses o años, como la sustitución progresiva de infraestructuras o la adaptación de una organización.
+
+La duración de la operación no coincide necesariamente con la duración de sus efectos. Una maniobra breve puede modificar durante mucho tiempo la configuración de la red; una intervención prolongada puede producir un cambio que se revierte al terminar. También pueden aparecer efectos diferidos, cuando una modificación inicial altera condiciones que influyen en el comportamiento posterior del sistema.
+
+Por ello, describir una transformación requiere indicar el horizonte temporal relevante: cuándo comienza, cuánto dura la operación, cuándo se observa el estado resultante y durante cuánto tiempo se mantienen sus efectos. Una observación puntual puede ser insuficiente para distinguir un cambio estable de una fluctuación transitoria.
+
+### Interacciones y efectos entre niveles
+
+Una transformación en un nivel puede habilitar, limitar o modificar el comportamiento de otros niveles. Las relaciones entre componentes pueden acumularse y alterar el funcionamiento de un subsistema; a su vez, las condiciones del sistema completo pueden restringir lo que un componente puede hacer. La influencia puede operar en ambas direcciones, aunque no necesariamente con la misma intensidad ni de manera simultánea.
+
+En la red de suministro, una modificación local de una válvula puede redistribuir presiones y caudales en varias zonas. Esas variaciones pueden afectar a la operación de otros equipos y exigir ajustes adicionales. A la inversa, una restricción de suministro a escala regional puede limitar las maniobras disponibles en una zona concreta. Para comprender estos efectos es necesario seguir las relaciones relevantes entre niveles, sin asumir que una modificación local se propaga siempre ni que sus consecuencias son proporcionales a su magnitud inicial.
+
+Conviene distinguir, además, entre el cambio directo en el elemento intervenido y los efectos que aparecen en otros elementos o niveles. Estos últimos pueden estar previstos, ser imprevistos o requerir investigación adicional. La descripción debe evitar atribuirlos automáticamente a una única acción cuando intervienen varias condiciones y mecanismos.
+
+### Elegir el nivel y la escala adecuados
+
+No existe un nivel o una escala universalmente correcto para describir todas las transformaciones. La elección depende del propósito, del comportamiento que se desea comprender y de la evidencia disponible. Un análisis demasiado estrecho puede omitir efectos relevantes en el conjunto; uno excesivamente amplio puede ocultar los mecanismos concretos que explican la modificación.
+
+Antes de formular una conclusión, conviene precisar:
+
+- ¿Qué sistema se está considerando y dónde se sitúan sus límites?
+- ¿En qué nivel ocurre la modificación: componente, subsistema o sistema?
+- ¿Qué otros niveles pueden verse afectados y mediante qué relaciones?
+- ¿Qué extensión espacial o funcional es relevante?
+- ¿Qué horizonte temporal permite distinguir la operación, el resultado y sus efectos?
+- ¿Qué aspectos se han observado directamente y cuáles se infieren o permanecen sin verificar?
+
+Estas preguntas permiten ajustar el alcance de la descripción y evitar generalizaciones que la evidencia no sostiene. También hacen posible comparar transformaciones descritas a escalas distintas, siempre que se expliciten las diferencias de límites, resolución y condiciones.
+
+### Idea clave
+
+Una transformación debe describirse indicando el nivel del sistema en el que ocurre y las escalas espaciales, funcionales y temporales relevantes. Los cambios en componentes, subsistemas y sistemas pueden estar relacionados, pero no son automáticamente equivalentes ni se propagan de forma necesaria. La siguiente sección distinguirá entre que una transformación sea posible para un sistema y que haya sido efectivamente ejecutada.
+
 ## Referencias
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
