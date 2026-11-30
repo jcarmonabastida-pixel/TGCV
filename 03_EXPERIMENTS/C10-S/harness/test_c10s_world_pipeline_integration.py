@@ -30,7 +30,7 @@ from c10s_synthetic_components import (
     S3ObservationConfig,
     S3SequenceKernelRow,
 )
-from theta_a_interval_observation import IntervalS3Emission, IntervalS3KernelRow
+from theta_a_interval_observation import IntervalS3KernelRow
 from theta_a_analyzer import ThetaAStructuralSupportRow, ThetaAStructuralSupportContract
 from c10s_functional_history import (
     FunctionalHistoryDGPConfig,
@@ -1407,6 +1407,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             measurement_mode="IMPERFECT_UNCALIBRATED",
             joint_kernel=imperfect_kernel,
         )
+        imperfect_monitor.validate()
         for row in source_rows:
             row["monitor_version"] = imperfect_monitor.monitor_version
             row["kernel_sha256"] = imperfect_monitor.joint_kernel_sha256
@@ -1422,7 +1423,11 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         partial_analysis = D2ITTZAnalyzer().analyze(
             partial_evidence, result.d2_analysis_contract,
         )
-        self.assertEqual(partial_analysis.identification, "PARTIALLY_IDENTIFIED")
+        self.assertEqual(partial_analysis.identification, "INDETERMINATE")
+        self.assertEqual(
+            partial_analysis.abstention_reason,
+            "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED",
+        )
         partial_evaluation = D2ITTZEvaluator().evaluate(
             world=result.d2_world, truth=result.d2_vcont_truth,
             assignments=original_bundle, evidence=partial_evidence,
@@ -1431,7 +1436,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(
             partial_evaluation.disposition,
-            "CORRECT_ABSTENTION_MEASUREMENT_INCOMPLETE",
+            "CORRECT_ABSTENTION_SUPPORT_INCOMPLETE",
         )
         tampered_partial = replace(
             partial_analysis, lower_bound=partial_analysis.lower_bound + 0.1,
