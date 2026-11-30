@@ -191,7 +191,7 @@ def extend_checkpoint_v2_manifest(
     if len(full_record_bytes) <= old_bytes:
         raise CheckpointRecoveryError("new segment must append at least one complete record")
     appended = full_record_bytes[old_bytes:]
-    if not appended.endswith(b"\\n"):
+    if not appended.endswith(b"\n"):
         raise CheckpointRecoveryError("appended segment must end at a complete JSONL record boundary")
     try:
         appended_rows = [json.loads(line) for line in appended.decode("utf-8").splitlines()]
