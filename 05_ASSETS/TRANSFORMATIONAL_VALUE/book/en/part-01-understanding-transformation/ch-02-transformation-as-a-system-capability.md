@@ -290,7 +290,9 @@ These questions guide the analysis without assuming that every identified capabi
 
 ### Limits of this notion
 
-Identifying a system's ability to perform a transformation does not yet determine which other transformations may be within its reach, how those possibilities vary with context or what changes when its conditions change. Nor does it establish that a transformation is desirable, authorised or valuable. These questions require further analysis and will be addressed progressively in subsequent chapters.
+Capability describes a system-level aptitude in relation to a class of actions or outcomes and the conditions that support it. Possibility, by contrast, is a more specific claim: it states that a particular transformation could be performed in a defined scenario if the specified conditions are met. That claim should be supported by the relevant capability and by examination of the conditions of the case; it does not mean that the transformation has been executed.
+
+Nor should the possibility of an individual transformation be confused with analysing the set of transformations within the system's reach. The latter requires a systematic examination of how technical, operational, relational and contextual conditions delimit that set. Chapter 3 will develop the concept of the space of accessible transformations and its analytical criteria. For now, the distinction is sufficient: capability is a system aptitude; possibility is a conditional claim about a particular transformation; accessibility is the contextual and systematic analysis of the set of transformations within the system's reach.
 
 ### Key idea
 
@@ -472,7 +474,7 @@ A transformation should be described by stating the system level at which it occ
 
 Throughout this chapter, we have examined system states, the transformations that can be described between them, the capabilities that support them, and the mechanisms and dependencies involved. These distinctions make it possible to address a fundamental question: the fact that a transformation is possible does not mean that it has taken place. Confusing the two leads to attributing to a system changes that were only within its capability, had been planned or were considered technically feasible.
 
-A possible transformation is one that the system could perform under a specified set of conditions. An executed transformation is one for which the relevant actions and operations have been carried out. To claim that the transformation has occurred, it is also necessary to examine the resulting state and the evidence that distinguishes it from the initial state. Possibility, execution and observed outcome are therefore different claims and require different grounds.
+A possible transformation is one that, on the basis of the relevant capability and under an explicit set of conditions, the system could perform in the scenario being considered. This is a conditional claim about a particular transformation, not an exhaustive account of all transformations within the system's reach. An executed transformation is one for which the relevant actions and operations have been carried out. To claim that the transformation has occurred, it is also necessary to examine the resulting state and the evidence that distinguishes it from the initial state. Possibility, execution and observed outcome are therefore different claims and require different grounds.
 
 ### From possibility to execution
 
@@ -550,7 +552,7 @@ The distinctions introduced throughout the chapter can be summarised as follows:
 - **Change, action, operation and transformation** are related but not equivalent. Change expresses a difference; action and operation describe activities; transformation identifies a system modification that can be analysed in terms of conditions and states.
 - **States and transitions** make it possible to describe how a system is situated and how it moves from one configuration to another. The description depends on the chosen scope, variables and time horizon.
 - **A transformation description** should make explicit the system and its scope, initial conditions, the modification being examined, the operation or process, the resulting state and the available evidence, including its limitations.
-- **The ability to transform** depends on the combination and coordination of resources, competencies, relationships and operating conditions. It cannot be reduced to the availability of isolated resources, nor does it imply that the capability is available or can be exercised in every circumstance.
+- **The ability to transform** is a system aptitude supported by the combination and coordination of resources, competencies, relationships and operating conditions. Possibility is a conditional claim about a particular transformation; accessibility, developed in Chapter 3, systematically analyses the set of transformations within the system's reach. None of these notions by itself implies execution.
 - **Mechanisms and dependencies** help explain how a transformation occurs and which contributions or conditions enable, condition or constrain it.
 - **Intention, anticipation, desirability and emergence** are distinct dimensions: they indicate, respectively, whether actors sought an outcome, whether they had anticipated it, how they assess it and whether a pattern arises from system interactions. They may combine and must be situated within a particular perspective and level of analysis.
 - **Levels and scales** matter: a modification in a component may be related to changes in a subsystem or the system as a whole, but such propagation should not be assumed. Spatial, functional and temporal scales must also be considered.
