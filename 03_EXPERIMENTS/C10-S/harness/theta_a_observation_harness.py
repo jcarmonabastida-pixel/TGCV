@@ -160,7 +160,8 @@ class ThetaAIntervalSealer:
                        "assigned_vector_sha256", "policy_fingerprint", "r_common_fingerprint",
                        "history_id", "history_version", "history_content_sha256",
                        "observation_id", "monitor_id", "monitor_version",
-                       "grid_id", "grid_version")
+                       "grid_id", "grid_version", "profile_config_id",
+                       "profile_config_version")
             if any(not isinstance(row[k], str) or not row[k] for k in strings):
                 raise ContractError("interval theta_A identity/version fields are mandatory")
             if type(row["assigned_arm"]) is not int or row["assigned_arm"] not in (0, 1):
@@ -221,6 +222,7 @@ class ThetaAIntervalSealer:
                 "r_common_sha256", "assigned_arm", "assignment_probability",
                 "assigned_vector_sha256", "policy_fingerprint", "r_common_fingerprint",
                 "history_ref", "history_id", "history_version", "history_content_sha256",
+                "profile_config_id", "profile_config_version",
             ))
             contract = units.setdefault(unit, {"assignment": assignment, "rows": []})
             if contract["assignment"] != assignment:
