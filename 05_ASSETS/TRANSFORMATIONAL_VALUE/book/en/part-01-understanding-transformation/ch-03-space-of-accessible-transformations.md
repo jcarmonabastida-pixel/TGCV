@@ -5,9 +5,9 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 0.9
+version: 1.0
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 authors: []
 reviewers: []
 summary: "Explains how to represent the transformations available for realisation by a system under specified conditions, and why accessibility, realisation, trajectory, outcome and value must remain distinct."
@@ -54,47 +54,13 @@ license: null
 
 # The Space of Accessible Transformations
 
-## Chapter purpose
-
-A system is not defined only by what it has done. It also matters which transformations it can perform under specified conditions, even if it has not yet performed them. This distinction makes it possible to study how a system's effective possibilities change and how those changes may relate to its subsequent trajectories.
-
-This chapter develops an analytical representation of those possibilities. It explains how to delimit candidate transformations, what it means for a transformation to be accessible, how an accessible space can change, and what can—and cannot—be inferred from such change.
-
-The central idea is simple but consequential: **an accessible transformation is not necessarily realised; a realised transformation does not necessarily produce a valuable outcome.**
-
-### Learning objectives
-
-By the end of this chapter, you should be able to:
-
-- distinguish candidate, accessible and realised transformations;
-- explain why accessibility depends on system state and relevant conditions;
-- interpret the accessible transformation space as an analytical representation rather than an independent cause;
-- describe changes in composition, expansion, contraction and substitution;
-- separate evidence about accessibility, realisation, trajectory, outcome and value;
-- recognise the limits of inferences drawn from bounded studies.
-
-## 1. Why look at transformations a system can access?
-
-Consider an organisation that has so far delivered a service only in person. It then introduces a digital platform, trains some of its staff, obtains permission to operate through another channel and adapts its processes. The organisation may continue serving customers in person. Yet its situation has changed: transformations that were not previously available under the same conditions may now be accessible. It may be able to serve customers remotely, coordinate distributed teams or provide certain services beyond its former operating hours. Whether each of these transformations is genuinely accessible depends on whether the specific conditions required for its realisation are satisfied. Having a platform or permission is not enough if the necessary capabilities, resources or operational integration are missing.
-
-If we observed only the activities actually performed, we could describe what the organisation had done. We would not fully capture the structural change: some transformations have become accessible.
-
-The distinction matters across many kinds of systems. Infrastructure may enable new forms of movement; a service network may make new financial operations accessible; a software system may acquire new functions; a person may develop capabilities that expand the tasks they can perform.
-
-In each case, two questions should be kept separate:
-
-1. Which transformations has the system actually realised?
-2. Which transformations are available for the system to realise under the conditions being considered, regardless of whether they are eventually realised?
-
-The second question is not a wish list or an unlimited catalogue of imaginable possibilities. It concerns transformations defined precisely enough for their accessibility to be assessed in relation to the system and its conditions.
-
-Studying this space describes a dimension of change that cannot be reduced to observed activity. It also helps avoid a common error: inferring what a system could do from what it eventually did. A realised transformation may provide relevant evidence, but it does not by itself describe all the alternatives that were available.
-
-## 2. From candidate transformations to accessible transformations
+## 3.1 From a catalogue of actions to a space of possibilities
 
 The starting point is a set of candidate transformations. We use \(\tau\) to denote a candidate: an identifiable change that could occur in the system. It must be specified clearly enough to ask what conditions would allow it to be realised.
 
 Not every imaginable transformation belongs in the analysis. The candidate universe is delimited according to the system under study, the research question and the required level of detail. The candidate universe must also be defined in terms of the system boundary, the time horizon and the granularity used to describe each transformation. These parameters determine which alternatives are included in the analysis and how they can be compared. In some cases, the relevant alternatives can be enumerated. In others, it may be sufficient to define a family of transformations and an explicit procedure for identifying which ones meet the accessibility conditions.
+
+## 3.2 Candidate transformations and accessible transformations
 
 A transformation is accessible when the relevant conditions for its realisation are satisfied. In the current analytical model, the space is represented as a function of system state and relevant conditions and constraints:
 
@@ -114,11 +80,41 @@ The predicate must be specified independently of downstream outcomes. It would b
 
 The predicate expresses an accessibility condition, but the available evidence may not allow it to be assessed conclusively. In practice, the analysis must distinguish between a transformation whose accessibility has been established, one whose inaccessibility has been established, and one whose status cannot be determined from the available information. The latter does not mean assigning the predicate a value of zero: it means that whether the condition is satisfied has not been established. Insufficient evidence must not automatically be interpreted as evidence that accessibility is absent.
 
-Accessibility may depend on several dimensions:
+## 3.3 Accessibility as conditional, contextual and time-dependent
+
+Accessibility is not an absolute property of a transformation considered independently of the system. It is assessed in relation to a particular state or configuration, contextual conditions, and relevant constraints and operational conditions. The same candidate transformation may therefore be accessible under one configuration and inaccessible under another.
+
+The temporal dimension is part of this assessment. Relevant conditions may change, and a transformation that is available now may cease to be available—or the reverse—when the system state, context or operating conditions change. The following sequence organises this temporal relationship without presupposing a universal dynamic:
+
+\[
+(S_t,C_t,L_t)\rightarrow T_{acc,t}
+\]
+
+\[
+T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
+\]
+
+\[
+(S_{t+1},C_{t+1},L_{t+1})\rightarrow T_{acc,t+1}
+\]
+
+This sequence provides an analytical organisation of observations, not a universal dynamic or a claim that every state transition results exclusively from a transformation realised within the system. Changes in context and external conditions may also modify the accessible space.
+
+To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
+
+## 3.4 Capability, resources, knowledge and operational readiness
 
 - **Capability and knowledge:** the system has the skills or knowledge required.
 - **Resources:** the necessary material, financial, energy or information resources are available.
+
+## 3.5 Permissions, authority, rules and institutional conditions
+
 - **Permission and authority:** rules and institutions permit the transformation.
+
+## 3.6 Technical feasibility versus practical accessibility
+
+Technical feasibility alone is not sufficient to establish that a transformation is practically accessible. The necessary operational and contextual conditions must also be in place.
+
 - **Technical conditions:** the necessary components, interfaces and infrastructure work together.
 - **Operational readiness:** the transformation can be carried out under the actual conditions of the case, not merely in theory.
 
@@ -126,45 +122,7 @@ These dimensions are neither a universal checklist nor an automatic formula. The
 
 For this reason, the accessibility criterion should be declared before examining outcomes. The analysis must explain what counts as a transformation, which conditions are necessary and how their fulfilment is determined.
 
-## 3. The accessible transformation space
-
-Once candidate transformations have been delimited and an accessibility criterion specified, we can represent the set—or structure—of transformations that are available for realisation by the system under the conditions being considered. We call this representation the **accessible transformation space**, denoted by \(T_{acc}\).
-
-The word *space* does not necessarily imply a geometric space or a collection that must be exhaustively enumerated. It refers to an analytical structure of delimited possibilities. Depending on the domain, that structure may be represented through sets, relations, functions, admissibility states or other suitable forms. A set-based representation identifies transformations as elements of \(T_{acc}\). However, membership alone may not capture all the relevant information. In some domains, relationships, dependencies, ordering constraints or other structural properties between transformations are also necessary to describe the accessible space adequately. The choice of representation should therefore reflect the analytical requirements of the domain and the question being addressed.
-
-Its content depends on three methodological decisions:
-
-1. **System boundary:** which elements and relationships belong to the unit being analysed.
-2. **Candidate transformation universe:** which changes are relevant to the question.
-3. **Accessibility rule:** which conditions must be satisfied for each transformation to be considered available.
-
-These decisions must be explicit and defensible. It will not always be possible to observe every relevant condition or identify every conceivable transformation. The absence of exhaustive enumeration does not automatically invalidate the analysis, but it requires the scope and excluded transformations to be stated.
-
-The accessible transformation space is a representation derived from system state and relevant conditions. It is not an additional force acting on the system, nor an independent ontological component. Its value lies in making analytically visible which changes are available under a particular configuration.
-
-Nor should it be confused with a general measure of capability. A system may have many accessible transformations in one domain and be severely constrained in another. Quantity, diversity, importance and distribution are different questions. Interpreting them requires understanding what each transformation means and the context in which it can be realised.
-
-## 4. Accessibility is not execution
-
-Consider a system for which four transformations, \(A\), \(B\), \(C\) and \(D\), are available. Their presence in its accessible space does not mean that any of them will necessarily be realised. The system may choose (B), take no action, postpone a decision or follow a different trajectory at another time.
-
-Five related but non-equivalent analytical levels should be kept distinct:
-
-1. **Accessibility:** which transformations are available under the specified conditions.
-2. **Realisation:** which transformation actually occurs.
-3. **Trajectory:** the observed sequence of realised transformations and successive states.
-4. **Outcome:** a specific consequence in the domain being considered.
-5. **Value:** an evaluation of that consequence against relevant criteria, actors and time horizons.
-
-No level should be defined retrospectively from the next. The observed realisation of a transformation provides evidence that it could be carried out under the specific conditions of that case. However, it does not automatically reconstruct the full space of alternatives or, by itself, demonstrate that the accessibility criterion has been correctly specified. Similarly, a favourable outcome does not by itself demonstrate that every preceding transformation was accessible or that a particular change in the accessible space caused the outcome.
-
-The distinction also works in the opposite direction. A transformation may be accessible but not realised because there is no demand, because a decision is deliberately made not to act, because of uncertainty or opportunity costs, or because the system prioritises another trajectory. Non-realisation does not necessarily show that the transformation was inaccessible.
-
-In some domains, it is also necessary to distinguish the **adoption or use** of a service or capability from its structural availability. The fact that infrastructure or a service is available does not mean that people or organisations will use it. Observed use may be relevant to the analysis of a trajectory or outcome, but it should not automatically be used to define which transformations were accessible.
-
-This separation avoids two symmetrical errors: treating every possibility as an action, and treating every observed action as if it exhausted the system's possibilities.
-
-## 5. How an accessible space can change
+## 3.7 Latent, newly accessible and no-longer-accessible transformations
 
 The accessible transformation space need not remain constant. It can change when the system's state or any relevant condition changes. Such change can be described along several dimensions, which are not necessarily mutually exclusive:
 
@@ -200,23 +158,23 @@ Where transformations can be identified consistently across time, it is useful t
 
 These are structural descriptions, not quality scores. The appropriate way to compare them depends on how transformation identities are defined in each domain. Different labels should not automatically be treated as different transformations, and identical labels do not guarantee semantic equivalence.
 
-## 6. Observing the dynamics of the transformation space
+## 3.8 Describing and comparing accessible transformation spaces
 
-To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
+Once candidate transformations have been delimited and an accessibility criterion specified, we can represent the set—or structure—of transformations that are available for realisation by the system under the conditions being considered. We call this representation the **accessible transformation space**, denoted by \(T_{acc}\).
 
-\[
-(S_t,C_t,L_t)\rightarrow T_{acc,t}
-\]
+The word *space* does not necessarily imply a geometric space or a collection that must be exhaustively enumerated. It refers to an analytical structure of delimited possibilities. Depending on the domain, that structure may be represented through sets, relations, functions, admissibility states or other suitable forms. A set-based representation identifies transformations as elements of \(T_{acc}\). However, membership alone may not capture all the relevant information. In some domains, relationships, dependencies, ordering constraints or other structural properties between transformations are also necessary to describe the accessible space adequately. The choice of representation should therefore reflect the analytical requirements of the domain and the question being addressed.
 
-\[
-T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
-\]
+Its content depends on three methodological decisions:
 
-\[
-(S_{t+1},C_{t+1},L_{t+1})\rightarrow T_{acc,t+1}
-\]
+1. **System boundary:** which elements and relationships belong to the unit being analysed.
+2. **Candidate transformation universe:** which changes are relevant to the question.
+3. **Accessibility rule:** which conditions must be satisfied for each transformation to be considered available.
 
-This sequence provides an analytical organisation of observations, not a universal dynamic or a claim that every state transition results exclusively from a transformation realised within the system. Changes in context and external conditions may also modify the accessible space.
+These decisions must be explicit and defensible. It will not always be possible to observe every relevant condition or identify every conceivable transformation. The absence of exhaustive enumeration does not automatically invalidate the analysis, but it requires the scope and excluded transformations to be stated.
+
+The accessible transformation space is a representation derived from system state and relevant conditions. It is not an additional force acting on the system, nor an independent ontological component. Its value lies in making analytically visible which changes are available under a particular configuration.
+
+Nor should it be confused with a general measure of capability. A system may have many accessible transformations in one domain and be severely constrained in another. Quantity, diversity, importance and distribution are different questions. Interpreting them requires understanding what each transformation means and the context in which it can be realised.
 
 Where transformations can be identified consistently across two points in time, change can be described using several indicators:
 
@@ -251,7 +209,7 @@ Some analyses also examine **potential one-step reach**: the set of structurally
 
 Cross-domain comparison requires an additional precaution. The same analytical structure may be usable in different systems without assuming that their specific transformations are equivalent. Consistency should be sought in the role played by the concepts—state, accessibility, realisation and successor state—not by imposing identical labels on different phenomena. Equivalence between mechanisms or effects must be established through domain-specific evidence.
 
-## 7. What bounded evidence shows—and what it does not
+### Bounded evidence: findings and scope
 
 The available evidence comes from distinct studies and analyses. It is not one combined test, and their sample sizes or scopes cannot be pooled. Each result addresses a different question.
 
@@ -269,9 +227,27 @@ The available evidence comes from distinct studies and analyses. It is not one c
 
 Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. They do not demonstrate a universal theory of transformation dynamics or resolve the relationship between accessibility and value.
 
-## 8. Limits, assumptions and open questions
+## 3.9 What accessibility does not imply: execution, adoption or value
 
-Analysing the accessible transformation space depends on decisions about representation, the conditions under which the system is observed, and the limits of the available evidence. These dimensions should be distinguished: an operationalisation limitation is not equivalent to a scientific refutation, and an open question should not be presented as an established result.
+Consider a system for which four transformations, \(A\), \(B\), \(C\) and \(D\), are available. Their presence in its accessible space does not mean that any of them will necessarily be realised. The system may choose (B), take no action, postpone a decision or follow a different trajectory at another time.
+
+Five related but non-equivalent analytical levels should be kept distinct:
+
+1. **Accessibility:** which transformations are available under the specified conditions.
+2. **Realisation:** which transformation actually occurs.
+3. **Trajectory:** the observed sequence of realised transformations and successive states.
+4. **Outcome:** a specific consequence in the domain being considered.
+5. **Value:** an evaluation of that consequence against relevant criteria, actors and time horizons.
+
+No level should be defined retrospectively from the next. The observed realisation of a transformation provides evidence that it could be carried out under the specific conditions of that case. However, it does not automatically reconstruct the full space of alternatives or, by itself, demonstrate that the accessibility criterion has been correctly specified. Similarly, a favourable outcome does not by itself demonstrate that every preceding transformation was accessible or that a particular change in the accessible space caused the outcome.
+
+The distinction also works in the opposite direction. A transformation may be accessible but not realised because there is no demand, because a decision is deliberately made not to act, because of uncertainty or opportunity costs, or because the system prioritises another trajectory. Non-realisation does not necessarily show that the transformation was inaccessible.
+
+In some domains, it is also necessary to distinguish the **adoption or use** of a service or capability from its structural availability. The fact that infrastructure or a service is available does not mean that people or organisations will use it. Observed use may be relevant to the analysis of a trajectory or outcome, but it should not automatically be used to define which transformations were accessible.
+
+This separation avoids two symmetrical errors: treating every possibility as an action, and treating every observed action as if it exhausted the system's possibilities.
+
+### Assumptions and representation decisions
 
 ### Representation and operationalisation decisions
 
@@ -299,7 +275,7 @@ Analysing the accessible transformation space depends on decisions about represe
 
 These limitations do not make the concept unusable. They define the conditions under which it can be applied rigorously, delimit the inferences supported by the available evidence and identify the additional research that would be needed.
 
-## 9. Synthesis and reflection
+## 3.10 Chapter synthesis and reflection questions
 
 The accessible transformation space represents which transformations are available for realisation by a system under a specified state and set of conditions. It is derived from the relevant system configuration and an explicit accessibility criterion; it is neither an independent cause nor an unlimited list of imaginable possibilities.
 
