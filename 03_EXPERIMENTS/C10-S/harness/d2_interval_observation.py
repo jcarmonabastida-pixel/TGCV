@@ -81,6 +81,13 @@ class D2IntervalObservationRecord:
     grid_id: str
     grid_version: str
     temporal_resolution: str = "INTERVAL_LEVEL"
+    enabled_observed: bool | None = None
+    admission_behavior_observed: str | None = None
+    profile_value_observed: str | None = None
+    enabled_status: str = "MISSING"
+    admission_status: str = "MISSING"
+    profile_status: str = "MISSING"
+    censoring_status: str = "NOT_CENSORED"
 
 
 @dataclass(frozen=True)
@@ -178,6 +185,13 @@ def compose_d2_interval_s3_records(
                 monitor_id=observation.monitor_id,
                 monitor_version=observation.monitor_version,
                 grid_id=observation.grid_id, grid_version=observation.grid_version,
+                enabled_observed=observation.enabled_observed,
+                admission_behavior_observed=observation.admission_behavior_observed,
+                profile_value_observed=observation.profile_value_observed,
+                enabled_status=observation.enabled_status,
+                admission_status=observation.admission_status,
+                profile_status=observation.profile_status,
+                censoring_status=observation.censoring_status,
             ))
     return tuple(records)
 
@@ -319,6 +333,32 @@ class D2IntervalSealer:
                 raise ContractError("D2 realized assignment probability does not match assigned Z")
             if row["coverage_mode"] != "CONTINUOUS_EVENT_COVERAGE":
                 raise ContractError("strict V_cont requires continuous event coverage declaration")
+            vector_values = (
+                row["enabled_observed"], row["admission_behavior_observed"], row["profile_value_observed"],
+            )
+            vector_statuses = (row["enabled_status"], row["admission_status"], row["profile_status"])
+            vector_allowed = (
+                (True, False), ("ADMIT", "NO_ADMISSION"), ("STANDARD", "READ_ONLY", "DISABLED"),
+            )
+            for vector_value, vector_status, allowed_values in zip(vector_values, vector_statuses, vector_allowed):
+                if vector_status not in ("OBSERVED", "MISSING", "CENSORED"):
+                    raise ContractError("invalid D2 interval vector-channel status")
+                if (vector_status == "OBSERVED") != (vector_value is not None):
+                    raise ContractError("D2 interval vector-channel value/status mismatch")
+                if vector_value is not None and vector_value not in allowed_values:
+                    raise ContractError("invalid D2 interval vector-channel value")
+            vector_available = all(status == "OBSERVED" for status in vector_statuses[:2])
+            derived_compliance = (
+                (row["enabled_observed"] is True and row["admission_behavior_observed"] == "ADMIT")
+                or (row["enabled_observed"] is False and row["admission_behavior_observed"] == "NO_ADMISSION")
+            ) if vector_available else None
+            if row["observed_compliance"] != derived_compliance:
+                raise ContractError("D2 interval compliance must derive from observed vector channels")
+            if row["observation_status"] != ("OBSERVED" if vector_available else "MISSING"):
+                raise ContractError("D2 aggregate observation status disagrees with vector availability")
+            expected_censoring = "CENSORED" if "CENSORED" in vector_statuses else "NOT_CENSORED"
+            if row["censoring_status"] != expected_censoring:
+                raise ContractError("D2 censoring status must remain distinct from missingness")
             if row["observation_status"] not in ("OBSERVED", "MISSING"):
                 raise ContractError("invalid D2 interval observation status")
             value = row["observed_compliance"]
