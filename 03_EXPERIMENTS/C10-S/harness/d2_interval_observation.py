@@ -110,6 +110,8 @@ class D2IntervalEvidenceCandidate:
     assignment_mechanism_id: str = ""
     assignment_mechanism_version: str = ""
     q_x_sha256: str = ""
+    kernel_sha256: str = ""
+    measurement_mode: str = ""
 
 
 @dataclass(frozen=True)
@@ -221,6 +223,8 @@ def candidate_from_d2_interval_records(
     assignment_mechanism_id: str = "",
     assignment_mechanism_version: str = "",
     q_x_sha256: str = "",
+    kernel_sha256: str = "",
+    measurement_mode: str = "",
 ) -> D2IntervalEvidenceCandidate:
     """Build S3 evidence; empty observations require a complete external context.
 
@@ -240,6 +244,8 @@ def candidate_from_d2_interval_records(
             "assignment_mechanism_id": first.assignment_mechanism_id,
             "assignment_mechanism_version": first.assignment_mechanism_version,
             "q_x_sha256": first.q_x_sha256,
+            "kernel_sha256": first.kernel_sha256,
+            "measurement_mode": first.measurement_mode,
             "interval_bounds": tuple(
                 (row.interval_start, row.interval_end)
                 for row in sorted(records, key=lambda x: x.interval_index)
@@ -256,6 +262,8 @@ def candidate_from_d2_interval_records(
         assignment_mechanism_id = assignment_mechanism_id or inferred["assignment_mechanism_id"]
         assignment_mechanism_version = assignment_mechanism_version or inferred["assignment_mechanism_version"]
         q_x_sha256 = q_x_sha256 or inferred["q_x_sha256"]
+        kernel_sha256 = kernel_sha256 or inferred["kernel_sha256"]
+        measurement_mode = measurement_mode or inferred["measurement_mode"]
     if not run_id:
         raise ContractError("D2 interval evidence requires an explicit run identity")
     return D2IntervalEvidenceCandidate(
@@ -263,7 +271,7 @@ def candidate_from_d2_interval_records(
         expected_unit_history_refs, expected_unit_assignments,
         grid_id, grid_version, monitor_id, monitor_version, interval_bounds,
         assignment_bundle_sha256, assignment_mechanism_id,
-        assignment_mechanism_version, q_x_sha256,
+        assignment_mechanism_version, q_x_sha256, kernel_sha256, measurement_mode,
     )
 
 
@@ -282,6 +290,7 @@ class D2IntervalSealer:
             and candidate.assignment_bundle_sha256
             and candidate.assignment_mechanism_id
             and candidate.assignment_mechanism_version and candidate.q_x_sha256
+            and candidate.kernel_sha256 and candidate.measurement_mode
         ):
             raise ContractError("zero-row D2 evidence requires full roster, assignment, grid, monitor and interval context")
         seen_ids = set()
@@ -374,8 +383,6 @@ class D2IntervalSealer:
             expected_censoring = "CENSORED" if "CENSORED" in vector_statuses else "NOT_CENSORED"
             if row["censoring_status"] != expected_censoring:
                 raise ContractError("D2 censoring status must remain distinct from missingness")
-            if row["observation_status"] not in ("OBSERVED", "MISSING"):
-                raise ContractError("invalid D2 interval observation status")
             value = row["observed_compliance"]
             if (row["observation_status"] == "OBSERVED") != (type(value) is bool):
                 raise ContractError("only OBSERVED D2 interval rows may carry point compliance")
@@ -507,6 +514,19 @@ class D2IntervalSealer:
             or not measurement_modes.issubset({"IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"})
         ):
             raise ContractError("D2 interval evidence must bind one explicit measurement mode")
+        if normalised:
+            inferred_kernel = next(iter(kernel_hashes))
+            inferred_mode = next(iter(measurement_modes))
+            if ((candidate.kernel_sha256 and candidate.kernel_sha256 != inferred_kernel)
+                    or (candidate.measurement_mode and candidate.measurement_mode != inferred_mode)):
+                raise ContractError("D2 candidate S3 kernel/mode context differs from observed rows")
+            kernel_sha256, measurement_mode = inferred_kernel, inferred_mode
+        else:
+            kernel_sha256, measurement_mode = candidate.kernel_sha256, candidate.measurement_mode
+        if (len(kernel_sha256) != 64
+                or any(char not in "0123456789abcdef" for char in kernel_sha256)
+                or measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED")):
+            raise ContractError("D2 evidence requires a valid joint-kernel hash and explicit measurement mode")
         if "IDEAL_PERFECT_COMPLETE" in measurement_modes and any(
             row["observation_status"] != "OBSERVED"
             or row["enabled_status"] != "OBSERVED"
@@ -532,8 +552,8 @@ class D2IntervalSealer:
             "q_x_sha256": assignment_context[3],
             "interval_count_per_unit": len(common_bounds),
             "interval_bounds": tuple(common_bounds),
-            "kernel_sha256": next(iter(kernel_hashes)) if kernel_hashes else None,
-            "measurement_mode": next(iter(measurement_modes)) if measurement_modes else None,
+            "kernel_sha256": kernel_sha256,
+            "measurement_mode": measurement_mode,
         }
         return SealedD2IntervalEvidence(
             candidate.run_id, tuple(normalised), manifest,
@@ -595,8 +615,13 @@ class D2ObservedIntervalLaneResult:
              row.probability_z0, row.probability_z1)
             for row in self.assignments.assignments
         ))
+        kernel_hashes = {row.kernel_sha256 for row in self.interval_records}
+        measurement_modes = {row.measurement_mode for row in self.interval_records}
         if (
-            manifest.get("unit_count") != len(record_units)
+            len(kernel_hashes) != 1 or len(measurement_modes) != 1
+            or manifest.get("kernel_sha256") != next(iter(kernel_hashes))
+            or manifest.get("measurement_mode") != next(iter(measurement_modes))
+            or manifest.get("unit_count") != len(record_units)
             or manifest.get("row_count") != len(self.interval_records)
             or manifest.get("expected_unit_count") != len(expected_units)
             or manifest.get("missing_unit_ids") != expected_missing
