@@ -134,7 +134,7 @@ Either retain *functional scale* and explicitly define it as a functional dimens
 
 | Finding | Decision | Integration | Verification |
 |---|---|---|---|
-| CR-01 | Option C adopted by author | Integrated in ES, EN, TOC and §2.9 | Pending post-write retrieval |
+| CR-01 | Option C adopted by author | Integrated in ES, EN, TOC and §2.9 | Verified by post-write retrieval on 2026-11-30 |
 | CR-02 | Editorial clarification proposed | Not started | Not applicable |
 | CR-03 | Author confirmation recommended | Not started | Not applicable |
 
@@ -151,6 +151,6 @@ This record establishes that the initial section-by-section review has produced 
 
 **Conceptual rule applied:** intention, anticipation and desirability are independent dimensions; emergence concerns the system-interaction explanation of a pattern and is not a substitute for any of those dimensions.
 
-**Integration scope:** §2.6 in Spanish and English; §2.9 synthesis and reflection questions in both languages; Chapter 2 §2.6 entry in the Detailed TOC.
+**Integration scope:** §2.6 in Spanish and English; §2.9 synthesis and reflection questions in both languages; Chapter 2 §2.6 entry in the Detailed TOC. Spanish follow-up correction commit: `9230a4b8e98f4a4f605dfc1651a5f0af422ae04c`.
 
-**Post-write verification:** pending retrieval of all four updated source files. This record will be updated with their resulting blob SHAs after verification.
+**Post-write verification:** retrieved and checked after writing. Verified blob SHAs: Spanish manuscript `d40a987ae89645080896e6929c892c214d529e7a` (including final reflection-question correction recorded in the next commit); English manuscript `3b05c120833e2ddc39e4200ddac5795cef8b15ee`; Detailed TOC `ed26bf528eb8400ba9b851da60f5bb0551cd9cf3`. The Spanish reflection question was then aligned in a follow-up commit and retrieved again.
