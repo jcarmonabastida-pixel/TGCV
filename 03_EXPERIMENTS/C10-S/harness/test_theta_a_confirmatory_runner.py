@@ -507,6 +507,37 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             self.assertEqual(segments[1]["source_commit"], "b" * 40)
             self.assertEqual(segments[1]["provenance_kind"], "RECOVERY_IMPLEMENTATION")
 
+            # A subsequent runner commit must be able to consume the v2 checkpoint.
+            third_output = root / "third-attempt"
+            with (
+                mock.patch.dict("os.environ", {"GITHUB_SHA": "c" * 40}),
+                mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
+                           return_value=(design, assignments, {}, identity)),
+                mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
+                           return_value=binding),
+                mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
+                mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
+                           return_value={"theta_a_confidence_level": 0.95}),
+                mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate",
+                           side_effect=AssertionError("complete v2 resume must not execute assignments")),
+                mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
+            ):
+                third_result = run_confirmatory_partition(
+                    "unused-bank.zip", third_output,
+                    world_family_id="THETA_A_INTERACTION_BASE_V1",
+                    outer_world_id="outer-000000",
+                    execution_authorized=True,
+                    decision_binding_path="unused-sidecar.json",
+                    resume_dir=resumed_output,
+                )
+            self.assertEqual(third_result["records"], 6)
+            self.assertEqual(third_result["resumed_record_count"], 6)
+            third_checkpoint = json.loads(
+                next(third_output.glob("checkpoint-manifest-*.json")).read_text(encoding="utf-8")
+            )
+            self.assertEqual(third_checkpoint["schema"], "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-2")
+            self.assertEqual(len(third_checkpoint["execution_segments"]), 2)
+
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
             run_confirmatory_partition(
