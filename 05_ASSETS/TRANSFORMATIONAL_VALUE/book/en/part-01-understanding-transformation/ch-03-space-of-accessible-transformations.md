@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.4
+version: 1.5
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -162,13 +162,23 @@ Accessibility is assessed for a specific transformation under specified conditio
 
 ## 3.6 Technical feasibility versus practical accessibility
 
-Technical feasibility alone is not sufficient to establish that a transformation is practically accessible. The necessary operational and contextual conditions must also be in place.
+Technical feasibility addresses a bounded question: whether a transformation can be performed according to the technical principles, components, interfaces and constraints being considered. Practical accessibility asks a broader question: whether the system can draw on that transformation under the specific state, contextual, resource, operational and authority conditions that have been defined.
 
-- **Technical conditions:** the necessary components, interfaces and infrastructure work together.
+A solution may be technically feasible in the abstract yet remain beyond the system's reach at the time being assessed. It may require equipment that is unavailable, personnel with specific competencies, coordination with other actors, a time window that has passed, or permissions that have not yet been obtained. In such cases, the limitation does not necessarily refute technical feasibility; it shows that not all conditions required for practical accessibility are present.
 
-These dimensions are neither a universal checklist nor an automatic formula. Their relevance depends on the transformation and the system. An option may be technically feasible but not practically accessible because authorisation, coordination, resources or time are missing. Conversely, a transformation may be available even though the system has not yet selected it.
+Conversely, accessibility does not require that a transformation has already been selected, planned or executed. A transformation may be within the system's reach even when nobody has decided to use it. The assessment must remain independent of subsequent choice and observed outcomes, as established in §3.2.
 
-For this reason, the accessibility criterion should be declared before examining outcomes. The analysis must explain what counts as a transformation, which conditions are necessary and how their fulfilment is determined.
+To avoid confusion, at least the following dimensions should be examined:
+
+- **Technical feasibility:** the components, interfaces and infrastructure can jointly perform the described operation within the relevant technical specifications and limits.
+- **Availability of capabilities and resources:** the required competencies, knowledge and means can be mobilised when needed (§3.4).
+- **Operational readiness:** procedures, coordination, activity sequencing, maintenance and safety conditions make it possible to carry out the transformation in the specific case (§3.4).
+- **Permission and authority:** access rights, authorisations and applicable rules permit the transformation (§3.5).
+- **Contextual and temporal conditions:** external dependencies, environmental conditions and the relevant time window are compatible with the transformation.
+
+Not every dimension has the same relevance in every domain. Nor do they form a universal checklist that can be applied without adaptation. The analysis should justify which conditions are necessary for each candidate transformation and what criterion is used to assess their fulfilment. If a relevant condition has not been investigated or the evidence is insufficient, the assessment should remain undetermined rather than assuming that the condition is either met or absent.
+
+The distinction can be summarised as follows: technical feasibility is one dimension of the assessment; practical accessibility depends on the concurrence of the necessary conditions defined for the system and transformation under consideration. Confusing the two can lead either to overestimating the system's actual possibilities or to dismissing options that could become accessible under different conditions.
 
 ## 3.7 Latent, newly accessible and no-longer-accessible transformations
 
@@ -294,8 +304,6 @@ The distinction also works in the opposite direction. A transformation may be ac
 In some domains, it is also necessary to distinguish the **adoption or use** of a service or capability from its structural availability. The fact that infrastructure or a service is available does not mean that people or organisations will use it. Observed use may be relevant to the analysis of a trajectory or outcome, but it should not automatically be used to define which transformations were accessible.
 
 This separation avoids two symmetrical errors: treating every possibility as an action, and treating every observed action as if it exhausted the system's possibilities.
-
-### Assumptions and representation decisions
 
 ### Representation and operationalisation decisions
 
