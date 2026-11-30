@@ -166,13 +166,6 @@ La tabla no constituye un modelo hidráulico ni demuestra que la reconfiguració
 
 Un estado es una descripción selectiva y situada de la condición de un sistema; una transición expresa el paso entre dos estados comparables. Distinguir ambos conceptos permite describir qué ha cambiado sin confundir la observación con su explicación causal. La siguiente sección utilizará esta base para especificar con mayor precisión las condiciones iniciales, la operación y el estado resultante de una transformación.
 
-## Referencias
-
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
-
-Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.
 
 ## 2.3 Descripción de transformaciones: condiciones iniciales, operación y estado resultante
 
@@ -238,3 +231,11 @@ Tampoco permite inferir automáticamente que la transformación fuera accesible 
 ### Idea clave
 
 Una transformación se describe comparando condiciones iniciales y estado resultante, e identificando la modificación y la operación relacionada con ella. Separar lo previsto, lo ejecutado y lo observado evita confundir intención, actividad y resultado, y hace explícitos los límites de la información disponible. La siguiente sección aborda las capacidades del sistema y la posibilidad de realizar transformaciones.
+
+## Referencias
+
+- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
+- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
+
+Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.
