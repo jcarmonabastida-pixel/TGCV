@@ -52,8 +52,13 @@ def rehearse(archive, sidecar, audit_path, artifact_root, output_root):
             record_path = resume_dir / f"replicate-records-{suffix}.jsonl"
             if not record_path.is_file():
                 raise RuntimeError(f"missing real checkpoint records for {suffix}")
+            # The artifact may contain a trailing, uncommitted tail. Recovery
+            # must use only the byte prefix committed by the checkpoint manifest.
+            committed_bytes = record_path.read_bytes()[:partition["committed_prefix_bytes"]]
+            if hashlib.sha256(committed_bytes).hexdigest() != partition["committed_prefix_sha256"]:
+                raise RuntimeError(f"{suffix}: committed prefix hash differs from the read-only audit")
             committed_rows = [
-                json.loads(line) for line in record_path.read_text(encoding="utf-8").splitlines()
+                json.loads(line) for line in committed_bytes.decode("utf-8").splitlines()
                 if line.strip()
             ]
             committed_keys = {
@@ -81,7 +86,7 @@ def rehearse(archive, sidecar, audit_path, artifact_root, output_root):
             if len(committed_keys) != partition["committed_record_count"]:
                 raise RuntimeError(f"{suffix}: committed prefix count changed during rehearsal")
             output_records = output_dir / f"replicate-records-{suffix}.jsonl"
-            if not output_records.is_file() or output_records.read_bytes() != record_path.read_bytes():
+            if not output_records.is_file() or output_records.read_bytes() != committed_bytes:
                 raise RuntimeError(f"{suffix}: runner did not preserve the exact committed prefix in its isolated output")
             output_checkpoint = output_dir / f"checkpoint-manifest-{suffix}.json"
             manifest = json.loads(output_checkpoint.read_text(encoding="utf-8"))
