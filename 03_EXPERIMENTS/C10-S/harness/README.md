@@ -1036,3 +1036,50 @@ Regression definitions assert registry exhaustiveness, denominator/applicability
 - **Manifest binding:** profile `EP-02-INTEGRATED-SYNTHETIC-CONTRACTS`; event `workflow_dispatch`; explicit confirmation `true`; scope is exactly the sixteen-module suite and clean replay.
 - **Audit limitation:** the manifest inventories 43 materialized files with SHA-256 identities but records each file's individual consumption as `not_observed`. This is not evidence that each listed source file was independently consumed by the test process.
 - **Boundary:** technical software-contract validation only. No calibration/evaluation bank, Monte Carlo calibration, or scientific experiment was run. The five-scenario roster remains `NOT_FROZEN`; N/M/R and precision/MCSE targets remain unselected. No C10 scientific status or claim is changed.
+
+
+## Current reconciliation — direct-g_A theta_A path and provisional N (2026-11-30)
+
+This section reconciles earlier implementation snapshots above; it does not erase their historical scope.
+
+### Harness boundary clarification
+
+The Gate 87–88 warning that `vcont_integrated_harness.py` has no `theta_a_truth` remains correct for that separate integrated V_cont / ITT-Z / ITT-G harness. The legacy `focal_harness.py` and P178 focal-attribution fields also remain a separate historical contract. Neither is the current direct-`g_A` theta_A implementation.
+
+The later direct-`g_A` path is implemented separately through:
+
+- `theta_a_calibration_dgp.py`: versioned five-scenario DGP factory; creates the synthetic world, D2 potentials, functional EventHistory inputs, direct-`g_A` policy histories, and calls `materialize_c10s_complete_world_from_dgp(...)`.
+- `c10s_world_pipeline.py`: composes the world, D2/ΔT_acc*/Reach/trajectory, reserved `ThetaAVContTruthBundle`, policy assignment, realized EventHistory selection, S3, Sealer, observation-only Analyzer and independent Evaluator.
+- `theta_a_analyzer.py` / `theta_a_evaluator.py`: estimate the direct-policy `THETA_A_QX_GA_RCOMMON_VCONT` contrast from sealed interval evidence and independently adjudicate it against reserved truth.
+
+Accordingly, the earlier statement that the first complete-world composition entrypoint was not yet a self-contained DGP runner / still POINT_SAMPLE describes an earlier source snapshot. It is superseded for the direct-`g_A` path by the later DGP entrypoint and interval-level S3 route. The separate `vcont_integrated_harness.py` statement is not superseded and must not be conflated with this path.
+
+### Bounded integration evidence
+
+EP-02 Run 880 (2026-11-30; commit `2ba8871dafde89da1943e052e3e2fb09073409e4`) passed the exact sixteen-module suite and clean replay: 335/335 tests in each. The suite includes `test_c10s_world_pipeline_integration`, `test_theta_a_calibration_protocol`, `test_theta_a_analyzer`, and `test_theta_a_evaluator`.
+
+In particular, the integration tests include:
+- `test_five_scenario_candidate_roster_runs_complete_world_nmr_capture`: all five candidate scenarios are materialized through the DGP/world pipeline and captured through Analyzer/Evaluator; the test fixture uses N=32, M=2, R=2 and checks the four identified truths (+0.5, 0, -0.5, 0) plus the reserved 0.25 truth for the structurally nonidentified case, including correct abstention.
+- `test_two_stage_inference_is_wired_through_complete_world_and_evaluator`: the optional Hoeffding interval is wired through the complete-world path and independently reconstructed by the Evaluator.
+- `test_dgp_world_flows_through_realized_interval_evidence_and_reserved_oracle`: the DGP-generated world flows through realized interval evidence and reserved truth.
+
+These are software-contract/integration tests. They do not constitute calibration, empirical coverage validation, a confirmatory scientific run, or evidence that the causal hypothesis is true. Run 880 did not execute a production N=738 design.
+
+### Accepted provisional dimensioning decision
+
+The user accepted the following design target on 2026-11-30:
+
+- Confidence level: 95% (α=0.05).
+- Target Hoeffding radius: at most ±0.20 for the identified direct-`g_A` scenarios.
+- Unit count: N=738 per synthetic world/scenario, **738 total units across both randomized arms**, not 738 per arm.
+- The fifth, structurally nonidentified scenario uses the same N=738 for comparability, but its inferential interval remains disabled and it must produce the declared structural-support abstention.
+
+For the current four identified DGP profiles, `q_i=1/N` and history-specific `p_i=0.5`. The implemented two-stage bounded HT interval therefore has
+
+`r_N = sqrt(8 * ln(40) / N)`;
+
+N=738 is the smallest integer satisfying `r_N <= 0.20` under those conditions. This is a conservative finite-sample bound conditional on the explicit unit-independence/no-interference assumption, fixed q_X weights, correct propensities, complete interval observation and the declared binary [0,1] outcome. The scenario contract declares the independence basis; this is a DGP/model assumption, not an empirical finding.
+
+The fifth scenario is structurally NOT_IDENTIFIED; `theta_a_pipeline_inference_options(...)` intentionally suppresses its point-estimation interval. N=738 is retained only for comparable world size.
+
+This decision does **not** freeze the five-scenario roster or the complete confirmatory design. M, R, any outer-world MCSE target, calibration/evaluation banks and the final preflight remain open. The N=32/M=2/R=2 values above are test fixtures only. No seed bank, calibration, Monte Carlo or scientific execution is authorized by this record.
