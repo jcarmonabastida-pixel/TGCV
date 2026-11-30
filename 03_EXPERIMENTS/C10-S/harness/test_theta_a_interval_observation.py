@@ -109,7 +109,7 @@ class IntervalObservationTests(unittest.TestCase):
         config = self._config_for(self.history, emitted=emitted)
         records = project_interval_s3(self.history, self.grid, config, seed=3)
         self.assertEqual([row.observed_compliance for row in records], [True, True])
-        self.assertEqual(records[0].admission_behavior_observed, "ADMIT")
+        self.assertEqual(records[0].admission_behavior_observed, ("ADMIT", "ADMIT", "ADMIT"))
         self.assertFalse(hasattr(records[0], "truth_sequence"))
 
     def test_joint_kernel_preserves_temporal_and_cross_signal_dependence(self):
