@@ -282,7 +282,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             )
             output = root / "result"
             write_result_package(
-                output, self._design(), (), (), (), {"decisions": []}, {}, 0.0,
+                output, self._design(), (), (), (), {"decisions": []},\n                {"artifact_payload": {"sha256": EXPECTED_BANK_PAYLOAD_SHA256}}, 0.0,
                 base_world_bundle_materializations=6,
                 decision_binding=binding,
             )
