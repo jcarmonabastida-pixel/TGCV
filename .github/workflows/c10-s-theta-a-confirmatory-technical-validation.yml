@@ -16,7 +16,7 @@ jobs:
       - run: echo "Workflow registered. No preflight or scientific execution on push."
 
   preflight:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
     name: Verify confirmatory setup (read-only)
     runs-on: ubuntu-latest
     timeout-minutes: 20
