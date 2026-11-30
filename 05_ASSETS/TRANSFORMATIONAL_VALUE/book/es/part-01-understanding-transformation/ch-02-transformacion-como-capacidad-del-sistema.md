@@ -112,3 +112,63 @@ Cambio, acción, operación y transformación no son términos intercambiables. 
 - Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
 
 Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.
+
+## 2.2 Estados y transiciones
+
+### Describir un sistema mediante estados
+
+Para comprender cómo cambia un sistema conviene disponer de una descripción de su situación en un momento o intervalo determinado. En este capítulo llamaremos *estado* a esa descripción, construida a partir de las propiedades, condiciones, relaciones y configuraciones que resultan relevantes para el análisis.
+
+Un estado no es una representación completa de todo lo que existe en el sistema. Es una selección explícita de aspectos que permite responder a una pregunta. En una red de suministro de agua, por ejemplo, puede interesar describir qué depósitos están operativos, qué bombas se encuentran disponibles, cómo están configuradas determinadas válvulas, qué caudales circulan y qué niveles de presión se observan. Para estudiar otro problema podrían ser relevantes otras propiedades, como la calidad del agua, el consumo energético o la condición de mantenimiento.
+
+Por tanto, la descripción de un estado depende del propósito, de los límites del sistema y del nivel de detalle elegido. Dos descripciones pueden ser compatibles aunque no incluyan exactamente las mismas variables, siempre que indiquen qué aspectos cubren y no oculten diferencias importantes para la cuestión examinada.
+
+### De un estado a otro: la transición
+
+Una *transición* es el paso de una situación descrita como estado a otra situación descrita con criterios comparables. Permite expresar que una o varias propiedades, relaciones o configuraciones han cambiado entre una situación inicial y otra posterior.
+
+En la red de suministro, un estado inicial podría describir una ruta principal en servicio, una válvula abierta y un determinado patrón de presión. Tras una incidencia en una conducción, la red puede pasar a una situación en la que esa ruta queda aislada y el caudal se distribuye por una ruta alternativa. La comparación entre ambos estados permite identificar qué ha cambiado en la configuración y en las condiciones de operación.
+
+La transición describe la relación entre las situaciones comparadas; no explica automáticamente por qué se produjo. Para explicar una transición será necesario investigar las acciones, operaciones, mecanismos y condiciones que intervinieron. Una secuencia temporal por sí sola no demuestra causalidad.
+
+### Estados, observaciones y modelos
+
+Es importante distinguir el estado del sistema de la información disponible sobre él. El estado se refiere a la situación del sistema según la descripción adoptada; una observación es un dato, señal, registro o testimonio utilizado para conocer algún aspecto de esa situación. Las observaciones pueden ser incompletas, indirectas, tardías o inciertas.
+
+Por ejemplo, un sensor puede registrar una presión inferior a la esperada. Ese registro aporta evidencia sobre una propiedad del estado de la red, pero no describe por sí solo el estado completo ni identifica la causa de la presión observada. Puede ser necesario contrastarlo con otros sensores, registros de operación, inspecciones o información sobre la demanda.
+
+En consecuencia, no debe confundirse un estado desconocido con un estado en el que una propiedad tenga valor cero. Si no se dispone de una medición fiable del nivel de un depósito, lo correcto es señalar que ese dato no está determinado, no asumir que el depósito está vacío. La calidad y cobertura de la información condicionan lo que puede afirmarse sobre los estados y las transiciones.
+
+### La escala temporal y el nivel de descripción
+
+Las transiciones pueden describirse en distintas escalas temporales. Algunas se producen de forma abrupta, como el cierre de una válvula tras detectar una rotura. Otras se desarrollan gradualmente, como la reducción progresiva del nivel de un depósito o el deterioro de una conducción. También puede haber cambios que solo se aprecian al comparar periodos más largos.
+
+La elección del intervalo de observación afecta a lo que se identifica como estado y transición. Si se observa una red cada pocos segundos, pueden distinguirse variaciones breves de presión y respuestas de control. Si se comparan estados al inicio y al final de una jornada, muchas de esas variaciones intermedias pueden quedar resumidas en una descripción agregada. Ninguna escala es universalmente correcta: debe ser adecuada al fenómeno y a la pregunta.
+
+También importa el nivel del sistema considerado. Una transición en un componente —por ejemplo, el cambio de posición de una válvula— puede no alterar de manera apreciable el estado global del servicio. En cambio, la combinación de varias transiciones locales puede modificar la configuración de una zona completa de la red. Es necesario especificar si se está describiendo un elemento, un subsistema o el sistema de interés en su conjunto.
+
+### Una transición puede tener distintos desencadenantes
+
+Una transición puede estar asociada a una acción deliberada, a una operación ordinaria, a una perturbación externa o a la interacción de varios factores. Puede haber sido prevista o no, y sus efectos pueden coincidir solo parcialmente con lo esperado.
+
+En la red de suministro, el paso a una configuración alternativa puede resultar de una decisión operativa planificada para realizar mantenimiento. También puede ser una respuesta automática ante una caída de presión o una consecuencia no planificada de una avería. En los tres casos se comparan estados y se identifica una transición, pero la explicación de cómo se produjo será diferente.
+
+Además, un sistema puede experimentar varias transiciones simultáneas o encadenadas. Mientras una válvula cambia de posición, una bomba puede modificar su régimen y el nivel de un depósito puede seguir descendiendo. Para analizar estas situaciones conviene distinguir las transiciones relevantes sin asumir que existe una única causa o un único orden simple.
+
+### Representar una comparación de estados
+
+Una comparación útil debe indicar, al menos, qué sistema o parte se describe, qué propiedades se consideran, cuándo se refiere cada descripción y qué diferencias se han identificado. La siguiente tabla ilustra una comparación simplificada de la red de suministro:
+
+| Aspecto observado | Estado inicial | Estado posterior |
+|---|---|---|
+| Ruta principal | En servicio | Aislada por una incidencia |
+| Ruta alternativa | Disponible, sin conducir el caudal considerado | En servicio |
+| Configuración de válvulas | Configuración habitual | Configuración reorientada |
+| Distribución del caudal | Ruta principal | Ruta alternativa |
+| Presión en la zona afectada | Dentro del intervalo operativo observado | En recuperación tras la reconfiguración |
+
+La tabla no constituye un modelo hidráulico ni demuestra que la reconfiguración haya sido suficiente para restablecer el servicio. Es una representación didáctica que hace explícitas algunas diferencias entre dos situaciones. Para evaluar el comportamiento real serían necesarios datos adecuados, criterios operativos y una descripción más completa de las condiciones de la red.
+
+### Idea clave
+
+Un estado es una descripción selectiva y situada de la condición de un sistema; una transición expresa el paso entre dos estados comparables. Distinguir ambos conceptos permite describir qué ha cambiado sin confundir la observación con su explicación causal. La siguiente sección utilizará esta base para especificar con mayor precisión las condiciones iniciales, la operación y el estado resultante de una transformación.
