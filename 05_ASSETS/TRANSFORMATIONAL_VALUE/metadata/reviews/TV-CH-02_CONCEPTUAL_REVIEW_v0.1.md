@@ -1,0 +1,145 @@
+# TV-CH-02 — Conceptual Review v0.1
+
+**Review ID:** TV-CH-02-CR-001  
+**Review type:** Chapter-level conceptual and cross-language review  
+**Review status:** REVIEWED — DECISION REQUIRED  
+**Editorial status:** The chapter remains `draft`. This record does not approve, publish or scientifically validate the chapter.  
+**Branch:** `strategy/transformational-value-learning`  
+**Review date:** 2026-11-30
+
+## 1. Scope and source identity
+
+The review covers the complete paired chapter, sections §2.1–§2.9, including the references and the transition to Chapter 3.
+
+| Language | Canonical manuscript | Reviewed blob SHA |
+|---|---|---|
+| Spanish | `book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md` | `016f7bb6ec08f99de5939e22ae65564c135d4585` |
+| English | `book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md` | `c1a148a756372099a30603d665aed825a6da01de` |
+
+Governing editorial sources reviewed:
+- `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md` (v0.7)
+- `TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md` (v0.3)
+- `TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md` (v0.6)
+- `metadata/content-registry.yml`
+- `metadata/terminology.yml`
+
+## 2. Overall review result
+
+The chapter has a coherent progression from distinguishing change and transformation (§2.1), through states and transitions (§2.2), descriptive structure (§2.3), system capability (§2.4), mechanisms and dependencies (§2.5), transformation classifications (§2.6), levels and scales (§2.7), and possibility versus execution (§2.8), to synthesis and reflection (§2.9).
+
+The water-supply network remains a consistent illustrative system. Examples are presented as explanatory scenarios, not as empirical findings. The chapter does not introduce Value/CCV claims or assert that transformation necessarily produces improvement or value. Its transition to Chapter 3 preserves the distinction between capability, accessible transformations, execution, adoption and value.
+
+The chapter's structure matches the Chapter 2 sequence in the Detailed TOC. The bilingual manuscripts have equivalent section coverage, examples, reflection questions and reference lists. The references remain at the end of each chapter. No new glossary terms appear necessary; the existing system-capability and dependency concepts are reused.
+
+**The review is not yet decision-complete.** One substantive cross-language conceptual issue requires the author's decision before manuscript corrections are integrated.
+
+## 3. Findings
+
+### CR-01 — §2.6 conflates intention with anticipation in the bilingual terminology
+
+**Classification:** Substantive conceptual / terminology decision  
+**Location:** §2.6 title, opening paragraphs, and subsections “Transformaciones previstas” / “Transformaciones imprevistas o no deseadas”; English counterparts “Intended transformations” / “Unintended or undesired transformations”; corresponding Detailed TOC entry.  
+**Status:** OPEN — AUTHOR DECISION REQUIRED
+
+**Finding**
+
+The Spanish wording distinguishes *previstas* and *imprevistas*, which ordinarily concern whether an outcome was anticipated or included in expectations. The English title and headings use *intended* and *unintended*, which ordinarily concern whether an outcome was intended. These are related but different dimensions.
+
+The body definitions reinforce the mismatch:
+- Spanish defines an *imprevista* transformation by whether it was included in relevant expectations or forecasts.
+- English defines an *unintended* transformation by whether it was included in relevant expectations or forecasts.
+- Both versions separately define an undesired transformation by conflict with objectives, constraints or preferences.
+
+Consequently, the English term *unintended* is being used in a sense closer to *unanticipated*, while *intended* is used in its ordinary intention-related sense. This can lead readers to conflate intention, planning and expectation, despite the chapter's effort to keep them distinct.
+
+**Why it matters**
+
+The distinction affects the conceptual classification itself, not just translation style. An outcome may be anticipated but not intended; intended but not anticipated in all its effects; unintended yet anticipated as a risk; or undesired despite being fully anticipated. The chapter should make the classification axis explicit and use equivalent terminology in both languages and the TOC.
+
+**Decision options**
+
+- **Option A — Intention as the primary axis:** use *intencionadas / no intencionadas* in Spanish and *intended / unintended* in English. Keep *no deseadas / undesired* as a separate evaluative dimension. Explain that an unintended outcome may nevertheless have been anticipated as a risk.
+- **Option B — Anticipation as the primary axis:** use *previstas / imprevistas* in Spanish and *anticipated / unanticipated* in English. Keep *no deseadas / undesired* as a separate evaluative dimension. Explain separately whether the transformation was intended.
+- **Option C — Explicitly separate both dimensions:** distinguish intention (intended / unintended) from anticipation (anticipated / unanticipated), and retain desirability as a further independent assessment. This is conceptually more complete but requires a broader restructuring of §2.6 and its synthesis in §2.9.
+
+**Proposed treatment:** Option C is the most precise conceptual model if the chapter intends to teach all three distinctions. Option A is the smallest change and is closest to the current English TOC wording. No option is applied pending author decision.
+
+**Language-parity impact:** Both manuscripts and the corresponding Detailed TOC entry must be aligned. The synthesis bullet in §2.9 and any reflection question affected by the chosen classification must also be checked.
+
+**Sources:** Chapter 2 §2.6 in both language versions; Detailed TOC Chapter 2 §2.6.
+
+### CR-02 — Clarify the boundary between capability, possibility and accessibility
+
+**Classification:** Conceptual/editorial recommendation  
+**Location:** §§2.4 and 2.8, with the transition to Chapter 3 in §2.9.  
+**Status:** REVIEWED — PROPOSED CLARIFICATION; NOT A BLOCKER
+
+**Finding**
+
+Section 2.4 describes capability as the system's aptitude to perform a transformation under specified conditions. Section 2.8 describes a possible transformation as one the system could perform under specified conditions. These formulations are compatible, but close enough that readers may treat *capability* and *possibility* as interchangeable. Chapter 3 then introduces *accessible transformations* as a more specific analytical category.
+
+**Proposed treatment**
+
+When integrating any later corrections, make the distinctions explicit without importing Chapter 3's formal criterion prematurely:
+- capability: a system-level aptitude supported by resources, competencies, relationships and operating conditions;
+- possibility in Chapter 2: a conditional statement that the system could perform the particular transformation under the conditions being considered;
+- accessibility in Chapter 3: the more specific, criterion-governed analysis of which transformations are within the system's reach in a specified context.
+
+Retain the explicit qualification that capability or possibility does not imply execution, adoption or value.
+
+**Language-parity impact:** Apply equivalent conceptual clarification to both manuscripts if accepted.
+
+### CR-03 — Confirm the intended meaning of “functional scale”
+
+**Classification:** Terminology/editorial recommendation  
+**Location:** §2.7, “Escalas espaciales y funcionales” / “Spatial and functional scales”.  
+**Status:** REVIEWED — AUTHOR CONFIRMATION RECOMMENDED
+
+**Finding**
+
+The section defines a scale as the extent or resolution at which a phenomenon is examined, then describes functional scale as the function or set of functions examined. This is understandable, but *functional scope* may be more precise than *functional scale*, since a function set is not necessarily a scale in the same sense as spatial extent or temporal resolution.
+
+**Proposed treatment**
+
+Either retain *functional scale* and explicitly define it as a functional dimension of analytical scale, or use *functional scope / alcance funcional* and distinguish it from spatial and temporal scales. Do not change the term without author confirmation.
+
+**Language-parity impact:** The Spanish and English labels and definitions must remain equivalent.
+
+## 4. Section-by-section review summary
+
+| Section | Review result | Notes |
+|---|---|---|
+| §2.1 | Reviewed | Change, action, operation and transformation are distinguished; observation is kept separate from causal explanation. |
+| §2.2 | Reviewed | State and transition are defined as purpose-dependent descriptions; illustrative table is explicitly not a hydraulic model or empirical proof. |
+| §2.3 | Reviewed | The six-element description and the distinction between intended, executed and observed are present in both languages; uncertainty and evidential limits are stated. |
+| §2.4 | Reviewed | Aligned with the existing system-capability concept; see CR-02 for a possible sharper boundary with possibility. |
+| §2.5 | Reviewed | Mechanisms and dependencies are distinguished; the text avoids treating dependencies as complete causal explanations. |
+| §2.6 | Reviewed with open decision | See CR-01; the classification axis and bilingual terminology need author resolution. |
+| §2.7 | Reviewed with terminology recommendation | Level and scale are distinguished; see CR-03 regarding functional scale. |
+| §2.8 | Reviewed | Possibility, planning, attempt, execution and outcome confirmation are separated; evidence is proportionate to each claim. |
+| §2.9 | Reviewed | Synthesis, reasoning sequence, reflection questions and Chapter 3 transition are present in both languages; revisit the summary after CR-01 is resolved. |
+
+## 5. Cross-language and source checks
+
+- Both versions contain all nine sections in the same order.
+- Section titles and subsection structures are equivalent overall.
+- The water-supply example is maintained across both versions.
+- The reflection-question sets are equivalent in number and scope.
+- Both versions contain the same three references: INCOSE (2023), NASA Systems Engineering Handbook (2016) and Meadows (2008).
+- The references are presented as general foundations; the text does not attribute the book's own six-element descriptive structure as a verbatim definition from those sources.
+- The chapter reuses existing terminology; no new glossary entry is proposed by this review.
+- The chapter remains in `draft` status in the content registry.
+
+## 6. Decisions and correction status
+
+| Finding | Decision | Integration | Verification |
+|---|---|---|---|
+| CR-01 | OPEN — author decision required | Not started | Not applicable |
+| CR-02 | Editorial clarification proposed | Not started | Not applicable |
+| CR-03 | Author confirmation recommended | Not started | Not applicable |
+
+No manuscript edits are authorised by this review record alone. Once the open conceptual decision is resolved, accepted corrections must be integrated independently into both original-language manuscripts, re-fetched and verified. The review record must then be updated without erasing the original rationale.
+
+## 7. Governing status statement
+
+This record establishes that the chapter has undergone an initial section-by-section conceptual and cross-language review. It does **not** mean that the review cycle is decided, integrated or verified. The chapter remains a draft and must not proceed to approval or publication solely on the basis of this review.
