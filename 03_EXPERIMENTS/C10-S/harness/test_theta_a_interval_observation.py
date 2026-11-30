@@ -50,8 +50,13 @@ class IntervalObservationTests(unittest.TestCase):
         )
         if emitted is None:
             emitted = tuple(
-                IntervalS3Emission(e, a, p, "OBSERVED", "OBSERVED", "OBSERVED")
-                for e, a, p in truth
+                IntervalS3Emission(
+                    tuple(state[0] for state in interval),
+                    tuple(state[1] for state in interval),
+                    tuple(state[2] for state in interval),
+                    "OBSERVED", "OBSERVED", "OBSERVED",
+                )
+                for interval in truth
             )
         joint_outcomes = outcomes or ((tuple(emitted), 1.0),)
         return IntervalMonitorConfig(
@@ -94,7 +99,11 @@ class IntervalObservationTests(unittest.TestCase):
         )
         self.assertEqual(truth[0][0][1], "NO_ADMISSION")
         emitted = (
-            IntervalS3Emission((True,), ("ADMIT",), ("STANDARD",), "OBSERVED", "OBSERVED", "OBSERVED"),
+            IntervalS3Emission(
+                (True, True, True), ("ADMIT", "ADMIT", "ADMIT"),
+                ("STANDARD", "STANDARD", "STANDARD"),
+                "OBSERVED", "OBSERVED", "OBSERVED",
+            ),
             IntervalS3Emission((True,), ("ADMIT",), ("STANDARD",), "OBSERVED", "OBSERVED", "OBSERVED"),
         )
         config = self._config_for(self.history, emitted=emitted)
@@ -111,8 +120,13 @@ class IntervalObservationTests(unittest.TestCase):
             for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
         path_a = tuple(
-            IntervalS3Emission(e, a, p, "OBSERVED", "OBSERVED", "OBSERVED")
-            for e, a, p in truth
+            IntervalS3Emission(
+                tuple(state[0] for state in interval),
+                tuple(state[1] for state in interval),
+                tuple(state[2] for state in interval),
+                "OBSERVED", "OBSERVED", "OBSERVED",
+            )
+            for interval in truth
         )
         path_b = (
             IntervalS3Emission(None, None, ("STANDARD",), "MISSING", "MISSING", "OBSERVED"),
