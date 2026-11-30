@@ -128,3 +128,7 @@ After those decisions, the approved structure should be recorded against the Det
 **TOC:** no TOC content change was necessary because the approved ten-section sequence already matches Detailed TOC v0.3. The TOC document's overall approval status remains governed by its own editorial process.
 
 **Status:** manuscript reorganisation integrated and verified by post-write retrieval. Chapter remains `draft`; this structural integration is not final conceptual or publication approval.
+
+## 10. Post-integration precision adjustment — 2026-11-30
+
+The retrieval check prompted two small placement refinements in both language versions: the operational-readiness condition is now grouped with capability/resources/knowledge in §3.4, and the introductory sentence for the temporal sequence now precedes its equations and explanation in §3.3. The technical-conditions bullet remains in §3.6. No content or evidence qualification was removed. Chapter 2 prerequisite metadata remains unchanged and open for a separate decision.
