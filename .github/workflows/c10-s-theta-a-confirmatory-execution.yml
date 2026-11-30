@@ -9,6 +9,11 @@ on:
         required: true
         type: boolean
         default: false
+      resume_from_run_id:
+        description: "Optional previous cancelled run ID whose identity-matched partition checkpoints should be resumed"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   actions: read
@@ -79,6 +84,15 @@ jobs:
           echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank_zip" | sha256sum --check
           unzip -q "$bank_zip" -d "$RUNNER_TEMP/c10s-seed-bank"
 
+      - name: Download prior partition checkpoint when requested
+        if: ${{ inputs.resume_from_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
+          path: ${{ runner.temp }}/c10s-theta-a-resume
+          run-id: ${{ inputs.resume_from_run_id }}
+          github-token: ${{ github.token }}
+
       - name: Execute exactly one shared-world × M partition
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
@@ -87,6 +101,7 @@ jobs:
           PARTITION_OUTPUT: ${{ runner.temp }}/c10s-theta-a-partition
           WORLD_FAMILY_ID: ${{ matrix.world_family_id }}
           OUTER_WORLD_ID: ${{ matrix.outer_world_id }}
+          RESUME_DIR: ${{ runner.temp }}/c10s-theta-a-resume
         run: |
           set -euo pipefail
           python -B theta_a_confirmatory_runner.py \
@@ -95,14 +110,16 @@ jobs:
             --output-dir "$PARTITION_OUTPUT" \
             --partition-family "$WORLD_FAMILY_ID" \
             --outer-world-id "$OUTER_WORLD_ID" \
+            $(if [[ -d "$RESUME_DIR" ]]; then printf '%s' "--resume-dir $RESUME_DIR"; fi) \
             --confirm-scientific-execution
 
-      - name: Upload immutable partition records and manifest
+      - name: Upload partition records and latest recoverable checkpoint
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
           path: ${{ runner.temp }}/c10s-theta-a-partition/*
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
 
   aggregate-results:
