@@ -15,6 +15,7 @@ from theta_a_confirmatory_runner import (
     ConfirmatoryRunnerError,
     _decision_row,
     compute_confirmatory_decisions,
+    write_result_package,
     run_confirmatory_partition,
     verify_evaluation_seed_bank_archive,
     validate_decision_binding_sidecar,
@@ -258,6 +259,47 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             )
             self.assertFalse(result["interpretation_limits"]["general_value_claim"])
             self.assertFalse(result["interpretation_limits"]["causal_delta_t_acc_to_delta_v_claim"])
+
+    def test_result_manifest_carries_decision_scope_seed_bank_and_limits(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / "runner.py"
+            runner.write_text("exact runner source\\n", encoding="utf-8")
+            payload = self._decision_binding_fixture(root, runner)
+            sidecar = root / "decision-binding.json"
+            sidecar.write_text(json.dumps(payload), encoding="utf-8")
+            bank_identity = {
+                "zip_sha256": EXPECTED_BANK_ZIP_SHA256,
+                "manifest_sha256": EXPECTED_BANK_MANIFEST_SHA256,
+                "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
+                "row_count": 10000,
+            }
+            binding = validate_decision_binding_sidecar(
+                sidecar, bank_identity, runner_file_path=runner,
+                dgp_file_path=Path(__file__).with_name("theta_a_calibration_dgp.py"),
+                world_pipeline_file_path=Path(__file__).with_name("c10s_world_pipeline.py"),
+            )
+            output = root / "result"
+            write_result_package(
+                output, self._design(), (), (), (), {"decisions": []}, {}, 0.0,
+                base_world_bundle_materializations=6,
+                decision_binding=binding,
+            )
+            manifest = json.loads((output / "result_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["governing_decision"]["decision_id"], EXPECTED_DECISION_ID)
+            self.assertEqual(manifest["governing_decision"]["scope_label"], EXPECTED_SCOPE_LABEL)
+            self.assertEqual(
+                manifest["evaluation_seed_bank_provenance"]["artifact_payload"]["sha256"],
+                EXPECTED_BANK_PAYLOAD_SHA256,
+            )
+            self.assertEqual(
+                manifest["interpretation_limits"]["ab_06_07"],
+                "OPEN_FOR_BROADER_MATERIAL_SYSTEM_CLAIMS",
+            )
+            self.assertFalse(manifest["synthetic_reference_case_stipulations"]["general_value_claim"])
+            self.assertFalse(manifest["synthetic_reference_case_stipulations"]["causal_delta_t_acc_to_delta_v_claim"])
+            self.assertEqual(manifest["decision_binding"]["sidecar_sha256"], binding["sidecar_sha256"])
 
     def test_decision_binding_sidecar_rejects_scope_or_seed_bank_drift(self):
         import json
