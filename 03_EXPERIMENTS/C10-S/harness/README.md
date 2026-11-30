@@ -25,7 +25,7 @@ The scenario config requires every parameter; there are no silent numerical defa
 
 The focal truth is the analytical contrast under the common direct-path regime (\gamma=0):
 [
-\theta_A=(\lambda_1-\lambda_0)\{\mu_Q(d1)-\mu_Q(d0)\}.
+θ_A=(\lambda_1-\lambda_0)\{\mu_Q(d1)-\mu_Q(d0)\}.
 ]
 The realized assignment contrast is separately retained as the package ITT truth. Focal attribution is emitted only when the direct path is declared absent, the common regime is established, positivity and version consistency are established, measurement is ideal, and interference is absent. A declared direct path blocks focal attribution; an unknown direct-path status or a failed focal gate forces indeterminacy. Evaluator adjudication applies the same package-level gates before judging focal identification, and separately detects a false declaration of no direct path against DGP truth.
 
@@ -910,17 +910,17 @@ The existing combined non-overlap + assignment-positivity regression remains unc
 
 ### Typed DGP support profile and exact abstention adjudication — EP-02 Run 854 (2026-11-18)
 
-\`ThetaACalibrationDGPProfile\` now binds the synthetic profile identity/version, target and source q_X fingerprints, structural-support contract identity/version, support relation, target-only history references/masses and the exact expected Analyzer abstention reason. \`ThetaACalibrationScenario\` requires this profile for \`NOT_IDENTIFIED\` scenarios. Its canonical fingerprint is incorporated into scenario-derived world/roster/run identities and each \`ThetaASeedAssignment\`; seed validation recomputes that binding.
+`ThetaACalibrationDGPProfile` now binds the synthetic profile identity/version, target and source q_X fingerprints, structural-support contract identity/version, support relation, target-only history references/masses and the exact expected Analyzer abstention reason. `ThetaACalibrationScenario` requires this profile for `NOT_IDENTIFIED` scenarios. Its canonical fingerprint is incorporated into scenario-derived world/roster/run identities and each `ThetaASeedAssignment`; seed validation recomputes that binding.
 
-\`capture_theta_a_replicate()\` now checks the materialized structural-support contract against the profile, including both q_X fingerprints, contract ID/version, exact target-only history/mass rows, source-only support relation where applicable, and the Analyzer structural-support digest. It records the expected and observed abstention reasons, profile fingerprint and target unsupported mass from the completed result. A wrong Analyzer reason is retained as an adjudication error for calibration metrics, not silently normalized to success.
+`capture_theta_a_replicate()` now checks the materialized structural-support contract against the profile, including both q_X fingerprints, contract ID/version, exact target-only history/mass rows, source-only support relation where applicable, and the Analyzer structural-support digest. It records the expected and observed abstention reasons, profile fingerprint and target unsupported mass from the completed result. A wrong Analyzer reason is retained as an adjudication error for calibration metrics, not silently normalized to success.
 
-For a \`NOT_IDENTIFIED\` scenario, aggregation now separates:
-- \`correct_abstention_rate\`: Analyzer status is exactly \`NOT_IDENTIFIED\` and the reason token exactly matches the scenario profile;
-- \`wrong_cause_abstention_rate\`: \`NOT_IDENTIFIED\` or \`INDETERMINATE\` without that exact status/reason pair;
-- \`partial_identification_rate\`;
-- \`false_identification_rate\`.
+For a `NOT_IDENTIFIED` scenario, aggregation now separates:
+- `correct_abstention_rate`: Analyzer status is exactly `NOT_IDENTIFIED` and the reason token exactly matches the scenario profile;
+- `wrong_cause_abstention_rate`: `NOT_IDENTIFIED` or `INDETERMINATE` without that exact status/reason pair;
+- `partial_identification_rate`;
+- `false_identification_rate`.
 
-The regression deliberately includes correct target-support abstention, wrong-cause \`NOT_IDENTIFIED\`, \`INDETERMINATE\`, \`PARTIALLY_IDENTIFIED\` and false \`IDENTIFIED\` outputs. It confirms that none of the latter four categories is counted as correct structural abstention.
+The regression deliberately includes correct target-support abstention, wrong-cause `NOT_IDENTIFIED`, `INDETERMINATE`, `PARTIALLY_IDENTIFIED` and false `IDENTIFIED` outputs. It confirms that none of the latter four categories is counted as correct structural abstention.
 
 **EP-02 Run 854:** [GitHub Actions](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/44340655791), run `44340655791`, tested commit `2cb1f44f4f4c9aea1372d317359f039263dbf047`. Compilation PASS; 315/315 primary PASS (13.742 s); 315/315 clean replay PASS (13.694 s). Payload artifact `14443996431`, SHA-256 `ad041634ecb46af8b035b303ae7a91b2b4c6b1a7e58b74f77c5b83afe0d086e0`; manifest artifact `14443816333`, SHA-256 `be3123bf7897020ac179cb845e8d23e43a5bdb2d3b60edd47ea616f8e1f355a8`.
 
@@ -932,7 +932,7 @@ The temporary push trigger and sentinel were removed; the workflow is restored t
 
 The support profile is now independent of realized per-world q_X fingerprints. This avoids a circular seed dependency: world seed, world ID, roster ID and unit prefix are derived from scenario/N/M identity; the stable DGP-profile fingerprint is incorporated into each R-specific run ID, randomization salt and S3 seed. The actual target/source q_X fingerprints and structural-support-contract digest are stored in every replicate record and must remain invariant across R within an outer world. Capture verifies the profile's declared support relation against the realized source/target fingerprints and source-only/target-only history differences.
 
-A guarded \`run_theta_a_calibration_replicates()\` orchestrator now accepts a declared N×M×R assignment plan and an executor callback, requires \`execution_authorized=True\`, requires the callback to return an actual \`C10SCompleteWorldResult\`, and constructs records only through \`capture_theta_a_replicate()\`. It does not create seed banks or silently authorize execution. The positive identified-support integration regression now uses this runner across the complete N×M×R plan. The isolated target-only support regression now also captures a real generated-world Analyzer/Evaluator result and verifies expected/observed reason, unsupported target mass, target/source fingerprints and structural-contract digest.
+A guarded `run_theta_a_calibration_replicates()` orchestrator now accepts a declared N×M×R assignment plan and an executor callback, requires `execution_authorized=True`, requires the callback to return an actual `C10SCompleteWorldResult`, and constructs records only through `capture_theta_a_replicate()`. It does not create seed banks or silently authorize execution. The positive identified-support integration regression now uses this runner across the complete N×M×R plan. The isolated target-only support regression now also captures a real generated-world Analyzer/Evaluator result and verifies expected/observed reason, unsupported target mass, target/source fingerprints and structural-contract digest.
 
 **EP-02 Run 857:** [GitHub Actions](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/44342279770), run `44342279770`, tested commit `9303debb2f543a4d846729bb96b4a093805a9431`. Compilation PASS; 317/317 primary PASS (9.135 s); 317/317 clean replay PASS (9.200 s). Payload artifact `14443164296`, SHA-256 `ab8879ae5349c15c32a52ecf5a028354a5bb97f2299bddb54d9217eb8b54bcd7`; manifest artifact `14443967494`, SHA-256 `de74247560fa2a03b3077fa97b6acbc61a2b05b14d00a2d653ecf7dfa82417a3`.
 
@@ -1084,25 +1084,25 @@ The fifth scenario is structurally NOT_IDENTIFIED; `theta_a_pipeline_inference_o
 
 ### Accepted confirmatory design envelope — 2026-11-30
 
-The user accepted the following bounded first confirmatory design for the direct-\`g_A\` \theta_A path:
+The user accepted the following bounded first confirmatory design for the direct-`g_A` θ_A path:
 
 - Five current candidate scenarios, without adding scenarios:
-  - \`THETA_A_POSITIVE_V1\`: identified, truth +0.5.
-  - \`THETA_A_NULL_V1\`: identified, truth 0.
-  - \`THETA_A_NEGATIVE_V1\`: identified, truth -0.5.
-  - \`THETA_A_ALTERNATIVE_COMMON_V1\`: identified, direct-\`g_A\` truth 0 under the alternative pathway.
-  - \`THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1\`: structurally NOT_IDENTIFIED; expected abstention \`TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT\`.
+  - `THETA_A_POSITIVE_V1`: identified, truth +0.5.
+  - `THETA_A_NULL_V1`: identified, truth 0.
+  - `THETA_A_NEGATIVE_V1`: identified, truth -0.5.
+  - `THETA_A_ALTERNATIVE_COMMON_V1`: identified, direct-`g_A` truth 0 under the alternative pathway.
+  - `THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1`: structurally NOT_IDENTIFIED; expected abstention `TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT`.
 - N=738 source units per world/scenario; N is total across both randomized arms, not per arm.
 - M=2 fixed outer worlds per scenario, interpreted as a named finite set, not a sample from a population of worlds.
 - R=1,000 independently seeded joint-policy assignment replicates per fixed world.
 - Confidence level 95%; the implemented Hoeffding radius target is ≤0.20 for the four identified scenarios. The nonidentified scenario receives no point-estimation interval.
-- Primary measurement: continuous interval S3 with \`IDEAL_PERFECT_COMPLETE\`. Imperfect/missing/censored S3 cases remain separate adversarial robustness tests and are not mixed into the primary confirmatory estimand.
-- Outer-world mode: \`FIXED_FINITE_SET\`; no MCSE, confidence interval or inferential claim across M. The equal-weight mean across the two named worlds is descriptive only.
-- Within each fixed world, R-level randomization variability is summarized separately: binomial MCSE for proportions and sample-SD/\`sqrt(R)\` for continuous replicate contributions. This is conditional on that fixed world and is not world-population inference. The existing nested bootstrap module is explicitly excluded.
+- Primary measurement: continuous interval S3 with `IDEAL_PERFECT_COMPLETE`. Imperfect/missing/censored S3 cases remain separate adversarial robustness tests and are not mixed into the primary confirmatory estimand.
+- Outer-world mode: `FIXED_FINITE_SET`; no MCSE, confidence interval or inferential claim across M. The equal-weight mean across the two named worlds is descriptive only.
+- Within each fixed world, R-level randomization variability is summarized separately: binomial MCSE for proportions and sample-SD/`sqrt(R)` for continuous replicate contributions. This is conditional on that fixed world and is not world-population inference. The existing nested bootstrap module is explicitly excluded.
 - Type-I error and power remain undefined because no separate hypothesis-test procedure is specified. Do not report power or Type-I claims.
 
-The current scenario contracts intentionally share base worlds: positive, alternative-common and target-support-nonidentified share the \`THETA_A_INTERACTION_BASE_V1\` family; null and negative each have their own family. Therefore the design has 10 scenario×M cells but 8 distinct base-world seeds (two per world family). This pairing is preserved by the existing seed-bank validator and is not an accidental seed collision.
+The current scenario contracts intentionally share base worlds: positive, alternative-common and target-support-nonidentified share the `THETA_A_INTERACTION_BASE_V1` family; null and negative each have their own family. Therefore the design has 10 scenario×M cells but 8 distinct base-world seeds (two per world family). This pairing is preserved by the existing seed-bank validator and is not an accidental seed collision.
 
-For deterministic future materialization, the accepted namespace is \`C10S-THETA-A-CONFIRMATORY-V1\`, using the existing seed derivation at code baseline \`2ba8871dafde89da1943e052e3e2fb09073409e4\` and the \`evaluation\` bank only. No calibration bank is planned. The seed bank itself has **not** been generated or hashed.
+For deterministic future materialization, the accepted namespace is `C10S-THETA-A-CONFIRMATORY-V1`, using the existing seed derivation at code baseline `2ba8871dafde89da1943e052e3e2fb09073409e4` and the `evaluation` bank only. No calibration bank is planned. The seed bank itself has **not** been generated or hashed.
 
 The design envelope is accepted, but the complete confirmatory pre-specification is not yet frozen: metric-level decision thresholds / point-recovery tolerance and the exact generated evaluation seed-bank hash remain pending. The test fixture N=32/M=2/R=2 remains integration-only. This acceptance does not authorize seed-bank generation, calibration, Monte Carlo, scientific execution or main promotion.
