@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -426,7 +426,7 @@ Edition history, substantive changes, editorial responsibility and acknowledged 
 Each chapter should use a consistent but adaptable pattern:
 
 1. **Chapter purpose:** why the chapter exists and where it fits.
-2. **Learning objectives:** what the reader should understand or be able to do.
+2. **Learning objectives:** explicit statements of what the reader should understand or be able to do.
 3. **Opening question or situation:** a motivating context, not a fabricated claim.
 4. **Core explanation:** concepts and reasoning, introduced progressively.
 5. **Key distinctions:** terms or ideas that must not be conflated.
@@ -434,11 +434,12 @@ Each chapter should use a consistent but adaptable pattern:
 7. **Worked example:** labelled as real, anonymised, synthetic or fictional.
 8. **Limitations and common misunderstandings:** what the chapter does not establish.
 9. **Summary:** key ideas to retain.
-10. **Reflection / application questions:** prompts to test understanding.
-11. **Related chapters and glossary:** navigable cross-links.
-12. **References and source notes:** traceable support for substantive claims.
+10. **Chapter-end application exercise:** at least one practical activity that requires the reader to apply the chapter's concepts.
+11. **Reflection / application questions:** prompts to test understanding and encourage critical reasoning.
+12. **Related chapters and glossary:** navigable cross-links.
+13. **References and source notes:** traceable support for substantive claims.
 
-Not every chapter needs all twelve elements. The template is a quality guide, not a rigid form.
+The pattern remains adaptable in presentation and length. However, every substantive book chapter must include explicit learning objectives, a chapter-end application exercise, a closing synthesis with reflection/application questions, and traceability from canonical concepts to the shared terminology register and paired glossary entries. The application exercise is distinct from reflection questions. These minimum requirements are governed in detail by §5.2 and §8 of the Content Model & Editorial Workflow.
 
 ## 3.1 Native Spanish and English authoring — applies to every chapter and section
 
@@ -536,6 +537,7 @@ These questions should be resolved before treating the contents as approved:
 
 - **v0.1 — 2026-11-26:** First detailed table-of-contents proposal, including chapter purposes, section-level breakdown, chapter template, content dependencies and structural review questions.
 - **v0.2 — 2026-11-26:** Added native Spanish and English authorship as a requirement applying to every chapter and section, with independent review and bilingual completeness controls.
+- **v0.4 — 2026-11-30:** Established mandatory chapter-wide learning-design minimums: explicit learning objectives, a distinct application exercise, synthesis/reflection questions and canonical terminology/glossary traceability, aligned with Content Model v0.7.
 
 
 ## 9. Chapter drafting, conceptual review and correction sequence
