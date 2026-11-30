@@ -366,7 +366,7 @@ Use a separate, versioned **decision-binding sidecar** on the research branch. I
 
 After a separate explicit implementation authorization, the minimal runner change would validate this sidecar read-only and propagate its decision ID/scope into preflight, partition and final result manifests. The seed-bank archive itself remains byte-identical. The mission and result schema would be updated in the same research-branch change. A new read-only preflight would then validate both the original bank and the sidecar against the canonical decision.
 
-This is a proposed technical resolution of the manifest-binding constraint, not an implemented change or an authorization.
+This is a proposed technical resolution of the manifest-binding constraint, not an implemented change or an authorization. The earlier implementation_authorized=true entry in §6 refers to the historical Package B synthetic-software implementation scope; it does not authorize the new decision-binding propagation work, which is expressly outside the current DEC authorization boundary.
 
 ### 8.12.5 Current gate and authorization
 
