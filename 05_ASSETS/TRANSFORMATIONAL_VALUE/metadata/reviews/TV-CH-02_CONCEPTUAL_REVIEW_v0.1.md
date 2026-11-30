@@ -218,3 +218,17 @@ This record establishes that CR-01, CR-02 and CR-03 have been resolved and integ
 **Limits:** This pass verifies internal terminology and bibliographic-record consistency. It does not constitute a page-by-page audit of the external handbooks or a formal subject-matter review. No new claims, glossary terms or references were introduced.
 
 **Status:** Corrections integrated and verified by post-write retrieval. Chapter status remains draft.
+
+
+## 14. Manuscript traceability refresh — 2026-11-30
+
+The paired manuscripts were re-fetched after the previously recorded terminology, definition and link integrations. This entry refreshes the canonical blob identities; it does not reopen or repeat the conceptual review, author decisions or resolved CR-01/CR-02/CR-03 work.
+
+| Language | Current canonical manuscript SHA | Version |
+|---|---|---|
+| Spanish | `ca645dd975e9bc17f1ae209d2a81a5c90d13ce69` | 0.3 |
+| English | `a8f6d8ba6ad56e7a13644c0b96a44822554fa28b` | 0.3 |
+
+**Current governing editorial sources:** Master Architecture v0.7; Detailed TOC v0.4; Content Model & Editorial Workflow v0.7. The existing conceptual findings and accepted corrections remain applicable. The manuscripts retain nine corresponding sections, the six new paired definition blocks, the two reused canonical definitions, and the chapter's reference set TV-REF-007/008/009.
+
+**Status:** traceability refreshed by post-write retrieval. No manuscript changes were made in this operation. Chapter status remains `draft`; final editorial approval and any applicable subject-matter review remain open.
