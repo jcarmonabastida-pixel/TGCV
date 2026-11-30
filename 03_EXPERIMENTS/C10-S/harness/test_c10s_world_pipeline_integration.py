@@ -613,7 +613,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
                 "THETA_A_NULL_V1": 0.0,
                 "THETA_A_NEGATIVE_V1": -0.5,
                 "THETA_A_ALTERNATIVE_COMMON_V1": 0.0,
-                "THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1": 0.5,
+                "THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1": 0.25,
             }[scenario.scenario_id]
             if scenario.dgp_profile.expected_theta_a_truth is not None:
                 self.assertAlmostEqual(
