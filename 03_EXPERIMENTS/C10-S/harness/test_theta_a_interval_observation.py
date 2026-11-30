@@ -208,6 +208,7 @@ class IntervalObservationTests(unittest.TestCase):
                     enabled_status=("MISSING" if value is None else "OBSERVED"),
                     admission_status=("MISSING" if value is None else "OBSERVED"),
                     profile_status="OBSERVED", censoring_status="NOT_CENSORED",
+                    profile_config_id="B1-PROFILE", profile_config_version="001",
                 ))
         return tuple(rows)
 
