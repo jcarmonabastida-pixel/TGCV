@@ -1,0 +1,52 @@
+name: C10-S theta_A matrix syntax check
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: c10s-theta-a-matrix-syntax-check
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No science on push."
+
+  matrix-check:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' }}
+    name: Matrix ${{ matrix.family }} / ${{ matrix.world }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - family: A
+            world: outer-000000
+          - family: A
+            world: outer-000001
+          - family: B
+            world: outer-000000
+          - family: B
+            world: outer-000001
+          - family: C
+            world: outer-000000
+          - family: C
+            world: outer-000001
+    steps:
+      - run: echo "Matrix structure valid."
+
+  aggregate:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' }}
+    needs: matrix-check
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Aggregate structure valid."
