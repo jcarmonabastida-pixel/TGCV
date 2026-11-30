@@ -13,6 +13,17 @@ class CheckpointRecoveryError(ValueError):
     """Invalid checkpoint identity, committed prefix, or provenance segments."""
 
 
+
+def _stable_decision_binding(binding: Mapping[str, Any]) -> dict:
+    """Scientific identity excluding runner and sidecar provenance."""
+    return {key: value for key, value in binding.items()
+            if key not in {"runner_implementation", "sidecar_sha256"}}
+
+
+def same_scientific_binding(historical: Mapping[str, Any], current: Mapping[str, Any]) -> bool:
+    """Require exact decision/design/bank/DGP/pipeline identity across revisions."""
+    return _stable_decision_binding(historical) == _stable_decision_binding(current)
+
 V1_SCHEMA = "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-1"
 V2_SCHEMA = "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-2"
 
@@ -230,10 +241,11 @@ def validate_checkpoint_v2_manifest(
     exact = {
         "schema": V2_SCHEMA, "world_family_id": world_family_id,
         "outer_world_id": outer_world_id, "evaluation_seed_bank": dict(bank_identity),
-        "decision_binding": dict(decision_binding),
     }
-    if any(manifest.get(key) != value for key, value in exact.items()):
-        raise CheckpointRecoveryError("v2 checkpoint identity differs from the frozen partition contract")
+    if (any(manifest.get(key) != value for key, value in exact.items())
+            or not isinstance(manifest.get("decision_binding"), Mapping)
+            or not same_scientific_binding(manifest["decision_binding"], decision_binding)):
+        raise CheckpointRecoveryError("v2 checkpoint identity differs from the frozen partition/scientific contract")
     count, byte_count = manifest.get("completed_record_count"), manifest.get("record_file_bytes")
     planned = manifest.get("planned_record_count")
     if (type(count) is not int or count < 1 or type(byte_count) is not int or byte_count < 1
