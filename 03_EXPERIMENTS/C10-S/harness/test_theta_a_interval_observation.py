@@ -7,7 +7,8 @@ from c10s_synthetic_components import (
     IntervalGrid, generate_event_history,
 )
 from theta_a_interval_observation import (
-    IntervalMonitorConfig, ThetaAIntervalObservationRecord,
+    IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
+    ThetaAIntervalObservationRecord, _interval_truth_vector,
     candidate_from_theta_a_interval_records, project_interval_s3,
     validate_interval_s3_observations,
 )
@@ -19,10 +20,6 @@ class IntervalObservationTests(unittest.TestCase):
     def setUp(self):
         self.grid = IntervalGrid(
             (Decimal("0"), Decimal("1"), Decimal("2")), "GRID", "1",
-        )
-        self.config = IntervalMonitorConfig(
-            "MONITOR", "1", "CONTINUOUS_EVENT_COVERAGE", 0.0,
-            Decimal("0.1"), Decimal("0.2"),
         )
         good = FunctionalState(True, "ADMIT")
         bad = FunctionalState(True, "NO_ADMISSION")
@@ -42,6 +39,26 @@ class IntervalObservationTests(unittest.TestCase):
                 ),
             ),
         ))
+        self.config = self._config_for(self.history)
+
+    def _config_for(self, history, *, emitted=None, outcomes=None):
+        truth = tuple(
+            _interval_truth_vector(
+                history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
+        )
+        if emitted is None:
+            emitted = tuple(
+                IntervalS3Emission(e, a, p, "OBSERVED", "OBSERVED", "OBSERVED")
+                for e, a, p in truth
+            )
+        joint_outcomes = outcomes or ((tuple(emitted), 1.0),)
+        return IntervalMonitorConfig(
+            "MONITOR", "2-vector-kernel", "CONTINUOUS_EVENT_COVERAGE", 0.0,
+            Decimal("0.1"), Decimal("0.2"),
+            (IntervalS3KernelRow(truth, joint_outcomes),),
+        )
 
     def test_continuous_monitor_detects_transient_interruption_missed_by_endpoints(self):
         records = project_interval_s3(self.history, self.grid, self.config, seed=17)
@@ -51,10 +68,17 @@ class IntervalObservationTests(unittest.TestCase):
         self.assertEqual(records[0].interval_end, Decimal("1"))
 
     def test_missingness_is_explicit_and_deterministic(self):
-        config = IntervalMonitorConfig(
-            "MONITOR", "1", "CONTINUOUS_EVENT_COVERAGE", 1.0 - 1e-12,
-            Decimal("0"), Decimal("0"),
+        truth = tuple(
+            _interval_truth_vector(
+                self.history, left, right, final=(i == len(self.grid.boundaries) - 2),
+            )
+            for i, (left, right) in enumerate(zip(self.grid.boundaries, self.grid.boundaries[1:]))
         )
+        missing = tuple(
+            IntervalS3Emission(None, None, profile, "MISSING", "MISSING", "OBSERVED")
+            for _, _, profile in truth
+        )
+        config = self._config_for(self.history, emitted=missing)
         a = project_interval_s3(self.history, self.grid, config, seed=42)
         b = project_interval_s3(self.history, self.grid, config, seed=42)
         self.assertEqual(a, b)
@@ -102,6 +126,12 @@ class IntervalObservationTests(unittest.TestCase):
                     ingestion_time=end + Decimal("0.2"),
                     monitor_id="MONITOR", monitor_version="1",
                     grid_id="GRID", grid_version="1",
+                    enabled_observed=(None if value is None else True),
+                    admission_behavior_observed=(None if value is None else ("ADMIT" if value else "NO_ADMISSION")),
+                    profile_value_observed="STANDARD",
+                    enabled_status=("MISSING" if value is None else "OBSERVED"),
+                    admission_status=("MISSING" if value is None else "OBSERVED"),
+                    profile_status="OBSERVED", censoring_status="NOT_CENSORED",
                 ))
         return tuple(rows)
 
