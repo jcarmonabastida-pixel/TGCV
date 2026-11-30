@@ -23,7 +23,7 @@ The canonical manuscript blob SHAs are recorded in the corresponding chapter rev
 
 ## 3. Author self-review and public-draft readiness — common checklist
 
-The author should confirm, for both language versions, before public draft release:
+The author should confirm, for both language versions, before the complete book's public release:
 
 1. The chapter purpose and sequence match the Detailed TOC v0.4.
 2. Learning objectives, synthesis, reflection questions and a distinct practical exercise are present.
@@ -99,7 +99,7 @@ The author records the self-review date, exact manuscript SHAs, findings, accept
 
 ## 5. Optional reviewer participation and attribution
 
-No reviewer names, credentials or independent approvals are recorded in this repository entry. Community and specialist reviewers may participate voluntarily. Their absence does not block public draft publication. The author/editor must not represent self-review as independent subject-matter approval.
+No reviewer names, credentials or independent approvals are recorded in this repository entry. Community and specialist reviewers may participate voluntarily. Their absence does not block progress toward the coordinated whole-book release. The author/editor must not represent self-review as independent subject-matter approval.
 
 For each reviewer, record:
 - name and role;
@@ -131,6 +131,6 @@ For each reviewer, record:
 - Chapter 3's review covers §§3.1–3.10; CR-03 remains withdrawn and closed.
 - The central reference registry contains all seven reference IDs used across these three chapters: TV-REF-001, 002, 003, 006, 007, 008 and 009.
 - The central terminology register contains TV-TERM-001 through TV-TERM-024, and the chapter content registry references the relevant term IDs.
-- All three chapters remain `draft`. No final editorial or independent subject-matter approval is asserted by this record.
+- All three chapters remain `draft` and are being prepared as parts of the complete bilingual book. No chapter or partial batch will be released publicly before the whole book is ready. No independent approval or community endorsement is asserted.
 
 **Next action:** assign qualified reviewers and obtain explicit editorial approval. Until then, preserve the current chapter statuses and do not label Chapters 1–3 approved or publication-ready.
