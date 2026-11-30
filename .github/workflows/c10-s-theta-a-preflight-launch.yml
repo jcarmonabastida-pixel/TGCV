@@ -30,3 +30,7 @@ jobs:
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dacac6b0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
