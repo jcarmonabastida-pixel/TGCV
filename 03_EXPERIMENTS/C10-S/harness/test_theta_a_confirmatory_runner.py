@@ -185,6 +185,16 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 "commit_sha": "16256be1aa0fea98d44001d8b6c7ee86e41336b1",
                 "git_blob_sha1": runner_blob,
             },
+            "dgp_implementation": {
+                "path": EXPECTED_DGP_PATH,
+                "commit_sha": EXPECTED_DGP_COMMIT,
+                "git_blob_sha1": EXPECTED_DGP_BLOB,
+            },
+            "world_pipeline_implementation": {
+                "path": EXPECTED_WORLD_PIPELINE_PATH,
+                "commit_sha": EXPECTED_WORLD_PIPELINE_COMMIT,
+                "git_blob_sha1": EXPECTED_WORLD_PIPELINE_BLOB,
+            },
             "confirmatory_design": {
                 "scenario_ids": list(EXPECTED_SCENARIO_IDS),
                 "n": 738,
@@ -209,7 +219,11 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             runner = root / "runner.py"
+            dgp = root / "theta_a_calibration_dgp.py"
+            pipeline = root / "c10s_world_pipeline.py"
             runner.write_text("exact runner source\\n", encoding="utf-8")
+            dgp.write_text("exact dgp source\\n", encoding="utf-8")
+            pipeline.write_text("exact pipeline source\\n", encoding="utf-8")
             sidecar = root / "decision-binding.json"
             sidecar.write_text(
                 __import__("json").dumps(self._decision_binding_fixture(root, runner)),
@@ -221,7 +235,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
                 "row_count": 10000,
             }
-            result = validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+            result = validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
             self.assertEqual(result["decision_id"], EXPECTED_DECISION_ID)
             self.assertEqual(result["scope_label"], EXPECTED_SCOPE_LABEL)
             self.assertEqual(result["runner_git_blob_sha1"], self._decision_binding_fixture(root, runner)["runner_implementation"]["git_blob_sha1"])
@@ -244,12 +258,12 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             payload["canonical_decision"]["scope_label"] = "UNBOUNDED"
             sidecar.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
             payload = self._decision_binding_fixture(root, runner)
             sidecar.write_text(json.dumps(payload), encoding="utf-8")
             identity["payload_sha256"] = "0" * 64
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
 
     def test_decision_binding_sidecar_rejects_runner_blob_drift(self):
         import json
@@ -268,7 +282,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 "row_count": 10000,
             }
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
