@@ -280,6 +280,30 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             with self.assertRaises(ConfirmatoryRunnerError):
                 validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
 
+    def test_decision_binding_sidecar_rejects_dgp_or_pipeline_drift(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / "runner.py"
+            runner.write_text("exact runner source\\n", encoding="utf-8")
+            payload = self._decision_binding_fixture(root, runner)
+            sidecar = root / "decision-binding.json"
+            sidecar.write_text(json.dumps(payload), encoding="utf-8")
+            identity = {
+                "zip_sha256": EXPECTED_BANK_ZIP_SHA256,
+                "manifest_sha256": EXPECTED_BANK_MANIFEST_SHA256,
+                "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
+                "row_count": 10000,
+            }
+            changed_dgp = root / "changed-dgp.py"
+            changed_dgp.write_text("not the frozen DGP\\n", encoding="utf-8")
+            with self.assertRaises(ConfirmatoryRunnerError):
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=changed_dgp)
+            changed_pipeline = root / "changed-pipeline.py"
+            changed_pipeline.write_text("not the frozen pipeline\\n", encoding="utf-8")
+            with self.assertRaises(ConfirmatoryRunnerError):
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, world_pipeline_file_path=changed_pipeline)
+
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
             run_confirmatory_partition(
