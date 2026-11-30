@@ -256,7 +256,11 @@ class ThetaAIntervalSealer:
         if len(measurement_modes) != 1 or not measurement_modes.issubset({"IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"}):
             raise ContractError("interval theta_A evidence must bind one explicit measurement mode")
         if "IDEAL_PERFECT_COMPLETE" in measurement_modes and any(
-            row["observation_status"] != "OBSERVED" or row["censoring_status"] == "CENSORED"
+            row["observation_status"] != "OBSERVED"
+            or row["enabled_status"] != "OBSERVED"
+            or row["admission_status"] != "OBSERVED"
+            or row["profile_status"] != "OBSERVED"
+            or row["censoring_status"] == "CENSORED"
             for row in normalised
         ):
             raise ContractError("ideal complete S3 evidence cannot contain missing/delayed/invalid/censored rows")
