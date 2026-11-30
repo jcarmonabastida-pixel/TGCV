@@ -400,7 +400,7 @@ class D2IntervalSealer:
                 "assignment_probability", "assignment_uniform_sha256",
                 "selected_potential_id", "history_id", "history_version",
                 "history_content_sha256", "profile_config_id", "profile_config_version",
-                "kernel_sha256",
+                "kernel_sha256", "measurement_mode",
             ))
             contract = units.setdefault(unit, {"assignment": assignment, "rows": []})
             if contract["assignment"] != assignment:
@@ -499,8 +499,19 @@ class D2IntervalSealer:
         if not all(isinstance(value, str) and value for value in assignment_context):
             raise ContractError("D2 evidence requires explicit assignment bundle/mechanism/q_X provenance")
         kernel_hashes = {row["kernel_sha256"] for row in normalised}
+        measurement_modes = {row["measurement_mode"] for row in normalised}
         if normalised and (len(kernel_hashes) != 1 or any(len(value) != 64 for value in kernel_hashes)):
             raise ContractError("D2 interval evidence must bind one SHA-256 joint-kernel identity")
+        if normalised and (
+            len(measurement_modes) != 1
+            or not measurement_modes.issubset({"IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"})
+        ):
+            raise ContractError("D2 interval evidence must bind one explicit measurement mode")
+        if "IDEAL_PERFECT_COMPLETE" in measurement_modes and any(
+            row["observation_status"] != "OBSERVED" or row["censoring_status"] == "CENSORED"
+            for row in normalised
+        ):
+            raise ContractError("ideal complete S3 evidence cannot contain missing/delayed/invalid/censored rows")
         manifest = {
             "run_id": candidate.run_id, "schema": SCHEMA,
             "sealer_version": self.version, "row_count": len(normalised),
@@ -518,6 +529,7 @@ class D2IntervalSealer:
             "interval_count_per_unit": len(common_bounds),
             "interval_bounds": tuple(common_bounds),
             "kernel_sha256": next(iter(kernel_hashes)) if kernel_hashes else None,
+            "measurement_mode": next(iter(measurement_modes)) if measurement_modes else None,
         }
         return SealedD2IntervalEvidence(
             candidate.run_id, tuple(normalised), manifest,
