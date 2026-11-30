@@ -1,0 +1,239 @@
+name: C10-S primary audit and deterministic aggregation replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_read_only_replay:
+        description: "Run the read-only primary audit and deterministic aggregation replay; no assignments are executed"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: c10s-theta-a-primary-audit-replay
+  cancel-in-progress: false
+
+jobs:
+  primary-audit-and-replay:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_read_only_replay == true }}
+    name: Audit the actual 10,000-record package and replay aggregation only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout the exact execution and aggregation source
+        uses: actions/checkout@v4
+        with:
+          ref: 75e7864898908110622712610e42427129a48d80
+          persist-credentials: false
+
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download and verify the frozen bank, six real partition artifacts, and original result package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-audit-replay"
+          mkdir -p "$root/partitions" "$root/bank" "$root/original"
+
+          download_verified() {
+            local artifact_id="$1" expected_name="$2" expected_sha="$3"
+            local expected_run="$4" expected_commit="$5" destination="$6"
+            local metadata="$root/$artifact_id.metadata.json"
+            local archive="$root/$artifact_id.zip"
+            curl --fail --location --retry 3 --silent --show-error \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" -o "$metadata"
+            jq -e --arg name "$expected_name" --arg digest "sha256:$expected_sha" \
+              --arg commit "$expected_commit" --argjson run "$expected_run" \
+              '.expired == false and .name == $name and .digest == $digest and .workflow_run.id == $run and .workflow_run.head_sha == $commit' \
+              "$metadata" >/dev/null
+            curl --fail --location --retry 3 --silent --show-error \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" -o "$archive"
+            echo "$expected_sha  $archive" | sha256sum --check
+            unzip -oq "$archive" -d "$destination"
+          }
+
+          download_verified 15341979150 "c10s-theta-a-evaluation-seed-bank-46342504124-1" \
+            "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f" \
+            46342504124 "958420815c511d4273d3b89b6a3bd1be2604c38c" "$root/bank"
+
+          download_verified 15420069385 "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000000" \
+            "05ba131c1e2cfe0e57292a1a54642d146d9d4e07ef6dd70da4d8c88f4a9515c0" \
+            46484902243 "75e7864898908110622712610e42427129a48d80" "$root/partitions"
+          download_verified 15422235931 "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000001" \
+            "75e2484ed33e03d6f9ac42aae8101fa1e625325211057c121dd7cc585c04c39a" \
+            46484902243 "75e7864898908110622712610e42427129a48d80" "$root/partitions"
+          download_verified 15413271926 "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000000" \
+            "c6b750421bc0e01756345eac6eb93101075b914318655598d85897f24959b60c" \
+            46484902243 "75e7864898908110622712610e42427129a48d80" "$root/partitions"
+          download_verified 15409674806 "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000001" \
+            "4eeab8dec2da1300e07a6e7bfbdaf696c718130d53ce62b9c25fc537c48bb4ac" \
+            46484902243 "75e7864898908110622712610e42427129a48d80" "$root/partitions"
+          download_verified 15412695202 "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000000" \
+            "8791aea66528b9f1cda2c627b9c9952c392974449899acacda17edccf2979e7e" \
+            46484902243 "75e7864898908110622712610e42427129a48d80" "$root/partitions"
+          download_verified 15425857749 "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001" \
+            "e429f6a124e251df9fbc965517f4d1c435e222908d2a9b0e605c92b21d9ae018" \
+            46513791307 "d52f8013e221d3999cd42db33e40e341554f9114" "$root/partitions"
+
+          download_verified 15425857834 "c10s-theta-a-confirmatory-result-recovered-null-world1-46513791307-1" \
+            "64d6068f652bf7615303c2f97e8cca7b64c0bb9417713171534fce412f57ed51" \
+            46513791307 "d52f8013e221d3999cd42db33e40e341554f9114" "$root/original"
+
+          echo "PASS: exact frozen bank, six partition archives and original result package are verified."
+          echo "No assignment execution is performed by this workflow."
+
+      - name: Independently audit bank identity, record completeness and pre-specified decision criteria
+        env:
+          AUDIT_ROOT: ${{ runner.temp }}/c10s-audit-replay
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import collections, hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["AUDIT_ROOT"])
+          bank_dir = root / "bank"
+          original_dir = root / "original"
+          bank_path = bank_dir / "evaluation_seed_bank.jsonl"
+          package_dir = original_dir / "c10s-theta-a-confirmatory-result"
+          records_path = package_dir / "replicate_records.jsonl"
+          manifest_path = package_dir / "result_manifest.json"
+          decisions_path = package_dir / "confirmatory_decisions.json"
+          bank_manifest = json.loads((bank_dir / "manifest.json").read_text())
+          manifest = json.loads(manifest_path.read_text())
+          records = [json.loads(line) for line in records_path.read_text().splitlines()]
+          seeds = [json.loads(line) for line in bank_path.read_text().splitlines()]
+          key = lambda x: (x["scenario_id"], x["outer_world_id"], x["assignment_replicate"])
+          seed_map = {key(x): x for x in seeds}
+          result_map = {key(x): x for x in records}
+          assert len(seeds) == 10000 and len(seed_map) == 10000
+          assert len(records) == 10000 and len(result_map) == 10000
+          assert set(seed_map) == set(result_map)
+          for k, seed in seed_map.items():
+              result = result_map[k]
+              for field in ("run_id", "world_id", "world_family_id", "dgp_id", "dgp_profile_sha256", "scenario_version", "n_units"):
+                  if field in result:
+                      assert result[field] == seed[field], (k, field)
+              assert result["outcome_id"] == "V_CONT"
+              assert result["n_units"] == 738
+              assert result["requested_confidence_level"] == 0.95
+          assert hashlib.sha256(bank_path.read_bytes()).hexdigest() == "c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6"
+          assert bank_manifest["artifact_payload"]["row_count"] == 10000
+          assert manifest["schema"] == "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-2"
+          assert manifest["execution_source_commit"] == "75e7864898908110622712610e42427129a48d80"
+          assert manifest["decision_binding"]["decision_id"] == "DEC-C10-S-THETAA-REF-001"
+          assert manifest["decision_binding"]["scope_label"] == "BOUNDED_SYNTHETIC_REFERENCE_CASE"
+          assert manifest["decision_binding"]["runner_implementation"]["git_blob_sha1"] == "82b7379cc24628552efdecca33d35368a1452d4c"
+          assert manifest["decision_binding"]["interpretation_limits"]["causal_delta_t_acc_to_delta_v_claim"] is False
+          cells = collections.defaultdict(list)
+          for row in records: cells[(row["scenario_id"], row["outer_world_id"])].append(row)
+          assert len(cells) == 10 and all(len(v) == 1000 for v in cells.values())
+          results = {}
+          for (scenario, world), rows in sorted(cells.items()):
+              if scenario == "THETA_A_POSITIVE_V1":
+                  n = sum(r["inference_lower_bound"] > 0 for r in rows); ok = n / 1000 >= .95
+                  metric, threshold = "lower_bound_gt_zero", .95
+              elif scenario == "THETA_A_NEGATIVE_V1":
+                  n = sum(r["inference_upper_bound"] < 0 for r in rows); ok = n / 1000 >= .95
+                  metric, threshold = "upper_bound_lt_zero", .95
+              elif scenario in ("THETA_A_NULL_V1", "THETA_A_ALTERNATIVE_COMMON_V1"):
+                  n = sum(r["inference_lower_bound"] > 0 or r["inference_upper_bound"] < 0 for r in rows); ok = n / 1000 <= .05
+                  metric, threshold = "interval_excludes_zero", .05
+              else:
+                  n = sum(r["analyzer_identification"] == "NOT_IDENTIFIED" and r["observed_abstention_reason"] == "TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT" for r in rows); ok = n == 1000
+                  metric, threshold = "exact_structural_abstention", 1.0
+              assert ok, (scenario, world, metric, n)
+              results[f"{scenario}/{world}"] = {"criterion": metric, "numerator": n, "denominator": 1000, "rate": n / 1000, "status": "PASS"}
+          deterministic = manifest["replay_comparison"]["deterministic_outputs"]
+          for name, expected in deterministic.items():
+              actual = hashlib.sha256((package_dir / name).read_bytes()).hexdigest()
+              assert actual == expected, (name, actual, expected)
+          report = {
+              "schema": "TGCV-C10S-PRIMARY-AUDIT-1",
+              "status": "PASS",
+              "source_run_id": "46513791307",
+              "source_artifact_id": "15425857834",
+              "seed_bank_artifact_id": "15341979150",
+              "seed_bank_payload_sha256": hashlib.sha256(bank_path.read_bytes()).hexdigest(),
+              "result_record_count": len(records),
+              "unique_assignment_keys": len(result_map),
+              "missing_or_extra_keys": 0,
+              "scenario_world_cells": results,
+              "deterministic_output_hashes_verified": deterministic,
+              "diagnostic_point_recovery_failed_count": sum(r.get("evaluator_disposition") == "POINT_RECOVERY_FAILED" for r in records),
+              "interpretation_limit": "BOUNDED_SYNTHETIC_REFERENCE_CASE_ONLY; no general delta_T_acc_to_delta_V claim"
+          }
+          (root / "primary-audit-report.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
+          print("PASS: exact 10,000-bank identity reconciliation, ten cell criteria and deterministic hashes.")
+          print("Diagnostic POINT_RECOVERY_FAILED count:", report["diagnostic_point_recovery_failed_count"])
+          PY
+
+      - name: Replay the actual aggregation path from the same six immutable partition artifacts
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          AUDIT_ROOT: ${{ runner.temp }}/c10s-audit-replay
+        run: |
+          set -euo pipefail
+          mkdir -p "$AUDIT_ROOT/replay-output"
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$AUDIT_ROOT"/bank/evaluation_seed_bank.jsonl \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --aggregate-partitions "$AUDIT_ROOT/partitions" \
+            --output-dir "$AUDIT_ROOT/replay-output"
+
+      - name: Compare replayed deterministic outputs with the original confirmatory package
+        env:
+          AUDIT_ROOT: ${{ runner.temp }}/c10s-audit-replay
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["AUDIT_ROOT"])
+          original = root / "original/c10s-theta-a-confirmatory-result"
+          replay = root / "replay-output"
+          original_manifest = json.loads((original / "result_manifest.json").read_text())
+          replay_manifest = json.loads((replay / "result_manifest.json").read_text())
+          expected = original_manifest["replay_comparison"]["deterministic_outputs"]
+          report = json.loads((root / "primary-audit-report.json").read_text())
+          comparisons = {}
+          for name, expected_sha in expected.items():
+              original_sha = hashlib.sha256((original / name).read_bytes()).hexdigest()
+              replay_sha = hashlib.sha256((replay / name).read_bytes()).hexdigest()
+              assert original_sha == expected_sha, (name, "original", original_sha, expected_sha)
+              assert replay_sha == expected_sha, (name, "replay", replay_sha, expected_sha)
+              assert replay_manifest["replay_comparison"]["deterministic_outputs"][name] == expected_sha
+              comparisons[name] = {"original_sha256": original_sha, "replay_sha256": replay_sha, "identical": True}
+          report["replay"] = {
+              "status": "PASS",
+              "method": "re-run production aggregate_confirmatory_partitions over the same six immutable partition artifacts; no assignment execution",
+              "comparisons": comparisons
+          }
+          (root / "primary-audit-report.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
+          print("PASS: all deterministic outputs match byte-for-byte across original aggregation and replay.")
+          PY
+
+      - name: Upload primary audit and replay evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10s-theta-a-primary-audit-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/c10s-audit-replay/primary-audit-report.json
+            ${{ runner.temp }}/c10s-audit-replay/replay-output/result_manifest.json
+          if-no-files-found: error
+          retention-days: 30
