@@ -39,6 +39,14 @@ EXPECTED_SOURCE_COMMIT = "2ba8871dafde89da1943e052e3e2fb09073409e4"
 EXPECTED_PROTOCOL_BLOB = "5076df64cb2c9a486d1855600699bcc1a824210e"
 EXPECTED_SEED_BANK_RUN_ID = "46342504124"
 EXPECTED_SEED_BANK_WORKFLOW_COMMIT = "958420815c511d4273d3b89b6a3bd1be2604c38c"
+EXPECTED_DECISION_ID = "DEC-C10-S-THETAA-REF-001"
+EXPECTED_SCOPE_LABEL = "BOUNDED_SYNTHETIC_REFERENCE_CASE"
+EXPECTED_DECISION_PATH = "00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md"
+EXPECTED_DECISION_COMMIT = "2faf2de48cd8bf13f577dd89913214bf3952753e"
+EXPECTED_DECISION_BLOB = "81f32aabddb1ff943801f63c041c481d2540032f"
+EXPECTED_SEED_BANK_ARTIFACT_ID = "15341979150"
+EXPECTED_PROTOCOL_PATH = "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py"
+EXPECTED_RUNNER_PATH = "03_EXPERIMENTS/C10-S/harness/theta_a_confirmatory_runner.py"
 EXPECTED_SCENARIO_IDS = (
     "THETA_A_POSITIVE_V1",
     "THETA_A_NULL_V1",
@@ -66,6 +74,116 @@ def _sha256_file(path: Path) -> str:
 
 def _canonical_json(value) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+
+def _git_blob_sha1(path: str | Path) -> str:
+    payload = Path(path).read_bytes()
+    framed = b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload
+    return hashlib.sha1(framed).hexdigest()
+
+
+def validate_decision_binding_sidecar(
+    sidecar_path: str | Path,
+    bank_identity: dict,
+    *,
+    runner_file_path: str | Path | None = None,
+) -> dict:
+    """Validate the external decision-binding record without changing the frozen bank."""
+    path = Path(sidecar_path)
+    if not path.is_file():
+        raise ConfirmatoryRunnerError("decision-binding sidecar does not exist")
+    raw = path.read_bytes()
+    try:
+        sidecar = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ConfirmatoryRunnerError(f"decision-binding sidecar is invalid JSON: {exc}") from exc
+
+    if sidecar.get("schema") != "TGCV-C10S-THETA-A-DECISION-BINDING-1":
+        raise ConfirmatoryRunnerError("unexpected decision-binding sidecar schema")
+    decision = sidecar.get("canonical_decision", {})
+    if (
+        decision.get("decision_id") != EXPECTED_DECISION_ID
+        or decision.get("scope_label") != EXPECTED_SCOPE_LABEL
+        or decision.get("status") != "ACCEPTED — BOUNDED REFERENCE-CASE EXCEPTION ONLY"
+        or decision.get("path") != EXPECTED_DECISION_PATH
+        or decision.get("commit_sha") != EXPECTED_DECISION_COMMIT
+        or decision.get("blob_sha") != EXPECTED_DECISION_BLOB
+    ):
+        raise ConfirmatoryRunnerError("sidecar does not bind the exact canonical bounded-reference decision")
+
+    bank = sidecar.get("evaluation_seed_bank", {})
+    if (
+        str(bank.get("artifact_id")) != EXPECTED_SEED_BANK_ARTIFACT_ID
+        or bank.get("workflow_run_id") != EXPECTED_SEED_BANK_RUN_ID
+        or bank.get("zip_sha256") != bank_identity.get("zip_sha256")
+        or bank.get("manifest_sha256") != bank_identity.get("manifest_sha256")
+        or bank.get("payload_sha256") != bank_identity.get("payload_sha256")
+        or bank.get("row_count") != bank_identity.get("row_count")
+        or bank.get("zip_sha256") != EXPECTED_BANK_ZIP_SHA256
+        or bank.get("manifest_sha256") != EXPECTED_BANK_MANIFEST_SHA256
+        or bank.get("payload_sha256") != EXPECTED_BANK_PAYLOAD_SHA256
+        or bank.get("row_count") != 10000
+    ):
+        raise ConfirmatoryRunnerError("sidecar does not bind the exact frozen evaluation seed-bank artifact")
+
+    baseline = sidecar.get("source_baseline", {})
+    if (
+        baseline.get("commit_sha") != EXPECTED_SOURCE_COMMIT
+        or baseline.get("protocol_path") != EXPECTED_PROTOCOL_PATH
+        or baseline.get("protocol_git_blob_sha") != EXPECTED_PROTOCOL_BLOB
+    ):
+        raise ConfirmatoryRunnerError("sidecar source baseline or protocol identity differs from the frozen bank")
+
+    runner = sidecar.get("runner_implementation", {})
+    if runner.get("path") != EXPECTED_RUNNER_PATH:
+        raise ConfirmatoryRunnerError("sidecar runner path is not the governed confirmatory runner")
+    commit_sha = runner.get("commit_sha")
+    blob_sha = runner.get("git_blob_sha1")
+    if (
+        not isinstance(commit_sha, str) or len(commit_sha) != 40
+        or not isinstance(blob_sha, str) or len(blob_sha) != 40
+    ):
+        raise ConfirmatoryRunnerError("sidecar runner implementation identity is incomplete")
+    actual_runner_blob = _git_blob_sha1(runner_file_path or __file__)
+    if actual_runner_blob != blob_sha:
+        raise ConfirmatoryRunnerError("current runner Git blob differs from the sidecar's exact implementation identity")
+
+    design = sidecar.get("confirmatory_design", {})
+    expected_design = {
+        "scenario_ids": list(EXPECTED_SCENARIO_IDS),
+        "n": 738,
+        "m": 2,
+        "r": 1000,
+        "confidence_level": 0.95,
+        "estimand": "THETA_A_QX_GA_RCOMMON_VCONT",
+        "outcome": "B1_SCALAR_VCONT",
+        "primary_s3_observation": "IDEAL_PERFECT_COMPLETE",
+        "outer_world_sampling": "FIXED_FINITE_SET",
+    }
+    if design != expected_design:
+        raise ConfirmatoryRunnerError("sidecar confirmatory design differs from the canonical bounded scope")
+
+    limits = sidecar.get("interpretation_limits", {})
+    if (
+        limits.get("ab_06_07") != "OPEN_FOR_BROADER_MATERIAL_SYSTEM_CLAIMS"
+        or limits.get("general_value_claim") is not False
+        or limits.get("transportability_claim") is not False
+        or limits.get("causal_delta_t_acc_to_delta_v_claim") is not False
+        or limits.get("empirical_calibration_claim") is not False
+    ):
+        raise ConfirmatoryRunnerError("sidecar interpretation limits do not preserve the canonical decision boundary")
+
+    return {
+        "decision_id": EXPECTED_DECISION_ID,
+        "scope_label": EXPECTED_SCOPE_LABEL,
+        "decision_record_path": EXPECTED_DECISION_PATH,
+        "decision_commit_sha": EXPECTED_DECISION_COMMIT,
+        "decision_blob_sha": EXPECTED_DECISION_BLOB,
+        "runner_implementation_commit_sha": commit_sha,
+        "runner_git_blob_sha1": blob_sha,
+        "sidecar_sha256": _sha256_bytes(raw),
+    }
 
 
 def build_confirmatory_design() -> ThetaACalibrationDesign:
@@ -428,11 +546,15 @@ def run_confirmatory_partition(
     world_family_id: str,
     outer_world_id: str,
     execution_authorized: bool = False,
+    decision_binding_path: str | Path | None = None,
 ):
     """Execute one immutable world-family×M partition for six-way Actions fan-out."""
     if execution_authorized is not True:
         raise ConfirmatoryRunnerError("partition execution requires explicit execution_authorized=True")
     design, assignments, manifest, bank_identity = verify_evaluation_seed_bank_archive(archive_path)
+    if decision_binding_path is None:
+        raise ConfirmatoryRunnerError("confirmatory execution requires the canonical decision-binding sidecar")
+    decision_binding = validate_decision_binding_sidecar(decision_binding_path, bank_identity)
     scenarios = {
         (row.scenario_id, row.scenario_version): row for row in design.scenario_specs
     }
@@ -479,7 +601,8 @@ def run_confirmatory_partition(
         for row in records:
             stream.write(_canonical_json(asdict(row)) + "\n")
     partition_manifest = {
-        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-1",
+        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-2",
+        "decision_binding": decision_binding,
         "world_family_id": world_family_id,
         "outer_world_id": outer_world_id,
         "scenario_ids": [row.scenario_id for row in family_scenarios],
@@ -517,9 +640,13 @@ def aggregate_confirmatory_partitions(
     archive_path: str | Path,
     partition_root: str | Path,
     output_dir: str | Path,
+    decision_binding_path: str | Path | None = None,
 ):
     """Validate six partition outputs, then create the complete reproducible package."""
     design, assignments, bank_manifest, bank_identity = verify_evaluation_seed_bank_archive(archive_path)
+    if decision_binding_path is None:
+        raise ConfirmatoryRunnerError("partition aggregation requires the canonical decision-binding sidecar")
+    decision_binding = validate_decision_binding_sidecar(decision_binding_path, bank_identity)
     root = Path(partition_root)
     manifests = sorted(root.glob("partition-manifest-*.json"))
     expected_partitions = {
@@ -545,10 +672,12 @@ def aggregate_confirmatory_partitions(
         if key in observed_partitions or key not in expected_partitions:
             raise ConfirmatoryRunnerError("duplicate or undeclared world-family×M partition")
         observed_partitions.add(key)
-        if partition.get("schema") != "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-1":
+        if partition.get("schema") != "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-2":
             raise ConfirmatoryRunnerError("unexpected confirmatory partition schema")
         if partition.get("evaluation_seed_bank") != bank_identity:
             raise ConfirmatoryRunnerError("partition is not bound to the exact frozen evaluation seed bank")
+        if partition.get("decision_binding") != decision_binding:
+            raise ConfirmatoryRunnerError("partition is not bound to the exact canonical decision sidecar")
         if partition.get("base_world_bundle_materializations") != 1:
             raise ConfirmatoryRunnerError("partition did not materialize exactly one base world")
         partition_source_commits.add(partition.get("execution_source_commit"))
@@ -617,6 +746,7 @@ def aggregate_confirmatory_partitions(
         output_dir, design, assignments, record_rows, summaries, decisions,
         bank_manifest, bank_identity, max(partition_times, default=0.0),
         base_world_bundle_materializations=len(expected_partitions),
+        decision_binding=decision_binding,
     )
 
 
@@ -624,6 +754,7 @@ def write_result_package(
     output_dir, design, assignments, records, summaries, decisions,
     bank_manifest, bank_identity, elapsed_seconds, *,
     base_world_bundle_materializations,
+    decision_binding,
 ):
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=False)
@@ -647,7 +778,8 @@ def write_result_package(
         decisions_path.name: _sha256_file(decisions_path),
     }
     manifest = {
-        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-1",
+        "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-RESULT-PACKAGE-2",
+        "decision_binding": decision_binding,
         "source_baseline_commit": EXPECTED_SOURCE_COMMIT,
         "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "evaluation_seed_bank": bank_identity,
@@ -727,9 +859,12 @@ def write_result_package(
     }
 
 
-def run_preflight(archive_path: str | Path):
+def run_preflight(archive_path: str | Path, decision_binding_path: str | Path):
     design, assignments, manifest, identity = verify_evaluation_seed_bank_archive(archive_path)
+    decision_binding = validate_decision_binding_sidecar(decision_binding_path, identity)
     return {
+        "schema": "TGCV-C10S-THETA-A-READ-ONLY-PREFLIGHT-2",
+        "decision_binding": decision_binding,
         "status": "PASS",
         "execution_performed": False,
         "scientific_execution_authorized": False,
@@ -750,6 +885,7 @@ def run_preflight(archive_path: str | Path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Manifest-bound C10-S confirmatory runner")
     parser.add_argument("--seed-bank-zip", required=True)
+    parser.add_argument("--decision-binding-sidecar", required=True)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--partition-family")
@@ -760,12 +896,13 @@ def main(argv=None):
     if args.preflight_only:
         if args.confirm_scientific_execution or args.partition_family or args.aggregate_partitions:
             parser.error("--preflight-only cannot be combined with execution or aggregation options")
-        result = run_preflight(args.seed_bank_zip)
+        result = run_preflight(args.seed_bank_zip, args.decision_binding_sidecar)
     elif args.aggregate_partitions:
         if args.confirm_scientific_execution or args.partition_family or args.outer_world_id:
             parser.error("partition aggregation cannot be combined with scientific execution options")
         result = aggregate_confirmatory_partitions(
             args.seed_bank_zip, args.aggregate_partitions, args.output_dir,
+            args.decision_binding_sidecar,
         )
     else:
         if not args.confirm_scientific_execution:
@@ -777,6 +914,7 @@ def main(argv=None):
             world_family_id=args.partition_family,
             outer_world_id=args.outer_world_id,
             execution_authorized=True,
+            decision_binding_path=args.decision_binding_sidecar,
         )
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
     return 0
