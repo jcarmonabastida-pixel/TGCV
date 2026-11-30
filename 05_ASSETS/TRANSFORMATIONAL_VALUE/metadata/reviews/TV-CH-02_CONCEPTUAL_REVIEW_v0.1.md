@@ -204,3 +204,17 @@ This record establishes that CR-01, CR-02 and CR-03 have been resolved and integ
 **No structural changes:** The TOC sequence, chapter scope, glossary, reference set and content-registry status were not changed. No new claims or concepts were introduced.
 
 **Status:** This style and didactic pass has been integrated and is verified by post-write retrieval. Chapter status remains draft; this pass does not constitute final approval or publication clearance.
+
+## 13. Terminology and source-traceability review — 2026-11-30
+
+**Canonical terminology checked:** Chapter 2 metadata links to TV-TERM-007 (system capability / capacidad del sistema) and TV-TERM-008 (dependency / dependencia). Their bilingual preferred terms and definitions were checked against the central terminology register. The chapter's descriptions preserve the distinctions between system-level capability, resources, availability and observed performance, and between a dependency and a generic relationship.
+
+**Terminology correction integrated:** In §2.3, the former label “Transformación prevista / Intended transformation” combined desirability and planning, although §2.6 treats intention, anticipation and desirability as independent dimensions. The label is now “Transformación planificada / Planned transformation” and is defined by reference to inclusion in a plan or procedure. The comparison and synthesis wording has been aligned accordingly. This does not equate planning with intention, authorisation, attempt or execution.
+
+**Dependency wording:** The introductory description in §2.5 has been tightened to avoid repeating the full canonical definition later in the section. The concluding sentence no longer uses the tautological English construction “conditions that condition” (or its Spanish equivalent); it now refers to the contributions and conditions on which operation depends.
+
+**Reference traceability:** The three chapter references were checked against TV-REF-007, TV-REF-008 and TV-REF-009 in the central reference registry. Bibliographic identity and stable URLs are present. The manuscript explicitly describes these as general foundations and states that its working distinctions are editorial formulations, not verbatim definitions attributed to those publications. In accordance with Content Model §9.2, the reference list is therefore not presented as proof of individual claims. The central records now describe their general relevance to Chapters 1 and 2; no unsupported page-level or section-level attribution has been added.
+
+**Limits:** This pass verifies internal terminology and bibliographic-record consistency. It does not constitute a page-by-page audit of the external handbooks or a formal subject-matter review. No new claims, glossary terms or references were introduced.
+
+**Status:** Corrections integrated and verified by post-write retrieval. Chapter status remains draft.
