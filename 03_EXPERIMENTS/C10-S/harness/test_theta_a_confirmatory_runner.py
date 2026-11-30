@@ -155,7 +155,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
     def _decision_binding_fixture(self, directory, runner_path):
         import hashlib
         runner_bytes = runner_path.read_bytes()
-        framed = b"blob " + str(len(runner_bytes)).encode("ascii") + b"\\0" + runner_bytes
+        framed = b"blob " + str(len(runner_bytes)).encode("ascii") + b"\0" + runner_bytes
         runner_blob = hashlib.sha1(framed).hexdigest()
         return {
             "schema": "TGCV-C10S-THETA-A-DECISION-BINDING-1",
