@@ -170,6 +170,34 @@ class ThetaAIntervalSealer:
                 raise ContractError("interval theta_A assignment probability must be in (0,1]")
             if row["coverage_mode"] != "CONTINUOUS_EVENT_COVERAGE":
                 raise ContractError("strict interval continuity requires certified continuous coverage")
+            vector_values = (
+                row["enabled_observed"], row["admission_behavior_observed"], row["profile_value_observed"],
+            )
+            vector_statuses = (
+                row["enabled_status"], row["admission_status"], row["profile_status"],
+            )
+            vector_allowed = (
+                (True, False), ("ADMIT", "NO_ADMISSION"), ("STANDARD", "READ_ONLY", "DISABLED"),
+            )
+            for value, status, allowed_values in zip(vector_values, vector_statuses, vector_allowed):
+                if status not in ("OBSERVED", "MISSING", "CENSORED"):
+                    raise ContractError("invalid interval S3 vector-channel status")
+                if (status == "OBSERVED") != (value is not None):
+                    raise ContractError("interval S3 vector-channel value/status mismatch")
+                if value is not None and value not in allowed_values:
+                    raise ContractError("invalid interval S3 vector-channel value")
+            vector_available = all(status == "OBSERVED" for status in vector_statuses[:2])
+            derived_compliance = (
+                (row["enabled_observed"] is True and row["admission_behavior_observed"] == "ADMIT")
+                or (row["enabled_observed"] is False and row["admission_behavior_observed"] == "NO_ADMISSION")
+            ) if vector_available else None
+            if row["observed_compliance"] != derived_compliance:
+                raise ContractError("interval compliance is not derived from sealed ENABLED/admission vector")
+            if row["observation_status"] != ("OBSERVED" if vector_available else "MISSING"):
+                raise ContractError("interval aggregate availability status disagrees with vector channels")
+            expected_censoring = "CENSORED" if "CENSORED" in vector_statuses else "NOT_CENSORED"
+            if row["censoring_status"] != expected_censoring:
+                raise ContractError("interval censoring must remain distinct from missingness")
             if row["observation_status"] not in ("OBSERVED", "MISSING"):
                 raise ContractError("invalid interval observation status")
             value = row["observed_compliance"]
