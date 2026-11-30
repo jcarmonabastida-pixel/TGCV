@@ -615,7 +615,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                         run_id=assignment.run_id,
                         estimand_id="THETA_A_QX_GA_RCOMMON_VCONT",
                         estimand_version="1",
-                        outcome_id="B1_SCALAR_VCONT",
+                        outcome_id="V_CONT",
                         outcome_version="1",
                         expected_identification="IDENTIFIED",
                         analyzer_identification="IDENTIFIED",
