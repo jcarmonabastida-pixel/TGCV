@@ -232,6 +232,70 @@ Tampoco permite inferir automáticamente que la transformación fuera accesible 
 
 Una transformación se describe comparando condiciones iniciales y estado resultante, e identificando la modificación y la operación relacionada con ella. Separar lo previsto, lo ejecutado y lo observado evita confundir intención, actividad y resultado, y hace explícitos los límites de la información disponible. La siguiente sección aborda las capacidades del sistema y la posibilidad de realizar transformaciones.
 
+
+## 2.4 Capacidades y capacidad de transformar
+
+Describir una transformación permite identificar qué se modifica y comparar la situación inicial con la resultante. Sin embargo, todavía queda una pregunta distinta: ¿qué hace posible que un sistema pueda realizar una modificación de ese tipo? Para abordarla es necesario considerar las capacidades del sistema y, dentro de ellas, su capacidad para transformar su propio estado, configuración o forma de operar.
+
+Una capacidad no reside necesariamente en un único componente. En un sistema considerado como conjunto, depende de cómo se combinan y coordinan sus recursos, competencias, relaciones y condiciones operativas. Por eso, disponer de un equipo, una tecnología o una persona con conocimientos específicos no demuestra, por sí solo, que el sistema pueda completar una transformación. También pueden ser necesarias interfaces compatibles, información suficiente, procedimientos, energía, coordinación y condiciones de operación adecuadas.
+
+### De los recursos a la capacidad del sistema
+
+Los recursos contribuyen a una capacidad, pero no son equivalentes a ella. Una bomba instalada en una red de suministro, por ejemplo, aporta una función y unos medios físicos. Para que la red pueda modificar la distribución del caudal mediante esa bomba, también deben existir conexiones apropiadas, alimentación energética, controles operativos, información sobre las condiciones de la red y coordinación con válvulas y otros equipos.
+
+La capacidad se aprecia, por tanto, en la configuración conjunta que permite realizar una acción o alcanzar un resultado bajo determinadas condiciones. Puede depender de varios elementos que, considerados aisladamente, no podrían producirlo. También puede verse limitada por un único componente o relación crítica, aunque el resto de los recursos esté disponible.
+
+Esta perspectiva evita atribuir automáticamente al sistema la capacidad de un componente individual. Que una válvula pueda abrirse no significa que la red pueda reconfigurarse de forma segura; que exista una ruta alternativa no significa que pueda utilizarse en cualquier circunstancia. La capacidad del conjunto depende de las condiciones y de la coordinación necesarias para que sus partes contribuyan al resultado considerado.
+
+### La capacidad de transformar
+
+La capacidad de transformar puede entenderse como la aptitud del sistema para realizar modificaciones en su estado, configuración, relaciones o modo de operación. No constituye necesariamente una capacidad aislada ni un recurso adicional: suele apoyarse en la combinación de capacidades más específicas y en la forma en que estas se integran.
+
+En la red de suministro, poder desviar el caudal por una ruta alternativa puede requerir que la conducción esté conectada y sea adecuada, que las válvulas puedan accionarse, que el bombeo proporcione condiciones suficientes, que el sistema de control coordine las maniobras y que se disponga de información para supervisar el resultado. La posibilidad de efectuar la modificación no depende de una sola pieza, sino de la configuración del conjunto.
+
+La capacidad de transformar tampoco significa que el sistema pueda modificar cualquier aspecto de sí mismo. Su alcance está limitado por su diseño, sus recursos, sus relaciones internas, las condiciones del entorno y las restricciones que afectan a su funcionamiento. Un sistema puede ser capaz de realizar determinadas modificaciones y no otras; incluso una transformación técnicamente realizable puede quedar fuera de su capacidad efectiva bajo ciertas condiciones.
+
+### Capacidad, disponibilidad y rendimiento
+
+Conviene distinguir tres cuestiones que a menudo se confunden:
+
+- **Capacidad:** aptitud del sistema para realizar una acción o alcanzar un resultado bajo determinadas condiciones.
+- **Disponibilidad:** posibilidad de contar con los elementos, recursos o servicios necesarios en un momento y contexto concretos.
+- **Rendimiento observado:** comportamiento o resultado que el sistema muestra durante una operación determinada.
+
+Una capacidad puede existir sin estar disponible en todo momento. Una bomba puede formar parte de la configuración capaz de apoyar una reconfiguración, pero encontrarse temporalmente fuera de servicio. Del mismo modo, que los recursos estén disponibles no garantiza que la capacidad pueda ejercerse con eficacia: pueden faltar coordinación, información o condiciones operativas apropiadas.
+
+El rendimiento observado tampoco es una medida directa y completa de la capacidad. Un sistema puede rendir por debajo de lo esperado debido a condiciones adversas, aun cuando conserve la capacidad pertinente; o puede mostrar un buen resultado en una situación concreta sin que ello demuestre que pueda repetirlo bajo otras condiciones. Para interpretar el rendimiento es necesario conocer el contexto y las condiciones en que se produjo.
+
+### La capacidad no equivale a la transformación ejecutada
+
+Que un sistema tenga capacidad para transformarse no significa que la transformación vaya a realizarse. La capacidad describe una aptitud; la ejecución implica que se lleven a cabo acciones y operaciones concretas. Entre ambas pueden intervenir decisiones, prioridades, autorizaciones, condiciones de oportunidad y restricciones. Esas cuestiones no deben darse por resueltas por el mero hecho de que la capacidad exista.
+
+En la red de suministro, la configuración puede permitir desviar el caudal, pero los operadores pueden decidir mantener la ruta actual, esperar a una ventana de mantenimiento o no ejecutar la maniobra porque las condiciones de demanda no son adecuadas. En cada caso, la capacidad del sistema y la transformación efectivamente realizada son cuestiones diferentes.
+
+También es posible que una capacidad solo pueda ejercerse dentro de un rango limitado de condiciones. La descripción de esa capacidad debe indicar, cuando se conozcan, las condiciones relevantes y los límites que afectan a su ejercicio. No basta con afirmar que el sistema «puede» realizar una transformación sin precisar en qué circunstancias se sostiene esa afirmación.
+
+### Cómo analizar una capacidad de transformación
+
+Para examinar si un sistema puede realizar una transformación concreta, resulta útil plantear preguntas como las siguientes:
+
+- ¿Qué modificación del estado, la configuración, las relaciones o el modo de operación se considera?
+- ¿Qué elementos, recursos y competencias deben contribuir?
+- ¿Qué relaciones, interfaces y mecanismos de coordinación son necesarios?
+- ¿Qué condiciones operativas y ambientales deben cumplirse?
+- ¿Qué restricciones o dependencias podrían impedir o limitar la modificación?
+- ¿Qué información permite justificar que el sistema tiene esa capacidad y bajo qué condiciones?
+
+Estas preguntas orientan el análisis sin presuponer que toda capacidad identificada esté siempre disponible o que la transformación vaya a ejecutarse. También ayudan a distinguir una capacidad demostrada en determinadas condiciones de una posibilidad meramente supuesta.
+
+### Límites de esta noción
+
+Identificar la capacidad de un sistema para realizar una transformación no determina todavía qué otras transformaciones podrían estar a su alcance, cómo varían esas posibilidades con el contexto ni qué cambios se producen cuando cambian sus condiciones. Tampoco establece que una transformación sea conveniente, autorizada o valiosa. Esas cuestiones requieren análisis adicionales y se abordarán progresivamente en los capítulos siguientes.
+
+### Idea clave
+
+La capacidad de transformar es una aptitud del sistema considerado como conjunto, sustentada en la combinación y coordinación de recursos, competencias, relaciones y condiciones operativas. No equivale a disponer de recursos, tenerlos disponibles en un momento dado, mostrar un rendimiento determinado ni ejecutar una transformación. La siguiente sección examina los mecanismos y dependencias que intervienen en la producción de transformaciones.
+
 ## Referencias
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
