@@ -47,6 +47,12 @@ EXPECTED_DECISION_BLOB = "81f32aabddb1ff943801f63c041c481d2540032f"
 EXPECTED_SEED_BANK_ARTIFACT_ID = "15341979150"
 EXPECTED_PROTOCOL_PATH = "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py"
 EXPECTED_RUNNER_PATH = "03_EXPERIMENTS/C10-S/harness/theta_a_confirmatory_runner.py"
+EXPECTED_DGP_PATH = "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_dgp.py"
+EXPECTED_DGP_COMMIT = "79393337723775c166f3fcdfc1e8fa18ea55c5e6"
+EXPECTED_DGP_BLOB = "ca48e92fd06831e80798a1928694b43399356e40"
+EXPECTED_WORLD_PIPELINE_PATH = "03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py"
+EXPECTED_WORLD_PIPELINE_COMMIT = "bb89e8ad0b836fccb6d9d45832e64095316c7f19"
+EXPECTED_WORLD_PIPELINE_BLOB = "56ef585f0c96141f415a05e84538cefd70761c87"
 EXPECTED_SCENARIO_IDS = (
     "THETA_A_POSITIVE_V1",
     "THETA_A_NULL_V1",
@@ -88,6 +94,8 @@ def validate_decision_binding_sidecar(
     bank_identity: dict,
     *,
     runner_file_path: str | Path | None = None,
+    dgp_file_path: str | Path | None = None,
+    world_pipeline_file_path: str | Path | None = None,
 ) -> dict:
     """Validate the external decision-binding record without changing the frozen bank."""
     path = Path(sidecar_path)
@@ -148,6 +156,24 @@ def validate_decision_binding_sidecar(
     actual_runner_blob = _git_blob_sha1(runner_file_path or __file__)
     if actual_runner_blob != blob_sha:
         raise ConfirmatoryRunnerError("current runner Git blob differs from the sidecar's exact implementation identity")
+
+    dgp = sidecar.get("dgp_implementation", {})
+    if (
+        dgp.get("path") != EXPECTED_DGP_PATH
+        or dgp.get("commit_sha") != EXPECTED_DGP_COMMIT
+        or dgp.get("git_blob_sha1") != EXPECTED_DGP_BLOB
+        or _git_blob_sha1(dgp_file_path or Path(__file__).with_name("theta_a_calibration_dgp.py")) != EXPECTED_DGP_BLOB
+    ):
+        raise ConfirmatoryRunnerError("current DGP implementation differs from the exact sidecar identity")
+
+    world_pipeline = sidecar.get("world_pipeline_implementation", {})
+    if (
+        world_pipeline.get("path") != EXPECTED_WORLD_PIPELINE_PATH
+        or world_pipeline.get("commit_sha") != EXPECTED_WORLD_PIPELINE_COMMIT
+        or world_pipeline.get("git_blob_sha1") != EXPECTED_WORLD_PIPELINE_BLOB
+        or _git_blob_sha1(world_pipeline_file_path or Path(__file__).with_name("c10s_world_pipeline.py")) != EXPECTED_WORLD_PIPELINE_BLOB
+    ):
+        raise ConfirmatoryRunnerError("current world-pipeline implementation differs from the exact sidecar identity")
 
     design = sidecar.get("confirmatory_design", {})
     expected_design = {
