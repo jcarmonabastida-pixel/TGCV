@@ -48,6 +48,7 @@ class ThetaACalibrationDGPFactory:
         self._world_bundle_cache = {}
         self._world_identity_cache = {}
         self._fixture_cache = {}
+        self._static_component_cache = {}
 
     def build_fixture(
         self, theta_a_mode="positive", seed_assignment=None, n_units=None,
@@ -431,6 +432,7 @@ class ThetaACalibrationDGPFactory:
         return materialize_c10s_complete_world_from_dgp(
             world_config=fixture["world_config"],
             prebuilt_world_bundle=fixture["world_bundle"],
+            static_component_cache=self._static_component_cache,
             d2_config=fixture["d2_config"],
             structural_config=fixture["structural_config"],
             reach_config=fixture["reach_config"],
