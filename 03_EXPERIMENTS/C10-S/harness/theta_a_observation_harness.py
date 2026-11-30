@@ -140,7 +140,7 @@ def candidate_from_s3_records(
 
 class ThetaAIntervalSealer:
     """Seal interval-level focal S3 observations behind a strict evidence allow-list."""
-    version = "c10s-theta-a-interval-sealer-0.1"
+    version = "c10s-theta-a-interval-sealer-0.2"
 
     def seal(self, candidate: ThetaAEvidenceCandidate) -> SealedThetaAEvidence:
         from theta_a_interval_observation import ThetaAIntervalObservationRecord
