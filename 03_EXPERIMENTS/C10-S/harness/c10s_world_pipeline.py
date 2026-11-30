@@ -22,6 +22,7 @@ from c10s_synthetic_components import (
     generate_factorial_structural_potentials,
     evaluate_factorial_structural_reachability,
     evaluate_factorial_potential_trajectories,
+    evaluate_d2_potential_trajectories,
     EventHistory,
     FunctionalState,
     IntervalGrid,
@@ -514,7 +515,18 @@ def materialize_c10s_complete_world_from_dgp(
     else:
         if not isinstance(prebuilt_world_bundle, tuple) or len(prebuilt_world_bundle) != 4:
             raise ContractError("prebuilt world bundle must contain world, structural pairs, reachability and trajectories")
-        world_bundle = prebuilt_world_bundle
+        # Reuse the immutable world/structural/Reach components, but regenerate
+        # potential trajectories from the *current* trajectory configuration.
+        # Fixtures may deliberately vary execution probabilities while sharing
+        # the same cached world; reusing the cached trajectory bundle would
+        # silently ignore that intervention.
+        prebuilt_world, structural_pairs, reachability, _ = prebuilt_world_bundle
+        trajectory_bundle = evaluate_d2_potential_trajectories(
+            prebuilt_world, reachability, reach_config, trajectory_config,
+        )
+        world_bundle = (
+            prebuilt_world, structural_pairs, reachability, trajectory_bundle,
+        )
     world, _, _, trajectory_bundle = world_bundle
     world.validate()
     if (
