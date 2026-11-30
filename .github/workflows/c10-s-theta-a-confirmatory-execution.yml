@@ -3,12 +3,6 @@ name: C10-S theta_A confirmatory evaluation
 on:
   push:
   workflow_dispatch:
-    inputs:
-      confirm_scientific_execution:
-        description: "Explicitly authorize the frozen 10,000-assignment C10-S confirmatory evaluation"
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   actions: read
@@ -27,7 +21,7 @@ jobs:
         run: echo "Workflow registered. Push events never execute scientific assignments."
 
   execute-partition:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft'
     name: Execute ${{ matrix.world_family_id }} / ${{ matrix.outer_world_id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -105,7 +99,7 @@ jobs:
           retention-days: 30
 
   aggregate-results:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft'
     needs: execute-partition
     name: Reconcile six partitions and seal result package
     runs-on: ubuntu-24.04
