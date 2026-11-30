@@ -153,10 +153,12 @@ class C10SDualCohortWorldResult:
             raise ContractError("D2 ITT-Z analysis contract is detached from the observed assignment")
         manifest = self.d2_observed_lane.sealed_evidence.manifest
         if (self.d2_analysis_contract.grid_id, self.d2_analysis_contract.grid_version,
-                self.d2_analysis_contract.monitor_id, self.d2_analysis_contract.monitor_version) != (
+                self.d2_analysis_contract.monitor_id, self.d2_analysis_contract.monitor_version,
+                self.d2_analysis_contract.kernel_sha256, self.d2_analysis_contract.measurement_mode) != (
                 manifest.get("grid_id"), manifest.get("grid_version"),
-                manifest.get("monitor_id"), manifest.get("monitor_version")):
-            raise ContractError("D2 ITT-Z analysis contract is detached from sealed grid/monitor identity")
+                manifest.get("monitor_id"), manifest.get("monitor_version"),
+                manifest.get("kernel_sha256"), manifest.get("measurement_mode")):
+            raise ContractError("D2 ITT-Z analysis contract is detached from sealed grid/monitor/kernel/measurement identity")
         if self.d2_analyzer_result.input_sha256 != self.d2_observed_lane.sealed_evidence.sha256:
             raise ContractError("D2 ITT-Z Analyzer result is detached from sealed S3 evidence")
         if self.d2_evaluator_result.analyzer_output_sha256 != self.d2_analyzer_result.output_sha256:
@@ -295,12 +297,13 @@ def materialize_c10s_dual_cohort_world_from_dgp(
     for monitor_config in d2_monitor_configs.values():
         monitor_config.validate()
     monitor_identities = {
-        (config.monitor_id, config.monitor_version)
+        (config.monitor_id, config.monitor_version,
+         config.joint_kernel_sha256, config.measurement_mode)
         for config in d2_monitor_configs.values()
     }
     if len(monitor_identities) != 1:
-        raise ContractError("D2 ITT-Z lane requires one independently declared monitor identity/version")
-    monitor_id, monitor_version = next(iter(monitor_identities))
+        raise ContractError("D2 ITT-Z lane requires one independently declared monitor/version/kernel/measurement contract")
+    monitor_id, monitor_version, kernel_sha256, measurement_mode = next(iter(monitor_identities))
     d2_lane = materialize_d2_observed_interval_lane(
         world=d2_world, truth=d2_truth, histories_by_unit_z=d2_histories,
         assignment_config=d2_assignment_config, grid=grid,
@@ -311,6 +314,7 @@ def materialize_c10s_dual_cohort_world_from_dgp(
         d2_world, d2_lane.assignments.result_sha256,
         d2_lane.assignments.mechanism_id, d2_lane.assignments.mechanism_version,
         grid.grid_id, grid.grid_version, monitor_id, monitor_version,
+        kernel_sha256, measurement_mode,
     )
     analyzer_result = D2ITTZAnalyzer().analyze(
         d2_lane.sealed_evidence, analysis_contract,
