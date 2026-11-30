@@ -580,7 +580,7 @@ Las preguntas siguientes permiten comprobar y profundizar la comprensión de las
 2. ¿Por qué una acción aislada o la disponibilidad de un recurso no demuestran, por sí solas, que un sistema tenga capacidad para transformar su estado?
 3. En una red de suministro de agua, ¿qué condiciones iniciales y qué evidencias serían necesarias para describir una maniobra de desvío de caudal?
 4. ¿Cómo distinguirías el mecanismo que produce una modificación de las dependencias que condicionan su funcionamiento?
-5. ¿Puede una transformación ser prevista en un nivel del sistema y generar efectos imprevistos en otro? Construye un ejemplo y explica qué habría que observar.
+5. ¿Cómo pueden diferir la intención de los actores, la anticipación de un efecto y su deseabilidad? Construye un ejemplo en el que las tres dimensiones no coincidan.
 6. ¿Qué evidencia permitiría sostener que un patrón de comportamiento es emergente, en lugar de ser simplemente no anticipado o insuficientemente explicado? ¿Puede ese patrón haber sido anticipado?
 7. ¿Por qué un cambio en un componente no implica necesariamente un cambio equivalente en el sistema completo? ¿Qué relaciones habría que examinar?
 8. ¿Qué diferencia existe entre demostrar que una transformación es posible bajo determinadas condiciones y demostrar que se ejecutó y produjo el resultado esperado?
