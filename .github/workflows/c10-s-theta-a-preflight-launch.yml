@@ -15,7 +15,37 @@ jobs:
 
   preflight:
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    name: Read-only preflight
-    runs-on: ubuntu-latest
+    name: Verify frozen evaluation seed bank (read-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - run: echo "Read-only preflight dispatch accepted; no scientific execution."
+      - name: Require research branch
+        shell: bash
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]]; then
+            echo "::error::Select research/c10-s-consolidation-draft"
+            exit 1
+          fi
+
+      - name: Checkout selected research commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dacac6b0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked EP-02 dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Confirm read-only runner interface
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -B theta_a_confirmatory_runner.py --help
