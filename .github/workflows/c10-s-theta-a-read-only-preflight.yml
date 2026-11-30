@@ -1,38 +1,26 @@
-name: C10-S theta_A confirmatory preflight (dispatch shim)
+name: C10-S theta_A read-only preflight
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/c10-s-theta-a-read-only-preflight.yml
+on: [push, workflow_dispatch]
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: c10s-theta-a-confirmatory-preflight
+  group: c10s-theta-a-read-only-preflight
   cancel-in-progress: false
 
 jobs:
-  register-workflow:
-    if: github.event_name == 'push'
-    name: Register read-only preflight workflow
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    steps:
-      - name: Confirm workflow registration only
-        run: echo "Workflow registered. No preflight or scientific execution is performed by this push event."
-
-  read-only-preflight:
-    if: github.event_name == 'workflow_dispatch'
-    name: Verify frozen evaluation inputs — no scientific execution
+  preflight:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Register workflow on main without running preflight
+        if: ${{ github.event_name == 'push' }}
+        run: echo "Workflow registered. No preflight or scientific execution is performed by this push event."
+
       - name: Validate selected research branch
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
         env:
           WORKFLOW_REF: ${{ github.ref }}
@@ -44,20 +32,25 @@ jobs:
           fi
 
       - name: Check out exact selected research commit
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Set up pinned Python
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
         with:
           python-version: '3.12.10'
 
       - name: Install hash-locked EP-02 dependencies
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         working-directory: 03_EXPERIMENTS/C10-S/harness
         run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
 
-      - name: Download the exact frozen evaluation seed-bank artifact
+      - name: Download exact frozen evaluation seed-bank artifact
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -72,20 +65,21 @@ jobs:
           echo "Downloaded frozen artifact 15341979150"
 
       - name: Run read-only manifest and seed-bank preflight
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
           PYTHONDONTWRITEBYTECODE: '1'
-          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
           PREFLIGHT_OUTPUT: ${{ runner.temp }}/c10s-theta-a-preflight
         run: |
           set -euo pipefail
           mkdir -p "$PREFLIGHT_OUTPUT"
           python -B theta_a_confirmatory_runner.py \
-            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
             --output-dir "$PREFLIGHT_OUTPUT/unused-output" \
             --preflight-only | tee "$PREFLIGHT_OUTPUT/preflight-report.json"
 
       - name: Upload read-only preflight report
+        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: c10s-theta-a-read-only-preflight-${{ github.sha }}-${{ github.run_id }}
