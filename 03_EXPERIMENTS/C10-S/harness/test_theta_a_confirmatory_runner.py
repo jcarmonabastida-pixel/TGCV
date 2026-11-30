@@ -587,7 +587,22 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         self.assertEqual(len(assignments), 10000)
         bank_identity = {"synthetic_fixture": True, "row_count": 10000}
         bank_manifest = {"source": {}, "workflow": {}, "artifact_payload": {}}
-        binding = {"decision_id": EXPECTED_DECISION_ID, "scope_label": EXPECTED_SCOPE_LABEL}
+        binding = {
+            "decision_id": EXPECTED_DECISION_ID,
+            "scope_label": EXPECTED_SCOPE_LABEL,
+            "decision_record": {
+                "path": EXPECTED_DECISION_PATH,
+                "commit_sha": EXPECTED_DECISION_COMMIT,
+                "blob_sha": EXPECTED_DECISION_BLOB,
+            },
+            "interpretation_limits": {
+                "ab_06_07": "OPEN_FOR_BROADER_MATERIAL_SYSTEM_CLAIMS",
+                "general_value_claim": False,
+                "transportability_claim": False,
+                "causal_delta_t_acc_to_delta_v_claim": False,
+                "empirical_calibration_claim": False,
+            },
+        }
         source_commit = "NONCONFIRMATORY-AGGREGATION-TEST-COMMIT"
         hash_value = "a" * 64
 
