@@ -276,7 +276,8 @@ def materialize_c10s_dual_cohort_world_from_dgp(
         d2_world, d2_initial_state_by_unit_z, "D2",
     )
     trajectory_rules_declared = any(
-        rule.source == "TRAJECTORY" for rule in functional_history_config.rules
+        rule.source == "TRAJECTORY" and rule.trajectory_axis == "D2"
+        for rule in functional_history_config.rules
     )
     d2_trajectory_map = {
         (row.unit_id, row.z, row.target_state): row
