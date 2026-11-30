@@ -536,6 +536,7 @@ def aggregate_confirmatory_partitions(
     record_rows = []
     partition_times = []
     observed_partitions = set()
+    partition_source_commits = set()
     for manifest_path in manifests:
         try:
             partition = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -551,6 +552,7 @@ def aggregate_confirmatory_partitions(
             raise ConfirmatoryRunnerError("partition is not bound to the exact frozen evaluation seed bank")
         if partition.get("base_world_bundle_materializations") != 1:
             raise ConfirmatoryRunnerError("partition did not materialize exactly one base world")
+        partition_source_commits.add(partition.get("execution_source_commit"))
         expected_scenario_ids = [
             row.scenario_id for row in design.scenario_specs
             if row.world_family_id == key[0]
@@ -576,7 +578,11 @@ def aggregate_confirmatory_partitions(
             ]
         except (OSError, json.JSONDecodeError, TypeError) as exc:
             raise ConfirmatoryRunnerError(f"partition record payload is invalid: {exc}") from exc
-        if len(rows) != expected_count or partition.get("captured_record_count") != expected_count:
+        if (
+            len(rows) != expected_count
+            or partition.get("planned_record_count") != expected_count
+            or partition.get("captured_record_count") != expected_count
+        ):
             raise ConfirmatoryRunnerError("partition records do not match the planned family×M assignments")
         expected_keys = {
             (row.scenario_id, row.scenario_version, row.n_units,
@@ -596,6 +602,11 @@ def aggregate_confirmatory_partitions(
         partition_times.append(float(partition.get("elapsed_seconds", 0.0)))
     if observed_partitions != expected_partitions:
         raise ConfirmatoryRunnerError("one or more required world-family×M partitions are absent")
+    current_source_commit = os.environ.get("GITHUB_SHA") or subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True
+    ).strip()
+    if partition_source_commits != {current_source_commit}:
+        raise ConfirmatoryRunnerError("partition outputs were not produced by one exact common source commit")
     if len(record_rows) != len(assignments):
         raise ConfirmatoryRunnerError("combined partition record count differs from the complete evaluation bank")
 
