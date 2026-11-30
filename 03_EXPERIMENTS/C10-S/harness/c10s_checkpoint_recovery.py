@@ -92,15 +92,20 @@ def validate_legacy_checkpoint_v1(
     if any(manifest.get(key) != value for key, value in exact.items()):
         raise CheckpointRecoveryError("legacy checkpoint identity differs from the frozen partition contract")
     count, byte_count = manifest.get("completed_record_count"), manifest.get("record_file_bytes")
-    if type(count) is not int or count < 1 or type(byte_count) is not int or byte_count < 1:
-        raise CheckpointRecoveryError("legacy checkpoint count/byte length must be positive exact integers")
+    planned = manifest.get("planned_record_count")
+    if (type(count) is not int or count < 1 or type(byte_count) is not int or byte_count < 1
+            or type(planned) is not int or planned < count):
+        raise CheckpointRecoveryError("legacy checkpoint count/byte length/planned count is invalid")
     if len(record_bytes) < byte_count:
         raise CheckpointRecoveryError("record payload is shorter than its committed checkpoint prefix")
     committed = record_bytes[:byte_count]
     actual_sha = hashlib.sha256(committed).hexdigest()
     if actual_sha != manifest.get("record_file_sha256"):
         raise CheckpointRecoveryError("legacy committed-prefix SHA-256 differs")
-    rows = _validate_records(committed, count, _assignment_index(assignments), world_family_id, outer_world_id)
+    expected = _assignment_index(assignments)
+    if planned != len(expected) or manifest.get("record_file") != f"replicate-records-{world_family_id}-{outer_world_id}.jsonl":
+        raise CheckpointRecoveryError("legacy planned roster or record filename differs from the exact partition")
+    rows = _validate_records(committed, count, expected, world_family_id, outer_world_id)
     binding = decision_binding
     legacy_segment = {
         "record_start_index": 0, "record_end_index_exclusive": count,
@@ -165,6 +170,7 @@ def build_checkpoint_v2_manifest(*, legacy_manifest: Mapping[str, Any], recovery
             "schema": V1_SCHEMA,
             "source_commit": legacy_manifest["execution_source_commit"],
             "completed_record_count": count,
+            "record_file_bytes": legacy_manifest["record_file_bytes"],
             "record_file_sha256": recovery["record_sha256"],
         },
         "execution_segments": list(segments),
@@ -217,21 +223,33 @@ def validate_checkpoint_v2_manifest(
     if any(manifest.get(key) != value for key, value in exact.items()):
         raise CheckpointRecoveryError("v2 checkpoint identity differs from the frozen partition contract")
     count, byte_count = manifest.get("completed_record_count"), manifest.get("record_file_bytes")
-    if type(count) is not int or count < 1 or type(byte_count) is not int or byte_count < 1 or len(record_bytes) < byte_count:
-        raise CheckpointRecoveryError("v2 count/byte length is invalid or payload is truncated")
+    planned = manifest.get("planned_record_count")
+    if (type(count) is not int or count < 1 or type(byte_count) is not int or byte_count < 1
+            or type(planned) is not int or planned < count or len(record_bytes) < byte_count):
+        raise CheckpointRecoveryError("v2 count/byte length/planned count is invalid or payload is truncated")
+    if manifest.get("record_file") != f"replicate-records-{world_family_id}-{outer_world_id}.jsonl":
+        raise CheckpointRecoveryError("v2 record filename differs from the exact partition")
     committed = record_bytes[:byte_count]
     actual_sha = hashlib.sha256(committed).hexdigest()
     if actual_sha != manifest.get("record_file_sha256"):
         raise CheckpointRecoveryError("v2 committed-prefix SHA-256 differs")
-    rows = _validate_records(committed, count, _assignment_index(assignments), world_family_id, outer_world_id)
+    expected = _assignment_index(assignments)
+    if planned != len(expected):
+        raise CheckpointRecoveryError("v2 planned count differs from the exact partition assignment roster")
+    rows = _validate_records(committed, count, expected, world_family_id, outer_world_id)
     segments = validate_execution_segments(manifest.get("execution_segments", ()), count)
     historical = manifest.get("historical_checkpoint", {})
     first = segments[0]
+    historical_count = historical.get("completed_record_count")
+    historical_bytes = historical.get("record_file_bytes")
     if (historical.get("schema") != V1_SCHEMA
-            or historical.get("completed_record_count") != first["record_end_index_exclusive"]
+            or type(historical_count) is not int or historical_count != first["record_end_index_exclusive"]
             or historical.get("source_commit") != first["source_commit"]
-            or first.get("provenance_kind") != "HISTORICAL_CHECKPOINT_V1"):
-        raise CheckpointRecoveryError("v2 historical segment does not preserve exact legacy provenance")
+            or first.get("provenance_kind") != "HISTORICAL_CHECKPOINT_V1"
+            or type(historical_bytes) is not int or historical_bytes < 1 or historical_bytes > byte_count
+            or hashlib.sha256(committed[:historical_bytes]).hexdigest() != historical.get("record_file_sha256")
+            or len(committed[:historical_bytes].splitlines()) != historical_count):
+        raise CheckpointRecoveryError("v2 historical segment does not preserve exact legacy prefix provenance")
     return {
         "committed_payload": committed, "records": rows, "record_count": count,
         "record_sha256": actual_sha, "segments": segments,
