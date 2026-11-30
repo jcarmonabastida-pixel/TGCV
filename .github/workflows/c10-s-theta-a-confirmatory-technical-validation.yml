@@ -17,7 +17,7 @@ jobs:
 
   preflight:
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    name: Verify confirmatory setup (read-only)
+    name: Verify setup, recover checkpoints and profile one synthetic fixture
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -168,7 +168,5 @@ jobs:
             ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
             ${{ runner.temp }}/c10s-theta-a-preflight/checkpoint-recovery-audit.json
             ${{ runner.temp }}/c10s-theta-a-preflight/performance-profile.json
-          if-no-files-found: error
-          retention-days: 30
           if-no-files-found: error
           retention-days: 30
