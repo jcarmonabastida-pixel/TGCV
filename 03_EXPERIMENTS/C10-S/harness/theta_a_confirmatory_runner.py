@@ -683,6 +683,20 @@ def run_confirmatory_partition(
                            row.outer_world_id, row.assignment_replicate)
                     if key not in expected_keys or key in records_by_key:
                         raise ConfirmatoryRunnerError("resume records contain an undeclared or duplicate assignment")
+                    assignment = next(item for item in selected if (
+                        item.scenario_id, item.scenario_version, item.n_units,
+                        item.outer_world_id, item.assignment_replicate,
+                    ) == key)
+                    expected_salt_sha256 = hashlib.sha256(
+                        _canonical_json(assignment.randomization_salt).encode("utf-8")
+                    ).hexdigest()
+                    if (
+                        row.world_id != assignment.world_id
+                        or row.run_id != assignment.run_id
+                        or row.dgp_profile_sha256 != assignment.dgp_profile_sha256
+                        or row.assignment_randomization_sha256 != expected_salt_sha256
+                    ):
+                        raise ConfirmatoryRunnerError("resume record does not reproduce its exact frozen seed-bank world/run/randomization identity")
                     records_by_key[key] = row
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError) as exc:
                 raise ConfirmatoryRunnerError(f"resume record payload is invalid: {exc}") from exc
