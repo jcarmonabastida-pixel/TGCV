@@ -129,7 +129,7 @@ class IntervalObservationTests(unittest.TestCase):
             for interval in truth
         )
         path_b = (
-            IntervalS3Emission(None, None, ("STANDARD",), "MISSING", "MISSING", "OBSERVED"),
+            IntervalS3Emission(None, None, None, "MISSING", "MISSING", "MISSING"),
             IntervalS3Emission(None, None, None, "CENSORED", "CENSORED", "CENSORED"),
         )
         config = self._config_for(
