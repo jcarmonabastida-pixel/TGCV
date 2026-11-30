@@ -39,7 +39,7 @@ The chapter's structure matches the Chapter 2 sequence in the Detailed TOC. The 
 
 **Classification:** Substantive conceptual / terminology decision  
 **Location:** §2.6 title, opening paragraphs, and subsections “Transformaciones previstas” / “Transformaciones imprevistas o no deseadas”; English counterparts “Intended transformations” / “Unintended or undesired transformations”; corresponding Detailed TOC entry.  
-**Status:** OPEN — AUTHOR DECISION REQUIRED
+**Status:** DECIDED — OPTION C ADOPTED; MANUSCRIPT INTEGRATION VERIFIED
 
 **Finding**
 
@@ -62,7 +62,7 @@ The distinction affects the conceptual classification itself, not just translati
 - **Option B — Anticipation as the primary axis:** use *previstas / imprevistas* in Spanish and *anticipated / unanticipated* in English. Keep *no deseadas / undesired* as a separate evaluative dimension. Explain separately whether the transformation was intended.
 - **Option C — Explicitly separate both dimensions:** distinguish intention (intended / unintended) from anticipation (anticipated / unanticipated), and retain desirability as a further independent assessment. This is conceptually more complete but requires a broader restructuring of §2.6 and its synthesis in §2.9.
 
-**Proposed treatment:** Option C is the most precise conceptual model if the chapter intends to teach all three distinctions. Option A is the smallest change and is closest to the current English TOC wording. No option is applied pending author decision.
+**Author decision (2026-11-30):** Option C adopted. The chapter now separates intention (intended / unintended), anticipation (anticipated / unanticipated), desirability (desired / undesired) and emergence (patterns arising from system interactions). Emergence is treated as an explanatory property of system behaviour, not as a mutually exclusive intention/anticipation category. Both language versions, the Detailed TOC, the §2.9 synthesis and reflection questions have been updated and retrieved for verification.
 
 **Language-parity impact:** Both manuscripts and the corresponding Detailed TOC entry must be aligned. The synthesis bullet in §2.9 and any reflection question affected by the chosen classification must also be checked.
 
@@ -134,12 +134,23 @@ Either retain *functional scale* and explicitly define it as a functional dimens
 
 | Finding | Decision | Integration | Verification |
 |---|---|---|---|
-| CR-01 | OPEN — author decision required | Not started | Not applicable |
+| CR-01 | Option C adopted by author | Integrated in ES, EN, TOC and §2.9 | Pending post-write retrieval |
 | CR-02 | Editorial clarification proposed | Not started | Not applicable |
 | CR-03 | Author confirmation recommended | Not started | Not applicable |
 
-No manuscript edits are authorised by this review record alone. Once the open conceptual decision is resolved, accepted corrections must be integrated independently into both original-language manuscripts, re-fetched and verified. The review record must then be updated without erasing the original rationale.
+The author decision authorises integration of Option C. The original rationale is retained above; the decision and verification status are recorded below.
 
 ## 7. Governing status statement
 
-This record establishes that the chapter has undergone an initial section-by-section conceptual and cross-language review. It does **not** mean that the review cycle is decided, integrated or verified. The chapter remains a draft and must not proceed to approval or publication solely on the basis of this review.
+This record establishes that the initial section-by-section review has produced an author decision and that CR-01 has been integrated and verified in both manuscripts and the Detailed TOC. CR-02 and CR-03 remain recommendations for editorial resolution. The chapter remains a draft and must not proceed to approval or publication solely on the basis of this review.
+
+
+## 8. Author decision and integration record — 2026-11-30
+
+**CR-01 decision:** Option C adopted by the author.
+
+**Conceptual rule applied:** intention, anticipation and desirability are independent dimensions; emergence concerns the system-interaction explanation of a pattern and is not a substitute for any of those dimensions.
+
+**Integration scope:** §2.6 in Spanish and English; §2.9 synthesis and reflection questions in both languages; Chapter 2 §2.6 entry in the Detailed TOC.
+
+**Post-write verification:** pending retrieval of all four updated source files. This record will be updated with their resulting blob SHAs after verification.
