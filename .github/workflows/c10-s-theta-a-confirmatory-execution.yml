@@ -85,7 +85,7 @@ jobs:
           verify_checkpoint_artifact "15384083591" "ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000000"
           verify_checkpoint_artifact "15385265384" "a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000001"
           verify_checkpoint_artifact "15384559263" "70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000000"
-          verify_checkpoint_artifact "15384863438" "e139dc5588179c955aad728940ce1b038649f6695014136e14eb3da79fc2873" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001"
+          verify_checkpoint_artifact "15384863438" "e139dc5588179c955aad7289400ce1b038649f6695014136e14eb3da79fc2873" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001"
           verify_checkpoint_artifact "15386000577" "3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000000"
           verify_checkpoint_artifact "15384959020" "14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000001"
       - name: Audit exact historical and pending identity sets (read-only)
