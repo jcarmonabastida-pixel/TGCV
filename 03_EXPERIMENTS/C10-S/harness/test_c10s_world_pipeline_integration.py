@@ -1447,6 +1447,20 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             partial_evaluation.disposition,
             "CORRECT_ABSTENTION_SUPPORT_INCOMPLETE",
         )
+        # The sealed digest alone cannot substitute for the independently
+        # declared measurement-kernel identity. A re-sealed row set carrying
+        # a different kernel hash must fail closed at the Analyzer boundary.
+        wrong_kernel_rows = [dict(row) for row in source_rows]
+        for row in wrong_kernel_rows:
+            row["kernel_sha256"] = "f" * 64
+        wrong_kernel_evidence = D2IntervalSealer().seal(
+            D2IntervalEvidenceCandidate(
+                result.d2_observed_lane.sealed_evidence.run_id,
+                tuple(wrong_kernel_rows),
+            )
+        )
+        with self.assertRaises(ContractError):
+            D2ITTZAnalyzer().analyze(wrong_kernel_evidence, partial_contract)
         tampered_partial = replace(
             partial_analysis, lower_bound=partial_analysis.lower_bound + 0.1,
         )
