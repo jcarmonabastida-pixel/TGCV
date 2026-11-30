@@ -102,10 +102,17 @@ Esta secuencia representa una organización analítica de las observaciones, no 
 
 Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
 
+
+
+Esta secuencia representa una organización analítica de las observaciones, no una dinámica universal ni una afirmación de que toda transición de estado proceda exclusivamente de una transformación realizada dentro del sistema. Los cambios contextuales y las condiciones externas también pueden modificar el espacio accesible.
+
+Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
+
 ## 3.4 Capacidad, recursos, conocimiento y preparación operativa
 
 - **Capacidad y conocimiento:** el sistema dispone de las competencias o del conocimiento necesarios.
 - **Recursos:** existen los medios materiales, financieros, energéticos o informativos requeridos.
+- **Preparación operativa:** la transformación puede llevarse a cabo en las condiciones reales del caso, no solo en teoría.
 
 ## 3.5 Permisos, autoridad, reglas y condiciones institucionales
 
@@ -116,7 +123,6 @@ Para estudiar la evolución temporal podemos comparar el espacio accesible en do
 La viabilidad técnica no basta por sí sola para establecer que una transformación sea accesible en la práctica. También deben concurrir las condiciones operativas y contextuales necesarias.
 
 - **Condiciones técnicas:** los componentes, interfaces e infraestructuras necesarios funcionan conjuntamente.
-- **Preparación operativa:** la transformación puede llevarse a cabo en las condiciones reales del caso, no solo en teoría.
 
 Estas dimensiones no constituyen una lista universal ni una fórmula automática. Su relevancia depende de la transformación y del sistema. Una opción técnicamente viable puede no ser prácticamente accesible si faltan autorización, coordinación, recursos o disponibilidad temporal. A la inversa, una transformación puede estar disponible aunque el sistema no la haya elegido todavía.
 
