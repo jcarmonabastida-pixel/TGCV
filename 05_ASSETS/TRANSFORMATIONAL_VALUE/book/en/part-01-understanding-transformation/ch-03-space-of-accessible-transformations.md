@@ -102,10 +102,17 @@ This sequence provides an analytical organisation of observations, not a univers
 
 To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
 
+
+
+This sequence provides an analytical organisation of observations, not a universal dynamic or a claim that every state transition results exclusively from a transformation realised within the system. Changes in context and external conditions may also modify the accessible space.
+
+To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
+
 ## 3.4 Capability, resources, knowledge and operational readiness
 
 - **Capability and knowledge:** the system has the skills or knowledge required.
 - **Resources:** the necessary material, financial, energy or information resources are available.
+- **Operational readiness:** the transformation can be carried out under the actual conditions of the case, not merely in theory.
 
 ## 3.5 Permissions, authority, rules and institutional conditions
 
@@ -116,7 +123,6 @@ To study change over time, we can compare the accessible space at two successive
 Technical feasibility alone is not sufficient to establish that a transformation is practically accessible. The necessary operational and contextual conditions must also be in place.
 
 - **Technical conditions:** the necessary components, interfaces and infrastructure work together.
-- **Operational readiness:** the transformation can be carried out under the actual conditions of the case, not merely in theory.
 
 These dimensions are neither a universal checklist nor an automatic formula. Their relevance depends on the transformation and the system. An option may be technically feasible but not practically accessible because authorisation, coordination, resources or time are missing. Conversely, a transformation may be available even though the system has not yet selected it.
 
