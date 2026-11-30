@@ -599,6 +599,7 @@ def run_confirmatory_partition(
     outer_world_id: str,
     execution_authorized: bool = False,
     decision_binding_path: str | Path | None = None,
+    resume_dir: str | Path | None = None,
 ):
     """Execute one immutable world-family×M partition for six-way Actions fan-out."""
     if execution_authorized is not True:
@@ -627,18 +628,123 @@ def run_confirmatory_partition(
     if {row.scenario_id for row in selected} != {row.scenario_id for row in family_scenarios}:
         raise ConfirmatoryRunnerError("partition scenario roster differs from its declared world family")
 
+    target = Path(output_dir)
+    target.mkdir(parents=True, exist_ok=True)
+    suffix = f"{world_family_id}-{outer_world_id}"
+    record_name = f"replicate-records-{suffix}.jsonl"
+    checkpoint_name = f"checkpoint-manifest-{suffix}.json"
+    record_path = target / record_name
+    checkpoint_path = target / checkpoint_name
+    source_commit = os.environ.get("GITHUB_SHA") or subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True
+    ).strip()
+    expected_keys = {
+        (row.scenario_id, row.scenario_version, row.n_units,
+         row.outer_world_id, row.assignment_replicate)
+        for row in selected
+    }
+    records_by_key = {}
+    prior_elapsed = 0.0
+    if resume_dir is not None:
+        resume_root = Path(resume_dir)
+        resume_record = resume_root / record_name
+        resume_checkpoint = resume_root / checkpoint_name
+        if resume_record.is_file() or resume_checkpoint.is_file():
+            if not resume_record.is_file() or not resume_checkpoint.is_file():
+                raise ConfirmatoryRunnerError("resume artifact must contain both checkpoint manifest and replicate records")
+            try:
+                checkpoint = json.loads(resume_checkpoint.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise ConfirmatoryRunnerError(f"resume checkpoint manifest is unreadable: {exc}") from exc
+            if (
+                checkpoint.get("schema") != "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-1"
+                or checkpoint.get("world_family_id") != world_family_id
+                or checkpoint.get("outer_world_id") != outer_world_id
+                or checkpoint.get("evaluation_seed_bank") != bank_identity
+                or checkpoint.get("decision_binding") != decision_binding
+                or checkpoint.get("execution_source_commit") != source_commit
+                or checkpoint.get("record_file") != record_name
+            ):
+                raise ConfirmatoryRunnerError("resume checkpoint identity differs from the current frozen partition contract")
+            resume_bytes = resume_record.read_bytes()
+            committed_bytes = checkpoint.get("record_file_bytes")
+            if type(committed_bytes) is not int or committed_bytes < 0 or len(resume_bytes) < committed_bytes:
+                raise ConfirmatoryRunnerError("resume record payload is shorter than its last committed checkpoint")
+            committed_payload = resume_bytes[:committed_bytes]
+            if hashlib.sha256(committed_payload).hexdigest() != checkpoint.get("record_file_sha256"):
+                raise ConfirmatoryRunnerError("resume checkpoint record SHA-256 differs")
+            try:
+                for line in committed_payload.decode("utf-8").splitlines():
+                    if not line.strip():
+                        continue
+                    row = ThetaAReplicateRecord(**json.loads(line))
+                    row.validate()
+                    key = (row.scenario_id, row.scenario_version, row.n_units,
+                           row.outer_world_id, row.assignment_replicate)
+                    if key not in expected_keys or key in records_by_key:
+                        raise ConfirmatoryRunnerError("resume records contain an undeclared or duplicate assignment")
+                    records_by_key[key] = row
+            except (UnicodeDecodeError, json.JSONDecodeError, TypeError) as exc:
+                raise ConfirmatoryRunnerError(f"resume record payload is invalid: {exc}") from exc
+            if len(records_by_key) != checkpoint.get("completed_record_count"):
+                raise ConfirmatoryRunnerError("resume checkpoint count differs from its committed record payload")
+            prior_elapsed = float(checkpoint.get("elapsed_seconds_accumulated", 0.0))
+            record_path.write_bytes(committed_payload)
+    resumed_record_count = len(records_by_key)
+    if not record_path.exists():
+        record_path.write_text("", encoding="utf-8")
+
     factory = ThetaACalibrationDGPFactory()
-    records = []
     started = time.perf_counter()
-    for assignment in selected:
-        scenario = scenarios[(assignment.scenario_id, assignment.scenario_version)]
-        inference_options = theta_a_pipeline_inference_options(design, scenario)
-        result = factory.execute_calibration_scenario(assignment, scenario, inference_options)
-        records.append(capture_theta_a_replicate(
-            result, assignment, scenario,
-            requested_confidence_level=inference_options["theta_a_confidence_level"],
-        ))
-    elapsed = time.perf_counter() - started
+
+    def write_checkpoint(elapsed_current):
+        with record_path.open("rb") as checkpoint_stream:
+            committed_payload = checkpoint_stream.read()
+        checkpoint_payload = {
+            "schema": "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-1",
+            "world_family_id": world_family_id,
+            "outer_world_id": outer_world_id,
+            "planned_record_count": expected_count,
+            "completed_record_count": len(records_by_key),
+            "elapsed_seconds_accumulated": prior_elapsed + elapsed_current,
+            "decision_binding": decision_binding,
+            "evaluation_seed_bank": bank_identity,
+            "record_file": record_name,
+            "record_file_bytes": len(committed_payload),
+            "record_file_sha256": hashlib.sha256(committed_payload).hexdigest(),
+            "execution_source_commit": source_commit,
+        }
+        temporary = checkpoint_path.with_suffix(".json.tmp")
+        temporary.write_text(
+            json.dumps(checkpoint_payload, sort_keys=True, indent=2, allow_nan=False) + "\\n",
+            encoding="utf-8",
+        )
+        os.replace(temporary, checkpoint_path)
+
+    with record_path.open("a", encoding="utf-8", newline="\\n") as stream:
+        for assignment in selected:
+            key = (assignment.scenario_id, assignment.scenario_version,
+                   assignment.n_units, assignment.outer_world_id,
+                   assignment.assignment_replicate)
+            if key in records_by_key:
+                continue
+            scenario = scenarios[(assignment.scenario_id, assignment.scenario_version)]
+            inference_options = theta_a_pipeline_inference_options(design, scenario)
+            result = factory.execute_calibration_scenario(assignment, scenario, inference_options)
+            row = capture_theta_a_replicate(
+                result, assignment, scenario,
+                requested_confidence_level=inference_options["theta_a_confidence_level"],
+            )
+            records_by_key[key] = row
+            stream.write(_canonical_json(asdict(row)) + "\\n")
+            stream.flush()
+            if len(records_by_key) == 1 or len(records_by_key) % 25 == 0:
+                write_checkpoint(time.perf_counter() - started)
+    elapsed = prior_elapsed + time.perf_counter() - started
+    records = [records_by_key[key] for key in (
+        (row.scenario_id, row.scenario_version, row.n_units,
+         row.outer_world_id, row.assignment_replicate) for row in selected
+    )]
     static_cache_stats = {
         name: dict(values)
         for name, values in factory._static_component_cache.get("__stats__", {}).items()
@@ -646,16 +752,8 @@ def run_confirmatory_partition(
     if len(factory._world_bundle_cache) != 1:
         raise ConfirmatoryRunnerError("partition did not reuse exactly one immutable base world across its R assignments")
     if len(records) != expected_count:
+        write_checkpoint(time.perf_counter() - started)
         raise ConfirmatoryRunnerError("partition failed to capture its exact planned record count")
-
-    target = Path(output_dir)
-    target.mkdir(parents=True, exist_ok=False)
-    suffix = f"{world_family_id}-{outer_world_id}"
-    record_name = f"replicate-records-{suffix}.jsonl"
-    record_path = target / record_name
-    with record_path.open("w", encoding="utf-8", newline="\n") as stream:
-        for row in records:
-            stream.write(_canonical_json(asdict(row)) + "\n")
     partition_manifest = {
         "schema": "TGCV-C10S-THETA-A-CONFIRMATORY-PARTITION-2",
         "decision_binding": decision_binding,
@@ -671,9 +769,8 @@ def run_confirmatory_partition(
         "record_file": record_name,
         "record_file_sha256": _sha256_file(record_path),
         "elapsed_seconds": elapsed,
-        "execution_source_commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip(),
+        "resumed_record_count": resumed_record_count,
+        "execution_source_commit": source_commit,
     }
     manifest_name = f"partition-manifest-{suffix}.json"
     (target / manifest_name).write_text(
@@ -965,6 +1062,7 @@ def main(argv=None):
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--partition-family")
     parser.add_argument("--outer-world-id")
+    parser.add_argument("--resume-dir")
     parser.add_argument("--aggregate-partitions")
     parser.add_argument("--confirm-scientific-execution", action="store_true")
     args = parser.parse_args(argv)
@@ -990,6 +1088,7 @@ def main(argv=None):
             outer_world_id=args.outer_world_id,
             execution_authorized=True,
             decision_binding_path=args.decision_binding_sidecar,
+            resume_dir=args.resume_dir,
         )
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
     return 0
