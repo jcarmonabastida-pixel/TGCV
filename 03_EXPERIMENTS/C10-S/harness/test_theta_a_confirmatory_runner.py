@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 from types import SimpleNamespace
 
 from theta_a_calibration_protocol import (
@@ -424,16 +425,16 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 )
 
             with (
-                unittest.mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
+                mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
                                     return_value=(design, assignments, {}, identity)),
-                unittest.mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
+                mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
                                     return_value=binding),
-                unittest.mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
-                unittest.mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
+                mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
+                mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
                                     return_value={"theta_a_confidence_level": 0.95}),
-                unittest.mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate",
+                mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate",
                                     side_effect=[make_record(None, first_assignment, None, 0.95), RuntimeError("simulated interruption")]),
-                unittest.mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
+                mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
             ):
                 with self.assertRaisesRegex(RuntimeError, "simulated interruption"):
                     run_confirmatory_partition(
@@ -452,15 +453,15 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             self.assertEqual(checkpoint["completed_record_count"], 1)
 
             with (
-                unittest.mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
+                mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
                                     return_value=(design, assignments, {}, identity)),
-                unittest.mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
+                mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
                                     return_value=binding),
-                unittest.mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
-                unittest.mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
+                mock.patch("theta_a_confirmatory_runner.ThetaACalibrationDGPFactory", FakeFactory),
+                mock.patch("theta_a_confirmatory_runner.theta_a_pipeline_inference_options",
                                     return_value={"theta_a_confidence_level": 0.95}),
-                unittest.mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate", side_effect=make_record),
-                unittest.mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
+                mock.patch("theta_a_confirmatory_runner.capture_theta_a_replicate", side_effect=make_record),
+                mock.patch("theta_a_confirmatory_runner.ThetaAReplicateRecord", CheckpointRecord),
             ):
                 result = run_confirmatory_partition(
                     "unused-bank.zip", resumed_output,
