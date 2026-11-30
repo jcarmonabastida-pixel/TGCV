@@ -26,7 +26,6 @@ from theta_a_calibration_protocol import (
     build_theta_a_candidate_scenario_roster,
     capture_theta_a_replicate,
     theta_a_pipeline_inference_options,
-    run_theta_a_calibration_replicates,
     summarize_theta_a_calibration,
     validate_theta_a_seed_banks,
 )
@@ -618,37 +617,6 @@ def aggregate_confirmatory_partitions(
         output_dir, design, assignments, record_rows, summaries, decisions,
         bank_manifest, bank_identity, max(partition_times, default=0.0),
         base_world_bundle_materializations=len(expected_partitions),
-    )
-
-
-def run_confirmatory_evaluation(
-    archive_path: str | Path,
-    output_dir: str | Path,
-    *,
-    execution_authorized: bool = False,
-):
-    if execution_authorized is not True:
-        raise ConfirmatoryRunnerError("scientific evaluation requires explicit execution_authorized=True")
-    design, assignments, bank_manifest, bank_identity = verify_evaluation_seed_bank_archive(archive_path)
-    factory = ThetaACalibrationDGPFactory()
-    started = time.perf_counter()
-    records = run_theta_a_calibration_replicates(
-        design, assignments, factory.execute_calibration_scenario,
-        bank="evaluation", execution_authorized=True,
-    )
-    elapsed = time.perf_counter() - started
-    summaries = summarize_theta_a_calibration(
-        design, assignments, records, bank="evaluation",
-    )
-    decisions = compute_confirmatory_decisions(design, assignments, records)
-    if len(factory._world_bundle_cache) != 6:
-        raise ConfirmatoryRunnerError(
-            "execution did not materialize exactly one base world per shared world-family×M"
-        )
-    return write_result_package(
-        output_dir, design, assignments, records, summaries, decisions,
-        bank_manifest, bank_identity, elapsed,
-        base_world_bundle_materializations=len(factory._world_bundle_cache),
     )
 
 
