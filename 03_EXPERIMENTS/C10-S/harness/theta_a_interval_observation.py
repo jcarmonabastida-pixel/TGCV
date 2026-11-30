@@ -96,6 +96,14 @@ class IntervalMonitorConfig:
                             or any(item not in allowed for item in value)
                         ):
                             raise ContractError(f"invalid observed {label} vector")
+            for sequence, _probability in row.observed_sequences:
+                for emission in sequence:
+                    if emission.enabled is not None and emission.admission_behavior is not None:
+                        if len(emission.enabled) != len(emission.admission_behavior):
+                            raise ContractError("joint kernel ENABLED/admission vector lengths differ")
+                    if emission.profile_value is not None and emission.enabled is not None:
+                        if len(emission.profile_value) != len(emission.enabled):
+                            raise ContractError("joint kernel PROFILE vector is not aligned to ENABLED")
             if abs(total - 1.0) > 1e-12:
                 raise ContractError("interval S3 joint emission probabilities must sum to one")
 
@@ -154,7 +162,7 @@ def _interval_truth_vector(
         for state in states
     )
 
-def interval_truth_sequence(history: EventHistory, grid: IntervalGrid) -> tuple[tuple[bool, str, str], ...]:
+def interval_truth_sequence(history: EventHistory, grid: IntervalGrid) -> tuple[tuple[tuple[bool, str, str], ...], ...]:
     """Return Generator-side interval vectors for building a sealed synthetic kernel."""
     history.validate(require_complete=True)
     grid.validate()
