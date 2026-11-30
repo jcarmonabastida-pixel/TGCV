@@ -41,7 +41,7 @@ source_assets:
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md
 ---
 
-# Transformation as a System Capability
+# Transformation as a [system capability](../../../glossary/en/system-capability.md)
 
 ## Learning objectives
 
@@ -345,7 +345,7 @@ Nor should the possibility of an individual transformation be confused with anal
 The ability to transform is an aptitude of the system considered as a whole, supported by the combination and coordination of resources, competencies, relationships and operating conditions. It is not equivalent to having resources, having them available at a particular moment, displaying a given level of performance or executing a transformation. The next section examines the mechanisms and dependencies involved in producing transformations.
 
 
-## 2.5 Transformation mechanisms and dependencies
+## 2.5 Transformation mechanisms and [dependencies](../../../glossary/en/dependency.md)
 
 A system's ability to perform a transformation depends on more than the presence of resources and competencies. It is necessary to understand how its elements contribute, how they are coordinated and which conditions allow their interactions to produce the modification under consideration. This requires distinguishing between the mechanisms through which a transformation unfolds and the dependencies that shape or constrain its operation.
 
@@ -657,8 +657,8 @@ Chapter 3 introduces the **space of accessible transformations**. The analysis w
 
 ## References
 
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-008) (5th ed.). John Wiley & Sons. TV-REF-008.
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007). Chelsea Green Publishing. TV-REF-007.
 
 These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.

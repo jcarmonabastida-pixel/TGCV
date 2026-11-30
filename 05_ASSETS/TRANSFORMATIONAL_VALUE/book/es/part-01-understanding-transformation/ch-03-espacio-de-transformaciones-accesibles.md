@@ -1,7 +1,7 @@
 ---
 content_id: TV-CH-03
 language_pair_id: TV-CH-03
-title: "El espacio de [transformaciones accesibles](../../../glossary/es/transformacion-accesible.md)"
+title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
@@ -55,7 +55,7 @@ source_assets:
 license: null
 ---
 
-# El espacio de transformaciones accesibles
+# El [espacio de transformaciones accesibles](../../../glossary/es/espacio-de-transformaciones-accesibles.md)
 
 ## Objetivos de aprendizaje
 
@@ -70,7 +70,7 @@ Al finalizar este capítulo, podrás:
 ## 3.1 Del catálogo de acciones al espacio de posibilidades
 
 
-> **Transformación candidata**
+> **[Transformación candidata](../../../glossary/es/transformacion-candidata.md)**
 >
 > Descripción suficientemente concreta de un posible cambio en el sistema, formulada como objeto de análisis para determinar su viabilidad o accesibilidad. Su condición de candidata no demuestra que el sistema pueda realizarla ni que esté disponible para su realización.
 
@@ -83,7 +83,7 @@ El propósito de este paso no es afirmar de antemano qué puede hacer el sistema
 ## 3.2 Transformaciones candidatas y transformaciones accesibles
 
 
-> **Transformación accesible**
+> **[Transformación accesible](../../../glossary/es/transformacion-accesible.md)**
 >
 > Transformación candidata que, bajo un estado del sistema y unas condiciones contextuales, restricciones, recursos y condiciones operativas especificados, satisface un criterio explícito de accesibilidad y está disponible para su realización. La accesibilidad se evalúa independientemente de la selección, planificación, intento, ejecución y resultados posteriores.
 
@@ -359,9 +359,9 @@ El espacio accesible depende de condiciones, recursos, relaciones y restriccione
 
 ## Referencias y lecturas adicionales
 
-- Field, E., & Pande, R. *Evaluating the economic impacts of rural banking: experimental evidence from southern India*. 3ie Impact Evaluation Report 85. https://doi.org/10.23846/OW3IE85 [TV-REF-001]
-- McIntosh, C., Alegría, T., Ordóñez, G., & Zenteno, R. (2018). The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico. *American Economic Journal: Applied Economics, 10*(3), 263–286. https://doi.org/10.1257/app.20160429 [TV-REF-002]
-- Gonzalez-Navarro, M., & Quintana-Domeque, C. (2016). Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects. *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Replication data: https://doi.org/10.7910/DVN/6TC8RO [TV-REF-003]
-- Figshare. *Full dataset* [conjunto de datos histórico del ecosistema de paquetes de Rust]. https://springernature.figshare.com/articles/dataset/Full_dataset/21345990. Licencia declarada: CC0. [TV-REF-006]
+- [Field, E., & Pande, R. *Evaluating the economic impacts of rural banking: experimental evidence from southern India*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-001). 3ie Impact Evaluation Report 85. https://doi.org/10.23846/OW3IE85 [TV-REF-001]
+- [McIntosh, C., Alegría, T., Ordóñez, G., & Zenteno, R. (2018). The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-002). *American Economic Journal: Applied Economics, 10*(3), 263–286. https://doi.org/10.1257/app.20160429 [TV-REF-002]
+- [Gonzalez-Navarro, M., & Quintana-Domeque, C. (2016). Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-003). *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Replication data: https://doi.org/10.7910/DVN/6TC8RO [TV-REF-003]
+- [Figshare. *Full dataset*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-006) [conjunto de datos histórico del ecosistema de paquetes de Rust]. https://springernature.figshare.com/articles/dataset/Full_dataset/21345990. Licencia declarada: CC0. [TV-REF-006]
 
 Los análisis computacionales propios de TGCV citados en este capítulo se documentan mediante notas de investigación complementarias que describen sus fuentes, métodos, resultados y límites. Estas notas son documentación de investigación del proyecto y no deben confundirse con publicaciones externas independientes.

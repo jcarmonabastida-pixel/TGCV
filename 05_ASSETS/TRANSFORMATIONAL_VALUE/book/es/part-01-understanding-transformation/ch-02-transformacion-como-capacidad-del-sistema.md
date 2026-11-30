@@ -41,7 +41,7 @@ source_assets:
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md
 ---
 
-# La transformación como capacidad del sistema
+# La transformación como [capacidad del sistema](../../../glossary/es/capacidad-del-sistema.md)
 
 ## Objetivos de aprendizaje
 
@@ -345,7 +345,7 @@ Tampoco debe confundirse la posibilidad de una transformación individual con el
 La capacidad de transformar es una aptitud del sistema considerado como conjunto, sustentada en la combinación y coordinación de recursos, competencias, relaciones y condiciones operativas. No equivale a disponer de recursos, tenerlos disponibles en un momento dado, mostrar un rendimiento determinado ni ejecutar una transformación. La siguiente sección examina los mecanismos y dependencias que intervienen en la producción de transformaciones.
 
 
-## 2.5 Mecanismos de transformación y dependencias
+## 2.5 Mecanismos de transformación y [dependencias](../../../glossary/es/dependencia.md)
 
 La capacidad de un sistema para realizar una transformación depende de algo más que la presencia de recursos y competencias. Es necesario comprender cómo intervienen sus elementos, cómo se coordinan y qué condiciones permiten que sus interacciones produzcan la modificación considerada. Para ello conviene distinguir entre los mecanismos mediante los que se desarrolla una transformación y las dependencias que condicionan su funcionamiento.
 
@@ -657,8 +657,8 @@ El capítulo 3 introduce el **espacio de transformaciones accesibles**. El anál
 
 ## Referencias
 
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-008) (5th ed.). John Wiley & Sons. TV-REF-008.
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007). Chelsea Green Publishing. TV-REF-007.
 
 Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.

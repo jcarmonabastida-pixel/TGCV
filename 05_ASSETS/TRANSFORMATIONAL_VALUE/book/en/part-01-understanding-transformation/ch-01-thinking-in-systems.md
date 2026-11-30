@@ -87,7 +87,7 @@ Not every element needs to interact directly, and a system does not necessarily 
 
 ### System of interest and analytical perspective
 
-> **System of interest**
+> **[System of interest](../../../glossary/en/system-of-interest.md)**
 >
 > The system selected as the object of interest for a particular analysis or description. The aspects considered part of the system and its delimitation are established in relation to the purpose and question guiding the work.
 
@@ -99,7 +99,7 @@ For example, we may take a water network as the system of interest while focusin
 
 ### System behaviour and emergent behaviour
 
-> **Emergent behaviour**
+> **[Emergent behaviour](../../../glossary/en/emergent-behaviour.md)**
 >
 > System behaviour or a pattern that arises from interactions among its elements and the way they are organised, and that cannot be adequately explained by considering those elements in isolation. Although it may be difficult to anticipate from the characteristics of individual elements, it is not necessarily unpredictable or inexplicable.
 
@@ -161,7 +161,7 @@ The purpose of the analysis is different: we may study the network to understand
 
 ### The boundary and its interfaces
 
-> **System boundary**
+> **[System boundary](../../../glossary/en/system-boundary.md)**
 >
 > The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may take account of interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter.
 
@@ -177,7 +177,7 @@ The boundary need not be fixed. It may be revised if analysis or evidence reveal
 
 ### The environment: relevant external elements and conditions
 
-> **Environment**
+> **[Environment](../../../glossary/en/environment.md)**
 >
 > The set of elements, systems and conditions outside the selected boundary that interact with, influence or are affected by the system of interest.
 
@@ -189,7 +189,7 @@ A boundary does not imply isolation. Part of the analysis is precisely to identi
 
 ### Context: the circumstances from which we interpret the system
 
-> **Context**
+> **[Context](../../../glossary/en/context.md)**
 >
 > The set of relevant circumstances, relationships and conditions that provide the setting for understanding the problem, purpose or situation being analysed. It may include actors, other systems and operating conditions, both inside and outside the boundary of the system of interest.
 
@@ -332,7 +332,7 @@ Autonomous systems, software agents and other non-human elements may also form p
 
 ### Capabilities: what an element can do and what the system can achieve
 
-> **System capability**
+> **[System capability](../../../glossary/en/system-capability.md)**
 >
 > The ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. This capability depends on the combination and coordination of its resources, competencies, relationships and operating conditions. The existence of a capability does not mean that it is always available or can be exercised effectively in every situation.
 
@@ -356,7 +356,7 @@ Resources should not be confused with capabilities. Diagnostic equipment is a re
 
 ### Dependencies and constraints: what is required and what limits action
 
-> **Dependency**
+> **[Dependency](../../../glossary/en/dependency.md)**
 >
 > A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship.
 
@@ -444,7 +444,7 @@ A local change may also improve the performance of one component while making th
 
 ### Feedback loops
 
-> **Feedback loop**
+> **[Feedback loop](../../../glossary/en/feedback-loop.md)**
 >
 > A closed structure of causal relationships in which the effects of a process, directly or indirectly, feed back to influence the conditions or processes that contributed to generating them, thereby affecting the subsequent behaviour of the system. Feedback loops may be reinforcing, when they amplify a trend or change, or balancing, when they counteract a deviation or contribute to regulating a variable. These terms describe the behaviour of the loop, not whether it is beneficial or harmful.
 
@@ -598,7 +598,7 @@ The representations in the table are not interchangeable. Each makes certain asp
 
 ### Assumptions: what we take as given in order to analyse
 
-> **Assumption**
+> **[Assumption](../../../glossary/en/assumption.md)**
 >
 > A proposition explicitly adopted as valid for constructing, using or interpreting a description, analysis or model, even though its validity has not been established as fact for that purpose. Assumptions define the conditions under which the work is carried out and may be revised when available information changes or their validity is questioned.
 
@@ -616,7 +616,7 @@ Assumptions that may influence results should be recorded, their rationale expla
 
 ### Omissions: what the model does not represent
 
-> **Deliberate omission**
+> **[Deliberate omission](../../../glossary/en/deliberate-omission.md)**
 >
 > The deliberate exclusion of a known or recognised element, relationship, process or aspect from a description, analysis or model, according to its purpose, scope, level of detail or simplification criterion. The omission may be justified by the needs of the work, but it does not imply that the excluded aspect does not exist or has no effects on the system. Where it may affect the interpretation of results, it should be made explicit.
 
@@ -689,11 +689,11 @@ The point is not always to choose the broadest level. It is to select the level 
 
 ### Constraints, bottlenecks and interdependencies
 
-> **Constraint**
+> **[Constraint](../../../glossary/en/constraint.md)**
 >
 > A condition, limit or rule, originating within or outside the system, that reduces the available alternatives, actions or operating conditions, or constrains the performance or outcomes that can be achieved in a given situation. Its effect must be interpreted in relation to the purpose and conditions of the analysis.
 
-> **Bottleneck**
+> **[Bottleneck](../../../glossary/en/bottleneck.md)**
 >
 > An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 
@@ -707,15 +707,15 @@ It is therefore useful to identify which elements and functions may be affected,
 
 ### Requirements, performance objectives and preferences
 
-> **Requirement**
+> **[Requirement](../../../glossary/en/requirement.md)**
 >
 > A specified condition, capability or characteristic that a solution, system or alternative must satisfy to be considered acceptable within a given decision framework, in accordance with the applicable acceptance criteria.
 
-> **Performance objective**
+> **[Performance objective](../../../glossary/en/performance-objective.md)**
 >
 > An outcome or level of performance that a system, solution or alternative is intended to achieve or improve. Its degree of attainment may be assessed using appropriate criteria or indicators and may vary across alternatives, without the objective necessarily constituting a mandatory acceptance condition.
 
-> **Preference**
+> **[Preference](../../../glossary/en/preference.md)**
 >
 > A criterion or priority expressing which attributes, conditions or outcomes are valued more when comparing alternatives that meet the applicable requirements. Preferences may differ in importance, be qualitative or quantifiable, and conflict with one another, resulting in trade-offs between alternatives. In themselves, they do not necessarily constitute mandatory acceptance conditions.
 
@@ -843,8 +843,8 @@ The next chapter will examine transformation in relation to system capability: h
 
 ## References and Further Reading
 
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007) (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-008) (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761
 
 These sources provide complementary foundations and further reading. They do not imply that every working definition or editorial distinction in this chapter is prescribed by the cited publications.

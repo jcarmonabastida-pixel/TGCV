@@ -55,7 +55,7 @@ source_assets:
 license: null
 ---
 
-# The Space of Accessible Transformations
+# The [space of accessible transformations](../../../glossary/en/accessible-transformation-space.md)
 
 ## Learning objectives
 
@@ -70,7 +70,7 @@ By the end of this chapter, you should be able to:
 ## 3.1 From a catalogue of actions to a space of possibilities
 
 
-> **Candidate transformation**
+> **[Candidate transformation](../../../glossary/en/candidate-transformation.md)**
 >
 > A sufficiently concrete description of a possible change in a system, formulated as an object of analysis to determine its feasibility or accessibility. Its status as a candidate does not demonstrate that the system can perform it or that it is available for realisation.
 
@@ -83,7 +83,7 @@ The purpose of this step is not to assert in advance what the system can do, but
 ## 3.2 Candidate transformations and accessible transformations
 
 
-> **Accessible transformation**
+> **[Accessible transformation](../../../glossary/en/accessible-transformation.md)**
 >
 > A candidate transformation that, under a specified system state and specified contextual conditions, constraints, resources and operating conditions, satisfies an explicit accessibility criterion and is available for realisation. Accessibility is assessed independently of subsequent selection, planning, attempt, execution and outcomes.
 
@@ -357,9 +357,9 @@ The accessible space depends on conditions, resources, relationships and constra
 
 ## References and further reading
 
-- Field, E., & Pande, R. *Evaluating the economic impacts of rural banking: experimental evidence from southern India*. 3ie Impact Evaluation Report 85. https://doi.org/10.23846/OW3IE85 [TV-REF-001]
-- McIntosh, C., Alegría, T., Ordóñez, G., & Zenteno, R. (2018). The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico. *American Economic Journal: Applied Economics, 10*(3), 263–286. https://doi.org/10.1257/app.20160429 [TV-REF-002]
-- Gonzalez-Navarro, M., & Quintana-Domeque, C. (2016). Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects. *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Replication data: https://doi.org/10.7910/DVN/6TC8RO [TV-REF-003]
-- Figshare. *Full dataset* [historical Rust software-package ecosystem dataset]. https://springernature.figshare.com/articles/dataset/Full_dataset/21345990. Declared licence: CC0. [TV-REF-006]
+- [Field, E., & Pande, R. *Evaluating the economic impacts of rural banking: experimental evidence from southern India*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-001). 3ie Impact Evaluation Report 85. https://doi.org/10.23846/OW3IE85 [TV-REF-001]
+- [McIntosh, C., Alegría, T., Ordóñez, G., & Zenteno, R. (2018). The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico](../back-matter/bm-06-references-and-further-reading.md#tv-ref-002). *American Economic Journal: Applied Economics, 10*(3), 263–286. https://doi.org/10.1257/app.20160429 [TV-REF-002]
+- [Gonzalez-Navarro, M., & Quintana-Domeque, C. (2016). Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects](../back-matter/bm-06-references-and-further-reading.md#tv-ref-003). *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Replication data: https://doi.org/10.7910/DVN/6TC8RO [TV-REF-003]
+- [Figshare. *Full dataset*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-006) [historical Rust software-package ecosystem dataset]. https://springernature.figshare.com/articles/dataset/Full_dataset/21345990. Declared licence: CC0. [TV-REF-006]
 
 The TGCV computational analyses cited in this chapter are documented through companion research notes describing their sources, methods, results and limits. These notes are project research documentation and should not be confused with independent external publications.
