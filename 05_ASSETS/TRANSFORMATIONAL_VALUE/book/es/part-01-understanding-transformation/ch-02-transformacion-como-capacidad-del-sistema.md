@@ -346,66 +346,70 @@ Conviene distinguir, por tanto, entre dependencias especificadas en el diseño, 
 Los mecanismos permiten examinar cómo las acciones e interacciones de un sistema producen una transformación; las dependencias identifican las contribuciones y condiciones que condicionan ese funcionamiento. Analizarlos conjuntamente ayuda a comprender qué hace posible una modificación, dónde puede quedar limitada y cómo podrían propagarse sus efectos, sin confundir una dependencia con una explicación causal completa. La siguiente sección distinguirá entre transformaciones previstas, imprevistas y emergentes.
 
 
-## 2.6 Transformaciones previstas, imprevistas y emergentes
+## 2.6 Intención, anticipación, deseabilidad y emergencia en las transformaciones
 
-No todas las transformaciones de un sistema se producen del mismo modo ni mantienen la misma relación con las intenciones de quienes lo diseñan, operan o utilizan. Algunas se buscan deliberadamente; otras aparecen como efectos no deseados de una intervención o de la operación ordinaria; y otras surgen de las interacciones entre múltiples elementos, sin que puedan atribuirse de forma simple a una decisión o acción individual. Distinguir estos casos ayuda a describir con rigor qué transformación se ha producido y cómo se relaciona con las expectativas iniciales.
+Las transformaciones pueden analizarse desde varias dimensiones que conviene mantener separadas. Una dimensión se refiere a la **intención** de los actores: si buscaban o no producir la modificación. Otra se refiere a la **anticipación**: si el resultado estaba contemplado en sus expectativas, modelos o previsiones. Una tercera considera su **deseabilidad**: si el resultado se juzga compatible con los objetivos, restricciones o preferencias de los actores afectados. Por último, la **emergencia** describe cómo ciertos patrones o comportamientos aparecen a partir de las interacciones entre elementos del sistema.
 
-Las categorías no son necesariamente excluyentes. Una transformación puede ser prevista en un nivel y generar efectos imprevistos en otro. También puede ser intencionada en cuanto a su objetivo general, pero producir una configuración o un patrón emergente que no estaba especificado de antemano. Por ello, conviene identificar siempre quién tenía una intención, qué resultado esperaba y desde qué nivel del sistema se está examinando la transformación.
+Estas dimensiones no son categorías equivalentes ni mutuamente excluyentes. Una transformación puede ser intencionada y anticipada, intencionada pero acompañada de efectos no anticipados, o no intencionada aunque se hubiera previsto como un riesgo. También puede ser deseada por unos actores y no deseada por otros. La emergencia, por su parte, no es simplemente otra etiqueta de intención o previsión: se refiere a la explicación del patrón observado y a las interacciones de las que surge.
 
-### Transformaciones previstas
+Para utilizar estas distinciones con rigor, es necesario indicar quién tenía la intención o mantenía una expectativa, qué resultado se está evaluando, qué actores aplican el criterio de deseabilidad y en qué nivel y horizonte temporal se examina el sistema.
 
-Una transformación es prevista cuando forma parte de una intención, un plan, un diseño o una decisión explícita de modificar el sistema. Puede estar recogida en requisitos, especificaciones, procedimientos operativos o planes de intervención. La previsión permite establecer qué cambio se busca, bajo qué condiciones y con qué criterios se evaluará el resultado.
+### Intención: transformaciones intencionadas y no intencionadas
 
-En la red de suministro de agua, desviar deliberadamente el caudal para aislar una conducción que requiere mantenimiento constituye una transformación prevista. El plan puede especificar qué válvulas deben accionarse, qué tramo debe quedar aislado y qué condiciones de presión y suministro deben mantenerse durante la operación.
+Una transformación es **intencionada** cuando uno o varios actores buscan producirla como parte de una decisión, un diseño, un plan o una intervención. Es **no intencionada** cuando no constituye el resultado que esos actores pretendían producir. La intención debe atribuirse a actores identificables y situarse en relación con el resultado concreto que se analiza; no debe inferirse únicamente a partir de que una operación haya ocurrido.
 
-Que una transformación esté prevista no garantiza que llegue a ejecutarse ni que se obtenga el resultado esperado. El plan puede modificarse, la operación puede interrumpirse o las condiciones reales pueden impedir que se complete. Por eso deben mantenerse separadas la intención, la ejecución y la observación del resultado, tal como se ha establecido en la sección 2.3.
+En la red de suministro de agua, desviar deliberadamente el caudal para aislar una conducción que requiere mantenimiento es una transformación intencionada por parte del equipo que planifica la maniobra. Una variación adicional de presión en otra zona puede no haber sido intencionada, aunque la maniobra que la desencadenó sí lo fuera.
 
-### Transformaciones imprevistas o no deseadas
+La intención de producir una transformación no garantiza que llegue a ejecutarse ni que se obtenga el resultado buscado. El plan puede modificarse, la operación puede interrumpirse o las condiciones reales pueden impedir que se complete. Por ello, deben mantenerse separadas la intención, la ejecución y la observación del resultado, tal como se ha establecido en la sección 2.3.
 
-Una transformación imprevista es una modificación que no estaba contemplada en las expectativas o previsiones relevantes para el análisis. Puede aparecer durante una intervención planificada, como consecuencia de la operación habitual o por cambios en las condiciones del entorno. Una transformación no deseada, por su parte, es aquella cuyo resultado entra en conflicto con los objetivos, restricciones o preferencias de uno o varios actores.
+### Anticipación: resultados anticipados y no anticipados
 
-Ambas expresiones están relacionadas, pero no significan lo mismo. Un efecto puede ser imprevisto y, sin embargo, resultar aceptable o incluso favorable. También puede haberse anticipado un efecto y decidirse asumirlo, aunque siga siendo no deseado. La valoración depende de las expectativas y de los criterios de los actores implicados, que pueden no coincidir.
+Un resultado es **anticipado** cuando estaba contemplado en las expectativas, modelos, análisis, requisitos o previsiones relevantes antes de que se produjera. Es **no anticipado** cuando no estaba incluido en esa referencia previa. La anticipación no equivale a la intención: un actor puede prever una consecuencia sin buscarla, del mismo modo que puede perseguir un resultado sin anticipar todos sus efectos.
 
-En la red de suministro, una maniobra prevista para desviar el caudal podría generar una variación de presión en otro sector que no se había anticipado. La variación sería imprevista respecto del análisis inicial; si compromete el servicio o supera los límites operativos, también podría considerarse no deseada. En cambio, si se había identificado y aceptado como una consecuencia temporal controlable, no sería imprevista, aunque pudiera seguir siendo un efecto no deseado.
+En la red de suministro, una variación de presión puede haberse identificado en el análisis previo como consecuencia probable de una maniobra. Si ocurre, será un resultado anticipado aunque no fuera el objetivo de la intervención. Por el contrario, una oscilación no contemplada en los modelos ni en el plan será no anticipada respecto de esas referencias, aunque posteriormente pueda explicarse.
 
-La identificación de un efecto imprevisto exige comparar lo observado con una referencia explícita: el diseño, el modelo, el plan, los requisitos o las expectativas documentadas. Sin esa referencia, «imprevisto» corre el riesgo de convertirse en una etiqueta retrospectiva aplicada a cualquier resultado inesperado para un observador particular.
+La clasificación exige identificar la referencia temporal y documental utilizada. Un efecto no debe calificarse como no anticipado solo porque sorprenda a un observador: es necesario precisar qué modelo, plan, análisis o conjunto de expectativas se está tomando como referencia. Las expectativas pueden diferir entre diseño, operación, mantenimiento, usuarios y otros actores.
 
-### Transformaciones emergentes
+### Deseabilidad: resultados deseados y no deseados
 
-Una transformación emergente se produce cuando un patrón, comportamiento o configuración del sistema aparece a partir de las interacciones entre sus elementos y no queda explicado adecuadamente por la acción aislada de uno de ellos. El resultado depende de cómo se combinan múltiples contribuciones y de las relaciones que se desarrollan en el conjunto.
+La **deseabilidad** expresa una valoración respecto de objetivos, restricciones o preferencias. Un resultado es deseado desde la perspectiva de un actor o grupo cuando se considera compatible con esos criterios; es no deseado cuando entra en conflicto con ellos. Esta valoración no se deduce de que el resultado fuera intencionado o anticipado.
 
-En una red de suministro, las decisiones locales de control sobre distintas zonas pueden interactuar con variaciones de demanda, presiones y tiempos de respuesta. Bajo determinadas condiciones, esas interacciones podrían producir un patrón colectivo de oscilaciones o ajustes sucesivos que no estaba especificado como comportamiento del sistema. Para determinar si se trata de un fenómeno emergente habría que analizar las interacciones y la dinámica del conjunto, no limitarse a señalar una válvula o un controlador como origen suficiente.
+Un efecto puede ser intencionado y anticipado, pero no deseado por otro grupo afectado. También puede ser no intencionado y no anticipado, pero resultar aceptable o incluso favorable. En la red de suministro, una reducción temporal de presión puede haberse anticipado y aceptado por el equipo de operación, mientras que los usuarios de una zona la consideran no deseada porque afecta al servicio. Ambas valoraciones pueden coexistir y deben atribuirse a sus respectivas perspectivas.
 
-Emergencia no significa simplemente que algo sea accidental, inesperado o no planificado. Un comportamiento emergente puede ser conocido, modelado e incluso aprovechado deliberadamente una vez comprendido. Del mismo modo, que un efecto no haya sido previsto no demuestra que sea emergente: podría deberse a un fallo puntual, a una condición externa omitida o a un mecanismo local todavía no identificado.
+Por tanto, al describir la deseabilidad conviene indicar quién evalúa el resultado, con qué objetivos o criterios y en qué horizonte temporal. El término no debe utilizarse como sinónimo de fallo, perjuicio objetivo o ausencia de valor: expresa una evaluación situada que puede ser plural y, en ocasiones, conflictiva.
 
-La atribución de emergencia requiere, por tanto, una explicación adecuada de las interacciones relevantes y del nivel del sistema en el que aparece el patrón. Cuando la evidencia no permite establecerlo, es preferible describir el resultado como no previsto o insuficientemente explicado, sin elevarlo prematuramente a la categoría de emergente.
+### Emergencia: patrones que surgen de las interacciones
 
-### Perspectiva, nivel y horizonte temporal
+Un patrón o comportamiento es **emergente** cuando aparece a partir de las interacciones entre elementos del sistema y no queda explicado adecuadamente por la acción aislada de uno de ellos. El resultado depende de cómo se combinan múltiples contribuciones y de las relaciones que se desarrollan en el conjunto. La emergencia se refiere, por tanto, a una propiedad del comportamiento o de la configuración observada y a su explicación sistémica; no determina por sí misma si el resultado fue intencionado, anticipado o deseado.
 
-La clasificación de una transformación depende de la perspectiva desde la que se analiza. Un cambio puede estar previsto por el equipo de diseño, pero no por quienes operan un subsistema; puede ser deseado por un grupo de usuarios y perjudicial para otro. También puede parecer imprevisto a corto plazo y estar contemplado en un modelo de comportamiento a largo plazo.
+En una red de suministro, las decisiones locales de control sobre distintas zonas pueden interactuar con variaciones de demanda, presiones y tiempos de respuesta. Bajo determinadas condiciones, esas interacciones podrían producir un patrón colectivo de oscilaciones o ajustes sucesivos que no puede explicarse examinando un único controlador o una sola válvula. El patrón podría haber sido anticipado o no, y podría ser deseado o no por los operadores y usuarios.
 
-El nivel de análisis importa igualmente. Una intervención puede producir el resultado previsto en un componente y, al mismo tiempo, generar una modificación no deseada en el subsistema o en el sistema completo. En consecuencia, no basta con clasificar una transformación sin indicar el alcance, los actores y el horizonte temporal considerados.
+Emergencia no significa simplemente que algo sea accidental, inesperado o no planificado. Un comportamiento emergente puede ser conocido, modelado e incluso aprovechado deliberadamente una vez comprendido. Del mismo modo, que un efecto no haya sido anticipado no demuestra que sea emergente: podría deberse a un fallo puntual, a una condición externa omitida o a un mecanismo local todavía no identificado.
 
-Estas categorías tampoco expresan por sí mismas la importancia o el valor de una transformación. Una transformación prevista puede resultar perjudicial; una imprevista puede ser beneficiosa; una emergente puede mejorar o deteriorar el comportamiento del sistema. La clasificación describe la relación entre el resultado, las intenciones, las expectativas y las interacciones, no una valoración automática de sus consecuencias.
+La atribución de emergencia requiere evidencia y una explicación adecuada de las interacciones relevantes y del nivel del sistema en el que aparece el patrón. Cuando la evidencia no permite establecerlo, es preferible describir el resultado como no anticipado o insuficientemente explicado, sin elevarlo prematuramente a la categoría de emergente.
 
-### Cómo documentar estas transformaciones
+### Cómo combinar las dimensiones al analizar una transformación
 
-Al analizar una transformación conviene registrar, al menos:
+Las dimensiones pueden combinarse sin reducirse unas a otras. Por ejemplo:
 
-- qué resultado o modificación se había previsto y por quién;
-- qué se ejecutó realmente y bajo qué condiciones;
-- qué resultado se observó, en qué nivel y durante qué horizonte temporal;
-- qué efectos no estaban contemplados en los modelos, planes o expectativas relevantes;
-- qué actores consideran deseable o no deseable cada efecto y con qué criterios;
-- si existe evidencia suficiente para explicar un patrón como emergente o si su mecanismo sigue sin determinarse.
+- Una maniobra de desvío de caudal puede ser intencionada y anticipada; sus efectos pueden ser deseados por el equipo de operación.
+- Una variación de presión puede no ser intencionada, pero haber sido anticipada en el análisis previo como una consecuencia probable.
+- Un efecto no intencionado y no anticipado puede resultar aceptable para algunos actores y no deseado para otros.
+- Un patrón emergente puede ser anticipado mediante un modelo, o detectarse por primera vez durante la operación; puede además ser deseado o no deseado según los criterios aplicados.
 
-Esta documentación permite revisar las previsiones sin confundirlas con los hechos observados. También evita atribuir intencionalidad a resultados que surgieron de interacciones distribuidas o presentar como emergente cualquier efecto cuya explicación todavía se desconoce.
+Al documentar el caso, conviene registrar por separado:
+
+- qué resultado pretendía producir cada actor relevante;
+- qué resultados y efectos estaban anticipados, y según qué modelo, plan o expectativa previa;
+- qué resultados se observaron y cuáles no pudieron confirmarse;
+- qué actores consideran deseables o no deseables esos resultados y con qué criterios;
+- si existe evidencia suficiente para explicar algún patrón como emergente y qué interacciones lo sustentan.
+
+Esta separación permite revisar previsiones e intenciones sin confundirlas con los hechos observados ni con su valoración. También evita atribuir intencionalidad a resultados que surgieron de interacciones distribuidas o presentar como emergente cualquier efecto cuya explicación todavía se desconoce.
 
 ### Idea clave
 
-Las transformaciones previstas se relacionan con intenciones y planes; las imprevistas, con resultados que no estaban contemplados en las expectativas relevantes; las no deseadas, con resultados que entran en conflicto con determinados objetivos o preferencias; y las emergentes, con patrones que surgen de las interacciones del sistema. Estas categorías pueden solaparse y dependen de la perspectiva, el nivel y el horizonte temporal del análisis. La siguiente sección examina cómo una transformación puede afectar a distintos niveles y escalas del sistema.
-
-
+La intención indica si los actores buscaban producir un resultado; la anticipación, si lo habían contemplado en sus expectativas o modelos; la deseabilidad, cómo lo valoran respecto de sus objetivos y preferencias; y la emergencia, si un patrón surge de las interacciones del sistema. Son dimensiones distintas que pueden combinarse y deben analizarse desde una perspectiva, un nivel y un horizonte temporal explícitos. La siguiente sección examina cómo una transformación puede afectar a distintos niveles y escalas del sistema.
 ## 2.7 Transformación en distintos niveles y escalas
 
 Una transformación no afecta necesariamente a todo un sistema de la misma manera. Puede modificar un componente, alterar la coordinación de un subsistema o cambiar el comportamiento del sistema considerado en conjunto. También puede desarrollarse en escalas espaciales y temporales diferentes. Para comprender su alcance es necesario indicar qué nivel del sistema se transforma, qué otros niveles resultan afectados y durante qué intervalo se observa el cambio.
@@ -548,7 +552,7 @@ Las distinciones introducidas a lo largo del capítulo pueden resumirse en los s
 - **Una descripción de transformación** debe hacer explícitos el sistema y su alcance, las condiciones iniciales, la modificación examinada, la operación o proceso, el estado resultante y la evidencia disponible, incluidos sus límites.
 - **La capacidad de transformar** depende de la combinación y coordinación de recursos, competencias, relaciones y condiciones operativas. No se reduce a disponer de recursos aislados ni implica que la capacidad esté disponible o pueda ejercerse en cualquier circunstancia.
 - **Los mecanismos y las dependencias** ayudan a explicar cómo se produce una transformación y qué contribuciones o condiciones la hacen posible, la condicionan o la limitan.
-- **Las transformaciones previstas, imprevistas, no deseadas y emergentes** describen relaciones diferentes entre intenciones, expectativas, resultados e interacciones. No son categorías mutuamente excluyentes y deben situarse en una perspectiva y un nivel de análisis determinados.
+- **La intención, la anticipación, la deseabilidad y la emergencia** son dimensiones distintas: indican, respectivamente, si los actores buscaban un resultado, si lo habían contemplado, cómo lo valoran y si un patrón surge de las interacciones del sistema. Pueden combinarse y deben situarse en una perspectiva y un nivel de análisis determinados.
 - **Los niveles y las escalas** importan: una modificación en un componente puede relacionarse con cambios en un subsistema o en el sistema completo, pero esa propagación no debe darse por supuesta. También deben considerarse las escalas espaciales, funcionales y temporales.
 - **La posibilidad, la planificación, el intento, la ejecución y la confirmación del resultado** son afirmaciones distintas. Cada una requiere evidencia adecuada y una formulación proporcionada a lo que realmente se conoce.
 
@@ -577,7 +581,7 @@ Las preguntas siguientes permiten comprobar y profundizar la comprensión de las
 3. En una red de suministro de agua, ¿qué condiciones iniciales y qué evidencias serían necesarias para describir una maniobra de desvío de caudal?
 4. ¿Cómo distinguirías el mecanismo que produce una modificación de las dependencias que condicionan su funcionamiento?
 5. ¿Puede una transformación ser prevista en un nivel del sistema y generar efectos imprevistos en otro? Construye un ejemplo y explica qué habría que observar.
-6. ¿Qué evidencia permitiría sostener que un patrón de comportamiento es emergente, en lugar de ser simplemente inesperado o insuficientemente explicado?
+6. ¿Qué evidencia permitiría sostener que un patrón de comportamiento es emergente, en lugar de ser simplemente no anticipado o insuficientemente explicado? ¿Puede ese patrón haber sido anticipado?
 7. ¿Por qué un cambio en un componente no implica necesariamente un cambio equivalente en el sistema completo? ¿Qué relaciones habría que examinar?
 8. ¿Qué diferencia existe entre demostrar que una transformación es posible bajo determinadas condiciones y demostrar que se ejecutó y produjo el resultado esperado?
 9. ¿Cómo describirías una transformación que se inició, se interrumpió y posteriormente se revirtió? ¿Qué estados y momentos habría que documentar?
