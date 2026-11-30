@@ -46,7 +46,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
-      - name: Set up pinned Python
+      - name: Set up CPython 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -108,7 +108,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
-      - name: Set up pinned Python
+      - name: Set up CPython 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
