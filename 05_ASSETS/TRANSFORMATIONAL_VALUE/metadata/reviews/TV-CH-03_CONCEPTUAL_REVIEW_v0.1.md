@@ -194,3 +194,10 @@ The Spanish and English originals retain equivalent conceptual scope and the sam
 **Review outcome:** the previously resolved CR-01 and CR-02 remain closed; CR-03 remains withdrawn; CR-04 and CR-05 are integrated and verified. The paired conceptual review now covers §§3.1–3.10.
 
 **Remaining gates:** final editorial approval; specialist review of the chapter's TGCV scientific and empirical claims under the relevant scientific governance; and any applicable subject-matter and publication checks. The chapter remains `draft`. This record does not establish causal, predictive, universal or value claims beyond the bounded evidence already described.
+
+
+## 16. Editorial phase policy update — 2026-11-30
+
+The Content Model & Editorial Workflow v0.7 now defines the current solo-author and open-community workflow. The earlier list of final editorial approval and specialist review as remaining gates is superseded as a condition for public draft publication. Independent systems-engineering and TGCV scientific/evidence review are desirable, optional feedback paths, not general publication stoppers.
+
+The author remains responsible for proportionate self-review, exact evidence traceability, bounded claims, explicit epistemic status and cross-language consistency. Community feedback is invited. Scientific governance remains binding: this policy does not alter C10 or any other scientific status, authorise scientific execution, or establish causal, predictive, universal or value claims. Chapter status remains `draft`.
