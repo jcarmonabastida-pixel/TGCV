@@ -436,10 +436,10 @@ Partition aggregation rejects any partition whose decision binding differs from 
 
 Implementation identities:
 - runner commit `973a1c6c80c62e1bbd1ecc6c488f13b811cd40de`, blob `0c9b377691136d415eb26c4a23e0ccf96646eecb`;
-- focused tests commit `1673b7bba0db29e7141fe603ebaaa81ba1e8ff4f`, blob `977fb199da403f4991609cfb1bf4d78e4796b658`;
+- focused tests commit `c4de9e03378240669c45ab9372b63bad30451752`, blob `f139fcf809b6ff80eebf15320580259ac58e833f`;
 - sidecar commit `70fcdac8dbd8e6474705affd5a3f27adedc0b26d`, blob `b059efc0938b4c35685043b9010d5a5bb2b9f293`.
 
-Three focused unit tests were added for exact sidecar acceptance, scope/bank drift rejection and runner-blob drift rejection. These tests are implemented but have not yet been executed.
+Four focused unit tests were added for exact sidecar acceptance, scope/bank drift rejection, runner-blob drift rejection and DGP/world-pipeline drift rejection. The validator also checks the current protocol file against the frozen protocol blob. These tests are implemented but have not yet been executed.
 
 ### 8.13.4 Workflow propagation
 
