@@ -176,4 +176,19 @@ Las tasas de recuperación direccional y falsa atribución son **criterios opera
 
 El umbral de falsa atribución no se presenta como un procedimiento formal de contraste: `Type-I error` y `power` inferenciales siguen `NOT_DEFINED_NO_TEST_PROCEDURE`. Las métricas puntuales se mantienen descriptivas; no se introduce una tolerancia de point-recovery.
 
-La autorización explícita del usuario del 2026-11-30 permite **una única operación técnica local**: ejecutar `build_theta_a_seed_bank()` en el baseline `2ba8871dafde89da1943e052e3e2fb09073409e4`, materializar exclusivamente el banco `evaluation` y verificar su manifiesto/hashes. Esta autorización no permite calibración, generación/ejecución de mundos, asignaciones R, Monte Carlo, ejecución científica, activación de workflows ni promoción a `main`. Se consume al completar o fallar esta operación puntual.
+La autorización local anterior, registrada en el commit `786b7e756d27e553c86495e05ca3d39ce8e4da45`, queda **supersedida** por la autorización específica §8.7 para GitHub Actions. No se ejecutará el procedimiento local.
+
+
+### 8.7 Cambio autorizado de vía: GitHub Actions para evaluation seed bank (2026-11-30)
+
+El usuario autoriza preparar y realizar **una única ejecución** del workflow específico `.github/workflows/c10-s-theta-a-evaluation-seed-bank.yml` en la rama `research/c10-s-consolidation-draft`, usando exclusivamente el código del baseline `2ba8871dafde89da1943e052e3e2fb09073409e4`.
+
+Alcance autorizado:
+- Instanciar el diseño ya aceptado: namespace `C10S-THETA-A-CONFIRMATORY-V1`, cinco escenarios existentes, N=738, M=2, R=1.000 y `FIXED_FINITE_SET`.
+- Ejecutar únicamente `build_theta_a_candidate_scenario_roster()`, `build_theta_a_seed_bank(design, "evaluation")` y la validación `validate_theta_a_seed_banks((), evaluation_rows, design=design)`.
+- Materializar el banco `evaluation` como artefacto de GitHub Actions y producir un manifiesto con identidades, configuración, hashes SHA-256, commit/blob del código y procedencia de la ejecución.
+- No crear ni materializar el banco `calibration`.
+
+Límites no autorizados: no invocar Generator/DGP, no generar mundos, no ejecutar asignaciones, no llamar a Analyzer/Evaluator, no calibrar, no ejecutar Monte Carlo, no iniciar el experimento científico, no modificar código científico, no escribir en `main` ni promover cambios.
+
+La autorización de workflow dispatch es **exclusiva de este workflow y de esta única operación**; no modifica la autorización general de otros workflows de C10-S. Se consume cuando la ejecución autorizada termine o falle. Cualquier reintento requiere nueva autorización explícita. El workflow debe fallar de forma cerrada si la rama, el commit fuente, el diseño, el número de registros o la validación no coinciden con lo declarado.
