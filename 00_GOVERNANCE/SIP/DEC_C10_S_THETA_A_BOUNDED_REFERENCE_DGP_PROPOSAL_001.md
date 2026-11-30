@@ -4,7 +4,7 @@
 **Version:** Draft 001  
 **Date:** 2026-11-30  
 **Branch:** `research/c10-s-consolidation-draft`  
-**Status:** PROPOSAL ONLY / NOT ADOPTED / NOT CANONICAL / NO EXECUTION AUTHORIZATION.  
+**Status:** OPTION A ACCEPTED; CANONICAL DECISION ADOPTED — DEC-C10-S-THETAA-REF-001 / NO EXECUTION AUTHORIZATION.  
 **Related:** `C10_S_THETA_A_AB_RECONCILIATION_DRAFT_001.md`; canonical AB residual ledger on `main`, especially §§9–10; theta_A runner/DGP and accepted five-scenario protocol.
 
 ## 1. Decision required
@@ -13,7 +13,7 @@ The user has accepted a narrow first theta_A synthetic confirmation: five declar
 
 A canonical conflict remains. The AB ledger on `main` specifies a 16-cell conditional joint distribution for the four C_dep components (or validated equivalent), leaves numerical values/sensitivity open, and states that executable fixtures/simulation/experiments are not authorized by that ledger. The research DGP instead uses a single all-true joint point mass (probability 1.0), with deterministic upstream D2 probabilities.
 
-This proposal asks whether that restricted point-mass DGP may be used as a deliberately bounded reference case for the direct theta_A estimand without closing or replacing AB-06/07.
+This proposal asked whether that restricted point-mass DGP may be used as a deliberately bounded reference case for the direct theta_A estimand without closing or replacing AB-06/07. Option A was accepted and adopted canonically in DEC-C10-S-THETAA-REF-001 on main.
 
 ## 2. Options
 
@@ -36,12 +36,12 @@ Keep AB-06/07 unchanged and require a new DGP that instantiates a justified 16-c
 
 Recommend Option A because the user's accepted question is deliberately narrower than the full AB material-input programme: it asks whether the direct theta_A analysis behaves as specified in a fixed, transparent synthetic reference case. A point-mass DGP can answer that bounded software/statistical-procedure question if its deterministic assumptions are made explicit and no broader claim is inferred. Option A does not resolve the wider AB-06/07 material-input or sensitivity requirements.
 
-This recommendation is a proposal, not an adopted decision. The canonical AB ledger remains controlling until the appropriate decision is explicitly accepted through the canonical governance process.
+This recommendation was accepted. The canonical AB ledger now contains the scoped exception in §11, while all broader AB-06/07 inputs and evidence remain OPEN.
 
 ## 4. Decision and authorization fields
 
-- Selected option: **PENDING USER DECISION**
-- Canonical adoption: **NOT ADOPTED**
+- Selected option: **A — ACCEPTED**
+- Canonical adoption: **ADOPTED** by DEC-C10-S-THETAA-REF-001 on main (2026-11-30)
 - Design freeze: **NOT GRANTED**
 - Implementation authorization: **NOT GRANTED**
 - Scientific execution: `false`
@@ -64,3 +64,8 @@ If Option B is selected, return to DGP design review; do not run the current see
 ---
 
 **Current governing flags:** `scientific_execution=false`; `execution_authorized=false`.
+
+
+## 6. Canonical disposition
+
+Option A accepted by the user and adopted on main as `DEC-C10-S-THETAA-REF-001` (commit `2faf2de48cd8bf13f577dd89913214bf3952753e`). The AB residual ledger on main records the scoped exception in §11 (commit `cc21f20d3a4f1f08c588ea27088b02b9285e1fe0`). No execution authorization is granted.
