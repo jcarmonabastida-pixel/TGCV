@@ -245,8 +245,19 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             )
             self.assertEqual(result["decision_id"], EXPECTED_DECISION_ID)
             self.assertEqual(result["scope_label"], EXPECTED_SCOPE_LABEL)
-            self.assertEqual(result["runner_git_blob_sha1"], self._decision_binding_fixture(root, runner)["runner_implementation"]["git_blob_sha1"])
+            self.assertEqual(result["runner_implementation"]["git_blob_sha1"], self._decision_binding_fixture(root, runner)["runner_implementation"]["git_blob_sha1"])
             self.assertEqual(len(result["sidecar_sha256"]), 64)
+            self.assertEqual(result["evaluation_seed_bank"]["artifact_id"], "15341979150")
+            self.assertEqual(result["evaluation_seed_bank"]["manifest_sha256"], EXPECTED_BANK_MANIFEST_SHA256)
+            self.assertEqual(result["confirmatory_design"]["n"], 738)
+            self.assertEqual(result["confirmatory_design"]["m"], 2)
+            self.assertEqual(result["confirmatory_design"]["r"], 1000)
+            self.assertEqual(
+                result["interpretation_limits"]["ab_06_07"],
+                "OPEN_FOR_BROADER_MATERIAL_SYSTEM_CLAIMS",
+            )
+            self.assertFalse(result["interpretation_limits"]["general_value_claim"])
+            self.assertFalse(result["interpretation_limits"]["causal_delta_t_acc_to_delta_v_claim"])
 
     def test_decision_binding_sidecar_rejects_scope_or_seed_bank_drift(self):
         import json
