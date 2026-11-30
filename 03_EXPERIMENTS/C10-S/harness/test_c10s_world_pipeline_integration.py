@@ -723,6 +723,8 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         self.assertEqual(len(self.dgp_factory._world_bundle_cache), 1)
         stats = self.dgp_factory._static_component_cache["__stats__"]
         expected_components = {
+            "need_pre_z_truth",
+            "d2_structural_deltas",
             "d2_potential_trajectories",
             "d2_event_history_potentials",
             "g_a_structural_potentials",
