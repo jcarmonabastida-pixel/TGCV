@@ -112,3 +112,63 @@ Change, action, operation and transformation are not interchangeable terms. Dist
 - Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
 
 These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
+
+## 2.2 States and transitions
+
+### Describing a system through states
+
+To understand how a system changes, it is useful to describe its situation at a particular moment or over a defined interval. In this chapter, a *state* is such a description, constructed from the properties, conditions, relationships and configurations that are relevant to the analysis.
+
+A state is not a complete representation of everything that exists in the system. It is an explicit selection of aspects that helps answer a question. In a water-supply network, for example, it may be useful to describe which reservoirs are operating, which pumps are available, how particular valves are configured, what flows are present and what pressure levels are observed. A different problem may require other properties, such as water quality, energy consumption or maintenance condition.
+
+A state description therefore depends on the purpose, the system boundary and the level of detail selected. Two descriptions may be compatible even if they do not include exactly the same variables, provided that they state what they cover and do not conceal differences that matter to the question being examined.
+
+### From one state to another: the transition
+
+A *transition* is the passage from a situation described as one state to another situation described using comparable criteria. It expresses that one or more properties, relationships or configurations have changed between an initial situation and a subsequent one.
+
+In the supply network, an initial state might describe a main route in service, a valve in the open position and a particular pressure pattern. Following an incident in a pipeline, the network may move to a situation in which that route is isolated and flow is distributed through an alternative route. Comparing the two states makes it possible to identify what changed in the configuration and operating conditions.
+
+A transition describes the relationship between the situations being compared; it does not automatically explain why the transition occurred. Explaining it requires investigating the actions, operations, mechanisms and conditions involved. Temporal sequence alone does not establish causality.
+
+### States, observations and models
+
+It is important to distinguish the state of a system from the information available about it. The state refers to the system's situation according to the adopted description; an observation is a datum, signal, record or account used to learn about some aspect of that situation. Observations may be incomplete, indirect, delayed or uncertain.
+
+For example, a sensor may record pressure below the expected level. That reading provides evidence about one property of the network's state, but it does not by itself describe the complete state or identify the cause of the observed pressure. It may need to be checked against other sensors, operating records, inspections or demand information.
+
+Accordingly, an unknown state must not be confused with a state in which a property has a value of zero. If a reliable measurement of a reservoir's level is unavailable, the appropriate conclusion is that the value is undetermined, not that the reservoir is empty. The quality and coverage of information constrain what can be asserted about states and transitions.
+
+### Time scale and level of description
+
+Transitions can be described over different time scales. Some occur abruptly, such as the closure of a valve after a pipe rupture is detected. Others develop gradually, such as the progressive reduction in reservoir level or the deterioration of a pipeline. Some changes become apparent only when longer periods are compared.
+
+The observation interval affects what is identified as a state and a transition. If a network is observed every few seconds, brief pressure variations and control responses may be distinguished. If states are compared at the beginning and end of a working day, many intermediate variations may be summarised in an aggregated description. No single scale is universally correct: it must be appropriate to the phenomenon and the question.
+
+The level of the system being considered also matters. A transition in one component—for example, a change in valve position—may not appreciably alter the overall state of the service. By contrast, several local transitions combined may change the configuration of an entire network zone. The description should specify whether it concerns an element, a subsystem or the system of interest as a whole.
+
+### A transition may have different triggers
+
+A transition may be associated with a deliberate action, a routine operation, an external disturbance or the interaction of several factors. It may or may not have been anticipated, and its effects may only partly match expectations.
+
+In the supply network, moving to an alternative configuration may result from an operational decision planned to enable maintenance. It may also be an automatic response to a pressure drop or an unintended consequence of a failure. In all three cases, states are compared and a transition is identified, but the explanation of how it occurred will differ.
+
+A system may also undergo several simultaneous or linked transitions. While one valve changes position, a pump may alter its operating regime and a reservoir level may continue to fall. Analysing such situations requires distinguishing the relevant transitions without assuming a single cause or a simple sequence.
+
+### Representing a comparison of states
+
+A useful comparison should indicate at least which system or part is being described, which properties are considered, when each description applies and which differences have been identified. The following table illustrates a simplified comparison of the supply network:
+
+| Observed aspect | Initial state | Subsequent state |
+|---|---|---|
+| Main route | In service | Isolated following an incident |
+| Alternative route | Available, not carrying the flow under consideration | In service |
+| Valve configuration | Normal configuration | Reconfigured |
+| Flow distribution | Main route | Alternative route |
+| Pressure in the affected area | Within the observed operating range | Recovering after reconfiguration |
+
+The table is not a hydraulic model and does not demonstrate that reconfiguration was sufficient to restore the service. It is an illustrative representation that makes some differences between two situations explicit. Evaluating actual performance would require appropriate data, operating criteria and a more complete description of network conditions.
+
+### Key idea
+
+A state is a selective, situated description of a system's condition; a transition expresses the passage between two comparable states. Distinguishing these concepts makes it possible to describe what changed without confusing observation with causal explanation. The next section uses this foundation to specify more precisely the initial conditions, the operation and the resulting state of a transformation.
