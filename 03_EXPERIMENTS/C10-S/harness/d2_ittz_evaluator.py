@@ -116,11 +116,13 @@ class D2ITTZEvaluator:
                 contract.kernel_sha256, contract.measurement_mode):
             raise ContractError("D2 sealed S3 kernel/mode differs from independent measurement contract")
         if any((row.get("grid_id"), row.get("grid_version"),
-                row.get("monitor_id"), row.get("monitor_version")) != (
+                row.get("monitor_id"), row.get("monitor_version"),
+                row.get("kernel_sha256"), row.get("measurement_mode")) != (
                 contract.grid_id, contract.grid_version,
-                contract.monitor_id, contract.monitor_version)
+                contract.monitor_id, contract.monitor_version,
+                contract.kernel_sha256, contract.measurement_mode)
                for row in evidence.rows):
-            raise ContractError("D2 observed S3 row grid/monitor identity differs from analysis contract")
+            raise ContractError("D2 observed S3 row grid/monitor/kernel/mode identity differs from analysis contract")
         expected_pairs = tuple(tuple(row) for row in manifest.get("expected_unit_history_refs", ()))
         expected_by_unit = dict(expected_pairs)
         expected_assignments = tuple(tuple(row) for row in manifest.get("expected_unit_assignments", ()))
