@@ -17,6 +17,22 @@ from theta_a_confirmatory_runner import (
     compute_confirmatory_decisions,
     run_confirmatory_partition,
     verify_evaluation_seed_bank_archive,
+    validate_decision_binding_sidecar,
+    EXPECTED_DECISION_ID,
+    EXPECTED_SCOPE_LABEL,
+    EXPECTED_DECISION_PATH,
+    EXPECTED_DECISION_COMMIT,
+    EXPECTED_DECISION_BLOB,
+    EXPECTED_SEED_BANK_ARTIFACT_ID,
+    EXPECTED_SEED_BANK_RUN_ID,
+    EXPECTED_BANK_ZIP_SHA256,
+    EXPECTED_BANK_MANIFEST_SHA256,
+    EXPECTED_BANK_PAYLOAD_SHA256,
+    EXPECTED_SOURCE_COMMIT,
+    EXPECTED_PROTOCOL_BLOB,
+    EXPECTED_PROTOCOL_PATH,
+    EXPECTED_RUNNER_PATH,
+    EXPECTED_SCENARIO_IDS,
 )
 
 
@@ -135,6 +151,124 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         self.assertEqual(row["status"], "REPORTED")
         self.assertEqual(row["rate"], 0.9)
         self.assertIsNotNone(row["mcse_binomial_within_fixed_world"])
+
+    def _decision_binding_fixture(self, directory, runner_path):
+        import hashlib
+        runner_bytes = runner_path.read_bytes()
+        framed = b"blob " + str(len(runner_bytes)).encode("ascii") + b"\\0" + runner_bytes
+        runner_blob = hashlib.sha1(framed).hexdigest()
+        return {
+            "schema": "TGCV-C10S-THETA-A-DECISION-BINDING-1",
+            "canonical_decision": {
+                "decision_id": EXPECTED_DECISION_ID,
+                "scope_label": EXPECTED_SCOPE_LABEL,
+                "status": "ACCEPTED — BOUNDED REFERENCE-CASE EXCEPTION ONLY",
+                "path": EXPECTED_DECISION_PATH,
+                "commit_sha": EXPECTED_DECISION_COMMIT,
+                "blob_sha": EXPECTED_DECISION_BLOB,
+            },
+            "evaluation_seed_bank": {
+                "artifact_id": EXPECTED_SEED_BANK_ARTIFACT_ID,
+                "workflow_run_id": EXPECTED_SEED_BANK_RUN_ID,
+                "zip_sha256": EXPECTED_BANK_ZIP_SHA256,
+                "manifest_sha256": EXPECTED_BANK_MANIFEST_SHA256,
+                "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
+                "row_count": 10000,
+            },
+            "source_baseline": {
+                "commit_sha": EXPECTED_SOURCE_COMMIT,
+                "protocol_path": EXPECTED_PROTOCOL_PATH,
+                "protocol_git_blob_sha": EXPECTED_PROTOCOL_BLOB,
+            },
+            "runner_implementation": {
+                "path": EXPECTED_RUNNER_PATH,
+                "commit_sha": "5738aa9eb3b28cbbbc21adb84db1dfa5e5086873",
+                "git_blob_sha1": runner_blob,
+            },
+            "confirmatory_design": {
+                "scenario_ids": list(EXPECTED_SCENARIO_IDS),
+                "n": 738,
+                "m": 2,
+                "r": 1000,
+                "confidence_level": 0.95,
+                "estimand": "THETA_A_QX_GA_RCOMMON_VCONT",
+                "outcome": "B1_SCALAR_VCONT",
+                "primary_s3_observation": "IDEAL_PERFECT_COMPLETE",
+                "outer_world_sampling": "FIXED_FINITE_SET",
+            },
+            "interpretation_limits": {
+                "ab_06_07": "OPEN_FOR_BROADER_MATERIAL_SYSTEM_CLAIMS",
+                "general_value_claim": False,
+                "transportability_claim": False,
+                "causal_delta_t_acc_to_delta_v_claim": False,
+                "empirical_calibration_claim": False,
+            },
+        }
+
+    def test_decision_binding_sidecar_accepts_exact_canonical_identities(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / "runner.py"
+            runner.write_text("exact runner source\\n", encoding="utf-8")
+            sidecar = root / "decision-binding.json"
+            sidecar.write_text(
+                __import__("json").dumps(self._decision_binding_fixture(root, runner)),
+                encoding="utf-8",
+            )
+            identity = {
+                "zip_sha256": EXPECTED_BANK_ZIP_SHA256,
+                "manifest_sha256": EXPECTED_BANK_MANIFEST_SHA256,
+                "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
+                "row_count": 10000,
+            }
+            result = validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+            self.assertEqual(result["decision_id"], EXPECTED_DECISION_ID)
+            self.assertEqual(result["scope_label"], EXPECTED_SCOPE_LABEL)
+            self.assertEqual(result["runner_git_blob_sha1"], self._decision_binding_fixture(root, runner)["runner_implementation"]["git_blob_sha1"])
+            self.assertEqual(len(result["sidecar_sha256"]), 64)
+
+    def test_decision_binding_sidecar_rejects_scope_or_seed_bank_drift(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / "runner.py"
+            runner.write_text("exact runner source\\n", encoding="utf-8")
+            payload = self._decision_binding_fixture(root, runner)
+            sidecar = root / "decision-binding.json"
+            identity = {
+                "zip_sha256": EXPECTED_BANK_ZIP_SHA256,
+                "manifest_sha256": EXPECTED_BANK_MANIFEST_SHA256,
+                "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
+                "row_count": 10000,
+            }
+            payload["canonical_decision"]["scope_label"] = "UNBOUNDED"
+            sidecar.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(ConfirmatoryRunnerError):
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+            payload = self._decision_binding_fixture(root, runner)
+            sidecar.write_text(json.dumps(payload), encoding="utf-8")
+            identity["payload_sha256"] = "0" * 64
+            with self.assertRaises(ConfirmatoryRunnerError):
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
+
+    def test_decision_binding_sidecar_rejects_runner_blob_drift(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner = root / "runner.py"
+            runner.write_text("changed runner source\\n", encoding="utf-8")
+            payload = self._decision_binding_fixture(root, runner)
+            payload["runner_implementation"]["git_blob_sha1"] = "0" * 40
+            sidecar = root / "decision-binding.json"
+            sidecar.write_text(json.dumps(payload), encoding="utf-8")
+            identity = {
+                "zip_sha256": EXPECTED_BANK_ZIP_SHA256,
+                "manifest_sha256": EXPECTED_BANK_MANIFEST_SHA256,
+                "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
+                "row_count": 10000,
+            }
+            with self.assertRaises(ConfirmatoryRunnerError):
+                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner)
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
