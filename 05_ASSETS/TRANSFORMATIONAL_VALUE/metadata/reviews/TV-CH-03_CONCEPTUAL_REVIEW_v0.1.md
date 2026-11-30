@@ -13,7 +13,7 @@ This record follows the chapter-level conceptual review and correction cycle in 
 
 ## CR-01 — §3.1: bridge from an action catalogue to a candidate transformation space
 
-**Status:** OPEN — decision required  
+**Status:** RESOLVED — owner approved treatment; integrated and verified  
 **Languages:** Spanish and English  
 **Location:**
 - ES: `book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md`, §3.1
@@ -47,7 +47,15 @@ Keep the Spanish and English passages independently and naturally authored, with
 
 ### Decision
 
-Pending explicit owner decision on the proposed treatment. No manuscript changes have been made for CR-01.
+**Approved by owner on 2026-11-30.** Retain the heading and add a bridge explaining the distinction between an action inventory and a transformation space; clarify that candidate status does not establish feasibility, conditional possibility or accessibility. Apply equivalent conceptual treatment in both language versions without introducing new formal notation or duplicating §3.2's formal definition.
+
+### Integration
+
+Integrated into both Spanish and English §3.1. The revised text explains (a) the role and limits of an action catalogue; (b) the lack of a necessary one-to-one mapping between actions and transformations; (c) candidate transformations as explicit objects of analysis; and (d) the separation between candidate formulation and subsequent accessibility assessment.
+
+### Verification
+
+Post-write retrieval verification completed. The two manuscripts were retrieved from the editorial branch and checked for the approved conceptual distinctions and section boundaries. Chapter status remains `draft`; resolving CR-01 does not constitute approval of the whole chapter.
 
 ### Integration and verification
 
