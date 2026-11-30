@@ -461,8 +461,15 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             self.assertEqual(len(record_files), 1)
             checkpoint = json.loads(checkpoint_files[0].read_text(encoding="utf-8"))
             self.assertEqual(checkpoint["completed_record_count"], 1)
+            # Simulate a historical checkpoint produced by an earlier runner commit.
+            checkpoint["execution_source_commit"] = "a" * 40
+            checkpoint_files[0].write_text(
+                json.dumps(checkpoint, sort_keys=True, indent=2) + "\n",
+                encoding="utf-8",
+            )
 
             with (
+                mock.patch.dict("os.environ", {"GITHUB_SHA": "b" * 40}),
                 mock.patch("theta_a_confirmatory_runner.verify_evaluation_seed_bank_archive",
                                     return_value=(design, assignments, {}, identity)),
                 mock.patch("theta_a_confirmatory_runner.validate_decision_binding_sidecar",
@@ -487,6 +494,18 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             self.assertEqual(result["records"], 6)
             self.assertEqual(manifest["captured_record_count"], 6)
             self.assertEqual(manifest["resumed_record_count"], 1)
+            resumed_checkpoint = json.loads(
+                next(resumed_output.glob("checkpoint-manifest-*.json")).read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                resumed_checkpoint["schema"],
+                "TGCV-C10S-THETA-A-PARTITION-CHECKPOINT-2",
+            )
+            segments = resumed_checkpoint["execution_segments"]
+            self.assertEqual(segments[0]["source_commit"], "a" * 40)
+            self.assertEqual(segments[0]["provenance_kind"], "HISTORICAL_CHECKPOINT_V1")
+            self.assertEqual(segments[1]["source_commit"], "b" * 40)
+            self.assertEqual(segments[1]["provenance_kind"], "RECOVERY_IMPLEMENTATION")
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
