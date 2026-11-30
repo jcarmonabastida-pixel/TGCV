@@ -90,7 +90,7 @@ Each chapter should be independently addressable in Learning while retaining a c
 2.3 Transformation descriptions: starting conditions, operation and resulting state  
 2.4 Capabilities and the ability to transform  
 2.5 Transformation mechanisms and dependencies  
-2.6 Intended, unintended and emergent transformations  
+2.6 Intention, anticipation, desirability and emergence in transformations  
 2.7 Transformation at different system levels and scales  
 2.8 Distinguishing a possible transformation from an executed one  
 2.9 Chapter synthesis and reflection questions
