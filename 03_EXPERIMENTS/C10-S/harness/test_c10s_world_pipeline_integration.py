@@ -706,7 +706,7 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         design = ThetaACalibrationDesign(
             scenario_specs=(scenario,),
             n_grid=(32,),
-            outer_worlds_m=1,
+            outer_worlds_m=2,
             assignment_replicates_r=2,
             confidence_level=0.95,
             namespace="theta-a-static-cache-equivalence-test-v1",
