@@ -317,6 +317,13 @@ class ThetaAIntervalObservationRecord:
     grid_id: str
     grid_version: str
     temporal_resolution: Literal["INTERVAL_LEVEL"] = "INTERVAL_LEVEL"
+    enabled_observed: bool | None = None
+    admission_behavior_observed: str | None = None
+    profile_value_observed: str | None = None
+    enabled_status: str = "MISSING"
+    admission_status: str = "MISSING"
+    profile_status: str = "MISSING"
+    censoring_status: str = "NOT_CENSORED"
 
 
 def compose_theta_a_interval_s3_records(
@@ -375,6 +382,11 @@ def compose_theta_a_interval_s3_records(
                 capture_time=row.capture_time, ingestion_time=row.ingestion_time,
                 monitor_id=row.monitor_id, monitor_version=row.monitor_version,
                 grid_id=row.grid_id, grid_version=row.grid_version,
+                enabled_observed=row.enabled_observed,
+                admission_behavior_observed=row.admission_behavior_observed,
+                profile_value_observed=row.profile_value_observed,
+                enabled_status=row.enabled_status, admission_status=row.admission_status,
+                profile_status=row.profile_status, censoring_status=row.censoring_status,
             ))
     return tuple(records)
 
