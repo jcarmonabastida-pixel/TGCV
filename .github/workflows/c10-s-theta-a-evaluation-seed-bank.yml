@@ -2,12 +2,6 @@ name: C10-S theta_A evaluation seed bank
 
 on:
   workflow_dispatch:
-    inputs:
-      confirm_evaluation_seed_bank_generation:
-        description: "Authorize the one-off evaluation seed-bank build only; no worlds, assignments, calibration, Monte Carlo or scientific execution"
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -18,11 +12,22 @@ concurrency:
 
 jobs:
   build-evaluation-seed-bank:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_evaluation_seed_bank_generation == true
+    if: github.event_name == 'workflow_dispatch'
     name: Build and verify evaluation seed bank only
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Validate dispatch branch
+        shell: bash
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]]; then
+            echo "::error::FAIL_CLOSED: dispatch must target research/c10-s-consolidation-draft"
+            exit 1
+          fi
+
       - name: Check out the exact authorized source baseline
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
