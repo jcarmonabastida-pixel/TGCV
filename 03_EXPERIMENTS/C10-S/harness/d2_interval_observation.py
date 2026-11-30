@@ -88,6 +88,8 @@ class D2IntervalObservationRecord:
     admission_status: str = "MISSING"
     profile_status: str = "MISSING"
     censoring_status: str = "NOT_CENSORED"
+    profile_config_id: str = ""
+    profile_config_version: str = ""
 
 
 @dataclass(frozen=True)
@@ -192,6 +194,8 @@ def compose_d2_interval_s3_records(
                 admission_status=observation.admission_status,
                 profile_status=observation.profile_status,
                 censoring_status=observation.censoring_status,
+                profile_config_id=observation.profile_config_id,
+                profile_config_version=observation.profile_config_version,
             ))
     return tuple(records)
 
