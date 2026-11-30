@@ -193,7 +193,9 @@ jobs:
           AUDIT_ROOT: ${{ runner.temp }}/c10s-audit-replay
         run: |
           set -euo pipefail
-          mkdir -p "$AUDIT_ROOT/replay-output"
+          # write_result_package creates its target with exist_ok=False; create only
+          # the parent so the replay output directory is initially absent.
+          mkdir -p "$AUDIT_ROOT"
           # Mirror the already successful aggregation invocation: derive source identity
           # from the checked-out execution commit, not the workflow-dispatch commit.
           env -u GITHUB_SHA python -B theta_a_confirmatory_runner.py \
