@@ -114,6 +114,9 @@ class D2ITTZAnalyzer:
         if _hash({"manifest": evidence.manifest, "rows": list(evidence.rows)}) != evidence.sha256:
             raise ContractError("ITT-Z Analyzer requires sealed evidence with valid digest")
         manifest = evidence.manifest
+        if (manifest.get("schema") != "C10S-D2-Z-S3-INTERVAL-005"
+                or manifest.get("sealer_version") != "c10s-d2-interval-sealer-0.5"):
+            raise ContractError("ITT-Z requires the current versioned D2 S3 evidence contract")
         if manifest.get("temporal_resolution") != "INTERVAL_LEVEL":
             raise ContractError("ITT-Z strict V_cont requires interval-level evidence")
         if (manifest.get("grid_id"), manifest.get("grid_version"),
