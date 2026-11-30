@@ -32,7 +32,7 @@ jobs:
       - name: Verify source commit and frozen authorization inputs
         run: |
           set -euo pipefail
-          test "$GITHUB_SHA" = "75e7864898908110622712610e42427129a48d80"
+          test "$GITHUB_SHA" = "fd0f086f029f715b6036463735f0e20edbe04812"
 
       - name: Download and verify frozen bank, pending partition checkpoint, and five completed outputs
         shell: bash
@@ -134,6 +134,24 @@ jobs:
             --outer-world-id "outer-000001" \
             --resume-dir "$RESUME_DIR" \
             --confirm-scientific-execution
+
+      - name: Assert exact resume accounting for the recovered partition
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("$RUNNER_TEMP/c10s-theta-a-partition")
+          manifest = root / "partition-manifest-THETA_A_NULL_BASE_V1-outer-000001.json"
+          data = json.loads(manifest.read_text(encoding="utf-8"))
+          assert data["world_family_id"] == "THETA_A_NULL_BASE_V1"
+          assert data["outer_world_id"] == "outer-000001"
+          assert data["planned_record_count"] == 1000
+          assert data["captured_record_count"] == 1000
+          assert data["resumed_record_count"] == 575
+          assert data["execution_source_commit"] == "fd0f086f029f715b6036463735f0e20edbe04812"
+          print("PASS: preserved 575 historical records + executed exactly 425 pending assignments.")
+          PY
 
       - name: Upload recovered NULL world 1 partition (preserving original artifact separately)
         if: always()
