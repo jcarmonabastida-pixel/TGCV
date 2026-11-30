@@ -43,6 +43,17 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up Go for pinned actionlint
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.0'
+
+      - name: Install pinned actionlint
+        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+
+      - name: Lint the exact confirmatory execution workflow
+        run: "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-execution.yml
+
       - name: Install hash-locked EP-02 dependencies
         run: |
           set -euo pipefail
