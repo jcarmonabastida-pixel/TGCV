@@ -8,7 +8,7 @@ are performed by importing or authoring this module.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from typing import Sequence
 
@@ -74,6 +74,28 @@ from theta_a_evaluator import (
     ThetaAObservationEvaluation,
     ThetaAObservationEvaluator,
 )
+
+
+
+
+def _cached_static_component(cache, component, fingerprint, builder):
+    """Reuse a deterministic DGP component across R while preserving run-specific identities."""
+    if cache is None:
+        return builder()
+    key = (component, fingerprint)
+    stats = cache.setdefault("__stats__", {})
+    row = stats.setdefault(component, {"builds": 0, "hits": 0})
+    if key not in cache:
+        cache[key] = builder()
+        row["builds"] += 1
+    else:
+        row["hits"] += 1
+    return cache[key]
+
+
+def _rebind_event_history_run(history: EventHistory, run_id: str, history_id: str) -> EventHistory:
+    """Rebind only execution identity; retain the exact generated functional path."""
+    return replace(history, run_id=run_id, history_id=history_id)
 
 
 @dataclass(frozen=True)
@@ -500,6 +522,7 @@ def materialize_c10s_complete_world_from_dgp(
     g_a_structural_mapping_id: str | None = None,
     g_a_structural_mapping_version: str | None = None,
     prebuilt_world_bundle: tuple | None = None,
+    static_component_cache: dict | None = None,
 ) -> C10SCompleteWorldResult:
     """Generate D2 and direct-g_A potential EventHistories inside the DGP pipeline.
 
@@ -515,14 +538,21 @@ def materialize_c10s_complete_world_from_dgp(
     else:
         if not isinstance(prebuilt_world_bundle, tuple) or len(prebuilt_world_bundle) != 4:
             raise ContractError("prebuilt world bundle must contain world, structural pairs, reachability and trajectories")
-        # Reuse the immutable world/structural/Reach components, but regenerate
-        # potential trajectories from the *current* trajectory configuration.
-        # Fixtures may deliberately vary execution probabilities while sharing
-        # the same cached world; reusing the cached trajectory bundle would
-        # silently ignore that intervention.
+        # Reuse this deterministic layer only through an explicit cache whose
+        # fingerprint includes the exact trajectory configuration. Generic
+        # callers without a cache retain the historical regenerate-on-call path.
         prebuilt_world, structural_pairs, reachability, _ = prebuilt_world_bundle
-        trajectory_bundle = evaluate_d2_potential_trajectories(
-            prebuilt_world, reachability, reach_config, trajectory_config,
+        trajectory_fingerprint = digest((
+            prebuilt_world.world_id, prebuilt_world.world_version,
+            prebuilt_world.dgp_id, prebuilt_world.dgp_version,
+            reach_config, trajectory_config,
+        ))
+        trajectory_bundle = _cached_static_component(
+            static_component_cache, "d2_potential_trajectories",
+            trajectory_fingerprint,
+            lambda: evaluate_d2_potential_trajectories(
+                prebuilt_world, reachability, reach_config, trajectory_config,
+            ),
         )
         world_bundle = (
             prebuilt_world, structural_pairs, reachability, trajectory_bundle,
@@ -550,10 +580,28 @@ def materialize_c10s_complete_world_from_dgp(
         (row.unit_id, row.z, row.target_state): row
         for row in trajectory_bundle.trajectories
     }
-    d2_histories = generate_d2_event_history_potentials(
-        world, functional_history_config, initial_state_by_unit_z,
-        trajectories_by_unit_z_target=trajectory_map if trajectory_rules_declared else None,
+    static_history_config = replace(
+        functional_history_config, run_id="C10S-STATIC-DGP-CACHE",
     )
+    d2_history_fingerprint = digest((
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        static_history_config, initial_state_by_unit_z, trajectory_map,
+    ))
+    cached_d2_histories = _cached_static_component(
+        static_component_cache, "d2_event_history_potentials",
+        d2_history_fingerprint,
+        lambda: generate_d2_event_history_potentials(
+            world, static_history_config, initial_state_by_unit_z,
+            trajectories_by_unit_z_target=trajectory_map if trajectory_rules_declared else None,
+        ),
+    )
+    d2_histories = {
+        key: _rebind_event_history_run(
+            history, functional_history_config.run_id,
+            f"{functional_history_config.run_id}:{key[0]}:D2:Z{key[1]}",
+        )
+        for key, history in cached_d2_histories.items()
+    }
     if (g_a_structural_mapping_id is None) != (g_a_structural_mapping_version is None):
         raise ContractError("g_A structural mapping identity and version must be supplied together")
     g_a_trajectory_map = None
@@ -572,17 +620,37 @@ def materialize_c10s_complete_world_from_dgp(
         source_r_common = tuple(
             row for row in r_common_certificates if row.history_ref in source_refs
         )
-        structural_potentials = generate_factorial_structural_potentials(
-            world, structural_config, source_g_a0, source_g_a1,
-            source_feasible, source_r_common, g_a_structural_rules,
-            mapping_id=g_a_structural_mapping_id,
-            mapping_version=g_a_structural_mapping_version,
+        static_g_a_fingerprint = digest((
+            world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+            structural_config, source_g_a0, source_g_a1, source_feasible,
+            source_r_common, g_a_structural_rules,
+            g_a_structural_mapping_id, g_a_structural_mapping_version,
+        ))
+        structural_potentials = _cached_static_component(
+            static_component_cache, "g_a_structural_potentials",
+            static_g_a_fingerprint,
+            lambda: generate_factorial_structural_potentials(
+                world, structural_config, source_g_a0, source_g_a1,
+                source_feasible, source_r_common, g_a_structural_rules,
+                mapping_id=g_a_structural_mapping_id,
+                mapping_version=g_a_structural_mapping_version,
+            ),
         )
-        reach_potentials = evaluate_factorial_structural_reachability(
-            world, structural_potentials, reach_config,
+        reach_fingerprint = digest((static_g_a_fingerprint, structural_potentials, reach_config))
+        reach_potentials = _cached_static_component(
+            static_component_cache, "g_a_structural_reachability",
+            reach_fingerprint,
+            lambda: evaluate_factorial_structural_reachability(
+                world, structural_potentials, reach_config,
+            ),
         )
-        trajectory_potentials = evaluate_factorial_potential_trajectories(
-            world, reach_potentials, reach_config, trajectory_config,
+        trajectory_fingerprint = digest((reach_fingerprint, reach_potentials, reach_config, trajectory_config))
+        trajectory_potentials = _cached_static_component(
+            static_component_cache, "g_a_potential_trajectories",
+            trajectory_fingerprint,
+            lambda: evaluate_factorial_potential_trajectories(
+                world, reach_potentials, reach_config, trajectory_config,
+            ),
         )
         g_a_trajectory_map = trajectory_potentials
     elif g_a_trajectory_rules_declared:
@@ -638,12 +706,28 @@ def materialize_c10s_complete_world_from_dgp(
                 raise ContractError("typed target-only baseline identity differs from target q_X/unit map")
             if initial_state_by_history.get(row.history_ref) != materialization.initial_functional_state:
                 raise ContractError("target-only initial functional state must come from its typed baseline materialization")
-    policy_histories = generate_g_a_event_history_potentials(
-        world, functional_history_config, g_a0, g_a1,
-        r_common_certificates, initial_state_by_history,
-        unit_id_by_history=policy_unit_ids,
-        trajectories_by_history_vector_target=g_a_trajectory_map,
+    policy_history_fingerprint = digest((
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        static_history_config, g_a0, g_a1, r_common_certificates,
+        initial_state_by_history, policy_unit_ids, g_a_trajectory_map,
+    ))
+    cached_policy_histories = _cached_static_component(
+        static_component_cache, "g_a_event_history_potentials",
+        policy_history_fingerprint,
+        lambda: generate_g_a_event_history_potentials(
+            world, static_history_config, g_a0, g_a1,
+            r_common_certificates, initial_state_by_history,
+            unit_id_by_history=policy_unit_ids,
+            trajectories_by_history_vector_target=g_a_trajectory_map,
+        ),
     )
+    policy_histories = {
+        key: _rebind_event_history_run(
+            history, functional_history_config.run_id,
+            f"{functional_history_config.run_id}:{policy_unit_ids[key[0]]}:G_A:{key[1]}",
+        )
+        for key, history in cached_policy_histories.items()
+    }
     return materialize_c10s_complete_world(
         world_config=world_config, d2_config=d2_config,
         structural_config=structural_config, reach_config=reach_config,
