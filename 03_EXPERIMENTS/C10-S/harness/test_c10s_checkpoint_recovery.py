@@ -178,7 +178,7 @@ class CheckpointRecoveryTests(unittest.TestCase):
         second_record["assignment_randomization_sha256"] = hashlib.sha256(
             canonical("salt-1").encode()
         ).hexdigest()
-        valid_line = (canonical(second_record) + "\\n").encode()
+        valid_line = (canonical(second_record) + "\n").encode()
         segment = {
             "source_commit": "9" * 40, "runner_commit": "a" * 40,
             "runner_blob_sha1": "b" * 40, "adapter_sha256": "c" * 64,
@@ -190,7 +190,7 @@ class CheckpointRecoveryTests(unittest.TestCase):
             )
         with self.assertRaises(CheckpointRecoveryError):
             extend_checkpoint_v2_manifest(
-                v2, payload + b'not-json\\n', new_record_count=1, new_segment=segment,
+                v2, payload + b'not-json\n', new_record_count=1, new_segment=segment,
             )
 
     def test_historical_segment_cannot_claim_a_recovery_adapter(self):
