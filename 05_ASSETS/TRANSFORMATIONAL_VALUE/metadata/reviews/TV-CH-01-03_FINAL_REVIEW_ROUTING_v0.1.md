@@ -1,0 +1,136 @@
+# TV-CH-01–03 — Final Editorial and Subject-Matter Review Routing
+
+**Record ID:** TV-CH-01-03-FRR-001  
+**Date:** 2026-11-30  
+**Branch:** `strategy/transformational-value-learning`  
+**Status:** REVIEW PACKAGE PREPARED — REVIEWERS NOT YET ASSIGNED; NO FINAL APPROVAL RECORDED
+
+## 1. Purpose
+
+This record consolidates the remaining review gates for the first three chapters of *TRANSFORMATIONAL VALUE*. It follows §11 of the Content Model & Editorial Workflow v0.7 and the current Master Architecture v0.7 and Detailed TOC v0.4.
+
+It is a routing and readiness record. It does not claim that an independent subject-matter review has occurred, does not approve the chapters, and does not change their `draft` status.
+
+## 2. Current review baseline
+
+| Chapter | Conceptual review record | Conceptual and bilingual status | Current manuscript versions (ES / EN) | Remaining gates |
+|---|---|---|---|---|
+| TV-CH-01 — Pensar en sistemas / Thinking in Systems | `TV-CH-01_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§1.1–1.9 recorded; no blocking issue identified in that pass | 1.17 / 1.17 | Final editorial approval; systems-engineering subject review |
+| TV-CH-02 — La transformación como capacidad del sistema / Transformation as a System Capability | `TV-CH-02_CONCEPTUAL_REVIEW_v0.1.md` | Chapter-level conceptual review and author decisions integrated; manuscript traceability refreshed | 0.3 / 0.3 | Final editorial approval; systems-engineering / transformation subject review |
+| TV-CH-03 — El espacio de transformaciones accesibles / The Space of Accessible Transformations | `TV-CH-03_CONCEPTUAL_REVIEW_v0.1.md` | Paired review of §§3.1–3.10 recorded; CR-01/02 resolved, CR-03 withdrawn, CR-04/05 integrated and verified | 0.23 / 1.5 | Final editorial approval; systems-engineering and TGCV scientific subject review |
+
+The canonical manuscript blob SHAs are recorded in the corresponding chapter review records. They must be refreshed if either manuscript changes before the relevant reviewer begins.
+
+## 3. Final editorial approval — common checklist
+
+The final editorial approver should confirm, for both language versions:
+
+1. The chapter purpose and sequence match the Detailed TOC v0.4.
+2. Learning objectives, synthesis, reflection questions and a distinct practical exercise are present.
+3. Canonical definitions use the correct term IDs and link to the paired glossary entries.
+4. References use the central reference IDs and do not imply unsupported page-level attribution.
+5. Examples are labelled accurately as illustrative or fictional where applicable.
+6. Spanish and English versions have equivalent conceptual scope and each reads naturally in its own language.
+7. No unresolved blocking editorial finding remains in the chapter review record.
+8. The exact manuscript versions and SHAs being approved are identified.
+9. Any accepted editorial change is integrated in both language versions and verified after persistence.
+
+Approval must be recorded with the approver, date, exact manuscript SHAs, rationale, conditions (if any), and the language versions covered. Approval must not be inferred from this routing record or from automated checks.
+
+## 4. Subject-matter review routing
+
+### TV-CH-01 — Systems thinking foundations
+
+**Required competence:** an independent reviewer with demonstrable experience in systems engineering, systems thinking or systems science, and familiarity with system boundaries, models, structure, interactions, open systems and system-level reasoning.
+
+**Review scope:** §§1.1–1.9 in Spanish and English, including definitions and the water-supply illustration.
+
+**Questions for the reviewer:**
+- Are the definitions of system, boundary, environment, context, state, behaviour, structure, model and system-level reasoning technically defensible?
+- Are distinctions between components, relationships and emergent/system-level behaviour expressed without overgeneralisation?
+- Are the examples appropriate and clearly illustrative?
+- Are any material omissions, ambiguities or misleading simplifications present for the intended readership?
+- Are the Spanish and English versions technically equivalent?
+
+**Out of scope:** validation of TGCV hypotheses, claims about value construction, or approval of the wider book architecture.
+
+### TV-CH-02 — Transformation as a system capability
+
+**Required competence:** an independent systems-engineering or systems-science reviewer with experience in system capability, states, transitions, operations, mechanisms, dependencies and transformation/change analysis.
+
+**Review scope:** §§2.1–2.9 in both languages, with particular attention to the distinctions among change, action, operation, transformation, state, transition, capability, mechanism, dependency, possibility and execution.
+
+**Questions for the reviewer:**
+- Are the distinctions and definitions coherent and consistently applied?
+- Does the chapter avoid equating an action with a system transformation?
+- Are starting conditions, operations and resulting states represented clearly?
+- Are capability and dependency treated at the appropriate system level?
+- Are the illustrative scenarios clearly separated from empirical evidence?
+- Is the transition to Chapter 3 logically and technically sound?
+- Are both language versions equivalent in scope and qualification?
+
+**Out of scope:** treating the chapter as evidence that transformation necessarily improves performance or creates value.
+
+### TV-CH-03 — Accessible transformation space
+
+**Required competence:** two review perspectives are required, which may be provided by separate reviewers:
+
+1. **Systems-engineering / systems-science reviewer:** capability, constraints, operational readiness, technical feasibility, modelling and comparison of transformation spaces.
+2. **TGCV scientific reviewer or authorised evidence owner:** consistency of TGCV-specific definitions, empirical descriptions, inferential boundaries and references with the current canonical scientific governance and Evidence→Claim Matrix.
+
+**Review scope:** §§3.1–3.10 in both languages, including the revised §§3.4–3.6 and the bounded evidence passages in §§3.8–3.9.
+
+**Questions for the systems-engineering reviewer:**
+- Are the accessibility conditions sufficiently clear and appropriately contextualised?
+- Are technical feasibility and practical accessibility distinguished correctly?
+- Are capability, resources, knowledge, operational readiness, permission, authority and institutional conditions treated without implying a universal checklist?
+- Are set/structural representations and scalar descriptors explained with appropriate limitations?
+- Are accessibility, realisation, trajectory, outcome and value kept distinct?
+
+**Questions for the TGCV scientific reviewer / evidence owner:**
+- Does each TGCV-specific empirical statement match the current authoritative evidence and claim level?
+- Are the reported findings bounded to the examined domains, datasets, synthetic universes or conditions?
+- Are causal, predictive, universal, superiority and value claims avoided unless explicitly supported by the current governance?
+- Are open questions, including the accessibility-to-value relationship, represented as open?
+- Do the cited source assets and references support the specific claims attributed to them?
+- Does the chapter preserve the distinction between an analytical representation, an empirical result and a scientific hypothesis?
+
+**Mandatory boundary:** this review must not be used to change scientific status, reopen or close C10, or authorise scientific execution. Any proposed scientific correction must be routed through the relevant TGCV governance and evidence owner. Editorial approval cannot substitute for that process.
+
+## 5. Reviewer independence and assignment
+
+No reviewer names, credentials or independent approvals are recorded in this repository entry. Reviewer assignment remains open and must be explicit. The author/editor may coordinate the process but should not represent their own review as an independent subject-matter approval.
+
+For each reviewer, record:
+- name and role;
+- relevant competence and basis for appointment;
+- chapter and language scope;
+- date and exact manuscript SHAs reviewed;
+- findings and severity;
+- decisions or recommendations;
+- whether a follow-up review was required;
+- final disposition.
+
+## 6. Review sequence
+
+1. Confirm exact manuscript SHAs and freeze the review copies for the review window.
+2. Complete the final editorial approval checklist for each paired chapter.
+3. Route Chapters 1 and 2 to systems-engineering / systems-science review.
+4. Route Chapter 3 to both systems-engineering review and the authorised TGCV scientific reviewer / evidence owner.
+5. Record findings before making changes; obtain owner decisions where scope or meaning is affected.
+6. Integrate accepted corrections in both language versions.
+7. Re-fetch the manuscripts and verify the corrections and language parity.
+8. Obtain explicit final editorial approval against the resulting SHAs.
+9. Update the chapter review records and content registry only when the corresponding gate is genuinely complete.
+
+## 7. Current disposition
+
+- Conceptual review records exist for all three chapters.
+- Chapter 1's paired conceptual and cross-language review is recorded.
+- Chapter 2's conceptual decisions are integrated and its manuscript traceability is refreshed.
+- Chapter 3's review covers §§3.1–3.10; CR-03 remains withdrawn and closed.
+- The central reference registry contains all seven reference IDs used across these three chapters: TV-REF-001, 002, 003, 006, 007, 008 and 009.
+- The central terminology register contains TV-TERM-001 through TV-TERM-024, and the chapter content registry references the relevant term IDs.
+- All three chapters remain `draft`. No final editorial or independent subject-matter approval is asserted by this record.
+
+**Next action:** assign qualified reviewers and obtain explicit editorial approval. Until then, preserve the current chapter statuses and do not label Chapters 1–3 approved or publication-ready.
