@@ -33,7 +33,9 @@ from c10s_world_pipeline import (
     SyntheticThetaATargetHistory,
     materialize_c10s_complete_world_from_dgp,
 )
-from theta_a_interval_observation import IntervalMonitorConfig
+from theta_a_interval_observation import (
+    IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
+)
 from theta_a_calibration_protocol import ThetaACalibrationScenario, ThetaASeedAssignment, s3_seeds_by_unit
 
 
@@ -262,16 +264,38 @@ class ThetaACalibrationDGPFactory:
             (Decimal("0"), Decimal("1"), Decimal("2")),
             "GRID-INTEGRATION", "1",
         )
-        # Gate 131 scope: ideal best-case benchmark only. This perfect,
-        # complete interval channel tests the software path; it is not a
-        # validated model for imperfect passive S3 measurement.
+        # Explicit ideal fixture for the calibration integration benchmark.
+        # The interval S3 architecture itself is vectorial and imperfect-capable;
+        # this particular fixture selects the identity emission for deterministic
+        # pipeline checks. Error, missingness and censoring are exercised in
+        # adversarial observation tests, not silently defaulted here.
+        vector_states = (
+            (True, "ADMIT", "STANDARD"),
+            (True, "NO_ADMISSION", "STANDARD"),
+            (False, "NO_ADMISSION", "STANDARD"),
+            (False, "ADMIT", "STANDARD"),
+        )
+        interval_kernel = tuple(
+            IntervalS3KernelRow(
+                truth_sequence=(left, right),
+                observed_sequences=((
+                    (
+                        IntervalS3Emission(left[0], left[1], left[2], "OBSERVED", "OBSERVED", "OBSERVED"),
+                        IntervalS3Emission(right[0], right[1], right[2], "OBSERVED", "OBSERVED", "OBSERVED"),
+                    ),
+                    1.0,
+                ),),
+            )
+            for left in vector_states for right in vector_states
+        )
         monitor = IntervalMonitorConfig(
             monitor_id="MONITOR-INTEGRATION",
-            monitor_version="1",
+            monitor_version="2-vector-kernel",
             coverage_mode="CONTINUOUS_EVENT_COVERAGE",
             missing_probability=0.0,
             capture_lag=Decimal("0.1"),
             ingestion_lag=Decimal("0.2"),
+            joint_kernel=interval_kernel,
         )
         fixture_need_states = (
             "FOCAL_INCLUSION", "FOCAL_EXCLUSION", "SEMANTIC_INDETERMINACY",
