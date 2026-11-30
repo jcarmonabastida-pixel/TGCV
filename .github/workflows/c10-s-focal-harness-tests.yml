@@ -180,7 +180,6 @@ jobs:
         shell: bash
         env:
           JOB_STATUS: ${{ job.status }}
-          CONFIRM_SYNTHETIC_TEST_EXECUTION: ${{ inputs.confirm_synthetic_test_execution }}
           PAYLOAD_ARTIFACT_ID: ${{ steps.payload.outputs.artifact-id }}
           PAYLOAD_ARTIFACT_DIGEST: ${{ steps.payload.outputs.artifact-digest }}
         run: |
@@ -245,7 +244,7 @@ jobs:
             "tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
             "event":os.environ["GITHUB_EVENT_NAME"],"ref":os.environ["GITHUB_REF"],
             "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"job":os.environ.get("GITHUB_JOB"),"manifest_step_id":"manifest","job_status":os.environ.get("JOB_STATUS"),
-            "authorization":{"input":"confirm_synthetic_test_execution","value":os.environ["CONFIRM_SYNTHETIC_TEST_EXECUTION"],"scope":"exact sixteen-test-module suite and clean replay only"},
+            "authorization":{"mechanism":"workflow_dispatch event plus exact research-branch gate; technical authorization is recorded in the governing mission","scope":"legacy sixteen-test-module suite and clean replay only"},
             "actions":{"checkout":"de0fac2e4500dabe0009e67214ff5f5447ce83dd","setup-python":"83679a892e2d95755f2dac6acb0bfd1e9ac5d548","upload-artifact":"b7c566a772e6b6bfb58ed0dc250532a479d7789f"},
             "runner":{"image_os":os.environ.get("ImageOS"),"image_version":os.environ.get("ImageVersion"),"os_release":Path("/etc/os-release").read_text(),"uname":subprocess.check_output(["uname","-a"],text=True).strip(),"architecture":platform.machine(),"libc":platform.libc_ver()},
             "runtime":{"python":subprocess.check_output(["python","-c","import sys;print(sys.version)"],text=True).strip(),"pip":subprocess.check_output(["python","-m","pip","--version"],text=True).strip(),"installed":subprocess.check_output(["python","-m","pip","freeze"],text=True).splitlines()},
