@@ -10,6 +10,7 @@ Analyzer abstention; only the explicitly ideal complete fixture supports point a
 from __future__ import annotations
 
 from dataclasses import dataclass, fields, is_dataclass
+from functools import cached_property
 from decimal import Decimal
 import hashlib
 import json
@@ -145,7 +146,7 @@ class IntervalMonitorConfig:
                         raise ContractError("ideal interval S3 must be perfect and complete by explicit kernel construction")
 
 
-    @property
+    @cached_property
     def joint_kernel_sha256(self) -> str:
         payload = tuple(_json_value_without_deepcopy(row) for row in self.joint_kernel)
         raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
