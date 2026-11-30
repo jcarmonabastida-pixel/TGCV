@@ -18,6 +18,7 @@ from theta_a_calibration_protocol import (
 from theta_a_confirmatory_runner import (
     ConfirmatoryRunnerError,
     _decision_row,
+    _canonical_json,
     compute_confirmatory_decisions,
     write_result_package,
     run_confirmatory_partition,
@@ -389,6 +390,10 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
             n_units: int
             outer_world_id: str
             assignment_replicate: int
+            world_id: str
+            run_id: str
+            dgp_profile_sha256: str
+            assignment_randomization_sha256: str
 
             def validate(self):
                 if not self.scenario_id or not self.scenario_version or self.n_units <= 0:
@@ -421,7 +426,11 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 return CheckpointRecord(
                     assignment.scenario_id, assignment.scenario_version,
                     assignment.n_units, assignment.outer_world_id,
-                    assignment.assignment_replicate,
+                    assignment.assignment_replicate, assignment.world_id,
+                    assignment.run_id, assignment.dgp_profile_sha256,
+                    __import__("hashlib").sha256(
+                        _canonical_json(assignment.randomization_salt).encode("utf-8")
+                    ).hexdigest(),
                 )
 
             with (
