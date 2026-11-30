@@ -109,7 +109,7 @@ La fórmula del Analyzer/Evaluator es `r_N = sqrt(0.5 * sum_i(width_i^2) * ln(2/
 Esta aceptación **no congela todavía** el roster candidato ni el diseño confirmatorio completo. M, R, MCSE de mundos externos, bancos de calibración/evaluación y preflight final permanecen abiertos. No autoriza generar bancos, calibrar, ejecutar Monte Carlo ni realizar ejecución científica. Las autorizaciones de la sección 6 permanecen sin cambios.
 
 
-## 8. Diseño confirmatorio directo θ_A — preespecificación aceptada; seed bank pendiente (2026-11-30)
+## 8. Diseño confirmatorio directo θ_A — preespecificación aceptada; evaluation seed bank generado y validado (2026-11-30)
 
 El usuario aceptó el siguiente alcance acotado para la primera evaluación confirmatoria sintética del estimando directo `THETA_A_QX_GA_RCOMMON_VCONT`:
 
@@ -153,10 +153,10 @@ El análisis primario usa S3 continuo por intervalos en modo `IDEAL_PERFECT_COMP
 - Namespace determinista aceptado: `C10S-THETA-A-CONFIRMATORY-V1`.
 - Baseline de código para la derivación de seeds y el DGP: `2ba8871dafde89da1943e052e3e2fb09073409e4`.
 - Se utilizará únicamente el banco `evaluation`; no se planifica banco de calibración ni ajuste/tuning previo.
-- El seed bank no se ha materializado ni hasheado. La derivación determinista será la del `build_theta_a_seed_bank()` vigente; el manifiesto deberá fijar todos los IDs, seeds, salts, hashes y la versión exacta antes del preflight.
+- El evaluation seed bank se materializó y validó en GitHub Actions Run #46342504124. El artefacto y manifiesto, sus hashes, el roster, las identidades y el baseline exacto quedan registrados en §8.10.
 - El Run #880 (N=32/M=2/R=2) sigue siendo únicamente evidencia de integración de software, no ejecución del diseño N=738/M=2/R=1.000.
 
-**Estado de preespecificación:** las reglas primarias de decisión se aceptaron el 2026-11-30 y se detallan en §8.6. No se adopta una tolerancia de point-recovery: las métricas puntuales (bias, MAE, RMSE y point-recovery) se informarán descriptivamente, sin umbrales confirmatorios. El evaluation seed bank sigue sin materializarse ni hashearse.
+**Estado de preespecificación:** las reglas primarias de decisión se aceptaron el 2026-11-30 y se detallan en §8.6. No se adopta una tolerancia de point-recovery: las métricas puntuales (bias, MAE, RMSE y point-recovery) se informarán descriptivamente, sin umbrales confirmatorios. El evaluation seed bank está generado, validado y hasheado según §8.10. Esto no autoriza calibración, generación de mundos, asignaciones ni ejecución científica.
 
 ### 8.6 Reglas de decisión confirmatorias aceptadas (2026-11-30)
 
@@ -208,3 +208,20 @@ Esta reautorización cubre una sola ejecución del builder y validador del banco
 La cardinalidad correcta del seed bank es **10.000 registros** (5 escenarios × 1 valor N × 2 mundos M × 1.000 asignaciones R), distribuidos en diez celdas escenario×mundo y **seis identidades de mundo base**. El roster canónico define tres familias: `THETA_A_INTERACTION_BASE_V1` (positivo, alternativo y target-support), `THETA_A_NULL_BASE_V1` y `THETA_A_NEGATIVE_BASE_V1`. Los tres escenarios de la primera familia comparten intencionadamente identidad/semilla para cada M, tal como exige el validador del protocolo. La afirmación anterior de cuatro familias/ocho identidades era incorrecta y queda sustituida por esta reconciliación.
 
 Tras el fallo del Run #46342227687, el usuario autoriza **una única ejecución adicional** del workflow de evaluation seed bank para corregir exclusivamente la aserción del workflow y su manifiesto de ocho identidades base, sustituyéndolos por seis, y generar/validar el mismo banco `evaluation`. Se mantiene sin cambios el baseline científico `2ba8871dafde89da1943e052e3e2fb09073409e4`, namespace, roster de cinco escenarios, N=738, M=2, R=1.000, `FIXED_FINITE_SET` y todas las restricciones de §8.7. No se modifica código científico ni DGP; no se ejecutan Generator/DGP, mundos, asignaciones, Analyzer/Evaluator, calibración, Monte Carlo ni ejecución científica. La autorización se consume al terminar o fallar este único intento; cualquier reintento requiere nueva autorización explícita.
+
+
+### 8.10 Registro de materialización y validación del evaluation seed bank (Run #46342504124)
+
+- Estado GitHub Actions: `completed / success`; job `Build and verify evaluation seed bank only` completado.
+- Rama: `research/c10-s-consolidation-draft`.
+- Commit del workflow y misión: `958420815c511d4273d3b89b6a3bd1be2604c38c`.
+- Baseline de código científico/protocolo: `2ba8871dafde89da1943e052e3e2fb09073409e4`.
+- Protocolo: `03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py`; Git blob `5076df64cb2c9a486d1855600699bcc1a824210e`; SHA-256 `bd18bd0110ea8f769427c1958af02bd44f47624a75c1cdb094532cb9b75df6da`.
+- Roster: cinco escenarios; N=738; M=2; R=1.000; namespace `C10S-THETA-A-CONFIRMATORY-V1`; `FIXED_FINITE_SET`.
+- Conteo validado: 10.000 registros; 2.000 por escenario; seis identidades base; 10.000 claves escenario×N×mundo×R únicas; validador independiente `validate_theta_a_seed_banks((), rows, design=design)` completado.
+- Archivo payload: `evaluation_seed_bank.jsonl`, 7.363.784 bytes; SHA-256 `c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6`.
+- Manifiesto: `manifest.json`, 4.193 bytes; SHA-256 `d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1`.
+- Artefacto GitHub Actions ID `15341979150`, nombre `c10s-theta-a-evaluation-seed-bank-46342504124-1`, ZIP 709.053 bytes; digest GitHub y SHA-256 recalculado `1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f`. Se descargó el ZIP y se verificaron sus dos miembros, conteo de filas y hashes internos contra el manifiesto.
+- Scope declarado y confirmado: solo derivación y validación de seeds del banco `evaluation`. No se generaron mundos, no se ejecutaron asignaciones, Analyzer/Evaluator, calibración, Monte Carlo ni ejecución científica.
+
+**Límite:** este PASS acredita materialización, identidad, integridad y validación estructural del banco de seeds. No acredita ejecución del DGP, desempeño del estimador, calibración, resultados confirmatorios ni cierre de C10-S. Cualquier operación posterior conserva sus propias autorizaciones explícitas.
