@@ -21,9 +21,9 @@ from c10s_synthetic_components import (
 @dataclass(frozen=True)
 class IntervalS3Emission:
     """One passive vector emission; missingness and censoring are distinct."""
-    enabled: bool | None
-    admission_behavior: str | None
-    profile_value: str | None
+    enabled: tuple[bool, ...] | None
+    admission_behavior: tuple[str, ...] | None
+    profile_value: tuple[str, ...] | None
     enabled_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     admission_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     profile_status: Literal["OBSERVED", "MISSING", "CENSORED"]
@@ -32,7 +32,7 @@ class IntervalS3Emission:
 @dataclass(frozen=True)
 class IntervalS3KernelRow:
     """One latent interval-vector path and its joint sequence emission law."""
-    truth_sequence: tuple[tuple[bool, str, str], ...]
+    truth_sequence: tuple[tuple[tuple[bool, str, str], ...], ...]
     observed_sequences: tuple[tuple[tuple[IntervalS3Emission, ...], float], ...]
 
 
@@ -66,9 +66,12 @@ class IntervalMonitorConfig:
         for row in self.joint_kernel:
             if not row.truth_sequence:
                 raise ContractError("interval S3 kernel latent path cannot be empty")
-            for enabled, behavior, profile in row.truth_sequence:
-                if type(enabled) is not bool or behavior not in ("ADMIT", "NO_ADMISSION") or profile not in ("STANDARD", "READ_ONLY", "DISABLED"):
-                    raise ContractError("invalid interval latent ENABLED/admission/PROFILE vector")
+            for interval_vector in row.truth_sequence:
+                if not interval_vector:
+                    raise ContractError("interval latent vector must retain at least one within-interval state")
+                for enabled, behavior, profile in interval_vector:
+                    if type(enabled) is not bool or behavior not in ("ADMIT", "NO_ADMISSION") or profile not in ("STANDARD", "READ_ONLY", "DISABLED"):
+                        raise ContractError("invalid interval latent ENABLED/admission/PROFILE vector")
             if not row.observed_sequences:
                 raise ContractError("interval S3 kernel row requires joint emission outcomes")
             total = 0.0
@@ -88,8 +91,11 @@ class IntervalMonitorConfig:
                             raise ContractError(f"invalid {label} observation status")
                         if (status == "OBSERVED") != (value is not None):
                             raise ContractError(f"{label} value/status mismatch in joint kernel")
-                        if value is not None and value not in allowed:
-                            raise ContractError(f"invalid observed {label} value")
+                        if value is not None and (
+                            not isinstance(value, tuple) or not value
+                            or any(item not in allowed for item in value)
+                        ):
+                            raise ContractError(f"invalid observed {label} vector")
             if abs(total - 1.0) > 1e-12:
                 raise ContractError("interval S3 joint emission probabilities must sum to one")
 
@@ -112,9 +118,9 @@ class IntervalS3Observation:
     monitor_version: str
     grid_id: str
     grid_version: str
-    enabled_observed: bool | None
-    admission_behavior_observed: str | None
-    profile_value_observed: str | None
+    enabled_observed: tuple[bool, ...] | None
+    admission_behavior_observed: tuple[str, ...] | None
+    profile_value_observed: tuple[str, ...] | None
     enabled_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     admission_status: Literal["OBSERVED", "MISSING", "CENSORED"]
     profile_status: Literal["OBSERVED", "MISSING", "CENSORED"]
@@ -123,8 +129,10 @@ class IntervalS3Observation:
     profile_config_version: str
 
 
-def _interval_truth_vector(history: EventHistory, left: Decimal, right: Decimal, *, final: bool) -> tuple[bool, str, str]:
-    """Summarise the complete within-interval state path as a vector, not A_B1."""
+def _interval_truth_vector(
+    history: EventHistory, left: Decimal, right: Decimal, *, final: bool,
+) -> tuple[tuple[bool, str, str], ...]:
+    """Retain every within-interval state as an ENABLED/admission/PROFILE vector."""
     current = history.initial_post_z_state
     for event in history.transitions:
         if event.event_time < left:
@@ -141,17 +149,10 @@ def _interval_truth_vector(history: EventHistory, left: Decimal, right: Decimal,
     states.extend(event.state_after for event in interval_events)
     if not states:
         states = [current]
-    enabled_any = any(state.enabled for state in states)
-    all_admission_rules_hold = all(state.compliant for state in states)
-    # The vector deliberately does not export a compliance Boolean. The
-    # Analyzer can only derive an interval indicator from the two emitted
-    # channels, after the imperfect joint measurement process.
-    if all_admission_rules_hold:
-        behavior = "ADMIT" if enabled_any else "NO_ADMISSION"
-    else:
-        behavior = "NO_ADMISSION" if enabled_any else "ADMIT"
-    return enabled_any, behavior, states[-1].profile
-
+    return tuple(
+        (state.enabled, state.admission_behavior, state.profile)
+        for state in states
+    )
 
 def interval_truth_sequence(history: EventHistory, grid: IntervalGrid) -> tuple[tuple[bool, str, str], ...]:
     """Return Generator-side interval vectors for building a sealed synthetic kernel."""
@@ -204,8 +205,12 @@ def project_interval_s3(
         channel_statuses = (emission.enabled_status, emission.admission_status, emission.profile_status)
         available = all(status == "OBSERVED" for status in channel_statuses[:2])
         observed_compliance = (
-            (emission.enabled is True and emission.admission_behavior == "ADMIT")
-            or (emission.enabled is False and emission.admission_behavior == "NO_ADMISSION")
+            all(
+                (enabled and behavior == "ADMIT")
+                or (not enabled and behavior == "NO_ADMISSION")
+                for enabled, behavior in zip(emission.enabled, emission.admission_behavior)
+            )
+            if len(emission.enabled) == len(emission.admission_behavior) else False
         ) if available else None
         observation_status = "OBSERVED" if available else "MISSING"
         censoring_status = "CENSORED" if "CENSORED" in channel_statuses else "NOT_CENSORED"
@@ -266,13 +271,27 @@ def validate_interval_s3_observations(
                 raise ContractError("invalid interval S3 channel status")
             if (status == "OBSERVED") != (value is not None):
                 raise ContractError("interval S3 channel value/status mismatch")
-            if value is not None and value not in valid_values:
-                raise ContractError("invalid interval S3 channel value")
+            if value is not None and (
+                not isinstance(value, tuple) or not value
+                or any(item not in valid_values for item in value)
+            ):
+                raise ContractError("invalid interval S3 channel vector")
+        if row.enabled_observed is not None and row.admission_behavior_observed is not None:
+            if len(row.enabled_observed) != len(row.admission_behavior_observed):
+                raise ContractError("observed ENABLED/admission vectors have different within-interval lengths")
+        if row.profile_value_observed is not None and row.enabled_observed is not None:
+            if len(row.profile_value_observed) != len(row.enabled_observed):
+                raise ContractError("observed PROFILE vector is not aligned to ENABLED observations")
         available = all(status == "OBSERVED" for status in statuses[:2])
         expected_compliance = (
-            (row.enabled_observed is True and row.admission_behavior_observed == "ADMIT")
-            or (row.enabled_observed is False and row.admission_behavior_observed == "NO_ADMISSION")
-        ) if available else None
+            all(
+                (enabled and behavior == "ADMIT")
+                or (not enabled and behavior == "NO_ADMISSION")
+                for enabled, behavior in zip(row.enabled_observed, row.admission_behavior_observed)
+            )
+            if available and len(row.enabled_observed) == len(row.admission_behavior_observed)
+            else (False if available else None)
+        )
         if row.observed_compliance != expected_compliance:
             raise ContractError("interval compliance must be derived from observed ENABLED/admission vector")
         if row.observation_status != ("OBSERVED" if available else "MISSING"):
