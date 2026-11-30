@@ -301,9 +301,9 @@ The ability to transform is an aptitude of the system considered as a whole, sup
 
 ## 2.5 Transformation mechanisms and dependencies
 
-A system's ability to perform a transformation depends on more than the presence of resources and competencies. It is necessary to understand how its elements contribute, how they are coordinated and which conditions allow their interactions to produce the modification under consideration. This requires distinguishing between the mechanisms through which a transformation unfolds and the dependencies that condition its operation.
+A system's ability to perform a transformation depends on more than the presence of resources and competencies. It is necessary to understand how its elements contribute, how they are coordinated and which conditions allow their interactions to produce the modification under consideration. This requires distinguishing between the mechanisms through which a transformation unfolds and the dependencies that shape or constrain its operation.
 
-The two perspectives are related, but they are not equivalent. A mechanism helps explain how a modification is produced through the actions and interactions of particular elements. A dependency identifies that the operation, availability or ability to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. Describing a dependency does not, by itself, explain the entire mechanism; describing a sequence of activities does not automatically identify all the relevant dependencies.
+The two perspectives are related, but they are not equivalent. A mechanism helps explain how a modification is produced through the actions and interactions of particular elements. A dependency exists when the operation, availability or ability to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. Describing a dependency does not, by itself, explain the entire mechanism; describing a sequence of activities does not automatically identify all the relevant dependencies.
 
 ### How mechanisms contribute
 
@@ -543,7 +543,7 @@ A possible transformation expresses what a system could perform under specified 
 
 ## 2.9 Chapter synthesis and reflection questions
 
-This chapter has developed transformation as a modification that a system can perform, describing the conditions, capabilities, operations and relationships involved. Its purpose has been to establish a conceptual foundation for analysing what may change in a system and how to describe that change precisely, without confusing it with any observed difference or treating something as accomplished merely because it is possible or intended.
+This chapter has developed transformation as a modification that a system can perform, describing the conditions, capabilities, operations and relationships involved. Its purpose has been to establish a conceptual foundation for analysing what may change in a system and how to describe that change precisely, without confusing it with any observed difference or treating something as accomplished merely because it is possible, anticipated or planned.
 
 ### Summary of the main ideas
 
@@ -553,7 +553,7 @@ The distinctions introduced throughout the chapter can be summarised as follows:
 - **States and transitions** make it possible to describe how a system is situated and how it moves from one configuration to another. The description depends on the chosen scope, variables and time horizon.
 - **A transformation description** should make explicit the system and its scope, initial conditions, the modification being examined, the operation or process, the resulting state and the available evidence, including its limitations.
 - **The ability to transform** is a system aptitude supported by the combination and coordination of resources, competencies, relationships and operating conditions. Possibility is a conditional claim about a particular transformation; accessibility, developed in Chapter 3, systematically analyses the set of transformations within the system's reach. None of these notions by itself implies execution.
-- **Mechanisms and dependencies** help explain how a transformation occurs and which contributions or conditions enable, condition or constrain it.
+- **Mechanisms and dependencies** help explain how a transformation occurs and which contributions or conditions enable or constrain it.
 - **Intention, anticipation, desirability and emergence** are distinct dimensions: they indicate, respectively, whether actors sought an outcome, whether they had anticipated it, how they assess it and whether a pattern arises from system interactions. They may combine and must be situated within a particular perspective and level of analysis.
 - **Levels, scales and functional scope** matter: a modification in a component may be related to changes in a subsystem or the system as a whole, but such propagation should not be assumed. Spatial and temporal scales must be considered, and the functional scope of the analysis must be defined.
 - **Possibility, planning, attempt, execution and outcome confirmation** are distinct claims. Each requires appropriate evidence and wording proportionate to what is actually known.
@@ -568,7 +568,7 @@ The following sequence can be used as a guide when examining a particular transf
 2. **Describe the initial situation:** identify the starting states and conditions that matter to the modification.
 3. **Specify the transformation:** state which condition, configuration or behaviour is intended to change.
 4. **Examine capability and conditions:** identify the relevant resources, competencies, relationships, mechanisms and dependencies.
-5. **Distinguish intention from activity:** distinguish whether the outcome was anticipated and whether the transformation was intended, planned, authorised, attempted or executed.
+5. **Separate dimensions and transformation states:** identify whether the outcome was anticipated and whether the transformation was intended; record separately whether it was planned, authorised, attempted or executed.
 6. **Examine the outcome:** describe the state reached or observed, its scope and duration, and possible effects at other levels.
 7. **Assess the evidence:** distinguish observations, inferences and undetermined aspects, without extending conclusions beyond their support.
 
