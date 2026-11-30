@@ -44,7 +44,10 @@ def _validate_records(payload: bytes, count: int, expected: Mapping, family: str
     if not payload.endswith(b"\n"):
         raise CheckpointRecoveryError("committed JSONL prefix must end at a complete record boundary")
     try:
-        rows = tuple(json.loads(line) for line in payload.decode("utf-8").splitlines() if line.strip())
+        lines = payload.decode("utf-8").splitlines()
+        if any(not line.strip() for line in lines):
+            raise CheckpointRecoveryError("committed JSONL prefix cannot contain blank records")
+        rows = tuple(json.loads(line) for line in lines)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise CheckpointRecoveryError(f"committed JSONL prefix is invalid: {exc}") from exc
     if len(rows) != count:
