@@ -5,9 +5,9 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.16
+version: 1.17
 created: 2026-11-27
-updated: 2026-11-29
+updated: 2026-11-30
 authors: []
 reviewers: []
 summary: "Introduce los fundamentos para comprender y describir sistemas como conjuntos organizados de elementos y relaciones."
@@ -814,7 +814,16 @@ La tabla reúne las dimensiones que conviene considerar conjuntamente al describ
 | Modelo y evidencia | ¿Qué representa la descripción, en qué se basa y qué deja fuera? | Adecuación al propósito, datos, estimaciones, supuestos, omisiones e incertidumbre | Hace explícitos los límites con los que deben interpretarse las demás dimensiones |
 | Rendimiento del conjunto | ¿Cómo afectan las decisiones a los resultados del sistema y a sus partes conectadas? | Requisitos, objetivos, preferencias, restricciones, cuellos de botella, compromisos y efectos indirectos | Integra capacidades, interdependencias, criterios de evaluación y horizontes temporales; distingue condiciones obligatorias de criterios de comparación |
 
-### Aplicar la perspectiva a un sistema conocido
+
+### Preguntas de reflexión
+
+1. **Propósito, actores y frontera:** Imagina un servicio utilizado por varios grupos con necesidades distintas. ¿Cómo podrían esas perspectivas cambiar la definición de sus resultados relevantes y la frontera que conviene adoptar para analizarlo?
+2. **Capacidades y dependencias:** Si una organización dispone de personal cualificado y equipos adecuados, pero depende de un proveedor externo para un recurso crítico, ¿qué permite afirmar que puede prestar el servicio y qué condiciones podrían limitar esa capacidad?
+3. **Modelo, evidencia y tiempo:** Una descripción de un sistema se ha elaborado a partir de mediciones tomadas durante una semana. ¿Qué aspectos de su comportamiento podría representar adecuadamente y cuáles podrían quedar ocultos por el periodo observado, los supuestos o la información ausente?
+4. **Interdependencias y rendimiento:** En una red de agua se aumenta la capacidad de bombeo para mejorar el suministro de una zona. ¿Qué otras partes podrían verse afectadas y cómo compararías los beneficios con los cambios en presión, consumo energético, mantenimiento y restricciones operativas?
+5. **Intervención y evaluación temporal:** Antes de concluir que una intervención ha mejorado el sistema, ¿qué resultados habría que observar, con qué criterios evaluarlos, durante qué horizontes temporales y teniendo en cuenta qué incertidumbres o efectos indirectos? ¿Qué evidencia permitiría distinguir una mejora inicial de una mejora sostenida?
+
+### Ejercicio de aplicación: describir un sistema conocido
 
 Elige un sistema que conozcas —una instalación, un servicio, un proceso organizativo o una infraestructura— y prepara una descripción breve que permita a otra persona comprenderlo. No es necesario construir un modelo formal ni evaluar el sistema exhaustivamente. Explicita los siguientes aspectos:
 
@@ -824,14 +833,6 @@ Elige un sistema que conozcas —una instalación, un servicio, un proceso organ
 4. **Alcance y límites:** qué permite comprender tu descripción y qué conclusiones no sería válido extraer de ella.
 
 Lo importante es justificar las decisiones de análisis y distinguir entre lo observado o respaldado por la evidencia y lo que se estima, se supone o todavía se desconoce. Como comprobación adicional, considera lo siguiente: si cambia una condición relevante, una dependencia o una relación, ¿qué otras partes del sistema podrían verse afectadas y por qué?
-
-### Preguntas de reflexión
-
-1. **Propósito, actores y frontera:** Imagina un servicio utilizado por varios grupos con necesidades distintas. ¿Cómo podrían esas perspectivas cambiar la definición de sus resultados relevantes y la frontera que conviene adoptar para analizarlo?
-2. **Capacidades y dependencias:** Si una organización dispone de personal cualificado y equipos adecuados, pero depende de un proveedor externo para un recurso crítico, ¿qué permite afirmar que puede prestar el servicio y qué condiciones podrían limitar esa capacidad?
-3. **Modelo, evidencia y tiempo:** Una descripción de un sistema se ha elaborado a partir de mediciones tomadas durante una semana. ¿Qué aspectos de su comportamiento podría representar adecuadamente y cuáles podrían quedar ocultos por el periodo observado, los supuestos o la información ausente?
-4. **Interdependencias y rendimiento:** En una red de agua se aumenta la capacidad de bombeo para mejorar el suministro de una zona. ¿Qué otras partes podrían verse afectadas y cómo compararías los beneficios con los cambios en presión, consumo energético, mantenimiento y restricciones operativas?
-5. **Intervención y evaluación temporal:** Antes de concluir que una intervención ha mejorado el sistema, ¿qué resultados habría que observar, con qué criterios evaluarlos, durante qué horizontes temporales y teniendo en cuenta qué incertidumbres o efectos indirectos? ¿Qué evidencia permitiría distinguir una mejora inicial de una mejora sostenida?
 
 ### Cierre del capítulo
 

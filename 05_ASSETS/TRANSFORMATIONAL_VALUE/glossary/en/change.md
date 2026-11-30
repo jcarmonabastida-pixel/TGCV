@@ -1,0 +1,24 @@
+---
+content_id: TV-TERM-017
+language_pair_id: TV-TERM-017
+title: "change"
+language: en
+content_type: glossary_entry
+status: draft
+version: 0.1
+created: 2026-11-30
+updated: 2026-11-30
+authors: []
+reviewers: []
+summary: "Canonical definition of change."
+concepts: []
+references: []
+epistemic_status:
+  - analytical_definition
+license: null
+---
+
+# change
+
+A difference between two comparable moments or situations in a property, condition, relationship or configuration of the system, one of its elements or its environment.
+

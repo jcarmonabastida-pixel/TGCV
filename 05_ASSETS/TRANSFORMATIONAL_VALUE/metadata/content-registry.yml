@@ -15,6 +15,12 @@ content:
     glossary_terms:
       - TV-TERM-007
       - TV-TERM-008
+      - TV-TERM-017
+      - TV-TERM-018
+      - TV-TERM-019
+      - TV-TERM-020
+      - TV-TERM-021
+      - TV-TERM-022
     references:
       - TV-REF-007
       - TV-REF-008
@@ -66,6 +72,8 @@ content:
       - TV-CH-02
     glossary_terms:
       - TV-TERM-001
+      - TV-TERM-023
+      - TV-TERM-024
     assets:
       - TV-DIA-001
       - TV-DIA-002
@@ -342,3 +350,99 @@ content:
       - TV-REF-007
       - TV-REF-008
       - TV-REF-009
+
+  - content_id: TV-TERM-017
+    content_type: glossary_entry
+    term:
+      es: "cambio"
+      en: "change"
+    paths:
+      es: glossary/es/cambio.md
+      en: glossary/en/change.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-018
+    content_type: glossary_entry
+    term:
+      es: "acción"
+      en: "action"
+    paths:
+      es: glossary/es/accion.md
+      en: glossary/en/action.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-019
+    content_type: glossary_entry
+    term:
+      es: "operación"
+      en: "operation"
+    paths:
+      es: glossary/es/operacion.md
+      en: glossary/en/operation.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-020
+    content_type: glossary_entry
+    term:
+      es: "transformación"
+      en: "transformation"
+    paths:
+      es: glossary/es/transformacion.md
+      en: glossary/en/transformation.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-021
+    content_type: glossary_entry
+    term:
+      es: "estado del sistema"
+      en: "system state"
+    paths:
+      es: glossary/es/estado-del-sistema.md
+      en: glossary/en/system-state.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-022
+    content_type: glossary_entry
+    term:
+      es: "transición"
+      en: "transition"
+    paths:
+      es: glossary/es/transicion.md
+      en: glossary/en/transition.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-023
+    content_type: glossary_entry
+    term:
+      es: "transformación candidata"
+      en: "candidate transformation"
+    paths:
+      es: glossary/es/transformacion-candidata.md
+      en: glossary/en/candidate-transformation.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-024
+    content_type: glossary_entry
+    term:
+      es: "transformación accesible"
+      en: "accessible transformation"
+    paths:
+      es: glossary/es/transformacion-accesible.md
+      en: glossary/en/accessible-transformation.md
+    status:
+      es: draft
+      en: draft

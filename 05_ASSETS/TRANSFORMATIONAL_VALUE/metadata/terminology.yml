@@ -540,3 +540,219 @@ terms:
       review_status: author_approved
     status: draft
     notes: "Chapter 1. Use to compare alternatives that meet applicable requirements; preferences do not by themselves override mandatory requirements."
+
+  - term_id: TV-TERM-017
+    concept: change
+    preferred:
+      es: "cambio"
+      en: "change"
+    definition:
+      es: "Diferencia entre dos momentos o situaciones comparables en una propiedad, condición, relación o configuración del sistema, de uno de sus elementos o de su entorno."
+      en: "A difference between two comparable moments or situations in a property, condition, relationship or configuration of the system, one of its elements or its environment."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir cambio con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate change with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 2, §2.1"
+      review_status: pending
+    related_terms: [TV-TERM-018, TV-TERM-019, TV-TERM-020]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-018
+    concept: action
+    preferred:
+      es: "acción"
+      en: "action"
+    definition:
+      es: "Actividad realizada por un actor o elemento, deliberadamente o como parte de una respuesta automática. Describe lo que hace ese actor o elemento, pero no demuestra por sí sola que se haya producido un cambio o una transformación del sistema."
+      en: "An activity performed by an actor or element, deliberately or as part of an automated response. It describes what that actor or element does, but does not by itself demonstrate that a change or transformation of the system has occurred."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir acción con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate action with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 2, §2.1"
+      review_status: pending
+    related_terms: [TV-TERM-017, TV-TERM-019, TV-TERM-020]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-019
+    concept: operation
+    preferred:
+      es: "operación"
+      en: "operation"
+    definition:
+      es: "Actividad organizada mediante la cual un sistema desarrolla una función o presta un servicio, integrando acciones, recursos, elementos y relaciones coordinados bajo determinadas condiciones."
+      en: "An organised activity through which a system performs a function or provides a service, integrating actions, resources, elements and relationships coordinated under specified conditions."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir operación con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate operation with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 2, §2.1"
+      review_status: pending
+    related_terms: [TV-TERM-018, TV-TERM-020, TV-TERM-022]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-020
+    concept: system_transformation
+    preferred:
+      es: "transformación"
+      en: "transformation"
+    definition:
+      es: "Modificación del estado, la configuración o una condición relevante del sistema de interés, descrita mediante la comparación entre una situación inicial y otra resultante. No implica por sí sola intención, deseabilidad, ejecución completa ni creación de valor."
+      en: "A modification of the state, configuration or a relevant condition of the system of interest, described by comparing an initial situation with a resulting one. It does not by itself imply intention, desirability, complete execution or value creation."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir transformación con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate transformation with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 2, §§2.1–2.3; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 2, §§2.1–2.3; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 2, §§2.1–2.3"
+      review_status: pending
+    related_terms: [TV-TERM-017, TV-TERM-018, TV-TERM-019, TV-TERM-021, TV-TERM-022]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-021
+    concept: system_state
+    preferred:
+      es: "estado del sistema"
+      en: "system state"
+    definition:
+      es: "Descripción selectiva de las propiedades, condiciones, relaciones y configuraciones del sistema relevantes en un momento o intervalo para responder a una pregunta de análisis. No representa todo lo que existe en el sistema y depende del propósito, alcance y nivel de detalle elegidos."
+      en: "A selective description of the system's properties, conditions, relationships and configurations that are relevant at a particular moment or interval for answering an analytical question. It does not represent everything that exists in the system and depends on the chosen purpose, scope and level of detail."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir estado del sistema con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate system state with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 2, §2.2"
+      review_status: pending
+    related_terms: [TV-TERM-020, TV-TERM-022]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-022
+    concept: transition
+    preferred:
+      es: "transición"
+      en: "transition"
+    definition:
+      es: "Paso de una situación descrita como un estado del sistema a otra descrita mediante criterios comparables. Expresa la relación entre los estados, pero no explica automáticamente por qué ocurrió ni demuestra por sí sola causalidad."
+      en: "The passage from a situation described as one system state to another described using comparable criteria. It expresses the relationship between the states, but does not automatically explain why it occurred or by itself demonstrate causality."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir transición con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate transition with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 2, §2.2"
+      review_status: pending
+    related_terms: [TV-TERM-020, TV-TERM-021]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-023
+    concept: candidate_transformation
+    preferred:
+      es: "transformación candidata"
+      en: "candidate transformation"
+    definition:
+      es: "Descripción suficientemente concreta de un posible cambio en el sistema, formulada como objeto de análisis para determinar su viabilidad o accesibilidad. Su condición de candidata no demuestra que el sistema pueda realizarla ni que esté disponible para su realización."
+      en: "A sufficiently concrete description of a possible change in a system, formulated as an object of analysis to determine its feasibility or accessibility. Its status as a candidate does not demonstrate that the system can perform it or that it is available for realisation."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir transformación candidata con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate candidate transformation with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 3, §3.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 3, §3.1; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 3, §3.1"
+      review_status: pending
+    related_terms: [TV-TERM-020, TV-TERM-024]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+
+  - term_id: TV-TERM-024
+    concept: accessible_transformation
+    preferred:
+      es: "transformación accesible"
+      en: "accessible transformation"
+    definition:
+      es: "Transformación candidata que, bajo un estado del sistema y unas condiciones contextuales, restricciones, recursos y condiciones operativas especificados, satisface un criterio explícito de accesibilidad y está disponible para su realización. La accesibilidad se evalúa independientemente de la selección, planificación, intento, ejecución y resultados posteriores."
+      en: "A candidate transformation that, under a specified system state and specified contextual conditions, constraints, resources and operating conditions, satisfies an explicit accessibility criterion and is available for realisation. Accessibility is assessed independently of subsequent selection, planning, attempt, execution and outcomes."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No confundir transformación accesible con los conceptos relacionados; conservar la distinción formulada en el capítulo de origen."
+      en:
+        - "Do not conflate accessible transformation with related concepts; preserve the distinction established in the source chapter."
+    first_use_guidance:
+      es: "Introducir y explicar en Chapter 3, §3.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      en: "Introduce and explain in Chapter 3, §3.2; link to this canonical definition and preserve the distinction in subsequent uses."
+    source_and_review:
+      source: "Chapter 3, §3.2"
+      review_status: pending
+    related_terms: [TV-TERM-001, TV-TERM-020, TV-TERM-023]
+    status: draft
+    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."

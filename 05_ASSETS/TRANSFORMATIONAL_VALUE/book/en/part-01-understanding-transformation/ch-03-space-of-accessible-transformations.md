@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.1
+version: 1.2
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -20,6 +20,8 @@ tags:
   - systems-engineering
 concepts:
   - TV-TERM-001
+  - TV-TERM-023
+  - TV-TERM-024
 prerequisites:
   - TV-CH-02
 related:
@@ -54,6 +56,16 @@ license: null
 ---
 
 # The Space of Accessible Transformations
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+1. Construct a universe of candidate transformations from an action catalogue.
+2. Assess accessibility using an explicit criterion based on state, context, constraints, resources and operating conditions.
+3. Distinguish the accessibility condition from the available evidence, including an undetermined status.
+4. Compare accessible spaces over time, identifying added, removed and persistent transformations.
+5. Explain why accessibility does not imply selection, execution, trajectory, outcome or value creation.
 
 ## 3.1 From a catalogue of actions to a space of possibilities
 
@@ -304,6 +316,30 @@ The relationship between changes in the accessible space and value creation rema
 4. What information would you need to determine whether a transformation was accessible before it was realised?
 5. What errors might arise if you used observed outcomes to define accessibility retrospectively?
 6. What additional evidence would be needed to claim that a change in the accessible space contributed to value creation?
+
+### Application exercise: comparing the accessible space of a water supply network
+
+**Fictional situation.** Consider five candidate transformations: A) isolate a damaged section; B) divert flow through an alternative route; C) connect to a neighbouring municipality's network; D) install a mobile pump; E) use an emergency tank.
+
+Assess two points in time:
+
+| Transformation | Initial point \(t_0\) | Subsequent point \(t_1\) |
+|---|---|---|
+| A. Isolate the section | Valves operational and authorised staff available | Conditions remain unchanged |
+| B. Divert flow | Valves operational and capacity verified | A critical valve actuator fails |
+| C. Connect to neighbouring network | No physical connection exists | No physical connection exists |
+| D. Install mobile pump | Pump and qualified staff availability not confirmed | Pump has arrived and qualified, authorised staff are available |
+| E. Use the tank | Tank isolated for maintenance | Remains isolated for maintenance |
+
+Complete these tasks:
+
+1. Delimit the candidate universe and explain why the alternatives are not automatically accessible.
+2. Specify the conditions required for each alternative to be considered accessible, independently of execution or outcome.
+3. Classify each transformation as accessible, inaccessible or undetermined at both points in time, distinguishing the condition from the evidence.
+4. Identify persistent, added and removed transformations. Compare cardinality and explain why it does not by itself describe reconfiguration.
+5. Delimit what can be claimed and what information is missing. Explain why accessibility does not demonstrate selection, execution, a trajectory change or value creation.
+
+The scenario is fictional and is intended only to practise the analytical criterion; it is not a real assessment or an empirical estimate.
 
 ### Transition to the next chapter
 

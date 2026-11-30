@@ -5,7 +5,7 @@ title: "La transformación como capacidad del sistema"
 language: es
 content_type: chapter
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,6 +20,12 @@ tags:
 concepts:
   - TV-TERM-007
   - TV-TERM-008
+  - TV-TERM-017
+  - TV-TERM-018
+  - TV-TERM-019
+  - TV-TERM-020
+  - TV-TERM-021
+  - TV-TERM-022
 prerequisites:
   - TV-CH-01
 related: []
@@ -36,6 +42,16 @@ source_assets:
 ---
 
 # La transformación como capacidad del sistema
+
+## Objetivos de aprendizaje
+
+Al finalizar este capítulo, podrás:
+
+1. Distinguir cambio, acción, operación y transformación, explicando qué describe cada concepto.
+2. Describir estados y transiciones con un alcance, unas propiedades y una escala temporal explícitos.
+3. Representar una transformación mediante condiciones iniciales, modificación, operaciones, estado resultante y evidencia.
+4. Analizar la capacidad del sistema para transformar, identificando recursos, competencias, relaciones, mecanismos, dependencias y condiciones.
+5. Separar posibilidad, planificación, intento, ejecución y confirmación del resultado, así como intención, anticipación, deseabilidad y emergencia.
 
 Un sistema no se comprende únicamente por los elementos que lo componen o por el servicio que presta. También importa qué puede hacer, cómo desarrolla sus operaciones y de qué manera puede modificar su propia configuración o condición. Para razonar sobre esas posibilidades conviene distinguir cuatro ideas que en el lenguaje cotidiano a veces se utilizan como si fueran equivalentes: cambio, acción, operación y transformación.
 
@@ -588,6 +604,20 @@ Las preguntas siguientes permiten comprobar y profundizar la comprensión de las
 8. ¿Qué diferencia existe entre demostrar que una transformación es posible bajo determinadas condiciones y demostrar que se ejecutó y produjo el resultado esperado?
 9. ¿Cómo describirías una transformación que se inició, se interrumpió y posteriormente se revirtió? ¿Qué estados y momentos habría que documentar?
 10. Elige un sistema que conozcas y describe una transformación posible en él utilizando la estructura de seis elementos presentada en la sección 2.3. Indica qué parte de tu descripción está observada, cuál es inferida y qué permanece sin verificar.
+
+### Ejercicio de aplicación: analizar una transformación en una red de suministro
+
+**Situación ficticia.** Una incidencia obliga a aislar un tramo de la conducción principal. Existe una ruta alternativa. El procedimiento contempla cerrar las válvulas de aislamiento, abrir las de la ruta alternativa y ajustar el bombeo. El registro confirma que las órdenes se emitieron y que las válvulas alcanzaron las posiciones ordenadas. Los sensores muestran que el caudal circula por la ruta alternativa y que la presión se recupera gradualmente. Todavía no hay una inspección que permita determinar si la conducción dañada quedó reparada.
+
+Prepara un análisis que:
+
+1. Identifique un cambio observado, dos acciones, la operación organizada y la transformación del sistema, explicando sus diferencias.
+2. Compare los estados inicial y posterior con propiedades equivalentes e indique qué aspectos se desconocen.
+3. Describa el sistema y su alcance, las condiciones iniciales, la modificación, las operaciones, el estado resultante y la evidencia.
+4. Identifique los recursos, competencias, relaciones, mecanismos y condiciones que sostienen la maniobra, así como sus dependencias.
+5. Distinga lo planificado, intentado, ejecutado y confirmado, e indique qué evidencia adicional permitiría afirmar que la incidencia quedó resuelta.
+
+No supongas que recuperar la presión demuestra la reparación de la conducción ni que la maniobra mejoró globalmente el sistema. Separa conclusiones respaldadas, inferencias y aspectos no determinados.
 
 ### Transición al capítulo siguiente
 

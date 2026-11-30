@@ -5,7 +5,7 @@ title: "Transformation as a System Capability"
 language: en
 content_type: chapter
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-30
 updated: 2026-11-30
 authors: []
@@ -20,6 +20,12 @@ tags:
 concepts:
   - TV-TERM-007
   - TV-TERM-008
+  - TV-TERM-017
+  - TV-TERM-018
+  - TV-TERM-019
+  - TV-TERM-020
+  - TV-TERM-021
+  - TV-TERM-022
 prerequisites:
   - TV-CH-01
 related: []
@@ -36,6 +42,16 @@ source_assets:
 ---
 
 # Transformation as a System Capability
+
+## Learning objectives
+
+By the end of this chapter, you should be able to:
+
+1. Distinguish change, action, operation and transformation, explaining what each concept describes.
+2. Describe states and transitions with an explicit scope, relevant properties and time scale.
+3. Represent a transformation through its initial conditions, modification, operations, resulting state and evidence.
+4. Analyse a system's capability to transform by identifying resources, competencies, relationships, mechanisms, dependencies and conditions.
+5. Separate possibility, planning, attempt, execution and outcome confirmation, as well as intention, anticipation, desirability and emergence.
 
 A system is understood not only through the elements of which it is composed or the service it provides. It also matters what it can do, how it carries out its operations and how it can modify its own configuration or condition. Reasoning about these possibilities requires distinguishing four ideas that everyday language sometimes treats as interchangeable: change, action, operation and transformation.
 
@@ -588,6 +604,20 @@ The following questions provide an opportunity to check and deepen understanding
 8. What is the difference between demonstrating that a transformation is possible under specified conditions and demonstrating that it was executed and produced the expected outcome?
 9. How would you describe a transformation that was initiated, interrupted and subsequently reversed? Which states and moments would need to be documented?
 10. Choose a system you know and describe a possible transformation in it using the six-element structure presented in section 2.3. Indicate which parts of your description are observed, which are inferred and what remains unverified.
+
+### Application exercise: analysing a transformation in a water supply network
+
+**Fictional situation.** An incident requires a section of the main pipeline to be isolated. An alternative route is available. The procedure calls for closing the isolation valves, opening those on the alternative route and adjusting pumping. The control log confirms that the commands were issued and that the valves reached the commanded positions. Sensors show that flow is moving through the alternative route and pressure is gradually recovering. No inspection is yet available to determine whether the damaged pipeline has been repaired.
+
+Prepare an analysis that:
+
+1. Identifies an observed change, two actions, the organised operation and the system transformation, explaining their differences.
+2. Compares the initial and subsequent states using equivalent properties and indicates what remains unknown.
+3. Describes the system and scope, initial conditions, modification, operations, resulting state and evidence.
+4. Identifies the resources, competencies, relationships, mechanisms and conditions supporting the manoeuvre, as well as its dependencies.
+5. Distinguishes what was planned, attempted, executed and confirmed, and states what further evidence would support a claim that the incident was resolved.
+
+Do not assume that pressure recovery proves the pipeline was repaired or that the manoeuvre improved the system overall. Separate supported conclusions, inferences and undetermined aspects.
 
 ### Transition to the next chapter
 

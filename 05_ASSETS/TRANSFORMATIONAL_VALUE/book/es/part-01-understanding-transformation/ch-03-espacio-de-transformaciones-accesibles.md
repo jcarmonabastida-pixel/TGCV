@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.19
+version: 0.20
 created: 2026-11-26
 updated: 2026-11-30
 authors: []
@@ -20,6 +20,8 @@ tags:
   - systems-engineering
 concepts:
   - TV-TERM-001
+  - TV-TERM-023
+  - TV-TERM-024
 prerequisites:
   - TV-CH-02
 related:
@@ -54,6 +56,16 @@ license: null
 ---
 
 # El espacio de transformaciones accesibles
+
+## Objetivos de aprendizaje
+
+Al finalizar este capítulo, podrás:
+
+1. Construir un universo de transformaciones candidatas a partir de un catálogo de acciones.
+2. Evaluar la accesibilidad mediante un criterio explícito basado en el estado, el contexto y las restricciones, recursos y condiciones operativas.
+3. Distinguir la condición de accesibilidad de la evidencia disponible, incluida la situación indeterminada.
+4. Comparar espacios accesibles en distintos momentos, identificando transformaciones incorporadas, retiradas y persistentes.
+5. Explicar por qué accesibilidad no implica selección, ejecución, trayectoria, resultado ni creación de valor.
 
 ## 3.1 Del catálogo de acciones al espacio de posibilidades
 
@@ -306,6 +318,30 @@ La relación entre cambios en el espacio accesible y creación de valor permanec
 4. ¿Qué información necesitarías para determinar si una transformación estaba accesible antes de que se realizara?
 5. ¿Qué errores cometerías si utilizaras los resultados observados para definir retrospectivamente la accesibilidad?
 6. ¿Qué evidencia adicional sería necesaria para afirmar que un cambio en el espacio accesible contribuyó a crear valor?
+
+### Ejercicio de aplicación: comparar el espacio accesible de una red de suministro
+
+**Situación ficticia.** Considera cinco transformaciones candidatas: A) aislar un tramo dañado; B) desviar el caudal por una ruta alternativa; C) conectar con la red de un municipio vecino; D) instalar una bomba móvil; E) utilizar un depósito de emergencia.
+
+Evalúa dos momentos:
+
+| Transformación | Momento inicial \(t_0\) | Momento posterior \(t_1\) |
+|---|---|---|
+| A. Aislar el tramo | Válvulas operativas y personal autorizado disponible | Se mantienen las condiciones |
+| B. Desviar el caudal | Válvulas operativas y capacidad verificada | Falla el actuador de una válvula crítica |
+| C. Conectar con la red vecina | No existe conexión física | No existe conexión física |
+| D. Instalar bomba móvil | No se ha confirmado la disponibilidad de bomba ni de personal habilitado | La bomba ha llegado y hay personal habilitado y autorizado |
+| E. Usar el depósito | Depósito aislado por mantenimiento | Continúa aislado por mantenimiento |
+
+Realiza estas tareas:
+
+1. Delimita el universo candidato y explica por qué las alternativas no son automáticamente accesibles.
+2. Especifica para cada alternativa las condiciones necesarias para considerarla accesible, con independencia de su ejecución o resultado.
+3. Clasifica cada transformación como accesible, no accesible o indeterminada en ambos momentos, distinguiendo condición y evidencia.
+4. Identifica las transformaciones persistentes, incorporadas y retiradas. Compara la cardinalidad y explica por qué no describe por sí sola la reconfiguración.
+5. Delimita qué puede afirmarse y qué información falta. Explica por qué la accesibilidad no demuestra selección, ejecución, cambio de trayectoria ni creación de valor.
+
+El escenario es ficticio y sirve únicamente para practicar el criterio analítico; no representa una evaluación real ni una estimación empírica.
 
 ### Transición al siguiente capítulo
 

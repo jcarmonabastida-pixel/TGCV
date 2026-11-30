@@ -5,9 +5,9 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.16
+version: 1.17
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 authors: []
 reviewers: []
 summary: "Introduces the foundations for understanding and describing systems as organised configurations of elements and relationships."
@@ -814,7 +814,16 @@ The table connects dimensions that should remain in view when describing and ana
 | Model and evidence | What does the description represent, what is it based on and what does it leave out? | Fitness for purpose, data, estimates, assumptions, omissions and uncertainty | Makes explicit the limits within which the other dimensions should be interpreted |
 | Overall performance | How do decisions affect system outcomes and connected parts? | Requirements, objectives, preferences, constraints, bottlenecks, trade-offs and indirect effects | Integrates capabilities, interdependencies, evaluation criteria and time horizons; distinguishes mandatory conditions from comparison criteria |
 
-### Applying the perspective to a familiar system
+
+### Reflection questions
+
+1. **Purpose, actors and boundary:** Imagine a service used by several groups with different needs. How might those perspectives change the definition of relevant outcomes and the boundary you would choose for analysing the service?
+2. **Capabilities and dependencies:** If an organisation has qualified staff and suitable equipment but depends on an external supplier for a critical resource, what would support the claim that it can deliver the service, and what conditions might limit that capability?
+3. **Model, evidence and time:** A system description is based on measurements collected over one week. Which aspects of its behaviour might it represent adequately, and which might remain hidden because of the observation period, assumptions or missing information?
+4. **Interdependencies and performance:** A water network increases pumping capacity to improve supply in one area. Which other parts might be affected, and how would you compare the benefits with changes in pressure, energy use, maintenance and operating constraints?
+5. **Intervention and time-based evaluation:** Before concluding that an intervention has improved the system, which outcomes should be observed, against which criteria they should be assessed, over what time horizons, and with which uncertainties or indirect effects in mind? What evidence would distinguish an initial improvement from a sustained one?
+
+### Application exercise: describing a familiar system
 
 Choose a system you know — a facility, a service, an organisational process or an infrastructure network — and prepare a short description that would help another person understand it. You do not need to build a formal model or assess the system comprehensively. Make four things explicit:
 
@@ -824,14 +833,6 @@ Choose a system you know — a facility, a service, an organisational process or
 4. **Scope and limits:** what your description helps explain and which conclusions it would not justify.
 
 The important task is to justify your analytical choices and distinguish what has been observed or supported from what is estimated, assumed or still unknown. Add one further check: if a relevant condition, dependency or relationship changed, which other parts of the system might be affected, and why?
-
-### Reflection questions
-
-1. **Purpose, actors and boundary:** Imagine a service used by several groups with different needs. How might those perspectives change the definition of relevant outcomes and the boundary you would choose for analysing the service?
-2. **Capabilities and dependencies:** If an organisation has qualified staff and suitable equipment but depends on an external supplier for a critical resource, what would support the claim that it can deliver the service, and what conditions might limit that capability?
-3. **Model, evidence and time:** A system description is based on measurements collected over one week. Which aspects of its behaviour might it represent adequately, and which might remain hidden because of the observation period, assumptions or missing information?
-4. **Interdependencies and performance:** A water network increases pumping capacity to improve supply in one area. Which other parts might be affected, and how would you compare the benefits with changes in pressure, energy use, maintenance and operating constraints?
-5. **Intervention and time-based evaluation:** Before concluding that an intervention has improved the system, which outcomes should be observed, against which criteria they should be assessed, over what time horizons, and with which uncertainties or indirect effects in mind? What evidence would distinguish an initial improvement from a sustained one?
 
 ### Closing the chapter
 
