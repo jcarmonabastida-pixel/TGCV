@@ -29,14 +29,14 @@ jobs:
           fi
 
       - name: Checkout selected research commit
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
           fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@83679a892e2d95755f2dacac6b0bfd1e9ac5d548
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12.10'
 
@@ -68,7 +68,7 @@ jobs:
             --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-preflight/preflight-report.json"
 
       - name: Upload preflight report
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        uses: actions/upload-artifact@v4
         with:
           name: c10s-theta-a-read-only-preflight-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
