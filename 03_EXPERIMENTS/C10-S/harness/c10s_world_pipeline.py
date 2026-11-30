@@ -333,7 +333,7 @@ def materialize_c10s_complete_world(
     reachability.validate(world)
     trajectories.validate(world, reachability, reach_config)
     need_truth_fingerprint = digest((
-        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        world_cache_identity,
         need_pre_z_stipulations,
     ))
     need_truth = _cached_static_component(
@@ -353,7 +353,7 @@ def materialize_c10s_complete_world(
         raise ContractError("D2 EventHistory identity differs from its exact world/unit/Z potential")
     d2_truth = builder.evaluate_complete_vcont_truth(world, d2_histories_by_unit_z, grid)
     structural_delta_fingerprint = digest((
-        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        world_cache_identity,
         structural_pairs,
     ))
     structural_deltas = _cached_static_component(
@@ -580,6 +580,8 @@ def materialize_c10s_complete_world_from_dgp(
         trajectory_fingerprint = digest((
             prebuilt_world.world_id, prebuilt_world.world_version,
             prebuilt_world.dgp_id, prebuilt_world.dgp_version,
+            prebuilt_world.configuration_sha256, prebuilt_world.seed_commitment_sha256,
+            prebuilt_world.d2_mechanism_sha256, digest(prebuilt_world.q_x),
             structural_config, reach_config, trajectory_config,
             digest(reachability),
         ))
@@ -595,6 +597,11 @@ def materialize_c10s_complete_world_from_dgp(
         )
     world, _, _, trajectory_bundle = world_bundle
     world.validate()
+    world_cache_identity = (
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        world.configuration_sha256, world.seed_commitment_sha256,
+        world.d2_mechanism_sha256, digest(world.q_x),
+    )
     if (
         world.world_id != world_config.world_id
         or world.world_version != world_config.world_version
@@ -620,7 +627,7 @@ def materialize_c10s_complete_world_from_dgp(
         functional_history_config, run_id="C10S-STATIC-DGP-CACHE",
     )
     d2_history_fingerprint = digest((
-        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        world_cache_identity,
         static_history_config, initial_state_by_unit_z, trajectory_map,
     ))
     cached_d2_histories = _cached_static_component(
@@ -657,7 +664,7 @@ def materialize_c10s_complete_world_from_dgp(
             row for row in r_common_certificates if row.history_ref in source_refs
         )
         static_g_a_fingerprint = digest((
-            world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+            world_cache_identity,
             structural_config, source_g_a0, source_g_a1, source_feasible,
             source_r_common, g_a_structural_rules,
             g_a_structural_mapping_id, g_a_structural_mapping_version,
@@ -743,7 +750,7 @@ def materialize_c10s_complete_world_from_dgp(
             if initial_state_by_history.get(row.history_ref) != materialization.initial_functional_state:
                 raise ContractError("target-only initial functional state must come from its typed baseline materialization")
     policy_history_fingerprint = digest((
-        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        world_cache_identity,
         static_history_config, g_a0, g_a1, r_common_certificates,
         initial_state_by_history, policy_unit_ids, g_a_trajectory_map,
     ))
