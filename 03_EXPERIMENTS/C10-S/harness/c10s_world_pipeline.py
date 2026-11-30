@@ -94,8 +94,29 @@ def _cached_static_component(cache, component, fingerprint, builder):
 
 
 def _rebind_event_history_run(history: EventHistory, run_id: str, history_id: str) -> EventHistory:
-    """Rebind only execution identity; retain the exact generated functional path."""
-    return replace(history, run_id=run_id, history_id=history_id)
+    """Rebind execution identity and deterministically re-key history-bound transitions."""
+    transitions = tuple(
+        replace(
+            transition,
+            transition_id=digest({
+                "history_id": history_id,
+                "history_version": history.history_version,
+                "index": index,
+                "event_time": transition.event_time,
+                "state_before": transition.state_before,
+                "state_after": transition.state_after,
+                "causal_family": transition.causal_family,
+                "provenance_ref": transition.provenance_ref,
+                "suborder": transition.suborder,
+            }),
+        )
+        for index, transition in enumerate(history.transitions)
+    )
+    return replace(
+        history, run_id=run_id, history_id=history_id,
+        transitions=transitions,
+        expected_transition_ids=tuple(row.transition_id for row in transitions),
+    )
 
 
 @dataclass(frozen=True)
