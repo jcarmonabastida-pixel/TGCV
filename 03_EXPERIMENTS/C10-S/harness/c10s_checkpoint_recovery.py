@@ -112,7 +112,7 @@ def validate_legacy_checkpoint_v1(
         "source_commit": source_commit,
         "runner_commit": binding["runner_implementation"]["commit_sha"],
         "runner_blob_sha1": binding["runner_implementation"]["git_blob_sha1"],
-        "adapter_sha256": hashlib.sha256(b"legacy-v1-checkpoint-adapter").hexdigest(),
+        "adapter_sha256": None,
         "dgp_implementation": dict(binding["dgp_implementation"]),
         "world_pipeline_implementation": dict(binding["world_pipeline_implementation"]),
         "provenance_kind": "HISTORICAL_CHECKPOINT_V1",
@@ -190,6 +190,15 @@ def extend_checkpoint_v2_manifest(
         raise CheckpointRecoveryError("existing v2 counters or appended count are invalid")
     if len(full_record_bytes) <= old_bytes:
         raise CheckpointRecoveryError("new segment must append at least one complete record")
+    appended = full_record_bytes[old_bytes:]
+    if not appended.endswith(b"\\n"):
+        raise CheckpointRecoveryError("appended segment must end at a complete JSONL record boundary")
+    try:
+        appended_rows = [json.loads(line) for line in appended.decode("utf-8").splitlines()]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise CheckpointRecoveryError(f"appended segment is invalid JSONL: {exc}") from exc
+    if len(appended_rows) != new_record_count or any(not isinstance(row, dict) for row in appended_rows):
+        raise CheckpointRecoveryError("appended JSONL record count differs from the declared new segment count")
     if hashlib.sha256(full_record_bytes[:old_bytes]).hexdigest() != manifest.get("record_file_sha256"):
         raise CheckpointRecoveryError("append operation changed the historical committed prefix")
     if not full_record_bytes.endswith(b"\n"):
