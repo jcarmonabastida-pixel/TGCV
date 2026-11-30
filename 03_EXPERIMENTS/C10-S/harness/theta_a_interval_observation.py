@@ -112,6 +112,13 @@ class IntervalMonitorConfig:
                 raise ContractError("interval S3 joint emission probabilities must sum to one")
 
 
+    @property
+    def joint_kernel_sha256(self) -> str:
+        payload = asdict(self.joint_kernel)
+        raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 @dataclass(frozen=True)
 class IntervalS3Observation:
     observation_id: str
@@ -139,6 +146,7 @@ class IntervalS3Observation:
     censoring_status: Literal["NOT_CENSORED", "CENSORED"]
     profile_config_id: str
     profile_config_version: str
+    kernel_sha256: str
 
 
 def _interval_truth_vector(
@@ -248,6 +256,7 @@ def project_interval_s3(
             profile_status=emission.profile_status, censoring_status=censoring_status,
             profile_config_id=history.profile_config_id,
             profile_config_version=history.profile_config_version,
+            kernel_sha256=config.joint_kernel_sha256,
         ))
     return tuple(records)
 
@@ -321,6 +330,8 @@ def validate_interval_s3_observations(
             history.profile_config_id, history.profile_config_version
         ):
             raise ContractError("interval S3 PROFILE configuration identity/version mismatch")
+        if row.kernel_sha256 != config.joint_kernel_sha256:
+            raise ContractError("interval S3 observation is detached from the configured joint kernel hash")
         if (row.capture_time != row.interval_end + config.capture_lag
                 or row.ingestion_time != row.capture_time + config.ingestion_lag):
             raise ContractError("interval S3 capture/ingestion lags differ from monitor config")
