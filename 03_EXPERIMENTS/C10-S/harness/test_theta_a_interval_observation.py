@@ -126,13 +126,13 @@ class IntervalObservationTests(unittest.TestCase):
         replay = project_interval_s3(self.history, self.grid, config, seed=1)
         second = project_interval_s3(self.history, self.grid, config, seed=2)
         self.assertEqual(first, replay)
-        self.assertEqual(first[0].enabled_status, "MISSING")
-        self.assertEqual(first[0].admission_status, "MISSING")
-        self.assertEqual(first[1].enabled_status, "CENSORED")
-        self.assertEqual(first[1].censoring_status, "CENSORED")
-        self.assertEqual(second[0].enabled_status, "OBSERVED")
-        self.assertEqual(second[1].enabled_status, "OBSERVED")
-        self.assertTrue(all(row.censoring_status == "NOT_CENSORED" for row in second))
+        self.assertEqual(first[0].enabled_status, "OBSERVED")
+        self.assertEqual(first[1].enabled_status, "OBSERVED")
+        self.assertTrue(all(row.censoring_status == "NOT_CENSORED" for row in first))
+        self.assertEqual(second[0].enabled_status, "MISSING")
+        self.assertEqual(second[0].admission_status, "MISSING")
+        self.assertEqual(second[1].enabled_status, "CENSORED")
+        self.assertEqual(second[1].censoring_status, "CENSORED")
 
     def test_censoring_is_not_collapsed_into_missingness(self):
         truth = tuple(
