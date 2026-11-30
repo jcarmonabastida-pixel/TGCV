@@ -335,6 +335,8 @@ class ThetaAIntervalObservationRecord:
     admission_status: str = "MISSING"
     profile_status: str = "MISSING"
     censoring_status: str = "NOT_CENSORED"
+    profile_config_id: str = ""
+    profile_config_version: str = ""
 
 
 def compose_theta_a_interval_s3_records(
@@ -398,6 +400,8 @@ def compose_theta_a_interval_s3_records(
                 profile_value_observed=row.profile_value_observed,
                 enabled_status=row.enabled_status, admission_status=row.admission_status,
                 profile_status=row.profile_status, censoring_status=row.censoring_status,
+                profile_config_id=row.profile_config_id,
+                profile_config_version=row.profile_config_version,
             ))
     return tuple(records)
 
