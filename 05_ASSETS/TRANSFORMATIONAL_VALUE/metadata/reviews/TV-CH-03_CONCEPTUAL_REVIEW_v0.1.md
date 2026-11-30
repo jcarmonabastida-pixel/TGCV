@@ -5,7 +5,7 @@
 **Scope:** Section-by-section conceptual review of the paired Spanish and English originals  
 **Branch:** `strategy/transformational-value-learning`  
 **Review started:** 2026-11-30  
-**Status:** OPEN — initial finding recorded; owner decision required before manuscript correction
+**Status:** IN PROGRESS — CR-01 resolved; CR-02 owner-approved, integrated and verified
 
 ## Review protocol
 
@@ -59,7 +59,7 @@ Post-write retrieval verification completed. The two manuscripts were retrieved 
 
 ## CR-02 — §3.2: meaning and assessment of accessibility
 
-**Status:** OPEN — decision required  
+**Status:** RESOLVED — owner approved treatment; integrated and verified  
 **Languages:** Spanish and English  
 **Location:**
 - ES: `book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md`, §3.2
@@ -102,3 +102,16 @@ Pending explicit owner decision on the proposed treatment. No manuscript changes
 ### Integration and verification
 
 Not started. To be completed only after the decision is recorded.
+
+
+### Decision
+
+**Approved by owner on 2026-11-30.** Define accessibility as a condition-dependent assessment of whether a candidate transformation is within the system's reach, not as evidence of selection, planning, attempt, execution or realisation. Retain the binary candidate-specific predicate and distinguish its truth condition from the analyst's evidence-based ability to determine it. “Undetermined” is epistemic, not a third truth value and not zero. Preserve the analytical distinction between (C) (contextual conditions) and (L) (constraints, resources and operating conditions), without treating them as independent ontological primitives.
+
+### Integration
+
+Integrated into §3.2 of both Spanish and English manuscripts. The opening definition now describes conditional availability within the system's reach and explicitly separates accessibility from selection, planning, attempt, execution and realisation. The evidential paragraph now states the binary truth condition and distinguishes it from evidential determination, including the epistemic meaning of “undetermined”.
+
+### Verification
+
+Post-write retrieval verification completed for both language versions and this review record. The equations, outcome-independence requirement, and analytical roles of (S), (C) and (L) were retained. Chapter status remains `draft`; resolving CR-02 does not constitute approval of the whole chapter.
