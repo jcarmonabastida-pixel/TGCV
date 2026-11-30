@@ -410,6 +410,7 @@ class ThetaAIntervalObservationRecord:
     profile_config_id: str = ""
     profile_config_version: str = ""
     kernel_sha256: str = ""
+    measurement_mode: str = ""
 
 
 def compose_theta_a_interval_s3_records(
@@ -477,6 +478,7 @@ def compose_theta_a_interval_s3_records(
                 profile_config_id=row.profile_config_id,
                 profile_config_version=row.profile_config_version,
                 kernel_sha256=row.kernel_sha256,
+                measurement_mode=row.measurement_mode,
             ))
     return tuple(records)
 
