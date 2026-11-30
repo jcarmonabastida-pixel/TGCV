@@ -226,7 +226,7 @@ class ThetaAIntervalSealer:
                 "r_common_sha256", "assigned_arm", "assignment_probability",
                 "assigned_vector_sha256", "policy_fingerprint", "r_common_fingerprint",
                 "history_ref", "history_id", "history_version", "history_content_sha256",
-                "profile_config_id", "profile_config_version", "kernel_sha256",
+                "profile_config_id", "profile_config_version", "kernel_sha256", "measurement_mode",
             ))
             contract = units.setdefault(unit, {"assignment": assignment, "rows": []})
             if contract["assignment"] != assignment:
