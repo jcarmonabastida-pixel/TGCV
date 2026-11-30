@@ -296,6 +296,55 @@ Identifying a system's ability to perform a transformation does not yet determin
 
 The ability to transform is an aptitude of the system considered as a whole, supported by the combination and coordination of resources, competencies, relationships and operating conditions. It is not equivalent to having resources, having them available at a particular moment, displaying a given level of performance or executing a transformation. The next section examines the mechanisms and dependencies involved in producing transformations.
 
+
+## 2.5 Transformation mechanisms and dependencies
+
+A system's ability to perform a transformation depends on more than the presence of resources and competencies. It is necessary to understand how its elements contribute, how they are coordinated and which conditions allow their interactions to produce the modification under consideration. This requires distinguishing between the mechanisms through which a transformation unfolds and the dependencies that condition its operation.
+
+The two perspectives are related, but they are not equivalent. A mechanism helps explain how a modification is produced through the actions and interactions of particular elements. A dependency identifies that the operation, availability or ability to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. Describing a dependency does not, by itself, explain the entire mechanism; describing a sequence of activities does not automatically identify all the relevant dependencies.
+
+### How mechanisms contribute
+
+In systems analysis, a transformation mechanism can be examined as the organisation of actions, processes and interactions through which a modification comes about. It may include physical phenomena, component operations, control signals, actors' decisions and coordination between subsystems. Its description should show how these contributions relate to one another rather than merely listing the elements involved.
+
+In a water supply network, diverting flow through an alternative pipeline may involve a coordinated sequence: isolating one section, changing the position of particular valves, adjusting pumping and monitoring pressures and flow rates. The transformation is not explained simply by the existence of valves and pumps. It is necessary to understand how their states and interactions make it possible to change the water route while maintaining the required behaviour of the network.
+
+A mechanism may include simultaneous activities, control loops, feedback and adjustments during operation. It should therefore not be assumed that every transformation follows a linear and fully predetermined chain. In complex systems, different interactions may contribute to the same outcome, and the same action may produce different effects depending on the conditions under which it takes place.
+
+### Dependencies that condition a transformation
+
+A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. Not every relationship between elements constitutes a dependency: there must be an actual condition affecting the operation or outcome under consideration.
+
+In the network example, the ability to use an alternative pipeline may depend on a valve being operable, on electrical power being available for pumping equipment, or on the control system having reliable information. It may also depend on external conditions, such as sufficient inlet pressure or the availability of a water source. Each dependency should be described in relation to the particular outcome and context; it is not an absolute property detached from operating conditions.
+
+Dependencies may be total or partial, critical or substitutable, and need not be reciprocal. If a function depends on a single piece of equipment with no available alternative, its unavailability may prevent the transformation. If a redundant unit or an operational alternative route exists, dependence on a particular element may be substitutable. Substitution should not, however, be assumed: the alternative must be compatible, available and able to perform the required function under the relevant conditions.
+
+### The relationship between mechanisms and dependencies
+
+Mechanisms and dependencies provide complementary perspectives. A mechanism describes how the actions and interactions that produce a modification are organised; dependencies show which contributions or conditions are necessary for particular elements of the mechanism to operate or achieve the expected outcome.
+
+For example, the sequence of manoeuvres used to divert flow forms part of the mechanism's description. The need for power to operate a pump, communication between the control system and actuators, or sufficient pressure in the inlet pipeline expresses dependencies that condition the operation of that mechanism. If one of these conditions is no longer met, the mechanism may fail to operate, operate only partially or produce a result different from the one intended.
+
+This distinction helps identify sensitive points in a transformation. It can also indicate where redundancy may need to be introduced, an interface modified, an operating sequence changed or operating conditions reviewed. However, identifying a dependency does not prove that it is the sole cause of an outcome, nor that removing it will guarantee completion of the transformation.
+
+### Critical dependencies, alternatives and the propagation of effects
+
+Not all dependencies have the same significance. Some condition an essential function and have no available substitutes; others allow alternatives or may be compensated for through a different configuration. Their criticality depends on the scope of the transformation, the state of the system and the specific conditions under which it is to be performed.
+
+A dependency may also transmit constraints or disturbances between elements. If the electricity supply fails, for example, pumping equipment may become constrained and, through it, the ability to maintain particular flow rates or pressures. The effect may extend to other parts of the network that depend on those services. The extent and magnitude of this propagation will depend on the system architecture, its protective measures, the alternatives available and the conditions at that time.
+
+For this reason, analysis should not stop at identifying a direct dependency. Where relevant, it should examine indirect dependencies, possible substitutes, shared constraints and effects that may propagate through several relationships. This does not mean that every disturbance will necessarily propagate or that its consequences can be determined without analysing the context.
+
+### What the analysis can support
+
+Identifying mechanisms and dependencies improves the technical explanation of a transformation, but conclusions must remain proportionate to the available evidence. A functional representation or operating procedure may show how the system is expected to behave; it does not, by itself, demonstrate that the mechanism works as described under all conditions. Similarly, an observed failure may reveal a dependency that had not been considered, but further investigation is needed to establish whether that dependency explains the outcome and under which circumstances.
+
+It is therefore useful to distinguish between dependencies specified in the design, dependencies identified during analysis and dependencies observed during operation. Assumptions, unverified conditions and alternatives whose availability has not been confirmed should also be stated. An explanation of a mechanism may remain partial when data about a component's behaviour or interactions between subsystems are missing.
+
+### Key idea
+
+Mechanisms make it possible to examine how a system's actions and interactions produce a transformation; dependencies identify the contributions and conditions that condition this operation. Analysing them together helps explain what enables a modification, where it may be constrained and how its effects might propagate, without confusing a dependency with a complete causal explanation. The next section distinguishes between intended, unintended and emergent transformations.
+
 ## References
 
 - International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
