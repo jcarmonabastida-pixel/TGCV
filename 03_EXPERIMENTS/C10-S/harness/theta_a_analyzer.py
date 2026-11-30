@@ -353,7 +353,8 @@ class ThetaAObservationAnalyzer:
                             "g_a0_sha256", "g_a1_sha256", "r_common_sha256",
                             "assigned_arm", "assignment_probability", "assigned_vector_sha256",
                             "policy_fingerprint", "r_common_fingerprint", "history_id",
-                            "history_version", "history_content_sha256")
+                            "history_version", "history_content_sha256", "kernel_sha256",
+                            "measurement_mode", "profile_config_id", "profile_config_version")
         arm_units = [[], []]
         missing_count = 0
         total_count = 0
@@ -402,7 +403,13 @@ class ThetaAObservationAnalyzer:
             arm_units[arm].append((qx[first["history_ref"]] / probability, lower_y, upper_y))
         arm_counts = tuple(len(items) for items in arm_units)
         covered_mass = sum(qx[key] for key in observed_histories)
-        if 0 in arm_counts or missing_histories:
+        measurement_mode = evidence.manifest.get("measurement_mode")
+        if measurement_mode not in ("IDEAL_PERFECT_COMPLETE", "IMPERFECT_UNCALIBRATED"):
+            raise ContractError("interval Analyzer requires explicit sealed S3 measurement mode")
+        if measurement_mode == "IMPERFECT_UNCALIBRATED":
+            identification, reason, estimate = "INDETERMINATE", "S3_MEASUREMENT_MODEL_NOT_IDENTIFIED", None
+            measurement_lower = measurement_upper = None
+        elif 0 in arm_counts or missing_histories:
             identification, reason, estimate = "INDETERMINATE", (
                 "REALIZED_GA_ARM_SUPPORT_MISSING" if 0 in arm_counts
                 else "TARGET_QX_SUPPORT_INCOMPLETE"
