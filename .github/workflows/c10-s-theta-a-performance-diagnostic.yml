@@ -1,0 +1,57 @@
+name: C10-S theta_A bounded non-confirmatory performance profile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bounded-profile:
+    name: Profile one non-confirmatory synthetic fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require research branch
+        env:
+          WORKFLOW_REF: \${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]; then
+            echo "::error::Select research/c10-s-consolidation-draft"
+            exit 1
+          fi
+
+      - name: Checkout selected research commit
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked EP-02 dependencies
+        run: |
+          set -euo pipefail
+          cd 03_EXPERIMENTS/C10-S/harness
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Run one non-confirmatory N=738 pipeline profile
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: |
+          set -euo pipefail
+          python -B c10s_theta_a_performance_diagnostic.py \
+            --n-units 738 \
+            --output "$RUNNER_TEMP/c10s-theta-a-performance-profile.json"
+
+      - name: Upload diagnostic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10s-theta-a-nonconfirmatory-performance-profile-\${{ github.run_id }}
+          path: \${{ runner.temp }}/c10s-theta-a-performance-profile.json
+          if-no-files-found: error
+          retention-days: 30
