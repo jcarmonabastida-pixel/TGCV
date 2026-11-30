@@ -559,7 +559,7 @@ terms:
       en:
         - "A change may affect an element or the environment and does not necessarily imply a system action or identify its cause."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.1"
@@ -586,7 +586,7 @@ terms:
       en:
         - "An action describes activity by an actor or element, not a system outcome. It may not be executed or may fail to produce the expected effect; several actions may be integrated into an operation."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.1"
@@ -613,7 +613,7 @@ terms:
       en:
         - "An operation is organised system activity that may integrate several actions and resources. It may maintain existing conditions or produce changes; it is not itself equivalent to the resulting transformation."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 2, §2.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.1"
@@ -640,7 +640,7 @@ terms:
       en:
         - "A transformation is an identifiable system modification described by comparing an initial and a resulting situation. It does not imply that the outcome is desired, beneficial, permanent or value-creating."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 2, §§2.1–2.3; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 2, §§2.1–2.3; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §§2.1–2.3; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §§2.1–2.3"
@@ -667,7 +667,7 @@ terms:
       en:
         - "State is a selective, purpose-dependent description, not a complete representation of the system. It must be distinguished from observations used to understand it; an unknown value is not equivalent to zero."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.2"
@@ -694,7 +694,7 @@ terms:
       en:
         - "A transition expresses the passage between states described using comparable criteria. It does not automatically identify the mechanism or cause that produced the passage; a temporal sequence does not by itself demonstrate causality."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 2, §2.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.2"
@@ -721,7 +721,7 @@ terms:
       en:
         - "A candidate transformation is an analytical object formulated with sufficient specificity. Identifying it does not demonstrate technical feasibility, possibility under specified conditions or accessibility."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 3, §3.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 3, §3.1; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 3, §3.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 3, §3.1"
@@ -748,7 +748,7 @@ terms:
       en:
         - "An accessible transformation satisfies an explicit criterion under specified conditions. The condition is assessed independently of what is subsequently selected, attempted, executed or achieved; insufficient evidence leaves the state of knowledge undetermined."
     first_use_guidance:
-      es: "Introducir y explicar en Chapter 3, §3.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
+      es: "Introducir y explicar en el capítulo 3, §3.2; enlazar con esta definición canónica y mantener la distinción en los usos posteriores."
       en: "Introduce and explain in Chapter 3, §3.2; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 3, §3.2"
