@@ -411,7 +411,13 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
         design = self._design()
         assignments = build_theta_a_seed_bank(design, "evaluation")
         identity = {"zip_sha256": "bank-zip-test", "row_count": len(assignments)}
-        binding = {"decision_id": "DEC-C10-S-THETAA-REF-001", "scope": "BOUNDED_SYNTHETIC_REFERENCE_CASE"}
+        binding = {
+            "decision_id": "DEC-C10-S-THETAA-REF-001",
+            "scope": "BOUNDED_SYNTHETIC_REFERENCE_CASE",
+            "runner_implementation": {"commit_sha": "d" * 40, "git_blob_sha1": "e" * 40},
+            "dgp_implementation": {"commit_sha": "f" * 40, "git_blob_sha1": "1" * 40},
+            "world_pipeline_implementation": {"commit_sha": "2" * 40, "git_blob_sha1": "3" * 40},
+        }
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             first_output = root / "first-attempt"
