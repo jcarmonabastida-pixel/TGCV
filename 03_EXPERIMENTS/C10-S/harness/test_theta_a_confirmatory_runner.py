@@ -32,6 +32,12 @@ from theta_a_confirmatory_runner import (
     EXPECTED_PROTOCOL_BLOB,
     EXPECTED_PROTOCOL_PATH,
     EXPECTED_RUNNER_PATH,
+    EXPECTED_DGP_PATH,
+    EXPECTED_DGP_COMMIT,
+    EXPECTED_DGP_BLOB,
+    EXPECTED_WORLD_PIPELINE_PATH,
+    EXPECTED_WORLD_PIPELINE_COMMIT,
+    EXPECTED_WORLD_PIPELINE_BLOB,
     EXPECTED_SCENARIO_IDS,
 )
 
@@ -231,7 +237,12 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
                 "row_count": 10000,
             }
-            result = validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=dgp, world_pipeline_file_path=pipeline)
+            dgp = Path(__file__).with_name("theta_a_calibration_dgp.py")
+            pipeline = Path(__file__).with_name("c10s_world_pipeline.py")
+            result = validate_decision_binding_sidecar(
+                sidecar, identity, runner_file_path=runner,
+                dgp_file_path=dgp, world_pipeline_file_path=pipeline,
+            )
             self.assertEqual(result["decision_id"], EXPECTED_DECISION_ID)
             self.assertEqual(result["scope_label"], EXPECTED_SCOPE_LABEL)
             self.assertEqual(result["runner_git_blob_sha1"], self._decision_binding_fixture(root, runner)["runner_implementation"]["git_blob_sha1"])
@@ -295,14 +306,22 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                 "payload_sha256": EXPECTED_BANK_PAYLOAD_SHA256,
                 "row_count": 10000,
             }
+            dgp = Path(__file__).with_name("theta_a_calibration_dgp.py")
+            pipeline = Path(__file__).with_name("c10s_world_pipeline.py")
             changed_dgp = root / "changed-dgp.py"
             changed_dgp.write_text("not the frozen DGP\\n", encoding="utf-8")
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, dgp_file_path=changed_dgp)
+                validate_decision_binding_sidecar(
+                    sidecar, identity, runner_file_path=runner,
+                    dgp_file_path=changed_dgp, world_pipeline_file_path=pipeline,
+                )
             changed_pipeline = root / "changed-pipeline.py"
             changed_pipeline.write_text("not the frozen pipeline\\n", encoding="utf-8")
             with self.assertRaises(ConfirmatoryRunnerError):
-                validate_decision_binding_sidecar(sidecar, identity, runner_file_path=runner, world_pipeline_file_path=changed_pipeline)
+                validate_decision_binding_sidecar(
+                    sidecar, identity, runner_file_path=runner,
+                    dgp_file_path=dgp, world_pipeline_file_path=changed_pipeline,
+                )
 
     def test_scientific_execution_guard_precedes_file_access(self):
         with self.assertRaises(ConfirmatoryRunnerError):
