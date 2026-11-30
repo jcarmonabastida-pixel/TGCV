@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import json
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 import tempfile
@@ -428,7 +429,7 @@ class ThetaAConfirmatoryRunnerTests(unittest.TestCase):
                     assignment.n_units, assignment.outer_world_id,
                     assignment.assignment_replicate, assignment.world_id,
                     assignment.run_id, assignment.dgp_profile_sha256,
-                    __import__("hashlib").sha256(
+                    hashlib.sha256(
                         _canonical_json(assignment.randomization_salt).encode("utf-8")
                     ).hexdigest(),
                 )
