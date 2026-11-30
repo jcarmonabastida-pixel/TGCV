@@ -191,13 +191,12 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
           AUDIT_ROOT: ${{ runner.temp }}/c10s-audit-replay
-          # The replay checks out the exact execution commit, not the dispatch commit.
-          # The runner uses GITHUB_SHA as its execution-source identity.
-          GITHUB_SHA: 75e7864898908110622712610e42427129a48d80
         run: |
           set -euo pipefail
           mkdir -p "$AUDIT_ROOT/replay-output"
-          python -B theta_a_confirmatory_runner.py \
+          # Mirror the already successful aggregation invocation: derive source identity
+          # from the checked-out execution commit, not the workflow-dispatch commit.
+          env -u GITHUB_SHA python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$AUDIT_ROOT/15341979150.zip" \
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --aggregate-partitions "$AUDIT_ROOT/partitions" \
