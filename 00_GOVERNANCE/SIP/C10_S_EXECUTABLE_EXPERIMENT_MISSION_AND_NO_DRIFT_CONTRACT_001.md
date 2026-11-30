@@ -529,3 +529,23 @@ This is a runtime-compatibility workflow repair, not validation of the confirmat
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.9 Dedicated read-only technical-validation launcher for confirmatory workflow (2026-11-30)
+
+Following explicit authorization to validate the confirmatory workflow technically without generating worlds or executing assignments, a dedicated workflow-dispatch launcher was added:
+
+- `.github/workflows/c10-s-theta-a-confirmatory-technical-validation.yml` on `main` commit `c017857f4f20dd3d7c6c62fe67d48201ce6f8b6e`;
+- identical file on `research/c10-s-consolidation-draft` commit `63ecd284edafa0e836195e4beea4287f96bee2cd` (same blob SHA `52fb2008ca1716c3b74b0aa8fd524f87873e15ce`).
+
+The launcher is workflow_dispatch-only and contains no scientific execution or partition/aggregation job. It requires the selected ref to be exactly `research/c10-s-consolidation-draft`, checks out the dispatched commit, installs the existing hash-locked C10-S dependencies, statically checks the confirmatory workflow's false-by-default authorization input, execution/aggregation gates and six-partition roster, runs the nine focused decision-binding tests, downloads the exact frozen evaluation bank, invokes the runner only with `--preflight-only`, and uploads the read-only report.
+
+The confirmatory execution workflow remains research-only and contains only `execute-partition` and `aggregate-results` jobs. Its `confirm_scientific_execution` input remains required/default false; both jobs require the explicit true input and exact research branch; six partitions and max-parallel 6 are unchanged; runner commands continue to require `--confirm-scientific-execution` for partition execution. The attempted inline validation job was removed from that workflow and relocated into the separate read-only launcher, avoiding an additional job in the scientific workflow.
+
+The main-branch change is limited to this dispatch launcher; no scientific code, DGP, estimator, sidecar, seed bank, protocol, thresholds, scenarios, N/M/R or confirmatory execution workflow was added to or changed on main. The research confirmatory workflow's current blob is `ab9c4e81b46fc87e3953b456d4528fe7d960f95c`; it remains unexecuted after this modification.
+
+**Current state:** technical-validation launcher IMPLEMENTED and independently checked byte-identical across main/research; technical-validation run NOT YET EXECUTED. No worlds, assignments, calibration or confirmatory analysis have been run. A new workflow_dispatch of the dedicated technical-validation launcher on the research branch is the next operation. Scientific execution remains unauthorized.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
