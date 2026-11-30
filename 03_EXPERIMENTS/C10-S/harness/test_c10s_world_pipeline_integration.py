@@ -1698,6 +1698,32 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             D2ITTZAnalyzer().analyze(
                 false_monitor_evidence, result.d2_analysis_contract,
             )
+        with self.assertRaises(ContractError):
+            replace(empty_lane, sealed_evidence=false_monitor_evidence).validate(
+                result.d2_world, result.d2_vcont_truth,
+                result.d2_event_histories_by_unit_z, fixture["grid"],
+            )
+        false_kernel_evidence = D2IntervalSealer().seal(replace(
+            empty_candidate, kernel_sha256="f" * 64,
+        ))
+        with self.assertRaises(ContractError):
+            replace(empty_lane, sealed_evidence=false_kernel_evidence).validate(
+                result.d2_world, result.d2_vcont_truth,
+                result.d2_event_histories_by_unit_z, fixture["grid"],
+            )
+        false_mode = (
+            "IMPERFECT_UNCALIBRATED"
+            if monitor.measurement_mode == "IDEAL_PERFECT_COMPLETE"
+            else "IDEAL_PERFECT_COMPLETE"
+        )
+        false_mode_evidence = D2IntervalSealer().seal(replace(
+            empty_candidate, measurement_mode=false_mode,
+        ))
+        with self.assertRaises(ContractError):
+            replace(empty_lane, sealed_evidence=false_mode_evidence).validate(
+                result.d2_world, result.d2_vcont_truth,
+                result.d2_event_histories_by_unit_z, fixture["grid"],
+            )
         empty_analysis = D2ITTZAnalyzer().analyze(
             empty_evidence, result.d2_analysis_contract,
         )
