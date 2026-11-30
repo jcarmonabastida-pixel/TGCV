@@ -1377,6 +1377,8 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
         # reconstructs the measurement-completion bounds rather than trusting
         # the Analyzer's declared interval.
         source_rows = [dict(row) for row in result.d2_observed_lane.sealed_evidence.rows]
+        source_rows[0]["enabled_observed"] = None
+        source_rows[0]["enabled_status"] = "MISSING"
         source_rows[0]["observed_compliance"] = None
         source_rows[0]["observation_status"] = "MISSING"
         partial_evidence = D2IntervalSealer().seal(
@@ -1532,6 +1534,8 @@ class CompleteWorldIntervalIntegrationTests(unittest.TestCase):
             dict(row) for row in observed_subset
             if row["unit_id"] != omitted_unit
         ]
+        combined_rows[0]["enabled_observed"] = None
+        combined_rows[0]["enabled_status"] = "MISSING"
         combined_rows[0]["observed_compliance"] = None
         combined_rows[0]["observation_status"] = "MISSING"
         combined_evidence = D2IntervalSealer().seal(
