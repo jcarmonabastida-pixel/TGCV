@@ -569,3 +569,19 @@ No scientific code, DGP, estimator, sidecar, seed bank, roster, thresholds, N/M/
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.11 Second dispatchability repair — minimal workflow_dispatch declaration (2026-11-30)
+
+The operator reported that the technical-validation workflow remained non-launchable despite appearing in the Actions list. The existing file was therefore simplified further, in place, to remove nonessential top-level workflow metadata and use the explicit event-list form `on: [workflow_dispatch]`. The job has a single stable ID (`validate`), is restricted to `research/c10-s-consolidation-draft`, and uses only straightforward steps. The branch copy and main copy are byte-identical (blob SHA `5891bc8e6776a9df89f6c81774f065a374475443`):
+
+- `main` commit: `4822cb123f8a583dec4fda84e36f7cfbea4e7f9e`;
+- `research/c10-s-consolidation-draft` commit: `3044535c70cd7dbf016d5ca8dec38a48cb73af2f`.
+
+The validation job remains read-only: it installs the existing hash-locked dependencies, verifies the confirmatory execution workflow's explicit false-by-default authorization and six-partition gates, runs focused decision-binding unit tests, downloads the frozen evaluation seed bank, invokes `theta_a_confirmatory_runner.py` only with `--preflight-only`, and uploads the report. The runner CLI was directly inspected and confirms that this option cannot be combined with scientific execution or aggregation flags. No worlds, assignments, calibration or confirmatory analysis are invoked.
+
+This change is a dispatchability/syntax simplification, not a verified successful GitHub dispatch. The available GitHub connector does not expose a workflow-dispatch action; the operator must confirm whether GitHub now displays the Run workflow control and launch it manually. No claim is made that the UI issue is resolved until a manual-dispatch run creates a job. No scientific artifacts or authorization state were changed.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
