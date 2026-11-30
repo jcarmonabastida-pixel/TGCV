@@ -56,6 +56,7 @@ jobs:
           set -euo pipefail
           "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-execution.yml
           "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-technical-validation.yml
+          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-recover-null-world1.yml
 
       - name: Syntax-check the non-confirmatory profiler without executing it
         working-directory: 03_EXPERIMENTS/C10-S/harness
