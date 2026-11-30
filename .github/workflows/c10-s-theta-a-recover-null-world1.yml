@@ -27,12 +27,12 @@ jobs:
       - name: Check out exact authorized research source
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: 75e7864898908110622712610e42427129a48d80
 
       - name: Verify source commit and frozen authorization inputs
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "75e7864898908110622712610e42427129a48d80"
 
       - name: Download and verify frozen bank, pending partition checkpoint, and five completed outputs
         shell: bash
@@ -82,7 +82,7 @@ jobs:
       - name: Check out exact authorized research source
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: 75e7864898908110622712610e42427129a48d80
 
       - name: Set up CPython 3.12
         uses: actions/setup-python@v5
@@ -126,7 +126,7 @@ jobs:
           RESUME_DIR: ${{ runner.temp }}/c10s-theta-a-resume
         run: |
           set -euo pipefail
-          python -B theta_a_confirmatory_runner.py \
+          env -u GITHUB_SHA python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$SEED_BANK_ZIP" \
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --output-dir "$PARTITION_OUTPUT" \
@@ -152,7 +152,7 @@ jobs:
           assert data["planned_record_count"] == 1000
           assert data["captured_record_count"] == 1000
           assert data["resumed_record_count"] == 575
-          assert data["execution_source_commit"] == os.environ["GITHUB_SHA"]
+          assert data["execution_source_commit"] == "75e7864898908110622712610e42427129a48d80"
           print("PASS: preserved 575 historical records + executed exactly 425 pending assignments.")
           PY
 
@@ -175,7 +175,7 @@ jobs:
       - name: Check out exact authorized research source
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: 75e7864898908110622712610e42427129a48d80
 
       - name: Set up CPython 3.12
         uses: actions/setup-python@v5
@@ -232,7 +232,7 @@ jobs:
           bank="$SEED_BANK_ZIP"
           curl --fail --location --retry 3 --header "Authorization: Bearer ${{ github.token }}" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" --output "$bank"
           printf '%s  %s\n' "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f" "$bank" | sha256sum --check
-          python -B theta_a_confirmatory_runner.py \
+          env -u GITHUB_SHA python -B theta_a_confirmatory_runner.py \
             --seed-bank-zip "$SEED_BANK_ZIP" \
             --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
             --aggregate-partitions "$PARTITION_ROOT" \
