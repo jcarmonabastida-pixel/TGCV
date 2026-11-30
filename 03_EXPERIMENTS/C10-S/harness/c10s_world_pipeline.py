@@ -243,6 +243,7 @@ def materialize_c10s_complete_world(
     theta_a_q_x: Sequence[QXHistoryMass] | None = None,
     theta_a_unit_id_by_history: dict[str, str] | None = None,
     theta_a_structural_support_contract: ThetaAStructuralSupportContract | None = None,
+    prebuilt_world_bundle: tuple | None = None,
 ) -> C10SCompleteWorldResult:
     """Materialize one coherent world through D2/ΔT_acc*/Reach/trajectory and
     the direct-g_A → EventHistory → S3 → Sealer → Analyzer → Evaluator path.
@@ -254,13 +255,36 @@ def materialize_c10s_complete_world(
     """
     if not estimand_version or not outcome_version:
         raise ContractError("estimand and outcome versions must be explicit")
-    builder = SyntheticWorldBuilder()
-    world, structural_pairs, reachability, trajectories = (
-        builder.generate_complete_with_trajectories(
+    if prebuilt_world_bundle is None:
+        builder = SyntheticWorldBuilder()
+        world_bundle = builder.generate_complete_with_trajectories(
             world_config, d2_config, structural_config,
             reach_config, trajectory_config,
         )
-    )
+    else:
+        if not isinstance(prebuilt_world_bundle, tuple) or len(prebuilt_world_bundle) != 4:
+            raise ContractError("prebuilt world bundle must contain world, structural pairs, reachability and trajectories")
+        world_bundle = prebuilt_world_bundle
+    world, structural_pairs, reachability, trajectories = world_bundle
+    world.validate()
+    if (
+        world.world_id != world_config.world_id
+        or world.world_version != world_config.world_version
+        or world.dgp_id != world_config.dgp_id
+        or world.dgp_version != world_config.dgp_version
+        or world.roster_id != world_config.roster_id
+        or world.roster_version != world_config.roster_version
+        or len(world.units) != world_config.n_units
+        or world.configuration_sha256 != digest(world_config)
+        or world.seed_commitment_sha256 != digest({"seed": world_config.seed})
+        or world.d2_mechanism_sha256 != digest(d2_config)
+    ):
+        raise ContractError("materialized world identity/configuration differs from the declared DGP inputs")
+    expected_world_pairs = {(unit.unit_id, z) for unit in world.units for z in (0, 1)}
+    if set(structural_pairs) != expected_world_pairs or len(structural_pairs) != len(expected_world_pairs):
+        raise ContractError("prebuilt structural pairs do not cover the exact world unit×Z roster")
+    reachability.validate(world)
+    trajectories.validate(world, reachability, reach_config)
     need_truth = materialize_need_prez_truth(world, need_pre_z_stipulations)
     expected_d2 = {(unit.unit_id, z) for unit in world.units for z in (0, 1)}
     if set(d2_histories_by_unit_z) != expected_d2:
@@ -471,6 +495,7 @@ def materialize_c10s_complete_world_from_dgp(
     g_a_structural_rules: Sequence[GAStructuralTransitionRule] = (),
     g_a_structural_mapping_id: str | None = None,
     g_a_structural_mapping_version: str | None = None,
+    prebuilt_world_bundle: tuple | None = None,
 ) -> C10SCompleteWorldResult:
     """Generate D2 and direct-g_A potential EventHistories inside the DGP pipeline.
 
@@ -478,10 +503,30 @@ def materialize_c10s_complete_world_from_dgp(
     determine ENABLED/admission. The legacy composer receives only generated
     potential histories; S3 still sees only the realized-history projection.
     """
-    builder = SyntheticWorldBuilder()
-    world, _, _, trajectory_bundle = builder.generate_complete_with_trajectories(
-        world_config, d2_config, structural_config, reach_config, trajectory_config,
-    )
+    if prebuilt_world_bundle is None:
+        builder = SyntheticWorldBuilder()
+        world_bundle = builder.generate_complete_with_trajectories(
+            world_config, d2_config, structural_config, reach_config, trajectory_config,
+        )
+    else:
+        if not isinstance(prebuilt_world_bundle, tuple) or len(prebuilt_world_bundle) != 4:
+            raise ContractError("prebuilt world bundle must contain world, structural pairs, reachability and trajectories")
+        world_bundle = prebuilt_world_bundle
+    world, _, _, trajectory_bundle = world_bundle
+    world.validate()
+    if (
+        world.world_id != world_config.world_id
+        or world.world_version != world_config.world_version
+        or world.dgp_id != world_config.dgp_id
+        or world.dgp_version != world_config.dgp_version
+        or world.roster_id != world_config.roster_id
+        or world.roster_version != world_config.roster_version
+        or len(world.units) != world_config.n_units
+        or world.configuration_sha256 != digest(world_config)
+        or world.seed_commitment_sha256 != digest({"seed": world_config.seed})
+        or world.d2_mechanism_sha256 != digest(d2_config)
+    ):
+        raise ContractError("prebuilt world identity/configuration differs from the declared DGP inputs")
     trajectory_rules_declared = any(
         rule.source == "TRAJECTORY" and rule.trajectory_axis == "D2"
         for rule in functional_history_config.rules
@@ -606,4 +651,5 @@ def materialize_c10s_complete_world_from_dgp(
         theta_a_q_x=theta_a_q_x,
         theta_a_unit_id_by_history=target_unit_ids,
         theta_a_structural_support_contract=theta_a_structural_support_contract,
+        prebuilt_world_bundle=world_bundle,
     )
