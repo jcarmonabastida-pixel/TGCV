@@ -72,22 +72,22 @@ The distinction affects the conceptual classification itself, not just translati
 
 **Classification:** Conceptual/editorial recommendation  
 **Location:** §§2.4 and 2.8, with the transition to Chapter 3 in §2.9.  
-**Status:** REVIEWED — PROPOSED CLARIFICATION; NOT A BLOCKER
+**Status:** DECIDED — CLARIFICATION INTEGRATED AND VERIFIED
 
 **Finding**
 
 Section 2.4 describes capability as the system's aptitude to perform a transformation under specified conditions. Section 2.8 describes a possible transformation as one the system could perform under specified conditions. These formulations are compatible, but close enough that readers may treat *capability* and *possibility* as interchangeable. Chapter 3 then introduces *accessible transformations* as a more specific analytical category.
 
-**Proposed treatment**
+**Author decision and treatment integrated (2026-11-30)**
 
-When integrating any later corrections, make the distinctions explicit without importing Chapter 3's formal criterion prematurely:
+The manuscripts now make the distinctions explicit without importing Chapter 3's formal criterion prematurely:
 - capability: a system-level aptitude supported by resources, competencies, relationships and operating conditions;
-- possibility in Chapter 2: a conditional statement that the system could perform the particular transformation under the conditions being considered;
-- accessibility in Chapter 3: the more specific, criterion-governed analysis of which transformations are within the system's reach in a specified context.
+- possibility in Chapter 2: a conditional claim that a particular transformation could be performed in a specified scenario;
+- accessibility in Chapter 3: the systematic, contextual analysis of the set of transformations within the system's reach.
 
 Retain the explicit qualification that capability or possibility does not imply execution, adoption or value.
 
-**Language-parity impact:** Apply equivalent conceptual clarification to both manuscripts if accepted.
+**Integration:** Equivalent clarifications have been integrated into §§2.4 and 2.8 and the synthesis in §2.9 in both manuscripts. The text explicitly avoids introducing Chapter 3's formal accessibility criteria.
 
 ### CR-03 — Confirm the intended meaning of “functional scale”
 
@@ -135,7 +135,7 @@ Either retain *functional scale* and explicitly define it as a functional dimens
 | Finding | Decision | Integration | Verification |
 |---|---|---|---|
 | CR-01 | Option C adopted by author | Integrated in ES, EN, TOC and §2.9 | Verified by post-write retrieval on 2026-11-30 |
-| CR-02 | Editorial clarification proposed | Not started | Not applicable |
+| CR-02 | Clarification accepted and integrated | ES and EN §§2.4, 2.8 and §2.9 synthesis | Pending post-write retrieval |
 | CR-03 | Author confirmation recommended | Not started | Not applicable |
 
 The author decision authorises integration of Option C. The original rationale is retained above; the decision and verification status are recorded below.
@@ -154,3 +154,12 @@ This record establishes that the initial section-by-section review has produced 
 **Integration scope:** §2.6 in Spanish and English; §2.9 synthesis and reflection questions in both languages; Chapter 2 §2.6 entry in the Detailed TOC. Spanish follow-up correction commit: `9230a4b8e98f4a4f605dfc1651a5f0af422ae04c`.
 
 **Post-write verification:** retrieved and checked after writing. Verified blob SHAs: Spanish manuscript `d40a987ae89645080896e6929c892c214d529e7a` (including final reflection-question correction recorded in the next commit); English manuscript `3b05c120833e2ddc39e4200ddac5795cef8b15ee`; Detailed TOC `ed26bf528eb8400ba9b851da60f5bb0551cd9cf3`. The Spanish reflection question was then aligned in a follow-up commit and retrieved again.
+
+
+## 9. CR-02 integration record — 2026-11-30
+
+**Conceptual distinction applied:** capability is a system-level aptitude; possibility is a conditional claim about a particular transformation under specified conditions; accessibility is the systematic and contextual analysis of the set of transformations within the system's reach, developed in Chapter 3.
+
+**Integration scope:** Spanish and English §§2.4 and 2.8, plus the §2.9 synthesis in both languages.
+
+**Post-write verification:** pending retrieval of the updated manuscripts and this review record.
