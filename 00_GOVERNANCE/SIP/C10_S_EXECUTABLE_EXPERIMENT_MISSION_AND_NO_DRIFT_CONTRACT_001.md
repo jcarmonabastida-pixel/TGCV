@@ -491,3 +491,25 @@ Current state: test-fixture correction IMPLEMENTED — NOT YET EXECUTED; decisio
 scientific_execution=false  
 execution_authorized=false  
 seed_bank_regeneration_authorized=false
+
+
+## 8.13.7 Decision-bound read-only preflight PASS — Run 46355074620 (2026-11-30)
+
+GitHub Actions Run 46355074620 completed successfully on research/c10-s-consolidation-draft at commit 70ef430f691792c7c5f70687c4c19f98757210c9.
+
+- Branch guard, exact checkout, CPython 3.12.16 and hash-locked EP-02 dependencies: PASS.
+- Focused runner test module: 9/9 PASS, including exact decision/sidecar acceptance and rejection of scope, seed-bank, runner, DGP and pipeline drift.
+- Exact frozen evaluation seed-bank artifact downloaded: PASS.
+- Runner `--preflight-only`: PASS; canonical Decision Record identity and BOUNDED_SYNTHETIC_REFERENCE_CASE scope accepted.
+- Seed bank: 10,000 rows, 5 scenarios, N=738, M=2, R=1,000; ZIP SHA-256 1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f; manifest SHA-256 d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1; payload SHA-256 c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6.
+- Decision binding: DEC-C10-S-THETAA-REF-001; scope BOUNDED_SYNTHETIC_REFERENCE_CASE; sidecar SHA-256 c09cdbb95d4c7b7cdda383875a7668718bbf4f6144a8f59b8872108c18644694; canonical decision blob 81f32aabddb1ff943801f63c041c481d2540032f.
+- Runner report explicitly states execution_performed=false and scientific_execution_authorized=false.
+- Report artifact ID 15348121116; artifact name c10s-theta-a-read-only-preflight-70ef430f691792c7c5f70687c4c19f98757210c9-46355074620; artifact digest sha256:4bd70eedf1942a24a72bba2378b306fa16625585e6d1bc291d3dcf168f1b06ef.
+
+This PASS validates test-level decision binding and read-only input/identity integrity. It does not execute worlds, assignments, calibration or confirmatory analysis, and it does not grant scientific authorization. The previous technical suite PASS (Run 46348442519 / 340 primary and 340 replay tests) remains separate evidence for the 17-module integration harness; it is not replaced by this focused nine-test run.
+
+Current state: decision-bound read-only preflight PASS; confirmatory scientific execution NOT AUTHORIZED. Any execution requires a separate explicit authorization after canonical governance and execution-workflow checks.
+
+scientific_execution=false  
+execution_authorized=false  
+seed_bank_regeneration_authorized=false
