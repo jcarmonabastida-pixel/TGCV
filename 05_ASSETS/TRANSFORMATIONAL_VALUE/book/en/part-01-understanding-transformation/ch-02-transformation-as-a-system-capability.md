@@ -166,13 +166,6 @@ The table is not a hydraulic model and does not demonstrate that reconfiguration
 
 A state is a selective, situated description of a system's condition; a transition expresses the passage between two comparable states. Distinguishing these concepts makes it possible to describe what changed without confusing observation with causal explanation. The next section uses this foundation to specify more precisely the initial conditions, the operation and the resulting state of a transformation.
 
-## References
-
-- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
-- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
-
-These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
 
 ## 2.3 Transformation descriptions: starting conditions, operation and resulting state
 
@@ -238,3 +231,11 @@ Nor does it automatically establish that the transformation was accessible befor
 ### Key idea
 
 A transformation is described by comparing starting conditions with the resulting state and identifying the modification and the operation associated with it. Separating what was intended, executed and observed avoids confusing intention, activity and outcome, while making the limits of available information explicit. The next section addresses system capabilities and the possibility of performing transformations.
+
+## References
+
+- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.). John Wiley & Sons. TV-REF-008.
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
+- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing. TV-REF-007.
+
+These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
