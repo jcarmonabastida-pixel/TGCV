@@ -5,9 +5,9 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.17
+version: 0.18
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 authors: []
 reviewers: []
 summary: "Explica cómo representar las transformaciones que están disponibles para su realización por un sistema bajo condiciones especificadas, y por qué accesibilidad, realización, trayectoria, resultado y valor deben mantenerse diferenciados."
@@ -54,47 +54,13 @@ license: null
 
 # El espacio de transformaciones accesibles
 
-## Propósito del capítulo
-
-Un sistema no se define únicamente por lo que ha hecho. También importa qué transformaciones están disponibles para su realización bajo unas condiciones determinadas, aunque todavía no se hayan realizado. Esta diferencia permite estudiar cómo cambian las posibilidades efectivas de un sistema y cómo esos cambios pueden relacionarse con sus trayectorias posteriores.
-
-En este capítulo construiremos una representación analítica de esas posibilidades. Veremos cómo delimitar las transformaciones candidatas, qué significa que una transformación sea accesible, cómo puede cambiar el espacio de transformaciones y qué podemos —y qué no podemos— inferir de ese cambio.
-
-La idea central es sencilla, pero sus consecuencias son importantes: **que una transformación sea accesible no significa que vaya a realizarse; que se realice no significa que produzca necesariamente un resultado valioso.**
-
-### Objetivos de aprendizaje
-
-Al terminar el capítulo podrás:
-
-- distinguir transformaciones candidatas, accesibles y realizadas;
-- explicar por qué la accesibilidad depende del estado del sistema y de condiciones relevantes;
-- interpretar el espacio de transformaciones accesibles como una representación analítica, no como una causa independiente;
-- describir cambios de composición, expansión, contracción y sustitución;
-- separar evidencia de accesibilidad, realización, trayectoria, resultado y valor;
-- reconocer los límites de las inferencias que pueden extraerse de estudios acotados.
-
-## 1. ¿Por qué estudiar las transformaciones a las que puede acceder un sistema?
-
-Imagina una organización que hasta ahora solo presta un servicio de forma presencial. En un momento dado incorpora una plataforma digital, forma a parte de su personal, obtiene autorización para operar en otro canal y adapta sus procesos. La organización todavía puede seguir atendiendo a sus clientes presencialmente. Sin embargo, estos cambios pueden ampliar las transformaciones a las que la organización tiene acceso. Por ejemplo, podrían hacer viable la atención a distancia, la coordinación de equipos distribuidos o la prestación de determinados servicios fuera del horario habitual. Que cada una de estas transformaciones sea realmente accesible dependerá de que se satisfagan las condiciones específicas necesarias para llevarla a cabo: no basta con disponer de una plataforma o de una autorización si faltan capacidades, recursos o integración operativa.
-
-Si observáramos únicamente las actividades realizadas, podríamos describir qué ha hecho la organización. Pero no captaríamos por completo el cambio estructural que ha tenido lugar: algunas transformaciones han pasado a estar a su alcance.
-
-La distinción es relevante en muchos tipos de sistemas. Una infraestructura puede habilitar nuevas formas de desplazamiento; una red de servicios puede hacer accesibles nuevas operaciones financieras; un sistema de software puede incorporar nuevas funciones; una persona puede adquirir capacidades que amplían las tareas que puede desempeñar.
-
-En todos estos casos conviene separar dos preguntas:
-
-1. ¿Qué transformaciones ha realizado el sistema?
-2. ¿Qué transformaciones estaban disponibles para su realización bajo las condiciones consideradas, con independencia de que llegaran a realizarse?
-
-La segunda pregunta no es una lista de deseos ni un catálogo ilimitado de posibilidades imaginables. Se refiere a transformaciones definidas con suficiente precisión y cuya accesibilidad puede analizarse atendiendo al sistema y a sus condiciones.
-
-Estudiar ese espacio permite describir una dimensión del cambio que no queda reducida a la actividad observada. También ayuda a evitar un error frecuente: inferir lo que un sistema podía hacer a partir de lo que finalmente hizo. Una transformación realizada puede ser una evidencia relevante, pero no describe por sí sola todas las alternativas que estaban disponibles.
-
-## 2. De las transformaciones candidatas a las accesibles
+## 3.1 Del catálogo de acciones al espacio de posibilidades
 
 El punto de partida es un conjunto de transformaciones candidatas. Una transformación candidata, que representaremos por \(\tau\), describe un cambio identificable que podría producirse en el sistema. Su formulación debe ser suficientemente concreta para que podamos preguntar qué condiciones permitirían realizarla.
 
 No toda transformación imaginable debe incorporarse al análisis. El universo de candidatas se delimita en función del sistema estudiado, la pregunta de investigación y el nivel de detalle necesario. También deben declararse la frontera del sistema, el horizonte temporal y la granularidad con la que se describe cada transformación, porque estos parámetros condicionan qué alternativas entran en el análisis y cómo se comparan. En algunos casos será posible enumerar las alternativas relevantes. En otros, bastará con definir una familia de transformaciones y un procedimiento explícito para identificar cuáles cumplen las condiciones de accesibilidad.
+
+## 3.2 Transformaciones candidatas y transformaciones accesibles
 
 Una transformación es accesible cuando se satisfacen las condiciones relevantes para su realización. En el modelo analítico actual, el espacio se representa como una función del estado del sistema y de las condiciones y restricciones pertinentes:
 
@@ -114,11 +80,41 @@ El predicado debe establecerse de manera independiente de los resultados posteri
 
 El predicado expresa una condición de accesibilidad, pero la evidencia disponible puede no permitir evaluarla de forma concluyente. En la práctica, el análisis debe distinguir entre una transformación cuya accesibilidad se ha establecido, otra cuya falta de accesibilidad se ha establecido y una tercera cuya condición no puede determinarse con la información disponible. Esta última situación no equivale a asignar al predicado un valor de cero: indica que no se ha podido establecer si la condición se cumple. La ausencia de evidencia suficiente no debe interpretarse automáticamente como evidencia de ausencia de accesibilidad.
 
-La accesibilidad puede depender de varias dimensiones:
+## 3.3 Accesibilidad condicional, contextual y temporal
+
+La accesibilidad no es una propiedad absoluta de una transformación considerada al margen del sistema. Se establece en relación con un estado o configuración, unas condiciones contextuales y unas restricciones y condiciones operativas determinadas. Por ello, una misma transformación candidata puede ser accesible en una configuración y no serlo en otra.
+
+La dimensión temporal forma parte de esta evaluación. Las condiciones relevantes pueden cambiar, y una transformación que hoy está disponible puede dejar de estarlo —o suceder lo contrario— cuando cambian el estado del sistema, el contexto o las condiciones operativas. La secuencia siguiente organiza esta relación temporal sin presuponer una dinámica universal:
+
+\[
+(S_t,C_t,L_t)\rightarrow T_{acc,t}
+\]
+
+\[
+T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
+\]
+
+\[
+(S_{t+1},C_{t+1},L_{t+1})\rightarrow T_{acc,t+1}
+\]
+
+Esta secuencia representa una organización analítica de las observaciones, no una dinámica universal ni una afirmación de que toda transición de estado proceda exclusivamente de una transformación realizada dentro del sistema. Los cambios contextuales y las condiciones externas también pueden modificar el espacio accesible.
+
+Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
+
+## 3.4 Capacidad, recursos, conocimiento y preparación operativa
 
 - **Capacidad y conocimiento:** el sistema dispone de las competencias o del conocimiento necesarios.
 - **Recursos:** existen los medios materiales, financieros, energéticos o informativos requeridos.
+
+## 3.5 Permisos, autoridad, reglas y condiciones institucionales
+
 - **Permisos y autoridad:** las reglas e instituciones permiten realizar la transformación.
+
+## 3.6 Viabilidad técnica frente a accesibilidad práctica
+
+La viabilidad técnica no basta por sí sola para establecer que una transformación sea accesible en la práctica. También deben concurrir las condiciones operativas y contextuales necesarias.
+
 - **Condiciones técnicas:** los componentes, interfaces e infraestructuras necesarios funcionan conjuntamente.
 - **Preparación operativa:** la transformación puede llevarse a cabo en las condiciones reales del caso, no solo en teoría.
 
@@ -126,47 +122,7 @@ Estas dimensiones no constituyen una lista universal ni una fórmula automática
 
 Por eso es importante declarar el criterio de accesibilidad antes de examinar los resultados. El análisis debe explicar qué cuenta como transformación, qué condiciones son necesarias y cómo se determina que se cumplen.
 
-## 3. El espacio de transformaciones accesibles
-
-Una vez delimitadas las transformaciones candidatas y definido el criterio de accesibilidad, podemos representar el conjunto —o estructura— de transformaciones que están disponibles para su realización bajo las condiciones consideradas. A esa representación la llamamos **espacio de transformaciones accesibles**, y la expresamos como \(T_{acc}\).
-
-La palabra *espacio* no implica necesariamente un espacio geométrico ni una colección que deba enumerarse por completo. Designa una estructura analítica de posibilidades delimitadas. Según el dominio, esa estructura podrá representarse mediante conjuntos, relaciones, funciones, estados de admisibilidad u otras formas adecuadas.
-
-En las representaciones basadas en conjuntos, las transformaciones accesibles se tratan como elementos identificables de \(T_{acc}\). En otros dominios puede ser necesario representar también relaciones, dependencias o restricciones entre ellas. La elección depende de la estructura del sistema y de la pregunta analítica; no debe suponerse que una representación basada únicamente en la pertenencia a un conjunto recoge toda la información relevante.
-
-Su contenido depende de tres decisiones metodológicas:
-
-1. **Delimitación del sistema:** qué elementos y relaciones forman parte de la unidad analizada.
-2. **Universo de transformaciones candidatas:** qué cambios se consideran relevantes para la pregunta.
-3. **Regla de accesibilidad:** qué condiciones deben cumplirse para considerar disponible cada transformación.
-
-Estas decisiones deben ser explícitas y justificables. No siempre será posible observar directamente todas las condiciones relevantes ni identificar todas las transformaciones concebibles. La ausencia de una enumeración exhaustiva no invalida automáticamente el análisis, pero obliga a declarar su alcance y las transformaciones que quedan fuera.
-
-El espacio de transformaciones accesibles es una representación derivada del estado y de las condiciones relevantes. No es una fuerza adicional que actúe sobre el sistema ni un componente ontológico independiente. Su utilidad reside en hacer analíticamente visible qué cambios están disponibles bajo una configuración determinada.
-
-Tampoco debe confundirse con una medida general de capacidad. Un sistema puede tener muchas transformaciones accesibles en un dominio y estar severamente limitado en otro. La cantidad, la diversidad, la importancia y la distribución de las transformaciones son cuestiones diferentes. Para interpretarlas necesitamos conocer el significado de cada transformación y el contexto en el que puede realizarse. Incluso la comparación del número de transformaciones requiere cautela: depende de cómo se haya delimitado el universo candidato y de cómo se identifiquen y agrupen las transformaciones. Una mayor cardinalidad bajo una representación no implica necesariamente una mayor capacidad del sistema.
-
-## 4. Accesibilidad no significa ejecución
-
-Consideremos un sistema que tiene disponibles cuatro transformaciones: \(A\), \(B\), \(C\) y \(D\). Que las cuatro formen parte de su espacio accesible no significa que vaya a realizar ninguna de ellas. Puede elegir \(B\), no actuar, posponer una decisión o seguir otra trayectoria.
-
-Conviene mantener separados cinco niveles analíticos relacionados entre sí, pero no equivalentes:
-
-1. **Accesibilidad:** qué transformaciones están disponibles bajo las condiciones especificadas.
-2. **Realización:** qué transformación ocurre efectivamente.
-3. **Trayectoria:** qué secuencia de transformaciones realizadas y estados sucesivos se observa.
-4. **Resultado:** qué consecuencia específica aparece en el dominio considerado.
-5. **Valor:** cómo se evalúa esa consecuencia atendiendo a criterios, actores y horizontes temporales pertinentes.
-
-Ningún nivel debe definirse retrospectivamente a partir del siguiente. La realización observada de una transformación aporta evidencia de que pudo llevarse a cabo bajo las condiciones concretas de ese caso. Sin embargo, no permite reconstruir automáticamente todo el espacio de alternativas ni demuestra, por sí sola, que el criterio de accesibilidad se haya especificado correctamente. Del mismo modo, un resultado favorable no demuestra que todas las transformaciones previas fueran accesibles ni que una modificación concreta del espacio causara ese resultado.
-
-La diferencia también opera en sentido inverso. Una transformación puede ser accesible y no realizarse por falta de demanda, por una decisión deliberada, por incertidumbre, por costes de oportunidad o porque el sistema prioriza otra trayectoria. La no realización no demuestra necesariamente que la transformación fuera inaccesible.
-
-En algunos dominios también es necesario distinguir la **adopción o utilización** de un servicio o una capacidad de su disponibilidad estructural. Que una infraestructura o un servicio estén disponibles no significa que las personas u organizaciones los utilicen. La utilización observada puede ser relevante para estudiar una trayectoria o un resultado, pero no debe emplearse automáticamente para definir qué transformaciones eran accesibles.
-
-Esta separación evita dos errores simétricos: tratar toda posibilidad como si fuera una acción y tratar toda acción observada como si agotara las posibilidades del sistema.
-
-## 5. Cómo puede cambiar un espacio accesible
+## 3.7 Transformaciones latentes, recién accesibles y que dejan de serlo
 
 El espacio de transformaciones accesibles no tiene por qué permanecer constante. Puede cambiar cuando se modifica el estado del sistema o alguna de las condiciones relevantes. El cambio puede describirse atendiendo a distintas dimensiones, que no son necesariamente excluyentes:
 
@@ -200,23 +156,25 @@ En análisis donde las transformaciones pueden identificarse de forma consistent
 
 Estas son descripciones estructurales, no puntuaciones de calidad. La forma adecuada de compararlas depende de cómo se definan las identidades de transformación en cada dominio. No debe suponerse que dos etiquetas distintas representan necesariamente transformaciones distintas, ni que etiquetas iguales garantizan equivalencia semántica.
 
-## 6. Observar la dinámica del espacio de transformaciones
+## 3.8 Descripción y comparación de espacios de transformaciones accesibles
 
-Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
+Una vez delimitadas las transformaciones candidatas y definido el criterio de accesibilidad, podemos representar el conjunto —o estructura— de transformaciones que están disponibles para su realización bajo las condiciones consideradas. A esa representación la llamamos **espacio de transformaciones accesibles**, y la expresamos como \(T_{acc}\).
 
-\[
-(S_t,C_t,L_t)\rightarrow T_{acc,t}
-\]
+La palabra *espacio* no implica necesariamente un espacio geométrico ni una colección que deba enumerarse por completo. Designa una estructura analítica de posibilidades delimitadas. Según el dominio, esa estructura podrá representarse mediante conjuntos, relaciones, funciones, estados de admisibilidad u otras formas adecuadas.
 
-\[
-T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
-\]
+En las representaciones basadas en conjuntos, las transformaciones accesibles se tratan como elementos identificables de \(T_{acc}\). En otros dominios puede ser necesario representar también relaciones, dependencias o restricciones entre ellas. La elección depende de la estructura del sistema y de la pregunta analítica; no debe suponerse que una representación basada únicamente en la pertenencia a un conjunto recoge toda la información relevante.
 
-\[
-(S_{t+1},C_{t+1},L_{t+1})\rightarrow T_{acc,t+1}
-\]
+Su contenido depende de tres decisiones metodológicas:
 
-Esta secuencia representa una organización analítica de las observaciones, no una dinámica universal ni una afirmación de que toda transición de estado proceda exclusivamente de una transformación realizada dentro del sistema. Los cambios contextuales y las condiciones externas también pueden modificar el espacio accesible.
+1. **Delimitación del sistema:** qué elementos y relaciones forman parte de la unidad analizada.
+2. **Universo de transformaciones candidatas:** qué cambios se consideran relevantes para la pregunta.
+3. **Regla de accesibilidad:** qué condiciones deben cumplirse para considerar disponible cada transformación.
+
+Estas decisiones deben ser explícitas y justificables. No siempre será posible observar directamente todas las condiciones relevantes ni identificar todas las transformaciones concebibles. La ausencia de una enumeración exhaustiva no invalida automáticamente el análisis, pero obliga a declarar su alcance y las transformaciones que quedan fuera.
+
+El espacio de transformaciones accesibles es una representación derivada del estado y de las condiciones relevantes. No es una fuerza adicional que actúe sobre el sistema ni un componente ontológico independiente. Su utilidad reside en hacer analíticamente visible qué cambios están disponibles bajo una configuración determinada.
+
+Tampoco debe confundirse con una medida general de capacidad. Un sistema puede tener muchas transformaciones accesibles en un dominio y estar severamente limitado en otro. La cantidad, la diversidad, la importancia y la distribución de las transformaciones son cuestiones diferentes. Para interpretarlas necesitamos conocer el significado de cada transformación y el contexto en el que puede realizarse. Incluso la comparación del número de transformaciones requiere cautela: depende de cómo se haya delimitado el universo candidato y de cómo se identifiquen y agrupen las transformaciones. Una mayor cardinalidad bajo una representación no implica necesariamente una mayor capacidad del sistema.
 
 Cuando las transformaciones pueden identificarse de forma consistente entre dos momentos, podemos describir el cambio mediante varios indicadores:
 
@@ -253,7 +211,7 @@ En algunos análisis puede estudiarse también el **alcance potencial a un paso*
 
 La comparación entre dominios exige una precaución adicional. Puede ser posible utilizar una misma estructura analítica en sistemas diferentes sin asumir que sus transformaciones concretas, mecanismos o significados sean equivalentes. La consistencia debe buscarse en el papel que desempeñan los conceptos —estado, accesibilidad, realización y estado sucesor— y en la validez de las operaciones aplicadas, no en imponer etiquetas idénticas a fenómenos distintos. La equivalencia de los mecanismos o de los efectos debe establecerse mediante evidencia específica.
 
-## 7. Qué muestra la evidencia acotada y qué no demuestra
+### Evidencia acotada: resultados y alcance
 
 La evidencia disponible procede de estudios y análisis distintos. No constituye una única prueba ni permite combinar sus tamaños muestrales o alcances. Cada resultado responde a una pregunta diferente.
 
@@ -271,9 +229,27 @@ La evidencia disponible procede de estudios y análisis distintos. No constituye
 
 En conjunto, estos resultados respaldan operaciones y relaciones delimitadas: la distinción empírica entre cambios en el espacio accesible y en el alcance potencial a un paso; la operacionalización de una estructura común en dos dominios computacionales; y una relación causal acotada con trayectorias posteriores en un contexto real. También muestran límites de identificación y resultados no detectables. No demuestran una teoría universal de la dinámica de transformaciones ni resuelven la relación entre accesibilidad y valor.
 
-## 8. Límites, supuestos y preguntas abiertas
+## 3.9 Lo que la accesibilidad no implica: ejecución, adopción o valor
 
-El análisis del espacio de transformaciones accesibles depende de decisiones de representación, de las condiciones en las que se observa el sistema y de los límites de la evidencia disponible. Conviene distinguir estos planos: una limitación de operacionalización no equivale a una refutación científica, y una pregunta todavía abierta no debe presentarse como un resultado ya establecido.
+Consideremos un sistema que tiene disponibles cuatro transformaciones: \(A\), \(B\), \(C\) y \(D\). Que las cuatro formen parte de su espacio accesible no significa que vaya a realizar ninguna de ellas. Puede elegir \(B\), no actuar, posponer una decisión o seguir otra trayectoria.
+
+Conviene mantener separados cinco niveles analíticos relacionados entre sí, pero no equivalentes:
+
+1. **Accesibilidad:** qué transformaciones están disponibles bajo las condiciones especificadas.
+2. **Realización:** qué transformación ocurre efectivamente.
+3. **Trayectoria:** qué secuencia de transformaciones realizadas y estados sucesivos se observa.
+4. **Resultado:** qué consecuencia específica aparece en el dominio considerado.
+5. **Valor:** cómo se evalúa esa consecuencia atendiendo a criterios, actores y horizontes temporales pertinentes.
+
+Ningún nivel debe definirse retrospectivamente a partir del siguiente. La realización observada de una transformación aporta evidencia de que pudo llevarse a cabo bajo las condiciones concretas de ese caso. Sin embargo, no permite reconstruir automáticamente todo el espacio de alternativas ni demuestra, por sí sola, que el criterio de accesibilidad se haya especificado correctamente. Del mismo modo, un resultado favorable no demuestra que todas las transformaciones previas fueran accesibles ni que una modificación concreta del espacio causara ese resultado.
+
+La diferencia también opera en sentido inverso. Una transformación puede ser accesible y no realizarse por falta de demanda, por una decisión deliberada, por incertidumbre, por costes de oportunidad o porque el sistema prioriza otra trayectoria. La no realización no demuestra necesariamente que la transformación fuera inaccesible.
+
+En algunos dominios también es necesario distinguir la **adopción o utilización** de un servicio o una capacidad de su disponibilidad estructural. Que una infraestructura o un servicio estén disponibles no significa que las personas u organizaciones los utilicen. La utilización observada puede ser relevante para estudiar una trayectoria o un resultado, pero no debe emplearse automáticamente para definir qué transformaciones eran accesibles.
+
+Esta separación evita dos errores simétricos: tratar toda posibilidad como si fuera una acción y tratar toda acción observada como si agotara las posibilidades del sistema.
+
+### Supuestos y decisiones de representación
 
 ### Decisiones de representación y operacionalización
 
@@ -301,7 +277,7 @@ El análisis del espacio de transformaciones accesibles depende de decisiones de
 
 Estas limitaciones no hacen inútil el concepto. Definen las condiciones bajo las cuales puede utilizarse de forma rigurosa, delimitan qué inferencias permite la evidencia disponible y señalan qué investigación adicional sería necesaria.
 
-## 9. Síntesis y reflexión
+## 3.10 Síntesis y preguntas de reflexión
 
 El espacio de transformaciones accesibles representa qué transformaciones están disponibles para su realización por un sistema bajo un estado y unas condiciones especificadas. Se deriva de la configuración relevante del sistema y de un criterio explícito de accesibilidad; no es una causa independiente ni una lista ilimitada de posibilidades imaginables.
 
@@ -331,7 +307,6 @@ La relación entre cambios en el espacio accesible y creación de valor permanec
 ### Transición al siguiente capítulo
 
 El espacio accesible depende de condiciones, recursos, relaciones y restricciones. El siguiente capítulo examina esos elementos con mayor detalle y muestra cómo interactúan para habilitar o limitar las transformaciones de un sistema.
-
 
 ## Referencias y lecturas adicionales
 
