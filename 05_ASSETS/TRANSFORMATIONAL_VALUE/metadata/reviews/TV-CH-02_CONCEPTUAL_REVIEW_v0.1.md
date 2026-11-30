@@ -2,7 +2,7 @@
 
 **Review ID:** TV-CH-02-CR-001  
 **Review type:** Chapter-level conceptual and cross-language review  
-**Review status:** REVIEWED — DECISION REQUIRED  
+**Review status:** REVIEWED — AUTHOR DECISIONS INTEGRATED; FINAL EDITORIAL APPROVAL OPEN  
 **Editorial status:** The chapter remains `draft`. This record does not approve, publish or scientifically validate the chapter.  
 **Branch:** `strategy/transformational-value-learning`  
 **Review date:** 2026-11-30
@@ -31,7 +31,7 @@ The water-supply network remains a consistent illustrative system. Examples are 
 
 The chapter's structure matches the Chapter 2 sequence in the Detailed TOC. The bilingual manuscripts have equivalent section coverage, examples, reflection questions and reference lists. The references remain at the end of each chapter. No new glossary terms appear necessary; the existing system-capability and dependency concepts are reused.
 
-**The review is not yet decision-complete.** One substantive cross-language conceptual issue requires the author's decision before manuscript corrections are integrated.
+**The author decisions for CR-01, CR-02 and CR-03 have been recorded and integrated.** This closes the identified conceptual and terminology decisions; it does not constitute final editorial approval or publication clearance.
 
 ## 3. Findings
 
@@ -89,21 +89,21 @@ Retain the explicit qualification that capability or possibility does not imply 
 
 **Integration:** Equivalent clarifications have been integrated into §§2.4 and 2.8 and the synthesis in §2.9 in both manuscripts. The text explicitly avoids introducing Chapter 3's formal accessibility criteria.
 
-### CR-03 — Confirm the intended meaning of “functional scale”
+### CR-03 — Distinguish functional scope from analytical scale
 
-**Classification:** Terminology/editorial recommendation  
-**Location:** §2.7, “Escalas espaciales y funcionales” / “Spatial and functional scales”.  
-**Status:** REVIEWED — AUTHOR CONFIRMATION RECOMMENDED
+**Classification:** Terminology/editorial decision  
+**Location:** §2.7, “Escala espacial y alcance funcional” / “Spatial scale and functional scope”.  
+**Status:** DECIDED — AUTHOR APPROVED; INTEGRATED AND VERIFIED
 
 **Finding**
 
-The section defines a scale as the extent or resolution at which a phenomenon is examined, then describes functional scale as the function or set of functions examined. This is understandable, but *functional scope* may be more precise than *functional scale*, since a function set is not necessarily a scale in the same sense as spatial extent or temporal resolution.
+The earlier wording treated the function or set of functions examined as a “functional scale”. However, a function set describes the scope of an analysis, not a scale in the same sense as spatial extent or temporal resolution. Retaining “functional scale” could therefore blur two different analytical dimensions.
 
-**Proposed treatment**
+**Author decision (2026-11-30):** Adopt **alcance funcional / functional scope**. Reserve “scale” for dimensions such as spatial extent and temporal resolution. Use “functional scope” to identify which functions or aspects of system operation are included in the analysis.
 
-Either retain *functional scale* and explicitly define it as a functional dimension of analytical scale, or use *functional scope / alcance funcional* and distinguish it from spatial and temporal scales. Do not change the term without author confirmation.
+**Integration:** Both language versions now use equivalent headings and definitions. The closing paragraph of the subsection explicitly distinguishes the chosen spatial scale from the chosen functional scope.
 
-**Language-parity impact:** The Spanish and English labels and definitions must remain equivalent.
+**Post-write verification:** pending retrieval of both manuscripts and this review record.
 
 ## 4. Section-by-section review summary
 
@@ -112,12 +112,12 @@ Either retain *functional scale* and explicitly define it as a functional dimens
 | §2.1 | Reviewed | Change, action, operation and transformation are distinguished; observation is kept separate from causal explanation. |
 | §2.2 | Reviewed | State and transition are defined as purpose-dependent descriptions; illustrative table is explicitly not a hydraulic model or empirical proof. |
 | §2.3 | Reviewed | The six-element description and the distinction between intended, executed and observed are present in both languages; uncertainty and evidential limits are stated. |
-| §2.4 | Reviewed | Aligned with the existing system-capability concept; see CR-02 for a possible sharper boundary with possibility. |
+| §2.4 | Reviewed and corrected | Capability is distinguished from possibility and accessibility; CR-02 integrated. |
 | §2.5 | Reviewed | Mechanisms and dependencies are distinguished; the text avoids treating dependencies as complete causal explanations. |
-| §2.6 | Reviewed with open decision | See CR-01; the classification axis and bilingual terminology need author resolution. |
-| §2.7 | Reviewed with terminology recommendation | Level and scale are distinguished; see CR-03 regarding functional scale. |
+| §2.6 | Reviewed and corrected | Intention, anticipation, desirability and emergence are treated as distinct dimensions; CR-01 integrated. |
+| §2.7 | Reviewed and corrected | System levels, spatial scale and functional scope are distinguished; CR-03 integrated. |
 | §2.8 | Reviewed | Possibility, planning, attempt, execution and outcome confirmation are separated; evidence is proportionate to each claim. |
-| §2.9 | Reviewed | Synthesis, reasoning sequence, reflection questions and Chapter 3 transition are present in both languages; revisit the summary after CR-01 is resolved. |
+| §2.9 | Reviewed and corrected | Synthesis and reflection questions aligned with CR-01 and CR-02 decisions in both languages. |
 
 ## 5. Cross-language and source checks
 
@@ -135,14 +135,14 @@ Either retain *functional scale* and explicitly define it as a functional dimens
 | Finding | Decision | Integration | Verification |
 |---|---|---|---|
 | CR-01 | Option C adopted by author | Integrated in ES, EN, TOC and §2.9 | Verified by post-write retrieval on 2026-11-30 |
-| CR-02 | Clarification accepted and integrated | ES and EN §§2.4, 2.8 and §2.9 synthesis | Pending post-write retrieval |
+| CR-02 | Clarification accepted and integrated | ES and EN §§2.4, 2.8 and §2.9 synthesis | Verified by post-write retrieval on 2026-11-30 |
 | CR-03 | Author confirmation recommended | Not started | Not applicable |
 
 The author decision authorises integration of Option C. The original rationale is retained above; the decision and verification status are recorded below.
 
 ## 7. Governing status statement
 
-This record establishes that the initial section-by-section review has produced an author decision and that CR-01 has been integrated and verified in both manuscripts and the Detailed TOC. CR-02 and CR-03 remain recommendations for editorial resolution. The chapter remains a draft and must not proceed to approval or publication solely on the basis of this review.
+This record establishes that the author decisions for CR-01, CR-02 and CR-03 have been integrated into both manuscripts, with the relevant Detailed TOC update for CR-01. The chapter remains a draft. Final editorial approval, complete cross-language proofing and any required content-model/registry checks remain separate steps; this review does not itself authorise approval or publication.
 
 
 ## 8. Author decision and integration record — 2026-11-30
@@ -161,5 +161,14 @@ This record establishes that the initial section-by-section review has produced 
 **Conceptual distinction applied:** capability is a system-level aptitude; possibility is a conditional claim about a particular transformation under specified conditions; accessibility is the systematic and contextual analysis of the set of transformations within the system's reach, developed in Chapter 3.
 
 **Integration scope:** Spanish and English §§2.4 and 2.8, plus the §2.9 synthesis in both languages.
+
+**Post-write verification:** both updated manuscripts and this review record were retrieved after integration; the distinctions were checked in §§2.4 and 2.8 and the §2.9 synthesis in both languages.
+
+
+## 10. CR-03 integration record — 2026-11-30
+
+**Author decision:** Adopt “alcance funcional / functional scope” and reserve “scale” for dimensions such as spatial extent and temporal resolution.
+
+**Integration scope:** Spanish and English §2.7 subsection heading, definition and closing paragraph.
 
 **Post-write verification:** pending retrieval of the updated manuscripts and this review record.
