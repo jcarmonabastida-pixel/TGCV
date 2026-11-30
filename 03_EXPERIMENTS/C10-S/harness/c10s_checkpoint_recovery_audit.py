@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from c10s_checkpoint_recovery import validate_legacy_checkpoint_v1
+from c10s_checkpoint_recovery import validate_legacy_checkpoint_v1, same_scientific_binding
 from theta_a_confirmatory_runner import (
     validate_decision_binding_sidecar,
     verify_evaluation_seed_bank_archive,
@@ -29,17 +29,6 @@ EXPECTED = {
     15384959020: ("THETA_A_INTERACTION_BASE_V1", "outer-000001", 625,
                   "14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f"),
 }
-
-
-def _stable_decision_binding(binding: dict) -> dict:
-    """Scientific identity, excluding implementation and sidecar provenance."""
-    return {key: value for key, value in binding.items()
-            if key not in {"runner_implementation", "sidecar_sha256"}}
-
-
-def same_scientific_binding(historical: dict, current: dict) -> bool:
-    """Require exact decision/design/bank/DGP/pipeline identity across revisions."""
-    return _stable_decision_binding(historical) == _stable_decision_binding(current)
 
 
 def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
@@ -90,6 +79,15 @@ def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
         if len(keys) != expected_count or all_keys.intersection(keys):
             raise ValueError(f"artifact {artifact_id} contains duplicate assignment identities")
         all_keys.update(keys)
+        planned_keys = {
+            (row.scenario_id, row.scenario_version, row.n_units,
+             row.outer_world_id, row.assignment_replicate)
+            for row in selected
+        }
+        pending_keys = planned_keys - keys
+        if len(planned_keys) != manifest["planned_record_count"] or len(pending_keys) != manifest["planned_record_count"] - expected_count:
+            raise ValueError(f"artifact {artifact_id} pending identity roster does not reconcile exactly")
+        pending_payload = json.dumps([list(key) for key in sorted(pending_keys)], separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         tail = record_bytes[manifest["record_file_bytes"]:]
         partitions.append({
             "artifact_id": artifact_id,
@@ -97,6 +95,8 @@ def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
             "outer_world_id": outer,
             "planned_record_count": manifest["planned_record_count"],
             "committed_record_count": recovered["record_count"],
+            "pending_record_count": len(pending_keys),
+            "pending_assignment_keys_sha256": hashlib.sha256(pending_payload).hexdigest(),
             "committed_prefix_sha256": recovered["record_sha256"],
             "committed_prefix_bytes": manifest["record_file_bytes"],
             "ignored_tail_bytes": len(tail),
@@ -105,8 +105,20 @@ def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
             "execution_source_commit": SOURCE_COMMIT,
         })
     total = sum(row["committed_record_count"] for row in partitions)
+    pending_total = sum(row["pending_record_count"] for row in partitions)
+    expected_pending = {
+        ("THETA_A_NEGATIVE_BASE_V1", "outer-000000"): 575,
+        ("THETA_A_NEGATIVE_BASE_V1", "outer-000001"): 375,
+        ("THETA_A_NULL_BASE_V1", "outer-000000"): 550,
+        ("THETA_A_NULL_BASE_V1", "outer-000001"): 425,
+        ("THETA_A_INTERACTION_BASE_V1", "outer-000000"): 2350,
+        ("THETA_A_INTERACTION_BASE_V1", "outer-000001"): 2375,
+    }
+    actual_pending = {(row["world_family_id"], row["outer_world_id"]): row["pending_record_count"] for row in partitions}
     if total != 3350 or len(all_keys) != total:
         raise ValueError("the six verified prefixes do not reconcile to exactly 3,350 unique assignments")
+    if pending_total != 6650 or actual_pending != expected_pending:
+        raise ValueError("the six partitions do not reconcile to the exact 6,650 pending assignment identities")
     return {
         "schema": "TGCV-C10S-CHECKPOINT-RECOVERY-AUDIT-1",
         "status": "PASS",
@@ -117,6 +129,7 @@ def audit(seed_bank_zip: Path, sidecar: Path, artifact_dir: Path) -> dict:
         "evaluation_seed_bank": bank_identity,
         "partition_count": len(partitions),
         "committed_record_count": total,
+        "pending_record_count": pending_total,
         "unique_assignment_key_count": len(all_keys),
         "partitions": partitions,
     }
