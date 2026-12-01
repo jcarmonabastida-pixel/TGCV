@@ -384,6 +384,20 @@ class DirectZTSourceMaterialization:
             raise ContractError("direct Z_T source materialization fingerprint does not match retained contents")
         if (self.dgp_id, self.dgp_version) != (self.graph.dgp_id, self.graph.dgp_version):
             raise ContractError("direct Z_T materialization DGP identity differs from its graph")
+        if (self.dgp_id, self.dgp_version) != (
+            self.source_configuration.dgp_id, self.source_configuration.dgp_version
+        ) or (self.design_id, self.design_version, self.universe_version) != (
+            self.source_configuration.design_id, self.source_configuration.design_version,
+            self.source_configuration.universe_version,
+        ):
+            raise ContractError("direct Z_T source configuration and materialization identities differ")
+        expected_qx_sha = digest(tuple(sorted(world.q_x, key=lambda row: row.history_ref)))
+        if self.q_x_support_sha256 != expected_qx_sha:
+            raise ContractError("direct Z_T source materialization q_X digest differs from the baseline population")
+        if self.baseline_sources != tuple(sorted(
+            self.source_configuration.unit_sources, key=lambda row: row.service_unit_id
+        )):
+            raise ContractError("direct Z_T materialization K1-K6 sources differ from retained source configuration")
         if (self.source_world_dgp_id, self.source_world_dgp_version) != (
             world.dgp_id, world.dgp_version
         ):
