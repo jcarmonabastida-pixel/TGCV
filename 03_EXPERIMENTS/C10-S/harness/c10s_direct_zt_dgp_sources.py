@@ -1,0 +1,355 @@
+"""DGP-derived direct-Z_T baseline, dependency graph and interference partition.
+
+This module consumes an already materialized SyntheticWorldBundle plus explicit,
+versioned direct-Z_T source records. It never infers K1-K6 from D2 fields and
+never creates assignments, calibration data or scientific outcomes.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Literal, Sequence
+
+from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
+from c10s_direct_zt_pipeline import PTAU_BASELINE_CONDITION_IDS
+from c10s_direct_zt_isolation_evidence import (
+    DGP_GRAPH_SCHEMA,
+    DGPInterferenceEdge,
+    DGPInterferenceGraphManifest,
+    DGPInterferenceNode,
+    DGPInterferenceRoute,
+    DGPInterferencePartition,
+    derive_dgp_interference_partition,
+)
+
+_RESOURCE_NODE_TYPES = frozenset({
+    "RESOURCE", "QUEUE", "OPERATOR", "AGENT", "CHANNEL", "MUTABLE_STATE",
+})
+_RESOURCE_EDGE_TYPES = frozenset({
+    "ALLOCATES_RESOURCE", "USES_RESOURCE", "CONSUMES_RESOURCE",
+})
+
+
+@dataclass(frozen=True)
+class DirectZTConditionSource:
+    """One explicit, pre-assignment K1-K6 source; no D2 alias is accepted."""
+
+    condition_id: str
+    state: Literal[0, 1, "?"]
+    source_ref: str
+    source_sha256: str
+    evidence_version: str
+    evaluated_at: str
+
+    def validate(self) -> None:
+        if self.condition_id not in PTAU_BASELINE_CONDITION_IDS:
+            raise ContractError("direct Z_T baseline source must identify one frozen K1-K6 leaf")
+        if type(self.state) is bool or self.state not in (0, 1, "?"):
+            raise ContractError("K1-K6 source state must be 0, 1 or unresolved")
+        if not self.source_ref or not self.evidence_version or not self.evaluated_at:
+            raise ContractError("K1-K6 source requires evidence reference, version and evaluation time")
+        if len(self.source_sha256) != 64:
+            raise ContractError("K1-K6 source requires SHA-256 evidence identity")
+        try:
+            int(self.source_sha256, 16)
+        except ValueError as exc:
+            raise ContractError("K1-K6 source digest must be hexadecimal") from exc
+
+
+@dataclass(frozen=True)
+class DirectZTUnitBaselineSource:
+    service_unit_id: str
+    target_system_id: str
+    package_id: str
+    package_version: str
+    baseline_snapshot_id: str
+    baseline_snapshot_at: str
+    conditions: tuple[DirectZTConditionSource, ...]
+
+    def validate(self) -> None:
+        if not all((self.service_unit_id, self.target_system_id, self.package_id,
+                    self.package_version, self.baseline_snapshot_id, self.baseline_snapshot_at)):
+            raise ContractError("direct Z_T baseline requires target/package and snapshot identities")
+        ids = tuple(row.condition_id for row in self.conditions)
+        if ids != PTAU_BASELINE_CONDITION_IDS:
+            raise ContractError("direct Z_T baseline must contain K1-K6 exactly once in canonical order")
+        for row in self.conditions:
+            row.validate()
+        if any(row.evaluated_at > self.baseline_snapshot_at for row in self.conditions):
+            raise ContractError("K1-K6 evidence must be evaluated no later than the frozen baseline snapshot")
+
+
+@dataclass(frozen=True)
+class DirectZTResourceSource:
+    resource_id: str
+    resource_class: str
+    node_type: str
+    service_unit_ids: tuple[str, ...]
+    interference_relevant: bool
+    rivality: bool
+    evidence_ref: str
+    evidence_sha256: str
+
+    def validate(self, service_unit_ids: tuple[str, ...]) -> None:
+        if not all((self.resource_id, self.resource_class, self.evidence_ref)):
+            raise ContractError("DGP resource source requires identity, class and evidence")
+        if self.node_type not in _RESOURCE_NODE_TYPES:
+            raise ContractError("unsupported DGP resource node type")
+        if (not self.service_unit_ids
+                or tuple(sorted(set(self.service_unit_ids))) != self.service_unit_ids
+                or not set(self.service_unit_ids).issubset(service_unit_ids)):
+            raise ContractError("DGP resource membership must be a sorted subset of the exact q_X support")
+        if type(self.interference_relevant) is not bool or type(self.rivality) is not bool:
+            raise ContractError("resource interference and rivality must be explicit Booleans")
+        if len(self.evidence_sha256) != 64:
+            raise ContractError("DGP resource source requires SHA-256 evidence identity")
+        try:
+            int(self.evidence_sha256, 16)
+        except ValueError as exc:
+            raise ContractError("DGP resource digest must be hexadecimal") from exc
+
+
+@dataclass(frozen=True)
+class DirectZTOpportunitySource:
+    opportunity_id: str
+    service_unit_ids: tuple[str, ...]
+    created_at: str
+    evidence_ref: str
+    evidence_sha256: str
+
+    def validate(self, service_unit_ids: tuple[str, ...], baseline_at: str) -> None:
+        if not self.opportunity_id or not self.evidence_ref:
+            raise ContractError("pre-existing deployment opportunity requires identity and evidence")
+        if (not self.service_unit_ids
+                or tuple(sorted(set(self.service_unit_ids))) != self.service_unit_ids
+                or not set(self.service_unit_ids).issubset(service_unit_ids)):
+            raise ContractError("opportunity membership must be a sorted subset of the q_X support")
+        if self.created_at >= baseline_at:
+            raise ContractError("deployment opportunity must pre-exist the direct-Z_T baseline")
+        if len(self.evidence_sha256) != 64:
+            raise ContractError("deployment opportunity requires SHA-256 evidence identity")
+        try:
+            int(self.evidence_sha256, 16)
+        except ValueError as exc:
+            raise ContractError("opportunity digest must be hexadecimal") from exc
+
+
+@dataclass(frozen=True)
+class DirectZTTransmissionSource:
+    edge_id: str
+    source_node_id: str
+    target_node_id: str
+    relation_type: str
+    interference_potential: bool | None
+    active_from: str
+    active_until: str
+
+    def validate(self) -> None:
+        if not all((self.edge_id, self.source_node_id, self.target_node_id,
+                    self.relation_type, self.active_from, self.active_until)):
+            raise ContractError("transmission source requires endpoints, relation and active window")
+        if self.source_node_id == self.target_node_id:
+            raise ContractError("transmission source cannot be a self-loop")
+        if self.interference_potential not in (True, False, None):
+            raise ContractError("transmission interference state must be TRUE, FALSE or UNKNOWN")
+
+
+@dataclass(frozen=True)
+class DirectZTSourceCoverage:
+    """Explicit source inventory; UNKNOWN/PARTIAL coverage blocks partitioning."""
+
+    node_coverage: Literal["COMPLETE", "PARTIAL", "NONE"]
+    edge_coverage: Literal["COMPLETE", "PARTIAL", "NONE"]
+    resource_coverage: Literal["COMPLETE", "PARTIAL", "NONE"]
+    transmission_coverage: Literal["COMPLETE", "PARTIAL", "NONE"]
+    temporal_coverage: Literal["COMPLETE", "PARTIAL", "NONE"]
+    route_coverage: Literal["COMPLETE", "PARTIAL", "NONE"]
+    generator_dependency_manifest_ref: str
+    generator_dependency_manifest_sha256: str
+
+    def validate(self) -> None:
+        values = (self.node_coverage, self.edge_coverage, self.resource_coverage,
+                  self.transmission_coverage, self.temporal_coverage, self.route_coverage)
+        if any(value not in ("COMPLETE", "PARTIAL", "NONE") for value in values):
+            raise ContractError("DGP source coverage values are invalid")
+        if not self.generator_dependency_manifest_ref:
+            raise ContractError("executable Generator dependency inventory is mandatory")
+        if len(self.generator_dependency_manifest_sha256) != 64:
+            raise ContractError("Generator dependency inventory requires SHA-256")
+        try:
+            int(self.generator_dependency_manifest_sha256, 16)
+        except ValueError as exc:
+            raise ContractError("Generator dependency inventory digest must be hexadecimal") from exc
+
+
+@dataclass(frozen=True)
+class DirectZTSourceConfiguration:
+    design_id: str
+    design_version: str
+    dgp_id: str
+    dgp_version: str
+    declared_at: str
+    randomization_at: str
+    interference_window_start: str
+    interference_window_end: str
+    unit_sources: tuple[DirectZTUnitBaselineSource, ...]
+    opportunities: tuple[DirectZTOpportunitySource, ...]
+    resources: tuple[DirectZTResourceSource, ...]
+    transmissions: tuple[DirectZTTransmissionSource, ...]
+    routes: tuple[DGPInterferenceRoute, ...]
+    coverage: DirectZTSourceCoverage
+
+    def validate(self, world: SyntheticWorldBundle) -> None:
+        world.validate()
+        if (self.dgp_id, self.dgp_version) != (world.dgp_id, world.dgp_version):
+            raise ContractError("direct Z_T source configuration must bind the exact world DGP identity")
+        if not self.design_id or not self.design_version:
+            raise ContractError("direct Z_T source configuration requires frozen design identity")
+        unit_ids = tuple(sorted(unit.unit_id for unit in world.units))
+        source_ids = tuple(sorted(row.service_unit_id for row in self.unit_sources))
+        if source_ids != unit_ids or len(source_ids) != len(set(source_ids)):
+            raise ContractError("direct Z_T K1-K6 source records must cover the exact world roster")
+        for row in self.unit_sources:
+            row.validate()
+        if len({row.baseline_snapshot_id for row in self.unit_sources}) != 1:
+            raise ContractError("all q_X units must bind the same frozen baseline snapshot identity")
+        if len({row.baseline_snapshot_at for row in self.unit_sources}) != 1:
+            raise ContractError("all q_X units must bind the same baseline snapshot time")
+        baseline_at = self.unit_sources[0].baseline_snapshot_at
+        if not (self.declared_at <= baseline_at < self.randomization_at
+                <= self.interference_window_start < self.interference_window_end):
+            raise ContractError("direct Z_T source, baseline, randomization and interference-window order is invalid")
+        for row in self.opportunities:
+            row.validate(unit_ids, baseline_at)
+        if not self.opportunities or len({row.opportunity_id for row in self.opportunities}) != len(self.opportunities):
+            raise ContractError("pre-existing opportunities must be nonempty and uniquely identified")
+        opportunity_members = [unit for row in self.opportunities for unit in row.service_unit_ids]
+        if len(opportunity_members) != len(set(opportunity_members)) or tuple(sorted(opportunity_members)) != unit_ids:
+            raise ContractError("pre-existing opportunities must partition the exact q_X service-unit support")
+        resource_ids = [row.resource_id for row in self.resources]
+        if len(resource_ids) != len(set(resource_ids)):
+            raise ContractError("DGP resource identities must be unique")
+        for row in self.resources:
+            row.validate(unit_ids)
+        for row in self.transmissions:
+            row.validate()
+        self.coverage.validate()
+
+
+@dataclass(frozen=True)
+class DirectZTSourceMaterialization:
+    world_id: str
+    world_version: str
+    world_roster_sha256: str
+    q_x_support_sha256: str
+    design_id: str
+    design_version: str
+    baseline_sources: tuple[DirectZTUnitBaselineSource, ...]
+    graph: DGPInterferenceGraphManifest
+    partition: DGPInterferencePartition
+    source_configuration_sha256: str
+
+    def validate(self, world: SyntheticWorldBundle) -> None:
+        world.validate()
+        if (self.world_id, self.world_version, self.world_roster_sha256) != (
+            world.world_id, world.world_version, world.roster_sha256
+        ):
+            raise ContractError("direct Z_T materialization is not bound to the exact SyntheticWorldBundle")
+        if self.q_x_support_sha256 != self.graph.q_x_support_sha256:
+            raise ContractError("direct Z_T graph and source materialization q_X digests differ")
+        if self.partition.graph_sha256 != digest(self.graph):
+            raise ContractError("direct Z_T partition is not derived from the retained exact graph")
+        if self.partition.status != "DGP_GRAPH_PARTITION_DERIVED":
+            raise ContractError("direct Z_T source materialization cannot accept unresolved graph partition")
+
+
+def materialize_direct_zt_sources(
+    world: SyntheticWorldBundle,
+    config: DirectZTSourceConfiguration,
+) -> DirectZTSourceMaterialization:
+    """Build K1-K6 provenance, U_G and the interference partition from one source."""
+    config.validate(world)
+    unit_ids = tuple(sorted(unit.unit_id for unit in world.units))
+    q_x_support_sha256 = digest(tuple(sorted(world.q_x, key=lambda row: row.history_ref)))
+    baseline = config.unit_sources[0]
+    nodes: list[DGPInterferenceNode] = []
+    edges: list[DGPInterferenceEdge] = []
+    for unit_id in unit_ids:
+        nodes.append(DGPInterferenceNode(
+            node_id=f"UNIT::{unit_id}", node_type="LOGICAL_SERVICE_UNIT",
+            service_unit_id=unit_id,
+        ))
+    for opportunity in sorted(config.opportunities, key=lambda row: row.opportunity_id):
+        node_id = f"OPPORTUNITY::{opportunity.opportunity_id}"
+        nodes.append(DGPInterferenceNode(
+            node_id=node_id, node_type="DEPLOYMENT_OPPORTUNITY",
+            resource_class="DIRECT_ZT_DEPLOYMENT_OPPORTUNITY",
+            interference_relevant=True, rivality=True,
+            opportunity_id=opportunity.opportunity_id, created_at=opportunity.created_at,
+        ))
+        for unit_id in opportunity.service_unit_ids:
+            edges.append(DGPInterferenceEdge(
+                edge_id=f"EDGE::{unit_id}::{opportunity.opportunity_id}",
+                source_node_id=f"UNIT::{unit_id}", target_node_id=node_id,
+                relation_type="USES_OPPORTUNITY", resource_allocation=True,
+                active_from=config.interference_window_start,
+                active_until=config.interference_window_end,
+            ))
+    for resource in sorted(config.resources, key=lambda row: row.resource_id):
+        node_id = f"RESOURCE::{resource.resource_id}"
+        nodes.append(DGPInterferenceNode(
+            node_id=node_id, node_type=resource.node_type,
+            resource_class=resource.resource_class,
+            interference_relevant=resource.interference_relevant,
+            rivality=resource.rivality,
+        ))
+        for unit_id in resource.service_unit_ids:
+            edges.append(DGPInterferenceEdge(
+                edge_id=f"EDGE::{unit_id}::{resource.resource_id}",
+                source_node_id=f"UNIT::{unit_id}", target_node_id=node_id,
+                relation_type="USES_RESOURCE", resource_allocation=True,
+                active_from=config.interference_window_start,
+                active_until=config.interference_window_end,
+            ))
+    for row in config.transmissions:
+        edges.append(DGPInterferenceEdge(
+            edge_id=row.edge_id, source_node_id=row.source_node_id,
+            target_node_id=row.target_node_id, relation_type=row.relation_type,
+            resource_allocation=False, interference_potential=row.interference_potential,
+            active_from=row.active_from, active_until=row.active_until,
+        ))
+    graph = DGPInterferenceGraphManifest(
+        schema=DGP_GRAPH_SCHEMA,
+        world_id=world.world_id, world_version=world.world_version,
+        dgp_id=world.dgp_id, dgp_version=world.dgp_version,
+        service_unit_ids=unit_ids, q_x_support_sha256=q_x_support_sha256,
+        declared_at=config.declared_at,
+        baseline_snapshot_id=baseline.baseline_snapshot_id,
+        baseline_snapshot_at=baseline.baseline_snapshot_at,
+        randomization_at=config.randomization_at,
+        interference_window_start=config.interference_window_start,
+        interference_window_end=config.interference_window_end,
+        node_coverage=config.coverage.node_coverage,
+        edge_coverage=config.coverage.edge_coverage,
+        resource_coverage=config.coverage.resource_coverage,
+        transmission_coverage=config.coverage.transmission_coverage,
+        temporal_coverage=config.coverage.temporal_coverage,
+        route_coverage=config.coverage.route_coverage,
+        nodes=tuple(sorted(nodes, key=lambda row: row.node_id)),
+        edges=tuple(sorted(edges, key=lambda row: row.edge_id)),
+        routes=tuple(config.routes),
+    )
+    graph.validate()
+    partition = derive_dgp_interference_partition(graph)
+    result = DirectZTSourceMaterialization(
+        world_id=world.world_id, world_version=world.world_version,
+        world_roster_sha256=world.roster_sha256,
+        q_x_support_sha256=q_x_support_sha256,
+        design_id=config.design_id, design_version=config.design_version,
+        baseline_sources=tuple(sorted(config.unit_sources, key=lambda row: row.service_unit_id)),
+        graph=graph, partition=partition,
+        source_configuration_sha256=digest(config),
+    )
+    if partition.status != "DGP_GRAPH_PARTITION_DERIVED":
+        raise ContractError("DGP-derived interference partition is unresolved; direct Z_T roster cannot be built")
+    result.validate(world)
+    return result
