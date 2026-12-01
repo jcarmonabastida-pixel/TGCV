@@ -66,9 +66,14 @@ function normalizeMathDelimiters(markdown) {
   }).join("");
 }
 
-function addDraftFlag(markdown) {
+function addDraftFlag(markdown, title = "Preview resource") {
   if (/^draft:\s*true\s*$/m.test(markdown)) return markdown;
-  return markdown.replace(/^(---\r?\n[\s\S]*?\nstatus:\s*draft\s*\n)/, "$1draft: true\n");
+  const frontMatter = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);
+  if (frontMatter) {
+    const updatedFrontMatter = frontMatter[0].replace(/\r?\n---\r?\n$/, "\ndraft: true\n---\n");
+    return updatedFrontMatter + markdown.slice(frontMatter[0].length);
+  }
+  return '---\ntitle: "' + title.replaceAll('"', "") + '"\ndraft: true\n---\n\n' + markdown;
 }
 
 function escapeAttribute(value) {
@@ -118,7 +123,11 @@ async function copyLinkedMarkdown(chapter, targetPath, fragment = "") {
   await mkdir(dirname(outputPath), { recursive: true });
   const sourcePath = resolve(contentRoot, targetPath);
   let linked = await readFile(sourcePath, "utf8");
-  linked = addDraftFlag(normalizeMathDelimiters(linked));
+  linked = addDraftFlag(normalizeMathDelimiters(linked), basename(targetPath).replace(/\.md$/, ""));
+  if (normalized === "assets/diagrams/TV-DIA-002/README.md") {
+    linked = linked.replaceAll("source/system-relationships-water-network.es.mmd", "/diagrams/es/TV-DIA-002-desktop.mmd");
+    linked = linked.replaceAll("source/system-relationships-water-network.en.mmd", "/diagrams/en/TV-DIA-002-desktop.mmd");
+  }
   await writeFile(outputPath, linked, "utf8");
   return route + (fragment ? "#" + fragment : "");
 }
