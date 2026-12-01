@@ -657,8 +657,8 @@ El capítulo 3 introduce el **espacio de transformaciones accesibles**. El anál
 
 ## Referencias
 
-- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-008) (5th ed.). John Wiley & Sons. TV-REF-008.
-- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007). Chelsea Green Publishing. TV-REF-007.
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-008) (5th ed.). John Wiley & Sons..
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration..
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007). Chelsea Green Publishing..
 
 Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.
