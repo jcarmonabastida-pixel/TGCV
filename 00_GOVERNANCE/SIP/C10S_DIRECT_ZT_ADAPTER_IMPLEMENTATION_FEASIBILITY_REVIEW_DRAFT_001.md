@@ -123,3 +123,91 @@ Before implementation, perform one focused semantic closure of the **composite d
 - No implementation, tests, fixture generation, DGP generation, calibration, assignment, roster creation or workflow dispatch.
 - The bootstrap canonical state currently says general C10 execution authorization is none; its specific theta_A exception does not authorize direct-Z_T work.
 - C09 remains PASS — bounded empirical causal support. C10 ΔT_acc → ΔV remains OPEN.
+
+
+## 7. Post-closure consolidated implementation plan
+
+The randomization-unit and EventHistory semantic closure is recorded in `C10S_DIRECT_ZT_RANDOMIZATION_UNIT_AND_COMPOSITE_EVENTHISTORY_SEMANTIC_CLOSURE_DRAFT_001.md`. Its proposed contract has been reconciled by addenda to:
+- `C10S_DIRECT_TACC_FIELD_DICTIONARY_AND_DIRECT_ZT_INTERFACE_MAP_DRAFT_001.md`;
+- `C10S_DIRECT_TACC_TWO_ARM_STRUCTURAL_MANIFEST_AND_IDENTIFICATION_GATE_DRAFT_001.md`;
+- `C10S_DIRECT_TACC_ASSIGNMENT_AND_POTENTIAL_OUTCOME_CONTRACT_DRAFT_001.md`.
+
+These addenda distinguish the service-unit outcome/target-mass level from the deployment-opportunity cluster assignment level. They are design reconciliation, not frozen schema.
+
+### 7.1 Remaining pre-implementation design conditions
+
+The code path is now bounded, but these conditions remain unresolved and must be specified before implementation can be considered scientifically complete:
+
+1. evidence-backed construction of cluster membership and proof of no cross-cluster interference;
+2. final cluster randomization scheme, p_c, stratification, cluster count, q_X aggregation and variance estimator;
+3. exact common D2 background-stage identity and the declared D2 rule subset retained in the direct-Z_T DGP;
+4. direct-Z_T trajectory record schema, common-randomness coupling and independent stream namespace;
+5. exact composite rule set, event times/suborders and same-time conflicting-write validation;
+6. K1–K7 source constructors, evidence cutoffs, token-scope verifier and canonical P_tau result contract;
+7. observation/missingness model and Analyzer-side theta_T point-recovery/abstention criteria;
+8. the independent Need_preZ Layer B value-relevance specification.
+
+No code should be written to guess these fields or silently resolve these design choices.
+
+### 7.2 Ordered implementation sequence, if separately authorized
+
+**Step A — Shared types and axis-neutral kernels**  
+File: `03_EXPERIMENTS/C10-S/harness/c10s_synthetic_components.py`
+- add a distinct `Z_T` potential axis to the shared structural snapshot/delta types and validators;
+- preserve D2 axis-Z and g_A axis-vector public contracts and outputs;
+- extract the trajectory selection/execution algorithm into a pure helper with typed potential identity;
+- retain the current D2 trajectory generator as a compatibility wrapper;
+- add direct-Z_T-specific structural, Reach and trajectory records without D2/g_A key aliases.
+
+**Step B — Direct structural/accessibility pipeline**  
+New file: `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_pipeline.py`
+- typed cluster assignment, potential-arm and common-R identities;
+- evidence-backed K1–K7 verifier and canonical deterministic binary P_tau evaluator;
+- derived U_tau/P_tau → T_acc membership;
+- direct structural-potential construction and delta evaluation;
+- direct Reach wrapper over the shared StructuralReachabilityEngine;
+- direct trajectory wrapper over the extracted common helper;
+- fail-closed cluster, arm-diff, evidence, support and identity validation.
+
+**Step C — Composite EventHistory**  
+File: `03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py`
+- extend trajectory-axis validation with `Z_T`;
+- add a separate direct-Z_T EventHistory generator;
+- select common D2-stage rules plus direct-Z_T trajectory rules in one explicit composite path;
+- exclude G_A/G_M from the primary direct-Z_T path;
+- bind the same D2 stage, initial FunctionalState and ENABLED/request processes across paired arms;
+- require explicit suborder for same-time writes to the same state field;
+- leave existing D2 and g_A generators unchanged.
+
+**Step D — Direct attribution and estimator boundaries**  
+New files:
+- `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_accessibility_value_bridge.py`;
+- `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_estimator.py`.
+
+The oracle bridge consumes paired direct-Z_T structural/P_tau/T_acc, Reach, trajectory, EventHistory and V_CONT truth and returns bounded positive/adverse/null/NOT_IDENTIFIED classifications. The estimator consumes only realized cluster assignment, p_c, observed member outcomes, q_X aggregation and the frozen observation regime. It must not receive truth, unassigned potential outcomes, hidden DGP mechanisms or common random draws.
+
+**Step E — Direct DGP fixtures and tests**  
+New files:
+- `03_EXPERIMENTS/C10-S/harness/direct_zt_calibration_dgp.py`;
+- `03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_*.py`.
+
+Build direct-Z_T positive, negative, null and alternative-path fixtures under new identities, reusing only compatible baseline world components. Test structural first stage, cluster isolation, arm invariance, composite EventHistory, downstream failure possibilities, B1 treatment blindness, q_X/cluster estimator correctness, Analyzer information firewall and abstention. Do not reuse the historical theta_A assignment bank or seeds.
+
+**Step F — Workflow integration after code review**  
+File: `.github/workflows/c10-s-focal-harness-tests.yml`.
+Add the direct-Z_T test modules only after implementation review and explicit authorization for technical validation. GitHub Actions remains the preferred execution environment under the main governance README. Workflow inclusion is not dispatch authorization; no run is authorized by this plan.
+
+### 7.3 Preservation gate
+
+Before any implementation can be accepted, regression evidence must show:
+- unchanged D2 and g_A public contracts, outputs and historical identities;
+- no direct-Z_T potential key or assignment converted into D2-Z or g_A;
+- exact paired common D2 stage and exogenous processes;
+- direct-Z_T trajectory effects only through the declared composite EventHistory mechanism;
+- no assignment/P_tau/T_acc/Reach shortcut into B1;
+- V_CONT continues to operationalize only the admission-continuity dimension of TGCV Value;
+- `theta_T(q_X)` remains distinct from `theta_A` and from any package-effect estimand.
+
+### 7.4 Authorization boundary
+
+This is an implementation plan only. The user has not yet authorized implementation. No source code, tests, fixtures, DGP/data, calibration, assignments, roster or workflow dispatch has been created or executed. A separate explicit implementation authorization is required; scientific execution requires its own protocol freeze and explicit authorization.
