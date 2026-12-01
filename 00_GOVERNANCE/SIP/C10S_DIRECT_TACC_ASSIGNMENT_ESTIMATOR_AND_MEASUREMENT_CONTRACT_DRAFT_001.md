@@ -410,7 +410,7 @@ Added `c10s_direct_zt_need_pre_z.py` and an evaluator-only census to the integra
 - explicit inclusion → 1; explicit exclusion in a closed B1-service scope → 0; explicit semantic indeterminacy → ?;
 - omission, invalid identity, digest mismatch, package mismatch or post-Z stipulation is a materialization block, not truth=? or truth=0;
 - no stochastic Need generator and no derivation from ENABLED, compatibility, P_tau, Z_T, Reach, trajectory, installation, requests or outcomes;
-- complete census coverage and binary truth=1/0 support under DEC-C10-095/096;
+- complete pre-Z stipulation coverage for the direct-Z_T target context; DEC-C10-096 binary truth=1/0 support is applied only to the separately designated validation cohort, not imposed on the causal target roster;
 - evaluator-only visibility; the primary q_X estimator remains all-unit and does not receive or condition on Need.
 
 The census is now part of the content-addressed DGP parameterization manifest. The separate E1/E2 observable evidence/adjudication package is not yet materialized. The user-accepted two-layer reporting direction remains in force as a design direction, but the Layer-B value-relevance estimand and post-seal evaluator procedure still require formal reconciliation with DEC-C10-095…103 before implementation. Until then, Layer A may support a bounded causal effect on V_CONT; stronger per-unit baseline-purpose attribution remains conditional. Need=0 is not negative Value; Need=? is not imputed.
