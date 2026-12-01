@@ -496,3 +496,53 @@ D5.2-S permits the randomized structural intervention to identify its total effe
 **Disposition:** `DIRECT_ZT_REACH_INTERFACE_DESIGN_RECORDED / SOURCE_COVERAGE_NOT_PASS / D5_2_S_ATTRIBUTION_CONDITIONAL / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 15. Formal predicate semantics and paired-world contract reconciliation
+
+A cross-check against the canonical `02_LITERATURE/TGCV_CONTRIBUTION_FORMALIZATION_GATE_v0.1.md` found one material semantic issue in the direct-Z_T draft family: the phrase “tri-state P_tau” could be read as changing TGCV's formal binary predicate into a three-valued truth function. That is not permitted by the canonical formalization.
+
+The assignment/estimator contract §13 and field dictionary §2.9 now distinguish:
+- binary predicate truth `P_tau_value ∈ {0,1});
+- evidence status `ESTABLISHED_TRUE / ESTABLISHED_FALSE / UNRESOLVED`;
+- no predicate value emitted when evidence is unresolved and no established FALSE leaf already determines the conjunction.
+
+The manifest §11 aligns its previous “tri-state conjunction” shorthand to this rule. Candidate membership in frozen `U_tau` is a domain guard, not an eighth predicate leaf. K1–K7 are evidence-bearing projections of canonical `S_t,C_t,L,tau`; the evaluator must not receive the assignment label or downstream outcomes.
+
+### 15.1 Paired positive-support rule
+
+The primary `q_X) must be frozen before assignment from units whose K1–K6 conditions are established TRUE and for which both entitlement versions are well-defined. This is a pre-treatment support definition, not post-treatment selection and not a Need_preZ filter. For every unit in that q_X:
+- arm 0: K7 is established FALSE from confirmed absence of a valid scoped entitlement; `P_tau(0)=0);
+- arm 1: K7 is established TRUE from a valid scoped entitlement; `P_tau(1)=1).
+
+If entitlement evidence is unresolved, structural preflight fails; do not coerce it to either Boolean. The target q_X is not altered after outcomes are observed.
+
+### 15.2 Claim-request/attempt distinction
+
+The common ex-ante calendar is a shared **claim-request schedule**, not a requirement that a resource-consuming deployment attempt occur in both arms. The same exogenous claim request is emitted at the same scheduled time in both potential worlds. The entitlement adjudicator denies it in arm 0 and may accept it in arm 1. Actual deployment attempt/install events follow only an accepted claim and are downstream arm-specific events.
+
+This preserves assignment-independent request generation without artificially forcing deployment realization in the control arm.
+
+### 15.3 Assignment probability correction
+
+The assignment/estimator contract §3.1 now agrees with the manifest: `p_i=0.5` is a candidate only, not a frozen parameter. Final randomization unit, strata, probabilities, replicate structure and variance procedure remain open.
+
+### 15.4 Coverage status after reconciliation
+
+| Item | Status |
+|---|---|
+| Canonical binary P_tau truth | SEMANTICALLY ALIGNED; evaluator absent |
+| Evidence-level unresolved status | SEPARATED FROM P_tau TRUTH; source evidence still incomplete |
+| Candidate membership guard | SEPARATED FROM K1–K7 |
+| S/C/L ownership map | PROPOSED; exact source-level evidence binding incomplete |
+| Assignment-blind predicate input | SPECIFIED; not implemented or tested |
+| Primary q_X positive support | PRE-TREATMENT RULE SPECIFIED; actual support/evidence unverified |
+| Identical claim-request calendar | SEMANTICALLY DEFINED; constructor/verifier absent |
+| Actual deployment attempt | CORRECTLY DOWNSTREAM; event adapter absent |
+| Assignment probability | p_i=0.5 CANDIDATE ONLY; final design open |
+
+**Next operation:** perform a source-evidence binding audit for each K1–K7 leaf and the shared claim-request schedule. For each required evidence item, identify an existing canonical source field/artifact or mark it genuinely absent; do not invent evidence, create a new DGP, or implement a verifier yet.
+
+**Disposition:** `P_TAU_BINARY_SEMANTICS_RECONCILED / CLAIM_REQUEST_CALENDAR_CLARIFIED / SOURCE_EVIDENCE_BINDING_AUDIT_NEXT / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this reconciliation.
