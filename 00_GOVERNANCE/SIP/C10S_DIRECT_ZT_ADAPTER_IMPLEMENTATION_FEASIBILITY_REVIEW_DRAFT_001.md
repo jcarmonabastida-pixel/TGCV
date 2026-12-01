@@ -1,10 +1,10 @@
 # C10-S — Direct-Z_T Adapter Implementation Feasibility Review (Draft 001)
 
-**Status:** READ-ONLY SOURCE REVIEW / DESIGN RECOMMENDATION — NOT IMPLEMENTED, NOT FROZEN  
+**Status:** POST-IMPLEMENTATION READINESS RECONCILIATION — TECHNICAL CONTRACT SUITE PASS; SCIENTIFIC PREPARATION OPEN  
 **Date:** 2026-12-01  
 **Branch:** research/c10-s-accessibility-value-prototype  
 **Scope:** exact code compatibility and minimum file-by-file implementation boundary for direct randomized Z_T.  
-**At review time:** no code, tests, fixtures, DGP/data, calibration, assignments, roster or workflow dispatch had been created or run. Subsequent implementation progress is recorded in §7.5.
+**Historical baseline:** the initial source review preceded implementation. The subsequent implementation and technical-validation state is recorded in §§7.5 and 10; the integrated readiness disposition is now recorded in §11.
 
 ## 1. Finding
 
@@ -424,3 +424,104 @@ Accordingly, the adapter establishes that a supplied, versioned graph and authen
 Bind the graph projection to the exact generated `SyntheticWorldBundle` identity and inspect the Generator's structural/potential function inputs against the graph. The materialization check must fail if any resource, shared state, function dependency or cross-unit transmission path used by the Generator is absent from the graph. Keep graph truth in the Generator/Evaluator domain and do not expose hidden graph truth or parameters to the Analyzer. This work may use technical fixtures and source-level conformance checks only; it must not generate the experiment-level roster, assignments, calibration worlds or confirmatory data.
 
 C10 remains OPEN. No scientific claim is upgraded.
+
+## 11. Integrated readiness assessment — direct Z_T experiment (2026-12-01)
+
+**Purpose:** reconcile the implemented direct-Z_T software with the scientific requirements still needed before calibration and confirmatory execution. This section is the current operational synthesis of this review. Earlier source-review findings in §§1–6 and earlier "not implemented" statements in the pre-implementation audits describe their historical inspection point; they must not be read as the current code inventory. They remain relevant where they identify semantic or evidence gaps that implementation tests have not closed.
+
+### 11.1 Current verified technical baseline
+
+Current research-branch head: `2b4a07e4aabc3e5f31b4a2e3aff0055e2a31631a`.
+
+The exact integrated GitHub Actions run [46716176046](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46716176046) checked out this commit and ran the same 24-module allowlist in primary and clean-replay materializations:
+
+- primary: **426 tests passed**;
+- clean replay: **426 tests passed**;
+- primary/replay source materializations: exact tree equivalence asserted;
+- primary and replay elapsed test time: approximately 15.4–15.5 seconds;
+- scientific DGP generation, calibration, experiment-level roster, scientific assignment and confirmatory execution: **not performed**.
+
+The push-triggered `theta_A` confirmatory workflow [46716175895](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46716175895) ran only its registration job; all experiment, identity-verification and result-sealing jobs were skipped. The read-only technical-validation workflow [46716175943](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46716175943) also registered only; its preflight was skipped. These are not direct-Z_T scientific runs and do not authorize one.
+
+### 11.2 Component readiness matrix
+
+| Component | Current state | What is established | Remaining scientific requirement |
+|---|---|---|---|
+| Direct treatment identity and assignment primitive | IMPLEMENTED / TECHNICALLY TESTED | Separate Z_T potential identity; deterministic cluster assignment primitive; R_assign domain separation; roster binding | Freeze the actual randomization unit, strata, p_c, number of clusters, replicate structure and seed procedure |
+| K1–K7 / P_tau / T_acc | IMPLEMENTED AS A TECHNICAL ADAPTER / SEMANTIC SOURCE CLOSURE OPEN | Outcome- and assignment-label-blind conjunction of K1–K6 evidence states with separately derived K7; unresolved evidence is not coerced to FALSE; T_acc is derived and then projected into the U atom snapshot | Bind every leaf to the canonical S/C/L/analytical-level fields and to DGP-generated, independently auditable evidence; verify K4 authorization and K7 claim entitlement are separate authorities/consumers; do not treat a digest or fixture Boolean as factual evidence by itself |
+| Structural delta and Reach | IMPLEMENTED / TECHNICALLY TESTED | Z_T axis, exact potential identity, retained Reach source snapshot, T_acc-to-Reach membership checks | Demonstrate the source mapping and complete DGP-to-harness fidelity; no need to rebuild the delta or Reach engines |
+| Trajectory | IMPLEMENTED / TECHNICALLY TESTED | Direct-Z_T trajectory identity, common-R and cluster/roster binding; existing trajectory algorithm reused | Freeze the common-R coupling and trajectory configuration as part of the DGP protocol |
+| Deployment opportunity and controller | IMPLEMENTED AS A TECHNICAL GENERATOR / FIXTURE-VALIDATED | Common request/attempt schedule; arm-specific claimability; downstream install/configuration/activation/controller states; failure and adverse outcomes remain possible | Materialize the actual opportunity, resource and authority state from the direct DGP; verify no hidden capacity, privilege, authorization, priority or support co-intervention |
+| Composite EventHistory and B1 | IMPLEMENTED / TECHNICALLY TESTED | Common D2 rules plus direct deployment/controller events; trajectory cannot directly write admission; legacy D2/g_A paths remain separate | Freeze exact temporal grid, horizon, K and observation regime; ensure the actual generated state history, not only fixture histories, satisfies the contract |
+| Evaluator truth `theta_T(q_X)` | IMPLEMENTED / TECHNICALLY TESTED | Paired EventHistory truth, q_X weighting over the complete target support; no Need_preZ filtering | Bind to the actual generated target population and freeze the estimand/version and truth firewall |
+| Observed-data q_X / S3 path | PARTIALLY IMPLEMENTED | Assigned-arm-only projection; restricted q_X cluster mass; ideal-perfect-complete point path; uncalibrated imperfect S3 abstains | Freeze the ideal/complete observation assumption for the bounded synthetic benchmark, or separately calibrate a measurement model; Gate 131 does not currently support point identification under imperfect S3 |
+| Horvitz–Thompson estimator | POINT ESTIMATOR IMPLEMENTED / VARIANCE OPEN | Cluster-level HT accumulation consumes assignment and preweighted observed outcome mass, not oracle truth | Specify and validate a design-matched variance/interval estimator and Analyzer recovery/abstention criteria |
+| Interference graph and cluster partition | GRAPH ADAPTER IMPLEMENTED / DGP FIDELITY OPEN | Versioned graph v2 validates declared nodes, edges, routes, coverage and derives a conservative partition; incomplete/unknown paths fail closed | The graph is still supplied as a declaration/fixture; it is not emitted from, or proven complete against, the executable SyntheticWorldBundle/Generator dependencies |
+| End-to-end causal chain | IMPLEMENTED AS A SOFTWARE-CONTRACT TEST | Positive, null/no-attempt, adverse-controller and alternative-path cases traverse the direct chain; positive fixture reaches observed HT boundary | Build the experiment-level DGP/world orchestrator and calibrate operating characteristics; the test fixture is not the experiment |
+| Value interpretation | BOUNDED / TWO-LAYER GATE OPEN | V_CONT is explicitly the admission-continuity dimension; Gate 154 excludes PROFILE exposure from the temporal score | Complete the formal Layer B Need_preZ purpose-aligned estimand decision before making a population-wide Value-attribution statement |
+
+### 11.3 Critical distinction: code-level P_tau exists; DGP-grounded P_tau is not yet demonstrated
+
+The current `c10s_direct_zt_pipeline.py` now implements `evaluate_direct_zt_accessibility`. It combines the six invariant K1–K6 evidence states with the separately verified K7 entitlement state, preserves unresolved evidence, and derives `T_acc` membership. The direct structural potential then projects that membership into the U component and computes `Delta T_acc`. This is a real implementation advance beyond the earlier read-only source audit.
+
+However, the function receives typed condition/evidence records. Its current technical validation does not, by itself, prove that every record is generated from the exact canonical S/C/L state and the executable DGP, or that each evidence source is authoritative and complete. In particular:
+
+- K1–K6 records carry state, source reference, version and digest; source-to-field materialization and truth/evidence separation still need to be established by the DGP builder.
+- K7 validation checks the typed entitlement assertions and forbidden grants; the synthetic experiment still needs a frozen, internally generated issuer/registry process and explicit non-overlap with K4 installation authorization.
+- The canonical mapping is not accepted merely because the same K1–K7 conjunction is represented in code. The exact bounded `U_tau`, analytical level, candidate guard and S/C/L field ownership must be frozen and shown to generate those leaves independently of outcomes.
+
+Therefore the correct status is **technical predicate adapter implemented; source-grounded predicate and DGP materialization fidelity open**. Do not revert to the obsolete statement that no P_tau code exists, and do not upgrade this technical implementation to a scientific identification PASS.
+
+### 11.4 Principal remaining blockers, in dependency order
+
+**B1 — DGP-to-graph and world fidelity (critical).** The current `SyntheticWorldBundle` binds unit baselines, D2 potentials, q_X and roster digest, but it does not itself materialize the deployment-opportunity/resource-allocation/exposure graph used by the direct-Z_T isolation adapter. The graph adapter proves consistency of the supplied graph; it does not prove that the Generator omitted no shared resource, dependency, mutable state, agent, queue, operator, channel or transmission route. Bind a DGP-derived graph/resource manifest to the exact world and roster identities, derive the cluster partition from that manifest, and fail closed on incomplete function/dependency coverage. Keep this narrowly scoped to the synthetic DGP; do not generalize it into a real-world platform or a generic TGCV graph product.
+
+**B2 — Source-grounded K1–K7 and intervention isolation (critical).** Materialize the pre-Z invariant conditions, the pre-existing opportunity and the claim-only K7 contrast from the same frozen DGP. Verify K4 install authorization is invariant and independently consumed by the installer, while K7 is consumed only by the scheduler for claimability. Prove that K7 adds no compute, storage, network, staff, authorization, privilege, priority, capacity or operational support. The positive-support pair must vary K7 alone; if another material component changes, classify the result as a package effect or NOT_IDENTIFIED, not isolated accessibility attribution.
+
+**B3 — One experiment-level DGP orchestrator (critical).** The current end-to-end test constructs deterministic software fixtures. A separate, versioned direct-Z_T DGP builder/runner is still required to materialize, from frozen parameters and new identities: the finite target population and q_X; baseline S/C/L and K1–K6 evidence; opportunity and K7 potential evidence; DGP-derived graph/cluster roster; paired potential arms; common-R; Reach and trajectories; deployment/controller realizations; EventHistory/B1/V_CONT; evaluator truth; and the assigned-arm observation path. It must not reuse the historical theta_A roster, seed bank or truth identities. This is the point at which the executable Generator becomes the experiment rather than a hand-assembled test fixture.
+
+**B4 — Statistical design and estimator completion (critical before calibration).** Freeze the cluster-level assignment design, probabilities, any strata, cluster count/target support, independent replicate identities and seed commitment. Complete the variance/interval estimator for the actual design, then freeze Analyzer point-recovery, coverage, type-I error, power/sign-recovery and NOT_IDENTIFIED rules. The implemented HT point estimate is not enough for scientific inference without its uncertainty procedure.
+
+**B5 — Measurement contract (bounded primary route available).** The current observed-data point path deliberately supports only `IDEAL_PERFECT_COMPLETE`. The efficient route is to use this as an explicit synthetic measurement assumption for the first bounded benchmark, if accepted in the protocol, rather than delaying the causal design to invent an unvalidated imperfect-S3 model. Report this limitation plainly. If imperfect S3 is required for the scientific claim, Gate 131 becomes a separate blocker and needs its own calibration/authorization.
+
+**B6 — Value-relevance Layer B (critical for the stronger Value wording, not for estimating the all-unit V_CONT effect).** Preserve primary `theta_T(q_X)` over the full ex-ante causal population with no Need_preZ filtering or adjustment. The separately proposed `Need_preZ=1` purpose-aligned estimand requires a formal research-branch Decision Record/amendment compatible with DEC-C10-095…103, its own ex-ante `q_X^+`, support and reporting rules. Until then, a positive primary result can be described as a causal effect on the measured V_CONT admission-continuity dimension; the stronger claim that this is a contribution to the valued baseline purpose remains conditional. Need_preZ=0 is not negative Value; Need_preZ=? is indeterminate.
+
+### 11.5 Minimum path to calibration and scientific execution
+
+Do not rebuild the implemented pipeline. Proceed through these bounded work packages:
+
+1. **Close B1+B2 in one source-grounded DGP contract:** bind the graph projection to the exact generated world; materialize resource/opportunity and dependency evidence; map K1–K7 to S/C/L; prove K4/K7 separation and the single-field K7 intervention. Reuse the current graph v2, roster verifier, P_tau adapter and assignment preflight.
+2. **Build the direct-Z_T DGP orchestrator:** compose existing functions into one deterministic, versioned builder for calibration worlds and paired potential outcomes. Keep Generator/Evaluator truth separate from Analyzer-visible assigned-arm observations. Include positive, exact-null, adverse, no-first-stage/support-failure and direct/co-intervention scenarios. Do not reuse theta_A calibration DGP as if it were the direct experiment.
+3. **Freeze the statistical and measurement protocol:** select the cluster randomization probabilities/strata/replicates, variance procedure, ideal-complete observation assumption (or a separately calibrated S3 model), target q_X and runtime limits. Keep the primary all-unit estimand separate from the formal Layer B Value-relevance decision.
+4. **Calibration only after explicit authorization:** evaluate operating characteristics against evaluator truth across the pre-specified scenario family; tune N/replicates/runtime against predeclared precision, false-positive, coverage and power criteria, not to manufacture a positive effect. Calibration outputs and selected configuration must be frozen and replayable.
+5. **Design freeze and separate scientific-execution authorization:** seal code/configuration/inputs/hashes, exact roster-generation rule, assignment design, analysis plan, thresholds, missingness and abstention rules. Then request explicit authorization for the confirmatory synthetic run. Do not use the historical theta_A execution exception.
+
+### 11.6 Reuse and scope controls
+
+Already implemented and not to be rebuilt: direct-Z_T typed potential identities; cluster randomization primitive; P_tau/K1–K7 technical adapter; structural delta and Reach adapter; trajectory adapter; deployment/controller potential generator; composite EventHistory; evaluator-only V_CONT truth bridge; assigned-arm S3/q_X weighting; HT point estimator; graph-v2 partition adapter; end-to-end software-contract tests.
+
+Do not reopen: the accepted V_CONT construct, Gate 128 ordinal direction, Gate 154 admission-only temporal scope, the distinction between `theta_A` and direct `theta_T`, or the existing D2/g_A pipelines. Do not add a mediation estimator merely to claim the randomized total effect under D5.2-S; Reach and trajectory remain mechanism diagnostics. Do not create a real-world migration case or general-purpose interference platform for this experiment.
+
+### 11.7 Current readiness disposition
+
+`DIRECT_ZT_SOFTWARE_CONTRACTS=PASS (426/426 PRIMARY + 426/426 REPLAY)`
+
+`DIRECT_ZT_DGP_SOURCE_FIDELITY=OPEN`
+
+`DIRECT_ZT_ISOLATION_AND_K1_K7_EVIDENCE=OPEN`
+
+`DIRECT_ZT_EXPERIMENT_DGP_ORCHESTRATOR=NOT MATERIALIZED`
+
+`DIRECT_ZT_RANDOMIZATION_VARIANCE_PROTOCOL=OPEN`
+
+`DIRECT_ZT_MEASUREMENT=IDEAL_COMPLETE_PATH_IMPLEMENTED; PROTOCOL_ACCEPTANCE_PENDING`
+
+`DIRECT_ZT_VALUE_RELEVANCE_LAYER_B=FORMAL_DECISION_PENDING`
+
+`DIRECT_ZT_CALIBRATION=NOT STARTED / NOT AUTHORIZED`
+
+`DIRECT_ZT_SCIENTIFIC_EXECUTION=NOT AUTHORIZED`
+
+**Overall:** `TECHNICAL_PIPELINE_READY_FOR_DGP_FIDELITY_CLOSURE / NOT_YET_READY_FOR_CALIBRATION / NOT_AUTHORIZED_FOR_SCIENTIFIC_EXECUTION`.
+
+This assessment supersedes earlier pre-implementation status wording only for the current branch code inventory. It does not amend DEC-C10-095…103, freeze the protocol, modify main/RMA/Matrix/traceability/STATUS, authorize calibration or scientific execution, or change C10's OPEN status.
