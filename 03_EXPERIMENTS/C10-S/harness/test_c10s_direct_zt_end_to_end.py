@@ -753,6 +753,10 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
         self.assertEqual(observed.measurement_status, "POINT_IDENTIFIED_UNDER_IDEAL_COMPLETE_S3")
+        self.assertEqual(observed.measurement_mode, "IDEAL_PERFECT_COMPLETE")
+        self.assertEqual(observed.monitor_kernel_sha256, monitor.joint_kernel_sha256)
+        self.assertEqual(observed.observation_seed_commitment_sha256, hashlib.sha256(bytes.fromhex("cd" * 32)).hexdigest())
+        self.assertEqual(observed.interval_grid_sha256, digest(experiment.interval_grid))
         imperfect_observed = estimate_direct_zt_observed_arm(
             experiment=experiment, assignments=assignments,
             monitor_config=replace(monitor, measurement_mode="IMPERFECT_UNCALIBRATED"),
@@ -763,6 +767,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertIsNone(imperfect_observed.estimate)
         self.assertEqual(imperfect_observed.weighted_cluster_contributions, ())
         self.assertEqual(imperfect_observed.measurement_status, "MEASUREMENT_INDETERMINATE")
+        self.assertEqual(imperfect_observed.measurement_mode, "IMPERFECT_UNCALIBRATED")
         self.assertTrue(imperfect_observed.measurement_abstention_reason)
 
         bad_grid_plan = replace(
