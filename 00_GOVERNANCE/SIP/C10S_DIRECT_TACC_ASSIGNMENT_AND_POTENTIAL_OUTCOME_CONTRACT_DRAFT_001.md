@@ -258,3 +258,43 @@ It does not change canonical TGCV ontology, RMA v3.38, Evidence→Claim Matrix v
 `claim_promotion_authorized=false`
 
 **Recommended next operation:** perform a read-only semantic-binding review of G2-T1 and the functional-history input contract. Resolve whether `TAU-FOCAL` is a valid derived representation of canonical `T_acc` and whether the existing downstream history generator can consume a direct-intervention trajectory without G_A semantics. Only then should implementation requirements be frozen.
+
+
+## 12. Paired-potential schema reconciliation addendum
+
+**Purpose:** reconcile the paired-potential contract with the later two-arm manifest without creating a second contract or freezing still-open design choices.
+
+### 12.1 One shared request/attempt schedule, not asymmetric arm fields
+
+The two-arm manifest currently places `t_deployment_attempt` only in the `arm_1` schema, although the assignment and structural specifications require the same exogenous request/attempt schedule in both potential worlds. This is a schema asymmetry, not a permitted treatment difference.
+
+The canonical paired record must therefore hold the following in the shared `unit_baseline` / common-process record, referenced identically by both arms:
+
+- `deployment_request_schedule_id/version`;
+- `scheduled_request_time` and, where distinct, `scheduled_attempt_opportunity_time`;
+- `R_common` identity/fingerprint governing request and attempt generation;
+- the pre-specified attempt-generation rule and its version.
+
+Both `arm_0` and `arm_1` must reference the same schedule identity, time coordinates, rule version and common-randomness fingerprint. The predicate evaluation time `t_P` must precede the common scheduled deployment-attempt opportunity.
+
+The schedule/opportunity is not the same object as downstream realization. The actual claim result (accepted/rejected), receipt, installation, configuration, activation and controller operation remain arm-specific downstream events. The entitlement may change whether the common request is claimable; it must not change the request/attempt propensity, timing, resource allocation or exogenous draw. Any model in which `Z_T` changes whether or when the request/attempt is generated fails the isolation gate.
+
+If the implementation distinguishes a scheduled attempt opportunity from an actual attempt event, it must name and type both separately. It must not place an arm-specific actual event timestamp into only one potential-arm schema while describing the schedule as common.
+
+### 12.2 Assignment probability remains a design recommendation, not a frozen parameter
+
+The later estimator contract recommends independent Bernoulli assignment with `p_i=0.5`, but the original assignment/potential contract leaves the final randomization unit, strata, seed commitment, replicate count and variance procedure open. The paired-potential schema may carry the proposed probability field, but its status must remain `PROPOSED_NOT_FROZEN` until the assignment design is approved and frozen. The manifest must not turn a recommended value into an accepted execution parameter by repetition.
+
+`R_assign` remains distinct from `R_common`: the former generates the realized randomized assignment; the latter pairs the potential request/attempt/controller processes. No historical `theta_A` seed, identity or roster is reusable.
+
+### 12.3 Reconciliation disposition
+
+- The paired-potential contract remains the parent design contract; the two-arm manifest is its field-level instantiation, not a competing estimand or a new treatment definition.
+- Shared baseline, `q_X), `R_common`, both potential arms, evaluator-only `theta_T_truth`, and observed-arm `theta_T_hat` remain as already specified.
+- The common request/attempt schedule must be represented once and referenced by both arms; the manifest's current arm asymmetry is a schema defect to correct before schema freeze.
+- `p_i=0.5` remains the recommended candidate until the assignment protocol is formally frozen.
+- This addendum does not close G2-T1 (canonical `F(S,C,L)` to `P_tau) mapping, G2-T4 (direct-Z_T downstream compatibility), the Need_preZ/Value-relevance gate, or any other open gate.
+
+**Disposition:** `PAIRED_POTENTIAL_CONTRACT_RECONCILED_WITH_MANIFEST / COMMON_REQUEST_ATTEMPT_SCHEDULE_REQUIRED / ASSIGNMENT_PROBABILITY_NOT_FROZEN / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
