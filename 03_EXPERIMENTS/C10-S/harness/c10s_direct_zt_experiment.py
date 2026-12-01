@@ -34,6 +34,10 @@ from c10s_direct_zt_dgp_sources import (
 from c10s_functional_history import (
     FunctionalHistoryDGPConfig, FunctionalHistoryRule, generate_direct_zt_event_history_potentials,
 )
+from c10s_direct_zt_need_pre_z import (
+    DirectZTNeedPreZStipulation, DirectZTNeedPreZTruthCensus,
+    build_direct_zt_need_pre_z_census,
+)
 from c10s_direct_zt_value_bridge import (
     DirectZTAttributionBridgeResult, DirectZTValueTruthBundle,
     compute_direct_zt_vcont_truth, evaluate_direct_zt_value_attribution,
@@ -68,6 +72,7 @@ class DirectZTExperimentPlan:
     world: SyntheticWorldBundle
     design: DirectZTDesignContract
     source_configuration: DirectZTSourceConfiguration
+    need_pre_z_stipulations: tuple[DirectZTNeedPreZStipulation, ...]
     issuer_id: str
     issuer_hmac_key: bytes
     evidence_issued_at: str
@@ -105,6 +110,7 @@ class DirectZTExperimentRun:
     interval_grid: IntervalGrid
     source_materialization: DirectZTSourceMaterialization
     roster_build: DirectZTRosterBuildResult
+    need_pre_z_census: DirectZTNeedPreZTruthCensus
     accessibility_pairs_by_cluster: Mapping[str, DirectZTAccessibilityPairResult]
     structural_potentials: Mapping[tuple[str, str, int], DirectZTStructuralPotential]
     reach_potentials: Mapping[tuple[str, str, int, str], DirectZTReachPotential]
@@ -219,6 +225,18 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
     for unit_id, stage in plan.common_d2_stage_by_unit.items():
         if stage.unit_id != unit_id:
             raise ContractError("common D2 background identity differs from service-unit identity")
+
+    package_by_service_unit = {
+        row.service_unit_id: (row.package_id, row.package_version)
+        for row in plan.source_configuration.unit_sources
+    }
+    need_pre_z_census = build_direct_zt_need_pre_z_census(
+        census_id=f"{design.design_id}:NEED-PREZ-CENSUS",
+        census_version=design.design_version,
+        stipulations=plan.need_pre_z_stipulations,
+        package_by_service_unit=package_by_service_unit,
+        randomization_at=plan.source_configuration.randomization_at,
+    )
 
     materialization = materialize_direct_zt_sources(world, plan.source_configuration)
     roster_build = build_direct_zt_cluster_roster(
@@ -346,7 +364,7 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         functional_rules=plan.attribution_rules,
     )
     return DirectZTExperimentRun(
-        world, plan.interval_grid, materialization, roster_build,
+        world, plan.interval_grid, materialization, roster_build, need_pre_z_census,
         accessibility_pairs, structural, reach, trajectories, deployment,
         histories, truth, attribution,
     )
