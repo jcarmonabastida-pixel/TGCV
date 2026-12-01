@@ -17,6 +17,7 @@ from c10s_functional_history import (
     DirectZTDeploymentRealizationPotential, DirectZTTrajectoryPotential,
     validate_direct_zt_deployment_pair,
 )
+from c10s_direct_zt_isolation_evidence import verify_direct_zt_roster_isolation
 from c10s_synthetic_components import (
     ContractError,
     D2ReachGenerationConfig,
@@ -282,14 +283,27 @@ def generate_direct_zt_cluster_assignments(
     config: DirectZTRandomizationConfig,
     cluster_roster: DirectZTClusterRosterManifest,
     seed_material: str,
+    isolation_evidence_by_ref: dict[str, bytes],
+    trusted_isolation_issuers: dict[str, frozenset[str]],
+    authenticate_isolation_evidence,
+    isolation_verification_time,
 ) -> tuple[DirectZTClusterAssignment, ...]:
-    """Materialize one independent Bernoulli Z_T assignment per verified cluster.
+    """Materialize cluster assignments only after content-level isolation verification.
 
     This is a technical assignment primitive, not an experiment runner. It
     creates no roster, potential outcomes, observations or scientific result.
-    The roster must already carry evidence for exact q_X coverage and
-    no-between-cluster interference. No assignment is produced from a bare map.
+    A declared ESTABLISHED flag is insufficient: every referenced evidence
+    object must be present, digest-valid, trusted, authenticated, current and
+    bound to the exact q_X membership, opportunities, resource manifests and
+    interference-cluster set. Any failure aborts before the first assignment.
     """
+    verify_direct_zt_roster_isolation(
+        cluster_roster,
+        evidence_by_ref=isolation_evidence_by_ref,
+        trusted_issuers=trusted_isolation_issuers,
+        authenticate=authenticate_isolation_evidence,
+        as_of=isolation_verification_time,
+    )
     config.validate(cluster_roster, seed_material=seed_material)
     cluster_members_by_id = cluster_roster.cluster_members_by_id
     probabilities = dict(config.probability_by_cluster)
