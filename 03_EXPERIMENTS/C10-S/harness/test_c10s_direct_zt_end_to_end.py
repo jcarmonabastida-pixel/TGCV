@@ -1,0 +1,503 @@
+"""Integrated direct-Z_T causal-chain contract tests.
+
+Deterministic software-contract fixtures only; this module is not a confirmatory
+DGP runner. It exercises P_tau -> Delta T_acc -> Reach -> trajectory ->
+deployment/controller -> B1 EventHistory -> V_CONT truth -> attribution, and
+the assigned-arm S3 -> q_X -> HT observation boundary.
+"""
+from __future__ import annotations
+
+import hashlib
+import unittest
+from decimal import Decimal
+
+from c10s_synthetic_components import (
+    ContractError, D2PotentialStage, D2ReachGenerationConfig,
+    D2ReachRouteTemplate, D2ReachStepTemplate, EvidenceStateSnapshot,
+    FunctionalState, IntervalGrid, StructuralAtom, StructuralRoute,
+    StructuralRouteStep, StructuralSnapshot, StructuralTransformation,
+    TransformationalStateSnapshot, SyntheticWorldBuilder, digest,
+)
+from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
+from theta_a_interval_observation import (
+    IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
+    interval_truth_sequence, summarize_interval_truth_path,
+)
+from c10s_direct_zt_pipeline import (
+    PTAU_BASELINE_CONDITION_IDS, DirectZTArmEntitlementEvidence,
+    DirectZTClusterRosterManifest, DirectZTConditionEvidence,
+    DirectZTDesignContract, DirectZTDeploymentGenerationConfig,
+    DirectZTInterferenceCluster, DirectZTRandomizationConfig,
+    DirectZTTrajectoryGenerationConfig, build_direct_zt_potential_key,
+    build_direct_zt_post_structural_snapshot,
+    evaluate_direct_zt_accessibility_pair, evaluate_direct_zt_reach,
+    evaluate_direct_zt_structural_potential, evaluate_direct_zt_trajectory,
+    generate_direct_zt_cluster_assignments,
+    generate_direct_zt_cluster_deployment_potentials,
+)
+from c10s_functional_history import (
+    FunctionalHistoryDGPConfig, FunctionalHistoryRule,
+    generate_direct_zt_event_history_potentials,
+)
+from c10s_direct_zt_value_bridge import (
+    compute_direct_zt_vcont_truth, evaluate_direct_zt_value_attribution,
+)
+from c10s_direct_zt_qx_weighting import (
+    project_direct_zt_assigned_interval_s3_observations,
+    build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
+)
+from c10s_direct_zt_estimator import estimate_direct_zt_theta_t_ht
+
+
+class DirectZTEndToEndCausalChainTests(unittest.TestCase):
+    DESIGN_ID = "DIRECT-ZT-E2E"
+    DESIGN_VERSION = "001"
+    CLUSTER_ID = "CLUSTER-1"
+    TRANSFORMATION_ID = "TAU-FOCAL"
+    TARGET_STATE = "TARGET-1"
+    COMMON_R = "b" * 64
+    GRID = IntervalGrid(
+        boundaries=(Decimal("0"), Decimal("1"), Decimal("2"), Decimal("3")),
+        grid_id="GRID-DIRECT-ZT-E2E", grid_version="001",
+    )
+
+    def setUp(self):
+        fixture = ThetaACalibrationDGPFactory().build_fixture("positive", n_units=2)
+        self.world = SyntheticWorldBuilder().generate(
+            fixture["world_config"], fixture["d2_config"],
+        )
+        self.units = tuple(sorted(self.world.units, key=lambda row: row.unit_id))
+        self.member_ids = tuple(unit.unit_id for unit in self.units)
+        self.design = DirectZTDesignContract(
+            self.DESIGN_ID, self.DESIGN_VERSION, "U-TAU-FOCAL-001",
+            (self.TRANSFORMATION_ID,), PTAU_BASELINE_CONDITION_IDS,
+        )
+        cluster = DirectZTInterferenceCluster(
+            interference_cluster_id=self.CLUSTER_ID,
+            member_service_unit_ids=self.member_ids,
+            opportunity_id="OPPORTUNITY-PREEXISTING-1",
+            opportunity_owner_cluster_id=self.CLUSTER_ID,
+            resource_manifest_sha256="1" * 64,
+            membership_evidence_ref="TEST-EVIDENCE#CLUSTER-MEMBERSHIP",
+            membership_evidence_sha256="2" * 64,
+            opportunity_evidence_ref="TEST-EVIDENCE#PREEXISTING-OPPORTUNITY",
+            opportunity_evidence_sha256="3" * 64,
+        )
+        self.roster = DirectZTClusterRosterManifest(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            world_id=self.world.world_id, world_version=self.world.world_version,
+            service_unit_ids=self.member_ids, clusters=(cluster,),
+            q_x_support_sha256=digest(tuple(sorted(
+                self.world.q_x, key=lambda row: row.history_ref,
+            ))),
+            resource_allocation_manifest_sha256="4" * 64,
+            cross_cluster_isolation_status="ESTABLISHED",
+            cross_cluster_isolation_verification_ref="TEST-EVIDENCE#CROSS-CLUSTER-ISOLATION",
+            cross_cluster_isolation_verification_sha256="5" * 64,
+        )
+        self.roster.validate()
+        self.common_r = {
+            (self.CLUSTER_ID, unit_id): self.COMMON_R
+            for unit_id in self.member_ids
+        }
+        self.design.validate()
+
+    def _k1_k6(self):
+        return {
+            self.TRANSFORMATION_ID: tuple(
+                DirectZTConditionEvidence(
+                    condition_id=condition_id, state=1,
+                    source_ref=f"PRE-Z-BASELINE#{condition_id}",
+                    source_sha256="a" * 64, evidence_version="001",
+                )
+                for condition_id in PTAU_BASELINE_CONDITION_IDS
+            )
+        }
+
+    def _k7(self, arm):
+        return {
+            self.TRANSFORMATION_ID: DirectZTArmEntitlementEvidence(
+                design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+                interference_cluster_id=self.CLUSTER_ID,
+                transformation_id=self.TRANSFORMATION_ID, potential_arm=arm,
+                opportunity_id="OPPORTUNITY-PREEXISTING-1",
+                opportunity_owner_cluster_id=self.CLUSTER_ID,
+                status="ABSENT_CONFIRMED" if arm == 0 else "PRESENT_VALID",
+                registry_complete=True,
+                registry_snapshot_ref=f"REGISTRY-SNAPSHOT#Z{arm}",
+                evidence_ref=f"K7-EVIDENCE#Z{arm}",
+                evidence_sha256="c" * 64,
+                token_id=None if arm == 0 else "CLAIM-ONLY-TOKEN-1",
+                preexisting_opportunity=True,
+                scope_matches=None if arm == 0 else True,
+                token_not_expired=None if arm == 0 else True,
+                issuer_authorized=None if arm == 0 else True,
+                claim_only_scope=None if arm == 0 else True,
+                non_transferable=None if arm == 0 else True,
+            )
+        }
+
+    def _stage(self, unit_id):
+        return D2PotentialStage(
+            unit_id=unit_id, z=0, policy_id="COMMON-D2-POLICY",
+            policy_version="001", policy_artifact_ref="COMMON-D2-ARTIFACT",
+            actor_id="COMMON-D2-ACTOR", w_programmed=True, w_attempt=True,
+            receipt=True, s_install=True, c_install=True, c_integrity=True,
+            c_compat=True, c_oper=True, c_dep_star=True, a_f_post=True,
+            d_f_opening=True, provenance_sha256="d" * 64,
+        )
+
+    def _structural_snapshot(self, unit_id, z_t):
+        snapshot_id = f"STRUCT-BASE-{unit_id}-ZT{z_t}"
+        return StructuralSnapshot(
+            snapshot_id=snapshot_id, snapshot_version="001",
+            world_id=self.world.world_id, world_version=self.world.world_version,
+            dgp_id=self.world.dgp_id, dgp_version=self.world.dgp_version,
+            unit_id=unit_id, potential_z=z_t, boundary_id="BOUNDARY-B1",
+            context_id="CONTEXT-FOCAL", horizon=5.0,
+            transformations=(StructuralTransformation(
+                self.TRANSFORMATION_ID, "001", snapshot_id, 0,
+            ),),
+            universe_exhaustive=True, relations_exhaustive=True,
+            conditions_exhaustive=True, resources_exhaustive=True,
+            catalog_version="CATALOG-001", potential_axis="Z_T",
+        )
+
+    def _transformational_baseline(self, unit_id, z_t):
+        return TransformationalStateSnapshot(
+            snapshot_id=f"TRANSFORM-BASE-{unit_id}-ZT{z_t}",
+            snapshot_version="001",
+            world_id=self.world.world_id, world_version=self.world.world_version,
+            dgp_id=self.world.dgp_id, dgp_version=self.world.dgp_version,
+            unit_id=unit_id, potential_z=z_t, timepoint="BASELINE",
+            boundary_id="BOUNDARY-B1", context_id="CONTEXT-FOCAL",
+            catalog_version="CATALOG-001",
+            atoms=(
+                StructuralAtom("U", self.TRANSFORMATION_ID, "TRANSFORMATION", "001", 0, (("role", "FOCAL"),)),
+                StructuralAtom("R", "REL-FOCAL", "RELATION", "001", 1, (("route", "FOCAL"),)),
+                StructuralAtom("C", "COND-K1-K6", "CONDITION", "001", 1, (("authorization", "true"),)),
+                StructuralAtom("X", "CTX-FOCAL", "CONTEXT", "001", 1, (("boundary", "B1"),)),
+            ),
+            component_complete=(("U", True), ("R", True), ("C", True), ("X", True)),
+            potential_axis="Z_T",
+        )
+
+    def _reach_config(self):
+        return D2ReachGenerationConfig(
+            "REACH-DIRECT-ZT-E2E", "001", 5.0,
+            (self.TRANSFORMATION_ID,), (self.TARGET_STATE,),
+            (D2ReachRouteTemplate(
+                "ROUTE-FOCAL", self.TARGET_STATE,
+                (D2ReachStepTemplate(
+                    self.TRANSFORMATION_ID, "S0", "S1", 1,
+                ),),
+                (), 1, "FOCAL",
+            ),),
+            True, True, True, True, True, False,
+        )
+
+    def _trajectory_config(self):
+        return DirectZTTrajectoryGenerationConfig(
+            config_id="TRAJECTORY-DIRECT-ZT-E2E", config_version="001",
+            randomization_namespace=f"C10S-DIRECT-ZT:{self.DESIGN_ID}:R_COMMON",
+            randomization_salt="E2E-TECHNICAL-CONTRACT-TEST",
+            selection_probability_by_target=((self.TARGET_STATE, 1.0),),
+            route_selection_weight=(("ROUTE-FOCAL", 1.0),),
+            route_execution_probability=(("ROUTE-FOCAL", 1.0),),
+            step_execution_probability=((self.TRANSFORMATION_ID, 1.0),),
+        )
+
+    def _build_scenario(self, *, enabled, attempt_probability, controller_error_probability):
+        pair = evaluate_direct_zt_accessibility_pair(
+            self.design, cluster_roster=self.roster,
+            interference_cluster_id=self.CLUSTER_ID,
+            invariant_k1_k6_evidence=self._k1_k6(),
+            k7_evidence_z_t0=self._k7(0), k7_evidence_z_t1=self._k7(1),
+        )
+        self.assertEqual(pair.z_t0.t_acc, ())
+        self.assertEqual(pair.z_t1.t_acc, (self.TRANSFORMATION_ID,))
+
+        structural, reach, trajectories = {}, {}, {}
+        reach_config = self._reach_config()
+        trajectory_config = self._trajectory_config()
+        structural_route = StructuralRoute(
+            "ROUTE-FOCAL", self.TARGET_STATE,
+            (StructuralRouteStep(
+                self.TRANSFORMATION_ID, "S0", "S1", 1, duration=1.0,
+            ),),
+            (), 1, "FOCAL",
+        )
+        evidence = EvidenceStateSnapshot(
+            "EVIDENCE-DIRECT-ZT-E2E", ("K1-K7-REGISTRY",),
+            "COMPLETE", "VALID", "e" * 64, "001", "001",
+        )
+
+        for unit_id in self.member_ids:
+            for z_t, accessibility in ((0, pair.z_t0), (1, pair.z_t1)):
+                key = build_direct_zt_potential_key(
+                    design=self.design, cluster_roster=self.roster,
+                    interference_cluster_id=self.CLUSTER_ID,
+                    service_unit_id=unit_id, z_t=z_t,
+                    target_state=self.TARGET_STATE,
+                    common_r_fingerprint=self.COMMON_R,
+                )
+                structural[(self.CLUSTER_ID, unit_id, z_t)] = evaluate_direct_zt_structural_potential(
+                    key, self.design, accessibility,
+                    self._transformational_baseline(unit_id, z_t),
+                    post_snapshot_id=f"TRANSFORM-POST-{unit_id}-ZT{z_t}",
+                    evidence_baseline=evidence, evidence_post=evidence,
+                )
+                post = build_direct_zt_post_structural_snapshot(
+                    self._structural_snapshot(unit_id, z_t), self.design,
+                    accessibility, potential_key=key,
+                    post_snapshot_id=f"STRUCT-POST-{unit_id}-ZT{z_t}",
+                )
+                self.assertEqual(post.transformations[0].accessible_state, z_t)
+                reach_potential = evaluate_direct_zt_reach(
+                    key, post, (structural_route,), enumeration_complete=True,
+                    target_states=(self.TARGET_STATE,),
+                )
+                reach[(self.CLUSTER_ID, unit_id, z_t, self.TARGET_STATE)] = reach_potential
+                trajectories[(self.CLUSTER_ID, unit_id, z_t, self.TARGET_STATE)] = (
+                    evaluate_direct_zt_trajectory(
+                        key=key, reach_potential=reach_potential, snapshot=post,
+                        reach_config=reach_config, trajectory_config=trajectory_config,
+                        seed_commitment_sha256="f" * 64,
+                    )
+                )
+
+        enabled_by_unit = {unit_id: enabled for unit_id in self.member_ids}
+        deployment_config = DirectZTDeploymentGenerationConfig(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            claim_schedule_id="CLAIM-SCHEDULE-E2E", claim_schedule_version="001",
+            scheduled_request_id="REQUEST-E2E",
+            scheduled_opportunity_time=Decimal("1"),
+            scheduled_attempt_time=Decimal("1.5"),
+            controller_scheduled_time=Decimal("2"),
+            attempt_realization_probability=attempt_probability,
+            installation_probability=1.0, configuration_probability=1.0,
+            activation_probability=1.0, controller_operational_probability=1.0,
+            controller_error_probability=controller_error_probability,
+            randomization_namespace=f"C10S-DIRECT-ZT:{self.DESIGN_ID}:DEPLOYMENT-DGP",
+            randomization_salt="E2E-DEPLOYMENT-TECHNICAL-TEST",
+        )
+        deployment = generate_direct_zt_cluster_deployment_potentials(
+            design=self.design, cluster_roster=self.roster,
+            interference_cluster_id=self.CLUSTER_ID,
+            member_service_unit_ids=self.member_ids,
+            trajectory_target_state_by_unit={
+                unit_id: self.TARGET_STATE for unit_id in self.member_ids
+            },
+            trajectories_by_unit_z_t_target={
+                (unit_id, z_t, self.TARGET_STATE): trajectories[
+                    (self.CLUSTER_ID, unit_id, z_t, self.TARGET_STATE)
+                ]
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            common_r_fingerprint_by_unit={
+                unit_id: self.COMMON_R for unit_id in self.member_ids
+            },
+            enabled_state_by_unit=enabled_by_unit,
+            enabled_state_source_ref_by_unit={
+                unit_id: f"INDEPENDENT-ENABLED-SNAPSHOT#{unit_id}"
+                for unit_id in self.member_ids
+            },
+            enabled_state_sha256_by_unit={
+                unit_id: "9" * 64 for unit_id in self.member_ids
+            },
+            config=deployment_config, seed_commitment_sha256="8" * 64,
+        )
+
+        functional_rules = (FunctionalHistoryRule(
+            rule_id="PKG-FOCAL-CONTROLLER-ADMIT", source="DEPLOYMENT",
+            event_time=Decimal("2"), causal_family="PKG-FOCAL-CONTROLLER",
+            provenance_ref="E2E-DGP#PKG-FOCAL-CONTROLLER",
+            set_admission="ADMIT", deployment_field="controller_output",
+            deployment_value="ADMIT",
+        ),)
+        history_config = FunctionalHistoryDGPConfig(
+            dgp_id=self.world.dgp_id, dgp_version=self.world.dgp_version,
+            mechanism_id="DIRECT-ZT-E2E-FUNCTIONAL-DGP", mechanism_version="001",
+            run_id="RUN-DIRECT-ZT-E2E-TECHNICAL", history_version="001",
+            adjudication_rules_version="B1-GATE154-001",
+            support_start=Decimal("0"), support_end=Decimal("3"),
+            profile_config_id="PROFILE-1", profile_config_version="001",
+            rules=functional_rules,
+        )
+        initial_states = {
+            (self.CLUSTER_ID, unit_id, z_t): FunctionalState(
+                enabled, "NO_ADMISSION", "STANDARD", "PROFILE-1", "001",
+            )
+            for unit_id in self.member_ids for z_t in (0, 1)
+        }
+        common_d2 = {unit_id: self._stage(unit_id) for unit_id in self.member_ids}
+        histories = generate_direct_zt_event_history_potentials(
+            self.world, history_config, self.roster,
+            initial_state_by_cluster_unit_z_t=initial_states,
+            common_d2_stage_by_unit=common_d2,
+            common_r_fingerprint_by_cluster_unit=self.common_r,
+            trajectories_by_cluster_unit_z_t_target=trajectories,
+            deployment_outcomes_by_cluster_unit_z_t=deployment,
+        )
+        truth = compute_direct_zt_vcont_truth(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            world=self.world, histories_by_cluster_unit_z_t=histories,
+            cluster_roster=self.roster,
+            common_r_fingerprint_by_cluster_unit=self.common_r,
+            grid=self.GRID,
+        )
+        return {
+            "structural": structural, "reach": reach, "trajectories": trajectories,
+            "deployment": deployment, "histories": histories, "truth": truth,
+            "common_d2": common_d2, "functional_rules": functional_rules,
+        }
+
+    def _adjudicate(self, scenario, functional_rules=None):
+        return evaluate_direct_zt_value_attribution(
+            design=self.design, truth_bundle=scenario["truth"],
+            world=self.world, histories_by_cluster_unit_z_t=scenario["histories"],
+            cluster_roster=self.roster,
+            common_r_fingerprint_by_cluster_unit=self.common_r, grid=self.GRID,
+            structural_potentials_by_cluster_unit_z_t=scenario["structural"],
+            reach_potentials_by_cluster_unit_z_t_target=scenario["reach"],
+            trajectories_by_cluster_unit_z_t_target=scenario["trajectories"],
+            deployment_outcomes_by_cluster_unit_z_t=scenario["deployment"],
+            common_d2_stage_by_unit=scenario["common_d2"],
+            functional_rules=(
+                scenario["functional_rules"] if functional_rules is None
+                else functional_rules
+            ),
+        )
+
+    def test_positive_full_chain_reaches_value_truth_and_observed_ht_boundary(self):
+        scenario = self._build_scenario(
+            enabled=True, attempt_probability=1.0,
+            controller_error_probability=0.0,
+        )
+        result = self._adjudicate(scenario)
+        self.assertTrue(result.first_stage_valid)
+        self.assertTrue(result.deployment_attempt_invariant)
+        self.assertTrue(result.common_d2_background_invariant)
+        self.assertTrue(result.event_history_controller_linkage_valid)
+        self.assertTrue(result.no_direct_assignment_path)
+        self.assertGreater(result.theta_t_truth, 0.0)
+        self.assertEqual(result.classification, "POSITIVE_CAUSAL_CONTRIBUTION_TO_ADMISSION_CONTINUITY")
+        self.assertEqual((result.value_construct_id, result.value_dimension_id, result.outcome_id),
+                         ("TGCV_VALUE", "ADMISSION_CONTINUITY", "V_CONT"))
+
+        seed_material = "ab" * 32
+        randomization = DirectZTRandomizationConfig(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            replicate_id="REP-E2E-OBSERVED",
+            randomization_namespace=f"C10S-DIRECT-ZT:{self.DESIGN_ID}:R_ASSIGN",
+            seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed_material)).hexdigest(),
+            cluster_roster_sha256=self.roster.cluster_roster_sha256,
+            probability_by_cluster=((self.CLUSTER_ID, 0.5),),
+            stratum_by_cluster=((self.CLUSTER_ID, "STRATUM-E2E"),),
+        )
+        assignments = generate_direct_zt_cluster_assignments(
+            config=randomization, cluster_roster=self.roster,
+            seed_material=seed_material,
+        )
+        q_x_by_history = {row.history_ref: row.mass for row in self.world.q_x}
+        q_x_mass_by_unit = {
+            unit.unit_id: q_x_by_history[unit.d2_baseline.baseline_history_ref]
+            for unit in self.units
+        }
+        rows_by_truth = {}
+        for history in scenario["histories"].values():
+            interval_truth = interval_truth_sequence(history, self.GRID)
+            emissions = tuple(
+                IntervalS3Emission(
+                    *summarize_interval_truth_path(interval),
+                    "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
+                )
+                for interval in interval_truth
+            )
+            rows_by_truth[interval_truth] = IntervalS3KernelRow(
+                interval_truth, ((emissions, 1.0),),
+            )
+        monitor = IntervalMonitorConfig(
+            "MONITOR-DIRECT-ZT-E2E", "001", "CONTINUOUS_EVENT_COVERAGE", 0.0,
+            Decimal("0"), Decimal("0"), Decimal("0"),
+            "IDEAL_PERFECT_COMPLETE", tuple(rows_by_truth.values()),
+        )
+        observations = project_direct_zt_assigned_interval_s3_observations(
+            histories_by_cluster_unit_z_t=scenario["histories"],
+            assignments=assignments, grid=self.GRID, monitor_config=monitor,
+            observation_seed_material="cd" * 32,
+        )
+        contributions = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
+            q_x_mass_by_unit=q_x_mass_by_unit, observations_by_unit=observations,
+            interference_cluster_id_by_unit={
+                unit_id: self.CLUSTER_ID for unit_id in self.member_ids
+            },
+            assignments=assignments, grid=self.GRID, monitor_config=monitor,
+            weighting_provenance_ref="E2E-TEST#QX-WEIGHTS",
+            observation_bundle_ref="E2E-TEST#ASSIGNED-S3",
+        )
+        estimate = estimate_direct_zt_theta_t_ht(contributions)
+        self.assertEqual((estimate.cluster_count, estimate.service_unit_count),
+                         (1, len(self.member_ids)))
+        self.assertTrue(float("-inf") < estimate.theta_t_hat < float("inf"))
+        self.assertEqual(
+            estimate.input_boundary,
+            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
+        )
+        self.assertEqual(
+            estimate.variance_status,
+            "NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN",
+        )
+
+    def test_no_common_attempt_produces_zero_vcont_effect_not_forced_success(self):
+        scenario = self._build_scenario(
+            enabled=True, attempt_probability=0.0,
+            controller_error_probability=0.0,
+        )
+        self.assertTrue(all(
+            not row.attempt_initiated
+            and row.installation_state == "NOT_ATTEMPTED"
+            and row.controller_state == "NOT_ACTIVATED"
+            for row in scenario["deployment"].values()
+        ))
+        result = self._adjudicate(scenario)
+        self.assertAlmostEqual(result.theta_t_truth, 0.0, places=12)
+        self.assertEqual(result.classification, "ZERO_OR_NEGLIGIBLE_EFFECT")
+
+    def test_adverse_controller_behavior_yields_negative_value_dimension_effect(self):
+        scenario = self._build_scenario(
+            enabled=False, attempt_probability=1.0,
+            controller_error_probability=1.0,
+        )
+        result = self._adjudicate(scenario)
+        self.assertLess(result.theta_t_truth, 0.0)
+        self.assertEqual(
+            result.classification,
+            "ADVERSE_CAUSAL_EFFECT_ON_ADMISSION_CONTINUITY",
+        )
+
+    def test_alternative_direct_trajectory_path_blocks_positive_attribution(self):
+        scenario = self._build_scenario(
+            enabled=True, attempt_probability=1.0,
+            controller_error_probability=0.0,
+        )
+        alternative = FunctionalHistoryRule(
+            rule_id="ALT-DIRECT-TRAJECTORY-TO-ADMISSION",
+            source="TRAJECTORY", event_time=Decimal("2"),
+            causal_family="ALTERNATIVE-DIRECT-PATH",
+            provenance_ref="E2E-TEST#ALTERNATIVE-DIRECT-PATH",
+            set_admission="ADMIT", trajectory_target_state=self.TARGET_STATE,
+            trajectory_field="trajectory_status", trajectory_value="COMPLETED",
+            trajectory_axis="Z_T",
+        )
+        result = self._adjudicate(
+            scenario, scenario["functional_rules"] + (alternative,),
+        )
+        self.assertGreater(result.theta_t_truth, 0.0)
+        self.assertFalse(result.no_direct_assignment_path)
+        self.assertEqual(result.alternative_direct_path_rule_ids, (alternative.rule_id,))
+        self.assertEqual(result.classification, "NOT_IDENTIFIED")
+
+
+if __name__ == "__main__":
+    unittest.main()
