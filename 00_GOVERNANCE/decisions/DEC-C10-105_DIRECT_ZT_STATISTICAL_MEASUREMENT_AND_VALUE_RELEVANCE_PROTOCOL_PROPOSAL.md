@@ -97,7 +97,7 @@ The DEC-C10-095/096 truth mechanism is implemented as an evaluator-only census:
 - explicit inclusion → 1; closed-scope explicit exclusion → 0; explicit semantic indeterminacy → ?;
 - no stochastic Need generator;
 - integrity/identity/materialization failures block the unit/package;
-- the complete applicable census must have truth=1 and truth=0 support;
+- the complete target-context census is required; DEC-C10-096 truth=1/0 support is checked only when the census is explicitly designated as the validation cohort, not by treating that cohort as the causal target;
 - Need does not alter q_X, assignment, primary estimator, P_tau or DGP outcome generation.
 
 The user has accepted the two-layer reporting direction. This proposal formalizes the separate secondary value-relevance estimand:
