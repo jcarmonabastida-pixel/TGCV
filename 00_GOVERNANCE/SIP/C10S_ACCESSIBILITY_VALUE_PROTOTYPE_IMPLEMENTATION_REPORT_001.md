@@ -1,0 +1,114 @@
+# C10-S Accessibility-to-Value Prototype — Implementation Report 001
+
+**Status:** IMPLEMENTATION AUTHORED — TECHNICAL VALIDATION PENDING  
+**Date:** 2026-12-01  
+**Branch:** `research/c10-s-accessibility-value-prototype`  
+**Scope:** research-branch software prototype only  
+**Scientific execution:** NOT AUTHORIZED  
+**Main write / claim promotion:** NOT AUTHORIZED
+
+## 1. Work completed
+
+### 1.1 Accessibility Evidence Bundle exposure
+
+Updated `03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py` so the DGP-driven complete-world result can expose the exact already-materialized:
+
+- g_A factorial structural potentials and `TransformationalDelta` objects;
+- corresponding factorial Reach potentials;
+- corresponding potential trajectories;
+- mapping ID/version and mapping SHA-256;
+- direct `source == G_A` functional-history rule IDs;
+- explicit structural mapping targets (component, semantic type, canonical ID, action);
+- deterministic bundle SHA-256.
+
+The pipeline forwards the objects produced by the existing cache/materialization path. It does not create a second independently generated copy. Result validation checks exact structural/Reach keys, Reach-to-structural snapshot binding, trajectory × target coverage, world/DGP/unit identity, mapping identity/hash, EventHistory-manifest support and bundle digest.
+
+Null fixtures without a declared g_A trajectory pathway intentionally expose no accessibility bundle. This preserves the distinction between no structural accessibility intervention and an observed zero causal effect.
+
+### 1.2 Accessibility-to-VCONT bridge
+
+Added `03_EXPERIMENTS/C10-S/harness/c10s_accessibility_value_bridge.py`.
+
+The bridge reuses the reserved evaluator-only theta_A B1 VCONT potential-outcome truth. It does not recompute the outcome or use realized selection/completion.
+
+It:
+- joins policy vector support to exact structural potentials under each history and common-R fingerprint;
+- derives accessible-U transformation signatures from complete structural snapshots;
+- checks that baseline accessibility is invariant across vector-specific potentials;
+- checks whether g_A0 and g_A1 induce different distributions over accessible transformation signatures;
+- verifies the evidence-bundle digest;
+- requires mapping targets to be U/TRANSFORMATION objects;
+- fails closed if any direct `source == G_A` functional-history rule exists;
+- reports the exact theta_A policy contrast and per-history contrasts;
+- distinguishes an identified positive accessibility-policy effect, a zero/adverse effect, and non-identification/mapping non-specificity;
+- emits a deterministic result hash.
+
+This is still a bounded synthetic policy contrast. It is not a general causal theorem, not real-world empirical evidence and not general Value.
+
+### 1.3 Focused tests authored
+
+Added:
+- `test_c10s_accessibility_evidence_bundle.py`
+- `test_c10s_accessibility_value_bridge.py`
+
+The tests cover:
+- positive fixture evidence-bundle support and mapping provenance;
+- tampered bundle digest rejection;
+- missing Reach support rejection;
+- positive synthetic accessibility-policy effect;
+- alternative direct g_A functional pathway forcing non-identification;
+- null fixture with no accessibility bundle forcing non-identification.
+
+Tests are authored but have not yet been executed.
+
+## 2. Workflow routing and observed Actions status
+
+A branch-local technical workflow was added:
+`.github/workflows/c10-s-accessibility-value-prototype-tests.yml`.
+
+It is scoped to the prototype branch and is intended to:
+- install the hash-locked harness dependencies;
+- compile the changed pipeline, bridge and tests;
+- run focused tests plus complete-world integration tests;
+- repeat from an independently materialized identical source tree;
+- verify bytecode/cache cleanliness.
+
+The push-created workflow records observed so far have zero jobs (e.g. Run `46546174964`, later retries `46546763427` and `46546832098`). Therefore this workflow has not executed its steps and provides no validation result. It must not be reported as PASS or FAIL for the code.
+
+The pre-existing EP-02 integrated workflow initially triggered on prototype-branch pushes and failed its explicit branch guard before checkout/compile/test (e.g. Run `46546049275`). Its push trigger was narrowed on this branch to `research/c10-s-consolidation-draft`, preventing recurrence on the prototype branch. No EP-02 tests ran in those guard-failure runs.
+
+The existing theta_A technical-validation workflow ran only its registration step on prototype pushes; its fixture-validation job was skipped. The existing theta_A confirmatory-execution workflow likewise ran only its registration step; the historical-record verification, partition execution and result reconciliation jobs were skipped. These are not new scientific executions.
+
+## 3. Current technical status
+
+| Item | Status |
+|---|---|
+| Existing g_A structural/Reach/trajectory implementation reused | SOURCE VERIFIED |
+| Evidence bundle exposure | IMPLEMENTED IN SOURCE |
+| Bundle identity and digest validation | IMPLEMENTED IN SOURCE |
+| Direct g_A pathway metadata | IMPLEMENTED IN SOURCE |
+| Accessibility-to-VCONT bridge | IMPLEMENTED IN SOURCE |
+| Focused positive/negative-control tests | AUTHORED |
+| Python compilation | NOT RUN |
+| Focused tests | NOT RUN |
+| Complete-world integration tests | NOT RUN |
+| Deterministic clean replay | NOT RUN |
+| Scientific execution | NOT AUTHORIZED |
+| Confirmatory execution | NOT AUTHORIZED |
+| Main write / claim promotion | NOT AUTHORIZED |
+
+## 4. Stop conditions and next action
+
+Do not interpret source authoring or workflow registration as technical validation.
+
+Next required action is to obtain a runnable, isolated technical-validation route for the research-branch code, then compile and run the focused tests and complete-world integration tests with deterministic replay. If any test fails, diagnose and correct on this branch only.
+
+After technical validation, inspect the positive and alternative pathway adjudications and confirm that the bridge only attributes accessibility-specific effects when the structural mapping is U/TRANSFORMATION-specific and no direct g_A functional-history path is declared.
+
+A separate scientific-execution decision is still required before any development fixture run that is classified as scientific, any new roster, or any confirmatory dispatch. The frozen theta_A seed bank is not authorized for this new estimand.
+
+`scientific_execution=false`  
+`execution_authorized=false`  
+`confirmatory_execution_authorized=false`  
+`main_write_authorized=false`  
+`claim_promotion_authorized=false`
