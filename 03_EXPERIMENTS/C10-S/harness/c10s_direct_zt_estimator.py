@@ -151,8 +151,8 @@ def estimate_direct_zt_theta_t_ht(
     radius = math.sqrt(
         0.5 * math.log(2.0 / (1.0 - confidence_level)) * range_width_sum_sq
     )
-    ci_lower = max(-1.0, estimate - radius)
-    ci_upper = min(1.0, estimate + radius)
+    ci_lower = estimate - radius
+    ci_upper = estimate + radius
     return DirectZTHTEstimate(
         design_id=design_id,
         design_version=design_version,
