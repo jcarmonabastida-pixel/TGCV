@@ -228,6 +228,7 @@ class DirectZTPipelineTests(unittest.TestCase):
             clusters=tuple(clusters),
             q_x_support_sha256="a" * 64,
             resource_allocation_manifest_sha256="b" * 64,
+            dgp_graph_manifest_sha256="d" * 64,
             cross_cluster_isolation_status="ESTABLISHED",
             cross_cluster_isolation_verification_ref="CROSS-CLUSTER-ISOLATION#EVIDENCE",
             cross_cluster_isolation_verification_sha256="c" * 64,
