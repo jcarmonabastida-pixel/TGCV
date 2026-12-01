@@ -1,6 +1,8 @@
 name: Learning PoC preview build
 
 on:
+  workflow_dispatch:
+
   push:
     branches:
       - strategy/transformational-value-learning
@@ -87,4 +89,4 @@ jobs:
         if: success()
         run: |
           echo "Preview build and route checks passed."
-          echo "No deployment is performed. Visual screenshots are retained as a one-day Actions artifact for inspection."
+          echo "No deployment or screenshot capture is performed."
