@@ -603,3 +603,46 @@ If no existing source object can support a required leaf, record it as a genuine
 **Disposition:** `K1_K7_SOURCE_BINDING_INCOMPLETE / GENERIC_STRUCTURES_NOT_DOMAIN_EVIDENCE / DIRECT_ZT_PREDICATE_NOT_IMPLEMENTED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this audit.
+
+
+## 17. K4/K7 non-overlap and evidence-authority audit
+
+The material-path audit §10 now formalizes the required semantic separation:
+- K4 is pre-existing install/configure/activate authorization for a fixed principal and target scope.
+- K7 is scheduler-only eligibility to claim one pre-existing deployment opportunity.
+- The K7 token cannot be an installation credential, role grant, identity assertion, privilege, or policy override.
+- The installer must independently re-check the same K4 authorization in either arm; the scheduler consults K7 only for claim eligibility.
+
+This distinction is necessary because both conditions can otherwise collapse into a single generic “permission” field. If K7 changes the effective installation authority, the intervention contains a second material path and isolated-accessibility attribution is not established.
+
+### 17.1 Evidence and implementation status
+
+| Requirement | Design state | Existing executable source |
+|---|---|---|
+| K4 principal/agent, role, target scope and policy | Semantically specified | No direct-Z_T typed source/evidence |
+| K4 TRUE pre-Z and invariant across arms | Required | No paired authorization evidence digest/validator |
+| K7 issuer and separate authority namespace | Required | No token issuer implementation |
+| K7 exact claim-only scope | Required | No scheduler claim-entitlement adapter |
+| Token ABSENT/PRESENT authoritative evidence | Required | No token registry/evidence verifier |
+| Installer re-check of K4 after claim | Required | No direct-Z_T installer/event adapter |
+| Scheduler-only K7 consumption | Required | No direct-Z_T scheduler adapter |
+| No token-induced privileges/resources/priority | Required | No enforcement or negative test |
+
+### 17.2 Identification disposition
+
+The K4/K7 distinction is now a coherent **semantic proposal**, not an implemented fact. The current source cannot yet demonstrate that the two authorities are separate, that K4 is invariant, or that the token has no downstream privilege effects.
+
+Accordingly, K4/K7 source binding remains OPEN. The positive-support q_X pair cannot be declared established until:
+1. K4 is evidenced TRUE pre-Z with the same authority, principal, policy, scope and digest in both potential arms;
+2. K7 is independently evidenced through a scheduler entitlement authority and token registry;
+3. the arm-0 absence and arm-1 presence are authoritative determinations, not search/no-search assumptions;
+4. the installer and scheduler consume only their respective authorization/entitlement records;
+5. the full pre-deployment pairwise manifest verifies that K7 is the sole difference.
+
+If the implementation cannot meet these conditions, stop isolated theta_T and classify only the relevant package contrast or redesign the intervention.
+
+**Next operation:** bind the proposed K4 and K7 evidence records to concrete source objects and authority boundaries in the schema map, together with K1–K3 and K5–K6. Do not write the evaluator or validator until every field has a named source, evidence authority, time cutoff and binary truth rule.
+
+**Disposition:** K4_K7_SEMANTIC_NON_OVERLAP_SPECIFIED / SOURCE_AUTHORITY_BINDING_ABSENT / ISOLATED_T_THETA_NOT_IDENTIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY.
+
+No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this section.
