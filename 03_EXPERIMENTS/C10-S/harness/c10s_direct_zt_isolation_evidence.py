@@ -13,6 +13,8 @@ from c10s_direct_zt_pipeline import DirectZTClusterRosterManifest
 
 SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
 
+SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
+
 @dataclass(frozen=True)
 class IsolationVerificationReport:
     status: str
