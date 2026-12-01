@@ -151,7 +151,7 @@ jobs:
           done
           diff -qr "$RUNNER_TEMP/c10s-primary-source" "$RUNNER_TEMP/c10s-clean-replay"
 
-      - name: Run exact twenty-three-module integrated suite
+      - name: Run exact twenty-four-module integrated suite
         id: primary
         shell: bash
         env:
@@ -166,7 +166,7 @@ jobs:
           cat "$RUNNER_TEMP/c10s-primary-stderr.txt" >&2
           exit "$status"
 
-      - name: Replay exact twenty-three-module suite from equivalent source materialization
+      - name: Replay exact twenty-four-module suite from equivalent source materialization
         if: steps.primary.outputs.exit_code == '0'
         shell: bash
         run: |
@@ -275,7 +275,7 @@ jobs:
             "tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
             "event":os.environ["GITHUB_EVENT_NAME"],"ref":os.environ["GITHUB_REF"],
             "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"job":os.environ.get("GITHUB_JOB"),"manifest_step_id":"manifest","job_status":os.environ.get("JOB_STATUS"),
-            "authorization":{"mechanism":"explicit user authorization recorded in conversation; workflow_dispatch remains restricted to research/c10-s-consolidation-draft; accessibility prototype validation runs only from a push to research/c10-s-accessibility-value-prototype","scope":"exact twenty-three-test-module direct-Z_T implementation contract suite and clean replay only; no calibration or scientific execution"},
+            "authorization":{"mechanism":"explicit user authorization recorded in conversation; workflow_dispatch remains restricted to research/c10-s-consolidation-draft; accessibility prototype validation runs only from a push to research/c10-s-accessibility-value-prototype","scope":"exact twenty-four-test-module direct-Z_T implementation contract suite and clean replay only; no calibration or scientific execution"},
             "actions":{"checkout":"de0fac2e4500dabe0009e67214ff5f5447ce83dd","setup-python":"83679a892e2d95755f2dac6acb0bfd1e9ac5d548","upload-artifact":"b7c566a772e6b6bfb58ed0dc250532a479d7789f"},
             "runner":{"image_os":os.environ.get("ImageOS"),"image_version":os.environ.get("ImageVersion"),"os_release":Path("/etc/os-release").read_text(),"uname":subprocess.check_output(["uname","-a"],text=True).strip(),"architecture":platform.machine(),"libc":platform.libc_ver()},
             "runtime":{"python":subprocess.check_output(["python","-c","import sys;print(sys.version)"],text=True).strip(),"pip":subprocess.check_output(["python","-m","pip","--version"],text=True).strip(),"installed":subprocess.check_output(["python","-m","pip","freeze"],text=True).splitlines()},
