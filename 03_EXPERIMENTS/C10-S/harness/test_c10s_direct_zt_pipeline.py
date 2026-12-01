@@ -19,6 +19,8 @@ from c10s_direct_zt_pipeline import (
     DirectZTDeploymentGenerationConfig,
     DirectZTPotentialKey,
     generate_direct_zt_deployment_cluster_potentials,
+    DirectZTInterferenceCluster,
+    DirectZTClusterRosterManifest,
     DirectZTRandomizationConfig,
     generate_direct_zt_cluster_assignments,
     build_direct_zt_post_structural_snapshot,
@@ -186,13 +188,46 @@ class DirectZTPipelineTests(unittest.TestCase):
             ).validate()
 
 
-    def randomization_config(self, seed_material="ab" * 32, replicate_id="REP-1"):
+    def cluster_roster(self, members):
+        clusters = []
+        for index, (cluster_id, member_ids) in enumerate(sorted(members.items()), start=1):
+            singleton_ref = f"SINGLETON-NON-RIVALITY#{cluster_id}" if len(member_ids) == 1 else None
+            singleton_sha = (str(index) * 64) if len(member_ids) == 1 else None
+            clusters.append(DirectZTInterferenceCluster(
+                interference_cluster_id=cluster_id,
+                member_service_unit_ids=tuple(sorted(member_ids)),
+                opportunity_id=f"OPPORTUNITY-{cluster_id}",
+                opportunity_owner_cluster_id=cluster_id,
+                resource_manifest_sha256=str(index + 1) * 64,
+                membership_evidence_ref=f"MEMBERSHIP#{cluster_id}",
+                membership_evidence_sha256=str(index + 2) * 64,
+                opportunity_evidence_ref=f"OPPORTUNITY-EVIDENCE#{cluster_id}",
+                opportunity_evidence_sha256=str(index + 3) * 64,
+                singleton_non_rivality_evidence_ref=singleton_ref,
+                singleton_non_rivality_evidence_sha256=singleton_sha,
+            ))
+        return DirectZTClusterRosterManifest(
+            design_id="DIRECT-ZT-001", design_version="001",
+            world_id="WORLD-1", world_version="001",
+            service_unit_ids=tuple(sorted(
+                unit_id for member_ids in members.values() for unit_id in member_ids
+            )),
+            clusters=tuple(clusters),
+            q_x_support_sha256="q" * 64,
+            resource_allocation_manifest_sha256="r" * 64,
+            cross_cluster_isolation_status="ESTABLISHED",
+            cross_cluster_isolation_verification_ref="CROSS-CLUSTER-ISOLATION#EVIDENCE",
+            cross_cluster_isolation_verification_sha256="s" * 64,
+        )
+
+    def randomization_config(self, roster, seed_material="ab" * 32, replicate_id="REP-1"):
         return DirectZTRandomizationConfig(
             design_id="DIRECT-ZT-001",
             design_version="001",
             replicate_id=replicate_id,
             randomization_namespace="C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN",
             seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed_material)).hexdigest(),
+            cluster_roster_sha256=roster.cluster_roster_sha256,
             probability_by_cluster=(("CLUSTER-1", 0.5), ("CLUSTER-2", 0.7)),
             stratum_by_cluster=(("CLUSTER-1", "STRATUM-A"), ("CLUSTER-2", "STRATUM-B")),
         )
@@ -203,12 +238,13 @@ class DirectZTPipelineTests(unittest.TestCase):
             "CLUSTER-2": ("SERVICE-3",),
         }
         seed = "ab" * 32
-        config = self.randomization_config(seed)
+        roster = self.cluster_roster(members)
+        config = self.randomization_config(roster, seed)
         first = generate_direct_zt_cluster_assignments(
-            config=config, cluster_members_by_id=members, seed_material=seed,
+            config=config, cluster_roster=roster, seed_material=seed,
         )
         replay = generate_direct_zt_cluster_assignments(
-            config=config, cluster_members_by_id=members, seed_material=seed,
+            config=config, cluster_roster=roster, seed_material=seed,
         )
         self.assertEqual(first, replay)
         self.assertEqual(tuple(row.interference_cluster_id for row in first), ("CLUSTER-1", "CLUSTER-2"))
@@ -219,8 +255,8 @@ class DirectZTPipelineTests(unittest.TestCase):
         self.assertTrue(all(row.z_t in (0, 1) for row in first))
 
         other_replicate = generate_direct_zt_cluster_assignments(
-            config=self.randomization_config(seed, "REP-2"),
-            cluster_members_by_id=members, seed_material=seed,
+            config=self.randomization_config(roster, seed, "REP-2"),
+            cluster_roster=roster, seed_material=seed,
         )
         self.assertNotEqual(
             tuple(row.r_assign_fingerprint for row in first),
@@ -229,18 +265,17 @@ class DirectZTPipelineTests(unittest.TestCase):
 
     def test_cluster_randomizer_rejects_seed_or_roster_mismatch(self):
         members = {"CLUSTER-1": ("SERVICE-1",), "CLUSTER-2": ("SERVICE-2",)}
-        config = self.randomization_config()
+        roster = self.cluster_roster(members)
+        config = self.randomization_config(roster)
         with self.assertRaises(ContractError):
             generate_direct_zt_cluster_assignments(
-                config=config, cluster_members_by_id=members, seed_material="cd" * 32,
+                config=config, cluster_roster=roster, seed_material="cd" * 32,
             )
         with self.assertRaises(ContractError):
-            generate_direct_zt_cluster_assignments(
-                config=config,
-                cluster_members_by_id={"CLUSTER-1": ("SERVICE-1", "SERVICE-2"),
-                                       "CLUSTER-2": ("SERVICE-2",)},
-                seed_material="ab" * 32,
-            )
+            self.cluster_roster({
+                "CLUSTER-1": ("SERVICE-1", "SERVICE-2"),
+                "CLUSTER-2": ("SERVICE-2",),
+            }).validate()
         with self.assertRaises(ContractError):
             generate_direct_zt_cluster_assignments(
                 config=DirectZTRandomizationConfig(
@@ -248,10 +283,11 @@ class DirectZTPipelineTests(unittest.TestCase):
                     replicate_id="REP-1",
                     randomization_namespace="C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN",
                     seed_commitment_sha256=config.seed_commitment_sha256,
+                    cluster_roster_sha256=roster.cluster_roster_sha256,
                     probability_by_cluster=(("CLUSTER-1", 1.0), ("CLUSTER-2", 0.7)),
                     stratum_by_cluster=(("CLUSTER-1", "STRATUM-A"), ("CLUSTER-2", "STRATUM-B")),
                 ),
-                cluster_members_by_id=members, seed_material="ab" * 32,
+                cluster_roster=roster, seed_material="ab" * 32,
             )
 
     def deployment_config(self, **overrides):
