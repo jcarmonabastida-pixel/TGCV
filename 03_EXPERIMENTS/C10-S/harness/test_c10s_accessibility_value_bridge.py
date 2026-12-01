@@ -2,7 +2,11 @@
 from dataclasses import replace
 import unittest
 
-from c10s_accessibility_value_bridge import adjudicate_accessibility_to_vcont
+from c10s_accessibility_value_bridge import (
+    _history_level_outcome_linkage,
+    adjudicate_accessibility_to_vcont,
+)
+from c10s_synthetic_components import ContractError, digest
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
 
 
@@ -26,6 +30,8 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         )
         self.assertTrue(bridge.accessibility_policy_changed)
         self.assertTrue(bridge.trajectory_policy_changed)
+        self.assertTrue(all(ok for _, ok in bridge.per_history_vcont_attribution_supported
+                            if dict(bridge.per_history_vcont_contrast)[_] != 0.0))
         self.assertGreater(bridge.theta_a_policy_contrast, 0)
         self.assertEqual(bridge.direct_path_rule_ids, ())
         bridge.validate()
@@ -69,6 +75,50 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
             bridge.classification,
             "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC",
         )
+
+    def test_history_level_linkage_rejects_vcont_effect_outside_accessibility_trajectory_support(self):
+        valid, support = _history_level_outcome_linkage(
+            (("h1", 0.25), ("h2", 0.0)),
+            (("h1", True), ("h2", True)),
+            (("h1", True), ("h2", False)),
+            tolerance=1e-12,
+        )
+        self.assertFalse(valid)
+        self.assertEqual(dict(support), {"h1": True, "h2": False})
+
+    def test_history_level_linkage_accepts_zero_effect_only_with_mechanism_support(self):
+        valid, support = _history_level_outcome_linkage(
+            (("h1", 0.0), ("h2", 0.0)),
+            (("h1", True), ("h2", False)),
+            (("h1", True), ("h2", False)),
+            tolerance=1e-12,
+        )
+        self.assertTrue(valid)
+        self.assertEqual(dict(support), {"h1": True, "h2": False})
+
+    def test_truth_world_identity_mismatch_is_rejected(self):
+        fixture, result = self._run("positive")
+        bundle = result.theta_a_truth
+        payload = {
+            "world_id": "OTHER-WORLD",
+            "world_version": bundle.world_version,
+            "dgp_id": bundle.dgp_id,
+            "dgp_version": bundle.dgp_version,
+            "theta_a_truth": bundle.theta_a_truth,
+            "grid_id": bundle.grid_id,
+            "grid_version": bundle.grid_version,
+            "event_history_manifest": bundle.event_history_manifest,
+        }
+        tampered_bundle = replace(
+            bundle, world_id="OTHER-WORLD", result_sha256=digest(payload),
+        )
+        tampered_result = replace(result, theta_a_truth=tampered_bundle)
+        with self.assertRaisesRegex(
+            ContractError, "world/DGP identity differs from accessibility evidence world",
+        ):
+            adjudicate_accessibility_to_vcont(
+                tampered_result, fixture["g_a0"], fixture["g_a1"],
+            )
 
     def test_missing_bundle_fails_closed(self):
         fixture, result = self._run("null")
