@@ -152,6 +152,9 @@ def build_direct_zt_need_pre_z_census(
             expected_package=package_by_service_unit[row.service_unit_id],
             randomization_at=randomization_at,
         )
+    focal_objective_ids = {row.focal_objective_id for row in records}
+    if len(focal_objective_ids) != 1:
+        raise ContractError("Need_preZ census must bind one common focal B1 objective across the target context")
     b1_ue_ids = tuple(row.b1_ue_id for row in records)
     if len(set(b1_ue_ids)) != len(b1_ue_ids):
         raise ContractError("B1/UE-to-service-unit binding must be one-to-one within the direct Z_T roster")
