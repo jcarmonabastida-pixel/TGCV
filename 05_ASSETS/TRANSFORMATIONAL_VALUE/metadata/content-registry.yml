@@ -82,6 +82,38 @@ content:
       - TV-REF-002
       - TV-REF-003
       - TV-REF-006
+  - content_id: TV-CH-04
+    content_type: chapter
+    title:
+      es: "Condiciones, relaciones y restricciones"
+      en: "Conditions, Relations and Constraints"
+    paths:
+      es: book/es/part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md
+      en: book/en/part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md
+    status:
+      es: draft
+      en: draft
+    prerequisites:
+      - TV-CH-03
+    glossary_terms:
+      - TV-TERM-007
+      - TV-TERM-008
+      - TV-TERM-012
+      - TV-TERM-013
+      - TV-TERM-014
+      - TV-TERM-015
+      - TV-TERM-016
+      - TV-TERM-023
+      - TV-TERM-024
+    references:
+      - TV-REF-007
+      - TV-REF-008
+      - TV-REF-009
+      - TV-REF-010
+      - TV-REF-011
+      - TV-REF-012
+      - TV-REF-013
+
   - content_id: TV-TERM-001
     content_type: glossary_entry
     term:
