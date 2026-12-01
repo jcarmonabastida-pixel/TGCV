@@ -376,7 +376,7 @@ B=\sum_c\left(\frac{q_c}{p_c(1-p_c)}\right)^2,
 r_{0.95}=\sqrt{\frac12\log(40)B}.
 ]
 
-The reported interval is ([\max(-1,\widehat\theta_T-r_{0.95}),\min(1,\widehat\theta_T+r_{0.95})]). It is valid under the independent cluster Bernoulli design and bounded V_CONT outcome. The estimator receives the global range-envelope scalar and its provenance, not individual q_i or q_c values.
+The reported interval is [\widehat\theta_T-r_{0.95},\widehat\theta_T+r_{0.95}]; it is not truncated to [-1,1], avoiding an empty confidence set after an extreme but possible HT draw. The estimand itself remains bounded in [-1,1]. It is valid under the independent cluster Bernoulli design and bounded V_CONT outcome. The estimator receives the global range-envelope scalar and its provenance, not individual q_i or q_c values.
 
 This procedure is deliberately conservative. With few or highly unequal-mass clusters it may collapse to the logical range [-1,1] and provide no useful sign resolution. Cluster count, q_X mass concentration, precision target, power and operating characteristics therefore remain to be established by the separately authorized calibration stage. No normal approximation, unvalidated variance estimator or cluster-robust correction is substituted.
 
