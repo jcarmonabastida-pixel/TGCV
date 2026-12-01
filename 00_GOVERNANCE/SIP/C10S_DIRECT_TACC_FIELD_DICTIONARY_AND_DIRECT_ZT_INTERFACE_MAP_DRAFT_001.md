@@ -298,3 +298,58 @@ No implementation, code modification, tests, DGP generation, calibration, assign
 Research-branch design artifact only. It does not freeze or supersede earlier drafts, alter D2/g_A/theta_A identities, modify main/RMA/Matrix/traceability/STATUS, or promote C10. Existing theta_A identity banks and historical records remain immutable.
 
 **Disposition:** `FIELD_SCHEMA_MAPPED / LOW_LEVEL_REUSE_CONFIRMED / DIRECT_Z_T_PIPELINE_ABSENT / MATERIAL_PATH_AUDIT_NEXT / DESIGN_ONLY`.
+
+
+## 2.8 Canonical schema delta — field ownership and collision resolution
+
+**Status:** proposed canonical naming/ownership delta for review; not schema-frozen and not approved for implementation. This section resolves naming/ownership collisions found in the read-only reconciliation. It does not change the scientific estimand or authorize code.
+
+| Existing names / collision | Canonical field or owner | Classification | Canonical rule / derivation |
+|---|---|---|---|
+| `z_t` used in potential identity and assignment record; `potential_arm` also labels 0/1 | `potential_arm ∈ {0,1}` in each counterfactual record; `z_t` only in realized `assignment_record` | Potential identity vs realized treatment | Potential records are built for both counterfactual arms before realized assignment is joined. The assignment record stores the observed randomized draw only. Never copy realized `z_t` into both potential arms. |
+| `assignment_id` appears near potential fields | `assignment_id` belongs only to `assignment_record` | Realized assignment | Counterfactual potential keys do not depend on a realized assignment ID. |
+| `potential_id` currently keyed by `z_t` | Key by `world_id/version, dgp_id/version, unit_id, baseline_history_ref, intervention_id/version, potential_arm, r_common_fingerprint` | Derived identity | Replace `z_t` in the potential key with `potential_arm`. Keep `R_common` as paired-process identity; do not include `R_assign` in potential identity. |
+| `c_deploy_slot` and `entitlement_token_state` independently mutable | One evidence-backed `entitlement_evidence_ref` plus derived `k7_entitlement_state ∈ {1,0,?}` | Treatment evidence → derived predicate leaf | Token verifier derives K7 from issuer, token identity, package/target/opportunity/window scope, issue/expiry, validity and non-transferability. `C_deploy_slot` is a semantic projection of K7, not a second independently set field. |
+| Token absence vs missing token evidence | `entitlement_evidence_status ∈ {PRESENT_VALID, ABSENT_CONFIRMED, PRESENT_INVALID, UNKNOWN}` | Observed structural evidence | Complete evidence of absence yields K7=FALSE; valid scoped token yields TRUE; confirmed invalid/expired/mis-scoped token yields FALSE; incomplete evidence yields UNKNOWN. Absence of a record is not by itself proof of absence. |
+| `slot_id` vs `opportunity_id` | `deployment_opportunity_id` as canonical logical opportunity | Invariant baseline | Opportunity identity denotes the pre-existing claimable opportunity and has one owner/randomization unit. Use `physical_slot_id` only if a distinct physical slot truly exists, with an evidenced one-to-one/many-to-one relation; otherwise omit `slot_id`. |
+| `slot_owner_id` vs `opportunity_owner_unit_id` | `opportunity_owner_unit_id` | Invariant baseline | Must identify the unit owning the opportunity. It must equal the randomization/interference unit, or the assignment unit must be elevated to the shared-resource cluster. |
+| `request_process_id` vs `deployment_request_process_id` | Keep both, with explicit namespaces | Invariant processes | `service_request_process_id/version` describes exogenous eligible service demand. `deployment_claim_schedule_id/version` describes the ex-ante common request/opportunity to claim deployment. They are different processes and must never alias. |
+| `deployment_request_id`, `scheduled_attempt_time`, `deployment_attempt_id`, actual event time | `deployment_claim_schedule` in shared baseline; actual `deployment_attempt_event` in each arm | Shared invariant vs downstream arm event | Store common scheduled request ID/time/rule/version/`R_common` once. An actual attempt/claim event may be absent, rejected or arm-specific and is never required in both arms. |
+| `t_randomization`, `t_Z`, `intervention_applied_at`, `t_P`, scheduled opportunity and actual attempt time | `t_randomized`, `t_intervention_applied`, `t_predicate_evaluated`, `t_opportunity_scheduled`, optional `t_attempt_actual` | Distinct event clocks | Enforce baseline snapshot < randomization ≤ intervention application ≤ predicate evaluation < scheduled opportunity; any actual attempt follows its scheduled opportunity. Keep event, observation and ingestion clocks separate. |
+| Generic P_tau names vs seven structural conditions | `candidate_membership_guard` + `k1_target_identity`, `k2_eligible_source_state`, `k3_compatibility_dependencies`, `k4_authorization`, `k5_integrity`, `k6_configuration_prerequisites`, `k7_entitlement` | Derived predicate inputs | Exactly seven tri-state, evidence-backed leaves plus a separate frozen candidate guard. Compatibility/dependency/configuration subconditions may be nested only if each remains individually evidenced and no prerequisite is lost or counted twice. |
+| K1–K6 duplicated in baseline and potential-arm records | One immutable `unit_baseline` owner; arm predicates reference its evidence | Invariant inputs | Do not maintain independently mutable copies. Arm-level predicate output records reference the baseline field IDs/digests; only K7 evidence is arm-specific. |
+| `R_common` vs `R_assign` | Separate `r_common_id/version/fingerprint` and `r_assign_id/version/fingerprint` | Paired exogenous process vs randomization | R_common couples exogenous potential processes; R_assign generates realized assignment. They are never interchangeable or seeded from the legacy theta_A bank. |
+| `q_X` support vs `q_i` weight | Shared support identity in design; exact weights in evaluator/analysis contract | Invariant support vs evaluator-only | Both potential arms share membership/support. Keep exact weights evaluator-side and sealed from assignment and outcome generation. |
+| `Need_preZ` and primary `theta_T(q_X)) | Reserved `need_truth_state/basis_ref` sidecar | Invariant reserved truth | Need_preZ is not a P_tau input, assignment covariate, filter, weight or primary-estimator adjustment. Layer B remains a separate governance decision. |
+| `FunctionalState.admission_behavior` vs request-level ADMIT/NO_ADMISSION | Persistent B1 mode in FunctionalState; separate request decision event | Downstream truth vs event | Only a versioned controller projection may transition persistent mode. Individual request decisions do not themselves define the interval-level B1 state. |
+| DGP truth, B1 truth, observed events, Analyzer evidence | Separate `dgp_truth`, `evaluator_truth`, `observed_event_stream`, `analyzer_evidence` access domains | Truth/evidence firewall | Analyzer receives only passive observed records/adjudication; no Generator or evaluator truth. Ideal-perfect-complete remains a proposed synthetic observation assumption, not direct truth access. |
+| Direct `Z_T` potential identity vs current `potential_axis=Z/G_A` | New `DirectZTPotentialKey` wrapper with `potential_arm` | New identity interface | Do not modify/relabel existing D2-Z or G_A keys. A namespaced projection into low-level algorithms is conditional on preserving the direct key and provenance end to end. |
+
+### 2.8.1 Canonical logical record nesting
+
+```text
+DirectZTExperiment
+├── design_identity
+├── unit_baseline[unit_id]
+│   ├── invariant structural inputs K1–K6 + evidence
+│   ├── deployment_opportunity + owner + non-rival resource manifest
+│   ├── common deployment_claim_schedule + R_common
+│   ├── service_request_process + ENABLED process + admission policy
+│   └── q_X support membership
+├── potential_pair[unit_id]
+│   ├── arm_0 {potential_arm=0, K7 evidence, P_tau, derived T_acc, downstream refs}
+│   └── arm_1 {potential_arm=1, K7 evidence, P_tau, derived T_acc, downstream refs}
+├── assignment_record[unit_id, replicate_id]
+│   ├── z_t, p_i, R_assign, observed_arm_ref
+└── evaluator_bundle
+    ├── q_X weights, both potential V_CONT truths, theta_T_truth
+    └── access_control=EVALUATOR_ONLY
+```
+
+### 2.8.2 Required arm-difference semantics
+
+The only allowed pre-deployment difference in the primary positive-support pair is the evidence-backed K7 entitlement state. The scheduled deployment claim opportunity is shared and identical; the actual claim/attempt and all later realization/controller events are downstream potential outcomes and may differ. The future validator must diff the complete canonical records, classify every difference and fail closed on unclassified fields.
+
+### 2.8.3 Explicit non-freeze boundary
+
+This delta resolves naming and ownership proposals only. It does not decide the final randomization unit/strata/probability, freeze `p_i=0.5`, establish opportunity non-rivality, prove the focal transformation's general mapping to TGCV-wide `T_acc`, close G2-T1/G2-T4, validate S3, or authorize implementation/execution.
