@@ -66,7 +66,7 @@ jobs:
             done
           done
           test -f "dist/references/references.yml"
-          cmp -s "../../../references/references.yml" "dist/references/references.yml" || true
+          cmp -s "../../../../05_ASSETS/TRANSFORMATIONAL_VALUE/references/references.yml" "dist/references/references.yml"
           echo "PASS: both landing pages, all six chapter routes, all eight responsive SVG variants and the canonical references YAML asset exist."
 
       - name: Report build summary
