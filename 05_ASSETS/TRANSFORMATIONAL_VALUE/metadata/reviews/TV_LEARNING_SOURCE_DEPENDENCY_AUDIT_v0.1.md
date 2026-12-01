@@ -97,8 +97,8 @@ The VALUE sources remain in their existing repository location for now. Their pr
 
 ## 5. Structural and metadata issues to reconcile
 
-1. **Content registry coverage:** the current registry includes TV-CH-01–03, TV-BM-06, glossary terms, two diagrams and two registered learning resources. It does not currently register the clinic case as a book/learning content unit, nor does it register planned Chapters 4–22 as content units. Planned chapters should not be given empty files; a controlled registry/navigation plan may be appropriate after the chapter structure is stabilised.
-2. **Clinic case identity and language pairing:** SR-09 now establishes the case as a complete transversal worked case. The existing source is not yet registered under a TV content ID and no native English counterpart was found. Decide whether it will be a book case study, a supplementary Learning resource, or a linked resource serving both roles; then establish its stable ID and bilingual authoring plan.
+1. **Content registry coverage:** the current registry includes TV-CH-01–03, TV-BM-06, glossary terms, two diagrams and two registered learning resources. It now registers the clinic case as TV-CASE-001 with both language versions in planned status and the original source path recorded; planned Chapters 4–22 remain unregistered as content units. Planned chapters should not be given empty files; a controlled registry/navigation plan may be appropriate after the chapter structure is stabilised.
+2. **Clinic case identity and language pairing:** SR-09 establishes the case as a complete transversal worked case, and the owner has approved TV-CASE-001 as its single content identity for the book and Learning. The registry records the existing Spanish source, both languages as planned, and the future English native-authoring requirement. The original source remains in Business_Translation; no copy or relocation is made.
 3. **VALUE source provenance and location:** the current methodology, artefact specifications and clinic case are maintained in `Business_Translation/`. Confirm their canonical versions and intended relationship to the book before copying, moving or adapting them.
 4. **Research-note duplicate/variant:** resolve the relationship between the registered TV-LR-001 English file and the additional unregistered English note without deleting or silently overwriting either.
 5. **Evidence chapter placement:** Chapter 13 is a cross-cutting chapter retained by SR-05. The book must not teach it as a new lifecycle phase or imply that A5 is a standalone phase; the case already states that A5 is transversal and used especially in DESIGN and DECIDE.
@@ -123,10 +123,15 @@ This audit does not:
 ## 7. Recommended next sequence
 
 1. Complete a source-authority and version reconciliation for the VALUE lifecycle, A1–A8 specifications, clinic case and their review records.
-2. Decide the content identity and bilingual treatment of the clinic case, preserving it as a coherent transversal case.
+2. Implement the approved TV-CASE-001 identity and bilingual editorial plan, preserving the original case source and its provenance.
 3. Resolve the research-note duplicate/variant and validate registry consistency.
 4. Build a chapter-by-chapter source crosswalk for the full 22-chapter proposal, identifying exact source assets, claim/evidence dependencies, glossary terms, diagrams, case links and missing material.
 5. Reconcile Learning's broader resource model with the Content Model and metadata architecture.
 6. Only after these checks, propose the stable chapter-level structure for owner approval.
 
 **Current conclusion:** the project has a substantial and reusable foundation for Chapters 1–3 and for the VALUE lifecycle and clinic case. The main gap is not absence of all source material; it is the need to reconcile existing VALUE assets, bilingual readiness, content identities and chapter-level dependencies before drafting the remaining chapters.
+
+
+## 8.1 Approved clinic-case identity update
+
+The owner approved a single canonical content identity, `TV-CASE-001`, for the clinic appointment-management case across the book and Learning. The content registry records it as `case_study`, with Spanish and English statuses both `planned`, and points to the existing Spanish source `05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md`. The English version is to be authored natively when adaptation begins. The book's BM.3 entry defines the transversal case and phase-linked access; chapters will link to relevant case sections and A1–A8 artefacts rather than reproducing the complete case. Future exercises or workshops receive separate content IDs. No source file was moved, copied, translated or modified.
