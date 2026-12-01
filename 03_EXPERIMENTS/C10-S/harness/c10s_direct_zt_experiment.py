@@ -80,6 +80,7 @@ class DirectZTExperimentPlan:
     initial_functional_state_by_unit: Mapping[str, FunctionalState]
     common_d2_stage_by_unit: Mapping[str, D2PotentialStage]
     functional_history_config: FunctionalHistoryDGPConfig
+    attribution_rules: tuple
     interval_grid: IntervalGrid
 
 
@@ -305,7 +306,7 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         trajectories_by_cluster_unit_z_t_target=trajectories,
         deployment_outcomes_by_cluster_unit_z_t=deployment,
         common_d2_stage_by_unit=dict(plan.common_d2_stage_by_unit),
-        functional_rules=plan.functional_history_config.rules,
+        functional_rules=plan.attribution_rules,
     )
     return DirectZTExperimentRun(
         world, plan.interval_grid, materialization, roster_build,
