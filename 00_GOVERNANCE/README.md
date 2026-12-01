@@ -18,24 +18,21 @@ GitHub contains, as applicable:
 - audits, execution records and scientific-closure records;
 - canonical continuity state.
 
-**The local environment is the technical execution layer.** It is used for:
+**GitHub Actions is the preferred technical execution environment** for authorized operations whenever the required workflow, runtime, permissions, resources, secrets, and data access can be provided there reliably and securely. It should be preferred over local execution because it supports reproducible, auditable, repository-linked runs.
 
-- loading the canonical state from GitHub;
-- compiling or preparing authorized software;
-- executing authorized technical operations;
-- datasets, runtime environments and generated execution data;
-- stdout/stderr captures and other local raw outputs;
-- local integrity checks and diagnostics.
+**The local environment is the fallback technical execution layer.** Use it when GitHub Actions cannot perform the operation adequately, when required capabilities or resources are unavailable in Actions, or when a specific technical reason justifies local execution. Record the reason when material to provenance or reproducibility.
 
-Local state is not an independent source of governance truth. Chat context is not a source of truth.
+Both execution environments may be used for loading canonical state and authorized code, preparing and executing authorized software, accessing datasets and runtime dependencies, capturing raw outputs, and performing integrity checks and audits.
+
+The choice of execution environment does not relax authorization, integrity, provenance, audit, replay, or scientific-interpretation requirements. Local state and workflow artifacts are not independent sources of governance truth. Chat context is not a source of truth.
 
 ## 2. Normal direction of synchronization
 
 The normal operational direction is:
 
-**GitHub `main` → local environment → technical execution/data → canonical recording in GitHub when required by governance.**
+**GitHub canonical state → preferred GitHub Actions execution (or justified local fallback) → captured technical outputs and audits → canonical recording in GitHub when required by governance.**
 
-The local repository should normally be brought into conformity with the relevant canonical GitHub state before technical work begins.
+The execution environment—GitHub Actions by preference, or the local environment when justified—must use the relevant canonical GitHub state before technical work begins.
 
 Do not treat local modifications as canonical merely because they exist or because they make an execution work.
 
@@ -153,4 +150,4 @@ Primary references:
 
 **Core operational principle:**
 
-> **Recover from GitHub, execute locally under canonical authorization, preserve provenance, and return to GitHub for canonical continuity and governance.**
+> **Recover canonical state from GitHub, execute preferentially in GitHub Actions (using the local environment only when Actions is unsuitable or unavailable), preserve provenance and auditability, and return results to GitHub for canonical continuity and governance.**
