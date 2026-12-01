@@ -9,17 +9,17 @@
 
 ## 1. Executive result
 
-The proposed two-arm manifest has **substantial but incomplete source-field coverage**. It captures the central paired-potential identities, the six currently proposed structural predicate conditions, the intended slot contrast, common-R, Reach/trajectory bindings, EventHistory/B1/V_CONT identities and several important resource invariants.
+The proposed two-arm manifest has **substantial but incomplete source-field coverage**. It captures the central paired-potential identities, the seven structural predicate leaves plus candidate-membership guard, the intended slot contrast, common-R, Reach/trajectory bindings, EventHistory/B1/V_CONT identities and several important resource invariants.
 
 It is **not ready for schema freeze or validator implementation**. This audit finds five blocking issues:
 
-1. **Transformation/slot semantic reconciliation:** the original structural specification describes the transformation as installing and activating a signed package, while the selected functional supplement defines the package as a service admission-management module whose acquired capability is state-aware admission control. The slot is described variously as a dedicated deployment slot/capacity reservation and, in the latest manifest, as a resource-neutral entitlement to an already-existing opportunity. The narrower interpretation is causally preferable but has not yet been consolidated into one reviewed transformation/intervention definition.
-2. **P_tau completeness:** the six-condition predicate does not yet show where all configuration prerequisites, dependency and interface conditions required by the functional specification are represented. They must be explicitly mapped into frozen compatibility/identity predicates or added as separately evidenced conditions. They cannot silently disappear.
-3. **Functional/EventHistory source coverage:** the manifest does not yet bind all current FunctionalState, PROFILE, event-generation and temporal-adjudication fields to the direct-Z_T contract. The source code has generic structures that can be reused, but the current functional-history rule has no direct-Z_T source.
+1. **Transformation/slot semantic reconciliation:** the transformation card now consolidates the package as a service admission-management module whose acquired capability is state-aware admission control, and the slot as a resource-neutral entitlement to a pre-existing opportunity. The remaining gap is not conceptual wording but operational evidence: unique opportunity ownership, token validity, non-rival allocation and assignment-independent attempt generation must be represented and verified.
+2. **P_tau completeness:** the current design now specifies seven structural leaves (identity, source state, compatibility/dependencies, authorization, integrity, configuration prerequisites, entitlement) plus a separate candidate-membership guard. The original structural draft's six-leaf shorthand after candidate membership must be reconciled in the schema; no prerequisite may be omitted or counted twice.
+3. **Functional/EventHistory source coverage:** generic FunctionalState, EventHistory and temporal adjudication structures are reusable, and the field dictionary now binds the direct-Z_T process identities. A direct-Z_T event adapter and a shared, assignment-independent deployment-attempt schedule are still not implemented.
 4. **Assignment/measurement/estimator coverage:** the two-arm structural record is not a complete assignment or observation schema. Randomization probabilities, strata/unit, estimator, truth firewall, observation regime, B1 grid/horizon and missingness/measurement handling require explicit linked contracts.
 5. **Current code is not a direct-Z_T implementation:** source inspection confirms the structural potential axes are `Z/G_A`; FunctionalHistoryRule accepts `D2/G_A/G_M/TRAJECTORY`; the integrated harness explicitly leaves `theta_a_truth` absent in its accessibility-value bridge. No existing end-to-end direct-Z_T pipeline is established.
 
-**Disposition:** `SOURCE_COVERAGE_PARTIAL / SEMANTIC_RECONCILIATION_REQUIRED / P_TAU_PREREQUISITES_UNMAPPED / FUNCTIONAL_ADAPTER_MISSING / ASSIGNMENT_AND_MEASUREMENT_CONTRACT_INCOMPLETE / NO_SCHEMA_FREEZE`.
+**Disposition:** `SOURCE_COVERAGE_PARTIAL / RESOURCE_NEUTRAL_ENTITLEMENT_TYPED_BUT_UNVERIFIED / SEVEN_LEAF_P_TAU_SCHEMA_PROPOSED / ATTEMPT_PROCESS_INVARIANCE_SPECIFIED_NOT_IMPLEMENTED / FUNCTIONAL_ADAPTER_MISSING / ASSIGNMENT_AND_MEASUREMENT_CONTRACT_INCOMPLETE / NO_SCHEMA_FREEZE`.
 
 ## 2. Source set actually reconciled
 
@@ -74,11 +74,11 @@ Legend:
 | Package-target compatibility | `compatibility`, `compatibility_rule_id/version` | PARTIAL | Specify whether dependencies/interfaces are contained in compatibility or separate P_tau conditions |
 | Installation authorization | `authorization`, `installation_authorization` | COVERED | Freeze principal, scope and pre-Z evidence; Z_T must not grant it |
 | Signature/integrity | `signature_integrity`, `package_signature_integrity` | COVERED | Freeze artifact identity and trust rule |
-| Dedicated deployment slot | `C_deploy_slot`, `slot_id/owner/exclusive/window`, entitlement token | PARTIAL — BLOCKING | Resource-neutral logical entitlement is now the recommended semantics; still prove it adds no capacity/resources and fix the non-rival allocation/interference unit |
+| Dedicated deployment slot | `C_deploy_slot`, unique opportunity/owner/window, scheduler/agent, token scope/validity, resource/allocation digests | DESIGN-SPECIFIED / EVIDENCE OPEN | New audit defines typed evidence; still prove opportunity pre-exists, token changes only claimability, resources are invariant and no independently randomized units share mutable capacity |
 | Configuration prerequisites | Typed `configuration_prerequisites` manifest and evidence refs in field dictionary | PARTIAL | Enumerate exact prerequisite IDs/versions and map each to K6; retain tri-state evidence |
 | Dependencies and interfaces | `dependency_interface_state` plus exact dependency/interface manifest | PARTIAL | Freeze exact dependency IDs/versions, endpoint/API/schema compatibility and evidence refs under K3 |
 | Candidate membership guard | `candidate_member`, frozen universe ref | COVERED | Keep separate from seven structural leaves; fixed TRUE in the singleton candidate universe |
-| Seven P_tau structural leaves | identity, source state, compatibility/dependencies, authorization, integrity, configuration prerequisites, entitlement | PARTIAL — BLOCKING | Exact K1–K7 leaf mapping and exhaustive source prerequisite coverage; preserve TRUE/FALSE/UNKNOWN and evidence per leaf |
+| Seven P_tau structural leaves | K1 identity, K2 source, K3 compatibility/dependencies, K4 authorization, K5 integrity, K6 configuration, K7 entitlement; separate candidate guard | DESIGN-SPECIFIED / SCHEMA RECONCILIATION OPEN | Preserve tri-state and evidence for each leaf; reconcile legacy six-leaf shorthand without omitting/duplicating prerequisites |
 | P_tau provenance and recomputation | predicate ID/version, input/result digests, evaluated_at | PARTIAL | Evaluate post-Z/pre-attempt: `t_Z ≤ t_P < t_deployment_attempt`; non-treatment inputs frozen pre-Z; read assigned C_deploy_slot, never Z_T as shortcut |
 | Structural completeness U/R/C/X | `component_completeness` | PARTIAL | Bind exact existing completeness semantics and field-level evidence |
 | Structural potential identity | `structural_potential_id`, direct-Z_T wrapper | PARTIAL / CODE GAP | New identity wrapper required; do not relabel `Z` or `G_A` |
@@ -91,7 +91,7 @@ Legend:
 | Eligible request stream | `request_process_id/version` | PARTIAL | Freeze request identity, eligibility rule, arrivals and shared demand across arms |
 | Admission policy | `admission_policy_id/version` | PARTIAL | Freeze policy semantics, version and treatment-blind provenance |
 | Module configuration/policy synchronization | broad config/activation states | PARTIAL | Add explicit config ID/version, validation and synchronization events |
-| Deployment attempt/actor/request | `deployment_attempt_id` | PARTIAL | Add actor identity/role, request ID, artifact version and event provenance |
+| Deployment attempt/actor/request | `deployment_request_process_id/version`, request ID, scheduled attempt time, attempt/event identity | DESIGN-SPECIFIED / IMPLEMENTATION OPEN | Same exogenous attempt schedule under both potential arms; Z_T changes claimability, not attempt propensity; complete event provenance and failure taxonomy |
 | Receipt/integrity/install/configure/activate | distinct state fields | COVERED | Define allowed event vocabularies, ordering, retries, partial states and rollback |
 | Runtime faults/adverse decisions | fault/retry/rollback and runtime state | PARTIAL | Add explicit error/fault taxonomy, cause and actual emitted decision provenance |
 | FunctionalState | Existing typed state includes enabled, admission_behavior, PROFILE and config identity/version | COVERED / ADAPTER OPEN | Preserve B1 admission predicate; PROFILE declarative validity remains a separate check |
