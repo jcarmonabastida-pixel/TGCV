@@ -169,3 +169,28 @@ references:
     url: "https://doi.org/10.1177/014920630002600302"
     language: en
     note: "Review of six theoretical perspectives on interorganizational relationship formation, including transaction-cost economics, resource dependence, stakeholder theory, organizational learning and institutional theory. Relevant to Chapter 4.4 as a plural external literature map; no single perspective is sufficient to explain all interorganizational relationships."
+
+  - id: TV-REF-014
+    type: scholarly_book
+    authors:
+      - W. Richard Scott
+    year: 2014
+    title: "Institutions and Organizations: Ideas, Interests, and Identities"
+    edition: "4th"
+    publication: "SAGE Publications"
+    isbn: "978-1-4522-4222-4"
+    url: "https://us.sagepub.com/en-us/nam/institutions-and-organizations/book237665"
+    language: en
+    note: "A broad synthesis of institutional approaches to organisations, including the regulative, normative and cultural-cognitive dimensions of institutions. Relevant to Chapter 4.4 for distinguishing institutional arrangements from individual organisations; used as disciplinary background, not as a TGCV ontology or universal classification."
+
+  - id: TV-REF-015
+    type: scholarly_book
+    authors:
+      - Elinor Ostrom
+    year: 2005
+    title: "Understanding Institutional Diversity"
+    publication: "Princeton University Press"
+    doi: "10.1515/9781400831739"
+    url: "https://doi.org/10.1515/9781400831739"
+    language: en
+    note: "Presents the Institutional Analysis and Development framework for analysing action situations, rules and community attributes in diverse institutional settings. Relevant to Chapter 4.4 as a bounded analytical resource for examining rules-in-use and governance arrangements; not a universal model for every social or organisational relation."
