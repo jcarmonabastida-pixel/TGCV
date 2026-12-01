@@ -194,6 +194,8 @@ class DirectZTAccessibilityResult:
     design_id: str
     design_version: str
     universe_version: str
+    interference_cluster_id: str
+    potential_arm: int
     predicate_results: tuple[DirectZTPredicateResult, ...]
     t_acc: tuple[str, ...] | None
     unresolved_transformations: tuple[str, ...]
@@ -208,6 +210,8 @@ class DirectZTAccessibilityResult:
             design.design_id, design.design_version, design.universe_version
         ):
             raise ContractError("T_acc result identity differs from direct Z_T design")
+        if not self.interference_cluster_id or self.potential_arm not in (0, 1):
+            raise ContractError("T_acc result must bind its interference cluster and potential arm")
         results = {row.transformation_id: row for row in self.predicate_results}
         if set(results) != set(design.u_tau) or len(results) != len(self.predicate_results):
             raise ContractError("P_tau results must cover the exact bounded U_tau")
@@ -280,7 +284,7 @@ def evaluate_direct_zt_accessibility(
     ))
     result = DirectZTAccessibilityResult(
         design.design_id, design.design_version, design.universe_version,
-        tuple(results),
+        interference_cluster_id, potential_arm, tuple(results),
         None if unresolved else tuple(sorted(
             row.transformation_id for row in results if row.predicate_state == 1
         )),
@@ -304,6 +308,10 @@ class DirectZTAccessibilityPairResult:
             raise ContractError("paired T_acc result differs from design identity")
         self.z_t0.validate(design)
         self.z_t1.validate(design)
+        if (self.z_t0.interference_cluster_id, self.z_t0.potential_arm) != (self.interference_cluster_id, 0):
+            raise ContractError("Z_T=0 accessibility result has the wrong cluster/arm identity")
+        if (self.z_t1.interference_cluster_id, self.z_t1.potential_arm) != (self.interference_cluster_id, 1):
+            raise ContractError("Z_T=1 accessibility result has the wrong cluster/arm identity")
 
     @property
     def delta_t_acc(self) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
@@ -322,7 +330,16 @@ def evaluate_direct_zt_accessibility_pair(
     k7_evidence_z_t1: dict[str, DirectZTArmEntitlementEvidence],
 ) -> DirectZTAccessibilityPairResult:
     """Evaluate both potential intervention states using common K1-K6 and arm-specific K7."""
+    design.validate()
+    if set(invariant_k1_k6_evidence) != set(design.u_tau):
+        raise ContractError("primary q_X support must cover the exact bounded U_tau")
     for transformation_id in design.u_tau:
+        baseline_rows = invariant_k1_k6_evidence[transformation_id]
+        baseline_map = {row.condition_id: row for row in baseline_rows}
+        if set(baseline_map) != set(PTAU_BASELINE_CONDITION_IDS) or any(
+            baseline_map[key].state != 1 for key in PTAU_BASELINE_CONDITION_IDS
+        ):
+            raise ContractError("primary q_X positive support requires all invariant K1-K6 leaves established TRUE")
         left_k7 = k7_evidence_z_t0[transformation_id]
         right_k7 = k7_evidence_z_t1[transformation_id]
         if left_k7.status != "ABSENT_CONFIRMED" or right_k7.status != "PRESENT_VALID":
@@ -485,16 +502,25 @@ def build_direct_zt_post_structural_snapshot(
     design: DirectZTDesignContract,
     accessibility: DirectZTAccessibilityResult,
     *,
-    potential_arm: int,
+    potential_key: DirectZTPotentialKey,
     post_snapshot_id: str,
 ) -> StructuralSnapshot:
     """Project identified P_tau membership into only the accessibility field."""
     baseline.validate()
     design.validate()
     accessibility.validate(design)
-    if baseline.potential_axis != "Z_T" or baseline.potential_z != potential_arm:
-        raise ContractError("direct Z_T post-snapshot requires matching baseline potential arm")
-    if potential_arm not in (0, 1) or not post_snapshot_id:
+    potential_key.validate()
+    if (potential_key.design_id, potential_key.design_version) != (design.design_id, design.design_version):
+        raise ContractError("direct Z_T structural key belongs to a different design")
+    if (baseline.potential_axis, baseline.potential_z, baseline.unit_id) != (
+        "Z_T", potential_key.z_t, potential_key.service_unit_id
+    ):
+        raise ContractError("direct Z_T post-snapshot requires a matching baseline arm and service unit")
+    if (accessibility.interference_cluster_id, accessibility.potential_arm) != (
+        potential_key.interference_cluster_id, potential_key.z_t
+    ):
+        raise ContractError("direct Z_T accessibility evidence belongs to a different cluster or potential arm")
+    if potential_key.target_state == "" or not post_snapshot_id or post_snapshot_id == baseline.snapshot_id:
         raise ContractError("direct Z_T post-snapshot requires arm 0/1 and a new snapshot identity")
     if not accessibility.identified or accessibility.t_acc is None:
         raise ContractError("unresolved P_tau evidence blocks structural accessibility snapshot construction")
@@ -559,7 +585,8 @@ def evaluate_direct_zt_trajectory(
     unknown = [row for row in candidates if row.route_state == "?"]
     common = (
         key.design_id, trajectory_config.randomization_salt,
-        key.interference_cluster_id, key.service_unit_id, target,
+        key.design_id, key.common_r_fingerprint, key.interference_cluster_id,
+        key.service_unit_id, target,
     )
     if confirmed:
         total_weight = sum(route_weights[row.route_id] for row in confirmed)
