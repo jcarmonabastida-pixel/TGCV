@@ -9,7 +9,7 @@ from c10s_direct_zt_dgp_sources import (
     DirectZTResourceSource, DirectZTOpportunitySource,
     DirectZTTransmissionSource, DirectZTSourceCoverage,
     DirectZTSourceConfiguration, materialize_direct_zt_sources,
-    build_direct_zt_cluster_roster,
+    build_direct_zt_cluster_roster, direct_zt_generator_dependency_fingerprint,
 )
 
 
@@ -51,9 +51,10 @@ class DirectZTDGPSourceTests(unittest.TestCase):
 
     def config(self, *, coverage=None, transmissions=(), resources=(), opportunities=None):
         if coverage is None:
+            dependency_ref, dependency_sha = direct_zt_generator_dependency_fingerprint()
             coverage = DirectZTSourceCoverage(
                 "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE",
-                "GENERATOR-DEPENDENCY-INVENTORY-v1", "f" * 64,
+                dependency_ref, dependency_sha,
             )
         if opportunities is None:
             opportunities = (
@@ -96,7 +97,7 @@ class DirectZTDGPSourceTests(unittest.TestCase):
     def test_incomplete_dependency_coverage_fails_closed(self):
         coverage = DirectZTSourceCoverage(
             "COMPLETE", "COMPLETE", "PARTIAL", "COMPLETE", "COMPLETE", "COMPLETE",
-            "GENERATOR-DEPENDENCY-INVENTORY-v1", "f" * 64,
+            *direct_zt_generator_dependency_fingerprint(),
         )
         with self.assertRaisesRegex(ContractError, "partition is unresolved"):
             materialize_direct_zt_sources(World(), self.config(coverage=coverage))
