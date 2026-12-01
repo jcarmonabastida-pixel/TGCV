@@ -555,9 +555,13 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
                 dependency_ref, dependency_sha,
             ),
         )
-        evidence = EvidenceStateSnapshot(
-            "EVIDENCE-DIRECT-ZT-ORCHESTRATOR", ("K1-K7-REGISTRY",),
+        evidence_baseline = EvidenceStateSnapshot(
+            "EVIDENCE-DIRECT-ZT-ORCHESTRATOR-BASELINE", ("K1-K6-REGISTRY",),
             "COMPLETE", "VALID", "e" * 64, "001", "001",
+        )
+        evidence_post = EvidenceStateSnapshot(
+            "EVIDENCE-DIRECT-ZT-ORCHESTRATOR-POST", ("K1-K7-REGISTRY",),
+            "COMPLETE", "VALID", "d" * 64, "001", "001",
         )
         route = StructuralRoute(
             "ROUTE-FOCAL", self.TARGET_STATE,
@@ -614,8 +618,20 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
                 (unit_id, z_t): self._structural_snapshot(unit_id, z_t)
                 for unit_id in self.member_ids for z_t in (0, 1)
             },
-            evidence_snapshot_by_unit_arm={
-                (unit_id, z_t): evidence
+            evidence_baseline_by_unit_arm={
+                (unit_id, z_t): evidence_baseline
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            evidence_post_by_unit_arm={
+                (unit_id, z_t): evidence_post
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            reach_enumeration_complete_by_unit_arm={
+                (unit_id, z_t): True
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            reach_search_truncated_by_unit_arm={
+                (unit_id, z_t): False
                 for unit_id in self.member_ids for z_t in (0, 1)
             },
             routes=(route,), reach_config=self._reach_config(),
