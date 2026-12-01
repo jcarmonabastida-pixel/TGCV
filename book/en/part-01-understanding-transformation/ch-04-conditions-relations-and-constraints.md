@@ -98,7 +98,7 @@ Having specified the role of conditions, the analysis must examine **how the con
 
 ### Returning to concepts introduced earlier
 
-**Resources** and **effective availability** were introduced in [Section 1.4, “Actors, capabilities, resources and dependencies”](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md) and revisited from the perspective of accessibility in [Section 3.4, “Capability, resources, knowledge and operational readiness”](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md). Their explanations are not repeated here. **System capability** and **dependency** also have [dedicated glossary entries](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-capability.md) and [glossary entries](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/dependency.md), respectively; their first explanations in the book are likewise in Section 1.4.
+**Resources** and **effective availability** were introduced in [Section 1.4, “Actors, capabilities, resources and dependencies”](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md) and revisited from the perspective of accessibility in [Section 3.4, “Capability, resources, knowledge and operational readiness”](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md). The canonical definitions of [system capability](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-capability.md) and [dependency](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/dependency.md) are provided in the glossary.
 
 This section uses those concepts to examine a more specific question: what contribution each resource, capability or dependency makes to the transformation under consideration, under what conditions it can be mobilised, and what evidence establishes its availability. The assessment may consider access, allocation, condition, compatibility, timing and conditions of use. These are analytical dimensions for the case, not a new definition or a universal scale.
 
@@ -114,7 +114,7 @@ Several questions that are often taken for granted need to be kept separate:
 
 These checks are not a universal scale and do not guarantee that the transformation will be executed. They help establish what is known about each element's contribution and what remains to be verified.
 
-Capability must be analysed in relation to the system and the boundary selected for the analysis. A capability attributed to one component cannot automatically be transferred to the system as a whole: we must establish which other functions, resources and conditions allow that aptitude to contribute to the transformation. Similarly, the fact that the system has performed similar activities before does not demonstrate, without examining the current configuration and conditions, that the capability is available in the present case. The canonical definition of [system capability](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-capability.md) remains in the glossary; the concern here is how its contribution is substantiated and brought together in an accessibility assessment.
+Capability must be analysed in relation to the system and the boundary selected for the analysis. A capability attributed to one component cannot automatically be transferred to the system as a whole: we must establish which other functions, resources and conditions allow that aptitude to contribute to the transformation. Similarly, the fact that the system has performed similar activities before does not demonstrate, without examining the current configuration and conditions, that the capability is available in the present case.
 
 ### Analysing dependencies
 
@@ -128,7 +128,7 @@ For each dependency, consider:
 4. **Consequence of its absence:** which part of the accessibility criterion would no longer be satisfied if it were unavailable.
 5. **Alternatives:** whether it can be substituted, avoided or provided through another configuration or procedure.
 
-The canonical definition of [dependency](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/dependency.md) remains in the glossary; the analysis here concerns its role in the particular case. A dependency is not necessarily a blockage or a necessary condition in every case. Its indispensable character can be justified only after examining the alternatives within the declared scope. Nor is it enough to draw a connection between two components: we must specify what is exchanged or contributed, under what conditions and why that contribution matters to the transformation.
+A dependency is not necessarily a blockage or a necessary condition in every case. Its indispensable character can be justified only after examining the alternatives within the declared scope. Nor is it enough to draw a connection between two components: we must specify what is exchanged or contributed, under what conditions and why that contribution matters to the transformation.
 
 ### Example: remote inspection of a pipe section
 
