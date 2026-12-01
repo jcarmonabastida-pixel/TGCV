@@ -57,7 +57,16 @@ jobs:
           npm run preview -- --host 127.0.0.1 > "$RUNNER_TEMP/learning-preview-server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          node scripts/verify-browser-preview.mjs
+          SCREENSHOT_DIR="$RUNNER_TEMP/learning-preview-screenshots" node scripts/verify-browser-preview.mjs
+
+      - name: Upload temporary visual inspection screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-preview-visual-inspection
+          path: ${{ runner.temp }}/learning-preview-screenshots/
+          if-no-files-found: warn
+          retention-days: 1
 
       - name: Reject duplicate content IDs
         run: |
@@ -87,4 +96,4 @@ jobs:
         if: success()
         run: |
           echo "Preview build and route checks passed."
-          echo "No deployment or artifact upload is performed. The rendered preview remains on the ephemeral runner."
+          echo "No deployment is performed. Visual screenshots are retained as a one-day Actions artifact for inspection."
