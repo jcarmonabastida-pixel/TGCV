@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.9  
+**Version:** 0.10  
 **Date:** 2026-12-01  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -587,7 +587,7 @@ A future publishing implementation should support:
 - draft exclusion from public builds;
 - versioned release manifests.
 
-This is a requirements list, not a decision to use Starlight or another specific framework.
+This is a requirements list, not a decision to use Starlight or another specific framework. The detailed framework-neutral source-to-publication, whole-book release, manifest and atomic deployment contract is maintained in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. Its machine-readable publication-readiness field must be reconciled with this Content Model before any automated release implementation; current `draft` status and the existence of review records alone do not establish release eligibility.
 
 ## 16. Initial decision register
 
@@ -784,3 +784,5 @@ This editorial gate controls reader-facing clarity and traceability. It does not
 - **v0.8 — 2026-11-30:** Established coordinated whole-book public release in Spanish and English; chapter-level readiness is internal preparation, not permission for partial chapter publication.
 - **v0.9 — 2026-12-01:** Reconciled chapter-level self-review and solo-author policy with the whole-book-only release rule; public access begins only when both complete language editions are ready.
 - **v0.7 — 2026-11-30:** Made learning objectives, a chapter-end application exercise, synthesis/reflection questions and terminology-to-glossary traceability mandatory minimums for every substantive book chapter; established the terminology register as the persistent definition log and specified its integration workflow.
+
+- **v0.10 — 2026-12-01:** References the Learning Publishing and Release Contract and records the need to formalise machine-readable publication readiness before automation.
