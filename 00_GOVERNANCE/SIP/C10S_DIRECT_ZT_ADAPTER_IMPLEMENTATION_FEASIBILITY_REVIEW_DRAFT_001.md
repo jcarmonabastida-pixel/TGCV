@@ -644,7 +644,7 @@ The new test module contains ten focused tests, including:
 - source-materialization tamper detection.
 
 The integrated GitHub Actions run [46732539482](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46732539482), on commit `f6c225b52bdb99b120deb956fc01bf2fbe3c1607`, completed successfully:
-- exact 25-module allowlist compiled;
+- exact 26-module allowlist compiled;
 - primary: **426 tests passed**;
 - clean replay: **same 25-module suite passed**;
 - primary/replay source materializations were compared for equivalence;
@@ -739,11 +739,11 @@ The direct-Z_T dependency fingerprint is now versioned as `TGCV-C10S-DIRECT-ZT-F
 
 This is a stage-level executable-source manifest. It is **not** a proof of every transitive Python dependency or a general static proof of all possible future code paths. The interference graph remains specific to the declared synthetic DGP and its authenticated resource/transmission/route inventory; no real-world generalization is claimed.
 
-During the replay audit, a pre-existing workflow discrepancy was found: the primary allowlist included `test_c10s_direct_zt_dgp_sources`, but the clean replay command omitted it. The replay command has been corrected. The final run below executes the exact same 25 test modules in both environments.
+During the replay audit, a pre-existing workflow discrepancy was found: the primary allowlist included `test_c10s_direct_zt_dgp_sources`, but the clean replay command omitted it. The replay command has been corrected. The final run below executes the exact same 26 test modules in both environments.
 
 ### 13.5 Final technical validation
 
-GitHub Actions run [46737219363](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46736864983), commit `1427aab21a55cee6ae55c15025fb8116ff067a38`, completed successfully:
+GitHub Actions run [46737219363](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46737219363), commit `1427aab21a55cee6ae55c15025fb8116ff067a38`, completed successfully:
 
 - exact source closure and compilation: PASS;
 - primary: **438 tests passed**;
@@ -789,3 +789,92 @@ The suite used synthetic software fixtures. It generated a fixture roster and a 
 **Next governed step:** freeze the scientific DGP/scenario parameterization, cluster randomization/stratification and variance protocol, and the measurement plan (including whether the primary analysis remains restricted to the ideal/complete observation case). Then produce the read-only preflight and seek the specific authorization required for calibration. No scientific parameters, effect distributions, assignment bank or calibration data are inferred from this technical integration.
 
 This section supersedes §12.6's `DIRECT_ZT_FULL_DGP_TO_V_CONT_ORCHESTRATOR=NOT_YET_MATERIALIZED` and the earlier deployment-generator-only dependency fingerprint description. It does not modify `main`, RMA, Matrix, traceability, STATUS, canonical scientific claim status or execution authorization.
+
+---
+
+## 14. Statistical, measurement, Need_preZ and DGP parameterization closure — 2026-12-01
+
+**Status:** IMPLEMENTED ON RESEARCH BRANCH / TECHNICALLY VALIDATED / SCIENTIFIC DESIGN ACCEPTANCE AND CALIBRATION PENDING.
+
+### 14.1 Statistical protocol implementation
+
+The direct-Z_T observed estimator now enforces independent Bernoulli(0.5) assignment at the deployment-opportunity cluster, with `UNSTRATIFIED` labels. The pre-draw assignment boundary rejects any other probability or stratum. The q_X observed-weighting boundary independently checks the assignment contract.
+
+The HT accumulator now reports a two-sided 95% finite-sample Hoeffding interval using the restricted q_X component's global sum of squared HT range widths. It does not receive q_i/q_c and does not use evaluator truth. The result is explicitly named an inference interval, not a variance estimate. Its range is clipped to the logical parameter space [-1,1].
+
+This closes the executable point-estimator/uncertainty algorithm for the selected design. It does **not** close cluster count, q_X mass concentration, power, precision target or Monte Carlo operating characteristics. With a small number of clusters the interval may remain non-informative; that limitation is visible and not replaced by an unvalidated normal approximation.
+
+### 14.2 Measurement implementation
+
+The primary direct-Z_T plan enforces:
+- t0=0, T*=3, K=3, Δ=1 normalized synthetic time units;
+- opportunity at 1, claim/deployment attempt at 1.5 and controller event at 2;
+- DEC-C10-104 interval boundaries [0,1), [1,2), [2,3];
+- Gate-154 admission-continuity scope, with PROFILE exposure outside V_CONT.
+
+The observed-run boundary captures the exact S3 monitor/kernel, grid and observation-seed commitment. The primary point path requires IDEAL_PERFECT_COMPLETE, zero-lag S3. Imperfect/uncalibrated, missing, delayed, invalid, censored, lagged or unresolved measurement returns `MEASUREMENT_INDETERMINATE` without a point estimate or imputation.
+
+This closes the primary measurement gate's software behaviour, not empirical measurement validity. An imperfect S3 point estimator or informative-bounds procedure remains open and requires a separately calibrated model.
+
+### 14.3 Need_preZ census
+
+Added:
+- `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_need_pre_z.py`;
+- `03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_need_pre_z.py`.
+
+The direct-Z_T plan now requires a complete evaluator-only census of explicit pre-Z B1/UE stipulations. It checks package identity, one-to-one B1/UE binding, pre-assignment timestamp, closed-scope exclusion, source digest, exact roster coverage and binary truth=1/0 support. Truth=? is preserved but cannot substitute for either binary class. Missing/invalid stipulations block rather than being imputed.
+
+The primary q_X effect remains all-unit and does not consume Need truth. The separate Layer-B q_X+ value-relevance estimand has been formalized as a proposal in DEC-C10-105, but is not yet implemented pending explicit acceptance of the formal governance amendment.
+
+### 14.4 DGP parameterization manifest
+
+Added an evaluator-only `DirectZTDGPParameterizationManifest`, content-addressing the world/DGP/design, q_X, source-derived cluster roster, Need census, source/evidence cutoffs, target and structural baselines, evidence snapshots, Reach completeness/truncation, route catalog, trajectory and deployment configurations, explicit deployment probabilities, ENABLED/initial state, common D2, R_common, EventHistory rules, temporal grid and seed commitments.
+
+The manifest captures parameter values and component identities; it does not select scientific parameter values from fixtures. Positive, null, adverse, alternative-path, support-failure, interference and measurement-failure roles remain in the scenario envelope. Actual scientific parameter sets, q_X target weights, cluster count, precision/power criteria, sensitivity grid and replicate count remain pending scientific calibration design.
+
+### 14.5 Final technical validation
+
+GitHub Actions run [46741457176](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46741457176), commit `b2205a39f1d4dfaa008f15e07b86baf779b02671`, completed successfully:
+
+- exact source closure and compilation: PASS;
+- primary: **444 tests passed**;
+- clean replay: **444 tests passed**;
+- exact 26-module primary/replay allowlists: identical;
+- primary and replay source materializations: byte-identical;
+- payload and materialization manifest uploaded.
+
+Artifact identities:
+- payload artifact `15537608705`, digest `sha256:41a417f3aa01d462ca7f4125f1405d8558ae10efdf2c689c016535265ddfaa68`;
+- manifest artifact `15538068325`, digest `sha256:ab5f8b4722381ddc17ca4384a957f140834c863eaa332ab052091706c145a151`.
+
+The suite used only synthetic software fixtures. It did not create a scientific roster, scientific assignment bank, calibrated DGP data, confirmatory outcomes or scientific execution.
+
+### 14.6 Corrected readiness disposition
+
+`DIRECT_ZT_RANDOMIZATION_AND_HT_POINT_ESTIMATOR=TECHNICAL_PASS_ON_BERNOULLI_0_5_CLUSTER_FIXTURES`
+
+`DIRECT_ZT_HOEFFDING_95_PERCENT_FINITE_SAMPLE_INTERVAL=TECHNICAL_PASS`
+
+`DIRECT_ZT_PRIMARY_TEMPORAL_GRID_AND_EVENT_SCHEDULE=TECHNICAL_PASS_ON_NORMALIZED_SYNTHETIC_CLOCK`
+
+`DIRECT_ZT_S3_IDEAL_COMPLETE_POINT_PATH=TECHNICAL_PASS`
+
+`DIRECT_ZT_IMPERFECT_OR_INCOMPLETE_S3_ABSTENTION=TECHNICAL_PASS`
+
+`DIRECT_ZT_NEED_PREZ_RESERVED_CENSUS=TECHNICAL_PASS`
+
+`DIRECT_ZT_DGP_PARAMETERIZATION_MANIFEST=TECHNICAL_PASS`
+
+`DIRECT_ZT_LAYER_B_QX_PLUS_ESTIMAND=FORMAL_ACCEPTANCE_PENDING / NOT_IMPLEMENTED`
+
+`DIRECT_ZT_CLUSTER_COUNT_PRECISION_POWER_AND_REPLICATION=OPEN`
+
+`DIRECT_ZT_SCIENTIFIC_PARAMETER_GRID_AND_CALIBRATION=NOT STARTED`
+
+`DIRECT_ZT_SCIENTIFIC_EXECUTION=NOT AUTHORIZED`
+
+### 14.7 Governance correction
+
+A research-only Need_preZ source file was accidentally created on `main` when the initial create-file operation omitted its branch argument. It was deleted immediately from `main`; a fresh branch-scoped copy was then created and all subsequent work remained on `research/c10-s-accessibility-value-prototype`. The file is confirmed absent from the current `main` tree. The temporary create/delete commits remain visible in main's history; no RMA, Matrix, traceability, STATUS or canonical scientific claim content was changed. This incident is recorded rather than hidden.
+
+**Next governed step:** review and explicitly accept/reject proposed DEC-C10-105. If accepted, complete the remaining preflight for q_X/cluster precision, sample size, scenario grid and resource budget. Then request a separate, explicit authorization for scientific calibration. No scientific parameters, assignment draws, calibration data or confirmatory outcomes have been generated.
