@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -728,10 +728,12 @@ This section supersedes the blanket prohibition on website implementation only t
 
 ### 22.1 Permitted work
 
-- Build the minimum preview needed to render the existing Chapter 3 content package in Spanish and English.
-- Render and assess the existing shared conceptual diagram, its captions and alternative text in both languages.
-- Test the PoC requirements for desktop and mobile layouts, navigation, language pairing, links, metadata and accessibility.
-- Evaluate one or more candidate technologies for this bounded test, including Starlight if useful, without treating a successful trial as a framework selection.
+- Extend and reuse the existing Astro + Starlight preview scaffold to render the existing Chapters 1, 2 and 3 together, in Spanish and English (six canonical manuscript files).
+- Preserve the canonical chapter text and metadata; generate only disposable preview copies and presentation assets.
+- Render the diagrams already referenced by these chapters: TV-DIA-002 for Chapter 1, and TV-DIA-001 plus TV-DIA-002 for Chapter 3, using their existing language-specific sources. Do not invent diagrams for Chapter 2.
+- Resolve the chapters' existing glossary, bibliography, diagram-README and learning-resource links in the preview, reusing their canonical bilingual sources.
+- Test sequential chapter navigation, language pairing, desktop/mobile layouts, links, metadata, mathematics, diagrams and accessibility across the three-chapter reading sequence.
+- Evaluate the existing candidate setup without treating a successful trial as a final framework selection.
 - Use local execution and temporary, non-public test artefacts. A temporary private preview may be used only if technically necessary and without creating a production service or recurring cost.
 
 ### 22.2 Explicit exclusions
@@ -742,7 +744,7 @@ This authorisation does **not** permit:
 - public release or indexing of the preview;
 - purchase or registration of a domain, paid hosting, subscriptions or other deployment services;
 - selection or approval of the final publishing framework;
-- expansion beyond the existing PoC content package or creation of the complete Learning website;
+- expansion beyond Chapters 1–3 for this PoC, or creation of the complete Learning website;
 - changes to TGCV scientific governance, scientific claims, VALUE status or the epistemic status of any evidence;
 - changes to the approved chapter content except separately authorised editorial corrections.
 
@@ -764,6 +766,7 @@ This limited authorisation remains in force only for completing and documenting 
 ### Version history
 
 - **v0.6 — 2026-11-26:** Added owner-authorised, narrowly bounded permission for a local, non-production Learning PoC preview and its desktop, mobile, bilingual, diagram and accessibility tests. Production implementation, public release, paid deployment and final framework selection remain unauthorised.
+- **v0.7 — 2026-12-01:** By explicit owner approval, expanded the existing PoC from the Chapter 3 fixture to an integrated preview of Chapters 1–3 in both languages. The scope reuses the existing prototype and assets; it does not authorise a new production implementation, public preview or final framework selection.
 
 
 ## 23. Chapter review and correction discipline
@@ -790,7 +793,10 @@ The detailed operational procedure is defined in §11.3 of the Content Model & E
 
 The framework-neutral source-to-publication, whole-book bilingual release, manifest, private-preview, atomic deployment and rollback requirements are specified in the TGCV web document `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md` on branch `strategy/tgcv-web-master`.
 
-The existing owner authorisation in §22 remains the controlling execution boundary. Its bounded Chapter 3 local preview is operationalised in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md`. The recovered source package is identified, but local execution has not started because the current execution container has no repository checkout and cannot resolve GitHub. No PoC test is represented as passed. This environment limitation does not expand or revoke the existing authorisation.
+The owner-authorised scope in §22 is amended to cover a single integrated preview of Chapters 1–3 in Spanish and English, reusing the existing Astro + Starlight scaffold and canonical assets. The updated source inventory, link dependencies, implementation changes and test matrix are recorded in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md` (v0.2). This remains a local, non-production, non-public preview only. Existing technical execution limitations and unexecuted tests must be reported accurately; no build, rendering or accessibility test is deemed passed merely because the implementation has been updated.
 
 ### v1.0 — 2026-12-01
 - Connects the Learning Master Architecture to the web publishing/release contract and records the bounded Chapter 3 PoC plan and actual execution status.
+
+### v1.1 — 2026-12-01
+- Expands the owner-authorised local preview scope to the integrated bilingual Chapters 1–3 experience, explicitly reusing the existing preview scaffold and chapter assets.
