@@ -940,3 +940,45 @@ Chapter 5 will address the next analytical level: reachability and trajectories.
 No new references, diagrams or glossary terms are required for this bounded synthesis. Reuse the current TGCV Core §§1–4 and §6, the approved section-level maps for 4.1–4.8, and the current C10 status. Preserve all source qualifications and limitations from those sections.
 
 **Section 4.9 status:** instructional purpose, synthesis sequence, reflection prompts and claim boundaries approved; source coverage adequate for a bounded editorial synthesis. This approval closes the Chapter 4 source-fundamentation phase; it does not authorise drafting of Chapter 4.
+
+
+## 21. Chapter-end application exercise — integrated accessibility assessment
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Exercise purpose
+
+Provide a chapter-end application exercise that asks the reader to analyse a specified candidate transformation and its conditions, dependencies and constraints. The exercise must deepen the analysis introduced in Chapter 1 rather than repeat component identification or introductory system vocabulary.
+
+### Case and task
+
+Use a fictional remote-inspection case involving a specified segment of a pipeline. The candidate transformation is: **carry out a remote inspection of that particular pipeline segment**.
+
+Ask the reader to prepare a structured assessment covering:
+
+1. The system, its configuration and the candidate transformation.
+2. Necessary, enabling and limiting conditions.
+3. Resources, capabilities and dependencies.
+4. Information available, its quality and relevant uncertainties.
+5. Actors, responsibilities, authorisations and interfaces.
+6. Constraints, competing requirements and capability combinations.
+7. An alternative configuration and its possible effects on accessibility.
+8. A justified conclusion: accessibility identified, the predicate not satisfied under the specified conditions, or accessibility not identified.
+
+The expected output is a reasoned accessibility-assessment sheet stating conditions, assumptions, evidence and limitations.
+
+### Learning boundary
+
+The exercise does not ask the reader to construct a sequence, establish reachability, predict or demonstrate a realised trajectory, or prove Value. Those matters belong to later chapters and require separate analysis.
+
+The case is fictional and must not be presented as industrial evidence. The exercise is not a validated TGCV procedure or a substitute for VALUE.
+
+### Asset decision
+
+**No new diagram is approved or required for this exercise.** Use a structured worksheet and, if useful, a simple table of conditions. Do not duplicate TV-DIA-002; a cross-reference to Chapter 1 may be used where it genuinely helps.
+
+### Content Model alignment
+
+The exercise satisfies the chapter-end application-exercise requirement when implemented in both language versions. The English and Spanish versions must preserve equivalent task scope, assessment categories and epistemic qualifications, and use the same terminology IDs.
+
+**Exercise status:** design approved by author. Implementation in the chapter manuscripts remains pending and is not authorised by this decision alone.
