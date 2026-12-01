@@ -10,6 +10,21 @@ const chapters = [
   ["en", "chapter-03", 10]
 ];
 
+let serverReady = false;
+for (let attempt = 0; attempt < 40; attempt++) {
+  try {
+    const response = await fetch(`${baseUrl}/es/`);
+    if (response.ok) {
+      serverReady = true;
+      break;
+    }
+  } catch {
+    // The local preview server may still be starting.
+  }
+  await new Promise((resolve) => setTimeout(resolve, 500));
+}
+if (!serverReady) throw new Error("The local Astro preview server did not become ready.");
+
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 try {
