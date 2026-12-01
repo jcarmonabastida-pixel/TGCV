@@ -11,7 +11,7 @@
 
 The design is sufficiently specified to define a field-level schema proposal. The existing harness provides reusable low-level algorithms and materializers, but its current treatment-axis contracts are D2-Z or g_A-specific. A direct intervention must therefore have its own identities, potential builder, adapters, functional mechanism and evaluator.
 
-This document does not create another `tau` or `P_tau` concept. It translates the already selected `TAU-FOCAL`, `C_deploy_slot`, seven-valued-evidence predicate and downstream ordering into a proposed machine-readable contract.
+This document does not create another `tau` or `P_tau` concept. It translates the already selected `TAU-FOCAL`, `C_deploy_slot`, seven-condition tri-state predicate and downstream ordering into a proposed machine-readable contract.
 
 **Important source-level incompatibility:** `StructuralSnapshot`, `TransformationalStateSnapshot`, `TransformationalDelta`, `FactorialStructuralPotential`, `FactorialReachPotential` and the current trajectory types encode potential axes as `Z` or `G_A`; `FunctionalHistoryRule` permits `D2`, `G_A`, `G_M` or `TRAJECTORY`, with trajectory axis restricted to `D2/G_A`. None currently declares `Z_T`. Do not pass a direct-`Z_T` object through these contracts by relabelling it D2-Z or g_A. New typed wrappers/adapters are required; low-level algorithm reuse is conditional on a namespaced projection contract that preserves the direct-`Z_T` identity end to end.
 
@@ -37,7 +37,7 @@ Types below are proposed schema types, not implemented Python classes. Use immut
 Required uniqueness key:
 `(world_id, world_version, dgp_id, dgp_version, unit_id, baseline_history_ref, intervention_id, intervention_version, z_t, r_common_fingerprint)`.
 
-The two potential records for one unit/history must share baseline history, q_X membership, invariant structural inputs and common-R fingerprint; only the assigned slot coordinate differs in the structural intervention pair.
+The two potential records for one unit/history must share baseline history, q_X membership, invariant structural inputs and common-R fingerprint; only the assigned slot-entitlement condition differs in the structural intervention pair.
 
 ### 2.2 Frozen transformation card (invariant across arms)
 
@@ -56,65 +56,83 @@ The two potential records for one unit/history must share baseline history, q_X 
 | `operation_spec_id`, `operation_spec_version` | string | Install/configure/validate/activate and service admission-control capability semantics |
 | `compatibility_rule_id`, `compatibility_rule_version` | string | Frozen pre-intervention package/target compatibility rule |
 
-All card fields are invariant across z_t=0/1. Installation, activation and controller success are downstream realization events, not accessibility inputs.
+All candidate-card fields are invariant across z_t=0/1. Installation, activation and controller success are downstream realization events, not accessibility inputs.
 
-### 2.3 Pre-assignment structural snapshot S,C,L
+### 2.3 Baseline structural snapshot and post-assignment pre-attempt intervention state
 
-All conditions are recorded before assignment, with evidence and temporal availability.
+**Chronology correction:** the invariant baseline fields are frozen before randomization, but `C_deploy_slot` is the assigned structural coordinate and therefore cannot truthfully be recorded as an observed pre-assignment value. The predicate is evaluated **after Z_T has assigned/applied the entitlement and before any deployment attempt or realization**. This is consistent with the canonical requirement that P_tau be pre-execution and outcome-independent; it is not required to be pre-randomization.
+
+#### A. Frozen baseline inputs (pre-Z)
 
 | Field | Proposed type | Layer | Treatment status |
 |---|---|---|---|
-| `target_system_id` | string | S | invariant |
+| `target_system_id`, `target_service_id` | string | S | invariant |
 | `target_boundary_id` | string | L | invariant |
-| `target_baseline_config_id`, `target_baseline_config_version` | string | S | invariant |
-| `package_baseline_state` | enum `ABSENT/INSTALLED/UNKNOWN` | S | invariant; eligible source requires ABSENT |
+| `target_baseline_config_id/version` | string | S | invariant |
+| `package_baseline_state` | enum `ABSENT/INSTALLED/UNKNOWN` | S | invariant; eligible source requires ABSENT/inactive |
 | `package_target_compatibility` | tri-state `1/0/?` | C | invariant |
-| `installation_authorization` | tri-state `1/0/?` | C | invariant |
+| `dependency_interface_state` | tri-state `1/0/?` plus exact dependency/interface manifest | C | invariant; all required dependencies/interfaces available |
+| `installation_authorization` | tri-state `1/0/?` | C | invariant; not granted by Z_T |
 | `package_signature_integrity` | tri-state `1/0/?` | C | invariant |
-| `c_deploy_slot` | tri-state `1/0/?` | C | **only assigned structural coordinate** |
-| `slot_id` | string | C/L | invariant allocation identity |
-| `slot_owner_id` | string | C | invariant |
-| `slot_exclusive` | tri-state `1/0/?` | C | invariant; must be TRUE for slot condition |
-| `slot_window_start`, `slot_window_end` | exact Decimal or governed timestamp type | C | invariant window |
-| `slot_evidence_ref` | string | E_T | evidence for slot availability |
-| `snapshot_time` | exact Decimal or governed timestamp type | S/C/L | strictly pre-assignment |
-| `snapshot_evidence_ref` | tuple of refs | E_T | provenance for each condition |
-| `snapshot_digest` | SHA-256 | E_T | digest of complete pre-Z snapshot |
+| `configuration_prerequisites` | tri-state `1/0/?` plus versioned prerequisite manifest | C | invariant |
+| `slot_id`, `slot_owner_id`, `slot_exclusive` | string/string/tri-state | C/L | invariant opportunity/allocation identity; exclusivity must be TRUE |
+| `slot_window_start/end` | exact Decimal or governed timestamp type | C/L | invariant fixed window |
+| `resource_limits`, `operator_support_id`, `toolchain_id/version` | versioned references | S/C/L | invariant; exact manifests |
+| `baseline_snapshot_time` | exact Decimal or governed timestamp type | S/C/L | strictly pre-randomization |
+| `baseline_evidence_refs` | mapping field → immutable evidence refs | E_T | evidence available by baseline snapshot time |
+| `baseline_snapshot_digest` | SHA-256 | E_T | digest of complete invariant pre-Z snapshot |
 
-The slot is an exclusive deployment entitlement/capacity reservation for the focal package at the one designated target boundary during the frozen deployment window. It is not general compute, storage, network, staff, budget, authorization, package receipt, compatibility, or service capacity.
+#### B. Assigned structural intervention state (post-Z, pre-attempt)
+
+| Field | Proposed type | Layer | Treatment status |
+|---|---|---|---|
+| `z_t` | enum `0/1` | assignment | randomized treatment assignment; never a direct P_tau input |
+| `intervention_applied_at` | exact Decimal/timestamp | C | after assignment, before predicate evaluation |
+| `c_deploy_slot` | tri-state `1/0/?` | C | sole assigned structural coordinate; entitlement only |
+| `slot_entitlement_token_ref` | immutable reference or explicit absent state | E_T/C | evidence of the assigned entitlement, not an authorization credential |
+| `intervention_state_digest` | SHA-256 | E_T | digest of baseline plus assigned slot state |
 
 Potential intervention states:
-- z_t=0: `c_deploy_slot=0`;
-- z_t=1: `c_deploy_slot=1`.
+- z_t=0: `c_deploy_slot=0`, no entitlement token for the focal package/window;
+- z_t=1: `c_deploy_slot=1`, entitlement token issued for the same focal package/window.
 
-All other fields above are identical across each paired potential. The slot owner, allocation unit, window and exclusivity must be fixed. If a slot is shared across multiple service units, the randomization/interference unit must reflect that sharing.
+The physical opportunity, slot owner/allocation unit, window, scheduler, agent, resources and all authorization credentials remain identical. If the opportunity is shared across multiple service units, the randomization/interference unit must reflect that sharing.
 
 ### 2.4 P_tau adjudication record
 
-**Predicate input count reconciliation:** candidate membership is a frozen universe-level guard, not a mutable S/C/L condition. The executable predicate should therefore expose (a) a separate candidate-membership check and (b) six structural conditions. This resolves the prior draft's inconsistent K1…K6 versus K1…K7 notation without changing the intended semantics.
+Candidate membership is a frozen universe-level guard, not a mutable S/C/L condition. The predicate is evaluated at `t_P) satisfying:
+
+`t_randomization ≤ t_intervention_applied ≤ t_P < t_deployment_attempt`.
+
+The invariant baseline inputs are pre-Z; the assigned entitlement state `C_deploy_slot(z)` is post-Z. P_tau reads the resulting structural condition record, **not the assignment label Z_T itself**.
 
 | Field | Proposed type | Meaning |
 |---|---|---|
-| `candidate_member` | bool + frozen universe ref | `TAU-FOCAL ∈ U_tau`; evaluated from frozen card |
+| `candidate_member` | tri-state + frozen universe ref | `TAU-FOCAL ∈ U_tau`; same in both arms |
 | `target_package_identity_match` | tri-state | Target/package/card identity match |
-| `eligible_source_state` | tri-state | Service exists and package is absent/inactive at baseline |
-| `compatibility` | tri-state | Frozen compatibility predicate |
-| `authorization` | tri-state | Required install authorization |
+| `eligible_source_state` | tri-state | Service exists; focal package absent/inactive at baseline |
+| `compatibility_and_dependencies` | tri-state + evidence refs | Compatibility, dependencies, libraries and interfaces at frozen versions |
+| `authorization` | tri-state | Required install authorization, pre-existing and invariant |
 | `signature_integrity` | tri-state | Signature/artifact integrity |
-| `dedicated_slot_available` | tri-state | Exclusive deployment slot available in window |
-| `condition_evidence_refs` | mapping condition → refs | Evidence for every predicate input |
+| `configuration_prerequisites` | tri-state + evidence refs | All pre-deployment configuration/schema/API prerequisites |
+| `dedicated_slot_entitlement` | tri-state | Assigned entitlement to claim the common opportunity |
+| `condition_evidence_refs` | mapping condition → immutable refs | Evidence for every predicate input |
 | `predicate_id`, `predicate_version` | string | Frozen deterministic rule identity |
-| `predicate_result` | tri-state `1/0/?` | Kleene conjunction of six structural conditions, gated by candidate membership |
-| `evaluated_at` | exact Decimal/timestamp | Before any attempt or realization |
-| `input_snapshot_digest` | SHA-256 | Exact S/C/L inputs used |
+| `evaluated_at` | exact Decimal/timestamp | Post-assignment, pre-attempt evaluation time |
+| `input_snapshot_digest` | SHA-256 | Exact S/C/L and entitlement inputs used |
+| `predicate_result` | tri-state `1/0/?` | Kleene conjunction, gated by candidate membership |
 | `predicate_result_digest` | SHA-256 | Canonical result/evidence digest |
 
+The condition list has seven structural leaves (identity, source state, compatibility/dependencies, authorization, integrity, configuration prerequisites, entitlement), plus the separate candidate-membership guard. If compatibility formally subsumes dependency/interface or configuration checks, those checks may be represented as typed subconditions under the same leaf, but every source prerequisite must remain individually evidenced and auditable.
+
 Rules:
-- candidate membership false → predicate false; unknown membership → unknown;
-- among the six structural conditions, any observed FALSE → FALSE; otherwise any UNKNOWN → UNKNOWN; all TRUE → TRUE;
-- retain each condition-level value and evidence even where the aggregate is FALSE;
-- the evaluator must not read assignment directly, installation/receipt/activation/runtime, D2 fields, Reach, trajectory, EventHistory, B1, V_CONT, S3, outcome or evaluator truth;
-- `P_tau` is recomputed independently for each potential structural snapshot using the same rule version.
+- candidate membership FALSE → predicate FALSE; UNKNOWN membership → UNKNOWN;
+- among required structural leaves, any observed FALSE → FALSE; otherwise any UNKNOWN → UNKNOWN; all TRUE → TRUE;
+- preserve every leaf state and evidence even when aggregate P_tau is FALSE;
+- do not convert absent evidence to FALSE;
+- P_tau may read the assigned `C_deploy_slot(z)` structural condition and its entitlement evidence, but must not read `Z_T` as a shortcut;
+- P_tau must not read deployment attempt, receipt, installation, configuration completion, activation, controller runtime, D2 fields, Reach, trajectory, EventHistory, B1, V_CONT, S3 or evaluator truth;
+- recompute P_tau independently for both potential intervention states using the same rule version.
 
 Derive `T_acc(z)={tau ∈ U_tau | P_tau(z)=1}`; unknown accessibility must remain unknown and must not be encoded as empty set or false.
 
