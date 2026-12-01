@@ -9,9 +9,9 @@
 
 ## 1. Audit question
 
-Which existing EventHistory and B1 VCONT components can be reused for a direct `Z_T) contrast, without importing D2-Z or `g_A) as the treatment or assuming that a change in Reach/trajectory automatically changes VCONT?
+Which existing EventHistory and B1 VCONT components can be reused for a direct `Z_T` contrast, without importing D2-Z or `g_A) as the treatment or assuming that a change in Reach/trajectory automatically changes VCONT?
 
-**Disposition:** the generic EventHistory representation, generic EventHistory materializer and B1 interval adjudicator are reusable. The current D2-`Z` and theta_A-`g_A` truth evaluators and the current functional-history rule generator are not direct-`Z_T) evaluators. A new causal functional-history generator/adapter and a new `Z_T)-keyed truth evaluator/orchestrator are required.
+**Disposition:** the generic EventHistory representation, generic EventHistory materializer and B1 interval adjudicator are reusable. The current D2-`Z` and theta_A-`g_A` truth evaluators and the current functional-history rule generator are not direct-`Z_T` evaluators. A new causal functional-history generator/adapter and a new `Z_T`-keyed truth evaluator/orchestrator are required.
 
 ## 2. B1 outcome is narrower than general Value
 
@@ -52,7 +52,7 @@ The validation contract rejects duplicate IDs, out-of-order transitions, transit
 
 ### 3.2 Generic materializer
 
-`EventHistoryGenerationSpec` and `generate_event_history` are generic over one explicitly supplied potential history. They do not infer functional changes from D2 accessibility, process events or S3. They can materialize a direct-`Z_T) potential history once a new DGP has supplied the full state path and causal provenance.
+`EventHistoryGenerationSpec` and `generate_event_history` are generic over one explicitly supplied potential history. They do not infer functional changes from D2 accessibility, process events or S3. They can materialize a direct-`Z_T` potential history once a new DGP has supplied the full state path and causal provenance.
 
 Reuse is conditional on a new potential identity scheme covering every target history × `Z_T) arm × common-randomness identity, with separate immutable identities for each potential history.
 
@@ -66,17 +66,17 @@ This is a scorer reuse result, not evidence that the new treatment causes the re
 
 ### 4.1 Functional-history rule generator
 
-`FunctionalHistoryRule` currently admits D2-stage, g_A vector, g_M factor and trajectory-triggered rules. Trajectory rules explicitly declare a D2 or g_A trajectory axis. The current rule generator does not define a direct `Z_T) source or a direct-`Z_T) trajectory axis.
+`FunctionalHistoryRule` currently admits D2-stage, g_A vector, g_M factor and trajectory-triggered rules. Trajectory rules explicitly declare a D2 or g_A trajectory axis. The current rule generator does not define a direct `Z_T) source or a direct-`Z_T` trajectory axis.
 
-It must not be extended by treating `Z_T) as D2-Z or a g_A coordinate. A new direct-`Z_T) rule contract is required, or the new DGP must materialize explicit EventHistoryGenerationSpecs in a separately audited generator.
+It must not be extended by treating `Z_T) as D2-Z or a g_A coordinate. A new direct-`Z_T` rule contract is required, or the new DGP must materialize explicit EventHistoryGenerationSpecs in a separately audited generator.
 
 ### 4.2 D2 VCONT evaluator
 
-`evaluate_d2_vcont_potential_truth` requires exactly one EventHistory per unit × D2-Z potential, validates those identities against the D2 world and reports a finite-population ITT over D2-Z. It is not a direct-`Z_T) evaluator.
+`evaluate_d2_vcont_potential_truth` requires exactly one EventHistory per unit × D2-Z potential, validates those identities against the D2 world and reports a finite-population ITT over D2-Z. It is not a direct-`Z_T` evaluator.
 
 ### 4.3 theta_A VCONT evaluator
 
-`compute_theta_a_vcont_truth_from_event_histories` requires EventHistory coverage over q_X × joint-policy-vector × common-r support and computes the evaluator-only theta_A contrast. It is not a direct-`Z_T) evaluator.
+`compute_theta_a_vcont_truth_from_event_histories` requires EventHistory coverage over q_X × joint-policy-vector × common-r support and computes the evaluator-only theta_A contrast. It is not a direct-`Z_T` evaluator.
 
 ### 4.4 Full pipeline
 
@@ -111,7 +111,7 @@ Each potential history should bind:
 - exact grid/support and adjudication-rules version;
 - ordered transition manifest, causal-family labels and provenance.
 
-The treatment-axis field must be explicit in the potential ID and object keys. A D2-Z potential, g_A vector potential and direct-`Z_T) potential must never share an identity merely because each uses a binary label.
+The treatment-axis field must be explicit in the potential ID and object keys. A D2-Z potential, g_A vector potential and direct-`Z_T` potential must never share an identity merely because each uses a binary label.
 
 ## 7. Scientific identification boundary
 
