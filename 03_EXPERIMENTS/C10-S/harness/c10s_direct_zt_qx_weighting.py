@@ -138,6 +138,14 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
         raise DirectZTMeasurementAbstention(
             "uncalibrated imperfect S3 measurement: point V_CONT is not identified"
         )
+    if any((
+        monitor_config.observation_lag != 0,
+        monitor_config.capture_lag != 0,
+        monitor_config.ingestion_lag != 0,
+    )):
+        raise DirectZTMeasurementAbstention(
+            "primary direct Z_T measurement requires zero-lag complete S3 at the frozen analysis boundary"
+        )
     unit_ids = set(q_x_mass_by_unit)
     if (not unit_ids or set(observations_by_unit) != unit_ids
             or set(interference_cluster_id_by_unit) != unit_ids):
@@ -192,12 +200,26 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
                 "IDEAL_PERFECT_COMPLETE", monitor_config.coverage_mode,
             ):
                 raise ContractError("direct Z_T S3 record provenance differs from the frozen monitor/grid contract")
-            if (row.observation_status != "OBSERVED"
-                    or row.enabled_status != "OBSERVED"
-                    or row.admission_status != "OBSERVED"
-                    or type(row.observed_compliance) is not bool):
+            expected_compliance = (
+                (row.enabled_observed is True and row.admission_behavior_observed == "ADMIT")
+                or (row.enabled_observed is False and row.admission_behavior_observed == "NO_ADMISSION")
+            )
+            if (
+                row.observation_status != "OBSERVED"
+                or row.enabled_status != "OBSERVED"
+                or row.admission_status != "OBSERVED"
+                or type(row.enabled_observed) is not bool
+                or row.admission_behavior_observed not in ("ADMIT", "NO_ADMISSION")
+                or type(row.observed_compliance) is not bool
+                or row.observed_compliance is not expected_compliance
+                or row.censoring_status != "NOT_CENSORED"
+                or row.coverage_mode != "CONTINUOUS_EVENT_COVERAGE"
+                or row.observation_time != row.interval_end
+                or row.capture_time != row.observation_time
+                or row.ingestion_time != row.capture_time
+            ):
                 raise DirectZTMeasurementAbstention(
-                    "missing, delayed, invalid, censored or unresolved S3 interval blocks point V_CONT estimation"
+                    "missing, delayed, invalid, censored, lagged or unresolved S3 interval blocks point V_CONT estimation"
                 )
         v_cont_by_unit[unit_id] = sum(
             1.0 if row.observed_compliance else 0.0 for row in records
@@ -235,6 +257,8 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
             q_x_mass_by_unit[unit_id] * v_cont_by_unit[unit_id]
             for unit_id in assignment.member_service_unit_ids
         )
+        if weighted_mass > cluster_qx_mass[cluster_id] + 1e-12:
+            raise ContractError("observed V_CONT mass exceeds the restricted q_X cluster mass")
         contributions.append(DirectZTObservedClusterContribution(
             assignment=assignment,
             qx_weighted_observed_vcont_mass=weighted_mass,
