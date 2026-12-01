@@ -34,7 +34,7 @@ The canonical RMA v3.38 KGFS closure is a real-world precedent for this architec
 | Composition | `03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py` | `materialize_c10s_complete_world_from_dgp`; direct-g_A policy/EventHistory path |
 
 Relevant frozen source identities recorded in the branch:
-- `c10s_synthetic_components.py`: SHA ``a8e7b6eed8cff15f4f70a7b50bb5d5768ae338d3``;
+- `c10s_synthetic_components.py`: SHA `a8e7b6eed8cff15f4f70a7b50bb5d5768ae338d3`;
 - `c10s_world_pipeline.py`: SHA `ee875ac60c0b5921fe5931ca15d1793f01dd9bda`;
 - `theta_a_calibration_dgp.py`: SHA `d0bc590158d7592e510a280648da009fbbc4f644`;
 - `c10s_accessibility_value_bridge.py`: SHA `4dd419b211bd86e8a5ac0d9ccdb844a543a2b328`;
@@ -154,4 +154,3 @@ This audit is read-only. It does not change code, frozen DGP identities, the the
 `main_write_authorized=false`  
 `claim_promotion_authorized=false`
 **Recommended next operation:** make the explicit design decision in §8.1. If the intended construct is the named U/transformation accessibility state, amend the direct-intervention reconciliation to use the audited atom-level ontology and then draft the direct assignment/paired-potential contract. If the intended construct is broader `T_acc`, first supply and bind the exact frozen `F/P_τ` operationalisation to the C10-S structural snapshots.
-**Recommended next operation:** make the explicit design decision in §8.1. If the intended construct is the named U/transformation accessibility state, amend the direct-intervention reconciliation to use the audited atom-level ontology and then draft the direct assignment/paired-potential contract. If the intended construct is broader `T_acc), first supply and bind the exact frozen `F/P_τ) operationalisation to the C10-S structural snapshots.
