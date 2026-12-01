@@ -169,7 +169,7 @@ Research-branch implementation now contains:
 - reserved Need_preZ truth census and support checks;
 - content-addressed DGP parameterization manifest.
 
-The exact primary/replay technical test result is [GitHub Actions run 46741457176](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46741457176): 444/444 tests passed in the primary execution and 444/444 in clean replay across the exact 26-module allowlist. Source materializations were byte-identical. These tests are software-contract validation only.
+The exact primary/replay technical test result is [GitHub Actions run 46743282242](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46743282242): 444/444 tests passed in the primary execution and 444/444 in clean replay across the exact 26-module allowlist. Source materializations were byte-identical. These tests are software-contract validation only.
 
 ## 8. Acceptance and execution boundary
 
