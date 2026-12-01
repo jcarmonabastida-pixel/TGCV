@@ -74,10 +74,11 @@ def graph_fixture_for_roster(roster, *, coverage="COMPLETE", unknown_transmissio
                     active_from="2026-12-01T10:00:00Z", active_until="2026-12-01T18:00:00Z",
                 ))
     if shared_resource_between:
-        left, right, resource_id = shared_resource_between
+        left, right, resource_id, *flags = shared_resource_between
+        interference_relevant, rivality = flags if flags else (True, True)
         nodes.append(DGPInterferenceNode(
             resource_id, "RESOURCE", resource_class="SHARED-RESOURCE",
-            interference_relevant=True, rivality=True,
+            interference_relevant=interference_relevant, rivality=rivality,
         ))
         for member in tuple(roster.clusters[left].member_service_unit_ids) + tuple(roster.clusters[right].member_service_unit_ids):
             edges.append(DGPInterferenceEdge(
