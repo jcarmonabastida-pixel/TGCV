@@ -25,16 +25,16 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
                 claims=("MEMBERSHIP_COMPLETE",),members=members,resources=(f"QUEUE:{cid}",f"OPERATOR:{cid}"),resource_manifest=str(index+1)*64)
             oref,oraw,osha=artifact(f"OPPORTUNITY:{cid}","DEPLOYMENT_OPPORTUNITY",cid,
                 claims=("PREEXISTING_OPPORTUNITY","OWNER_EXCLUSIVE_TO_CLUSTER"),
-                opportunity=f"OPP:{cid}",resources=(f"SLOT:{cid}",))
+                members=members, opportunity=f"OPP:{cid}",resources=(f"SLOT:{cid}",))
             evidence[mref],evidence[oref]=mraw,oraw
             sref=ssha=None
             if len(members)==1:
-                sref,sraw,ssha=artifact(f"SINGLETON:{cid}","SINGLETON_NON_RIVALITY",cid,claims=("NON_RIVAL","NO_SPILLOVER"))
+                sref,sraw,ssha=artifact(f"SINGLETON:{cid}","SINGLETON_NON_RIVALITY",cid,claims=("NON_RIVAL","NO_SPILLOVER"),members=members)
                 evidence[sref]=sraw
             clusters.append(DirectZTInterferenceCluster(cid,members,f"OPP:{cid}",cid,
                 str(index+1)*64,mref,msha,oref,osha,sref,ssha))
         iref,iraw,isha=artifact("CROSS-ISOLATION","CROSS_CLUSTER_ISOLATION","DESIGN-1",
-            claims=("NO_CROSS_CLUSTER_INTERFERENCE","RESOURCE_ALLOCATION_INVARIANT"),members=("U1","U2","U3"),cluster_ids=("C1","C2"))
+            claims=("NO_CROSS_CLUSTER_INTERFERENCE","RESOURCE_ALLOCATION_INVARIANT"),members=("U1","U2","U3"),resource_manifest="b"*64,cluster_ids=("C1","C2"))
         evidence[iref]=iraw
         roster=DirectZTClusterRosterManifest("DESIGN-1","001","WORLD-1","001",("U1","U2","U3"),
             tuple(clusters),"a"*64,"b"*64,"ESTABLISHED",iref,isha)
