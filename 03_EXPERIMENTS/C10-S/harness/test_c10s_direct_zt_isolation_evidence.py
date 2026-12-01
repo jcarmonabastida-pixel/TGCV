@@ -9,11 +9,11 @@ from c10s_direct_zt_isolation_evidence import SCHEMA, verify_direct_zt_roster_is
 NOW = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
 TRUST = {"TEST-REGISTRY": frozenset({"CLUSTER_MEMBERSHIP","DEPLOYMENT_OPPORTUNITY","SINGLETON_NON_RIVALITY","CROSS_CLUSTER_ISOLATION"})}
 
-def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resources=(), resource_manifest=None, cluster_ids=()):
+def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resources=(), resource_manifest=None, cluster_ids=(), q_x_support=None):
     doc = {"schema":SCHEMA,"issuer_id":"TEST-REGISTRY","evidence_type":kind,"subject_id":subject,
         "issued_at":"2026-12-01T00:00:00Z","valid_until":"2027-12-01T00:00:00Z",
         "claims":list(claims),"service_unit_ids":list(members),"opportunity_id":opportunity,"resource_ids":list(resources),
-        "resource_manifest_sha256":resource_manifest,"interference_cluster_ids":list(cluster_ids)}
+        "resource_manifest_sha256":resource_manifest,"interference_cluster_ids":list(cluster_ids),"q_x_support_sha256":q_x_support}
     raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
     return ref,raw,hashlib.sha256(raw).hexdigest()
 
@@ -34,7 +34,7 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
             clusters.append(DirectZTInterferenceCluster(cid,members,f"OPP:{cid}",cid,
                 str(index+1)*64,mref,msha,oref,osha,sref,ssha))
         iref,iraw,isha=artifact("CROSS-ISOLATION","CROSS_CLUSTER_ISOLATION","DESIGN-1",
-            claims=("NO_CROSS_CLUSTER_INTERFERENCE","RESOURCE_ALLOCATION_INVARIANT"),members=("U1","U2","U3"),resource_manifest="b"*64,cluster_ids=("C1","C2"))
+            claims=("NO_CROSS_CLUSTER_INTERFERENCE","RESOURCE_ALLOCATION_INVARIANT"),members=("U1","U2","U3"),resource_manifest="b"*64,cluster_ids=("C1","C2"),q_x_support="a"*64)
         evidence[iref]=iraw
         roster=DirectZTClusterRosterManifest("DESIGN-1","001","WORLD-1","001",("U1","U2","U3"),
             tuple(clusters),"a"*64,"b"*64,"ESTABLISHED",iref,isha)
