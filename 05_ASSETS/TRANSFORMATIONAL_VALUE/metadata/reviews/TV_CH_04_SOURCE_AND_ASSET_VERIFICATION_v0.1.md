@@ -145,3 +145,22 @@ For Chapter 4 this means:
 **Readiness:** the reference-location and reuse audit is complete, but Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** until the author approves the scope and the remaining asset/editorial decisions are resolved.
 
 No manuscript, TOC, Master Architecture, Core, scientific record, glossary entry, terminology definition or diagram source has been modified by this verification record.
+
+
+## 8. Author approval — Chapter 1 / Chapter 4 boundary
+
+**Decision: APPROVED — 2026-12-01.**
+
+The author approved the proposed editorial boundary without changing the Detailed TOC:
+
+- Chapter 1 introduces the system vocabulary and the water-network example.
+- Chapter 4 deepens the analysis by examining how conditions, dependencies, constraints and their combinations affect a specified candidate transformation in a defined context.
+- Chapter 4 does not repeat introductory definitions or duplicate TV-DIA-002; it may cross-reference Chapter 1.
+- The analysis distinguishes accessible, not accessible under specified conditions, and not identified with available information.
+- Interactions and changes in conditions may be examined, but no universal causal rule is presumed.
+- Sequence, reachability and trajectory analysis remains for Chapter 5.
+- The chapter-end exercise must apply the analysis to a candidate transformation, rather than repeat component identification.
+
+The detailed section-level implications are recorded in §11 of `TV_CH_04_SECTION_SOURCE_MAP_v0.1.md`.
+
+This approval resolves the previously pending author decision on the Chapter 1/Chapter 4 boundary. It does not itself close source coverage, approve the draft glossary or diagram, or authorise chapter drafting.
