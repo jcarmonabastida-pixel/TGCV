@@ -834,7 +834,7 @@ The manifest captures parameter values and component identities; it does not sel
 
 ### 14.5 Final technical validation
 
-GitHub Actions run [46743282242](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46743282242), commit `fd2a5c442315eacbc0977a2ee3974d63de3549c7`, completed successfully:
+GitHub Actions run [46743326989](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46743326989), commit `29feea95e8d902454adc7c38f397b14128402202`, completed successfully:
 
 - exact source closure and compilation: PASS;
 - primary: **444 tests passed**;
@@ -844,8 +844,8 @@ GitHub Actions run [46743282242](https://github.com/jcarmonabastida-pixel/TGCV/a
 - payload and materialization manifest uploaded.
 
 Artifact identities:
-- payload artifact `15538802986`, digest `sha256:fb3d885d8e0e4db9bc94a8b8d754f7947eaa1983f344ee2dcd376d12c4ebd9ce`;
-- manifest artifact `15539390813`, digest `sha256:997e78e2d88eb2eb10358735d918912320d77bdab2c1693dce79c003acb2dcb1`.
+- payload artifact `15538857998`, digest `sha256:317dc8cc76c12110f024bbf6602cc8094dc2be998d4fd71f9fa27ec2cc3ca4e7`;
+- manifest artifact `15539450713`, digest `sha256:c821e3ac276df7f564e111c1c18de5b907596e0d59a12148898aa4d26fb9f01e`.
 
 The suite used only synthetic software fixtures. It did not create a scientific roster, scientific assignment bank, calibrated DGP data, confirmatory outcomes or scientific execution.
 
