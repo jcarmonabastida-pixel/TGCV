@@ -45,7 +45,9 @@ Por último, examinaremos cómo la modificación de las condiciones puede cambia
 
 El análisis de accesibilidad no termina al identificar una transformación candidata ni al enumerar las condiciones que parecen relacionadas con ella. El trabajo consiste en determinar **qué papel desempeña cada condición en el cumplimiento del criterio de accesibilidad definido para un sistema, una configuración y un contexto concretos**. Una misma circunstancia puede ser decisiva en un caso y secundaria o irrelevante en otro.
 
-Las distinciones entre condiciones necesarias, habilitantes y limitantes sirven aquí como instrumentos de análisis. No forman una clasificación universal ni mutuamente excluyente. Su utilidad depende de que cada atribución pueda justificarse respecto de la transformación examinada y de los supuestos declarados.
+En este apartado, **condición necesaria** designa una condición cuya ausencia impide satisfacer el criterio de accesibilidad establecido para la transformación y la configuración consideradas. Una **condición habilitante** contribuye a que ese criterio pueda satisfacerse, aunque no tiene por qué ser suficiente por sí sola. Una **condición limitante** restringe las circunstancias, configuraciones, procedimientos o alternativas bajo las que la transformación podría satisfacerlo.
+
+Estas definiciones tienen un alcance analítico y contextual: no forman una clasificación universal, exhaustiva ni mutuamente excluyente. Una misma condición puede desempeñar más de un papel, y cada atribución debe justificarse respecto de la transformación examinada, el criterio aplicado y los supuestos declarados.
 
 ### Determinar el papel de una condición
 
@@ -93,6 +95,17 @@ El apartado se ocupa de la evaluación de condiciones de admisibilidad. No decid
 ## 4.2 Recursos, capacidades y dependencias
 
 Una vez delimitado el papel de las condiciones, el análisis debe examinar **cómo se reúnen y se hacen disponibles las contribuciones que una transformación requiere**. En muchos casos, estas contribuciones no están concentradas en un único componente: pueden distribuirse entre equipos, personas, funciones, instalaciones, servicios y sistemas externos. Por eso, identificar recursos o atribuir una capacidad al sistema no basta para concluir que una transformación es accesible.
+
+### Distinciones necesarias para el análisis
+
+En este apartado utilizaremos cuatro distinciones de trabajo:
+
+- **Recurso:** elemento material o inmaterial disponible para el sistema, o que este puede potencialmente movilizar para contribuir a una transformación.
+- **Capacidad del sistema:** aptitud del sistema, considerado dentro de un límite y una configuración determinados, para realizar una transformación. Esta formulación sitúa el término en el análisis de accesibilidad; no sustituye la definición canónica del glosario ni permite inferir la capacidad del sistema a partir de la de un componente.
+- **Disponibilidad efectiva:** posibilidad de utilizar un recurso o movilizar una capacidad en el caso concreto, atendiendo a su acceso, asignación, estado, compatibilidad, oportunidad y condiciones de uso.
+- **Dependencia:** relación de apoyo o reliance por la que una transformación, función o capacidad requiere la contribución de otro elemento, función, actor o sistema. Puede ser interna o atravesar el límite del sistema considerado; su carácter indispensable debe comprobarse en cada caso.
+
+Estas formulaciones hacen explícito cómo se emplean los conceptos en el análisis de este capítulo. No crean una taxonomía formal nueva ni modifican las definiciones canónicas ya registradas.
 
 ### De la existencia a la contribución disponible
 
