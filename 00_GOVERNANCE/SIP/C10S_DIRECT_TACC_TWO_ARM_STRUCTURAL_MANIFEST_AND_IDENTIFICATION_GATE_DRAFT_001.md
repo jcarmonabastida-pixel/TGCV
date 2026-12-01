@@ -67,11 +67,11 @@ Any field not listed but required by the implementation must be added to the sha
 | Field | Arm 0 | Arm 1 |
 |---|---|---|
 | `Z_T` | 0 | 1 |
-| `C_deploy_slot` | FALSE | TRUE |
+| `C_deploy_slot` / K7 entitlement state | FALSE / ABSENT | TRUE / PRESENT |
 | `slot_entitlement_token` | absent / not issued | issued to the same focal package/target/window |
 | All other pre-deployment fields | identical | identical |
 
-The token is not an installation authorization, package signature, resource grant, new capacity, queue priority, staffing allocation or extended time window. It only makes the already-defined common deployment opportunity claimable by the focal package.
+The token is evidenced by an immutable reference and exact scope tuple; it is not an installation authorization, package signature, resource grant, new capacity, queue priority, staffing allocation or extended time window. It only makes the already-defined common deployment opportunity claimable by the focal package. The opportunity must pre-exist Z_T and be unique to the independent randomization unit; otherwise the randomization unit must be the shared-resource cluster.
 
 `Z_T` is the randomized assignment and is not itself a Pτ input. The invariant baseline fields are frozen pre-Z; assignment applies `C_deploy_slot(z)`; Pτ is evaluated post-Z but before any deployment attempt, reading the structural condition record and entitlement evidence, not Z_T itself. Assignment must not directly write `P_tau`, `T_acc`, Reach, trajectory, EventHistory, B1 or V_CONT.
 
@@ -113,7 +113,9 @@ DirectZTExperiment
 │   ├── source_state, package identity/digest
 │   ├── Need_preZ stipulation_id/version at t−1; reserved need_truth_state/basis_ref
 │   ├── separate Need observed S7 evidence/opportunity/coverage sidecar
-│   ├── K1..K6 invariant condition leaves + evidence refs
+│   ├── K1..K6 invariant condition leaves + evidence refs; K7 is assigned entitlement
+│   ├── opportunity ID/owner/pre-Z existence/window/scheduler/agent/token-scope evidence
+│   ├── resource/allocation manifest digests; non-rivality/interference cluster
 │   ├── slot opportunity/owner/window/resource/toolchain manifest
 │   ├── service_enabled_process, request_process, admission_policy
 │   ├── q_i, R_common_fingerprint
@@ -122,15 +124,15 @@ DirectZTExperiment
 │   ├── arm_0
 │   │   ├── potential_arm=0 (counterfactual version label)
 │   │   ├── C_deploy_slot=FALSE; entitlement_token=ABSENT
-│   │   ├── t_Z, t_P; K1..K6 copied from invariant baseline
+│   │   ├── t_Z, t_P; K1..K6 copied from invariant baseline; K7 derived from arm-specific entitlement evidence
 │   │   ├── P_tau leaf evidence/result/digest
 │   │   ├── derived T_acc membership/digest
 │   │   ├── Reach/Trajectory/EventHistory/B1/V_CONT potential references
 │   │   └── evaluator_only V_CONT_truth
 │   └── arm_1
 │       ├── potential_arm=1 (counterfactual version label)
-│       ├── C_deploy_slot=TRUE; entitlement_token=ISSUED
-│       ├── t_Z, t_P; K1..K6 copied from invariant baseline
+│       ├── C_deploy_slot=TRUE; entitlement_token=PRESENT; K7 evidence=valid scoped token
+│       ├── t_Z, t_P, t_deployment_attempt; K1..K6 copied from invariant baseline; K7 derived from arm-specific entitlement evidence
 │       ├── P_tau leaf evidence/result/digest
 │       ├── derived T_acc membership/digest
 │       ├── Reach/Trajectory/EventHistory/B1/V_CONT potential references
@@ -148,10 +150,10 @@ Rules:
 1. `potential_arm` identifies one counterfactual intervention version; it is not the realized randomization draw. The separate `assignment_record` records which arm was randomized and which outcome is observed.
 2. Both potential arms are constructed for each target unit under the same baseline history and `R_common`; only the assigned entitlement condition differs at the structural intervention layer.
 3. K1–K6 are copied from the exact same pre-Z baseline record; K7 is the post-Z entitlement condition.
-4. `t_P` must satisfy `t_Z ≤ t_P < t_deployment_attempt`. P_tau reads K1–K6 plus K7's structural state/evidence, not the realized `Z_T` label.
-5. The derived `T_acc` membership is computed only from `U_tau) and P_tau. It is not written by assignment.
+4. `t_P` must satisfy `t_Z ≤ t_P < t_deployment_attempt`. P_tau reads K1–K7 structural states/evidence plus the separate candidate-membership guard, not the realized `Z_T` label.
+5. The derived `T_acc` membership is computed only from `U_tau` and `P_tau`. It is not written by assignment.
 6. Reach, trajectory, EventHistory, B1 and V_CONT are generated after the structural accessibility record; they may differ between potential arms but cannot feed back into P_tau.
-7. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
+7. The deployment request/attempt schedule identity and digest are identical across paired potential arms and independent of Z_T; only claimability changes. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
 8. The Evaluator may access both potential outcomes only after the Analyzer output is sealed; it computes `theta_T_truth` independently of `theta_T_hat`. Need_preZ truth remains a separate reserved baseline-purpose construct and is not used to filter, weight or adjust the primary theta_T estimator.
 
 This record contract must be reconciled with the field dictionary and functional-history adapter before schema freeze. No records are instantiated in this design step.
@@ -236,9 +238,17 @@ If any of G1–G6 fails, do not report an isolated accessibility causal claim. E
 
 ## 8. Immediate next engineering task
 
-Implementing the validator is not yet authorized by this draft. The next design operation is to reconcile every field in this manifest against the frozen source specifications and produce a **complete declared-field coverage report**: each required source field maps to an invariant, treatment, derived, downstream, or evaluator-only field. Any unmapped source field blocks the schema freeze.
+The source-field coverage report and resource-neutral entitlement audit now specify the required fields, but the complete schema is not yet frozen and no executable direct-Z_T validator exists. The next technical step is a **schema-only paired-arm diff/P_tau validator** on this research branch, with a separate unit-test allowlist. It must:
 
-After that read-only reconciliation, present the exact proposed schema and validator contract for explicit implementation authorization. Do not generate DGP outcomes, calibration samples, assignments, rosters or scientific runs during schema validation.
+1. validate opportunity existence/ownership, unique non-rival allocation, token scope/validity and invariant resource/allocation digests;
+2. compare the complete arm records and fail on every undeclared difference;
+3. recompute K1–K7 and candidate membership using tri-state semantics without accepting Z_T as a P_tau input;
+4. enforce `t_Z ≤ t_P < t_deployment_attempt`;
+5. verify `P_tau(0)=FALSE`, `P_tau(1)=TRUE` and derived `T_acc(0)≠T_acc(1)` in the primary positive-support pair;
+6. verify identical assignment-independent deployment-request/attempt schedule and common-R identity;
+7. test fail-closed cases: unknown evidence, missing/invalid token, extra resource/permission, shared opportunity, attempt-schedule difference, post-attempt predicate evaluation, and assignment-to-P_tau leakage.
+
+The validator may operate only on hand-authored schema fixtures; it must not generate the scientific roster, DGP outcomes, calibration data, assignment records or scientific runs. Technical implementation/validation must remain separate from scientific execution authorization.
 
 ## 9. Authorization boundary
 
