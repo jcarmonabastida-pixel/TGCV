@@ -2,14 +2,19 @@ name: C10-S accessibility-to-value prototype technical tests
 
 on:
   push:
-    branches:
-      - research/c10-s-accessibility-value-prototype
 
 permissions:
   contents: read
 
 jobs:
+  register:
+    if: ${{ github.event_name == 'push' && github.ref != 'refs/heads/research/c10-s-accessibility-value-prototype' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No prototype validation outside the dedicated research branch."
+
   prototype-contract-tests:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' }}
     name: Bounded software-contract tests only
     runs-on: ubuntu-24.04
     timeout-minutes: 30
