@@ -14,7 +14,7 @@ from typing import Mapping, Sequence
 from c10s_synthetic_components import (
     ContractError, D2PotentialStage, D2ReachGenerationConfig, EvidenceStateSnapshot,
     EventHistory, FunctionalState, IntervalGrid, StructuralRoute, StructuralSnapshot,
-    SyntheticWorldBundle, TransformationalStateSnapshot,
+    SyntheticWorldBundle, TransformationalStateSnapshot, digest,
 )
 from c10s_direct_zt_pipeline import (
     DirectZTAccessibilityPairResult, DirectZTClusterAssignment,
@@ -103,6 +103,135 @@ class DirectZTExperimentPlan:
 
 
 @dataclass(frozen=True)
+class DirectZTDGPParameterizationManifest:
+    """Evaluator-only, content-addressed inventory of every direct-Z_T DGP input."""
+
+    schema_id: str
+    schema_version: str
+    design_id: str
+    design_version: str
+    world_id: str
+    world_version: str
+    dgp_id: str
+    dgp_version: str
+    world_sha256: str
+    q_x_sha256: str
+    cluster_roster_sha256: str
+    need_pre_z_census_sha256: str
+    source_configuration_sha256: str
+    route_catalog_sha256: str
+    reach_configuration_sha256: str
+    trajectory_configuration_sha256: str
+    deployment_configuration_sha256: str
+    functional_history_configuration_sha256: str
+    attribution_rules_sha256: str
+    enabled_state_map_sha256: str
+    initial_functional_state_map_sha256: str
+    common_d2_map_sha256: str
+    r_common_map_sha256: str
+    interval_grid_sha256: str
+    trajectory_seed_commitment_sha256: str
+    deployment_seed_commitment_sha256: str
+    probability_parameters: tuple[tuple[str, float], ...]
+    unit_count: int
+    cluster_count: int
+    route_count: int
+    functional_rule_count: int
+    visibility: str
+    parameterization_sha256: str
+
+    def _payload(self) -> tuple[object, ...]:
+        return tuple(
+            getattr(self, field)
+            for field in self.__dataclass_fields__
+            if field != "parameterization_sha256"
+        )
+
+    def validate(self) -> None:
+        if self.schema_id != "TGCV-C10S-DIRECT-ZT-DGP-PARAMETERIZATION" or self.schema_version != "001":
+            raise ContractError("unsupported direct Z_T DGP parameterization manifest schema")
+        if self.visibility != "EVALUATOR_ONLY":
+            raise ContractError("direct Z_T DGP parameterization manifest is evaluator-only")
+        if not all((
+            self.design_id, self.design_version, self.world_id, self.world_version,
+            self.dgp_id, self.dgp_version,
+        )):
+            raise ContractError("direct Z_T DGP parameterization identity is incomplete")
+        sha_values = (
+            self.world_sha256, self.q_x_sha256, self.cluster_roster_sha256,
+            self.need_pre_z_census_sha256, self.source_configuration_sha256,
+            self.route_catalog_sha256, self.reach_configuration_sha256,
+            self.trajectory_configuration_sha256, self.deployment_configuration_sha256,
+            self.functional_history_configuration_sha256, self.attribution_rules_sha256,
+            self.enabled_state_map_sha256, self.initial_functional_state_map_sha256,
+            self.common_d2_map_sha256, self.r_common_map_sha256,
+            self.interval_grid_sha256, self.trajectory_seed_commitment_sha256,
+            self.deployment_seed_commitment_sha256, self.parameterization_sha256,
+        )
+        if any(
+            len(value) != 64 or any(char not in "0123456789abcdef" for char in value)
+            for value in sha_values
+        ):
+            raise ContractError("direct Z_T DGP parameterization requires complete lowercase SHA-256 identities")
+        if min(self.unit_count, self.cluster_count, self.route_count) < 1 or self.functional_rule_count < 0:
+            raise ContractError("direct Z_T DGP parameterization support counts are invalid")
+        expected_names = (
+            "attempt_realization_probability", "installation_probability",
+            "configuration_probability", "activation_probability",
+            "controller_operational_probability", "controller_error_probability",
+        )
+        if tuple(name for name, _ in self.probability_parameters) != expected_names:
+            raise ContractError("direct Z_T DGP probability parameters must be complete and canonically ordered")
+        if any(not isinstance(value, (int, float)) or not 0.0 <= value <= 1.0
+               for _, value in self.probability_parameters):
+            raise ContractError("direct Z_T DGP probabilities must be explicit values in [0,1]")
+        if digest(self._payload()) != self.parameterization_sha256:
+            raise ContractError("direct Z_T DGP parameterization manifest digest mismatch")
+
+
+def build_direct_zt_dgp_parameterization_manifest(
+    *,
+    plan: DirectZTExperimentPlan,
+    cluster_roster: DirectZTClusterRosterManifest,
+    need_pre_z_census: DirectZTNeedPreZTruthCensus,
+) -> DirectZTDGPParameterizationManifest:
+    world = plan.world
+    q_x_sha = digest(tuple(sorted(world.q_x, key=lambda row: row.history_ref)))
+    probability_parameters = (
+        ("attempt_realization_probability", plan.deployment_config.attempt_realization_probability),
+        ("installation_probability", plan.deployment_config.installation_probability),
+        ("configuration_probability", plan.deployment_config.configuration_probability),
+        ("activation_probability", plan.deployment_config.activation_probability),
+        ("controller_operational_probability", plan.deployment_config.controller_operational_probability),
+        ("controller_error_probability", plan.deployment_config.controller_error_probability),
+    )
+    provisional = DirectZTDGPParameterizationManifest(
+        "TGCV-C10S-DIRECT-ZT-DGP-PARAMETERIZATION", "001",
+        plan.design.design_id, plan.design.design_version,
+        world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+        digest(world), q_x_sha, cluster_roster.cluster_roster_sha256,
+        need_pre_z_census.census_sha256, digest(plan.source_configuration),
+        digest(tuple(sorted(plan.routes, key=lambda row: row.route_id))),
+        digest(plan.reach_config), digest(plan.trajectory_config),
+        digest(plan.deployment_config), digest(plan.functional_history_config),
+        digest(plan.attribution_rules),
+        digest(tuple(sorted(plan.enabled_state_by_unit.items()))),
+        digest(tuple(sorted(plan.initial_functional_state_by_unit.items()))),
+        digest(tuple(sorted(plan.common_d2_stage_by_unit.items()))),
+        digest(tuple(sorted(plan.common_r_fingerprint_by_unit.items()))),
+        digest(plan.interval_grid), plan.trajectory_seed_commitment_sha256,
+        plan.deployment_seed_commitment_sha256, probability_parameters,
+        len(world.units), len(cluster_roster.clusters), len(plan.routes),
+        len(plan.functional_history_config.rules), "EVALUATOR_ONLY", "",
+    )
+    result = DirectZTDGPParameterizationManifest(
+        **{**provisional.__dict__, "parameterization_sha256": digest(provisional._payload())}
+    )
+    result.validate()
+    return result
+
+
+@dataclass(frozen=True)
 class DirectZTExperimentRun:
     """Evaluator-side potential chain; truth remains separate from observed data."""
 
@@ -111,6 +240,7 @@ class DirectZTExperimentRun:
     source_materialization: DirectZTSourceMaterialization
     roster_build: DirectZTRosterBuildResult
     need_pre_z_census: DirectZTNeedPreZTruthCensus
+    parameterization_manifest: DirectZTDGPParameterizationManifest
     accessibility_pairs_by_cluster: Mapping[str, DirectZTAccessibilityPairResult]
     structural_potentials: Mapping[tuple[str, str, int], DirectZTStructuralPotential]
     reach_potentials: Mapping[tuple[str, str, int, str], DirectZTReachPotential]
@@ -247,6 +377,9 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         as_of=plan.evidence_as_of,
     )
     roster = roster_build.roster
+    parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
+        plan=plan, cluster_roster=roster, need_pre_z_census=need_pre_z_census,
+    )
     if set(roster.service_unit_ids) != unit_ids:
         raise ContractError("source-derived roster differs from exact q_X service-unit support")
     cluster_by_id = {row.interference_cluster_id: row for row in roster.clusters}
@@ -365,7 +498,7 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
     )
     return DirectZTExperimentRun(
         world, plan.interval_grid, materialization, roster_build, need_pre_z_census,
-        accessibility_pairs, structural, reach, trajectories, deployment,
+        parameterization_manifest, accessibility_pairs, structural, reach, trajectories, deployment,
         histories, truth, attribution,
     )
 
