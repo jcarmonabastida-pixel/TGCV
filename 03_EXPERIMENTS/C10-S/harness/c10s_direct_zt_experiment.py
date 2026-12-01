@@ -17,7 +17,7 @@ from c10s_synthetic_components import (
     SyntheticWorldBundle, TransformationalStateSnapshot, digest,
 )
 from c10s_direct_zt_pipeline import (
-    DirectZTAccessibilityPairResult, DirectZTClusterAssignment,
+    DirectZTAccessibilityPairResult, DirectZTClusterAssignment, DirectZTClusterRosterManifest,
     DirectZTDeploymentGenerationConfig, DirectZTDesignContract, DirectZTRandomizationConfig,
     DirectZTReachPotential, DirectZTStructuralPotential,
     DirectZTTrajectoryGenerationConfig, DirectZTTrajectoryPotential,
