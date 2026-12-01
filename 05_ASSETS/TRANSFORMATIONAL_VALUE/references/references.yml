@@ -115,3 +115,57 @@ references:
     full_text_url: "https://ntrs.nasa.gov/api/citations/20170001761/downloads/20170001761.pdf"
     language: en
     note: "NASA systems-engineering handbook relevant to systems-engineering fundamentals, interfaces, operational processes and decision analysis across Chapters 1 and 2. The report identifier carries 2016; the NASA Technical Reports Server catalogue records a publication date of 2017-02-17."
+
+
+  - id: TV-REF-010
+    type: international_standard
+    authors:
+      - International Organization for Standardization
+      - International Electrotechnical Commission
+    year: 2008
+    title: "Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model"
+    publication: "ISO/IEC 25012:2008"
+    edition: "1"
+    url: "https://www.iso.org/standard/35736.html"
+    language: en
+    note: "Defines a general data-quality model for structured data in computer systems, with fifteen characteristics viewed as inherent or system-dependent. ISO confirms the edition remained current after review in 2025. Relevant to Chapter 4.3 as a source for context-dependent data-quality requirements; it does not define a TGCV taxonomy of knowledge conditions."
+
+  - id: TV-REF-011
+    type: journal_review
+    authors:
+      - Amy J. Hillman
+      - Michael C. Withers
+      - Brian J. Collins
+    year: 2009
+    title: "Resource Dependence Theory: A Review"
+    publication: "Journal of Management, 35(6), 1404–1427"
+    doi: "10.1177/0149206309343469"
+    url: "https://doi.org/10.1177/0149206309343469"
+    language: en
+    note: "Review of resource dependence theory and empirical applications, including interorganizational relationships, boards and political action as organizational responses to environmental dependencies and uncertainty. Relevant to Chapter 4.4 as external organizational theory, not as TGCV ontology or a universal account of institutional relations."
+
+  - id: TV-REF-012
+    type: journal_review
+    authors:
+      - Edgar Ennen
+      - Ansgar Richter
+    year: 2010
+    title: "The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations"
+    publication: "Journal of Management, 36(1), 207–233"
+    doi: "10.1177/0149206309350083"
+    url: "https://doi.org/10.1177/0149206309350083"
+    language: en
+    note: "Review of empirical studies of organizational complementarities. The authors caution that the literature does not yet provide a theory predicting which elements will be complementary or the conditions for emergence; complementarities may involve multiple heterogeneous factors in complex systems. Relevant to Chapter 4.7 as a bounded external concept, not evidence of a universal TGCV law."
+
+  - id: TV-REF-013
+    type: journal_review
+    authors:
+      - Bruce R. Barringer
+      - Jeffrey S. Harrison
+    year: 2000
+    title: "Walking a Tightrope: Creating Value Through Interorganizational Relationships"
+    publication: "Journal of Management, 26(3), 367–403"
+    doi: "10.1177/014920630002600302"
+    url: "https://doi.org/10.1177/014920630002600302"
+    language: en
+    note: "Review of six theoretical perspectives on interorganizational relationship formation, including transaction-cost economics, resource dependence, stakeholder theory, organizational learning and institutional theory. Relevant to Chapter 4.4 as a plural external literature map; no single perspective is sufficient to explain all interorganizational relationships."
