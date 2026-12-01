@@ -41,7 +41,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
     def assignment(self, cluster, z_t, members):
         return DirectZTClusterAssignment(
             "DIRECT-ZT-001", "001", "REP-1", cluster, tuple(members),
-            z_t, 0.5, "STRATUM-1", ("a" if cluster == "C1" else "b") * 64,
+            z_t, 0.5, "UNSTRATIFIED", ("a" if cluster == "C1" else "b") * 64,
             "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "d" * 64, "e" * 64,
             digest(("TEST-CLUSTER-MEMBERSHIP", cluster, tuple(members))),
         )
@@ -53,6 +53,14 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
                 0.38, "QX-WEIGHTER#C1", "OBS#C1",
                 "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
                 "GRID-TEST", "001",
+            "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 16.0,
+            "QX-WEIGHTER#HOEFFDING-RANGE",
+            "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 16.0,
+            "QX-WEIGHTER#HOEFFDING-RANGE",
+                "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 8.0,
+                "QX-WEIGHTER#HOEFFDING-RANGE",
+                "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 8.0,
+                "QX-WEIGHTER#HOEFFDING-RANGE",
             ),
             DirectZTObservedClusterContribution(
                 self.assignment("C2", 0, ("U3",)),
@@ -69,10 +77,11 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
             result.input_boundary,
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
         )
-        self.assertEqual(
-            result.variance_status,
-            "NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN",
-        )
+        self.assertEqual(result.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
+        self.assertAlmostEqual(result.confidence_level, 0.95)
+        self.assertLessEqual(result.ci_lower, result.theta_t_hat)
+        self.assertGreaterEqual(result.ci_upper, result.theta_t_hat)
+        self.assertEqual(result.inference_method, "HOEFFDING_TWO_SIDED_FINITE_SAMPLE")
 
     def test_duplicate_interference_cluster_is_rejected(self):
         first = DirectZTObservedClusterContribution(
@@ -92,7 +101,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             DirectZTClusterAssignment(
                 "DIRECT-ZT-001", "001", "REP-1", "C1", ("U1",),
-                1, 0.0, "STRATUM-1", "c" * 64,
+                1, 0.0, "UNSTRATIFIED", "c" * 64,
                 "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "d" * 64, "e" * 64,
                 digest(("TEST-CLUSTER-MEMBERSHIP", "C1", ("U1",))),
             ).validate()
@@ -268,7 +277,7 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
         )
         self.assignment = DirectZTClusterAssignment(
             "DIRECT-ZT-001", "001", "REP-S3", "CLUSTER-1",
-            ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "f" * 64,
+            ("SERVICE-1", "SERVICE-2"), 1, 0.5, "UNSTRATIFIED", "f" * 64,
             "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "d" * 64, "e" * 64,
             digest(("TEST-CLUSTER-MEMBERSHIP", "CLUSTER-1", ("SERVICE-1", "SERVICE-2"))),
         )
@@ -360,7 +369,9 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
         )
         estimate = estimate_direct_zt_theta_t_ht(contributions)
         self.assertAlmostEqual(estimate.theta_t_hat, 0.5)
-        self.assertEqual(estimate.variance_status, "NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN")
+        self.assertEqual(estimate.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
+        self.assertLessEqual(estimate.ci_lower, estimate.theta_t_hat)
+        self.assertGreaterEqual(estimate.ci_upper, estimate.theta_t_hat)
 
     def test_uncalibrated_imperfect_s3_forces_abstention(self):
         imperfect = replace(self.monitor, measurement_mode="IMPERFECT_UNCALIBRATED")
