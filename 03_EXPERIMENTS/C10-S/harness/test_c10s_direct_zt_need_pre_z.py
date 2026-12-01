@@ -46,6 +46,7 @@ class DirectZTNeedPreZCensusTests(unittest.TestCase):
             tuple(row.need_truth_state for row in result.records), (1, 0),
         )
         self.assertEqual(result.visibility, "EVALUATOR_ONLY")
+        result.validate_binary_support()
 
     def test_semantic_indeterminacy_is_preserved_as_question_mark(self):
         rows = list(self.rows())
@@ -55,8 +56,10 @@ class DirectZTNeedPreZCensusTests(unittest.TestCase):
             "SEMANTICALLY_INDETERMINATE", "STIP-U2", "001",
             "2026-01-01T00:00:00Z", "RESERVED#U2", "b" * 64,
         )
-        with self.assertRaisesRegex(ContractError, "binary truth=1 and truth=0 support"):
-            self.build(rows=tuple(rows))
+        result = self.build(rows=tuple(rows))
+        self.assertEqual((result.truth_1_count, result.truth_0_count, result.truth_unknown_count), (1, 0, 1))
+        with self.assertRaisesRegex(ContractError, "validation cohort requires binary truth=1 and truth=0 support"):
+            result.validate_binary_support()
 
     def test_absent_stipulation_is_not_relabelled_unknown(self):
         with self.assertRaisesRegex(ContractError, "exact package-bound service-unit support"):
