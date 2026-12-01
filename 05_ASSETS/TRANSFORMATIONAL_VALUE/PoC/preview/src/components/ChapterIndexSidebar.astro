@@ -6,7 +6,7 @@ const chapterMatch = Astro.url.pathname.match(/\/chapter-(\d{2})\/?$/);
 const chapterNumber = chapterMatch ? Number(chapterMatch[1]) : null;
 const sectionHeadings = chapterNumber
   ? route.headings.filter(({ depth, text }) =>
-      depth === 2 && new RegExp("^" + chapterNumber + "\\.\\d+\\.").test(text.trim())
+      depth === 2 && /^\\d+\\.\\d+\\./.test(text.trim())
     )
   : [];
 const chapterTitle = route.entry.data.title;
@@ -16,7 +16,7 @@ const indexLabel = route.lang === "es" ? "Índice del capítulo" : "Chapter cont
 
 <DefaultSidebar />
 
-{sectionHeadings.length > 0 && (
+{chapterNumber !== null && (
   <nav class="chapter-index" aria-label={indexLabel}>
     <h2>{chapterLabel}</h2>
     <ul>
