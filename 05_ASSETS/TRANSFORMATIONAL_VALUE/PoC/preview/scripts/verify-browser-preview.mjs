@@ -1,6 +1,4 @@
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
-
 const baseUrl = "http://127.0.0.1:4321";
 const chapters = [
   ["es", "chapter-01", 9],
@@ -28,8 +26,6 @@ if (!serverReady) throw new Error("The local Astro preview server did not become
 
 const browser = await chromium.launch({ headless: true });
 const errors = [];
-const screenshotDir = process.env.SCREENSHOT_DIR || "artifacts/learning-preview";
-await mkdir(screenshotDir, { recursive: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on("pageerror", (error) => errors.push(error.message));
@@ -89,6 +85,52 @@ try {
     );
     await page.goto(url);
 
+    // Verify each diagram is inserted immediately after its contextual source paragraph, not appended to the chapter.
+    const expectedDiagrams = chapter === "chapter-01"
+      ? [{
+          id: "TV-DIA-002",
+          anchor: lang === "es"
+            ? "El esquema de apoyo de este apartado utiliza una red de suministro simplificada"
+            : "The supporting diagram in this section uses a simplified water supply network"
+        }]
+      : chapter === "chapter-03"
+        ? [
+            {
+              id: "TV-DIA-001",
+              anchor: lang === "es"
+                ? "Esta secuencia representa una organización analítica de las observaciones"
+                : "This sequence provides an analytical organisation of observations"
+            },
+            {
+              id: "TV-DIA-002",
+              anchor: lang === "es"
+                ? "Situación ficticia. Considera cinco transformaciones candidatas"
+                : "Fictional situation. Consider five candidate transformations"
+            }
+          ]
+        : [];
+    const diagramPlacementResults = await page.locator("main").evaluate((main, expected) =>
+      expected.map(({ id, anchor }) => {
+        const figure = main.querySelector(`figure[data-poc-diagram="${id}"]`);
+        const paragraph = [...main.querySelectorAll("p")].find((item) => item.textContent.includes(anchor));
+        return {
+          id,
+          found: Boolean(figure),
+          anchorFound: Boolean(paragraph),
+          correctlyPlaced: Boolean(figure && paragraph &&
+            (paragraph.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING))
+        };
+      }), expectedDiagrams);
+    for (const result of diagramPlacementResults) {
+      if (!result.found || !result.anchorFound || !result.correctlyPlaced) {
+        throw new Error(`Diagram ${result.id} is missing or misplaced on ${url}: ${JSON.stringify(result)}`);
+      }
+    }
+    const renderedDiagramCount = await page.locator('main figure[data-poc-diagram]').count();
+    if (renderedDiagramCount !== expectedDiagrams.length) {
+      throw new Error(`Unexpected diagram count on ${url}: expected ${expectedDiagrams.length}, found ${renderedDiagramCount}`);
+    }
+
     // Verify generated previous/next chapter navigation at the end of each chapter.
     const expectedPrevious = chapter === "chapter-01" ? null : `/${lang}/chapter-0${Number(chapter.slice(-2)) - 1}/`;
     const expectedNext = chapter === "chapter-03" ? null : `/${lang}/chapter-0${Number(chapter.slice(-2)) + 1}/`;
@@ -116,8 +158,6 @@ try {
       }
     }
 
-    await page.screenshot({ path: `${screenshotDir}/${lang}-${chapter}-desktop.png`, fullPage: true });
-
     const chapterHeading = await index.locator("h2").textContent();
     if (!chapterHeading?.trim().startsWith(chapter.slice(-2).replace(/^0/, "") + ".")) {
       throw new Error(`Chapter number missing from index heading on ${url}: ${chapterHeading}`);
@@ -134,11 +174,10 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseUrl}/es/chapter-01/`, { waitUntil: "networkidle" });
   const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  await page.screenshot({ path: `${screenshotDir}/es-chapter-01-mobile.png`, fullPage: true });
   if (mobileOverflow) throw new Error("Mobile chapter page has horizontal viewport overflow.");
 
   if (errors.length) throw new Error(`Browser page errors: ${errors.join(" | ")}`);
-  console.log("PASS: six bilingual chapter pages render the numbered sidebar index; section anchors, language counterparts, previous/next navigation and generated internal resource routes resolve; references YAML responds; mobile viewport has no horizontal overflow.");
+  console.log("PASS: six bilingual chapter pages render the numbered sidebar index; all four contextual diagram placements are correct; section anchors, language counterparts, previous/next navigation and generated internal resource routes resolve; references YAML responds; mobile viewport has no horizontal overflow.");
 } finally {
   await browser.close();
 }
