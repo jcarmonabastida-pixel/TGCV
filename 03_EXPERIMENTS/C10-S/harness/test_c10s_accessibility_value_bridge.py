@@ -1,5 +1,6 @@
 """Focused tests for fail-closed accessibility-to-B1-VCONT attribution."""
 from dataclasses import replace
+from decimal import Decimal
 import unittest
 
 from c10s_accessibility_evidence_bundle import build_accessibility_evidence_bundle
@@ -8,6 +9,7 @@ from c10s_accessibility_value_bridge import (
     adjudicate_accessibility_to_vcont,
 )
 from c10s_synthetic_components import ContractError, digest
+from c10s_functional_history import FunctionalHistoryRule
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
 
 
@@ -17,6 +19,36 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
 
     def _run(self, mode):
         fixture = self.factory.build_fixture(mode, n_units=4)
+        result = self.factory.run_pipeline(fixture)
+        adapter = build_accessibility_evidence_bundle(
+            result, fixture, self.factory._static_component_cache,
+        )
+        return fixture, adapter
+
+    def _run_null_mediated_fixture(self):
+        # Development-only test fixture: reuse the frozen positive DGP and add
+        # a second trajectory-state response so both potential trajectories
+        # interrupt admission. Accessibility and trajectory distributions
+        # still differ, while B1 VCONT is equal across policy arms.
+        fixture = self.factory.build_fixture("positive", n_units=4)
+        compensating_rule = FunctionalHistoryRule(
+            rule_id="TEST-GA-FOCAL-COMPLETED-ALSO-INTERRUPTS-ADMISSION",
+            source="TRAJECTORY",
+            event_time=Decimal("1"),
+            causal_family="TEST_NULL_MEDIATED_TRAJECTORY_PATH",
+            provenance_ref="SOFTWARE-CONTRACT-TEST#NULL-MEDIATED",
+            set_admission="NO_ADMISSION",
+            trajectory_target_state="TARGET",
+            trajectory_field="trajectory_status",
+            trajectory_axis="G_A",
+            trajectory_value="COMPLETED",
+        )
+        fixture["functional_config"] = replace(
+            fixture["functional_config"],
+            mechanism_id="TEST-NULL-MEDIATED-MECHANISM",
+            run_id="RUN-TEST-NULL-MEDIATED",
+            rules=fixture["functional_config"].rules + (compensating_rule,),
+        )
         result = self.factory.run_pipeline(fixture)
         adapter = build_accessibility_evidence_bundle(
             result, fixture, self.factory._static_component_cache,
@@ -52,7 +84,7 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         bridge.validate()
 
     def test_zero_vcont_effect_with_accessibility_and_trajectory_changes_is_classified_null(self):
-        fixture, adapter = self._run("null_mediated")
+        fixture, adapter = self._run_null_mediated_fixture()
         bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
         self.assertEqual(bridge.classification, "ZERO_OR_ADVERSE_WITHIN_SYNTHETIC_DGP")
         self.assertTrue(bridge.accessibility_policy_changed)
