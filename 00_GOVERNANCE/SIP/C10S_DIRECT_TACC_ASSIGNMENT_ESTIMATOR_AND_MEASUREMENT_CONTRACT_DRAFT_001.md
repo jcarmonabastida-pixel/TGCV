@@ -3,7 +3,7 @@
 **Status:** DESIGN CONTRACT — CAUSAL IDENTIFICATION ROUTE PROPOSED / NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION OR EXECUTION  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
-**Basis:** adopted D5.2-S; direct-Z_T assignment/potential-outcome contract; consolidated TAU-FOCAL transformation card; canonical F/P_tau source-mapping audit; Gate 128 and Gate 131.  
+**Basis:** adopted D5.2-S; DEC-C10-095…103; Gate 128, Gate 131 and Gate 154; direct-Z_T assignment/potential-outcome contract; consolidated TAU-FOCAL transformation card; canonical F/P_tau source-mapping audit.  
 **Scientific status:** C09 bounded empirical causal support; C10 `ΔT_acc → ΔV` OPEN.  
 **Authorization:** design only. No DGP generation, calibration, assignments, roster, code, tests, workflow dispatch or scientific execution.
 
@@ -30,7 +30,9 @@ If the final implementation uses a shared slot, queue, operator or resource pool
 
 ### 2.2 Eligibility and target support
 
-Before assignment, freeze the finite target set `X={i=1,…,N}` and the target weights:
+Before assignment, freeze the finite target set `X={i=1,…,N}` and the target weights. Preserve the DEC-C10-095 per-B1/UE baseline objective stipulation at t−1 as a separate reserved construct-truth record, with its observable evidence generated separately under DEC-C10-097/098. It is not a P_tau input, treatment, assignment covariate, causal eligibility criterion or post-treatment adjustment variable. DEC-C10-096's Need validation census is not automatically the causal target population. The exact mapping from Need_preZ to the Value-relevance interpretation of V_CONT remains a blocking construct gate; do not filter, weight or condition the primary estimator by Need in this draft.
+
+
 - `q_i ≥ 0`;
 - `Σ_i q_i = 1`;
 - `q_X` is versioned and content-hashed;
@@ -150,11 +152,11 @@ Preserve the accepted bounded chain:
 - Value: TGCV evaluative construct;
 - V_CONT: selected single synthetic Value dimension — continuity of the service's effective admission capability;
 - VCONT-B1-MIN: accepted ex-ante ordinal rule for this dimension;
-- B1: unchanged interval-level adjudication of admission behaviour against the independent ENABLED/DISABLED state only; PROFILE declarative validity/exposure remains a separate governed check and is not silently folded into the B1 compliance predicate.
+- B1/A_B1: under Gate 154, temporal adjudication covers admission/non-admission behaviour required by ENABLED only. PROFILE remains a declared contractual field; PROFILE exposure is outside the current V_CONT temporal score because no independent truth trajectory exists.
 
 The admission-management module's functional contract must be specified independently of B1 scoring. The B1 evaluator must not read `Z_T`, package identity, P_tau, Reach or trajectory. FunctionalState transitions must arise from actual controller decisions and independent service/request inputs. No direct assignment/install/activation-to-compliance mapping is permitted.
 
-The outcome remains bounded to the accepted continuity dimension. It does not represent total/contextual Value, net benefit, business success, demand satisfaction, user welfare or productivity.
+The outcome remains bounded to admission-behaviour continuity. It does not represent complete B1 contractual compliance (including PROFILE exposure), total/contextual Value, net benefit, business success, demand satisfaction, user welfare or productivity. DEC-C10-095 Need_preZ truth must be preserved per B1/UE, but Gate 128 did not settle its per-unit value role. Until the separate Need_preZ/Gate154 reconciliation is accepted, the primary causal result may be reported as an effect on V_CONT; Value attribution remains conditional.
 
 ## 8. Identification assumptions and fail-closed gates
 
@@ -171,6 +173,7 @@ The primary `theta_T interpretation requires:
 9. **Measurement:** primary ideal-complete observation assumption is explicit and implemented without leaking truth.
 10. **Truth firewall:** potential truth and evaluator-only quantities never enter assignment or Analyzer.
 11. **Estimator:** point estimator and uncertainty procedure match the exact assignment design and are frozen before calibration.
+12. **Value-relevance gate:** Need_preZ baseline-purpose semantics and Gate 154's narrowed A_B1/V_CONT scope are reconciled without using Need to filter/condition the primary causal population or estimator.
 
 If any gate fails, classify the result as NOT IDENTIFIED, CONDITIONAL/PACKAGE EFFECT, or MEASUREMENT-INDETERMINATE as appropriate. Do not repair a failed design by post-treatment adjustment or relabelling.
 
