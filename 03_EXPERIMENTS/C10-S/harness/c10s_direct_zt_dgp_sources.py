@@ -307,9 +307,21 @@ class DirectZTSourceMaterialization:
     graph: DGPInterferenceGraphManifest
     partition: DGPInterferencePartition
     source_configuration_sha256: str
+    source_configuration: DirectZTSourceConfiguration
 
     def validate(self, world: SyntheticWorldBundle) -> None:
         world.validate()
+        self.source_configuration.validate(world)
+        expected_source_sha = digest({
+            "source_configuration": self.source_configuration,
+            "world_identity": (self.world_id, self.world_version, self.world_roster_sha256),
+            "baseline_sources": self.baseline_sources,
+            "cluster_k1_k6_evidence": self.cluster_k1_k6_evidence,
+            "graph": self.graph,
+            "partition": self.partition,
+        })
+        if self.source_configuration_sha256 != expected_source_sha:
+            raise ContractError("direct Z_T source materialization fingerprint does not match retained contents")
         if (self.world_id, self.world_version, self.world_roster_sha256) != (
             world.world_id, world.world_version, world.roster_sha256
         ):
@@ -495,16 +507,27 @@ def materialize_direct_zt_sources(
                 evidence_version="DIRECT-ZT-CLUSTER-COMPOSITE-v1",
             ))
         cluster_evidence.append((cluster.opportunity_id, tuple(rows)))
+    baseline_sources = tuple(sorted(config.unit_sources, key=lambda row: row.service_unit_id))
+    cluster_k1_k6_evidence = tuple(cluster_evidence)
+    source_sha = digest({
+        "source_configuration": config,
+        "world_identity": (world.world_id, world.world_version, world.roster_sha256),
+        "baseline_sources": baseline_sources,
+        "cluster_k1_k6_evidence": cluster_k1_k6_evidence,
+        "graph": graph,
+        "partition": partition,
+    })
     result = DirectZTSourceMaterialization(
         world_id=world.world_id, world_version=world.world_version,
         world_roster_sha256=world.roster_sha256,
         q_x_support_sha256=q_x_support_sha256,
         design_id=config.design_id, design_version=config.design_version,
         universe_version=config.universe_version,
-        baseline_sources=tuple(sorted(config.unit_sources, key=lambda row: row.service_unit_id)),
-        cluster_k1_k6_evidence=tuple(cluster_evidence),
+        baseline_sources=baseline_sources,
+        cluster_k1_k6_evidence=cluster_k1_k6_evidence,
         graph=graph, partition=partition,
-        source_configuration_sha256=digest(config),
+        source_configuration_sha256=source_sha,
+        source_configuration=config,
     )
     if partition.status != "DGP_GRAPH_PARTITION_DERIVED":
         raise ContractError("DGP-derived interference partition is unresolved; direct Z_T roster cannot be built")
