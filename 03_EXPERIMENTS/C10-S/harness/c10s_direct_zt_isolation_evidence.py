@@ -6,8 +6,8 @@ calibration data or scientific outcomes.
 from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import hashlib, json
-from typing import Callable, Mapping
+import hashlib, hmac, json
+from typing import Mapping
 from c10s_synthetic_components import ContractError
 
 SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
@@ -42,7 +42,7 @@ def _time(value: str) -> datetime:
         raise ContractError("evidence timestamps must include an explicit timezone")
     return result.astimezone(timezone.utc)
 
-def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, authenticate, as_of):
+def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, issuer_hmac_keys, as_of):
     raw = evidence_by_ref.get(ref)
     if not isinstance(raw, bytes):
         raise ContractError(f"evidence missing or not raw bytes: {ref}")
@@ -57,9 +57,24 @@ def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, authenticate, 
     issuer, kind = doc.get("issuer_id"), doc.get("evidence_type")
     if not isinstance(issuer, str) or kind not in trusted_issuers.get(issuer, frozenset()):
         raise ContractError(f"issuer is not trusted for evidence type: {ref}")
-    # Authentication must be delegated to a trust-anchor verifier. SHA-256
-    # proves integrity, never issuer authenticity.
-    if not authenticate(ref, raw, doc):
+    signature = doc.pop("signature_hmac_sha256", None)
+    if not isinstance(signature, str) or len(signature) != 64:
+        raise ContractError(f"evidence issuer signature is missing or malformed: {ref}")
+    try:
+        int(signature, 16)
+    except ValueError as exc:
+        raise ContractError(f"evidence issuer signature is not hexadecimal: {ref}") from exc
+    canonical_payload = json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    signed_doc = dict(doc)
+    signed_doc["signature_hmac_sha256"] = signature
+    canonical_document = json.dumps(signed_doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    if raw != canonical_document:
+        raise ContractError(f"evidence document is not canonical JSON: {ref}")
+    key = issuer_hmac_keys.get(issuer)
+    if not isinstance(key, bytes) or len(key) < 32:
+        raise ContractError(f"issuer trust key is missing or too short: {ref}")
+    expected_signature = hmac.new(key, canonical_payload, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(signature, expected_signature):
         raise ContractError(f"evidence issuer authentication failed: {ref}")
     issued, expires = _time(doc.get("issued_at", "")), _time(doc.get("valid_until", ""))
     now = as_of.astimezone(timezone.utc)
@@ -80,12 +95,12 @@ def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, authenticate, 
 
 def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
     evidence_by_ref: Mapping[str, bytes], trusted_issuers: Mapping[str, frozenset[str]],
-    authenticate: Callable[[str, bytes, Mapping[str, object]], bool], as_of: datetime
+    issuer_hmac_keys: Mapping[str, bytes], as_of: datetime
 ) -> IsolationVerificationReport:
     """Verify provenance, authentication, content, scope, time and resource separation.
 
-    The authenticate callback must verify issuer authenticity against an external
-    trust anchor. A permissive callback is suitable only for synthetic fixtures.
+    The issuer keyring must arrive through a trusted configuration channel, not
+    inside the evidence. Synthetic fixture keys are never production trust anchors.
     """
     roster.validate()
     if as_of.tzinfo is None:
@@ -93,7 +108,7 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
     checked, resources_by_cluster = [], {}
     for cluster in roster.clusters:
         membership = _load(cluster.membership_evidence_ref, cluster.membership_evidence_sha256,
-            evidence_by_ref, trusted_issuers, authenticate, as_of)
+            evidence_by_ref, trusted_issuers, issuer_hmac_keys, as_of)
         opportunity = _load(cluster.opportunity_evidence_ref, cluster.opportunity_evidence_sha256,
             evidence_by_ref, trusted_issuers, authenticate, as_of)
         if membership.evidence_type != "CLUSTER_MEMBERSHIP" or membership.subject_id != cluster.interference_cluster_id:
