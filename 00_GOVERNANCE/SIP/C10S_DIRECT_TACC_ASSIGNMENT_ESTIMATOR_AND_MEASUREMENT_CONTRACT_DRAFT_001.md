@@ -63,7 +63,7 @@ Maintain distinct, versioned namespaces:
 
 ## 4. Potential outcomes and first stage
 
-For each unit (i), define both potential intervention states using the same baseline history and `R_common`. The deployment-request/attempt schedule is generated independently of Z_T and is identical across the paired potential worlds; the same request may be issued in both arms, but claimability differs through K7 entitlement:
+For each unit (i), define both potential intervention states using the same baseline history and `R_common`. The ex-ante deployment-claim-request schedule is generated independently of Z_T and is identical across the paired potential worlds; the same claim request may be emitted in both arms, but claimability differs through K7 entitlement. An actual deployment attempt is a downstream event after an accepted claim and is not required to match across arms:
 
 - `I_T(0)`: no entitlement token; `C_deploy_slot(0)=FALSE`;
 - `I_T(1)`: entitlement token issued; `C_deploy_slot(1)=TRUE`.
@@ -78,7 +78,7 @@ The primary positive-support first stage must satisfy:
 
 These are derived predicate results, not direct writes from Z_T. Any failure to produce the first stage blocks an accessibility causal claim for that unit/scenario.
 
-Do not condition the primary outcome estimator on successful attempt, installation, activation, controller operation, Reach or trajectory. Those are downstream consequences. Z_T must not directly trigger an attempt or change attempt propensity; the common exogenous attempt schedule and subsequent failure/success mechanisms determine realization.
+Do not condition the primary outcome estimator on successful attempt, installation, activation, controller operation, Reach or trajectory. Those are downstream consequences. Z_T must not directly trigger a claim request or change its timing/propensity; the common exogenous claim-request schedule and subsequent entitlement adjudication/failure/success mechanisms determine whether an actual deployment attempt occurs.
 
 ## 5. Primary estimand and estimator
 
@@ -106,7 +106,7 @@ Use the q_X-weighted Horvitz–Thompson estimator:
 
 `theta_T_hat = Σ_i q_i [ Z_T,i Y_i / p_i - (1-Z_T,i) Y_i / (1-p_i) ]`.
 
-With `p_i=0.5), this remains design-unbiased for the finite-population target under the independent assignment design. The estimator must not condition on post-treatment variables.
+If `p_i=0.5` is selected in the final frozen independent assignment design, this estimator remains design-unbiased for the finite-population target. In all cases it uses the exact approved `p_i` values and must not condition on post-treatment variables.
 
 ### 5.3 Uncertainty and operating characteristics
 
@@ -159,7 +159,7 @@ The primary `theta_T` causal-effect interpretation requires:
 3. **First stage:** P_tau independently yields the intended accessibility contrast.
 4. **Structural isolation:** only the entitlement condition differs before deployment; all other material components are invariant or explicitly accounted for under D5.2-S.
 5. **No interference:** isolated service units have no shared/mutable opportunity ID, slot, queue, operator allocation, dependency, agent, channel, resource or state; no cross-unit side effects or carryover are present; otherwise cluster assignment or a separately specified exposure-map design is required.
-6. **Attempt-process invariance:** the same deployment request/attempt schedule is used under both potential arms for each unit; entitlement changes claimability, not whether an attempt is generated.
+6. **Claim-request-process invariance:** the same exogenous deployment-claim-request schedule is used under both potential arms for each unit; entitlement changes claimability, not request generation. Actual deployment attempts are downstream of accepted claims and may differ between arms.
 7. **Positivity/support:** both intervention versions are defined for all target mass used in the estimand.
 8. **Common-R pairing:** paired potential worlds share the exact exogenous service/request regime; assignment stream is separate.
 9. **Outcome integrity:** B1/V_CONT is derived from actual event histories and remains blind to treatment identity.
