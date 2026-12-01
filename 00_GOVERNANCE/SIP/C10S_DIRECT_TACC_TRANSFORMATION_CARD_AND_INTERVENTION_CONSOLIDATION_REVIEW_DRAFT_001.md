@@ -177,13 +177,14 @@ This is the effect of the assigned, versioned structural accessibility intervent
 - Reach/trajectory contrasts are pre-specified mechanism diagnostics, not a mediation decomposition or indirect effect.
 - A claim that the effect is specifically mediated through `T_acc → Reach → Trajectory` requires a separate causal mediation design and assumptions; it is not part of this primary estimand.
 
-A bounded positive `theta_T` supports causal attribution only if:
+A bounded positive `theta_T` supports a causal effect on the measured V_CONT dimension only if the structural/measurement gates pass. Interpreting that effect as a causal contribution to the valued baseline purpose additionally requires closure of the Need_preZ/Gate 154 value-relevance gate. The structural/measurement gates are:
 1. the assigned intervention is coherent and versions are well-defined;
 2. `P_tau` independently reconstructs the first stage `T_acc(0)≠T_acc(1)` from pre-Z invariant inputs plus the assigned entitlement condition, at a time strictly before any deployment attempt;
 3. the material-component/invariance and interference gates pass;
 4. assignment, positivity, target weights `q_X`, common-R pairing and estimator are valid;
 5. the V_CONT Value mapping and measurement regime are explicit and valid;
 6. truth/evaluator fields are firewalled from assignment and analysis.
+7. the per-unit Need_preZ baseline-purpose mapping is reconciled with V_CONT without conditioning/filtering the primary causal estimator; until then the Value-attribution interpretation remains conditional.
 
 ## 9. Observation regime and Gate 131 boundary
 
