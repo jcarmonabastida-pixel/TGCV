@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import unittest
+from dataclasses import replace
 from decimal import Decimal
 
 from c10s_functional_history import DirectZTTrajectoryPotential
@@ -265,6 +266,18 @@ class DirectZTPipelineTests(unittest.TestCase):
             tuple(row.r_assign_fingerprint for row in other_replicate),
         )
 
+    def test_cluster_roster_requires_isolation_and_singleton_non_rivality_evidence(self):
+        roster = self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)})
+        with self.assertRaises(ContractError):
+            replace(roster, cross_cluster_isolation_status="UNRESOLVED").validate()
+        incomplete_singleton = replace(
+            roster.clusters[0],
+            singleton_non_rivality_evidence_ref=None,
+            singleton_non_rivality_evidence_sha256=None,
+        )
+        with self.assertRaises(ContractError):
+            replace(roster, clusters=(incomplete_singleton,)).validate()
+
     def test_cluster_randomizer_rejects_seed_or_roster_mismatch(self):
         members = {"CLUSTER-1": ("SERVICE-1",), "CLUSTER-2": ("SERVICE-2",)}
         roster = self.cluster_roster(members)
@@ -278,6 +291,11 @@ class DirectZTPipelineTests(unittest.TestCase):
                 "CLUSTER-1": ("SERVICE-1", "SERVICE-2"),
                 "CLUSTER-2": ("SERVICE-2",),
             }).validate()
+        with self.assertRaises(ContractError):
+            generate_direct_zt_cluster_assignments(
+                config=replace(config, cluster_roster_sha256="0" * 64),
+                cluster_roster=roster, seed_material="ab" * 32,
+            )
         with self.assertRaises(ContractError):
             generate_direct_zt_cluster_assignments(
                 config=DirectZTRandomizationConfig(
