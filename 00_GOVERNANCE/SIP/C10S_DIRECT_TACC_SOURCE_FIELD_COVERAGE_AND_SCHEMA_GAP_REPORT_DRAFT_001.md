@@ -765,3 +765,90 @@ The assignment/estimator contract and field dictionary have also been aligned to
 **Disposition:** `S_C_L_AND_MANIFEST_SEMANTICS_RECONCILED / STALE_ASSIGNMENT_AND_SCHEDULE_WORDING_CORRECTED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this audit.
+
+
+## 20. Final pre-deployment field-closure review
+
+**Date:** 2026-12-01  
+**Scope:** manifest §§4–6/10–12 reconciled against field dictionary §§2.8–2.11 and the existing C10-S source contracts.  
+**Classification:** READ-ONLY HISTORICAL/SOURCE RECONSTRUCTION + DOCUMENTARY RECONCILIATION. No schema freeze or implementation.
+
+### 20.1 Field ownership closure
+
+The review assigns every pre-deployment field family to one owner and distinguishes evidence inputs from derived values and downstream records:
+
+| Field family | Canonical owner | Closure result |
+|---|---|---|
+| World/DGP/intervention/tau/U_tau/predicate/B1/grid/observation identities | DirectZTDesignIdentity | OWNER IDENTIFIED; final versions/digests not frozen |
+| K1–K6 source conditions/evidence | DirectZTUnitBaselineEvidence | SEMANTIC OWNER IDENTIFIED; authoritative synthetic sources and completeness proofs absent |
+| L boundary, unit, granularity and applicable constraints | AnalyticalLevelDefinition | OWNER/RULE IDENTIFIED; final content/digest not frozen |
+| Opportunity existence, owner, window, scheduler and non-rivality | DirectZTUnitBaselineEvidence opportunity/resource section | OWNER IDENTIFIED; no source registry, ownership proof or non-rivality validation |
+| Resource/tool/operator/queue/priority/capacity invariance | DirectZTUnitBaselineEvidence resource/interference section | OWNER IDENTIFIED; manifests and cluster mapping not implemented |
+| Common claim-request schedule | DirectZTUnitBaselineEvidence claim-schedule section | OWNER/semantics identified; constructor and equality verifier absent |
+| K7 token, issuer, scope and authoritative presence/absence | DirectZTArmEntitlementEvidence | OWNER/semantics identified; issuer, registry and verifier absent |
+| C_deploy_slot | Derived from arm-specific K7 verification | NO INDEPENDENT MUTABLE FIELD PERMITTED; derivation not implemented |
+| Candidate guard, K1–K7 leaf status, P_tau value/status/digest | DirectZTPredicateEvidenceBundle | OWNER/rule identified; evaluator absent |
+| Binary T_acc membership and structural snapshot link | DirectZTPotentialRecord referencing predicate bundle | OWNER identified; potential record/adapter absent |
+| R_common coupling | DirectZTCommonRandomnessCertificate | NEW DIRECT-Z_T WRAPPER REQUIRED; existing RCommonPairCertificate is g_A-specific |
+| Potential-arm key and downstream potential identities | DirectZTPotentialKey / DirectZTPotentialRecord | NEW WRAPPER REQUIRED; existing potential axes are Z/G_A only |
+| Assignment, p_i and R_assign | DirectZTAssignmentRecord | OWNER identified; final unit/strata/probabilities/replicate structure not frozen |
+| q_X support membership | Frozen design/support index referenced by baseline | OWNER identified; actual support not established |
+| q_X weights / per-unit q_i mass | Evaluator-only q_X bundle | MOVED OUT OF UNIT BASELINE; exact weights not frozen |
+| Need_preZ truth and S7 observation evidence | Separate NeedPreZBaselineSidecar | SIDE-CAR OWNER; not K1–K7, P_tau or primary-estimator input |
+| Service ENABLED process, service request process, admission policy | Immutable functional-mechanism definition referenced by baseline | EX-ANTE OWNER IDENTIFIED; direct-Z_T mechanism/adapter absent |
+| Actual deployment attempt, receipt, install/configuration/activation/controller events | Downstream potential EventHistory | DOWNSTREAM ONLY; no pre-deployment ownership |
+| Reach/trajectory | Direct-Z_T downstream adapters and potential record | ADAPTERS ABSENT |
+| B1/V_CONT and theta_T truth | Evaluator-only outcome bundle | Existing B1/IntervalGrid/adjudicator reusable; direct-Z_T truth binding absent |
+| S3/Analyzer observations | Separate observed-evidence and Analyzer boundary | Gate 131 remains open; ideal-perfect-complete regime not implemented |
+
+### 20.2 Specific collisions corrected
+
+The field dictionary §2.11 and manifest §12 now resolve these naming/ownership collisions:
+
+1. **q_X membership vs q_i weight:** baseline holds support membership only; exact weights remain evaluator-only. Do not expose per-unit q_X mass to assignment or Generator.
+2. **Need_preZ:** manifest carries sidecar references only. Reserved Need truth and S7 observed evidence are separate from structural baseline and P_tau.
+3. **R_common vs R_assign:** common exogenous potential coupling has its own direct-Z_T certificate; assignment randomness has its own record. The g_A-specific RCommonPairCertificate and historical theta_A bank are not direct-Z_T implementations.
+4. **Clock semantics:** baseline snapshot, randomization, intervention application, predicate evaluation, scheduled opportunity and optional actual attempt have distinct times. Ambiguous t_Z and a pre-populated arm-specific attempt timestamp are removed from the proposed logical contract.
+5. **Claim schedule vs service demand vs actual attempt:** one common ex-ante claim schedule is in the baseline; service requests are a separate invariant process; actual attempts are optional arm-specific downstream events.
+6. **Four records vs full experiment:** the four evidence records are not sufficient alone. Design identity, common-randomness certificate, direct potential key/outcome record, assignment record, evaluator-only q_X/truth bundle and Need/S7 sidecar are additional interfaces.
+
+### 20.3 Reuse boundary confirmed from executable source
+
+The current source inspection confirms:
+- `FunctionalState`, `EventHistory`, `EventHistoryGenerationSpec`, `generate_event_history`, `IntervalGrid` and `adjudicate_intervals` provide reusable generic downstream contracts.
+- EventHistory explicitly requires a complete Generator-side transition manifest and causal provenance; it does not infer functional state changes from D2 accessibility or observed PROCESS_EVENT/S3.
+- `FunctionalHistoryRule` remains restricted to D2, G_A, G_M and TRAJECTORY; no direct-Z_T source exists.
+- `RCommonPairCertificate` is typed specifically around g_A0/g_A1 fingerprints; it is not the direct-Z_T common-randomness certificate.
+- Structural potential axes remain Z/G_A; no direct-Z_T potential key or end-to-end structural-to-V_CONT pipeline exists.
+- The B1 interval adjudicator is reusable without changing its rule, but the direct-Z_T EventHistory source and evaluator binding are absent.
+
+This confirms high reuse of low-level algorithms, not an existing direct-Z_T implementation.
+
+### 20.4 Remaining unowned or unverified requirements
+
+No remaining pre-deployment field family is left without a proposed owner. However, proposed ownership is not source coverage PASS. The substantive blockers are:
+- K1–K7 authoritative synthetic source objects, issuer rules and completeness attestations;
+- actual pre-existing opportunity, exclusive owner and non-rival resource proof;
+- exact resource/tool/operator/queue invariance manifests;
+- final L content and digest;
+- direct-Z_T common-randomness coupling algorithm and certificate;
+- final assignment/interference unit, q_X support/weights and assignment design;
+- a formal Layer B decision compatible with DEC-C10-095…103;
+- direct-Z_T P_tau/T_acc, Reach, trajectory, functional mechanism and EventHistory adapters;
+- ideal-perfect-complete observation implementation and Analyzer truth firewall.
+
+### 20.5 Decision on next work
+
+The four evidence-record contracts now have a documentary field-owner map. **Do not create a further field-coverage document or start the validator yet.** The next minimum deliverable should be a single schema-only interface specification consolidating:
+1. the six additional wrappers listed in field dictionary §2.11.3;
+2. exact record nesting and immutable references;
+3. evidence authority and time-cutoff semantics;
+4. R_common coupling and non-rival opportunity contracts;
+5. the Generator / structural truth / observed evidence / Analyzer / Evaluator access boundaries;
+6. an explicit list of fields intentionally excluded from the predicate and why.
+
+That interface specification is a design artifact only. Implementation authorization must be requested separately; the theta_A execution exception in DEC-C10-S-THETAA-EXEC-001 does not authorize direct-Z_T implementation or execution.
+
+**Overall disposition:** `PRE_DEPLOYMENT_FIELD_OWNERSHIP_DOCUMENTARILY_CLOSED / SOURCE_EVIDENCE_AND_RUNTIME_COVERAGE_INCOMPLETE / ADDITIONAL_WRAPPERS_REQUIRED / SCHEMA_NOT_FROZEN / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
+
+No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this review.
