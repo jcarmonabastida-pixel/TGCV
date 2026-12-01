@@ -71,7 +71,7 @@ This review recommends the logical-entitlement interpretation because it gives t
 
 ## 4. Consolidated P_tau contract
 
-`P_tau(S_0,C_0,L)` is evaluated from a versioned pre-assignment/pre-attempt structural record. It may read neither `Z_T` as a shortcut nor any post-assignment realization/outcome.
+`P_tau(S_0,C_0(z),L)` is evaluated after assignment has applied the entitlement condition and before any deployment attempt or realization. The non-treatment baseline fields are frozen pre-Z; `C_deploy_slot(z)` is post-Z. The predicate reads that structural condition and its evidence, not the assignment label `Z_T` itself, nor any post-attempt realization/outcome.
 
 ### 4.1 Candidate membership guard
 
@@ -107,7 +107,7 @@ P_tau must not read:
 - deployment request, actor, receipt, retry, installation, configuration completion, activation or rollback;
 - controller operation, service requests after treatment, admission decisions or FunctionalState transitions;
 - Reach, trajectory, EventHistory, B1, V_CONT, Outcome or Value;
-- future evidence unavailable at the frozen pre-assignment evaluation time.
+- future evidence unavailable at the post-assignment, pre-attempt evaluation time.
 
 ## 5. Two-arm intervention and invariance contract
 
@@ -178,7 +178,7 @@ This is the effect of the assigned, versioned structural accessibility intervent
 
 A bounded positive `theta_T` supports causal attribution only if:
 1. the assigned intervention is coherent and versions are well-defined;
-2. `P_tau` independently reconstructs the first stage `T_acc(0)≠T_acc(1)`;
+2. `P_tau` independently reconstructs the first stage `T_acc(0)≠T_acc(1)` from pre-Z invariant inputs plus the assigned entitlement condition, at a time strictly before any deployment attempt;
 3. the material-component/invariance and interference gates pass;
 4. assignment, positivity, target weights `q_X`, common-R pairing and estimator are valid;
 5. the V_CONT Value mapping and measurement regime are explicit and valid;
@@ -213,7 +213,7 @@ Reuse, after exact interface compatibility is demonstrated:
 
 New, narrowly scoped direct-Z_T adapters are required for:
 - intervention identity and paired structural potential keys;
-- pre-Z `P_tau` evaluation and typed evidence;
+- post-Z/pre-attempt `P_tau` evaluation and typed evidence;
 - derivation of `T_acc` from the canonical structural mapping;
 - Reach/trajectory potential binding to direct-Z_T identity;
 - deployment/event mechanism and FunctionalHistory source;
