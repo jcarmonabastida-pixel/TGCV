@@ -5,7 +5,7 @@ title: "Bottleneck"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-28
 updated: 2026-11-28
 authors: []
@@ -23,13 +23,13 @@ license: null
 
 ## Definition
 
-An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
+An element, capability or process whose limitation significantly constrains system performance, operational capacity or flow in relation to a specified transformation or objective under defined conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 
 ## Distinction and use
 
 - A bottleneck is identified in relation to a specified outcome and conditions; it is not an absolute property of an element.
-- Not every constraint is a bottleneck: to qualify, its limitation must significantly constrain system performance relative to the outcome being considered.
-- An element's low performance alone is not sufficient; the effect of its limitation on the performance of the whole must be examined.
+- Not every constraint is a bottleneck: to qualify, its limitation must significantly constrain system performance, operational capacity or flow relative to the transformation or objective being considered.
+- An element's low performance alone is not sufficient; the effect of its limitation on the operation, operational capacity or flow of the whole relative to the transformation or objective being considered must be examined.
 - Its location may change when the system's capabilities, configuration or operating conditions are modified.
 - A local improvement may ease one bottleneck and make another limitation the dominant one.
 
