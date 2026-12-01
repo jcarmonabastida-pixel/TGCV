@@ -7,6 +7,7 @@ the potential-chain runner never draws assignments or performs calibration.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
 from datetime import datetime
 from decimal import Decimal
 from typing import Mapping, Sequence
@@ -281,6 +282,12 @@ class DirectZTObservedRun:
     observations_by_unit: Mapping[str, tuple[IntervalS3Observation, ...]]
     weighted_cluster_contributions: tuple[DirectZTObservedClusterContribution, ...]
     estimate: DirectZTHTEstimate | None
+    measurement_mode: str
+    monitor_id: str
+    monitor_version: str
+    monitor_kernel_sha256: str
+    observation_seed_commitment_sha256: str
+    interval_grid_sha256: str
     measurement_status: str
     measurement_abstention_reason: str | None
 
@@ -588,6 +595,12 @@ def estimate_direct_zt_observed_arm(
         monitor_config=monitor_config,
         observation_seed_material=observation_seed_material,
     )
+    measurement_manifest = (
+        monitor_config.measurement_mode, monitor_config.monitor_id,
+        monitor_config.monitor_version, monitor_config.joint_kernel_sha256,
+        hashlib.sha256(bytes.fromhex(observation_seed_material)).hexdigest(),
+        digest(experiment.interval_grid),
+    )
     try:
         contributions = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
             q_x_mass_by_unit=qx_mass_by_unit,
@@ -600,10 +613,11 @@ def estimate_direct_zt_observed_arm(
         )
     except DirectZTMeasurementAbstention as exc:
         return DirectZTObservedRun(
-            observations, (), None, exc.status_code, str(exc),
+            observations, (), None, *measurement_manifest,
+            exc.status_code, str(exc),
         )
     estimate = estimate_direct_zt_theta_t_ht(contributions)
     return DirectZTObservedRun(
-        observations, contributions, estimate,
+        observations, contributions, estimate, *measurement_manifest,
         "POINT_IDENTIFIED_UNDER_IDEAL_COMPLETE_S3", None,
     )
