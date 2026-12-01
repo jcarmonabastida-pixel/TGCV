@@ -173,15 +173,6 @@ class C10SCompleteWorldResult:
     analyzer_contract: ThetaAObservationAnalysisContract
     analyzer_result: ThetaAObservationAnalysisResult
     evaluator_result: ThetaAObservationEvaluation
-    # Exact g_A factorial potentials already materialized by the DGP path.
-    g_a_structural_potentials: tuple[tuple[tuple[str, str, str], object], ...] = ()
-    g_a_reach_potentials: tuple[tuple[tuple[str, str, str], object], ...] = ()
-    g_a_trajectory_potentials: tuple[tuple[tuple[str, str, str, str], object], ...] = ()
-    g_a_structural_mapping_id: str | None = None
-    g_a_structural_mapping_version: str | None = None
-    g_a_accessibility_sha256: str | None = None
-    g_a_direct_path_rule_ids: tuple[str, ...] = ()
-    g_a_mapping_targets: tuple[tuple[str, str, str, str], ...] = ()
 
     def validate(
         self,
@@ -229,59 +220,6 @@ class C10SCompleteWorldResult:
         d2_histories = dict(self.d2_histories_by_unit_z)
         self.d2_vcont_truth.validate(world, d2_histories, grid)
         self.theta_a_truth.validate()
-        structural_g_a = dict(self.g_a_structural_potentials)
-        reach_g_a = dict(self.g_a_reach_potentials)
-        trajectory_g_a = dict(self.g_a_trajectory_potentials)
-        supplied_g_a = bool(structural_g_a or reach_g_a or trajectory_g_a
-                            or self.g_a_structural_mapping_id or self.g_a_structural_mapping_version)
-        if supplied_g_a:
-            if not (structural_g_a and reach_g_a and trajectory_g_a
-                    and self.g_a_structural_mapping_id and self.g_a_structural_mapping_version):
-                raise ContractError("g_A accessibility bundle must include structural, Reach, trajectory potentials and mapping identity")
-            if (len(structural_g_a) != len(self.g_a_structural_potentials)
-                    or len(reach_g_a) != len(self.g_a_reach_potentials)
-                    or len(trajectory_g_a) != len(self.g_a_trajectory_potentials)):
-                raise ContractError("g_A accessibility bundle contains duplicate potential keys")
-            if set(structural_g_a) != set(reach_g_a):
-                raise ContractError("g_A structural and Reach potential supports differ")
-            expected_trajectory_keys = {
-                (key[0], key[1], key[2], target)
-                for key, reach in reach_g_a.items()
-                for target, _ in reach.post.target_states
-            }
-            if set(trajectory_g_a) != expected_trajectory_keys:
-                raise ContractError("g_A trajectory potentials do not cover exact Reach × target support")
-            mapping_hashes = set()
-            for key, potential in structural_g_a.items():
-                if key != (potential.history_ref, potential.vector_sha256, potential.r_common_fingerprint):
-                    raise ContractError("g_A structural potential key differs from its identity")
-                potential.validate(world, world_validated=True)
-                if (potential.mapping_id, potential.mapping_version) != (
-                    self.g_a_structural_mapping_id, self.g_a_structural_mapping_version):
-                    raise ContractError("g_A structural potential mapping identity/version mismatch")
-                mapping_hashes.add(potential.mapping_sha256)
-                reach_g_a[key].validate(potential, reach_config)
-            if len(mapping_hashes) != 1:
-                raise ContractError("g_A accessibility bundle mixes structural mapping hashes")
-            bundle_payload = (
-                world.world_id, world.world_version, world.dgp_id, world.dgp_version,
-                digest(world.q_x), self.g_a_structural_mapping_id,
-                self.g_a_structural_mapping_version, tuple(sorted(mapping_hashes)),
-                self.g_a_structural_potentials, self.g_a_reach_potentials,
-                self.g_a_trajectory_potentials, self.g_a_direct_path_rule_ids,
-                self.g_a_mapping_targets,
-            )
-            if self.g_a_accessibility_sha256 != digest(bundle_payload):
-                raise ContractError("g_A accessibility evidence bundle content hash is invalid")
-            for key, trajectory in trajectory_g_a.items():
-                reach_key = key[:3]
-                if key != (trajectory.history_ref, trajectory.vector_sha256,
-                           trajectory.r_common_fingerprint, trajectory.target_state):
-                    raise ContractError("g_A trajectory key differs from its identity")
-                trajectory.validate(reach_g_a[reach_key])
-            manifest_keys = {(row[0], row[1], row[2]) for row in self.theta_a_truth.event_history_manifest}
-            if not set(structural_g_a).issubset(manifest_keys):
-                raise ContractError("g_A structural potentials exceed the evaluator EventHistory manifest support")
         if (self.theta_a_truth.world_id, self.theta_a_truth.world_version,
                 self.theta_a_truth.dgp_id, self.theta_a_truth.dgp_version) != (
             world.world_id, world.world_version, world.dgp_id, world.dgp_version
@@ -351,13 +289,6 @@ def materialize_c10s_complete_world(
     theta_a_structural_support_contract: ThetaAStructuralSupportContract | None = None,
     prebuilt_world_bundle: tuple | None = None,
     static_component_cache: dict | None = None,
-    g_a_structural_potentials: dict | None = None,
-    g_a_reach_potentials: dict | None = None,
-    g_a_trajectory_potentials: dict | None = None,
-    g_a_structural_mapping_id: str | None = None,
-    g_a_structural_mapping_version: str | None = None,
-    g_a_direct_path_rule_ids: Sequence[str] = (),
-    g_a_mapping_targets: Sequence[tuple[str, str, str, str]] = (),
 ) -> C10SCompleteWorldResult:
     """Materialize one coherent world through D2/ΔT_acc*/Reach/trajectory and
     the direct-g_A → EventHistory → S3 → Sealer → Analyzer → Evaluator path.
@@ -576,23 +507,6 @@ def materialize_c10s_complete_world(
         analyzer_contract=contract,
         analyzer_result=analysis,
         evaluator_result=evaluation,
-        g_a_structural_potentials=tuple(sorted((g_a_structural_potentials or {}).items())),
-        g_a_reach_potentials=tuple(sorted((g_a_reach_potentials or {}).items())),
-        g_a_trajectory_potentials=tuple(sorted((g_a_trajectory_potentials or {}).items())),
-        g_a_structural_mapping_id=g_a_structural_mapping_id,
-        g_a_structural_mapping_version=g_a_structural_mapping_version,
-        g_a_direct_path_rule_ids=tuple(sorted(g_a_direct_path_rule_ids)),
-        g_a_mapping_targets=tuple(sorted(g_a_mapping_targets)),
-        g_a_accessibility_sha256=(digest((
-            world.world_id, world.world_version, world.dgp_id, world.dgp_version,
-            digest(world.q_x), g_a_structural_mapping_id, g_a_structural_mapping_version,
-            tuple(sorted({row.mapping_sha256 for row in (g_a_structural_potentials or {}).values()})),
-            tuple(sorted((g_a_structural_potentials or {}).items())),
-            tuple(sorted((g_a_reach_potentials or {}).items())),
-            tuple(sorted((g_a_trajectory_potentials or {}).items())),
-            tuple(sorted(g_a_direct_path_rule_ids)),
-            tuple(sorted(g_a_mapping_targets)),
-        )) if (g_a_structural_mapping_id is not None and g_a_trajectory_potentials is not None) else None),
         _policy_histories=policy_histories,
     )
     result.validate(
@@ -887,16 +801,4 @@ def materialize_c10s_complete_world_from_dgp(
         theta_a_structural_support_contract=theta_a_structural_support_contract,
         prebuilt_world_bundle=world_bundle,
         static_component_cache=static_component_cache,
-        g_a_structural_potentials=structural_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
-        g_a_reach_potentials=reach_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
-        g_a_trajectory_potentials=trajectory_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
-        g_a_structural_mapping_id=(g_a_structural_mapping_id if g_a_trajectory_rules_declared else None),
-        g_a_structural_mapping_version=(g_a_structural_mapping_version if g_a_trajectory_rules_declared else None),
-        g_a_direct_path_rule_ids=tuple(
-            rule.rule_id for rule in functional_history_config.rules if rule.source == "G_A"
-        ),
-        g_a_mapping_targets=tuple(
-            (rule.atom.component, rule.atom.semantic_type, rule.atom.canonical_id, rule.action)
-            for rule in g_a_structural_rules
-        ),
     )
