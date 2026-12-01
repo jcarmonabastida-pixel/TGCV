@@ -1,6 +1,6 @@
 # C10-S — Direct Z_T Need_preZ and Gate 154 Value-Scope Reconciliation (Draft 001)
 
-**Status:** USER-ACCEPTED DESIGN DIRECTION — TWO-LAYER REPORTING / FORMAL GOVERNANCE RECONCILIATION PENDING / NO IMPLEMENTATION OR EXECUTION  
+**Status:** USER-ACCEPTED TWO-LAYER DESIGN DIRECTION / NEED_PREZ CENSUS TECHNICALLY IMPLEMENTED / LAYER-B ESTIMAND FORMAL ACCEPTANCE PENDING / NO SCIENTIFIC EXECUTION  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Sources:** DEC-C10-095…103; Gate 128 acceptance; Gate 131; Gate 154; direct-Z_T transformation/assignment/measurement drafts.  
@@ -166,3 +166,33 @@ This is a research-branch historical reconciliation only. It does not modify DEC
 `claim_promotion_authorized=false`
 
 **Disposition:** `USER_ACCEPTED_TWO_LAYER_DESIGN_DIRECTION / LAYER_A_PRIMARY_ESTIMAND_PRESERVED / LAYER_B_FORMAL_GOVERNANCE_AMENDMENT_REQUIRED / GATE154_VCONT_SCOPE_BOUND / DIRECT_ZT_THETA_T_DESIGN_REMAINS_DESIGN_ONLY`.
+
+---
+
+## 8. Layer-B estimand formalization proposal — 2026-12-01
+
+The research-branch implementation now materializes the reserved deterministic Need_preZ truth census under DEC-C10-095/096. It does not expose this census to the Analyzer or use it in the primary q_X estimator.
+
+To complete the previously user-accepted two-layer reporting direction, the proposed secondary target is the normalized q_X mass over the pre-Z objective-membership subset:
+
+[
+Q_+=\sum_i q_i\mathbb{1}(Need_{preZ,i}=1),
+\qquad
+q_i^+=\frac{q_i\mathbb{1}(Need_{preZ,i}=1)}{Q_+},
+\qquad
+\theta_T(q_X^+)=\sum_iq_i^+[V_{CONT,i}(1)-V_{CONT,i}(0)].
+]
+
+This is a distinct, secondary estimand. It does not replace, filter or reweight Layer A `theta_T(q_X)`; it does not change assignment or DGP outcomes. The all-unit causal roster remains fixed independently of Need.
+
+**Information boundary:** the Analyzer receives only the sealed observed S3 bundle and public assignment/design metadata. It receives no Need truth, stipulation, truth basis or Need-derived weights. The evaluator may compute Layer B only after the observed Analyzer output and observation bundle are sealed and their content hashes verified. The evaluator then applies the reserved Need=1 membership to the observed assigned-arm records using the same cluster assignment probabilities and a separately normalized q_X+ target.
+
+Interpretation:
+- Need=1: the focal B1 objective belongs to that unit's declared baseline purpose; a positive Layer-B result supports only the Gate-154 admission-continuity dimension for that subset.
+- Need=0: the focal objective is outside that unit's declared baseline purpose; it is not negative Value, harm or zero total Value.
+- Need=?: objective relevance is indeterminate; it is not imputed or moved into the Need=1 target.
+- Integrity/materialization failure: block the affected unit/package; do not silently drop it.
+
+If (Q_+=0), Layer B is undefined and must abstain. No post-hoc roster repair, rebalancing or truth relabeling is permitted.
+
+This formalization requires an explicit amendment/specialization to DEC-C10-095/096/103 before scientific use. It is included in proposed DEC-C10-105. The Layer-B estimator is not yet implemented. Until formal acceptance, report Layer A as a causal effect on the measured V_CONT dimension and keep the stronger baseline-purpose Value interpretation conditional.
