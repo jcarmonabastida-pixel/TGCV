@@ -69,6 +69,43 @@ try {
       throw new Error(`Non-numbered section entry on ${url}: ${labels.join(" | ")}`);
     }
 
+    // Verify that the language switch exposes the matching chapter in the other locale.
+    const otherLanguage = lang === "es" ? "en" : "es";
+    const pairedRoute = `/${otherLanguage}/${chapter}/`;
+    const pageLinks = await page.locator("a[href]").evaluateAll((items) =>
+      items.map((item) => item.getAttribute("href"))
+    );
+    if (!pageLinks.some((href) => href === pairedRoute || href === pairedRoute.slice(0, -1))) {
+      throw new Error(`Language counterpart link missing on ${url}: expected ${pairedRoute}`);
+    }
+
+    // Verify generated previous/next chapter navigation at the end of each chapter.
+    const expectedPrevious = chapter === "chapter-01" ? null : `/${lang}/chapter-0${Number(chapter.slice(-2)) - 1}/`;
+    const expectedNext = chapter === "chapter-03" ? null : `/${lang}/chapter-0${Number(chapter.slice(-2)) + 1}/`;
+    const mainLinks = await page.locator("main a[href]").evaluateAll((items) =>
+      items.map((item) => item.getAttribute("href"))
+    );
+    for (const [direction, expected] of [["previous", expectedPrevious], ["next", expectedNext]]) {
+      if (expected && !mainLinks.some((href) => href === expected || href === expected.slice(0, -1))) {
+        throw new Error(`Expected ${direction} chapter navigation missing on ${url}: ${expected}`);
+      }
+      if (!expected) {
+        const boundaryLink = mainLinks.find((href) => href?.includes(direction === "previous" ? "chapter-00" : "chapter-04"));
+        if (boundaryLink) throw new Error(`Unexpected ${direction} chapter navigation on boundary page ${url}`);
+      }
+    }
+
+    // Resolve all generated internal Markdown resources linked from chapter content.
+    const internalTargets = [...new Set(mainLinks
+      .filter((href) => href?.startsWith("/") && !href.startsWith("//"))
+      .map((href) => new URL(href, baseUrl).pathname))];
+    for (const target of internalTargets) {
+      const resourceResponse = await page.request.get(new URL(target, baseUrl).toString());
+      if (!resourceResponse.ok()) {
+        throw new Error(`Internal linked route failed from ${url}: ${target} (HTTP ${resourceResponse.status()})`);
+      }
+    }
+
     await page.screenshot({ path: `${screenshotDir}/${lang}-${chapter}-desktop.png`, fullPage: true });
 
     const chapterHeading = await index.locator("h2").textContent();
@@ -91,7 +128,7 @@ try {
   if (mobileOverflow) throw new Error("Mobile chapter page has horizontal viewport overflow.");
 
   if (errors.length) throw new Error(`Browser page errors: ${errors.join(" | ")}`);
-  console.log("PASS: six bilingual chapter pages render the numbered sidebar index; all section anchors resolve; references YAML responds; mobile viewport has no horizontal overflow.");
+  console.log("PASS: six bilingual chapter pages render the numbered sidebar index; section anchors, language counterparts, previous/next navigation and generated internal resource routes resolve; references YAML responds; mobile viewport has no horizontal overflow.");
 } finally {
   await browser.close();
 }
