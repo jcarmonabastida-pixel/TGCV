@@ -403,3 +403,36 @@ The field-level closure is recorded in the field dictionary §2.11. Apply these 
 - The four evidence records do not alone define the full experiment: design identity, common-randomness certificate, direct potential key/outcome record, assignment record, evaluator-only q_X/truth bundle and Need_preZ/S7 sidecar remain separate interfaces.
 
 These corrections are ownership clarifications only. They do not freeze the final randomization unit, q_X support/weights, assignment probabilities, L definition, common-randomness algorithm, or schema.
+
+
+## Addendum — Cluster-level assignment and composite EventHistory (2026-12-01)
+
+This addendum supersedes the earlier draft's assignment_record[unit_id, replicate_id] and p_i notation for the direct-Z_T design. It preserves service-unit-level potential outcomes and q_X masses while making the deployment-opportunity interference cluster the independent randomization unit.
+
+### 1. Manifest nesting
+
+Add an immutable interference_cluster record containing:
+- interference_cluster_id and cluster_membership_digest;
+- exhaustive member service_unit_ids and their baseline_history_refs;
+- opportunity_id, opportunity_owner_cluster_id and pre-Z existence evidence;
+- scheduler, operator/staff, resource, support and allocation manifest digests;
+- explicit non-rivality and no-between-cluster-interference evidence;
+- cluster-level assignment probability p_c and randomization-stratum reference.
+
+Each member service unit retains its own q_X membership/mass and B1/UE binding. Each cluster has one realized assignment record per replicate. Every member receives the same cluster assignment. If any shared mutable/rival component crosses proposed cluster boundaries, merge those clusters before assignment; do not repair interference with standard errors after the fact.
+
+### 2. Potential outcome nesting and estimand
+
+For each cluster c, store both potential arms z=0,1. Within each arm, retain member-level structural/predicate/Reach/trajectory/EventHistory/B1/V_CONT potentials. Define q_c as the sum of member q_i and Y_c(z)=Σ_{i∈c}(q_i/q_c)V_CONT,i(z_c). Then theta_T(q_X)=Σ_c q_c[Y_c(1)-Y_c(0)]. The evaluator truth is computed from these cluster-paired member potentials and remains evaluator-only.
+
+The realized assignment record is keyed by (interference_cluster_id, replicate_id), stores Z_T,c and p_c, and points only to the observed cluster arm and observed member outcomes. It must not expose the unassigned arm to the Analyzer.
+
+### 3. Composite EventHistory binding
+
+For every member service unit and each cluster potential arm, EventHistory binds the common D2 background-stage identity/digest plus the direct-Z_T trajectory identity. The same D2 stage and all common service processes are held fixed across the cluster's paired arms. The selected rule set consists of declared common D2 rules plus direct-Z_T trajectory rules; G_A/G_M rules are excluded from the primary mechanism. Same-time conflicting state writes require explicit suborder. No direct assignment/P_tau/T_acc/Reach shortcut may write B1 FunctionalState.
+
+### 4. Identification gate
+
+The cluster manifest must prove no interference between clusters. Within-cluster interference is allowed and represented by the cluster potential outcome. If the proposed clusters cannot satisfy this boundary, the design must be regrouped before randomization or classified as not identified for the intended estimand. The singleton-service-unit case is a special case requiring positive non-rivality evidence.
+
+This addendum is a design reconciliation only. It does not freeze cluster membership, assignment probabilities, sample size, variance estimator or scientific execution.
