@@ -72,9 +72,9 @@ The generic `FunctionalState`, `EventHistory`, `EventHistoryGenerationSpec`, eve
 
 ### 3.4 Integrated harness and legacy bridge
 
-The integrated harness retains `theta_a_truth` as absent in its current focal accessibility-value bridge. The existing bridge and estimator answer the previous `g_A/theta_A` question, not the new direct-Z_T `theta_T) estimand.
+The integrated harness retains `theta_a_truth` as absent in its current focal accessibility-value bridge. The existing bridge and estimator answer the previous `g_A/theta_A` question, not the new direct-Z_T `theta_T` estimand.
 
-No existing end-to-end direct-Z_T structural-potential → Reach → trajectory → EventHistory → B1/V_CONT → `theta_T) implementation was found in the inspected source files.
+No existing end-to-end direct-Z_T structural-potential → Reach → trajectory → EventHistory → B1/V_CONT → `theta_T` implementation was found in the inspected source files.
 
 ## 4. Correct field-to-ontology mapping
 
@@ -126,7 +126,7 @@ The proposed design can satisfy the D5.2-S architecture if the entitlement is a 
 
 Then the primary total-effect estimand is the direct intervention contract's `theta_T(q_X)` on the accepted bounded `V_CONT) Value dimension. A separate mediation estimator is not required for this total effect. Reach/trajectory remain mechanism diagnostics.
 
-If the entitlement actually adds deployment capacity, staff, priority, authorization, budget, information or service resources, the assigned intervention is a broader package and isolated accessibility attribution is blocked. A positive `theta_T) alone cannot repair that design defect.
+If the entitlement actually adds deployment capacity, staff, priority, authorization, budget, information or service resources, the assigned intervention is a broader package and isolated accessibility attribution is blocked. A positive `theta_T` alone cannot repair that design defect.
 
 The legacy `theta_A) estimand and its frozen identities remain separate. No previous `theta_A) roster or seed bank may be reused.
 
