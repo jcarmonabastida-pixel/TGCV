@@ -64,6 +64,7 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertTrue(bridge.trajectory_policy_changed)
         self.assertEqual(bridge.mapping_vector_indices, (0,))
         self.assertTrue(bridge.non_mapping_policy_coordinates_fixed)
+        self.assertTrue(bridge.structural_outcome_common_r_linkage_valid)
         nonzero = {h for h, contrast in bridge.per_history_vcont_contrast if abs(contrast) > 1e-12}
         support = dict(bridge.per_history_vcont_attribution_supported)
         self.assertTrue(nonzero)
@@ -237,13 +238,47 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertEqual(bridge_a.result_sha256, bridge_b.result_sha256)
         self.assertEqual(bridge_a.theta_a_policy_contrast, bridge_b.theta_a_policy_contrast)
 
-    def test_common_r_mismatch_forces_nonidentification(self):
+    def test_structural_common_r_mismatch_against_vcont_truth_forces_nonidentification(self):
         fixture, adapter = self._run("positive")
-        structural = list(adapter.g_a_structural_potentials)
-        key, potential = structural[0]
-        structural[0] = ((key[0], key[1], key[2] + "-MISMATCH"), potential)
-        tampered = replace(adapter, g_a_structural_potentials=tuple(structural))
+        suffix = "-OTHER-COMMON-R"
+        structural = tuple(
+            ((key[0], key[1], key[2] + suffix),
+             replace(row, r_common_fingerprint=row.r_common_fingerprint + suffix))
+            for key, row in adapter.g_a_structural_potentials
+        )
+        reach = tuple(
+            ((key[0], key[1], key[2] + suffix),
+             replace(row, r_common_fingerprint=row.r_common_fingerprint + suffix))
+            for key, row in adapter.g_a_reach_potentials
+        )
+        trajectories = tuple(
+            ((key[0], key[1], key[2] + suffix, key[3]),
+             replace(row, r_common_fingerprint=row.r_common_fingerprint + suffix))
+            for key, row in adapter.g_a_trajectory_potentials
+        )
+        tampered = replace(
+            adapter,
+            g_a_structural_potentials=structural,
+            g_a_reach_potentials=reach,
+            g_a_trajectory_potentials=trajectories,
+            g_a_accessibility_sha256="",
+        )
+        from c10s_synthetic_components import digest
+        payload = (
+            tampered.world.world_id, tampered.world.world_version,
+            tampered.world.dgp_id, tampered.world.dgp_version,
+            digest(tampered.world.q_x), tampered.g_a_structural_mapping_id,
+            tampered.g_a_structural_mapping_version,
+            tuple(sorted({row.mapping_sha256 for _, row in structural})),
+            structural, reach, trajectories,
+            tuple(sorted(tampered.g_a_direct_path_rule_ids)),
+            tuple(sorted(tampered.g_a_mapping_targets)),
+            tampered.g_a_mapping_vector_indices,
+        )
+        tampered = replace(tampered, g_a_accessibility_sha256=digest(payload))
+        tampered.validate()
         bridge = adjudicate_accessibility_to_vcont(tampered, fixture["g_a0"], fixture["g_a1"])
+        self.assertFalse(bridge.structural_outcome_common_r_linkage_valid)
         self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
 
     def test_history_level_linkage_rejects_vcont_effect_outside_accessibility_trajectory_support(self):

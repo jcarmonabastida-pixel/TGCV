@@ -46,6 +46,15 @@ class AccessibilityAugmentedWorldResult:
         structural = dict(self.g_a_structural_potentials)
         reach = dict(self.g_a_reach_potentials)
         trajectories = dict(self.g_a_trajectory_potentials)
+        if any(key != (row.history_ref, row.vector_sha256, row.r_common_fingerprint)
+               for key, row in structural.items()):
+            raise ContractError("accessibility structural potential is stored under a mismatched history/vector/common-R key")
+        if any(key != (row.history_ref, row.vector_sha256, row.r_common_fingerprint)
+               for key, row in reach.items()):
+            raise ContractError("accessibility Reach potential is stored under a mismatched history/vector/common-R key")
+        if any(key != (row.history_ref, row.vector_sha256, row.r_common_fingerprint, row.target_state)
+               for key, row in trajectories.items()):
+            raise ContractError("accessibility trajectory is stored under a mismatched history/vector/common-R/target key")
         if not structural or set(structural) != set(reach):
             raise ContractError("accessibility bundle structural/Reach supports differ or are empty")
         expected_trajectory_keys = {

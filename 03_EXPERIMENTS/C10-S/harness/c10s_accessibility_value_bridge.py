@@ -44,6 +44,7 @@ class AccessibilityValueBridgeResult:
     mapping_sha256s: tuple[str, ...]
     mapping_vector_indices: tuple[int, ...]
     non_mapping_policy_coordinates_fixed: bool
+    structural_outcome_common_r_linkage_valid: bool
     direct_path_rule_ids: tuple[str, ...]
     mapping_targets: tuple[tuple[str, str, str, str], ...]
     accessibility_bundle_sha256: str
@@ -68,6 +69,7 @@ class AccessibilityValueBridgeResult:
         if any(type(value) is not bool for value in (
             self.policy_truth_binding_valid, self.q_x_support_valid,
             self.q_x_weighting_valid, self.event_history_support_valid,
+            self.structural_outcome_common_r_linkage_valid,
         )):
             raise ContractError("accessibility-to-VCONT bridge integrity flags must be Boolean")
         mass_map = dict(self.per_history_q_x_mass)
@@ -116,6 +118,7 @@ class AccessibilityValueBridgeResult:
             "mapping_sha256s": self.mapping_sha256s,
             "mapping_vector_indices": self.mapping_vector_indices,
             "non_mapping_policy_coordinates_fixed": self.non_mapping_policy_coordinates_fixed,
+            "structural_outcome_common_r_linkage_valid": self.structural_outcome_common_r_linkage_valid,
             "direct_path_rule_ids": self.direct_path_rule_ids,
             "mapping_targets": self.mapping_targets,
             "accessibility_bundle_sha256": self.accessibility_bundle_sha256,
@@ -229,6 +232,8 @@ def adjudicate_accessibility_to_vcont(
     pathway is the versioned structural U/TRANSFORMATION -> Reach -> trajectory
     route, with exact common support and complete structural snapshots.
     """
+    if hasattr(complete_world_result, "validate"):
+        complete_world_result.validate()
     bundle_sha = complete_world_result.g_a_accessibility_sha256
     structural = dict(complete_world_result.g_a_structural_potentials)
     reach = dict(complete_world_result.g_a_reach_potentials)
@@ -328,6 +333,7 @@ def adjudicate_accessibility_to_vcont(
     changed_by_history = []
     trajectory_changed_by_history = []
     contrast_by_history = []
+    structural_outcome_common_r_linkage_valid = True
     expected_bundle_sha = None
     if bundle_sha and structural and reach and trajectories:
         expected_bundle_sha = digest((
@@ -355,6 +361,7 @@ def adjudicate_accessibility_to_vcont(
         and len(mapping_ids) == 1 and len(mapping_versions) == 1
         and mapping_is_accessibility_specific
         and non_mapping_policy_coordinates_fixed
+        and structural_outcome_common_r_linkage_valid
         and not direct_path_ids
     )
     for history_ref, contribution in sorted(contributions.items()):
@@ -376,6 +383,12 @@ def adjudicate_accessibility_to_vcont(
             trajectory_changed_by_history.append((history_ref, False))
             continue
         r_fingerprint = next(iter(r_fingerprints))
+        if contribution.r_common_fingerprint != r_fingerprint:
+            structural_outcome_common_r_linkage_valid = False
+            support_valid = False
+            changed_by_history.append((history_ref, False))
+            trajectory_changed_by_history.append((history_ref, False))
+            continue
         baseline_signatures = set()
         history_ok = True
         for arm, policy in enumerate(policy_maps):
@@ -501,6 +514,7 @@ def adjudicate_accessibility_to_vcont(
         "mapping_sha256s": mapping_sha256s,
         "mapping_vector_indices": mapping_vector_indices,
         "non_mapping_policy_coordinates_fixed": non_mapping_policy_coordinates_fixed,
+        "structural_outcome_common_r_linkage_valid": structural_outcome_common_r_linkage_valid,
         "direct_path_rule_ids": direct_path_ids,
         "mapping_targets": mapping_targets,
         "accessibility_bundle_sha256": bundle_sha or "MISSING-ACCESSIBILITY-BUNDLE",
