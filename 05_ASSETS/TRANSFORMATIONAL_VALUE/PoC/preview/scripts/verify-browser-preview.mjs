@@ -82,7 +82,8 @@ try {
         `Rendered language options: ${JSON.stringify(languageOptions)}`
       );
     }
-    await languageSelect.selectOption((value) => value === pairedRoute || value === pairedRoute.slice(0, -1));
+    const pairedValue = languageOptions.find((value) => value === pairedRoute || value === pairedRoute.slice(0, -1));
+    await languageSelect.selectOption(pairedValue);
     await page.waitForURL((current) =>
       current.pathname === pairedRoute || current.pathname === pairedRoute.slice(0, -1)
     );
