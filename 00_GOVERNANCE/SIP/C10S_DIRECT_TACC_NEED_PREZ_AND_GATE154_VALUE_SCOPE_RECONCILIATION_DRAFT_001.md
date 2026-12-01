@@ -15,7 +15,7 @@ Two distinctions must be preserved:
 1. **Need_preZ:** whether the focal B1 operational objective belongs to the baseline objectives of the particular B1/UE before Z. Its truth is explicitly stipulated per B1/UE and reserved under DEC-C10-095. It is not a causal eligibility rule, treatment, covariate, mediator or substitute for the causal population.
 2. **Gate 154 scope:** the current synthetic `A_B1`/ `V_CONT` temporal adjudication covers admission/non-admission behaviour required by ENABLED. PROFILE exposure remains a contractual obligation but is outside the temporal dimension adjudicated by V_CONT because no independent PROFILE-exposure truth trajectory exists.
 
-Consequently, a positive `theta_T) can be attributed to the accepted V_CONT dimension only within that narrower scope. It cannot be described as continuity of the complete B1 contract or as total Value.
+Consequently, a positive `theta_T` can be attributed to the accepted V_CONT dimension only within that narrower scope. It cannot be described as continuity of the complete B1 contract or as total Value.
 
 ## 2. Historical decisions recovered and binding
 
