@@ -106,6 +106,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             raise ContractError("opportunity evidence type or subject does not match cluster")
         if opportunity.opportunity_id != cluster.opportunity_id:
             raise ContractError("opportunity evidence does not identify the roster opportunity")
+        if opportunity.service_unit_ids != cluster.member_service_unit_ids:
+            raise ContractError("opportunity evidence does not bind the exact cluster membership")
         if not {"PREEXISTING_OPPORTUNITY", "OWNER_EXCLUSIVE_TO_CLUSTER"}.issubset(opportunity.claims):
             raise ContractError("pre-existing and exclusive opportunity claims are required")
         resources_by_cluster[cluster.interference_cluster_id] = set(membership.resource_ids) | set(opportunity.resource_ids)
@@ -117,6 +119,7 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             singleton = _load(ref, sha, evidence_by_ref, trusted_issuers, authenticate, as_of)
             if (singleton.evidence_type != "SINGLETON_NON_RIVALITY"
                 or singleton.subject_id != cluster.interference_cluster_id
+                or singleton.service_unit_ids != cluster.member_service_unit_ids
                 or not {"NON_RIVAL", "NO_SPILLOVER"}.issubset(singleton.claims)):
                 raise ContractError("singleton non-rivality evidence is insufficient")
             checked.append(ref)
@@ -125,6 +128,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
         trusted_issuers, authenticate, as_of)
     if isolation.evidence_type != "CROSS_CLUSTER_ISOLATION" or isolation.subject_id != roster.design_id:
         raise ContractError("cross-cluster evidence does not bind the design")
+    if isolation.resource_manifest_sha256 != roster.resource_allocation_manifest_sha256:
+        raise ContractError("cross-cluster evidence does not bind the exact resource-allocation manifest")
     if not {"NO_CROSS_CLUSTER_INTERFERENCE", "RESOURCE_ALLOCATION_INVARIANT"}.issubset(isolation.claims):
         raise ContractError("cross-cluster isolation claims are incomplete")
     if set(isolation.service_unit_ids) != set(roster.service_unit_ids):
