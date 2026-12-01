@@ -67,7 +67,7 @@ class DirectZTDGPSourceTests(unittest.TestCase):
                                           "EVIDENCE:OPP-B", "2" * 64),
             )
         return DirectZTSourceConfiguration(
-            design_id="DIRECT-ZT-001", design_version="001",
+            design_id="DIRECT-ZT-001", design_version="001", universe_version="U-TAU-001",
             dgp_id="DGP-1", dgp_version="001",
             declared_at="2025-12-01T00:00:00Z",
             randomization_at="2026-01-02T00:00:00Z",
@@ -149,7 +149,7 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         )
         cluster = built.roster.clusters[0]
         design = DirectZTDesignContract(
-            "DIRECT-ZT-001", "001", "001",
+            "DIRECT-ZT-001", "001", "U-TAU-001",
             ("TAU-FOCAL",), PTAU_BASELINE_CONDITION_IDS,
         )
         pair = evaluate_direct_zt_accessibility_pair(
@@ -171,7 +171,7 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         )
         config = self.config()
         config = DirectZTSourceConfiguration(
-            config.design_id, config.design_version, config.dgp_id, config.dgp_version,
+            config.design_id, config.design_version, config.universe_version, config.dgp_id, config.dgp_version,
             config.declared_at, config.randomization_at, config.interference_window_start,
             config.interference_window_end, (malformed,) + config.unit_sources[1:],
             config.opportunities, config.resources, config.transmissions, config.routes, config.coverage,
