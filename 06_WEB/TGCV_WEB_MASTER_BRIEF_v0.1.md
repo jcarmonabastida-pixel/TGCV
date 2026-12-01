@@ -944,9 +944,9 @@ El ejemplo de migración es una ilustración editorial nueva, no un resultado ex
 
 ### 21.4 Navegación y rutas
 
-Navegación pública de primera versión: **Explore, Research, Systems Engineering, Transformational Intelligence, Labs & Applications, About, Contact**. Systems Thinking tendrá tratamiento transversal: Home, explicación conceptual en Explore y desarrollo metodológico en Research; no tendrá página independiente en la primera versión.
+Navegación pública de primera versión: **Explore, Learning, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, About, Contact**. **Learning** se incorpora como destino de primera categoría para acceder al libro completo *TRANSFORMATIONAL VALUE* en español e inglés, publicado como una única edición bilingüe; no se publicarán capítulos o entregas parciales. Systems Thinking tendrá tratamiento transversal: Home, explicación conceptual en Explore y desarrollo metodológico en Research; no tendrá página independiente en la primera versión.
 
-Explore debe aportar explicación conceptual y ejemplo, no repetir la Home. About presenta propósito, alcance y gobernanza de forma sobria. Contact solo se publica cuando exista un canal real y monitorizado, con tratamiento de privacidad adecuado. No anunciar comunidad, eventos, contribución o colaboración organizada si no existe una vía operativa mantenible.
+Explore debe aportar explicación conceptual y ejemplo, no repetir la Home. **Learning** ofrece la lectura estructurada del libro completo, con navegación de libro y documentación, enlaces al glosario y referencias, versiones lingüísticas equivalentes y una vía de aportación comunitaria tras el lanzamiento. La preparación técnica y editorial puede avanzar en paralelo, pero el contenido del libro se hará público únicamente cuando ambas ediciones completas estén listas. About presenta propósito, alcance y gobernanza de forma sobria. Contact solo se publica cuando exista un canal real y monitorizado, con tratamiento de privacidad adecuado. No anunciar comunidad, eventos, contribución o colaboración organizada si no existe una vía operativa mantenible.
 
 ### 21.5 Idiomas y Efecto Ajá
 
@@ -1267,7 +1267,7 @@ About/Governance and Contact/Participate remain supporting destinations. This ad
 For all first-release website Experience and Copy documents, approved proper names, product/experience names, demonstrator names and navigation labels must be preserved exactly as approved. They must not be translated, localised, abbreviated, respelled or replaced by descriptive translations unless the user explicitly authorises that change. This rule applies equally to Spanish and English content and to headings, body text, cross-references, metadata and editorial records.
 
 - Preserve official names such as **TGCV Full Chain Demo**, **TGCV Cross Domain Demo**, **TGCV Playground**, **Value Explorer**, **ValueLabOS Preview**, **ValueLabOS**, **VALUE**, **Value Discovery Sprint**, **Transformational Intelligence**, **Systems Thinking**, **Systems Engineering** and recognised domain terminology such as **EV–Grid**, using their approved spelling, capitalisation and punctuation.
-- Preserve the approved navigation labels: **Explore**, **Research**, **Systems Engineering**, **Transformational Intelligence**, **Value Construction**, **Labs & Applications**, **About** and **Contact**.
+- Preserve the approved navigation labels: **Explore**, **Learning**, **Research**, **Systems Engineering**, **Transformational Intelligence**, **Value Construction**, **Labs & Applications**, **About** and **Contact**.
 - Translate or adapt generic explanatory descriptions when appropriate, but keep them separate from the official name. A descriptive phrase must never silently become a translated name.
 - Do not expose internal project identifiers, codenames or execution labels in visitor-facing copy unless expressly authorised. Conversely, do not remove recognised public domain terminology merely because it resembles an acronym.
 - Before closing any editorial revision, check the official names in both language versions and verify the persisted GitHub files. The GitHub branch `strategy/tgcv-web-master` remains the source of truth for this web work.
@@ -1279,3 +1279,20 @@ No naming change is authorised by editorial preference alone. When in doubt, ret
 - Establishes a mandatory bilingual naming rule: approved proper names and navigation labels are not translated or renamed without the user's explicit authorisation.
 - Distinguishes translatable descriptive copy from protected names and requires a Spanish/English naming check plus GitHub verification for editorial changes.
 - Header version/date aligned with this persisted revision.
+
+
+## 26. Learning — whole-book destination (2026-12-01)
+
+**Decision:** add **Learning** as a first-class destination in the first-release TGCV website navigation. Learning presents the complete *TRANSFORMATIONAL VALUE* book as one coherent edition, in Spanish and English. The publication unit is the complete bilingual book; no chapter-by-chapter or partial-batch public release is permitted.
+
+Learning combines an online-book reading experience with documentation-style navigation, stable chapter/section URLs, glossary and reference links, bilingual edition switching, version/update information and a community feedback route. The canonical source remains the version-controlled book content in GitHub. The public website must not become the sole canonical authoring store.
+
+The site, navigation, templates, publishing pipeline, accessibility, responsive behaviour, metadata and non-public preview may be prepared while the manuscript is in development. Partial manuscript content must not be exposed as the public book release. The complete Spanish and English editions launch together after whole-book readiness and material-risk checks.
+
+Learning is not a course platform, academy, community portal or ValueLabOS feature. It is the public reading and knowledge-navigation environment for the book, with community participation invited through a defined feedback/contribution route after launch. This addition authorises architecture and content planning only; it does not authorise production implementation or publication.
+
+### v2.0 — 2026-12-01
+- Adds Learning as a first-class first-release navigation destination.
+- Defines Learning as the complete bilingual *TRANSFORMATIONAL VALUE* book experience, released as one coherent edition rather than chapter by chapter.
+- Allows parallel site preparation and non-public previews while keeping partial book content unpublished.
+- Distinguishes Learning from courses, a community platform and ValueLabOS.
