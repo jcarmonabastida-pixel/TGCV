@@ -1,0 +1,16 @@
+name: C10-S prototype workflow registration smoke test
+
+on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm workflow job scheduling
+        run: echo "PASS: prototype branch workflow job was scheduled."
