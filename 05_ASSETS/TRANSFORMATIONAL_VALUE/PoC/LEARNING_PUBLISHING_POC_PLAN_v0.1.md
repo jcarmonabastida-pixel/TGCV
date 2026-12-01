@@ -3,7 +3,7 @@
 **Identifier:** TV-POC-LEARNING-001  
 **Version:** 0.2  
 **Date:** 2026-12-01  
-**Status:** SCOPE AMENDED AND IMPLEMENTATION UPDATED — EXECUTION NOT YET VALIDATED  
+**Status:** IMPLEMENTED — PARTIALLY EXECUTED AND VISUALLY INSPECTED; PoC EXIT CRITERIA NOT YET MET  
 **Branch:** strategy/transformational-value-learning  
 **Authority:** Master Architecture §22 — owner-approved scope expansion to Chapters 1–3  
 **Related specifications:** Content Model & Editorial Workflow §15/§18; TGCV Web Learning Experience v0.2; Learning Publishing and Release Contract v0.2
@@ -108,34 +108,35 @@ These captions and accessible descriptions are preview-level presentation fixtur
 
 | ID | Test | Expected result | Status |
 |---|---|---|---|
-| POC-01 | Load all six chapter manuscripts | Three correct chapters per language; IDs and titles preserved | NOT RUN |
+| POC-01 | Load all six chapter manuscripts | Three chapter routes per language are generated and return successfully | **PASS** — Actions runs #26/#27 |
 | POC-02 | Pair language counterparts | Each ES chapter switches to its EN counterpart and vice versa | NOT RUN |
 | POC-03 | Sequential reading | Previous/next links connect Chapters 1 → 2 → 3 without broken routes | NOT RUN |
-| POC-04 | Navigation/sidebar | Chapter order and language context are clear | NOT RUN |
+| POC-04 | Navigation/sidebar | Chapter order and language context are clear; numbered section links resolve | **PARTIAL** — numbered index and anchors verified; full navigation/language pairing not yet tested |
 | POC-05 | Glossary links | All linked chapter terms resolve to the matching language entries | NOT RUN |
 | POC-06 | Bibliography links | Chapter citations resolve to the correct anchors in the matching language appendix | NOT RUN |
-| POC-07 | Other linked resources | TV-DIA-002 README and Chapter 3 research notes resolve | NOT RUN |
-| POC-08 | Diagram rendering | TV-DIA-002 appears in Chapters 1 and 3; TV-DIA-001 appears in Chapter 3; no diagram is invented for Chapter 2 | NOT RUN |
-| POC-09 | Diagram language and accessibility | Correct language-specific source, caption and accessible description | NOT RUN |
+| POC-07 | Other linked resources | TV-DIA-002 README and Chapter 3 research notes resolve | **PARTIAL** — references YAML endpoint verified; other resource links not systematically checked |
+| POC-08 | Diagram rendering | TV-DIA-002 appears in Chapters 1 and 3; TV-DIA-001 appears in Chapter 3; no diagram is invented for Chapter 2 | **PARTIAL** — eight responsive SVG files verified and page screenshots inspected; placement/content not yet audited against the matrix |
+| POC-09 | Diagram language and accessibility | Correct language-specific source, caption and accessible description | **PARTIAL** — bilingual SVG variants exist; captions and accessible descriptions not yet systematically asserted |
 | POC-10 | Mathematical notation | Inline and display equations render correctly | NOT RUN |
-| POC-11 | Desktop layout | Reading column, navigation, figures and links are usable | NOT RUN |
-| POC-12 | Mobile layout | Navigation and reading content work without horizontal prose overflow; diagrams remain legible | NOT RUN |
+| POC-11 | Desktop layout | Reading column, navigation, figures and links are usable | **PARTIAL** — desktop screenshots visually inspected; complete layout/link usability review remains |
+| POC-12 | Mobile layout | Navigation and reading content work without horizontal prose overflow; diagrams remain legible | **PARTIAL** — 390px viewport has no horizontal overflow and screenshot inspected; diagram legibility not fully assessed |
 | POC-13 | Keyboard and semantic accessibility | Heading order, focus, language metadata and image descriptions are usable | NOT RUN |
-| POC-14 | Metadata and draft boundary | Content IDs, language, title and draft status are preserved; preview is unmistakably private | NOT RUN |
+| POC-14 | Metadata and draft boundary | Content IDs, language, title and draft status are preserved; preview is unmistakably private | **PARTIAL** — build/schema and private-preview presentation verified; full metadata assertions remain |
 | POC-15 | Fault injection: remove a language counterpart in a disposable fixture | Pairing validation fails with an explicit diagnostic | NOT RUN |
 | POC-16 | Fault injection: break an internal link in a disposable fixture | Link validation fails with an explicit diagnostic | NOT RUN |
 | POC-17 | Source traceability | Report identifies source commit and source blob identities for all six chapters | NOT RUN |
 
 A test is marked PASS only after the actual build/rendered result and relevant output are inspected. Code changes and specifications alone do not constitute a test PASS.
 
-## 6. Execution status and known environment constraint
+## 6. Execution status and evidence boundary
 
-**Implementation scope has been updated in GitHub; runtime execution remains NOT STARTED / NOT VALIDATED.**
+The prototype has been built and browser-checked through GitHub Actions on the strategy branch. Relevant successful runs include #26 (`46647111180`, commit `4d492048`) and #27 (`46648024298`, commit `a404a215`). The browser check verifies all six chapter routes, the numbered section index and its anchors, the references YAML response, absence of horizontal overflow at a 390px viewport, and absence of browser page errors. The workflow also checks the eight responsive SVG files, duplicate content IDs and byte-identical references YAML.
 
-The GitHub connector can retrieve canonical sources and write the prototype changes, but the current local execution container has no mounted repository checkout and cannot resolve github.com for a Git clone. Therefore no dependency installation, build, browser render or accessibility test is claimed.
+Runs #26 and #27 generated temporary screenshots for desktop chapter pages and the Spanish Chapter 1 mobile view. These were visually inspected; the chapter index was moved before the general Starlight sidebar navigation and then re-captured in run #27. Screenshots are retained only as one-day GitHub Actions artifacts.
 
-This is an environment-access limitation, not a failed build or a content defect. The next technical action is to execute the existing prototype from an authorised repository checkout, inspect all six pages and linked assets, and record actual results. Do not mark any test PASS before that happens.
+This evidence does **not** satisfy the full POC-01–POC-17 matrix. The statuses above distinguish PASS from PARTIAL and NOT RUN. In particular, systematic bilingual switching, sequential navigation, glossary/bibliography/resource anchors, equation rendering, keyboard/semantic accessibility, fault injection and complete source-blob traceability remain open.
 
+The current workflow performs no deployment. The preview remains a non-production build on an ephemeral runner; the public repository itself is not private. No canonical manuscript prose, draft status or scientific claims have been changed by this PoC.
 ## 7. Explicit boundaries
 
 Permitted:
