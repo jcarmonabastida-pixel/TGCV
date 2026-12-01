@@ -57,7 +57,10 @@ from c10s_direct_zt_dgp_sources import (
 )
 from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, materialize_direct_zt_assignments, estimate_direct_zt_observed_arm, build_direct_zt_dgp_parameterization_manifest
 from c10s_direct_zt_need_pre_z import DirectZTNeedPreZStipulation
-from c10s_direct_zt_scenario_grid import build_direct_zt_probability_sensitivity_grid
+from c10s_direct_zt_scenario_grid import (
+    build_direct_zt_probability_sensitivity_grid,
+    build_direct_zt_joint_boundary_scenarios,
+)
 
 
 class DirectZTEndToEndCausalChainTests(unittest.TestCase):
@@ -694,6 +697,22 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertEqual(
             plan.deployment_config.attempt_realization_probability,
             original_attempt_probability,
+        )
+        boundary_scenarios = build_direct_zt_joint_boundary_scenarios(plan)
+        self.assertEqual(len(boundary_scenarios), 8)
+        self.assertTrue(all(row.role == "JOINT_BOUNDARY" for row in boundary_scenarios))
+        self.assertEqual(
+            {row.scenario_id for row in boundary_scenarios},
+            {
+                "DIRECT-ZT-BOUNDARY-ALL-SUCCESS-NO-ERROR",
+                "DIRECT-ZT-BOUNDARY-NO-ATTEMPT",
+                "DIRECT-ZT-BOUNDARY-NO-REACH",
+                "DIRECT-ZT-BOUNDARY-NO-TRAJECTORY",
+                "DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER",
+                "DIRECT-ZT-INTERACTION-ATTEMPT-INSTALLATION",
+                "DIRECT-ZT-INTERACTION-ACTIVATION-CONTROLLER",
+                "DIRECT-ZT-INTERACTION-CONTROLLER-ERROR-BASELINE",
+            },
         )
         experiment = run_direct_zt_potential_chain(plan)
         self.assertEqual(len(experiment.source_materialization.partition.clusters), 1)
