@@ -147,3 +147,6 @@ This crosswalk does not:
 
 
 - **Chapter 4 source/asset verification — 2026-12-01:** [TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md](TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md) records precise NASA page locators, INCOSE section locators, reuse of existing glossary IDs, and TV-DIA-002's current Chapter 1 placement and draft status. Chapter 1/4 overlap is material: Chapter 4 should deepen analysis of conditions affecting candidate transformations, not repeat introductory system vocabulary. Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**.
+
+
+- **Chapter 4 editorial boundary approved — 2026-12-01:** the author approved the Chapter 1/Chapter 4 division recorded in [TV_CH_04_SECTION_SOURCE_MAP_v0.1.md](TV_CH_04_SECTION_SOURCE_MAP_v0.1.md) §11. Chapter 1 introduces system vocabulary and the water-network example; Chapter 4 analyses how conditions, dependencies, constraints and their combinations affect a specified candidate transformation. Chapter 4 does not repeat introductory definitions or duplicate TV-DIA-002; Chapter 5 retains sequence/reachability/trajectory analysis. TOC unchanged. Approval does not yet authorise drafting.
