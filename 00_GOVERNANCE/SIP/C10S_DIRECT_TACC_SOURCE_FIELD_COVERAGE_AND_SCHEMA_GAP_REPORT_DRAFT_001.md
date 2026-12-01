@@ -365,3 +365,41 @@ The reconciliation does not pass schema closure. The minimum missing contracts a
 **Disposition:** `FIELD_OWNERSHIP_PARTIALLY_MAPPED / DUPLICATE_AND_CLOCK_COLLISIONS_OPEN / DIRECT_ZT_STRUCTURAL_AXIS_BLOCKED / EVENTHISTORY_GENERIC_REUSE_CONDITIONAL / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 12. Canonical schema delta recorded in the field dictionary
+
+The field-level collision review has now been converted into one proposed canonical schema delta in §2.8 of `C10S_DIRECT_TACC_FIELD_DICTIONARY_AND_DIRECT_ZT_INTERFACE_MAP_DRAFT_001.md`. This is the single naming/ownership reference for subsequent schema work; the coverage report does not duplicate its full table.
+
+### 12.1 Resolutions proposed
+
+- `potential_arm` identifies counterfactual worlds; `z_t` identifies only the realized randomized assignment. `assignment_id` belongs only to the assignment record.
+- Direct potential identity is keyed by `potential_arm`, not by a realized `z_t`; `R_common` remains distinct from `R_assign`.
+- One evidence-backed entitlement object is the source for derived K7/`C_deploy_slot`; absence must be confirmed, not inferred from a missing record.
+- `deployment_opportunity_id` is the canonical logical opportunity. A physical `slot_id` is retained only if it denotes a distinct evidenced resource.
+- Service request arrivals and the deployment claim schedule are separate processes. The schedule is shared once in the baseline; actual attempts/claims are downstream arm-specific events.
+- Clock names and ordering are separated; K1–K6 have one immutable baseline owner; K7 is the only assigned structural leaf.
+- DGP truth, evaluator truth, passive observed events and Analyzer evidence remain separate access domains.
+
+### 12.2 Important consequence for the existing manifest
+
+The manifest's current arm representation still places a deployment-attempt time in only one arm. Under the proposed canonical delta, that field must be split: the scheduled opportunity belongs in the shared baseline record and the actual attempt event belongs in downstream arm-specific EventHistory. The manifest itself has not yet been rewritten or validated against this delta.
+
+### 12.3 Status after the delta
+
+| Item | Status |
+|---|---|
+| Field naming/ownership collisions | PROPOSED CANONICAL RESOLUTION RECORDED |
+| Potential arm vs realized assignment | SEMANTICALLY RESOLVED IN PROPOSED DELTA |
+| Entitlement/K7 duplication | DERIVATION RULE PROPOSED; TOKEN EVIDENCE NOT IMPLEMENTED |
+| Opportunity/physical slot distinction | CANONICAL RULE PROPOSED; NON-RIVALITY NOT VERIFIED |
+| Common schedule vs actual attempt | SEMANTICALLY RESOLVED; MANIFEST UPDATE PENDING |
+| Direct-Z_T source-axis incompatibility | STILL BLOCKED; new identity wrapper/interface required |
+| P_tau evaluator, adapters, truth firewall, tri-state materializer | NOT IMPLEMENTED |
+| Overall coverage | NOT PASS; schema not frozen |
+
+**Next operation:** reconcile the two-arm manifest to the field dictionary's §2.8 delta and check all fields for complete classification. This is still a design/schema audit, not permission to implement the adapters or validator.
+
+**Disposition:** `CANONICAL_FIELD_DELTA_PROPOSED / MANIFEST_RECONCILIATION_PENDING / DIRECT_ZT_IMPLEMENTATION_BLOCKED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
