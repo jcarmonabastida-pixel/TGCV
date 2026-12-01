@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -666,3 +666,17 @@ Structural review status: 8 of 10 questions resolved; questions 9–10 remain op
 ### Version history
 
 - **v1.0 — 2026-12-01:** Records owner decision SR-08 and confirms questions 9–10 remain open.
+
+## 11. Structural review — decision SR-09
+
+On 2026-12-01, the owner resolved structural question 9:
+
+- **SR-09 — Role of the complete clinic case:** use the fictional clinic appointment-management case as a complete, transversal worked case, developed progressively across the VALUE lifecycle. It complements rather than replaces the phase-by-phase method teaching and the shorter contextual examples.
+- Use the case to show continuity and evolution of the system understanding, the A1–A8 artefacts, hypotheses, evidence, decisions, iterations, feedback and possible changes of direction across phases. The case should remain independently consultable as a coherent whole.
+- Clearly label the case, its data, assumptions, hypotheses and outcomes as fictional/illustrative. It is a teaching device, not empirical evidence, a demonstration of VALUE's effectiveness, or a guarantee of positive outcomes. Include uncertainty, limitations and plausible stopping or non-positive results where appropriate.
+
+Structural review status: 9 of 10 questions resolved; question 10 remains open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.1 — 2026-12-01:** Records owner decision SR-09 and confirms question 10 remains open.
