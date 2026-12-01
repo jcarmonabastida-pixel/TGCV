@@ -614,7 +614,7 @@ The exact position of Learning in the global navigation, its relationship to Exp
 | D12 | Define editorial and scientific review roles | Lightweight initial governance, explicit future scaling | Open |
 | D13 | Confirm Learning navigation placement | Working proposal: place Learning immediately after Explore; reflected in Web Master Brief v2.0 and Web Information Architecture v3.7 | Proposed — author confirmation pending |
 | D14 | Decide licensing per content class | Evaluate separately for book text, research material, code, demos and community contributions | Open |
-| D15 | Define Learning source-to-publication and whole-book release contract | `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`; Chapter 3 preview PoC plan in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md` | Specified; PoC execution pending local repository access |
+| D15 | Define Learning source-to-publication and whole-book release contract | `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`; integrated Chapters 1–3 preview PoC plan in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md` | Specified; preview implementation updated; runtime validation pending |
 
 ## 13. Source assets and dependencies
 
