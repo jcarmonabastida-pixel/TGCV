@@ -97,7 +97,7 @@ def graph_fixture_for_roster(roster, *, coverage="COMPLETE", unknown_transmissio
         ))
     return DGPInterferenceGraphManifest(
         schema=DGP_GRAPH_SCHEMA, world_id=roster.world_id, world_version=roster.world_version,
-        dgp_id="DGP-TEST-ONLY", dgp_version="001",
+        dgp_id=roster.dgp_id, dgp_version=roster.dgp_version,
         service_unit_ids=roster.service_unit_ids, q_x_support_sha256=roster.q_x_support_sha256,
         declared_at="2026-12-01T08:00:00Z", baseline_snapshot_id="PRE-Z-BASELINE",
         baseline_snapshot_at="2026-12-01T09:00:00Z",
