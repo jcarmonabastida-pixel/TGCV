@@ -13,7 +13,7 @@ This contract specifies the minimum new assignment and potential-outcome archite
 
 It is deliberately distinct from the existing policy contrast:
 
-`g_A ightarrow Delta T_{acc}^{*} ightarrow Delta Reach ightarrow Trajectory ightarrow EventHistory ightarrow V_{cont}(B1)`.
+`g_A → Delta T_{acc}^{*} → Delta Reach → Trajectory → EventHistory → V_{cont}(B1)`.
 
 The proposed treatment is a newly assigned structural intervention `Z_T`, whose assigned version itself implements a pre-specified structural transition. The `g_A` vector is not the treatment, does not trigger the structural change, and must not provide a competing direct route to EventHistory/VCONT in the primary contrast.
 
@@ -65,9 +65,9 @@ The contract must record:
 
 ### 3.1 Target population and randomization
 
-Let `i` index eligible synthetic baseline histories in the declared target support. Let `q_i` be the frozen target mass, with `q_i ge 0` and `Σ_i q_i=1`.
+Let `i` index eligible synthetic baseline histories in the declared target support. Let `q_i` be the frozen target mass, with `q_i >= 0` and `Σ_i q_i=1`.
 
-Assign `Z_{T,i}` by a new, explicit randomization mechanism with known probability `p_i=P(Z_{T,i}=1mid H_i)`, satisfying:
+Assign `Z_{T,i}` by a new, explicit randomization mechanism with known probability `p_i = P(Z_{T,i}=1 | H_i)`, satisfying:
 
 `0 < p_i < 1`
 
@@ -156,13 +156,13 @@ The oracle/truth bundle must be evaluator-only and inaccessible to the assignmen
 
 D5.2-S permits the primary total-effect question:
 
-`Z_T ightarrow structural accessibility transition ightarrow downstream consequences ightarrow V_cont(B1)`.
+`Z_T → structural accessibility transition → downstream consequences → V_cont(B1)`.
 
 No mediation estimator is required merely to identify this total assigned-intervention effect.
 
 The following stronger statement is separate:
 
-`T_acc ightarrow Reach ightarrow Trajectory ightarrow V_cont`.
+`T_acc → Reach → Trajectory → V_cont`.
 
 Reach and trajectory potential contrasts should be pre-specified as mechanism diagnostics. They do not by themselves establish a mediated effect, indirect effect, or decomposition. Such attribution would require a separately defined mediation estimand, structural assumptions and an identification strategy capable of addressing treatment-induced mediator confounding and alternative/direct pathways.
 
