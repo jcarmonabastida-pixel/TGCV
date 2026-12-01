@@ -56,7 +56,7 @@ try {
     }
 
     const labels = await links.allTextContents();
-    if (!labels.every((label) => /^\\s*\\d+\\.\\d+\\./.test(label))) {
+    if (!labels.every((label) => /^\s*\d+\.\d+\./.test(label))) {
       throw new Error(`Non-numbered section entry on ${url}: ${labels.join(" | ")}`);
     }
 
