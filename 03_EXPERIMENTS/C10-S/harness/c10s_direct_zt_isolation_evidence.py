@@ -13,8 +13,6 @@ from c10s_direct_zt_pipeline import DirectZTClusterRosterManifest
 
 SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
 
-SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
-
 @dataclass(frozen=True)
 class IsolationVerificationReport:
     status: str
@@ -32,6 +30,8 @@ class _Evidence:
     service_unit_ids: tuple[str, ...]
     opportunity_id: str | None
     resource_ids: tuple[str, ...]
+    resource_manifest_sha256: str | None
+    interference_cluster_ids: tuple[str, ...]
 
 def _time(value: str) -> datetime:
     try:
@@ -66,14 +66,17 @@ def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, authenticate, 
     if issued > now or expires < now or expires < issued:
         raise ContractError(f"evidence is not temporally valid: {ref}")
     claims, members, resources = doc.get("claims"), doc.get("service_unit_ids", []), doc.get("resource_ids", [])
+    cluster_ids = doc.get("interference_cluster_ids", [])
     if (not isinstance(claims, list) or any(not isinstance(x, str) for x in claims)
         or not isinstance(members, list) or any(not isinstance(x, str) for x in members)
-        or not isinstance(resources, list) or any(not isinstance(x, str) for x in resources)):
+        or not isinstance(resources, list) or any(not isinstance(x, str) for x in resources)
+        or not isinstance(cluster_ids, list) or any(not isinstance(x, str) for x in cluster_ids)):
         raise ContractError(f"evidence claims, membership or resources are malformed: {ref}")
     if len(set(members)) != len(members) or len(set(resources)) != len(resources):
         raise ContractError(f"evidence contains duplicate members or resources: {ref}")
     return _Evidence(ref, kind, str(doc.get("subject_id", "")), tuple(claims),
-        tuple(sorted(members)), doc.get("opportunity_id"), tuple(sorted(resources)))
+        tuple(sorted(members)), doc.get("opportunity_id"), tuple(sorted(resources)),
+        doc.get("resource_manifest_sha256"), tuple(sorted(cluster_ids)))
 
 def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
     evidence_by_ref: Mapping[str, bytes], trusted_issuers: Mapping[str, frozenset[str]],
@@ -97,6 +100,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             raise ContractError("membership evidence type or subject does not match cluster")
         if membership.service_unit_ids != cluster.member_service_unit_ids or "MEMBERSHIP_COMPLETE" not in membership.claims:
             raise ContractError("membership evidence does not prove exact, complete cluster membership")
+        if membership.resource_manifest_sha256 != cluster.resource_manifest_sha256:
+            raise ContractError("membership evidence resource-manifest digest does not match cluster record")
         if opportunity.evidence_type != "DEPLOYMENT_OPPORTUNITY" or opportunity.subject_id != cluster.interference_cluster_id:
             raise ContractError("opportunity evidence type or subject does not match cluster")
         if opportunity.opportunity_id != cluster.opportunity_id:
@@ -124,6 +129,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
         raise ContractError("cross-cluster isolation claims are incomplete")
     if set(isolation.service_unit_ids) != set(roster.service_unit_ids):
         raise ContractError("cross-cluster evidence does not cover exact q_X population")
+    if isolation.interference_cluster_ids != tuple(sorted(row.interference_cluster_id for row in roster.clusters)):
+        raise ContractError("cross-cluster evidence does not bind the exact interference-cluster set")
     ids = sorted(resources_by_cluster)
     for i, left in enumerate(ids):
         for right in ids[i + 1:]:
