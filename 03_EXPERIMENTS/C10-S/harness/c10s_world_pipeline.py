@@ -180,6 +180,8 @@ class C10SCompleteWorldResult:
     g_a_structural_mapping_id: str | None = None
     g_a_structural_mapping_version: str | None = None
     g_a_accessibility_sha256: str | None = None
+    g_a_direct_path_rule_ids: tuple[str, ...] = ()
+    g_a_mapping_targets: tuple[tuple[str, str, str, str], ...] = ()
 
     def validate(
         self,
@@ -266,7 +268,8 @@ class C10SCompleteWorldResult:
                 digest(world.q_x), self.g_a_structural_mapping_id,
                 self.g_a_structural_mapping_version, tuple(sorted(mapping_hashes)),
                 self.g_a_structural_potentials, self.g_a_reach_potentials,
-                self.g_a_trajectory_potentials,
+                self.g_a_trajectory_potentials, self.g_a_direct_path_rule_ids,
+                self.g_a_mapping_targets,
             )
             if self.g_a_accessibility_sha256 != digest(bundle_payload):
                 raise ContractError("g_A accessibility evidence bundle content hash is invalid")
@@ -353,6 +356,8 @@ def materialize_c10s_complete_world(
     g_a_trajectory_potentials: dict | None = None,
     g_a_structural_mapping_id: str | None = None,
     g_a_structural_mapping_version: str | None = None,
+    g_a_direct_path_rule_ids: Sequence[str] = (),
+    g_a_mapping_targets: Sequence[tuple[str, str, str, str]] = (),
 ) -> C10SCompleteWorldResult:
     """Materialize one coherent world through D2/ΔT_acc*/Reach/trajectory and
     the direct-g_A → EventHistory → S3 → Sealer → Analyzer → Evaluator path.
@@ -576,6 +581,8 @@ def materialize_c10s_complete_world(
         g_a_trajectory_potentials=tuple(sorted((g_a_trajectory_potentials or {}).items())),
         g_a_structural_mapping_id=g_a_structural_mapping_id,
         g_a_structural_mapping_version=g_a_structural_mapping_version,
+        g_a_direct_path_rule_ids=tuple(sorted(g_a_direct_path_rule_ids)),
+        g_a_mapping_targets=tuple(sorted(g_a_mapping_targets)),
         g_a_accessibility_sha256=(digest((
             world.world_id, world.world_version, world.dgp_id, world.dgp_version,
             digest(world.q_x), g_a_structural_mapping_id, g_a_structural_mapping_version,
@@ -583,6 +590,8 @@ def materialize_c10s_complete_world(
             tuple(sorted((g_a_structural_potentials or {}).items())),
             tuple(sorted((g_a_reach_potentials or {}).items())),
             tuple(sorted((g_a_trajectory_potentials or {}).items())),
+            tuple(sorted(g_a_direct_path_rule_ids)),
+            tuple(sorted(g_a_mapping_targets)),
         )) if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None),
         _policy_histories=policy_histories,
     )
@@ -883,4 +892,11 @@ def materialize_c10s_complete_world_from_dgp(
         g_a_trajectory_potentials=trajectory_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
         g_a_structural_mapping_id=g_a_structural_mapping_id,
         g_a_structural_mapping_version=g_a_structural_mapping_version,
+        g_a_direct_path_rule_ids=tuple(
+            rule.rule_id for rule in functional_history_config.rules if rule.source == "G_A"
+        ),
+        g_a_mapping_targets=tuple(
+            (rule.atom.component, rule.atom.semantic_type, rule.atom.canonical_id, rule.action)
+            for rule in g_a_structural_rules
+        ),
     )
