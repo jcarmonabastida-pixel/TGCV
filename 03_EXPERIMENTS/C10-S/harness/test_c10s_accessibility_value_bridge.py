@@ -54,6 +54,22 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertEqual(bridge_a.result_sha256, bridge_b.result_sha256)
         self.assertEqual(bridge_a.theta_a_policy_contrast, bridge_b.theta_a_policy_contrast)
 
+    def test_common_r_mismatch_forces_nonidentification(self):
+        fixture, result = self._run("positive")
+        structural = list(result.g_a_structural_potentials)
+        key, potential = structural[0]
+        structural[0] = ((key[0], key[1], key[2] + "-MISMATCH"), potential)
+        tampered = replace(
+            result, g_a_structural_potentials=tuple(structural),
+        )
+        bridge = adjudicate_accessibility_to_vcont(
+            tampered, fixture["g_a0"], fixture["g_a1"],
+        )
+        self.assertEqual(
+            bridge.classification,
+            "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC",
+        )
+
     def test_missing_bundle_fails_closed(self):
         fixture, result = self._run("null")
         bridge = adjudicate_accessibility_to_vcont(
