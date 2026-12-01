@@ -157,7 +157,7 @@ jobs:
           done
           diff -qr "$RUNNER_TEMP/c10s-primary-source" "$RUNNER_TEMP/c10s-clean-replay"
 
-      - name: Run exact twenty-five-module integrated suite
+      - name: Run exact twenty-six-module integrated suite
         id: primary
         shell: bash
         env:
@@ -172,7 +172,7 @@ jobs:
           cat "$RUNNER_TEMP/c10s-primary-stderr.txt" >&2
           exit "$status"
 
-      - name: Replay exact twenty-five-module suite from equivalent source materialization
+      - name: Replay exact twenty-six-module suite from equivalent source materialization
         if: steps.primary.outputs.exit_code == '0'
         shell: bash
         run: |
