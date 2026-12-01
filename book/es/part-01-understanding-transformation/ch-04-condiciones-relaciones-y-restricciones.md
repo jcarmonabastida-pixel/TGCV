@@ -103,7 +103,7 @@ En este apartado utilizaremos cuatro distinciones de trabajo:
 - **Recurso:** elemento material o inmaterial disponible para el sistema, o que este puede potencialmente movilizar para contribuir a una transformación.
 - **Capacidad del sistema:** aptitud del sistema, considerado dentro de un límite y una configuración determinados, para realizar una transformación. Esta formulación sitúa el término en el análisis de accesibilidad; no sustituye la definición canónica del glosario ni permite inferir la capacidad del sistema a partir de la de un componente.
 - **Disponibilidad efectiva:** posibilidad de utilizar un recurso o movilizar una capacidad en el caso concreto, atendiendo a su acceso, asignación, estado, compatibilidad, oportunidad y condiciones de uso.
-- **Dependencia:** relación de apoyo o reliance por la que una transformación, función o capacidad requiere la contribución de otro elemento, función, actor o sistema. Puede ser interna o atravesar el límite del sistema considerado; su carácter indispensable debe comprobarse en cada caso.
+- **Dependencia:** relación de dependencia por la que una transformación, función o capacidad requiere la contribución de otro elemento, función, actor o sistema. Puede ser interna o atravesar el límite del sistema considerado; su carácter indispensable debe comprobarse en cada caso.
 
 Estas formulaciones hacen explícito cómo se emplean los conceptos en el análisis de este capítulo. No crean una taxonomía formal nueva ni modifican las definiciones canónicas ya registradas.
 
