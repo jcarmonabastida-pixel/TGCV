@@ -1,0 +1,242 @@
+name: C10-S theta_A evaluation seed bank
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: c10s-theta-a-evaluation-seed-bank
+  cancel-in-progress: false
+
+jobs:
+  build-evaluation-seed-bank:
+    if: github.event_name == 'workflow_dispatch'
+    name: Build and verify evaluation seed bank only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Validate dispatch branch
+        shell: bash
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" ]]; then
+            echo "::error::FAIL_CLOSED: dispatch must target research/c10-s-consolidation-draft"
+            exit 1
+          fi
+
+      - name: Check out the exact authorized source baseline
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 2ba8871dafde89da1943e052e3e2fb09073409e4
+          path: source
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Build, validate and hash evaluation bank
+        id: build
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SOURCE_COMMIT: 2ba8871dafde89da1943e052e3e2fb09073409e4
+          WORKFLOW_COMMIT: ${{ github.sha }}
+          WORKFLOW_REF: ${{ github.ref }}
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          WORKFLOW_RUN_ATTEMPT: ${{ github.run_attempt }}
+          WORKFLOW_ACTOR: ${{ github.actor }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/source/03_EXPERIMENTS/C10-S/harness"
+          python -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from dataclasses import asdict
+          from pathlib import Path
+
+          from theta_a_calibration_protocol import (
+              ThetaACalibrationDesign,
+              OuterWorldSamplingContract,
+              build_theta_a_candidate_scenario_roster,
+              build_theta_a_seed_bank,
+              validate_theta_a_seed_banks,
+          )
+
+          source_root = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
+          protocol_path = source_root / "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py"
+          actual_commit = subprocess.check_output(
+              ["git", "-C", str(source_root), "rev-parse", "HEAD"], text=True
+          ).strip()
+          protocol_blob = subprocess.check_output(
+              ["git", "-C", str(source_root), "rev-parse",
+               "HEAD:03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py"],
+              text=True,
+          ).strip()
+          if actual_commit != os.environ["SOURCE_COMMIT"]:
+              raise SystemExit("FAIL_CLOSED: source checkout does not match authorized commit")
+
+          scenarios = build_theta_a_candidate_scenario_roster()
+          if len(scenarios) != 5:
+              raise SystemExit("FAIL_CLOSED: expected exactly five canonical scenarios")
+
+          design = ThetaACalibrationDesign(
+              scenario_specs=scenarios,
+              n_grid=(738,),
+              outer_worlds_m=2,
+              assignment_replicates_r=1000,
+              confidence_level=0.95,
+              namespace="C10S-THETA-A-CONFIRMATORY-V1",
+              outer_world_sampling=OuterWorldSamplingContract(
+                  mode="FIXED_FINITE_SET",
+                  contract_id="C10S-THETA-A-FIXED-FINITE-SET",
+                  contract_version="1.0",
+                  target_distribution_id="C10S-THETA-A-M2-NAMED-WORLD-SET",
+                  target_distribution_version="1.0",
+              ),
+          )
+          design.validate()
+
+          rows = build_theta_a_seed_bank(design, "evaluation")
+          validate_theta_a_seed_banks((), rows, design=design)
+
+          expected_count = 5 * 1 * 2 * 1000
+          if len(rows) != expected_count:
+              raise SystemExit(f"FAIL_CLOSED: expected {expected_count} rows, got {len(rows)}")
+          if any(row.bank != "evaluation" or row.n_units != 738 for row in rows):
+              raise SystemExit("FAIL_CLOSED: unexpected bank label or N")
+          keys = [(r.scenario_id, r.scenario_version, r.n_units,
+                   r.outer_world_id, r.assignment_replicate) for r in rows]
+          if len(keys) != len(set(keys)):
+              raise SystemExit("FAIL_CLOSED: duplicate scenario×N×M×R identity")
+          if len({(r.world_family_id, r.outer_world_id, r.world_seed) for r in rows}) != 6:
+              raise SystemExit("FAIL_CLOSED: expected six distinct base-world seeds")
+          for scenario in scenarios:
+              selected = [r for r in rows if r.scenario_id == scenario.scenario_id]
+              if len(selected) != 2000 or {r.outer_world_id for r in selected} != {
+                  "outer-000000", "outer-000001"
+              }:
+                  raise SystemExit("FAIL_CLOSED: scenario does not contain exactly M=2 and R=1000")
+
+          output = Path(os.environ["RUNNER_TEMP"]) / "c10s-theta-a-evaluation-seed-bank"
+          output.mkdir(parents=True, exist_ok=False)
+          bank_path = output / "evaluation_seed_bank.jsonl"
+          with bank_path.open("w", encoding="utf-8", newline="\n") as stream:
+              for row in rows:
+                  stream.write(json.dumps(asdict(row), sort_keys=True,
+                                          separators=(",", ":"), allow_nan=False) + "\n")
+
+          def sha256(path):
+              digest = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              return digest.hexdigest()
+
+          manifest = {
+              "schema": "TGCV-C10S-THETA-A-EVALUATION-SEED-BANK-1",
+              "operation": "seed_derivation_and_validation_only",
+              "scope": {
+                  "evaluation_bank_only": True,
+                  "world_generation": False,
+                  "assignment_execution": False,
+                  "analyzer_or_evaluator": False,
+                  "calibration": False,
+                  "monte_carlo": False,
+                  "scientific_execution": False,
+              },
+              "source": {
+                  "repository": os.environ["GITHUB_REPOSITORY"],
+                  "commit": actual_commit,
+                  "protocol_path": "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py",
+                  "protocol_git_blob_sha": protocol_blob,
+                  "protocol_sha256": sha256(protocol_path),
+              },
+              "workflow": {
+                  "path": ".github/workflows/c10-s-theta-a-evaluation-seed-bank.yml",
+                  "commit": os.environ["WORKFLOW_COMMIT"],
+                  "ref": os.environ["WORKFLOW_REF"],
+                  "workflow_sha": os.environ.get("WORKFLOW_SHA"),
+                  "run_id": os.environ["WORKFLOW_RUN_ID"],
+                  "run_attempt": os.environ["WORKFLOW_RUN_ATTEMPT"],
+                  "actor": os.environ["WORKFLOW_ACTOR"],
+              },
+              "design": {
+                  "namespace": design.namespace,
+                  "scenario_count": len(scenarios),
+                  "scenarios": [
+                      {
+                          "scenario_id": s.scenario_id,
+                          "scenario_version": s.scenario_version,
+                          "dgp_id": s.dgp_id,
+                          "world_family_id": s.world_family_id,
+                          "expected_identification": s.expected_identification,
+                          "dgp_profile_sha256": s.dgp_profile_sha256,
+                      } for s in scenarios
+                  ],
+                  "n_grid": list(design.n_grid),
+                  "outer_worlds_m": design.outer_worlds_m,
+                  "assignment_replicates_r": design.assignment_replicates_r,
+                  "confidence_level": design.confidence_level,
+                  "outer_world_sampling": asdict(design.outer_world_sampling),
+                  "expected_rows": expected_count,
+              },
+              "validation": {
+                  "builder_completed": True,
+                  "independent_bank_validator_completed": True,
+                  "unique_scenario_n_world_r_keys": len(set(keys)),
+                  "distinct_base_world_seed_identities": 6,
+                  "rows_per_scenario": 2000,
+                  "calibration_bank_supplied": False,
+              },
+              "artifact_payload": {
+                  "file": bank_path.name,
+                  "row_count": len(rows),
+                  "size_bytes": bank_path.stat().st_size,
+                  "sha256": sha256(bank_path),
+                  "format": "canonical JSON Lines; UTF-8; sorted keys; compact separators",
+              },
+          }
+          manifest_path = output / "manifest.json"
+          manifest_path.write_text(
+              json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False) + "\n",
+              encoding="utf-8",
+          )
+          manifest_sha = sha256(manifest_path)
+          print(json.dumps({
+              "status": "PASS",
+              "rows": len(rows),
+              "seed_bank_sha256": manifest["artifact_payload"]["sha256"],
+              "manifest_sha256": manifest_sha,
+              "protocol_git_blob_sha": protocol_blob,
+              "source_commit": actual_commit,
+          }, sort_keys=True))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output_file:
+              output_file.write(f"seed_bank_sha256={manifest['artifact_payload']['sha256']}\n")
+              output_file.write(f"manifest_sha256={manifest_sha}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## C10-S evaluation seed bank — PASS\n\n")
+              summary.write(f"- Rows: **{len(rows)}**\n")
+              summary.write(f"- Source commit: `{actual_commit}`\n")
+              summary.write(f"- Protocol blob: `{protocol_blob}`\n")
+              summary.write(f"- Seed-bank SHA-256: `{manifest['artifact_payload']['sha256']}`\n")
+              summary.write(f"- Manifest SHA-256: `{manifest_sha}`\n")
+              summary.write("- Scope: evaluation seeds only; no worlds, assignments, calibration, Monte Carlo or scientific execution.\n")
+          PY
+
+      - name: Upload evaluation seed bank and manifest
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-theta-a-evaluation-seed-bank-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank/
+          if-no-files-found: error
+          retention-days: 30

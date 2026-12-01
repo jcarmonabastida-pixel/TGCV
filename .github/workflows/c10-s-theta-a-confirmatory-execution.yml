@@ -1,0 +1,287 @@
+name: C10-S theta_A confirmatory evaluation
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      confirm_scientific_execution:
+        description: "Explicitly authorize the frozen 10,000-assignment C10-S confirmatory evaluation"
+        required: true
+        type: boolean
+        default: false
+      resume_from_run_id:
+        description: "Pinned historical checkpoint source run (must be 46406849827)"
+        required: true
+        type: string
+        default: "46406849827"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: c10s-theta-a-confirmatory-evaluation
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register workflow without running the experiment
+        run: echo "Workflow registered. Push events never execute scientific assignments."
+
+  resume-preflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true }}
+    name: Verify pinned 3,350 historical records and exact 6,650 pending identities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Require the authorized historical source run
+        env:
+          RESUME_FROM_RUN_ID: ${{ inputs.resume_from_run_id }}
+        run: |
+          set -euo pipefail
+          test "$RESUME_FROM_RUN_ID" = "46406849827"
+      - name: Check out exact authorized research-branch source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+      - name: Download and verify frozen bank and all six pinned checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/c10s-resume-preflight"
+          mkdir -p "$root/checkpoints"
+          bank="$root/evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" -o "$bank"
+          echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank" | sha256sum --check
+          verify_checkpoint_artifact() {
+            local artifact_id="$1"
+            local expected_sha="$2"
+            local expected_name="$3"
+            local metadata="$root/checkpoints/$artifact_id.metadata.json"
+            local archive="$root/checkpoints/checkpoint-$artifact_id.zip"
+
+            [[ "$artifact_id" =~ ^[0-9]+$ ]] || { echo "Invalid checkpoint artifact ID: $artifact_id" >&2; return 1; }
+            [[ "$expected_sha" =~ ^[0-9a-f]{64}$ ]] || { echo "Invalid or missing pinned SHA-256 for checkpoint artifact $artifact_id" >&2; return 1; }
+            [[ -n "$expected_name" ]] || { echo "Missing expected artifact name for checkpoint $artifact_id" >&2; return 1; }
+
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" -o "$metadata"
+            jq -e --arg name "$expected_name" '.expired == false and .name == $name and .workflow_run.id == 46406849827' "$metadata" >/dev/null
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" -o "$archive"
+            echo "$expected_sha  $archive" | sha256sum --check
+          }
+
+          verify_checkpoint_artifact "15384083591" "ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000000"
+          verify_checkpoint_artifact "15385265384" "a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d" "c10s-theta-a-partition-THETA_A_NEGATIVE_BASE_V1-outer-000001"
+          verify_checkpoint_artifact "15384559263" "70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000000"
+          verify_checkpoint_artifact "15384863438" "e139dc5588179c955aad7289400ce1b038649f6695014136e14eb3da79fc2873" "c10s-theta-a-partition-THETA_A_NULL_BASE_V1-outer-000001"
+          verify_checkpoint_artifact "15386000577" "3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000000"
+          verify_checkpoint_artifact "15384959020" "14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f" "c10s-theta-a-partition-THETA_A_INTERACTION_BASE_V1-outer-000001"
+      - name: Audit exact historical and pending identity sets (read-only)
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B c10s_checkpoint_recovery_audit.py \
+            --seed-bank-zip "$RUNNER_TEMP/c10s-resume-preflight/evaluation-seed-bank.zip" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --artifact-dir "$RUNNER_TEMP/c10s-resume-preflight/checkpoints" \
+            --output "$RUNNER_TEMP/c10s-resume-preflight/resume-plan.json"
+          python -B -c "import json, pathlib; p=json.loads(pathlib.Path('$RUNNER_TEMP/c10s-resume-preflight/resume-plan.json').read_text()); assert p['committed_record_count']==3350; assert p['unique_assignment_key_count']==3350; assert p['pending_record_count']==6650; assert p['scientific_assignments_executed']==0; print('PASS: 3,350 historical + 6,650 exact pending identities; zero assignments executed')"
+  execute-partition:
+    needs: resume-preflight
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true }}
+    name: Execute ${{ matrix.world_family_id }} / ${{ matrix.outer_world_id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - world_family_id: THETA_A_INTERACTION_BASE_V1
+            outer_world_id: outer-000000
+            checkpoint_artifact_id: "15386000577"
+            checkpoint_archive_sha256: "3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc"
+          - world_family_id: THETA_A_INTERACTION_BASE_V1
+            outer_world_id: outer-000001
+            checkpoint_artifact_id: "15384959020"
+            checkpoint_archive_sha256: "14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f"
+          - world_family_id: THETA_A_NULL_BASE_V1
+            outer_world_id: outer-000000
+            checkpoint_artifact_id: "15384559263"
+            checkpoint_archive_sha256: "70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f"
+          - world_family_id: THETA_A_NULL_BASE_V1
+            outer_world_id: outer-000001
+            checkpoint_artifact_id: "15384863438"
+            checkpoint_archive_sha256: "e139dc5588179c955aad728940ce1b038649f6695014136e14eb3da79fc2873"
+          - world_family_id: THETA_A_NEGATIVE_BASE_V1
+            outer_world_id: outer-000000
+            checkpoint_artifact_id: "15384083591"
+            checkpoint_archive_sha256: "ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb"
+          - world_family_id: THETA_A_NEGATIVE_BASE_V1
+            outer_world_id: outer-000001
+            checkpoint_artifact_id: "15385265384"
+            checkpoint_archive_sha256: "a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d"
+    steps:
+      - name: Check out exact authorized research-branch source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download and independently verify the frozen evaluation seed-bank artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bank_zip="$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
+            --output "$bank_zip"
+          echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank_zip" | sha256sum --check
+          unzip -q "$bank_zip" -d "$RUNNER_TEMP/c10s-seed-bank"
+
+      - name: Download and verify the exact pinned historical checkpoint artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_FROM_RUN_ID: ${{ inputs.resume_from_run_id }}
+          CHECKPOINT_ARTIFACT_ID: ${{ matrix.checkpoint_artifact_id }}
+          CHECKPOINT_ARCHIVE_SHA256: ${{ matrix.checkpoint_archive_sha256 }}
+          CHECKPOINT_ARTIFACT_NAME: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
+        run: |
+          set -euo pipefail
+          test "$RESUME_FROM_RUN_ID" = "46406849827"
+          metadata="$RUNNER_TEMP/checkpoint-artifact-$CHECKPOINT_ARTIFACT_ID.json"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$CHECKPOINT_ARTIFACT_ID" --output "$metadata"
+          jq -e --arg name "$CHECKPOINT_ARTIFACT_NAME" '.expired == false and .name == $name and .workflow_run.id == 46406849827' "$metadata" >/dev/null
+          archive="$RUNNER_TEMP/checkpoint-$CHECKPOINT_ARTIFACT_ID.zip"
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$CHECKPOINT_ARTIFACT_ID/zip" --output "$archive"
+          echo "$CHECKPOINT_ARCHIVE_SHA256  $archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/c10s-theta-a-resume"
+          unzip -q "$archive" -d "$RUNNER_TEMP/c10s-theta-a-resume"
+      - name: Execute exactly one shared-world × M partition
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
+          PARTITION_OUTPUT: ${{ runner.temp }}/c10s-theta-a-partition
+          WORLD_FAMILY_ID: ${{ matrix.world_family_id }}
+          OUTER_WORLD_ID: ${{ matrix.outer_world_id }}
+          RESUME_DIR: ${{ runner.temp }}/c10s-theta-a-resume
+        run: |
+          set -euo pipefail
+          resume_args=()
+          if [[ -d "$RESUME_DIR" ]]; then
+            resume_args+=(--resume-dir "$RESUME_DIR")
+          fi
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --output-dir "$PARTITION_OUTPUT" \
+            --partition-family "$WORLD_FAMILY_ID" \
+            --outer-world-id "$OUTER_WORLD_ID" \
+            "${resume_args[@]}" \
+            --confirm-scientific-execution
+
+      - name: Upload partition records and latest recoverable checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10s-theta-a-partition-${{ matrix.world_family_id }}-${{ matrix.outer_world_id }}
+          path: ${{ runner.temp }}/c10s-theta-a-partition/*
+          if-no-files-found: warn
+          retention-days: 30
+
+  aggregate-results:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft' && inputs.confirm_scientific_execution == true }}
+    needs: execute-partition
+    name: Reconcile six partitions and seal result package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact authorized research-branch source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up CPython 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-locked C10-S dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download six completed partition artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: c10s-theta-a-partition-*
+          path: ${{ runner.temp }}/c10s-theta-a-partitions
+          merge-multiple: true
+
+      - name: Download and independently verify the frozen evaluation seed-bank artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bank_zip="$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
+          curl --fail --location --retry 3 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
+            --output "$bank_zip"
+          echo "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f  $bank_zip" | sha256sum --check
+
+      - name: Aggregate, adjudicate and serialize the complete result
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          SEED_BANK_ZIP: ${{ runner.temp }}/c10s-theta-a-evaluation-seed-bank.zip
+          PARTITION_ROOT: ${{ runner.temp }}/c10s-theta-a-partitions
+          RESULT_OUTPUT: ${{ runner.temp }}/c10s-theta-a-confirmatory-result
+        run: |
+          set -euo pipefail
+          python -B theta_a_confirmatory_runner.py \
+            --seed-bank-zip "$SEED_BANK_ZIP" \
+            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
+            --aggregate-partitions "$PARTITION_ROOT" \
+            --output-dir "$RESULT_OUTPUT"
+
+      - name: Upload complete confirmatory result package
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10s-theta-a-confirmatory-result-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/c10s-theta-a-confirmatory-result/
+            ${{ runner.temp }}/c10s-theta-a-confirmatory-result.zip
+          if-no-files-found: error
+          retention-days: 30

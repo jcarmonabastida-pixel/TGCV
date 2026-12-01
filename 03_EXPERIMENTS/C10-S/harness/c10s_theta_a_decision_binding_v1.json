@@ -1,0 +1,63 @@
+{
+  "schema": "TGCV-C10S-THETA-A-DECISION-BINDING-1",
+  "canonical_decision": {
+    "decision_id": "DEC-C10-S-THETAA-REF-001",
+    "scope_label": "BOUNDED_SYNTHETIC_REFERENCE_CASE",
+    "status": "ACCEPTED — BOUNDED REFERENCE-CASE EXCEPTION ONLY",
+    "path": "00_GOVERNANCE/SIP/DEC-C10-S-THETAA-REF-001_BOUNDED_REFERENCE_DGP.md",
+    "commit_sha": "2faf2de48cd8bf13f577dd89913214bf3952753e",
+    "blob_sha": "81f32aabddb1ff943801f63c041c481d2540032f"
+  },
+  "evaluation_seed_bank": {
+    "artifact_id": "15341979150",
+    "workflow_run_id": "46342504124",
+    "zip_sha256": "1daf5eb622c04b623f3869b71d118fe423091a5b6b50706554e2fc2bdc00aa8f",
+    "manifest_sha256": "d628cfe31f6aa822dedc558dc7ad274dc5d53697ef09ec574a8265844aa7ccc1",
+    "payload_sha256": "c40f10f5e4585db86d662bd52ce12562643a7cffb04023ec4f671db520783ab6",
+    "row_count": 10000
+  },
+  "source_baseline": {
+    "commit_sha": "2ba8871dafde89da1943e052e3e2fb09073409e4",
+    "protocol_path": "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_protocol.py",
+    "protocol_git_blob_sha": "5076df64cb2c9a486d1855600699bcc1a824210e"
+  },
+  "runner_implementation": {
+    "path": "03_EXPERIMENTS/C10-S/harness/theta_a_confirmatory_runner.py",
+    "commit_sha": "e0812b040b2803ba495c20094e3e06db321b49d3",
+    "git_blob_sha1": "82b7379cc24628552efdecca33d35368a1452d4c"
+  },
+  "confirmatory_design": {
+    "scenario_ids": [
+      "THETA_A_POSITIVE_V1",
+      "THETA_A_NULL_V1",
+      "THETA_A_NEGATIVE_V1",
+      "THETA_A_ALTERNATIVE_COMMON_V1",
+      "THETA_A_TARGET_SUPPORT_NONIDENTIFIED_V1"
+    ],
+    "n": 738,
+    "m": 2,
+    "r": 1000,
+    "confidence_level": 0.95,
+    "estimand": "THETA_A_QX_GA_RCOMMON_VCONT",
+    "outcome": "B1_SCALAR_VCONT",
+    "primary_s3_observation": "IDEAL_PERFECT_COMPLETE",
+    "outer_world_sampling": "FIXED_FINITE_SET"
+  },
+  "interpretation_limits": {
+    "ab_06_07": "OPEN_FOR_BROADER_MATERIAL_SYSTEM_CLAIMS",
+    "general_value_claim": false,
+    "transportability_claim": false,
+    "causal_delta_t_acc_to_delta_v_claim": false,
+    "empirical_calibration_claim": false
+  },
+  "dgp_implementation": {
+    "path": "03_EXPERIMENTS/C10-S/harness/theta_a_calibration_dgp.py",
+    "commit_sha": "a8bbde66fad7d05c18f28bf438bea0691fb69b4a",
+    "git_blob_sha1": "d0bc590158d7592e510a280648da009fbbc4f644"
+  },
+  "world_pipeline_implementation": {
+    "path": "03_EXPERIMENTS/C10-S/harness/c10s_world_pipeline.py",
+    "commit_sha": "229c3eaf3958ba6d2af0e9afe8385aca58285647",
+    "git_blob_sha1": "ee875ac60c0b5921fe5931ca15d1793f01dd9bda"
+  }
+}
