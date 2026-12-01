@@ -16,7 +16,6 @@ from c10s_direct_zt_estimator import (
     DirectZTObservedClusterContribution, estimate_direct_zt_theta_t_ht,
 )
 from c10s_direct_zt_qx_weighting import (
-    build_direct_zt_qx_weighted_observed_cluster_contributions,
     project_direct_zt_assigned_interval_s3_observations,
     build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
 )
@@ -217,90 +216,6 @@ class DirectZTAttributionBridgeResultTests(unittest.TestCase):
         null.validate()
         self.assertFalse(adverse.causal_attribution_supported)
         self.assertFalse(null.causal_attribution_supported)
-
-
-class DirectZTQXWeightingTests(unittest.TestCase):
-    def setUp(self):
-        fixture = ThetaACalibrationDGPFactory().build_fixture("positive", n_units=2)
-        self.world = SyntheticWorldBuilder().generate(
-            fixture["world_config"], fixture["d2_config"],
-        )
-        self.units = sorted(self.world.units, key=lambda row: row.unit_id)
-        self.cluster_by_unit = {unit.unit_id: "CLUSTER-1" for unit in self.units}
-        self.qx_by_unit = {
-            unit.unit_id: next(
-                row.mass for row in self.world.q_x
-                if row.history_ref == unit.d2_baseline.baseline_history_ref
-            ) for unit in self.units
-        }
-        self.grid = IntervalGrid(
-            boundaries=(Decimal("0"), Decimal("1"), Decimal("2")),
-            grid_id="GRID-DIRECT-ZT-OBSERVED", grid_version="001",
-        )
-
-    def observed_histories(self):
-        histories = {}
-        for unit in self.units:
-            initial = FunctionalState(True, "NO_ADMISSION", "STANDARD", "PROFILE-1", "001")
-            change = FunctionalStateChange(
-                Decimal("1"), FunctionalState(True, "ADMIT", "STANDARD", "PROFILE-1", "001"),
-                "OBSERVED_CONTROLLER", f"OBSERVED#{unit.unit_id}", None,
-            )
-            histories[unit.unit_id] = generate_event_history(EventHistoryGenerationSpec(
-                history_id=f"OBSERVED-RUN:{unit.unit_id}",
-                history_version="001", run_id="OBSERVED-RUN",
-                world_id=self.world.world_id, world_version=self.world.world_version,
-                dgp_version=self.world.dgp_version, unit_id=unit.unit_id,
-                potential_id=f"OBSERVED:{unit.unit_id}",
-                adjudication_rules_version="B1-GATE154-001",
-                support_start=Decimal("0"), support_end=Decimal("2"),
-                initial_post_z_state=initial, changes=(change,),
-                profile_config_id="PROFILE-1", profile_config_version="001",
-            ))
-        return histories
-
-    def test_restricted_weighting_emits_only_cluster_mass_for_ht(self):
-        assignment = DirectZTClusterAssignment(
-            design_id="DIRECT-ZT-OBSERVED", design_version="001",
-            replicate_id="REP-1", interference_cluster_id="CLUSTER-1",
-            member_service_unit_ids=tuple(sorted(self.cluster_by_unit)),
-            z_t=1, p_c=0.5, stratum_id="BERNOULLI-TEST",
-            r_assign_fingerprint="c" * 64,
-        )
-        contributions = build_direct_zt_qx_weighted_observed_cluster_contributions(
-            q_x_mass_by_unit=self.qx_by_unit,
-            observed_histories_by_unit=self.observed_histories(),
-            interference_cluster_id_by_unit=self.cluster_by_unit,
-            assignments=(assignment,), grid=self.grid,
-            weighting_provenance_ref="RESTRICTED-QX-SNAPSHOT#TEST",
-            observation_bundle_ref="OBSERVATION-BUNDLE#TEST",
-        )
-        self.assertEqual(len(contributions), 1)
-        self.assertAlmostEqual(contributions[0].qx_weighted_observed_vcont_mass, 0.5)
-        self.assertFalse(hasattr(contributions[0], "q_x_mass_by_unit"))
-        estimate = estimate_direct_zt_theta_t_ht(contributions)
-        self.assertAlmostEqual(estimate.theta_t_hat, 1.0)
-        self.assertEqual(estimate.variance_status, "NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN")
-
-    def test_restricted_weighting_rejects_missing_unit_history(self):
-        histories = self.observed_histories()
-        histories.pop(self.units[0].unit_id)
-        assignment = DirectZTClusterAssignment(
-            design_id="DIRECT-ZT-OBSERVED", design_version="001",
-            replicate_id="REP-1", interference_cluster_id="CLUSTER-1",
-            member_service_unit_ids=tuple(sorted(self.cluster_by_unit)),
-            z_t=1, p_c=0.5, stratum_id="BERNOULLI-TEST",
-            r_assign_fingerprint="c" * 64,
-        )
-        with self.assertRaises(ContractError):
-            build_direct_zt_qx_weighted_observed_cluster_contributions(
-                q_x_mass_by_unit=self.qx_by_unit,
-                observed_histories_by_unit=histories,
-                interference_cluster_id_by_unit=self.cluster_by_unit,
-                assignments=(assignment,), grid=self.grid,
-                weighting_provenance_ref="RESTRICTED-QX-SNAPSHOT#TEST",
-                observation_bundle_ref="OBSERVATION-BUNDLE#TEST",
-            )
 
 
 class DirectZTObservedS3PathTests(unittest.TestCase):
