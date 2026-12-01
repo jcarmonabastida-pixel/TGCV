@@ -315,7 +315,7 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         tampered_base = replace(adapter.base_result, theta_a_truth=tampered_truth)
         tampered_adapter = replace(adapter, base_result=tampered_base)
         with self.assertRaisesRegex(
-            ContractError, "theta_A VCONT truth world/DGP identity differs from accessibility evidence world",
+            ContractError, "accessibility bundle world/DGP identity differs from theta_A result",
         ):
             adjudicate_accessibility_to_vcont(tampered_adapter, fixture["g_a0"], fixture["g_a1"])
 
