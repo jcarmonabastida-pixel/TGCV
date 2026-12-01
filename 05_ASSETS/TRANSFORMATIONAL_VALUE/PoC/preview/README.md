@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-The preview is local. Do not deploy it or publish its output. The generator marks every generated manuscript/resource as a Starlight draft. This preview is for private inspection only and does not change canonical content status.
+The preview is local. Do not deploy it or publish its output. The generator preserves canonical frontmatter, including `status: draft`, but does not add Starlight's `draft: true` exclusion flag. This allows the preview routes to be built without changing the manuscript's editorial status. The preview is not deployed or published.
 
 ## Source-of-truth behaviour
 
@@ -43,7 +43,8 @@ The chapter prose is copied without editorial rewriting. The preview adds a priv
 
 ## Current limitations
 
-- No dependency installation, build, browser rendering or accessibility test has yet been run.
+- The first local build completed, but the result was incomplete: only the two language landing pages were generated because the generator added Starlight's `draft: true` flag to copied content. The flag has now been removed; a complete build and route verification remain pending.
+- GitHub Actions will run the build on pushes to this branch. Because this repository is public, the workflow will not upload the rendered site as an artifact; doing so would make the preview downloadable by repository readers.
 - A Starlight content schema extension preserves additional canonical TGCV metadata; actual parsing must be verified by a successful build.
 - KaTeX rendering is configured through remark-math and rehype-katex, but inline and display equations have not been verified in a browser.
 - The locale selector, generated chapter navigation and route behaviour must be checked in a browser.
