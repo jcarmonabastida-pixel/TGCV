@@ -155,6 +155,8 @@ For every Bernoulli probability parameter in deployment and trajectory generatio
 
 This is a finite synthetic sensitivity design, not empirical calibration. No probability distribution over the grid is assumed. The common-random-number namespace is held constant across paired Z_T potential arms; assignment randomness is independently domain-separated. Need_preZ stipulations remain separate from this parameter grid and cannot drive outcome generation or the primary q_X weights.
 
+The research-branch builder `c10s_direct_zt_scenario_grid.py` now materializes these as **19 design-only plans** (central reference plus low/high one-factor variants for nine Bernoulli factors) and **8 joint-boundary/interaction plans**. It only constructs immutable parameter plans and hashes; it does not generate potential outcomes, draw assignments or run calibration.
+
 The actual number of clusters and assignment replicates must be selected by the precision/coverage target and the runtime preflight. Under the primary Hoeffding interval, a half-width target of 0.10 requires at least 2,952 effective clusters under equal q_X cluster mass; a 0.20 target requires at least 738. These are design diagnostics, not accepted sample sizes.
 
 ## 7. Implementation and validation status
