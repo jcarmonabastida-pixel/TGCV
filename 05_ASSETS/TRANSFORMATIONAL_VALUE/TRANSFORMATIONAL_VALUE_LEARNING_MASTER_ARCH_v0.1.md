@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.8  
+**Version:** 1.9  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -901,3 +901,17 @@ Structural review status: 8 of 10 questions resolved; questions 9–10 remain op
 ### Version history
 
 - **v1.8 — 2026-12-01:** Records owner decision SR-08 and confirms questions 9–10 remain open.
+
+## 32. Detailed contents structural review — decision SR-09
+
+On 2026-12-01, the owner resolved structural question 9:
+
+- **SR-09 — Complete worked case:** use the fictional clinic appointment-management case as a complete, transversal worked case developed progressively across the VALUE lifecycle. It complements, and does not replace, phase-by-phase teaching or shorter contextual examples.
+- Use it to make visible the evolution of system understanding, continuity of the A1–A8 artefacts, hypotheses, evidence, decisions, iterations, feedback and possible changes of direction. Keep the case independently consultable as a coherent whole.
+- Clearly identify all case data, assumptions, hypotheses and outcomes as fictional and illustrative. The case is not empirical evidence, proof of VALUE effectiveness or a promise of positive results; represent uncertainty, limitations and possible stopping or non-positive outcomes honestly.
+
+Structural review status: 9 of 10 questions resolved; question 10 remains open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.9 — 2026-12-01:** Records owner decision SR-09 and confirms question 10 remains open.
