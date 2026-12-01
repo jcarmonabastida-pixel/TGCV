@@ -154,3 +154,62 @@ El resultado debe indicar qué contribuciones están confirmadas, cuáles no est
 El Core reconoce la adquisición de recursos y el cambio organizativo entre los posibles mecanismos u ocasiones de transición del sistema, sin convertirlos en mecanismos únicos ni en garantías de cambio de accesibilidad. [TGCV Core, §5] La adquisición de un recurso, la incorporación de una capacidad o la modificación de una dependencia pueden cambiar las condiciones bajo las que se evalúa una transformación. Sin embargo, no garantizan por sí solas que cambie el conjunto de transformaciones accesibles: hay que volver a evaluar el criterio para la nueva configuración. Tampoco permiten inferir que la transformación será seleccionada, ejecutada o producirá un resultado determinado.
 
 Este análisis prepara el paso a los apartados siguientes: la información y el conocimiento que hacen falta para evaluar y utilizar esas contribuciones (4.3), las relaciones entre actores y organizaciones (4.4) y las interfaces, la coordinación y la interdependencia (4.5).
+
+## 4.3 Condiciones de información y conocimiento
+
+El apartado 3.4 ya explicó que la accesibilidad práctica puede depender del conocimiento necesario para comprender, preparar y ejecutar una transformación, así como de que ese conocimiento pueda utilizarse en las condiciones relevantes. Aquí no repetimos esa explicación. Nos centramos en analizar con mayor precisión **qué información y conocimiento requiere una transformación, quién o qué función debe disponer de ellos, en qué momento y con qué características para que puedan contribuir a la accesibilidad**.
+
+La presencia de información no equivale a su disponibilidad para quienes la necesitan; su disponibilidad no garantiza su calidad; y una información correcta y accesible puede seguir siendo difícil de interpretar o utilizar. Del mismo modo, disponer de conocimiento no significa necesariamente que pueda aplicarse a una situación concreta. Estas diferencias deben examinarse en relación con la transformación y el criterio de accesibilidad considerados, no mediante una lista universal de requisitos.
+
+### Identificar la contribución informativa necesaria
+
+El análisis comienza por precisar qué debe conocerse, observarse, comunicarse o interpretarse para evaluar o realizar la transformación candidata. Conviene especificar:
+
+1. **Contenido requerido:** qué dato, señal, descripción, instrucción, modelo, experiencia o saber hacer resulta relevante.
+2. **Destinatario o función:** qué actor, componente o función del sistema necesita esa contribución.
+3. **Momento y oportunidad:** cuándo debe estar disponible y durante cuánto tiempo conserva su utilidad.
+4. **Procedencia y condiciones de acceso:** de dónde procede, quién la genera o mantiene y qué condiciones permiten obtenerla y utilizarla.
+5. **Uso previsto:** si sirve para habilitar una acción, fundamentar una decisión, controlar una operación, verificar una condición o reducir incertidumbre.
+
+Esta especificación evita tratar «necesitar información» como una afirmación genérica. Una transformación puede requerir conocer un parámetro antes de actuar, disponer de una instrucción durante la operación o interpretar una señal para comprobar que se cumple una condición. En cada caso, la contribución informativa y el momento en que se necesita son distintos.
+
+### Disponibilidad, calidad e interpretación
+
+La evaluación debe mantener separadas varias preguntas relacionadas:
+
+- **Disponibilidad:** ¿la información existe y puede obtenerla el actor o la función que la necesita, dentro del plazo y bajo las condiciones de acceso pertinentes?
+- **Calidad:** ¿sus características son adecuadas para el uso previsto? Según el caso, pueden importar la exactitud, integridad, consistencia, credibilidad, actualidad, trazabilidad o relevancia.
+- **Interpretabilidad:** ¿el destinatario puede comprender su significado en el contexto de uso? Esto puede depender de formatos, convenciones, modelos, referencias, competencias y conocimiento contextual.
+- **Utilización efectiva:** ¿puede incorporarse a la actividad, procedimiento o decisión en la que debe contribuir, sin obstáculos incompatibles con la transformación?
+
+Estas dimensiones no constituyen una nueva taxonomía TGCV ni una lista que deba aplicarse íntegramente en todos los casos. La norma ISO/IEC 25012 ofrece un modelo de características de calidad para datos estructurados mantenidos en sistemas informáticos. Es una referencia útil para formular requisitos y evaluaciones de calidad de datos, pero su alcance no debe extenderse automáticamente a todo tipo de información, experiencia o conocimiento tácito. La característica pertinente y el nivel requerido dependen del contexto de uso y de la transformación examinada. [ISO/IEC 25012:2008; TV-REF-010]
+
+Por tanto, una base de datos puede estar disponible y contener registros completos, pero estar desactualizada para la decisión actual; un informe puede ser exacto, pero llegar después de la ventana operativa; una imagen puede haberse transmitido correctamente, pero no tener resolución suficiente para identificar el defecto relevante; o un procedimiento puede estar documentado sin que el personal tenga el conocimiento necesario para aplicarlo. No son fallos equivalentes y requieren evidencias diferentes.
+
+### El papel de la información en la transformación
+
+La información y el conocimiento pueden intervenir de maneras distintas. Conviene no confundir al menos tres papeles:
+
+- **Condición para la acción:** la transformación requiere disponer de una información o conocimiento determinado para satisfacer el criterio de accesibilidad. Por ejemplo, identificar con suficiente certeza una instalación antes de intervenir sobre ella puede ser una condición necesaria del procedimiento.
+- **Entrada para una decisión:** la información permite comparar alternativas, estimar consecuencias o decidir si conviene seleccionar una transformación. Puede influir en la elección sin ser una condición para que la transformación esté al alcance del sistema.
+- **Factor de reducción de incertidumbre:** la información adicional puede mejorar lo que se sabe sobre el estado del sistema o sobre las consecuencias posibles, sin modificar necesariamente las condiciones que determinan la accesibilidad.
+
+Una misma información puede desempeñar más de uno de estos papeles, pero no deben darse por equivalentes. Que una información sea útil para decidir no demuestra que sea necesaria para la accesibilidad; y que reduzca incertidumbre no significa que amplíe el conjunto de transformaciones accesibles. A la inversa, la falta de una información que sí sea condición para actuar puede dejar la accesibilidad sin identificar si no se ha podido establecer si esa condición se cumple.
+
+El conocimiento también puede estar distribuido entre personas, procedimientos, herramientas y sistemas externos. Como se señaló en §3.4, no basta con que exista documentación o experiencia en algún lugar: debe examinarse quién puede acceder a ella, interpretarla y aplicarla en la situación concreta. La pérdida de una persona experta, la falta de transferencia de conocimiento o la imposibilidad de consultar un sistema externo pueden afectar a la contribución disponible. No se presupone que todo conocimiento pueda codificarse, transferirse o sustituirse con facilidad.
+
+### Ejemplo: información para una inspección remota
+
+En la inspección remota de un tramo de tubería, el equipo puede obtener imágenes del interior, pero la mera captura o transmisión de imágenes no demuestra que la información necesaria esté disponible para evaluar el estado del tramo. Hay que comprobar si las imágenes cubren la zona relevante, tienen resolución suficiente, están asociadas a la ubicación correcta y llegan a la persona competente antes de que expire la ventana operativa. También debe comprobarse si quien las interpreta conoce los criterios técnicos aplicables y puede distinguir una anomalía relevante de un artefacto de captura.
+
+La información sobre la localización y las condiciones del tramo puede ser una condición para ejecutar una intervención segura. Un informe comparativo sobre métodos alternativos puede ser una entrada para decidir qué procedimiento seleccionar. Una medición adicional puede reducir la incertidumbre sobre la gravedad de una anomalía sin cambiar, por sí misma, las condiciones materiales o de autorización que determinan la accesibilidad de la inspección.
+
+Si las imágenes no permiten evaluar el defecto y no existe otra fuente o procedimiento alternativo cuya disponibilidad se haya confirmado, no cabe concluir automáticamente que la inspección sea imposible. La conclusión adecuada puede ser que la accesibilidad no está identificada con la evidencia disponible. Si, por el contrario, se establece que un dato concreto es imprescindible para satisfacer el criterio y no puede obtenerse bajo las condiciones consideradas, la conclusión debe limitarse a esa configuración y a ese alcance.
+
+### Registrar la evaluación y sus límites
+
+Para hacer trazable el análisis, conviene registrar la información o conocimiento requerido, su destinatario, el momento de uso, la procedencia, las condiciones de acceso, las características de calidad relevantes, la capacidad de interpretación y aplicación, la evidencia disponible y las alternativas examinadas. También debe indicarse qué función cumple la información: condición para la acción, entrada para una decisión o factor de reducción de incertidumbre.
+
+El análisis debe distinguir entre información inexistente, información no disponible, información disponible pero inadecuada para el uso, y situaciones en las que no se ha podido verificar alguna de esas circunstancias. No son estados intercambiables. La falta de evidencia no demuestra que la información no exista ni que la transformación sea inaccesible. Tampoco debe suponerse que acumular más información conduce siempre a mejores decisiones: su utilidad depende de la pregunta, la calidad, el oportunidad, la capacidad de interpretación y el coste o demora que implique obtenerla.
+
+El propósito de esta sección no es establecer una clasificación universal de información y conocimiento. Es asegurar que, al evaluar una transformación, se especifique qué contribución informativa resulta relevante, para quién, cuándo y con qué evidencia puede considerarse disponible y utilizable. Esta precisión prepara el análisis de las relaciones entre actores, organizaciones e instituciones en el apartado 4.4.
