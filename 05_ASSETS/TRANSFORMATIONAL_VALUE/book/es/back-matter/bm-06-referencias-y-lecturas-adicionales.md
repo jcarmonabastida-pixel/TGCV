@@ -27,6 +27,11 @@ references:
   - TV-REF-007
   - TV-REF-008
   - TV-REF-009
+  - TV-REF-010
+  - TV-REF-011
+  - TV-REF-013
+  - TV-REF-014
+  - TV-REF-015
 epistemic_status:
   - established_external_knowledge
 source_assets:
@@ -71,6 +76,34 @@ Este apéndice reúne las referencias citadas o recomendadas en los capítulos d
 - Gonzalez-Navarro, M. y Quintana-Domeque, C. (2016). “Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects”. *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Datos de replicación: https://doi.org/10.7910/DVN/6TC8RO
 
   Estudio primario sobre pavimentación de calles en Acayucan. La evaluación de identificación parcial realizada por TGCV es una reconstrucción metodológica separada.
+
+
+## Organizaciones, relaciones interorganizativas e instituciones
+
+<a id="tv-ref-010"></a>
+- International Organization for Standardization & International Electrotechnical Commission. (2008). *Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model*. ISO/IEC 25012:2008. https://www.iso.org/standard/35736.html
+
+  Modelo de características de calidad para datos estructurados mantenidos en sistemas informáticos. Se cita en el capítulo 4 por su utilidad acotada para formular requisitos de calidad de datos; no se extiende a todo tipo de información o conocimiento.
+
+<a id="tv-ref-011"></a>
+- Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”. *Journal of Management, 35*(6), 1404–1427. https://doi.org/10.1177/0149206309343469
+
+  Revisión de la teoría de dependencia de recursos y sus aplicaciones empíricas. Se utiliza como antecedente disciplinar para analizar interdependencias organizativas e incertidumbre, no como ontología TGCV.
+
+<a id="tv-ref-013"></a>
+- Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”. *Journal of Management, 26*(3), 367–403. https://doi.org/10.1177/014920630002600302
+
+  Revisión de seis perspectivas teóricas sobre la formación de relaciones interorganizativas. Se utiliza para mostrar la pluralidad de enfoques, no como explicación única de todas las relaciones.
+
+<a id="tv-ref-014"></a>
+- Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities* (4.ª ed.). SAGE Publications. ISBN 978-1-4522-4222-4. https://us.sagepub.com/en-us/nam/institutions-and-organizations/book237665
+
+  Síntesis de perspectivas institucionales y de dimensiones regulativas, normativas y cultural-cognitivas. Se utiliza como marco disciplinar para distinguir instituciones y organizaciones, no como clasificación universal adoptada por TGCV.
+
+<a id="tv-ref-015"></a>
+- Ostrom, E. (2005). *Understanding Institutional Diversity*. Princeton University Press. https://doi.org/10.1515/9781400831739
+
+  Presenta el marco de Análisis Institucional y Desarrollo (IAD) para examinar situaciones de acción, reglas y atributos comunitarios. Se utiliza como recurso analítico acotado, no como plantilla universal para cualquier sistema.
 
 ## Conjuntos de datos
 
