@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime, timezone
 import unittest
 
 from c10s_synthetic_components import ContractError
@@ -8,6 +9,7 @@ from c10s_direct_zt_dgp_sources import (
     DirectZTResourceSource, DirectZTOpportunitySource,
     DirectZTTransmissionSource, DirectZTSourceCoverage,
     DirectZTSourceConfiguration, materialize_direct_zt_sources,
+    build_direct_zt_cluster_roster,
 )
 
 
@@ -108,6 +110,26 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ContractError, "pre-exist"):
             materialize_direct_zt_sources(World(), self.config(opportunities=opportunities))
+
+
+    def test_authenticated_roster_is_built_from_exact_graph_partition(self):
+        world = World()
+        materialization = materialize_direct_zt_sources(world, self.config())
+        result = build_direct_zt_cluster_roster(
+            world, materialization,
+            issuer_id="C10S-DGP-TEST-ISSUER",
+            issuer_hmac_key=b"direct-z-t-test-key-not-for-production-2026",
+            issued_at="2025-12-01T00:00:00Z",
+            valid_until="2027-12-01T00:00:00Z",
+            as_of=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        )
+        self.assertEqual(result.roster.cross_cluster_isolation_status, "ESTABLISHED")
+        self.assertEqual(len(result.roster.clusters), 2)
+        self.assertEqual(
+            result.verification_report.status,
+            "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED",
+        )
+        self.assertEqual(result.roster.service_unit_ids, ("U1", "U2", "U3"))
 
     def test_k1_k6_must_cover_exactly_six_invariant_leaves(self):
         bad = self.unit_source("U1")
