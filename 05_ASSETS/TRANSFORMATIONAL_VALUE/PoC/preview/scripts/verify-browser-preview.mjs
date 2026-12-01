@@ -104,8 +104,8 @@ try {
             {
               id: "TV-DIA-002",
               anchor: lang === "es"
-                ? "Situación ficticia. Considera cinco transformaciones candidatas"
-                : "Fictional situation. Consider five candidate transformations"
+                ? "Considera cinco transformaciones candidatas"
+                : "Consider five candidate transformations"
             }
           ]
         : [];
