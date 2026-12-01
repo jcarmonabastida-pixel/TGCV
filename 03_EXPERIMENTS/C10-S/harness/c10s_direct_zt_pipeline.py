@@ -5,7 +5,7 @@ does not generate assignments, and does not run a scientific experiment.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from typing import Literal, Sequence
 
@@ -13,7 +13,6 @@ from c10s_functional_history import DirectZTTrajectoryPotential
 from c10s_synthetic_components import (
     ContractError,
     D2ReachGenerationConfig,
-    D2TrajectoryGenerationConfig,
     EvidenceStateSnapshot,
     ReachabilityResult,
     StructuralReachabilityEngine,
@@ -38,10 +37,11 @@ class DirectZTClusterAssignment:
     z_t: int
     p_c: float
     stratum_id: str
+    r_assign_fingerprint: str
 
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.replicate_id,
-                    self.interference_cluster_id, self.stratum_id)):
+                    self.interference_cluster_id, self.stratum_id, self.r_assign_fingerprint)):
             raise ContractError("direct Z_T assignment requires complete design, replicate, cluster and stratum identity")
         if not self.member_service_unit_ids or any(not item for item in self.member_service_unit_ids):
             raise ContractError("direct Z_T assignment requires nonempty cluster membership")
@@ -322,6 +322,13 @@ def evaluate_direct_zt_accessibility_pair(
     k7_evidence_z_t1: dict[str, DirectZTArmEntitlementEvidence],
 ) -> DirectZTAccessibilityPairResult:
     """Evaluate both potential intervention states using common K1-K6 and arm-specific K7."""
+    for transformation_id in design.u_tau:
+        left_k7 = k7_evidence_z_t0[transformation_id]
+        right_k7 = k7_evidence_z_t1[transformation_id]
+        if left_k7.status != "ABSENT_CONFIRMED" or right_k7.status != "PRESENT_VALID":
+            raise ContractError("primary direct Z_T intervention requires confirmed K7 absence in arm 0 and valid claim-only entitlement in arm 1")
+        if left_k7.opportunity_id != right_k7.opportunity_id:
+            raise ContractError("paired Z_T arms must reference the same pre-existing deployment opportunity")
     left = evaluate_direct_zt_accessibility(
         design, interference_cluster_id=interference_cluster_id, potential_arm=0,
         evidence_by_transformation=invariant_k1_k6_evidence,
@@ -420,20 +427,115 @@ def evaluate_direct_zt_reach(
     return potential
 
 
+@dataclass(frozen=True)
+class DirectZTTrajectoryGenerationConfig:
+    """Direct-Z_T-specific trajectory settings and common-randomness namespace."""
+
+    config_id: str
+    config_version: str
+    randomization_namespace: str
+    randomization_salt: str
+    selection_probability_by_target: tuple[tuple[str, float], ...]
+    route_selection_weight: tuple[tuple[str, float], ...]
+    route_execution_probability: tuple[tuple[str, float], ...]
+    step_execution_probability: tuple[tuple[str, float], ...]
+
+    def validate(self, reach_config: D2ReachGenerationConfig, design_id: str) -> None:
+        if not all((self.config_id, self.config_version, self.randomization_namespace,
+                    self.randomization_salt)):
+            raise ContractError("direct Z_T trajectory config identity and randomness namespace are mandatory")
+        if self.randomization_namespace != f"C10S-DIRECT-ZT:{design_id}:R_COMMON":
+            raise ContractError("direct Z_T trajectories require their own design-specific R_common namespace")
+        for rows, label in (
+            (self.selection_probability_by_target, "selection probability"),
+            (self.route_selection_weight, "route selection weight"),
+            (self.route_execution_probability, "route execution probability"),
+            (self.step_execution_probability, "step execution probability"),
+        ):
+            keys = [key for key, _ in rows]
+            if len(keys) != len(set(keys)) or any(not key for key in keys):
+                raise ContractError(f"direct Z_T {label} keys must be nonempty and unique")
+            if any(not math.isfinite(value) for _, value in rows):
+                raise ContractError(f"direct Z_T {label} values must be finite")
+        selection = dict(self.selection_probability_by_target)
+        weights = dict(self.route_selection_weight)
+        route_exec = dict(self.route_execution_probability)
+        step_exec = dict(self.step_execution_probability)
+        if set(selection) != set(reach_config.target_states):
+            raise ContractError("direct Z_T selection probabilities must cover the exact target universe")
+        if any(not 0 <= value <= 1 for value in selection.values()):
+            raise ContractError("direct Z_T selection probabilities must lie in [0,1]")
+        route_ids = {route.route_id for route in reach_config.route_templates}
+        if set(weights) != route_ids or set(route_exec) != route_ids:
+            raise ContractError("direct Z_T route weights/execution probabilities must cover exact route catalog")
+        if any(value <= 0 for value in weights.values()):
+            raise ContractError("direct Z_T route weights must be positive")
+        if any(not 0 <= value <= 1 for value in route_exec.values()):
+            raise ContractError("direct Z_T route execution probabilities must lie in [0,1]")
+        step_ids = {
+            step.transformation_id
+            for route in reach_config.route_templates for step in route.steps
+        }
+        if set(step_exec) != step_ids or any(not 0 <= value <= 1 for value in step_exec.values()):
+            raise ContractError("direct Z_T step execution probabilities must cover exact steps in [0,1]")
+
+
+def build_direct_zt_post_structural_snapshot(
+    baseline: StructuralSnapshot,
+    design: DirectZTDesignContract,
+    accessibility: DirectZTAccessibilityResult,
+    *,
+    potential_arm: int,
+    post_snapshot_id: str,
+) -> StructuralSnapshot:
+    """Project identified P_tau membership into only the accessibility field."""
+    baseline.validate()
+    design.validate()
+    accessibility.validate(design)
+    if baseline.potential_axis != "Z_T" or baseline.potential_z != potential_arm:
+        raise ContractError("direct Z_T post-snapshot requires matching baseline potential arm")
+    if potential_arm not in (0, 1) or not post_snapshot_id:
+        raise ContractError("direct Z_T post-snapshot requires arm 0/1 and a new snapshot identity")
+    if not accessibility.identified or accessibility.t_acc is None:
+        raise ContractError("unresolved P_tau evidence blocks structural accessibility snapshot construction")
+    transformations = {row.transformation_id: row for row in baseline.transformations}
+    if not set(design.u_tau).issubset(transformations):
+        raise ContractError("baseline structural catalog omits a member of bounded U_tau")
+    if any(transformations[item].accessible_state != 0 for item in design.u_tau):
+        raise ContractError("pre-Z focal transformations must be structurally inaccessible in the baseline")
+    accessible = set(accessibility.t_acc)
+    post_rows = tuple(
+        replace(
+            row,
+            snapshot_id=post_snapshot_id,
+            accessible_state=(1 if row.transformation_id in accessible else 0),
+        ) if row.transformation_id in design.u_tau
+        else replace(row, snapshot_id=post_snapshot_id)
+        for row in baseline.transformations
+    )
+    post = replace(
+        baseline,
+        snapshot_id=post_snapshot_id,
+        transformations=post_rows,
+    )
+    post.validate()
+    return post
+
+
 def evaluate_direct_zt_trajectory(
     *,
     key: DirectZTPotentialKey,
     reach_potential: DirectZTReachPotential,
     snapshot: StructuralSnapshot,
     reach_config: D2ReachGenerationConfig,
-    trajectory_config: D2TrajectoryGenerationConfig,
+    trajectory_config: DirectZTTrajectoryGenerationConfig,
     seed_commitment_sha256: str,
 ) -> DirectZTTrajectoryPotential:
     """Generate a Z_T trajectory using paired common draws, without implying execution."""
     key.validate()
     reach_potential.validate(snapshot)
     reach_config.validate()
-    trajectory_config.validate(reach_config)
+    trajectory_config.validate(reach_config, key.design_id)
     if not seed_commitment_sha256:
         raise ContractError("direct Z_T trajectory requires a seed commitment")
     if reach_potential.key != key:
