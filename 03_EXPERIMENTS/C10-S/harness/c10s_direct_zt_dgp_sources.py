@@ -8,13 +8,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import hashlib, hmac, json
+import hashlib, hmac, inspect, json
 from typing import Literal, Mapping
 
 from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
 from c10s_direct_zt_pipeline import (
     PTAU_BASELINE_CONDITION_IDS, DirectZTClusterRosterManifest,
-    DirectZTInterferenceCluster,
+    DirectZTInterferenceCluster, generate_direct_zt_deployment_cluster_potentials,
 )
 from c10s_direct_zt_isolation_evidence import (
     DGP_GRAPH_SCHEMA,
@@ -32,6 +32,37 @@ _RESOURCE_NODE_TYPES = frozenset({
 _RESOURCE_EDGE_TYPES = frozenset({
     "ALLOCATES_RESOURCE", "USES_RESOURCE", "CONSUMES_RESOURCE",
 })
+
+DIRECT_ZT_GENERATOR_DEPENDENCY_REF = (
+    "python-source:c10s_direct_zt_pipeline.generate_direct_zt_deployment_cluster_potentials"
+)
+DIRECT_ZT_SHARED_GENERATOR_STATES = (
+    "COMMON-REQUEST-ATTEMPT",
+    "CLUSTER-TRAJECTORY-COMPLETENESS",
+    "CLUSTER-INSTALL",
+    "CLUSTER-CONFIGURE",
+    "CLUSTER-ACTIVATE",
+    "CLUSTER-CONTROLLER-OPERATION",
+)
+
+
+def direct_zt_generator_dependency_fingerprint() -> tuple[str, str]:
+    """Fingerprint the exact executable deployment Generator dependency source."""
+    source = inspect.getsource(generate_direct_zt_deployment_cluster_potentials)
+    required = (
+        'draw("COMMON-REQUEST-ATTEMPT")',
+        "treatment_trajectories_complete",
+        'draw("CLUSTER-INSTALL")',
+        'draw("CLUSTER-CONFIGURE")',
+        'draw("CLUSTER-ACTIVATE")',
+        'draw("CLUSTER-CONTROLLER-OPERATION")',
+        'draw("SERVICE-CONTROLLER-ERROR", unit_id)',
+        "common_r_fingerprint_by_unit",
+        "enabled_state_by_unit",
+    )
+    if any(token not in source for token in required):
+        raise ContractError("direct Z_T Generator source no longer matches the declared dependency inventory")
+    return DIRECT_ZT_GENERATOR_DEPENDENCY_REF, hashlib.sha256(source.encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -238,6 +269,10 @@ class DirectZTSourceConfiguration:
         for row in self.transmissions:
             row.validate()
         self.coverage.validate()
+        expected_ref, expected_sha = direct_zt_generator_dependency_fingerprint()
+        if (self.coverage.generator_dependency_manifest_ref,
+                self.coverage.generator_dependency_manifest_sha256) != (expected_ref, expected_sha):
+            raise ContractError("source-coverage manifest must fingerprint the exact executable direct Z_T Generator")
 
 
 @dataclass(frozen=True)
@@ -284,6 +319,40 @@ def materialize_direct_zt_sources(
             service_unit_id=unit_id,
         ))
     for opportunity in sorted(config.opportunities, key=lambda row: row.opportunity_id):
+        # The executable deployment Generator has one cluster-shared request,
+        # trajectory-completeness gate and install/configure/activate/controller
+        # state. These mutable states are explicit U_G resources.
+        for state_id in DIRECT_ZT_SHARED_GENERATOR_STATES:
+            state_node_id = f"DGPSTATE::{opportunity.opportunity_id}::{state_id}"
+            nodes.append(DGPInterferenceNode(
+                node_id=state_node_id, node_type="MUTABLE_STATE",
+                resource_class=f"DIRECT_ZT_GENERATOR::{state_id}",
+                interference_relevant=True, rivality=True,
+            ))
+            for unit_id in opportunity.service_unit_ids:
+                edges.append(DGPInterferenceEdge(
+                    edge_id=f"EDGE::{unit_id}::{state_node_id}",
+                    source_node_id=f"UNIT::{unit_id}", target_node_id=state_node_id,
+                    relation_type="USES_RESOURCE", resource_allocation=True,
+                    active_from=config.interference_window_start,
+                    active_until=config.interference_window_end,
+                ))
+        # Common random numbers correlate paired potential outcomes; they are
+        # recorded as a shared immutable input, not treated as interference.
+        common_r_node_id = f"COMMON-R::{opportunity.opportunity_id}"
+        nodes.append(DGPInterferenceNode(
+            node_id=common_r_node_id, node_type="RESOURCE",
+            resource_class="DIRECT_ZT_COMMON_RANDOM_STREAM",
+            interference_relevant=False, rivality=False,
+        ))
+        for unit_id in opportunity.service_unit_ids:
+            edges.append(DGPInterferenceEdge(
+                edge_id=f"EDGE::{unit_id}::{common_r_node_id}",
+                source_node_id=f"UNIT::{unit_id}", target_node_id=common_r_node_id,
+                relation_type="USES_RESOURCE", resource_allocation=True,
+                active_from=config.interference_window_start,
+                active_until=config.interference_window_end,
+            ))
         node_id = f"OPPORTUNITY::{opportunity.opportunity_id}"
         nodes.append(DGPInterferenceNode(
             node_id=node_id, node_type="DEPLOYMENT_OPPORTUNITY",
@@ -299,6 +368,22 @@ def materialize_direct_zt_sources(
                 active_from=config.interference_window_start,
                 active_until=config.interference_window_end,
             ))
+    # Controller-error draws are service-unit-specific, so they are
+    # represented explicitly but do not merge otherwise separate units.
+    for unit_id in unit_ids:
+        error_node_id = f"DGPSTATE::{unit_id}::SERVICE-CONTROLLER-ERROR"
+        nodes.append(DGPInterferenceNode(
+            node_id=error_node_id, node_type="MUTABLE_STATE",
+            resource_class="DIRECT_ZT_GENERATOR::SERVICE-CONTROLLER-ERROR",
+            interference_relevant=False, rivality=False,
+        ))
+        edges.append(DGPInterferenceEdge(
+            edge_id=f"EDGE::{unit_id}::{error_node_id}",
+            source_node_id=f"UNIT::{unit_id}", target_node_id=error_node_id,
+            relation_type="USES_RESOURCE", resource_allocation=True,
+            active_from=config.interference_window_start,
+            active_until=config.interference_window_end,
+        ))
     for resource in sorted(config.resources, key=lambda row: row.resource_id):
         node_id = f"RESOURCE::{resource.resource_id}"
         nodes.append(DGPInterferenceNode(
