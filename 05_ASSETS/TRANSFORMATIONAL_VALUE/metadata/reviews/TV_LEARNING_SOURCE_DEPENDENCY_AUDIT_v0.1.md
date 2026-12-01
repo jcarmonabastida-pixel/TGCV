@@ -153,3 +153,16 @@ The investigation is recorded in [TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md](TV_CH_04
 The findings narrow, but do not eliminate, the Chapter 4 gaps: structured data quality is supported but broader knowledge conditions remain open; organizational/interorganizational arrangements are supported within scope but not a universal social/institutional taxonomy; complementarity is supported as a cautious external concept but not as a universal or TGCV-specific law.
 
 **Status:** Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. No manuscript, Core, TOC or glossary amendment was made.
+
+
+## 11. Chapter 4 source, glossary and diagram verification
+
+The verification record is [TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md](TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md).
+
+NASA TV-REF-009 has verified printed-page locators for stakeholder expectations (§4.1.1.2.2, pp. 55–56), enabling systems and interfaces (§4.1.2, pp. 62–63), technical requirements (§4.2, pp. 63–72), requirements management (§6.2, pp. 150–155) and interface management (§6.3, pp. 156–159). The primary interface-management reference is pp. 156–159, not the previously suggested pp. 64–65.
+
+INCOSE TV-REF-008 publisher contents confirm relevant section numbers, but full-text arguments and page numbers remain unverified. Existing glossary terms TV-TERM-007, 008 and 012–016 should be reused; their glossary entries remain draft. TV-DIA-002 is already used in Chapter 1 and remains a draft asset; Chapter 4 should cross-reference it rather than duplicate it by default.
+
+The review also identifies substantial Chapter 1/4 content overlap. Chapter 4 must add analytical depth on conditions, dependencies, interfaces and constraints relative to candidate transformations, rather than repeat Chapter 1's introductory explanations.
+
+**Status:** source/asset verification is complete, but Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** pending author approval of the chapter boundary and exercise/asset decisions.
