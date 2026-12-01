@@ -43,49 +43,106 @@ Finally, we will examine how changing conditions may alter the set of accessible
 
 ## 4.1 Necessary, enabling and limiting conditions
 
-To analyse whether a candidate transformation is within a system's reach, we first need to specify which conditions matter for that transformation and for the configuration and context being considered. It is not enough to list factors in the environment: we need to explain the role each one plays in the assessment.
+An accessibility assessment does not end when a candidate transformation has been identified or when circumstances that appear relevant to it have been listed. The task is to determine **what role each condition plays in satisfying the accessibility criterion defined for a particular system, configuration and context**. The same circumstance may be decisive in one case and secondary or irrelevant in another.
 
-As an analytical distinction, we can examine three roles:
+The distinctions between necessary, enabling and limiting conditions are used here as analytical instruments. They do not form a universal or mutually exclusive classification. Their usefulness depends on whether each attribution can be justified in relation to the transformation being examined and the assumptions that have been declared.
 
-- **A necessary condition** must be satisfied for the transformation to be admissible under the specified conditions and assumptions. If it is not satisfied, the accessibility predicate defined for that case is not met.
-- **An enabling condition** contributes to making the transformation admissible. Its presence may facilitate or make it possible to satisfy other conditions, but it does not by itself demonstrate that the transformation is accessible.
-- **A limiting condition** restricts the circumstances, configurations or alternatives under which the transformation may be admissible. It may reduce the set of transformations considered or delimit when a particular transformation is within the system's reach.
+### Determining the role of a condition
 
-These roles do not constitute a universal, mutually exclusive classification. The same condition may play different roles depending on the system, transformation and context. Permission, for example, may be necessary for an inspection in a particular facility, while in another context it may be an enabling condition or may not be relevant. Similarly, a time limit may exclude a transformation that requires more time than is available without necessarily excluding other ways of carrying out the task.
+Rather than assigning a label by intuition, analyse a condition through distinct questions:
 
-The TGCV formulation locates accessibility in relation to the system's state or configuration and the specified conditions and limits: (T_{acc}=F(S,C,L)). Assessing a candidate transformation also requires an explicit predicate for the case under consideration, such as (P_\tau(S,C,L)). This formulation helps keep the question bounded: it is not whether a transformation would be desirable in the abstract, but whether it satisfies the accessibility criteria defined for that system and those conditions. [TGCV Core, §2]
+- **Test of necessity.** If the condition is not satisfied, does the accessibility criterion established for this transformation and configuration cease to be met? The answer must be supported by the criterion and the assumptions of the case, not merely by the condition appearing important.
+- **Enabling contribution.** How does the condition contribute to satisfying the criterion or make it possible to satisfy other conditions? Identify that specific contribution and establish what else is still required. A condition that facilitates a transformation is not thereby sufficient.
+- **Limiting scope.** Which configurations, circumstances, procedures or alternatives are excluded or restricted by the condition? Describe the limitation relative to a defined scope; do not generalise beyond it.
 
-This distinction also prevents accessibility from being confused with selection or execution. A condition may be necessary for a transformation to be admissible, but satisfying it does not imply that anyone will select or execute the transformation. Conversely, the fact that a transformation has been executed does not justify retrospectively reconstructing a universal list of necessary conditions: the assessment must specify the system, context, transformation and criteria applied.
+These questions require us to distinguish the absence of a condition, a lack of evidence about it and the existence of an alternative. If it is not known whether a condition is satisfied, it cannot automatically be treated as unsatisfied. And if a condition is not met for one particular procedure, another configuration or procedure may still provide a different basis for assessing the transformation.
 
-**Illustrative example.** Imagine that a team must inspect a specific section of pipe using a remote device. For the configuration being examined, permission to enter the facility might be a necessary condition; having a compatible device and qualified personnel might help enable the transformation; and a two-hour operating window might limit the alternatives if the procedure requires more time. These labels depend on the assumptions of the example: if the procedure, system or context changes, the role of each condition may also change.
+The TGCV formulation locates the analysis in relation to the system's state or configuration and the specified conditions and limits: (T_{acc}=F(S,C,L)). For a candidate transformation, the criterion must be expressed through a predicate defined for the case, such as (P_\tau(S,C,L)). The formulation does not itself provide a list of conditions. It requires us to make explicit which conditions are considered relevant, how they relate to the criterion and under which assumptions they are assessed. [TGCV Core, §2]
 
-The *NASA Systems Engineering Handbook* provides an example of analysing project expectations and bounds that includes resources, time, performance objectives, operational constraints and organisational needs (§4.1.1.2.2, pp. 55–56). It is a systems-engineering practice reference that helps contextualise the analysis; it does not establish TGCV's distinction or a universal taxonomy of conditions. [TV-REF-009]
+### Applying the distinctions without creating a taxonomy
 
-When assessing a transformation, it is therefore useful to record not only the condition identified, but also why it is considered necessary, enabling or limiting, for which configuration and under which assumptions. If the available evidence does not allow us to determine its role, the appropriate conclusion may be that accessibility has not been identified, rather than that the transformation is impossible.
+Consider a team that must remotely inspect a particular section of pipe. For the selected procedure, authorisation to access the facility might be necessary; having a compatible device might contribute to enabling the inspection; and a two-hour operating window might limit the admissible procedures. These attributions are not universal properties of those elements. They depend, among other things, on the procedure, the technical configuration and the applicable access rules.
+
+The analysis should make the reasoning explicit. For example:
+
+| Case element | Analytical question | What needs to be justified |
+|---|---|---|
+| Access authorisation | Does its absence prevent the criterion from being met for the selected procedure? | Why no authorised alternative route exists within the defined scope. |
+| Compatible device | What contribution does it make, and what other conditions does it require? | Compatibility, operational readiness and additional necessary contributions; its mere presence is not enough. |
+| Operating window | Which procedures or configurations does it restrict? | Required duration and which alternatives are excluded or remain available. |
+
+The table does not resolve the case by itself. It makes the claims that need to be examined visible and prevents a label from replacing justification. If the procedure or configuration changes, the role of each condition must be reassessed.
+
+The *NASA Systems Engineering Handbook* provides systems-engineering context for analysing project expectations and bounds, including resources, time, performance objectives, operational constraints and organisational needs (§4.1.1.2.2, pp. 55–56). This reference supports the practice of making and managing bounds explicit in an engineering context; it does not establish TGCV's distinctions or a universal classification of conditions. [TV-REF-009]
+
+### Recording conclusions and limits
+
+A useful assessment records:
+
+1. the candidate transformation and configuration being assessed;
+2. the accessibility criterion and assumptions applied;
+3. the role attributed to each condition and the corresponding justification;
+4. the available evidence, uncertainties and alternatives considered;
+5. the precise scope of the conclusion.
+
+This prevents a condition necessary for one procedure from being treated as necessary for every way of performing the transformation, or a local limitation from being turned into a general impossibility. Where the evidence does not establish whether the criterion is satisfied, the conclusion may be that accessibility has not been identified. This expresses a limit of the assessment; it does not demonstrate that the transformation is impossible.
+
+This section concerns the assessment of admissibility conditions. It does not decide which transformation is preferable, prescribe its selection or execution, or anticipate its outcomes. A more focused treatment of constraints, bottlenecks and competing requirements is provided in Section 4.6; changes in conditions and their possible effects on the accessible set are revisited in Section 4.8.
 
 
 ## 4.2 Resources, capabilities and dependencies
 
-A transformation may require elements, aptitudes and contributions that are not concentrated in a single component of the system. To assess its accessibility, we need to examine how resources, capabilities and dependencies are involved, without treating them as interchangeable concepts.
+Having specified the role of conditions, the analysis must examine **how the contributions required by a transformation are assembled and made available**. In many cases, these contributions are not concentrated in a single system component: they may be distributed across equipment, people, functions, facilities, services and external systems. Identifying resources or attributing a capability to the system is therefore not enough to conclude that a transformation is accessible.
 
-A **resource** is an element that may be available or potentially mobilised for an activity or transformation: for example, equipment, materials, time, energy, information, facilities or services. Identifying a resource does not demonstrate that it can be used in the particular case. It may physically exist and yet be inaccessible, located elsewhere, inoperative or impossible to mobilise within the relevant temporal and organisational conditions.
+### From existence to an available contribution
 
-A **capability** expresses the aptitude of a system—or of one of its components, where the analysis defines that boundary—to perform a class of transformation or activity. It should not be inferred automatically from the possession of resources. Equipment may be available without the system having the configuration, personnel, knowledge or operating conditions required to use it for the transformation being examined. Likewise, naming a capability does not demonstrate that it is sufficient to satisfy all the requirements of a particular transformation. The book's terminology distinguishes system capability from resources and observed performance; here we apply that distinction to the accessibility analysis. [TV-TERM-007]
+Several questions that are often taken for granted need to be kept separate:
 
-By **effective availability**, this analysis means that the relevant resource or capability can actually be used in the specified configuration and context. It is not enough for it to exist or appear in an inventory: access, allocation, operational condition, compatibility and timing must also be considered. This expression describes a contextual assessment, not a new universal property or a guarantee of execution.
+- **Existence or possession:** the element is present, belongs to the system or can be identified in its inventory.
+- **Access and allocation:** the system can obtain it for the transformation being examined, at the relevant place and time.
+- **Condition and compatibility:** it is operational and compatible with the configuration, environment and procedure under consideration.
+- **Opportunity for use:** it can be mobilised within the applicable time window and organisational conditions.
+- **Sufficient contribution in combination:** together with the other necessary contributions, it enables the accessibility criterion defined for the transformation to be met.
 
-A **dependency** indicates that a transformation, or one of the capabilities it requires, relies on another element, function, actor, service or system. It may be internal or cross the boundary of the system under consideration. Identifying it prompts questions about what is required from that internal or external element, under what conditions its contribution can be obtained, and what alternatives may exist. A dependency, however, is not automatically a necessary condition and does not by itself mean that the transformation is blocked: its role depends on the configuration, the transformation and whether the dependency can be substituted, avoided or satisfied in another way. [TV-TERM-008]
+These checks are not a universal scale and do not guarantee that the transformation will be executed. They help establish what is known about each element's contribution and what remains to be verified.
 
-These distinctions help separate four questions that are often conflated:
+Capability must be analysed in relation to the system and the boundary selected for the analysis. A capability attributed to one component cannot automatically be transferred to the system as a whole: we must establish which other functions, resources and conditions allow that aptitude to contribute to the transformation. Similarly, the fact that the system has performed similar activities before does not demonstrate, without examining the current configuration and conditions, that the capability is available in the present case. The canonical definition of system capability remains in the glossary; the concern here is how its contribution is substantiated and brought together in an accessibility assessment. [TV-TERM-007]
 
-1. Does the resource or capability exist?
-2. Is it effectively available to the system in the context being considered?
-3. Is it relevant and sufficient for the candidate transformation, or must it be combined with other elements?
-4. Does its availability depend on other components, actors or systems and, if so, under what conditions?
+### Analysing dependencies
 
-**Illustrative example.** In a remote inspection of a specific section of pipe, the inspection device may exist and be physically available but not be calibrated for the pipe's diameter or conditions. The team may have general experience but lack the specific qualification required to operate that device. The capability for remote inspection will therefore depend on the combined configuration: a compatible and operational device, qualified personnel, a suitable procedure and the ability to transfer images to the analysis platform. The latter may depend on a communications service or an external provider. The presence of each resource separately does not demonstrate that the system, in its current configuration, can perform the transformation.
+Dependency analysis begins by identifying what contribution is required and where it resides. A dependency may remain within the boundary of the system under consideration or cross it—for example, when a supplier, shared infrastructure, external authority or communications service is involved.
 
-The *NASA Systems Engineering Handbook* recommends identifying external and enabling systems, as well as the physical and functional interfaces relevant to the system of interest (§4.1.2, pp. 62–63). Its treatment of requirements definition and decomposition (§4.2.1, pp. 63–72) provides further context for examining how functions and conditions are distributed across system elements. These references support systems-engineering practices; they do not establish a universal ontology of resources or dependencies, nor do they demonstrate that every dependency is necessary or sufficient. [TV-REF-009]
+For each dependency, consider:
 
-The conclusion of the analysis should be proportionate to what is known. A dependency may be identified while its availability remains unconfirmed; in that case, accessibility may remain unidentified. It may also be concluded that a particular configuration does not satisfy a specified condition, without generalising that conclusion to other configurations or alternatives. Acquiring a resource, adding a capability or resolving a dependency could modify accessibility conditions, but none of these actions alone guarantees a change in (T_{acc}): the effect must be assessed for the relevant transformation and configuration.
+1. **Object of the dependency:** which element, function, service, decision or contribution is required.
+2. **Relation to the transformation:** which part of the procedure or which capability relies on that contribution.
+3. **Conditions of availability:** who can provide it, with what authorisation, capacity, lead time and operating conditions.
+4. **Consequence of its absence:** which part of the accessibility criterion would no longer be satisfied if it were unavailable.
+5. **Alternatives:** whether it can be substituted, avoided or provided through another configuration or procedure.
 
+A dependency is not necessarily a blockage or a necessary condition in every case. Its indispensable character can be justified only after examining the alternatives within the declared scope. Nor is it enough to draw a connection between two components: we must specify what is exchanged or contributed, under what conditions and why that contribution matters to the transformation.
+
+### Example: remote inspection of a pipe section
+
+Suppose a team must remotely inspect a section of pipe. The inspection device is a resource, but its physical presence does not establish that it can be used: it must be compatible with the pipe's diameter and conditions, calibrated, operational and available during the required window. Personnel may have general experience, but the analysis must establish whether they have the relevant qualification and operational capability for that device and procedure.
+
+The inspection may also depend on contributions that cross the maintenance team's system boundary. Access authorisation may rest with the facility operator; image transmission may require a network or external service; and analysis may depend on a platform managed by another provider. In each case, identify the specific contribution and its conditions rather than assuming that a contractual or technical connection guarantees its availability.
+
+| Contribution | What must be checked | Possible dependency or alternative |
+|---|---|---|
+| Inspection device | Compatibility, calibration, operational condition, location and time availability | Another device or procedure might replace it, if it satisfies the criterion. |
+| Personnel | Qualification and ability to operate the device and follow the procedure | Training, specialist support or an alternative team might change the configuration. |
+| Facility access | Applicable authorisation and access window | Another window or authorisation may change the conditions of the case. |
+| Image transfer and analysis | Connectivity, format, platform and service availability | Local storage, another channel or an alternative platform might avoid a particular dependency. |
+
+The table identifies issues to investigate; it does not claim that the proposed alternatives are available or equivalent. Their viability must be assessed in the particular case.
+
+The *NASA Systems Engineering Handbook* recommends identifying external and enabling systems, as well as the physical and functional interfaces relevant to the system of interest (§4.1.2, pp. 62–63). Its treatment of systems integration provides further context for examining how contributions from different elements are coordinated and integrated (§6.3, pp. 156–159). These practices support the identification and management of contributions and interfaces; they do not establish a universal ontology of resources or dependencies, nor demonstrate that every dependency is indispensable. [TV-REF-009]
+
+### Drawing conclusions within the evidence available
+
+The result should state which contributions are confirmed, which are unavailable, which have not been verified and which alternatives have been examined. If a relevant contribution is unconfirmed, accessibility may remain unidentified; a lack of information must not be turned into a claim of impossibility. If a configuration does not satisfy the criterion, the conclusion must remain limited to that configuration and the declared conditions.
+
+Acquiring a resource, adding a capability or changing a dependency may alter the conditions under which a transformation is assessed. However, none of these actions alone guarantees a change in the set of accessible transformations: the criterion must be reassessed for the new configuration. Nor can they establish that the transformation will be selected, executed or produce a particular outcome.
+
+This analysis prepares the way for the following sections: the information and knowledge needed to assess and use these contributions (4.3), relations among actors and organisations (4.4), and interfaces, coordination and interdependence (4.5).
