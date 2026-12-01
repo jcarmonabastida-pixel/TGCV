@@ -1,0 +1,70 @@
+import { chromium } from "playwright";
+
+const baseUrl = "http://127.0.0.1:4321";
+const chapters = [
+  ["es", "chapter-01", 9],
+  ["es", "chapter-02", 9],
+  ["es", "chapter-03", 10],
+  ["en", "chapter-01", 9],
+  ["en", "chapter-02", 9],
+  ["en", "chapter-03", 10]
+];
+
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  for (const [lang, chapter, expectedSections] of chapters) {
+    const url = `${baseUrl}/${lang}/${chapter}/`;
+    const response = await page.goto(url, { waitUntil: "networkidle" });
+    if (!response?.ok()) throw new Error(`Chapter route failed: ${url} (${response?.status()})`);
+
+    const index = page.locator("nav.chapter-index");
+    if (await index.count() !== 1) throw new Error(`Chapter index missing or duplicated: ${url}`);
+
+    const links = index.locator("a");
+    const count = await links.count();
+    if (count !== expectedSections) {
+      throw new Error(`Expected ${expectedSections} section links on ${url}; found ${count}`);
+    }
+
+    const invalidAnchors = await links.evaluateAll((items) =>
+      items.filter((item) => {
+        const target = decodeURIComponent(item.getAttribute("href") || "").replace(/^#/, "");
+        return !target || !document.getElementById(target);
+      }).map((item) => item.textContent?.trim())
+    );
+    if (invalidAnchors.length) {
+      throw new Error(`Broken section anchors on ${url}: ${invalidAnchors.join(" | ")}`);
+    }
+
+    const labels = await links.allTextContents();
+    if (!labels.every((label) => /^\\s*\\d+\\.\\d+\\./.test(label))) {
+      throw new Error(`Non-numbered section entry on ${url}: ${labels.join(" | ")}`);
+    }
+
+    const chapterHeading = await index.locator("h2").textContent();
+    if (!chapterHeading?.trim().startsWith(chapter.slice(-2).replace(/^0/, "") + ".")) {
+      throw new Error(`Chapter number missing from index heading on ${url}: ${chapterHeading}`);
+    }
+  }
+
+  const references = await page.request.get(`${baseUrl}/references/references.yml`);
+  if (!references.ok()) throw new Error(`References YAML returned HTTP ${references.status()}`);
+  const yaml = await references.text();
+  if (!yaml.trim() || !yaml.includes("references:")) {
+    throw new Error("References YAML response is empty or does not contain the expected registry root.");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseUrl}/es/chapter-01/`, { waitUntil: "networkidle" });
+  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  if (mobileOverflow) throw new Error("Mobile chapter page has horizontal viewport overflow.");
+
+  if (errors.length) throw new Error(`Browser page errors: ${errors.join(" | ")}`);
+  console.log("PASS: six bilingual chapter pages render the numbered sidebar index; all section anchors resolve; references YAML responds; mobile viewport has no horizontal overflow.");
+} finally {
+  await browser.close();
+}
