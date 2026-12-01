@@ -402,3 +402,75 @@ For the primary positive-support `q_X), K1–K6 are established TRUE in the shar
 - `P_tau_evaluation_status=UNRESOLVED` → no membership value is materialized; the direct accessibility snapshot is blocked for that potential.
 
 Do not encode unresolved P_tau evidence as `accessible_state="?"` for `TAU-FOCAL`. The existing Reach engine may legitimately carry UNKNOWN for downstream applicability, relation, resource or enumeration states; that is distinct from the binary T_acc membership input. The direct Reach adapter may be invoked only with determinate 0/1 accessibility membership.
+
+
+## 2.10 Minimal typed evidence-source contract for K1–K7
+
+**Purpose:** convert the semantic leaves into a minimum auditable synthetic-world input contract without pretending that the current harness already contains these objects. The record names below are proposed types, not existing Python classes, real-world integrations, observed data, or approved schema freeze.
+
+### 2.10.1 Shared evidence envelope
+
+Every K-leaf evidence record must reference one immutable envelope with:
+
+| Field | Required meaning |
+|---|---|
+| `evidence_id`, `evidence_type`, `schema_version` | Stable identity, typed assertion and schema version |
+| `subject_ref`, `object_ref`, `scope_ref` | Exact subject/object and bounded scope of the assertion |
+| `issuer_id`, `issuer_role`, `authority_rule_id/version` | Synthetic authority identity, role and rule under which it can assert this fact |
+| `issued_at`, `valid_from`, `valid_until`, `as_of_cutoff` | Exact event/validity times and the evidence-completeness cutoff |
+| `evidence_state` | `ESTABLISHED_TRUE / ESTABLISHED_FALSE / UNRESOLVED` |
+| `source_record_refs`, `source_snapshot_digest` | Immutable supporting records and exact snapshot digest |
+| `completeness_scope`, `completeness_attestation` | What the source searched/covers and how completeness is established |
+| `rule_id/version`, `adjudication_digest` | Frozen deterministic truth rule and reproducible result digest |
+
+An evidence envelope is admissible only if issuer authority, scope, validity, source completeness and provenance all validate. A missing record, empty query result, expired source, incomplete inventory or digest mismatch is UNRESOLVED unless an authoritative closed-world rule establishes a FALSE assertion.
+
+The synthetic DGP may instantiate these authorities and records as deterministic synthetic inputs. It must not infer them from `Z_T`, `P_tau`, Reach, trajectory, deployment success, EventHistory, B1 or V_CONT. These are structural/evidence inputs to the experiment, not S3 observations. Any later Analyzer-facing observation of them remains subject to Gate 131 and the truth/evidence firewall.
+
+### 2.10.2 Minimum typed evidence objects and leaf rules
+
+| Leaf | Proposed typed source object | Minimum payload and authoritative source | TRUE rule | FALSE rule / unresolved boundary |
+|---|---|---|---|---|
+| K1 | `TargetPackageIdentityEvidence` | Frozen `TAU-FOCAL` transformation card; target service registry record; package identity/version and operation-to-target/boundary binding | Exact candidate, package, target, service, boundary and operation identities match the frozen card | Authoritative identity/boundary mismatch → FALSE; incomplete registry/card binding → UNRESOLVED |
+| K2 | `EligibleSourceStateEvidence` | Pre-Z service-state snapshot plus complete package/capability inventory for the target | Service exists; focal package is absent, inactive and not already providing the focal capability at baseline | Authoritative evidence of service absence or pre-existing focal package/capability → FALSE; incomplete inventory or unknown service state → UNRESOLVED |
+| K3 | `CompatibilityDependencyEvidence` | Versioned compatibility assessment; package target constraints; dependency lock/manifest; interface and API/schema version records | All required package-target compatibility, dependencies, interfaces and version constraints are satisfied at the frozen baseline | Any authoritative incompatible/missing required dependency/interface → FALSE; incomplete dependency closure or unresolved version → UNRESOLVED |
+| K4 | `InstallationAuthorizationEvidence` | Pre-Z identity/access authority decision for the fixed principal/agent, operation set and target scope; role/policy/credential references | Same valid install/configure/activate authorization is established before assignment in both arms | Authoritative denial/revocation → FALSE; absent/incomplete authorization evidence → UNRESOLVED. Primary q_X requires TRUE |
+| K5 | `ArtifactIntegrityEvidence` | Exact package artifact digest; signature; signer identity; trust-root/key status; verification rule and timestamp | Artifact digest matches K1 package version and signature verifies under the frozen trusted issuer/key policy | Authoritative digest/signature/trust failure → FALSE; missing signature, unavailable trust status or incomplete chain → UNRESOLVED |
+| K6 | `ConfigurationPrerequisiteEvidence` | Pre-deployment target configuration snapshot; versioned schema/API/configuration prerequisite manifest; deterministic compatibility checks | All declared pre-deployment configuration/schema/API prerequisites are satisfied without changing the target | Any authoritative unmet prerequisite → FALSE; incomplete config snapshot or unknown prerequisite → UNRESOLVED |
+| K7 | `DeploymentEntitlementEvidence` plus `OpportunityRegistrySnapshot` | Separate scheduler entitlement authority; token registry; pre-existing opportunity identity/owner/window; exact claim-only token scope | Arm-specific valid, signed, unexpired, non-transferable token matches the exact package/target/opportunity/window and is claim-only | Authoritative complete registry establishes no valid token, or a token is authoritatively invalid/mis-scoped → FALSE; incomplete registry/scope/issuer evidence → UNRESOLVED |
+
+### 2.10.3 Canonical record nesting and source ownership
+
+Use one minimal record family rather than seven independent subsystems:
+
+- `DirectZTUnitBaselineEvidence`: immutable pre-Z record owning K1–K6 evidence references, candidate-card reference, target/service identity, common opportunity and resource manifests, common claim-request schedule and `R_common` identity.
+- `DirectZTArmEntitlementEvidence`: one arm-specific K7 evidence reference and the corresponding authoritative registry snapshot; it contains no install privilege, role or resource allocation.
+- `DirectZTPredicateEvidenceBundle`: references the shared baseline bundle and one arm entitlement bundle, then stores the seven adjudicated leaf states, evidence references, rule version, candidate guard and predicate digest.
+- `DirectZTAssignmentRecord`: separately stores realized randomization `z_t` and `R_assign`; it is not an input to the predicate evaluator.
+
+K1–K6 evidence IDs and digests must be byte-identical across the two potential records. Only K7 entitlement evidence may differ before the predicate evaluation. The opportunity, scheduler, agent, request schedule, resource/allocation manifest, principal, K4 authorization, package artifact and all baseline clocks remain shared.
+
+### 2.10.4 Positive-support q_X preflight
+
+A unit may enter the frozen primary positive-support `q_X` only from pre-assignment evidence that K1–K6 are each established TRUE, the candidate guard is valid, the opportunity is pre-existing and the randomization unit matches its non-rival allocation/interference unit. This is a pre-treatment design-support rule; it is not a Need_preZ filter.
+
+For each such unit, both potential entitlement evidence records must be constructible under the same frozen opportunity:
+- arm 0: authoritative complete registry snapshot establishes no valid claim entitlement (K7 FALSE);
+- arm 1: the separate scheduler authority issues and verifies the exact claim-only entitlement (K7 TRUE).
+
+If either arm's evidence cannot be established, the unit fails structural preflight before assignment. Do not alter q_X after observing downstream outcomes. The intended predicate pair is then binary and determinate: `P_tau(0)=0`, `P_tau(1)=1`, with corresponding binary `T_acc) membership. This is a design target, not a result already established in source.
+
+### 2.10.5 K3/K6 and K4/K7 non-overlap tests
+
+- K3 answers whether the package and target can technically work together; K6 answers whether this target's pre-deployment configuration state satisfies the package's declared prerequisites. A dependency/API requirement may be referenced by both only if its canonical owner is assigned once and no prerequisite is double-counted.
+- K4 answers whether the fixed principal may install/configure/activate; K7 answers whether the package may claim the one opportunity. The K7 issuer cannot issue K4 credentials, and the installer must re-check K4 independently after claim acceptance.
+- K5 verifies the artifact and trust chain; K1 identifies which artifact is intended. A matching name or digest alone does not establish signature integrity.
+- K2 establishes the source state before intervention; it must not be inferred from a failed deployment attempt.
+
+### 2.10.6 Implementation boundary
+
+Current inspected C10-S source does not contain these typed evidence objects, authority namespaces, completeness attestations, or independent truth evaluators. Existing structural atoms, generic digests, route predicates, PROFILE identity and EventHistory provenance are not substitutes for them.
+
+**Disposition:** `MINIMAL_TYPED_EVIDENCE_CONTRACT_PROPOSED / K1_K7_DOMAIN_SOURCE_OBJECTS_NOT_IMPLEMENTED / PRIMARY_QX_PREFLIGHT_RULE_SPECIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No Python classes, schema freeze, validators, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution are authorized or performed by this section.
