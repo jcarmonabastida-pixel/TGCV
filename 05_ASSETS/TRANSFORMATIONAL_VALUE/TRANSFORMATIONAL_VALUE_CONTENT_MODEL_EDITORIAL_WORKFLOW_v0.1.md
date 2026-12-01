@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.14  
+**Version:** 0.15  
 **Date:** 2026-12-01  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -828,8 +828,8 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 ### 24.5 Definitions and conceptual introductions
 
 - Do not avoid definitions merely to prevent repetition. A concept must be defined or explicitly clarified when it has not been adequately introduced in the preceding chapters, or when the Master Architecture, Detailed TOC, Content Model, section source map or an approved editorial decision requires a definition or analytical distinction in the current unit.
-- Before drafting, check how the concept was treated in the preceding chapters and in the governing editorial documents. If it is already adequately defined, refer back to it and explain only what the current analysis newly requires.
-- Distinguish among a **canonical conceptual definition**, a **chapter-level explanation**, and an **operational or analytical definition for a particular assessment**. State the intended scope so that a local explanation is not mistaken for a new universal definition or formal TGCV primitive.
+- Before drafting, check how the concept was treated in the preceding chapters and in the governing editorial documents. If it is already adequately defined, do not repeat its definition: link its first substantive occurrence in the current unit to the canonical glossary entry, where one exists, and cross-reference the earlier chapter section when that helps the reader recover its introduction or application. If no glossary entry exists, link to the earlier explanation rather than creating a duplicate definition.
+- Distinguish among a **canonical conceptual definition**, a **chapter-level explanation**, and an **operational or analytical definition for a particular assessment**. State the intended scope so that a local explanation is not mistaken for a new universal definition or formal TGCV primitive. An operational discussion may identify dimensions, evidence or questions relevant to the current analysis without redefining the underlying term.
 - Where a definition is needed to make an argument, distinction, example or exercise intelligible, provide it at the point of use, even if a related concept has appeared earlier. The new explanation should add the required precision rather than repeat material without purpose.
 - Do not create a new canonical glossary term or alter an existing canonical definition merely because a chapter needs a working explanation. Follow the terminology governance and record any genuinely necessary change separately.
 - Apply the same definitional scope and qualifications in Spanish and English. Each version must be natural in its own language and conceptually equivalent.
@@ -838,3 +838,4 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 
 - **v0.13 — 2026-12-01:** Formalises mandatory parallel Spanish–English drafting and approval, unit-by-unit progression, cross-language conceptual-equivalence review, coordinated persistence, and immediate application to Chapter 4.
 - **v0.14 — 2026-12-01:** Establishes a positive definition policy: introduce or clarify concepts when required by prior-chapter coverage or governing architecture and content specifications; distinguish canonical, explanatory and operational definitions; preserve bilingual equivalence and terminology governance.
+- **v0.15 — 2026-12-01:** Clarifies that previously defined concepts should be linked to their glossary entry and/or earlier chapter explanation rather than redefined; permits focused operational analysis without repeating canonical definitions.
