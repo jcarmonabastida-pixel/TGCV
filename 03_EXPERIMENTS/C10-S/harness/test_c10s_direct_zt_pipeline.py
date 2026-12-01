@@ -179,12 +179,14 @@ class DirectZTPipelineTests(unittest.TestCase):
         assignment = DirectZTClusterAssignment(
             "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
             ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "d" * 64,
+            "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "e" * 64, "f" * 64,
         )
         assignment.validate()
         with self.assertRaises(ContractError):
             DirectZTClusterAssignment(
                 "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
                 ("SERVICE-1", "SERVICE-2"), 1, 1.0, "STRATUM-1", "d" * 64,
+                "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "e" * 64, "f" * 64,
             ).validate()
 
 
