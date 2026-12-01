@@ -126,6 +126,7 @@ class DirectZTValueTruthTests(unittest.TestCase):
             ),),
             q_x_support_sha256=digest(tuple(sorted(self.world.q_x, key=lambda row: row.history_ref))),
             resource_allocation_manifest_sha256="4" * 64,
+            dgp_graph_manifest_sha256="5" * 64,
             cross_cluster_isolation_status="ESTABLISHED",
             cross_cluster_isolation_verification_ref="CROSS-CLUSTER-ISOLATION-TEST",
             cross_cluster_isolation_verification_sha256="5" * 64,
