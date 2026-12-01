@@ -287,3 +287,25 @@ Thus D5.2-S is the design route, not a pre-awarded PASS for this synthetic proto
 **Disposition:** `DIRECT_ZT_IDENTITY_WRAPPER_REQUIRED / REACH_KERNEL_REUSE_FEASIBLE_VIA_PROTOCOL / DIRECT_DELTA_TACC_MUST_DERIVE_FROM_PTAU_MEMBERSHIP / TRAJECTORY_KERNEL_REUSE_CONDITIONAL_ON_EXPLICIT_R_COMMON / EVENTHISTORY_GENERIC_REUSE_CONDITIONAL / D5_2_S_ATTRIBUTION_CONDITIONAL / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this section.
+
+
+## 10.9 Binary T_acc membership and unresolved-evidence boundary
+
+The canonical formalization defines `T_acc` by membership where binary `P_tau=1`. The unresolved evidence state introduced in the direct-Z_T implementation contract is not a third membership value.
+
+Accordingly, the earlier §10.3 shorthand “membership remains UNKNOWN” and §10.4 requirement for a tri-state `accessible_state` are superseded:
+
+- If `P_tau_value=1), the candidate's `T_acc` membership is TRUE/1.
+- If `P_tau_value=0), the candidate's `T_acc` membership is FALSE/0.
+- If the predicate evaluation is UNRESOLVED, no `T_acc) membership value is materialized for that candidate. The direct accessibility snapshot is blocked for that potential; report support/identification as unresolved or NOT_IDENTIFIED. Do not pass `?` as the focal transformation's `accessible_state`.
+
+This does not remove legitimate UNKNOWN states from downstream Reach. Reach may still be unknown because applicability, relations, resources, route catalog completeness or search enumeration are unresolved. Those are Reach-level uncertainty states, not uncertainty in the binary TGCV predicate or in a materialized `T_acc) membership.
+
+The direct Reach adapter must therefore:
+1. require a determinate binary `P_tau_value) for every candidate included in the direct structural snapshot;
+2. map only 0/1 to `StructuralTransformation.accessible_state` for `TAU-FOCAL`;
+3. fail closed before invoking Reach if predicate evidence is unresolved;
+4. preserve the direct potential key and predicate/evidence digest in the wrapper;
+5. permit Reach's own downstream unknown route/applicability results where its existing algorithm supports them.
+
+**Disposition:** `P_TAU_BINARY / T_ACC_MEMBERSHIP_BINARY / UNRESOLVED_EVIDENCE_BLOCKS_ACCESSIBILITY_SNAPSHOT / REACH_UNKNOWN_REMAINS_DOWNSTREAM / DESIGN_ONLY`.
