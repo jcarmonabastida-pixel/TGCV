@@ -3,7 +3,7 @@
 **Status:** CONSOLIDATION REVIEW — RECOMMENDED SEMANTICS / NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION OR EXECUTION  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
-**Canonical basis:** RMA v3.38; Evidence→Claim Matrix v1.47; adopted C09 D5.2-S extension; DEC-C10-099…103 and Gate 128–131 source contracts as recovered; direct-Z_T assignment contract and prior TAU-FOCAL structural/functional drafts.  
+**Canonical basis:** RMA v3.38; Evidence→Claim Matrix v1.47; adopted C09 D5.2-S extension; DEC-C10-095…103; Gate 128, 131 and 154; direct-Z_T assignment contract and prior TAU-FOCAL structural/functional drafts.  
 **Scientific status:** C09 = PASS — bounded empirical causal support; C10 `ΔT_acc → ΔV` = OPEN.  
 **Authorization:** design/reconciliation only; no implementation, DGP generation, calibration, assignment/roster generation, workflow dispatch or scientific execution.
 
@@ -155,10 +155,11 @@ The construct audit is reconciled with Gate 128. The accepted chain for this exp
 - **Value:** TGCV's downstream evaluative construct, not an intrinsic property of accessibility or trajectory.
 - **V_CONT:** the one provisional, bounded synthetic Value dimension selected by DEC-C10-099 and operationalized as temporal continuity of the service's effective admission capability under the B1 purpose.
 - **VCONT-B1-MIN:** accepted ex-ante ordinal rule: within this dimension, greater continuity is not valued worse than less continuity; equal levels represent equal valuation in the dimension.
-- **B1:** independent interval-level functional rule comparing admission behaviour with the independently maintained ENABLED/DISABLED state, with PROFILE exposure governed by its existing contract.
+- **B1/A_B1:** under accepted Gate 154 scope, the interval-level temporal adjudication covers admission/non-admission behaviour required by the independently maintained ENABLED/DISABLED state. PROFILE remains a declarative contractual field, but PROFILE exposure is outside the current V_CONT temporal adjudication because no independent PROFILE-exposure truth trajectory exists.
 - **V_CONT truth:** existing temporal aggregation under DEC-C10-100…102, including 1/0/UNKNOWN semantics, equal-duration intervals, t0 window and bounds for unknown intervals.
+- **Need_preZ:** DEC-C10-095 requires an explicit, versioned, reserved baseline objective stipulation per B1/UE at t−1. It is not an assignment, P_tau input, causal eligibility rule, covariate or mediator; its exact role in the value-relevance interpretation of the direct-Z_T q_X estimand remains open.
 
-This accepted mapping is bounded. It does not establish total/contextual Value, net benefit, business success, demand satisfaction, user welfare, productivity or a universal Value function. The earlier preliminary traceability audit's “mapping not demonstrated” wording must be read as superseded by recovery of Gate 128's explicit acceptance record, while its scope and validity cautions remain.
+This accepted mapping is bounded to admission-behaviour continuity. It does not establish complete B1 contractual compliance (including PROFILE exposure), total/contextual Value, net benefit, business success, demand satisfaction, user welfare, productivity or a universal Value function. Gate 128 explicitly left per-unit Need_preZ unresolved; DEC-C10-095 supplies its truth-generation semantics but not its role in the new direct-Z_T Value interpretation. Until that mapping is resolved, report theta_T as an effect on V_CONT and keep the stronger Value-attribution wording conditional. The earlier preliminary traceability audit's “mapping not demonstrated” wording must be read as superseded by recovery of Gate 128's explicit acceptance record, while its scope and validity cautions remain.
 
 Criterion-alignment risk remains because the module's functional contract and B1 criterion concern the same service function. Mitigation is not to weaken B1 but to preserve independent specifications, evaluator blindness, actual event-derived FunctionalState, and null/adverse/failure scenarios. If the event mechanism simply writes the B1-compliant state by design, the experiment is invalid.
 
@@ -227,6 +228,7 @@ Do not modify or relabel D2, `g_A`, the legacy `theta_A` bridge, B1 rules, or th
 |---|---|---|
 | Semantic reconciliation | This card accepted as one coherent interpretation of the prior structural and functional drafts | REVIEW DRAFT |
 | Canonical F/P_tau mapping | Exact source-level mapping from S,C,L and all P_tau leaves to `T_acc` | OPEN |
+| Need_preZ / Gate 154 value scope | Preserve per-unit baseline purpose truth and narrow V_CONT to admission continuity; resolve value relevance without conditioning causal estimator | CONDITIONAL / OPEN |
 | Slot material equivalence | Evidence that entitlement consumes no additional resource and handles shared-slot interference | OPEN |
 | Complete field coverage | Every source field typed as invariant/treatment/derived/downstream/evaluator/observed/governance | PARTIAL |
 | Functional adapter contract | Exact FunctionalState, PROFILE, event vocabulary, clocks and failure rules | OPEN |
