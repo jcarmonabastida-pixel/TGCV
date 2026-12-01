@@ -23,6 +23,7 @@ from theta_a_interval_observation import (
     IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
     interval_truth_sequence, summarize_interval_truth_path,
 )
+from c10s_direct_zt_isolation_test_support import synthetic_isolation_fixture
 from c10s_direct_zt_pipeline import (
     PTAU_BASELINE_CONDITION_IDS, DirectZTArmEntitlementEvidence,
     DirectZTClusterRosterManifest, DirectZTConditionEvidence,
@@ -95,6 +96,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             cross_cluster_isolation_verification_ref="TEST-EVIDENCE#CROSS-CLUSTER-ISOLATION",
             cross_cluster_isolation_verification_sha256="5" * 64,
         )
+        self.roster, self.isolation_kwargs = synthetic_isolation_fixture(self.roster)
         self.roster.validate()
         self.common_r = {
             (self.CLUSTER_ID, unit_id): self.COMMON_R
@@ -397,7 +399,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         )
         assignments = generate_direct_zt_cluster_assignments(
             config=randomization, cluster_roster=self.roster,
-            seed_material=seed_material,
+            seed_material=seed_material, **self.isolation_kwargs,
         )
         q_x_by_history = {row.history_ref: row.mass for row in self.world.q_x}
         q_x_mass_by_unit = {
