@@ -1,6 +1,6 @@
 # Chapter 4 — Conditions, Relations and Constraints
 
-> **Editorial status:** initial working draft. This document contains only the learning objectives and introduction. It is not a complete chapter and has not been approved for publication.
+> **Editorial status:** working draft. Includes learning objectives, introduction and sections 4.1–4.2. The chapter remains incomplete and has not been approved for publication.
 >
 > **Content ID:** TV-CH-04  
 > **Language version:** English  
