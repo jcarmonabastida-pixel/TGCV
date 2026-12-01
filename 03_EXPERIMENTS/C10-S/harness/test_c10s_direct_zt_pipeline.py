@@ -285,6 +285,22 @@ class DirectZTPipelineTests(unittest.TestCase):
             tuple(row.r_assign_fingerprint for row in other_replicate),
         )
 
+    def test_randomizer_blocks_declared_established_roster_without_verified_evidence(self):
+        roster = self.cluster_roster({
+            "CLUSTER-1": ("SERVICE-1", "SERVICE-2"),
+            "CLUSTER-2": ("SERVICE-3",),
+        })
+        config = self.randomization_config(roster)
+        _, evidence_kwargs = synthetic_isolation_fixture(roster)
+        del evidence_kwargs["isolation_evidence_by_ref"][
+            roster.cross_cluster_isolation_verification_ref
+        ]
+        with self.assertRaises(ContractError):
+            _run_assignment_primitive(
+                config=config, cluster_roster=roster,
+                seed_material="ab" * 32, **evidence_kwargs,
+            )
+
     def test_cluster_roster_requires_isolation_and_singleton_non_rivality_evidence(self):
         roster = self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)})
         with self.assertRaises(ContractError):
