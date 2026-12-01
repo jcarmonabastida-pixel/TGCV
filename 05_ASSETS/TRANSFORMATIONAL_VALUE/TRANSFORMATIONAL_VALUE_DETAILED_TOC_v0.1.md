@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -680,3 +680,18 @@ Structural review status: 9 of 10 questions resolved; question 10 remains open. 
 ### Version history
 
 - **v1.1 — 2026-12-01:** Records owner decision SR-09 and confirms question 10 remains open.
+
+## 12. Structural review — decision SR-10
+
+On 2026-12-01, the owner resolved structural question 10:
+
+- **SR-10 — Relationship between the book and Learning:** distinguish the reference work from its digital learning environment. The book is the coherent intellectual/editorial work: its canonical content, structure, models, examples and references. Learning is the digital reading and learning environment through which the book is initially presented, with navigation, related resources, glossary, references and appropriate didactic or interactive features.
+- Learning is not limited to the book. The book is an initial reference resource within a broader, evolving learning environment that may progressively incorporate additional materials, workshops, courses and other learning experiences as adoption develops and the programme matures. These are future possibilities, not claims that such offerings already exist or are available.
+- Digital presentation or supplementary Learning features must not silently alter canonical book content. Additional Learning-only resources and activities must be clearly identified and maintained consistently with the work's editorial and governance principles.
+- Canonical content remains independent of the publishing technology; the digital environment consumes and presents governed content but does not become its source of truth. Spanish and English versions must preserve conceptual and editorial equivalence while being authored natively.
+
+Structural review status: 10 of 10 questions resolved. This closes the ten-question review, but does not by itself freeze the detailed contents or authorise chapter drafting. The next step is to verify source dependencies and content gaps, reconcile the structural decisions with existing assets, and then propose a stable chapter-level structure for approval.
+
+### Version history
+
+- **v1.2 — 2026-12-01:** Records owner decision SR-10, defines Learning as a broader evolving learning environment beyond the reference book, and closes the ten-question structural review subject to dependency and content-gap verification.
