@@ -14,6 +14,10 @@ export default defineConfig({
     starlight({
       title: "Transformational Value — Chapters 1–3 PoC",
       customCss: ["./src/styles/katex.css"],
+      tableOfContents: false,
+      components: {
+        Sidebar: "./src/components/ChapterIndexSidebar.astro"
+      },
       defaultLocale: "es",
       locales: {
         es: { label: "Español", lang: "es" },
