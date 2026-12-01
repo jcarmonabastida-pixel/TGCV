@@ -392,3 +392,13 @@ The analytical level `L` must explicitly declare applicable admissibility, compa
 For the primary positive-support `q_X), K1–K6 are established TRUE in the shared pre-assignment baseline. Arm 0 has K7 established FALSE from confirmed absence of a valid entitlement; arm 1 has K7 established TRUE from a valid, correctly scoped entitlement. Thus the intended determinate predicate pair is `P_tau(0)=0`, `P_tau(1)=1`. An unresolved token/evidence state is a preflight failure, not a coerced Boolean and not a third predicate truth.
 
 **Disposition:** `CANONICAL_P_TAU_BINARY / EVIDENCE_UNRESOLVED_SEPARATE / S_C_L_LEAF_OWNERSHIP_PROPOSED / DESIGN_ONLY`.
+
+
+### 2.9.3 Binary T_acc membership and unresolved predicate handling
+
+`T_acc) membership is binary because it is derived from the canonical binary predicate:
+- `P_tau_value=1` → membership TRUE/1;
+- `P_tau_value=0` → membership FALSE/0;
+- `P_tau_evaluation_status=UNRESOLVED` → no membership value is materialized; the direct accessibility snapshot is blocked for that potential.
+
+Do not encode unresolved P_tau evidence as `accessible_state="?"` for `TAU-FOCAL`. The existing Reach engine may legitimately carry UNKNOWN for downstream applicability, relation, resource or enumeration states; that is distinct from the binary T_acc membership input. The direct Reach adapter may be invoked only with determinate 0/1 accessibility membership.
