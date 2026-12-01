@@ -110,7 +110,7 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
         membership = _load(cluster.membership_evidence_ref, cluster.membership_evidence_sha256,
             evidence_by_ref, trusted_issuers, issuer_hmac_keys, as_of)
         opportunity = _load(cluster.opportunity_evidence_ref, cluster.opportunity_evidence_sha256,
-            evidence_by_ref, trusted_issuers, authenticate, as_of)
+            evidence_by_ref, trusted_issuers, issuer_hmac_keys, as_of)
         if membership.evidence_type != "CLUSTER_MEMBERSHIP" or membership.subject_id != cluster.interference_cluster_id:
             raise ContractError("membership evidence type or subject does not match cluster")
         if membership.service_unit_ids != cluster.member_service_unit_ids or "MEMBERSHIP_COMPLETE" not in membership.claims:
@@ -131,7 +131,7 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             ref, sha = cluster.singleton_non_rivality_evidence_ref, cluster.singleton_non_rivality_evidence_sha256
             if not ref or not sha:
                 raise ContractError("singleton cluster lacks non-rivality evidence")
-            singleton = _load(ref, sha, evidence_by_ref, trusted_issuers, authenticate, as_of)
+            singleton = _load(ref, sha, evidence_by_ref, trusted_issuers, issuer_hmac_keys, as_of)
             if (singleton.evidence_type != "SINGLETON_NON_RIVALITY"
                 or singleton.subject_id != cluster.interference_cluster_id
                 or singleton.service_unit_ids != cluster.member_service_unit_ids
@@ -140,7 +140,7 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             checked.append(ref)
     isolation = _load(roster.cross_cluster_isolation_verification_ref,
         roster.cross_cluster_isolation_verification_sha256, evidence_by_ref,
-        trusted_issuers, authenticate, as_of)
+        trusted_issuers, issuer_hmac_keys, as_of)
     if isolation.evidence_type != "CROSS_CLUSTER_ISOLATION" or isolation.subject_id != roster.design_id:
         raise ContractError("cross-cluster evidence does not bind the design")
     if isolation.resource_manifest_sha256 != roster.resource_allocation_manifest_sha256:
