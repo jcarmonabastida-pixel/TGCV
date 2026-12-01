@@ -42,6 +42,18 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertTrue(bridge.direct_path_rule_ids)
         bridge.validate()
 
+    def test_identical_positive_fixture_replays_to_identical_bridge_hash(self):
+        fixture_a, result_a = self._run("positive")
+        fixture_b, result_b = self._run("positive")
+        bridge_a = adjudicate_accessibility_to_vcont(
+            result_a, fixture_a["g_a0"], fixture_a["g_a1"],
+        )
+        bridge_b = adjudicate_accessibility_to_vcont(
+            result_b, fixture_b["g_a0"], fixture_b["g_a1"],
+        )
+        self.assertEqual(bridge_a.result_sha256, bridge_b.result_sha256)
+        self.assertEqual(bridge_a.theta_a_policy_contrast, bridge_b.theta_a_policy_contrast)
+
     def test_missing_bundle_fails_closed(self):
         fixture, result = self._run("null")
         bridge = adjudicate_accessibility_to_vcont(
