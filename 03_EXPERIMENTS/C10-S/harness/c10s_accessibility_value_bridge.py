@@ -1,0 +1,239 @@
+"""Fail-closed accessibility-to-B1-VCONT causal attribution bridge.
+
+This module adjudicates a bounded synthetic policy contrast. It does not
+estimate real-world effects and does not execute a scientific experiment.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from typing import Sequence
+
+from c10s_synthetic_components import ContractError, JointPolicyHistory, digest
+
+
+@dataclass(frozen=True)
+class AccessibilityValueBridgeResult:
+    world_id: str
+    world_version: str
+    dgp_id: str
+    dgp_version: str
+    estimand_id: str
+    estimand_version: str
+    outcome_id: str
+    outcome_version: str
+    theta_a_policy_contrast: float
+    classification: str
+    accessibility_policy_changed: bool
+    per_history_policy_accessibility_changed: tuple[tuple[str, bool], ...]
+    per_history_vcont_contrast: tuple[tuple[str, float], ...]
+    mapping_id: str
+    mapping_version: str
+    mapping_sha256s: tuple[str, ...]
+    direct_path_rule_ids: tuple[str, ...]
+    mapping_targets: tuple[tuple[str, str, str, str], ...]
+    accessibility_bundle_sha256: str
+    result_sha256: str
+
+    def validate(self) -> None:
+        if self.classification not in {
+            "ACCESSIBILITY_POLICY_EFFECT_IDENTIFIED_WITHIN_SYNTHETIC_DGP",
+            "ZERO_OR_ADVERSE_WITHIN_SYNTHETIC_DGP",
+            "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC",
+        }:
+            raise ContractError("unsupported accessibility-to-VCONT bridge classification")
+        if not all((self.world_id, self.world_version, self.dgp_id, self.dgp_version,
+                    self.estimand_id, self.estimand_version, self.outcome_id,
+                    self.outcome_version, self.mapping_id, self.mapping_version,
+                    self.accessibility_bundle_sha256)):
+            raise ContractError("accessibility-to-VCONT bridge identity is incomplete")
+        if not math.isfinite(self.theta_a_policy_contrast):
+            raise ContractError("accessibility-to-VCONT bridge contrast must be finite")
+        payload = {
+            "world_id": self.world_id, "world_version": self.world_version,
+            "dgp_id": self.dgp_id, "dgp_version": self.dgp_version,
+            "estimand_id": self.estimand_id, "estimand_version": self.estimand_version,
+            "outcome_id": self.outcome_id, "outcome_version": self.outcome_version,
+            "theta_a_policy_contrast": self.theta_a_policy_contrast,
+            "classification": self.classification,
+            "accessibility_policy_changed": self.accessibility_policy_changed,
+            "per_history_policy_accessibility_changed": self.per_history_policy_accessibility_changed,
+            "per_history_vcont_contrast": self.per_history_vcont_contrast,
+            "mapping_id": self.mapping_id, "mapping_version": self.mapping_version,
+            "mapping_sha256s": self.mapping_sha256s,
+            "direct_path_rule_ids": self.direct_path_rule_ids,
+            "mapping_targets": self.mapping_targets,
+            "accessibility_bundle_sha256": self.accessibility_bundle_sha256,
+        }
+        if self.result_sha256 != digest(payload):
+            raise ContractError("accessibility-to-VCONT bridge result hash is invalid")
+
+
+def _accessible_signature(potential, *, transformation_ids: set[str]):
+    """Return exact accessible-U transformation IDs, or None if U is incomplete."""
+    complete = dict(potential.post.component_complete)
+    if complete.get("U") is not True:
+        return None
+    atoms = {
+        atom.canonical_id: atom
+        for atom in potential.post.atoms
+        if atom.component == "U" and atom.semantic_type == "TRANSFORMATION"
+    }
+    signature = []
+    for transformation_id in sorted(transformation_ids):
+        atom = atoms.get(transformation_id)
+        if atom is None:
+            continue  # U is exhaustive, so absence is known inaccessible.
+        if atom.state == "?":
+            return None
+        if atom.state == 1:
+            signature.append(transformation_id)
+    return tuple(signature)
+
+
+def adjudicate_accessibility_to_vcont(
+    complete_world_result,
+    g_a0: Sequence[JointPolicyHistory],
+    g_a1: Sequence[JointPolicyHistory],
+    *,
+    tolerance: float = 1e-12,
+) -> AccessibilityValueBridgeResult:
+    """Adjudicate whether the existing theta_A truth is specifically accessibility-mediated.
+
+    The numerical outcome contrast is reused from evaluator-only theta_A truth.
+    Attribution is withheld unless the only declared g_A-to-functional-history
+    pathway is the versioned structural U/TRANSFORMATION -> Reach -> trajectory
+    route, with exact common support and complete structural snapshots.
+    """
+    bundle_sha = complete_world_result.g_a_accessibility_sha256
+    structural = dict(complete_world_result.g_a_structural_potentials)
+    reach = dict(complete_world_result.g_a_reach_potentials)
+    trajectories = dict(complete_world_result.g_a_trajectory_potentials)
+    truth_bundle = complete_world_result.theta_a_truth
+    truth_bundle.validate()
+    truth = truth_bundle.theta_a_truth
+    contributions = {row.history_ref: row for row in truth.contributions}
+    policy_maps = []
+    for rows, label in ((g_a0, "g_A0"), (g_a1, "g_A1")):
+        mapping = {row.history_ref: row for row in rows}
+        if len(mapping) != len(rows):
+            raise ContractError(f"{label} contains duplicate history policies")
+        policy_maps.append(mapping)
+
+    mapping_targets = tuple(complete_world_result.g_a_mapping_targets)
+    direct_path_ids = tuple(complete_world_result.g_a_direct_path_rule_ids)
+    mapping_is_accessibility_specific = bool(mapping_targets) and all(
+        component == "U" and semantic_type == "TRANSFORMATION"
+        and action in {"ADD", "REMOVE", "MODIFY"}
+        for component, semantic_type, _canonical_id, action in mapping_targets
+    )
+    mapping_ids = {row.mapping_id for row in structural.values()}
+    mapping_versions = {row.mapping_version for row in structural.values()}
+    mapping_sha256s = tuple(sorted({row.mapping_sha256 for row in structural.values()}))
+    mapping_id = next(iter(mapping_ids), "MISSING-GA-MAPPING")
+    mapping_version = next(iter(mapping_versions), "MISSING-GA-MAPPING-VERSION")
+
+    changed_by_history = []
+    contrast_by_history = []
+    support_valid = bool(
+        bundle_sha and structural and reach and trajectories
+        and set(structural) == set(reach)
+        and len(mapping_ids) == 1 and len(mapping_versions) == 1
+        and mapping_is_accessibility_specific
+        and not direct_path_ids
+    )
+    for history_ref, contribution in sorted(contributions.items()):
+        contrast_by_history.append((history_ref, contribution.contrast))
+        policy_signatures = []
+        if history_ref not in policy_maps[0] or history_ref not in policy_maps[1]:
+            support_valid = False
+            changed_by_history.append((history_ref, False))
+            continue
+        history_structural = {
+            key: row for key, row in structural.items() if key[0] == history_ref
+        }
+        r_fingerprints = {key[2] for key in history_structural}
+        if len(r_fingerprints) != 1:
+            support_valid = False
+            changed_by_history.append((history_ref, False))
+            continue
+        r_fingerprint = next(iter(r_fingerprints))
+        baseline_signatures = set()
+        history_ok = True
+        for arm, policy in enumerate(policy_maps):
+            row = policy[history_ref]
+            signature_mass = {}
+            total = 0.0
+            for vector, probability in row.distribution:
+                if not math.isfinite(probability) or probability < 0:
+                    history_ok = False
+                    break
+                key = (history_ref, digest(vector), r_fingerprint)
+                potential = history_structural.get(key)
+                if potential is None:
+                    history_ok = False
+                    break
+                baseline_sig = _accessible_signature(
+                    type("BaselineView", (), {"post": potential.baseline})(),
+                    transformation_ids={target[2] for target in mapping_targets},
+                )
+                post_sig = _accessible_signature(
+                    potential, transformation_ids={target[2] for target in mapping_targets},
+                )
+                if baseline_sig is None or post_sig is None:
+                    history_ok = False
+                    break
+                baseline_signatures.add(baseline_sig)
+                signature_mass[post_sig] = signature_mass.get(post_sig, 0.0) + probability
+                total += probability
+            if not history_ok or abs(total - 1.0) > tolerance:
+                history_ok = False
+                break
+            policy_signatures.append(signature_mass)
+        if len(baseline_signatures) != 1:
+            history_ok = False
+        changed = False
+        if history_ok and len(policy_signatures) == 2:
+            keys = set(policy_signatures[0]) | set(policy_signatures[1])
+            changed = any(
+                abs(policy_signatures[0].get(key, 0.0)
+                    - policy_signatures[1].get(key, 0.0)) > tolerance
+                for key in keys
+            )
+        else:
+            support_valid = False
+        changed_by_history.append((history_ref, changed))
+
+    any_accessibility_change = any(value for _, value in changed_by_history)
+    theta = float(truth.theta_a_truth)
+    if not math.isfinite(theta):
+        raise ContractError("reserved theta_A truth is not finite")
+    if support_valid and any_accessibility_change:
+        classification = (
+            "ACCESSIBILITY_POLICY_EFFECT_IDENTIFIED_WITHIN_SYNTHETIC_DGP"
+            if theta > tolerance
+            else "ZERO_OR_ADVERSE_WITHIN_SYNTHETIC_DGP"
+        )
+    else:
+        classification = "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC"
+
+    payload = {
+        "world_id": truth_bundle.world_id, "world_version": truth_bundle.world_version,
+        "dgp_id": truth_bundle.dgp_id, "dgp_version": truth_bundle.dgp_version,
+        "estimand_id": truth.estimand_id, "estimand_version": truth.estimand_version,
+        "outcome_id": truth.outcome_id, "outcome_version": truth.outcome_version,
+        "theta_a_policy_contrast": theta, "classification": classification,
+        "accessibility_policy_changed": any_accessibility_change,
+        "per_history_policy_accessibility_changed": tuple(changed_by_history),
+        "per_history_vcont_contrast": tuple(contrast_by_history),
+        "mapping_id": mapping_id, "mapping_version": mapping_version,
+        "mapping_sha256s": mapping_sha256s,
+        "direct_path_rule_ids": direct_path_ids,
+        "mapping_targets": mapping_targets,
+        "accessibility_bundle_sha256": bundle_sha or "MISSING-ACCESSIBILITY-BUNDLE",
+    }
+    result = AccessibilityValueBridgeResult(
+        **payload, result_sha256=digest(payload),
+    )
+    result.validate()
+    return result
