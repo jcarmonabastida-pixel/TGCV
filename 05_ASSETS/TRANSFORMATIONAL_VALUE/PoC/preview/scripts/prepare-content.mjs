@@ -21,6 +21,8 @@ const chapters = [
   { lang: "en", slug: "chapter-03", source: "book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md", diagrams: ["TV-DIA-001", "TV-DIA-002"] }
 ];
 
+const renderedDiagrams = new Map();
+
 const diagrams = {
   "TV-DIA-001": {
     source: {
@@ -81,6 +83,8 @@ function escapeAttribute(value) {
 }
 
 async function renderDiagram(id, lang) {
+  const cacheKey = id + ":" + lang;
+  if (renderedDiagrams.has(cacheKey)) return renderedDiagrams.get(cacheKey);
   const definition = diagrams[id];
   const assetDir = resolve(publicRoot, lang);
   await mkdir(assetDir, { recursive: true });
@@ -95,7 +99,9 @@ async function renderDiagram(id, lang) {
   await writeFile(mobileMmd, mobile, "utf8");
   await execFileAsync("mmdc", ["-i", desktopMmd, "-o", desktopSvg, "-b", "transparent"]);
   await execFileAsync("mmdc", ["-i", mobileMmd, "-o", mobileSvg, "-b", "transparent"]);
-  return '<figure class="poc-diagram">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/' + lang + '/' + id + '-mobile.svg" />\n    <img src="/diagrams/' + lang + '/' + id + '-desktop.svg" alt="' + escapeAttribute(definition.alt[lang]) + '" />\n  </picture>\n  <figcaption>' + definition.caption[lang] + '</figcaption>\n</figure>';
+  const figure = '<figure class="poc-diagram">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/' + lang + '/' + id + '-mobile.svg" />\n    <img src="/diagrams/' + lang + '/' + id + '-desktop.svg" alt="' + escapeAttribute(definition.alt[lang]) + '" />\n  </picture>\n  <figcaption>' + definition.caption[lang] + '</figcaption>\n</figure>';
+  renderedDiagrams.set(cacheKey, figure);
+  return figure;
 }
 
 async function copyLinkedMarkdown(chapter, targetPath, fragment = "") {
