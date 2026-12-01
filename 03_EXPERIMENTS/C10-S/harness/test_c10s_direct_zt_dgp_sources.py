@@ -3,7 +3,10 @@ from datetime import datetime, timezone
 import unittest
 
 from c10s_synthetic_components import ContractError
-from c10s_direct_zt_pipeline import PTAU_BASELINE_CONDITION_IDS
+from c10s_direct_zt_pipeline import (
+    PTAU_BASELINE_CONDITION_IDS, DirectZTDesignContract,
+    evaluate_direct_zt_accessibility_pair,
+)
 from c10s_direct_zt_dgp_sources import (
     DirectZTConditionSource, DirectZTUnitBaselineSource,
     DirectZTResourceSource, DirectZTOpportunitySource,
@@ -42,7 +45,7 @@ class DirectZTDGPSourceTests(unittest.TestCase):
             evidence_version="001", evaluated_at="2026-01-01T00:00:00Z",
         ) for index, condition_id in enumerate(PTAU_BASELINE_CONDITION_IDS))
         return DirectZTUnitBaselineSource(
-            service_unit_id=unit_id, target_system_id=f"TARGET:{unit_id}",
+            service_unit_id=unit_id, target_system_id="TARGET:SHARED",
             package_id="PKG-FOCAL-v1", package_version="1",
             baseline_snapshot_id="BASELINE-1",
             baseline_snapshot_at="2026-01-01T00:00:01Z",
@@ -131,6 +134,34 @@ class DirectZTDGPSourceTests(unittest.TestCase):
             "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED",
         )
         self.assertEqual(result.roster.service_unit_ids, ("U1", "U2", "U3"))
+
+
+    def test_materialized_k1_k6_and_paired_k7_feed_the_existing_p_tau_evaluator(self):
+        world = World()
+        materialization = materialize_direct_zt_sources(world, self.config())
+        built = build_direct_zt_cluster_roster(
+            world, materialization,
+            issuer_id="C10S-DGP-TEST-ISSUER",
+            issuer_hmac_key=b"direct-z-t-test-key-not-for-production-2026",
+            issued_at="2025-12-01T00:00:00Z",
+            valid_until="2027-12-01T00:00:00Z",
+            as_of=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        )
+        cluster = built.roster.clusters[0]
+        design = DirectZTDesignContract(
+            "DIRECT-ZT-001", "001", "001",
+            ("TAU-FOCAL",), PTAU_BASELINE_CONDITION_IDS,
+        )
+        pair = evaluate_direct_zt_accessibility_pair(
+            design,
+            cluster_roster=built.roster,
+            interference_cluster_id=cluster.interference_cluster_id,
+            invariant_k1_k6_evidence=materialization.k1_k6_for_cluster(cluster.opportunity_id),
+            k7_evidence_z_t0={"TAU-FOCAL": built.k7_by_cluster_arm[(cluster.interference_cluster_id, 0)]},
+            k7_evidence_z_t1={"TAU-FOCAL": built.k7_by_cluster_arm[(cluster.interference_cluster_id, 1)]},
+        )
+        self.assertEqual(pair.z_t0.predicate_results[0].predicate_state, 0)
+        self.assertEqual(pair.z_t1.predicate_results[0].predicate_state, 1)
 
     def test_k1_k6_must_cover_exactly_six_invariant_leaves(self):
         bad = self.unit_source("U1")
