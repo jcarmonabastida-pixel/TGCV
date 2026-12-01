@@ -834,7 +834,18 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 - Do not create a new canonical glossary term or alter an existing canonical definition merely because a chapter needs a working explanation. Follow the terminology governance and record any genuinely necessary change separately.
 - Apply the same definitional scope and qualifications in Spanish and English. Each version must be natural in its own language and conceptually equivalent.
 
+### 24.6 Chapter references and in-text citations
+
+- Every chapter must include a dedicated **References** / **Referencias** section at the end of the chapter, in both language versions. The section lists the sources actually cited in that chapter; do not include uncited registry entries merely because they exist.
+- In-text citations must be human-readable author–date (or standard/organisation–date) citations and must link directly to the corresponding entry in the coordinated References and Further Reading back matter using its stable anchor. Do not expose internal registry identifiers such as `TV-REF-XXX` as the reader-facing citation.
+- The chapter-end reference list must also link each bibliographic entry to its corresponding anchored entry in the consolidated back matter. Bibliographic metadata remains maintained centrally in `references/references.yml` and the bilingual back matter; avoid divergent duplicate records.
+- Where a chapter cites a source not yet represented in the consolidated back matter, add and verify the corresponding bilingual entry and stable anchor before using the citation.
+- Maintain equivalent citation coverage and source scope in Spanish and English. Localise author conjunctions, punctuation and spelling naturally, without changing the source or its evidential role.
+- While a chapter is still being drafted section by section, keep its References section at the end of the current manuscript and insert subsequent sections before it. Reconcile the list as the chapter grows.
+
 ## 25. Version history
+
+- **v0.16 — 2026-12-01:** Requires a chapter-end references section in both languages and reader-facing author–date citations linked to stable entries in the consolidated bilingual bibliography; prohibits exposing internal TV-REF identifiers as in-text citations.
 
 - **v0.13 — 2026-12-01:** Formalises mandatory parallel Spanish–English drafting and approval, unit-by-unit progression, cross-language conceptual-equivalence review, coordinated persistence, and immediate application to Chapter 4.
 - **v0.14 — 2026-12-01:** Establishes a positive definition policy: introduce or clarify concepts when required by prior-chapter coverage or governing architecture and content specifications; distinguish canonical, explanatory and operational definitions; preserve bilingual equivalence and terminology governance.
