@@ -22,6 +22,15 @@ class AccessibilityValueBridgeResult:
     estimand_version: str
     outcome_id: str
     outcome_version: str
+    q_x_fingerprint: str
+    g_a0_fingerprint: str
+    g_a1_fingerprint: str
+    per_history_q_x_mass: tuple[tuple[str, float], ...]
+    q_x_weighted_contribution_sum: float
+    policy_truth_binding_valid: bool
+    q_x_support_valid: bool
+    q_x_weighting_valid: bool
+    event_history_support_valid: bool
     theta_a_policy_contrast: float
     classification: str
     accessibility_policy_changed: bool
@@ -47,16 +56,52 @@ class AccessibilityValueBridgeResult:
             raise ContractError("unsupported accessibility-to-VCONT bridge classification")
         if not all((self.world_id, self.world_version, self.dgp_id, self.dgp_version,
                     self.estimand_id, self.estimand_version, self.outcome_id,
-                    self.outcome_version, self.mapping_id, self.mapping_version,
+                    self.outcome_version, self.q_x_fingerprint, self.g_a0_fingerprint,
+                    self.g_a1_fingerprint, self.mapping_id, self.mapping_version,
                     self.accessibility_bundle_sha256)):
             raise ContractError("accessibility-to-VCONT bridge identity is incomplete")
-        if not math.isfinite(self.theta_a_policy_contrast):
-            raise ContractError("accessibility-to-VCONT bridge contrast must be finite")
+        if (not math.isfinite(self.theta_a_policy_contrast)
+                or not math.isfinite(self.q_x_weighted_contribution_sum)):
+            raise ContractError("accessibility-to-VCONT bridge contrasts must be finite")
+        if any(type(value) is not bool for value in (
+            self.policy_truth_binding_valid, self.q_x_support_valid,
+            self.q_x_weighting_valid, self.event_history_support_valid,
+        )):
+            raise ContractError("accessibility-to-VCONT bridge integrity flags must be Boolean")
+        mass_map = dict(self.per_history_q_x_mass)
+        contrast_map = dict(self.per_history_vcont_contrast)
+        if (len(mass_map) != len(self.per_history_q_x_mass)
+                or len(contrast_map) != len(self.per_history_vcont_contrast)
+                or set(mass_map) != set(contrast_map) or not mass_map):
+            raise ContractError("per-history q_X masses and VCONT contrasts must have exact unique support")
+        if any(not math.isfinite(mass) or mass <= 0.0 for mass in mass_map.values()):
+            raise ContractError("per-history q_X masses must be finite and positive")
+        if abs(sum(mass_map.values()) - 1.0) > 1e-12:
+            raise ContractError("per-history q_X masses must sum to one")
+        recomputed_weighted = sum(
+            mass_map[history_ref] * contrast
+            for history_ref, contrast in contrast_map.items()
+        )
+        if abs(recomputed_weighted - self.q_x_weighted_contribution_sum) > 1e-12:
+            raise ContractError("reported q_X weighted contribution sum is inconsistent")
+        if self.q_x_weighting_valid and abs(
+            self.q_x_weighted_contribution_sum - self.theta_a_policy_contrast
+        ) > 1e-12:
+            raise ContractError("valid q_X weighting must reproduce the theta_A aggregate exactly")
         payload = {
             "world_id": self.world_id, "world_version": self.world_version,
             "dgp_id": self.dgp_id, "dgp_version": self.dgp_version,
             "estimand_id": self.estimand_id, "estimand_version": self.estimand_version,
             "outcome_id": self.outcome_id, "outcome_version": self.outcome_version,
+            "q_x_fingerprint": self.q_x_fingerprint,
+            "g_a0_fingerprint": self.g_a0_fingerprint,
+            "g_a1_fingerprint": self.g_a1_fingerprint,
+            "per_history_q_x_mass": self.per_history_q_x_mass,
+            "q_x_weighted_contribution_sum": self.q_x_weighted_contribution_sum,
+            "policy_truth_binding_valid": self.policy_truth_binding_valid,
+            "q_x_support_valid": self.q_x_support_valid,
+            "q_x_weighting_valid": self.q_x_weighting_valid,
+            "event_history_support_valid": self.event_history_support_valid,
             "theta_a_policy_contrast": self.theta_a_policy_contrast,
             "classification": self.classification,
             "accessibility_policy_changed": self.accessibility_policy_changed,
@@ -150,13 +195,71 @@ def adjudicate_accessibility_to_vcont(
     ):
         raise ContractError("theta_A VCONT truth world/DGP identity differs from accessibility evidence world")
     truth = truth_bundle.theta_a_truth
-    contributions = {row.history_ref: row for row in truth.contributions}
+    contribution_rows = tuple(truth.contributions)
+    contributions = {row.history_ref: row for row in contribution_rows}
+    if len(contributions) != len(contribution_rows):
+        raise ContractError("theta_A VCONT truth contains duplicate history contributions")
     policy_maps = []
     for rows, label in ((g_a0, "g_A0"), (g_a1, "g_A1")):
         mapping = {row.history_ref: row for row in rows}
         if len(mapping) != len(rows):
             raise ContractError(f"{label} contains duplicate history policies")
         policy_maps.append(mapping)
+
+    source_q_x = tuple(complete_world_result.world.q_x)
+    source_q_x_by_history = {row.history_ref: row for row in source_q_x}
+    policy_truth_binding_valid = (
+        truth.g_a0_fingerprint == digest(tuple(g_a0))
+        and truth.g_a1_fingerprint == digest(tuple(g_a1))
+    )
+    q_x_support_valid = (
+        truth.q_x_fingerprint == digest(source_q_x)
+        and set(contributions) == set(source_q_x_by_history)
+        and set(policy_maps[0]) == set(source_q_x_by_history)
+        and set(policy_maps[1]) == set(source_q_x_by_history)
+    )
+    per_history_q_x_mass = tuple(sorted(
+        (row.history_ref, float(row.q_x_mass)) for row in contribution_rows
+    ))
+    q_x_weighted_contribution_sum = sum(
+        float(row.q_x_mass) * float(row.contrast) for row in contribution_rows
+    )
+    contribution_rows_valid = all(
+        math.isfinite(row.q_x_mass) and row.q_x_mass > 0.0
+        and math.isfinite(row.mean_under_g_a0) and 0.0 <= row.mean_under_g_a0 <= 1.0
+        and math.isfinite(row.mean_under_g_a1) and 0.0 <= row.mean_under_g_a1 <= 1.0
+        and math.isfinite(row.contrast)
+        and abs((row.mean_under_g_a1 - row.mean_under_g_a0) - row.contrast) <= tolerance
+        for row in contribution_rows
+    )
+    source_mass_matches = q_x_support_valid and all(
+        abs(float(contributions[history_ref].q_x_mass) - float(source_row.mass)) <= tolerance
+        for history_ref, source_row in source_q_x_by_history.items()
+    )
+    q_x_weighting_valid = (
+        q_x_support_valid and contribution_rows_valid and source_mass_matches
+        and abs(sum(row.q_x_mass for row in contribution_rows) - 1.0) <= tolerance
+        and abs(q_x_weighted_contribution_sum - float(truth.theta_a_truth)) <= tolerance
+    )
+    expected_manifest_keys = set()
+    for history_ref, contribution in contributions.items():
+        for policy_map in policy_maps:
+            policy_row = policy_map.get(history_ref)
+            if policy_row is None:
+                continue
+            for vector, _probability in policy_row.distribution:
+                expected_manifest_keys.add((
+                    history_ref, digest(vector), contribution.r_common_fingerprint,
+                ))
+    manifest_rows = tuple(truth_bundle.event_history_manifest)
+    actual_manifest_keys = tuple(
+        (row[0], row[1], row[2]) for row in manifest_rows if len(row) == 5
+    )
+    event_history_support_valid = (
+        len(actual_manifest_keys) == len(manifest_rows)
+        and len(set(actual_manifest_keys)) == len(actual_manifest_keys)
+        and set(actual_manifest_keys) == expected_manifest_keys
+    )
 
     mapping_targets = tuple(complete_world_result.g_a_mapping_targets)
     direct_path_ids = tuple(complete_world_result.g_a_direct_path_rule_ids)
@@ -193,6 +296,8 @@ def adjudicate_accessibility_to_vcont(
         ))
     support_valid = bool(
         bundle_sha and bundle_sha == expected_bundle_sha
+        and policy_truth_binding_valid and q_x_support_valid
+        and q_x_weighting_valid and event_history_support_valid
         and structural and reach and trajectories
         and set(structural) == set(reach)
         and len(mapping_ids) == 1 and len(mapping_versions) == 1
@@ -323,6 +428,15 @@ def adjudicate_accessibility_to_vcont(
         "dgp_id": truth_bundle.dgp_id, "dgp_version": truth_bundle.dgp_version,
         "estimand_id": truth.estimand_id, "estimand_version": truth.estimand_version,
         "outcome_id": truth.outcome_id, "outcome_version": truth.outcome_version,
+        "q_x_fingerprint": truth.q_x_fingerprint,
+        "g_a0_fingerprint": truth.g_a0_fingerprint,
+        "g_a1_fingerprint": truth.g_a1_fingerprint,
+        "per_history_q_x_mass": per_history_q_x_mass,
+        "q_x_weighted_contribution_sum": q_x_weighted_contribution_sum,
+        "policy_truth_binding_valid": policy_truth_binding_valid,
+        "q_x_support_valid": q_x_support_valid,
+        "q_x_weighting_valid": q_x_weighting_valid,
+        "event_history_support_valid": event_history_support_valid,
         "theta_a_policy_contrast": theta, "classification": classification,
         "accessibility_policy_changed": any_accessibility_change,
         "per_history_policy_accessibility_changed": tuple(changed_by_history),

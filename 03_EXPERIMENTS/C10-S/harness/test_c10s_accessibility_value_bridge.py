@@ -151,6 +151,64 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertFalse(bridge.accessibility_policy_changed)
         self.assertFalse(bridge.trajectory_policy_changed)
 
+    def test_positive_bridge_exposes_exact_qx_masses_and_reproduces_weighted_aggregate(self):
+        fixture, adapter = self._run("positive")
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
+        self.assertTrue(bridge.policy_truth_binding_valid)
+        self.assertTrue(bridge.q_x_support_valid)
+        self.assertTrue(bridge.q_x_weighting_valid)
+        self.assertTrue(bridge.event_history_support_valid)
+        masses = dict(bridge.per_history_q_x_mass)
+        contrasts = dict(bridge.per_history_vcont_contrast)
+        self.assertEqual(set(masses), set(contrasts))
+        self.assertAlmostEqual(
+            sum(masses[h] * contrasts[h] for h in contrasts),
+            bridge.theta_a_policy_contrast,
+            delta=1e-12,
+        )
+
+    def test_policy_vectors_not_bound_to_vcont_truth_force_nonidentification(self):
+        fixture, adapter = self._run("positive")
+        changed_first_policy = replace(
+            fixture["g_a1"][0],
+            distribution=(((1.0, 0.0, 1.0, 0.0), 1.0),),
+        )
+        altered_g_a1 = (changed_first_policy,) + fixture["g_a1"][1:]
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], altered_g_a1)
+        self.assertFalse(bridge.policy_truth_binding_valid)
+        self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
+
+    def test_qx_mass_tampering_is_detected_even_when_masses_still_sum_to_one(self):
+        fixture, adapter = self._run("positive")
+        truth_bundle = adapter.theta_a_truth
+        truth = truth_bundle.theta_a_truth
+        rows = list(truth.contributions)
+        rows[0] = replace(rows[0], q_x_mass=rows[0].q_x_mass + 0.01)
+        rows[1] = replace(rows[1], q_x_mass=rows[1].q_x_mass - 0.01)
+        tampered_truth = replace(truth, contributions=tuple(rows))
+        bundle_payload = {
+            "world_id": truth_bundle.world_id,
+            "world_version": truth_bundle.world_version,
+            "dgp_id": truth_bundle.dgp_id,
+            "dgp_version": truth_bundle.dgp_version,
+            "theta_a_truth": tampered_truth,
+            "grid_id": truth_bundle.grid_id,
+            "grid_version": truth_bundle.grid_version,
+            "event_history_manifest": truth_bundle.event_history_manifest,
+        }
+        tampered_bundle = replace(
+            truth_bundle,
+            theta_a_truth=tampered_truth,
+            result_sha256=digest(bundle_payload),
+        )
+        tampered_base = replace(adapter.base_result, theta_a_truth=tampered_bundle)
+        tampered_adapter = replace(adapter, base_result=tampered_base)
+        bridge = adjudicate_accessibility_to_vcont(
+            tampered_adapter, fixture["g_a0"], fixture["g_a1"],
+        )
+        self.assertFalse(bridge.q_x_weighting_valid)
+        self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
+
     def test_alternative_direct_g_a_path_forces_nonidentification_of_accessibility_attribution(self):
         fixture, adapter = self._run("alternative")
         bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
