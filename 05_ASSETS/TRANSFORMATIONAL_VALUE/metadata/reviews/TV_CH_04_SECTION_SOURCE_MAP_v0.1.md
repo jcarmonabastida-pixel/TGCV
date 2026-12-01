@@ -346,3 +346,49 @@ Chapter 4 retains the nine sections defined in the approved Detailed TOC. The Ch
 **TOC treatment:** no section titles or chapter structure are changed by this decision. The decision refines the instructional purpose and claim boundaries of the existing nine sections.
 
 **Status:** editorial boundary approved; Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** until the remaining source and asset readiness checks are resolved.
+
+
+## 12. Section 4.1 — Necessary, enabling and limiting conditions
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Section 4.1 teaches the reader to analyse the role played by a condition with respect to a specified candidate transformation and a defined system context. It must not repeat Chapter 1's introductory definitions of conditions, resources, capabilities or constraints.
+
+### Analytical distinctions
+
+- **Necessary condition:** within the specified case and accessibility criterion, its absence means the candidate transformation does not satisfy the defined accessibility predicate.
+- **Enabling condition:** contributes to making the candidate transformation accessible, but does not by itself guarantee accessibility.
+- **Limiting condition:** restricts the circumstances or configurations under which the candidate transformation may be accessible.
+
+These are editorial analytical distinctions, not a new formal taxonomy or TGCV ontology. They are context- and transformation-dependent and need not be mutually exclusive. The chapter must not claim that they form an exhaustive or universal classification.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Accessibility is evaluated relative to system configuration and specified conditions/limits. | Formal formulation | Current Core, §§1–2: (T_{acc}=F(S,C,L)). |
+| A candidate transformation is accessible when the relevant predicate is satisfied. | Formal formulation | Current Core §2: (P_\tau(S,C,L)=1). |
+| A necessary condition must hold for the defined predicate to be satisfied. | Conceptual definition for this explanation | Logical interpretation within the declared case; do not present as a new Core primitive. |
+| An enabling condition contributes but need not be sufficient by itself. | Conceptual definition for this explanation | Illustrate with an explicitly hypothetical case; not an empirical universal. |
+| Requirements and constraints can delimit system conditions. | External engineering foundation | NASA Systems Engineering Handbook §4.1.1.2.2, printed pp. 55–56; engineering practice, not a TGCV definition. |
+| The role of a condition depends on the candidate transformation and context. | Application question | Determine case by case; do not present as a universal empirical finding. |
+
+No section-specific empirical evidence has been identified that establishes these three categories as a universal classification.
+
+### Illustrative case
+
+Use a fictional, bounded example: a system seeking to perform a remote internal inspection of a pipe segment. Under explicitly stated assumptions, a physical access point may be necessary for the chosen procedure, an inspection device may be enabling without being sufficient by itself, and pipe dimensions may limit the available procedure. These are assumptions for teaching the analysis, not universal claims about pipe inspection.
+
+Do not reuse the water-supply network diagram TV-DIA-002 as the main example; it already serves Chapter 1.
+
+### Boundaries with other sections and chapters
+
+- Section 4.6 retains the deeper treatment of constraints, bottlenecks and conflicting requirements.
+- Section 4.8 treats changed conditions and possible effects on accessibility.
+- Chapter 5 retains reachability, sequences and trajectories.
+- Do not equate necessary conditions automatically with Core element (C), or limiting conditions automatically with (L), without an explicit formal mapping.
+- Do not conflate accessibility with desirability, preference or a decision to execute the transformation.
+
+**Section 4.1 status:** instructional purpose and claim boundaries approved; source coverage adequate for this bounded treatment. No additional bibliography is required at this stage. This approval does not authorise drafting of Chapter 4.
