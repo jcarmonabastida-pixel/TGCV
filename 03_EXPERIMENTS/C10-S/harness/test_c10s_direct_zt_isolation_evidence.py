@@ -178,8 +178,8 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         roster, evidence, graph = self.fixture()
         shared = graph_fixture_for_roster(roster, shared_resource_between=(0, 1, "SHARED:QUEUE"))
         partition = derive_dgp_interference_partition(shared)
-        self.assertEqual(partition.status, "DGP_GRAPH_PARTITION_DERIVED")
-        self.assertEqual(len(partition.clusters), 1)
+        self.assertEqual(partition.status, "UNRESOLVED")
+        self.assertIn("CLUSTER_MUST_BIND_EXACTLY_ONE_PREEXISTING_OPPORTUNITY", partition.reason_codes)
         with self.assertRaises(ContractError):
             self.verify(roster, evidence, shared)
 
