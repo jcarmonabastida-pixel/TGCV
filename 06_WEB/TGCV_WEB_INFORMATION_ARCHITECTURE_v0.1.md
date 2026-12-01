@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 3.7  
+**Version:** 3.8  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -931,6 +931,8 @@ The footer may reserve the planned destinations before their documents are ready
 
 **Publication rule:** the complete book is the publication unit. Both complete language editions are released together as one coherent edition. Chapters may be drafted, reviewed and marked internally ready individually, but no partial chapter or batch is published publicly. Website architecture, navigation, templates, metadata, publishing pipeline, accessibility, responsive behaviour and non-public preview may be prepared in parallel.
 
+**Experience specification:** `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md` defines the reader experience and its testable requirements.
+
 **Experience requirements:** persistent hierarchical book navigation; responsive/mobile navigation; readable chapter and section pages; previous/next navigation; contextual table of contents; glossary and references; stable URLs; Spanish/English edition switching; visible edition/version/update information; accessible diagrams and semantic structure; and a visible route for community feedback after launch.
 
 Learning is not a course platform, academy or Community portal. Community participation is an invitation to improve the published work, not a claim that an organised community already exists. This navigation decision authorises planning only, not production implementation or public release.
@@ -939,3 +941,6 @@ Learning is not a course platform, academy or Community portal. Community partic
 - Adds Learning as the ninth first-release navigation destination after Explore.
 - Defines the complete bilingual book as the sole initial publication unit and prohibits partial public chapter releases.
 - Adds the book-reading experience requirements and permits parallel non-public website preparation.
+
+### v3.8 — 2026-12-01
+- Adds the Learning Experience specification as the detailed reader-experience document for the Learning destination.
