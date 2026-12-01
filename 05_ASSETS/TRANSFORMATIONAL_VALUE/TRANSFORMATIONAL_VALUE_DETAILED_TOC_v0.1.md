@@ -567,12 +567,22 @@ CONNECT should explain the VSM's purpose, scope, elements, relationships, constr
 Preserve the canonical architecture: **one VSM model with multiple views**, not a proliferation of independent maps. Later chapters should explain how they use the VSM without repeating its full introduction.
 
 
+
+### SR-05 — Evidence across the VALUE lifecycle
+
+**Decision: treat evidence as a recurring concern in every VALUE lifecycle phase, while retaining Chapter 13 as a concise cross-cutting chapter for the shared evidence approach.**
+
+Each phase should explain what evidence is needed, why it is needed, how it informs that phase's decisions, and what quality, provenance or uncertainty considerations apply. Chapter 13 should provide the integrating framework: how evidence is evaluated, organised, compared and used across the lifecycle, including common criteria and the handling of uncertainty.
+
+Chapter 13 must add a coherent cross-phase perspective rather than repeat phase-specific explanations. The book must distinguish observed evidence, inference, hypothesis and matters that remain unidentified; it must not imply that evidence has stronger status or scope than the underlying methods and results warrant.
+
+
 ### Review state after these decisions
 
-- Resolved: 4 of 10 structural questions.
-- Open: questions 5–10.
+- Resolved: 5 of 10 structural questions.
+- Open: questions 6–10.
 - Not yet approved: the complete detailed table of contents.
-- Next action: continue with structural question 5, then review source dependencies and content gaps after all ten questions have been addressed.
+- Next action: continue with structural question 6, then review source dependencies and content gaps after all ten questions have been addressed.
 
 ## 7. Recommended next review sequence
 
@@ -612,3 +622,5 @@ A review record documents findings and decisions; it does not replace the chapte
 - **v0.6 — 2026-12-01:** Recorded owner decision SR-03: teach VALUE phase by phase, supported by contextual examples and cross-phase connections; reserve the complete clinic-case placement decision for SR-09.
 
 - **v0.7 — 2026-12-01:** Recorded owner decision SR-04: retain a dedicated CONNECT chapter for one canonical VSM model with multiple views, reused by later phases.
+
+- **v0.8 — 2026-12-01:** Recorded owner decision SR-05: evidence is addressed in every VALUE phase, with Chapter 13 retained as a concise cross-cutting integration chapter.
