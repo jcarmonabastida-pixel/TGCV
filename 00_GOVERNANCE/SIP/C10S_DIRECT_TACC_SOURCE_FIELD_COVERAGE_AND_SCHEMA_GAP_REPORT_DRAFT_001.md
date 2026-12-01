@@ -250,3 +250,36 @@ The next design closure task is to specify the **baseline controller and state-p
 **Updated status:** `FUNCTIONAL_MECHANISM_CONCEPTUALLY_SPECIFIED / TYPED_EVENT_AND_STATE_PROJECTION_SCHEMA_OPEN / SOURCE_COVERAGE_NOT_PASS / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 10. Baseline-controller and temporal truth/evidence reconciliation
+
+The B1 functional-state schema now contains a further design addendum separating DGP functional truth, B1 interval truth, passive S3 observations and evidence/adjudication status.
+
+### 10.1 Coverage changes
+
+| Field/process family | Updated status | Remaining gap |
+|---|---|---|
+| Baseline controller | SEMANTIC CONTRACT DEFINED | Typed baseline transition/fault process and DGP generator not implemented |
+| Module runtime lifecycle | PROPOSED ENUMERATED SIDECAR STATES | Typed schema, event vocabulary and validators not implemented |
+| Policy/config freshness | PROPOSED SEPARATE STATUS | TTL, clock authority, version checks and thresholds remain unfrozen |
+| Persistent admission mode | TRANSITION SEMANTICS CONCEPTUALLY DEFINED | Typed state-projection function and full event materializer open |
+| Runtime fault/fallback/recovery | SEMANTIC RULES DEFINED | Ex-ante fault taxonomy and DGP mechanisms/parameters open |
+| DGP truth vs B1 interval truth | EXPLICITLY SEPARATED | Direct-`Z_T` truth generator/evaluator not implemented |
+| S3 observations vs truth | EXPLICITLY SEPARATED | Analyzer-visible observation schema and access controls open |
+| Event/observation/ingestion clocks | SEMANTICS DISTINGUISHED | Clock authority, precision, lag and observation support parameters open |
+| UNKNOWN/bounds | SOURCE SEMANTICS PRESERVED | Full tri-state materializer/evaluator and tests not implemented |
+| Ideal-perfect-complete observation | PROPOSED SYNTHETIC REGIME | Must be explicitly frozen in protocol; no implementation or validation |
+| Imperfect S3 measurement | OPEN / GATE 131 UNCHANGED | No identified or validated signal-to-truth model |
+
+### 10.2 Important measurement restriction
+
+The proposed ideal-perfect-complete observation regime is a synthetic assumption for the primary direct-`Z_T` design, not a validation of existing S3. It cannot give the Analyzer access to Generator truth: it must be materialized as a passive, exact event-observation stream, while evaluator truth remains sealed until Analyzer output is finalized. If the ideal assumption is not explicitly adopted and implemented, Gate 131's measurement limitation remains and point identification under imperfect S3 is not established.
+
+### 10.3 Next closure operation
+
+The next operation is a **read-only field-level reconciliation** across the direct-`Z_T` potential contract, two-arm manifest, field dictionary, functional sidecar schema and existing EventHistory/B1 source. Confirm that every proposed field is uniquely classified as invariant, treatment, derived, downstream, evaluator-only, observed-evidence or governance-only; resolve duplicate/conflicting names and identify the minimal typed schema still missing. Do not write an adapter or validator until that reconciliation passes.
+
+**Updated status:** `BASELINE_AND_TEMPORAL_TRUTH_EVIDENCE_SEMANTICS_DEFINED / TYPED_SCHEMA_AND_MATERIALIZER_OPEN / GATE131_S3_LIMITS_PRESERVED / SOURCE_COVERAGE_NOT_PASS / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
