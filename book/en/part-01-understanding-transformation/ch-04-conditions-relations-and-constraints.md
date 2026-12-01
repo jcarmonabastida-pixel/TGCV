@@ -38,3 +38,28 @@ It is also important to distinguish what can be established from what remains un
 Finally, we will examine how changing conditions may alter the set of accessible transformations. This analysis closes our examination of accessibility conditions and prepares the transition to the next chapter: understanding how accessible possibilities relate to choices, transitions and system trajectories.
 
 **The central boundary of this chapter is deliberate:** identifying a transformation as accessible does not mean that it will be selected, executed or produce a particular outcome. Nor does it demonstrate that value will be constructed. These questions require further analysis, which we will address in subsequent chapters.
+
+---
+
+## 4.1 Necessary, enabling and limiting conditions
+
+To analyse whether a candidate transformation is within a system's reach, we first need to specify which conditions matter for that transformation and for the configuration and context being considered. It is not enough to list factors in the environment: we need to explain the role each one plays in the assessment.
+
+As an analytical distinction, we can examine three roles:
+
+- **A necessary condition** must be satisfied for the transformation to be admissible under the specified conditions and assumptions. If it is not satisfied, the accessibility predicate defined for that case is not met.
+- **An enabling condition** contributes to making the transformation admissible. Its presence may facilitate or make it possible to satisfy other conditions, but it does not by itself demonstrate that the transformation is accessible.
+- **A limiting condition** restricts the circumstances, configurations or alternatives under which the transformation may be admissible. It may reduce the set of transformations considered or delimit when a particular transformation is within the system's reach.
+
+These roles do not constitute a universal, mutually exclusive classification. The same condition may play different roles depending on the system, transformation and context. Permission, for example, may be necessary for an inspection in a particular facility, while in another context it may be an enabling condition or may not be relevant. Similarly, a time limit may exclude a transformation that requires more time than is available without necessarily excluding other ways of carrying out the task.
+
+The TGCV formulation locates accessibility in relation to the system's state or configuration and the specified conditions and limits: (T_{acc}=F(S,C,L)). Assessing a candidate transformation also requires an explicit predicate for the case under consideration, such as (P_\tau(S,C,L)). This formulation helps keep the question bounded: it is not whether a transformation would be desirable in the abstract, but whether it satisfies the accessibility criteria defined for that system and those conditions. [TGCV Core, §2]
+
+This distinction also prevents accessibility from being confused with selection or execution. A condition may be necessary for a transformation to be admissible, but satisfying it does not imply that anyone will select or execute the transformation. Conversely, the fact that a transformation has been executed does not justify retrospectively reconstructing a universal list of necessary conditions: the assessment must specify the system, context, transformation and criteria applied.
+
+**Illustrative example.** Imagine that a team must inspect a specific section of pipe using a remote device. For the configuration being examined, permission to enter the facility might be a necessary condition; having a compatible device and qualified personnel might help enable the transformation; and a two-hour operating window might limit the alternatives if the procedure requires more time. These labels depend on the assumptions of the example: if the procedure, system or context changes, the role of each condition may also change.
+
+The *NASA Systems Engineering Handbook* provides an example of analysing project expectations and bounds that includes resources, time, performance objectives, operational constraints and organisational needs (§4.1.1.2.2, pp. 55–56). It is a systems-engineering practice reference that helps contextualise the analysis; it does not establish TGCV's distinction or a universal taxonomy of conditions. [TV-REF-009]
+
+When assessing a transformation, it is therefore useful to record not only the condition identified, but also why it is considered necessary, enabling or limiting, for which configuration and under which assumptions. If the available evidence does not allow us to determine its role, the appropriate conclusion may be that accessibility has not been identified, rather than that the transformation is impossible.
+
