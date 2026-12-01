@@ -14,12 +14,18 @@ const publicRoot = resolve(previewRoot, "public/diagrams");
 const publicReferencesRoot = resolve(previewRoot, "public/references");
 
 const chapters = [
-  { lang: "es", slug: "chapter-01", source: "book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md", diagrams: ["TV-DIA-002"] },
+  { lang: "es", slug: "chapter-01", source: "book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md", diagrams: [{ id: "TV-DIA-002", after: "El esquema de apoyo de este apartado utiliza una red de suministro simplificada" }] },
   { lang: "es", slug: "chapter-02", source: "book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md", diagrams: [] },
-  { lang: "es", slug: "chapter-03", source: "book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md", diagrams: ["TV-DIA-001", "TV-DIA-002"] },
-  { lang: "en", slug: "chapter-01", source: "book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md", diagrams: ["TV-DIA-002"] },
+  { lang: "es", slug: "chapter-03", source: "book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md", diagrams: [
+    { id: "TV-DIA-001", after: "Esta secuencia representa una organización analítica de las observaciones" },
+    { id: "TV-DIA-002", after: "Situación ficticia. Considera cinco transformaciones candidatas" }
+  ] },
+  { lang: "en", slug: "chapter-01", source: "book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md", diagrams: [{ id: "TV-DIA-002", after: "The supporting diagram in this section uses a simplified water supply network" }] },
   { lang: "en", slug: "chapter-02", source: "book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md", diagrams: [] },
-  { lang: "en", slug: "chapter-03", source: "book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md", diagrams: ["TV-DIA-001", "TV-DIA-002"] }
+  { lang: "en", slug: "chapter-03", source: "book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md", diagrams: [
+    { id: "TV-DIA-001", after: "This sequence provides an analytical organisation of observations" },
+    { id: "TV-DIA-002", after: "Fictional situation. Consider five candidate transformations" }
+  ] }
 ];
 
 const renderedDiagrams = new Map();
@@ -93,9 +99,18 @@ async function renderDiagram(id, lang) {
     : [];
   await execFileAsync("mmdc", [...puppeteerConfigArgs, "-i", desktopMmd, "-o", desktopSvg, "-b", "transparent"]);
   await execFileAsync("mmdc", [...puppeteerConfigArgs, "-i", mobileMmd, "-o", mobileSvg, "-b", "transparent"]);
-  const figure = '<figure class="poc-diagram">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/' + lang + '/' + id + '-mobile.svg" />\n    <img src="/diagrams/' + lang + '/' + id + '-desktop.svg" alt="' + escapeAttribute(definition.alt[lang]) + '" />\n  </picture>\n  <figcaption>' + definition.caption[lang] + '</figcaption>\n</figure>';
+  const figure = '<figure class="poc-diagram" data-poc-diagram="' + id + '">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/' + lang + '/' + id + '-mobile.svg" />\n    <img src="/diagrams/' + lang + '/' + id + '-desktop.svg" alt="' + escapeAttribute(definition.alt[lang]) + '" />\n  </picture>\n  <figcaption>' + definition.caption[lang] + '</figcaption>\n</figure>';
   renderedDiagrams.set(cacheKey, figure);
   return figure;
+}
+
+function insertDiagramAfterAnchor(markdown, anchor, figure, diagramId, chapterPath) {
+  const index = markdown.indexOf(anchor);
+  if (index < 0) throw new Error("Diagram placement anchor not found for " + diagramId + " in " + chapterPath + ": " + anchor);
+  const paragraphEnd = markdown.indexOf("\n\n", index);
+  if (paragraphEnd < 0) throw new Error("Could not locate paragraph boundary for " + diagramId + " in " + chapterPath);
+  const insertion = "\n\n" + figure + "\n";
+  return markdown.slice(0, paragraphEnd) + insertion + markdown.slice(paragraphEnd + 2);
 }
 
 function ensureStarlightTitle(markdown, fallbackTitle) {
@@ -184,18 +199,19 @@ for (const chapter of chapters) {
   const notice = chapter.lang === "es"
     ? "\n:::caution[PREVIEW EDITORIAL PRIVADA — NO PUBLICADA]\nEsta es una vista local y temporal de trabajo. No constituye una publicación del libro.\n:::\n"
     : "\n:::caution[PRIVATE EDITORIAL PREVIEW — NOT PUBLISHED]\nThis is a temporary local working preview. It is not a publication of the book.\n:::\n";
-  const figures = [];
-  for (const id of chapter.diagrams) figures.push(await renderDiagram(id, chapter.lang));
-  const body = markdown.slice(frontMatter[0].length);
+  let body = markdown.slice(frontMatter[0].length);
+  for (const placement of chapter.diagrams) {
+    const figure = await renderDiagram(placement.id, chapter.lang);
+    body = insertDiagramAfterAnchor(body, placement.after, figure, placement.id, chapter.source);
+  }
   const chapterNumber = Number(chapter.slug.slice(-2));
   const previous = chapters.find((x) => x.lang === chapter.lang && x.slug === "chapter-0" + (chapterNumber - 1));
   const next = chapters.find((x) => x.lang === chapter.lang && x.slug === "chapter-0" + (chapterNumber + 1));
   const nav = [];
   if (previous) nav.push('[← ' + (chapter.lang === "es" ? "Capítulo anterior" : "Previous chapter") + '](/' + chapter.lang + '/' + previous.slug + '/)');
   if (next) nav.push('[' + (chapter.lang === "es" ? "Capítulo siguiente" : "Next chapter") + ' →](/' + chapter.lang + '/' + next.slug + '/)');
-  const figureBlock = figures.length ? "\n\n" + figures.join("\n\n") + "\n" : "";
   const navBlock = nav.length ? "\n\n---\n\n" + nav.join(" · ") + "\n" : "";
-  const page = frontMatter[0] + notice + body + figureBlock + navBlock;
+  const page = frontMatter[0] + notice + body + navBlock;
   await mkdir(resolve(outputRoot, chapter.lang), { recursive: true });
   await writeFile(resolve(outputRoot, chapter.lang, chapter.slug + ".md"), page, "utf8");
 }
