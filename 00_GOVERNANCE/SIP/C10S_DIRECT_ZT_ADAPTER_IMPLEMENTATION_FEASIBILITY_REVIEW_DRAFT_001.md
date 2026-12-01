@@ -802,7 +802,7 @@ The direct-Z_T observed estimator now enforces independent Bernoulli(0.5) assign
 
 The HT accumulator now reports a two-sided 95% finite-sample Hoeffding interval using the restricted q_X component's global sum of squared HT range widths. It does not receive q_i/q_c and does not use evaluator truth. The result is explicitly named an inference interval, not a variance estimate. Its range is clipped to the logical parameter space [-1,1].
 
-This closes the executable point-estimator/uncertainty algorithm for the selected design. It does **not** close cluster count, q_X mass concentration, power, precision target or Monte Carlo operating characteristics. With a small number of clusters the interval may remain non-informative; that limitation is visible and not replaced by an unvalidated normal approximation.
+This closes the executable point-estimator/uncertainty algorithm for the selected design. It does **not** close cluster count, q_X mass concentration, power, precision target or Monte Carlo operating characteristics. With a small number of clusters the interval may remain non-informative; that limitation is visible and not replaced by an unvalidated normal approximation. The Hoeffding interval is reported untruncated (the estimand remains in [-1,1]). Under equal q_X cluster masses, a half-width of 0.10 requires at least 2,952 effective clusters; a half-width of 0.20 requires 738. These are mathematical diagnostics, not selected sample sizes.
 
 ### 14.2 Measurement implementation
 
