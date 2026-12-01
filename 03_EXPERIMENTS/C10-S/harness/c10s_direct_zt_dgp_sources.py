@@ -13,7 +13,7 @@ from typing import Literal, Mapping
 
 from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
 from c10s_direct_zt_pipeline import (
-    PTAU_BASELINE_CONDITION_IDS, DirectZTClusterRosterManifest,
+    PTAU_BASELINE_CONDITION_IDS, DirectZTDesignContract, DirectZTClusterRosterManifest,
     DirectZTInterferenceCluster, DirectZTArmEntitlementEvidence,
     generate_direct_zt_deployment_cluster_potentials,
 )
@@ -667,7 +667,10 @@ def build_direct_zt_cluster_roster(
         for arm in (0, 1):
             k7_by_cluster_arm[(cluster.interference_cluster_id, arm)].validate(
                 # K7 is generated from the same frozen design identity as the roster.
-                _direct_zt_design_from_roster(roster), cluster.interference_cluster_id, arm,
+                DirectZTDesignContract(
+                    roster.design_id, roster.design_version, "001",
+                    ("TAU-FOCAL",), PTAU_BASELINE_CONDITION_IDS,
+                ), cluster.interference_cluster_id, arm,
             )
     return DirectZTRosterBuildResult(
         roster, evidence_by_ref, k7_evidence_by_ref, k7_by_cluster_arm,
