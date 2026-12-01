@@ -132,7 +132,7 @@ def build_direct_zt_joint_boundary_scenarios(
         plan.deployment_config.validate()
         plan.trajectory_config.validate(plan.reach_config, plan.design.design_id)
         payload = (
-            scenario_id, "JOINT_BOUNDARY", None,
+            scenario_id, "JOINT_BOUNDARY", None, "JOINT_BOUNDARY",
             plan.deployment_config, plan.trajectory_config,
             plan.design.design_id, plan.design.design_version,
         )
