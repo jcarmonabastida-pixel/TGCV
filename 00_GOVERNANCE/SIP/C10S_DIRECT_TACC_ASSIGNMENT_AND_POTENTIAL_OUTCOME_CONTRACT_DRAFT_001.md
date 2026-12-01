@@ -298,3 +298,26 @@ The later estimator contract recommends independent Bernoulli assignment with `p
 **Disposition:** `PAIRED_POTENTIAL_CONTRACT_RECONCILED_WITH_MANIFEST / COMMON_REQUEST_ATTEMPT_SCHEDULE_REQUIRED / ASSIGNMENT_PROBABILITY_NOT_FROZEN / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## Addendum — Interference-cluster randomization and q_X aggregation (2026-12-01)
+
+This addendum supersedes the service-unit-level randomization notation in §§3 and 5 for the direct-Z_T design. The target population remains the q_X-weighted service-unit population; the independent assignment unit is the deployment-opportunity interference cluster defined in the semantic closure record.
+
+Let c index fixed clusters, i index service units within cluster c, q_i be the frozen service-unit target mass, q_c=Σ_{i∈c}q_i, and p_c=P(Z_T,c=1|H_c) be the known cluster assignment probability. Require 0<p_c<1 for every positive-mass cluster. All members of a cluster receive the same Z_T,c. The assignment generator is independent of all potential Reach, trajectory, EventHistory, V_CONT and post-intervention variables.
+
+Define Y_c(z)=Σ_{i∈c}(q_i/q_c)V_CONT,i(z_c), the q_X-weighted cluster outcome. The primary finite target remains:
+
+θ_T(q_X)=Σ_c q_c[Y_c(1)-Y_c(0)].
+
+For independently randomized clusters, the Horvitz–Thompson candidate is:
+
+θ̂_T=Σ_c q_c[Z_T,c Y_c(obs)/p_c-(1-Z_T,c)Y_c(obs)/(1-p_c)].
+
+This is a candidate formula, not a frozen estimator. Stratification, assignment probabilities, cluster count, variance estimator and finite-sample treatment must be frozen against the actual design before calibration. Do not apply the former unit-level p_i estimator to members of a shared cluster, and do not treat within-cluster service units as independent assignments.
+
+The assignment and potential-outcome records must separately bind service_unit_id, interference_cluster_id, exhaustive cluster membership, q_i, q_c, potential_arm, realized cluster assignment and p_c. Evaluator truth retains paired member potentials; Analyzer receives only the realized cluster assignment and observed member outcomes.
+
+FunctionalHistory must use the composite direct-Z_T contract: identical common D2 background-stage input in both potential arms plus direct-Z_T trajectory rules, excluding G_A/G_M in the primary pathway. The exact rule set, D2 stage, event times/suborders and no-conflicting-write validation remain design-freeze conditions.
+
+**Status:** this addendum reconciles the randomization unit and target weighting. It does not approve implementation, calibration or scientific execution.
