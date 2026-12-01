@@ -153,7 +153,7 @@ Therefore the documents already contain the high-level exclusion principle and m
 5. Specify deployment event protocol and post-accessibility failure mechanisms independently of V_CONT.
 6. Reconcile `theta_T_pkg) versus DEC-C10-103 `theta_A) after the material-path audit and first-stage contract are frozen.
 
-No source code or DGP is changed by this audit. If any material component cannot be held invariant, retain `θ_T_pkg) or redesign with a second randomized factor; do not claim isolated `θ_A).
+No source code or DGP is changed by this audit. If any material component cannot be held invariant, retain `θ_T_pkg) or redesign with a second randomized factor; do not claim isolated `θ_T`.
 
 ## 8. Next operation
 
