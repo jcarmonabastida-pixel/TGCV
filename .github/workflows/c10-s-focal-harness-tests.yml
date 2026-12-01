@@ -75,11 +75,13 @@ jobs:
             03_EXPERIMENTS/C10-S/harness/test_c10s_synthetic_components.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_functional_history.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_pipeline.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_dgp_sources.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_isolation_evidence.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_estimator.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_value_bridge.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_qx_weighting.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_pipeline.py
+            03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_dgp_sources.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_isolation_evidence.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_isolation_test_support.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_estimator.py
