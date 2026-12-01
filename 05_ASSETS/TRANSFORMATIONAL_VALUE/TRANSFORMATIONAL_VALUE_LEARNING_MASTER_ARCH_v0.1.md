@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 0.8  
-**Date:** 2026-11-26  
+**Version:** 0.9  
+**Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
 **Canonical location:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`
@@ -612,7 +612,7 @@ The exact position of Learning in the global navigation, its relationship to Exp
 | D10 | Finalise detailed table of contents | Detailed proposal created; structural review pending | In review |
 | D11 | Finalise metadata/content schema | After content model is reviewed | Open |
 | D12 | Define editorial and scientific review roles | Lightweight initial governance, explicit future scaling | Open |
-| D13 | Confirm Learning navigation placement | Update web master brief after architecture review | Open |
+| D13 | Confirm Learning navigation placement | Working proposal: place Learning immediately after Explore; reflected in Web Master Brief v2.0 and Web Information Architecture v3.7 | Proposed — author confirmation pending |
 | D14 | Decide licensing per content class | Evaluate separately for book text, research material, code, demos and community contributions | Open |
 
 ## 13. Source assets and dependencies
@@ -781,3 +781,5 @@ The detailed operational procedure is defined in §11.3 of the Content Model & E
 ## Change history
 
 - **v0.8 — 2026-11-30:** Clarified that the initial public Learning launch is a coordinated release of the complete book in Spanish and English; chapter-level drafting and readiness remain internal, while website preparation may proceed in parallel.
+
+- **v0.9 — 2026-12-01:** Records Learning as a first-release web destination, with a working placement immediately after Explore and complete bilingual whole-book publication; website preparation may proceed in parallel, while production implementation and public release remain subject to separate authorisation.
