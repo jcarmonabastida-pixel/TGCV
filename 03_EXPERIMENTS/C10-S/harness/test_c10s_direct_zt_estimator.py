@@ -7,10 +7,13 @@ from decimal import Decimal
 
 from c10s_synthetic_components import (
     ContractError, EventHistoryGenerationSpec, FunctionalState,
-    FunctionalStateChange, IntervalGrid, SyntheticWorldBuilder, generate_event_history,
+    FunctionalStateChange, IntervalGrid, SyntheticWorldBuilder,
+    digest, generate_event_history,
 )
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
-from c10s_direct_zt_value_bridge import compute_direct_zt_vcont_truth
+from c10s_direct_zt_value_bridge import (
+    DirectZTAttributionBridgeResult, compute_direct_zt_vcont_truth,
+)
 from c10s_direct_zt_pipeline import DirectZTClusterAssignment
 from c10s_direct_zt_estimator import (
     DirectZTObservedClusterContribution,
@@ -155,6 +158,51 @@ class DirectZTValueTruthTests(unittest.TestCase):
                 common_r_fingerprint_by_cluster_unit=self.common_r,
                 grid=self.grid,
             )
+
+
+class DirectZTAttributionBridgeResultTests(unittest.TestCase):
+    def result(self, classification, no_direct_path=True, theta=0.25, alternative_rules=()):
+        provisional = DirectZTAttributionBridgeResult(
+            design_id="DIRECT-ZT-TEST", design_version="001",
+            estimand_id="THETA_T_QX_DIRECT_ZT_VCONT", theta_t_truth=theta,
+            tolerance=1e-12, classification=classification,
+            first_stage_valid=True, no_direct_assignment_path=no_direct_path,
+            deployment_attempt_invariant=True, common_d2_background_invariant=True,
+            event_history_controller_linkage_valid=True,
+            alternative_direct_path_rule_ids=tuple(alternative_rules),
+            reach_changed_unit_count=1, trajectory_status_changed_unit_count=1,
+            installation_success_unit_count=1, controller_operational_unit_count=1,
+            mediator_decomposition_status="DIAGNOSTIC_ONLY_NOT_ESTIMATED",
+            observed_estimator_status="NOT_EVALUATED",
+            value_construct_id="TGCV_VALUE", value_dimension_id="ADMISSION_CONTINUITY",
+            outcome_id="V_CONT",
+            scope_limit="V_CONT is the admission-continuity operationalization only.",
+            result_sha256="",
+        )
+        return DirectZTAttributionBridgeResult(
+            **{**provisional.__dict__, "result_sha256": digest(provisional._payload())}
+        )
+
+    def test_positive_attribution_requires_every_identification_gate(self):
+        result = self.result("POSITIVE_CAUSAL_CONTRIBUTION_TO_ADMISSION_CONTINUITY")
+        result.validate()
+        self.assertTrue(result.causal_attribution_supported)
+
+    def test_alternative_direct_path_is_not_identified(self):
+        result = self.result(
+            "NOT_IDENTIFIED", no_direct_path=False,
+            alternative_rules=("DIRECT-TRAJECTORY-TO-ADMISSION",),
+        )
+        result.validate()
+        self.assertFalse(result.causal_attribution_supported)
+
+    def test_negative_and_null_truth_are_distinguished(self):
+        adverse = self.result("ADVERSE_CAUSAL_EFFECT_ON_ADMISSION_CONTINUITY", theta=-0.25)
+        null = self.result("ZERO_OR_NEGLIGIBLE_EFFECT", theta=0.0)
+        adverse.validate()
+        null.validate()
+        self.assertFalse(adverse.causal_attribution_supported)
+        self.assertFalse(null.causal_attribution_supported)
 
 
 if __name__ == "__main__":

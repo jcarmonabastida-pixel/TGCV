@@ -6,12 +6,17 @@ and its exact q_X masses must never be passed to the Analyzer.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 
 from c10s_synthetic_components import (
-    ContractError, EventHistory, IntervalGrid, SyntheticWorldBundle,
-    adjudicate_intervals, digest,
+    ContractError, D2PotentialStage, EventHistory, IntervalGrid,
+    SyntheticWorldBundle, adjudicate_intervals, digest,
+)
+from c10s_direct_zt_pipeline import DirectZTDesignContract, DirectZTStructuralPotential
+from c10s_functional_history import (
+    DirectZTDeploymentRealizationPotential, DirectZTTrajectoryPotential,
+    FunctionalHistoryRule, validate_direct_zt_deployment_pair,
 )
 
 
@@ -314,6 +319,407 @@ def compute_direct_zt_vcont_truth(
         tuple(unit_rows), tuple(cluster_rows), manifest, theta, "",
     )
     result = DirectZTValueTruthBundle(
+        **{**provisional.__dict__, "result_sha256": digest(provisional._payload())}
+    )
+    result.validate()
+    return result
+
+
+@dataclass(frozen=True)
+class DirectZTAttributionBridgeResult:
+    design_id: str
+    design_version: str
+    estimand_id: str
+    theta_t_truth: float
+    tolerance: float
+    classification: str
+    first_stage_valid: bool
+    no_direct_assignment_path: bool
+    deployment_attempt_invariant: bool
+    common_d2_background_invariant: bool
+    event_history_controller_linkage_valid: bool
+    alternative_direct_path_rule_ids: tuple[str, ...]
+    reach_changed_unit_count: int
+    trajectory_status_changed_unit_count: int
+    installation_success_unit_count: int
+    controller_operational_unit_count: int
+    mediator_decomposition_status: str
+    observed_estimator_status: str
+    value_construct_id: str
+    value_dimension_id: str
+    outcome_id: str
+    scope_limit: str
+    result_sha256: str
+
+    @property
+    def causal_attribution_supported(self) -> bool:
+        return (
+            self.classification == "POSITIVE_CAUSAL_CONTRIBUTION_TO_ADMISSION_CONTINUITY"
+            and self.first_stage_valid and self.no_direct_assignment_path
+            and self.deployment_attempt_invariant and self.common_d2_background_invariant
+            and self.event_history_controller_linkage_valid
+        )
+
+    def _payload(self) -> tuple[object, ...]:
+        return (
+            self.design_id, self.design_version, self.estimand_id, self.theta_t_truth,
+            self.tolerance, self.classification, self.first_stage_valid,
+            self.no_direct_assignment_path, self.deployment_attempt_invariant,
+            self.common_d2_background_invariant, self.event_history_controller_linkage_valid,
+            self.alternative_direct_path_rule_ids, self.reach_changed_unit_count,
+            self.trajectory_status_changed_unit_count, self.installation_success_unit_count,
+            self.controller_operational_unit_count, self.mediator_decomposition_status,
+            self.observed_estimator_status, self.value_construct_id,
+            self.value_dimension_id, self.outcome_id, self.scope_limit,
+        )
+
+    def validate(self) -> None:
+        if not all((self.design_id, self.design_version, self.estimand_id, self.scope_limit)):
+            raise ContractError("direct Z_T attribution bridge identity/scope is incomplete")
+        if self.estimand_id != "THETA_T_QX_DIRECT_ZT_VCONT":
+            raise ContractError("direct Z_T attribution bridge cannot relabel theta_A or package effects")
+        if not math.isfinite(self.theta_t_truth) or not math.isfinite(self.tolerance) or self.tolerance < 0:
+            raise ContractError("direct Z_T attribution bridge requires finite truth and nonnegative tolerance")
+        if (self.value_construct_id, self.value_dimension_id, self.outcome_id) != (
+            "TGCV_VALUE", "ADMISSION_CONTINUITY", "V_CONT"
+        ):
+            raise ContractError("attribution result must preserve the bounded Value/V_CONT construct mapping")
+        if self.mediator_decomposition_status != "DIAGNOSTIC_ONLY_NOT_ESTIMATED":
+            raise ContractError("Reach/trajectory diagnostics must not be presented as a mediation estimate")
+        if self.observed_estimator_status != "NOT_EVALUATED":
+            raise ContractError("oracle truth adjudication cannot claim Analyzer point recovery")
+        if self.classification == "POSITIVE_CAUSAL_CONTRIBUTION_TO_ADMISSION_CONTINUITY":
+            if not self.causal_attribution_supported or self.theta_t_truth <= self.tolerance:
+                raise ContractError("positive attribution requires all identification gates and positive theta_T truth")
+        elif self.classification == "ADVERSE_CAUSAL_EFFECT_ON_ADMISSION_CONTINUITY":
+            if not all((self.first_stage_valid, self.no_direct_assignment_path,
+                        self.deployment_attempt_invariant, self.common_d2_background_invariant,
+                        self.event_history_controller_linkage_valid)) or self.theta_t_truth >= -self.tolerance:
+                raise ContractError("adverse causal classification requires all gates and negative theta_T truth")
+        elif self.classification == "ZERO_OR_NEGLIGIBLE_EFFECT":
+            if not all((self.first_stage_valid, self.no_direct_assignment_path,
+                        self.deployment_attempt_invariant, self.common_d2_background_invariant,
+                        self.event_history_controller_linkage_valid)) or abs(self.theta_t_truth) > self.tolerance:
+                raise ContractError("null classification requires all gates and negligible theta_T truth")
+        elif self.classification == "NOT_IDENTIFIED":
+            if all((self.first_stage_valid, self.no_direct_assignment_path,
+                    self.deployment_attempt_invariant, self.common_d2_background_invariant,
+                    self.event_history_controller_linkage_valid)):
+                raise ContractError("NOT_IDENTIFIED requires at least one failed causal-attribution gate")
+        else:
+            raise ContractError("unsupported direct Z_T attribution classification")
+        if digest(self._payload()) != self.result_sha256:
+            raise ContractError("direct Z_T attribution bridge digest mismatch")
+
+
+def _baseline_pair_signature(snapshot) -> str:
+    return digest(replace(snapshot, snapshot_id="DIRECT-ZT-PAIRED-BASELINE", potential_z=0))
+
+
+def _d2_transition_signature(history: EventHistory, d2_provenance_refs: set[str]) -> tuple[tuple[object, ...], ...]:
+    return tuple(
+        (row.event_time, row.state_after, row.causal_family, row.provenance_ref, row.suborder)
+        for row in history.transitions if row.provenance_ref in d2_provenance_refs
+    )
+
+
+def evaluate_direct_zt_value_attribution(
+    *,
+    design: DirectZTDesignContract,
+    truth_bundle: DirectZTValueTruthBundle,
+    world: SyntheticWorldBundle,
+    histories_by_cluster_unit_z_t: dict[tuple[str, str, int], EventHistory],
+    interference_cluster_id_by_unit: dict[str, str],
+    common_r_fingerprint_by_cluster_unit: dict[tuple[str, str], str],
+    grid: IntervalGrid,
+    structural_potentials_by_cluster_unit_z_t: dict[tuple[str, str, int], DirectZTStructuralPotential],
+    trajectories_by_cluster_unit_z_t_target: dict[
+        tuple[str, str, int, str], DirectZTTrajectoryPotential
+    ],
+    deployment_outcomes_by_cluster_unit_z_t: dict[
+        tuple[str, str, int], DirectZTDeploymentRealizationPotential
+    ],
+    common_d2_stage_by_unit: dict[str, D2PotentialStage],
+    functional_rules: tuple[FunctionalHistoryRule, ...],
+    tolerance: float = 1e-12,
+) -> DirectZTAttributionBridgeResult:
+    """Adjudicate oracle causal attribution from direct structural intervention to V_CONT.
+
+    The intervention is the randomized claim-only K7 entitlement that changes
+    T_acc. Reach and trajectory are retained as mechanism diagnostics; this
+    function does not estimate a mediated effect or claim total TGCV Value.
+    """
+    design.validate()
+    truth_bundle.validate()
+    if (truth_bundle.design_id, truth_bundle.design_version) != (
+        design.design_id, design.design_version
+    ):
+        raise ContractError("direct Z_T Value truth belongs to a different design")
+    recomputed_truth = compute_direct_zt_vcont_truth(
+        design_id=design.design_id, design_version=design.design_version,
+        world=world, histories_by_cluster_unit_z_t=histories_by_cluster_unit_z_t,
+        interference_cluster_id_by_unit=interference_cluster_id_by_unit,
+        common_r_fingerprint_by_cluster_unit=common_r_fingerprint_by_cluster_unit,
+        grid=grid,
+    )
+    if recomputed_truth.result_sha256 != truth_bundle.result_sha256:
+        raise ContractError("supplied direct Z_T truth bundle does not match the supplied EventHistory support")
+
+    unit_ids = {unit.unit_id for unit in world.units}
+    expected = {
+        (interference_cluster_id_by_unit[unit_id], unit_id, z_t)
+        for unit_id in unit_ids for z_t in (0, 1)
+    }
+    if set(structural_potentials_by_cluster_unit_z_t) != expected:
+        raise ContractError("direct Z_T structural potentials must cover exact cluster/unit/arm support")
+    if set(deployment_outcomes_by_cluster_unit_z_t) != expected:
+        raise ContractError("direct Z_T deployment potentials must cover exact cluster/unit/arm support")
+    if set(common_d2_stage_by_unit) != unit_ids:
+        raise ContractError("direct Z_T attribution requires one common D2 background stage per service unit")
+    for unit_id, stage in common_d2_stage_by_unit.items():
+        if stage.unit_id != unit_id:
+            raise ContractError("common D2 stage identity differs from service-unit identity")
+
+    alternative_rule_ids = tuple(sorted(
+        rule.rule_id for rule in functional_rules if rule.source not in ("D2", "DEPLOYMENT")
+    ))
+    for rule in functional_rules:
+        rule.validate()
+    no_direct_path = not alternative_rule_ids
+
+    expected_trajectory_keys = set()
+    for cluster_id, unit_id in {(c, u) for c, u, _ in expected}:
+        control = deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, 0)]
+        treatment = deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, 1)]
+        for z_t, outcome in ((0, control), (1, treatment)):
+            expected_trajectory_keys.add((cluster_id, unit_id, z_t, outcome.trajectory_target_state))
+    if set(trajectories_by_cluster_unit_z_t_target) != expected_trajectory_keys:
+        raise ContractError("direct Z_T trajectory support differs from deployment-potential target support")
+
+    first_stage_valid = True
+    attempt_invariant = True
+    d2_invariant = True
+    controller_linkage_valid = True
+    reach_changed = 0
+    trajectory_changed = 0
+    installation_success = 0
+    controller_operational = 0
+    d2_provenance_refs = {rule.provenance_ref for rule in functional_rules if rule.source == "D2"}
+    truth_units = {row.service_unit_id: row for row in truth_bundle.unit_contributions}
+
+    for cluster_id, unit_id in sorted({(c, u) for c, u, _ in expected}):
+        structural = {
+            z_t: structural_potentials_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+            for z_t in (0, 1)
+        }
+        deployment = {
+            z_t: deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+            for z_t in (0, 1)
+        }
+        trajectories = {}
+        for z_t in (0, 1):
+            potential = structural[z_t]
+            potential.validate(design)
+            key = potential.key
+            if (key.design_id, key.design_version, key.interference_cluster_id,
+                key.service_unit_id, key.z_t) != (
+                design.design_id, design.design_version, cluster_id, unit_id, z_t
+            ):
+                raise ContractError("direct Z_T structural potential key differs from the randomized cluster/unit/arm")
+            if key.common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
+                raise ContractError("structural potential R_common identity differs from truth bundle")
+            trajectory = trajectories_by_cluster_unit_z_t_target[
+                (cluster_id, unit_id, z_t, deployment[z_t].trajectory_target_state)
+            ]
+            trajectory.validate()
+            if (trajectory.potential_id, trajectory.common_r_fingerprint, trajectory.trajectory_status) != (
+                deployment[z_t].trajectory_potential_id, deployment[z_t].common_r_fingerprint,
+                deployment[z_t].trajectory_status,
+            ):
+                raise ContractError("deployment realization is not bound to the exact trajectory potential")
+            if (trajectory.design_id, trajectory.design_version, trajectory.interference_cluster_id,
+                trajectory.unit_id, trajectory.z_t) != (
+                design.design_id, design.design_version, cluster_id, unit_id, z_t
+            ):
+                raise ContractError("trajectory potential identity differs from direct Z_T assignment unit")
+            if key.target_state != trajectory.target_state:
+                raise ContractError("structural and trajectory potential target identities differ")
+            trajectories[z_t] = trajectory
+
+        # The paired baseline must be identical except for the potential-arm label and snapshot ID.
+        if _baseline_pair_signature(structural[0].baseline) != _baseline_pair_signature(structural[1].baseline):
+            first_stage_valid = False
+
+        access = {z_t: structural[z_t].accessibility for z_t in (0, 1)}
+        condition_maps = {
+            z_t: {
+                (row.transformation_id, row.condition_id): row
+                for row in access[z_t].condition_states
+            } for z_t in (0, 1)
+        }
+        for transformation_id in design.u_tau:
+            for condition_id in ("K1", "K2", "K3", "K4", "K5", "K6"):
+                a = condition_maps[0][(transformation_id, condition_id)]
+                b = condition_maps[1][(transformation_id, condition_id)]
+                if (a.state, a.evidence_ref, a.evidence_sha256) != (
+                    b.state, b.evidence_ref, b.evidence_sha256
+                ) or a.state != 1:
+                    first_stage_valid = False
+            if (
+                condition_maps[0][(transformation_id, "K7")].state,
+                condition_maps[1][(transformation_id, "K7")].state,
+            ) != (0, 1):
+                first_stage_valid = False
+            if condition_maps[0][(transformation_id, "K7")].opportunity_id != (
+                condition_maps[1][(transformation_id, "K7")].opportunity_id
+            ):
+                first_stage_valid = False
+        if access[0].t_acc != () or access[1].t_acc != tuple(sorted(design.u_tau)):
+            first_stage_valid = False
+
+        for z_t in (0, 1):
+            delta = structural[z_t].delta
+            if z_t == 0 and delta.delta_state != 0:
+                first_stage_valid = False
+            if z_t == 1 and delta.delta_state != 1:
+                first_stage_valid = False
+            changed_u = {
+                row.baseline_id or row.post_id
+                for row in delta.delta_u if row.change_state == 1
+            }
+            if any(row.change_state not in (0, 1) for row in delta.delta_u):
+                first_stage_valid = False
+            if z_t == 0 and (changed_u or any(row.change_state != 0 for row in delta.delta_u)):
+                first_stage_valid = False
+            if z_t == 1 and changed_u != set(design.u_tau):
+                first_stage_valid = False
+            if any(row.change_state != 0 for rows in (
+                delta.delta_r, delta.delta_c, delta.delta_x
+            ) for row in rows):
+                first_stage_valid = False
+
+        try:
+            validate_direct_zt_deployment_pair(deployment[0], deployment[1])
+        except ContractError:
+            attempt_invariant = False
+        for z_t in (0, 1):
+            if (deployment[z_t].design_id, deployment[z_t].design_version,
+                deployment[z_t].interference_cluster_id, deployment[z_t].unit_id,
+                deployment[z_t].z_t) != (
+                design.design_id, design.design_version, cluster_id, unit_id, z_t
+            ):
+                raise ContractError("deployment potential identity differs from direct Z_T design/cluster/unit/arm support")
+            if (deployment[z_t].interference_cluster_id, deployment[z_t].unit_id,
+                deployment[z_t].z_t) != (cluster_id, unit_id, z_t):
+                raise ContractError("deployment potential identity differs from direct Z_T support")
+            if deployment[z_t].common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
+                raise ContractError("deployment R_common identity differs from direct Z_T support")
+        if trajectories[0].reach_state != trajectories[1].reach_state:
+            reach_changed += 1
+        if trajectories[0].trajectory_status != trajectories[1].trajectory_status:
+            trajectory_changed += 1
+        if deployment[1].installation_state == "SUCCESS":
+            installation_success += 1
+        if deployment[1].controller_state == "OPERATIONAL":
+            controller_operational += 1
+
+        history0 = histories_by_cluster_unit_z_t[(cluster_id, unit_id, 0)]
+        history1 = histories_by_cluster_unit_z_t[(cluster_id, unit_id, 1)]
+        if history0.initial_post_z_state != history1.initial_post_z_state:
+            d2_invariant = False
+        # The same frozen D2 stage and rule set are applied to both arms.
+        # A D2 rule may be a no-op in one arm because the controller changed
+        # state earlier; that interaction is downstream, not a D2 cointervention.
+        expected_d2_refs = {
+            rule.provenance_ref for rule in functional_rules
+            if rule.source == "D2"
+            and getattr(common_d2_stage_by_unit[unit_id], rule.d2_field) is rule.d2_value
+        }
+        for history in (history0, history1):
+            observed_d2_refs = {
+                change.provenance_ref for change in history.transitions
+                if change.provenance_ref in d2_provenance_refs
+            }
+            if not observed_d2_refs.issubset(expected_d2_refs):
+                d2_invariant = False
+
+        for z_t in (0, 1):
+            outcome = deployment[z_t]
+            history = histories_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+            if outcome.controller_event_id is None:
+                continue
+            matching_rules = [
+                rule for rule in functional_rules
+                if rule.source == "DEPLOYMENT"
+                and rule.deployment_value == outcome.controller_output
+                and rule.event_time == outcome.controller_event_time
+            ]
+            if len(matching_rules) != 1:
+                controller_linkage_valid = False
+                continue
+            expected_provenance = f"{matching_rules[0].provenance_ref}#{outcome.controller_event_id}"
+            linked = [
+                change for change in history.transitions
+                if change.provenance_ref == expected_provenance
+            ]
+            if linked and (
+                len(linked) != 1
+                or linked[0].event_time != outcome.controller_event_time
+                or linked[0].state_after.admission_behavior != outcome.controller_output
+            ):
+                controller_linkage_valid = False
+
+    # A cluster shares one deployment slot and one installation/configuration/activation result.
+    for cluster_id in sorted({row.interference_cluster_id for row in truth_bundle.unit_contributions}):
+        members = sorted(
+            row.service_unit_id for row in truth_bundle.unit_contributions
+            if row.interference_cluster_id == cluster_id
+        )
+        for z_t in (0, 1):
+            rows = [
+                deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+                for unit_id in members
+            ]
+            shared = (
+                "claim_schedule_id", "claim_schedule_version", "scheduled_request_id",
+                "scheduled_opportunity_time", "attempt_initiated", "actual_attempt_id",
+                "actual_attempt_time", "claim_decision_state", "installation_state",
+                "configuration_state", "activation_state", "controller_state",
+                "controller_event_time",
+            )
+            first = rows[0]
+            if any(
+                any(getattr(row, field) != getattr(first, field) for field in shared)
+                for row in rows[1:]
+            ):
+                attempt_invariant = False
+
+    if (truth_bundle.value_construct_id, truth_bundle.value_dimension_id, truth_bundle.outcome_id) != (
+        "TGCV_VALUE", "ADMISSION_CONTINUITY", "V_CONT"
+    ):
+        raise ContractError("direct Z_T truth outcome is outside the frozen Value dimension mapping")
+
+    if not first_stage_valid or not attempt_invariant or not d2_invariant or not controller_linkage_valid or not no_direct_path:
+        classification = "NOT_IDENTIFIED"
+    elif truth_bundle.theta_t_truth > tolerance:
+        classification = "POSITIVE_CAUSAL_CONTRIBUTION_TO_ADMISSION_CONTINUITY"
+    elif truth_bundle.theta_t_truth < -tolerance:
+        classification = "ADVERSE_CAUSAL_EFFECT_ON_ADMISSION_CONTINUITY"
+    else:
+        classification = "ZERO_OR_NEGLIGIBLE_EFFECT"
+
+    provisional = DirectZTAttributionBridgeResult(
+        design.design_id, design.design_version, truth_bundle.estimand_id,
+        truth_bundle.theta_t_truth, tolerance, classification,
+        first_stage_valid, no_direct_path, attempt_invariant, d2_invariant,
+        controller_linkage_valid, alternative_rule_ids,
+        reach_changed, trajectory_changed, installation_success,
+        controller_operational, "DIAGNOSTIC_ONLY_NOT_ESTIMATED", "NOT_EVALUATED",
+        "TGCV_VALUE", "ADMISSION_CONTINUITY", "V_CONT",
+        "V_CONT is the admission-continuity operationalization only; it is not total or general TGCV Value.",
+        "",
+    )
+    result = DirectZTAttributionBridgeResult(
         **{**provisional.__dict__, "result_sha256": digest(provisional._payload())}
     )
     result.validate()
