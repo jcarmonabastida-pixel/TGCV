@@ -60,7 +60,7 @@ Legend:
 - **COVERED** — explicit field/interface exists in the two-arm manifest or field dictionary.
 - **PARTIAL** — a related field exists, but source semantics, evidence, temporal rule or exact binding remains incomplete.
 - **MISSING** — required by a source contract but not represented as a typed field/linked contract.
-- **DOWNSTREAM** — belongs after P_tau/T_acc and must not enter the pre-Z predicate.
+- **DOWNSTREAM** — belongs after P_tau/T_acc and must not enter the pre-attempt predicate evaluation.
 - **CODE GAP** — source implementation exists only for another treatment axis or generic materialization.
 
 | Source requirement | Current proposal mapping | Coverage | Required closure |
@@ -79,7 +79,7 @@ Legend:
 | Dependencies and interfaces | Broad invariant manifest field | PARTIAL — BLOCKING | Exact dependency IDs/versions, endpoint/API/schema compatibility and evidence refs; determine whether part of P_tau |
 | Candidate membership guard | `candidate_member`, frozen universe ref | COVERED | Keep separate from six S/C/L conditions |
 | Six P_tau conditions | identity, source state, compatibility, authorization, integrity, slot | PARTIAL — BLOCKING | Demonstrate exhaustive closure of all preconditions; preserve TRUE/FALSE/UNKNOWN and evidence per condition |
-| P_tau provenance and recomputation | predicate ID/version, input/result digests, evaluated_at | COVERED | Enforce pre-attempt temporal boundary and no assignment/outcome reads |
+| P_tau provenance and recomputation | predicate ID/version, input/result digests, evaluated_at | COVERED | Enforce post-Z/pre-attempt temporal boundary; no direct Z_T shortcut or outcome reads; assigned C_deploy_slot state is a legitimate P_tau input |
 | Structural completeness U/R/C/X | `component_completeness` | PARTIAL | Bind exact existing completeness semantics and field-level evidence |
 | Structural potential identity | `structural_potential_id`, direct-Z_T wrapper | PARTIAL / CODE GAP | New identity wrapper required; do not relabel `Z` or `G_A` |
 | `T_acc) and `ΔT_acc) | derived exclusively from P_tau; typed delta/digest | COVERED | Unknown membership must remain unknown, not empty/false |
@@ -175,7 +175,7 @@ A positive synthetic `theta_T) is evidence only within the specified DGP, interv
 ## 7. Required closure sequence (minimum, no duplicate work)
 
 1. **Consolidate transformation and intervention semantics:** freeze a single transformation card and explicitly define the slot as resource-neutral entitlement only if it can be shown to preserve the intended deployment opportunity without adding material capacity.
-2. **Close P_tau condition coverage:** map every compatibility, configuration, dependency and interface prerequisite to a named typed condition with pre-Z evidence and TRUE/FALSE/UNKNOWN semantics. Six conditions may remain only if the mapping is exhaustive and documented.
+2. **Close P_tau condition coverage:** map every compatibility, configuration, dependency and interface prerequisite to a named typed condition with pre-Z evidence and TRUE/FALSE/UNKNOWN semantics. The assigned C_deploy_slot condition is evaluated post-Z/pre-attempt; the predicate must not read Z_T directly.
 3. **Complete functional/event schema:** bind the existing FunctionalState and EventHistory fields, service-enabled process, request process, admission policy, controller configuration, failure taxonomy and event clocks.
 4. **Complete assignment/measurement contract:** define randomization/interference unit, probabilities, q_X weights/support, common-R, estimator/variance, truth firewall, B1 grid/horizon and observation regime.
 5. **Re-run this coverage reconciliation read-only:** every source field must map to exactly one of invariant, treatment, derived, downstream, evaluator-only, observed-evidence or governance-only; no unmapped or multiply classified material field.
