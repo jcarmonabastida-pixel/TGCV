@@ -4,7 +4,10 @@ from datetime import datetime, timezone
 import hashlib, json, unittest
 
 from c10s_synthetic_components import ContractError
-from c10s_direct_zt_pipeline import DirectZTInterferenceCluster, DirectZTClusterRosterManifest
+from c10s_direct_zt_pipeline import (
+    DirectZTInterferenceCluster, DirectZTClusterRosterManifest,
+    DirectZTRandomizationConfig, generate_direct_zt_cluster_assignments,
+)
 from c10s_direct_zt_isolation_evidence import (
     verify_direct_zt_roster_isolation, derive_dgp_interference_partition,
 )
@@ -209,6 +212,33 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         wrong = replace(graph, dgp_id="DGP-OTHER")
         with self.assertRaises(ContractError):
             self.verify(roster, evidence, wrong)
+
+
+    def test_assignment_entrypoint_fails_before_first_draw_when_graph_is_unresolved(self):
+        roster, evidence, graph = self.fixture()
+        seed = "ab" * 32
+        config = DirectZTRandomizationConfig(
+            design_id=roster.design_id, design_version=roster.design_version,
+            replicate_id="REP-UNRESOLVED-GRAPH",
+            randomization_namespace="C10S-DIRECT-ZT:TEST:R_ASSIGN",
+            seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed)).hexdigest(),
+            cluster_roster_sha256=roster.cluster_roster_sha256,
+            probability_by_cluster=tuple(
+                (row.interference_cluster_id, 0.5) for row in roster.clusters
+            ),
+            stratum_by_cluster=tuple(
+                (row.interference_cluster_id, "STRATUM-TEST") for row in roster.clusters
+            ),
+        )
+        partial = replace(graph, transmission_coverage="PARTIAL")
+        with self.assertRaises(ContractError):
+            generate_direct_zt_cluster_assignments(
+                config=config, cluster_roster=roster, seed_material=seed,
+                isolation_evidence_by_ref=evidence,
+                trusted_isolation_issuers=TRUSTED_FIXTURE_ISSUERS,
+                issuer_hmac_keys={"TEST-REGISTRY": TEST_ISSUER_HMAC_KEY},
+                isolation_verification_time=NOW, dgp_graph_manifest=partial,
+            )
 
     def test_opportunity_created_after_baseline_is_rejected(self):
         roster, evidence, graph = self.fixture()
