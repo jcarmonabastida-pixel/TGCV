@@ -890,8 +890,8 @@ def materialize_c10s_complete_world_from_dgp(
         g_a_structural_potentials=structural_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
         g_a_reach_potentials=reach_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
         g_a_trajectory_potentials=trajectory_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
-        g_a_structural_mapping_id=g_a_structural_mapping_id,
-        g_a_structural_mapping_version=g_a_structural_mapping_version,
+        g_a_structural_mapping_id=(g_a_structural_mapping_id if g_a_trajectory_rules_declared else None),
+        g_a_structural_mapping_version=(g_a_structural_mapping_version if g_a_trajectory_rules_declared else None),
         g_a_direct_path_rule_ids=tuple(
             rule.rule_id for rule in functional_history_config.rules if rule.source == "G_A"
         ),
