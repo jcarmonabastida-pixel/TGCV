@@ -218,13 +218,13 @@ The two-arm manifest is necessary but not sufficient. Before any scientific exec
 - evaluator-only truth and separation from assignment/analysis;
 - all material-path differences classified and no unresolved non-accessibility direct path.
 
-If any of G1–G6 fails, do not report an isolated accessibility causal claim.
+If any of G1–G6 fails, do not report an isolated accessibility causal claim. Even if G1–G6 pass, report an effect on V_CONT only until the separate Need_preZ/Gate 154 value-relevance gate is accepted.
 
 ## 7. Outcome interpretation matrix
 
 | Result | Permitted interpretation |
 |---|---|
-| First stage passes; invariance and causal gates pass; `theta_T>0` with pre-specified uncertainty criterion | Bounded positive causal contribution of this specified structural accessibility intervention to the V_CONT Value dimension |
+| First stage and structural/measurement gates pass; `theta_T>0` with pre-specified uncertainty criterion | Bounded positive causal effect on V_CONT; Value attribution is permitted only if the separate Need_preZ/Gate 154 value-relevance gate also passes |
 | First stage passes; gates pass; `theta_T≈0` under adequate precision | No detectable contribution to this V_CONT dimension under this DGP/intervention; informative bounded null |
 | First stage passes; gates pass; `theta_T<0` | Bounded adverse causal contribution under this DGP/intervention |
 | No first stage | No accessibility-effect conclusion, regardless of outcome difference |
