@@ -1,6 +1,6 @@
 # C10-S — Direct Z_T Source-Field Coverage and Schema-Gap Report (Draft 001)
 
-**Status:** READ-ONLY SOURCE RECONCILIATION — COVERAGE INCOMPLETE / SCHEMA NOT FROZEN / IMPLEMENTATION NOT AUTHORIZED  
+**Status:** UPDATED READ-ONLY RECONCILIATION — COVERAGE INCOMPLETE / DIRECT-Z_T ISOLATION NOT IMPLEMENTED / SCHEMA NOT FROZEN / IMPLEMENTATION NOT AUTHORIZED  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Scope:** Direct structural accessibility intervention `Z_T), `TAU-FOCAL`, `PKG-FOCAL-v1), `P_tau), Reach/Trajectory, functional EventHistory and `V_CONT).  
@@ -9,7 +9,9 @@
 
 ## 1. Executive result
 
-The proposed two-arm manifest has **substantial but incomplete source-field coverage**. It captures the central paired-potential identities, the seven structural predicate leaves plus candidate-membership guard, the intended slot contrast, common-R, Reach/trajectory bindings, EventHistory/B1/V_CONT identities and several important resource invariants.
+The proposed two-arm manifest has **substantial but incomplete source-field coverage**. It captures the central paired-potential identities, the seven structural predicate leaves plus candidate-membership guard, the intended slot contrast, common-R, Reach/trajectory bindings, EventHistory/B1/V_CONT identities and several important resource invariants. The subsequent read-only intervention-isolation review (same branch) confirms that the critical opportunity, entitlement-token, attempt-process and P_tau invariants remain contractual rather than executable: the current source has no direct-Z_T implementation or validator.
+
+The user has accepted the two-layer reporting direction: (A) preserve the all-unit primary `theta_T(q_X)` effect on V_CONT, without Need_preZ filtering/adjustment; (B) keep purpose-aligned Value relevance separate, with `Need_preZ=1` as the candidate target and its own ex-ante population/weights/support contract. Layer B remains a governance/design gate; this acceptance does not amend DEC-C10-095…103 or authorize implementation/execution.
 
 It is **not ready for schema freeze or validator implementation**. This audit finds five blocking issues:
 
@@ -17,7 +19,7 @@ It is **not ready for schema freeze or validator implementation**. This audit fi
 2. **P_tau completeness:** the current design now specifies seven structural leaves (identity, source state, compatibility/dependencies, authorization, integrity, configuration prerequisites, entitlement) plus a separate candidate-membership guard. The original structural draft's six-leaf shorthand after candidate membership must be reconciled in the schema; no prerequisite may be omitted or counted twice.
 3. **Functional/EventHistory source coverage:** generic FunctionalState, EventHistory and temporal adjudication structures are reusable, and the field dictionary now binds the direct-Z_T process identities. A direct-Z_T event adapter and a shared, assignment-independent deployment-attempt schedule are still not implemented.
 4. **Assignment/measurement/estimator coverage:** the two-arm structural record is not a complete assignment or observation schema. Randomization probabilities, strata/unit, estimator, truth firewall, observation regime, B1 grid/horizon and missingness/measurement handling require explicit linked contracts.
-5. **Current code is not a direct-Z_T implementation:** source inspection confirms the structural potential axes are `Z/G_A`; FunctionalHistoryRule accepts `D2/G_A/G_M/TRAJECTORY`; the integrated harness explicitly leaves `theta_a_truth` absent in its accessibility-value bridge. No existing end-to-end direct-Z_T pipeline is established.
+5. **Current code is not a direct-Z_T implementation:** source inspection confirms the structural potential axes are `Z/G_A`; FunctionalHistoryRule accepts `D2/G_A/G_M/TRAJECTORY`; the integrated harness explicitly leaves `theta_a_truth` absent in its accessibility-value bridge. No existing end-to-end direct-Z_T pipeline is established. The isolation review additionally confirms no executable opportunity ownership/non-rivality check, token-evidence verifier, paired attempt-schedule invariant, direct-Z_T P_tau evaluator or fail-closed arm-diff validator.
 
 **Disposition:** `SOURCE_COVERAGE_PARTIAL / RESOURCE_NEUTRAL_ENTITLEMENT_TYPED_BUT_UNVERIFIED / SEVEN_LEAF_P_TAU_SCHEMA_PROPOSED / ATTEMPT_PROCESS_INVARIANCE_SPECIFIED_NOT_IMPLEMENTED / FUNCTIONAL_ADAPTER_MISSING / ASSIGNMENT_AND_MEASUREMENT_CONTRACT_INCOMPLETE / NO_SCHEMA_FREEZE`.
 
@@ -174,6 +176,22 @@ Use the direct-intervention contract's `theta_T(q_X)` for the total effect of th
 
 A positive synthetic `theta_T` is evidence only within the specified DGP, intervention, support, measurement regime and assumptions. It does not by itself establish the general C10 claim.
 
+## 7.1 Delta reconciliation after the isolation review and user acceptance
+
+The subsequent audit `C10S_DIRECT_TACC_DEPLOYMENT_SLOT_MATERIAL_PATH_AND_INTERVENTION_ISOLATION_AUDIT_DRAFT_001.md` is now the controlling latest source-level status for the slot/isolation portion of this report. It does not close the gaps; it makes their implementation status explicit:
+
+- Opportunity pre-existence, immutable identity, ownership, uniqueness and non-rivality: specified in design; no source fields/evidence validator yet.
+- Entitlement token scope, issuer, validity, non-transferability and evidence: specified in design; no typed executable token/evidence verifier.
+- Paired deployment-request/attempt schedule and common-R identity: specified in design; no direct-Z_T paired-attempt builder or equality validator.
+- K1–K7 and U_tau membership: proposed seven-leaf structure plus separate candidate guard; no canonical direct-Z_T evaluator in source.
+- Paired-arm full-record comparison: contract defined; no materializer or diff validator.
+- FunctionalState/EventHistory/B1/V_CONT: generic downstream structures reusable, but no direct-Z_T event adapter; current source rule remains bound to D2/G_A/G_M/TRAJECTORY.
+- q_X, assignment/variance, truth firewall and scenario families: still partial/proposed; do not infer closure from the HT point-estimator formula alone.
+
+The two-layer Value interpretation is now user-accepted as a working design direction, but not a formal amendment to the historical Decision Records. Layer A remains the primary all-unit causal estimand. Layer B must be separately specified with ex-ante target membership, q_X^+ weights, support/positivity and reporting rules before it can be implemented or executed. Neither layer is authorized for scientific execution.
+
+No field-coverage PASS can be declared while any material field remains unmapped, ambiguously classified, or without its source/evidence and temporal contract. In particular, do not proceed directly to validator coding: first complete the exact typed source/evidence mapping and resolve the remaining design choices listed below.
+
 ## 7. Required closure sequence (minimum, no duplicate work)
 
 1. **Semantic consolidation:** transformation card and intervention contract drafted; still requires source-level approval/freeze.
@@ -192,4 +210,4 @@ The accepted `DEC-C10-S-THETAA-EXEC-001` is scoped to the already frozen theta_A
 
 Canonical bootstrap inspection confirmed current declared versions RMA v3.38, Matrix v1.47 and traceability v3.38. The README's preferred execution environment is GitHub Actions for authorized technical execution, with local execution only as a justified fallback. This operation was read-only against source artifacts; no validator or workflow was dispatched.
 
-**Final status:** `PARTIAL_COVERAGE_AUDIT_COMPLETE / SOURCE_SCHEMA_NOT_CLOSED / SEMANTIC_DECISION_REQUIRED / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
+**Updated final status:** `PARTIAL_COVERAGE_AUDIT_COMPLETE / ISOLATION_AUDIT_OPEN / SOURCE_SCHEMA_NOT_CLOSED / TWO_LAYER_VALUE_DIRECTION_USER_ACCEPTED_LAYER_B_FORMAL_DECISION_PENDING / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
