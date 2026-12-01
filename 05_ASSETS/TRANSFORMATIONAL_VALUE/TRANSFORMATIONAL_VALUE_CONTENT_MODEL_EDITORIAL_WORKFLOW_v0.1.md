@@ -787,3 +787,44 @@ This editorial gate controls reader-facing clarity and traceability. It does not
 
 - **v0.11 — 2026-12-01:** Replaces the generic PoC fixture with the authorised Chapter 3 package and references the publishing contract and persistent PoC execution record.
 - **v0.12 — 2026-12-01:** Updates the PoC description to the owner-approved integrated bilingual preview of Chapters 1–3, reusing the existing scaffold and linked resources.
+
+
+## 24. Mandatory parallel Spanish–English authoring workflow
+
+The Spanish and English versions of the book must advance **in parallel, unit by unit**. This is a binding operational rule for drafting and editorial progression; the general pairing and bilingual-completeness principles in §7 remain in force.
+
+### 24.1 Parallel progression
+
+- Every new chapter or section begins as a paired Spanish–English editorial unit. Neither language is treated as the master text from which the other is translated afterwards.
+- Draft both language versions for the same editorial unit during the same work cycle. Do not complete a sequence of sections in one language and defer the other language to a later translation phase.
+- Progress through the chapter in corresponding units: learning objectives and opening/introduction first, followed by each section, exercises, synthesis and other required components.
+- The two versions may differ in sentence structure, paragraphing, examples of expression and idiom where appropriate. They must preserve equivalent conceptual scope, depth, reasoning, learning intent, examples, references, qualifications and epistemic limits.
+- Translation tools may assist, but neither machine translation nor literal translation constitutes the English or Spanish authoring and review process.
+
+### 24.2 Paired review and approval
+
+For each unit:
+1. Prepare the Spanish and English drafts in parallel.
+2. Review each version for accuracy, clarity and natural expression in its own language.
+3. Conduct a cross-language conceptual-equivalence review, checking that neither version adds, omits, strengthens or weakens a material claim, distinction, qualification, example or learning objective.
+4. Check shared terminology, references, source traceability and epistemic-status classifications across both versions.
+5. Present the paired unit for editorial approval. Record unresolved differences rather than silently harmonising them.
+6. Only after approval, persist both language versions and their associated metadata/review records as one coordinated editorial change in the designated GitHub branch.
+
+A unit is not approved, closed or treated as complete until **both** language versions have been reviewed and approved. Approval of one version does not authorise the other. If either version requires substantive revision, the paired unit returns to review.
+
+### 24.3 Status and traceability
+
+- Keep language-specific manuscript statuses and histories explicit, while ensuring the paired unit's overall completion state cannot imply bilingual completion when one language remains incomplete.
+- Use the same stable content ID and language-pair identity for both versions, with corresponding section-level identities where the content model requires them.
+- Maintain common source and claim traceability for the paired unit; language-specific wording and references may be localised where justified, but the evidential basis and limitations must remain equivalent.
+- Record the paired review outcome, outstanding issues and approval together in the relevant editorial record. Persist both sides in the same commit where practicable, or in a clearly linked coordinated change if repository constraints prevent this.
+- This workflow governs editorial sequencing and completeness. It does not alter scientific or methodological authority, convert hypotheses into findings, or authorise publication or release.
+
+### 24.4 Immediate application to Chapter 4
+
+Chapter 4 drafting must start with the **learning objectives and chapter introduction in Spanish and English together**. After that paired unit is reviewed and approved, proceed through sections 4.1–4.9 in order, applying the same paired drafting, equivalence review and approval gate to every section. Do not begin by drafting the complete Spanish chapter and translating it later, or vice versa.
+
+## 25. Version history
+
+- **v0.13 — 2026-12-01:** Formalises mandatory parallel Spanish–English drafting and approval, unit-by-unit progression, cross-language conceptual-equivalence review, coordinated persistence, and immediate application to Chapter 4.
