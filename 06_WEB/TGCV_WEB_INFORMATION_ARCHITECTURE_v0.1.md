@@ -1,7 +1,7 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 3.6  
-**Date:** 2026-11-26  
+**Version:** 3.7  
+**Date:** 2026-12-01  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
 **Branch:** `strategy/tgcv-web-master`  
@@ -52,21 +52,23 @@ Do not assume all audiences need the same entry point. The site should support b
 The approved first-release navigation is:
 
 1. **Explore** — conceptual entry, accessible explanation and the central software-migration example.
-2. **Research** — TGCV, research questions, methods, experiments, evidence and limitations.
-3. **Systems Engineering** — established engineering practices and their relationship to the TGCV research object.
-4. **Transformational Intelligence** — the developing capability concept, its candidate dimensions, boundaries and relationship to AI.
-5. **Value Construction** — VALUE as a complementary applied framework, its lifecycle and a clearly labelled fictional clinic case.
-6. **Labs & Applications** — bounded demonstrators, synthetic methodological work and exploratory application contexts.
-7. **About** — purpose, scope and governance.
-8. **Contact** — only a real, monitored contact route with proportionate privacy information.
+2. **Learning** — the complete *TRANSFORMATIONAL VALUE* book in Spanish and English, released together as one coherent edition, with book navigation, glossary/reference links and a community feedback route.
+3. **Research** — TGCV, research questions, methods, experiments, evidence and limitations.
+4. **Systems Engineering** — established engineering practices and their relationship to the TGCV research object.
+5. **Transformational Intelligence** — the developing capability concept, its candidate dimensions, boundaries and relationship to AI.
+6. **Value Construction** — VALUE as a complementary applied framework, its lifecycle and a clearly labelled fictional clinic case.
+7. **Labs & Applications** — bounded demonstrators, synthetic methodological work and exploratory application contexts.
+8. **About** — purpose, scope and governance.
+9. **Contact** — only a real, monitored contact route with proportionate privacy information.
 
-Systems Thinking is transversal, not a separate first-release destination. Do not expose Community as a top-level destination or publish empty/placeholder pages. Contact remains a planned first-release destination; its page content and live communication channel are prepared when the domain-associated account is available. Do not publish provisional contact details or a non-operational form.
+Systems Thinking is transversal, not a separate first-release destination. Learning is the book-reading destination, not a course platform or Community portal. Do not expose Community as a top-level destination or publish empty/placeholder pages. Contact remains a planned first-release destination; its page content and live communication channel are prepared when the domain-associated account is available. Do not publish provisional contact details or a non-operational form.
 
 ### 2.2 First-release sitemap
 
 ```text
 /
 ├── Explore
+├── Learning
 ├── Research
 ├── Systems Engineering
 ├── Transformational Intelligence
@@ -521,21 +523,24 @@ Research and Labs & Applications are activity spaces: Research develops knowledg
 
 ### 16.3 First-release navigation
 
-The planned first-release top-level navigation contains eight destinations:
+The planned first-release top-level navigation contains nine destinations:
 1. **Explore** — conceptual entry, accessible explanation and the central software-migration example.
-2. **Research** — TGCV, research questions, methods, experiments, evidence and limits.
-3. **Systems Engineering** — engineering practices and their relation to the TGCV research object.
-4. **Transformational Intelligence** — working capability concept, functional dimensions, distinction from AI and open questions.
-5. **Value Construction** — VALUE as an applied framework complementary to TGCV, its lifecycle and a clearly labelled fictional clinic case.
-6. **Labs & Applications** — bounded demonstrators, synthetic methodological work and exploratory application contexts.
-7. **About** — purpose, scope, governance and accurate programme context.
-8. **Contact** — questions, corrections and initial conversations; page content and live channel to be prepared when the domain-associated account is available.
+2. **Learning** — the complete bilingual *TRANSFORMATIONAL VALUE* book as one coherent edition, with structured reading, glossary/reference navigation and community feedback after launch.
+3. **Research** — TGCV, research questions, methods, experiments, evidence and limits.
+4. **Systems Engineering** — engineering practices and their relation to the TGCV research object.
+5. **Transformational Intelligence** — working capability concept, functional dimensions, distinction from AI and open questions.
+6. **Value Construction** — VALUE as an applied framework complementary to TGCV, its lifecycle and a clearly labelled fictional clinic case.
+7. **Labs & Applications** — bounded demonstrators, synthetic methodological work and exploratory application contexts.
+8. **About** — purpose, scope, governance and accurate programme context.
+9. **Contact** — questions, corrections and initial conversations; page content and live channel to be prepared when the domain-associated account is available.
+
+**Learning** is a first-release destination for the complete book; both language editions are released together, and no partial chapter release is permitted. The site and non-public preview may be prepared in parallel with book development.
 
 **Contact** is a planned first-release destination. Its page content and live communication channel are to be developed when the domain-associated account is available. Do not publish a provisional address or a non-operational form. The fact that its implementation is pending does not remove Contact from the planned site structure.
 
 Systems Thinking is transversal, not a separate first-release page: introduce it on Home, explain its role in Explore and develop its methods/foundations in Research. Do not retain Community as a top-level first-release destination. Do not publish empty destinations.
 
-**Navigation consistency rule:** Value Construction must appear consistently in the top-level first-release navigation, Home's ecosystem map, Home's explicit visitor-interest routes, and the Spanish and English versions of Home Copy. Its presence only in the footer or explanatory ecosystem prose does not satisfy the navigation requirement.
+**Navigation consistency rule:** Value Construction must appear consistently in the top-level first-release navigation, Home's ecosystem map, Home's explicit visitor-interest routes, and the Spanish and English versions of Home Copy. Learning must appear consistently in the top-level first-release navigation and the relevant Home/section routes, and must point to the complete bilingual book experience. Its presence only in the footer or explanatory ecosystem prose does not satisfy the navigation requirement.
 
 ### 16.4 Home narrative and language
 
@@ -918,3 +923,19 @@ The footer may reserve the planned destinations before their documents are ready
 - Adds the global Legal & Licensing footer structure, separating site-use policies, research-content licensing, software licences and third-party attributions.
 - Records CC BY 4.0, MIT and Apache 2.0 as candidate options only; no licence or legal policy is adopted or approved by this planning update.
 - Defines asset-level rights checks and publication gates, preserving Contact as a planned footer destination without implying a live channel.
+
+
+## 27. Learning — complete bilingual book destination (2026-12-01)
+
+**Decision:** add **Learning** as a first-class first-release destination, placed immediately after Explore. Learning is the public reading and knowledge-navigation experience for the complete *TRANSFORMATIONAL VALUE* book in Spanish and English.
+
+**Publication rule:** the complete book is the publication unit. Both complete language editions are released together as one coherent edition. Chapters may be drafted, reviewed and marked internally ready individually, but no partial chapter or batch is published publicly. Website architecture, navigation, templates, metadata, publishing pipeline, accessibility, responsive behaviour and non-public preview may be prepared in parallel.
+
+**Experience requirements:** persistent hierarchical book navigation; responsive/mobile navigation; readable chapter and section pages; previous/next navigation; contextual table of contents; glossary and references; stable URLs; Spanish/English edition switching; visible edition/version/update information; accessible diagrams and semantic structure; and a visible route for community feedback after launch.
+
+Learning is not a course platform, academy or Community portal. Community participation is an invitation to improve the published work, not a claim that an organised community already exists. This navigation decision authorises planning only, not production implementation or public release.
+
+### v3.7 — 2026-12-01
+- Adds Learning as the ninth first-release navigation destination after Explore.
+- Defines the complete bilingual book as the sole initial publication unit and prohibits partial public chapter releases.
+- Adds the book-reading experience requirements and permits parallel non-public website preparation.
