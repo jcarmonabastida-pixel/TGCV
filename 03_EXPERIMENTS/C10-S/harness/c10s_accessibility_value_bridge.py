@@ -29,6 +29,7 @@ class AccessibilityValueBridgeResult:
     trajectory_policy_changed: bool
     per_history_policy_trajectory_changed: tuple[tuple[str, bool], ...]
     per_history_vcont_contrast: tuple[tuple[str, float], ...]
+    per_history_vcont_attribution_supported: tuple[tuple[str, bool], ...]
     mapping_id: str
     mapping_version: str
     mapping_sha256s: tuple[str, ...]
@@ -63,6 +64,7 @@ class AccessibilityValueBridgeResult:
             "trajectory_policy_changed": self.trajectory_policy_changed,
             "per_history_policy_trajectory_changed": self.per_history_policy_trajectory_changed,
             "per_history_vcont_contrast": self.per_history_vcont_contrast,
+            "per_history_vcont_attribution_supported": self.per_history_vcont_attribution_supported,
             "mapping_id": self.mapping_id, "mapping_version": self.mapping_version,
             "mapping_sha256s": self.mapping_sha256s,
             "direct_path_rule_ids": self.direct_path_rule_ids,
@@ -95,6 +97,32 @@ def _accessible_signature(potential, *, transformation_ids: set[str]):
     return tuple(signature)
 
 
+def _history_level_outcome_linkage(
+    per_history_vcont_contrast: Sequence[tuple[str, float]],
+    per_history_accessibility_changed: Sequence[tuple[str, bool]],
+    per_history_trajectory_changed: Sequence[tuple[str, bool]],
+    *,
+    tolerance: float,
+) -> tuple[bool, tuple[tuple[str, bool], ...]]:
+    """Require every non-zero VCONT history contrast to share the policy-induced mechanism path."""
+    accessibility = dict(per_history_accessibility_changed)
+    trajectory = dict(per_history_trajectory_changed)
+    if (len(accessibility) != len(per_history_accessibility_changed)
+            or len(trajectory) != len(per_history_trajectory_changed)):
+        return False, ()
+    linked = {
+        history_ref for history_ref in accessibility
+        if accessibility[history_ref] and trajectory.get(history_ref, False)
+    }
+    outcome_histories = {history_ref for history_ref, contrast in per_history_vcont_contrast
+                         if abs(contrast) > tolerance}
+    supported = tuple(
+        (history_ref, history_ref in linked)
+        for history_ref, _contrast in per_history_vcont_contrast
+    )
+    return bool(linked) and outcome_histories.issubset(linked), supported
+
+
 def adjudicate_accessibility_to_vcont(
     complete_world_result,
     g_a0: Sequence[JointPolicyHistory],
@@ -115,6 +143,12 @@ def adjudicate_accessibility_to_vcont(
     trajectories = dict(complete_world_result.g_a_trajectory_potentials)
     truth_bundle = complete_world_result.theta_a_truth
     truth_bundle.validate()
+    if (truth_bundle.world_id, truth_bundle.world_version,
+            truth_bundle.dgp_id, truth_bundle.dgp_version) != (
+        complete_world_result.world.world_id, complete_world_result.world.world_version,
+        complete_world_result.world.dgp_id, complete_world_result.world.dgp_version,
+    ):
+        raise ContractError("theta_A VCONT truth world/DGP identity differs from accessibility evidence world")
     truth = truth_bundle.theta_a_truth
     contributions = {row.history_ref: row for row in truth.contributions}
     policy_maps = []
@@ -267,10 +301,15 @@ def adjudicate_accessibility_to_vcont(
 
     any_accessibility_change = any(value for _, value in changed_by_history)
     any_trajectory_change = any(value for _, value in trajectory_changed_by_history)
+    outcome_linkage_valid, per_history_attribution = _history_level_outcome_linkage(
+        contrast_by_history, changed_by_history, trajectory_changed_by_history,
+        tolerance=tolerance,
+    )
     theta = float(truth.theta_a_truth)
     if not math.isfinite(theta):
         raise ContractError("reserved theta_A truth is not finite")
-    if support_valid and any_accessibility_change and any_trajectory_change:
+    if (support_valid and any_accessibility_change and any_trajectory_change
+            and outcome_linkage_valid):
         classification = (
             "ACCESSIBILITY_POLICY_EFFECT_IDENTIFIED_WITHIN_SYNTHETIC_DGP"
             if theta > tolerance
@@ -290,6 +329,7 @@ def adjudicate_accessibility_to_vcont(
         "trajectory_policy_changed": any_trajectory_change,
         "per_history_policy_trajectory_changed": tuple(trajectory_changed_by_history),
         "per_history_vcont_contrast": tuple(contrast_by_history),
+        "per_history_vcont_attribution_supported": per_history_attribution,
         "mapping_id": mapping_id, "mapping_version": mapping_version,
         "mapping_sha256s": mapping_sha256s,
         "direct_path_rule_ids": direct_path_ids,
