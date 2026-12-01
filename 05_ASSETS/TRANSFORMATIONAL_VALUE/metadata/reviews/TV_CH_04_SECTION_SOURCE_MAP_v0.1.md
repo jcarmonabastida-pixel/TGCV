@@ -1,0 +1,305 @@
+# Chapter 4 — Section-Level Source and Claim Map
+
+**Record ID:** TV-CH-04-SOURCE-MAP-001  
+**Version:** 0.1  
+**Date:** 2026-12-01  
+**Branch:** `strategy/transformational-value-learning`  
+**Status:** WORKING SOURCE MAP — OWNER REVIEW REQUIRED; NOT READY FOR DRAFTING  
+**Baseline:** Detailed TOC v1.3; Learning Master Architecture v2.0; Content Model / Editorial Workflow v0.1; Chapter 4–6 Source Readiness v0.1; current TGCV Core and architecture on `main`.
+
+## 1. Purpose and governing rules
+
+This record converts the nine Chapter 4 headings in the approved Detailed TOC into a section-level teaching and source map. It is a preparatory editorial record, not a chapter manuscript and not an amendment to TGCV's scientific architecture.
+
+Every substantive teaching claim must be classified as one of:
+
+- **Conceptual definition:** a working distinction or definition explicitly adopted by the current TGCV Core or clearly labelled as an editorial explanation.
+- **Formal formulation:** a mathematical, logical or computational representation, with its status and assumptions stated.
+- **Evidence:** an observed or reproduced result, with its scope, provenance and limitations.
+- **Hypothesis:** a proposition that remains to be tested.
+- **Open question:** an unresolved conceptual, formal, empirical or methodological issue.
+
+A cited source must support the specific claim attached to it. General relevance is not sufficient. If the source does not establish the claim, the map must say so. External systems-engineering sources provide disciplinary background and practices; they do not define TGCV.
+
+## 2. Canonical boundary for the whole chapter
+
+The current TGCV Core remains authoritative. Its ontological minimum is the system state/configuration (S). Conditions and limits enter the analytical specification of accessibility, represented as (T_{acc}=F(S,C,L)), with candidate transformation accessibility evaluated through an independently specified predicate such as (P_\tau(S,C,L)).
+
+Consequences for Chapter 4:
+
+1. Do not introduce `R` as a primitive or expand the Core ontology.
+2. Relations may be described as domain-specific structural features or analytical descriptions of how system elements are connected, coordinated or interdependent.
+3. Do not imply that the mere existence of a relation, interface or network connection makes a transformation accessible.
+4. Distinguish a condition required for admissibility from a factor that influences selection, preference, desirability or implementation.
+5. Distinguish a formal representation or illustrative analogy from empirical evidence.
+6. Do not infer accessibility retrospectively from a transformation having occurred or from a favourable outcome.
+7. Do not present the candidate TR-131 formal specification as a canonical Core definition or universal implementation.
+
+**Primary authority:** `01_CORE/architecture/TGCV_CORE_v_current.md`, especially §§1–2 and §8; corroborating architecture: `01_CORE/architecture/TGCV_ARCHITECTURE_CURRENT.md`, especially §§1–2 and §9. Both are read-only scientific authorities for this editorial work.
+
+## 3. Section-level map
+
+### 4.1 Necessary, enabling and limiting conditions
+
+**Teaching purpose:** Help readers distinguish different roles conditions may play in determining whether a candidate transformation is admissible in a specified system configuration and context.
+
+**Claims to teach**
+- Conditions must be specified relative to a candidate transformation, a system/configuration and a declared context.
+- A necessary condition is one whose absence makes the transformation inadmissible under the declared model.
+- An enabling condition contributes to admissibility but should not automatically be described as individually sufficient.
+- A limiting condition restricts the admissible set or the circumstances in which a transformation can be realised.
+- The same factor may play different roles for different transformations or contexts.
+
+**Classification and sources**
+- **Conceptual definition:** (T_{acc}=F(S,C,L)) and the independently specified accessibility predicate — current Core §§1–2.
+- **Formal formulation:** candidate accessibility predicate (P_\tau(S,C,L)) — current Core §2; TR-131 Transformation Space Dynamics Formal Specification §§3, 5–6 and 11 as a *candidate formal specification*, not Core.
+- **External disciplinary background:** INCOSE Systems Engineering Handbook (TV-REF-008) and NASA Systems Engineering Handbook (TV-REF-009), for requirements, system context, constraints and lifecycle analysis. The exact passages supporting each example must be checked before manuscript drafting.
+
+**Boundary / open work**
+- Do not use “necessary”, “enabling” and “limiting” as a universal exhaustive taxonomy unless a source and scope justify it.
+- Distinguish conditions of admissibility from decision criteria and desirability.
+- Provide one simple worked example with explicitly stated assumptions; do not imply empirical evidence.
+
+### 4.2 Resources, capabilities and dependencies
+
+**Teaching purpose:** Explain how resources and capabilities may form part of the conditions for a transformation, and how dependencies can make admissibility contingent on other components, functions or systems.
+
+**Claims to teach**
+- Resources and capabilities can be relevant conditions for a transformation.
+- A dependency describes a reliance that must be analysed; it is not automatically a necessary condition in every context.
+- A dependency may be internal to a system or cross a system boundary.
+- A capability label alone does not demonstrate that the capability is available, sufficient or operationally ready.
+
+**Classification and sources**
+- **Conceptual definition:** conditions and limits enter the accessibility mapping — current Core §2.
+- **Formal / candidate analytical treatment:** TR-131 Formal Specification §§5–6 and 11; use only where the exact representation supports the claim and label its non-canonical status.
+- **External disciplinary background:** INCOSE TV-REF-008 and NASA TV-REF-009 for system elements, functional decomposition, interfaces, resources and dependencies.
+
+**Boundary / open work**
+- Avoid conflating resource possession, capability existence, capability availability and operational readiness.
+- Identify precise handbook sections/pages during source verification; current bibliography records identify the works but are not yet section-level citations.
+- No universal dependency ontology is claimed.
+
+### 4.3 Knowledge and information conditions
+
+**Teaching purpose:** Show that knowledge and information can matter to transformation admissibility, while distinguishing information access from information quality, interpretation and use.
+
+**Claims to teach**
+- A transformation may depend on information or knowledge being available to relevant actors or system functions.
+- Availability, timeliness, accuracy, completeness, accessibility and interpretability are distinct properties; which matter depends on the transformation and domain.
+- Information may be a condition for action, a decision input, or merely an uncertainty-reducing factor; these roles must not be collapsed.
+
+**Classification and sources**
+- **Conceptual framing:** apply the Core's requirement to specify conditions relative to candidate transformations — current Core §2.
+- **External disciplinary background:** NASA TV-REF-009 and INCOSE TV-REF-008 may support systems-engineering treatment of information, requirements, interfaces and decision processes, but do not by themselves establish a TGCV-specific information taxonomy.
+- **Open question:** the current reviewed TGCV source set does not establish a canonical classification of information/knowledge conditions.
+
+**Boundary / open work**
+- A dedicated source check is required for information quality, uncertainty and knowledge dependencies (for example, relevant systems-engineering, information-quality or decision-analysis literature).
+- Do not add a new TGCV taxonomy or glossary terms until definitions and authoritative sources are agreed.
+- Do not imply that more information necessarily improves decisions or makes a transformation accessible.
+
+### 4.4 Social, organisational and institutional relations
+
+**Teaching purpose:** Explain, through domain-specific examples, how arrangements among people, organisations, roles, authorities and institutions may condition or constrain transformations.
+
+**Claims to teach**
+- Actors, roles, authority arrangements, agreements, rules and organisational structures may be relevant features of a system's context and conditions.
+- Such features can enable, limit or condition a transformation depending on the case.
+- A social or institutional connection does not by itself establish coordination, agreement, permission or capability.
+
+**Classification and sources**
+- **Conceptual boundary:** relations are not ontological primitives in the current Core; conditions and context are analysed through the accessibility specification — current Core §§1–2 and §8.
+- **Illustrative asset:** TV-DIA-002 (water-supply network) depicts relationships in a concrete infrastructure system; it is not evidence for a general theory of social or institutional relations.
+- **External disciplinary background:** INCOSE TV-REF-008 and NASA TV-REF-009 may support system-of-interest, stakeholder, interface and external-system analysis, but further sources are needed for organisational, institutional and social relations.
+
+**Boundary / open work**
+- This is a material source gap. Identify and assess appropriate literature on organisations, institutional arrangements, governance/authority and inter-organisational coordination before drafting substantive claims.
+- Do not create a universal taxonomy of relations.
+- Do not introduce `R` as a Core primitive or imply that the current Core has a formal relational ontology.
+
+### 4.5 Coordination, interfaces and interdependence
+
+**Teaching purpose:** Distinguish coordination among actors/functions, interfaces between system elements or systems, and interdependence among activities or components.
+
+**Claims to teach**
+- An interface is a defined point or boundary of interaction between elements or systems; the relevant interface properties depend on the system architecture.
+- Coordination concerns the alignment of actions, decisions or activities; an interface alone does not guarantee coordination.
+- Interdependence means that changes or operation in one element may affect another; the nature and direction of that dependence must be specified.
+- Interfaces and interdependencies can create conditions, constraints or failure points relevant to a candidate transformation.
+
+**Classification and sources**
+- **External disciplinary background:** NASA Systems Engineering Handbook TV-REF-009, particularly architecture/interface material (the existing source-readiness review identifies pp. 64–65 as candidate passages; verify against the exact edition before quoting or final citation); INCOSE Systems Engineering Handbook TV-REF-008.
+- **Conceptual boundary:** apply Core §2; do not elevate interface or relation concepts into TGCV primitives.
+- **Illustrative asset:** TV-DIA-002 may support a concrete network/interface example if its actual visual semantics fit.
+
+**Boundary / open work**
+- Verify exact page/section references and distinguish physical, functional, information and organisational interfaces where the cited source supports those distinctions.
+- Do not treat all forms of coordination or interdependence as equivalent.
+
+### 4.6 Constraints, bottlenecks and competing requirements
+
+**Teaching purpose:** Explain how limits and competing requirements can restrict admissibility or make a transformation conditional, and distinguish a local bottleneck from a global system limitation.
+
+**Claims to teach**
+- A constraint limits the set of admissible states, actions or transformations under a specified model.
+- A bottleneck is a limiting element or condition relative to a particular objective, flow or transformation; it is not necessarily a permanent property of the whole system.
+- Requirements may conflict; the conflict and its resolution criteria must be made explicit.
+- A formal action-precondition model can illustrate how applicability is conditional on a state, but it is not a universal model of real systems.
+
+**Classification and sources**
+- **Conceptual definition:** conditions/limits in the current Core §2; existing glossary entries for constraint, dependency, requirement and bottleneck may be reused after status review.
+- **Formal analogy:** D-OPS-20 Formal-to-Empirical Bridge Audit and its PDDL examples, where action schemas have preconditions/effects and applicability is assessed against a declared symbolic state. This is an analogy and bounded operational representation, not a universal TGCV implementation.
+- **External disciplinary background:** NASA TV-REF-009 and INCOSE TV-REF-008 for requirements, technical constraints, trade studies and system analysis.
+
+**Boundary / open work**
+- Do not infer that a single observed bottleneck explains all system behaviour.
+- Distinguish hard constraints from preferences, resource limits, policies and uncertain assumptions.
+- Verify the relevant NASA/INCOSE passages before finalising examples.
+
+### 4.7 Complementarity and capability combinations
+
+**Teaching purpose:** Explain why some transformations may depend on combinations of conditions or capabilities, while avoiding the assumption that combining capabilities automatically creates sufficiency or value.
+
+**Claims to teach**
+- Multiple conditions or capabilities may jointly be required for a candidate transformation.
+- The effect of a combination may be complementary, substitutive, redundant or conflicting; the relationship must be established in the specific domain.
+- The presence of several capabilities does not, by itself, prove that their combination is sufficient for accessibility.
+- Complementarity is a useful analytical possibility, not a universal law of TGCV.
+
+**Classification and sources**
+- **Conceptual framing:** independently specified transformation conditions in current Core §2.
+- **Formal / candidate support:** TR-131 Formal Specification only where it explicitly represents conjunctions, rules or dependencies; retain candidate status.
+- **External disciplinary background:** systems-engineering architecture and interface analysis in INCOSE TV-REF-008 and NASA TV-REF-009.
+- **Open question:** the reviewed source set does not establish a general TGCV law or measure of capability complementarity.
+
+**Boundary / open work**
+- Find a source that explicitly supports the selected example of complementarity (not merely a source mentioning multiple components).
+- Avoid importing CCV's Create/Integrate/Amplify/Renew operations as if they were a formal theory of capability combination in Part I.
+- Avoid mathematical claims about synergy unless a model and evidence are supplied.
+
+### 4.8 Changes in conditions and the reconfiguration of possibilities
+
+**Teaching purpose:** Connect changing conditions to changes in the set of accessible transformations, preparing the reader for Chapter 5 without asserting that all accessibility changes alter reachability or trajectories.
+
+**Claims to teach**
+- If relevant conditions or limits change, the accessibility assessment may change.
+- A change in one condition need not change (T_{acc}); its effect depends on the candidate transformations and the specified predicate.
+- A change in (T_{acc}) does not by itself establish a change in Reach, realised trajectory, Outcome or Value.
+- Accessibility should be reassessed against explicit conditions rather than inferred from a subsequent outcome.
+
+**Classification and sources**
+- **Formal formulation:** (T_{acc}=F(S,C,L)) — current Core §2.
+- **Formal/conceptual counterexamples:** Reachability Link / Trajectory Sufficiency Gate v0.1, used only to preserve the distinction between accessibility, reachability and trajectories; detailed teaching belongs primarily in Chapter 5.
+- **Candidate specification:** TR-131 Formal Specification; not canonical Core.
+- **Evidence:** no Chapter 4-specific empirical causal claim is required. Any KGFS/C09 illustration should be reserved for Chapter 5 and retain its bounded causal scope.
+
+**Boundary / open work**
+- Do not present (Delta T_{acc}ightarrowDelta Reach) as an unconditional law.
+- Do not imply a causal effect on trajectories or value.
+- Keep this section a transition to Chapter 5, not a duplicate of its trajectory analysis.
+
+### 4.9 Chapter synthesis and reflection questions
+
+**Teaching purpose:** Consolidate a disciplined way to analyse the conditions surrounding a candidate transformation.
+
+**Synthesis sequence (editorial teaching device, not a new TGCV model)**
+1. State the system/configuration and relevant boundary.
+2. Specify the candidate transformation.
+3. Declare the conditions and limits being considered.
+4. Identify resources, capabilities and dependencies.
+5. Examine relevant information/knowledge conditions.
+6. Describe relevant actor, organisational, institutional and technical relationships without treating them as primitives.
+7. Identify interfaces, coordination requirements, constraints and possible bottlenecks.
+8. State what is known, assumed, uncertain or not identified.
+9. Assess accessibility only against the declared predicate and evidence.
+
+**Classification:** editorial synthesis derived from the current Core and the chapter's sourced explanations; it is not an empirically validated procedure or a replacement for VALUE.
+
+**Reflection prompts**
+- Which conditions are genuinely necessary, and what supports that judgement?
+- Which factors are enabling but not individually sufficient?
+- Which dependencies cross the system boundary?
+- Does a described relationship establish authority, coordination or merely connection?
+- Which constraints are hard limits, and which are preferences or assumptions?
+- What additional evidence would change the accessibility assessment?
+- What remains uncertain or unidentified?
+
+## 4. Consolidated claim-to-source register
+
+| ID | Claim / teaching point | Classification | Primary source | Boundary |
+|---|---|---|---|---|
+| C4-01 | System state/configuration (S) is the ontological minimum; conditions/limits enter the analytical mapping | Conceptual definition | Current Core §§1–2, §8 | No new primitives |
+| C4-02 | Accessibility is evaluated through an independently specified predicate for a candidate transformation | Conceptual/formal formulation | Current Core §2 | Do not infer from realised action/outcome |
+| C4-03 | Conditions may be necessary, enabling or limiting relative to a specified transformation | Editorial conceptual distinction grounded in Core §2 | Current Core §2; supporting engineering sources to verify | Not a universal exhaustive taxonomy |
+| C4-04 | Resources/capabilities/dependencies may condition admissibility | Conceptual application + external disciplinary background | Core §2; INCOSE TV-REF-008; NASA TV-REF-009 | Dependency is not automatically necessity |
+| C4-05 | Knowledge/information may be a transformation condition or decision input | Domain-specific hypothesis/example pending source review | Core §2; external sources pending | No canonical TGCV information taxonomy |
+| C4-06 | Social/organisational/institutional arrangements may condition transformations | Domain-specific analytical framing | Core §§1–2; external sources pending | No primitive R; no universal relation taxonomy |
+| C4-07 | Interfaces, coordination and interdependence are distinct analytical concepts | External systems-engineering concepts | NASA TV-REF-009; INCOSE TV-REF-008 | Verify exact passages; not TGCV primitives |
+| C4-08 | Constraints and bottlenecks can limit admissibility | Conceptual application + formal analogy | Core §2; D-OPS-20/PDDL; NASA/INCOSE | PDDL is not universal implementation |
+| C4-09 | Multiple capabilities/conditions may be complementary, but combination does not guarantee sufficiency | Open/domain-specific proposition | Core §2; TR-131 candidate spec; external source pending | No general synergy law |
+| C4-10 | Changed conditions may change (T_{acc}), but effects on Reach/Trajectory are conditional | Formal formulation + bounded analytical distinction | Core §2; Reachability Link / Trajectory Sufficiency Gate | No unconditional causal chain |
+| C4-11 | Chapter synthesis sequence is a disciplined editorial reasoning aid | Editorial synthesis | C4-01–C4-10 | Not a validated procedure |
+
+## 5. Existing assets and terminology to reuse
+
+- **TV-REF-008:** INCOSE Systems Engineering Handbook, 5th edition. Existing registered bibliographic identity; exact sections/pages still to be mapped.
+- **TV-REF-009:** NASA Systems Engineering Handbook. Existing registered bibliographic identity; exact sections/pages still to be mapped.
+- **TV-REF-007:** Donella Meadows, *Thinking in Systems: A Primer*. Complementary background for relationships, feedback and system behaviour; not authority for Core definitions.
+- **TV-DIA-002:** water-supply network relationships diagram. Reuse only if its source README and actual semantics support the specific teaching point; it is not a general TGCV relation model.
+- Existing glossary entries to inspect before reuse: context, environment, constraint, dependency, system boundary, requirement and bottleneck. Do not create duplicate terms or assume draft glossary entries are approved.
+
+## 6. Gaps and work required before drafting
+
+**P1 — Social, organisational and institutional relations**
+- Identify suitable authoritative sources for organisational arrangements, institutional rules, authority and inter-organisational coordination.
+- Map each source to a narrow claim; do not build a universal taxonomy.
+
+**P1 — Complementarity**
+- Find a source and a concrete example that genuinely supports capability complementarity.
+- Decide whether this remains a short explanatory subsection or is narrowed to combinations/dependencies if stronger support is unavailable.
+
+**P1 — Knowledge and information**
+- Identify sources for information/knowledge as conditions, including distinctions among availability, quality, timeliness, interpretation and use.
+- Avoid a new TGCV-specific taxonomy unless formally approved and supported.
+
+**P1 — Exact systems-engineering citations**
+- Inspect INCOSE TV-REF-008 and NASA TV-REF-009 at source level and record exact chapter/section/page ranges for interfaces, dependencies, requirements, constraints, architecture and system context.
+- Verify NASA page references against the exact registered edition.
+
+**P2 — Examples and diagram fit**
+- Inspect TV-DIA-002 source and rendered variants; decide whether it illustrates 4.4/4.5 or remains primarily a Chapter 1 asset.
+- Select one worked example and one reflection exercise, clearly labelled illustrative rather than empirical.
+
+**P2 — Terminology**
+- Audit current glossary status for condition, constraint, dependency, interface, capability, resource, coordination, complementarity and bottleneck.
+- Add or revise terms only after definitions and sources are agreed; preserve bilingual conceptual equivalence.
+
+## 7. Content Model compliance checklist
+
+Before a future manuscript is authorised:
+- [ ] Chapter purpose and learning outcomes align with the approved TOC and Master Architecture.
+- [ ] Each section has a clear learning objective and a claim/source classification.
+- [ ] Definitions and equations match current Core; candidate specifications are labelled.
+- [ ] External references support the exact claims and have verified section/page citations.
+- [ ] Examples are identified as illustrative, not empirical evidence.
+- [ ] Diagram IDs and glossary IDs are reused or formally registered; none are invented ad hoc.
+- [ ] Reflection questions and a practical exercise reinforce the chapter's learning objectives.
+- [ ] Spanish and English versions are natively authored and conceptually aligned.
+- [ ] Limitations, assumptions, unknowns and non-claims are explicit.
+- [ ] No changes are made to scientific canonical sources through editorial work.
+
+## 8. Non-actions and readiness decision
+
+This map does not:
+- amend the TGCV Core, RMA, Evidence→Claim Matrix, scientific status or any experiment;
+- introduce `R` as a primitive or create a universal relational ontology;
+- upgrade any scientific claim or infer causal effects on trajectories or value;
+- register new glossary terms or diagram IDs;
+- modify the approved Detailed TOC, Master Architecture or chapter manuscripts;
+- author Chapter 4 or authorise its drafting;
+- alter the Learning preview or publish/deploy the website.
+
+**Readiness decision: PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING.**
+
+The Core-level boundary and the broad systems-engineering foundation are available. The map now makes the section-level teaching claims and source roles explicit. Drafting remains blocked pending exact reference verification and targeted source work on social/organisational/institutional relations, knowledge/information conditions and complementarity. No Core amendment is needed or authorised.
