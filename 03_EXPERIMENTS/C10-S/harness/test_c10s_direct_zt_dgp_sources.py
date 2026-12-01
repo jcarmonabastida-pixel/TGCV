@@ -20,7 +20,28 @@ from c10s_direct_zt_dgp_sources import (
 @dataclass(frozen=True)
 class QX:
     history_ref: str
+    x_ref: str
+    h0_ref: str
+    c_c_ref: str
     mass: float
+
+
+@dataclass(frozen=True)
+class BaselineAnchor:
+    unit_id: str
+    baseline_history_ref: str
+
+
+@dataclass(frozen=True)
+class Unit:
+    unit_id: str
+    x_ref: str
+    h0_ref: str
+    c_c_ref: str
+    x: tuple[float, ...]
+    h0: str
+    c_c: tuple[bool, ...]
+    d2_baseline: BaselineAnchor
 
 
 class World:
@@ -29,12 +50,16 @@ class World:
     dgp_id = "DGP-1"
     dgp_version = "001"
     roster_sha256 = "a" * 64
-    units = (type("U", (), {"unit_id": "U1"})(), type("U", (), {"unit_id": "U2"})(),
-             type("U", (), {"unit_id": "U3"})())
-    q_x = (QX("H1", 0.4), QX("H2", 0.3), QX("H3", 0.3))
-
-    def validate(self):
-        return None
+    units = (
+        Unit("U1", "X1", "H01", "CC1", (0.1,), "H0", (True,), BaselineAnchor("U1", "H1")),
+        Unit("U2", "X2", "H02", "CC2", (0.2,), "H0", (True,), BaselineAnchor("U2", "H2")),
+        Unit("U3", "X3", "H03", "CC3", (0.3,), "H0", (True,), BaselineAnchor("U3", "H3")),
+    )
+    q_x = (
+        QX("H1", "X1", "H01", "CC1", 0.4),
+        QX("H2", "X2", "H02", "CC2", 0.3),
+        QX("H3", "X3", "H03", "CC3", 0.3),
+    )
 
 
 class DirectZTDGPSourceTests(unittest.TestCase):
