@@ -72,18 +72,21 @@ try {
     // Capture diagnostic DOM before asserting language-switch behaviour.
     const otherLanguage = lang === "es" ? "en" : "es";
     const pairedRoute = `/${otherLanguage}/${chapter}/`;
-    const pageLinks = await page.locator("a[href]").evaluateAll((items) =>
-      items.map((item) => item.getAttribute("href"))
+    const languageSelect = page.locator("starlight-lang-select select").first();
+    const languageOptions = await languageSelect.locator("option").evaluateAll((items) =>
+      items.map((item) => item.value)
     );
-    if (!pageLinks.some((href) => href === pairedRoute || href === pairedRoute.slice(0, -1))) {
-      const languageControl = await page.locator("starlight-lang-select, [data-starlight-lang-select], select").evaluateAll((items) =>
-        items.map((item) => item.outerHTML.slice(0, 4000))
-      );
+    if (!languageOptions.some((value) => value === pairedRoute || value === pairedRoute.slice(0, -1))) {
       throw new Error(
-        `Language counterpart link missing on ${url}: expected ${pairedRoute}. ` +
-        `Rendered anchors: ${JSON.stringify(pageLinks)}. Language controls: ${JSON.stringify(languageControl)}`
+        `Language counterpart option missing on ${url}: expected ${pairedRoute}. ` +
+        `Rendered language options: ${JSON.stringify(languageOptions)}`
       );
     }
+    await languageSelect.selectOption((value) => value === pairedRoute || value === pairedRoute.slice(0, -1));
+    await page.waitForURL((current) =>
+      current.pathname === pairedRoute || current.pathname === pairedRoute.slice(0, -1)
+    );
+    await page.goto(url);
 
     // Verify generated previous/next chapter navigation at the end of each chapter.
     const expectedPrevious = chapter === "chapter-01" ? null : `/${lang}/chapter-0${Number(chapter.slice(-2)) - 1}/`;
