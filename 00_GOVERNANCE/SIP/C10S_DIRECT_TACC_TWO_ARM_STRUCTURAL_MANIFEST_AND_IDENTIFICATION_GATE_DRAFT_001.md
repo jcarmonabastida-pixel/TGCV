@@ -35,7 +35,8 @@ Each paired potential record must contain the same canonical values for:
 | Field | Invariant requirement |
 |---|---|
 | `world_id/version`, `dgp_id/version` | Same new direct-Z_T world/DGP identity |
-| `unit_id`, `baseline_history_ref` | Same eligible baseline history and interference unit |
+| `unit_id`, `baseline_history_ref`, `B1_UE_service_binding_ref` | Same eligible baseline history, B1/UE/service binding and interference unit |
+| `Need_preZ` stipulation identity/version/time | Same explicit reserved baseline-purpose stipulation at t−1; truth is not a P_tau input or assignment covariate |
 | `q_X_id/version/membership` | Same target support and weight |
 | `tau_id/version`, `U_tau_id/members` | `TAU-FOCAL`, same singleton frozen universe |
 | `package_id/version/artifact_digest` | Same `PKG-FOCAL-v1` bytes and version |
@@ -57,7 +58,7 @@ Each paired potential record must contain the same canonical values for:
 | `service_enabled_process` | Same exogenous ENABLED/DISABLED process |
 | `R_common` fingerprint | Exactly paired common exogenous stream |
 | `P_tau` rule/version and evidence semantics | Same deterministic outcome-independent predicate |
-| `B1` rule, interval grid, V_CONT horizon | Same scoring and measurement contract |
+| `B1` rule, interval grid, V_CONT horizon | Same scoring and measurement contract; A_B1 covers admission behaviour under ENABLED only (Gate 154) |
 
 Any field not listed but required by the implementation must be added to the shared manifest before approval. An omitted material component is not presumed invariant.
 
@@ -189,11 +190,12 @@ The two-arm manifest is necessary but not sufficient. Before any scientific exec
 - service ENABLED/DISABLED is independently generated and read by the controller, never set by it.
 
 **G3 — Value measurement integrity**
-- Value → V_CONT → B1 mapping remains the bounded accepted mapping for continuity of service-admission capability;
+- Value → V_CONT → B1 mapping remains bounded to admission-behaviour continuity under Gate 154; PROFILE exposure is outside the current V_CONT temporal adjudication; Need_preZ truth is separately stipulated per B1/UE and its value-relevance role remains a gate;
 - B1 adjudicates admission behaviour against ENABLED/DISABLED only; PROFILE declarative validity/exposure remains a separate governed check;
 - the intervention cannot change the B1 rule, interval grid, observation window or adjudication;
 - the B1 result is generated from actual event history and not from assignment or package labels;
 - V_CONT may be positive, null or negative.
+- The primary causal population and estimator are not filtered, weighted or conditioned by Need_preZ; the Need validation census is not the causal population.
 
 **G4 — Assignment and estimand**
 - use the isolated synthetic service instance as assignment unit, with a non-rival pre-existing opportunity per unit; if any slot/queue/operator/resource is shared, use the shared-resource cluster or redesign;
