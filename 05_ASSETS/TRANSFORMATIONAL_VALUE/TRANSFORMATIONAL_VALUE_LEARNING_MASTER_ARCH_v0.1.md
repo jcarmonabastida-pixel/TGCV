@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.5  
+**Version:** 1.6  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -858,3 +858,17 @@ Structural review status: 5 of 10 questions resolved; questions 6–10 remain op
 ### Version history
 
 - **v1.5 — 2026-12-01:** Records owner decision SR-05 and confirms questions 6–10 remain open.
+
+
+## 29. Detailed contents structural review — decision SR-06
+
+On 2026-12-01, the owner resolved structural question 6:
+
+- **SR-06 — CCV and IVS:** retain one combined chapter, but distinguish their roles and maturity. Explain CCV as the conceptual system property of developing, integrating, amplifying and renewing capabilities oriented towards valuable transformations. Present IVS as exploratory, with its intended purpose, current scope, limitations and open questions. Explain their relationship without treating IVS as a necessary, validated or equivalent measure of CCV.
+- Make explicit that the VALUE lifecycle can be applied without calculating or using IVS. IVS is not a mandatory VALUE artefact or gate. The combined chapter is an editorial choice for conceptual coherence and must not imply equal scientific or methodological maturity.
+
+Structural review status: 6 of 10 questions resolved; questions 7–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.6 — 2026-12-01:** Records owner decision SR-06 and confirms questions 7–10 remain open.
