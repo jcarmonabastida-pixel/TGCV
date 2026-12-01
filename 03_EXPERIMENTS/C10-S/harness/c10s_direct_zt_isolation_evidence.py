@@ -8,9 +8,287 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib, hmac, json
 from typing import Mapping
-from c10s_synthetic_components import ContractError
+from c10s_synthetic_components import ContractError, digest
 
-SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
+SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v2"
+DGP_GRAPH_SCHEMA = "TGCV-C10S-DGP-INTERFERENCE-GRAPH-v1"
+_COVERAGE = frozenset({"COMPLETE", "PARTIAL", "NONE"})
+_RESOURCE_EDGE_TYPES = frozenset({"ALLOCATES_RESOURCE", "USES_RESOURCE", "CONSUMES_RESOURCE", "USES_OPPORTUNITY"})
+_RESOURCE_NODE_TYPES = frozenset({"RESOURCE", "QUEUE", "OPERATOR", "AGENT", "CHANNEL", "MUTABLE_STATE", "DEPLOYMENT_OPPORTUNITY"})
+
+
+@dataclass(frozen=True)
+class DGPInterferenceNode:
+    node_id: str
+    node_type: str
+    service_unit_id: str | None = None
+    resource_class: str | None = None
+    interference_relevant: bool | None = None
+    rivality: bool | None = None
+    opportunity_id: str | None = None
+    created_at: str | None = None
+
+
+@dataclass(frozen=True)
+class DGPInterferenceEdge:
+    edge_id: str
+    source_node_id: str
+    target_node_id: str
+    relation_type: str
+    resource_allocation: bool = False
+    interference_potential: bool | None = None
+
+
+@dataclass(frozen=True)
+class DGPInterferenceGraphManifest:
+    schema: str
+    world_id: str
+    world_version: str
+    dgp_id: str
+    dgp_version: str
+    service_unit_ids: tuple[str, ...]
+    q_x_support_sha256: str
+    declared_at: str
+    baseline_snapshot_id: str
+    baseline_snapshot_at: str
+    randomization_at: str
+    interference_window_start: str
+    interference_window_end: str
+    node_coverage: str
+    edge_coverage: str
+    resource_coverage: str
+    transmission_coverage: str
+    temporal_coverage: str
+    nodes: tuple[DGPInterferenceNode, ...]
+    edges: tuple[DGPInterferenceEdge, ...]
+
+    def validate(self) -> None:
+        if self.schema != DGP_GRAPH_SCHEMA:
+            raise ContractError("unsupported DGP interference graph schema")
+        if not all((self.world_id, self.world_version, self.dgp_id, self.dgp_version,
+                    self.baseline_snapshot_id)):
+            raise ContractError("DGP graph must bind world, DGP and baseline snapshot identities")
+        if (not self.service_unit_ids
+                or tuple(sorted(set(self.service_unit_ids))) != self.service_unit_ids):
+            raise ContractError("DGP graph service-unit support must be nonempty, unique and sorted")
+        if len(self.q_x_support_sha256) != 64:
+            raise ContractError("DGP graph requires exact q_X support SHA-256")
+        try:
+            int(self.q_x_support_sha256, 16)
+        except ValueError as exc:
+            raise ContractError("DGP graph q_X support digest must be hexadecimal") from exc
+        for label, value in (
+            ("node", self.node_coverage), ("edge", self.edge_coverage),
+            ("resource", self.resource_coverage), ("transmission", self.transmission_coverage),
+            ("temporal", self.temporal_coverage),
+        ):
+            if value not in _COVERAGE:
+                raise ContractError(f"invalid {label} coverage state")
+        node_ids = tuple(row.node_id for row in self.nodes)
+        edge_ids = tuple(row.edge_id for row in self.edges)
+        if not node_ids or len(node_ids) != len(set(node_ids)):
+            raise ContractError("DGP graph node IDs must be nonempty and unique")
+        if len(edge_ids) != len(set(edge_ids)):
+            raise ContractError("DGP graph edge IDs must be unique")
+        nodes = {row.node_id: row for row in self.nodes}
+        unit_nodes = [row for row in self.nodes if row.node_type == "LOGICAL_SERVICE_UNIT"]
+        unit_ids = tuple(sorted(row.service_unit_id or "" for row in unit_nodes))
+        if unit_ids != self.service_unit_ids:
+            raise ContractError("DGP graph must contain exactly one logical service-unit node per q_X unit")
+        for node in self.nodes:
+            if not node.node_id or not node.node_type:
+                raise ContractError("DGP graph nodes require identity and type")
+            if node.node_type == "LOGICAL_SERVICE_UNIT":
+                if not node.service_unit_id or node.resource_class is not None:
+                    raise ContractError("logical service-unit node fields are malformed")
+            elif node.service_unit_id is not None:
+                raise ContractError("non-service-unit graph nodes cannot claim a service-unit identity")
+            if node.node_type in _RESOURCE_NODE_TYPES and not node.resource_class:
+                raise ContractError("resource-bearing DGP graph nodes require resource_class")
+            if node.node_type == "DEPLOYMENT_OPPORTUNITY":
+                if not node.opportunity_id or not node.created_at:
+                    raise ContractError("deployment opportunity requires identity and creation time")
+        for edge in self.edges:
+            if (not edge.edge_id or edge.source_node_id not in nodes
+                    or edge.target_node_id not in nodes or edge.source_node_id == edge.target_node_id
+                    or not edge.relation_type):
+                raise ContractError("DGP graph edge endpoints or identity are invalid")
+            source, target = nodes[edge.source_node_id], nodes[edge.target_node_id]
+            if edge.resource_allocation:
+                if edge.relation_type not in _RESOURCE_EDGE_TYPES:
+                    raise ContractError("resource-allocation edge uses an undeclared relation type")
+                if edge.interference_potential is not None:
+                    raise ContractError("resource-allocation edge interference is derived from its resource node")
+                if not (
+                    (source.node_type == "LOGICAL_SERVICE_UNIT" and target.node_type in _RESOURCE_NODE_TYPES)
+                    or (target.node_type == "LOGICAL_SERVICE_UNIT" and source.node_type in _RESOURCE_NODE_TYPES)
+                ):
+                    raise ContractError("resource-allocation edge must join a service unit and a resource node")
+            elif edge.interference_potential not in (True, False, None):
+                raise ContractError("transmission edge requires explicit TRUE/FALSE/UNKNOWN state")
+
+
+@dataclass(frozen=True)
+class DGPDerivedInterferenceCluster:
+    member_service_unit_ids: tuple[str, ...]
+    opportunity_id: str
+    resource_ids: tuple[str, ...]
+    interference_resource_ids: tuple[str, ...]
+    resource_manifest_sha256: str
+
+
+@dataclass(frozen=True)
+class DGPInterferencePartition:
+    status: str
+    clusters: tuple[DGPDerivedInterferenceCluster, ...]
+    graph_sha256: str
+    resource_allocation_manifest_sha256: str
+    q_x_support_sha256: str
+    reason_codes: tuple[str, ...]
+    verification_scope: str = "DGP_DECLARED_GRAPH_ONLY_NOT_HARNESS_FIDELITY"
+
+
+def _graph_time(value: str) -> datetime:
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (TypeError, ValueError) as exc:
+        raise ContractError("DGP graph times must be ISO-8601 with timezone") from exc
+    if result.tzinfo is None:
+        raise ContractError("DGP graph times must include timezone")
+    return result.astimezone(timezone.utc)
+
+
+def _graph_resource_payload(nodes, edges):
+    return (
+        tuple(sorted((row for row in nodes if row.node_type in _RESOURCE_NODE_TYPES), key=lambda x: x.node_id)),
+        tuple(sorted((row for row in edges if row.resource_allocation), key=lambda x: x.edge_id)),
+    )
+
+
+def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DGPInterferencePartition:
+    """Derive conservative interference components from a versioned DGP/U_G graph projection.
+
+    This validates the declared graph and derives a partition; it does not prove
+    that the executable Generator materializes every declared dependency.
+    """
+    graph.validate()
+    reasons = []
+    coverage = (
+        graph.node_coverage, graph.edge_coverage, graph.resource_coverage,
+        graph.transmission_coverage, graph.temporal_coverage,
+    )
+    if any(value != "COMPLETE" for value in coverage):
+        return DGPInterferencePartition(
+            "UNRESOLVED", (), digest(graph), digest(_graph_resource_payload(graph.nodes, graph.edges)),
+            graph.q_x_support_sha256, ("DGP_GRAPH_COVERAGE_INCOMPLETE",),
+        )
+    declared_at = _graph_time(graph.declared_at)
+    baseline_at = _graph_time(graph.baseline_snapshot_at)
+    randomization_at = _graph_time(graph.randomization_at)
+    window_start = _graph_time(graph.interference_window_start)
+    window_end = _graph_time(graph.interference_window_end)
+    if not (declared_at <= baseline_at < randomization_at <= window_start < window_end):
+        raise ContractError("DGP graph declaration, baseline, randomization and interference-window order is invalid")
+    nodes = {row.node_id: row for row in graph.nodes}
+    unit_node_by_id = {
+        row.service_unit_id: row.node_id for row in graph.nodes
+        if row.node_type == "LOGICAL_SERVICE_UNIT"
+    }
+    parent = {node_id: node_id for node_id in nodes}
+
+    def find(item):
+        while parent[item] != item:
+            parent[item] = parent[parent[item]]
+            item = parent[item]
+        return item
+
+    def union(left, right):
+        a, b = find(left), find(right)
+        if a != b:
+            parent[max(a, b)] = min(a, b)
+
+    allocation_edges = [row for row in graph.edges if row.resource_allocation]
+    resource_members = {}
+    for edge in allocation_edges:
+        source, target = nodes[edge.source_node_id], nodes[edge.target_node_id]
+        unit_node = source if source.node_type == "LOGICAL_SERVICE_UNIT" else target
+        resource_node = target if unit_node is source else source
+        resource_members.setdefault(resource_node.node_id, set()).add(unit_node.service_unit_id)
+
+    for node_id, member_ids in resource_members.items():
+        node = nodes[node_id]
+        if node.node_type == "DEPLOYMENT_OPPORTUNITY":
+            created = _graph_time(node.created_at or "")
+            if created > baseline_at or created >= randomization_at:
+                raise ContractError("deployment opportunity was not demonstrably pre-existing at baseline")
+        if len(member_ids) > 1:
+            if node.interference_relevant is None or node.rivality is None:
+                return DGPInterferencePartition(
+                    "UNRESOLVED", (), digest(graph), digest(_graph_resource_payload(graph.nodes, graph.edges)),
+                    graph.q_x_support_sha256, ("SHARED_RESOURCE_RIVALITY_OR_MUTABILITY_UNKNOWN",),
+                )
+            if node.interference_relevant or node.rivality:
+                for unit_id in sorted(member_ids):
+                    union(unit_node_by_id[unit_id], node_id)
+
+    for edge in graph.edges:
+        if edge.resource_allocation:
+            continue
+        if edge.interference_potential is None:
+            return DGPInterferencePartition(
+                "UNRESOLVED", (), digest(graph), digest(_graph_resource_payload(graph.nodes, graph.edges)),
+                graph.q_x_support_sha256, ("TRANSMISSION_EDGE_UNRESOLVED",),
+            )
+        if edge.interference_potential:
+            union(edge.source_node_id, edge.target_node_id)
+
+    members_by_component = {}
+    for unit_id, node_id in unit_node_by_id.items():
+        members_by_component.setdefault(find(node_id), []).append(unit_id)
+    components = sorted(
+        (tuple(sorted(values)) for values in members_by_component.values()),
+        key=lambda values: values,
+    )
+    result_clusters = []
+    for members in components:
+        member_set = set(members)
+        opportunities = []
+        resources = []
+        interference_resources = []
+        for resource_node_id, associated in resource_members.items():
+            overlap = member_set & associated
+            if overlap:
+                node = nodes[resource_node_id]
+                resources.append(resource_node_id)
+                if node.interference_relevant or node.rivality:
+                    interference_resources.append(resource_node_id)
+                if node.node_type == "DEPLOYMENT_OPPORTUNITY":
+                    opportunities.append(node.opportunity_id)
+        if len(opportunities) != 1:
+            return DGPInterferencePartition(
+                "UNRESOLVED", (), digest(graph), digest(_graph_resource_payload(graph.nodes, graph.edges)),
+                graph.q_x_support_sha256, ("CLUSTER_MUST_BIND_EXACTLY_ONE_PREEXISTING_OPPORTUNITY",),
+            )
+        cluster_edges = [
+            edge for edge in allocation_edges
+            if (
+                (nodes[edge.source_node_id].service_unit_id in member_set if nodes[edge.source_node_id].node_type == "LOGICAL_SERVICE_UNIT" else
+                 nodes[edge.target_node_id].service_unit_id in member_set)
+            )
+        ]
+        cluster_nodes = tuple(sorted((nodes[item] for item in resources), key=lambda x: x.node_id))
+        cluster_edge_payload = tuple(sorted(cluster_edges, key=lambda x: x.edge_id))
+        cluster_digest = digest((cluster_nodes, cluster_edge_payload))
+        result_clusters.append(DGPDerivedInterferenceCluster(
+            members, opportunities[0], tuple(sorted(resources)),
+            tuple(sorted(interference_resources)), cluster_digest,
+        ))
+    resource_payload = _graph_resource_payload(graph.nodes, graph.edges)
+    return DGPInterferencePartition(
+        "DGP_GRAPH_PARTITION_DERIVED", tuple(result_clusters), digest(graph),
+        digest(resource_payload), graph.q_x_support_sha256, tuple(reasons),
+    )
+
 
 @dataclass(frozen=True)
 class IsolationVerificationReport:
