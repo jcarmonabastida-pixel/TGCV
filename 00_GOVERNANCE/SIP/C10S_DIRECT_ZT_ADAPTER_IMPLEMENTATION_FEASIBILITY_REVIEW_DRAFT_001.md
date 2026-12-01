@@ -830,7 +830,7 @@ The primary q_X effect remains all-unit and does not consume Need truth. The sep
 
 Added an evaluator-only `DirectZTDGPParameterizationManifest`, content-addressing the world/DGP/design, q_X, source-derived cluster roster, Need census, source/evidence cutoffs, target and structural baselines, evidence snapshots, Reach completeness/truncation, route catalog, trajectory and deployment configurations, explicit deployment probabilities, ENABLED/initial state, common D2, R_common, EventHistory rules, temporal grid and seed commitments.
 
-The manifest captures parameter values and component identities; it does not select scientific parameter values from fixtures. Positive, null, adverse, alternative-path, support-failure, interference and measurement-failure roles remain in the scenario envelope. Actual scientific parameter sets, q_X target weights, cluster count, precision/power criteria, sensitivity grid and replicate count remain pending scientific calibration design.
+The manifest captures parameter values and component identities; it does not select scientific parameter values from fixtures. Added `c10s_direct_zt_scenario_grid.py`, which constructs 19 central/one-factor parameter plans and 8 joint-boundary/interaction plans without generating DGP outcomes or assignments. Positive, null, adverse, alternative-path, support-failure, interference and measurement-failure roles remain in the scenario envelope. Actual scientific parameter sets, q_X target weights, cluster count, precision/power criteria, sensitivity grid and replicate count remain pending scientific calibration design.
 
 ### 14.5 Final technical validation
 
