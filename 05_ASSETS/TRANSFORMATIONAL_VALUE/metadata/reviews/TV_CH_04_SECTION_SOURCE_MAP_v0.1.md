@@ -633,3 +633,64 @@ Ask the reader to distinguish which interfaces exist, what coordination is neede
 Reuse current Core §2 and NASA TV-REF-009, §4.1.2, pp. 62–63, and §6.3, pp. 156–159. INCOSE TV-REF-008 may be retained as a navigation lead only; its full-text passages remain unverified. No new bibliography entry or diagram is required for this bounded treatment. Existing visual assets may be cross-referenced if useful, without duplication.
 
 **Section 4.5 status:** instructional purpose and claim boundaries approved; source coverage adequate for the limited treatment, with the INCOSE full-text limitation retained. This approval does not authorise drafting of Chapter 4.
+
+
+## 17. Section 4.6 — Constraints, bottlenecks and competing requirements
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Analyse when conditions identified in the preceding sections operate as effective limits on a specified candidate transformation. Distinguish constraints, bottlenecks and competing requirements without assuming that one local limitation explains the behaviour of the whole system.
+
+### Analytical distinctions
+
+Use these as case-analysis distinctions, not as a universal TGCV taxonomy:
+
+- **Constraint:** a condition or rule that delimits the states, actions or transformations admissible within a specified model and context.
+- **Bottleneck:** an element or condition that limits performance, capacity or flow relative to a particular objective or transformation. It need not be permanent, and it should not automatically be treated as a global property of the system.
+- **Competing requirements:** two or more requirements that cannot all be satisfied simultaneously under the stated conditions, or that require an explicit trade-off.
+- **Hard constraint, preference, resource limitation and uncertainty:** keep these distinct. A preference does not necessarily exclude an option; a temporary resource limit may change; uncertainty may leave admissibility unidentified rather than demonstrate impossibility.
+
+The relevance and effect of each factor must be assessed relative to the candidate transformation, configuration and declared context.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Conditions and limits participate in the analytical determination of accessible transformations. | Formal formulation | Current TGCV Core §2: (T_{acc}=F(S,C,L)). The Core does not provide a universal taxonomy of constraints or bottlenecks. |
+| Technical requirements and their management are established concerns in systems engineering. | External disciplinary foundation | NASA Systems Engineering Handbook §4.2, printed pp. 63–72, and §6.2, pp. 150–155. These support requirements engineering practice, not a TGCV-specific definition or universal conflict-resolution method. |
+| A bottleneck is meaningful relative to an objective, flow or transformation. | Conceptual definition / glossary support | Existing draft glossary entry TV-TERM-013 may be reused after status review. Do not treat the draft glossary as independent empirical evidence or a universal theory. |
+| Requirements may compete and require explicit consideration of trade-offs. | Applied systems-engineering framing | NASA §§4.2 and 6.2 provide the relevant requirements context. Attribute only claims directly supported by the verified passages; do not infer a particular method unless the source passage establishes it. |
+| An action-precondition representation can illustrate conditional applicability. | Formal analogy | D-OPS-20 and its PDDL examples represent action applicability through preconditions and effects against a symbolic state. This is a bounded analogy, not a universal model of real systems or empirical validation of TGCV. |
+| A local bottleneck does not necessarily explain system-wide behaviour. | Interpretive limitation | Present as a caution about scope of inference; do not claim that identifying a bottleneck alone establishes a global causal explanation. |
+
+INCOSE TV-REF-008 may be used as disciplinary context, but detailed recommendations must not be attributed to it until the relevant full-text passages are consulted. TR-131 is not evidence for a general theory of constraints or bottlenecks.
+
+### Illustrative case
+
+Use a hypothetical remote inspection of a pipe segment:
+
+- the available maintenance window is two hours;
+- the selected inspection device and procedure require approximately three hours;
+- a regulation or site rule requires an authorised supervisor to be present;
+- only one suitably qualified person is available during the proposed window and is also assigned to another critical activity;
+- an alternative procedure may fit the available time but provide a different level of detail.
+
+Ask the reader to distinguish the time constraint, the possible resource bottleneck, the authorisation requirement and the competing performance requirements. Consider whether another time window, additional personnel or an alternative procedure changes the assessment. Do not conclude automatically that the transformation is impossible: it may be inadmissible under the current configuration, possible under an alternative configuration, or not identifiable with the available information. The example is hypothetical, not observed industrial evidence.
+
+### Boundaries with other sections and chapters
+
+- Sections 4.1–4.5 identify conditions, resources, knowledge, organisational arrangements, interfaces and interdependencies; Section 4.6 examines when such factors act as effective limits or competing demands.
+- Section 4.7 retains complementarity and combinations of capabilities.
+- Section 4.8 retains changes in conditions and reconfiguration of possibilities.
+- Chapter 5 retains sequences, reachability and trajectories.
+- Do not conflate a constraint with a preference, a bottleneck with a permanent system property, or a local limitation with a global explanation.
+- Do not infer impossibility from uncertainty or from a temporary limitation without specifying the relevant configuration and context.
+- Do not introduce a new TGCV ontology or claim that a single identified constraint determines accessibility.
+
+### Source readiness
+
+Reuse current Core §2, NASA TV-REF-009 §§4.2 and 6.2, D-OPS-20 for its explicitly bounded PDDL analogy, and existing glossary draft entries TV-TERM-012 (constraint), TV-TERM-013 (bottleneck), TV-TERM-014 (requirement), TV-TERM-015 (performance objective) and TV-TERM-016 (preference), subject to their existing draft status. No new reference or diagram is required for this bounded instructional treatment. The precise claim made from each NASA passage must remain within what the verified text supports.
+
+**Section 4.6 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
