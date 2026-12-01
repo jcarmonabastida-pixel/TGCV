@@ -79,6 +79,8 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
         self.assertLessEqual(result.ci_lower, result.theta_t_hat)
         self.assertGreaterEqual(result.ci_upper, result.theta_t_hat)
         self.assertEqual(result.inference_method, "HOEFFDING_TWO_SIDED_FINITE_SAMPLE")
+        self.assertLess(result.ci_lower, -1.0)
+        self.assertGreater(result.ci_upper, 1.0)
 
     def test_duplicate_interference_cluster_is_rejected(self):
         first = DirectZTObservedClusterContribution(
