@@ -6,7 +6,7 @@ const chapterMatch = Astro.url.pathname.match(/\/chapter-(\d{2})\/?$/);
 const chapterNumber = chapterMatch ? Number(chapterMatch[1]) : null;
 const sectionHeadings = chapterNumber
   ? route.headings.filter(({ depth, text }) =>
-      depth === 2 && /^\\d+\\.\\d+\\./.test(text.trim())
+      depth === 2 && /^\d+\.\d+\./.test(text.trim())
     )
   : [];
 const chapterTitle = route.entry.data.title;
