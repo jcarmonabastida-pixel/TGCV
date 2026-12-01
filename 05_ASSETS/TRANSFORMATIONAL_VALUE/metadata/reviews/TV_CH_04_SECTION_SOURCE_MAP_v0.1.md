@@ -694,3 +694,78 @@ Ask the reader to distinguish the time constraint, the possible resource bottlen
 Reuse current Core §2, NASA TV-REF-009 §§4.2 and 6.2, D-OPS-20 for its explicitly bounded PDDL analogy, and existing glossary draft entries TV-TERM-012 (constraint), TV-TERM-013 (bottleneck), TV-TERM-014 (requirement), TV-TERM-015 (performance objective) and TV-TERM-016 (preference), subject to their existing draft status. No new reference or diagram is required for this bounded instructional treatment. The precise claim made from each NASA passage must remain within what the verified text supports.
 
 **Section 4.6 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
+
+
+## 18. Section 4.7 — Complementarity and combinations of capabilities
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Explain how a candidate transformation may depend on combinations of capabilities or conditions, and how the relationship among those elements matters. Distinguish the mere coexistence of capabilities from their effective combination, without assuming that combining capabilities automatically creates sufficiency, greater accessibility or value.
+
+### Analytical distinctions
+
+Use the following as case-analysis distinctions, not as a formal TGCV taxonomy or exhaustive classification:
+
+- **Complementarity:** the effect or usefulness of one capability depends on its combination with another; the combination may enable something that neither element would provide in isolation.
+- **Substitution:** one capability or resource may replace another for a specified function or transformation.
+- **Redundancy:** multiple capabilities may provide overlapping or alternative coverage, for example to maintain a function if one becomes unavailable.
+- **Conflict or incompatibility:** combining capabilities may introduce requirements, constraints or interference that hinder the candidate transformation.
+
+Also distinguish:
+- the existence of multiple capabilities;
+- their effective availability in the context considered;
+- the possibility of integrating or coordinating them; and
+- the effect of their combination relative to a specified candidate transformation.
+
+The significance of each relationship must be established in the particular case. Do not treat these distinctions as universal system laws.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| A candidate transformation may depend on several conditions or capabilities jointly. | Applied conceptual framing | Current TGCV Core §2: (T_{acc}=F(S,C,L)). Conditions must be specified for each candidate transformation; the Core does not define a theory of capability complementarity. |
+| Combinations of capabilities may exhibit complementarity or substitution. | External literature foundation | Ennen & Richter (2010), registered as TV-REF-012, review empirical literature on organisational complementarities. Their review supports the relevance of complementarities within its organisational research scope; it does not establish a universal law for all systems. |
+| The presence of several capabilities does not demonstrate that their combination is sufficient for a transformation. | Interpretive limitation | Sufficiency must be assessed against the independently specified accessibility predicate and declared conditions; it cannot be inferred from the number of capabilities. |
+| Integrating capabilities may introduce additional dependencies or requirements. | Contextual hypothesis | Examine this in each case. Do not attribute a universal claim to Ennen & Richter. |
+| Complementarity does not necessarily imply value construction. | Conceptual limitation / open empirical question | Any effect on Value requires separate analysis. The causal relationship between expanded accessibility and Value remains open in C10; do not imply that complementarity resolves it. |
+
+**Source boundaries**
+
+- **Current TGCV Core §2:** supplies the formal accessibility framing, not a theory of complementarity.
+- **Ennen & Richter (2010), TV-REF-012:** the principal external source for a bounded discussion of organisational complementarities; retain its disciplinary scope and review status.
+- **TR-131:** may be consulted only if a specific representation of joint conditions or dependencies is useful. It remains a candidate formal specification, not empirical evidence or a general theory of complementarity.
+
+### Illustrative case
+
+Continue the hypothetical remote pipe-inspection example, considering three capabilities:
+
+1. A device capable of capturing images of difficult-to-access areas.
+2. A platform capable of receiving and processing those images.
+3. Personnel with the knowledge to interpret the results and decide what intervention may be required.
+
+Use the example to examine different relationships:
+
+- **Complementarity:** the device captures information, the platform processes it and personnel interpret it. Their combination may enable an inspection that none of these capabilities could perform alone.
+- **Substitution:** another device or procedure may provide equivalent information for part of the inspection.
+- **Redundancy:** two independent devices may provide alternative coverage.
+- **Conflict or incompatibility:** the device's data format may not be compatible with the platform, or processing capacity may be insufficient for the volume generated.
+
+The analytical question is not simply how many capabilities exist, but whether and how they can be combined and what the combination makes possible. This is a hypothetical teaching example, not industrial evidence and not proof of an increase in accessibility or Value.
+
+### Boundaries with other sections and chapters
+
+- Section 4.2 introduces resources, capabilities and dependencies; Section 4.7 examines relationships that may arise when capabilities are combined.
+- Section 4.5 addresses interfaces, coordination and interdependence, which may become relevant when combinations require interaction among elements.
+- Section 4.6 addresses constraints and competing requirements that a combination may introduce.
+- Section 4.8 addresses changes in conditions and the reconfiguration of possibilities.
+- Do not equate complementarity with coexistence, assume that all capabilities can be combined, or infer sufficiency merely because components are present.
+- Do not introduce CCV's Create, Integrate, Amplify and Renew operations as a formal theory of capability combination in Part I.
+- Do not claim that complementarity necessarily increases accessibility or creates Value.
+
+### Source readiness
+
+Reuse current Core §2 and TV-REF-012 (Ennen & Richter, 2010). TR-131 may be retained as a candidate formal reference only if a specific representation is needed, with its non-empirical status explicit. No new reference or diagram is required for this bounded instructional treatment. The organisational scope of the external review must remain visible; it does not support a universal theory of capability combinations across all system types.
+
+**Section 4.7 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
