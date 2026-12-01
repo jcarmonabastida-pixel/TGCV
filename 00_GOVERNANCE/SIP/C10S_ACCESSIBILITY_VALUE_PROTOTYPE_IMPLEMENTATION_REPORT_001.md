@@ -36,6 +36,7 @@ It:
 - derives accessible-U transformation signatures from complete structural snapshots;
 - checks that baseline accessibility is invariant across vector-specific potentials;
 - checks whether g_A0 and g_A1 induce different distributions over accessible transformation signatures;
+- checks whether the same policy contrast changes the downstream potential Reach/trajectory signature distribution, without adjusting the total VCONT contrast for those mechanisms;
 - verifies the evidence-bundle digest;
 - requires mapping targets to be U/TRANSFORMATION objects;
 - fails closed if any direct `source == G_A` functional-history rule exists;
@@ -55,7 +56,7 @@ The tests cover:
 - positive fixture evidence-bundle support and mapping provenance;
 - tampered bundle digest rejection;
 - missing Reach support rejection;
-- positive synthetic accessibility-policy effect;
+- positive synthetic accessibility-policy effect with a downstream trajectory-policy contrast;
 - alternative direct g_A functional pathway forcing non-identification;
 - null fixture with no accessibility bundle forcing non-identification.
 
@@ -73,7 +74,7 @@ It is scoped to the prototype branch and is intended to:
 - repeat from an independently materialized identical source tree;
 - verify bytecode/cache cleanliness.
 
-The push-created workflow records observed so far have zero jobs (e.g. Run `46546174964`, later retries `46546763427` and `46546832098`). Therefore this workflow has not executed its steps and provides no validation result. It must not be reported as PASS or FAIL for the code.
+The branch-local workflow repeatedly creates failed Actions runs with zero jobs (latest observed Run `46548086186`). A separate minimal branch-scoped smoke workflow also produced a failed run with zero jobs (`46547976178`) and was removed immediately afterward. This points to a repository Actions scheduling/approval/configuration issue affecting newly introduced branch workflows; the available API response does not expose a definitive cause. The code itself has therefore not been compiled or tested by Actions. These are workflow-registration failures, not test failures, and must not be reported as PASS or FAIL for the Python code.
 
 The pre-existing EP-02 integrated workflow initially triggered on prototype-branch pushes and failed its explicit branch guard before checkout/compile/test (e.g. Run `46546049275`). Its push trigger was narrowed on this branch to `research/c10-s-consolidation-draft`, preventing recurrence on the prototype branch. No EP-02 tests ran in those guard-failure runs.
 
@@ -87,7 +88,7 @@ The existing theta_A technical-validation workflow ran only its registration ste
 | Evidence bundle exposure | IMPLEMENTED IN SOURCE |
 | Bundle identity and digest validation | IMPLEMENTED IN SOURCE |
 | Direct g_A pathway metadata | IMPLEMENTED IN SOURCE |
-| Accessibility-to-VCONT bridge | IMPLEMENTED IN SOURCE |
+| Accessibility-to-VCONT bridge, including required policy-induced trajectory contrast | IMPLEMENTED IN SOURCE |
 | Focused positive/negative-control tests | AUTHORED |
 | Python compilation | NOT RUN |
 | Focused tests | NOT RUN |
@@ -103,7 +104,7 @@ Do not interpret source authoring or workflow registration as technical validati
 
 Next required action is to obtain a runnable, isolated technical-validation route for the research-branch code, then compile and run the focused tests and complete-world integration tests with deterministic replay. If any test fails, diagnose and correct on this branch only.
 
-After technical validation, inspect the positive and alternative pathway adjudications and confirm that the bridge only attributes accessibility-specific effects when the structural mapping is U/TRANSFORMATION-specific and no direct g_A functional-history path is declared.
+After technical validation, inspect the positive and alternative pathway adjudications and confirm that the bridge only attributes accessibility-specific effects when the structural mapping is U/TRANSFORMATION-specific, the policy contrast changes downstream potential trajectories, and no direct g_A functional-history path is declared.
 
 A separate scientific-execution decision is still required before any development fixture run that is classified as scientific, any new roster, or any confirmatory dispatch. The frozen theta_A seed bank is not authorized for this new estimand.
 
@@ -112,3 +113,17 @@ A separate scientific-execution decision is still required before any developmen
 `confirmatory_execution_authorized=false`  
 `main_write_authorized=false`  
 `claim_promotion_authorized=false`
+
+
+## 5. Subsequent implementation hardening (2026-12-01)
+
+The bridge was tightened after source review. It now compares the g_A0/g_A1 distributions over exact downstream potential-trajectory signatures (including Reach, selection, route, execution and executed-step states) and will not classify an accessibility-specific VCONT effect unless both the accessible-transformation distribution and the downstream trajectory distribution change. The total evaluator theta_A VCONT contrast remains untouched; Reach/trajectory are treated as linked mechanisms, not adjustment variables.
+
+The trajectory signature uses the canonical `ExecutedTrajectoryStep.executed_state` field. The positive fixture test now asserts a downstream trajectory-policy change. The primary and clean-replay workflow commands now execute the same three suites, including the bridge suite.
+
+Additional workflow diagnosis:
+- Prototype workflow Run `46548086186`: failed, zero jobs.
+- Minimal branch-scoped smoke workflow Run `46547976178`: failed, zero jobs; temporary smoke workflow removed in commit `4e807f99b665bed5dcddfcfc9e4de0b71388ceaa`.
+- Existing theta_A push registration jobs remained successful and their scientific/preflight jobs remained skipped. No confirmatory or scientific assignments were executed.
+
+This hardening is source-level only. Compilation, focused tests, integration tests and replay remain NOT RUN pending a functioning technical-validation route.
