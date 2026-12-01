@@ -56,7 +56,7 @@ The new DGP must provide an explicit, versioned pre-intervention record containi
 **Context/conditions `C_0`**
 - `C_auth`: authorization to install the package;
 - `C_signature`: package signature and integrity validation;
-- `C_deploy_slot`: availability of the dedicated deployment slot;
+- `C_deploy_slot`: evidence-backed K7 entitlement to claim the pre-existing common deployment opportunity;
 - any additional preconditions found necessary by the compatibility review, each with a documented semantic definition.
 
 **Analytical level `L`**
@@ -105,10 +105,12 @@ Introduce a new, independently randomized assignment:
 
 `Z_T in {0,1}`.
 
-It sets only the dedicated deployment-slot condition:
+It sets only the K7 entitlement state over the same pre-existing opportunity:
 
-- `Z_T=0`: the dedicated deployment slot is unavailable for the focal package during the defined intervention window;
-- `Z_T=1`: the dedicated deployment slot is reserved and available for the focal package during the same window.
+- `Z_T=0`: no entitlement token is issued for the focal package/target/opportunity/window;
+- `Z_T=1`: a scoped entitlement token is issued for that exact package/target/opportunity/window.
+
+The opportunity, owner, scheduler, agent, window, resources and allocation remain pre-existing and invariant. The token is not installation authorization and cannot create capacity or priority.
 
 The assignment changes the structural input `C_deploy_slot`. It must **not** write `P_tau`, `T_acc`, the `TAU-FOCAL` accessibility label, Reach, trajectory or VCONT.
 
