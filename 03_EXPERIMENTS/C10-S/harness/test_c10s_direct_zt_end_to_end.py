@@ -652,7 +652,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             common_d2_stage_by_unit={
                 unit_id: self._stage(unit_id) for unit_id in self.member_ids
             },
-            functional_history_config=history_config, interval_grid=self.GRID,
+            functional_history_config=history_config, attribution_rules=(rule,), interval_grid=self.GRID,
         )
         experiment = run_direct_zt_potential_chain(plan)
         self.assertEqual(len(experiment.source_materialization.partition.clusters), 1)
@@ -757,11 +757,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             trajectory_axis="Z_T",
         )
         nonidentified_plan = replace(
-            plan,
-            functional_history_config=replace(
-                plan.functional_history_config,
-                rules=plan.functional_history_config.rules + (alternative_rule,),
-            ),
+            plan, attribution_rules=plan.attribution_rules + (alternative_rule,),
         )
         nonidentified_run = run_direct_zt_potential_chain(nonidentified_plan)
         self.assertGreater(nonidentified_run.value_truth.theta_t_truth, 0.0)
