@@ -318,3 +318,57 @@ This step may reuse the existing evidence verifier, roster types and assignment 
 The existing SyntheticWorldConfig / SyntheticWorldBuilder does not currently provide this direct-Z_T resource/exposure manifest: its c_resource and c_capacity fields are per-unit baseline attributes, not a cross-unit resource-allocation graph. The direct-Z_T cluster roster therefore remains a supplied technical fixture contract, not a DGP-derived cluster roster.
 
 No real roster or scientific assignment is authorized or created by this audit. No scientific execution, calibration or confirmatory analysis is performed. C10 remains OPEN.
+
+## 9. Historical reuse correction — cluster deployment generator exists; DGP graph source does not
+
+A targeted source inspection was performed after §8 to avoid rebuilding an already implemented component.
+
+### 9.1 Existing cluster-level deployment potential generator
+
+03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_pipeline.py already contains generate_direct_zt_deployment_cluster_potentials. It generates paired deployment potentials for every service unit and both direct-Z_T arms under one cluster-shared deployment opportunity. The common request/attempt draw is independent of Z_T; K7 changes only claim acceptance; installation, configuration, activation and controller operational outcomes are cluster-shared; controller error draws are service-unit-specific. It binds the exact cluster membership, roster digest, trajectory potentials, common-R identity and independent ENABLED evidence.
+
+This generator is IMPLEMENTED as a technical primitive and covered by the existing direct-Z_T pipeline tests. It does not derive or validate cluster membership and must not be recreated.
+
+### 9.2 Existing canonical graph and inventory contracts
+
+The DGP-native graph representation is not an uncharted requirement. Reuse the existing contracts rather than introducing a parallel ontology:
+
+- C10_S_UG_INVENTORY_REGISTER_TEMPLATE_DRAFT_001.md: typed NODE, EDGE, ROUTE, PREDICATE and SNAPSHOT records, identity/versioning, ownership, consumers, resource/permission links and coverage.
+- C10_S_GRAPH_COVERAGE_AND_TRIVALENT_EVIDENCE_MATRIX_DRAFT_001.md: U_G candidate universe, resource predicate RES-τ2, shared/unknown routes, explicit coverage and evidence states; it warns that U_G is not exhaustive and that unknown routes remain possible.
+- C10_S_SYSTEM_BOUNDARY_AND_GRAPH_GRANULARITY_CONTRACT_DRAFT_001.md: resource sharing, dependency closure, service boundaries, version scope and the rule that an unknown critical dependency prevents an independence claim.
+- C10_S_PATH_PREDICATE_TEMPORAL_EVIDENCE_MATRIX_DRAFT_001.md §§8–9: resource reservation, demand, capacity, windows, sharing and evidence coverage; no resource sufficiency or non-interference is inferred from a Boolean availability flag.
+- Gate 123 and Gate 124: the relevant evidence is synthetic DGP truth plus DGP-to-harness materialization fidelity; material B1/D2 fieldwork requirements remain a separate lane.
+
+These are existing documentary contracts, not evidence that a complete DGP graph or materialized manifest already exists.
+
+### 9.3 Exact code-level source gap
+
+SyntheticWorldConfig and SyntheticWorldBuilder in c10s_synthetic_components.py currently materialize per-unit baseline Booleans such as c_resource and c_capacity. They do not materialize resource identities, ownership/allocation across service units, rivality/contending demand, deployment-opportunity ownership, or a cross-unit exposure/transmission graph. StructuralSnapshot.resources_exhaustive concerns completeness of the per-unit structural transformation catalog; it is not a substitute for a world-level cross-unit allocation/exposure graph.
+
+The current isolation evidence verifier authenticates signed resource_ids lists and compares their declared digests, but it does not consume NODE/EDGE/ROUTE records or a graph emitted by SyntheticWorldBuilder. Its synthetic test-support helper creates those resource lists independently. Therefore the roster's partition is still supplied by the fixture rather than derived from DGP structure.
+
+### 9.4 Minimum compatible implementation boundary
+
+The next implementation must be an adapter/materializer over the existing U_G graph semantics, not a second graph schema and not a new experimental roster:
+
+1. Define the DGP-side output boundary for the exact world/DGP/roster versions, q_X support, pre-Z snapshot and interference time window.
+2. Materialize all in-scope resource NODE records and allocation/consumption EDGE records, including owner/member service-unit identities, resource class, mutability, rivality/contending demand, capacity/reservation semantics and temporal validity.
+3. Materialize all relevant cross-unit dependency, agent, queue, operator, channel and state-transmission edges; preserve direction and temporal scope.
+4. Carry explicit node, edge, resource and temporal coverage. Any PARTIAL/NONE coverage, unresolved edge, unknown rivality or unenumerated route must yield UNRESOLVED, never an isolated singleton by omission.
+5. Derive connected interference components from shared mutable/rival resources and explicit cross-unit transmission paths. A shared immutable non-rival object need not merge clusters, but only where that status is specified and covered.
+6. Bind the resulting partition and per-cluster resource sub-manifests to the existing DirectZTClusterRosterManifest; recompute digests from canonical manifest content, and require exact equality between derived membership and supplied membership evidence.
+7. Bind deployment-opportunity identity and creation time to the pre-Z snapshot; verify it existed before randomization and that its ownership is exclusive to the derived cluster.
+8. Keep Generator truth/graph separate from Sealer observed evidence and Analyzer inputs. The Analyzer must not receive hidden DGP graph truth or resource-allocation parameters.
+9. Add technical adversarial fixtures for omitted nodes/edges/resources, shared mutable resources, rival resources, unknown coverage, cross-cluster paths, post-baseline opportunity creation and world/version/q_X mismatches. These are contract fixtures only, not a generated scientific world.
+
+No new capacity, demand, resource-count, topology or scenario parameter is selected here. The existing DGP parameter/scenario ledger and Gate 124 scope remain authoritative; a concrete scenario must be supplied by a separately governed DGP specification before any world is generated.
+
+### 9.5 Current disposition
+
+- Cluster deployment potential generator: IMPLEMENTED / TECHNICALLY TESTED.
+- DGP resource/allocation and exposure graph output: NOT IMPLEMENTED / NOT MATERIALIZED.
+- DGP-derived cluster partition: NOT IMPLEMENTED / NOT VERIFIED.
+- Signed declaration verifier: IMPLEMENTED / TECHNICALLY TESTED, but insufficient by itself to establish DGP isolation.
+- Scientific roster, assignments, calibration and confirmatory data: NOT CREATED / NOT AUTHORIZED.
+
+**Next bounded operation:** implement the DGP-to-U_G materialization/partition adapter and bind it into the existing isolation verifier, reusing the existing U_G and graph contracts. Do not rebuild the cluster deployment generator, invent DGP parameters, or create a scientific roster. C10 remains OPEN.
