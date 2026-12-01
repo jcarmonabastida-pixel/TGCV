@@ -158,7 +158,7 @@ The outcome remains bounded to the accepted continuity dimension. It does not re
 
 ## 8. Identification assumptions and fail-closed gates
 
-The primary `theta_T) interpretation requires:
+The primary `theta_T interpretation requires:
 
 1. **Randomization:** assignment probabilities are known, positive and independent of potential outcomes.
 2. **Consistency:** each arm is one well-defined, versioned intervention; no hidden treatment versions.
@@ -187,7 +187,7 @@ If any gate fails, classify the result as NOT IDENTIFIED, CONDITIONAL/PACKAGE EF
 | Measurement assumption fails | Measurement-indeterminate; no point causal attribution |
 | Positive outcome with truth/assignment leakage | Invalid experiment; no causal claim |
 
-Do not label `theta_T) as legacy `theta_A`. Do not claim a Reach/trajectory mediation effect from this total-effect estimator. Do not claim general TGCV Value or C10 closure.
+Do not label `theta_T as legacy `theta_A`. Do not claim a Reach/trajectory mediation effect from this total-effect estimator. Do not claim general TGCV Value or C10 closure.
 
 ## 10. Items intentionally left open
 
