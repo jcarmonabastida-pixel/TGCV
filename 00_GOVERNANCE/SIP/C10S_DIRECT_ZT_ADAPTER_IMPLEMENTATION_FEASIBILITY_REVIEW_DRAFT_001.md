@@ -431,14 +431,14 @@ C10 remains OPEN. No scientific claim is upgraded.
 
 ### 11.1 Current verified technical baseline
 
-Current research-branch head: `2b4a07e4aabc3e5f31b4a2e3aff0055e2a31631a`.
+Current research-branch head verified by the latest push-triggered workflow: `ea6e91ac9bbb017a5c08903816d8ad3d32c8a55e`.
 
-The exact integrated GitHub Actions run [46716176046](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46716176046) checked out this commit and ran the same 24-module allowlist in primary and clean-replay materializations:
+The latest integrated GitHub Actions run [46719187634](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46719187634) checked out the current documentation-reconciled branch head `ea6e91ac9bbb017a5c08903816d8ad3d32c8a55e` and ran the same 24-module allowlist in primary and clean-replay materializations:
 
-- primary: **426 tests passed**;
-- clean replay: **426 tests passed**;
+- primary: **426 tests passed** (21.625 seconds);
+- clean replay: **426 tests passed** (21.451 seconds);
 - primary/replay source materializations: exact tree equivalence asserted;
-- primary and replay elapsed test time: approximately 15.4–15.5 seconds;
+- execution payload and manifest uploaded successfully;
 - scientific DGP generation, calibration, experiment-level roster, scientific assignment and confirmatory execution: **not performed**.
 
 The push-triggered `theta_A` confirmatory workflow [46716175895](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46716175895) ran only its registration job; all experiment, identity-verification and result-sealing jobs were skipped. The read-only technical-validation workflow [46716175943](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46716175943) also registered only; its preflight was skipped. These are not direct-Z_T scientific runs and do not authorize one.
