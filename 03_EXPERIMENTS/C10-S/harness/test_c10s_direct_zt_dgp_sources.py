@@ -105,6 +105,15 @@ class DirectZTDGPSourceTests(unittest.TestCase):
             transmissions=transmissions, routes=(), coverage=coverage,
         )
 
+
+    def test_dependency_fingerprint_covers_the_integrated_direct_zt_pipeline(self):
+        ref, fingerprint = direct_zt_generator_dependency_fingerprint()
+        self.assertEqual(
+            ref, "python-source:TGCV-C10S-DIRECT-ZT-FULL-PIPELINE-DEPENDENCIES-v2",
+        )
+        self.assertEqual(len(fingerprint), 64)
+        self.assertEqual(fingerprint, direct_zt_generator_dependency_fingerprint()[1])
+
     def test_world_bound_graph_and_partition_are_generated_from_explicit_sources(self):
         result = materialize_direct_zt_sources(World(), self.config())
         self.assertEqual(result.world_roster_sha256, World.roster_sha256)
