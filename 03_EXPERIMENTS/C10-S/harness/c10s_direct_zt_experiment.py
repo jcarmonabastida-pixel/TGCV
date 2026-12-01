@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 from typing import Mapping, Sequence
 
 from c10s_synthetic_components import (
@@ -47,6 +48,17 @@ from c10s_direct_zt_estimator import (
     estimate_direct_zt_theta_t_ht,
 )
 from theta_a_interval_observation import IntervalMonitorConfig, IntervalS3Observation
+
+
+DIRECT_ZT_T0 = Decimal("0")
+DIRECT_ZT_TSTAR = Decimal("3")
+DIRECT_ZT_INTERVAL_WIDTH = Decimal("1")
+DIRECT_ZT_PRIMARY_BOUNDARIES = (
+    Decimal("0"), Decimal("1"), Decimal("2"), Decimal("3"),
+)
+DIRECT_ZT_OPPORTUNITY_TIME = Decimal("1")
+DIRECT_ZT_ATTEMPT_TIME = Decimal("1.5")
+DIRECT_ZT_CONTROLLER_TIME = Decimal("2")
 
 
 @dataclass(frozen=True)
@@ -130,6 +142,20 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
     plan.trajectory_config.validate(plan.reach_config, design.design_id)
     plan.deployment_config.validate()
     plan.functional_history_config.validate(world)
+    if tuple(plan.interval_grid.boundaries) != DIRECT_ZT_PRIMARY_BOUNDARIES:
+        raise ContractError("primary direct Z_T measurement grid is frozen at t0=0, T*=3, K=3, Delta=1 synthetic time units")
+    if (plan.functional_history_config.support_start, plan.functional_history_config.support_end) != (
+        DIRECT_ZT_T0, DIRECT_ZT_TSTAR
+    ):
+        raise ContractError("direct Z_T EventHistory support must cover the exact frozen V_CONT window [0,3]")
+    if (
+        plan.deployment_config.scheduled_opportunity_time,
+        plan.deployment_config.scheduled_attempt_time,
+        plan.deployment_config.controller_scheduled_time,
+    ) != (
+        DIRECT_ZT_OPPORTUNITY_TIME, DIRECT_ZT_ATTEMPT_TIME, DIRECT_ZT_CONTROLLER_TIME
+    ):
+        raise ContractError("direct Z_T opportunity/attempt/controller schedule differs from the frozen synthetic temporal protocol")
     attribution_rule_ids = tuple(rule.rule_id for rule in plan.attribution_rules)
     if (len(attribution_rule_ids) != len(set(attribution_rule_ids))
             or any(rule not in plan.attribution_rules for rule in plan.functional_history_config.rules)):
