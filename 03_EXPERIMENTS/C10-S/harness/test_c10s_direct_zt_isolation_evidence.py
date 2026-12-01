@@ -12,7 +12,8 @@ TRUST = {"TEST-REGISTRY": frozenset({"CLUSTER_MEMBERSHIP","DEPLOYMENT_OPPORTUNIT
 def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resources=(), resource_manifest=None, cluster_ids=()):
     doc = {"schema":SCHEMA,"issuer_id":"TEST-REGISTRY","evidence_type":kind,"subject_id":subject,
         "issued_at":"2026-12-01T00:00:00Z","valid_until":"2027-12-01T00:00:00Z",
-        "claims":list(claims),"service_unit_ids":list(members),"opportunity_id":opportunity,"resource_ids":list(resources),\n        "resource_manifest_sha256":resource_manifest,"interference_cluster_ids":list(cluster_ids)}
+        "claims":list(claims),"service_unit_ids":list(members),"opportunity_id":opportunity,"resource_ids":list(resources),
+        "resource_manifest_sha256":resource_manifest,"interference_cluster_ids":list(cluster_ids)}
     raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
     return ref,raw,hashlib.sha256(raw).hexdigest()
 
