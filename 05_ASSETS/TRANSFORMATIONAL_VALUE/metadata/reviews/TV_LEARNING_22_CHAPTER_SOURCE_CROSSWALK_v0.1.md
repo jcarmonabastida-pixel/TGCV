@@ -138,3 +138,6 @@ This crosswalk does not:
 **Conclusion:** the project has a solid manuscript and asset base for Chapters 1–3 and a substantial but not yet Learning-integrated source base for Chapters 7–17. The main development challenge is to map and qualify sources for Chapters 4–6 and 18–22, integrate the VALUE source set without duplication, and establish bilingual content identities. The 22-chapter proposal is therefore structurally supportable as a planning framework, but it is not yet fully source-reconciled or ready for wholesale drafting.
 
 - **v0.2 — 2026-12-01:** Adds the dedicated Chapters 4–6 source-readiness map, reconciles source status against canonical GitHub `main`, and refines the preliminary readiness assessments without authorising drafting.
+
+
+- **Chapter 4 section-map update — 2026-12-01:** [TV_CH_04_SECTION_SOURCE_MAP_v0.1.md](TV_CH_04_SECTION_SOURCE_MAP_v0.1.md) now maps all nine TOC sections to teaching claims, epistemic classifications, source roles, claim boundaries, Content Model checks and unresolved source gaps. Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. No TOC, Core or manuscript change is authorised.
