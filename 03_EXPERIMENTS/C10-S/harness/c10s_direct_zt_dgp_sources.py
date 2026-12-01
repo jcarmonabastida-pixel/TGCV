@@ -237,6 +237,8 @@ class DirectZTSourceConfiguration:
     universe_version: str
     dgp_id: str
     dgp_version: str
+    source_world_dgp_id: str
+    source_world_dgp_version: str
     declared_at: str
     randomization_at: str
     interference_window_start: str
@@ -250,8 +252,10 @@ class DirectZTSourceConfiguration:
 
     def validate(self, world: SyntheticWorldBundle) -> None:
         world.validate()
-        if (self.dgp_id, self.dgp_version) != (world.dgp_id, world.dgp_version):
-            raise ContractError("direct Z_T source configuration must bind the exact world DGP identity")
+        if (self.source_world_dgp_id, self.source_world_dgp_version) != (world.dgp_id, world.dgp_version):
+            raise ContractError("direct Z_T baseline population source must bind the exact source-world DGP identity")
+        if not self.dgp_id or not self.dgp_version:
+            raise ContractError("direct Z_T experiment DGP requires its own independent identity/version")
         if not self.design_id or not self.design_version or not self.universe_version:
             raise ContractError("direct Z_T source configuration requires frozen design and universe identity")
         unit_ids = tuple(sorted(unit.unit_id for unit in world.units))
@@ -302,6 +306,10 @@ class DirectZTSourceMaterialization:
     design_id: str
     design_version: str
     universe_version: str
+    dgp_id: str
+    dgp_version: str
+    source_world_dgp_id: str
+    source_world_dgp_version: str
     baseline_sources: tuple[DirectZTUnitBaselineSource, ...]
     cluster_k1_k6_evidence: tuple[tuple[str, tuple[DirectZTConditionEvidence, ...]], ...]
     graph: DGPInterferenceGraphManifest
@@ -322,6 +330,12 @@ class DirectZTSourceMaterialization:
         })
         if self.source_configuration_sha256 != expected_source_sha:
             raise ContractError("direct Z_T source materialization fingerprint does not match retained contents")
+        if (self.dgp_id, self.dgp_version) != (self.graph.dgp_id, self.graph.dgp_version):
+            raise ContractError("direct Z_T materialization DGP identity differs from its graph")
+        if (self.source_world_dgp_id, self.source_world_dgp_version) != (
+            world.dgp_id, world.dgp_version
+        ):
+            raise ContractError("direct Z_T materialization source-world DGP identity differs from its baseline population")
         if (self.world_id, self.world_version, self.world_roster_sha256) != (
             world.world_id, world.world_version, world.roster_sha256
         ):
@@ -457,7 +471,7 @@ def materialize_direct_zt_sources(
     graph = DGPInterferenceGraphManifest(
         schema=DGP_GRAPH_SCHEMA,
         world_id=world.world_id, world_version=world.world_version,
-        dgp_id=world.dgp_id, dgp_version=world.dgp_version,
+        dgp_id=config.dgp_id, dgp_version=config.dgp_version,
         service_unit_ids=unit_ids, q_x_support_sha256=q_x_support_sha256,
         declared_at=config.declared_at,
         baseline_snapshot_id=baseline.baseline_snapshot_id,
@@ -523,6 +537,8 @@ def materialize_direct_zt_sources(
         q_x_support_sha256=q_x_support_sha256,
         design_id=config.design_id, design_version=config.design_version,
         universe_version=config.universe_version,
+        dgp_id=config.dgp_id, dgp_version=config.dgp_version,
+        source_world_dgp_id=world.dgp_id, source_world_dgp_version=world.dgp_version,
         baseline_sources=baseline_sources,
         cluster_k1_k6_evidence=cluster_k1_k6_evidence,
         graph=graph, partition=partition,
@@ -738,7 +754,7 @@ def build_direct_zt_cluster_roster(
     roster = DirectZTClusterRosterManifest(
         design_id=materialization.design_id, design_version=materialization.design_version,
         world_id=world.world_id, world_version=world.world_version,
-        dgp_id=world.dgp_id, dgp_version=world.dgp_version,
+        dgp_id=materialization.dgp_id, dgp_version=materialization.dgp_version,
         service_unit_ids=tuple(sorted(unit.unit_id for unit in world.units)),
         clusters=tuple(clusters),
         q_x_support_sha256=materialization.q_x_support_sha256,
