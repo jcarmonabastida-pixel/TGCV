@@ -112,6 +112,8 @@ class DirectZTClusterRosterManifest:
     design_version: str
     world_id: str
     world_version: str
+    dgp_id: str
+    dgp_version: str
     service_unit_ids: tuple[str, ...]
     clusters: tuple[DirectZTInterferenceCluster, ...]
     q_x_support_sha256: str
@@ -124,7 +126,7 @@ class DirectZTClusterRosterManifest:
     def validate(self) -> None:
         if not all((
             self.design_id, self.design_version, self.world_id, self.world_version,
-            self.cross_cluster_isolation_verification_ref,
+            self.dgp_id, self.dgp_version, self.cross_cluster_isolation_verification_ref,
         )):
             raise ContractError("direct Z_T cluster roster requires design, world and isolation-verification identity")
         if (not self.service_unit_ids
@@ -173,7 +175,7 @@ class DirectZTClusterRosterManifest:
         return digest((
             "TGCV-C10S-DIRECT-ZT-CLUSTER-ROSTER-MANIFEST-v1",
             self.design_id, self.design_version, self.world_id, self.world_version,
-            self.service_unit_ids,
+            self.dgp_id, self.dgp_version, self.service_unit_ids,
             tuple(row.membership_digest for row in self.clusters),
             self.q_x_support_sha256,
             self.resource_allocation_manifest_sha256,
