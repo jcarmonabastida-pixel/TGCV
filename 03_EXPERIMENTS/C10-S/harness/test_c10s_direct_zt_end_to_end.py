@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import unittest
+from datetime import datetime, timezone
 from decimal import Decimal
 
 from c10s_synthetic_components import (
@@ -48,6 +49,12 @@ from c10s_direct_zt_qx_weighting import (
     build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
 )
 from c10s_direct_zt_estimator import estimate_direct_zt_theta_t_ht
+from c10s_direct_zt_dgp_sources import (
+    DirectZTConditionSource, DirectZTUnitBaselineSource, DirectZTOpportunitySource,
+    DirectZTSourceCoverage, DirectZTSourceConfiguration,
+    direct_zt_generator_dependency_fingerprint,
+)
+from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, estimate_direct_zt_observed_arm
 
 
 class DirectZTEndToEndCausalChainTests(unittest.TestCase):
@@ -502,6 +509,197 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertEqual(result.alternative_direct_path_rule_ids, (alternative.rule_id,))
         self.assertEqual(result.classification, "NOT_IDENTIFIED")
 
+
+
+    def test_single_entry_orchestrator_connects_source_to_truth_and_observed_ht(self):
+        dependency_ref, dependency_sha = direct_zt_generator_dependency_fingerprint()
+        baseline_at = "2025-12-01T00:00:00Z"
+        unit_sources = tuple(
+            DirectZTUnitBaselineSource(
+                service_unit_id=unit_id,
+                target_system_id="SYSTEM-FOCAL",
+                package_id="PKG-FOCAL-v1",
+                package_version="001",
+                baseline_snapshot_id="BASELINE-FOCAL-001",
+                baseline_snapshot_at=baseline_at,
+                conditions=tuple(
+                    DirectZTConditionSource(
+                        condition_id=condition_id, state=1,
+                        source_ref=f"BASELINE-K1-K6#{unit_id}#{condition_id}",
+                        source_sha256="a" * 64, evidence_version="001",
+                        evaluated_at="2025-11-30T00:00:00Z",
+                    )
+                    for condition_id in PTAU_BASELINE_CONDITION_IDS
+                ),
+            )
+            for unit_id in self.member_ids
+        )
+        source_configuration = DirectZTSourceConfiguration(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            universe_version="U-TAU-FOCAL-001",
+            dgp_id="C10S-DIRECT-ZT-E2E-DGP", dgp_version="001",
+            source_world_dgp_id=self.world.dgp_id,
+            source_world_dgp_version=self.world.dgp_version,
+            declared_at="2025-11-01T00:00:00Z",
+            randomization_at="2026-01-02T00:00:00Z",
+            interference_window_start="2026-01-03T00:00:00Z",
+            interference_window_end="2026-01-04T00:00:00Z",
+            unit_sources=unit_sources,
+            opportunities=(DirectZTOpportunitySource(
+                "OPPORTUNITY-PREEXISTING-1", self.member_ids,
+                "2025-11-30T00:00:00Z", "E2E#OPPORTUNITY", "b" * 64,
+            ),),
+            resources=(), transmissions=(), routes=(),
+            coverage=DirectZTSourceCoverage(
+                "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE",
+                dependency_ref, dependency_sha,
+            ),
+        )
+        evidence = EvidenceStateSnapshot(
+            "EVIDENCE-DIRECT-ZT-ORCHESTRATOR", ("K1-K7-REGISTRY",),
+            "COMPLETE", "VALID", "e" * 64, "001", "001",
+        )
+        route = StructuralRoute(
+            "ROUTE-FOCAL", self.TARGET_STATE,
+            (StructuralRouteStep(
+                self.TRANSFORMATION_ID, "S0", "S1", 1, duration=1.0,
+            ),),
+            (), 1, "FOCAL",
+        )
+        rule = FunctionalHistoryRule(
+            rule_id="PKG-FOCAL-CONTROLLER-ADMIT", source="DEPLOYMENT",
+            event_time=Decimal("2"), causal_family="PKG-FOCAL-CONTROLLER",
+            provenance_ref="E2E-DGP#PKG-FOCAL-CONTROLLER",
+            set_admission="ADMIT", deployment_field="controller_output",
+            deployment_value="ADMIT",
+        )
+        history_config = FunctionalHistoryDGPConfig(
+            dgp_id=self.world.dgp_id, dgp_version=self.world.dgp_version,
+            mechanism_id="DIRECT-ZT-ORCHESTRATOR-FUNCTIONAL-DGP", mechanism_version="001",
+            run_id="RUN-DIRECT-ZT-ORCHESTRATOR-TEST", history_version="001",
+            adjudication_rules_version="B1-GATE154-001",
+            support_start=Decimal("0"), support_end=Decimal("3"),
+            profile_config_id="PROFILE-1", profile_config_version="001",
+            rules=(rule,),
+        )
+        deployment_config = DirectZTDeploymentGenerationConfig(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            claim_schedule_id="CLAIM-SCHEDULE-ORCH", claim_schedule_version="001",
+            scheduled_request_id="REQUEST-ORCH",
+            scheduled_opportunity_time=Decimal("1"),
+            scheduled_attempt_time=Decimal("1.5"),
+            controller_scheduled_time=Decimal("2"),
+            attempt_realization_probability=1.0,
+            installation_probability=1.0, configuration_probability=1.0,
+            activation_probability=1.0, controller_operational_probability=1.0,
+            controller_error_probability=0.0,
+            randomization_namespace=f"C10S-DIRECT-ZT:{self.DESIGN_ID}:DEPLOYMENT-DGP",
+            randomization_salt="ORCHESTRATOR-INTEGRATION-TEST",
+        )
+        plan = DirectZTExperimentPlan(
+            world=self.world, design=self.design,
+            source_configuration=source_configuration,
+            issuer_id="C10S-DGP-ORCHESTRATOR-TEST-ISSUER",
+            issuer_hmac_key=b"direct-z-t-orchestrator-test-key-2026",
+            evidence_issued_at="2025-12-01T00:00:00Z",
+            evidence_valid_until="2027-12-01T00:00:00Z",
+            evidence_as_of=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            target_state_by_unit={unit_id: self.TARGET_STATE for unit_id in self.member_ids},
+            common_r_fingerprint_by_unit={unit_id: self.COMMON_R for unit_id in self.member_ids},
+            transformational_baseline_by_unit_arm={
+                (unit_id, z_t): self._transformational_baseline(unit_id, z_t)
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            structural_baseline_by_unit_arm={
+                (unit_id, z_t): self._structural_snapshot(unit_id, z_t)
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            evidence_snapshot_by_unit_arm={
+                (unit_id, z_t): evidence
+                for unit_id in self.member_ids for z_t in (0, 1)
+            },
+            routes=(route,), reach_config=self._reach_config(),
+            trajectory_config=self._trajectory_config(),
+            trajectory_seed_commitment_sha256="f" * 64,
+            deployment_config=deployment_config,
+            deployment_seed_commitment_sha256="8" * 64,
+            enabled_state_by_unit={unit_id: True for unit_id in self.member_ids},
+            enabled_state_source_ref_by_unit={
+                unit_id: f"INDEPENDENT-ENABLED#{unit_id}" for unit_id in self.member_ids
+            },
+            enabled_state_sha256_by_unit={unit_id: "9" * 64 for unit_id in self.member_ids},
+            initial_functional_state_by_unit={
+                unit_id: FunctionalState(True, "NO_ADMISSION", "STANDARD", "PROFILE-1", "001")
+                for unit_id in self.member_ids
+            },
+            common_d2_stage_by_unit={
+                unit_id: self._stage(unit_id) for unit_id in self.member_ids
+            },
+            functional_history_config=history_config, interval_grid=self.GRID,
+        )
+        experiment = run_direct_zt_potential_chain(plan)
+        self.assertEqual(len(experiment.source_materialization.partition.clusters), 1)
+        self.assertEqual(len(experiment.accessibility_pairs_by_cluster), 1)
+        self.assertEqual(len(experiment.structural_potentials), len(self.member_ids) * 2)
+        self.assertEqual(len(experiment.reach_potentials), len(self.member_ids) * 2)
+        self.assertEqual(len(experiment.trajectories), len(self.member_ids) * 2)
+        self.assertEqual(len(experiment.deployment_outcomes), len(self.member_ids) * 2)
+        self.assertEqual(len(experiment.event_histories), len(self.member_ids) * 2)
+        self.assertGreater(experiment.value_truth.theta_t_truth, 0.0)
+        self.assertTrue(experiment.attribution.causal_attribution_supported)
+
+        # The observed estimator is wired end-to-end but remains an explicit
+        # call with technical fixture assignments; the potential runner above
+        # did not create assignments.
+        cluster = experiment.roster_build.roster.clusters[0]
+        seed_material = "ab" * 32
+        randomization = DirectZTRandomizationConfig(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            replicate_id="REP-ORCHESTRATOR-OBSERVED",
+            randomization_namespace=f"C10S-DIRECT-ZT:{self.DESIGN_ID}:R_ASSIGN",
+            seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed_material)).hexdigest(),
+            cluster_roster_sha256=experiment.roster_build.roster.cluster_roster_sha256,
+            probability_by_cluster=((cluster.interference_cluster_id, 0.5),),
+            stratum_by_cluster=((cluster.interference_cluster_id, "STRATUM-ORCH"),),
+        )
+        assignments = generate_direct_zt_cluster_assignments(
+            config=randomization, cluster_roster=experiment.roster_build.roster,
+            seed_material=seed_material,
+            isolation_evidence_by_ref=dict(experiment.roster_build.evidence_by_ref),
+            trusted_isolation_issuers=dict(experiment.roster_build.trusted_issuers),
+            issuer_hmac_keys={plan.issuer_id: plan.issuer_hmac_key},
+            isolation_verification_time=plan.evidence_as_of,
+            dgp_graph_manifest=experiment.source_materialization.graph,
+        )
+        kernel_rows = {}
+        for history in experiment.event_histories.values():
+            path = interval_truth_sequence(history, self.GRID)
+            emissions = tuple(
+                IntervalS3Emission(
+                    *summarize_interval_truth_path(interval),
+                    "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
+                )
+                for interval in path
+            )
+            kernel_rows[path] = IntervalS3KernelRow(path, ((emissions, 1.0),))
+        monitor = IntervalMonitorConfig(
+            "MONITOR-DIRECT-ZT-ORCHESTRATOR", "001",
+            "CONTINUOUS_EVENT_COVERAGE", 0.0,
+            Decimal("0"), Decimal("0"), Decimal("0"),
+            "IDEAL_PERFECT_COMPLETE", tuple(kernel_rows.values()),
+        )
+        observed = estimate_direct_zt_observed_arm(
+            experiment=experiment, assignments=assignments,
+            monitor_config=monitor, observation_seed_material="cd" * 32,
+            weighting_provenance_ref="ORCHESTRATOR-TEST#QX",
+            observation_bundle_ref="ORCHESTRATOR-TEST#ASSIGNED-S3",
+        )
+        self.assertEqual(observed.estimate.cluster_count, 1)
+        self.assertEqual(observed.estimate.service_unit_count, len(self.member_ids))
+        self.assertEqual(
+            observed.estimate.input_boundary,
+            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
+        )
 
 if __name__ == "__main__":
     unittest.main()
