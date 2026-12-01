@@ -103,6 +103,13 @@ All candidate-card fields are invariant across z_t=0/1. Installation, activation
 | `configuration_prerequisites` | tri-state `1/0/?` plus versioned prerequisite manifest | C | invariant |
 | `slot_id`, `slot_owner_id`, `slot_exclusive` | string/string/tri-state | C/L | invariant opportunity/allocation identity; exclusivity must be TRUE |
 | `slot_window_start/end` | exact Decimal or governed timestamp type | C/L | invariant fixed window |
+| `opportunity_id` | immutable string | C/L | pre-existing opportunity; unique to independent randomization unit |
+| `opportunity_owner_unit_id` | immutable string | C/L | must equal randomization unit |
+| `opportunity_exists_preZ` | evidence-backed tri-state | C/L | TRUE required; evidence timestamp pre-Z |
+| `scheduler_id/version`, `deployment_agent_id/version` | immutable references | C/L | same scheduler/agent in both arms |
+| `entitlement_scope` | exact package/target/opportunity/window tuple | C | invariant scope; no broader privilege |
+| `resource_manifest_digest`, `allocation_manifest_digest` | SHA-256 | S/C/L | same resource/allocation state across arms; only entitlement state may differ |
+| `interference_cluster_id` | immutable string | C/L | must match shared opportunity/resource allocation unit |
 | `resource_limits`, `operator_support_id`, `toolchain_id/version` | versioned references | S/C/L | invariant; exact manifests |
 | `baseline_snapshot_time` | exact Decimal or governed timestamp type | S/C/L | strictly pre-randomization |
 | `baseline_evidence_refs` | mapping field → immutable evidence refs | E_T | evidence available by baseline snapshot time |
@@ -116,6 +123,8 @@ All candidate-card fields are invariant across z_t=0/1. Installation, activation
 | `intervention_applied_at` | exact Decimal/timestamp | C | after assignment, before predicate evaluation |
 | `c_deploy_slot` | tri-state `1/0/?` | C | sole assigned structural coordinate; entitlement only |
 | `slot_entitlement_token_ref` | immutable reference or explicit absent state | E_T/C | evidence of the assigned entitlement, not an authorization credential |
+| `entitlement_token_state` | enum `ABSENT/PRESENT/UNKNOWN` | C | sole assigned structural coordinate; K7 |
+| `token_validity_evidence_ref` | immutable evidence reference | E_T/C | validates issuer, scope, validity and non-transferability; does not grant install authorization |
 | `intervention_state_digest` | SHA-256 | E_T | digest of baseline plus assigned slot state |
 
 Potential intervention states:
@@ -210,6 +219,8 @@ Reuse the existing B1 contract unchanged; add the direct-Z_T causal input and ev
 | `admission_policy_id/version` | string | Frozen policy evaluated by controller |
 | `request_process_id/version` | string | Ex-ante eligible request stream |
 | `deployment_attempt_id` | string | Attempt identity |
+| `deployment_request_process_id/version` | immutable reference | Same exogenous request/attempt schedule in both paired potential worlds; independent of Z_T |
+| `deployment_request_id`, `scheduled_attempt_time` | immutable ID / governed timestamp | Same request identity/time under paired R_common; request may be rejected in arm 0 and claimable in arm 1 |
 | `receipt_state`, `installation_state`, `configuration_state`, `activation_state` | tri-state/event enums | Distinct realization events |
 | `controller_runtime_state` | enum | Actual controller availability/fault state |
 | `decision_event_ref` | string | Provenance of actual emitted admission decision |
@@ -222,7 +233,7 @@ Reuse the existing B1 contract unchanged; add the direct-Z_T causal input and ev
 | `b1_rules_version`, `interval_grid_id/version` | string | Existing adjudication contract identity |
 | `v_cont_truth` | existing bounded scalar/bounds contract | B1 result over the same governed intervals |
 
-The service-enabled process remains independent and common across paired potential arms. The controller reads it; it does not set it. Admission behavior changes only from actual policy/controller evaluation events. Assignment, P_tau, installation or activation alone must never set B1-compliant state. Failures, delay, policy error, stale configuration, rollback and adverse outcomes remain possible under an ex-ante mechanism.
+The service-enabled process and deployment-request/attempt schedule remain independent of Z_T and common across paired potential arms under the same R_common. The same deployment request may be issued in both arms; without K7 entitlement it cannot claim the opportunity, while with K7 it may proceed. The controller reads the service-enabled process; it does not set it. Admission behavior changes only from actual policy/controller evaluation events. Assignment, P_tau, installation or activation alone must never set B1-compliant state. Failures, delay, policy error, stale configuration, rollback and adverse outcomes remain possible under an ex-ante mechanism.
 
 The current `FunctionalState` fields and `EventHistory` schema, `EventHistoryGenerationSpec`/`generate_event_history`, `IntervalGrid` and `adjudicate_intervals` are reusable as typed state/history/scoring contracts. Under Gate 154, A_B1/V_CONT temporally adjudicates admission/non-admission behaviour under ENABLED only; PROFILE remains a declarative contract field, but PROFILE exposure is outside the current V_CONT temporal score. The current `FunctionalHistoryRule` and D2/g_A truth evaluators are not direct-Z_T mechanisms/evaluators.
 
