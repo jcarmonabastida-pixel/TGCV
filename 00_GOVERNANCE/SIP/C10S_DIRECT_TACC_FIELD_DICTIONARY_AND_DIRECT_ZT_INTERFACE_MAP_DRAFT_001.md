@@ -219,7 +219,7 @@ Reuse the existing B1 contract unchanged; add the direct-Z_T causal input and ev
 | `admission_policy_id/version` | string | Frozen policy evaluated by controller |
 | `request_process_id/version` | string | Ex-ante eligible request stream |
 | `deployment_attempt_id` | string | Attempt identity |
-| `deployment_request_process_id/version` | immutable reference | Same exogenous request/attempt schedule in both paired potential worlds; independent of Z_T |
+| `deployment_claim_schedule_id/version` | immutable reference | Same exogenous claim-request schedule in both paired potential worlds; independent of Z_T. Actual deployment attempts are downstream and may differ by arm |
 | `deployment_request_id`, `scheduled_attempt_time` | immutable ID / governed timestamp | Same request identity/time under paired R_common; request may be rejected in arm 0 and claimable in arm 1 |
 | `receipt_state`, `installation_state`, `configuration_state`, `activation_state` | tri-state/event enums | Distinct realization events |
 | `controller_runtime_state` | enum | Actual controller availability/fault state |
@@ -233,7 +233,7 @@ Reuse the existing B1 contract unchanged; add the direct-Z_T causal input and ev
 | `b1_rules_version`, `interval_grid_id/version` | string | Existing adjudication contract identity |
 | `v_cont_truth` | existing bounded scalar/bounds contract | B1 result over the same governed intervals |
 
-The service-enabled process and deployment-request/attempt schedule remain independent of Z_T and common across paired potential arms under the same R_common. The same deployment request may be issued in both arms; without K7 entitlement it cannot claim the opportunity, while with K7 it may proceed. The controller reads the service-enabled process; it does not set it. Admission behavior changes only from actual policy/controller evaluation events. Assignment, P_tau, installation or activation alone must never set B1-compliant state. Failures, delay, policy error, stale configuration, rollback and adverse outcomes remain possible under an ex-ante mechanism.
+The service-enabled process and deployment-claim-request schedule remain independent of Z_T and common across paired potential arms under the same R_common. The same claim request may be emitted in both arms; without K7 entitlement it is denied, while with K7 it may be accepted. Any actual deployment attempt follows an accepted claim and is a downstream arm-specific event. The controller reads the service-enabled process; it does not set it. Admission behavior changes only from actual policy/controller evaluation events. Assignment, P_tau, installation or activation alone must never set B1-compliant state. Failures, delay, policy error, stale configuration, rollback and adverse outcomes remain possible under an ex-ante mechanism.
 
 The current `FunctionalState` fields and `EventHistory` schema, `EventHistoryGenerationSpec`/`generate_event_history`, `IntervalGrid` and `adjudicate_intervals` are reusable as typed state/history/scoring contracts. Under Gate 154, A_B1/V_CONT temporally adjudicates admission/non-admission behaviour under ENABLED only; PROFILE remains a declarative contract field, but PROFILE exposure is outside the current V_CONT temporal score. The current `FunctionalHistoryRule` and D2/g_A truth evaluators are not direct-Z_T mechanisms/evaluators.
 
