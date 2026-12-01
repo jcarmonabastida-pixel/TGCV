@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 1.2  
+**Version:** 1.3  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -402,7 +402,14 @@ Canonical definitions, preferred terms, synonyms, prohibited conflations and lin
 A1–A8: purpose, lifecycle phase, minimum content, ownership, traceability and current status. Templates should link to the authoritative methodology assets.
 
 ## BM.3 — Worked case: clinic appointment management
-A clearly labelled fictional case, if source artefacts are verified and approved for publication. The case should walk through the lifecycle and show assumptions, decisions, evidence gaps and limitations. It must not be presented as an empirical validation.
+
+**Content identity:** `TV-CASE-001` — Clinic Appointment Management: Complete Worked Case.
+
+A single canonical, independently consultable case, integrated into the book's supplementary material and reused as a standalone Learning resource. The Spanish source is `05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md`; preserve that source and its provenance rather than copying or relocating it. The English counterpart is planned as a natively authored equivalent, not a translation-first derivative.
+
+The case is developed progressively across the VALUE lifecycle and remains available as a coherent whole. Chapters explaining VALUE phases link to the relevant case sections and A1–A8 artefacts; they do not reproduce the entire case. Future exercises, workshops or simulations may reference `TV-CASE-001` but receive their own content identities.
+
+Both language versions remain `planned` until editorial adaptation and review are completed. Clearly label the clinic, people, data, assumptions, hypotheses, decisions and outcomes as fictional/illustrative. This case is a teaching device, not empirical evidence, a demonstration of VALUE's effectiveness, or a guarantee of positive outcomes. Preserve uncertainty, limitations and plausible stopping or non-positive results.
 
 ## BM.4 — TGCV research and evidence guide
 A curated guide to relevant research questions, models, experiments, evidence and limitations. All status statements must be checked against the current TGCV scientific source of truth at publication time.
@@ -671,8 +678,8 @@ Structural review status: 8 of 10 questions resolved; questions 9–10 remain op
 
 On 2026-12-01, the owner resolved structural question 9:
 
-- **SR-09 — Role of the complete clinic case:** use the fictional clinic appointment-management case as a complete, transversal worked case, developed progressively across the VALUE lifecycle. It complements rather than replaces the phase-by-phase method teaching and the shorter contextual examples.
-- Use the case to show continuity and evolution of the system understanding, the A1–A8 artefacts, hypotheses, evidence, decisions, iterations, feedback and possible changes of direction across phases. The case should remain independently consultable as a coherent whole.
+- **SR-09 — Role and identity of the complete clinic case:** use the fictional clinic appointment-management case as a complete, transversal worked case, developed progressively across the VALUE lifecycle. It complements rather than replaces the phase-by-phase method teaching and the shorter contextual examples. The case has one stable editorial identity, `TV-CASE-001`, shared by its book and Learning presentations; it is not duplicated as separate canonical content units.
+- Use the case to show continuity and evolution of the system understanding, the A1–A8 artefacts, hypotheses, evidence, decisions, iterations, feedback and possible changes of direction across phases. The case should remain independently consultable as a coherent whole. Chapters link to relevant phases and artefacts; the full case is not copied into each chapter. Learning may expose the same canonical case independently, while future exercises and workshops use their own content identities.
 - Clearly label the case, its data, assumptions, hypotheses and outcomes as fictional/illustrative. It is a teaching device, not empirical evidence, a demonstration of VALUE's effectiveness, or a guarantee of positive outcomes. Include uncertainty, limitations and plausible stopping or non-positive results where appropriate.
 
 Structural review status: 9 of 10 questions resolved; question 10 remains open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
@@ -695,3 +702,5 @@ Structural review status: 10 of 10 questions resolved. This closes the ten-quest
 ### Version history
 
 - **v1.2 — 2026-12-01:** Records owner decision SR-10, defines Learning as a broader evolving learning environment beyond the reference book, and closes the ten-question structural review subject to dependency and content-gap verification.
+
+- **v1.3 — 2026-12-01:** Records the approved editorial identity TV-CASE-001, its single canonical content identity across the book and Learning, source provenance, planned bilingual status and phase-linked presentation.
