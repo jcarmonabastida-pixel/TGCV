@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/c10s-accessibility-primary"
-          python -m py_compile c10s_world_pipeline.py test_c10s_accessibility_evidence_bundle.py
+          python -m py_compile c10s_world_pipeline.py c10s_accessibility_value_bridge.py test_c10s_accessibility_evidence_bundle.py test_c10s_accessibility_value_bridge.py
 
       - name: Run primary focused and complete-world integration contracts
         shell: bash
@@ -53,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/c10s-accessibility-primary"
-          python -B -m unittest -v test_c10s_accessibility_evidence_bundle test_c10s_world_pipeline_integration
+          python -B -m unittest -v test_c10s_accessibility_evidence_bundle test_c10s_accessibility_value_bridge test_c10s_world_pipeline_integration
 
       - name: Run clean replay from independent identical source tree
         shell: bash
