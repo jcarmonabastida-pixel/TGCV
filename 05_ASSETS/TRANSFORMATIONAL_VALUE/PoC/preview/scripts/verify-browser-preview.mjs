@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
 
 const baseUrl = "http://127.0.0.1:4321";
 const chapters = [
@@ -27,6 +28,8 @@ if (!serverReady) throw new Error("The local Astro preview server did not become
 
 const browser = await chromium.launch({ headless: true });
 const errors = [];
+const screenshotDir = process.env.SCREENSHOT_DIR || "artifacts/learning-preview";
+await mkdir(screenshotDir, { recursive: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on("pageerror", (error) => errors.push(error.message));
@@ -66,6 +69,8 @@ try {
       throw new Error(`Non-numbered section entry on ${url}: ${labels.join(" | ")}`);
     }
 
+    await page.screenshot({ path: `${screenshotDir}/${lang}-${chapter}-desktop.png`, fullPage: true });
+
     const chapterHeading = await index.locator("h2").textContent();
     if (!chapterHeading?.trim().startsWith(chapter.slice(-2).replace(/^0/, "") + ".")) {
       throw new Error(`Chapter number missing from index heading on ${url}: ${chapterHeading}`);
@@ -82,6 +87,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseUrl}/es/chapter-01/`, { waitUntil: "networkidle" });
   const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  await page.screenshot({ path: `${screenshotDir}/es-chapter-01-mobile.png`, fullPage: true });
   if (mobileOverflow) throw new Error("Mobile chapter page has horizontal viewport overflow.");
 
   if (errors.length) throw new Error(`Browser page errors: ${errors.join(" | ")}`);
