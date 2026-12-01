@@ -1,9 +1,9 @@
 # Learning Publishing PoC — Integrated Chapters 1–3 Preview Plan
 
 **Identifier:** TV-POC-LEARNING-001  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 2026-12-01  
-**Status:** IMPLEMENTED — PARTIALLY EXECUTED AND VISUALLY INSPECTED; PoC EXIT CRITERIA NOT YET MET  
+**Status:** CURRENT PHASE ACCEPTED — FUNCTIONAL PREVIEW SUFFICIENT; FULL POC EXIT CRITERIA DEFERRED  
 **Branch:** strategy/transformational-value-learning  
 **Authority:** Master Architecture §22 — owner-approved scope expansion to Chapters 1–3  
 **Related specifications:** Content Model & Editorial Workflow §15/§18; TGCV Web Learning Experience v0.2; Learning Publishing and Release Contract v0.2
@@ -167,7 +167,23 @@ The PoC is complete only when:
 
 Completion does not authorise production implementation, migration, public release or final framework selection.
 
-## 9. Change history
+## 9. Current-phase acceptance decision — 2026-12-01
+
+**Owner decision:** The current phase is accepted as complete for its bounded objective: provide and inspect a working, bilingual, local browser preview of Chapters 1–3. The preview has been run locally by the owner, and the interactive reading experience is considered sufficient to proceed to the next project activity. The successful GitHub Actions browser validation in run [#46](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46668053834) confirms the automated checks recorded in that run.
+
+This is a **phase-specific acceptance**, not a declaration that every POC-01–POC-17 exit criterion has passed. The uncompleted or partial items in the test matrix remain accurately classified; they are deferred and must not be silently relabelled PASS.
+
+The owner identified the following presentation/navigation observations during local browser inspection. They are deferred to the design and implementation of the eventual public website and do not block the current phase:
+- The left navigation no longer exposes glossary and references entries.
+- The right-hand contextual navigation panel is absent.
+- The chapter index could be presented fully expanded across all three chapters.
+
+These observations are recorded as future website presentation requirements, not as defects requiring another PoC iteration. No production implementation, public preview, publication, deployment, final framework selection or broader accessibility/editorial approval is authorised by this phase acceptance.
+
+The next activity may proceed without reopening this preview solely to address those presentation details. Any later publication or production decision must independently review the relevant outstanding content, link, accessibility, legal, technical and release criteria.
+
+## 10. Change history
 
 - **v0.1 — 2026-12-01:** Initial bounded Chapter 3 preview source-readiness plan.
 - **v0.2 — 2026-12-01:** By explicit owner approval, expands the same PoC to an integrated bilingual preview of Chapters 1–3, reusing the existing Astro + Starlight scaffold and canonical linked resources; replaces the Chapter 3-only test matrix.
+- **v0.3 — 2026-12-01:** Records owner acceptance of the current functional-preview phase, the three presentation/navigation observations deferred to the future website, and the distinction between phase acceptance and the still-incomplete full POC-01–POC-17 exit criteria.
