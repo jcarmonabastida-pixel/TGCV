@@ -47,10 +47,14 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
             DirectZTObservedClusterContribution(
                 self.assignment("C1", 1, ("U1", "U2")),
                 0.38, "QX-WEIGHTER#C1", "OBS#C1",
+                "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
+                "GRID-TEST", "001",
             ),
             DirectZTObservedClusterContribution(
                 self.assignment("C2", 0, ("U3",)),
                 0.20, "QX-WEIGHTER#C2", "OBS#C2",
+                "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
+                "GRID-TEST", "001",
             ),
         )
         result = estimate_direct_zt_theta_t_ht(records)

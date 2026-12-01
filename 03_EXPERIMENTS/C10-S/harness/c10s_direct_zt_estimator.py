@@ -21,6 +21,12 @@ class DirectZTObservedClusterContribution:
     qx_weighted_observed_vcont_mass: float
     weighting_provenance_ref: str
     observation_bundle_ref: str
+    measurement_mode: str
+    monitor_id: str
+    monitor_version: str
+    monitor_kernel_sha256: str
+    grid_id: str
+    grid_version: str
 
     def validate(self) -> None:
         self.assignment.validate()
@@ -30,6 +36,13 @@ class DirectZTObservedClusterContribution:
             raise ContractError("q_X-weighted observed V_CONT mass must lie in [0,1]")
         if not self.weighting_provenance_ref or not self.observation_bundle_ref:
             raise ContractError("weighted observed contribution requires weighting and observation provenance")
+        if self.measurement_mode != "IDEAL_PERFECT_COMPLETE":
+            raise ContractError("point HT input requires the explicitly ideal/complete interval S3 measurement mode")
+        if not all((self.monitor_id, self.monitor_version, self.grid_id, self.grid_version)):
+            raise ContractError("observed contribution requires monitor and interval-grid identity")
+        if (len(self.monitor_kernel_sha256) != 64
+                or any(char not in "0123456789abcdef" for char in self.monitor_kernel_sha256)):
+            raise ContractError("observed contribution requires the exact interval S3 kernel SHA-256")
 
 
 @dataclass(frozen=True)
@@ -68,6 +81,13 @@ def estimate_direct_zt_theta_t_ht(
     }
     if len(randomization_contracts) != 1:
         raise ContractError("observed direct Z_T assignments must share one seed commitment and exact cluster roster")
+    measurement_contracts = {
+        (row.measurement_mode, row.monitor_id, row.monitor_version,
+         row.monitor_kernel_sha256, row.grid_id, row.grid_version)
+        for row in records
+    }
+    if len(measurement_contracts) != 1:
+        raise ContractError("observed direct Z_T contributions must share one ideal S3 monitor/kernel and interval grid")
     cluster_ids = [row.interference_cluster_id for row in assignments]
     if len(set(cluster_ids)) != len(cluster_ids):
         raise ContractError("direct Z_T estimator requires exactly one observed contribution per cluster")

@@ -207,5 +207,11 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
             qx_weighted_observed_vcont_mass=weighted_mass,
             weighting_provenance_ref=weighting_provenance_ref,
             observation_bundle_ref=observation_bundle_ref,
+            measurement_mode=monitor_config.measurement_mode,
+            monitor_id=monitor_config.monitor_id,
+            monitor_version=monitor_config.monitor_version,
+            monitor_kernel_sha256=monitor_config.joint_kernel_sha256,
+            grid_id=grid.grid_id,
+            grid_version=grid.grid_version,
         ))
     return tuple(contributions)
