@@ -1,0 +1,74 @@
+name: Learning PoC preview build
+
+on:
+  push:
+    branches:
+      - strategy/transformational-value-learning
+    paths:
+      - ".github/workflows/learning-poc-preview.yml"
+      - "05_ASSETS/TRANSFORMATIONAL_VALUE/PoC/preview/**"
+      - "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/**"
+      - "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/**"
+      - "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/**"
+      - "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-002/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learning-poc-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    name: Build and verify unpublished preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 05_ASSETS/TRANSFORMATIONAL_VALUE/PoC/preview
+
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build preview
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/learning-preview-build.log"
+
+      - name: Reject duplicate content IDs
+        run: |
+          if grep -F "Duplicate id" "$RUNNER_TEMP/learning-preview-build.log"; then
+            echo "::error::Starlight reported duplicate content IDs."
+            exit 1
+          fi
+
+      - name: Verify bilingual chapter routes and diagram assets
+        run: |
+          set -eu
+          for lang in es en; do
+            test -f "dist/$lang/index.html"
+            for chapter in chapter-01 chapter-02 chapter-03; do
+              test -f "dist/$lang/$chapter/index.html"
+            done
+            for diagram in TV-DIA-001 TV-DIA-002; do
+              test -f "dist/diagrams/$lang/$diagram-desktop.svg"
+              test -f "dist/diagrams/$lang/$diagram-mobile.svg"
+            done
+          done
+          echo "PASS: both landing pages, all six chapter routes and all eight responsive SVG variants exist."
+
+      - name: Report build summary
+        if: success()
+        run: |
+          echo "Preview build and route checks passed."
+          echo "No deployment or artifact upload is performed. The rendered preview remains on the ephemeral runner."
