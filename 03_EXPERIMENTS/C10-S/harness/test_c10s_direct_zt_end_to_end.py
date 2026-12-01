@@ -56,6 +56,7 @@ from c10s_direct_zt_dgp_sources import (
     direct_zt_generator_dependency_fingerprint,
 )
 from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, materialize_direct_zt_assignments, estimate_direct_zt_observed_arm
+from c10s_direct_zt_need_pre_z import DirectZTNeedPreZStipulation
 
 
 class DirectZTEndToEndCausalChainTests(unittest.TestCase):
@@ -604,6 +605,25 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         plan = DirectZTExperimentPlan(
             world=self.world, design=self.design,
             source_configuration=source_configuration,
+            need_pre_z_stipulations=tuple(
+                DirectZTNeedPreZStipulation(
+                    service_unit_id=unit_id,
+                    b1_ue_id=f"B1-UE-{index + 1}",
+                    package_id="PKG-FOCAL-v1", package_version="001",
+                    focal_objective_id="B1-FOCAL-ADMISSION",
+                    objective_scope_id="B1-SERVICE-SCOPE-001",
+                    scope_closed=True,
+                    stipulation_state=(
+                        "EXPLICIT_INCLUSION" if index == 0 else "EXPLICIT_EXCLUSION"
+                    ),
+                    stipulation_id=f"NEED-PREZ-{unit_id}",
+                    stipulation_version="001",
+                    stipulated_at="2026-01-01T00:00:00Z",
+                    source_ref=f"RESERVED-NEED-STIPULATION#{unit_id}",
+                    source_sha256=("a" if index == 0 else "b") * 64,
+                )
+                for index, unit_id in enumerate(self.member_ids)
+            ),
             issuer_id="C10S-DGP-ORCHESTRATOR-TEST-ISSUER",
             issuer_hmac_key=b"direct-z-t-orchestrator-test-key-2026",
             evidence_issued_at="2025-12-01T00:00:00Z",
@@ -664,6 +684,9 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertEqual(len(experiment.event_histories), len(self.member_ids) * 2)
         self.assertGreater(experiment.value_truth.theta_t_truth, 0.0)
         self.assertTrue(experiment.attribution.causal_attribution_supported)
+        self.assertEqual(experiment.need_pre_z_census.truth_1_count, 1)
+        self.assertEqual(experiment.need_pre_z_census.truth_0_count, 1)
+        self.assertEqual(experiment.need_pre_z_census.visibility, "EVALUATOR_ONLY")
 
         # The observed estimator is wired end-to-end but remains an explicit
         # call with technical fixture assignments; the potential runner above
