@@ -43,49 +43,106 @@ Por último, examinaremos cómo la modificación de las condiciones puede cambia
 
 ## 4.1 Condiciones necesarias, habilitantes y limitantes
 
-Para analizar si una transformación candidata está al alcance de un sistema, primero hay que precisar qué condiciones son relevantes para esa transformación y para la configuración y el contexto considerados. No basta con enumerar factores del entorno: es necesario explicar qué papel desempeña cada uno en la evaluación.
+El análisis de accesibilidad no termina al identificar una transformación candidata ni al enumerar las condiciones que parecen relacionadas con ella. El trabajo consiste en determinar **qué papel desempeña cada condición en el cumplimiento del criterio de accesibilidad definido para un sistema, una configuración y un contexto concretos**. Una misma circunstancia puede ser decisiva en un caso y secundaria o irrelevante en otro.
 
-Como distinción analítica, podemos examinar tres funciones:
+Las distinciones entre condiciones necesarias, habilitantes y limitantes sirven aquí como instrumentos de análisis. No forman una clasificación universal ni mutuamente excluyente. Su utilidad depende de que cada atribución pueda justificarse respecto de la transformación examinada y de los supuestos declarados.
 
-- **Una condición necesaria** debe cumplirse para que la transformación sea admisible bajo las condiciones y los supuestos especificados. Si no se cumple, el predicado de accesibilidad definido para ese caso no queda satisfecho.
-- **Una condición habilitante** contribuye a que la transformación pueda ser admisible. Su presencia puede facilitar o hacer posible satisfacer otras condiciones, pero no demuestra por sí sola que la transformación sea accesible.
-- **Una condición limitante** restringe las circunstancias, configuraciones o alternativas bajo las que la transformación puede ser admisible. Puede reducir el conjunto de transformaciones consideradas o delimitar cuándo una transformación concreta está al alcance del sistema.
+### Determinar el papel de una condición
 
-Estas funciones no constituyen una clasificación universal y excluyente. Una misma condición puede desempeñar papeles distintos según el sistema, la transformación y el contexto. Una autorización, por ejemplo, puede ser necesaria para una inspección en una instalación determinada, mientras que en otro contexto puede ser una condición habilitante o no resultar relevante. Del mismo modo, una limitación de tiempo puede excluir una transformación que requiere más tiempo del disponible, sin excluir necesariamente otras formas de realizar la tarea.
+Para analizar una condición conviene formular preguntas distintas, en lugar de asignarle una etiqueta por intuición:
 
-La formulación de TGCV sitúa la accesibilidad en relación con el estado o configuración del sistema y las condiciones y límites especificados: (T_{acc}=F(S,C,L)). La evaluación de una transformación candidata requiere, además, un predicado explícito para el caso considerado, como (P_\tau(S,C,L)). Esta formulación ayuda a mantener la pregunta acotada: no se pregunta si una transformación sería deseable en abstracto, sino si satisface los criterios de accesibilidad definidos para ese sistema y esas condiciones. [TGCV Core, §2]
+- **Prueba de necesidad.** Si la condición no se satisface, ¿deja de cumplirse el criterio de accesibilidad establecido para esta transformación y esta configuración? La respuesta debe apoyarse en el criterio y en los supuestos del caso, no solo en que la condición parezca importante.
+- **Contribución habilitante.** ¿De qué manera la condición contribuye a satisfacer el criterio o permite satisfacer otras condiciones? Hay que identificar esa contribución concreta y comprobar qué otros elementos siguen siendo necesarios. Que una condición facilite la transformación no demuestra que sea suficiente.
+- **Alcance limitante.** ¿Qué configuraciones, circunstancias, procedimientos o alternativas quedan excluidos o restringidos por la condición? La limitación debe describirse con respecto a un ámbito definido; no debe generalizarse más allá de él.
 
-La distinción también evita confundir accesibilidad con selección o ejecución. Una condición puede ser necesaria para que una transformación sea admisible, pero su cumplimiento no implica que alguien la seleccione o la ejecute. A la inversa, que una transformación se haya ejecutado no justifica reconstruir retrospectivamente una lista universal de condiciones necesarias: la evaluación debe especificar de antemano el sistema, el contexto, la transformación y los criterios aplicados.
+Estas preguntas requieren distinguir entre la ausencia de una condición, la falta de evidencia sobre ella y la existencia de una alternativa. Si no se sabe si una condición se cumple, no puede tratarse automáticamente como incumplida. Y si una condición no se satisface para un procedimiento concreto, todavía puede existir otra configuración o procedimiento que permita evaluar la transformación de forma diferente.
 
-**Ejemplo ilustrativo.** Imaginemos que un equipo debe inspeccionar un tramo concreto de una tubería mediante un dispositivo remoto. Para la configuración examinada, la autorización de acceso al recinto podría ser una condición necesaria; disponer de un dispositivo compatible y de personal cualificado podría contribuir a habilitar la transformación; y una ventana operativa de dos horas podría limitar las alternativas si el procedimiento requiere más tiempo. Estas etiquetas dependen de los supuestos del ejemplo: si cambia el procedimiento, el sistema o el contexto, también puede cambiar el papel de cada condición.
+La formulación de TGCV sitúa el análisis en relación con el estado o configuración del sistema y con las condiciones y límites especificados: (T_{acc}=F(S,C,L)). Para una transformación candidata, el criterio debe expresarse mediante un predicado definido para el caso, por ejemplo (P_\tau(S,C,L)). La formulación no proporciona por sí sola una lista de condiciones: obliga a explicitar cuáles se consideran relevantes, cómo se relacionan con el criterio y bajo qué supuestos se evalúan. [TGCV Core, §2]
 
-El *NASA Systems Engineering Handbook* ofrece un ejemplo de análisis de expectativas y límites de un proyecto que incluye recursos, tiempo, objetivos de rendimiento, restricciones operativas y necesidades organizativas (§4.1.1.2.2, pp. 55–56). Es una referencia de práctica de ingeniería de sistemas que ayuda a contextualizar el análisis; no establece la distinción de TGCV ni una taxonomía universal de condiciones. [TV-REF-009]
+### Aplicar las distinciones sin convertirlas en una taxonomía
 
-Al evaluar una transformación, conviene por tanto registrar no solo la condición identificada, sino también por qué se considera necesaria, habilitante o limitante, para qué configuración y bajo qué supuestos. Si la evidencia disponible no permite determinar ese papel, la conclusión adecuada puede ser que la accesibilidad no está identificada, en lugar de afirmar que la transformación es imposible.
+Considérese un equipo que debe inspeccionar remotamente un tramo determinado de tubería. Para el procedimiento elegido, la autorización de acceso a la instalación podría ser necesaria; disponer de un dispositivo compatible podría contribuir a habilitar la inspección; y una ventana operativa de dos horas podría limitar los procedimientos admisibles. Estas atribuciones no son propiedades universales de esos elementos. Dependen, entre otras cosas, del procedimiento, de la configuración técnica y de las reglas de acceso aplicables.
+
+El análisis debe hacer explícito ese razonamiento. Por ejemplo:
+
+| Elemento del caso | Pregunta analítica | Qué habría que justificar |
+|---|---|---|
+| Autorización de acceso | ¿Su ausencia impide satisfacer el criterio para el procedimiento elegido? | Por qué no existe una vía autorizada alternativa dentro del alcance definido. |
+| Dispositivo compatible | ¿Qué contribución aporta y qué otras condiciones requiere? | Compatibilidad, operatividad y contribuciones adicionales necesarias; su mera presencia no basta. |
+| Ventana operativa | ¿Qué procedimientos o configuraciones restringe? | Duración requerida y alternativas que quedan fuera o permanecen disponibles. |
+
+La tabla no resuelve el caso por sí misma. Hace visibles las afirmaciones que deben contrastarse y evita que una etiqueta sustituya a la justificación. Si cambia el procedimiento o la configuración, hay que volver a evaluar el papel de cada condición.
+
+El *NASA Systems Engineering Handbook* ofrece contexto de ingeniería de sistemas para analizar expectativas y límites de un proyecto, incluidos recursos, tiempo, objetivos de rendimiento, restricciones operativas y necesidades organizativas (§4.1.1.2.2, pp. 55–56). Esta referencia respalda la práctica de explicitar y gestionar límites en un contexto de ingeniería; no establece las distinciones de TGCV ni una clasificación universal de condiciones. [TV-REF-009]
+
+### Registrar conclusiones y límites
+
+Un análisis útil deja constancia de:
+
+1. la transformación candidata y la configuración evaluadas;
+2. el criterio de accesibilidad y los supuestos aplicados;
+3. el papel atribuido a cada condición y la justificación correspondiente;
+4. la evidencia disponible, las incertidumbres y las alternativas consideradas;
+5. el alcance exacto de la conclusión.
+
+Así se evita confundir una condición necesaria para un procedimiento con una condición necesaria para cualquier forma de realizar la transformación, o convertir una limitación local en una imposibilidad general. Cuando la evidencia no permite determinar si el criterio se satisface, la conclusión puede ser que la accesibilidad no está identificada. Esa conclusión expresa un límite del análisis, no demuestra que la transformación sea imposible.
+
+El apartado se ocupa de la evaluación de condiciones de admisibilidad. No decide qué transformación es preferible, no prescribe su selección o ejecución y no anticipa sus resultados. El análisis más específico de restricciones, cuellos de botella y requisitos en conflicto se desarrolla en el apartado 4.6; los posibles cambios de condiciones y sus efectos sobre el conjunto accesible se retoman en el 4.8.
 
 
 ## 4.2 Recursos, capacidades y dependencias
 
-Una transformación puede requerir elementos, aptitudes y contribuciones que no se encuentran concentrados en un único componente del sistema. Para evaluar su accesibilidad es necesario analizar cómo intervienen los recursos, las capacidades y las dependencias, sin tratarlos como conceptos intercambiables.
+Una vez delimitado el papel de las condiciones, el análisis debe examinar **cómo se reúnen y se hacen disponibles las contribuciones que una transformación requiere**. En muchos casos, estas contribuciones no están concentradas en un único componente: pueden distribuirse entre equipos, personas, funciones, instalaciones, servicios y sistemas externos. Por eso, identificar recursos o atribuir una capacidad al sistema no basta para concluir que una transformación es accesible.
 
-Un **recurso** es un elemento que puede estar disponible o ser potencialmente movilizable para una actividad o transformación: por ejemplo, equipos, materiales, tiempo, energía, información, instalaciones o servicios. Identificar un recurso no demuestra que pueda utilizarse en el caso concreto. Puede existir físicamente y, aun así, no estar accesible, no encontrarse en el lugar adecuado, no estar operativo o no poder movilizarse dentro de las condiciones temporales y organizativas relevantes.
+### De la existencia a la contribución disponible
 
-Una **capacidad** expresa la aptitud de un sistema —o de uno de sus componentes, cuando el análisis lo delimita así— para realizar una clase de transformación o actividad. No debe inferirse automáticamente de la posesión de recursos. Un equipo puede estar disponible sin que el sistema disponga de la configuración, el personal, los conocimientos o las condiciones de operación que permiten utilizarlo para la transformación examinada. Del mismo modo, nombrar una capacidad no demuestra que sea suficiente para satisfacer todos los requisitos de una transformación concreta. La terminología del libro distingue la capacidad del sistema de los recursos y del rendimiento observado; aquí aplicamos esa distinción al análisis de accesibilidad. [TV-TERM-007]
+Conviene separar varias cuestiones que a menudo se dan por supuestas:
 
-Por **disponibilidad efectiva** entendemos, en este análisis, que el recurso o la capacidad pertinente puede utilizarse realmente en la configuración y el contexto especificados. No basta con que exista o figure en un inventario: deben considerarse las condiciones de acceso, asignación, estado operativo, compatibilidad y oportunidad. Esta expresión describe una comprobación contextual, no una nueva propiedad universal ni una garantía de ejecución.
+- **Existencia o posesión:** el elemento está presente, pertenece al sistema o puede identificarse en su inventario.
+- **Acceso y asignación:** el sistema puede disponer de él para la transformación examinada, en el lugar y momento pertinentes.
+- **Estado y compatibilidad:** se encuentra operativo y es compatible con la configuración, el entorno y el procedimiento considerados.
+- **Oportunidad de uso:** puede movilizarse dentro de la ventana temporal y de las condiciones organizativas aplicables.
+- **Contribución suficiente en combinación:** junto con las demás contribuciones necesarias, permite satisfacer el criterio de accesibilidad definido para la transformación.
 
-Una **dependencia** señala que la transformación o alguna de las capacidades necesarias para ella se apoya en otro elemento, función, actor, servicio o sistema. Puede ser interna o atravesar el límite del sistema considerado. Identificarla obliga a preguntar qué se necesita de ese elemento externo o interno, bajo qué condiciones puede obtenerse esa contribución y qué alternativas existen. Pero una dependencia no es automáticamente una condición necesaria ni implica por sí sola que la transformación esté bloqueada: su papel depende de la configuración, de la transformación y de la posibilidad de sustituir, evitar o satisfacer esa dependencia de otra manera. [TV-TERM-008]
+Estas comprobaciones no constituyen una escala universal ni garantizan que la transformación vaya a ejecutarse. Permiten identificar qué se sabe sobre la contribución de cada elemento y qué aspectos siguen pendientes de verificar.
 
-Estas distinciones permiten separar cuatro preguntas que a menudo se confunden:
+La capacidad debe analizarse en relación con el sistema y con el límite elegido para el análisis. Una capacidad atribuida a un componente no puede trasladarse automáticamente al sistema completo: hay que establecer qué otras funciones, recursos y condiciones permiten que esa aptitud contribuya a la transformación. Del mismo modo, que el sistema haya realizado actividades similares anteriormente no demuestra, sin examinar la configuración y las condiciones actuales, que la capacidad esté disponible para el caso presente. La definición canónica de capacidad del sistema se mantiene en el glosario; aquí interesa cómo se acredita y articula su contribución en una evaluación de accesibilidad. [TV-TERM-007]
 
-1. ¿Existe el recurso o la capacidad?
-2. ¿Está efectivamente disponible para el sistema en el contexto considerado?
-3. ¿Es pertinente y suficiente para la transformación candidata, o requiere combinarse con otros elementos?
-4. ¿Depende su disponibilidad de otros componentes, actores o sistemas y, en tal caso, bajo qué condiciones?
+### Analizar las dependencias
 
-**Ejemplo ilustrativo.** En una inspección remota de un tramo de tubería, el dispositivo de inspección puede existir y estar físicamente disponible, pero no estar calibrado para el diámetro o las condiciones del tramo. El equipo humano puede tener experiencia general, aunque no la cualificación específica requerida para operar ese dispositivo. La capacidad de inspeccionar remotamente dependerá entonces de la configuración conjunta: dispositivo compatible y operativo, personal cualificado, procedimiento adecuado y posibilidad de transferir las imágenes a la plataforma de análisis. Esta última puede depender de un servicio de comunicaciones o de un proveedor externo. La presencia de cada recurso por separado no demuestra que el sistema, en su configuración actual, pueda realizar la transformación.
+El análisis de dependencias empieza por identificar qué contribución se necesita y dónde se encuentra. La dependencia puede permanecer dentro del límite del sistema considerado o atravesarlo, por ejemplo cuando intervienen un proveedor, una infraestructura compartida, una autoridad externa o un servicio de comunicaciones.
 
-El *NASA Systems Engineering Handbook* recomienda identificar sistemas externos y sistemas habilitadores, así como las interfaces físicas y funcionales relevantes para el sistema de interés (§4.1.2, pp. 62–63). Su tratamiento de la definición y descomposición de requisitos (§4.2.1, pp. 63–72) ofrece contexto adicional para examinar cómo se distribuyen las funciones y condiciones entre elementos del sistema. Estas referencias respaldan prácticas de ingeniería de sistemas; no establecen una ontología universal de recursos o dependencias ni demuestran que toda dependencia sea necesaria o suficiente. [TV-REF-009]
+Para cada dependencia conviene determinar:
 
-La conclusión del análisis debe ser proporcional a lo que se conoce. Puede identificarse una dependencia cuya disponibilidad no está confirmada; en ese caso, la accesibilidad puede permanecer no identificada. También puede concluirse que una configuración concreta no satisface una condición especificada, sin generalizar esa conclusión a otras configuraciones o alternativas. La adquisición de un recurso, la incorporación de una capacidad o la resolución de una dependencia podrían modificar las condiciones de accesibilidad, pero no garantizan por sí solas que cambie (T_{acc}): el efecto debe evaluarse para la transformación y la configuración correspondientes.
+1. **Objeto de la dependencia:** qué elemento, función, servicio, decisión o contribución se necesita.
+2. **Relación con la transformación:** qué parte del procedimiento o qué capacidad depende de esa contribución.
+3. **Condiciones de disponibilidad:** quién puede proporcionarla, con qué autorización, capacidad, plazo y condiciones de operación.
+4. **Consecuencia de su ausencia:** qué parte del criterio de accesibilidad dejaría de satisfacerse si no estuviera disponible.
+5. **Alternativas:** si puede sustituirse, evitarse o proporcionarse mediante otra configuración o procedimiento.
 
+Una dependencia no es necesariamente un bloqueo ni una condición necesaria en todos los casos. Su carácter indispensable solo puede justificarse después de examinar las alternativas dentro del alcance declarado. Tampoco basta con dibujar una conexión entre dos componentes: hay que especificar qué se intercambia o aporta, en qué condiciones y por qué esa contribución importa para la transformación.
+
+### Ejemplo: inspección remota de un tramo de tubería
+
+Supóngase que un equipo debe inspeccionar remotamente un tramo de tubería. El dispositivo de inspección es un recurso, pero su presencia física no acredita que pueda utilizarse: debe ser compatible con el diámetro y las condiciones del tramo, estar calibrado, operativo y disponible durante la ventana requerida. El personal puede tener experiencia general, pero el análisis debe comprobar si dispone de la cualificación y de la capacidad operativa pertinentes para ese dispositivo y procedimiento.
+
+La inspección también puede depender de contribuciones que cruzan el límite del equipo de mantenimiento. La autorización de acceso puede corresponder al operador de la instalación; la transmisión de imágenes puede requerir una red o un servicio externo; y el análisis puede depender de una plataforma gestionada por otro proveedor. En cada caso hay que identificar la contribución concreta y sus condiciones, no asumir que la relación contractual o técnica garantiza su disponibilidad.
+
+| Contribución | Qué debe comprobarse | Posible dependencia o alternativa |
+|---|---|---|
+| Dispositivo de inspección | Compatibilidad, calibración, estado operativo, ubicación y disponibilidad temporal | Otro dispositivo o procedimiento podría sustituirlo, si satisface el criterio. |
+| Personal | Cualificación y capacidad para operar el dispositivo y seguir el procedimiento | Formación, apoyo especializado o un equipo alternativo podrían modificar la configuración. |
+| Acceso a la instalación | Autorización y ventana de acceso aplicables | Otra ventana o autorización puede cambiar las condiciones del caso. |
+| Transferencia y análisis de imágenes | Conectividad, formato, plataforma y disponibilidad del servicio | Almacenamiento local, otro canal o una plataforma alternativa podrían evitar una dependencia concreta. |
+
+La tabla identifica cuestiones que deben investigarse; no afirma que las alternativas propuestas estén disponibles ni que sean equivalentes. Su viabilidad requiere evaluación en el caso concreto.
+
+El *NASA Systems Engineering Handbook* recomienda identificar sistemas externos y sistemas habilitadores, así como las interfaces físicas y funcionales relevantes para el sistema de interés (§4.1.2, pp. 62–63). Su tratamiento de la integración de sistemas ofrece contexto adicional para examinar cómo se coordinan e integran las contribuciones de distintos elementos (§6.3, pp. 156–159). Estas prácticas respaldan la identificación y gestión de contribuciones e interfaces; no establecen una ontología universal de recursos o dependencias ni demuestran que toda dependencia sea indispensable. [TV-REF-009]
+
+### Concluir dentro del alcance de la evidencia
+
+El resultado debe indicar qué contribuciones están confirmadas, cuáles no están disponibles, cuáles no se han verificado y qué alternativas se han examinado. Si una contribución relevante no está confirmada, la accesibilidad puede permanecer no identificada; no debe transformarse esa falta de información en una afirmación de imposibilidad. Si una configuración no satisface el criterio, la conclusión debe limitarse a esa configuración y a las condiciones declaradas.
+
+La adquisición de un recurso, la incorporación de una capacidad o la modificación de una dependencia pueden cambiar las condiciones bajo las que se evalúa una transformación. Sin embargo, no garantizan por sí solas que cambie el conjunto de transformaciones accesibles: hay que volver a evaluar el criterio para la nueva configuración. Tampoco permiten inferir que la transformación será seleccionada, ejecutada o producirá un resultado determinado.
+
+Este análisis prepara el paso a los apartados siguientes: la información y el conocimiento que hacen falta para evaluar y utilizar esas contribuciones (4.3), las relaciones entre actores y organizaciones (4.4) y las interfaces, la coordinación y la interdependencia (4.5).
