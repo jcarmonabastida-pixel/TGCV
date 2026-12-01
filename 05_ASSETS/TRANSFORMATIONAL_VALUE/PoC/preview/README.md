@@ -15,12 +15,21 @@
 
 GitHub Actions is the preferred execution environment for this PoC. The workflow on `strategy/transformational-value-learning` builds the preview, checks the six chapter routes and generated assets, runs browser checks, and retains temporary screenshots as a one-day Actions artifact. It does not deploy the site. Use local execution only when Actions cannot perform a required inspection or diagnostic adequately, and record the reason.
 
-For an authorised local fallback, from this directory:
+## Open the interactive preview in your browser
+
+From this directory in WSL, run:
 
 ```bash
 npm install
-npm run dev
+npm run dev -- --host 0.0.0.0
 ```
+
+Then open **http://localhost:4321/** in your Windows browser. The preview serves both languages:
+
+- Spanish: `http://localhost:4321/es/`
+- English: `http://localhost:4321/en/`
+
+Open any of the three chapter links and inspect the index, equations, diagrams and navigation in context. The development server watches the source files; stop it with `Ctrl+C`. This is a local, unpublished preview, not a deployment.
 
 For a production-mode local build:
 
@@ -35,21 +44,22 @@ The preview must not be deployed or published. The generator preserves canonical
 
 scripts/prepare-content.mjs reads the six canonical Chapter 1–3 Markdown manuscripts from the repository. It also resolves the linked bilingual glossary entries, the bibliography appendices, the linked learning resources and the diagram README referenced by the chapters.
 
-It renders the existing diagram assets without changing their canonical Mermaid sources:
-- TV-DIA-002 in Chapter 1 (and again in Chapter 3, where the registry associates it);
-- TV-DIA-001 and TV-DIA-002 in Chapter 3;
-- no diagram is invented for Chapter 2.
+It renders the existing diagram assets without changing their canonical Mermaid sources and inserts each figure at a contextual anchor in the copied chapter:
+- TV-DIA-002 in Chapter 1, immediately after the paragraph introducing the simplified water-network diagram;
+- TV-DIA-001 in Chapter 3, immediately after the analytical sequence defining the temporal evolution of the accessible transformation space;
+- TV-DIA-002 in Chapter 3, immediately after the fictional water-network exercise is introduced and before its assessment table;
+- no diagram is inserted in Chapter 2.
 
 Generated files under src/content/docs/ and public/diagrams/ are disposable. Do not edit them manually or commit generated output. The Mermaid mobile variants change only the flow direction from LR to TB. The generated SVGs must be inspected to confirm that graph structure and labels remain intact.
 
-The chapter prose is copied without editorial rewriting. The preview adds a private/not-published notice, language-specific diagram captions and accessible descriptions, and previous/next chapter links. It rewrites local Markdown links to the generated preview routes without changing the canonical manuscripts.
+The chapter prose is copied without editorial rewriting. Diagram placement is defined only in the preview generator through stable text anchors; the canonical manuscripts are not modified. The preview adds a private/not-published notice, language-specific diagram captions and accessible descriptions, and previous/next chapter links. It rewrites local Markdown links to the generated preview routes without changing the canonical manuscripts.
 
 ## Current limitations
 
 - The preparation script copies the canonical `references/references.yml` registry unchanged to `public/references/references.yml`, making it available at `/references/references.yml` in the local preview. The YAML remains a data asset, not a Starlight content page.
 
 - GitHub Actions run `46634238852` completed successfully on 2026-12-01 (commit `434361f6`). Astro/Starlight built 91 pages; Pagefind indexed 90 pages, 5,763 words and both languages. The workflow verified all six chapter routes and eight responsive SVG variants, and rejected duplicate content IDs.
-- The workflow does not deploy the site or upload build artifacts. The rendered output remains on the ephemeral runner. Because the repository is public, do not treat source material in the repository as private.
+- The workflow does not deploy the site or upload screenshots or build artifacts. The rendered output remains on the ephemeral runner. Because the repository is public, do not treat source material in the repository as private.
 - A Starlight content schema extension preserves additional canonical TGCV metadata; actual parsing must be verified by a successful build.
 - KaTeX rendering is configured through remark-math and rehype-katex, but inline and display equations have not been verified in a browser.
 - The locale selector, generated chapter navigation and route behaviour must be checked in a browser.
@@ -65,8 +75,8 @@ The chapter prose is copied without editorial rewriting. The preview adds a priv
 
 ## Current validation record
 
-Successful Actions runs: #26 (`46647111180`) and #27 (`46648024298`). Current automated checks cover six bilingual chapter routes, numbered sidebar section links and their anchors, the references YAML endpoint, no horizontal overflow at a 390px viewport, no browser page errors, eight responsive SVG files, duplicate content IDs, and byte-identical canonical references YAML. Screenshots from run #27 were visually inspected after the chapter index was moved above the general sidebar navigation.
+Previous successful Actions runs validated bilingual routes, numbered sidebar section links, responsive layouts, language switching and sequential navigation. The current browser test additionally checks that all four bilingual figure instances appear after their intended contextual paragraphs, rather than at the end of the chapter. It performs no screenshot capture.
 
-This is not full PoC acceptance. Language switching, sequential chapter navigation, systematic glossary/bibliography/research-resource anchors, equation rendering, keyboard and semantic accessibility, complete diagram placement/description review, fault injection, and full source-blob traceability remain open. See `../LEARNING_PUBLISHING_POC_PLAN_v0.1.md` for the reconciled POC-01–POC-17 matrix.
+This is not full PoC acceptance. Systematic glossary/bibliography/research-resource anchors, equation rendering, keyboard and semantic accessibility, human editorial review of diagram legibility and placement, fault injection, and full source-blob traceability remain open. The interactive browser preview is intended for that human review. See `../LEARNING_PUBLISHING_POC_PLAN_v0.1.md` for the reconciled POC-01–POC-17 matrix.
 
 The repository is public; only the generated preview is unpublished and the Actions screenshots are short-lived artifacts. Do not describe the source files as private.
