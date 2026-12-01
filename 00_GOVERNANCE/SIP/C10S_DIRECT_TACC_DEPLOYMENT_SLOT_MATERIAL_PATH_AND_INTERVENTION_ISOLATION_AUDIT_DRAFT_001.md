@@ -155,8 +155,61 @@ Therefore the documents already contain the high-level exclusion principle and m
 
 No source code or DGP is changed by this audit. If any material component cannot be held invariant, retain `θ_T_pkg` or redesign with a second randomized factor; do not claim isolated `θ_T`.
 
-## 8. Next operation
+## 8. Read-only causal-isolation gate review
 
-Before writing implementation code, perform a **read-only causal isolation gate review** against the schema contract above. Confirm that the proposed opportunity is pre-existing and unique to the randomization unit, that the entitlement is evidenced rather than represented as a naked Boolean, and that the deployment-attempt process is assignment-independent. Then authorize a schema-only two-arm diff validator as a separate technical step. The validator must compare the complete canonical records, prove that only K7/token state differs before deployment, independently recompute P_tau, and fail closed on any other difference. This remains design/schema validation; it must not generate the scientific roster, DGP outcomes, calibration data or run the experiment.
+The requested gate review has been completed against the two-arm manifest, field dictionary, source-coverage report and current C10-S harness source on this branch.
 
-**Disposition:** `CONDITIONAL_RESOURCE_NEUTRAL_SLOT / MATERIAL_COMPONENT_INVENTORY_DEFINED / ARM_MANIFEST_NOT_YET_VERIFIED / DESIGN_ONLY`.
+| Required isolation condition | Specification evidence | Current source-code evidence | Gate result |
+|---|---|---|---|
+| Opportunity exists before assignment | `opportunity_exists_preZ=TRUE`, immutable opportunity ID, fixed window and owner are required in the entitlement contract | No `opportunity_id`, pre-Z opportunity object or entitlement record in the current C10-S source | SPECIFIED / NOT IMPLEMENTED |
+| Opportunity unique to the randomization unit | Owner must equal unit; unique non-rival opportunity; shared resources require cluster randomization | No opportunity ownership, uniqueness or interference-cluster validator in current source | SPECIFIED / NOT IMPLEMENTED |
+| Entitlement evidenced, not a naked Boolean | Immutable token ref, exact package/target/opportunity/window scope, issuer/validity/non-transferability evidence, token state ABSENT/PRESENT/UNKNOWN | No token schema, token evidence verifier or K7 evidence derivation in current source | SPECIFIED / NOT IMPLEMENTED |
+| Attempt process independent of assignment | Same request IDs/times and attempt schedule in both paired potential worlds under R_common; only claimability differs | Current functional-history generator has D2/G_A/G_M/TRAJECTORY sources only; no direct-Z_T attempt process or paired potential builder | SPECIFIED / NOT IMPLEMENTED |
+| Only K7 differs pre-deployment | Two-arm manifest lists shared invariant record and K7/token as sole assigned difference | No direct-Z_T paired-arm manifest materializer or complete-record diff validator | CONTRACTED / NOT VERIFIED |
+| P_tau independently recomputed | K1–K7 evidence and candidate membership evaluated post-Z/pre-attempt; Z_T label not an input | No direct-Z_T P_tau evaluator or K7 predicate adapter in current source | SPECIFIED / NOT IMPLEMENTED |
+| Fail-closed contamination handling | Unknown/missing/invalid token, extra resources, shared opportunity, attempt mismatch and assignment leakage must block isolated attribution | No direct-Z_T validator/test suite exists in the source tree | SPECIFIED / NOT IMPLEMENTED |
+
+### 8.1 Exact source-level check
+
+The current branch source was inspected directly:
+
+- `c10s_synthetic_components.py`: 209,458 bytes; contains no `Z_T`, `DirectZT`, `opportunity_id`, `entitlement_token`, `deployment_request_process` or `theta_t_truth`.
+- `c10s_functional_history.py`: current `Source` is limited to `D2 | G_A | G_M | TRAJECTORY`; no direct-Z_T source, opportunity/token fields or assignment-independent deployment-attempt process.
+- `c10s_world_pipeline.py`: composes the existing D2 and theta_A paths; no direct-Z_T potential, entitlement or `theta_T` truth pipeline.
+- The harness source tree contains no direct-Z_T adapter, paired-potential builder, P_tau evaluator, assignment manifest validator or direct-Z_T tests.
+
+This confirms a real implementation gap, not a reason to rewrite existing D2/g_A components. The reusable boundaries remain the generic structural atom/delta and Reach algorithms, generic EventHistory materializer, and unchanged B1 interval adjudicator. The current treatment-specific wrappers/evaluators are not drop-in replacements.
+
+### 8.2 Causal conclusion
+
+The resource-neutral entitlement is a coherent **proposed intervention definition**, but its isolation has not been demonstrated by executable records or tests. In particular, "pre-existing", "unique/non-rival" and "same attempt schedule" are currently contractual assertions only. They must become verifiable input fields with evidence and pairwise invariants before a positive `theta_T` can be interpreted as isolated accessibility attribution.
+
+Accordingly:
+- the material-path inventory is defined;
+- the causal-isolation requirements are specified;
+- the direct-Z_T implementation is absent;
+- the arm-isolation gate remains OPEN;
+- no causal effect has yet been estimated.
+
+## 9. Minimum next operation — schema closure before implementation
+
+The next operation is not to write the validator immediately. The source-field coverage report still classifies q_X weights, variance procedure, truth firewall, scenario families, stream identities, functional transition parameters and several exact temporal bindings as PARTIAL. The accepted historical source-coverage sequence requires a complete field-level reconciliation before the schema/validator contract is submitted for implementation authorization.
+
+The minimum read-only closure task is to reconcile, in one canonical schema map:
+
+1. every invariant baseline field and its source/evidence;
+2. the K7 token evidence tuple and its exact scope/issuer/validity semantics;
+3. opportunity existence, ownership, uniqueness, non-rivality and interference cluster;
+4. paired deployment-request/attempt schedule identity and common-R binding;
+5. the pre-Z / post-Z / pre-attempt temporal order;
+6. K1–K7 tri-state recomputation and the separate U_tau membership guard;
+7. all downstream realization/event fields and failure/adverse paths;
+8. the new direct-Z_T potential identity and evaluator-only truth firewall;
+9. q_X support, assignment/estimator fields and an approved variance/interval contract;
+10. the two-layer reporting boundary: primary all-unit theta_T(q_X), with separate Need_preZ purpose-aligned analysis requiring its own formal Decision Record before implementation.
+
+Re-run the source-field coverage audit read-only. Only when every material field maps exactly once to invariant, treatment, derived, downstream, observed-evidence, evaluator-only or governance-only—and no material field remains unmapped or multiply classified—should the exact schema/validator contract be presented for separate implementation authorization.
+
+No code, validator, tests, DGP, data, calibration, assignment, roster, workflow dispatch or scientific execution is authorized by this audit.
+
+**Disposition:** `RESOURCE_NEUTRAL_INTERVENTION_SPECIFIED / MATERIAL_PATH_INVENTORY_DEFINED / DIRECT_ZT_ISOLATION_NOT_IMPLEMENTED_OR_VERIFIED / SCHEMA_CLOSURE_REQUIRED / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
