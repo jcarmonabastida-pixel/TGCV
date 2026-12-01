@@ -173,17 +173,17 @@ Completion does not authorise production implementation, migration, public relea
 
 This is a **phase-specific acceptance**, not a declaration that every POC-01–POC-17 exit criterion has passed. The uncompleted or partial items in the test matrix remain accurately classified; they are deferred and must not be silently relabelled PASS.
 
-The owner identified the following presentation/navigation observations during local browser inspection. They are deferred to the design and implementation of the eventual public website and do not block the current phase:
-- The left navigation no longer exposes glossary and references entries.
-- The right-hand contextual navigation panel is absent.
-- The chapter index could be presented fully expanded across all three chapters.
+The owner noted three presentation differences during local browser inspection:
+- The left navigation does not expose glossary and references entries.
+- The right-hand contextual navigation panel is not displayed.
+- The chapter index is not fully expanded across all three chapters.
 
-These observations are recorded as future website presentation requirements, not as defects requiring another PoC iteration. No production implementation, public preview, publication, deployment, final framework selection or broader accessibility/editorial approval is authorised by this phase acceptance.
+These are **optional presentation alternatives**, not defects, mandatory requirements, or outstanding acceptance criteria. The current preview's navigation and layout are a valid implementation for this PoC. When the definitive website is designed, the project may retain this presentation or choose any of these alternatives if they better serve the intended reading experience. No decision is made now and no additional PoC iteration is required for them. No production implementation, public preview, publication, deployment, final framework selection or broader accessibility/editorial approval is authorised by this phase acceptance.
 
-The next activity may proceed without reopening this preview solely to address those presentation details. Any later publication or production decision must independently review the relevant outstanding content, link, accessibility, legal, technical and release criteria.
+The next activity may proceed without reopening this preview to address these optional design choices. Any later publication or production decision must independently review the applicable content, link, accessibility, legal, technical and release criteria; the three presentation alternatives above are not mandatory gates.
 
 ## 10. Change history
 
 - **v0.1 — 2026-12-01:** Initial bounded Chapter 3 preview source-readiness plan.
 - **v0.2 — 2026-12-01:** By explicit owner approval, expands the same PoC to an integrated bilingual preview of Chapters 1–3, reusing the existing Astro + Starlight scaffold and canonical linked resources; replaces the Chapter 3-only test matrix.
-- **v0.3 — 2026-12-01:** Records owner acceptance of the current functional-preview phase, the three presentation/navigation observations deferred to the future website, and the distinction between phase acceptance and the still-incomplete full POC-01–POC-17 exit criteria.
+- **v0.3 — 2026-12-01:** Records owner acceptance of the current functional-preview phase, the three optional presentation alternatives noted for future design consideration, and the distinction between phase acceptance and the still-incomplete full POC-01–POC-17 exit criteria.
