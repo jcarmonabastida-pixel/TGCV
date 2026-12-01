@@ -150,7 +150,7 @@ Preserve the accepted bounded chain:
 - Value: TGCV evaluative construct;
 - V_CONT: selected single synthetic Value dimension — continuity of the service's effective admission capability;
 - VCONT-B1-MIN: accepted ex-ante ordinal rule for this dimension;
-- B1: unchanged interval-level functional adjudication of admission behaviour against the independent ENABLED/DISABLED state and existing PROFILE contract.
+- B1: unchanged interval-level adjudication of admission behaviour against the independent ENABLED/DISABLED state only; PROFILE declarative validity/exposure remains a separate governed check and is not silently folded into the B1 compliance predicate.
 
 The admission-management module's functional contract must be specified independently of B1 scoring. The B1 evaluator must not read `Z_T`, package identity, P_tau, Reach or trajectory. FunctionalState transitions must arise from actual controller decisions and independent service/request inputs. No direct assignment/install/activation-to-compliance mapping is permitted.
 
