@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import unittest
 
@@ -203,6 +203,28 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         self.assertEqual(result.q_x_support_sha256, result.graph.q_x_support_sha256)
         self.assertEqual(result.partition.status, "DGP_GRAPH_PARTITION_DERIVED")
         self.assertEqual(len(result.baseline_sources), len(world.units))
+
+
+    def test_cluster_k1_k6_disagreement_is_rejected_instead_of_collapsed(self):
+        config = self.config()
+        second = config.unit_sources[1]
+        altered_conditions = (
+            replace(second.conditions[0], state=0),
+        ) + second.conditions[1:]
+        altered_second = replace(second, conditions=altered_conditions)
+        altered_config = replace(
+            config,
+            unit_sources=(config.unit_sources[0], altered_second, config.unit_sources[2]),
+        )
+        with self.assertRaisesRegex(ContractError, "identical K1-K6 truth states"):
+            materialize_direct_zt_sources(World(), altered_config)
+
+    def test_source_materialization_fingerprint_detects_tampering(self):
+        world = World()
+        result = materialize_direct_zt_sources(world, self.config())
+        tampered = replace(result, source_configuration_sha256="0" * 64)
+        with self.assertRaisesRegex(ContractError, "fingerprint does not match"):
+            tampered.validate(world)
 
     def test_k1_k6_must_cover_exactly_six_invariant_leaves(self):
         bad = self.unit_source("U1")
