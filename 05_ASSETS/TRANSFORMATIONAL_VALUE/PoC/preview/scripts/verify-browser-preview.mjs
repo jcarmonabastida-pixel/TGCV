@@ -30,13 +30,47 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on("pageerror", (error) => errors.push(error.message));
 
+  // The language landing pages must expose all three chapters before a reader enters one.
+  for (const lang of ["es", "en"]) {
+    const landingUrl = `${baseUrl}/${lang}/`;
+    const landingResponse = await page.goto(landingUrl, { waitUntil: "networkidle" });
+    if (!landingResponse?.ok()) throw new Error(`Landing route failed: ${landingUrl}`);
+    const chapterNavigation = page.locator("nav.chapter-navigation");
+    if (await chapterNavigation.count() !== 1 || !(await chapterNavigation.isVisible())) {
+      throw new Error(`Three-chapter navigation is not visible on landing page: ${landingUrl}`);
+    }
+    const chapterLinks = await chapterNavigation.locator("a").evaluateAll((items) =>
+      items.map((item) => item.getAttribute("href"))
+    );
+    for (const number of ["01", "02", "03"]) {
+      if (!chapterLinks.includes(`/${lang}/chapter-${number}/`)) {
+        throw new Error(`Landing page is missing chapter ${number}: ${landingUrl}; links=${JSON.stringify(chapterLinks)}`);
+      }
+    }
+  }
+
   for (const [lang, chapter, expectedSections] of chapters) {
     const url = `${baseUrl}/${lang}/${chapter}/`;
     const response = await page.goto(url, { waitUntil: "networkidle" });
     if (!response?.ok()) throw new Error(`Chapter route failed: ${url} (${response?.status()})`);
 
+    const chapterNavigation = page.locator("nav.chapter-navigation");
+    if (await chapterNavigation.count() !== 1 || !(await chapterNavigation.isVisible())) {
+      throw new Error(`Three-chapter navigation missing or not visible: ${url}`);
+    }
+    const chapterNavigationLinks = await chapterNavigation.locator("a").evaluateAll((items) =>
+      items.map((item) => item.getAttribute("href"))
+    );
+    for (const number of ["01", "02", "03"]) {
+      if (!chapterNavigationLinks.includes(`/${lang}/chapter-${number}/`)) {
+        throw new Error(`Chapter ${number} missing from sidebar on ${url}`);
+      }
+    }
+
     const index = page.locator("nav.chapter-index");
-    if (await index.count() !== 1) throw new Error(`Chapter index missing or duplicated: ${url}`);
+    if (await index.count() !== 1 || !(await index.isVisible())) {
+      throw new Error(`Chapter index missing or not visible: ${url}`);
+    }
 
     const links = index.locator("a");
     const count = await links.count();
@@ -177,7 +211,7 @@ try {
   if (mobileOverflow) throw new Error("Mobile chapter page has horizontal viewport overflow.");
 
   if (errors.length) throw new Error(`Browser page errors: ${errors.join(" | ")}`);
-  console.log("PASS: six bilingual chapter pages render the numbered sidebar index; all four contextual diagram placements are correct; section anchors, language counterparts, previous/next navigation and generated internal resource routes resolve; references YAML responds; mobile viewport has no horizontal overflow.");
+  console.log("PASS: both language landing pages and all six chapter pages visibly expose all three chapters; chapter section indexes are visible and complete; all four contextual diagram placements are correct; section anchors, language counterparts, previous/next navigation and generated internal resource routes resolve; references YAML responds; mobile viewport has no horizontal overflow.");
 } finally {
   await browser.close();
 }
