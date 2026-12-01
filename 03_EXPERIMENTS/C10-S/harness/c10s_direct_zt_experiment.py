@@ -155,6 +155,16 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         _exact_keys(mapping, expected, label)
     if set(plan.reach_config.target_states) != set(plan.target_state_by_unit.values()):
         raise ContractError("Reach target universe differs from the exact per-unit target map")
+    route_by_id = {row.route_id: row for row in plan.routes}
+    template_by_id = {row.route_id: row for row in plan.reach_config.route_templates}
+    if not route_by_id or len(route_by_id) != len(plan.routes) or set(route_by_id) != set(template_by_id):
+        raise ContractError("executable Reach routes must match the exact frozen route-template catalog")
+    for route_id, route in route_by_id.items():
+        template = template_by_id[route_id]
+        if (route.target_state, tuple(step.transformation_id for step in route.steps)) != (
+            template.target_state, tuple(step.transformation_id for step in template.steps)
+        ):
+            raise ContractError("executable Reach route differs from its frozen route-template target/steps")
     if any(type(value) is not bool for value in plan.enabled_state_by_unit.values()):
         raise ContractError("independent ENABLED state must be explicit Boolean for every unit")
     if any(type(value) is not bool for value in plan.reach_enumeration_complete_by_unit_arm.values()):
