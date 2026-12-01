@@ -1,6 +1,6 @@
 # Capítulo 4 — Condiciones, relaciones y restricciones
 
-> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.3. El capítulo sigue incompleto y no está aprobado para publicación.
+> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.4. El capítulo sigue incompleto y no está aprobado para publicación.
 >
 > **Identificador de contenido:** TV-CH-04  
 > **Versión lingüística:** Español  
