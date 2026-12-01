@@ -1,66 +1,132 @@
 ---
-import DefaultSidebar from "@astrojs/starlight/components/Sidebar.astro";
-
 const route = Astro.locals.starlightRoute;
-const chapterMatch = Astro.url.pathname.match(/\/chapter-(\d{2})\/?$/);
+const pathname = Astro.url.pathname;
+const chapterMatch = pathname.match(/\/chapter-(\d{2})(?:\/|$)/);
 const chapterNumber = chapterMatch ? Number(chapterMatch[1]) : null;
+const language = route?.lang === "en" || pathname.startsWith("/en/") ? "en" : "es";
+
+const chapters = language === "es"
+  ? [
+      { number: 1, slug: "chapter-01", title: "Pensar en sistemas" },
+      { number: 2, slug: "chapter-02", title: "La transformación como capacidad del sistema" },
+      { number: 3, slug: "chapter-03", title: "El espacio de transformaciones accesibles" }
+    ]
+  : [
+      { number: 1, slug: "chapter-01", title: "Thinking in Systems" },
+      { number: 2, slug: "chapter-02", title: "Transformation as a System Capability" },
+      { number: 3, slug: "chapter-03", title: "The Space of Accessible Transformations" }
+    ];
+
 const sectionHeadings = chapterNumber
-  ? route.headings.filter(({ depth, text }) =>
+  ? (route?.headings ?? []).filter(({ text }) =>
       /^\d+\.\d+(?:\.|\s)/.test(text.trim())
     )
   : [];
-const chapterTitle = route.entry.data.title;
-const chapterLabel = chapterNumber ? chapterNumber + ". " + chapterTitle : "";
-const indexLabel = route.lang === "es" ? "Índice del capítulo" : "Chapter contents";
+const currentChapter = chapters.find(({ number }) => number === chapterNumber);
+const indexLabel = language === "es" ? "Índice del capítulo" : "Chapter contents";
+const chaptersLabel = language === "es" ? "Capítulos de la preview" : "Preview chapters";
+const activeChapterLabel = language === "es" ? "Capítulo actual" : "Current chapter";
 ---
 
-{chapterNumber !== null && (
+<nav class="chapter-navigation" aria-label={chaptersLabel}>
+  <h2>{chaptersLabel}</h2>
+  <ol>
+    {chapters.map((chapter) => (
+      <li>
+        <a
+          href={`/${language}/${chapter.slug}/`}
+          aria-current={chapter.number === chapterNumber ? "page" : undefined}
+          class:list={{ active: chapter.number === chapterNumber }}
+        >
+          <span class="chapter-number">{chapter.number}.</span> {chapter.title}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+{chapterNumber !== null && currentChapter && (
   <nav class="chapter-index" aria-label={indexLabel}>
-    <h2>{chapterLabel}</h2>
-    <ul>
+    <h2>{chapterNumber}. {currentChapter.title}</h2>
+    <p class="index-caption">{indexLabel}</p>
+    <ol>
       {sectionHeadings.map((heading) => (
         <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
       ))}
-    </ul>
+    </ol>
   </nav>
 )}
 
-<DefaultSidebar />
-
 <style>
+  .chapter-navigation,
   .chapter-index {
-    margin-block: 1.25rem;
-    padding-inline: var(--sl-sidebar-pad-x);
+    display: block;
+    visibility: visible;
+    margin-block: 0 1.25rem;
+    padding-inline: var(--sl-sidebar-pad-x, 1rem);
   }
 
+  .chapter-navigation h2,
   .chapter-index h2 {
     margin: 0 0 0.65rem;
+    color: var(--sl-color-white, var(--sl-color-text));
     font-size: var(--sl-text-sm);
-    font-weight: 650;
+    font-weight: 700;
+    line-height: 1.4;
   }
 
-  .chapter-index ul {
+  .chapter-navigation ol,
+  .chapter-index ol {
+    display: block;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .chapter-navigation li,
   .chapter-index li {
+    display: block;
     margin: 0;
+    padding: 0;
   }
 
+  .chapter-navigation a,
   .chapter-index a {
     display: block;
-    padding: 0.3rem 0.5rem;
+    padding: 0.38rem 0.5rem;
     border-radius: 0.25rem;
     color: var(--sl-color-text);
     font-size: var(--sl-text-xs);
-    line-height: 1.35;
+    line-height: 1.4;
     text-decoration: none;
   }
 
-  .chapter-index a:hover {
+  .chapter-navigation a:hover,
+  .chapter-index a:hover,
+  .chapter-navigation a.active {
     color: var(--sl-color-text-accent);
     background: var(--sl-color-gray-6);
+  }
+
+  .chapter-navigation a.active {
+    font-weight: 700;
+  }
+
+  .chapter-number {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+
+  .index-caption {
+    margin: 0.35rem 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .chapter-index a {
+    padding-inline-start: 0.65rem;
   }
 </style>
