@@ -71,6 +71,7 @@ def graph_fixture_for_roster(roster, *, coverage="COMPLETE", unknown_transmissio
                     edge_id=f"{relation}:{member}:{node_id}",
                     source_node_id=f"UNIT:{member}", target_node_id=node_id,
                     relation_type=relation, resource_allocation=True,
+                    active_from="2026-12-01T10:00:00Z", active_until="2026-12-01T18:00:00Z",
                 ))
     if shared_resource_between:
         left, right, resource_id = shared_resource_between
@@ -82,6 +83,7 @@ def graph_fixture_for_roster(roster, *, coverage="COMPLETE", unknown_transmissio
             edges.append(DGPInterferenceEdge(
                 f"SHARED:{member}:{resource_id}", f"UNIT:{member}", resource_id,
                 "USES_RESOURCE", resource_allocation=True,
+                active_from="2026-12-01T10:00:00Z", active_until="2026-12-01T18:00:00Z",
             ))
     if unknown_transmission:
         nodes.extend((
@@ -91,6 +93,7 @@ def graph_fixture_for_roster(roster, *, coverage="COMPLETE", unknown_transmissio
         edges.append(DGPInterferenceEdge(
             "UNKNOWN-TRANSMISSION", "CHANNEL:UNKNOWN", "STATE:UNKNOWN",
             "TRANSMITS_STATE", interference_potential=None,
+            active_from="2026-12-01T10:00:00Z", active_until="2026-12-01T18:00:00Z",
         ))
     return DGPInterferenceGraphManifest(
         schema=DGP_GRAPH_SCHEMA, world_id=roster.world_id, world_version=roster.world_version,
