@@ -546,3 +546,60 @@ The assignment/estimator contract §3.1 now agrees with the manifest: `p_i=0.5` 
 **Disposition:** `P_TAU_BINARY_SEMANTICS_RECONCILED / CLAIM_REQUEST_CALENDAR_CLARIFIED / SOURCE_EVIDENCE_BINDING_AUDIT_NEXT / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this reconciliation.
+
+
+## 16. K1–K7 source-evidence binding audit
+
+**Method:** read-only inspection of the current research-branch source files `c10s_synthetic_components.py`, `c10s_functional_history.py), the direct-Z_T field dictionary and the consolidated transformation card. This is a source-field existence/semantics audit, not a runtime test. A generic field or digest is not treated as domain evidence unless its meaning and authority are explicitly bound.
+
+### 16.1 Current code coverage by predicate leaf
+
+| Predicate leaf | Existing source material | Binding result | Missing direct-Z_T evidence/interface |
+|---|---|---|---|
+| K1 target/package identity and boundary | `StructuralSnapshot` has `boundary_id/context_id`; `StructuralTransformation` has transformation ID/version and snapshot ID | PARTIAL GENERIC IDENTITY ONLY | No typed target-system/service binding, package ID/version/artifact digest, operation-to-target binding or authoritative identity evidence |
+| K2 eligible source state | `StructuralAtom` supports U/R/C/X atoms with canonical ID/type/version/state/attributes; `TransformationalStateSnapshot` declares component completeness | GENERIC STRUCTURAL CONTAINER ONLY | No typed service-exists/package-absent/focal-capability-absent predicate source or evidence contract |
+| K3 compatibility/dependencies | `StructuralRouteStep` has applicability and named predicate states; route/structural completeness is represented | DOWNSTREAM ROUTE PREDICATES, NOT PRE-DEPLOYMENT COMPATIBILITY EVIDENCE | No typed target/package compatibility matrix, dependency/interface manifest, version rule or preflight evidence binding |
+| K4 authorization | No direct-Z_T authorization/token/principal/scope fields found in the inspected C10-S harness files | ABSENT | Pre-existing principal, authorization scope, permission rule and timestamped authoritative evidence |
+| K5 integrity | Generic hashing/digest utilities exist for record identity/content | NOT EQUIVALENT TO PACKAGE INTEGRITY | No package signature, trusted issuer/key, artifact digest verification rule or evidence source |
+| K6 configuration prerequisites | FunctionalState carries PROFILE configuration ID/version; package/runtime identity fields exist in generic histories | WRONG SEMANTIC LAYER FOR K6 | PROFILE identity is a functional/B1 configuration field, not evidence that pre-deployment schema/API/configuration prerequisites are satisfied |
+| K7 deployment entitlement | No `deployment_opportunity`, `entitlement_evidence`, `claim_request`, `slot_owner`, `k7_entitlement` or `C_deploy_slot` implementation found in inspected C10-S harness files | ABSENT | Pre-existing opportunity identity/owner/window, token issuer/scope/validity/exclusivity/non-transferability and confirmed-absence evidence |
+
+### 16.2 Shared claim-request schedule and paired-world identity
+
+- No executable shared `deployment_claim_schedule` or `claim_request_event` constructor was found in the inspected harness files.
+- The generic `R_common` fingerprint/pairing machinery exists in the source, but it does not by itself establish the common deployment-claim schedule or entitlement adjudication.
+- `StructuralSnapshot` and `TransformationalStateSnapshot` require `potential_axis ∈ {"Z","G_A"}); no `DirectZTPotentialKey` exists.
+- `StructuralTransformation.accessible_state` uses the existing `ReachState` type, which admits UNKNOWN for structural/Reach processing. The direct adapter must restrict the focal `T_acc) input to determinate binary 0/1; unresolved P_tau evidence must block snapshot construction, while downstream Reach predicates may still be unknown.
+- Generic `EventHistoryGenerationSpec`/`generate_event_history` accepts explicit functional changes and provenance under a potential ID. The direct-Z_T mechanism is not supplied.
+- `FunctionalHistoryRule` remains explicitly limited to D2, G_A, G_M and TRAJECTORY source families; it is not a direct-Z_T rule.
+
+### 16.3 Evidence-source disposition
+
+The audit finds that **none of K1–K7 currently has a complete, domain-specific, authoritative evidence binding in executable source**. K1 and K2 have partial generic structural identity/state containers; K3 has generic downstream applicability/predicate containers; K5 has generic record-digest machinery; K6 has a similarly named but semantically different PROFILE configuration identity. These are reuse opportunities, not completed predicate inputs.
+
+Consequently, do not implement a P_tau evaluator by merely renaming generic atom attributes or route predicates. The next design task is to specify for each K leaf:
+1. the authoritative synthetic source object and its immutable identity/version;
+2. the exact field(s), evidence type and truth rule;
+3. evidence authority, scope, completeness and as-of cutoff;
+4. the pre-Z versus post-Z ownership boundary;
+5. the FALSE versus UNRESOLVED adjudication rule;
+6. how paired arms share the invariant source evidence or differ only in K7 entitlement evidence.
+
+If no existing source object can support a required leaf, record it as a genuine new typed input requirement. Do not invent a current source or imply that a generic digest proves package signature, authorization, compatibility or entitlement.
+
+### 16.4 Current implementation readiness
+
+| Component | Result |
+|---|---|
+| K1–K2 | PARTIAL GENERIC DATA STRUCTURES; DOMAIN EVIDENCE ABSENT |
+| K3 | GENERIC ROUTE/APPLICABILITY STATE ONLY; PRE-DEPLOYMENT EVIDENCE ABSENT |
+| K4–K7 | NO DIRECT-Z_T SOURCE IMPLEMENTATION |
+| Shared claim-request schedule | NOT IMPLEMENTED |
+| Direct-Z_T potential identity | NOT IMPLEMENTED |
+| Binary P_tau evaluator and evidence status | NOT IMPLEMENTED |
+| Binary T_acc adapter | NOT IMPLEMENTED |
+| Direct-Z_T EventHistory rule | NOT IMPLEMENTED |
+
+**Disposition:** `K1_K7_SOURCE_BINDING_INCOMPLETE / GENERIC_STRUCTURES_NOT_DOMAIN_EVIDENCE / DIRECT_ZT_PREDICATE_NOT_IMPLEMENTED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this audit.
