@@ -13,7 +13,9 @@ from c10s_synthetic_components import (
     ContractError, D2PotentialStage, EventHistory, IntervalGrid,
     SyntheticWorldBundle, adjudicate_intervals, digest,
 )
-from c10s_direct_zt_pipeline import DirectZTDesignContract, DirectZTStructuralPotential
+from c10s_direct_zt_pipeline import (
+    DirectZTDesignContract, DirectZTReachPotential, DirectZTStructuralPotential,
+)
 from c10s_functional_history import (
     DirectZTDeploymentRealizationPotential, DirectZTTrajectoryPotential,
     FunctionalHistoryRule, validate_direct_zt_deployment_pair,
@@ -434,6 +436,9 @@ def evaluate_direct_zt_value_attribution(
     common_r_fingerprint_by_cluster_unit: dict[tuple[str, str], str],
     grid: IntervalGrid,
     structural_potentials_by_cluster_unit_z_t: dict[tuple[str, str, int], DirectZTStructuralPotential],
+    reach_potentials_by_cluster_unit_z_t_target: dict[
+        tuple[str, str, int, str], DirectZTReachPotential
+    ],
     trajectories_by_cluster_unit_z_t_target: dict[
         tuple[str, str, int, str], DirectZTTrajectoryPotential
     ],
@@ -496,6 +501,8 @@ def evaluate_direct_zt_value_attribution(
             expected_trajectory_keys.add((cluster_id, unit_id, z_t, outcome.trajectory_target_state))
     if set(trajectories_by_cluster_unit_z_t_target) != expected_trajectory_keys:
         raise ContractError("direct Z_T trajectory support differs from deployment-potential target support")
+    if set(reach_potentials_by_cluster_unit_z_t_target) != expected_trajectory_keys:
+        raise ContractError("direct Z_T Reach support differs from deployment-potential target support")
 
     first_stage_valid = True
     attempt_invariant = True
@@ -518,6 +525,7 @@ def evaluate_direct_zt_value_attribution(
             for z_t in (0, 1)
         }
         trajectories = {}
+        reach_states = {}
         for z_t in (0, 1):
             potential = structural[z_t]
             potential.validate(design)
@@ -529,10 +537,17 @@ def evaluate_direct_zt_value_attribution(
                 raise ContractError("direct Z_T structural potential key differs from the randomized cluster/unit/arm")
             if key.common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
                 raise ContractError("structural potential R_common identity differs from truth bundle")
-            trajectory = trajectories_by_cluster_unit_z_t_target[
-                (cluster_id, unit_id, z_t, deployment[z_t].trajectory_target_state)
-            ]
+            target_key = (cluster_id, unit_id, z_t, deployment[z_t].trajectory_target_state)
+            reach_potential = reach_potentials_by_cluster_unit_z_t_target[target_key]
+            reach_potential.validate(structural[z_t].post)
+            if reach_potential.key != structural[z_t].key:
+                raise ContractError("Reach potential key differs from the direct structural potential")
+            reach_state = dict(reach_potential.reach.target_states)[deployment[z_t].trajectory_target_state]
+            trajectory = trajectories_by_cluster_unit_z_t_target[target_key]
             trajectory.validate()
+            if trajectory.reach_state != reach_state:
+                raise ContractError("trajectory input Reach state differs from the canonical Reach result")
+            reach_states[z_t] = reach_state
             if (trajectory.potential_id, trajectory.common_r_fingerprint, trajectory.trajectory_status) != (
                 deployment[z_t].trajectory_potential_id, deployment[z_t].common_r_fingerprint,
                 deployment[z_t].trajectory_status,
@@ -615,7 +630,7 @@ def evaluate_direct_zt_value_attribution(
                 raise ContractError("deployment potential identity differs from direct Z_T support")
             if deployment[z_t].common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
                 raise ContractError("deployment R_common identity differs from direct Z_T support")
-        if trajectories[0].reach_state != trajectories[1].reach_state:
+        if reach_states[0] != reach_states[1]:
             reach_changed += 1
         if trajectories[0].trajectory_status != trajectories[1].trajectory_status:
             trajectory_changed += 1

@@ -263,6 +263,27 @@ class DirectZTPipelineTests(unittest.TestCase):
             self.assertEqual(record.installation_state, "NOT_ATTEMPTED")
             self.assertEqual(record.controller_state, "NOT_ACTIVATED")
 
+    def test_cluster_deployment_dgp_does_not_force_install_or_controller_success(self):
+        install_failure = self.deployment_potentials(
+            self.deployment_config(installation_probability=0.0)
+        )
+        for unit_id in ("SERVICE-1", "SERVICE-2"):
+            treatment = install_failure[("CLUSTER-1", unit_id, 1)]
+            self.assertEqual(treatment.installation_state, "FAILED")
+            self.assertEqual(treatment.configuration_state, "NOT_ATTEMPTED")
+            self.assertEqual(treatment.controller_state, "NOT_ACTIVATED")
+
+        controller_failure = self.deployment_potentials(
+            self.deployment_config(controller_operational_probability=0.0)
+        )
+        for unit_id in ("SERVICE-1", "SERVICE-2"):
+            treatment = controller_failure[("CLUSTER-1", unit_id, 1)]
+            self.assertEqual(treatment.installation_state, "SUCCESS")
+            self.assertEqual(treatment.configuration_state, "SUCCESS")
+            self.assertEqual(treatment.activation_state, "SUCCESS")
+            self.assertEqual(treatment.controller_state, "FAILED")
+            self.assertIsNone(treatment.controller_event_id)
+
     def test_cluster_deployment_dgp_preserves_adverse_controller_behavior(self):
         potentials = self.deployment_potentials(
             self.deployment_config(controller_error_probability=1.0),
