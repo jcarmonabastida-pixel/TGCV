@@ -474,3 +474,19 @@ Current inspected C10-S source does not contain these typed evidence objects, au
 **Disposition:** `MINIMAL_TYPED_EVIDENCE_CONTRACT_PROPOSED / K1_K7_DOMAIN_SOURCE_OBJECTS_NOT_IMPLEMENTED / PRIMARY_QX_PREFLIGHT_RULE_SPECIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No Python classes, schema freeze, validators, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution are authorized or performed by this section.
+
+
+### 2.10.7 Explicit analytical-level L record
+
+The shared evidence envelope's `scope_ref` is not a substitute for the canonical analytical level `L). The design must carry one frozen `AnalyticalLevelDefinition` with:
+- `analytical_level_id/version`;
+- system/service boundary and unit-of-analysis definition;
+- declared transformation granularity and operation scope for `TAU-FOCAL`;
+- applicable admissibility, compatibility, dependency, integrity, authorization, configuration and resource constraints;
+- explicit inclusions/exclusions and domain-specific assumptions;
+- candidate-universe and predicate-rule references;
+- effective time and immutable content digest.
+
+K1–K7 evidence is interpreted relative to this same L definition in both potential worlds. The evidence envelope's `scope_ref` points to the specific bounded assertion scope within L; it does not define or silently modify L. Any change to L, its boundary, applicable constraints or transformation granularity creates a different intervention/predicate version and cannot be introduced in one arm only.
+
+**S/C/L alignment:** K1–K2 principally instantiate `tau/S_t); K3 and K6 project jointly from `S_t,C_t,L`; K4, K5 and K7 project from `C_t,L), with K5 bound to the exact `tau)/package artifact. The evidence objects do not replace the canonical inputs: they provide auditable, typed evidence for the declared `(S_t,C_t,L,tau)` tuple.
