@@ -33,7 +33,7 @@ from c10s_direct_zt_pipeline import (
     evaluate_direct_zt_accessibility_pair, evaluate_direct_zt_reach,
     evaluate_direct_zt_structural_potential, evaluate_direct_zt_trajectory,
     generate_direct_zt_cluster_assignments,
-    generate_direct_zt_cluster_deployment_potentials,
+    generate_direct_zt_deployment_cluster_potentials,
 )
 from c10s_functional_history import (
     FunctionalHistoryDGPConfig, FunctionalHistoryRule,
@@ -281,7 +281,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             randomization_namespace=f"C10S-DIRECT-ZT:{self.DESIGN_ID}:DEPLOYMENT-DGP",
             randomization_salt="E2E-DEPLOYMENT-TECHNICAL-TEST",
         )
-        deployment = generate_direct_zt_cluster_deployment_potentials(
+        deployment = generate_direct_zt_deployment_cluster_potentials(
             design=self.design, cluster_roster=self.roster,
             interference_cluster_id=self.CLUSTER_ID,
             member_service_unit_ids=self.member_ids,
