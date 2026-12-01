@@ -12,7 +12,7 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: "Transformational Value — Chapter 3 PoC",
+      title: "Transformational Value — Chapters 1–3 PoC",
       customCss: ["./src/styles/katex.css"],
       defaultLocale: "es",
       locales: {
