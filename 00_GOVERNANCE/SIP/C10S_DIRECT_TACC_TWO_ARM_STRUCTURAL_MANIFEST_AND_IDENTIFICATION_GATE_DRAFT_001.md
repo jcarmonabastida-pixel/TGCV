@@ -429,7 +429,9 @@ The realized assignment record is keyed by (interference_cluster_id, replicate_i
 
 ### 3. Composite EventHistory binding
 
-For every member service unit and each cluster potential arm, EventHistory binds the common D2 background-stage identity/digest plus the direct-Z_T trajectory identity. The same D2 stage and all common service processes are held fixed across the cluster's paired arms. The selected rule set consists of declared common D2 rules plus direct-Z_T trajectory rules; G_A/G_M rules are excluded from the primary mechanism. Same-time conflicting state writes require explicit suborder. No direct assignment/P_tau/T_acc/Reach shortcut may write B1 FunctionalState.
+For every member service unit and each cluster potential arm, EventHistory binds the common D2 background-stage identity/digest, exact direct-Z_T trajectory identity and downstream deployment-realization record. The cluster shares one claim schedule/actual attempt and one installation/configuration/activation/controller-operational result; per-unit controller outputs may differ.
+
+The same initial FunctionalState, D2 stage, ENABLED/request processes, controller scheduled read time and per-unit ENABLED input evidence are held fixed across paired arms. The selected FunctionalHistory rule set consists of common D2 rules plus DEPLOYMENT controller-output rules only. Direct-Z_T trajectory records feed deployment realization but do not write FunctionalState. G_A/G_M/TRAJECTORY rules are excluded from the primary direct EventHistory path. A DEPLOYMENT rule may set admission from an actual ADMIT/NO_ADMISSION controller output but may not set ENABLED. The materializer verifies that the controller input equals the independent ENABLED state derived from the common D2 process. Same-time conflicting state writes require explicit suborders, with controller output ordered after same-time ENABLED updates. No direct assignment/P_tau/T_acc/Reach/trajectory shortcut may write B1 FunctionalState.
 
 ### 4. Identification gate
 

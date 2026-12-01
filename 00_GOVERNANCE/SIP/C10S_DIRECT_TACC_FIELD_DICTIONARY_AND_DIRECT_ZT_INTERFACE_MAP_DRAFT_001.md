@@ -589,12 +589,14 @@ The evaluator computes member V_CONT potential outcomes and aggregates them to Y
 
 ### C. Composite FunctionalHistory inputs
 
-The direct EventHistory generator must accept a typed composite input containing:
-1. one common D2 background-stage identity/digest and its frozen potential-stage fields, identical across the paired Z_T arms;
-2. direct-Z_T trajectory potentials keyed by cluster, service unit, potential arm and target;
-3. the common initial FunctionalState, ENABLED/request processes, rule-set version and event ordering.
+The direct EventHistory generator accepts a typed composite input containing:
+1. one common D2 background-stage identity/digest and its frozen potential-stage fields, identical across paired Z_T arms;
+2. exact direct-Z_T trajectory potentials keyed by cluster, service unit, potential arm and target, bound into the downstream deployment-realization record;
+3. one cluster-shared claim schedule/actual attempt and installation/configuration/activation/controller state;
+4. the pre-specified controller read time and the independent ENABLED input at that time, with common source reference and SHA-256 evidence per service unit across arms;
+5. the common initial FunctionalState, ENABLED/request processes, rule-set version and event ordering.
 
-Rule selection includes declared D2 rules plus TRAJECTORY rules with trajectory_axis=Z_T. It excludes G_A/G_M rules in the primary direct-Z_T mechanism. Same-time writes to the same state field require explicit suborder; otherwise materialization fails closed. D2 and g_A legacy outputs must remain unchanged.
+Rule selection is **D2 + DEPLOYMENT only**. A DEPLOYMENT rule may map an actual controller_output (ADMIT/NO_ADMISSION) to admission behavior; it cannot set ENABLED and cannot predicate on Z_T, K7, P_tau, T_acc, Reach or trajectory fields. Direct trajectory potentials are upstream inputs to deployment realization, not FunctionalHistory state-writing rules. G_A/G_M/TRAJECTORY rules are excluded from the primary direct-Z_T EventHistory path. The materializer derives ENABLED from the common D2 process and checks the recorded controller input; same-time ENABLED/controller ordering requires explicit suborders. D2 and g_A legacy outputs must remain unchanged.
 
 ### D. Revised field semantics
 

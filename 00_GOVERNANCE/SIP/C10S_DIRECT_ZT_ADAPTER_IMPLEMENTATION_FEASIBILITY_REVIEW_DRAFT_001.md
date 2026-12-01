@@ -4,7 +4,7 @@
 **Date:** 2026-12-01  
 **Branch:** research/c10-s-accessibility-value-prototype  
 **Scope:** exact code compatibility and minimum file-by-file implementation boundary for direct randomized Z_T.  
-**Execution:** no code, tests, fixtures, DGP/data, calibration, assignments, roster or workflow dispatch created or run.
+**At review time:** no code, tests, fixtures, DGP/data, calibration, assignments, roster or workflow dispatch had been created or run. Subsequent implementation progress is recorded in §7.5.
 
 ## 1. Finding
 
@@ -15,7 +15,7 @@ The lowest-risk path is:
 2. Make the shared snapshot/delta contracts accept a distinct Z_T axis without changing D2/g_A wrapper contracts.
 3. Reuse the existing structural delta and Reachability engines.
 4. Extract the trajectory algorithm into an axis-neutral helper and preserve the D2 wrapper as a compatibility adapter.
-5. Extend FunctionalHistory with a direct-Z_T trajectory source and an explicit composite rule path so invariant D2 events are retained in both arms.
+5. Extend FunctionalHistory with a direct-Z_T deployment/controller source and an explicit composite rule path so invariant D2 events are retained in both arms; keep trajectory potentials upstream of FunctionalState writes.
 6. Create a direct-Z_T oracle/Analyzer bridge with separate θ_T identity, retaining the existing g_A bridge unchanged.
 
 **Critical additional finding:** the current FunctionalHistory generator selects one source family per materialized history. A direct-Z_T history must preserve common D2 functional rules and also consume the direct-Z_T trajectory. A naïve new Z_T source would otherwise omit the invariant D2 path from both arms. This must be resolved explicitly.
@@ -173,18 +173,21 @@ New file: `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_pipeline.py`
 File: `03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py`
 - extend trajectory-axis validation with `Z_T`;
 - add a separate direct-Z_T EventHistory generator;
-- select common D2-stage rules plus direct-Z_T trajectory rules in one explicit composite path;
-- exclude G_A/G_M from the primary direct-Z_T path;
-- bind the same D2 stage, initial FunctionalState and ENABLED/request processes across paired arms;
-- require explicit suborder for same-time writes to the same state field;
+- select common D2-stage rules plus downstream DEPLOYMENT controller-output rules in one explicit composite path;
+- bind the exact trajectory potential into a downstream deployment-realization record, not a state-writing trajectory rule;
+- bind the common claim schedule/actual attempt, cluster-shared install/configuration/activation/controller state and per-unit ENABLED input evidence;
+- verify the controller's ENABLED input against the common D2 process at the scheduled read time;
+- require explicit suborder for same-time ENABLED/controller writes;
+- exclude G_A/G_M/TRAJECTORY rules from the primary direct EventHistory path;
 - leave existing D2 and g_A generators unchanged.
 
 **Step D — Direct attribution and estimator boundaries**  
 New files:
 - `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_accessibility_value_bridge.py`;
-- `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_estimator.py`.
+- `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_estimator.py`;
+- `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_qx_weighting.py`.
 
-The oracle bridge consumes paired direct-Z_T structural/P_tau/T_acc, Reach, trajectory, EventHistory and V_CONT truth and returns bounded positive/adverse/null/NOT_IDENTIFIED classifications. The estimator consumes only realized cluster assignment, p_c, observed member outcomes, q_X aggregation and the frozen observation regime. It must not receive truth, unassigned potential outcomes, hidden DGP mechanisms or common random draws.
+The oracle bridge consumes paired direct-Z_T structural/P_tau/T_acc, Reach, trajectory, deployment/controller realization, EventHistory and V_CONT truth and returns bounded positive/adverse/null/NOT_IDENTIFIED classifications. The restricted q_X weighting component adjudicates observed EventHistory and emits only a q_X-weighted observed mass per cluster. The HT accumulator consumes only realized cluster assignment, p_c and that cluster mass; it must not receive individual q_X weights, evaluator truth, unassigned potential outcomes, hidden DGP mechanisms or common random draws. Variance remains pending the frozen cluster randomization design.
 
 **Step E — Direct DGP fixtures and tests**  
 New files:
@@ -210,4 +213,31 @@ Before any implementation can be accepted, regression evidence must show:
 
 ### 7.4 Authorization boundary
 
-This is an implementation plan only. The user has not yet authorized implementation. No source code, tests, fixtures, DGP/data, calibration, assignments, roster or workflow dispatch has been created or executed. A separate explicit implementation authorization is required; scientific execution requires its own protocol freeze and explicit authorization.
+Implementation was explicitly authorized and has started on the research branch. Source code and technical contract tests have been added and validated; this does not authorize scientific DGP/data generation, calibration, assignment, roster creation or confirmatory workflow dispatch. Scientific execution still requires protocol freeze and a separate explicit authorization.
+
+
+## 7.5 Implementation progress — 2026-12-01
+
+The user explicitly authorized implementation on `research/c10-s-accessibility-value-prototype`. The following bounded components are now implemented:
+
+1. **Typed direct-Z_T trajectory identity:** trajectory potentials carry the exact R_common fingerprint and a deterministic direct potential ID; the existing D2/g_A wrappers remain separate.
+2. **Downstream deployment realization contract:** typed records distinguish the common scheduled request/actual attempt from arm-specific K7 claim acceptance, installation, configuration, activation and controller operation. The paired validator rejects an assignment-dependent attempt process.
+3. **Controller/ENABLED contract:** each deployment potential retains the pre-specified controller read time and the independent ENABLED input with evidence reference and SHA-256. Paired arms must share this input. EventHistory derives the state from common D2 rules and rejects mismatches. Only an actual controller output may update admission; trajectory status cannot.
+4. **Composite EventHistory:** common D2 rules plus downstream DEPLOYMENT controller-output rules; legacy D2/g_A generation remains separate. Cluster members share one claim/install/configuration/activation/controller-operational outcome while retaining per-unit controller output events.
+5. **K1–K7 evidence retention:** direct accessibility results now preserve each condition leaf and its evidence digest. The pair validator requires byte-identical K1–K6 evidence and the isolated K7 transition 0→1 for the same opportunity.
+6. **Evaluator-only Value truth:** `c10s_direct_zt_value_bridge.py` computes `theta_T(q_X)` from paired B1/EventHistory outcomes over the complete q_X support, aggregates at the interference-cluster level and explicitly identifies V_CONT as the admission-continuity dimension of TGCV Value.
+7. **Oracle attribution adjudicator:** checks the structural first stage, absence of direct assignment/trajectory shortcuts, common D2 background, attempt invariance and controller/EventHistory linkage. Reach and trajectory changes remain diagnostics, not a mediation estimate.
+8. **Observed-data boundary:** `c10s_direct_zt_qx_weighting.py` computes one restricted q_X-weighted observed V_CONT mass per cluster. `c10s_direct_zt_estimator.py` receives only that mass and the observed cluster assignment; variance remains explicitly unspecified pending the frozen randomization design.
+
+The integrated GitHub Actions contract suite passed **393 tests**, including primary and replay materializations. This is technical contract validation only. The theta_A confirmatory workflow triggered by the branch push registered but skipped the historical execution and data verification jobs; no theta_A or direct-Z_T scientific execution was performed.
+
+### Remaining before scientific protocol freeze
+
+- Evidence-backed construction of the actual deployment-opportunity clusters and proof of no cross-cluster interference.
+- Cluster-level deployment-potential DGP generator using common exogenous draws, with explicit positive/null/adverse and alternative-path cases.
+- Final cluster randomization mechanism, assignment probabilities, strata, replicate count and seed commitment.
+- Observed missingness/abstention contract and Analyzer point-recovery/NOT_IDENTIFIED criteria.
+- Variance estimator matched to the finally frozen cluster randomization.
+- Separate Need_preZ Layer B value-relevance specification, without filtering or adjusting the primary q_X estimator.
+
+No scientific DGP/data generation, calibration, assignments, roster creation or scientific workflow dispatch has been performed. C10 remains OPEN.

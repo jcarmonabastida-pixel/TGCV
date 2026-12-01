@@ -1,10 +1,10 @@
 # C10-S — Direct-Z_T Randomization Unit and Composite EventHistory Semantic Closure (Draft 001)
 
-**Status:** DESIGN RECONCILIATION — PROPOSED, NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION  
+**Status:** IMPLEMENTATION DESIGN BASELINE — IMPLEMENTED IN PART; NOT PROTOCOL-FROZEN / NOT AUTHORIZED FOR SCIENTIFIC EXECUTION  
 **Date:** 2026-12-01  
 **Branch:** research/c10-s-accessibility-value-prototype  
 **Scientific status:** C09 PASS — bounded empirical causal support; C10 ΔT_acc → ΔV OPEN  
-**Execution:** no code/tests/data/DGP/calibration/assignments/roster/workflow dispatch generated or run.
+**Execution boundary:** implementation and technical contract tests are authorized and have run; no scientific DGP/data generation, calibration, assignments, roster creation or scientific workflow dispatch has been performed.
 
 ## 1. Purpose
 
@@ -63,49 +63,51 @@ Do not treat individual service units within one cluster as independent randomiz
 
 ## 3. Composite direct-Z_T FunctionalHistory
 
-### 3.1 Source-level constraint
+### 3.1 Source-level boundary
 
-The current c10s_functional_history.py implementation has:
-- Source = Literal["D2", "G_A", "G_M", "TRAJECTORY"];
-- trajectory axes D2 and G_A;
-- _apply_rules() selects one source family for each materialized history;
-- the D2 generator evaluates D2-stage rules and D2-axis trajectory rules;
-- the g_A generator evaluates G_A/G_M rules and G_A-axis trajectory rules.
+The implemented `c10s_functional_history.py` contract distinguishes:
+- `D2`: common D2-stage background rules;
+- `DEPLOYMENT`: downstream package-controller output events;
+- legacy `G_A`, `G_M` and `TRAJECTORY` sources, which are not admitted into the primary direct-Z_T EventHistory path.
 
-Therefore adding only a new Z_T source to the existing single-source selection would omit common D2-stage rules. Reusing the g_A source would mislabel the intervention identity. Reusing the D2 source with a fake D2-Z treatment would contaminate the direct assignment identity.
+A `DirectZTTrajectoryPotential` is an upstream potential record. It is bound into a downstream deployment-realization record; it is **not** a FunctionalHistory rule that may write ENABLED or admission. The direct EventHistory generator accepts only common `D2` and `DEPLOYMENT` rules.
 
-### 3.2 Decision: explicit composite mechanism
+A `DEPLOYMENT` rule is narrowly typed: it can map an actual `controller_output ∈ {ADMIT, NO_ADMISSION}` to `admission_behavior`; it cannot set ENABLED and cannot also carry D2, G_A, G_M or trajectory predicates. Legacy D2 and g_A generators reject DEPLOYMENT rules and retain their prior contracts.
 
-Add a distinct direct-Z_T EventHistory generation path whose rule selection is explicitly composite:
+### 3.2 Implemented composite causal/event sequence
 
-1. **Common D2-stage rules:** apply the declared D2 rules using one exact D2 potential-stage record selected and frozen as part of the shared baseline/background DGP. The same D2 stage identity and field values are used in both direct-Z_T potential arms for a paired cluster/history. This preserves existing D2 background mechanisms, including any declared package-to-admission interruption rule, as common competing mechanisms.
-2. **Direct-Z_T trajectory rules:** apply only TRAJECTORY rules explicitly declared with trajectory_axis="Z_T", using the exact direct-Z_T trajectory potential for that cluster, service unit and target.
-3. **Excluded source families:** do not apply G_A or G_M rules in the primary direct-Z_T mechanism unless a separate governed design explicitly introduces them as common background factors. No G_A identity or historical theta_A assignment/potential key may enter the direct treatment path.
-4. **No assignment shortcut:** no rule may set ENABLED or admission directly from Z_T, K7, P_tau, T_acc or Reach. Direct Z_T may affect functional state only through a declared trajectory-triggered event, followed by the existing module/controller operational process.
-5. **Same initial state and exogenous processes:** initial FunctionalState, ENABLED process, service request process, admission policy, D2 background stage and common exogenous draws are paired across the two potential arms.
-6. **Downstream realization remains stochastic:** the direct trajectory may result in no selection, partial execution, failure, timeout, rollback or success. Accessibility does not imply an attempt, installation, activation or compliant B1 state.
+1. **Common D2-stage rules:** use one exact D2 potential-stage record per service unit, frozen as part of the shared background DGP and applied identically to both direct-Z_T potential arms.
+2. **Direct-Z_T trajectory:** retain the exact cluster/unit/arm/target trajectory potential, including its R_common identity. It feeds deployment realization; it does not directly write FunctionalState.
+3. **Common claim schedule and attempt process:** both potential arms carry the same claim schedule, request ID, scheduled opportunity time and actual attempt initiation/time. The assignment must not change whether or when the attempt is initiated. If no attempt occurs, neither arm proceeds to claim or installation.
+4. **Arm-specific claim decision:** when the common attempt occurs, the control arm is rejected for lack of K7 entitlement and the treatment arm can claim the same pre-existing opportunity. The token grants claimability only; it does not grant authorization, resources, priority or capacity.
+5. **Downstream realization:** installation, configuration, activation and controller operation are separate outcomes and may fail or remain unattempted. A completed trajectory does not guarantee installation; installation does not guarantee configuration; configuration does not guarantee activation; activation does not guarantee controller operation.
+6. **Independent ENABLED input:** each potential deployment record binds a common, evidence-backed ENABLED state at the pre-specified controller read time, including source reference and SHA-256 digest. The same input is retained across the paired arms for that service unit. The EventHistory materializer independently derives the ENABLED state from the initial FunctionalState and common D2 rules and rejects a mismatch.
+7. **Controller output:** only an operational controller emits an actual `ADMIT` or `NO_ADMISSION` event at the pre-specified read time. A DEPLOYMENT rule maps that actual output to admission behavior. The output is not forced to agree with ENABLED; B1 adjudicates the resulting behavior and can therefore return favorable, null or adverse outcomes.
+8. **No shortcut:** no direct `Z_T`, K7, `Pτ`, `T_acc`, Reach or trajectory field may write ENABLED or admission. The only direct-Z_T downstream write to admission is an evidenced controller-output event after claim, installation, configuration and activation.
 
-This requires a dedicated composite rule-selection path, not a change to the meaning of the existing D2 or g_A source families.
+For a shared deployment-opportunity cluster, all member records must agree on the cluster-level claim schedule, actual attempt, claim result, installation, configuration, activation, controller operational state and controller scheduled time. Per-service-unit controller output events may differ because each service unit has its own ENABLED input. All cluster members share one R_common stream identity.
 
 ### 3.3 Event ordering and conflicts
 
-All selected rules continue to use the canonical event ordering (event_time, suborder, rule_id). For any pair of rules that can write the same FunctionalState field at the same event time:
-- an explicit suborder is mandatory;
-- the ordering must be identical across paired potential arms;
-- any arm-specific event ordering must arise from a declared trajectory event, not from treatment label;
-- conflicting writes without an explicit order fail closed.
+All selected rules use the canonical event ordering `(event_time, suborder, rule_id)`.
 
-The current deterministic rule_id tie-breaker is not sufficient scientific justification for competing same-time writes. The implementation must validate the conflict contract before materializing EventHistory.
+- Any same-time writes to the same FunctionalState field require explicit unique suborders.
+- A common D2 rule that changes ENABLED at the controller read time must have an explicit suborder.
+- If such a D2 ENABLED update and a controller-output event share a time, the controller rule must be explicitly ordered after the D2 update.
+- The recorded ENABLED input must equal the state after all common D2 ENABLED updates at or before the scheduled controller read time.
+- The controller-output rule time must equal the pre-specified scheduled controller read time.
+- A controller-output transition retains the controller event ID in its provenance reference.
+- Conflicting writes or ambiguous controller-input ordering fail closed.
 
 ### 3.4 D2 background mechanism treatment
 
-A D2 rule such as D2-PACKAGE-DIRECTLY-INTERRUPTS-ADMISSION, if retained in the frozen DGP, is a common background/competing mechanism:
-- its source D2 potential stage is identical in both direct-Z_T arms;
-- its event and outcome are retained in both arms;
-- it is not caused by Z_T and cannot be relabelled as a direct-Z_T effect;
-- its interaction with a later or earlier Z_T-trajectory rule is explicit in the frozen event ordering.
+A D2 rule such as `D2-PACKAGE-DIRECTLY-INTERRUPTS-ADMISSION`, if retained in the frozen DGP, remains a common background/competing mechanism:
+- its source D2 potential stage and rule definition are identical in both direct-Z_T arms;
+- the same D2 trigger inputs are used in both arms;
+- a D2 rule may be a no-op in one arm because an earlier controller event has already set the same state; this is a downstream interaction, not a D2 cointervention;
+- no D2 rule may depend on the direct assignment label or arm-specific K7 evidence.
 
-If the rule's triggering D2 stage differs between the direct potential arms, then the supposed common D2 background is not invariant and the arm-difference gate must reject the isolated direct-accessibility design unless that difference is explicitly part of a separately named intervention package. Do not silently drop the D2 rule simply to obtain a larger or cleaner positive effect.
+The direct EventHistory generator and attribution bridge verify the common D2 stage, initial state and ENABLED input. Existing D2/g_A materializers are not modified to emulate the new intervention.
 
 ## 4. Direct-Z_T potential and EventHistory identity
 
@@ -115,12 +117,15 @@ Every composite EventHistory must bind:
 - direct potential arm z_T,c;
 - baseline history and initial FunctionalState identity;
 - common D2 background-stage identity/digest;
-- exact direct-Z_T trajectory identity per service unit/target;
+- exact direct-Z_T trajectory identity per service unit/target, bound to deployment realization;
 - common-randomness certificate and stream version;
 - selected rule-set version and deterministic event ordering;
+- common claim schedule/attempt identity and cluster-shared deployment outcomes;
+- controller scheduled read time, independent ENABLED input, evidence reference and SHA-256 digest;
+- actual controller event identity/time/output where the controller operates;
 - EventHistory and B1/V_CONT rule versions.
 
-The paired-arm validator must verify that the D2 background stage, initial state, ENABLED/request processes, rule definitions, event support and all other common inputs are identical. Only direct-Z_T structural entitlement and downstream consequences permitted by the frozen mechanism may differ.
+The paired-arm validator must verify that the D2 background stage, initial state, ENABLED input and its evidence, request schedule, actual attempt process, rule definitions and event support are common. Only K7 entitlement and downstream claim/install/configuration/activation/controller consequences permitted by the frozen mechanism may differ.
 
 ## 5. Required tests before design freeze (not implemented)
 
@@ -159,8 +164,8 @@ These are proposed tests, not PASS results.
 
 This resolves the conceptual choice without pretending that cluster membership, non-rivality, D2 background invariance or the estimator have already been empirically verified or frozen.
 
-**Next gate:** perform a read-only contract reconciliation against the field dictionary, two-arm manifest and assignment/estimator contract; identify exact fields that need to be added or corrected, and produce one consolidated implementation plan. Do not implement or execute without separate explicit authorization.
+**Next gate:** complete the cluster-level deployment-potential generator and observed-data point-recovery/abstention contract, then freeze cluster randomization, missingness and variance rules. Scientific execution remains a separate authorization.
 
 ## 8. Governance boundary
 
-Research-branch design artifact only. No main/RMA/Matrix/traceability/STATUS/Decision Record write. No code, tests, fixtures, DGP/data, calibration, assignments, roster or workflow dispatch created or run. General C10 execution authorization remains NONE; the historical theta_A exception does not apply to direct-Z_T.
+Research-branch design artifact only. No main/RMA/Matrix/traceability/STATUS/Decision Record write. Implementation and technical tests are authorized; no scientific DGP/data generation, calibration, assignment, roster creation or scientific workflow dispatch is authorized. General C10 execution authorization remains NONE; the historical theta_A exception does not apply to direct-Z_T.
