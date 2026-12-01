@@ -4,7 +4,7 @@
 **Version:** 0.1  
 **Date:** 2026-12-01  
 **Branch:** `strategy/transformational-value-learning`  
-**Status:** WORKING SOURCE MAP — OWNER REVIEW REQUIRED; NOT READY FOR DRAFTING  
+**Status:** WORKING SOURCE MAP — SECTION-LEVEL SOURCE CHECK COMPLETED FOR 4.1–4.4; OWNER REVIEW REQUIRED  
 **Baseline:** Detailed TOC v1.3; Learning Master Architecture v2.0; Content Model / Editorial Workflow v0.1; Chapter 4–6 Source Readiness v0.1; current TGCV Core and architecture on `main`.
 
 ## 1. Purpose and governing rules
@@ -111,10 +111,14 @@ Consequences for Chapter 4:
 **Classification and sources**
 - **Conceptual boundary:** relations are not ontological primitives in the current Core; conditions and context are analysed through the accessibility specification — current Core §§1–2 and §8.
 - **Illustrative asset:** TV-DIA-002 (water-supply network) depicts relationships in a concrete infrastructure system; it is not evidence for a general theory of social or institutional relations.
-- **External disciplinary background:** INCOSE TV-REF-008 and NASA TV-REF-009 may support system-of-interest, stakeholder, interface and external-system analysis, but further sources are needed for organisational, institutional and social relations.
+- **External disciplinary background:** INCOSE TV-REF-008 and NASA TV-REF-009 support systems-engineering treatment of stakeholders, system context, external systems and organisational interface arrangements, within their engineering scope.
+- **Organisational relations:** Hillman, Withers and Collins (TV-REF-011) review resource-dependence theory and organisational responses to interdependence and uncertainty; Barringer and Harrison (TV-REF-013) review six perspectives on inter-organisational relationship formation and explicitly caution that no single perspective captures its complexity.
+- **Institutional arrangements:** Scott (TV-REF-014) provides a broad synthesis of institutional approaches to organisations; Ostrom (TV-REF-015) provides the IAD framework for examining action situations, rules and community attributes. These sources offer distinct, bounded analytical lenses, not a unified or universal taxonomy.
+- **Illustrative asset:** TV-DIA-002 (water-supply network) depicts relationships in a concrete infrastructure system; it is not evidence for a general theory of social or institutional relations.
 
 **Boundary / open work**
-- This is a material source gap. Identify and assess appropriate literature on organisations, institutional arrangements, governance/authority and inter-organisational coordination before drafting substantive claims.
+- The material source gap identified in the initial map is sufficiently addressed for a bounded, introductory section. It does not close the wider literature review of social, organisational and institutional relations.
+- Distinguish organisations from institutions; distinguish formal rules from practices/rules-in-use where relevant; do not imply that one theoretical lens explains every arrangement.
 - Do not create a universal taxonomy of relations.
 - Do not introduce `R` as a Core primitive or imply that the current Core has a formal relational ontology.
 
