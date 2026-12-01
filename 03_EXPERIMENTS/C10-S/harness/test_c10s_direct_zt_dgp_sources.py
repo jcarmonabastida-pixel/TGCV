@@ -122,7 +122,7 @@ class DirectZTDGPSourceTests(unittest.TestCase):
             config.interference_window_end, (malformed,) + config.unit_sources[1:],
             config.opportunities, config.resources, config.transmissions, config.routes, config.coverage,
         )
-        with self.assertRaisesRegex(ContractError, "exact world roster"):
+        with self.assertRaisesRegex(ContractError, "exactly once in canonical order"):
             materialize_direct_zt_sources(World(), config)
 
 
