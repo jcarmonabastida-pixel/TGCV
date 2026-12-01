@@ -105,7 +105,7 @@ Legend:
 | Randomization unit / interference cluster | Isolated synthetic service instance proposed as unit; cluster fallback if shared slot/resources | PROPOSED / NOT IMPLEMENTED | Verify non-rival per-unit opportunity; otherwise randomize shared-resource cluster |
 | Assignment probabilities / strata | Independent Bernoulli `p_i=0.5` proposed; no strata in primary design | PROPOSED / NOT IMPLEMENTED | Freeze new R_assign identity and validate design before calibration |
 | Target distribution `q_X` | `q_X_id/version/membership`, exact finite-population weights proposed | PARTIAL | Freeze exact weights, support, positivity and target mass integrity; no historical theta_A roster reuse |
-| Estimator and variance | `theta_T) estimand named; no complete estimator contract in manifest | MISSING | Specify design-matched estimator/variance before calibration |
+| Estimator and variance | q_X-weighted Horvitz–Thompson point estimator proposed; conservative design-based variance/interval procedure remains open | PARTIAL | Specify and validate variance/interval method before calibration; keep oracle variance evaluator-only |
 | Truth/analysis firewall | `theta_T_truth` evaluator-only; Analyzer receives only assigned-arm observations under ideal-complete regime | PARTIAL | Finalize exact field-level access controls and sealed outputs; prevent potential-outcome leakage |
 | Scenario truth families | positive/null/negative/co-intervention/no-first-stage/support/invalid/direct-path candidates | PARTIAL | Map scenario classes to direct-Z_T DGP only after design freeze; no roster or calibration now |
 | Seed/stream identities | common-R fingerprint only | PARTIAL | New direct-Z_T namespace; no reuse of theta_A identity bank |
