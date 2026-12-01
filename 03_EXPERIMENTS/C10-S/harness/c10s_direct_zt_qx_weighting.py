@@ -21,6 +21,11 @@ from c10s_direct_zt_pipeline import DirectZTClusterAssignment
 from c10s_direct_zt_estimator import DirectZTObservedClusterContribution
 
 
+class DirectZTMeasurementAbstention(ContractError):
+    """Explicit measurement-indeterminate disposition; not a technical integrity failure."""
+
+    status_code = "MEASUREMENT_INDETERMINATE"
+
 
 def project_direct_zt_assigned_interval_s3_observations(
     *,
@@ -130,7 +135,9 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
     grid.validate()
     monitor_config.validate()
     if monitor_config.measurement_mode != "IDEAL_PERFECT_COMPLETE":
-        raise ContractError("uncalibrated imperfect S3 measurement requires Analyzer abstention; point V_CONT is not identified")
+        raise DirectZTMeasurementAbstention(
+            "uncalibrated imperfect S3 measurement: point V_CONT is not identified"
+        )
     unit_ids = set(q_x_mass_by_unit)
     if (not unit_ids or set(observations_by_unit) != unit_ids
             or set(interference_cluster_id_by_unit) != unit_ids):
@@ -189,7 +196,9 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
                     or row.enabled_status != "OBSERVED"
                     or row.admission_status != "OBSERVED"
                     or type(row.observed_compliance) is not bool):
-                raise ContractError("incomplete or non-observed B1 interval blocks point V_CONT estimation")
+                raise DirectZTMeasurementAbstention(
+                    "missing, delayed, invalid, censored or unresolved S3 interval blocks point V_CONT estimation"
+                )
         v_cont_by_unit[unit_id] = sum(
             1.0 if row.observed_compliance else 0.0 for row in records
         ) / len(records)
