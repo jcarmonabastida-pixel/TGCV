@@ -25,6 +25,8 @@ class DirectZTTrajectoryPotential:
     design_id: str
     design_version: str
     interference_cluster_id: str
+    cluster_membership_digest: str
+    cluster_roster_sha256: str
     unit_id: str
     z_t: int
     target_state: str
@@ -43,8 +45,12 @@ class DirectZTTrajectoryPotential:
                     self.unit_id, self.target_state)):
             raise ContractError("direct Z_T trajectory requires complete design, cluster, unit and target identity")
         if (len(self.common_r_fingerprint) != 64
-                or any(char not in "0123456789abcdef" for char in self.common_r_fingerprint)):
-            raise ContractError("direct Z_T trajectory requires a lowercase SHA-256 R_common fingerprint")
+                or any(char not in "0123456789abcdef" for char in self.common_r_fingerprint)
+                or len(self.cluster_membership_digest) != 64
+                or any(char not in "0123456789abcdef" for char in self.cluster_membership_digest)
+                or len(self.cluster_roster_sha256) != 64
+                or any(char not in "0123456789abcdef" for char in self.cluster_roster_sha256)):
+            raise ContractError("direct Z_T trajectory requires R_common, cluster-membership and cluster-roster SHA-256 identities")
         if self.z_t not in (0, 1):
             raise ContractError("direct Z_T trajectory arm must be 0 or 1")
         for value in (self.reach_state, self.selection_state, self.execution_state):
@@ -65,6 +71,7 @@ class DirectZTTrajectoryPotential:
     def potential_id(self) -> str:
         return digest((
             self.design_id, self.design_version, self.interference_cluster_id,
+            self.cluster_membership_digest, self.cluster_roster_sha256,
             self.unit_id, self.z_t, self.target_state, self.common_r_fingerprint,
         ))
 
@@ -76,6 +83,8 @@ class DirectZTDeploymentRealizationPotential:
     design_id: str
     design_version: str
     interference_cluster_id: str
+    cluster_membership_digest: str
+    cluster_roster_sha256: str
     unit_id: str
     z_t: int
     common_r_fingerprint: str
@@ -112,8 +121,12 @@ class DirectZTDeploymentRealizationPotential:
         if self.z_t not in (0, 1):
             raise ContractError("direct Z_T deployment potential arm must be 0 or 1")
         if (len(self.common_r_fingerprint) != 64
-                or any(char not in "0123456789abcdef" for char in self.common_r_fingerprint)):
-            raise ContractError("deployment realization requires a lowercase SHA-256 R_common fingerprint")
+                or any(char not in "0123456789abcdef" for char in self.common_r_fingerprint)
+                or len(self.cluster_membership_digest) != 64
+                or any(char not in "0123456789abcdef" for char in self.cluster_membership_digest)
+                or len(self.cluster_roster_sha256) != 64
+                or any(char not in "0123456789abcdef" for char in self.cluster_roster_sha256)):
+            raise ContractError("deployment realization requires R_common, cluster-membership and cluster-roster SHA-256 identities")
         if not isinstance(self.scheduled_opportunity_time, Decimal):
             raise ContractError("scheduled deployment opportunity time must be Decimal")
         if (not isinstance(self.controller_scheduled_time, Decimal)
@@ -191,7 +204,8 @@ def validate_direct_zt_deployment_pair(
     if (control.z_t, treatment.z_t) != (0, 1):
         raise ContractError("direct Z_T deployment pair must be ordered control then treatment")
     common_fields = (
-        "design_id", "design_version", "interference_cluster_id", "unit_id",
+        "design_id", "design_version", "interference_cluster_id",
+        "cluster_membership_digest", "cluster_roster_sha256", "unit_id",
         "common_r_fingerprint", "trajectory_target_state", "claim_schedule_id",
         "claim_schedule_version", "scheduled_request_id", "scheduled_opportunity_time",
         "controller_scheduled_time", "enabled_state_at_controller_time",
@@ -583,7 +597,7 @@ def _apply_direct_zt_composite_rules(
 def generate_direct_zt_event_history_potentials(
     world: SyntheticWorldBundle,
     config: FunctionalHistoryDGPConfig,
-    interference_cluster_id_by_unit: dict[str, str],
+    cluster_roster,
     initial_state_by_cluster_unit_z_t: dict[tuple[str, str, int], FunctionalState],
     common_d2_stage_by_unit: dict[str, D2PotentialStage],
     common_r_fingerprint_by_cluster_unit: dict[tuple[str, str], str],
@@ -596,11 +610,23 @@ def generate_direct_zt_event_history_potentials(
 ) -> dict[tuple[str, str, int], EventHistory]:
     """Generate direct-Z_T histories from common D2 plus downstream deployment/controller outcomes."""
     config.validate(world)
+    cluster_roster.validate()
     unit_ids = {unit.unit_id for unit in world.units}
-    if set(interference_cluster_id_by_unit) != unit_ids or any(
-        not value for value in interference_cluster_id_by_unit.values()
+    if (cluster_roster.world_id, cluster_roster.world_version) != (
+        world.world_id, world.world_version
     ):
-        raise ContractError("direct Z_T cluster mapping must cover every world service unit exactly")
+        raise ContractError("direct Z_T cluster roster belongs to a different synthetic world")
+    if set(cluster_roster.service_unit_ids) != unit_ids:
+        raise ContractError("direct Z_T cluster roster must cover the exact synthetic-world/q_X service-unit universe")
+    interference_cluster_id_by_unit = {
+        unit_id: cluster_id
+        for cluster_id, members in cluster_roster.cluster_members_by_id.items()
+        for unit_id in members
+    }
+    cluster_record_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster_roster_sha256 = cluster_roster.cluster_roster_sha256
     if set(common_d2_stage_by_unit) != unit_ids:
         raise ContractError("direct Z_T requires one frozen common D2 background stage per service unit")
     for unit_id, stage in common_d2_stage_by_unit.items():
@@ -675,10 +701,15 @@ def generate_direct_zt_event_history_potentials(
         if left.trajectory_target_state != right.trajectory_target_state:
             raise ContractError("paired direct Z_T arms must share the same trajectory target")
         for z_t, deployment in ((0, left), (1, right)):
+            cluster_record = cluster_record_by_id[cluster_id]
             if (deployment.interference_cluster_id, deployment.unit_id, deployment.z_t) != (
                 cluster_id, unit_id, z_t
             ):
                 raise ContractError("deployment potential identity differs from cluster/unit/arm roster")
+            if (deployment.cluster_membership_digest, deployment.cluster_roster_sha256) != (
+                cluster_record.membership_digest, cluster_roster_sha256
+            ):
+                raise ContractError("deployment potential is not bound to the exact evidence-backed cluster membership/roster")
             required_trajectory_keys.add((
                 cluster_id, unit_id, z_t, deployment.trajectory_target_state,
             ))
@@ -693,6 +724,10 @@ def generate_direct_zt_event_history_potentials(
         ) != key:
             raise ContractError("direct Z_T trajectory identity differs from its declared potential key")
         deployment = deployment_outcomes_by_cluster_unit_z_t[key[:3]]
+        if (trajectory.cluster_membership_digest, trajectory.cluster_roster_sha256) != (
+            deployment.cluster_membership_digest, deployment.cluster_roster_sha256
+        ):
+            raise ContractError("trajectory and deployment potential bind different cluster membership/roster identities")
         if (trajectory.design_id, trajectory.design_version) != (
             deployment.design_id, deployment.design_version
         ):
@@ -714,14 +749,22 @@ def generate_direct_zt_event_history_potentials(
             deployment_outcome=deployment,
         )
         spec = EventHistoryGenerationSpec(
-            history_id=f"{config.run_id}:{deployment.design_id}:{deployment.design_version}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
+            history_id=(
+                f"{config.run_id}:{deployment.design_id}:{deployment.design_version}:"
+                f"{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}:"
+                f"MEMBERS:{deployment.cluster_membership_digest}:ROSTER:{deployment.cluster_roster_sha256}"
+            ),
             history_version=config.history_version,
             run_id=config.run_id,
             world_id=world.world_id,
             world_version=world.world_version,
             dgp_version=world.dgp_version,
             unit_id=unit_id,
-            potential_id=f"{deployment.design_id}:{deployment.design_version}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
+            potential_id=(
+                f"{deployment.design_id}:{deployment.design_version}:{cluster_id}:"
+                f"{unit_id}:Z_T{z_t}:R:{common_r}:"
+                f"MEMBERS:{deployment.cluster_membership_digest}:ROSTER:{deployment.cluster_roster_sha256}"
+            ),
             adjudication_rules_version=config.adjudication_rules_version,
             support_start=config.support_start,
             support_end=config.support_end,

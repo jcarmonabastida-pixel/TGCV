@@ -196,6 +196,7 @@ class DirectZTClusterAssignment:
     randomization_namespace: str
     seed_commitment_sha256: str
     cluster_roster_sha256: str
+    cluster_membership_digest: str
 
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.replicate_id,
@@ -205,8 +206,10 @@ class DirectZTClusterAssignment:
             raise ContractError("R_assign fingerprint must be a lowercase SHA-256 digest")
         if self.randomization_namespace != f"C10S-DIRECT-ZT:{self.design_id}:R_ASSIGN":
             raise ContractError("assignment record requires its exact domain-separated R_assign namespace")
-        if not _is_sha256(self.seed_commitment_sha256) or not _is_sha256(self.cluster_roster_sha256):
-            raise ContractError("assignment record requires seed-commitment and cluster-roster SHA-256 identities")
+        if (not _is_sha256(self.seed_commitment_sha256)
+                or not _is_sha256(self.cluster_roster_sha256)
+                or not _is_sha256(self.cluster_membership_digest)):
+            raise ContractError("assignment record requires seed, cluster-roster and cluster-membership SHA-256 identities")
         if (not self.member_service_unit_ids
                 or tuple(sorted(set(self.member_service_unit_ids))) != self.member_service_unit_ids
                 or any(not item for item in self.member_service_unit_ids)):
@@ -292,8 +295,12 @@ def generate_direct_zt_cluster_assignments(
     probabilities = dict(config.probability_by_cluster)
     strata = dict(config.stratum_by_cluster)
     assignments = []
+    cluster_record_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
     for cluster_id in sorted(cluster_members_by_id):
         members = cluster_members_by_id[cluster_id]
+        cluster_membership_digest = cluster_record_by_id[cluster_id].membership_digest
         p_c = probabilities[cluster_id]
         stratum_id = strata[cluster_id]
         draw = _dgp_uniform(
@@ -315,6 +322,7 @@ def generate_direct_zt_cluster_assignments(
             config.design_version,
             config.replicate_id,
             cluster_roster.cluster_roster_sha256,
+            cluster_membership_digest,
             cluster_id,
             members,
             p_c,
@@ -336,6 +344,7 @@ def generate_direct_zt_cluster_assignments(
             randomization_namespace=config.randomization_namespace,
             seed_commitment_sha256=config.seed_commitment_sha256,
             cluster_roster_sha256=cluster_roster.cluster_roster_sha256,
+            cluster_membership_digest=cluster_membership_digest,
         )
         assignment.validate()
         assignments.append(assignment)
@@ -782,6 +791,7 @@ class DirectZTDeploymentGenerationConfig:
 def generate_direct_zt_deployment_cluster_potentials(
     *,
     design: DirectZTDesignContract,
+    cluster_roster: DirectZTClusterRosterManifest,
     interference_cluster_id: str,
     member_service_unit_ids: tuple[str, ...],
     trajectory_target_state_by_unit: dict[str, str],
@@ -801,7 +811,20 @@ def generate_direct_zt_deployment_cluster_potentials(
     error draws are service-unit-specific. No assignment is generated here.
     """
     design.validate()
+    cluster_roster.validate()
     config.validate()
+    if (design.design_id, design.design_version) != (
+        cluster_roster.design_id, cluster_roster.design_version
+    ):
+        raise ContractError("deployment DGP design differs from evidence-backed cluster roster")
+    cluster_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster_record = cluster_by_id.get(interference_cluster_id)
+    if cluster_record is None:
+        raise ContractError("deployment DGP cluster is absent from the evidence-backed cluster roster")
+    cluster_membership_digest = cluster_record.membership_digest
+    cluster_roster_sha256 = cluster_roster.cluster_roster_sha256
     if (config.design_id, config.design_version) != (design.design_id, design.design_version):
         raise ContractError("deployment DGP config differs from direct Z_T design identity")
     if (len(seed_commitment_sha256) != 64
@@ -812,6 +835,8 @@ def generate_direct_zt_deployment_cluster_potentials(
     members = tuple(sorted(set(member_service_unit_ids)))
     if not members or members != member_service_unit_ids:
         raise ContractError("cluster member service-unit IDs must be unique and canonically ordered")
+    if members != cluster_record.member_service_unit_ids:
+        raise ContractError("deployment DGP member list differs from the evidence-backed cluster roster")
     required_maps = (
         trajectory_target_state_by_unit, common_r_fingerprint_by_unit,
         enabled_state_by_unit, enabled_state_source_ref_by_unit,
@@ -850,9 +875,11 @@ def generate_direct_zt_deployment_cluster_potentials(
             trajectory.design_id, trajectory.design_version,
             trajectory.interference_cluster_id, trajectory.unit_id,
             trajectory.z_t, trajectory.target_state, trajectory.common_r_fingerprint,
+            trajectory.cluster_membership_digest, trajectory.cluster_roster_sha256,
         ) != (
             design.design_id, design.design_version, interference_cluster_id,
-            unit_id, z_t, target, common_r,
+            unit_id, z_t, target, common_r, cluster_membership_digest,
+            cluster_roster_sha256,
         ):
             raise ContractError("deployment DGP trajectory identity differs from cluster/unit/arm/target support")
         trajectories[(unit_id, z_t)] = trajectory
@@ -934,8 +961,10 @@ def generate_direct_zt_deployment_cluster_potentials(
                     output = expected_output
             record = DirectZTDeploymentRealizationPotential(
                 design_id=design.design_id, design_version=design.design_version,
-                interference_cluster_id=interference_cluster_id, unit_id=unit_id,
-                z_t=z_t, common_r_fingerprint=common_r,
+                interference_cluster_id=interference_cluster_id,
+                cluster_membership_digest=cluster_membership_digest,
+                cluster_roster_sha256=cluster_roster_sha256,
+                unit_id=unit_id, z_t=z_t, common_r_fingerprint=common_r,
                 trajectory_target_state=target,
                 trajectory_potential_id=trajectory.potential_id,
                 trajectory_status=trajectory.trajectory_status,
@@ -974,15 +1003,58 @@ class DirectZTPotentialKey:
     z_t: int
     target_state: str
     common_r_fingerprint: str
+    cluster_membership_digest: str
+    cluster_roster_sha256: str
 
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.interference_cluster_id,
                     self.service_unit_id, self.target_state)):
             raise ContractError("direct Z_T potential key requires complete design, cluster, unit and target identity")
-        if not _is_sha256(self.common_r_fingerprint):
-            raise ContractError("R_common fingerprint must be a lowercase SHA-256 digest")
+        if not all(_is_sha256(value) for value in (
+            self.common_r_fingerprint, self.cluster_membership_digest,
+            self.cluster_roster_sha256,
+        )):
+            raise ContractError("direct Z_T potential key requires R_common, cluster-membership and cluster-roster SHA-256 identities")
         if self.z_t not in (0, 1):
             raise ContractError("direct Z_T potential arm must be 0 or 1")
+
+
+def build_direct_zt_potential_key(
+    *,
+    design: DirectZTDesignContract,
+    cluster_roster: DirectZTClusterRosterManifest,
+    interference_cluster_id: str,
+    service_unit_id: str,
+    z_t: int,
+    target_state: str,
+    common_r_fingerprint: str,
+) -> DirectZTPotentialKey:
+    """Bind a direct potential key to the frozen cluster membership and q_X roster."""
+    design.validate()
+    cluster_roster.validate()
+    if (design.design_id, design.design_version) != (
+        cluster_roster.design_id, cluster_roster.design_version
+    ):
+        raise ContractError("direct potential design differs from the evidence-backed cluster roster")
+    cluster_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster = cluster_by_id.get(interference_cluster_id)
+    if cluster is None or service_unit_id not in cluster.member_service_unit_ids:
+        raise ContractError("direct potential service unit is outside its evidence-backed interference cluster")
+    key = DirectZTPotentialKey(
+        design_id=design.design_id,
+        design_version=design.design_version,
+        interference_cluster_id=interference_cluster_id,
+        service_unit_id=service_unit_id,
+        z_t=z_t,
+        target_state=target_state,
+        common_r_fingerprint=common_r_fingerprint,
+        cluster_membership_digest=cluster.membership_digest,
+        cluster_roster_sha256=cluster_roster.cluster_roster_sha256,
+    )
+    key.validate()
+    return key
 
 
 def evaluate_direct_zt_structural_delta(
@@ -1328,6 +1400,7 @@ def evaluate_direct_zt_trajectory(
             ) >= route_execution[selected.route_id]:
                 result = DirectZTTrajectoryPotential(
                     key.design_id, key.design_version, key.interference_cluster_id,
+                    key.cluster_membership_digest, key.cluster_roster_sha256,
                     key.service_unit_id, key.z_t, target, key.common_r_fingerprint, target_reach, 1,
                     selected.route_id, 0, "EXECUTION_FAILED",
                 )
@@ -1357,6 +1430,7 @@ def evaluate_direct_zt_trajectory(
     elif target_reach == 0 and not unknown:
         result = DirectZTTrajectoryPotential(
             key.design_id, key.design_version, key.interference_cluster_id,
+            key.cluster_membership_digest, key.cluster_roster_sha256,
             key.service_unit_id, key.z_t, target, key.common_r_fingerprint, 0, 0, None, 0, "NOT_REACHABLE",
         )
     elif target_reach == "?":
