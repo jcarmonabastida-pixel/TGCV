@@ -547,12 +547,22 @@ The decision explicitly preserves the use of selected TGCV evidence in the relev
 
 **Epistemic safeguard:** mathematical or computational rigour does not by itself establish empirical validity. Formal propositions, computational results and empirical findings must be labelled and interpreted according to their actual status. The main narrative must distinguish conceptual definitions, formal properties, hypotheses, computational demonstrations and empirical evidence.
 
+
+### SR-03 — Part II teaching balance
+
+**Decision: teach the VALUE lifecycle phase by phase as the main instructional structure, supported by contextual examples and cross-phase connections. A complete worked case must not replace or dominate the phase-by-phase explanation.**
+
+Each phase should explain its purpose, the problem it addresses, its activities, decisions, artefacts and exit criteria. Examples from the fictional clinic case may be used where they clarify a method element, decision or artefact. The text should also make cross-phase relationships visible, including iteration, feedback, return paths and stop/review decisions, so that VALUE is not misrepresented as a rigid linear sequence.
+
+The method explanation must remain transferable to contexts beyond the clinic case. The placement and narrative role of the complete clinic case are deliberately left open for **SR-09 — Worked case**; SR-03 does not prejudge whether that case should become a continuous thread, a dedicated chapter or an appendix.
+
+
 ### Review state after these decisions
 
-- Resolved: 2 of 10 structural questions.
-- Open: questions 3–10.
+- Resolved: 3 of 10 structural questions.
+- Open: questions 4–10.
 - Not yet approved: the complete detailed table of contents.
-- Next action: continue with structural question 3, then review source dependencies and content gaps after all ten questions have been addressed.
+- Next action: continue with structural question 4, then review source dependencies and content gaps after all ten questions have been addressed.
 
 ## 7. Recommended next review sequence
 
@@ -588,3 +598,5 @@ A review record documents findings and decisions; it does not replace the chapte
 - **v0.3 — 2026-11-27:** Added the chapter-level conceptual review and correction sequence, aligned with the governing Content Model & Editorial Workflow.
 
 - **v0.5 — 2026-12-01:** Recorded owner decisions SR-01 and SR-02: retain six Part I chapters with contextual TGCV evidence (including §3.8), and use three levels of technical depth. Questions 3–10 remain open; the detailed contents are not frozen.
+
+- **v0.6 — 2026-12-01:** Recorded owner decision SR-03: teach VALUE phase by phase, supported by contextual examples and cross-phase connections; reserve the complete clinic-case placement decision for SR-09.
