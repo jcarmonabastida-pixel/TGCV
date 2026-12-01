@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.9  
+**Version:** 2.0  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -915,3 +915,18 @@ Structural review status: 9 of 10 questions resolved; question 10 remains open. 
 ### Version history
 
 - **v1.9 — 2026-12-01:** Records owner decision SR-09 and confirms question 10 remains open.
+
+## 33. Detailed contents structural review — decision SR-10
+
+On 2026-12-01, the owner resolved structural question 10:
+
+- **SR-10 — Book and Learning relationship:** the book is the coherent reference work and canonical intellectual/editorial content, including its structure, models, examples and references. Learning is the digital reading and learning environment that initially presents the book through navigation, related resources, glossary, references and suitable didactic or interactive features.
+- Learning is a broader environment, not merely the digital edition of the book. The book is an initial reference resource; Learning may progressively incorporate further materials, workshops, courses and other learning experiences, paced by the evolution of adoption and the programme's maturity. These are possible future developments, not statements that offerings already exist or are available.
+- Digital presentation and Learning-specific additions must not silently modify canonical book content. Supplementary resources and activities must be identified as such and maintained under coherent editorial and governance controls.
+- Canonical content remains independent of publishing technology. Learning consumes and presents governed content; it is not the source of truth. Spanish and English content must maintain conceptual and editorial equivalence while being authored natively.
+
+The ten structural questions are now resolved (10/10). This closes the question-resolution stage, not the subsequent dependency and content-gap review. Before chapter drafting, verify source dependencies, reconcile all ten decisions with existing assets, identify gaps and propose a stable chapter-level structure for approval. The detailed contents are not automatically frozen by this decision.
+
+### Version history
+
+- **v2.0 — 2026-12-01:** Records owner decision SR-10, defines Learning as a broader evolving environment beyond the reference book, and closes the ten-question structural review subject to dependency and content-gap verification.
