@@ -7,7 +7,9 @@
 ## 1. Source-of-truth separation
 
 - **GitHub is the canonical continuity layer:** specifications, governance decisions, frozen definitions, executable code, execution protocols, manifests, hashes, and audit records.
-- **Local environment is the execution layer:** dataset files, runtime, stdout/stderr captures, generated raw outputs, and local verification.
+- **GitHub Actions is the preferred execution environment** whenever the required workflow, runtime, permissions, resources, secrets, and data access can be provided reliably and securely.
+- **Local environment is the fallback execution environment** when Actions cannot perform the operation adequately, required capabilities/resources are unavailable, or a specific technical reason justifies local execution. Record the reason when material to provenance or reproducibility.
+- The execution-environment choice does not relax authorization, integrity, provenance, capture, audit, replay, or closure requirements.
 - Chat context is operationally useful but is **not** a source of truth.
 
 ## 2. Mandatory execution sequence
@@ -28,7 +30,9 @@ For every governed technical execution, follow this order unless a specific deci
    - verify configuration and runtime prerequisites;
    - identify any mismatch before execution.
 
-3. **Execute exactly once under authorization**
+3. **Select the execution environment and execute exactly once under authorization**
+   - prefer GitHub Actions when it can provide the required capabilities and controls;
+   - otherwise use the local environment and record the material reason for that choice;
    - use the authorized command;
    - do not substitute code, dataset, resolver, configuration, or analytical definition;
    - capture stdout and stderr in full;
