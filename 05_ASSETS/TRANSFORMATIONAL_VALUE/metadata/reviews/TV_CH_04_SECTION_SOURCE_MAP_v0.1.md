@@ -392,3 +392,64 @@ Do not reuse the water-supply network diagram TV-DIA-002 as the main example; it
 - Do not conflate accessibility with desirability, preference or a decision to execute the transformation.
 
 **Section 4.1 status:** instructional purpose and claim boundaries approved; source coverage adequate for this bounded treatment. No additional bibliography is required at this stage. This approval does not authorise drafting of Chapter 4.
+
+
+## 13. Section 4.2 — Resources, capabilities and dependencies
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Section 4.2 analyses how resources, system capabilities and dependencies condition a specified candidate transformation in a defined context. It deepens, rather than repeats, Chapter 1's introductory definitions.
+
+### Required distinctions
+
+- **Resource:** an element available to, or potentially mobilised by, the system.
+- **Capability:** the system's ability to perform a transformation; it must not be inferred solely from the presence of resources.
+- **Effective availability:** whether relevant resources and capabilities can actually be used under the conditions of the case.
+- **Dependency:** a reliance relation involving another element, function, actor or system. It may be internal or cross a chosen system boundary.
+
+A dependency is not automatically a necessary condition. It may be necessary, substitutable or avoidable depending on the candidate transformation and the procedure considered. These are analytical distinctions, not a new formal TGCV taxonomy.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Conditions and limits participate in determining accessible transformations. | Formal formulation | Current Core §2: (T_{acc}=F(S,C,L)). |
+| Resource acquisition and organisational changes may participate in system transitions. | Conceptual formulation in Core | Current Core §5; examples of possible mechanisms, not a universal explanation. |
+| Enabling systems and interfaces should be identified and managed in systems engineering. | External engineering foundation | NASA Systems Engineering Handbook §4.1.2, printed pp. 62–63, and §6.3, pp. 156–159. Supports engineering practice, not a TGCV ontology. |
+| Resource possession alone does not guarantee effective capability for a transformation. | Editorial conceptual distinction | Based on keeping resources, capability and conditions of use distinct; illustrate, do not claim as experimental finding. |
+| A dependency may be internal or external, and its relevance depends on the transformation. | Editorial conceptual distinction | Consistent with systems/interface analysis; not a formal TGCV taxonomy. |
+| An identified dependency may be necessary, substitutable or avoidable. | Case-analysis question | Must be assessed in each case; do not assume every dependency is indispensable. |
+
+### TR-131 evidence boundary
+
+Do not cite TR-131 as empirical evidence for claims about resources, capabilities or dependencies. The Transformation-Space Dynamics specification is marked `CANDIDATE — FORMAL / NOT EXPERIMENTAL`; the formal irreducibility assessment is marked `CANDIDATE — NOT EXECUTED`. The bounded TR-131 representation-insufficiency finding does not establish a theory of resources, capabilities or dependencies. The candidate formal specification may be mentioned only if a later explanation needs to distinguish representation from realization, and is not required for this section's foundation.
+
+### Illustrative case
+
+Use a hypothetical maintenance team seeking to inspect a pipe segment remotely:
+- inspection device: resource;
+- trained personnel able to operate it: relevant capability;
+- calibrated, operational device available at the required time: effective-availability conditions;
+- access authorisation and communications connection: possible external dependencies;
+- alternative technical procedure: may substitute for or remove a dependency.
+
+The example is illustrative, not an observed industrial case or empirical evidence.
+
+### Boundaries
+
+- Chapter 1 introduces the vocabulary of resources, capabilities and dependencies.
+- Section 4.1 analyses necessary, enabling and limiting conditions.
+- Section 4.2 analyses resources, capabilities and dependencies in relation to a candidate transformation.
+- Section 4.3 addresses information and knowledge.
+- Section 4.4 addresses social, organisational and institutional relations.
+- Chapter 5 retains sequences, reachability and trajectories.
+
+Do not claim that all resources become capabilities, every dependency blocks a transformation, or acquiring a resource necessarily increases (T_{acc}).
+
+### Source readiness
+
+The conceptual scope and claim boundaries are approved. NASA source locators are verified. INCOSE full-text passages—especially §§1.3.3 and 3.2.4—remain unconsulted; only publisher table-of-contents headings have been verified. This limitation must remain visible if the section makes detailed claims about interface or enabling-system practice.
+
+**Section 4.2 status:** instructional purpose and claim boundaries approved; partial source coverage. No new bibliography entry is required at this stage. This approval does not authorise drafting of Chapter 4.
