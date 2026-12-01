@@ -378,7 +378,7 @@ No new capacity, demand, resource-count, topology or scenario parameter is selec
 
 ### 10.1 Typed graph projection and partition derivation
 
-The isolation module now defines a versioned `TGCV-C10S-DGP-INTERFERENCE-GRAPH-v1` projection with typed `DGPInterferenceNode`, `DGPInterferenceEdge` and `DGPInterferenceGraphManifest` records. The projection binds world/DGP identity, exact service-unit support and q_X digest, a pre-Z baseline snapshot, declaration/randomization times, the interference window, and separate node/edge/resource/transmission/temporal coverage states.
+The isolation module now defines a versioned `TGCV-C10S-DGP-INTERFERENCE-GRAPH-v2` projection with typed `DGPInterferenceNode`, `DGPInterferenceEdge` and `DGPInterferenceGraphManifest` records. The projection binds world/DGP identity, exact service-unit support and q_X digest, a pre-Z baseline snapshot, declaration/randomization times, the interference window, and separate node/edge/resource/transmission/temporal/route coverage states, plus explicit ordered U_G route records.
 
 Resource-allocation edges are typed separately from potential-transmission edges and carry explicit active windows. The adapter recomputes canonical SHA-256 digests from graph content; it does not accept a digest string as a substitute for the resource manifest. It derives interference components by:
 
@@ -403,9 +403,9 @@ The previous broad `ESTABLISHED` verifier interpretation has been narrowed. A su
 
 ### 10.3 Adversarial technical validation
 
-Added fixtures test incomplete graph coverage, UNKNOWN transmission, a shared mutable resource that forces cluster merging, a shared immutable/non-rival resource that does not merge clusters, unknown resource status, a post-baseline opportunity, exact DGP identity/version and graph-digest binding, signed inventory mismatch, and an assignment preflight that fails before its first draw when graph coverage is unresolved. Existing adversarial authentication tests cover missing/expired/tampered/non-canonical evidence and wrong HMAC keys. The fixture graph is deliberately synthetic and test-only.
+Added fixtures test incomplete graph/route coverage, UNKNOWN transmission edges and U_G routes, a shared mutable resource that forces cluster merging, a shared immutable/non-rival resource that does not merge clusters, unknown resource status, a post-baseline opportunity, exact DGP identity/version and graph-digest binding, signed inventory mismatch, and an assignment preflight that fails before its first draw when graph coverage is unresolved. Existing adversarial authentication tests cover missing/expired/tampered/non-canonical evidence and wrong HMAC keys. The fixture graph is deliberately synthetic and test-only.
 
-GitHub Actions run `46714907595` passed the existing 24-module suite and its clean replay: **425/425 primary and 425/425 replay**. The exact run is [here](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46714907595). The suite executed technical contract fixtures only. It did not create an experiment-level roster or scientific assignments, calibrate or generate an experiment DGP scenario, or perform confirmatory analysis. Existing deterministic software fixtures may instantiate synthetic worlds and assignment records solely to exercise code paths.
+GitHub Actions run `46715503250` passed the existing 24-module suite and its clean replay: **426/426 primary and 426/426 replay**. The exact run is [here](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46715503250). The suite executed technical contract fixtures only. It did not create an experiment-level roster or scientific assignments, calibrate or generate an experiment DGP scenario, or perform confirmatory analysis. Existing deterministic software fixtures may instantiate synthetic worlds and assignment records solely to exercise code paths.
 
 ### 10.4 Remaining limitation — graph declaration is not yet Generator materialization
 
