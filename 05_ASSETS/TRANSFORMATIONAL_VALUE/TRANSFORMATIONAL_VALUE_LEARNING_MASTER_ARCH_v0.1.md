@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 0.9  
+**Version:** 1.0  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -614,6 +614,7 @@ The exact position of Learning in the global navigation, its relationship to Exp
 | D12 | Define editorial and scientific review roles | Lightweight initial governance, explicit future scaling | Open |
 | D13 | Confirm Learning navigation placement | Working proposal: place Learning immediately after Explore; reflected in Web Master Brief v2.0 and Web Information Architecture v3.7 | Proposed — author confirmation pending |
 | D14 | Decide licensing per content class | Evaluate separately for book text, research material, code, demos and community contributions | Open |
+| D15 | Define Learning source-to-publication and whole-book release contract | `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`; Chapter 3 preview PoC plan in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md` | Specified; PoC execution pending local repository access |
 
 ## 13. Source assets and dependencies
 
@@ -783,3 +784,13 @@ The detailed operational procedure is defined in §11.3 of the Content Model & E
 - **v0.8 — 2026-11-30:** Clarified that the initial public Learning launch is a coordinated release of the complete book in Spanish and English; chapter-level drafting and readiness remain internal, while website preparation may proceed in parallel.
 
 - **v0.9 — 2026-12-01:** Records Learning as a first-release web destination, with a working placement immediately after Explore and complete bilingual whole-book publication; website preparation may proceed in parallel, while production implementation and public release remain subject to separate authorisation.
+
+
+## 24. Learning publishing contract and bounded PoC (2026-12-01)
+
+The framework-neutral source-to-publication, whole-book bilingual release, manifest, private-preview, atomic deployment and rollback requirements are specified in the TGCV web document `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md` on branch `strategy/tgcv-web-master`.
+
+The existing owner authorisation in §22 remains the controlling execution boundary. Its bounded Chapter 3 local preview is operationalised in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md`. The recovered source package is identified, but local execution has not started because the current execution container has no repository checkout and cannot resolve GitHub. No PoC test is represented as passed. This environment limitation does not expand or revoke the existing authorisation.
+
+### v1.0 — 2026-12-01
+- Connects the Learning Master Architecture to the web publishing/release contract and records the bounded Chapter 3 PoC plan and actual execution status.
