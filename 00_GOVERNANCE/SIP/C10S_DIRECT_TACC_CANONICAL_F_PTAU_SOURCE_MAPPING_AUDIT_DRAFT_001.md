@@ -174,3 +174,116 @@ This is a read-only source audit and design recommendation. It authorizes no cod
 `claim_promotion_authorized=false`
 
 **Disposition:** `CURRENT_IMPLEMENTATION_NOT_IDENTIFIED / COHERENT_DIRECT_OPERATOR_CONDITIONALLY_DESIGNABLE / NEW_PTAU_AND_ZT_ADAPTER_REQUIRED / DESIGN_ONLY`.
+
+
+## 10. Direct-Z_T structural and Reach interface — minimal non-relabelled design
+
+**Status:** design proposal derived from the source audit; not frozen, not implemented, not authorized for implementation. This section resolves the next interface question without modifying the existing D2/g_A contracts.
+
+### 10.1 Key source fact: Reach is more reusable than its declared input type suggests
+
+The current `StructuralReachabilityEngine.evaluate` implementation uses only the following snapshot surface:
+
+- `validate()`;
+- `snapshot_id` and `snapshot_version`;
+- `transformations` (each with `transformation_id`, `snapshot_id`, `accessible_state`);
+- `horizon`;
+- `catalog_is_exhaustive`.
+
+It does **not** inspect `potential_axis`, `potential_z` or `potential_label` inside the route-evaluation algorithm. The current annotation nevertheless requires `StructuralSnapshot`, whose validator admits only `Z` and `G_A`.
+
+This means the route-evaluation kernel is separable from the legacy potential-axis identity. The minimal safe extension is a new, first-class `DirectZTReachInput` contract (or Protocol) implementing the exact validated Reach input surface, with its own `DirectZTPotentialKey`. The engine's typed input can then be generalized to that protocol without weakening or changing `StructuralSnapshot.validate()`. The direct input must not subclass, instantiate or relabel itself as a legacy Z/G_A potential.
+
+A direct Reach result must be wrapped as `DirectZTReachPotential(key, snapshot_ref, reach_result, r_common_ref, route_config_ref)`, because `ReachabilityResult` itself carries snapshot identity but not the complete direct-Z_T potential key. Pair validation must bind every result to exactly one direct potential arm.
+
+### 10.2 Canonical direct identity and structural records
+
+Use separate immutable types:
+
+1. **`DirectZTPotentialKey`**: `world_id/version`, `dgp_id/version`, `intervention_id/version`, `unit_id`, `baseline_history_ref`, `potential_arm ∈ {0,1}`, and `r_common_id/version/fingerprint`. It must not contain realized `z_t`, `assignment_id` or `R_assign`.
+2. **`DirectZTUnitBaseline`**: the single owner of the frozen `U_tau) candidate catalog, target/service/boundary identity, K1–K6 truth and evidence, `L) constraints, common opportunity/owner/resource manifest, service-request process, common deployment-claim schedule, and shared `R_common) reference.
+3. **`DirectZTArmStructuralState`**: the direct potential key, the one arm-specific entitlement evidence reference for K7, and references (not copies) to all invariant baseline fields.
+4. **`DirectZTPredicateResult`**: predicate/rule version, direct potential key, evaluation time, candidate-membership guard, seven tri-state leaves K1–K7, source/evidence references, aggregate `P_tau ∈ {TRUE,FALSE,UNKNOWN}), and deterministic digest.
+5. **`DirectZTAccessibilityPotential`**: direct key, predicate result, `T_acc) membership map/set with explicit UNKNOWN membership, and its digest.
+
+The candidate `TAU-FOCAL` remains fixed in `U_tau) in both arms. K1–K6 remain owned by the shared baseline. K7 is derived from the arm's token evidence, never assigned as an independent Boolean. The evaluator runs after the intervention is applied and before any deployment attempt; it reads the structural evidence, not the assignment label.
+
+### 10.3 Accessibility derivation and ΔT_acc — do not reuse generic structural delta as the answer
+
+For the singleton candidate universe:
+
+- `P_tau=TRUE`: membership of `TAU-FOCAL` in `T_acc) is TRUE;
+- `P_tau=FALSE`: membership is FALSE;
+- `P_tau=UNKNOWN`: membership remains UNKNOWN, not empty/false.
+
+The direct contrast is derived only from the two predicate-backed membership results:
+
+- arm 0 FALSE and arm 1 TRUE: confirmed focal accessibility gain;
+- equal determinate membership: no `ΔT_acc) for this candidate;
+- either membership UNKNOWN: `ΔT_acc) is UNKNOWN.
+
+Do **not** use `TransformationalDeltaEngine` as the direct `ΔT_acc) adjudicator. That engine diffs all U/R/C/X atoms, currently enforces legacy Z/G_A potential identity, and returns a broad structural-state delta. A change in the C-component entitlement atom is not itself `ΔT_acc`; only the independently evaluated change in `T_acc) membership is. The generic structural delta may remain a separate diagnostic after its identity contract is safely adapted, but it is not the accessibility estimand/first stage.
+
+A pair in which K1–K6 are not all TRUE is not forced into the desired contrast: K7 may differ while `P_tau) remains FALSE or UNKNOWN. Preserve that result and report the first-stage/support status over the complete ex-ante `q_X); do not filter units post hoc to manufacture an accessibility transition.
+
+### 10.4 Minimal Reach adapter
+
+The adapter performs only this projection:
+
+`DirectZTAccessibilityPotential → DirectZTReachInput`
+
+For each declared candidate transformation it creates a `StructuralTransformation` row whose `accessible_state` is the derived predicate-backed membership (1/0/?), never the raw K7 value, assignment label, installation state or outcome. It then supplies the existing frozen route templates, relation/applicability predicates, horizon and completeness declarations to `StructuralReachabilityEngine`.
+
+The direct input's `validate()` must enforce:
+
+- the exact direct potential key and candidate catalog;
+- one unique transformation row per candidate and matching snapshot ID;
+- tri-state membership with UNKNOWN preserved;
+- the same baseline, boundary, context, route/catalog version, horizon and common exogenous references across the paired arms;
+- no outcome, selection, execution or Value field in structural inputs;
+- explicit completeness flags; absence is FALSE only when the relevant universe/evidence is declared complete.
+
+The resulting `ReachabilityResult` is wrapped with the direct key and the exact predicate/accessibility digest. This preserves the direct identity end to end while leaving the existing `StructuralSnapshot` and D2/g_A validators unchanged.
+
+### 10.5 Trajectory reuse boundary — logic reusable, generators not drop-in
+
+The current D2 and factorial trajectory generators reuse route-selection/execution logic, but their public potential types and identity keys are respectively `(unit,Z,target)` and `(history,vector,R_common,target)`. Their random draws are derived from the legacy world seed/configuration path; they are not a first-class direct-Z_T potential generator with an explicit paired `R_common) input.
+
+Create `DirectZTTrajectoryPotential` keyed by `DirectZTPotentialKey + target_state + exact Reach ref + R_common ref`. A new adapter may reuse the route/step state-machine logic only after extracting it into a kernel that receives explicit common random variates keyed independently of `potential_arm` (unit, target, route, step, event). Both potential arms must receive the same exogenous draw for the same paired event; treatment-specific outcomes may still differ because the reachable/confirmed route sets differ. Keep `R_assign` completely separate. Do not relabel or instantiate `FactorialPotentialTrajectory` or `D2PotentialTrajectory` as direct-Z_T.
+
+A completed Reach or trajectory result is not proof of installation, activation or controller operation. The deployment lifecycle must be emitted as downstream, provenance-bearing events; no direct assignment from `P_tau), Reach or trajectory to `FunctionalState` is permitted.
+
+### 10.6 EventHistory and V_CONT boundary
+
+The generic `EventHistoryGenerationSpec`/`generate_event_history` is a valid downstream materializer if a new direct-Z_T mechanism supplies a complete explicit sequence of controller/service state changes and causal provenance under the direct potential ID. The current `FunctionalHistoryRule` remains D2/g_A/G_M/TRAJECTORY-specific and must not be relabelled.
+
+The current `adjudicate_intervals` implementation requires a complete history and emits binary interval truth with point bounds; it does not implement the full direct-Z_T UNKNOWN/bounds contract. Reuse it only for an explicitly complete ideal-observation regime after that regime is separately frozen. Otherwise a tri-state/bounds-preserving direct evaluator is still required. Gate 131's imperfect-S3 limitation is unchanged.
+
+### 10.7 Causal interpretation — D5.2-S is conditional, not automatic
+
+The adopted D5.2-S rule permits the randomized assignment itself to implement the structural accessibility transition and does not require an additional mediation estimator for the total effect. It also explicitly prohibits relabelling a treatment-package effect as an accessibility effect without auditing all material intervention components.
+
+Accordingly:
+
+- `theta_T(q_X)` is first the ITT of the randomized `Z_T) entitlement intervention on the bounded `V_CONT) outcome dimension.
+- It can be interpreted as the total effect of a **structural accessibility intervention** only if the independent predicate reconstruction demonstrates the assigned change in `T_acc), and all material components are either represented within that accessibility change, separately accounted for, explicitly bounded, or shown not to create residual direct paths.
+- If the entitlement changes resources, capacity, priority, authorization, support, timing, service quality or another material path outside the represented accessibility transition, the result is an intervention-package effect (or remains unidentified for isolated accessibility attribution); a positive `theta_T) does not repair that defect.
+- Reach and trajectory are mechanism diagnostics; their contrasts alone do not prove mediation.
+- The accepted Value mapping remains bounded to continuity of service-admission capability measured by `V_CONT), not all TGCV Value.
+
+Thus D5.2-S is the design route, not a pre-awarded PASS for this synthetic prototype. The material-path isolation audit and direct predicate/first-stage evidence remain mandatory before an accessibility-attribution interpretation can be accepted.
+
+### 10.8 Minimal implementation sequence after separate authorization
+
+1. Freeze the direct identity/baseline/arm/predicate schema and the positive-support/UNKNOWN rules.
+2. Implement the independent token verifier and tri-state `P_tau) evaluator.
+3. Implement direct accessibility membership and `ΔT_acc) derivation.
+4. Add the Reach input Protocol and direct-key wrapper; retain legacy snapshot validators unchanged.
+5. Add a direct trajectory adapter with explicit paired `R_common) variates.
+6. Add the deployment/controller event adapter and direct EventHistory materializer.
+7. Implement tri-state/bounds-preserving V_CONT truth and the Analyzer/evaluator firewall.
+8. Only after design and source-coverage gates pass, seek explicit implementation/technical-validation authorization. Scientific execution and DGP generation remain separately unauthorized.
+
+**Disposition:** `DIRECT_ZT_IDENTITY_WRAPPER_REQUIRED / REACH_KERNEL_REUSE_FEASIBLE_VIA_PROTOCOL / DIRECT_DELTA_TACC_MUST_DERIVE_FROM_PTAU_MEMBERSHIP / TRAJECTORY_KERNEL_REUSE_CONDITIONAL_ON_EXPLICIT_R_COMMON / EVENTHISTORY_GENERIC_REUSE_CONDITIONAL / D5_2_S_ATTRIBUTION_CONDITIONAL / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this section.
