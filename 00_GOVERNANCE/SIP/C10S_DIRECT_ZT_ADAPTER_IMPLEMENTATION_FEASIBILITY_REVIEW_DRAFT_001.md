@@ -822,7 +822,7 @@ Added:
 - `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_need_pre_z.py`;
 - `03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_need_pre_z.py`.
 
-The direct-Z_T plan now requires a complete evaluator-only census of explicit pre-Z B1/UE stipulations. It checks package identity, one-to-one B1/UE binding, pre-assignment timestamp, closed-scope exclusion, source digest, exact roster coverage and binary truth=1/0 support. Truth=? is preserved but cannot substitute for either binary class. Missing/invalid stipulations block rather than being imputed.
+The direct-Z_T plan now requires a complete evaluator-only census of explicit pre-Z B1/UE stipulations. It checks package identity, one-to-one B1/UE binding, pre-assignment timestamp, closed-scope exclusion, source digest and exact target-context coverage. Truth=? is preserved and is not imputed. The DEC-C10-096 binary truth=1/0 support check is a separate method applied only when a census is explicitly designated as the validation cohort; it is not imposed on the causal q_X target.
 
 The primary q_X effect remains all-unit and does not consume Need truth. The separate Layer-B q_X+ value-relevance estimand has been formalized as a proposal in DEC-C10-105, but is not yet implemented pending explicit acceptance of the formal governance amendment.
 
