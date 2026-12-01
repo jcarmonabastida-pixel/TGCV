@@ -657,8 +657,8 @@ Chapter 3 introduces the **space of accessible transformations**. The analysis w
 
 ## References
 
-- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-008) (5th ed.). John Wiley & Sons. TV-REF-008.
-- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration. TV-REF-009.
-- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007). Chelsea Green Publishing. TV-REF-007.
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-008) (5th ed.). John Wiley & Sons..
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration..
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007). Chelsea Green Publishing..
 
 These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
