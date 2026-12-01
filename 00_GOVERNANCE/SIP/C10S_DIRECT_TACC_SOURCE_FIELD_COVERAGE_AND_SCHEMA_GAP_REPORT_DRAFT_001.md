@@ -100,7 +100,9 @@ Legend:
 | B1 interval grid | `b1_rules_version`, `interval_grid_id/version` | PARTIAL | Add t0, horizon, K, equal-width boundaries and final-interval convention |
 | B1 interval truth 1/0/? | `v_cont_truth` bounded scalar contract | PARTIAL | Bind `A_B1(i,k)`, unknown/bounds semantics and evidence source per interval |
 | V_CONT | `v_cont_truth`, same horizon and q_X | PARTIAL | Separate evaluator truth, observed evidence and analyzer output |
-| Value interpretation | Value→V_CONT→B1 | PARTIAL | Retain only Gate-128 accepted bounded dimension: continuity of service-admission capability; not total TGCV Value |
+| Value interpretation | Value→V_CONT→B1; Gate 128 acceptance plus Gate 154 scope | CONDITIONAL | V_CONT temporal truth covers admission behaviour under ENABLED only; PROFILE exposure is outside current V_CONT adjudication; no complete B1 contract or total Value claim |
+| Need_preZ baseline purpose | DEC-C10-095 explicit reserved stipulation per B1/UE at t−1; separate observable S7 opportunity/evidence under DEC-C10-097/098 | PARTIAL / VALUE GATE OPEN | Preserve new direct-DGP stipulations and truth/evidence firewall; do not use Need as treatment, P_tau input, causal eligibility, covariate or estimator filter; exact role in V_CONT Value interpretation remains unresolved |
+| Need validation census vs causal target | DEC-C10-096 validation census; DEC-C10-103 causal population hierarchy | COVERED AS DISTINCTION / NEW CROSSWALK OPEN | Need validation census is not automatically the direct-Z_T causal target population; define q_X independently and do not reuse historical roster |
 | S3 observation channel | `IDEAL_PERFECT_COMPLETE` proposed for primary direct-Z_T design | PROPOSED / NOT IMPLEMENTED | Explicit ideal synthetic assumption; imperfect S3 remains unvalidated and outside primary scope |
 | Randomization unit / interference cluster | Isolated synthetic service instance proposed as unit; cluster fallback if shared slot/resources | PROPOSED / NOT IMPLEMENTED | Verify non-rival per-unit opportunity; otherwise randomize shared-resource cluster |
 | Assignment probabilities / strata | Independent Bernoulli `p_i=0.5` proposed; no strata in primary design | PROPOSED / NOT IMPLEMENTED | Freeze new R_assign identity and validate design before calibration |
@@ -178,8 +180,9 @@ A positive synthetic `theta_T` is evidence only within the specified DGP, interv
 2. **Close P_tau condition coverage:** K1–K7 now mapped provisionally; exact source prerequisites and evidence references remain open. Freeze non-treatment inputs pre-Z; evaluate P_tau post-Z/pre-attempt using C_deploy_slot, not Z_T directly.
 3. **Complete functional/event schema:** bind the existing FunctionalState and EventHistory fields, service-enabled process, request process, admission policy, controller configuration, failure taxonomy and event clocks.
 4. **Assignment/measurement:** p_i=0.5, isolated-unit assignment, HT point estimator and ideal-perfect-complete observation are proposed; q_X weights, variance procedure, B1 temporal binding and access-control implementation remain open.
-5. **Re-run this coverage reconciliation read-only:** every source field must map to exactly one of invariant, treatment, derived, downstream, evaluator-only, observed-evidence or governance-only; no unmapped or multiply classified material field.
-6. Only after a PASS should the exact schema/validator contract be presented for separate implementation authorization.
+5. **Need_preZ / Gate 154 reconciliation:** preserve DEC-C10-095…098 baseline-purpose truth and observation contracts; resolve its value-relevance role without causal filtering, and apply Gate 154's admission-only temporal scope.
+6. **Re-run this coverage reconciliation read-only:** every source field must map to exactly one of invariant, treatment, derived, downstream, evaluator-only, observed-evidence or governance-only; no unmapped or multiply classified material field.
+7. Only after a PASS should the exact schema/validator contract be presented for separate implementation authorization.
 
 Do not implement the validator, change code, generate DGP outcomes, calibrate, create assignments/rosters, or dispatch workflows as part of these closure steps.
 
