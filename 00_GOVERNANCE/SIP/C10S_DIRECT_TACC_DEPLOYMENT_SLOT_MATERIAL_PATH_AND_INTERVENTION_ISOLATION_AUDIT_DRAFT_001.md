@@ -13,7 +13,7 @@ The existing specification defines the deployment slot as an exclusive entitleme
 
 However, the repository does **not yet operationally define the slot as a resource-neutral entitlement**, nor does it provide an exhaustive component manifest demonstrating that every dependency needed by deployment is invariant across arms. The prior assertion that only `C_deploy_slot` changes is therefore a design target, not a verified property of the proposed synthetic intervention.
 
-**Disposition: CONDITIONAL.** A clean isolated-accessibility intervention is semantically possible if `C_deploy_slot` is implemented as a narrowly scoped scheduler/deployment eligibility token (a permission to consume a pre-existing, identical deployment opportunity), with all material resources and services already present and held invariant. If the “slot” includes additional compute, storage, network, staff time, operator assistance, budget, privileged authorization, service capacity, or a changed deployment window, it is a multi-component intervention. Its total effect may still be estimable as `θ_T_pkg`, but it cannot be called isolated `θ_A) without separately identifying/bounding those paths.
+**Disposition: CONDITIONAL.** A clean isolated-accessibility intervention is semantically possible if `C_deploy_slot` is implemented as a narrowly scoped scheduler/deployment eligibility token (a permission to consume a pre-existing, identical deployment opportunity), with all material resources and services already present and held invariant. If the “slot” includes additional compute, storage, network, staff time, operator assistance, budget, privileged authorization, service capacity, or a changed deployment window, it is a multi-component intervention. Its total effect may still be estimable as `θ_T_pkg`, but it cannot be called isolated `θ_T` without separately identifying/bounding those paths. The legacy `θ_A` label is reserved for DEC-C10-103 and is not the estimand in this new direct-Z_T design.
 
 ## 2. Intervention pair: precise proposed semantics
 
@@ -127,7 +127,7 @@ It still does not establish a general effect of all possible accessibility chang
 
 ### 5.2 If the slot provisions a material resource or privilege
 
-If the slot includes compute/storage/network capacity, staff/operator support, privileged authorization, budget, a changed deployment window, queue priority or service capacity, the assignment is a package intervention. The total assigned-package contrast can be labelled `θ_T_pkg`; isolated `θ_A) is not identified by the same contrast unless the extra component is separately randomized, measured under defensible identification assumptions, or bounded.
+If the slot includes compute/storage/network capacity, staff/operator support, privileged authorization, budget, a changed deployment window, queue priority or service capacity, the assignment is a package intervention. The total assigned-package contrast can be labelled `θ_T_pkg`; isolated `θ_T` cannot be interpreted as isolated `θ_T` unless the extra component is separately randomized, measured under defensible identification assumptions, or bounded.
 
 ### 5.3 V_CONT and Value boundary
 
@@ -153,7 +153,7 @@ Therefore the documents already contain the high-level exclusion principle and m
 5. Specify deployment event protocol and post-accessibility failure mechanisms independently of V_CONT.
 6. Reconcile `theta_T_pkg) versus DEC-C10-103 `theta_A) after the material-path audit and first-stage contract are frozen.
 
-No source code or DGP is changed by this audit. If any material component cannot be held invariant, retain `θ_T_pkg) or redesign with a second randomized factor; do not claim isolated `θ_T`.
+No source code or DGP is changed by this audit. If any material component cannot be held invariant, retain `θ_T_pkg` or redesign with a second randomized factor; do not claim isolated `θ_T`.
 
 ## 8. Next operation
 
