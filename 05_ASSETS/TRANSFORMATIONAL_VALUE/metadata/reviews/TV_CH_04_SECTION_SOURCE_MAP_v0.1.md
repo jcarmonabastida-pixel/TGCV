@@ -513,3 +513,65 @@ Ask the reader to distinguish what information exists, what is accessible and re
 ISO/IEC 25012 provides a sufficiently bounded foundation for data quality. INCOSE's relevant headings are identified, but full-text verification remains outstanding. The Core supplies the accessibility framing but does not define information or knowledge as primitives or establish a general causal relationship between information quality and accessibility.
 
 **Section 4.3 status:** instructional purpose and claim boundaries approved; partial external source coverage, with the INCOSE full-text limitation explicitly retained. This approval does not authorise drafting of Chapter 4.
+
+
+## 15. Section 4.4 — Social, organisational and institutional relations
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Analyse how arrangements among actors, people, teams, organisations and institutions may condition a specified candidate transformation in a defined system context. The section deepens Chapter 1's introductory vocabulary; it does not introduce a relational ontology into TGCV.
+
+### Analytical dimensions
+
+Use these as case-analysis questions, not as an exhaustive classification or formal TGCV taxonomy:
+
+- **Actors and participation:** which people, teams or organisations are involved or affected?
+- **Authority and responsibility:** who may decide, authorise, perform, supervise or accept consequences?
+- **Agreements and commitments:** which contracts, agreements, permissions or commitments are relevant?
+- **Rules and institutions:** which policies, regulations or institutional arrangements apply?
+- **Trust and willingness to cooperate:** what conditions of trust, legitimacy or cooperation may matter in this case?
+
+The relevance of each dimension depends on the transformation and context. Cooperation is not necessarily required in every case.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Accessibility is analysed relative to system configuration and specified conditions/limits. | Formal formulation | Current TGCV Core §2: (T_{acc}=F(S,C,L)). Relations are not Core ontological primitives. |
+| Organisational dependencies and uncertainty may influence organisational decisions and responses. | External theoretical foundation | Hillman et al. (2009), resource dependence theory review, registered as TV-REF-011. Its scope is organisational research; it does not establish a universal law for all systems. |
+| Interorganisational relationships can be examined through different theoretical perspectives. | External literature review | Barringer & Harrison (2000), registered as TV-REF-013. Supports the plurality of perspectives, not a universal taxonomy or a TGCV relational model. |
+| Authority, responsibility, agreements and institutional rules may condition whether actors can participate in or authorise a transformation. | Applied conceptual framing | Assess in the specific case; do not imply that the mere existence of a formal role or agreement guarantees effective authority, compliance or cooperation. |
+| A relationship or agreement does not by itself establish effective coordination or cooperation. | Interpretive limitation | Treat the existence of a connection, agreement or formal responsibility as distinct from its actual operation. |
+| Incomplete knowledge of actors, authority or institutional conditions may leave accessibility unidentified. | Epistemic distinction | Lack of information about arrangements is not evidence that the transformation is impossible. |
+
+### Illustrative case
+
+Use a hypothetical remote inspection of a pipe segment that crosses facilities managed by two organisations:
+
+- the technical team has the equipment and personnel to perform the inspection;
+- physical access depends on authorisation from the organisation managing the adjacent facility;
+- an external provider supplies part of the service;
+- responsibilities in the event of an incident have not been agreed;
+- a cooperation protocol exists, but it is unclear who can authorise a change to the inspection procedure.
+
+Ask the reader to identify the actors and interests, decision and authorisation rights, responsibilities, commitments, applicable institutional conditions and unresolved cooperation issues. The transformation may be technically feasible while not yet organisationally enabled; alternatively, accessibility may remain unidentified because relevant authority or permission conditions are unclear. This is a hypothetical teaching case, not observed evidence.
+
+### Boundaries with other sections
+
+- Chapter 1 introduces actors, responsibilities and relationships as systems vocabulary.
+- Section 4.2 analyses resources, capabilities and dependencies.
+- Section 4.3 analyses information and knowledge conditions.
+- Section 4.4 analyses social, organisational and institutional arrangements that may condition a candidate transformation.
+- Section 4.5 retains coordination, interfaces and interdependence.
+- Section 4.6 retains constraints, bottlenecks and conflicting requirements.
+- Do not introduce `R` as a primitive, a formal relational ontology or a universal taxonomy.
+- Do not assume cooperation is always required, formal authority is always effective, or agreements guarantee cooperation.
+- Do not attribute findings from organisational theories to TGCV or present them as empirical validation of the TGCV Core.
+
+### Source readiness
+
+Reuse existing references TV-REF-011 (Hillman et al., 2009) and TV-REF-013 (Barringer & Harrison, 2000); no new bibliography entry is required for this bounded treatment. These sources provide sufficient support for a cautious discussion of organisational dependencies and interorganisational relationships, but not for a universal social or institutional taxonomy. The current Core supplies the accessibility boundary and does not formalise relations as primitives.
+
+**Section 4.4 status:** instructional purpose and claim boundaries approved; source coverage adequate for this limited treatment. This approval does not authorise drafting of Chapter 4.
