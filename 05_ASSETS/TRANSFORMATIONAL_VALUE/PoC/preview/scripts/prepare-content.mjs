@@ -18,13 +18,13 @@ const chapters = [
   { lang: "es", slug: "chapter-02", source: "book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md", diagrams: [] },
   { lang: "es", slug: "chapter-03", source: "book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md", diagrams: [
     { id: "TV-DIA-001", after: "Esta secuencia representa una organización analítica de las observaciones" },
-    { id: "TV-DIA-002", after: "Situación ficticia. Considera cinco transformaciones candidatas" }
+    { id: "TV-DIA-002", after: "Considera cinco transformaciones candidatas" }
   ] },
   { lang: "en", slug: "chapter-01", source: "book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md", diagrams: [{ id: "TV-DIA-002", after: "The supporting diagram in this section uses a simplified water supply network" }] },
   { lang: "en", slug: "chapter-02", source: "book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md", diagrams: [] },
   { lang: "en", slug: "chapter-03", source: "book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md", diagrams: [
     { id: "TV-DIA-001", after: "This sequence provides an analytical organisation of observations" },
-    { id: "TV-DIA-002", after: "Fictional situation. Consider five candidate transformations" }
+    { id: "TV-DIA-002", after: "Consider five candidate transformations" }
   ] }
 ];
 
