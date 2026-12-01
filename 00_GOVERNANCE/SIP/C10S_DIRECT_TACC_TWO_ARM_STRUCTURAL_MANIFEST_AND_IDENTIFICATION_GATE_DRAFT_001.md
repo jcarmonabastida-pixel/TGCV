@@ -70,7 +70,7 @@ Any field not listed but required by the implementation must be added to the sha
 
 The token is not an installation authorization, package signature, resource grant, new capacity, queue priority, staffing allocation or extended time window. It only makes the already-defined common deployment opportunity claimable by the focal package.
 
-`Z_T` is the randomized assignment and is not itself a Pτ input. Pτ reads the structural condition record, including `C_deploy_slot`, plus the other pre-specified structural conditions. Assignment must not directly write `P_tau`, `T_acc`, Reach, trajectory, EventHistory, B1 or V_CONT.
+`Z_T` is the randomized assignment and is not itself a Pτ input. The invariant baseline fields are frozen pre-Z; assignment applies `C_deploy_slot(z)`; Pτ is evaluated post-Z but before any deployment attempt, reading the structural condition record and entitlement evidence, not Z_T itself. Assignment must not directly write `P_tau`, `T_acc`, Reach, trajectory, EventHistory, B1 or V_CONT.
 
 ### 3.3 Pτ expected result in the primary positive-support world
 
@@ -114,6 +114,7 @@ Do not remove the assigned entitlement coordinate from the audit trail merely be
 The two-arm manifest is necessary but not sufficient. Before any scientific execution, the design must separately pass:
 
 **G1 — Structural first stage**
+- predicate evaluation time satisfies `t_Z ≤ t_P < t_deployment_attempt`; all non-treatment predicate inputs/evidence are frozen pre-Z.
 - `P_tau(0)=FALSE` and `P_tau(1)=TRUE` in the primary positive-support world;
 - derived `T_acc(0)
 e T_acc(1)`;
