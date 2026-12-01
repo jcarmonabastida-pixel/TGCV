@@ -19,6 +19,7 @@ prerequisites: []
 related:
   - TV-CH-01
   - TV-CH-03
+  - TV-CH-04
 references:
   - TV-REF-001
   - TV-REF-002
