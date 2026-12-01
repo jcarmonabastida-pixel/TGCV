@@ -53,12 +53,6 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
                 0.38, "QX-WEIGHTER#C1", "OBS#C1",
                 "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
                 "GRID-TEST", "001",
-            "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 16.0,
-            "QX-WEIGHTER#HOEFFDING-RANGE",
-            "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 16.0,
-            "QX-WEIGHTER#HOEFFDING-RANGE",
-                "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 8.0,
-                "QX-WEIGHTER#HOEFFDING-RANGE",
                 "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 8.0,
                 "QX-WEIGHTER#HOEFFDING-RANGE",
             ),
@@ -67,6 +61,8 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
                 0.20, "QX-WEIGHTER#C2", "OBS#C2",
                 "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
                 "GRID-TEST", "001",
+                "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 8.0,
+                "QX-WEIGHTER#HOEFFDING-RANGE",
             ),
         )
         result = estimate_direct_zt_theta_t_ht(records)
@@ -88,11 +84,15 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
             self.assignment("C1", 1, ("U1",)), 0.2, "W1", "O1",
             "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
             "GRID-TEST", "001",
+            "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 16.0,
+            "QX-WEIGHTER#HOEFFDING-RANGE",
         )
         second = DirectZTObservedClusterContribution(
             self.assignment("C1", 0, ("U2",)), 0.1, "W2", "O2",
             "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
             "GRID-TEST", "001",
+            "DIRECT-ZT-CLUSTER-HT-HOEFFDING", "001", 0.95, 16.0,
+            "QX-WEIGHTER#HOEFFDING-RANGE",
         )
         with self.assertRaises(ContractError):
             estimate_direct_zt_theta_t_ht((first, second))
