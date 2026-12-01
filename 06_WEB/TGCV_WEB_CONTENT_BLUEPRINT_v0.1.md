@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 4.9
+**Version:** 5.0
 **Date:** 2026-12-01  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.1; Information Architecture v3.8; Learning Experience v0.1; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v3.9; Learning Experience v0.2; Learning Publishing Contract v0.1; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -42,8 +42,8 @@ The germinal site must be useful without the future Playground, without a new in
 4. **Transformational Intelligence** — the developing capability concept, its candidate dimensions, boundaries and relationship to AI.
 5. **Value Construction** — VALUE as a complementary applied framework, including its lifecycle and a clearly labelled fictional clinic case.
 6. **Labs & Applications** — bounded demonstrators, synthetic work and exploratory application contexts.
-7. **About** — purpose, scope and governance.
-8. **Learning** — the complete bilingual *TRANSFORMATIONAL VALUE* book, structured reading, glossary/references and community feedback after launch.
+7. **Learning** — the complete bilingual *TRANSFORMATIONAL VALUE* book, structured reading, glossary/references and community feedback after launch.
+8. **About** — purpose, scope and governance.
 9. **Contact** — questions, corrections and initial conversations; page content and live communication channel to be prepared when the domain-associated account is available.
 Systems Thinking is transversal, not a separate first-release destination. Do not expose a top-level Community area or publish empty/placeholder destinations. The footer may link to research sources, evidence/governance information, the repository and Contact once its destination is implemented.
 
@@ -952,7 +952,7 @@ A repository being public, or a file being technically accessible, does not by i
 
 **Learning** is added to the first-release page set as the public reading experience for *TRANSFORMATIONAL VALUE*. It is not a course catalogue or a community platform.
 
-The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The detailed reader-experience requirements are specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`. The Learning experience must support:
+The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The detailed reader-experience requirements are specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`; the source-to-publication and whole-book release controls are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. The Learning experience must support:
 
 - hierarchical navigation by part, chapter and section;
 - stable URLs and previous/next navigation;
@@ -974,3 +974,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### v4.9 — 2026-12-01
 - Adds Learning Experience v0.1 as the detailed reader-experience specification and synchronises parent-document references.
+
+### v5.0 — 2026-12-01
+- Corrects the first-release navigation order so Learning is immediately after Explore and before Research, matching the Information Architecture.
+- Synchronises Learning reader-experience and publishing-contract references.
