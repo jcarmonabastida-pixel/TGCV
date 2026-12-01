@@ -310,6 +310,7 @@ class _Evidence:
     resource_manifest_sha256: str | None
     interference_cluster_ids: tuple[str, ...]
     q_x_support_sha256: str | None
+    dgp_graph_manifest_sha256: str | None
 
 def _time(value: str) -> datetime:
     try:
@@ -369,11 +370,13 @@ def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, issuer_hmac_ke
         raise ContractError(f"evidence contains duplicate members or resources: {ref}")
     return _Evidence(ref, kind, str(doc.get("subject_id", "")), tuple(claims),
         tuple(sorted(members)), doc.get("opportunity_id"), tuple(sorted(resources)),
-        doc.get("resource_manifest_sha256"), tuple(sorted(cluster_ids)), doc.get("q_x_support_sha256"))
+        doc.get("resource_manifest_sha256"), tuple(sorted(cluster_ids)), doc.get("q_x_support_sha256"),
+        doc.get("dgp_graph_manifest_sha256"))
 
 def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
     evidence_by_ref: Mapping[str, bytes], trusted_issuers: Mapping[str, frozenset[str]],
-    issuer_hmac_keys: Mapping[str, bytes], as_of: datetime
+    issuer_hmac_keys: Mapping[str, bytes], as_of: datetime,
+    dgp_graph_manifest: DGPInterferenceGraphManifest,
 ) -> IsolationVerificationReport:
     """Verify provenance, authentication, content, scope, time and resource separation.
 
@@ -381,6 +384,26 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
     inside the evidence. Synthetic fixture keys are never production trust anchors.
     """
     roster.validate()
+    partition = derive_dgp_interference_partition(dgp_graph_manifest)
+    if partition.status != "DGP_GRAPH_PARTITION_DERIVED":
+        raise ContractError("DGP graph partition is unresolved; assignment must fail closed")
+    if (dgp_graph_manifest.world_id != roster.world_id
+            or dgp_graph_manifest.world_version != roster.world_version
+            or dgp_graph_manifest.service_unit_ids != roster.service_unit_ids
+            or dgp_graph_manifest.q_x_support_sha256 != roster.q_x_support_sha256):
+        raise ContractError("DGP graph world identity or q_X support does not match the cluster roster")
+    if (partition.graph_sha256 != roster.dgp_graph_manifest_sha256
+            or partition.resource_allocation_manifest_sha256 != roster.resource_allocation_manifest_sha256):
+        raise ContractError("DGP graph or resource-allocation manifest digest does not match the cluster roster")
+    derived_by_members = {row.member_service_unit_ids: row for row in partition.clusters}
+    if len(derived_by_members) != len(partition.clusters):
+        raise ContractError("DGP graph produced duplicate interference components")
+    for cluster in roster.clusters:
+        derived = derived_by_members.get(cluster.member_service_unit_ids)
+        if derived is None or derived.opportunity_id != cluster.opportunity_id:
+            raise ContractError("roster cluster membership/opportunity differs from DGP-derived partition")
+        if derived.resource_manifest_sha256 != cluster.resource_manifest_sha256:
+            raise ContractError("cluster resource-manifest digest differs from DGP-derived resources")
     if as_of.tzinfo is None:
         raise ContractError("verification time must be timezone-aware")
     checked, resources_by_cluster = [], {}
@@ -401,9 +424,16 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             raise ContractError("opportunity evidence does not identify the roster opportunity")
         if opportunity.service_unit_ids != cluster.member_service_unit_ids:
             raise ContractError("opportunity evidence does not bind the exact cluster membership")
+        if opportunity.resource_manifest_sha256 != cluster.resource_manifest_sha256:
+            raise ContractError("opportunity evidence resource-manifest digest does not match cluster record")
         if not {"PREEXISTING_OPPORTUNITY", "OWNER_EXCLUSIVE_TO_CLUSTER"}.issubset(opportunity.claims):
             raise ContractError("pre-existing and exclusive opportunity claims are required")
-        resources_by_cluster[cluster.interference_cluster_id] = set(membership.resource_ids) | set(opportunity.resource_ids)
+        declared_resources = set(membership.resource_ids) | set(opportunity.resource_ids)
+        if declared_resources != set(derived_by_members[cluster.member_service_unit_ids].resource_ids):
+            raise ContractError("signed resource inventory does not match the DGP-derived cluster resource inventory")
+        resources_by_cluster[cluster.interference_cluster_id] = set(
+            derived_by_members[cluster.member_service_unit_ids].interference_resource_ids
+        )
         checked.extend((membership.ref, opportunity.ref))
         if len(cluster.member_service_unit_ids) == 1:
             ref, sha = cluster.singleton_non_rivality_evidence_ref, cluster.singleton_non_rivality_evidence_sha256
@@ -425,6 +455,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
         raise ContractError("cross-cluster evidence does not bind the exact resource-allocation manifest")
     if isolation.q_x_support_sha256 != roster.q_x_support_sha256:
         raise ContractError("cross-cluster evidence does not bind the exact q_X support digest")
+    if isolation.dgp_graph_manifest_sha256 != roster.dgp_graph_manifest_sha256:
+        raise ContractError("cross-cluster evidence does not bind the exact DGP graph manifest digest")
     if not {"NO_CROSS_CLUSTER_INTERFERENCE", "RESOURCE_ALLOCATION_INVARIANT"}.issubset(isolation.claims):
         raise ContractError("cross-cluster isolation claims are incomplete")
     if set(isolation.service_unit_ids) != set(roster.service_unit_ids):
@@ -437,5 +469,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
             if resources_by_cluster[left] & resources_by_cluster[right]:
                 raise ContractError(f"mutable/rival resources cross cluster boundary: {left} / {right}")
     checked.append(isolation.ref)
-    return IsolationVerificationReport("ESTABLISHED", tuple(sorted(set(checked))),
-        len(roster.clusters), ())
+    return IsolationVerificationReport(
+        "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED",
+        tuple(sorted(set(checked))), len(roster.clusters), (),
+        "DGP_DECLARED_GRAPH_PLUS_AUTHENTICATED_DECLARATIONS_ONLY; GENERATOR_HARNESS_FIDELITY_NOT_ESTABLISHED",
+    )
