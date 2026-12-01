@@ -1,0 +1,339 @@
+"""Single-entry orchestration for the direct-Z_T C10-S experiment.
+
+The potential-outcome chain is composed from explicit inputs. Assignment
+materialization remains a separate explicit operation; importing or calling
+the potential-chain runner never draws assignments or performs calibration.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Mapping, Sequence
+
+from c10s_synthetic_components import (
+    ContractError, D2PotentialStage, D2ReachGenerationConfig, EvidenceStateSnapshot,
+    EventHistory, FunctionalState, IntervalGrid, StructuralRoute, StructuralSnapshot,
+    SyntheticWorldBundle, TransformationalStateSnapshot,
+)
+from c10s_direct_zt_pipeline import (
+    DirectZTAccessibilityPairResult, DirectZTClusterAssignment,
+    DirectZTDeploymentGenerationConfig, DirectZTDesignContract,
+    DirectZTReachPotential, DirectZTStructuralPotential,
+    DirectZTTrajectoryGenerationConfig, DirectZTTrajectoryPotential,
+    build_direct_zt_potential_key, build_direct_zt_post_structural_snapshot,
+    evaluate_direct_zt_accessibility_pair, evaluate_direct_zt_reach,
+    evaluate_direct_zt_structural_potential, evaluate_direct_zt_trajectory,
+    generate_direct_zt_deployment_cluster_potentials,
+)
+from c10s_direct_zt_dgp_sources import (
+    DirectZTSourceConfiguration, DirectZTSourceMaterialization,
+    DirectZTRosterBuildResult, build_direct_zt_cluster_roster,
+    materialize_direct_zt_sources,
+)
+from c10s_functional_history import (
+    FunctionalHistoryDGPConfig, generate_direct_zt_event_history_potentials,
+)
+from c10s_direct_zt_value_bridge import (
+    DirectZTAttributionBridgeResult, DirectZTValueTruthBundle,
+    compute_direct_zt_vcont_truth, evaluate_direct_zt_value_attribution,
+)
+from c10s_direct_zt_qx_weighting import (
+    build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
+    project_direct_zt_assigned_interval_s3_observations,
+)
+from c10s_direct_zt_estimator import (
+    DirectZTHTEstimate, DirectZTObservedClusterContribution,
+    estimate_direct_zt_theta_t_ht,
+)
+from theta_a_interval_observation import IntervalMonitorConfig, IntervalS3Observation
+
+
+@dataclass(frozen=True)
+class DirectZTExperimentPlan:
+    """All design, DGP, evidence and measurement inputs are explicit."""
+
+    world: SyntheticWorldBundle
+    design: DirectZTDesignContract
+    source_configuration: DirectZTSourceConfiguration
+    issuer_id: str
+    issuer_hmac_key: bytes
+    evidence_issued_at: str
+    evidence_valid_until: str
+    evidence_as_of: datetime
+    target_state_by_unit: Mapping[str, str]
+    common_r_fingerprint_by_unit: Mapping[str, str]
+    transformational_baseline_by_unit_arm: Mapping[tuple[str, int], TransformationalStateSnapshot]
+    structural_baseline_by_unit_arm: Mapping[tuple[str, int], StructuralSnapshot]
+    evidence_snapshot_by_unit_arm: Mapping[tuple[str, int], EvidenceStateSnapshot]
+    routes: tuple[StructuralRoute, ...]
+    reach_config: D2ReachGenerationConfig
+    trajectory_config: DirectZTTrajectoryGenerationConfig
+    trajectory_seed_commitment_sha256: str
+    deployment_config: DirectZTDeploymentGenerationConfig
+    deployment_seed_commitment_sha256: str
+    enabled_state_by_unit: Mapping[str, bool]
+    enabled_state_source_ref_by_unit: Mapping[str, str]
+    enabled_state_sha256_by_unit: Mapping[str, str]
+    initial_functional_state_by_unit: Mapping[str, FunctionalState]
+    common_d2_stage_by_unit: Mapping[str, D2PotentialStage]
+    functional_history_config: FunctionalHistoryDGPConfig
+    interval_grid: IntervalGrid
+
+
+@dataclass(frozen=True)
+class DirectZTExperimentRun:
+    """Evaluator-side potential chain; truth remains separate from observed data."""
+
+    world: SyntheticWorldBundle
+    interval_grid: IntervalGrid
+    source_materialization: DirectZTSourceMaterialization
+    roster_build: DirectZTRosterBuildResult
+    accessibility_pairs_by_cluster: Mapping[str, DirectZTAccessibilityPairResult]
+    structural_potentials: Mapping[tuple[str, str, int], DirectZTStructuralPotential]
+    reach_potentials: Mapping[tuple[str, str, int, str], DirectZTReachPotential]
+    trajectories: Mapping[tuple[str, str, int, str], DirectZTTrajectoryPotential]
+    deployment_outcomes: Mapping[tuple[str, str, int], object]
+    event_histories: Mapping[tuple[str, str, int], EventHistory]
+    value_truth: DirectZTValueTruthBundle
+    attribution: DirectZTAttributionBridgeResult
+
+
+@dataclass(frozen=True)
+class DirectZTObservedRun:
+    """Observed-arm outputs; no evaluator truth or unassigned potential arm."""
+
+    observations_by_unit: Mapping[str, tuple[IntervalS3Observation, ...]]
+    weighted_cluster_contributions: tuple[DirectZTObservedClusterContribution, ...]
+    estimate: DirectZTHTEstimate
+
+
+def _exact_keys(mapping: Mapping, expected: set, label: str) -> None:
+    if set(mapping) != expected:
+        raise ContractError(f"{label} must cover the exact required support")
+
+
+def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExperimentRun:
+    """Run source/K1-K7/P_tau → ΔT_acc → Reach → trajectory → deployment
+    → EventHistory/B1 → q_X truth → attribution. No assignment draws occur.
+    """
+    world, design = plan.world, plan.design
+    design.validate()
+    plan.interval_grid.validate()
+    plan.reach_config.validate()
+    plan.trajectory_config.validate(plan.reach_config, design.design_id)
+    plan.deployment_config.validate()
+    plan.functional_history_config.validate(world)
+    if (design.design_id, design.design_version, design.universe_version) != (
+        plan.source_configuration.design_id,
+        plan.source_configuration.design_version,
+        plan.source_configuration.universe_version,
+    ):
+        raise ContractError("design identity differs from the frozen direct Z_T source configuration")
+    if set(design.u_tau) != {"TAU-FOCAL"}:
+        raise ContractError("current source adapter is frozen to U_tau={TAU-FOCAL}")
+
+    unit_ids = {unit.unit_id for unit in world.units}
+    pair_keys = {(unit_id, z_t) for unit_id in unit_ids for z_t in (0, 1)}
+    for mapping, expected, label in (
+        (plan.target_state_by_unit, unit_ids, "target-state map"),
+        (plan.common_r_fingerprint_by_unit, unit_ids, "R_common map"),
+        (plan.enabled_state_by_unit, unit_ids, "independent ENABLED map"),
+        (plan.enabled_state_source_ref_by_unit, unit_ids, "ENABLED source map"),
+        (plan.enabled_state_sha256_by_unit, unit_ids, "ENABLED digest map"),
+        (plan.initial_functional_state_by_unit, unit_ids, "initial FunctionalState map"),
+        (plan.common_d2_stage_by_unit, unit_ids, "common D2 background map"),
+        (plan.transformational_baseline_by_unit_arm, pair_keys, "transformational baselines"),
+        (plan.structural_baseline_by_unit_arm, pair_keys, "structural baselines"),
+        (plan.evidence_snapshot_by_unit_arm, pair_keys, "evidence snapshots"),
+    ):
+        _exact_keys(mapping, expected, label)
+    if set(plan.reach_config.target_states) != set(plan.target_state_by_unit.values()):
+        raise ContractError("Reach target universe differs from the exact per-unit target map")
+    if any(type(value) is not bool for value in plan.enabled_state_by_unit.values()):
+        raise ContractError("independent ENABLED state must be explicit Boolean for every unit")
+    for unit_id, state in plan.initial_functional_state_by_unit.items():
+        state.validate()
+        if (state.profile_config_id, state.profile_config_version) != (
+            plan.functional_history_config.profile_config_id,
+            plan.functional_history_config.profile_config_version,
+        ):
+            raise ContractError("initial PROFILE identity differs from functional-history configuration")
+    for unit_id, stage in plan.common_d2_stage_by_unit.items():
+        if stage.unit_id != unit_id:
+            raise ContractError("common D2 background identity differs from service-unit identity")
+
+    materialization = materialize_direct_zt_sources(world, plan.source_configuration)
+    roster_build = build_direct_zt_cluster_roster(
+        world, materialization, issuer_id=plan.issuer_id,
+        issuer_hmac_key=plan.issuer_hmac_key,
+        issued_at=plan.evidence_issued_at,
+        valid_until=plan.evidence_valid_until,
+        as_of=plan.evidence_as_of,
+    )
+    roster = roster_build.roster
+    if set(roster.service_unit_ids) != unit_ids:
+        raise ContractError("source-derived roster differs from exact q_X service-unit support")
+    cluster_by_id = {row.interference_cluster_id: row for row in roster.clusters}
+    unit_to_cluster = {
+        unit_id: cluster_id
+        for cluster_id, members in roster.cluster_members_by_id.items()
+        for unit_id in members
+    }
+    for cluster in cluster_by_id.values():
+        if len({plan.common_r_fingerprint_by_unit[u] for u in cluster.member_service_unit_ids}) != 1:
+            raise ContractError("members sharing one opportunity must share one R_common identity")
+
+    accessibility_pairs = {}
+    for cluster_id, cluster in sorted(cluster_by_id.items()):
+        accessibility_pairs[cluster_id] = evaluate_direct_zt_accessibility_pair(
+            design, cluster_roster=roster, interference_cluster_id=cluster_id,
+            invariant_k1_k6_evidence=materialization.k1_k6_for_cluster(cluster.opportunity_id),
+            k7_evidence_z_t0={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 0)]},
+            k7_evidence_z_t1={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 1)]},
+        )
+
+    structural, reach, trajectories = {}, {}, {}
+    for unit_id in sorted(unit_ids):
+        cluster_id = unit_to_cluster[unit_id]
+        pair = accessibility_pairs[cluster_id]
+        for z_t, accessibility in ((0, pair.z_t0), (1, pair.z_t1)):
+            key = build_direct_zt_potential_key(
+                design=design, cluster_roster=roster,
+                interference_cluster_id=cluster_id, service_unit_id=unit_id,
+                z_t=z_t, target_state=plan.target_state_by_unit[unit_id],
+                common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
+            )
+            structural_key = (cluster_id, unit_id, z_t)
+            evidence = plan.evidence_snapshot_by_unit_arm[(unit_id, z_t)]
+            structural[structural_key] = evaluate_direct_zt_structural_potential(
+                key, design, accessibility,
+                plan.transformational_baseline_by_unit_arm[(unit_id, z_t)],
+                post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:TRANSFORM-POST",
+                evidence_baseline=evidence, evidence_post=evidence,
+            )
+            post_snapshot = build_direct_zt_post_structural_snapshot(
+                plan.structural_baseline_by_unit_arm[(unit_id, z_t)],
+                design, accessibility, potential_key=key,
+                post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:STRUCT-POST",
+            )
+            target = plan.target_state_by_unit[unit_id]
+            reach_key = (cluster_id, unit_id, z_t, target)
+            reach[reach_key] = evaluate_direct_zt_reach(
+                key, post_snapshot, plan.routes,
+                enumeration_complete=True, search_truncated=False,
+                target_states=plan.reach_config.target_states,
+            )
+            trajectories[reach_key] = evaluate_direct_zt_trajectory(
+                key=key, reach_potential=reach[reach_key], snapshot=post_snapshot,
+                reach_config=plan.reach_config, trajectory_config=plan.trajectory_config,
+                seed_commitment_sha256=plan.trajectory_seed_commitment_sha256,
+            )
+
+    deployment = {}
+    for cluster_id, cluster in sorted(cluster_by_id.items()):
+        members = cluster.member_service_unit_ids
+        trajectories_for_cluster = {
+            (unit_id, z_t, plan.target_state_by_unit[unit_id]): trajectories[
+                (cluster_id, unit_id, z_t, plan.target_state_by_unit[unit_id])
+            ]
+            for unit_id in members for z_t in (0, 1)
+        }
+        deployment.update(generate_direct_zt_deployment_cluster_potentials(
+            design=design, cluster_roster=roster,
+            interference_cluster_id=cluster_id, member_service_unit_ids=members,
+            trajectory_target_state_by_unit={u: plan.target_state_by_unit[u] for u in members},
+            trajectories_by_unit_z_t_target=trajectories_for_cluster,
+            common_r_fingerprint_by_unit={u: plan.common_r_fingerprint_by_unit[u] for u in members},
+            enabled_state_by_unit={u: plan.enabled_state_by_unit[u] for u in members},
+            enabled_state_source_ref_by_unit={u: plan.enabled_state_source_ref_by_unit[u] for u in members},
+            enabled_state_sha256_by_unit={u: plan.enabled_state_sha256_by_unit[u] for u in members},
+            config=plan.deployment_config,
+            seed_commitment_sha256=plan.deployment_seed_commitment_sha256,
+        ))
+
+    initial_states = {
+        (unit_to_cluster[u], u, z_t): plan.initial_functional_state_by_unit[u]
+        for u in unit_ids for z_t in (0, 1)
+    }
+    common_r_by_cluster_unit = {
+        (unit_to_cluster[u], u): plan.common_r_fingerprint_by_unit[u] for u in unit_ids
+    }
+    histories = generate_direct_zt_event_history_potentials(
+        world, plan.functional_history_config, roster,
+        initial_state_by_cluster_unit_z_t=initial_states,
+        common_d2_stage_by_unit=dict(plan.common_d2_stage_by_unit),
+        common_r_fingerprint_by_cluster_unit=common_r_by_cluster_unit,
+        trajectories_by_cluster_unit_z_t_target=trajectories,
+        deployment_outcomes_by_cluster_unit_z_t=deployment,
+    )
+    truth = compute_direct_zt_vcont_truth(
+        design_id=design.design_id, design_version=design.design_version,
+        world=world, histories_by_cluster_unit_z_t=histories,
+        cluster_roster=roster,
+        common_r_fingerprint_by_cluster_unit=common_r_by_cluster_unit,
+        grid=plan.interval_grid,
+    )
+    attribution = evaluate_direct_zt_value_attribution(
+        design=design, truth_bundle=truth, world=world,
+        histories_by_cluster_unit_z_t=histories, cluster_roster=roster,
+        common_r_fingerprint_by_cluster_unit=common_r_by_cluster_unit,
+        grid=plan.interval_grid,
+        structural_potentials_by_cluster_unit_z_t=structural,
+        reach_potentials_by_cluster_unit_z_t_target=reach,
+        trajectories_by_cluster_unit_z_t_target=trajectories,
+        deployment_outcomes_by_cluster_unit_z_t=deployment,
+        common_d2_stage_by_unit=dict(plan.common_d2_stage_by_unit),
+        functional_rules=plan.functional_history_config.rules,
+    )
+    return DirectZTExperimentRun(
+        world, plan.interval_grid, materialization, roster_build,
+        accessibility_pairs, structural, reach, trajectories, deployment,
+        histories, truth, attribution,
+    )
+
+
+def estimate_direct_zt_observed_arm(
+    *,
+    experiment: DirectZTExperimentRun,
+    assignments: Sequence[DirectZTClusterAssignment],
+    monitor_config: IntervalMonitorConfig,
+    observation_seed_material: str,
+    weighting_provenance_ref: str,
+    observation_bundle_ref: str,
+) -> DirectZTObservedRun:
+    """Observed-only S3 → restricted q_X weighting → HT boundary.
+
+    Assignments are supplied by the caller. This function never generates
+    them and never passes the evaluator truth bundle to the HT estimator.
+    """
+    world, roster = experiment.world, experiment.roster_build.roster
+    roster.validate()
+    if (roster.world_id, roster.world_version) != (world.world_id, world.world_version):
+        raise ContractError("observed estimator world differs from the source-derived roster")
+    cluster_by_unit = {
+        unit_id: cluster_id
+        for cluster_id, members in roster.cluster_members_by_id.items()
+        for unit_id in members
+    }
+    qx_by_history = {row.history_ref: row.mass for row in world.q_x}
+    qx_mass_by_unit = {
+        unit.unit_id: qx_by_history[unit.d2_baseline.baseline_history_ref]
+        for unit in world.units
+    }
+    observations = project_direct_zt_assigned_interval_s3_observations(
+        histories_by_cluster_unit_z_t=dict(experiment.event_histories),
+        assignments=assignments, grid=experiment.interval_grid,
+        monitor_config=monitor_config,
+        observation_seed_material=observation_seed_material,
+    )
+    contributions = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
+        q_x_mass_by_unit=qx_mass_by_unit,
+        observations_by_unit=observations,
+        interference_cluster_id_by_unit=cluster_by_unit,
+        assignments=assignments, grid=experiment.interval_grid,
+        monitor_config=monitor_config,
+        weighting_provenance_ref=weighting_provenance_ref,
+        observation_bundle_ref=observation_bundle_ref,
+    )
+    estimate = estimate_direct_zt_theta_t_ht(contributions)
+    return DirectZTObservedRun(observations, contributions, estimate)
