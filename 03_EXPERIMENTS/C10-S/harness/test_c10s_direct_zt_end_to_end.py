@@ -87,6 +87,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.roster = DirectZTClusterRosterManifest(
             design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
             world_id=self.world.world_id, world_version=self.world.world_version,
+            dgp_id=self.world.dgp_id, dgp_version=self.world.dgp_version,
             service_unit_ids=self.member_ids, clusters=(cluster,),
             q_x_support_sha256=digest(tuple(sorted(
                 self.world.q_x, key=lambda row: row.history_ref,
