@@ -71,7 +71,7 @@ class DirectZTHTEstimate:
     theta_t_hat: float
     cluster_count: int
     service_unit_count: int
-    variance_status: str
+    inference_status: str
     input_boundary: str
     confidence_level: float
     ci_lower: float
@@ -90,7 +90,7 @@ def estimate_direct_zt_theta_t_ht(
     For cluster c, the supplied mass is Σ_{i∈c} q_i·V_CONT,i(obs). The q_X
     weighting component is a separate restricted boundary; q_i and q_c are
     never passed into this function. Variance remains open until the actual
-    cluster randomization/stratification scheme is frozen.
+    independent Bernoulli(0.5) cluster randomization is frozen.
     """
     if not records:
         raise ContractError("direct Z_T estimator requires at least one observed cluster contribution")
@@ -160,7 +160,7 @@ def estimate_direct_zt_theta_t_ht(
         theta_t_hat=estimate,
         cluster_count=len(records),
         service_unit_count=service_units,
-        variance_status="FINITE_SAMPLE_HOEFFDING_95_CI",
+        inference_status="FINITE_SAMPLE_HOEFFDING_95_CI",
         input_boundary="OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         confidence_level=confidence_level,
         ci_lower=ci_lower,
