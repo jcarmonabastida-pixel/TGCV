@@ -591,9 +591,22 @@ def evaluate_direct_zt_value_attribution(
                 raise ContractError("structural potential R_common identity differs from truth bundle")
             target_key = (cluster_id, unit_id, z_t, deployment[z_t].trajectory_target_state)
             reach_potential = reach_potentials_by_cluster_unit_z_t_target[target_key]
-            reach_potential.validate(structural[z_t].post)
+            reach_potential.validate(reach_potential.snapshot)
             if reach_potential.key != structural[z_t].key:
                 raise ContractError("Reach potential key differs from the direct structural potential")
+            if structural[z_t].accessibility.t_acc is None:
+                raise ContractError("unidentified P_tau membership cannot validate a downstream Reach snapshot")
+            reach_snapshot_atoms = {
+                row.transformation_id: row
+                for row in reach_potential.snapshot.transformations
+            }
+            expected_t_acc = set(structural[z_t].accessibility.t_acc)
+            for transformation_id in design.u_tau:
+                atom = reach_snapshot_atoms.get(transformation_id)
+                if atom is None or atom.accessible_state != (
+                    1 if transformation_id in expected_t_acc else 0
+                ):
+                    raise ContractError("Reach source snapshot does not materialize the exact P_tau-derived T_acc membership")
             reach_state = dict(reach_potential.reach.target_states)[deployment[z_t].trajectory_target_state]
             trajectory = trajectories_by_cluster_unit_z_t_target[target_key]
             trajectory.validate()

@@ -1244,10 +1244,14 @@ class DirectZTReachPotential:
     key: DirectZTPotentialKey
     snapshot_id: str
     reach: ReachabilityResult
+    snapshot: StructuralSnapshot
 
     def validate(self, snapshot: StructuralSnapshot) -> None:
         self.key.validate()
         snapshot.validate()
+        self.snapshot.validate()
+        if snapshot != self.snapshot:
+            raise ContractError("direct Z_T Reach validation snapshot differs from its retained source snapshot")
         if snapshot.potential_axis != "Z_T" or snapshot.potential_z != self.key.z_t:
             raise ContractError("direct Z_T Reach snapshot does not match its potential key")
         if snapshot.unit_id != self.key.service_unit_id or snapshot.snapshot_id != self.snapshot_id:
@@ -1279,7 +1283,7 @@ def evaluate_direct_zt_reach(
         snapshot, routes, enumeration_complete=enumeration_complete,
         search_truncated=search_truncated, target_states=target_states,
     )
-    potential = DirectZTReachPotential(key, snapshot.snapshot_id, result)
+    potential = DirectZTReachPotential(key, snapshot.snapshot_id, result, snapshot)
     potential.validate(snapshot)
     return potential
 
