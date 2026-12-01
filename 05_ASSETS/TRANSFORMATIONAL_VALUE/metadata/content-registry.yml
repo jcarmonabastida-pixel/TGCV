@@ -350,6 +350,10 @@ content:
       - TV-REF-007
       - TV-REF-008
       - TV-REF-009
+      - TV-REF-010
+      - TV-REF-011
+      - TV-REF-012
+      - TV-REF-013
 
   - content_id: TV-TERM-017
     content_type: glossary_entry
