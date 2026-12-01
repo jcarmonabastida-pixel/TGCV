@@ -303,3 +303,13 @@ This map does not:
 **Readiness decision: PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING.**
 
 The Core-level boundary and the broad systems-engineering foundation are available. The map now makes the section-level teaching claims and source roles explicit. Drafting remains blocked pending exact reference verification and targeted source work on social/organisational/institutional relations, knowledge/information conditions and complementarity. No Core amendment is needed or authorised.
+
+
+## 9. Targeted source-gap research update
+
+The targeted investigation is documented in [TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md](TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md). It registers TV-REF-010–013 and narrows the three priority gaps:
+- §4.3 is supported for structured data quality, not a general knowledge taxonomy.
+- §4.4 is supported for bounded organizational/interorganizational arrangements, not a universal social or institutional taxonomy.
+- §4.7 is supported for a cautious explanation of complementarity, not a universal or TGCV-specific law.
+
+Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. Exact INCOSE/NASA passage verification and glossary/diagram review remain.
