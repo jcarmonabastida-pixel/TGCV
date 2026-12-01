@@ -1,6 +1,7 @@
 """Unit tests for direct-Z_T identity, K1-K7 and structural projection."""
 from __future__ import annotations
 
+import hashlib
 import unittest
 from decimal import Decimal
 
@@ -18,6 +19,8 @@ from c10s_direct_zt_pipeline import (
     DirectZTDeploymentGenerationConfig,
     DirectZTPotentialKey,
     generate_direct_zt_deployment_cluster_potentials,
+    DirectZTRandomizationConfig,
+    generate_direct_zt_cluster_assignments,
     build_direct_zt_post_structural_snapshot,
     evaluate_direct_zt_accessibility,
     evaluate_direct_zt_accessibility_pair,
@@ -182,6 +185,74 @@ class DirectZTPipelineTests(unittest.TestCase):
                 ("SERVICE-1", "SERVICE-2"), 1, 1.0, "STRATUM-1", "d" * 64,
             ).validate()
 
+
+    def randomization_config(self, seed_material="ab" * 32, replicate_id="REP-1"):
+        return DirectZTRandomizationConfig(
+            design_id="DIRECT-ZT-001",
+            design_version="001",
+            replicate_id=replicate_id,
+            randomization_namespace="C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN",
+            seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed_material)).hexdigest(),
+            probability_by_cluster=(("CLUSTER-1", 0.5), ("CLUSTER-2", 0.7)),
+            stratum_by_cluster=(("CLUSTER-1", "STRATUM-A"), ("CLUSTER-2", "STRATUM-B")),
+        )
+
+    def test_cluster_randomizer_is_deterministic_and_domain_separated(self):
+        members = {
+            "CLUSTER-1": ("SERVICE-1", "SERVICE-2"),
+            "CLUSTER-2": ("SERVICE-3",),
+        }
+        seed = "ab" * 32
+        config = self.randomization_config(seed)
+        first = generate_direct_zt_cluster_assignments(
+            config=config, cluster_members_by_id=members, seed_material=seed,
+        )
+        replay = generate_direct_zt_cluster_assignments(
+            config=config, cluster_members_by_id=members, seed_material=seed,
+        )
+        self.assertEqual(first, replay)
+        self.assertEqual(tuple(row.interference_cluster_id for row in first), ("CLUSTER-1", "CLUSTER-2"))
+        self.assertEqual(first[0].member_service_unit_ids, ("SERVICE-1", "SERVICE-2"))
+        self.assertEqual(first[0].p_c, 0.5)
+        self.assertEqual(first[1].p_c, 0.7)
+        self.assertNotEqual(first[0].r_assign_fingerprint, first[1].r_assign_fingerprint)
+        self.assertTrue(all(row.z_t in (0, 1) for row in first))
+
+        other_replicate = generate_direct_zt_cluster_assignments(
+            config=self.randomization_config(seed, "REP-2"),
+            cluster_members_by_id=members, seed_material=seed,
+        )
+        self.assertNotEqual(
+            tuple(row.r_assign_fingerprint for row in first),
+            tuple(row.r_assign_fingerprint for row in other_replicate),
+        )
+
+    def test_cluster_randomizer_rejects_seed_or_roster_mismatch(self):
+        members = {"CLUSTER-1": ("SERVICE-1",), "CLUSTER-2": ("SERVICE-2",)}
+        config = self.randomization_config()
+        with self.assertRaises(ContractError):
+            generate_direct_zt_cluster_assignments(
+                config=config, cluster_members_by_id=members, seed_material="cd" * 32,
+            )
+        with self.assertRaises(ContractError):
+            generate_direct_zt_cluster_assignments(
+                config=config,
+                cluster_members_by_id={"CLUSTER-1": ("SERVICE-1", "SERVICE-2"),
+                                       "CLUSTER-2": ("SERVICE-2",)},
+                seed_material="ab" * 32,
+            )
+        with self.assertRaises(ContractError):
+            generate_direct_zt_cluster_assignments(
+                config=DirectZTRandomizationConfig(
+                    design_id="DIRECT-ZT-001", design_version="001",
+                    replicate_id="REP-1",
+                    randomization_namespace="C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN",
+                    seed_commitment_sha256=config.seed_commitment_sha256,
+                    probability_by_cluster=(("CLUSTER-1", 1.0), ("CLUSTER-2", 0.7)),
+                    stratum_by_cluster=(("CLUSTER-1", "STRATUM-A"), ("CLUSTER-2", "STRATUM-B")),
+                ),
+                cluster_members_by_id=members, seed_material="ab" * 32,
+            )
 
     def deployment_config(self, **overrides):
         values = dict(
