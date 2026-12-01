@@ -2,6 +2,8 @@ name: C10-S integrated synthetic contract suite
 
 on:
   push:
+    branches:
+      - research/c10-s-consolidation-draft
   workflow_dispatch:
 
 permissions:
