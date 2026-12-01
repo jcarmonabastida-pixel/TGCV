@@ -93,7 +93,67 @@ Given the shared TRUE conditions for candidate membership, target/package identi
 
 This table is an expected design contract, not an observed test result. In non-primary or incomplete-support histories, preserve FALSE/UNKNOWN condition-level evidence; do not force the expected result.
 
-## 4. Canonical diff and fail-closed rules
+## 4. Schema-only paired-potential record contract
+
+The following is a typed logical record contract, not executable JSON Schema or implementation code. It defines the minimum record nesting and prevents confusion between potential-arm identity and realized randomized assignment.
+
+```text
+DirectZTExperiment
+├── design_identity
+│   ├── world_id/version, dgp_id/version
+│   ├── intervention_id/version
+│   ├── tau_id/semantic_version, U_tau_id/version/members
+│   ├── predicate_id/version
+│   ├── B1_rules_version, interval_grid_id/version, observation_regime_id/version
+│   └── q_X_id/version/support_digest
+├── unit_baseline[unit_id]
+│   ├── baseline_history_ref
+│   ├── target/service/boundary identity
+│   ├── source_state, package identity/digest
+│   ├── K1..K6 invariant condition leaves + evidence refs
+│   ├── slot opportunity/owner/window/resource/toolchain manifest
+│   ├── service_enabled_process, request_process, admission_policy
+│   ├── q_i, R_common_fingerprint
+│   └── baseline_time, baseline_digest
+├── potential_pair[unit_id]
+│   ├── arm_0
+│   │   ├── potential_arm=0 (counterfactual version label)
+│   │   ├── C_deploy_slot=FALSE; entitlement_token=ABSENT
+│   │   ├── t_Z, t_P; K1..K6 copied from invariant baseline
+│   │   ├── P_tau leaf evidence/result/digest
+│   │   ├── derived T_acc membership/digest
+│   │   ├── Reach/Trajectory/EventHistory/B1/V_CONT potential references
+│   │   └── evaluator_only V_CONT_truth
+│   └── arm_1
+│       ├── potential_arm=1 (counterfactual version label)
+│       ├── C_deploy_slot=TRUE; entitlement_token=ISSUED
+│       ├── t_Z, t_P; K1..K6 copied from invariant baseline
+│       ├── P_tau leaf evidence/result/digest
+│       ├── derived T_acc membership/digest
+│       ├── Reach/Trajectory/EventHistory/B1/V_CONT potential references
+│       └── evaluator_only V_CONT_truth
+├── assignment_record[unit_id, replicate_id]
+│   ├── realized Z_T ∈ {0,1}
+│   ├── p_i=0.5, R_assign identity/digest
+│   └── observed_outcome_ref = potential_pair[unit_id].arm_Z_T
+└── evaluator_bundle
+    ├── theta_T_truth, q_X weights, paired-potential references
+    └── access_control = EVALUATOR_ONLY
+```
+
+Rules:
+1. `potential_arm` identifies one counterfactual intervention version; it is not the realized randomization draw. The separate `assignment_record` records which arm was randomized and which outcome is observed.
+2. Both potential arms are constructed for each target unit under the same baseline history and `R_common`; only the assigned entitlement condition differs at the structural intervention layer.
+3. K1–K6 are copied from the exact same pre-Z baseline record; K7 is the post-Z entitlement condition.
+4. `t_P` must satisfy `t_Z ≤ t_P < t_deployment_attempt`. P_tau reads K1–K6 plus K7's structural state/evidence, not the realized `Z_T` label.
+5. The derived `T_acc` membership is computed only from `U_tau) and P_tau. It is not written by assignment.
+6. Reach, trajectory, EventHistory, B1 and V_CONT are generated after the structural accessibility record; they may differ between potential arms but cannot feed back into P_tau.
+7. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
+8. The Evaluator may access both potential outcomes only after the Analyzer output is sealed; it computes `theta_T_truth` independently of `theta_T_hat`.
+
+This record contract must be reconciled with the field dictionary and functional-history adapter before schema freeze. No records are instantiated in this design step.
+
+## 5. Canonical diff and fail-closed rules
 
 The future schema validator must compare canonicalized paired records after excluding only:
 - the direct assignment coordinate `Z_T`;
@@ -112,7 +172,7 @@ A field difference in resources, credentials, permissions, support, opportunity 
 
 Do not remove the assigned entitlement coordinate from the audit trail merely because it is the intended treatment. Do not allow the validator to compare only a hand-selected subset while ignoring undeclared fields.
 
-## 5. First-stage and outcome gates
+## 6. First-stage and outcome gates
 
 The two-arm manifest is necessary but not sufficient. Before any scientific execution, the design must separately pass:
 
@@ -158,7 +218,7 @@ The two-arm manifest is necessary but not sufficient. Before any scientific exec
 
 If any of G1–G6 fails, do not report an isolated accessibility causal claim.
 
-## 6. Outcome interpretation matrix
+## 7. Outcome interpretation matrix
 
 | Result | Permitted interpretation |
 |---|---|
@@ -170,14 +230,14 @@ If any of G1–G6 fails, do not report an isolated accessibility causal claim.
 | Positivity/support/interference/evaluator failure | Not identified / fail closed |
 | V_CONT contrast positive but mapping to Value dimension unsupported | Outcome effect only; no Value attribution |
 
-## 7. Immediate next engineering task
+## 8. Immediate next engineering task
 
 Implementing the validator is not yet authorized by this draft. The next design operation is to reconcile every field in this manifest against the frozen source specifications and produce a **complete declared-field coverage report**: each required source field maps to an invariant, treatment, derived, downstream, or evaluator-only field. Any unmapped source field blocks the schema freeze.
 
 After that read-only reconciliation, present the exact proposed schema and validator contract for explicit implementation authorization. Do not generate DGP outcomes, calibration samples, assignments, rosters or scientific runs during schema validation.
 
-## 8. Authorization boundary
+## 9. Authorization boundary
 
 This is a research-branch design artifact only. It authorizes no code changes, test runs, DGP/data generation, calibration, assignments, seed/roster creation, workflow dispatch or scientific execution. It does not modify D2, `g_A`, B1, the integrated benchmark, historical `theta_A` identities, main or canonical governance artefacts.
 
-**Disposition:** `ISOLATED_ACCESSIBILITY_DESIGN_SELECTED / TWO_ARM_MANIFEST_SPECIFIED / P_TAU_POST_Z_PRE_ATTEMPT / CANONICAL_DIFF_NOT_EXECUTED / DESIGN_ONLY`.
+**Disposition:** `ISOLATED_ACCESSIBILITY_DESIGN_SELECTED / PAIRED_POTENTIAL_SCHEMA_SPECIFIED / P_TAU_POST_Z_PRE_ATTEMPT / CANONICAL_DIFF_NOT_EXECUTED / DESIGN_ONLY`.
