@@ -1,12 +1,14 @@
 """Direct cluster-randomized Z_T structural/accessibility pipeline.
 
-This module defines a distinct Z_T identity. It does not alias D2-Z or g_A,
-does not generate assignments, and does not run a scientific experiment.
+This module defines a distinct Z_T identity and an explicitly invoked,
+domain-separated cluster assignment materializer. Importing it creates no
+assignments and runs no scientific experiment. It does not alias D2-Z or g_A.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
+import hashlib
 import math
 import re
 from typing import Literal, Sequence
@@ -28,6 +30,7 @@ from c10s_synthetic_components import (
     TransformationalDelta,
     TransformationalDeltaEngine,
     TransformationalStateSnapshot,
+    digest,
     _dgp_uniform,
 )
 
@@ -64,6 +67,134 @@ class DirectZTClusterAssignment:
             raise ContractError("direct Z_T cluster assignment must be 0 or 1")
         if not math.isfinite(self.p_c) or not 0 < self.p_c < 1:
             raise ContractError("direct Z_T cluster assignment probability must satisfy 0 < p_c < 1")
+
+
+@dataclass(frozen=True)
+class DirectZTRandomizationConfig:
+    """Predeclared independent-Bernoulli cluster assignment design.
+
+    The seed material is supplied only to the materializer and is never copied
+    into assignment records. p_c is explicit for every cluster; no default,
+    quota balancing or post-hoc probability inference is permitted.
+    """
+
+    design_id: str
+    design_version: str
+    replicate_id: str
+    randomization_namespace: str
+    seed_commitment_sha256: str
+    probability_by_cluster: tuple[tuple[str, float], ...]
+    stratum_by_cluster: tuple[tuple[str, str], ...]
+
+    def validate(
+        self,
+        cluster_members_by_id: dict[str, tuple[str, ...]],
+        *,
+        seed_material: str,
+    ) -> None:
+        if not all((self.design_id, self.design_version, self.replicate_id)):
+            raise ContractError("direct Z_T randomization requires design and replicate identity")
+        expected_namespace = f"C10S-DIRECT-ZT:{self.design_id}:R_ASSIGN"
+        if self.randomization_namespace != expected_namespace:
+            raise ContractError("direct Z_T assignment requires a domain-separated R_assign namespace")
+        if not _is_sha256(self.seed_commitment_sha256):
+            raise ContractError("direct Z_T assignment requires a lowercase SHA-256 seed commitment")
+        if not _is_sha256(seed_material):
+            raise ContractError("direct Z_T seed material must be a 256-bit lowercase hexadecimal value")
+        observed_commitment = hashlib.sha256(bytes.fromhex(seed_material)).hexdigest()
+        if observed_commitment != self.seed_commitment_sha256:
+            raise ContractError("direct Z_T seed material does not match its precommitted SHA-256")
+        if not cluster_members_by_id:
+            raise ContractError("direct Z_T assignment requires a nonempty frozen cluster roster")
+        cluster_ids = set(cluster_members_by_id)
+        if any(not cluster_id for cluster_id in cluster_ids):
+            raise ContractError("direct Z_T cluster IDs must be nonempty")
+        seen_members: set[str] = set()
+        for cluster_id, members in cluster_members_by_id.items():
+            if (not members or tuple(sorted(set(members))) != members
+                    or any(not member for member in members)):
+                raise ContractError("cluster members must be nonempty, unique and canonically ordered")
+            if seen_members.intersection(members):
+                raise ContractError("a service unit cannot belong to multiple randomization clusters")
+            seen_members.update(members)
+        probabilities = dict(self.probability_by_cluster)
+        strata = dict(self.stratum_by_cluster)
+        if (len(probabilities) != len(self.probability_by_cluster)
+                or set(probabilities) != cluster_ids
+                or tuple(key for key, _ in self.probability_by_cluster)
+                    != tuple(sorted(cluster_ids))):
+            raise ContractError("p_c must be declared exactly once for every cluster in canonical order")
+        if (len(strata) != len(self.stratum_by_cluster)
+                or set(strata) != cluster_ids
+                or tuple(key for key, _ in self.stratum_by_cluster)
+                    != tuple(sorted(cluster_ids))):
+            raise ContractError("stratum identity must be declared exactly once for every cluster in canonical order")
+        if any(not math.isfinite(value) or not 0 < value < 1 for value in probabilities.values()):
+            raise ContractError("every positive-mass cluster requires a known assignment probability 0 < p_c < 1")
+        if any(not isinstance(value, str) or not value for value in strata.values()):
+            raise ContractError("every cluster requires an explicit randomization stratum label")
+
+
+def generate_direct_zt_cluster_assignments(
+    *,
+    config: DirectZTRandomizationConfig,
+    cluster_members_by_id: dict[str, tuple[str, ...]],
+    seed_material: str,
+) -> tuple[DirectZTClusterAssignment, ...]:
+    """Materialize one independent Bernoulli Z_T assignment per frozen cluster.
+
+    This is a technical assignment primitive, not an experiment runner. It
+    creates no roster, potential outcomes, observations or scientific result.
+    The caller must supply a predeclared cluster roster, p_c values and a seed
+    whose commitment was fixed before assignment.
+    """
+    config.validate(cluster_members_by_id, seed_material=seed_material)
+    probabilities = dict(config.probability_by_cluster)
+    strata = dict(config.stratum_by_cluster)
+    assignments = []
+    for cluster_id in sorted(cluster_members_by_id):
+        members = cluster_members_by_id[cluster_id]
+        p_c = probabilities[cluster_id]
+        stratum_id = strata[cluster_id]
+        draw = _dgp_uniform(
+            "TGCV-C10S-DIRECT-ZT-R-ASSIGN-v1",
+            config.randomization_namespace,
+            config.design_id,
+            config.design_version,
+            config.replicate_id,
+            cluster_id,
+            members,
+            seed_material,
+        )
+        z_t = 1 if draw < p_c else 0
+        fingerprint = digest((
+            "TGCV-C10S-DIRECT-ZT-R-ASSIGN-RECORD-v1",
+            config.randomization_namespace,
+            config.design_id,
+            config.design_version,
+            config.replicate_id,
+            cluster_id,
+            members,
+            p_c,
+            stratum_id,
+            config.seed_commitment_sha256,
+            draw,
+            z_t,
+        ))
+        assignment = DirectZTClusterAssignment(
+            design_id=config.design_id,
+            design_version=config.design_version,
+            replicate_id=config.replicate_id,
+            interference_cluster_id=cluster_id,
+            member_service_unit_ids=members,
+            z_t=z_t,
+            p_c=p_c,
+            stratum_id=stratum_id,
+            r_assign_fingerprint=fingerprint,
+        )
+        assignment.validate()
+        assignments.append(assignment)
+    return tuple(assignments)
 
 
 PTAU_BASELINE_CONDITION_IDS = ("K1", "K2", "K3", "K4", "K5", "K6")
