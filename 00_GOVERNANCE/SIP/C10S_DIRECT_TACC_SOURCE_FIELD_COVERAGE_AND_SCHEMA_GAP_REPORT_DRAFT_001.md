@@ -450,3 +450,49 @@ The naming/ownership collisions and manifest schema asymmetry are now reconciled
 **Disposition:** `FIELD_COLLISIONS_RECONCILED_DESIGN_LEVEL / MANIFEST_ALIGNED_TO_FIELD_DICTIONARY / DIRECT_ZT_SOURCE_INTERFACE_BLOCKED / NONRIVALITY_UNVERIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this reconciliation.
+
+
+## 14. Direct-Z_T structural/Reach interface disposition
+
+The source-mapping audit §10 now records the minimal non-relabelled interface design. It is the controlling design proposal for the next implementation-boundary review.
+
+### 14.1 Confirmed source findings
+
+- `StructuralReachabilityEngine.evaluate` uses the validated snapshot surface (`validate`, snapshot identity, transformation rows, horizon and catalog completeness); its route kernel does not inspect the legacy `potential_axis`.
+- The current `StructuralSnapshot` and `TransformationalStateSnapshot` validators still admit only `Z/G_A`. They remain unchanged and must not be bypassed by relabelling.
+- The existing `TransformationalDeltaEngine` computes broad U/R/C/X structural differences, not direct `T_acc) membership change. It must not be used as the direct accessibility first-stage adjudicator.
+- D2 and factorial trajectory outputs have legacy-specific potential keys and random-generation paths; they are not direct-Z_T generators. Reuse is conditional on a direct-key wrapper and explicit paired `R_common) variates.
+- Generic EventHistory materialization accepts an explicit potential ID and supplied functional transitions; the direct mechanism/rule remains absent.
+- Current interval adjudication is binary under complete histories and does not provide the full UNKNOWN/bounds contract.
+
+### 14.2 Proposed interface and derivation
+
+- Introduce `DirectZTPotentialKey`, `DirectZTUnitBaseline`, `DirectZTArmStructuralState`, `DirectZTPredicateResult` and `DirectZTAccessibilityPotential` as separate versioned contracts.
+- Derive `T_acc) membership solely from independent tri-state `P_tau) over the frozen candidate and evidence-bearing structural fields.
+- Derive `ΔT_acc) by comparing the two predicate-backed membership results. Do not equate a change in the C entitlement atom with a change in `T_acc).
+- Provide a `DirectZTReachInput` Protocol implementing the small input surface used by the existing Reach kernel. Preserve the direct key in a wrapper around `ReachabilityResult`; leave legacy snapshot validators unchanged.
+- Create a direct trajectory potential wrapper and adapter that receives explicit common random variates keyed independently of `potential_arm); do not relabel D2/g_A trajectories.
+- Feed only downstream provenance-bearing deployment/controller events into the generic EventHistory materializer. A successful Reach/trajectory is not itself proof of installation or activation.
+
+### 14.3 Causal interpretation safeguard
+
+D5.2-S permits the randomized structural intervention to identify its total effect without an additional mediation estimator, but does not automatically make every treatment effect an accessibility effect. The interpretation of `theta_T(q_X)` as a structural accessibility contribution to the bounded `V_CONT) Value dimension remains conditional on independently reconstructed `ΔT_acc` and a successful audit of every material intervention component/residual direct path. Otherwise report only the entitlement-package ITT or leave isolated attribution unidentified.
+
+### 14.4 Coverage status
+
+| Component | Status |
+|---|---|
+| Direct identity/potential pair | DESIGN PROPOSED; not typed in code |
+| Independent P_tau and evidence verifier | NOT IMPLEMENTED |
+| T_acc/ΔT_acc derivation | RULE SPECIFIED; not implemented |
+| Reach kernel | LOW-LEVEL REUSE FEASIBLE VIA NEW PROTOCOL; not implemented |
+| Trajectory kernel | REUSE CONDITIONAL ON COMMON-R ADAPTER; not implemented |
+| EventHistory | GENERIC MATERIALIZER REUSABLE; direct mechanism absent |
+| V_CONT UNKNOWN/bounds | NOT IMPLEMENTED |
+| D5.2-S attribution | CONDITIONAL; residual-path audit open |
+
+**Next operation:** complete the direct paired-potential/predicate schema and material-path closure against the opportunity/token evidence. Do not start implementation or run technical/scientific workflows without the corresponding separate authorization.
+
+**Disposition:** `DIRECT_ZT_REACH_INTERFACE_DESIGN_RECORDED / SOURCE_COVERAGE_NOT_PASS / D5_2_S_ATTRIBUTION_CONDITIONAL / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
