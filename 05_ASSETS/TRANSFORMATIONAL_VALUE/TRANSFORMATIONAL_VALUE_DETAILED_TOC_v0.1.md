@@ -591,12 +591,22 @@ The chapter should:
 The combined placement is an editorial choice for conceptual coherence; it must not imply equal scientific or methodological maturity, nor make IVS a mandatory VALUE artefact or gate.
 
 
+
+### SR-07 — Part III scope
+
+**Decision: retain a Part III in the main book for the principles and system-level implications of value construction, but do not turn it into an exhaustive institutional governance manual.**
+
+The book should cover governance principles, responsibilities, coordination among actors, collective learning and conditions for sustaining value construction. Detailed procedures, organisational structures, decision mechanisms, operating rules and participation models that require independent maintenance may be developed in a separate governance guide.
+
+Community and standardisation should be described as possible routes for future evolution and adoption, not as existing institutional capabilities or guaranteed outcomes. The text must not imply that a formal community, governance body or standard already exists unless independently established.
+
+
 ### Review state after these decisions
 
-- Resolved: 6 of 10 structural questions.
-- Open: questions 7–10.
+- Resolved: 7 of 10 structural questions.
+- Open: questions 8–10.
 - Not yet approved: the complete detailed table of contents.
-- Next action: continue with structural question 7, then review source dependencies and content gaps after all ten questions have been addressed.
+- Next action: continue with structural question 8, then review source dependencies and content gaps after all ten questions have been addressed.
 
 ## 7. Recommended next review sequence
 
@@ -640,3 +650,5 @@ A review record documents findings and decisions; it does not replace the chapte
 - **v0.8 — 2026-12-01:** Recorded owner decision SR-05: evidence is addressed in every VALUE phase, with Chapter 13 retained as a concise cross-cutting integration chapter.
 
 - **v0.9 — 2026-12-01:** Recorded owner decision SR-06: retain a combined CCV/IVS chapter while explicitly distinguishing their roles, maturity and the non-mandatory exploratory status of IVS.
+
+- **v0.6 — 2026-12-01:** Recorded owner decision SR-07: retain a principles-led Part III; reserve detailed operational governance for a separately maintained guide; describe community and standardisation as potential future developments only.
