@@ -1,6 +1,6 @@
 # C10-S — Direct Z_T Need_preZ and Gate 154 Value-Scope Reconciliation (Draft 001)
 
-**Status:** HISTORICAL RECONCILIATION — SEMANTICS PRESERVED / VALUE ATTRIBUTION SCOPE CONDITIONAL / NO IMPLEMENTATION OR EXECUTION  
+**Status:** USER-ACCEPTED DESIGN DIRECTION — TWO-LAYER REPORTING / FORMAL GOVERNANCE RECONCILIATION PENDING / NO IMPLEMENTATION OR EXECUTION  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Sources:** DEC-C10-095…103; Gate 128 acceptance; Gate 131; Gate 154; direct-Z_T transformation/assignment/measurement drafts.  
@@ -118,23 +118,23 @@ This table follows the existing definition of Need as objective membership, not 
 - **Do not filter the primary q_X estimator to Need=1.** DEC-C10-095/096/103 explicitly separate the Need validation census from causal population/eligibility. A Need-restricted contrast would be a different estimand and cannot silently replace `theta_T(q_X)`.
 - **Do not call the all-unit mean a Value effect merely because V_CONT is named a Value dimension.** DEC-C10-099 anchors it to the baseline B1 objective; Gate 128 accepts only the bounded ordinal rule; Gate 154 narrows the measured temporal component to admission behaviour and excludes PROFILE exposure from the current V_CONT score.
 
-### 7.4 Recommended two-layer reporting contract
+### 7.4 User-accepted two-layer reporting contract
 
-Subject to explicit acceptance, the most defensible route is:
+The user explicitly accepted this two-layer design direction on 2026-12-01. This acceptance authorizes its use as the working design criterion on the research branch; it does not amend DEC-C10-095…103, authorize a new estimand under those decisions, or authorize implementation or scientific execution. The most defensible route is:
 
 **Layer A — primary causal result (unchanged):**
 - retain the all-unit `theta_T(q_X)` estimator and q_X population;
 - report the causal effect on V_CONT for the complete target population;
 - never condition this estimator on Need truth, observed Need, E1/E2, installation, activation, Reach or trajectory.
 
-**Layer B — separate, pre-specified value-relevance analysis (new estimand; requires approval):**
+**Layer B — separate, pre-specified value-relevance analysis (new estimand; formal governance amendment still required):**
 - preserve the complete Need validation census and report counts/coverage for truth `1/0/?` separately;
 - define a distinct purpose-aligned target/estimand for the baseline-purpose stratum `Need_preZ=1`, with its own ex-ante q_X^+ weights, support and identification statement; do not derive it by post-hoc dropping rows from the primary estimator;
 - report `Need_preZ=0` as outside the focal baseline-purpose interpretation, not as negative value;
 - report `Need_preZ=?` as value-relevance indeterminate, with no imputation;
 - do not create an aggregate "Value effect across mixed Need states" unless a separate normative aggregation rule is explicitly accepted in advance.
 
-The purpose-aligned estimand is not approved by DEC-C10-103 and is not authorized by this draft. It would require an explicit design decision, exact population/weighting contract and proof that the target definition does not violate the accepted no-post-hoc-selection rules. If the project does not want a second estimand, the conservative alternative is to retain Layer A only and state that the Value interpretation is conditional on Need_preZ support, without making a population-wide Value-attribution claim.
+The user has accepted the two-layer direction, including the need for a separate purpose-aligned analysis. However, the purpose-aligned estimand is not approved by DEC-C10-103, and this chat acceptance does not amend that accepted Decision Record. Before implementing or executing Layer B, a formal research-branch Decision Record/amendment must specify its target population, ex-ante q_X^+ weights, identification/support requirements, multiplicity/reporting rules, and demonstrate compatibility with DEC-C10-095…103. In particular, it must resolve how a pre-treatment Need-defined target can be used for a distinct estimand without treating Need as a causal eligibility rule, covariate or mediator under the existing contracts. If the project does not want a second estimand, the conservative alternative is to retain Layer A only and state that the Value interpretation is conditional on Need_preZ support, without making a population-wide Value-attribution claim.
 
 ### 7.5 Gate 154 scope carried into every report
 
@@ -150,7 +150,7 @@ Do not hold up the technical first-stage/diff validator on this interpretation q
 - the validator can establish whether the randomized structural intervention really isolates the accessibility change;
 - the Need/value-relevance decision determines which bounded normative conclusion may be drawn from a causal V_CONT effect.
 
-**Proposed disposition:** `PRIMARY_ALL_UNIT_VCONT_ESTIMAND_PRESERVED / NEED_PREZ_NOT_PRIMARY_ELIGIBILITY_OR_ADJUSTMENT / VALUE_RELEVANCE_REQUIRES_SEPARATE_PRE_SPECIFIED_RULE / GATE154_ADMISSION_ONLY_SCOPE / NO_VALUE_CLAIM_UNTIL_GATE_ACCEPTED`.
+**User-accepted working disposition:** `TWO_LAYER_REPORTING_DIRECTION_ACCEPTED / PRIMARY_ALL_UNIT_THETA_T_UNCHANGED / PURPOSE_ALIGNED_LAYER_B_REQUIRES_FORMAL_DECISION_AND_QX_PLUS_CONTRACT / NEED_PREZ_NOT_PRIMARY_ELIGIBILITY_OR_ADJUSTMENT / GATE154_ADMISSION_ONLY_SCOPE / NO_UNBOUNDED_VALUE_CLAIM`.
 
 No code, schema, roster, truth, evidence, data, calibration or execution is authorized by this proposal.
 
@@ -165,4 +165,4 @@ This is a research-branch historical reconciliation only. It does not modify DEC
 `main_write_authorized=false`  
 `claim_promotion_authorized=false`
 
-**Disposition:** `NEED_PREZ_SEMANTICS_REUSE_REQUIRED / GATE154_VCONT_SCOPE_BOUND / VALUE_RELEVANCE_MAPPING_OPEN / DIRECT_ZT_THETA_T_DESIGN_REMAINS_DESIGN_ONLY`.
+**Disposition:** `USER_ACCEPTED_TWO_LAYER_DESIGN_DIRECTION / LAYER_A_PRIMARY_ESTIMAND_PRESERVED / LAYER_B_FORMAL_GOVERNANCE_AMENDMENT_REQUIRED / GATE154_VCONT_SCOPE_BOUND / DIRECT_ZT_THETA_T_DESIGN_REMAINS_DESIGN_ONLY`.
