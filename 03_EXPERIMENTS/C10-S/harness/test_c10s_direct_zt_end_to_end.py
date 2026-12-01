@@ -55,7 +55,7 @@ from c10s_direct_zt_dgp_sources import (
     DirectZTSourceCoverage, DirectZTSourceConfiguration,
     direct_zt_generator_dependency_fingerprint,
 )
-from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, estimate_direct_zt_observed_arm
+from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, materialize_direct_zt_assignments, estimate_direct_zt_observed_arm
 
 
 class DirectZTEndToEndCausalChainTests(unittest.TestCase):
@@ -679,14 +679,11 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             probability_by_cluster=((cluster.interference_cluster_id, 0.5),),
             stratum_by_cluster=((cluster.interference_cluster_id, "STRATUM-ORCH"),),
         )
-        assignments = generate_direct_zt_cluster_assignments(
-            config=randomization, cluster_roster=experiment.roster_build.roster,
+        assignments = materialize_direct_zt_assignments(
+            experiment=experiment, randomization_config=randomization,
             seed_material=seed_material,
-            isolation_evidence_by_ref=dict(experiment.roster_build.evidence_by_ref),
-            trusted_isolation_issuers=dict(experiment.roster_build.trusted_issuers),
             issuer_hmac_keys={plan.issuer_id: plan.issuer_hmac_key},
-            isolation_verification_time=plan.evidence_as_of,
-            dgp_graph_manifest=experiment.source_materialization.graph,
+            verification_time=plan.evidence_as_of,
         )
         kernel_rows = {}
         for history in experiment.event_histories.values():
