@@ -96,16 +96,11 @@ El apartado se ocupa de la evaluación de condiciones de admisibilidad. No decid
 
 Una vez delimitado el papel de las condiciones, el análisis debe examinar **cómo se reúnen y se hacen disponibles las contribuciones que una transformación requiere**. En muchos casos, estas contribuciones no están concentradas en un único componente: pueden distribuirse entre equipos, personas, funciones, instalaciones, servicios y sistemas externos. Por eso, identificar recursos o atribuir una capacidad al sistema no basta para concluir que una transformación es accesible.
 
-### Distinciones necesarias para el análisis
+### Recuperar los conceptos ya introducidos
 
-En este apartado utilizaremos cuatro distinciones de trabajo:
+Los **recursos** y la **disponibilidad efectiva** ya se explicaron en [§1.4, «Actores, capacidades, recursos y dependencias»](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md) y se retomaron desde la perspectiva de la accesibilidad en [§3.4, «Capacidad, recursos, conocimiento y preparación operativa»](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md). No repetiremos aquí esas explicaciones. La **capacidad del sistema** y la **dependencia** cuentan además con [entradas específicas en el glosario](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/capacidad-del-sistema.md) y [en el glosario](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/dependencia.md), respectivamente, cuya primera explicación en el libro se encuentra también en §1.4.
 
-- **Recurso:** elemento material o inmaterial disponible para el sistema, o que este puede potencialmente movilizar para contribuir a una transformación.
-- **Capacidad del sistema:** aptitud del sistema, considerado dentro de un límite y una configuración determinados, para realizar una transformación. Esta formulación sitúa el término en el análisis de accesibilidad; no sustituye la definición canónica del glosario ni permite inferir la capacidad del sistema a partir de la de un componente.
-- **Disponibilidad efectiva:** posibilidad de utilizar un recurso o movilizar una capacidad en el caso concreto, atendiendo a su acceso, asignación, estado, compatibilidad, oportunidad y condiciones de uso.
-- **Dependencia:** relación de dependencia por la que una transformación, función o capacidad requiere la contribución de otro elemento, función, actor o sistema. Puede ser interna o atravesar el límite del sistema considerado; su carácter indispensable debe comprobarse en cada caso.
-
-Estas formulaciones hacen explícito cómo se emplean los conceptos en el análisis de este capítulo. No crean una taxonomía formal nueva ni modifican las definiciones canónicas ya registradas.
+En esta sección utilizamos esos conceptos para examinar una cuestión más concreta: qué contribución aporta cada recurso, capacidad o dependencia a la transformación considerada, bajo qué condiciones puede movilizarse y qué evidencia permite establecer su disponibilidad. La comprobación puede atender al acceso, la asignación, el estado, la compatibilidad, la oportunidad temporal y las condiciones de uso. Estas son dimensiones de análisis para el caso, no una nueva definición ni una escala universal.
 
 ### De la existencia a la contribución disponible
 
