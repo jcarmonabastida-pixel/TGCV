@@ -1,7 +1,7 @@
 # TGCV — Learning Publishing and Release Contract
 
 **Identifier:** TGCV-WEB-LEARNING-PUB-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-01  
 **Status:** FRAMEWORK-NEUTRAL PUBLISHING DESIGN — WORKING SPECIFICATION  
 **Branch:** `strategy/tgcv-web-master`  
