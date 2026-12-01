@@ -377,7 +377,13 @@ PTAU_BASELINE_CONDITION_IDS = ("K1", "K2", "K3", "K4", "K5", "K6")
 
 @dataclass(frozen=True)
 class DirectZTDesignContract:
-    """Frozen scope inputs for an independently defined bounded U_tau and P_tau."""
+    """Frozen scope inputs for an independently defined bounded U_tau and P_tau.
+
+    K1-K6 are currently typed transport identifiers, not a substitute for the
+    canonical S/C/L field-source mapping. A DGP source adapter must bind each
+    leaf to its frozen semantic field, evidence source and evaluation time;
+    opaque IDs or digests alone do not establish that mapping.
+    """
 
     design_id: str
     design_version: str
@@ -440,7 +446,13 @@ class DirectZTConditionState:
 
 @dataclass(frozen=True)
 class DirectZTArmEntitlementEvidence:
-    """Evidence-backed K7 projection; the assignment label is not a predicate input."""
+    """Evidence-backed K7 projection; the assignment label is not a predicate input.
+
+    ``issuer_authorized`` means that the token issuer may issue this narrowly
+    scoped claim-entitlement token. It is not K4 installation authorization,
+    which remains an invariant K1-K6 condition with its own evidence source,
+    authority and installer consumer.
+    """
 
     design_id: str
     design_version: str
