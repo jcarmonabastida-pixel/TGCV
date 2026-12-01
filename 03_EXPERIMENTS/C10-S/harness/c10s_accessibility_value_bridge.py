@@ -224,7 +224,7 @@ def adjudicate_accessibility_to_vcont(
                         history_ok = False
                         break
                     steps = tuple((step.transformation_id, step.state_before,
-                                   step.state_after, step.success, step.duration)
+                                   step.state_after, step.executed_state, step.duration)
                                   for step in trajectory.executed_steps)
                     target_trajectory_signatures.append((
                         target_state, trajectory.reach_state, trajectory.selection_state,
