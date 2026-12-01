@@ -223,6 +223,7 @@ class DirectZTSourceCoverage:
 class DirectZTSourceConfiguration:
     design_id: str
     design_version: str
+    universe_version: str
     dgp_id: str
     dgp_version: str
     declared_at: str
@@ -240,8 +241,8 @@ class DirectZTSourceConfiguration:
         world.validate()
         if (self.dgp_id, self.dgp_version) != (world.dgp_id, world.dgp_version):
             raise ContractError("direct Z_T source configuration must bind the exact world DGP identity")
-        if not self.design_id or not self.design_version:
-            raise ContractError("direct Z_T source configuration requires frozen design identity")
+        if not self.design_id or not self.design_version or not self.universe_version:
+            raise ContractError("direct Z_T source configuration requires frozen design and universe identity")
         unit_ids = tuple(sorted(unit.unit_id for unit in world.units))
         source_ids = tuple(sorted(row.service_unit_id for row in self.unit_sources))
         if source_ids != unit_ids or len(source_ids) != len(set(source_ids)):
@@ -285,6 +286,7 @@ class DirectZTSourceMaterialization:
     q_x_support_sha256: str
     design_id: str
     design_version: str
+    universe_version: str
     baseline_sources: tuple[DirectZTUnitBaselineSource, ...]
     cluster_k1_k6_evidence: tuple[tuple[str, tuple[DirectZTConditionEvidence, ...]], ...]
     graph: DGPInterferenceGraphManifest
@@ -483,6 +485,7 @@ def materialize_direct_zt_sources(
         world_roster_sha256=world.roster_sha256,
         q_x_support_sha256=q_x_support_sha256,
         design_id=config.design_id, design_version=config.design_version,
+        universe_version=config.universe_version,
         baseline_sources=tuple(sorted(config.unit_sources, key=lambda row: row.service_unit_id)),
         cluster_k1_k6_evidence=tuple(cluster_evidence),
         graph=graph, partition=partition,
@@ -716,7 +719,7 @@ def build_direct_zt_cluster_roster(
             k7_by_cluster_arm[(cluster.interference_cluster_id, arm)].validate(
                 # K7 is generated from the same frozen design identity as the roster.
                 DirectZTDesignContract(
-                    roster.design_id, roster.design_version, "001",
+                    roster.design_id, roster.design_version, materialization.universe_version,
                     ("TAU-FOCAL",), PTAU_BASELINE_CONDITION_IDS,
                 ), cluster.interference_cluster_id, arm,
             )
