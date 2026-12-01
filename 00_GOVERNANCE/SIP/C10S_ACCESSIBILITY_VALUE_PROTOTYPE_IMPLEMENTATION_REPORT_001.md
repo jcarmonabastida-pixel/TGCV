@@ -147,3 +147,28 @@ Latest relevant source changes:
 - common-R mismatch negative control: `6c1cd31042289b219c619a653296e381917763ee`
 
 The established C10-S technical-validation workflow was restored from main in commit `0a8e6d18f9191e9c79dd871240b8ba288b747eb8`. No changes were made to main. No confirmatory assignment or scientific execution occurred.
+
+
+## 7. Same-history causal-linkage hardening (2026-12-01)
+
+A source review identified a material attribution gap: the previous bridge required some histories to show an accessibility-distribution change and some (not necessarily the same histories) to show a downstream trajectory-distribution change, while the VCONT contrast was aggregated across q_X histories. That could allow a positive aggregate policy contrast to be labelled accessibility-specific even when its non-zero history contributions did not share the declared accessibility/trajectory pathway.
+
+The bridge now applies a fail-closed history-level linkage rule:
+- every history with a non-zero evaluator VCONT policy contrast must also show both a g_A-induced accessible-U transformation distribution change and a downstream potential-trajectory distribution change;
+- at least one history must exhibit the linked accessibility/trajectory mechanism;
+- zero-effect cases remain classifiable as bounded zero only when the mechanism support itself is present;
+- the aggregate theta_A policy contrast is unchanged and remains the existing evaluator-only estimand;
+- the per-history attribution-support decisions are included in the deterministic result hash.
+
+The bridge also rejects a theta_A truth bundle whose world/DGP identity differs from the world carrying the accessibility bundle, even if the altered truth bundle has a self-consistent content hash.
+
+New source-level tests cover:
+- non-zero VCONT contrast outside same-history accessibility/trajectory support → linkage rejected;
+- zero VCONT contrast with mechanism support → linkage accepted for bounded zero adjudication;
+- cross-world/DGP truth-bundle identity mismatch → rejected.
+
+Relevant commits:
+- history-level bridge hardening: `69d0f4268c30019fe729fab483b511b1ad1440d7`
+- history-linkage and identity tests: `9f06af62b6089e4e963e6bbb1f5ce77686439b28`
+
+These changes are IMPLEMENTED IN SOURCE and tests are AUTHORED only. No Python compilation, focused test run, integration suite or replay has been executed. No workflow dispatch, scientific execution, confirmatory execution, main write or claim promotion occurred.
