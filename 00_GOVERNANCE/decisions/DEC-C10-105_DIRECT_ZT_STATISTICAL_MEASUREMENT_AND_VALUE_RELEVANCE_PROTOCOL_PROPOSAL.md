@@ -1,0 +1,163 @@
+# DEC-C10-105 — Direct Z_T statistical, measurement and Value-relevance protocol proposal
+
+**Status:** PROPOSAL ONLY / USER ACCEPTANCE REQUIRED / NOT DESIGN FREEZE  
+**Date:** 2026-12-01  
+**Branch:** `research/c10-s-accessibility-value-prototype`  
+**Scope:** Direct structural Z_T experiment only; no amendment to the legacy theta_A design  
+**Scientific status:** C09 bounded empirical causal support; C10 `ΔT_acc → ΔV` OPEN  
+**Authorization:** research-branch technical implementation/testing only; scientific calibration and execution NOT AUTHORIZED
+
+## 1. Purpose
+
+This proposal consolidates the direct-Z_T randomization/inference, temporal measurement, Need_preZ value-relevance and DGP parameterization choices. It is the formal acceptance point for the choices now represented by the research-branch implementation. It does not silently amend accepted historical decisions.
+
+The proposal is limited to the direct structural intervention on the claimability of the same pre-existing deployment opportunity for `TAU-FOCAL`. It does not generalize cluster randomization to all C10-S experiments.
+
+## 2. Direct-Z_T randomization unit
+
+### 2.1 Cluster specialization
+
+DEC-C10-103 prefers individual UE assignment only when material isolation is established. The implemented direct-Z_T design uses a shared deployment opportunity/slot. Service units sharing that mutable or rival opportunity therefore form one deployment-opportunity interference cluster and receive one common assignment.
+
+The proposal is to accept:
+- cluster as the randomization unit for this direct-Z_T design;
+- arbitrary interference within a cluster;
+- no interference between distinct clusters, subject to the pre-assignment evidence-backed U_G/resource/transmission/route audit;
+- the q_X-weighted service-unit population remains the target; the estimand is not converted into an unweighted cluster average.
+
+If the graph audit cannot establish cross-cluster isolation, the affected clusters must be merged or the analysis must abstain. A cluster-robust standard error does not repair assignment interference.
+
+### 2.2 Assignment mechanism
+
+Adopt independent Bernoulli(0.5) assignment at cluster level, with no stratification:
+- (p_c=0.5) for every positive-mass cluster;
+- stratum label `UNSTRATIFIED`;
+- `R_assign` domain-separated from `R_common` and trajectory/deployment streams;
+- assignment draws occur only after a separate scientific-execution authorization.
+
+This is a direct-Z_T specialization. It supersedes the earlier candidate-only status of symmetric 0.5 allocation for this design, if accepted.
+
+## 3. Primary estimand, estimator and uncertainty
+
+The primary target remains the all-unit, ex-ante fixed q_X effect:
+
+[
+\theta_T(q_X)=\sum_i q_i[V_{CONT,i}(1)-V_{CONT,i}(0)].
+]
+
+For each cluster (c), let (q_c=\sum_{i\in c}q_i) and (M_c=\sum_{i\in c}q_iV_{CONT,i}(Z_c)). The observed-data HT estimator is:
+
+[
+\widehat\theta_T(q_X)=\sum_c\left[
+\frac{Z_cM_c}{p_c}-\frac{(1-Z_c)M_c}{1-p_c}
+\right].
+]
+
+Accept the two-sided 95% finite-sample Hoeffding interval as the primary uncertainty procedure. For cluster outcomes bounded in [0,1]:
+
+[
+B=\sum_c\left(\frac{q_c}{p_c(1-p_c)}\right)^2,
+\quad
+r_{0.95}=\sqrt{\tfrac12\log(40)B},
+\quad
+CI_{0.95}=[\max(-1,\hat\theta-r),\min(1,\hat\theta+r)].
+]
+
+The restricted q_X component computes (B); the HT accumulator receives only the global range envelope and its provenance, not individual q_i/q_c values. This is a conservative concentration interval, not a variance estimate or a normal approximation. The primary result is positive/negative only when the interval excludes zero; otherwise it is inconclusive.
+
+**Open before calibration:** cluster count, q_X mass concentration, precision target, power/coverage operating characteristics, and replicate count. If the interval remains [-1,1], the design has not achieved informative inference, even if the software returns a point estimate.
+
+## 4. Temporal and measurement contract
+
+Accept the normalized synthetic time protocol already enforced in the integrated plan:
+
+| Item | Value |
+|---|---:|
+| t0 | 0 |
+| T* | 3 |
+| Δ | 1 synthetic time unit |
+| K | 3 |
+| opportunity | 1 |
+| claim/deployment attempt | 1.5 |
+| controller event | 2 |
+
+The intervals are [0,1), [1,2), [2,3], applying DEC-C10-104. No functional transition is generated after t=2. These values are synthetic clock coordinates, not physical duration claims.
+
+The primary point-analysis regime is `IDEAL_PERFECT_COMPLETE` S3, with zero observation/capture/ingestion lag, complete continuous event coverage and observed ENABLED/admission channels in every interval. This is an explicit measurement assumption, not empirical validation of S3.
+
+Imperfect, uncalibrated, missing, delayed, invalid, censored, lagged or unresolved S3 returns `MEASUREMENT_INDETERMINATE` and no point estimate. No absence-to-zero imputation is permitted. A calibrated imperfect-S3 estimator or informative bounds require a separate measurement decision and calibration.
+
+Gate 154 remains binding: V_CONT covers effective admission behaviour required by ENABLED; PROFILE exposure is outside the current temporal score. V_CONT is not the full B1 contract or total TGCV Value.
+
+## 5. Need_preZ and the two-layer reporting proposal
+
+The DEC-C10-095/096 truth mechanism is implemented as an evaluator-only census:
+- one explicit, versioned stipulation per package-bound B1/UE;
+- fixed strictly before Z_T;
+- explicit inclusion → 1; closed-scope explicit exclusion → 0; explicit semantic indeterminacy → ?;
+- no stochastic Need generator;
+- integrity/identity/materialization failures block the unit/package;
+- the complete applicable census must have truth=1 and truth=0 support;
+- Need does not alter q_X, assignment, primary estimator, P_tau or DGP outcome generation.
+
+The user has accepted the two-layer reporting direction. This proposal formalizes the separate secondary value-relevance estimand:
+
+[
+Q_+=\sum_iq_i\mathbb{1}(Need_{preZ,i}=1),
+\quad
+q_i^+=\frac{q_i\mathbb{1}(Need_{preZ,i}=1)}{Q_+},
+\quad
+\theta_T(q_X^+)=\sum_iq_i^+[V_{CONT,i}(1)-V_{CONT,i}(0)].
+]
+
+Rules:
+1. Layer A remains the primary all-unit (	heta_T(q_X)). It is never filtered, weighted or adjusted by Need.
+2. Layer B is a separate, secondary evaluator-side analysis over the pre-Z objective-membership subset. It does not replace Layer A and does not change assignment.
+3. The Analyzer receives neither Need truth nor its basis nor Need-derived weights. The evaluator may compute Layer B only after the observed Analyzer output and observation bundle are sealed and content-hash verified.
+4. Need=0 is not negative Value or harm; it means the focal baseline objective is outside that unit's declared purpose. Need=? remains indeterminate and is not imputed.
+5. The Layer-B result is only the causal effect on the Gate-154 admission-continuity dimension for the Need=1 target; it is not total/contextual Value, PROFILE continuity, welfare or net benefit.
+6. If (Q_+=0), Layer B is undefined/abstains; no post-hoc roster repair is allowed.
+
+This is a new secondary estimand and requires explicit acceptance as a specialization of DEC-C10-095/096/103. It is not yet implemented as an estimator.
+
+## 6. Scientific DGP parameterization
+
+The DGP parameterization is explicit and content-addressed. The manifest binds world/DGP/design, q_X, cluster roster, Need census, source/evidence cutoffs, target and structural baselines, evidence snapshots, Reach completeness/truncation, route catalog, trajectory settings, deployment settings, ENABLED/initial state, common D2, R_common, EventHistory rules, interval grid and seed commitments.
+
+The six deployment probabilities are separate parameters:
+- common exogenous attempt realization;
+- cluster-shared installation;
+- cluster-shared configuration;
+- cluster-shared activation;
+- cluster-shared controller operation;
+- per-unit controller error.
+
+Trajectory parameters separately specify target selection, route-selection weights, route execution and step execution. Every probability is explicit in [0,1]. Need_preZ is stipulation-based and never probabilistically generated. ENABLED and initial FunctionalState are independent, explicit pre-treatment inputs.
+
+The scenario envelope must include positive, null/no-attempt, null/no-Reach-or-trajectory, adverse controller, alternative/direct-path challenge, first-stage/support failure, co-intervention/interference failure and measurement-indeterminate cases. These are scenario roles, not an instruction to select parameters that guarantee a positive effect. The current software fixtures are not calibration evidence.
+
+**Open before calibration:** exact scientific parameter values and sensitivity grid, q_X target weights, cluster count, precision/power criteria, number of assignment replicates and resource/runtime profile. No empirical rates or prevalence are inferred from software fixtures.
+
+## 7. Implementation and validation status
+
+Research-branch implementation now contains:
+- finite-sample Hoeffding inference at the q_X/HT boundary;
+- pre-draw enforcement of Bernoulli(0.5), unstratified assignment;
+- frozen synthetic time grid and event schedule;
+- explicit measurement-indeterminate abstention and observation manifest;
+- reserved Need_preZ truth census and support checks;
+- content-addressed DGP parameterization manifest.
+
+The exact primary/replay technical test result must be linked after the latest run completes. These tests are software-contract validation only.
+
+## 8. Acceptance and execution boundary
+
+This proposal requires explicit user acceptance before it is treated as the operative scientific design. Acceptance would not itself authorize scientific calibration or execution. A later authorization must specify the scientific roster/replicate plan, calibrated DGP scenarios, precision/power acceptance criteria, resource budget and exact workflow dispatch.
+
+Until then:
+- `scientific_execution=false`;
+- `execution_authorized=false`;
+- no scientific roster or assignment bank;
+- no calibration data or confirmatory outcomes;
+- no main/RMA/Matrix/traceability/STATUS changes;
+- no claim promotion.
