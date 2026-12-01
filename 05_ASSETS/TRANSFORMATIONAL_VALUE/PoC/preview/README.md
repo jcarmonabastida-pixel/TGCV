@@ -1,8 +1,8 @@
 # Local Learning preview prototype
 
-**Status:** Initial scaffold; not yet executed or validated.  
-**Purpose:** Isolated, non-production experiment for the Chapter 3 bilingual publishing PoC.  
-**Candidate:** Astro + Starlight. This is not a production framework decision.
+**Status:** Existing scaffold extended for the integrated Chapters 1–3 preview; execution and visual validation remain pending.  
+**Purpose:** Isolated, non-production, non-public technical preview of the first three canonical chapters in Spanish and English.  
+**Candidate:** Existing Astro + Starlight scaffold. This is not a final production framework decision.
 
 ## Requirements
 
@@ -26,22 +26,28 @@ npm run build
 npm run preview
 ```
 
-The preview is local. Do not deploy it or publish its output. The generator maps the canonical `status: draft` metadata to Starlight `draft: true`; chapter pages should be available in development and excluded from production output.
+The preview is local. Do not deploy it or publish its output. The generator marks every generated manuscript/resource as a Starlight draft. This preview is for private inspection only and does not change canonical content status.
 
 ## Source-of-truth behaviour
 
-`scripts/prepare-content.mjs` reads the canonical Spanish and English Chapter 3 Markdown files and the paired TV-DIA-001 Mermaid sources from the repository. It creates generated Starlight pages under `src/content/docs/` and SVG diagram exports under `public/diagrams/`.
+scripts/prepare-content.mjs reads the six canonical Chapter 1–3 Markdown manuscripts from the repository. It also resolves the linked bilingual glossary entries, the bibliography appendices, the linked learning resources and the diagram README referenced by the chapters.
 
-Generated files are disposable. Do not edit them manually and do not commit generated output. The Mermaid desktop source is preserved; the mobile variant is derived by changing only the flow direction from LR to TB. The generated SVGs must be inspected to confirm that the graph structure and labels remain intact.
+It renders the existing diagram assets without changing their canonical Mermaid sources:
+- TV-DIA-002 in Chapter 1 (and again in Chapter 3, where the registry associates it);
+- TV-DIA-001 and TV-DIA-002 in Chapter 3;
+- no diagram is invented for Chapter 2.
 
-The chapter content is copied without editorial rewriting. The generated preview adds a responsive diagram figure with a language-paired caption and a direction-neutral alternative text. Confirm its placement and verify that the wording matches the canonical diagram README.
+Generated files under src/content/docs/ and public/diagrams/ are disposable. Do not edit them manually or commit generated output. The Mermaid mobile variants change only the flow direction from LR to TB. The generated SVGs must be inspected to confirm that graph structure and labels remain intact.
+
+The chapter prose is copied without editorial rewriting. The preview adds a private/not-published notice, language-specific diagram captions and accessible descriptions, and previous/next chapter links. It rewrites local Markdown links to the generated preview routes without changing the canonical manuscripts.
 
 ## Current limitations
 
 - No dependency installation, build, browser rendering or accessibility test has yet been run.
-- A Starlight content schema extension preserves additional canonical TGCV metadata in generated pages; the actual metadata parse still needs a successful build to verify it.
-- KaTeX rendering is configured through `remark-math` and `rehype-katex`, but inline and display equations have not yet been verified in a browser.
-- The two locale pages use the same relative page slug so Starlight can pair them. Verify the language selector and route behaviour in a browser.
+- A Starlight content schema extension preserves additional canonical TGCV metadata; actual parsing must be verified by a successful build.
+- KaTeX rendering is configured through remark-math and rehype-katex, but inline and display equations have not been verified in a browser.
+- The locale selector, generated chapter navigation and route behaviour must be checked in a browser.
+- Linked glossary/reference/resource routes must be checked for completeness and correct anchors.
 - SVG accessibility, diagram legibility, keyboard navigation, contrast and mobile layout remain unverified.
 
 ## Test record
