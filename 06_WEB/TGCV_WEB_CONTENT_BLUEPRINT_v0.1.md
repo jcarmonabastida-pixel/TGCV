@@ -62,7 +62,7 @@ Systems Thinking is transversal, not a separate first-release destination. Do no
 | P09 | Learning | P0 | How can I read and navigate the complete *TRANSFORMATIONAL VALUE* book? | Complete Spanish and English editions ready together; whole-book links, glossary, references, edition metadata and feedback route verified |
 | P10 | Contact | P0 planned | How can I ask, correct, suggest or connect? | Page content and monitored communication channel prepared when the domain-associated account is available |
 
-P04–P07 may initially be concise pages or carefully structured sections. They must not be padded to look like mature departments. P09 may be a simple contact route, not a registration system.
+P04–P07 may initially be concise pages or carefully structured sections. They must not be padded to look like mature departments. P10 may be a simple contact route, not a registration system. P09 is the complete bilingual Learning book experience.
 
 ### 1.3 Long-term destinations deferred
 
@@ -242,7 +242,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 
 **Do not:** imply a staffed institute, formal company or research centre, formal consortium, active community, external scientific board, institutional affiliations, team structure, partners, funders or endorsements unless independently established and authorised for publication. Do not invent contact details or promise unrestricted public access to research assets.
 
-### P09 — Contact / Participate
+### P10 — Contact / Participate
 
 **Purpose:** make a genuine low-friction route available for questions and carefully scoped contributions.
 
