@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.1  
+**Versión:** 2.2  
 **Fecha:** 2026-12-01  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1285,7 +1285,7 @@ No naming change is authorised by editorial preference alone. When in doubt, ret
 
 **Decision:** add **Learning** as a first-class destination in the first-release TGCV website navigation. Learning presents the complete *TRANSFORMATIONAL VALUE* book as one coherent edition, in Spanish and English. The publication unit is the complete bilingual book; no chapter-by-chapter or partial-batch public release is permitted.
 
-Learning combines an online-book reading experience with documentation-style navigation, stable chapter/section URLs, glossary and reference links, bilingual edition switching, version/update information and a community feedback route. The reader experience is specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`. The canonical source remains the version-controlled book content in GitHub. The public website must not become the sole canonical authoring store.
+Learning combines an online-book reading experience with documentation-style navigation, stable chapter/section URLs, glossary and reference links, bilingual edition switching, version/update information and a community feedback route. The reader experience is specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`; the framework-neutral source-to-publication and whole-book release controls are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. The canonical source remains the version-controlled book content in GitHub. The public website must not become the sole canonical authoring store.
 
 The site, navigation, templates, publishing pipeline, accessibility, responsive behaviour, metadata and non-public preview may be prepared while the manuscript is in development. Partial manuscript content must not be exposed as the public book release. The complete Spanish and English editions launch together after whole-book readiness and material-risk checks.
 
@@ -1299,3 +1299,6 @@ Learning is not a course platform, academy, community portal or ValueLabOS featu
 
 ### v2.1 — 2026-12-01
 - Adds the framework-neutral Learning Experience specification as the detailed reader-experience authority subordinate to this brief.
+
+### v2.2 — 2026-12-01
+- Adds the Learning Publishing and Release Contract as the framework-neutral authority for source pinning, private previews, whole-book validation, release manifests and atomic bilingual publication.
