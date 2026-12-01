@@ -563,3 +563,41 @@ The field owners and intended rules are now mapped, but the following are not es
 **Disposition:** `FIELD_OWNERSHIP_MAPPED / FOUR_EVIDENCE_RECORDS_INSUFFICIENT_ALONE_FOR_END_TO_END_SCHEMA / ADDITIONAL_IDENTITY_AND_RANDOMNESS_WRAPPERS_REQUIRED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No schema is frozen, no code/tests/fixtures/DGP/data/calibration/assignments/roster are created, and no workflow or scientific execution is authorized or performed by this section.
+
+
+## Addendum — Randomization-cluster and composite EventHistory reconciliation (2026-12-01)
+
+This addendum reconciles the earlier field proposals with the semantic closure in C10S_DIRECT_ZT_RANDOMIZATION_UNIT_AND_COMPOSITE_EVENTHISTORY_SEMANTIC_CLOSURE_DRAFT_001.md. Where earlier sections say that unit_id is the randomization unit, or define p_i at service-unit level, this addendum supersedes that wording for the direct-Z_T design. It does not change legacy D2 or g_A contracts.
+
+### A. Separate service-unit and randomization-cluster identities
+
+- service_unit_id identifies each B1/UE service unit and its baseline history.
+- interference_cluster_id identifies the complete deployment-opportunity/resource-sharing cluster and is the independent randomization unit.
+- cluster_member_service_unit_ids is the immutable, exhaustive membership list for the cluster.
+- opportunity_owner_cluster_id must equal interference_cluster_id. opportunity_id is unique to the cluster; it need not be unique to each member service unit.
+- realized assignment z_t and assignment probability p_c are keyed by interference_cluster_id and replicate_id, not by service_unit_id.
+- each member service unit retains its own q_X mass q_i and its paired potential V_CONT outcomes under the cluster-level intervention. The cluster outcome is the q_X-normalized weighted mean of member outcomes.
+- q_c is derived as the sum of member q_i values. Do not copy q_c into every member record or treat members as independent assignments.
+
+A singleton cluster is valid only when non-rivality and no spillover are established for the deployment opportunity, scheduler, operator/staff, constrained resources and mutable support. Otherwise all affected service units belong to the same cluster.
+
+### B. Direct potential and estimator identity
+
+The direct potential key must bind world/DGP, intervention, interference_cluster_id, cluster membership digest, potential_arm, R_common identity and structural/predicate versions. It must not be keyed by a legacy unit-level randomized assignment or by a g_A vector identity.
+
+The evaluator computes member V_CONT potential outcomes and aggregates them to Y_c(z) using fixed q_i/q_c weights. The primary target remains the q_X-weighted service-unit effect, equivalently the cluster-weighted sum over q_c. The observed estimator uses p_c and cluster assignment records. Exact stratified/cluster variance remains open until the assignment design is frozen.
+
+### C. Composite FunctionalHistory inputs
+
+The direct EventHistory generator must accept a typed composite input containing:
+1. one common D2 background-stage identity/digest and its frozen potential-stage fields, identical across the paired Z_T arms;
+2. direct-Z_T trajectory potentials keyed by cluster, service unit, potential arm and target;
+3. the common initial FunctionalState, ENABLED/request processes, rule-set version and event ordering.
+
+Rule selection includes declared D2 rules plus TRAJECTORY rules with trajectory_axis=Z_T. It excludes G_A/G_M rules in the primary direct-Z_T mechanism. Same-time writes to the same state field require explicit suborder; otherwise materialization fails closed. D2 and g_A legacy outputs must remain unchanged.
+
+### D. Revised field semantics
+
+The existing opportunity_owner_unit_id and descriptions saying “must equal randomization unit” are to be interpreted as opportunity_owner_cluster_id for direct-Z_T assignment. Retain a service-unit owner reference separately only where the resource manifest genuinely assigns ownership at that finer level. This avoids conflating the B1 measurement unit with the independent randomization unit.
+
+**Status:** design reconciliation only; proposed fields are not implemented or frozen.
