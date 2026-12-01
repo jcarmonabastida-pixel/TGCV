@@ -119,14 +119,18 @@ class DirectZTNeedPreZTruthCensus:
         )
         if counts != (self.truth_1_count, self.truth_0_count, self.truth_unknown_count):
             raise ContractError("Need_preZ census class counts differ from reserved truth records")
-        if self.truth_1_count < 1 or self.truth_0_count < 1:
-            raise ContractError("Need_preZ validation census requires binary truth=1 and truth=0 support")
         payload = (
             self.census_id, self.census_version, self.visibility,
             self.service_unit_ids, self.b1_ue_ids, self.records, counts,
         )
         if digest(payload) != self.census_sha256:
             raise ContractError("Need_preZ census digest mismatch")
+
+    def validate_binary_support(self) -> None:
+        """Apply DEC-C10-096 only when this census is the designated validation cohort."""
+        self.validate()
+        if self.truth_1_count < 1 or self.truth_0_count < 1:
+            raise ContractError("Need_preZ validation cohort requires binary truth=1 and truth=0 support")
 
 
 def build_direct_zt_need_pre_z_census(
