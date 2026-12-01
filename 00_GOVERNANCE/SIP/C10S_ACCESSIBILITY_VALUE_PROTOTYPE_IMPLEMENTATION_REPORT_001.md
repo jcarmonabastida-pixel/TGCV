@@ -37,6 +37,7 @@ It:
 - checks that baseline accessibility is invariant across vector-specific potentials;
 - checks whether g_A0 and g_A1 induce different distributions over accessible transformation signatures;
 - checks whether the same policy contrast changes the downstream potential Reach/trajectory signature distribution, without adjusting the total VCONT contrast for those mechanisms;
+- uses the canonical `ExecutedTrajectoryStep.executed_state` field in trajectory signatures;
 - verifies the evidence-bundle digest;
 - requires mapping targets to be U/TRANSFORMATION objects;
 - fails closed if any direct `source == G_A` functional-history rule exists;
@@ -58,7 +59,9 @@ The tests cover:
 - missing Reach support rejection;
 - positive synthetic accessibility-policy effect with a downstream trajectory-policy contrast;
 - alternative direct g_A functional pathway forcing non-identification;
-- null fixture with no accessibility bundle forcing non-identification.
+- common-R support mismatch forcing non-identification;
+- null fixture with no accessibility bundle forcing non-identification;
+- identical positive fixture replay producing an identical bridge result hash.
 
 Tests are authored but have not yet been executed.
 
@@ -127,3 +130,20 @@ Additional workflow diagnosis:
 - Existing theta_A push registration jobs remained successful and their scientific/preflight jobs remained skipped. No confirmatory or scientific assignments were executed.
 
 This hardening is source-level only. Compilation, focused tests, integration tests and replay remain NOT RUN pending a functioning technical-validation route.
+
+
+## 6. Workflow routing recovery (2026-12-01)
+
+The standalone prototype workflow and a temporary scheduling smoke workflow were removed after repeated zero-job failures. An attempted branch-local job insertion into the established C10-S technical-validation workflow also produced zero-job failures; that workflow was immediately restored byte-for-byte from `main` on this research branch.
+
+After restoration, the established workflow returned to its prior behavior: Run `46548401826` completed successfully with the existing `register` job only and the preflight job skipped. This is a workflow-registration success, not execution of the new prototype tests.
+
+The accepted implementation Decision Record excludes workflow dispatch. No workflow dispatch was attempted. The next valid route must preserve that exclusion and avoid altering the established workflow unless a separately reviewed, syntactically validated change is available.
+
+Latest relevant source changes:
+- trajectory-linkage hardening: `d681c3f32c5241d55011ca0e7591d12fcd78f5c5`
+- canonical trajectory step-field correction: `544517260fd71034736d88a546698174ceda36c6`
+- deterministic bridge replay test: `fcca397729c005a18719aa1845579a8370dcb27a`
+- common-R mismatch negative control: `6c1cd31042289b219c619a653296e381917763ee`
+
+The established C10-S technical-validation workflow was restored from main in commit `0a8e6d18f9191e9c79dd871240b8ba288b747eb8`. No changes were made to main. No confirmatory assignment or scientific execution occurred.
