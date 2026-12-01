@@ -69,14 +69,20 @@ try {
       throw new Error(`Non-numbered section entry on ${url}: ${labels.join(" | ")}`);
     }
 
-    // Verify that the language switch exposes the matching chapter in the other locale.
+    // Capture diagnostic DOM before asserting language-switch behaviour.
     const otherLanguage = lang === "es" ? "en" : "es";
     const pairedRoute = `/${otherLanguage}/${chapter}/`;
     const pageLinks = await page.locator("a[href]").evaluateAll((items) =>
       items.map((item) => item.getAttribute("href"))
     );
     if (!pageLinks.some((href) => href === pairedRoute || href === pairedRoute.slice(0, -1))) {
-      throw new Error(`Language counterpart link missing on ${url}: expected ${pairedRoute}`);
+      const languageControl = await page.locator("starlight-lang-select, [data-starlight-lang-select], select").evaluateAll((items) =>
+        items.map((item) => item.outerHTML.slice(0, 4000))
+      );
+      throw new Error(
+        `Language counterpart link missing on ${url}: expected ${pairedRoute}. ` +
+        `Rendered anchors: ${JSON.stringify(pageLinks)}. Language controls: ${JSON.stringify(languageControl)}`
+      );
     }
 
     // Verify generated previous/next chapter navigation at the end of each chapter.
