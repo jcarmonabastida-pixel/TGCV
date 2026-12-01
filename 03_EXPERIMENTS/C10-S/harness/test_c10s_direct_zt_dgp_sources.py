@@ -2,7 +2,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import unittest
 
-from c10s_synthetic_components import ContractError
+from c10s_synthetic_components import ContractError, SyntheticWorldBuilder
+from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
 from c10s_direct_zt_pipeline import (
     PTAU_BASELINE_CONDITION_IDS, DirectZTDesignContract,
     evaluate_direct_zt_accessibility_pair,
@@ -162,6 +163,46 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         )
         self.assertEqual(pair.z_t0.predicate_results[0].predicate_state, 0)
         self.assertEqual(pair.z_t1.predicate_results[0].predicate_state, 1)
+
+
+    def test_source_layer_binds_a_validated_synthetic_world_bundle_without_mapping_d2_fields(self):
+        fixture = ThetaACalibrationDGPFactory().build_fixture("positive", n_units=3)
+        world = SyntheticWorldBuilder().generate(
+            fixture["world_config"], fixture["d2_config"],
+        )
+        unit_ids = tuple(sorted(unit.unit_id for unit in world.units))
+        dependency_ref, dependency_sha = direct_zt_generator_dependency_fingerprint()
+        config = DirectZTSourceConfiguration(
+            design_id="DIRECT-ZT-REAL-WORLD-BINDING-TEST",
+            design_version="001", universe_version="U-TAU-001",
+            dgp_id=world.dgp_id, dgp_version=world.dgp_version,
+            declared_at="2025-12-01T00:00:00Z",
+            randomization_at="2026-01-02T00:00:00Z",
+            interference_window_start="2026-01-03T00:00:00Z",
+            interference_window_end="2026-01-04T00:00:00Z",
+            unit_sources=tuple(self.unit_source(unit_id) for unit_id in unit_ids),
+            opportunities=(
+                DirectZTOpportunitySource(
+                    "OPP-A", unit_ids[:2], "2025-12-01T00:00:00Z",
+                    "EVIDENCE:OPP-A", "1" * 64,
+                ),
+                DirectZTOpportunitySource(
+                    "OPP-B", unit_ids[2:], "2025-12-01T00:00:00Z",
+                    "EVIDENCE:OPP-B", "2" * 64,
+                ),
+            ),
+            resources=(), transmissions=(), routes=(),
+            coverage=DirectZTSourceCoverage(
+                "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE",
+                dependency_ref, dependency_sha,
+            ),
+        )
+        result = materialize_direct_zt_sources(world, config)
+        self.assertEqual(result.world_roster_sha256, world.roster_sha256)
+        self.assertEqual(result.world_id, world.world_id)
+        self.assertEqual(result.q_x_support_sha256, result.graph.q_x_support_sha256)
+        self.assertEqual(result.partition.status, "DGP_GRAPH_PARTITION_DERIVED")
+        self.assertEqual(len(result.baseline_sources), len(world.units))
 
     def test_k1_k6_must_cover_exactly_six_invariant_leaves(self):
         bad = self.unit_source("U1")
