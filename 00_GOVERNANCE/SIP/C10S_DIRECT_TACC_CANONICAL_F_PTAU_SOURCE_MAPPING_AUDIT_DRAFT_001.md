@@ -86,7 +86,7 @@ The minimum coherent representation should distinguish:
 | `S) | Target service identity, baseline state, package absent/inactive, boundary and compatibility-relevant system state | Deployment success |
 | `C) | Typed preconditions: compatibility/dependencies, authorization, integrity, configuration prerequisites, deployment entitlement | General resources or post-Z realization |
 | `L) | Frozen service/deployment boundary, rules, constraints, resource limits and decision horizon | Enterprise-wide or unrestricted software domain |
-| `P_tau` | New deterministic tri-state evaluator over the above pre-Z fields | Assignment label, installation or B1 |
+| `P_tau` | New deterministic tri-state evaluator over pre-Z invariant fields plus post-Z/pre-attempt entitlement condition | Assignment label itself, installation or B1 |
 | `T_acc` | Derived set membership for `TAU-FOCAL` | A U atom's directly assigned Boolean state |
 | `Reach` | Existing low-level engine input populated from derived accessibility | Predicate inputs |
 | `Trajectory` | Potential downstream path from Reach under frozen dynamics | Actual installation alone |
@@ -136,7 +136,7 @@ The legacy `theta_A) estimand and its frozen identities remain separate. No prev
 |---|---|
 | Canonical T_acc/P_tau ontology | Defined in TGCV formalization gate |
 | Domain-specific TAU-FOCAL candidate | Defined in branch drafts |
-| Typed pre-Z P_tau fields and evidence | Not implemented; partially specified in design drafts |
+| Typed pre-Z invariant and post-Z/pre-attempt P_tau fields/evidence | Not implemented; partially specified in design drafts |
 | Independent P_tau evaluator | Not found in inspected code |
 | Direct-Z_T potential identity | Not implemented |
 | Current D2 U atom | Directly populated from D2 accessibility truth; not reusable as direct-Z_T P_tau |
@@ -148,7 +148,15 @@ The legacy `theta_A) estimand and its frozen identities remain separate. No prev
 
 **Audit result:** `CURRENT_IMPLEMENTATION_NOT_IDENTIFIED`; **design feasibility:** `CONDITIONALLY_DESIGNABLE`. The audit does not conclude that the intervention is impossible. It concludes that the existing code does not yet perform the required independent structural derivation.
 
-## 8. Required next step
+## 8. Predicate chronology clarification
+
+The invariant baseline inputs are frozen before randomization. Because the intervention assigns the `C_deploy_slot` condition, that condition cannot be observed as a pre-assignment value. The predicate must therefore be evaluated after the entitlement is applied and before any deployment attempt:
+
+`t_Z ≤ t_P < t_deployment_attempt`.
+
+P_tau reads the assigned structural condition and its evidence, not the assignment label `Z_T` as a shortcut. All other predicate inputs remain frozen pre-Z. This corrects any earlier wording that described the entire P_tau record as pre-assignment; canonical TGCV requires pre-execution, outcome-independent evaluation, not pre-randomization evaluation.
+
+## 9. Required next step
 
 Complete the typed P_tau input/evidence schema and exact U/C/S/L mapping, including the slot's shared-opportunity ownership and interference unit. Then write a schema-only contract for the direct-Z_T structural pair and predicate output. The contract must preserve the invariant candidate catalog, vary only the entitlement condition in the primary positive-support pair, and show that the derived membership—not assignment—feeds Reach.
 
