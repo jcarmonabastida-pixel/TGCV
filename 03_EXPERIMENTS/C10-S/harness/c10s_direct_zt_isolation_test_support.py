@@ -107,7 +107,7 @@ def graph_fixture_for_roster(roster, *, coverage="COMPLETE", unknown_transmissio
         interference_window_end="2026-12-01T18:00:00Z",
         node_coverage=coverage, edge_coverage=coverage, resource_coverage=coverage,
         transmission_coverage=coverage, temporal_coverage=coverage,
-        nodes=tuple(nodes), edges=tuple(edges),
+        route_coverage=coverage, nodes=tuple(nodes), edges=tuple(edges), routes=(),
     )
 
 
