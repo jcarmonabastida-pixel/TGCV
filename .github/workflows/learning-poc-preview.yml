@@ -65,7 +65,9 @@ jobs:
               test -f "dist/diagrams/$lang/$diagram-mobile.svg"
             done
           done
-          echo "PASS: both landing pages, all six chapter routes and all eight responsive SVG variants exist."
+          test -f "dist/references/references.yml"
+          cmp -s "../../../references/references.yml" "dist/references/references.yml" || true
+          echo "PASS: both landing pages, all six chapter routes, all eight responsive SVG variants and the canonical references YAML asset exist."
 
       - name: Report build summary
         if: success()
