@@ -255,3 +255,93 @@ The validator may operate only on hand-authored schema fixtures; it must not gen
 This is a research-branch design artifact only. It authorizes no code changes, test runs, DGP/data generation, calibration, assignments, seed/roster creation, workflow dispatch or scientific execution. It does not modify D2, `g_A`, B1, the integrated benchmark, historical `theta_A` identities, main or canonical governance artefacts.
 
 **Disposition:** `ISOLATED_ACCESSIBILITY_DESIGN_SELECTED / PAIRED_POTENTIAL_SCHEMA_SPECIFIED / P_TAU_POST_Z_PRE_ATTEMPT / CANONICAL_DIFF_NOT_EXECUTED / DESIGN_ONLY`.
+
+
+## 10. Canonical field-delta reconciliation addendum
+
+**Parent schema authority:** field dictionary §2.8, “Canonical schema delta — field ownership and collision resolution”. This addendum reconciles the logical manifest with that proposed naming/ownership table. It does not freeze the schema or authorize implementation.
+
+### 10.1 Shared invariant record — common opportunity schedule
+
+Add one immutable `deployment_claim_schedule` object to `unit_baseline[unit_id]`, containing:
+
+- `deployment_claim_schedule_id/version`;
+- `scheduled_deployment_request_id`;
+- `scheduled_opportunity_time`;
+- `schedule_rule_id/version`;
+- `r_common_id/version/fingerprint`.
+
+Both potential arms reference the same schedule object and digest. The service `service_request_process_id/version` remains a separate invariant process for eligible service demand; it is not the deployment claim schedule.
+
+The schedule defines an ex-ante opportunity to make a claim. It is not proof that an actual claim/attempt event occurs. A downstream `deployment_attempt_event` is optional and arm-specific; it records actual attempt ID/time, claim result and provenance if the event occurs. Do not require an actual attempt in both arms and do not put an arm-specific actual attempt timestamp in only one arm's potential schema.
+
+### 10.2 Potential-arm identity versus realized assignment
+
+The canonical record distinction is:
+
+- `potential_arm ∈ {0,1}`: counterfactual intervention-version label in each potential record;
+- `z_t ∈ {0,1}`: realized randomized assignment, only in `assignment_record`;
+- `assignment_id`: identity of that realized assignment record, not a potential outcome field.
+
+The direct potential key is:
+
+`(world_id, world_version, dgp_id, dgp_version, unit_id, baseline_history_ref, intervention_id, intervention_version, potential_arm, r_common_fingerprint)`.
+
+The potential key must not use a realized `z_t` or `assignment_id`. The assignment record links the realized `z_t` to the corresponding observed potential-arm outcome only after both potential records have been constructed. `R_assign` remains separate from `R_common`.
+
+### 10.3 Canonical opportunity and entitlement evidence
+
+Use `deployment_opportunity_id` as the logical, pre-existing opportunity identifier. Retain `physical_slot_id` only if a distinct physical resource exists and its relationship to the logical opportunity is evidenced. The opportunity owner field is `opportunity_owner_unit_id`; it must match the randomization/interference unit or the randomization unit must be elevated to the shared-resource cluster.
+
+The token is represented by one immutable `entitlement_evidence_ref` and verifier output:
+
+- arm 0: `ABSENT_CONFIRMED` (not merely no token record);
+- arm 1: `PRESENT_VALID`, scoped to the same package, target, opportunity and window;
+- `PRESENT_INVALID` or `UNKNOWN` remain explicit failure/indeterminate states.
+
+The verifier derives `k7_entitlement_state` and the semantic `C_deploy_slot) projection. These must not be independently hand-set copies. Token evidence does not grant installation authorization or resources.
+
+### 10.4 Canonical P_tau leaves and clocks
+
+Use the seven individually evidenced tri-state leaves:
+
+- `k1_target_identity`;
+- `k2_eligible_source_state`;
+- `k3_compatibility_dependencies`;
+- `k4_authorization`;
+- `k5_integrity`;
+- `k6_configuration_prerequisites`;
+- `k7_entitlement`.
+
+Keep the frozen `candidate_membership_guard` separate from those seven leaves. K1–K6 are owned once by the immutable pre-Z baseline; each potential arm's predicate record references the same field/evidence IDs. K7 is derived from that arm's entitlement evidence. Aggregate P_tau uses tri-state conjunction; UNKNOWN is not coerced.
+
+Use distinct clocks:
+
+`t_baseline_snapshot < t_randomized ≤ t_intervention_applied ≤ t_predicate_evaluated < t_scheduled_opportunity`.
+
+If an actual attempt occurs, its event time must be at or after the scheduled opportunity. Keep event time, observation time and ingestion time distinct. The predicate is post-assignment/pre-attempt; it reads the structural evidence record, never the assignment label or downstream realization.
+
+### 10.5 Assignment design parameter status
+
+The current G4 text describes Bernoulli `p_i=0.5` as fixed. This is not consistent with the parent paired-potential contract and the field dictionary, which leave the randomization unit, strata, final probabilities, replicate count and variance procedure open. Therefore `p_i=0.5` is retained only as a **proposed candidate**, not a frozen or approved assignment parameter. The G4 assignment contract must be read accordingly until the design is formally frozen.
+
+The same applies to the isolated synthetic service instance as assignment unit: it is a candidate conditional on evidence that the deployment opportunity and every relevant resource are non-rival. If any opportunity, queue, operator or resource is shared, the assignment unit must be the corresponding cluster or the design must be redesigned.
+
+### 10.6 Reconciled schema status
+
+| Item | Reconciled status |
+|---|---|
+| Shared schedule vs actual attempt | SEMANTICALLY RECONCILED; schema field placement specified |
+| `potential_arm` vs realized `z_t` | RECONCILED; realized assignment isolated |
+| `potential_id` key | RECONCILED IN PROPOSED CONTRACT; direct typed wrapper not implemented |
+| Opportunity vs physical slot | RECONCILED SEMANTICALLY; non-rivality evidence open |
+| Token state vs K7/`C_deploy_slot` | DERIVATION RULE SPECIFIED; token verifier not implemented |
+| Seven P_tau leaves and candidate guard | NAMES/OWNERSHIP RECONCILED; independent evaluator not implemented |
+| Clock ordering | RECONCILED SEMANTICALLY; runtime validator not implemented |
+| `p_i=0.5` | PROPOSED ONLY; NOT FROZEN |
+| Full paired-record diff | REQUIRED; no validator exists |
+| Direct-Z_T structural/Reach/trajectory/EventHistory interfaces | NOT IMPLEMENTED |
+
+**Disposition:** `MANIFEST_RECONCILED_TO_FIELD_DICTIONARY_PROPOSED_DELTA / SCHEMA_NOT_FROZEN / VALIDATOR_NOT_IMPLEMENTED / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
