@@ -714,6 +714,28 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             observed.estimate.input_boundary,
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
+        self.assertEqual(observed.measurement_status, "POINT_IDENTIFIED_UNDER_IDEAL_COMPLETE_S3")
+        imperfect_observed = estimate_direct_zt_observed_arm(
+            experiment=experiment, assignments=assignments,
+            monitor_config=replace(monitor, measurement_mode="IMPERFECT_UNCALIBRATED"),
+            observation_seed_material="cd" * 32,
+            weighting_provenance_ref="ORCHESTRATOR-TEST#QX-IMPERFECT",
+            observation_bundle_ref="ORCHESTRATOR-TEST#ASSIGNED-S3-IMPERFECT",
+        )
+        self.assertIsNone(imperfect_observed.estimate)
+        self.assertEqual(imperfect_observed.weighted_cluster_contributions, ())
+        self.assertEqual(imperfect_observed.measurement_status, "MEASUREMENT_INDETERMINATE")
+        self.assertTrue(imperfect_observed.measurement_abstention_reason)
+
+        bad_grid_plan = replace(
+            plan,
+            interval_grid=IntervalGrid(
+                (Decimal("0"), Decimal("1"), Decimal("3")),
+                "GRID-DIRECT-ZT-BAD", "001",
+            ),
+        )
+        with self.assertRaises(ContractError):
+            run_direct_zt_potential_chain(bad_grid_plan)
 
         null_plan = replace(
             plan,
