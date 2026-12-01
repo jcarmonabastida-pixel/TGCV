@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 0.5  
+**Version:** 1.0  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -652,3 +652,17 @@ A review record documents findings and decisions; it does not replace the chapte
 - **v0.9 — 2026-12-01:** Recorded owner decision SR-06: retain a combined CCV/IVS chapter while explicitly distinguishing their roles, maturity and the non-mandatory exploratory status of IVS.
 
 - **v0.6 — 2026-12-01:** Recorded owner decision SR-07: retain a principles-led Part III; reserve detailed operational governance for a separately maintained guide; describe community and standardisation as potential future developments only.
+
+## 10. Structural review — decision SR-08
+
+On 2026-12-01, the owner resolved structural question 8:
+
+- **SR-08 — Relationship between TGCV and VALUE:** explain the relationship as complementarity between distinct roles, not equivalence. TGCV provides the conceptual and research perspective on transformations, accessible possibilities and their potential contribution to value construction. VALUE provides an applied lifecycle for exploring, orienting, designing, deciding, acting and learning in value-construction processes.
+- Explain this relationship in the book's orientation/introduction and develop it where relevant, without mechanically repeating it in every chapter.
+- Distinguish (1) TGCV concepts used as conceptual foundations, (2) methodological choices belonging specifically to VALUE, and (3) hypotheses or connections between the two that remain open to research. Do not imply that VALUE's methodological validity or every connection is scientifically validated merely because it draws on TGCV concepts.
+
+Structural review status: 8 of 10 questions resolved; questions 9–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.0 — 2026-12-01:** Records owner decision SR-08 and confirms questions 9–10 remain open.
