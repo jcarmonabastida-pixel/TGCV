@@ -9,7 +9,6 @@ from datetime import datetime, timezone
 import hashlib, json
 from typing import Callable, Mapping
 from c10s_synthetic_components import ContractError
-from c10s_direct_zt_pipeline import DirectZTClusterRosterManifest
 
 SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v1"
 
