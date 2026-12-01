@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — 22-Chapter Source and Dependency Crosswalk
 
 **Record ID:** TV-LEARNING-CHAPTER-CROSSWALK-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-01  
 **Branch:** `strategy/transformational-value-learning`  
 **Baseline:** Detailed TOC v1.3; Learning Master Architecture v2.0; Content Registry current at 2026-12-01  
@@ -21,6 +21,8 @@ A source being available does not make a chapter ready for drafting or publicati
 
 ## 2. Global findings
 
+A dedicated source-readiness and claim-boundary map for Chapters 4–6 has now been added: [TV_CH_04_06_SOURCE_READINESS_v0.1.md](TV_CH_04_06_SOURCE_READINESS_v0.1.md). It checks the scientific sources against canonical GitHub `main`, distinguishes formal/conceptual results from bounded empirical evidence, and records the open value-link boundary. Its conclusions qualify the preliminary readiness labels below; it does not authorise drafting.
+
 1. The repository contains three substantive bilingual chapter pairs: TV-CH-01, TV-CH-02 and TV-CH-03. They remain drafts.
 2. No manuscript pair for Chapters 4–22 is currently registered or present in the book tree.
 3. Part I has useful foundations in the first three chapters, the 24-term bilingual glossary, two diagrams and two bounded research notes. Coverage is uneven: the current reference registry has a strong systems-engineering foundation for Chapters 1–2 and bounded research sources for Chapter 3, but no complete source map yet for Chapters 4–6.
@@ -39,8 +41,8 @@ A source being available does not make a chapter ready for drafting or publicati
 | **2. Transformation as a System Capability** | TV-CH-02 ES/EN, draft (v0.3 pair) | Existing chapter; glossary TV-TERM-007–022; references TV-REF-007–009; VALUE lifecycle may provide contrast only where it helps distinguish transformation from value-construction method, not as the source of TGCV definitions. | Preserve distinctions among change, action, operation, transformation, state and transition. Check dependency on Ch. 1 and forward hand-off to Ch. 3. Review terminology entries still marked draft. | Existing draft; source base comparatively strong. |
 | **3. The Space of Accessible Transformations** | TV-CH-03 ES/EN, draft (ES v0.23 / EN v1.5) | Existing chapter; glossary TV-TERM-001, 023, 024; diagrams TV-DIA-001 and TV-DIA-002; references TV-REF-001–006; learning notes TV-LR-001 and TV-LR-002; TGCV Evidence→Claim Matrix and TR-131 source records cited by the notes. | Preserve §3.8 as substantive bounded evidence and its linked notes. Maintain limits: examined cases/domains only; no automatic claim of superiority, causal value effects, universal accessibility or generalisability. Confirm paired-language conceptual alignment and source versions. | Existing draft with bounded source readiness; not publication-approved. |
 | **4. Conditions, Relations and Constraints** | None | Ch. 1 and Ch. 3 provide conceptual foundations; TV-DIA-002 (water-supply network relationships) may be reusable; INCOSE/NASA references TV-REF-008/009 provide systems-engineering background; TGCV Core/research sources on conditions, relations and constraints need explicit mapping. | Dedicated source-to-section map is missing. Identify canonical definitions for enabling/limiting conditions, complementarity, dependencies, coordination and constraints. Determine which examples are explanatory and which are evidence. Add relevant references and glossary entries. | Partial conceptual foundation; source mapping required before drafting. |
-| **5. From Accessible Possibilities to Trajectories** | None | Ch. 3 and TV-LR-001/002 offer bounded examples of reconstruction and temporal change; TV-REF-001–006 support the specific examined empirical/methodological cases; TGCV research records and Evidence→Claim Matrix are required for trajectory-related claims. | Need a rigorous bridge between accessible possibilities, selection, attempted/realised transitions and observed trajectories. Map path dependence, branching, timing, reversibility and causal limits to authoritative sources. Do not generalise from the bounded examples. | Partial research foundation; dedicated conceptual/source map missing. |
-| **6. Transformation and Value: The Necessary Distinctions** | None | Ch. 3 and TGCV research architecture provide the transformation-side boundary; VALUE lifecycle v0.4 §§2, 3 and 13 provides a proposed applied framing of value and the explicit TGCV/VALUE boundary; Master Architecture §§2 and 7 provides claim-boundary rules. | A dedicated value-concept source set and reference map is missing. Define value for whom, potential/expected/realised value, outcomes, contribution and attribution without importing VALUE's methodological definitions as TGCV scientific conclusions. Preserve the open research question and non-equivalence. | Partial conceptual sources; high-priority source development required. |
+| **5. From Accessible Possibilities to Trajectories** | None | See `TV_CH_04_06_SOURCE_READINESS_v0.1.md`: current Core, Reachability Link / Trajectory Sufficiency Gate, TR-131/TSDA, and bounded C09/KGFS causal evidence. | Distinguish formal counterexamples, descriptive TSDA reconstruction and bounded real-world causal evidence. Section-level teaching sequence still required; no universal or value claim. | Strong conceptual/formal coverage plus bounded empirical support; not yet section-mapped for drafting. |
+| **6. Transformation and Value: The Necessary Distinctions** | None | See `TV_CH_04_06_SOURCE_READINESS_v0.1.md`: current Core §6, Research Prospectus v0.2, cross-domain end-to-end map and Evidence→Claim Matrix v1.47 C10 boundary. | Need a dedicated external value-literature review and explicit treatment of valuation criteria, stakeholders, time horizon, contribution/attribution. Do not present a settled TGCV value function; `ΔT_acc → ΔV` remains open (C10 = HYPOTHESIS). | Partial source coverage; not ready for drafting. |
 
 ### Part II — Designing Value
 
@@ -134,3 +136,5 @@ This crosswalk does not:
 - implement Learning routes, reopen the preview PoC, deploy or publish the website.
 
 **Conclusion:** the project has a solid manuscript and asset base for Chapters 1–3 and a substantial but not yet Learning-integrated source base for Chapters 7–17. The main development challenge is to map and qualify sources for Chapters 4–6 and 18–22, integrate the VALUE source set without duplication, and establish bilingual content identities. The 22-chapter proposal is therefore structurally supportable as a planning framework, but it is not yet fully source-reconciled or ready for wholesale drafting.
+
+- **v0.2 — 2026-12-01:** Adds the dedicated Chapters 4–6 source-readiness map, reconciles source status against canonical GitHub `main`, and refines the preliminary readiness assessments without authorising drafting.
