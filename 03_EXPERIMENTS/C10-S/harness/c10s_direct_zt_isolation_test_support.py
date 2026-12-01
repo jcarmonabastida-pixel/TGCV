@@ -3,11 +3,13 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import datetime, timezone
 import hashlib
+import hmac
 import json
 
 from c10s_direct_zt_isolation_evidence import SCHEMA
 
 AS_OF = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+TEST_ISSUER_HMAC_KEY = b"TGCV-C10S-TEST-ONLY-KEY-DO-NOT-USE-IN-PRODUCTION-2026"
 TRUSTED_FIXTURE_ISSUERS = {
     "TEST-REGISTRY": frozenset({
         "CLUSTER_MEMBERSHIP", "DEPLOYMENT_OPPORTUNITY",
@@ -27,7 +29,9 @@ def _artifact(ref, kind, subject, *, claims, members=(), opportunity=None,
         "resource_manifest_sha256": resource_manifest,
         "interference_cluster_ids": list(cluster_ids), "q_x_support_sha256": q_x_support,
     }
-    raw = json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    payload = json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    doc["signature_hmac_sha256"] = hmac.new(TEST_ISSUER_HMAC_KEY, payload, hashlib.sha256).hexdigest()
+    raw = json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
     return ref, raw, hashlib.sha256(raw).hexdigest()
 
 def synthetic_isolation_fixture(roster):
@@ -80,7 +84,7 @@ def synthetic_isolation_fixture(roster):
     kwargs = {
         "isolation_evidence_by_ref": evidence,
         "trusted_isolation_issuers": TRUSTED_FIXTURE_ISSUERS,
-        "authenticate_isolation_evidence": lambda _ref, _raw, doc: doc.get("issuer_id") == "TEST-REGISTRY",
+        "issuer_hmac_keys": {"TEST-REGISTRY": TEST_ISSUER_HMAC_KEY},
         "isolation_verification_time": AS_OF,
     }
     return bound_roster, kwargs
