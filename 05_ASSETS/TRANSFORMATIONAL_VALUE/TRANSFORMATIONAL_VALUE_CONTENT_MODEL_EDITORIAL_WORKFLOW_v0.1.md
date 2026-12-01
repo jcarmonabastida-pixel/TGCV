@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.10  
+**Version:** 0.11  
 **Date:** 2026-12-01  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -622,17 +622,15 @@ This is a requirements list, not a decision to use Starlight or another specific
 
 ## 18. Recommended proof of concept
 
-Before creating the full repository tree or drafting all chapters, validate the model with a small representative set:
+The owner-authorised bounded Learning Publishing PoC is defined by Master Architecture §22 and operationalised in `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md`. It reuses the existing Chapter 3 package rather than creating a parallel fixture:
 
-- one chapter page in Spanish and its independently authored English counterpart;
-- one glossary term in both languages;
-- one shared diagram with bilingual captions and alternative text;
-- two or three central references;
-- one cross-link between chapter and glossary;
-- metadata validation for pairing and status;
-- a draft build that demonstrates sidebar ordering and language switching, without public release.
+- paired Chapter 3 manuscripts (`TV-CH-03`) in Spanish and English;
+- existing shared diagrams `TV-DIA-001` and `TV-DIA-002`, with language-specific sources;
+- the chapter's existing glossary terms, references and internal links;
+- desktop/mobile reading, language switching, metadata, accessibility and draft/private-preview checks;
+- temporary fault-injection cases in a disposable copy to prove that missing counterparts and broken links fail validation.
 
-The proof of concept should test whether the content model is usable by authors and reviewers, not attempt to validate the book's substantive claims.
+The detailed source blob identities, provisional PoC-only diagram descriptions, 14-test matrix and current execution blocker are recorded in the PoC plan. The PoC tests the publishing/reader experience, not the book's substantive scientific claims. The existing authorisation permits only a temporary local, non-production, non-public preview; it does not authorise production implementation, public release, paid services or final framework selection.
 
 ## 19. Version history
 
@@ -786,3 +784,5 @@ This editorial gate controls reader-facing clarity and traceability. It does not
 - **v0.7 — 2026-11-30:** Made learning objectives, a chapter-end application exercise, synthesis/reflection questions and terminology-to-glossary traceability mandatory minimums for every substantive book chapter; established the terminology register as the persistent definition log and specified its integration workflow.
 
 - **v0.10 — 2026-12-01:** References the Learning Publishing and Release Contract and records the need to formalise machine-readable publication readiness before automation.
+
+- **v0.11 — 2026-12-01:** Replaces the generic PoC fixture with the already-authorised Chapter 3 package and references the publishing contract and persistent PoC execution record.
