@@ -38,6 +38,7 @@ from c10s_direct_zt_value_bridge import (
     compute_direct_zt_vcont_truth, evaluate_direct_zt_value_attribution,
 )
 from c10s_direct_zt_qx_weighting import (
+    DirectZTMeasurementAbstention,
     build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
     project_direct_zt_assigned_interval_s3_observations,
 )
@@ -108,7 +109,9 @@ class DirectZTObservedRun:
 
     observations_by_unit: Mapping[str, tuple[IntervalS3Observation, ...]]
     weighted_cluster_contributions: tuple[DirectZTObservedClusterContribution, ...]
-    estimate: DirectZTHTEstimate
+    estimate: DirectZTHTEstimate | None
+    measurement_status: str
+    measurement_abstention_reason: str | None
 
 
 def _exact_keys(mapping: Mapping, expected: set, label: str) -> None:
@@ -385,14 +388,22 @@ def estimate_direct_zt_observed_arm(
         monitor_config=monitor_config,
         observation_seed_material=observation_seed_material,
     )
-    contributions = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
-        q_x_mass_by_unit=qx_mass_by_unit,
-        observations_by_unit=observations,
-        interference_cluster_id_by_unit=cluster_by_unit,
-        assignments=assignments, grid=experiment.interval_grid,
-        monitor_config=monitor_config,
-        weighting_provenance_ref=weighting_provenance_ref,
-        observation_bundle_ref=observation_bundle_ref,
-    )
+    try:
+        contributions = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
+            q_x_mass_by_unit=qx_mass_by_unit,
+            observations_by_unit=observations,
+            interference_cluster_id_by_unit=cluster_by_unit,
+            assignments=assignments, grid=experiment.interval_grid,
+            monitor_config=monitor_config,
+            weighting_provenance_ref=weighting_provenance_ref,
+            observation_bundle_ref=observation_bundle_ref,
+        )
+    except DirectZTMeasurementAbstention as exc:
+        return DirectZTObservedRun(
+            observations, (), None, exc.status_code, str(exc),
+        )
     estimate = estimate_direct_zt_theta_t_ht(contributions)
-    return DirectZTObservedRun(observations, contributions, estimate)
+    return DirectZTObservedRun(
+        observations, contributions, estimate,
+        "POINT_IDENTIFIED_UNDER_IDEAL_COMPLETE_S3", None,
+    )
