@@ -116,6 +116,7 @@ class DirectZTClusterRosterManifest:
     clusters: tuple[DirectZTInterferenceCluster, ...]
     q_x_support_sha256: str
     resource_allocation_manifest_sha256: str
+    dgp_graph_manifest_sha256: str
     cross_cluster_isolation_status: Literal["ESTABLISHED", "UNRESOLVED", "FAILED"]
     cross_cluster_isolation_verification_ref: str
     cross_cluster_isolation_verification_sha256: str
@@ -138,6 +139,7 @@ class DirectZTClusterRosterManifest:
         for value in (
             self.q_x_support_sha256,
             self.resource_allocation_manifest_sha256,
+            self.dgp_graph_manifest_sha256,
             self.cross_cluster_isolation_verification_sha256,
         ):
             if not _is_sha256(value):
@@ -175,6 +177,7 @@ class DirectZTClusterRosterManifest:
             tuple(row.membership_digest for row in self.clusters),
             self.q_x_support_sha256,
             self.resource_allocation_manifest_sha256,
+            self.dgp_graph_manifest_sha256,
             self.cross_cluster_isolation_status,
             self.cross_cluster_isolation_verification_ref,
             self.cross_cluster_isolation_verification_sha256,
