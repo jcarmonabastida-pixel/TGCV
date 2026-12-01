@@ -11,6 +11,7 @@ from c10s_synthetic_components import (
     ContractError, StructuralSnapshot, StructuralTransformation,
     StructuralAtom, TransformationalStateSnapshot, EvidenceStateSnapshot,
 )
+from c10s_direct_zt_isolation_test_support import synthetic_isolation_fixture
 from c10s_direct_zt_pipeline import (
     PTAU_BASELINE_CONDITION_IDS,
     DirectZTArmEntitlementEvidence,
@@ -24,7 +25,7 @@ from c10s_direct_zt_pipeline import (
     DirectZTInterferenceCluster,
     DirectZTClusterRosterManifest,
     DirectZTRandomizationConfig,
-    generate_direct_zt_cluster_assignments,
+    generate_direct_zt_cluster_assignments as _run_assignment_primitive,
     build_direct_zt_post_structural_snapshot,
     evaluate_direct_zt_accessibility,
     evaluate_direct_zt_accessibility_pair,
@@ -218,7 +219,7 @@ class DirectZTPipelineTests(unittest.TestCase):
                 singleton_non_rivality_evidence_ref=singleton_ref,
                 singleton_non_rivality_evidence_sha256=singleton_sha,
             ))
-        return DirectZTClusterRosterManifest(
+        roster = DirectZTClusterRosterManifest(
             design_id="DIRECT-ZT-001", design_version="001",
             world_id="WORLD-1", world_version="001",
             service_unit_ids=tuple(sorted(
@@ -230,6 +231,15 @@ class DirectZTPipelineTests(unittest.TestCase):
             cross_cluster_isolation_status="ESTABLISHED",
             cross_cluster_isolation_verification_ref="CROSS-CLUSTER-ISOLATION#EVIDENCE",
             cross_cluster_isolation_verification_sha256="c" * 64,
+        )
+        return synthetic_isolation_fixture(roster)[0]
+
+    def generate_assignments(self, *, config, cluster_roster, seed_material):
+        verified_roster, evidence_kwargs = synthetic_isolation_fixture(cluster_roster)
+        self.assertEqual(verified_roster, cluster_roster)
+        return _run_assignment_primitive(
+            config=config, cluster_roster=cluster_roster,
+            seed_material=seed_material, **evidence_kwargs,
         )
 
     def randomization_config(self, roster, seed_material="ab" * 32, replicate_id="REP-1"):
@@ -252,10 +262,10 @@ class DirectZTPipelineTests(unittest.TestCase):
         seed = "ab" * 32
         roster = self.cluster_roster(members)
         config = self.randomization_config(roster, seed)
-        first = generate_direct_zt_cluster_assignments(
+        first = self.generate_assignments(
             config=config, cluster_roster=roster, seed_material=seed,
         )
-        replay = generate_direct_zt_cluster_assignments(
+        replay = self.generate_assignments(
             config=config, cluster_roster=roster, seed_material=seed,
         )
         self.assertEqual(first, replay)
@@ -266,7 +276,7 @@ class DirectZTPipelineTests(unittest.TestCase):
         self.assertNotEqual(first[0].r_assign_fingerprint, first[1].r_assign_fingerprint)
         self.assertTrue(all(row.z_t in (0, 1) for row in first))
 
-        other_replicate = generate_direct_zt_cluster_assignments(
+        other_replicate = self.generate_assignments(
             config=self.randomization_config(roster, seed, "REP-2"),
             cluster_roster=roster, seed_material=seed,
         )
@@ -292,7 +302,7 @@ class DirectZTPipelineTests(unittest.TestCase):
         roster = self.cluster_roster(members)
         config = self.randomization_config(roster)
         with self.assertRaises(ContractError):
-            generate_direct_zt_cluster_assignments(
+            self.generate_assignments(
                 config=config, cluster_roster=roster, seed_material="cd" * 32,
             )
         with self.assertRaises(ContractError):
@@ -301,12 +311,12 @@ class DirectZTPipelineTests(unittest.TestCase):
                 "CLUSTER-2": ("SERVICE-2",),
             }).validate()
         with self.assertRaises(ContractError):
-            generate_direct_zt_cluster_assignments(
+            self.generate_assignments(
                 config=replace(config, cluster_roster_sha256="0" * 64),
                 cluster_roster=roster, seed_material="ab" * 32,
             )
         with self.assertRaises(ContractError):
-            generate_direct_zt_cluster_assignments(
+            self.generate_assignments(
                 config=DirectZTRandomizationConfig(
                     design_id="DIRECT-ZT-001", design_version="001",
                     replicate_id="REP-1",
