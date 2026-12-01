@@ -1,6 +1,6 @@
 # Capítulo 4 — Condiciones, relaciones y restricciones
 
-> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.2. El capítulo sigue incompleto y no está aprobado para publicación.
+> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.3. El capítulo sigue incompleto y no está aprobado para publicación.
 >
 > **Identificador de contenido:** TV-CH-04  
 > **Versión lingüística:** Español  
@@ -213,3 +213,66 @@ Para hacer trazable el análisis, conviene registrar la información o conocimie
 El análisis debe distinguir entre información inexistente, información no disponible, información disponible pero inadecuada para el uso, y situaciones en las que no se ha podido verificar alguna de esas circunstancias. No son estados intercambiables. La falta de evidencia no demuestra que la información no exista ni que la transformación sea inaccesible. Tampoco debe suponerse que acumular más información conduce siempre a mejores decisiones: su utilidad depende de la pregunta, la calidad, la oportunidad, la capacidad de interpretación y el coste o la demora que implique obtenerla.
 
 El propósito de esta sección no es establecer una clasificación universal de información y conocimiento. Es asegurar que, al evaluar una transformación, se especifique qué contribución informativa resulta relevante, para quién, cuándo y con qué evidencia puede considerarse disponible y utilizable. Esta precisión prepara el análisis de las relaciones entre actores, organizaciones e instituciones en el apartado 4.4.
+
+
+## 4.4 Relaciones sociales, organizativas e institucionales
+
+Las condiciones de accesibilidad no dependen únicamente de las capacidades, los recursos y la información disponibles. En muchos sistemas también importa **cómo se distribuyen las funciones y la autoridad entre los actores, cómo se relacionan las organizaciones implicadas y qué reglas y acuerdos condicionan su actuación**. Los actores y las relaciones ya se introdujeron en el capítulo 1 (§§1.4–1.5), mientras que el capítulo 3 (§3.5) examinó permisos, autoridad, reglas y condiciones institucionales desde la perspectiva de la accesibilidad. Aquí retomamos esos elementos para analizar su configuración en un caso concreto, sin volver a definirlos.
+
+### Identificar quién debe contribuir y con qué autoridad
+
+Una transformación puede requerir la participación de varios actores, pero no todos intervienen del mismo modo. Conviene distinguir, según el caso, quién:
+
+- propone o solicita la transformación;
+- aporta recursos, conocimientos, instalaciones o servicios;
+- realiza las actividades técnicas u operativas;
+- autoriza el acceso o la intervención;
+- establece requisitos, supervisa o verifica su cumplimiento;
+- asume responsabilidades por los riesgos y las consecuencias;
+- recibe la información o el resultado necesario para continuar.
+
+Estas funciones pueden recaer en una misma organización o distribuirse entre varias. Tampoco debe suponerse que la persona que dispone de conocimientos técnicos tenga autoridad para aprobar una actuación, que quien puede autorizarla pueda ejecutarla, o que quien asume la responsabilidad controle todos los recursos necesarios.
+
+Para evaluar la contribución de cada actor hay que identificar la función concreta que desempeña, las decisiones que puede adoptar, el alcance de su autoridad y las condiciones bajo las que puede intervenir. La influencia práctica, la responsabilidad formal, la capacidad técnica y la autoridad para decidir son dimensiones relacionadas, pero no equivalentes.
+
+### Examinar las relaciones entre organizaciones
+
+Cuando una transformación atraviesa fronteras organizativas, su accesibilidad puede depender de acuerdos y arreglos que regulan el intercambio de recursos, información, servicios y responsabilidades. Una relación entre organizaciones puede facilitar el acceso a capacidades que ninguna de ellas reúne por separado; también puede introducir dependencias, costes de coordinación, asimetrías de poder, riesgos de intercambio o condiciones adicionales.
+
+La literatura sobre dependencia de recursos estudia cómo las organizaciones responden a su interdependencia con el entorno y a la incertidumbre, incluidas las relaciones con otras organizaciones. Las revisiones de las relaciones interorganizativas, por su parte, reúnen perspectivas distintas —como costes de transacción, dependencia de recursos, partes interesadas, aprendizaje e institucionalismo— y muestran por qué no conviene explicar todas las relaciones mediante una única lógica. Estas contribuciones sirven como antecedentes disciplinares, no como prueba de que una asociación concreta habilite una transformación ni como una teoría general adoptada por TGCV. [TV-REF-011] [TV-REF-013]
+
+Por ello, no basta con registrar que dos organizaciones mantienen una relación o que existe un contrato. Hay que examinar qué cubre realmente el acuerdo, qué compromisos establece, qué recursos o accesos garantiza, qué responsabilidades asigna, qué condiciones de intercambio impone y qué ocurre si una de las partes no puede cumplir. También conviene comprobar si existen alternativas, sustitutos o vías de autorización independientes. Una relación formal puede estar vigente y, aun así, no cubrir la actividad, el activo, el periodo o el uso de datos que requiere la transformación.
+
+### Distinguir organizaciones, instituciones y reglas efectivas
+
+Una organización es un actor colectivo con una estructura y unas funciones determinadas; una institución no debe tratarse simplemente como otro nombre para una organización. En el análisis institucional, el término remite a reglas, normas y patrones compartidos que configuran las expectativas y la conducta en un ámbito social. Scott ofrece una síntesis de distintas perspectivas institucionales y de las dimensiones regulativas, normativas y cultural-cognitivas que pueden orientar el análisis. [TV-REF-014]
+
+También es importante no limitar el examen a los documentos formales. El marco de análisis institucional y desarrollo de Ostrom permite estudiar situaciones de acción y las reglas que operan en ellas, atendiendo al contexto comunitario y a las condiciones materiales. Su aportación ayuda a preguntar qué reglas se aplican efectivamente y cómo ordenan las interacciones; no convierte el marco IAD en una plantilla universal para cualquier sistema. [TV-REF-015]
+
+En un caso concreto, las condiciones relevantes pueden incluir legislación y regulación, contratos, protocolos de seguridad, procedimientos internos, acuerdos de intercambio, normas profesionales y prácticas efectivamente seguidas. Estas fuentes pueden coincidir, complementarse o entrar en tensión. El análisis debe identificar cuál resulta aplicable a la transformación considerada, quién tiene competencia para interpretarla o hacerla cumplir y qué evidencia permite establecer su vigencia y cumplimiento. No debe inferirse que una práctica habitual equivale a una autorización formal, ni que la existencia de una regla demuestra por sí sola cómo se aplica.
+
+### Aplicar el análisis a la inspección remota de una tubería
+
+Considérese de nuevo el equipo que pretende inspeccionar remotamente un tramo de tubería. La operación puede implicar a la organización propietaria del activo, al operador de la instalación, a una empresa especializada que aporta el equipo de inspección, al personal que interpreta las imágenes y, según el caso, a una autoridad o entidad responsable de establecer o verificar requisitos.
+
+La participación de estos actores no garantiza que la inspección esté al alcance del sistema. Habría que comprobar, por ejemplo, si el propietario ha autorizado el acceso al tramo; si el operador puede detener o aislar la instalación durante la ventana prevista; si el contrato permite realizar la inspección y utilizar o transferir las imágenes; si la empresa especializada dispone de personal habilitado; y si las responsabilidades sobre seguridad, incidencias y aceptación de resultados están asignadas. También habría que identificar qué reglas regulatorias, contractuales y operativas resultan aplicables y si existen acuerdos suficientes para resolver cualquier dependencia entre las organizaciones.
+
+| Dimensión | Pregunta de análisis | Evidencia que conviene comprobar |
+|---|---|---|
+| Funciones de los actores | ¿Quién solicita, aporta, ejecuta, autoriza, supervisa y recibe? | Responsabilidades documentadas y funciones efectivamente desempeñadas. |
+| Autoridad y permisos | ¿Quién puede autorizar el acceso y la intervención? | Delegaciones, permisos vigentes y alcance de cada autorización. |
+| Acuerdos entre organizaciones | ¿Qué recursos, servicios, datos y compromisos cubre el acuerdo? | Contratos, anexos, acuerdos de servicio y condiciones de intercambio. |
+| Reglas institucionales | ¿Qué requisitos formales y prácticas aplicables condicionan la actuación? | Normativa, procedimientos, protocolos y evidencia de su aplicación. |
+| Dependencias y alternativas | ¿Qué sucede si un actor no puede contribuir o cambia las condiciones? | Sustitutos, vías alternativas, plazos, responsabilidades y restricciones. |
+
+La tabla no constituye una lista universal ni sustituye la revisión jurídica, contractual, regulatoria o de seguridad que corresponda. Su función es hacer explícitas las preguntas necesarias para evaluar el caso y evitar que una relación nominal se confunda con una contribución disponible.
+
+### Registrar lo que se sabe y lo que sigue sin determinarse
+
+El análisis debe dejar constancia de los actores relevantes y de su posición respecto de la frontera del sistema; las funciones, competencias y autoridades atribuidas; los acuerdos y reglas aplicables; la evidencia de que están vigentes y pueden cumplirse; las dependencias entre organizaciones; las alternativas consideradas; y las incertidumbres que permanecen abiertas.
+
+Hay que distinguir entre una autorización que se ha comprobado como ausente, una autorización cuya existencia no se ha podido verificar y una autorización existente cuyo alcance no cubre la transformación considerada. Del mismo modo, la existencia de un acuerdo no demuestra que todos los participantes puedan cumplir sus compromisos en el momento requerido. Cuando la evidencia sea insuficiente, la conclusión debe reflejar esa limitación, no convertirla en una afirmación de ausencia o imposibilidad.
+
+Las relaciones sociales, organizativas e institucionales pueden habilitar, limitar o condicionar la accesibilidad, según la configuración y el contexto. **Su mera existencia no demuestra que haya coordinación efectiva, acuerdo, permiso, autoridad suficiente ni capacidad disponible.** Tampoco permite inferir que la transformación será seleccionada, ejecutada o producirá un resultado determinado. La evaluación debe seguir vinculada al criterio de accesibilidad especificado para el sistema, la transformación y las condiciones consideradas.
+
+El análisis de cómo se coordinan las actividades, cómo se gestionan las interfaces y cómo surgen las interdependencias se desarrolla en el apartado 4.5. Esta separación permite centrar aquí la atención en los actores, los arreglos organizativos y las condiciones institucionales, sin confundirlos con los mecanismos concretos de coordinación.
