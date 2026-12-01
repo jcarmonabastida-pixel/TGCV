@@ -64,7 +64,10 @@ class DirectZTExperimentPlan:
     common_r_fingerprint_by_unit: Mapping[str, str]
     transformational_baseline_by_unit_arm: Mapping[tuple[str, int], TransformationalStateSnapshot]
     structural_baseline_by_unit_arm: Mapping[tuple[str, int], StructuralSnapshot]
-    evidence_snapshot_by_unit_arm: Mapping[tuple[str, int], EvidenceStateSnapshot]
+    evidence_baseline_by_unit_arm: Mapping[tuple[str, int], EvidenceStateSnapshot]
+    evidence_post_by_unit_arm: Mapping[tuple[str, int], EvidenceStateSnapshot]
+    reach_enumeration_complete_by_unit_arm: Mapping[tuple[str, int], bool]
+    reach_search_truncated_by_unit_arm: Mapping[tuple[str, int], bool]
     routes: tuple[StructuralRoute, ...]
     reach_config: D2ReachGenerationConfig
     trajectory_config: DirectZTTrajectoryGenerationConfig
@@ -144,13 +147,20 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         (plan.common_d2_stage_by_unit, unit_ids, "common D2 background map"),
         (plan.transformational_baseline_by_unit_arm, pair_keys, "transformational baselines"),
         (plan.structural_baseline_by_unit_arm, pair_keys, "structural baselines"),
-        (plan.evidence_snapshot_by_unit_arm, pair_keys, "evidence snapshots"),
+        (plan.evidence_baseline_by_unit_arm, pair_keys, "baseline evidence snapshots"),
+        (plan.evidence_post_by_unit_arm, pair_keys, "post-intervention evidence snapshots"),
+        (plan.reach_enumeration_complete_by_unit_arm, pair_keys, "Reach enumeration-completeness declarations"),
+        (plan.reach_search_truncated_by_unit_arm, pair_keys, "Reach search-truncation declarations"),
     ):
         _exact_keys(mapping, expected, label)
     if set(plan.reach_config.target_states) != set(plan.target_state_by_unit.values()):
         raise ContractError("Reach target universe differs from the exact per-unit target map")
     if any(type(value) is not bool for value in plan.enabled_state_by_unit.values()):
         raise ContractError("independent ENABLED state must be explicit Boolean for every unit")
+    if any(type(value) is not bool for value in plan.reach_enumeration_complete_by_unit_arm.values()):
+        raise ContractError("Reach enumeration completeness must be explicit Boolean for every unit/arm")
+    if any(type(value) is not bool for value in plan.reach_search_truncated_by_unit_arm.values()):
+        raise ContractError("Reach search truncation must be explicit Boolean for every unit/arm")
     for unit_id, state in plan.initial_functional_state_by_unit.items():
         state.validate()
         if (state.profile_config_id, state.profile_config_version) != (
@@ -204,12 +214,13 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
                 common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
             )
             structural_key = (cluster_id, unit_id, z_t)
-            evidence = plan.evidence_snapshot_by_unit_arm[(unit_id, z_t)]
+            evidence_baseline = plan.evidence_baseline_by_unit_arm[(unit_id, z_t)]
+            evidence_post = plan.evidence_post_by_unit_arm[(unit_id, z_t)]
             structural[structural_key] = evaluate_direct_zt_structural_potential(
                 key, design, accessibility,
                 plan.transformational_baseline_by_unit_arm[(unit_id, z_t)],
                 post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:TRANSFORM-POST",
-                evidence_baseline=evidence, evidence_post=evidence,
+                evidence_baseline=evidence_baseline, evidence_post=evidence_post,
             )
             post_snapshot = build_direct_zt_post_structural_snapshot(
                 plan.structural_baseline_by_unit_arm[(unit_id, z_t)],
@@ -220,7 +231,8 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
             reach_key = (cluster_id, unit_id, z_t, target)
             reach[reach_key] = evaluate_direct_zt_reach(
                 key, post_snapshot, plan.routes,
-                enumeration_complete=True, search_truncated=False,
+                enumeration_complete=plan.reach_enumeration_complete_by_unit_arm[(unit_id, z_t)],
+                search_truncated=plan.reach_search_truncated_by_unit_arm[(unit_id, z_t)],
                 target_states=plan.reach_config.target_states,
             )
             trajectories[reach_key] = evaluate_direct_zt_trajectory(
