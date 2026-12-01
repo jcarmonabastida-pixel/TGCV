@@ -134,11 +134,11 @@ This is not a PASS for scientific identification, not an experiment approval, an
 
 ## 8. Required minimum design decision before code
 
-1. Confirm that the target construct for this prototype is the accessibility state of a named `U/TRANSFORMATION` atom (initially `TAU-FOCAL`), rather than a broader multi-component `T_acc` object requiring explicit `F/P_τ) semantics.
+1. Confirm that the target construct for this prototype is the accessibility state of a named `U/TRANSFORMATION` atom (initially `TAU-FOCAL`), rather than a broader multi-component `T_acc` object requiring explicit `F/P_τ` semantics.
 2. Define two intervention versions that differ only in that pre-declared accessibility state, with a coherent structural snapshot for each arm.
-3. Add a new direct assignment contract that randomizes `I_T), not `g_A`; preserve q_X, common-R and all common random streams.
+3. Add a new direct assignment contract that randomizes `I_T`, not `g_A`; preserve q_X, common-R and all common random streams.
 4. Generate paired potential structural snapshots, Reach, trajectories and B1 EventHistory/VCONT under both intervention versions for the same histories.
-5. Add a new evaluator-side truth bundle and estimand identity for `theta_T); keep the current theta_A bridge unchanged.
+5. Add a new evaluator-side truth bundle and estimand identity for `theta_T`; keep the current `theta_A` bridge unchanged.
 6. Reconcile positive/null/adverse/co-intervention/no-first-stage/support scenarios with this direct treatment definition.
 7. Only after design approval, separately specify calibration metrics, sample/replication plan, seed roster and thresholds. No theta_A identity/roster may be reused.
 
@@ -153,5 +153,5 @@ This audit is read-only. It does not change code, frozen DGP identities, the the
 `workflow_dispatch_authorized=false`  
 `main_write_authorized=false`  
 `claim_promotion_authorized=false`
-
+**Recommended next operation:** make the explicit design decision in §8.1. If the intended construct is the named U/transformation accessibility state, amend the direct-intervention reconciliation to use the audited atom-level ontology and then draft the direct assignment/paired-potential contract. If the intended construct is broader `T_acc`, first supply and bind the exact frozen `F/P_τ` operationalisation to the C10-S structural snapshots.
 **Recommended next operation:** make the explicit design decision in §8.1. If the intended construct is the named U/transformation accessibility state, amend the direct-intervention reconciliation to use the audited atom-level ontology and then draft the direct assignment/paired-potential contract. If the intended construct is broader `T_acc), first supply and bind the exact frozen `F/P_τ) operationalisation to the C10-S structural snapshots.
