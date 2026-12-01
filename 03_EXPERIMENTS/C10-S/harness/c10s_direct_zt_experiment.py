@@ -31,7 +31,7 @@ from c10s_direct_zt_dgp_sources import (
     materialize_direct_zt_sources,
 )
 from c10s_functional_history import (
-    FunctionalHistoryDGPConfig, generate_direct_zt_event_history_potentials,
+    FunctionalHistoryDGPConfig, FunctionalHistoryRule, generate_direct_zt_event_history_potentials,
 )
 from c10s_direct_zt_value_bridge import (
     DirectZTAttributionBridgeResult, DirectZTValueTruthBundle,
@@ -80,7 +80,7 @@ class DirectZTExperimentPlan:
     initial_functional_state_by_unit: Mapping[str, FunctionalState]
     common_d2_stage_by_unit: Mapping[str, D2PotentialStage]
     functional_history_config: FunctionalHistoryDGPConfig
-    attribution_rules: tuple
+    attribution_rules: tuple[FunctionalHistoryRule, ...]
     interval_grid: IntervalGrid
 
 
@@ -127,6 +127,12 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
     plan.trajectory_config.validate(plan.reach_config, design.design_id)
     plan.deployment_config.validate()
     plan.functional_history_config.validate(world)
+    attribution_rule_ids = tuple(rule.rule_id for rule in plan.attribution_rules)
+    if (len(attribution_rule_ids) != len(set(attribution_rule_ids))
+            or any(rule not in plan.attribution_rules for rule in plan.functional_history_config.rules)):
+        raise ContractError("attribution audit rules must uniquely include every executable EventHistory rule")
+    for rule in plan.attribution_rules:
+        rule.validate()
     if (design.design_id, design.design_version, design.universe_version) != (
         plan.source_configuration.design_id,
         plan.source_configuration.design_version,
