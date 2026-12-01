@@ -11,7 +11,10 @@ from c10s_synthetic_components import (
     FunctionalStateChange, IntervalGrid, SyntheticWorldBuilder,
     digest, generate_event_history,
 )
-from c10s_direct_zt_pipeline import DirectZTClusterAssignment
+from c10s_direct_zt_pipeline import (
+    DirectZTClusterAssignment, DirectZTInterferenceCluster,
+    DirectZTClusterRosterManifest,
+)
 from c10s_direct_zt_estimator import (
     DirectZTObservedClusterContribution, estimate_direct_zt_theta_t_ht,
 )
@@ -105,6 +108,28 @@ class DirectZTValueTruthTests(unittest.TestCase):
         self.design_id = "DIRECT-ZT-TRUTH-TEST"
         self.design_version = "001"
         self.cluster_by_unit = {unit.unit_id: "CLUSTER-1" for unit in self.world.units}
+        members = tuple(sorted(self.cluster_by_unit))
+        self.cluster_roster = DirectZTClusterRosterManifest(
+            design_id=self.design_id, design_version=self.design_version,
+            world_id=self.world.world_id, world_version=self.world.world_version,
+            service_unit_ids=members,
+            clusters=(DirectZTInterferenceCluster(
+                interference_cluster_id="CLUSTER-1",
+                member_service_unit_ids=members,
+                opportunity_id="OPPORTUNITY-1",
+                opportunity_owner_cluster_id="CLUSTER-1",
+                resource_manifest_sha256="1" * 64,
+                membership_evidence_ref="MEMBERSHIP-TEST",
+                membership_evidence_sha256="2" * 64,
+                opportunity_evidence_ref="OPPORTUNITY-TEST",
+                opportunity_evidence_sha256="3" * 64,
+            ),),
+            q_x_support_sha256=digest(tuple(sorted(self.world.q_x, key=lambda row: row.history_ref))),
+            resource_allocation_manifest_sha256="4" * 64,
+            cross_cluster_isolation_status="ESTABLISHED",
+            cross_cluster_isolation_verification_ref="CROSS-CLUSTER-ISOLATION-TEST",
+            cross_cluster_isolation_verification_sha256="5" * 64,
+        )
         self.common_r = {
             ("CLUSTER-1", unit.unit_id): "b" * 64 for unit in self.world.units
         }
@@ -132,9 +157,11 @@ class DirectZTValueTruthTests(unittest.TestCase):
                             "PKG_FOCAL_CONTROLLER", "TEST-CONTROLLER-EVENT", None,
                         ),
                     )
+                cluster_membership_digest = self.cluster_roster.clusters[0].membership_digest
                 potential_id = (
                     f"{self.design_id}:{self.design_version}:{cluster}:"
-                    f"{unit.unit_id}:Z_T{z_t}:R:{common_r}"
+                    f"{unit.unit_id}:Z_T{z_t}:R:{common_r}:"
+                    f"MEMBERS:{cluster_membership_digest}:ROSTER:{self.cluster_roster.cluster_roster_sha256}"
                 )
                 run_id = "RUN-DIRECT-ZT-TRUTH-001"
                 history = generate_event_history(EventHistoryGenerationSpec(
@@ -156,7 +183,7 @@ class DirectZTValueTruthTests(unittest.TestCase):
         bundle = compute_direct_zt_vcont_truth(
             design_id=self.design_id, design_version=self.design_version,
             world=self.world, histories_by_cluster_unit_z_t=histories,
-            interference_cluster_id_by_unit=self.cluster_by_unit,
+            cluster_roster=self.cluster_roster,
             common_r_fingerprint_by_cluster_unit=self.common_r,
             grid=self.grid,
         )
@@ -179,7 +206,7 @@ class DirectZTValueTruthTests(unittest.TestCase):
             compute_direct_zt_vcont_truth(
                 design_id=self.design_id, design_version=self.design_version,
                 world=self.world, histories_by_cluster_unit_z_t=histories,
-                interference_cluster_id_by_unit=self.cluster_by_unit,
+                cluster_roster=self.cluster_roster,
                 common_r_fingerprint_by_cluster_unit=self.common_r,
                 grid=self.grid,
             )
@@ -189,6 +216,7 @@ class DirectZTAttributionBridgeResultTests(unittest.TestCase):
     def result(self, classification, no_direct_path=True, theta=0.25, alternative_rules=()):
         provisional = DirectZTAttributionBridgeResult(
             design_id="DIRECT-ZT-TEST", design_version="001",
+            cluster_roster_sha256="a" * 64,
             estimand_id="THETA_T_QX_DIRECT_ZT_VCONT", theta_t_truth=theta,
             tolerance=1e-12, classification=classification,
             first_stage_valid=True, no_direct_assignment_path=no_direct_path,

@@ -115,6 +115,7 @@ class DirectZTValueTruthBundle:
     q_x_total_mass: float
     q_x_fingerprint: str
     cluster_membership_fingerprint: str
+    cluster_roster_sha256: str
     r_common_fingerprint_digest: str
     unit_contributions: tuple[DirectZTUnitVContTruth, ...]
     cluster_contributions: tuple[DirectZTClusterVContTruth, ...]
@@ -130,7 +131,7 @@ class DirectZTValueTruthBundle:
             self.value_dimension_id, self.outcome_id, self.estimand_id,
             self.visibility, self.scope_limit, self.q_x_total_mass,
             self.q_x_fingerprint, self.cluster_membership_fingerprint,
-            self.r_common_fingerprint_digest, self.unit_contributions,
+            self.cluster_roster_sha256, self.r_common_fingerprint_digest, self.unit_contributions,
             self.cluster_contributions, self.event_history_manifest, self.theta_t_truth,
         )
 
@@ -152,7 +153,7 @@ class DirectZTValueTruthBundle:
             raise ContractError("direct Z_T q_X target mass must sum to one")
         for fingerprint in (
             self.q_x_fingerprint, self.cluster_membership_fingerprint,
-            self.r_common_fingerprint_digest, self.result_sha256,
+            self.cluster_roster_sha256, self.r_common_fingerprint_digest, self.result_sha256,
         ):
             if not _sha256(fingerprint):
                 raise ContractError("direct Z_T Value truth fingerprints must be lowercase SHA-256 digests")
@@ -207,7 +208,7 @@ def compute_direct_zt_vcont_truth(
     design_version: str,
     world: SyntheticWorldBundle,
     histories_by_cluster_unit_z_t: dict[tuple[str, str, int], EventHistory],
-    interference_cluster_id_by_unit: dict[str, str],
+    cluster_roster: DirectZTClusterRosterManifest,
     common_r_fingerprint_by_cluster_unit: dict[tuple[str, str], str],
     grid: IntervalGrid,
 ) -> DirectZTValueTruthBundle:
@@ -216,12 +217,26 @@ def compute_direct_zt_vcont_truth(
     grid.validate()
     if not design_id or not design_version:
         raise ContractError("direct Z_T truth computation requires frozen design identity")
+    cluster_roster.validate()
+    if (cluster_roster.design_id, cluster_roster.design_version) != (design_id, design_version):
+        raise ContractError("direct Z_T truth design differs from the evidence-backed cluster roster")
+    if (cluster_roster.world_id, cluster_roster.world_version) != (world.world_id, world.world_version):
+        raise ContractError("direct Z_T truth world differs from the evidence-backed cluster roster")
     unit_history_ref = {
         unit.unit_id: unit.d2_baseline.baseline_history_ref for unit in world.units
     }
     unit_ids = set(unit_history_ref)
-    if set(interference_cluster_id_by_unit) != unit_ids:
-        raise ContractError("direct Z_T cluster membership must cover the exact service-unit universe")
+    if set(cluster_roster.service_unit_ids) != unit_ids:
+        raise ContractError("direct Z_T cluster roster must cover the exact service-unit universe")
+    interference_cluster_id_by_unit = {
+        unit_id: cluster_id
+        for cluster_id, members in cluster_roster.cluster_members_by_id.items()
+        for unit_id in members
+    }
+    cluster_record_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster_roster_sha256 = cluster_roster.cluster_roster_sha256
     q_x_by_history = {row.history_ref: row.mass for row in world.q_x}
     if len(q_x_by_history) != len(world.q_x) or set(q_x_by_history) != set(unit_history_ref.values()):
         raise ContractError("direct Z_T q_X support must map one-to-one to the complete service-unit universe")
@@ -262,7 +277,11 @@ def compute_direct_zt_vcont_truth(
         for z_t in (0, 1):
             history = histories_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
             history.validate(require_complete=True)
-            expected_potential_id = f"{design_id}:{design_version}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}"
+            cluster_record = cluster_record_by_id[cluster_id]
+            expected_potential_id = (
+                f"{design_id}:{design_version}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}:"
+                f"MEMBERS:{cluster_record.membership_digest}:ROSTER:{cluster_roster_sha256}"
+            )
             if (
                 history.world_id, history.world_version, history.dgp_version,
                 history.unit_id, history.potential_id,
@@ -309,7 +328,13 @@ def compute_direct_zt_vcont_truth(
         ))
     theta = sum(row.theta_component for row in cluster_rows)
     qx_fingerprint = digest(tuple(sorted(world.q_x, key=lambda row: row.history_ref)))
-    cluster_fingerprint = digest(tuple(sorted(interference_cluster_id_by_unit.items())))
+    cluster_fingerprint = digest((
+        cluster_roster_sha256,
+        tuple(sorted(
+            (unit_id, cluster_id, cluster_record_by_id[cluster_id].membership_digest)
+            for unit_id, cluster_id in interference_cluster_id_by_unit.items()
+        )),
+    ))
     r_common_digest = digest(tuple(sorted(common_r_fingerprint_by_cluster_unit.items())))
     manifest = tuple(sorted(event_manifest))
     provisional = DirectZTValueTruthBundle(
@@ -318,8 +343,8 @@ def compute_direct_zt_vcont_truth(
         next(iter(adjudication_versions)), "TGCV_VALUE", "ADMISSION_CONTINUITY",
         "V_CONT", "THETA_T_QX_DIRECT_ZT_VCONT", "EVALUATOR_ONLY",
         "V_CONT is the admission-continuity operationalization only; it is not total or general TGCV Value.",
-        q_x_total, qx_fingerprint, cluster_fingerprint, r_common_digest,
-        tuple(unit_rows), tuple(cluster_rows), manifest, theta, "",
+        q_x_total, qx_fingerprint, cluster_fingerprint, cluster_roster_sha256,
+        r_common_digest, tuple(unit_rows), tuple(cluster_rows), manifest, theta, "",
     )
     result = DirectZTValueTruthBundle(
         **{**provisional.__dict__, "result_sha256": digest(provisional._payload())}
@@ -332,6 +357,7 @@ def compute_direct_zt_vcont_truth(
 class DirectZTAttributionBridgeResult:
     design_id: str
     design_version: str
+    cluster_roster_sha256: str
     estimand_id: str
     theta_t_truth: float
     tolerance: float
@@ -365,7 +391,8 @@ class DirectZTAttributionBridgeResult:
 
     def _payload(self) -> tuple[object, ...]:
         return (
-            self.design_id, self.design_version, self.estimand_id, self.theta_t_truth,
+            self.design_id, self.design_version, self.cluster_roster_sha256,
+            self.estimand_id, self.theta_t_truth,
             self.tolerance, self.classification, self.first_stage_valid,
             self.no_direct_assignment_path, self.deployment_attempt_invariant,
             self.common_d2_background_invariant, self.event_history_controller_linkage_valid,
@@ -379,6 +406,8 @@ class DirectZTAttributionBridgeResult:
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.estimand_id, self.scope_limit)):
             raise ContractError("direct Z_T attribution bridge identity/scope is incomplete")
+        if not _sha256(self.cluster_roster_sha256):
+            raise ContractError("direct Z_T attribution bridge must bind the evidence-backed cluster roster")
         if self.estimand_id != "THETA_T_QX_DIRECT_ZT_VCONT":
             raise ContractError("direct Z_T attribution bridge cannot relabel theta_A or package effects")
         if not math.isfinite(self.theta_t_truth) or not math.isfinite(self.tolerance) or self.tolerance < 0:
@@ -432,7 +461,7 @@ def evaluate_direct_zt_value_attribution(
     truth_bundle: DirectZTValueTruthBundle,
     world: SyntheticWorldBundle,
     histories_by_cluster_unit_z_t: dict[tuple[str, str, int], EventHistory],
-    interference_cluster_id_by_unit: dict[str, str],
+    cluster_roster: DirectZTClusterRosterManifest,
     common_r_fingerprint_by_cluster_unit: dict[tuple[str, str], str],
     grid: IntervalGrid,
     structural_potentials_by_cluster_unit_z_t: dict[tuple[str, str, int], DirectZTStructuralPotential],
@@ -456,15 +485,33 @@ def evaluate_direct_zt_value_attribution(
     function does not estimate a mediated effect or claim total TGCV Value.
     """
     design.validate()
+    cluster_roster.validate()
+    if (design.design_id, design.design_version) != (
+        cluster_roster.design_id, cluster_roster.design_version
+    ):
+        raise ContractError("direct Z_T attribution design differs from evidence-backed cluster roster")
+    if (cluster_roster.world_id, cluster_roster.world_version) != (world.world_id, world.world_version):
+        raise ContractError("direct Z_T attribution world differs from evidence-backed cluster roster")
+    interference_cluster_id_by_unit = {
+        unit_id: cluster_id
+        for cluster_id, members in cluster_roster.cluster_members_by_id.items()
+        for unit_id in members
+    }
+    cluster_record_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster_roster_sha256 = cluster_roster.cluster_roster_sha256
     truth_bundle.validate()
     if (truth_bundle.design_id, truth_bundle.design_version) != (
         design.design_id, design.design_version
     ):
         raise ContractError("direct Z_T Value truth belongs to a different design")
+    if truth_bundle.cluster_roster_sha256 != cluster_roster_sha256:
+        raise ContractError("direct Z_T Value truth belongs to a different cluster roster")
     recomputed_truth = compute_direct_zt_vcont_truth(
         design_id=design.design_id, design_version=design.design_version,
         world=world, histories_by_cluster_unit_z_t=histories_by_cluster_unit_z_t,
-        interference_cluster_id_by_unit=interference_cluster_id_by_unit,
+        cluster_roster=cluster_roster,
         common_r_fingerprint_by_cluster_unit=common_r_fingerprint_by_cluster_unit,
         grid=grid,
     )
@@ -535,6 +582,11 @@ def evaluate_direct_zt_value_attribution(
                 design.design_id, design.design_version, cluster_id, unit_id, z_t
             ):
                 raise ContractError("direct Z_T structural potential key differs from the randomized cluster/unit/arm")
+            cluster_record = cluster_record_by_id[cluster_id]
+            if (key.cluster_membership_digest, key.cluster_roster_sha256) != (
+                cluster_record.membership_digest, cluster_roster_sha256
+            ):
+                raise ContractError("structural potential key differs from the evidence-backed cluster membership/roster")
             if key.common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
                 raise ContractError("structural potential R_common identity differs from truth bundle")
             target_key = (cluster_id, unit_id, z_t, deployment[z_t].trajectory_target_state)
@@ -558,6 +610,10 @@ def evaluate_direct_zt_value_attribution(
                 design.design_id, design.design_version, cluster_id, unit_id, z_t
             ):
                 raise ContractError("trajectory potential identity differs from direct Z_T assignment unit")
+            if (trajectory.cluster_membership_digest, trajectory.cluster_roster_sha256) != (
+                cluster_record.membership_digest, cluster_roster_sha256
+            ):
+                raise ContractError("trajectory potential differs from the evidence-backed cluster membership/roster")
             if key.target_state != trajectory.target_state:
                 raise ContractError("structural and trajectory potential target identities differ")
             trajectories[z_t] = trajectory
@@ -628,6 +684,10 @@ def evaluate_direct_zt_value_attribution(
             if (deployment[z_t].interference_cluster_id, deployment[z_t].unit_id,
                 deployment[z_t].z_t) != (cluster_id, unit_id, z_t):
                 raise ContractError("deployment potential identity differs from direct Z_T support")
+            if (deployment[z_t].cluster_membership_digest, deployment[z_t].cluster_roster_sha256) != (
+                cluster_record_by_id[cluster_id].membership_digest, cluster_roster_sha256
+            ):
+                raise ContractError("deployment potential differs from the evidence-backed cluster membership/roster")
             if deployment[z_t].common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
                 raise ContractError("deployment R_common identity differs from direct Z_T support")
         if reach_states[0] != reach_states[1]:
@@ -733,8 +793,8 @@ def evaluate_direct_zt_value_attribution(
         classification = "ZERO_OR_NEGLIGIBLE_EFFECT"
 
     provisional = DirectZTAttributionBridgeResult(
-        design.design_id, design.design_version, truth_bundle.estimand_id,
-        truth_bundle.theta_t_truth, tolerance, classification,
+        design.design_id, design.design_version, cluster_roster_sha256,
+        truth_bundle.estimand_id, truth_bundle.theta_t_truth, tolerance, classification,
         first_stage_valid, no_direct_path, attempt_invariant, d2_invariant,
         controller_linkage_valid, alternative_rule_ids,
         reach_changed, trajectory_changed, installation_success,
