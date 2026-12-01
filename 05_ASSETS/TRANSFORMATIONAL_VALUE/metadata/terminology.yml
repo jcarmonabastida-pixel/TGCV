@@ -403,8 +403,8 @@ terms:
       es: "cuello de botella"
       en: "bottleneck"
     definition:
-      es: "Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento."
-      en: "An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified."
+      es: "Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento, la capacidad operativa o el flujo del sistema respecto a una transformación u objetivo especificado, bajo unas condiciones determinadas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento."
+      en: "An element, capability or process whose limitation significantly constrains system performance, operational capacity or flow in relation to a specified transformation or objective under defined conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified."
     related_terms: [TV-TERM-012, TV-TERM-007]
     accepted_synonyms:
       es: []
@@ -413,14 +413,14 @@ terms:
     avoid_or_distinctions:
       es:
         - "Un cuello de botella se identifica en relación con un resultado y unas condiciones determinados; no es una propiedad absoluta de un elemento."
-        - "No toda restricción es un cuello de botella: para serlo, su limitación debe restringir de manera significativa el rendimiento del sistema respecto del resultado considerado."
-        - "No basta con que un elemento tenga un rendimiento bajo; debe examinarse cómo su limitación afecta al rendimiento del conjunto."
+        - "No toda restricción es un cuello de botella: para serlo, su limitación debe restringir de manera significativa el rendimiento, la capacidad operativa o el flujo del sistema respecto de la transformación u objetivo considerado."
+        - "No basta con que un elemento tenga un rendimiento bajo; debe examinarse cómo su limitación afecta al funcionamiento, la capacidad operativa o el flujo del conjunto respecto de la transformación u objetivo considerado."
         - "Su localización puede cambiar cuando se modifican las capacidades, la configuración o las condiciones de funcionamiento del sistema."
         - "Una mejora local puede aliviar un cuello de botella y hacer que otra limitación pase a ser la dominante."
       en:
         - "A bottleneck is identified in relation to a specified outcome and conditions; it is not an absolute property of an element."
-        - "Not every constraint is a bottleneck: to qualify, its limitation must significantly constrain system performance relative to the outcome being considered."
-        - "An element's low performance alone is not sufficient; the effect of its limitation on the performance of the whole must be examined."
+        - "Not every constraint is a bottleneck: to qualify, its limitation must significantly constrain system performance, operational capacity or flow relative to the transformation or objective being considered."
+        - "An element's low performance alone is not sufficient; the effect of its limitation on the operation, operational capacity or flow of the whole relative to the transformation or objective being considered must be examined."
         - "Its location may change when the system's capabilities, configuration or operating conditions are modified."
         - "A local improvement may ease one bottleneck and make another limitation the dominant one."
     first_use_guidance:
@@ -430,7 +430,7 @@ terms:
       source: "Chapter 1, §1.8"
       review_status: author_approved
     status: draft
-    notes: "Chapter 1. A bottleneck is defined relative to a result and may shift when the system changes; not every constraint is a bottleneck."
+    notes: "Author-approved bilingual definition broadened for Chapter 4 use: bottlenecks may constrain system performance, operational capacity or flow relative to a specified transformation or objective; not every constraint is a bottleneck."
 
   - term_id: TV-TERM-014
     concept: requirement
@@ -725,10 +725,10 @@ terms:
       en: "Introduce and explain in Chapter 3, §3.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 3, §3.1"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-020, TV-TERM-024]
     status: draft
-    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+    notes: "Author-approved bilingual analytical definition; glossary wording aligned with the central terminology record. Content status remains draft; synonym review remains pending."
 
   - term_id: TV-TERM-024
     concept: accessible_transformation
@@ -752,7 +752,7 @@ terms:
       en: "Introduce and explain in Chapter 3, §3.2; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 3, §3.2"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-001, TV-TERM-020, TV-TERM-023]
     status: draft
-    notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
+    notes: "Author-approved bilingual analytical definition; glossary wording aligned with the central terminology record. Content status remains draft; synonym review remains pending."
