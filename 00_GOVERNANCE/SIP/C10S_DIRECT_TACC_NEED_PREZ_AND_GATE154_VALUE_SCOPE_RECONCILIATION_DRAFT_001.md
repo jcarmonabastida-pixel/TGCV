@@ -88,16 +88,71 @@ Each would be a substantive new rule and may conflict with accepted decisions.
 
 **Required disposition:** until this mapping is resolved under the applicable C10-S contracts, report the estimand as a causal effect on the measured V_CONT dimension; the stronger interpretation as a causal contribution to the valued baseline purpose remains CONDITIONAL. This is not a reason to abandon the direct structural intervention; it is a Value-construct gate that must be closed before making the Value-attribution claim.
 
-## 7. Required next decision/design review
+## 7. Causal/value interpretation analysis and recommended route (proposal; not an accepted decision)
 
-A focused review must determine, from the existing accepted B1 objective and Need contracts, how `Need_preZ) truth is used in the normative interpretation of the V_CONT dimension without changing causal eligibility or conditioning the primary estimator. The review must:
-1. distinguish the all-unit causal estimand from any value-relevance interpretation;
-2. preserve Need truth/evidence separation and the complete applicable validation census;
-3. state the permitted interpretation for Need=1, Need=0 and Need=? without inventing post-hoc filtering/weights;
-4. reconcile Gate 128 and Gate 154 explicitly;
-5. identify whether the existing VCONT-B1-MIN rule already supplies a valid aggregate interpretation or whether a separate accepted value-context rule is required.
+### 7.1 Two questions that must not be collapsed
 
-No code, schema, roster, truth, evidence, data, calibration or execution is authorized by this review.
+The direct-Z_T design has two logically distinct targets:
+
+1. **Causal identification target:** the all-unit, ex-ante fixed q_X effect
+   `theta_T(q_X)=Σ_i q_i[V_CONT,i(1)-V_CONT,i(0)]`.
+   Randomization, consistency, first stage, isolation, support, measurement and the estimator contract identify (or fail to identify) this effect. Need_preZ must not select, filter, weight or adjust this primary estimator.
+2. **Value-relevance interpretation:** whether the measured continuity change concerns an objective that belongs to the baseline purpose of the corresponding B1/UE. This is a construct/normative interpretation gate, not a condition for randomization or identification of the all-unit V_CONT effect.
+
+Therefore, a positive `theta_T(q_X)` can establish a bounded causal effect on the measured V_CONT dimension while the stronger claim "causal contribution to the valued baseline purpose" remains conditional. Calling V_CONT a selected Value dimension does not erase the per-unit objective reference explicitly preserved by DEC-C10-095 and DEC-C10-099.
+
+### 7.2 State-by-state interpretation required by the accepted contracts
+
+| Reserved `Need_preZ` truth | What the causal result means | Value attribution permitted by current accepted rules? |
+|---|---|---|
+| `1` | The focal B1 objective belongs to that unit's baseline objectives; V_CONT measures the bounded continuity dimension relevant to that objective | Potentially YES, but only within Gate 154's admission-behaviour scope and subject to the remaining measurement/identification gates |
+| `0` | The focal objective is affirmatively outside that B1's baseline objectives; the same V_CONT contrast can still be causally estimated | NO attribution to that excluded baseline objective. Do not infer negative value, harm or zero total Value |
+| `?` | The generator's valid baseline stipulation does not determine whether the objective belongs | Value relevance is indeterminate; do not recode as 0/1 or infer from observed evidence |
+| integrity/materialization failure | No valid truth state exists | Block the affected unit/package; do not treat as `?` or silently drop it |
+
+This table follows the existing definition of Need as objective membership, not service state, deficit, demand, installation or outcome. The observable E1/E2 adjudications remain separate and never replace reserved truth in the scientific interpretation.
+
+### 7.3 Why neither simple shortcut is valid
+
+- **Do not impose Need=1 on every unit.** DEC-C10-095 requires explicit per-unit stipulation and prohibits default inference; DEC-C10-096 requires a complete validation census with binary truth support. A universal all-1 setting would be an unsupported prevalence/composition choice and would defeat the accepted validation design.
+- **Do not filter the primary q_X estimator to Need=1.** DEC-C10-095/096/103 explicitly separate the Need validation census from causal population/eligibility. A Need-restricted contrast would be a different estimand and cannot silently replace `theta_T(q_X)`.
+- **Do not call the all-unit mean a Value effect merely because V_CONT is named a Value dimension.** DEC-C10-099 anchors it to the baseline B1 objective; Gate 128 accepts only the bounded ordinal rule; Gate 154 narrows the measured temporal component to admission behaviour and excludes PROFILE exposure from the current V_CONT score.
+
+### 7.4 Recommended two-layer reporting contract
+
+Subject to explicit acceptance, the most defensible route is:
+
+**Layer A — primary causal result (unchanged):**
+- retain the all-unit `theta_T(q_X)` estimator and q_X population;
+- report the causal effect on V_CONT for the complete target population;
+- never condition this estimator on Need truth, observed Need, E1/E2, installation, activation, Reach or trajectory.
+
+**Layer B — separate, pre-specified value-relevance analysis (new estimand; requires approval):**
+- preserve the complete Need validation census and report counts/coverage for truth `1/0/?` separately;
+- define a distinct purpose-aligned target/estimand for the baseline-purpose stratum `Need_preZ=1`, with its own ex-ante q_X^+ weights, support and identification statement; do not derive it by post-hoc dropping rows from the primary estimator;
+- report `Need_preZ=0` as outside the focal baseline-purpose interpretation, not as negative value;
+- report `Need_preZ=?` as value-relevance indeterminate, with no imputation;
+- do not create an aggregate "Value effect across mixed Need states" unless a separate normative aggregation rule is explicitly accepted in advance.
+
+The purpose-aligned estimand is not approved by DEC-C10-103 and is not authorized by this draft. It would require an explicit design decision, exact population/weighting contract and proof that the target definition does not violate the accepted no-post-hoc-selection rules. If the project does not want a second estimand, the conservative alternative is to retain Layer A only and state that the Value interpretation is conditional on Need_preZ support, without making a population-wide Value-attribution claim.
+
+### 7.5 Gate 154 scope carried into every report
+
+Even when `Need_preZ=1`, the permitted construct description is only:
+
+**causal contribution to the bounded continuity of effective admission behaviour required by ENABLED, within the accepted VCONT-B1-MIN ordinal rule.**
+
+It is not continuity of PROFILE exposure, complete B1 contractual compliance, full service quality, demand satisfaction, user welfare, net benefit or total/contextual TGCV Value. A future PROFILE temporal dimension requires its own independent truth trajectory, measurement and value contract; it cannot be smuggled into the current endpoint.
+
+### 7.6 Recommendation
+
+Do not hold up the technical first-stage/diff validator on this interpretation question, but do not claim Value attribution from its PASS. Keep the validator and the Need/value-relevance gate as separate workstreams:
+- the validator can establish whether the randomized structural intervention really isolates the accessibility change;
+- the Need/value-relevance decision determines which bounded normative conclusion may be drawn from a causal V_CONT effect.
+
+**Proposed disposition:** `PRIMARY_ALL_UNIT_VCONT_ESTIMAND_PRESERVED / NEED_PREZ_NOT_PRIMARY_ELIGIBILITY_OR_ADJUSTMENT / VALUE_RELEVANCE_REQUIRES_SEPARATE_PRE_SPECIFIED_RULE / GATE154_ADMISSION_ONLY_SCOPE / NO_VALUE_CLAIM_UNTIL_GATE_ACCEPTED`.
+
+No code, schema, roster, truth, evidence, data, calibration or execution is authorized by this proposal.
 
 ## 8. Authorization boundary
 
