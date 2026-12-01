@@ -525,3 +525,58 @@ Do not reopen: the accepted V_CONT construct, Gate 128 ordinal direction, Gate 1
 **Overall:** `TECHNICAL_PIPELINE_READY_FOR_DGP_FIDELITY_CLOSURE / NOT_YET_READY_FOR_CALIBRATION / NOT_AUTHORIZED_FOR_SCIENTIFIC_EXECUTION`.
 
 This assessment supersedes earlier pre-implementation status wording only for the current branch code inventory. It does not amend DEC-C10-095…103, freeze the protocol, modify main/RMA/Matrix/traceability/STATUS, authorize calibration or scientific execution, or change C10's OPEN status.
+
+---
+
+## 11. DGP source-materialization and U_G closure review — 2026-12-01
+
+**Status:** SOURCE-LEVEL BLOCKER CONFIRMED — NO SYNTHETIC WORLD, ROSTER, ASSIGNMENT OR CALIBRATION GENERATED.
+
+This review follows the previous action to bind the direct-Z_T isolation graph and K1-K7 evidence to the executable DGP rather than to test fixtures.
+
+### 11.1 Executable baseline-world findings
+
+The current `SyntheticWorldBuilder.generate` materializes `SyntheticWorldBundle` with:
+- unit identity, X, H0 and C_c;
+- `D2Baseline` fields `focal_accessible_pre`, `c_auth_base`, `c_resource`, `c_capacity`, `c_info`, `c_domain`, and `c_other`;
+- D2 potential stages and q_X* masses.
+
+It does not materialize the direct-Z_T target/package identity, eligible package source state, frozen compatibility/dependency manifest, installation authority, package integrity/trust evidence, configuration/API prerequisites, deployment opportunity, scheduler/toolchain or resource-allocation manifest.
+
+The existing D2 fields cannot safely be relabelled as K1-K6:
+- `focal_accessible_pre` is an earlier accessibility field, not evidence that the focal package is absent/inactive at the direct-Z_T baseline;
+- `c_auth_base` is not a demonstrated installation/activation authorization record with issuer, scope and consumer;
+- `c_resource`, `c_capacity` and `c_info` are not package compatibility, integrity or configuration prerequisites;
+- D2 `c_dep_star`, `a_f_post`, receipt and installation are post-D2 variables and are explicitly prohibited as P_tau inputs.
+
+Consequently, a source adapter that maps those existing values into K1-K6 would fabricate semantic equivalence and violate the P_tau information firewall. No such mapping has been made.
+
+### 11.2 U_G and cluster-roster findings
+
+The direct-Z_T graph schema and partition algorithm are implemented, including explicit route coverage and fail-closed unresolved states. However:
+- `graph_fixture_for_roster` in `c10s_direct_zt_isolation_test_support.py` creates a graph from an already supplied cluster roster; it is test support, not an executable-DGP graph generator;
+- `derive_dgp_interference_partition` derives a partition from a declared graph, but its own contract explicitly says it does not prove that the executable Generator materializes every declared dependency;
+- the production pipeline defines and validates `DirectZTClusterRosterManifest`, but no production roster builder was found;
+- the deployment-potential generator consumes a pre-existing cluster roster and a cluster-shared deployment opportunity. Its attempt/install/configuration/activation/controller draws are cluster-shared, while controller-error draws are unit-specific. This supports the need to preserve the cluster as the assignment unit when the opportunity or shared mutable deployment process is common; it does not by itself prove that the supplied graph exhausts all dependencies.
+
+There is therefore a source-ordering gap: the graph and roster are currently supplied to downstream components, not generated from one authoritative DGP materialization. A test fixture cannot close that gap.
+
+### 11.3 Minimum implementation boundary
+
+The next implementation must add one direct-Z_T DGP source layer, separate from D2:
+1. a frozen direct baseline record per q_X unit, containing the exact K1-K6 source fields, evidence identities and versions, plus the common opportunity/resource/scheduler/toolchain inventory;
+2. a deterministic U_G projection generated from those records and the declared direct-Z_T deployment process, not from a pre-existing roster;
+3. a partition derived from that U_G projection;
+4. a roster builder that binds the exact `SyntheticWorldBundle.roster_sha256`, q_X support digest, graph digest and derived partition;
+5. K7 potential entitlement evidence generated against the same pre-existing opportunity, with arm 0/1 differing only in entitlement state;
+6. a source-coverage assertion that every resource, mutable state, transmission and route read or written by the direct-Z_T Generator is represented in U_G, with UNKNOWN coverage failing closed.
+
+The K1-K6 semantic field values and their DGP distributions must be explicit configuration inputs. They must not be inferred from D2 fields, invented as constants, or selected during calibration. The common opportunity must be pre-existing in both potential arms; Z_T only grants the narrow claim entitlement.
+
+### 11.4 Closure decision
+
+**Closed:** the prior claim that the current test graph is already DGP-derived is rejected; the graph is now correctly classified as a test-only graph projection. The exact non-reusable D2 fields and missing direct-Z_T source records are identified.
+
+**Still open:** direct baseline source schema/generator, executable U_G projection, production roster builder, K1-K7 source provenance, and end-to-end source-coverage proof.
+
+**Not authorized/performed:** no synthetic scientific world, DGP realization, q_X roster, randomization assignment, calibration data or confirmatory execution was generated. No D2/g_A, legacy theta_A or canonical main-branch artifact was modified.
