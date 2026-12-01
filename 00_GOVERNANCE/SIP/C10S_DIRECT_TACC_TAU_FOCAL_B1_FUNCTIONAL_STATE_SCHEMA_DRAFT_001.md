@@ -238,3 +238,115 @@ The B1 outcome must not be made positive by parameter selection after seeing res
 - No code, tests, DGP, data, assignments, roster, calibration, CI/workflow or scientific execution was created or run.
 - Existing theta_A frozen identities and historical records remain immutable.
 - C09 remains PASS at its bounded level; C10 remains OPEN.
+
+
+## 13. Event-driven functional mechanism closure addendum
+
+**Purpose:** make the causal bridge from structural accessibility to the existing B1 functional state explicit, while preserving outcome independence, failure paths and the unchanged B1 adjudicator. This addendum is a design proposal; it does not freeze DGP parameters or authorize implementation.
+
+### 13.1 Semantic separation: controller mode versus request-level decision
+
+The existing B1 field `admission_behavior ∈ {ADMIT, NO_ADMISSION}` is the service's persistent admission-control mode/state over an interval. It is not a record that every individual request was admitted or rejected.
+
+The new direct-`Z_T` sidecar event log must separately record request-level events, including request identity, eligibility under the frozen policy, controller evaluation, emitted decision, decision provenance and event time. The sidecar may support a state transition in `admission_behavior` only through an explicit, versioned state-projection rule. A single request decision must not be silently treated as a persistent mode change.
+
+This distinction is necessary because B1 scores the temporal consistency of the functional state, not request throughput, demand satisfaction or the correctness of every individual admission decision.
+
+### 13.2 Causal variables and permitted inputs
+
+For unit/history `h`, potential arm `z∈{0,1}` and time `t`, define the following conceptual processes. Their exact typed schemas and parameter values remain for the later DGP protocol.
+
+- `E_h(t)`: independently generated service-enabled state. It is not set by the module or by `Z_T`.
+- `P_h`: frozen admission policy and eligibility rules, invariant across paired arms.
+- `Q_h(t)`: common exogenous eligible-request process, invariant across paired arms; individual requests and decisions are logged separately.
+- `M_h^z(t)`: module realization state derived from ordered receipt, installation, configuration validation and activation events in arm `z`.
+- `H_h^z(t)`: runtime health, policy freshness/synchronization and fault state, derived from controller events.
+- `B_{0,h}(t)`: baseline admission-control mode process in the absence of an operational module, generated independently of `Z_T` under the paired common-process contract.
+- `B_h^z(t)`: the resulting persistent admission mode projected into the existing B1 `admission_behavior` field.
+
+The only allowed route from the intervention to the B1 admission state is:
+
+`Z_T → C_deploy_slot → P_tau → T_acc → Reach → Trajectory → deployment/realization events → M → controller evaluation/runtime events → B → EventHistory → B1 → V_CONT`.
+
+The module may read `E_h(t)`, `P_h` and eligible request context. It may not write `E_h(t)`, modify `P_h`, alter `Q_h(t)`, or change resource/permission inputs outside the declared intervention boundary.
+
+### 13.3 State projection rule (conceptual, not a frozen executable equation)
+
+At each governed controller evaluation point:
+
+1. If the module is not installed, configured, validated and active, the admission mode follows the independently specified baseline process `B_{0,h}(t)`.
+2. If the module is active but unhealthy, stale, unsynchronized, faulted or unable to validate its inputs, the mode follows the separately specified fault/fallback rule. That rule may preserve a prior state, enter a safe mode or become UNKNOWN where the truth contract requires it; it must not default to the B1-compliant value.
+3. Only when the module is active, its configuration and policy are validated and current, its runtime is healthy, and it has evaluated the independent enabled-state input may its controller event update the persistent mode to the policy-defined target:
+   - `ADMIT` when `E_h(t)=enabled`;
+   - `NO_ADMISSION` when `E_h(t)=disabled`.
+4. The resulting mode transition is recorded with the triggering controller event, input-state references, policy/configuration versions, runtime-health evidence, event time and causal provenance.
+
+This is the module's intended service-level functional contract. It is deliberately criterion-aligned with the existing B1 predicate. That alignment must be reported as a construct limitation; it is not independent validation of a broader Value benefit.
+
+### 13.4 What the mechanism expressly forbids
+
+No generator or adapter may implement any of the following shortcuts:
+
+- `Z_T=1 ⇒ admission_behavior=ADMIT`;
+- `P_tau=TRUE ⇒ admission_behavior` becomes B1-compliant;
+- `T_acc` membership or Reachability directly writes a B1 state;
+- installation or activation alone writes a B1-compliant state;
+- module activation changes `enabled`, demand, request eligibility, policy or available resources;
+- the B1 adjudicated score, `V_CONT`, `theta_T_truth` or treatment label is read by the functional-history generator.
+
+If any such route exists in implementation, the mechanism fails the isolation/tautology review.
+
+### 13.5 Paired-world invariants and treatment-mediated differences
+
+For each paired baseline history, both potential worlds share the same:
+- service-enabled process and initial functional state;
+- baseline-controller process and baseline error/fault draws;
+- request arrivals, eligibility rules and admission policy;
+- deployment request/attempt opportunity schedule;
+- non-treatment resources, permissions, actors, tools, interfaces and observation support;
+- B1 interval grid, rules version and PROFILE identity, unless a separately approved event contract justifies a change.
+
+Arm-specific differences are permitted only downstream of the derived accessibility state and through the ordered realization/controller mechanism. Examples include claim acceptance/rejection, receipt, installation, activation, controller availability, runtime events and resulting `admission_behavior` transitions.
+
+The common-randomness coupling must be specified for every paired stochastic process. It must not be implemented by reusing the historical `theta_A` seed bank or by silently forcing identical post-treatment outcomes.
+
+### 13.6 Required falsification outcomes
+
+The ex-ante mechanism and later scenario protocol must allow, without changing the B1 scorer:
+
+- no structural first stage: `P_tau`/ `T_acc` do not differ;
+- accessibility without realization: `T_acc` differs but no successful activation occurs;
+- activation without operation: configuration, synchronization or runtime checks fail;
+- operational module with no B1 gain: baseline behavior was already compliant, or the enabled-state process creates no improvement in temporal compliance;
+- null/partial response: controller updates are delayed, intermittent or incomplete;
+- adverse response: a specified faulty/stale controller event produces a non-compliant state or rollback;
+- unknown truth: evidence is insufficient to adjudicate one or more intervals, with bounds preserved rather than coercion.
+
+No probabilities, latencies, baseline compliance rates, failure rates, interval counts or scenario weights are selected here. They must be justified and frozen before calibration/confirmatory execution.
+
+### 13.7 Value interpretation retained
+
+The primary Layer A estimand remains the direct-`Z_T` total effect on the accepted bounded `V_CONT` operationalization across all of `q_X`, without filtering or adjustment by `Need_preZ`.
+
+The outcome is the temporal continuity of service-admission capability as operationalized by B1. It is a defined dimension of TGCV Value, not the entirety of Value. The functional mechanism's criterion alignment and Gate 154's admission-only temporal scope must accompany every interpretation. PROFILE exposure, general service quality, demand satisfaction, throughput and economic value remain outside this score.
+
+Layer B Value-relevance analysis among `Need_preZ=1` remains a separate, not-yet-formally-approved design layer. This addendum neither defines its target weights nor authorizes its implementation.
+
+### 13.8 Closure status
+
+| Item | Status after this addendum |
+|---|---|
+| Persistent B1 mode versus request-level decision | SEMANTICALLY DISTINGUISHED |
+| Independent enabled-state process | REQUIRED; DGP FIELDS/PROCESS NOT IMPLEMENTED |
+| Baseline controller process | REQUIRED; PARAMETERS/FAULT MODEL OPEN |
+| Module runtime and policy-freshness gate | CONCEPTUALLY SPECIFIED; TYPED EVENT SCHEMA OPEN |
+| State-projection rule | CONCEPTUALLY SPECIFIED; NOT FROZEN |
+| Direct-`Z_T` functional-history adapter | NOT IMPLEMENTED |
+| B1 adjudicator | UNCHANGED / REUSE |
+| V_CONT Value-dimension interpretation | BOUNDED; NOT GENERAL VALUE |
+| DGP parameters/scenarios/assignment | NOT FROZEN |
+| Implementation and scientific execution | NOT AUTHORIZED |
+
+**Disposition:** `FUNCTIONAL_CAUSAL_BRIDGE_CONCEPTUALLY_SPECIFIED / REQUEST_DECISION_DISTINCT_FROM_B1_MODE / EVENT_ADAPTER_AND_DGP_CONTRACT_OPEN / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
