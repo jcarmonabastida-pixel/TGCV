@@ -19,7 +19,7 @@ It is **not ready for schema freeze or validator implementation**. This audit fi
 2. **P_tau completeness:** the current design now specifies seven structural leaves (identity, source state, compatibility/dependencies, authorization, integrity, configuration prerequisites, entitlement) plus a separate candidate-membership guard. The original structural draft's six-leaf shorthand after candidate membership must be reconciled in the schema; no prerequisite may be omitted or counted twice.
 3. **Functional/EventHistory source coverage:** generic FunctionalState, EventHistory and temporal adjudication structures are reusable, and the field dictionary now binds the direct-Z_T process identities. A direct-Z_T event adapter and a shared, assignment-independent deployment-attempt schedule are still not implemented.
 4. **Assignment/measurement/estimator coverage:** the two-arm structural record is not a complete assignment or observation schema. Randomization probabilities, strata/unit, estimator, truth firewall, observation regime, B1 grid/horizon and missingness/measurement handling require explicit linked contracts.
-5. **Current code is not a direct-Z_T implementation:** source inspection confirms the structural potential axes are `Z/G_A`; FunctionalHistoryRule accepts `D2/G_A/G_M/TRAJECTORY`; the integrated harness explicitly leaves `theta_a_truth` absent in its accessibility-value bridge. No existing end-to-end direct-Z_T pipeline is established. The isolation review additionally confirms no executable opportunity ownership/non-rivality check, token-evidence verifier, paired attempt-schedule invariant, direct-Z_T P_tau evaluator or fail-closed arm-diff validator.
+5. **Current code is not a direct-Z_T implementation, but an existing direct-g_A accessibility-to-V_CONT bridge is present:** `c10s_accessibility_evidence_bundle.py` and `c10s_accessibility_value_bridge.py` reuse the exact structural, Reach and trajectory potentials cached by the existing complete-world pipeline, then adjudicate the reserved `theta_A` truth for accessibility-specific attribution. The bridge is separate from `vcont_integrated_harness.py`: that older integrated harness keeps `theta_a_truth=None`, whereas the bridge consumes the `theta_A` truth produced by `c10s_world_pipeline.py` / `theta_a_calibration_dgp.py`. The bridge does not implement direct-Z_T, does not evaluate canonical `P_tau`, and does not provide Analyzer-side point recovery. No end-to-end direct-Z_T pipeline is established. The isolation review still confirms no executable opportunity ownership/non-rivality check, token-evidence verifier, paired attempt-schedule invariant, direct-Z_T P_tau evaluator or fail-closed arm-diff validator.
 
 **Disposition:** `SOURCE_COVERAGE_PARTIAL / RESOURCE_NEUTRAL_ENTITLEMENT_TYPED_BUT_UNVERIFIED / SEVEN_LEAF_P_TAU_SCHEMA_PROPOSED / ATTEMPT_PROCESS_INVARIANCE_SPECIFIED_NOT_IMPLEMENTED / FUNCTIONAL_ADAPTER_MISSING / ASSIGNMENT_AND_MEASUREMENT_CONTRACT_INCOMPLETE / NO_SCHEMA_FREEZE`.
 
@@ -52,7 +52,11 @@ It is **not ready for schema freeze or validator implementation**. This audit fi
 - `03_EXPERIMENTS/C10-S/harness/c10s_synthetic_components.py`
 - `03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py`
 - `03_EXPERIMENTS/C10-S/harness/vcont_integrated_harness.py`
+- `03_EXPERIMENTS/C10-S/harness/c10s_accessibility_evidence_bundle.py`
 - `03_EXPERIMENTS/C10-S/harness/c10s_accessibility_value_bridge.py`
+- `03_EXPERIMENTS/C10-S/harness/theta_a_calibration_dgp.py`
+- `03_EXPERIMENTS/C10-S/harness/test_c10s_accessibility_value_bridge.py`
+- `.github/workflows/c10-s-focal-harness-tests.yml`
 
 This is a read-only source reconciliation. The local read-only bootstrap validators were not executed because no local repository checkout/runtime was used in this operation; canonical pointer/version declarations were inspected directly.
 
@@ -852,3 +856,25 @@ That interface specification is a design artifact only. Implementation authoriza
 **Overall disposition:** `PRE_DEPLOYMENT_FIELD_OWNERSHIP_DOCUMENTARILY_CLOSED / SOURCE_EVIDENCE_AND_RUNTIME_COVERAGE_INCOMPLETE / ADDITIONAL_WRAPPERS_REQUIRED / SCHEMA_NOT_FROZEN / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
 
 No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this review.
+
+
+### 20.6 Existing direct-g_A accessibility-to-V_CONT bridge — reuse finding
+
+A targeted read-only inspection of the source and its regression specifications establishes a substantial pre-existing bridge that must be reused rather than recreated.
+
+**Implemented source surface (not a direct-Z_T implementation):**
+- `c10s_accessibility_evidence_bundle.py` attaches the exact cached g_A structural potentials, Reach potentials and trajectory potentials from the complete-world build. It deliberately does not regenerate them; missing cache/support causes an empty bundle and downstream abstention.
+- `c10s_accessibility_value_bridge.py` adjudicates whether the reserved `theta_A) contrast is specifically accessibility-mediated. It verifies exact q_X support and masses, policy/truth binding, EventHistory manifest coverage, accessibility changes derived from structural U/TRANSFORMATION atoms, Reach/trajectory changes, common-R linkage, and fixed non-mapped policy coordinates. It withholds attribution if a direct g_A functional rule exists or if the mapping is not specific to U/TRANSFORMATION.
+- `c10s_functional_history.py` already supports an explicit trajectory-to-functional-state rule. It does not infer admission from accessibility itself; only the declared trajectory condition can change the functional state.
+- `theta_a_calibration_dgp.py` supplies explicit positive, negative, null and alternative-path DGP fixtures. In the focal mapping, g_A coordinate 0 changes the structural state of U transformation `TAU-FOCAL`; the other coordinates are checked for invariance. The positive and negative fixtures use different trajectory-to-admission consequences; the alternative fixture adds a direct g_A functional path which the bridge is designed to reject.
+- `test_c10s_accessibility_value_bridge.py` contains regression cases for positive attribution, adverse/negative attribution, zero V_CONT effect despite accessibility and trajectory changes, unsupported q_X histories, non-mapped coordinate changes, truth/policy binding mismatch, q_X mass tampering and an alternative direct path. These test cases are included in the exact nineteen-module suite in `.github/workflows/c10-s-focal-harness-tests.yml`.
+
+**Scientific interpretation boundary:**
+1. This is meaningful prior work: it already implements an oracle-side, synthetic-DGP adjudication of the pathway `g_A policy → structural U/TAU-FOCAL state → Reach → trajectory → EventHistory → B1/V_CONT`. It includes non-positive outcomes and explicit abstention rather than mechanically forcing a positive result.
+2. It is not yet a direct intervention on canonical `T_acc={τ∈U_τ | P_τ(S,C,L)=1}`: the current structural mapping modifies the focal U atom from a g_A vector rule. The canonical binary `P_τ) and proposed K1–K7 evidence/entitlement construction are not evaluated by this bridge.
+3. It is not a direct-Z_T randomized estimator. The bridge reads the evaluator-side reserved `theta_A) truth and adjudicates mechanism attribution; it does not demonstrate that the Analyzer can recover the causal contrast from the observed evidence. The separate `vcont_integrated_harness.py` explicitly has `theta_a_truth=None`; that limitation must not be misattributed to `c10s_accessibility_value_bridge.py`.
+4. The test module's presence in a workflow allowlist is not, by itself, evidence that the suite has executed or passed. No new run was dispatched or tests executed in this review.
+
+**Reuse decision:** do not recreate structural U mapping, cached Reach/trajectory linkage, EventHistory functional rules, B1/V_CONT truth adjudication or the positive/negative/null/alternative mechanism controls. The minimum direct-Z_T delta is to replace the g_A-vector treatment input with the independently randomized, resource-neutral structural intervention; derive `P_τ) and `T_acc) from K1–K7 evidence; bind the resulting direct-Z_T potentials to the existing Reach/trajectory and functional-history interfaces; and retain the bridge's attribution and abstention checks, with a separate Analyzer-estimation/measurement gate. This is a bounded adapter/reconciliation task, not a second end-to-end system.
+
+**Revised disposition:** `DIRECT_G_A_ACCESSIBILITY_TO_VCONT_ORACLE_BRIDGE_PRESENT / POSITIVE-NEGATIVE-NULL-ALTERNATIVE_CONTRACTS_SPECIFIED / DIRECT_Z_T_AND_P_TAU_ADAPTERS_ABSENT / ANALYZER_POINT_RECOVERY_NOT_ESTABLISHED / REUSE_REQUIRED / NO_NEW_EXECUTION`.
