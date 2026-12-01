@@ -92,6 +92,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
                 self.world.q_x, key=lambda row: row.history_ref,
             ))),
             resource_allocation_manifest_sha256="4" * 64,
+            dgp_graph_manifest_sha256="6" * 64,
             cross_cluster_isolation_status="ESTABLISHED",
             cross_cluster_isolation_verification_ref="TEST-EVIDENCE#CROSS-CLUSTER-ISOLATION",
             cross_cluster_isolation_verification_sha256="5" * 64,
