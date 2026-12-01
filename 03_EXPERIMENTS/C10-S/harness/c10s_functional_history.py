@@ -15,7 +15,7 @@ from c10s_synthetic_components import (
     SyntheticWorldBundle, Vector4, D2PotentialTrajectory, digest, generate_event_history,
 )
 
-Source = Literal["D2", "G_A", "G_M", "TRAJECTORY"]
+Source = Literal["D2", "G_A", "G_M", "TRAJECTORY", "DEPLOYMENT"]
 
 
 @dataclass(frozen=True)
@@ -28,6 +28,7 @@ class DirectZTTrajectoryPotential:
     unit_id: str
     z_t: int
     target_state: str
+    common_r_fingerprint: str
     reach_state: Literal[0, 1, "?"]
     selection_state: Literal[0, 1, "?"]
     selected_route_id: str | None
@@ -41,6 +42,9 @@ class DirectZTTrajectoryPotential:
         if not all((self.design_id, self.design_version, self.interference_cluster_id,
                     self.unit_id, self.target_state)):
             raise ContractError("direct Z_T trajectory requires complete design, cluster, unit and target identity")
+        if (len(self.common_r_fingerprint) != 64
+                or any(char not in "0123456789abcdef" for char in self.common_r_fingerprint)):
+            raise ContractError("direct Z_T trajectory requires a lowercase SHA-256 R_common fingerprint")
         if self.z_t not in (0, 1):
             raise ContractError("direct Z_T trajectory arm must be 0 or 1")
         for value in (self.reach_state, self.selection_state, self.execution_state):
@@ -56,6 +60,138 @@ class DirectZTTrajectoryPotential:
             raise ContractError("partial direct Z_T trajectory requires failed execution")
         if self.trajectory_status in ("NOT_SELECTED", "EXECUTION_FAILED", "NOT_REACHABLE", "UNKNOWN") and self.execution_state == 1:
             raise ContractError("non-completed direct Z_T trajectory cannot claim successful execution")
+
+    @property
+    def potential_id(self) -> str:
+        return digest((
+            self.design_id, self.design_version, self.interference_cluster_id,
+            self.unit_id, self.z_t, self.target_state, self.common_r_fingerprint,
+        ))
+
+
+@dataclass(frozen=True)
+class DirectZTDeploymentRealizationPotential:
+    """Downstream claim/install/configure/activate/controller potential."""
+
+    design_id: str
+    design_version: str
+    interference_cluster_id: str
+    unit_id: str
+    z_t: int
+    common_r_fingerprint: str
+    trajectory_target_state: str
+    trajectory_potential_id: str
+    trajectory_status: str
+    claim_schedule_id: str
+    claim_schedule_version: str
+    scheduled_request_id: str
+    scheduled_opportunity_time: Decimal
+    attempt_initiated: bool
+    actual_attempt_id: str | None
+    actual_attempt_time: Decimal | None
+    claim_decision_state: Literal[
+        "ACCEPTED", "REJECTED_NO_ENTITLEMENT", "NOT_ATTEMPTED", "UNKNOWN"
+    ]
+    installation_state: Literal["SUCCESS", "FAILED", "NOT_ATTEMPTED", "UNKNOWN"]
+    configuration_state: Literal["SUCCESS", "FAILED", "NOT_ATTEMPTED", "UNKNOWN"]
+    activation_state: Literal["SUCCESS", "FAILED", "NOT_ATTEMPTED", "UNKNOWN"]
+    controller_state: Literal["OPERATIONAL", "FAILED", "NOT_ACTIVATED", "UNKNOWN"]
+    controller_event_id: str | None
+    controller_event_time: Decimal | None
+    controller_output: Literal["ADMIT", "NO_ADMISSION"] | None
+
+    def validate(self) -> None:
+        if not all((self.design_id, self.design_version, self.interference_cluster_id,
+                    self.unit_id, self.trajectory_target_state, self.trajectory_potential_id,
+                    self.claim_schedule_id, self.claim_schedule_version, self.scheduled_request_id)):
+            raise ContractError("direct Z_T deployment realization identity/schedule is incomplete")
+        if self.z_t not in (0, 1):
+            raise ContractError("direct Z_T deployment potential arm must be 0 or 1")
+        if (len(self.common_r_fingerprint) != 64
+                or any(char not in "0123456789abcdef" for char in self.common_r_fingerprint)):
+            raise ContractError("deployment realization requires a lowercase SHA-256 R_common fingerprint")
+        if not isinstance(self.scheduled_opportunity_time, Decimal):
+            raise ContractError("scheduled deployment opportunity time must be Decimal")
+        if type(self.attempt_initiated) is not bool:
+            raise ContractError("attempt_initiated must be explicit Boolean")
+        if self.trajectory_status not in (
+            "COMPLETED", "PARTIAL", "NOT_SELECTED", "EXECUTION_FAILED", "NOT_REACHABLE", "UNKNOWN"
+        ):
+            raise ContractError("deployment realization has unsupported trajectory status")
+        if not self.attempt_initiated:
+            if (self.actual_attempt_id is not None or self.actual_attempt_time is not None
+                    or self.claim_decision_state != "NOT_ATTEMPTED"
+                    or self.installation_state != "NOT_ATTEMPTED"
+                    or self.configuration_state != "NOT_ATTEMPTED"
+                    or self.activation_state != "NOT_ATTEMPTED"
+                    or self.controller_state != "NOT_ACTIVATED"
+                    or any(value is not None for value in (
+                        self.controller_event_id, self.controller_event_time, self.controller_output
+                    ))):
+                raise ContractError("no-attempt potential cannot contain claim, installation or controller outcomes")
+        else:
+            if (not self.actual_attempt_id or not isinstance(self.actual_attempt_time, Decimal)
+                    or self.actual_attempt_time < self.scheduled_opportunity_time):
+                raise ContractError("attempted deployment requires a downstream attempt identity/time")
+            expected_claim = "REJECTED_NO_ENTITLEMENT" if self.z_t == 0 else "ACCEPTED"
+            if self.claim_decision_state != expected_claim:
+                raise ContractError("claim decision must reflect only the arm-specific K7 entitlement")
+            if self.z_t == 0 and (
+                any(value != "NOT_ATTEMPTED" for value in (
+                    self.installation_state, self.configuration_state, self.activation_state
+                ))
+                or self.controller_state != "NOT_ACTIVATED"
+                or any(value is not None for value in (
+                    self.controller_event_id, self.controller_event_time, self.controller_output
+                ))
+            ):
+                raise ContractError("rejected control-arm claim cannot proceed to installation/configuration/activation/controller operation")
+        if self.installation_state == "SUCCESS" and self.trajectory_status != "COMPLETED":
+            raise ContractError("installation cannot succeed without a completed transformation trajectory")
+        if self.configuration_state == "SUCCESS" and self.installation_state != "SUCCESS":
+            raise ContractError("configuration cannot succeed before installation")
+        if self.activation_state == "SUCCESS" and self.configuration_state != "SUCCESS":
+            raise ContractError("activation cannot succeed before configuration")
+        if self.controller_state == "OPERATIONAL":
+            if self.activation_state != "SUCCESS":
+                raise ContractError("controller cannot operate before successful activation")
+            if (not self.controller_event_id or not isinstance(self.controller_event_time, Decimal)
+                    or self.controller_output not in ("ADMIT", "NO_ADMISSION")):
+                raise ContractError("operational controller requires an explicit admission-output event")
+            if self.actual_attempt_time is None or self.controller_event_time < self.actual_attempt_time:
+                raise ContractError("controller event cannot precede the deployment attempt")
+        elif any(value is not None for value in (
+            self.controller_event_id, self.controller_event_time, self.controller_output
+        )):
+            raise ContractError("non-operational controller cannot emit an admission-output event")
+
+
+def validate_direct_zt_deployment_pair(
+    control: DirectZTDeploymentRealizationPotential,
+    treatment: DirectZTDeploymentRealizationPotential,
+) -> None:
+    control.validate()
+    treatment.validate()
+    if (control.z_t, treatment.z_t) != (0, 1):
+        raise ContractError("direct Z_T deployment pair must be ordered control then treatment")
+    common_fields = (
+        "design_id", "design_version", "interference_cluster_id", "unit_id",
+        "common_r_fingerprint", "trajectory_target_state", "claim_schedule_id",
+        "claim_schedule_version", "scheduled_request_id", "scheduled_opportunity_time",
+        "attempt_initiated", "actual_attempt_id", "actual_attempt_time",
+    )
+    if any(getattr(control, field) != getattr(treatment, field) for field in common_fields):
+        raise ContractError("paired arms must share the same ex-ante claim schedule and actual attempt process")
+    if control.attempt_initiated:
+        if (control.claim_decision_state, treatment.claim_decision_state) != (
+            "REJECTED_NO_ENTITLEMENT", "ACCEPTED"
+        ):
+            raise ContractError("common attempt must be rejected in control and accepted under valid treatment entitlement")
+    elif (control.claim_decision_state, treatment.claim_decision_state) != (
+        "NOT_ATTEMPTED", "NOT_ATTEMPTED"
+    ):
+        raise ContractError("a non-attempted common schedule cannot acquire an arm-specific claim decision")
+
 D2_FIELDS = {
     "w_programmed", "w_attempt", "receipt", "s_install",
     "c_dep_star", "a_f_post", "d_f_opening",
@@ -86,6 +222,8 @@ class FunctionalHistoryRule:
     # Legacy trajectory rules default to the D2 potential axis; g_A rules
     # must declare their axis explicitly to avoid cross-path contamination.
     trajectory_axis: Literal["D2", "G_A", "Z_T"] = "D2"
+    deployment_field: Literal["controller_output"] | None = None
+    deployment_value: Literal["ADMIT", "NO_ADMISSION"] | None = None
     suborder: int | None = None
 
     def validate(self) -> None:
@@ -99,6 +237,10 @@ class FunctionalHistoryRule:
             raise ContractError("set_enabled must be Boolean when supplied")
         if self.set_admission not in (None, "ADMIT", "NO_ADMISSION"):
             raise ContractError("unsupported admission state in functional rule")
+        if self.source != "DEPLOYMENT" and (
+            self.deployment_field is not None or self.deployment_value is not None
+        ):
+            raise ContractError("only a downstream DEPLOYMENT rule may contain controller-output predicates")
         if self.source == "D2":
             if self.d2_field not in D2_FIELDS or type(self.d2_value) is not bool:
                 raise ContractError("D2 rule requires an allowlisted stage field and Boolean trigger value")
@@ -156,8 +298,21 @@ class FunctionalHistoryRule:
                 self.vector_predicates, self.factor_m_value,
             )):
                 raise ContractError("trajectory rule cannot also contain D2, g_A or G_M predicates")
+        elif self.source == "DEPLOYMENT":
+            if (self.set_enabled is not None
+                    or self.set_admission not in ("ADMIT", "NO_ADMISSION")
+                    or self.deployment_field != "controller_output"
+                    or self.deployment_value not in ("ADMIT", "NO_ADMISSION")
+                    or self.set_admission != self.deployment_value):
+                raise ContractError("deployment rule may only map an actual controller output to admission; it cannot set ENABLED")
+            if any(value is not None for value in (
+                self.d2_field, self.d2_value, self.vector_index, self.vector_value,
+                self.vector_predicates, self.factor_m_value, self.trajectory_target_state,
+                self.trajectory_field, self.trajectory_value,
+            )):
+                raise ContractError("deployment rule cannot also contain D2, g_A, G_M or trajectory predicates")
         else:
-            raise ContractError("functional rule source must be D2, G_A, G_M or TRAJECTORY")
+            raise ContractError("functional rule source must be D2, G_A, G_M, TRAJECTORY or DEPLOYMENT")
 
 
 @dataclass(frozen=True)
@@ -203,6 +358,8 @@ def _apply_rules(
     mechanism: D2PotentialStage | Vector4, factor_m: bool | None = None,
     trajectories_by_target: dict[str, D2PotentialTrajectory] | None = None,
 ) -> tuple[FunctionalStateChange, ...]:
+    if any(rule.source == "DEPLOYMENT" for rule in rules):
+        raise ContractError("DEPLOYMENT rules are reserved for the direct-Z_T composite EventHistory path")
     current = initial
     changes = []
     selected_rules = (
@@ -287,35 +444,27 @@ def _apply_direct_zt_composite_rules(
     initial: FunctionalState,
     rules: Sequence[FunctionalHistoryRule],
     common_d2_stage: D2PotentialStage,
-    trajectories_by_target: dict[str, DirectZTTrajectoryPotential],
+    deployment_outcome: DirectZTDeploymentRealizationPotential,
 ) -> tuple[FunctionalStateChange, ...]:
-    """Apply common D2 background rules and direct-Z_T trajectory rules together."""
-    if any(
-        rule.source not in ("D2", "TRAJECTORY")
-        or (rule.source == "TRAJECTORY" and rule.trajectory_axis != "Z_T")
-        for rule in rules
-    ):
-        raise ContractError("direct Z_T EventHistory excludes G_A/G_M and non-Z_T trajectory rules")
-    selected = tuple(
-        rule for rule in rules
-        if rule.source == "D2"
-        or (rule.source == "TRAJECTORY" and rule.trajectory_axis == "Z_T")
-    )
+    """Apply common D2 rules and downstream controller events, never trajectory/assignment shortcuts."""
+    deployment_outcome.validate()
+    if any(rule.source not in ("D2", "DEPLOYMENT") for rule in rules):
+        raise ContractError("direct Z_T EventHistory permits only common D2 and downstream DEPLOYMENT rules")
     triggered: list[FunctionalHistoryRule] = []
-    for rule in selected:
+    for rule in rules:
         rule.validate()
         if rule.source == "D2":
             is_triggered = getattr(common_d2_stage, rule.d2_field) is rule.d2_value
         else:
-            if rule.trajectory_target_state not in trajectories_by_target:
-                raise ContractError("composite EventHistory lacks an exact direct-Z_T target trajectory")
-            trajectory = trajectories_by_target[rule.trajectory_target_state]
-            is_triggered = getattr(trajectory, rule.trajectory_field) == rule.trajectory_value
+            is_triggered = (
+                deployment_outcome.controller_event_id is not None
+                and deployment_outcome.controller_output == rule.deployment_value
+            )
+            if is_triggered and rule.event_time != deployment_outcome.controller_event_time:
+                raise ContractError("controller-output rule time differs from the realized downstream event time")
         if is_triggered:
             triggered.append(rule)
 
-    # A same-time write collision on the same state field needs explicit,
-    # unique suborders. Different fields do not conflict.
     writes: dict[tuple[Decimal, str], list[FunctionalHistoryRule]] = {}
     for rule in triggered:
         fields = []
@@ -354,7 +503,11 @@ def _apply_direct_zt_composite_rules(
             event_time=rule.event_time,
             state_after=after,
             causal_family=rule.causal_family,
-            provenance_ref=rule.provenance_ref,
+            provenance_ref=(
+                rule.provenance_ref
+                if rule.source == "D2"
+                else f"{rule.provenance_ref}#{deployment_outcome.controller_event_id}"
+            ),
             suborder=rule.suborder,
         ))
         current = after
@@ -367,15 +520,15 @@ def generate_direct_zt_event_history_potentials(
     interference_cluster_id_by_unit: dict[str, str],
     initial_state_by_cluster_unit_z_t: dict[tuple[str, str, int], FunctionalState],
     common_d2_stage_by_unit: dict[str, D2PotentialStage],
+    common_r_fingerprint_by_cluster_unit: dict[tuple[str, str], str],
     trajectories_by_cluster_unit_z_t_target: dict[
         tuple[str, str, int, str], DirectZTTrajectoryPotential
-    ] | None = None,
+    ],
+    deployment_outcomes_by_cluster_unit_z_t: dict[
+        tuple[str, str, int], DirectZTDeploymentRealizationPotential
+    ],
 ) -> dict[tuple[str, str, int], EventHistory]:
-    """Generate direct-Z_T histories with common D2 rules plus Z_T trajectory rules.
-
-    The D2 stage and initial FunctionalState are fixed across the paired Z_T arms.
-    Cluster assignment identity is distinct from service-unit outcome identity.
-    """
+    """Generate direct-Z_T histories from common D2 plus downstream deployment/controller outcomes."""
     config.validate(world)
     unit_ids = {unit.unit_id for unit in world.units}
     if set(interference_cluster_id_by_unit) != unit_ids or any(
@@ -391,8 +544,18 @@ def generate_direct_zt_event_history_potentials(
         (interference_cluster_id_by_unit[unit.unit_id], unit.unit_id, z_t)
         for unit in world.units for z_t in (0, 1)
     }
+    cluster_unit_pairs = {(cluster_id, unit_id) for cluster_id, unit_id, _ in expected}
     if set(initial_state_by_cluster_unit_z_t) != expected:
         raise ContractError("direct Z_T initial states must cover exact cluster × service-unit × arm support")
+    if set(deployment_outcomes_by_cluster_unit_z_t) != expected:
+        raise ContractError("direct Z_T deployment outcomes must cover exact cluster × service-unit × arm support")
+    if set(common_r_fingerprint_by_cluster_unit) != cluster_unit_pairs:
+        raise ContractError("direct Z_T R_common fingerprints must cover every cluster/service-unit pair")
+    for key, fingerprint in common_r_fingerprint_by_cluster_unit.items():
+        if (len(fingerprint) != 64
+                or any(char not in "0123456789abcdef" for char in fingerprint)):
+            raise ContractError(f"invalid direct Z_T R_common fingerprint for {key}")
+
     for cluster_id, unit_id, _ in expected:
         left = initial_state_by_cluster_unit_z_t[(cluster_id, unit_id, 0)]
         right = initial_state_by_cluster_unit_z_t[(cluster_id, unit_id, 1)]
@@ -405,52 +568,94 @@ def generate_direct_zt_event_history_potentials(
         ):
             raise ContractError("direct Z_T initial PROFILE identity/version differs from config")
 
-    trajectory_rules = tuple(
-        rule for rule in config.rules
-        if rule.source == "TRAJECTORY" and rule.trajectory_axis == "Z_T"
-    )
-    required_targets = {rule.trajectory_target_state for rule in trajectory_rules}
-    trajectory_maps: dict[tuple[str, str, int], dict[str, DirectZTTrajectoryPotential]] = {}
-    if trajectory_rules:
-        if trajectories_by_cluster_unit_z_t_target is None:
-            raise ContractError("direct Z_T trajectory rules require explicit potential trajectories")
-        expected_trajectory_keys = {
-            (cluster_id, unit_id, z_t, target)
-            for cluster_id, unit_id, z_t in expected for target in required_targets
-        }
-        if set(trajectories_by_cluster_unit_z_t_target) != expected_trajectory_keys:
-            raise ContractError("direct Z_T trajectories must cover exact cluster × unit × arm × target support")
-        for key, trajectory in trajectories_by_cluster_unit_z_t_target.items():
-            trajectory.validate()
-            if (
-                trajectory.interference_cluster_id,
-                trajectory.unit_id,
-                trajectory.z_t,
-                trajectory.target_state,
-            ) != key:
-                raise ContractError("direct Z_T trajectory identity differs from its declared potential key")
-            trajectory_maps.setdefault(key[:3], {})[key[3]] = trajectory
-    elif trajectories_by_cluster_unit_z_t_target is not None:
-        raise ContractError("direct Z_T trajectories supplied without declared Z_T trajectory rules")
+    # A shared deployment slot is one cluster-level resource: all members share
+    # the same claim attempt and package installation/configuration/activation.
+    for cluster_id in sorted({item[0] for item in cluster_unit_pairs}):
+        members = sorted(unit_id for c_id, unit_id in cluster_unit_pairs if c_id == cluster_id)
+        fingerprints = {common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)] for unit_id in members}
+        if len(fingerprints) != 1:
+            raise ContractError("members sharing one deployment opportunity must share one R_common stream identity")
+        for z_t in (0, 1):
+            rows = [
+                deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+                for unit_id in members
+            ]
+            shared_fields = (
+                "claim_schedule_id", "claim_schedule_version", "scheduled_request_id",
+                "scheduled_opportunity_time", "attempt_initiated", "actual_attempt_id",
+                "actual_attempt_time", "claim_decision_state", "installation_state",
+                "configuration_state", "activation_state", "controller_state",
+                "controller_event_time",
+            )
+            first = rows[0]
+            if any(
+                any(getattr(row, field) != getattr(first, field) for field in shared_fields)
+                for row in rows[1:]
+            ):
+                raise ContractError("shared deployment opportunity must have one cluster-level claim/install/activation outcome")
+            event_ids = [row.controller_event_id for row in rows if row.controller_event_id is not None]
+            if len(event_ids) != len(set(event_ids)):
+                raise ContractError("controller event identities must be unique per service unit within a cluster")
+
+    required_trajectory_keys = set()
+    for cluster_id, unit_id in cluster_unit_pairs:
+        left = deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, 0)]
+        right = deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, 1)]
+        validate_direct_zt_deployment_pair(left, right)
+        if left.common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
+            raise ContractError("control deployment R_common differs from the paired baseline certificate")
+        if right.common_r_fingerprint != common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]:
+            raise ContractError("treatment deployment R_common differs from the paired baseline certificate")
+        if left.trajectory_target_state != right.trajectory_target_state:
+            raise ContractError("paired direct Z_T arms must share the same trajectory target")
+        for z_t, deployment in ((0, left), (1, right)):
+            if (deployment.interference_cluster_id, deployment.unit_id, deployment.z_t) != (
+                cluster_id, unit_id, z_t
+            ):
+                raise ContractError("deployment potential identity differs from cluster/unit/arm roster")
+            required_trajectory_keys.add((
+                cluster_id, unit_id, z_t, deployment.trajectory_target_state,
+            ))
+
+    if set(trajectories_by_cluster_unit_z_t_target) != required_trajectory_keys:
+        raise ContractError("direct Z_T trajectories must cover exact deployment-target potential support")
+    for key, trajectory in trajectories_by_cluster_unit_z_t_target.items():
+        trajectory.validate()
+        if (
+            trajectory.interference_cluster_id, trajectory.unit_id,
+            trajectory.z_t, trajectory.target_state,
+        ) != key:
+            raise ContractError("direct Z_T trajectory identity differs from its declared potential key")
+        deployment = deployment_outcomes_by_cluster_unit_z_t[key[:3]]
+        if (trajectory.design_id, trajectory.design_version) != (
+            deployment.design_id, deployment.design_version
+        ):
+            raise ContractError("deployment and trajectory potentials belong to different design versions")
+        if (trajectory.potential_id, trajectory.common_r_fingerprint, trajectory.trajectory_status) != (
+            deployment.trajectory_potential_id, deployment.common_r_fingerprint,
+            deployment.trajectory_status,
+        ):
+            raise ContractError("deployment realization does not bind to its exact direct-Z_T trajectory potential")
 
     result: dict[tuple[str, str, int], EventHistory] = {}
     for cluster_id, unit_id, z_t in sorted(expected):
         initial = initial_state_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+        deployment = deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+        common_r = common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]
         changes = _apply_direct_zt_composite_rules(
-            initial=initial,
-            rules=config.rules,
+            initial=initial, rules=config.rules,
             common_d2_stage=common_d2_stage_by_unit[unit_id],
-            trajectories_by_target=trajectory_maps.get((cluster_id, unit_id, z_t), {}),
+            deployment_outcome=deployment,
         )
         spec = EventHistoryGenerationSpec(
-            history_id=f"{config.run_id}:{cluster_id}:{unit_id}:Z_T{z_t}",
+            history_id=f"{config.run_id}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
             history_version=config.history_version,
             run_id=config.run_id,
             world_id=world.world_id,
             world_version=world.world_version,
             dgp_version=world.dgp_version,
             unit_id=unit_id,
-            potential_id=f"{cluster_id}:{unit_id}:Z_T{z_t}",
+            potential_id=f"{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
             adjudication_rules_version=config.adjudication_rules_version,
             support_start=config.support_start,
             support_end=config.support_end,

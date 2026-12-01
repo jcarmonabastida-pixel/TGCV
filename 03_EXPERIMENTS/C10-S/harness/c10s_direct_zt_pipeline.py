@@ -723,7 +723,7 @@ def evaluate_direct_zt_trajectory(
         if not selected_flag:
             result = DirectZTTrajectoryPotential(
                 key.design_id, key.design_version, key.interference_cluster_id,
-                key.service_unit_id, key.z_t, target, target_reach, 0, None, 0,
+                key.service_unit_id, key.z_t, target, key.common_r_fingerprint, target_reach, 0, None, 0,
                 "NOT_SELECTED",
             )
         else:
@@ -736,7 +736,7 @@ def evaluate_direct_zt_trajectory(
             ) >= route_execution[selected.route_id]:
                 result = DirectZTTrajectoryPotential(
                     key.design_id, key.design_version, key.interference_cluster_id,
-                    key.service_unit_id, key.z_t, target, target_reach, 1,
+                    key.service_unit_id, key.z_t, target, key.common_r_fingerprint, target_reach, 1,
                     selected.route_id, 0, "EXECUTION_FAILED",
                 )
             else:
@@ -759,18 +759,18 @@ def evaluate_direct_zt_trajectory(
                     execution_state = 1
                 result = DirectZTTrajectoryPotential(
                     key.design_id, key.design_version, key.interference_cluster_id,
-                    key.service_unit_id, key.z_t, target, target_reach, 1,
+                    key.service_unit_id, key.z_t, target, key.common_r_fingerprint, target_reach, 1,
                     selected.route_id, execution_state, status,
                 )
     elif target_reach == 0 and not unknown:
         result = DirectZTTrajectoryPotential(
             key.design_id, key.design_version, key.interference_cluster_id,
-            key.service_unit_id, key.z_t, target, 0, 0, None, 0, "NOT_REACHABLE",
+            key.service_unit_id, key.z_t, target, key.common_r_fingerprint, 0, 0, None, 0, "NOT_REACHABLE",
         )
     elif target_reach == "?":
         result = DirectZTTrajectoryPotential(
             key.design_id, key.design_version, key.interference_cluster_id,
-            key.service_unit_id, key.z_t, target, "?", "?", None, "?", "UNKNOWN",
+            key.service_unit_id, key.z_t, target, key.common_r_fingerprint, "?", "?", None, "?", "UNKNOWN",
         )
     else:
         raise ContractError("Reach=1 requires at least one confirmed direct Z_T route")
