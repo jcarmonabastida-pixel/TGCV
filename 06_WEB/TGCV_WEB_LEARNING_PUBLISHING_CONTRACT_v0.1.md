@@ -260,8 +260,8 @@ Community suggestions remain proposals until accepted and merged into canonical 
 A future PoC should validate the contract with a small representative fixture, not attempt to publish the unfinished book.
 
 Required fixture:
-- one paired ES/EN chapter with stable content ID;
-- one paired glossary entry;
+- three paired ES/EN chapters with stable content IDs, representing sequential reading and prerequisites;
+- the glossary entries, reference appendix and linked resources used by those chapters;
 - one shared reference record;
 - one bilingual diagram/caption pair;
 - one deliberately missing language counterpart to prove the gate fails;
@@ -279,7 +279,7 @@ The PoC must demonstrate:
 
 Out of scope: selecting Starlight/Astro or another framework; building the production TGCV site; migrating all book content; public release; licences or legal policy approval; user accounts; course functionality; a community platform.
 
-The PoC specification, source-readiness record, test fixtures and results belong under the book's `PoC/` workspace as required by the Content Model.
+The PoC specification, source-readiness record, test fixtures and results belong under the book's `PoC/` workspace as required by the Content Model. The current owner-authorised implementation fixture is the integrated bilingual preview of Chapters 1–3, reusing the existing Astro + Starlight scaffold; see `PoC/LEARNING_PUBLISHING_POC_PLAN_v0.1.md` in the editorial branch.
 
 ## 10. Decisions deliberately left open
 
@@ -309,3 +309,4 @@ The publishing contract is ready to guide a PoC when:
 ## 12. Change history
 
 - **v0.1 — 2026-12-01:** Initial framework-neutral publishing contract for reproducible complete bilingual editions, private previews, whole-book gates, release manifest, atomic deployment, rollback and a bounded PoC.
+- **v0.2 — 2026-12-01:** Aligns the representative PoC fixture with the owner-approved integrated bilingual preview of Chapters 1–3, including linked glossary and reference resources.
