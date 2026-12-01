@@ -4,6 +4,7 @@ from __future__ import annotations
 import unittest
 
 from decimal import Decimal
+from dataclasses import replace
 
 from c10s_synthetic_components import (
     ContractError, EventHistoryGenerationSpec, FunctionalState,
@@ -14,7 +15,15 @@ from c10s_direct_zt_pipeline import DirectZTClusterAssignment
 from c10s_direct_zt_estimator import (
     DirectZTObservedClusterContribution, estimate_direct_zt_theta_t_ht,
 )
-from c10s_direct_zt_qx_weighting import build_direct_zt_qx_weighted_observed_cluster_contributions
+from c10s_direct_zt_qx_weighting import (
+    build_direct_zt_qx_weighted_observed_cluster_contributions,
+    project_direct_zt_assigned_interval_s3_observations,
+    build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
+)
+from theta_a_interval_observation import (
+    IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
+    interval_truth_sequence, summarize_interval_truth_path,
+)
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
 from c10s_direct_zt_value_bridge import (
     DirectZTAttributionBridgeResult, compute_direct_zt_vcont_truth,
@@ -291,6 +300,133 @@ class DirectZTQXWeightingTests(unittest.TestCase):
                 assignments=(assignment,), grid=self.grid,
                 weighting_provenance_ref="RESTRICTED-QX-SNAPSHOT#TEST",
                 observation_bundle_ref="OBSERVATION-BUNDLE#TEST",
+            )
+
+
+class DirectZTObservedS3PathTests(unittest.TestCase):
+    def setUp(self):
+        self.grid = IntervalGrid(
+            (Decimal("0"), Decimal("1"), Decimal("2")),
+            "GRID-DIRECT-ZT-S3", "001",
+        )
+        self.assignment = DirectZTClusterAssignment(
+            "DIRECT-ZT-001", "001", "REP-S3", "CLUSTER-1",
+            ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "f" * 64,
+        )
+        self.histories = {
+            ("CLUSTER-1", "SERVICE-1", 0): self.history("SERVICE-1", 0, False),
+            ("CLUSTER-1", "SERVICE-1", 1): self.history("SERVICE-1", 1, True),
+            ("CLUSTER-1", "SERVICE-2", 0): self.history("SERVICE-2", 0, True),
+            ("CLUSTER-1", "SERVICE-2", 1): self.history("SERVICE-2", 1, False),
+        }
+        self.monitor = self.ideal_monitor(self.histories.values())
+
+    def history(self, unit_id, arm, compliant):
+        return generate_event_history(EventHistoryGenerationSpec(
+            history_id=f"H-{unit_id}-ZT{arm}", history_version="001",
+            run_id="RUN-DIRECT-ZT-S3", world_id="WORLD-DIRECT-ZT",
+            world_version="001", dgp_version="DGP-DIRECT-ZT",
+            unit_id=unit_id,
+            potential_id=(
+                f"DIRECT-ZT-001:001:CLUSTER-1:{unit_id}:Z_T{arm}:R:"
+                f"{'b' * 64}"
+            ),
+            adjudication_rules_version="B1-001",
+            support_start=Decimal("0"), support_end=Decimal("2"),
+            initial_post_z_state=FunctionalState(
+                True, "ADMIT" if compliant else "NO_ADMISSION",
+            ),
+            changes=(),
+        ))
+
+    def ideal_monitor(self, histories):
+        rows_by_truth = {}
+        for history in histories:
+            truth = interval_truth_sequence(history, self.grid)
+            emissions = tuple(
+                IntervalS3Emission(
+                    *summarize_interval_truth_path(interval),
+                    "OBSERVED", "OBSERVED", "OBSERVED", "OBSERVED",
+                )
+                for interval in truth
+            )
+            rows_by_truth[truth] = IntervalS3KernelRow(
+                truth, ((emissions, 1.0),),
+            )
+        return IntervalMonitorConfig(
+            "MONITOR-DIRECT-ZT", "001", "CONTINUOUS_EVENT_COVERAGE", 0.0,
+            Decimal("0"), Decimal("0"), Decimal("0"),
+            "IDEAL_PERFECT_COMPLETE", tuple(rows_by_truth.values()),
+        )
+
+    def observed_records(self, monitor=None):
+        return project_direct_zt_assigned_interval_s3_observations(
+            histories_by_cluster_unit_z_t=self.histories,
+            assignments=(self.assignment,),
+            grid=self.grid,
+            monitor_config=monitor or self.monitor,
+            observation_seed_material="ab" * 32,
+        )
+
+    def test_assigned_arm_only_flows_to_observed_s3_and_qx_ht(self):
+        observations = self.observed_records()
+        self.assertEqual(
+            [row.observed_compliance for row in observations["SERVICE-1"]],
+            [True, True],
+        )
+        self.assertEqual(
+            [row.observed_compliance for row in observations["SERVICE-2"]],
+            [False, False],
+        )
+        self.assertFalse(hasattr(observations["SERVICE-1"][0], "potential_id"))
+        contributions = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
+            q_x_mass_by_unit={"SERVICE-1": 0.25, "SERVICE-2": 0.75},
+            observations_by_unit=observations,
+            interference_cluster_id_by_unit={
+                "SERVICE-1": "CLUSTER-1", "SERVICE-2": "CLUSTER-1",
+            },
+            assignments=(self.assignment,),
+            grid=self.grid,
+            monitor_config=self.monitor,
+            weighting_provenance_ref="QX-SNAPSHOT#DIRECT-ZT",
+            observation_bundle_ref="S3-BUNDLE#DIRECT-ZT",
+        )
+        self.assertEqual(len(contributions), 1)
+        self.assertAlmostEqual(
+            contributions[0].qx_weighted_observed_vcont_mass, 0.25,
+        )
+        estimate = estimate_direct_zt_theta_t_ht(contributions)
+        self.assertAlmostEqual(estimate.theta_t_hat, 0.5)
+        self.assertEqual(estimate.variance_status, "NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN")
+
+    def test_uncalibrated_imperfect_s3_forces_abstention(self):
+        imperfect = replace(self.monitor, measurement_mode="IMPERFECT_UNCALIBRATED")
+        observations = self.observed_records(imperfect)
+        with self.assertRaises(ContractError):
+            build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
+                q_x_mass_by_unit={"SERVICE-1": 0.25, "SERVICE-2": 0.75},
+                observations_by_unit=observations,
+                interference_cluster_id_by_unit={
+                    "SERVICE-1": "CLUSTER-1", "SERVICE-2": "CLUSTER-1",
+                },
+                assignments=(self.assignment,),
+                grid=self.grid,
+                monitor_config=imperfect,
+                weighting_provenance_ref="QX-SNAPSHOT#DIRECT-ZT",
+                observation_bundle_ref="S3-BUNDLE#DIRECT-ZT",
+            )
+
+    def test_wrong_potential_arm_history_identity_is_rejected(self):
+        wrong = self.history("SERVICE-1", 1, True)
+        histories = dict(self.histories)
+        histories[("CLUSTER-1", "SERVICE-1", 0)] = wrong
+        with self.assertRaises(ContractError):
+            project_direct_zt_assigned_interval_s3_observations(
+                histories_by_cluster_unit_z_t=histories,
+                assignments=(self.assignment,),
+                grid=self.grid,
+                monitor_config=self.monitor,
+                observation_seed_material="ab" * 32,
             )
 
 
