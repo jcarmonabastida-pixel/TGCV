@@ -60,7 +60,7 @@ B=\sum_c\left(\frac{q_c}{p_c(1-p_c)}\right)^2,
 \quad
 r_{0.95}=\sqrt{\tfrac12\log(40)B},
 \quad
-CI_{0.95}=[\max(-1,\hat\theta-r),\min(1,\hat\theta+r)].
+CI_{0.95}=[\hat\theta-r,\hat\theta+r]. The interval is not truncated to [-1,1]; the estimand itself remains bounded in [-1,1].
 ]
 
 The restricted q_X component computes (B); the HT accumulator receives only the global range envelope and its provenance, not individual q_i/q_c values. This is a conservative concentration interval, not a variance estimate or a normal approximation. The primary result is positive/negative only when the interval excludes zero; otherwise it is inconclusive.
