@@ -35,6 +35,16 @@ _RESOURCE_EDGE_TYPES = frozenset({
     "ALLOCATES_RESOURCE", "USES_RESOURCE", "CONSUMES_RESOURCE",
 })
 
+def _aware_time(value: str, label: str) -> datetime:
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (TypeError, ValueError) as exc:
+        raise ContractError(f"{label} must be an ISO-8601 timestamp") from exc
+    if result.tzinfo is None:
+        raise ContractError(f"{label} must include a timezone")
+    return result.astimezone(timezone.utc)
+
+
 DIRECT_ZT_GENERATOR_DEPENDENCY_REF = (
     "python-source:c10s_direct_zt_pipeline.generate_direct_zt_deployment_cluster_potentials"
 )
@@ -112,7 +122,8 @@ class DirectZTUnitBaselineSource:
             raise ContractError("direct Z_T baseline must contain K1-K6 exactly once in canonical order")
         for row in self.conditions:
             row.validate()
-        if any(row.evaluated_at > self.baseline_snapshot_at for row in self.conditions):
+        baseline_time = _aware_time(self.baseline_snapshot_at, "baseline snapshot time")
+        if any(_aware_time(row.evaluated_at, "K1-K6 evidence time") > baseline_time for row in self.conditions):
             raise ContractError("K1-K6 evidence must be evaluated no later than the frozen baseline snapshot")
 
 
@@ -161,7 +172,7 @@ class DirectZTOpportunitySource:
                 or tuple(sorted(set(self.service_unit_ids))) != self.service_unit_ids
                 or not set(self.service_unit_ids).issubset(service_unit_ids)):
             raise ContractError("opportunity membership must be a sorted subset of the q_X support")
-        if self.created_at >= baseline_at:
+        if _aware_time(self.created_at, "deployment opportunity creation time") >= _aware_time(baseline_at, "baseline snapshot time"):
             raise ContractError("deployment opportunity must pre-exist the direct-Z_T baseline")
         if len(self.evidence_sha256) != 64:
             raise ContractError("deployment opportunity requires SHA-256 evidence identity")
@@ -254,8 +265,12 @@ class DirectZTSourceConfiguration:
         if len({row.baseline_snapshot_at for row in self.unit_sources}) != 1:
             raise ContractError("all q_X units must bind the same baseline snapshot time")
         baseline_at = self.unit_sources[0].baseline_snapshot_at
-        if not (self.declared_at <= baseline_at < self.randomization_at
-                <= self.interference_window_start < self.interference_window_end):
+        declared_at = _aware_time(self.declared_at, "DGP declaration time")
+        baseline_time = _aware_time(baseline_at, "baseline snapshot time")
+        randomization_at = _aware_time(self.randomization_at, "randomization time")
+        window_start = _aware_time(self.interference_window_start, "interference window start")
+        window_end = _aware_time(self.interference_window_end, "interference window end")
+        if not (declared_at <= baseline_time < randomization_at <= window_start < window_end):
             raise ContractError("direct Z_T source, baseline, randomization and interference-window order is invalid")
         for row in self.opportunities:
             row.validate(unit_ids, baseline_at)
