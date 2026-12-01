@@ -285,7 +285,7 @@ def generate_direct_zt_cluster_assignments(
     seed_material: str,
     isolation_evidence_by_ref: dict[str, bytes],
     trusted_isolation_issuers: dict[str, frozenset[str]],
-    authenticate_isolation_evidence,
+    issuer_hmac_keys,
     isolation_verification_time,
 ) -> tuple[DirectZTClusterAssignment, ...]:
     """Materialize cluster assignments only after content-level isolation verification.
@@ -301,7 +301,7 @@ def generate_direct_zt_cluster_assignments(
         cluster_roster,
         evidence_by_ref=isolation_evidence_by_ref,
         trusted_issuers=trusted_isolation_issuers,
-        authenticate=authenticate_isolation_evidence,
+        issuer_hmac_keys=issuer_hmac_keys,
         as_of=isolation_verification_time,
     )
     config.validate(cluster_roster, seed_material=seed_material)
