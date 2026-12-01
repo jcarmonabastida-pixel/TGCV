@@ -64,14 +64,14 @@ If pre-treatment stratification is later shown necessary, freeze strata and prob
 
 Maintain distinct, versioned namespaces:
 - `R_assign`: randomization draws for Z_T;
-- `R_common`: paired exogenous service/request/controller disturbance streams shared exactly across the two potential worlds for each unit;
+- `R_common`: paired exogenous service/request/deployment-attempt/controller disturbance streams shared exactly across the two potential worlds for each unit;
 - `R_downstream`: any additional post-accessibility stochastic mechanisms, paired under an explicit common-randomness rule where appropriate.
 
 `R_assign` must be independent of potential outcomes and `R_common`. Never derive treatment assignment from the DGP response streams. The exact stream identities, salts, seed commitment and hash contracts must be new for this direct-Z_T experiment and must not reuse the historical theta_A bank.
 
 ## 4. Potential outcomes and first stage
 
-For each unit (i), define both potential intervention states using the same baseline history and `R_common`:
+For each unit (i), define both potential intervention states using the same baseline history and `R_common`. The deployment-request/attempt schedule is generated independently of Z_T and is identical across the paired potential worlds; the same request may be issued in both arms, but claimability differs through K7 entitlement:
 
 - `I_T(0)`: no entitlement token; `C_deploy_slot(0)=FALSE`;
 - `I_T(1)`: entitlement token issued; `C_deploy_slot(1)=TRUE`.
@@ -86,7 +86,7 @@ The primary positive-support first stage must satisfy:
 
 These are derived predicate results, not direct writes from Z_T. Any failure to produce the first stage blocks an accessibility causal claim for that unit/scenario.
 
-Do not condition the primary outcome estimator on successful attempt, installation, activation, controller operation, Reach or trajectory. Those are downstream consequences.
+Do not condition the primary outcome estimator on successful attempt, installation, activation, controller operation, Reach or trajectory. Those are downstream consequences. Z_T must not directly trigger an attempt or change attempt propensity; the common exogenous attempt schedule and subsequent failure/success mechanisms determine realization.
 
 ## 5. Primary estimand and estimator
 
@@ -166,14 +166,15 @@ The primary `theta_T` causal-effect interpretation requires:
 2. **Consistency:** each arm is one well-defined, versioned intervention; no hidden treatment versions.
 3. **First stage:** P_tau independently yields the intended accessibility contrast.
 4. **Structural isolation:** only the entitlement condition differs before deployment; all other material components are invariant or explicitly accounted for under D5.2-S.
-5. **No interference:** isolated service units have no shared/mutable slot, queue, operator, dependency, agent, channel, resource or state; no cross-unit side effects or carryover are present; otherwise cluster assignment or a separately specified exposure-map design is required.
-6. **Positivity/support:** both intervention versions are defined for all target mass used in the estimand.
-7. **Common-R pairing:** paired potential worlds share the exact exogenous service/request regime; assignment stream is separate.
-8. **Outcome integrity:** B1/V_CONT is derived from actual event histories and remains blind to treatment identity.
-9. **Measurement:** primary ideal-complete observation assumption is explicit and implemented without leaking truth.
-10. **Truth firewall:** potential truth and evaluator-only quantities never enter assignment or Analyzer.
-11. **Estimator:** point estimator and uncertainty procedure match the exact assignment design and are frozen before calibration.
-12. **Value-relevance gate:** Need_preZ baseline-purpose semantics and Gate 154's narrowed A_B1/V_CONT scope are reconciled without using Need to filter/condition the primary causal population or estimator. Until this passes, do not call the effect a demonstrated causal contribution to Value; report the V_CONT effect only.
+5. **No interference:** isolated service units have no shared/mutable opportunity ID, slot, queue, operator allocation, dependency, agent, channel, resource or state; no cross-unit side effects or carryover are present; otherwise cluster assignment or a separately specified exposure-map design is required.
+6. **Attempt-process invariance:** the same deployment request/attempt schedule is used under both potential arms for each unit; entitlement changes claimability, not whether an attempt is generated.
+7. **Positivity/support:** both intervention versions are defined for all target mass used in the estimand.
+8. **Common-R pairing:** paired potential worlds share the exact exogenous service/request regime; assignment stream is separate.
+9. **Outcome integrity:** B1/V_CONT is derived from actual event histories and remains blind to treatment identity.
+10. **Measurement:** primary ideal-complete observation assumption is explicit and implemented without leaking truth.
+11. **Truth firewall:** potential truth and evaluator-only quantities never enter assignment or Analyzer.
+12. **Estimator:** point estimator and uncertainty procedure match the exact assignment design and are frozen before calibration.
+13. **Value-relevance gate:** Need_preZ baseline-purpose semantics and Gate 154's narrowed A_B1/V_CONT scope are reconciled without using Need to filter/condition the primary causal population or estimator. Until this passes, do not call the effect a demonstrated causal contribution to Value; report the V_CONT effect only.
 
 If any gate fails, classify the result as NOT IDENTIFIED, CONDITIONAL/PACKAGE EFFECT, or MEASUREMENT-INDETERMINATE as appropriate. Do not repair a failed design by post-treatment adjustment or relabelling.
 
