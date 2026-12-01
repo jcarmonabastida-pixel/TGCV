@@ -10,6 +10,7 @@ from c10s_direct_zt_pipeline import (
 )
 from c10s_direct_zt_isolation_evidence import (
     verify_direct_zt_roster_isolation, derive_dgp_interference_partition,
+    DGPInterferenceEdge, DGPInterferenceRoute,
 )
 from c10s_direct_zt_isolation_test_support import (
     synthetic_isolation_fixture, graph_fixture_for_roster,
@@ -239,6 +240,29 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
                 issuer_hmac_keys={"TEST-REGISTRY": TEST_ISSUER_HMAC_KEY},
                 isolation_verification_time=NOW, dgp_graph_manifest=partial,
             )
+
+
+    def test_unknown_ug_route_returns_unresolved(self):
+        roster, evidence, graph = self.fixture()
+        edge = DGPInterferenceEdge(
+            edge_id="ROUTE-EDGE-U1-U3",
+            source_node_id="UNIT:U1", target_node_id="UNIT:U3",
+            relation_type="POTENTIAL-TRANSMISSION",
+            resource_allocation=False, interference_potential=False,
+            active_from="2026-12-01T10:00:00Z",
+            active_until="2026-12-01T18:00:00Z",
+        )
+        route = DGPInterferenceRoute(
+            route_id="ROUTE-UNKNOWN",
+            node_path=("UNIT:U1", "UNIT:U3"),
+            edge_ids=(edge.edge_id,), interference_potential=None,
+            active_from="2026-12-01T10:00:00Z",
+            active_until="2026-12-01T18:00:00Z",
+        )
+        with_route = replace(graph, edges=graph.edges + (edge,), routes=(route,))
+        self.assertEqual(derive_dgp_interference_partition(with_route).status, "UNRESOLVED")
+        with self.assertRaises(ContractError):
+            self.verify(roster, evidence, with_route)
 
     def test_opportunity_created_after_baseline_is_rejected(self):
         roster, evidence, graph = self.fixture()
