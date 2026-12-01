@@ -446,3 +446,29 @@ content:
     status:
       es: draft
       en: draft
+
+  - content_id: TV-CASE-001
+    content_type: case_study
+    title:
+      es: "Gestión de citas de una clínica — caso práctico integral"
+      en: "Clinic Appointment Management — Complete Worked Case"
+    language_pair_id: TV-CASE-001
+    status:
+      es: planned
+      en: planned
+    source_assets:
+      - 05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md
+    related:
+      - TV-CH-07
+      - TV-CH-08
+      - TV-CH-09
+      - TV-CH-10
+      - TV-CH-11
+      - TV-CH-12
+      - TV-CH-13
+      - TV-CH-14
+      - TV-CH-15
+      - TV-CH-16
+      - TV-CH-17
+    epistemic_status:
+      - fictional_illustrative_case
