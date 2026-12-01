@@ -26,8 +26,8 @@ class DirectZTObservedClusterContribution:
         self.assignment.validate()
         if not math.isfinite(self.qx_weighted_observed_vcont_mass):
             raise ContractError("q_X-weighted observed V_CONT mass must be finite")
-        if self.qx_weighted_observed_vcont_mass < 0:
-            raise ContractError("q_X-weighted observed V_CONT mass cannot be negative")
+        if not 0 <= self.qx_weighted_observed_vcont_mass <= 1:
+            raise ContractError("q_X-weighted observed V_CONT mass must lie in [0,1]")
         if not self.weighting_provenance_ref or not self.observation_bundle_ref:
             raise ContractError("weighted observed contribution requires weighting and observation provenance")
 
