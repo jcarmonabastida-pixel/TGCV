@@ -1,0 +1,245 @@
+# C10-S — Direct Z_T Field Dictionary and Interface Map (Draft 001)
+
+**Status:** READ-ONLY SOURCE-COMPATIBILITY DESIGN — PROPOSED SCHEMA; NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION  
+**Date:** 2026-12-01  
+**Branch:** `research/c10-s-accessibility-value-prototype`  
+**Canonical governance:** main README re-read; RMA v3.38; Evidence→Claim Matrix v1.47; traceability v3.38; STATUS 2026-11-06.  
+**Reviewed branch sources:** TAU structural specification; TAU-FOCAL functional specification; Pτ semantic closure review; minimal-reuse crosswalk; source compatibility audits; `c10s_synthetic_components.py`, `c10s_functional_history.py`, `c10s_world_pipeline.py`.  
+**Execution boundary:** no code, tests, DGP/data, assignments, calibration, seed/roster, workflow dispatch or scientific execution changed/run. No main/RMA/Matrix/traceability/STATUS write.
+
+## 1. Decision summary
+
+The design is sufficiently specified to define a field-level schema proposal. The existing harness provides reusable low-level algorithms and materializers, but its current treatment-axis contracts are D2-Z or g_A-specific. A direct intervention must therefore have its own identities, potential builder, adapters, functional mechanism and evaluator.
+
+This document does not create another `tau` or `P_tau` concept. It translates the already selected `TAU-FOCAL`, `C_deploy_slot`, seven-valued-evidence predicate and downstream ordering into a proposed machine-readable contract.
+
+**Important source-level incompatibility:** `StructuralSnapshot`, `TransformationalStateSnapshot`, `TransformationalDelta`, `FactorialStructuralPotential`, `FactorialReachPotential` and the current trajectory types encode potential axes as `Z` or `G_A`; `FunctionalHistoryRule` permits `D2`, `G_A`, `G_M` or `TRAJECTORY`, with trajectory axis restricted to `D2/G_A`. None currently declares `Z_T`. Do not pass a direct-`Z_T` object through these contracts by relabelling it D2-Z or g_A. New typed wrappers/adapters are required; low-level algorithm reuse is conditional on a namespaced projection contract that preserves the direct-`Z_T` identity end to end.
+
+## 2. Field dictionary
+
+Types below are proposed schema types, not implemented Python classes. Use immutable records, explicit versions and evidence references. Do not silently coerce UNKNOWN.
+
+### 2.1 Direct intervention and world identity
+
+| Field | Proposed type | Meaning / rule |
+|---|---|---|
+| `world_id`, `world_version` | non-empty string | New immutable direct-intervention world identity; not an existing D2 world relabel |
+| `dgp_id`, `dgp_version` | non-empty string | New DGP identity/version |
+| `intervention_id`, `intervention_version` | non-empty string | Frozen `I_T(0/1)` pair |
+| `assignment_id` | non-empty string | Randomized assignment record identity |
+| `z_t` | integer enum `{0,1}` | Direct structural assignment; not D2-Z or a g_A coordinate |
+| `unit_id`, `baseline_history_ref` | non-empty string | Assignment/interference unit and paired baseline history |
+| `q_x_id`, `q_x_version`, `q_x_support_sha256` | string | Target population/support contract |
+| `r_common_id`, `r_common_version`, `r_common_fingerprint` | string | Common exogenous regime and exact paired-draw identity |
+| `potential_id` | non-empty string | Deterministic key over world/DGP, unit/history, intervention version, z_t and r_common |
+| `provenance_sha256` | 64-hex string | Digest of canonicalized identity and input evidence |
+
+Required uniqueness key:
+`(world_id, world_version, dgp_id, dgp_version, unit_id, baseline_history_ref, intervention_id, intervention_version, z_t, r_common_fingerprint)`.
+
+The two potential records for one unit/history must share baseline history, q_X membership, invariant structural inputs and common-R fingerprint; only the assigned slot coordinate differs in the structural intervention pair.
+
+### 2.2 Frozen transformation card (invariant across arms)
+
+| Field | Proposed type | Meaning / rule |
+|---|---|---|
+| `tau_id` | literal `TAU-FOCAL` | Candidate transformation identity |
+| `tau_semantic_version` | non-empty string | Version of operation semantics |
+| `candidate_universe_id` | non-empty string | Frozen universe identity |
+| `candidate_universe_members` | tuple of IDs | Exactly `(TAU-FOCAL,)` for this bounded experiment |
+| `package_id` | literal `PKG-FOCAL-v1` | User-selected service admission-management module |
+| `package_version` | non-empty string | Immutable package version |
+| `artifact_digest` | SHA-256 | Frozen package artifact identity |
+| `target_service_id` | non-empty string | One designated synthetic service instance |
+| `boundary_id` | non-empty string | Exact service/deployment boundary |
+| `source_state_id`, `target_capability_id` | non-empty string | Capability absent at baseline; available after successful realization |
+| `operation_spec_id`, `operation_spec_version` | string | Install/configure/validate/activate and service admission-control capability semantics |
+| `compatibility_rule_id`, `compatibility_rule_version` | string | Frozen pre-intervention package/target compatibility rule |
+
+All card fields are invariant across z_t=0/1. Installation, activation and controller success are downstream realization events, not accessibility inputs.
+
+### 2.3 Pre-assignment structural snapshot S,C,L
+
+All conditions are recorded before assignment, with evidence and temporal availability.
+
+| Field | Proposed type | Layer | Treatment status |
+|---|---|---|---|
+| `target_system_id` | string | S | invariant |
+| `target_boundary_id` | string | L | invariant |
+| `target_baseline_config_id`, `target_baseline_config_version` | string | S | invariant |
+| `package_baseline_state` | enum `ABSENT/INSTALLED/UNKNOWN` | S | invariant; eligible source requires ABSENT |
+| `package_target_compatibility` | tri-state `1/0/?` | C | invariant |
+| `installation_authorization` | tri-state `1/0/?` | C | invariant |
+| `package_signature_integrity` | tri-state `1/0/?` | C | invariant |
+| `c_deploy_slot` | tri-state `1/0/?` | C | **only assigned structural coordinate** |
+| `slot_id` | string | C/L | invariant allocation identity |
+| `slot_owner_id` | string | C | invariant |
+| `slot_exclusive` | tri-state `1/0/?` | C | invariant; must be TRUE for slot condition |
+| `slot_window_start`, `slot_window_end` | exact Decimal or governed timestamp type | C | invariant window |
+| `slot_evidence_ref` | string | E_T | evidence for slot availability |
+| `snapshot_time` | exact Decimal or governed timestamp type | S/C/L | strictly pre-assignment |
+| `snapshot_evidence_ref` | tuple of refs | E_T | provenance for each condition |
+| `snapshot_digest` | SHA-256 | E_T | digest of complete pre-Z snapshot |
+
+The slot is an exclusive deployment entitlement/capacity reservation for the focal package at the one designated target boundary during the frozen deployment window. It is not general compute, storage, network, staff, budget, authorization, package receipt, compatibility, or service capacity.
+
+Potential intervention states:
+- z_t=0: `c_deploy_slot=0`;
+- z_t=1: `c_deploy_slot=1`.
+
+All other fields above are identical across each paired potential. The slot owner, allocation unit, window and exclusivity must be fixed. If a slot is shared across multiple service units, the randomization/interference unit must reflect that sharing.
+
+### 2.4 P_tau adjudication record
+
+**Predicate input count reconciliation:** candidate membership is a frozen universe-level guard, not a mutable S/C/L condition. The executable predicate should therefore expose (a) a separate candidate-membership check and (b) six structural conditions. This resolves the prior draft's inconsistent K1…K6 versus K1…K7 notation without changing the intended semantics.
+
+| Field | Proposed type | Meaning |
+|---|---|---|
+| `candidate_member` | bool + frozen universe ref | `TAU-FOCAL ∈ U_tau`; evaluated from frozen card |
+| `target_package_identity_match` | tri-state | Target/package/card identity match |
+| `eligible_source_state` | tri-state | Service exists and package is absent/inactive at baseline |
+| `compatibility` | tri-state | Frozen compatibility predicate |
+| `authorization` | tri-state | Required install authorization |
+| `signature_integrity` | tri-state | Signature/artifact integrity |
+| `dedicated_slot_available` | tri-state | Exclusive deployment slot available in window |
+| `condition_evidence_refs` | mapping condition → refs | Evidence for every predicate input |
+| `predicate_id`, `predicate_version` | string | Frozen deterministic rule identity |
+| `predicate_result` | tri-state `1/0/?` | Kleene conjunction of six structural conditions, gated by candidate membership |
+| `evaluated_at` | exact Decimal/timestamp | Before any attempt or realization |
+| `input_snapshot_digest` | SHA-256 | Exact S/C/L inputs used |
+| `predicate_result_digest` | SHA-256 | Canonical result/evidence digest |
+
+Rules:
+- candidate membership false → predicate false; unknown membership → unknown;
+- among the six structural conditions, any observed FALSE → FALSE; otherwise any UNKNOWN → UNKNOWN; all TRUE → TRUE;
+- retain each condition-level value and evidence even where the aggregate is FALSE;
+- the evaluator must not read assignment directly, installation/receipt/activation/runtime, D2 fields, Reach, trajectory, EventHistory, B1, V_CONT, S3, outcome or evaluator truth;
+- `P_tau` is recomputed independently for each potential structural snapshot using the same rule version.
+
+Derive `T_acc(z)={tau ∈ U_tau | P_tau(z)=1}`; unknown accessibility must remain unknown and must not be encoded as empty set or false.
+
+### 2.5 Structural snapshots and ΔT_acc
+
+| Field | Proposed type | Meaning |
+|---|---|---|
+| `structural_potential_id` | string | Direct-`Z_T` potential key |
+| `timepoint` | enum `BASELINE/POST` | Snapshot time |
+| `u_tau_id` | string | Frozen candidate-universe identity |
+| `accessible_transformations` | tuple of transformation IDs with tri-state | Derived exclusively from P_tau |
+| `snapshot_id`, `snapshot_version` | string | Immutable snapshot identity |
+| `component_completeness` | explicit U/R/C/X map of bool | Existing structural completeness semantics |
+| `evidence_snapshot_ref` | string | Evidence-state provenance |
+| `delta_t_acc` | tri-state / typed delta | Derived comparison of baseline and post T_acc |
+| `delta_digest` | SHA-256 | Structural delta digest |
+
+Existing `StructuralAtom` supports U/R/C/X and tri-state state, and explicitly forbids Outcome, Value, selection and execution as structural atom attributes. Existing `TransformationalStateSnapshot` records world/DGP/unit, potential axis, timepoint, boundary/context/catalog and U/R/C/X atoms. Existing `TransformationalDeltaEngine` derives the delta and completeness. However, the current potential-axis enum is only `Z/G_A`; direct-Z_T identity must remain in a new wrapper and must not be relabelled to satisfy that enum.
+
+### 2.6 Reach and trajectory binding
+
+| Field | Proposed type | Meaning |
+|---|---|---|
+| `reach_id`, `reach_version` | string | Exact result identity |
+| `source_structural_potential_id` | string | Exact direct-Z_T structural input |
+| `target_universe_id` | string | Frozen Reach target set |
+| `target_states` | tuple of target ID × tri-state | Reach result |
+| `route_evaluations` | tuple | Existing route evaluation structure |
+| `enumeration_complete`, `catalog_exhaustive`, `search_truncated` | bool | Existing Reach completeness controls |
+| `reach_digest` | SHA-256 | Result fingerprint |
+| `trajectory_id`, `trajectory_version` | string | Exact trajectory identity |
+| `source_reach_id` | string | Exact Reach potential consumed |
+| `trajectory_status` | enum | Existing COMPLETED/PARTIAL/NOT_SELECTED/EXECUTION_FAILED/NOT_REACHABLE/UNKNOWN |
+| `selection_state`, `execution_state` | tri-state | Preserve distinction between reach, selection and execution |
+| `executed_steps` | ordered tuple | Actual executed prefix only |
+| `terminal_state` | optional string | Present only when an executed prefix establishes it |
+| `r_common_fingerprint` | string | Paired common randomness identity |
+
+The existing `StructuralReachabilityEngine` is a viable low-level reuse candidate because it consumes a validated structural snapshot, explicit routes and completeness declarations. Existing higher-level Reach/trajectory wrappers are g_A/D2 keyed and require new direct-Z_T wrappers.
+
+### 2.7 Functional mechanism, EventHistory and V_CONT
+
+Reuse the existing B1 contract unchanged; add the direct-Z_T causal input and event provenance outside the scorer.
+
+| Field | Proposed type | Meaning |
+|---|---|---|
+| `functional_mechanism_id/version` | string | Ex-ante event-driven service/controller mechanism |
+| `service_enabled_process_id/version` | string | Independent service state process |
+| `admission_policy_id/version` | string | Frozen policy evaluated by controller |
+| `request_process_id/version` | string | Ex-ante eligible request stream |
+| `deployment_attempt_id` | string | Attempt identity |
+| `receipt_state`, `installation_state`, `configuration_state`, `activation_state` | tri-state/event enums | Distinct realization events |
+| `controller_runtime_state` | enum | Actual controller availability/fault state |
+| `decision_event_ref` | string | Provenance of actual emitted admission decision |
+| `fault/retry/rollback` | typed event records | Failure/adverse paths |
+| `event_time/observation_time/ingestion_time` | exact Decimal or governed timestamp | Distinct clocks |
+| `functional_state` | existing FunctionalState | enabled, admission_behavior, PROFILE and config identity/version |
+| `transition_manifest` | ordered immutable IDs | Generator-side EventHistory manifest |
+| `event_history_id/version` | string | New direct-Z_T history identity |
+| `potential_id` | string | Must bind the direct-Z_T potential exactly |
+| `b1_rules_version`, `interval_grid_id/version` | string | Existing adjudication contract identity |
+| `v_cont_truth` | existing bounded scalar/bounds contract | B1 result over the same governed intervals |
+
+The service-enabled process remains independent and common across paired potential arms. The controller reads it; it does not set it. Admission behavior changes only from actual policy/controller evaluation events. Assignment, P_tau, installation or activation alone must never set B1-compliant state. Failures, delay, policy error, stale configuration, rollback and adverse outcomes remain possible under an ex-ante mechanism.
+
+The current `FunctionalState` fields and `EventHistory` schema, `EventHistoryGenerationSpec`/`generate_event_history`, `IntervalGrid` and `adjudicate_intervals` are reusable as typed state/history/scoring contracts. The current `FunctionalHistoryRule` and D2/g_A truth evaluators are not direct-Z_T mechanisms/evaluators.
+
+## 3. Interface map and reuse disposition
+
+| New direct-Z_T interface | Existing source surface | Reuse decision | Required adapter |
+|---|---|---|---|
+| `DirectZTWorld/StructuralBaseline` | `SyntheticWorldConfig`, `SyntheticWorldUnit`, `D2Baseline` | D2 baseline is not a semantic substitute | New world/baseline type with independent C_deploy_slot and new identities |
+| `DirectZTAssignment` | D2 potential assignment / theta_A policy assignment | Not reusable as treatment axis | New Z_T randomization and assignment provenance |
+| `DirectZTPotentialBuilder` | `generate_d2_structural_potential_pairs`, `generate_factorial_structural_potentials` | Neither is a direct-Z_T builder | New paired structural builder; call P_tau on both potential snapshots |
+| `DirectZTReachAdapter` | `StructuralReachabilityEngine.evaluate` | Low-level engine reusable | Convert direct-Z_T derived T_acc into engine input while preserving external potential identity and completeness |
+| `DirectZTTrajectoryAdapter` | `evaluate_factorial_potential_trajectories` / D2 trajectory engine | Underlying route logic reusable; wrappers not drop-in | New history × Z_T × common-R key and exact Reach binding |
+| `DirectZTFunctionalMechanism` | `FunctionalHistoryRule`, D2/g_A generators | Not reusable as causal rule source | New event-driven mechanism, no outcome shortcut |
+| `DirectZTEventHistoryAdapter` | `EventHistoryGenerationSpec`, `generate_event_history` | Generic materializer reusable | Supply explicit complete paths with new potential IDs and sidecar provenance |
+| `DirectZTVContTruthEvaluator` | `adjudicate_intervals`, D2 VCONT truth, theta_A truth | B1 scorer reusable; existing evaluators not | New evaluator-only paired-potential contrast over declared q_X/common-R |
+| `DirectZTOrchestrator` | `materialize_c10s_complete_world_from_dgp` | Existing D2/g_A composition is not drop-in | New orchestrator; do not modify frozen D2/g_A route |
+
+### 3.1 Exact current source facts
+
+- `StructuralSnapshot.potential_axis` and `TransformationalStateSnapshot.potential_axis` currently allow only `Z` and `G_A`.
+- `FactorialStructuralPotential` and `FactorialReachPotential` require history × vector × common-R keys.
+- `FactorialPotentialTrajectory` validates against that exact g_A Reach potential.
+- `FunctionalHistoryRule.Source` is `D2 | G_A | G_M | TRAJECTORY`; trajectory axis is `D2 | G_A`.
+- `EventHistory` is treatment-neutral at the generic materialization layer and can carry a new potential ID, subject to complete identity and transition-manifest validation.
+- `StructuralReachabilityEngine` consumes explicit `StructuralSnapshot`, routes and completeness flags; it does not itself assign treatment.
+- `adjudicate_intervals` consumes the completed functional history and grid, not the treatment or accessibility object.
+
+This confirms **high reuse of low-level algorithms/contracts, but no existing end-to-end direct-Z_T pipeline**.
+
+## 4. Required causal and estimand separation
+
+The first directly estimable target for the proposed slot intervention is the bounded synthetic structural-package effect:
+
+`theta_T_pkg(q_X)=E_{q_X}[V_CONT^{I_T(1)}-V_CONT^{I_T(0)}]`.
+
+It is not automatically DEC-C10-103's accessibility-policy contrast `theta_A(q_X*, r_common; V_CONT)`. Before labelling a result `theta_A`, the design must show that the intervention versions instantiate the governed accessibility policies under a common feasible regime, with the same target q_X/common-R, a valid independent T_acc first stage, no unaccounted Value-relevant co-intervention/direct paths, adequate support and interference handling. Otherwise report only `theta_T_pkg`.
+
+Reach and trajectory contrasts are mechanism diagnostics, not a mediation decomposition. A positive V_CONT contrast does not prove that the effect travelled through Reach/trajectory; a null V_CONT contrast despite a T_acc/Reach first stage is an admissible and informative result.
+
+Value→V_CONT→B1 remains the accepted bounded synthetic outcome mapping; the claim is limited to that V_CONT dimension and must not be generalized to all TGCV Value.
+
+## 5. Open items and blocking decisions
+
+1. **Material-path isolation:** verify the slot does not alter compute, staffing, permissions, service capacity, quality, cost, risk, timing or other Value-relevant pathways. If it does, classify the intervention as a package and do not claim isolated accessibility.
+2. **Assignment/interference unit:** define slot ownership and sharing; assignment unit must match the allocation unit.
+3. **Predicate schema finalization:** resolve exact source/target identifiers, condition evidence, temporal availability and the candidate-membership guard as specified above.
+4. **Structural wrapper compatibility:** choose a safe, explicit adapter to the low-level Reach engine without relabelling Z_T as D2-Z or g_A. Existing source classes cannot represent Z_T as a first-class potential axis.
+5. **Trajectory adapter:** bind exact Reach and trajectory objects to direct-Z_T potential keys and common-R.
+6. **Functional mechanism:** specify baseline controller, request eligibility, policy evaluation, runtime faults and adverse transitions ex ante.
+7. **Truth/evidence firewall:** implement separate truth oracle, observed evidence and analyzer interfaces; no evaluator truth leakage.
+8. **Estimand:** determine whether this intervention can instantiate DEC-C10-103 theta_A or only theta_T_pkg.
+9. **Governance:** separate design approval, implementation/technical-validation authorization, DGP/calibration authorization and scientific-execution authorization.
+
+## 6. Next operation
+
+The next operation is a **read-only material-path and intervention-isolation audit of the dedicated deployment slot**. Enumerate every resource, permission, dependency, service interface, operator action and runtime side effect required for `PKG-FOCAL-v1`; compare the z_t=0/1 intervention pair; classify each difference as (a) part of the accessibility structural condition, (b) downstream realization, or (c) a material co-intervention/direct path. This determines whether the target can be `theta_A` or must remain `theta_T_pkg`.
+
+No implementation, code modification, tests, DGP generation, calibration, assignments, roster, workflow dispatch or scientific execution is authorized by this draft.
+
+## 7. Governance boundary
+
+Research-branch design artifact only. It does not freeze or supersede earlier drafts, alter D2/g_A/theta_A identities, modify main/RMA/Matrix/traceability/STATUS, or promote C10. Existing theta_A identity banks and historical records remain immutable.
+
+**Disposition:** `FIELD_SCHEMA_MAPPED / LOW_LEVEL_REUSE_CONFIRMED / DIRECT_Z_T_PIPELINE_ABSENT / MATERIAL_PATH_AUDIT_NEXT / DESIGN_ONLY`.
