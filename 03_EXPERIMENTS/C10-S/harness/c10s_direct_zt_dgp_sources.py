@@ -132,7 +132,8 @@ def direct_zt_generator_dependency_fingerprint() -> tuple[str, str]:
     )
     from c10s_direct_zt_estimator import estimate_direct_zt_theta_t_ht
     from c10s_direct_zt_experiment import (
-        run_direct_zt_potential_chain, estimate_direct_zt_observed_arm,
+        run_direct_zt_potential_chain, materialize_direct_zt_assignments,
+        estimate_direct_zt_observed_arm,
     )
     from c10s_synthetic_components import StructuralReachabilityEngine, adjudicate_intervals
     from theta_a_interval_observation import project_interval_s3
@@ -157,6 +158,7 @@ def direct_zt_generator_dependency_fingerprint() -> tuple[str, str]:
         ("ht.estimator", estimate_direct_zt_theta_t_ht),
         ("reach.engine", StructuralReachabilityEngine.evaluate),
         ("orchestrator.potential_chain", run_direct_zt_potential_chain),
+        ("orchestrator.assignment_boundary", materialize_direct_zt_assignments),
         ("orchestrator.observed_arm", estimate_direct_zt_observed_arm),
     )
     manifest = []
