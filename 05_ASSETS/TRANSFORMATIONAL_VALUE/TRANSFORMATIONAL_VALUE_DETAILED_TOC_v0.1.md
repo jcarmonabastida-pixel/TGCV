@@ -577,12 +577,26 @@ Each phase should explain what evidence is needed, why it is needed, how it info
 Chapter 13 must add a coherent cross-phase perspective rather than repeat phase-specific explanations. The book must distinguish observed evidence, inference, hypothesis and matters that remain unidentified; it must not imply that evidence has stronger status or scope than the underlying methods and results warrant.
 
 
+
+### SR-06 — CCV and IVS
+
+**Decision: retain one combined chapter for CCV and IVS, while making their distinct roles and maturity explicit.**
+
+The chapter should:
+- Explain **CCV (Value Construction Capability)** as a conceptual system property: the capacity to develop, integrate, amplify and renew capabilities oriented towards valuable transformations.
+- Present **IVS (System Value Index)** as exploratory, stating its intended purpose, current scope, limitations and open questions.
+- Explain how IVS relates to CCV without treating the index as a necessary, validated or equivalent measure of CCV.
+- State clearly that the VALUE lifecycle can be applied without calculating or using IVS.
+
+The combined placement is an editorial choice for conceptual coherence; it must not imply equal scientific or methodological maturity, nor make IVS a mandatory VALUE artefact or gate.
+
+
 ### Review state after these decisions
 
-- Resolved: 5 of 10 structural questions.
-- Open: questions 6–10.
+- Resolved: 6 of 10 structural questions.
+- Open: questions 7–10.
 - Not yet approved: the complete detailed table of contents.
-- Next action: continue with structural question 6, then review source dependencies and content gaps after all ten questions have been addressed.
+- Next action: continue with structural question 7, then review source dependencies and content gaps after all ten questions have been addressed.
 
 ## 7. Recommended next review sequence
 
@@ -624,3 +638,5 @@ A review record documents findings and decisions; it does not replace the chapte
 - **v0.7 — 2026-12-01:** Recorded owner decision SR-04: retain a dedicated CONNECT chapter for one canonical VSM model with multiple views, reused by later phases.
 
 - **v0.8 — 2026-12-01:** Recorded owner decision SR-05: evidence is addressed in every VALUE phase, with Chapter 13 retained as a concise cross-cutting integration chapter.
+
+- **v0.9 — 2026-12-01:** Recorded owner decision SR-06: retain a combined CCV/IVS chapter while explicitly distinguishing their roles, maturity and the non-mandatory exploratory status of IVS.
