@@ -46,7 +46,7 @@ def _aware_time(value: str, label: str) -> datetime:
 
 
 DIRECT_ZT_GENERATOR_DEPENDENCY_REF = (
-    "python-source:c10s_direct_zt_pipeline.generate_direct_zt_deployment_cluster_potentials"
+    "python-source:TGCV-C10S-DIRECT-ZT-FULL-PIPELINE-DEPENDENCIES-v2"
 )
 DIRECT_ZT_SHARED_GENERATOR_STATES = (
     "COMMON-REQUEST-ATTEMPT",
@@ -107,22 +107,64 @@ def _validate_and_fingerprint_baseline_population(world: SyntheticWorldBundle) -
 
 
 def direct_zt_generator_dependency_fingerprint() -> tuple[str, str]:
-    """Fingerprint the exact executable deployment Generator dependency source."""
-    source = inspect.getsource(generate_direct_zt_deployment_cluster_potentials)
-    required = (
-        'draw("COMMON-REQUEST-ATTEMPT")',
-        "treatment_trajectories_complete",
-        'draw("CLUSTER-INSTALL")',
-        'draw("CLUSTER-CONFIGURE")',
-        'draw("CLUSTER-ACTIVATE")',
-        'draw("CLUSTER-CONTROLLER-OPERATION")',
-        'draw("SERVICE-CONTROLLER-ERROR", unit_id)',
-        "common_r_fingerprint_by_unit",
-        "enabled_state_by_unit",
+    """Fingerprint the executable source closure for every direct-Z_T stage.
+
+    This is a declared stage-level source manifest, not a proof of every
+    transitive Python dependency or a substitute for the DGP graph.
+    """
+    from c10s_direct_zt_pipeline import (
+        evaluate_direct_zt_accessibility_pair,
+        build_direct_zt_post_transformational_snapshot,
+        build_direct_zt_post_structural_snapshot,
+        evaluate_direct_zt_reach, evaluate_direct_zt_trajectory,
+        generate_direct_zt_deployment_cluster_potentials,
     )
-    if any(token not in source for token in required):
-        raise ContractError("direct Z_T Generator source no longer matches the declared dependency inventory")
-    return DIRECT_ZT_GENERATOR_DEPENDENCY_REF, hashlib.sha256(source.encode("utf-8")).hexdigest()
+    from c10s_functional_history import (
+        generate_direct_zt_event_history_potentials,
+        validate_direct_zt_deployment_pair,
+    )
+    from c10s_direct_zt_value_bridge import (
+        compute_direct_zt_vcont_truth, evaluate_direct_zt_value_attribution,
+    )
+    from c10s_direct_zt_qx_weighting import (
+        project_direct_zt_assigned_interval_s3_observations,
+        build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
+    )
+    from c10s_direct_zt_estimator import estimate_direct_zt_theta_t_ht
+    from c10s_synthetic_components import StructuralReachabilityEngine, adjudicate_intervals
+    from theta_a_interval_observation import project_interval_s3
+
+    stages = (
+        ("source.materialize", materialize_direct_zt_sources),
+        ("source.roster", build_direct_zt_cluster_roster),
+        ("accessibility.p_tau", evaluate_direct_zt_accessibility_pair),
+        ("structural.delta_t_acc", build_direct_zt_post_transformational_snapshot),
+        ("structural.snapshot", build_direct_zt_post_structural_snapshot),
+        ("reach", evaluate_direct_zt_reach),
+        ("trajectory", evaluate_direct_zt_trajectory),
+        ("deployment", generate_direct_zt_deployment_cluster_potentials),
+        ("deployment.pair_validation", validate_direct_zt_deployment_pair),
+        ("event_history.b1", generate_direct_zt_event_history_potentials),
+        ("b1.adjudication", adjudicate_intervals),
+        ("value.truth", compute_direct_zt_vcont_truth),
+        ("value.attribution", evaluate_direct_zt_value_attribution),
+        ("s3.projection", project_interval_s3),
+        ("s3.assigned_arm", project_direct_zt_assigned_interval_s3_observations),
+        ("qx.observed_weighting", build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3),
+        ("ht.estimator", estimate_direct_zt_theta_t_ht),
+        ("reach.engine", StructuralReachabilityEngine.evaluate),
+    )
+    manifest = []
+    for stage_id, function in stages:
+        source = inspect.getsource(function)
+        if not source.strip():
+            raise ContractError(f"direct Z_T dependency source is empty for stage {stage_id}")
+        manifest.append((stage_id, hashlib.sha256(source.encode("utf-8")).hexdigest()))
+    payload = json.dumps(
+        manifest, sort_keys=False, separators=(",", ":"),
+        ensure_ascii=False, allow_nan=False,
+    ).encode("utf-8")
+    return DIRECT_ZT_GENERATOR_DEPENDENCY_REF, hashlib.sha256(payload).hexdigest()
 
 
 @dataclass(frozen=True)
