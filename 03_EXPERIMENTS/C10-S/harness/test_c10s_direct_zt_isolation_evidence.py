@@ -1,0 +1,101 @@
+"""Adversarial technical fixtures for evidence-backed Z_T roster isolation."""
+from dataclasses import replace
+from datetime import datetime, timezone
+import hashlib, json, unittest
+from c10s_synthetic_components import ContractError
+from c10s_direct_zt_pipeline import DirectZTInterferenceCluster, DirectZTClusterRosterManifest
+from c10s_direct_zt_isolation_evidence import SCHEMA, verify_direct_zt_roster_isolation
+
+NOW = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+TRUST = {"TEST-REGISTRY": frozenset({"CLUSTER_MEMBERSHIP","DEPLOYMENT_OPPORTUNITY","SINGLETON_NON_RIVALITY","CROSS_CLUSTER_ISOLATION"})}
+
+def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resources=()):
+    doc = {"schema":SCHEMA,"issuer_id":"TEST-REGISTRY","evidence_type":kind,"subject_id":subject,
+        "issued_at":"2026-12-01T00:00:00Z","valid_until":"2027-12-01T00:00:00Z",
+        "claims":list(claims),"service_unit_ids":list(members),"opportunity_id":opportunity,"resource_ids":list(resources)}
+    raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+    return ref,raw,hashlib.sha256(raw).hexdigest()
+
+class DirectZTIsolationEvidenceTests(unittest.TestCase):
+    def fixture(self):
+        evidence, clusters = {}, []
+        for index,(cid,members) in enumerate((("C1",("U1","U2")),("C2",("U3",))),start=1):
+            mref,mraw,msha=artifact(f"MEMBERSHIP:{cid}","CLUSTER_MEMBERSHIP",cid,
+                claims=("MEMBERSHIP_COMPLETE",),members=members,resources=(f"QUEUE:{cid}",f"OPERATOR:{cid}"))
+            oref,oraw,osha=artifact(f"OPPORTUNITY:{cid}","DEPLOYMENT_OPPORTUNITY",cid,
+                claims=("PREEXISTING_OPPORTUNITY","OWNER_EXCLUSIVE_TO_CLUSTER"),
+                opportunity=f"OPP:{cid}",resources=(f"SLOT:{cid}",))
+            evidence[mref],evidence[oref]=mraw,oraw
+            sref=ssha=None
+            if len(members)==1:
+                sref,sraw,ssha=artifact(f"SINGLETON:{cid}","SINGLETON_NON_RIVALITY",cid,claims=("NON_RIVAL","NO_SPILLOVER"))
+                evidence[sref]=sraw
+            clusters.append(DirectZTInterferenceCluster(cid,members,f"OPP:{cid}",cid,
+                str(index+1)*64,mref,msha,oref,osha,sref,ssha))
+        iref,iraw,isha=artifact("CROSS-ISOLATION","CROSS_CLUSTER_ISOLATION","DESIGN-1",
+            claims=("NO_CROSS_CLUSTER_INTERFERENCE","RESOURCE_ALLOCATION_INVARIANT"),members=("U1","U2","U3"))
+        evidence[iref]=iraw
+        roster=DirectZTClusterRosterManifest("DESIGN-1","001","WORLD-1","001",("U1","U2","U3"),
+            tuple(clusters),"a"*64,"b"*64,"ESTABLISHED",iref,isha)
+        return roster,evidence
+
+    def auth(self,ref,raw,doc):
+        # Fixture-only trust anchor; never use for real evidence.
+        return doc.get("issuer_id")=="TEST-REGISTRY"
+
+    def verify(self,roster,evidence):
+        return verify_direct_zt_roster_isolation(roster,evidence_by_ref=evidence,
+            trusted_issuers=TRUST,authenticate=self.auth,as_of=NOW)
+
+    def test_valid_fixture_verifies_content_and_all_references(self):
+        roster,evidence=self.fixture(); report=self.verify(roster,evidence)
+        self.assertEqual(report.status,"ESTABLISHED"); self.assertEqual(report.cluster_count,2)
+        self.assertEqual(len(report.checked_refs),6)
+
+    def test_missing_evidence_fails_even_if_manifest_declares_established(self):
+        roster,evidence=self.fixture(); del evidence["CROSS-ISOLATION"]
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+    def test_digest_mismatch_fails(self):
+        roster,evidence=self.fixture(); evidence["MEMBERSHIP:C1"]+=b"tampered"
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+    def test_authentication_failure_fails(self):
+        roster,evidence=self.fixture()
+        with self.assertRaises(ContractError):
+            verify_direct_zt_roster_isolation(roster,evidence_by_ref=evidence,trusted_issuers=TRUST,
+                authenticate=lambda *_:False,as_of=NOW)
+
+    def test_expired_evidence_fails(self):
+        roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C1"])
+        doc["valid_until"]="2026-11-30T00:00:00Z"; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        evidence["MEMBERSHIP:C1"]=raw
+        cluster=replace(roster.clusters[0],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
+        roster=replace(roster,clusters=(cluster,roster.clusters[1]))
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+    def test_cross_cluster_shared_resource_fails(self):
+        roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C2"])
+        doc["resource_ids"].append("QUEUE:C1"); raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        evidence["MEMBERSHIP:C2"]=raw
+        cluster=replace(roster.clusters[1],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
+        roster=replace(roster,clusters=(roster.clusters[0],cluster))
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+    def test_membership_must_match_exact_roster(self):
+        roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C1"])
+        doc["service_unit_ids"]=["U1"]; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        evidence["MEMBERSHIP:C1"]=raw
+        cluster=replace(roster.clusters[0],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
+        roster=replace(roster,clusters=(cluster,roster.clusters[1]))
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+    def test_opportunity_requires_preexistence_and_exclusive_owner_claims(self):
+        roster,evidence=self.fixture(); doc=json.loads(evidence["OPPORTUNITY:C1"])
+        doc["claims"]=["OWNER_EXCLUSIVE_TO_CLUSTER"]; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        evidence["OPPORTUNITY:C1"]=raw
+        cluster=replace(roster.clusters[0],opportunity_evidence_sha256=hashlib.sha256(raw).hexdigest())
+        roster=replace(roster,clusters=(cluster,roster.clusters[1]))
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+if __name__=="__main__": unittest.main()
