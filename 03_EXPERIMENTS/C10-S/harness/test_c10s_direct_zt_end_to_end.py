@@ -717,6 +717,17 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             probability_by_cluster=((cluster.interference_cluster_id, 0.5),),
             stratum_by_cluster=((cluster.interference_cluster_id, "UNSTRATIFIED"),),
         )
+        with self.assertRaisesRegex(ContractError, "Bernoulli\\(0.5\\)"):
+            materialize_direct_zt_assignments(
+                experiment=experiment,
+                randomization_config=replace(
+                    randomization,
+                    probability_by_cluster=((cluster.interference_cluster_id, 0.4),),
+                ),
+                seed_material=seed_material,
+                issuer_hmac_keys={plan.issuer_id: plan.issuer_hmac_key},
+                verification_time=plan.evidence_as_of,
+            )
         assignments = materialize_direct_zt_assignments(
             experiment=experiment, randomization_config=randomization,
             seed_material=seed_material,
