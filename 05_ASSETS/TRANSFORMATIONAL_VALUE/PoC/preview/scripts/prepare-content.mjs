@@ -87,8 +87,11 @@ async function renderDiagram(id, lang) {
   const mobile = source.replace(/^flowchart\s+LR\s*$/m, "flowchart TB");
   if (mobile === source) throw new Error("Could not derive mobile direction for " + id + "/" + lang + "; expected flowchart LR.");
   await writeFile(mobileMmd, mobile, "utf8");
-  await execFileAsync("mmdc", ["-i", desktopMmd, "-o", desktopSvg, "-b", "transparent"]);
-  await execFileAsync("mmdc", ["-i", mobileMmd, "-o", mobileSvg, "-b", "transparent"]);
+  const puppeteerConfigArgs = process.env.CI === "true"
+    ? ["-p", resolve(previewRoot, "puppeteer-ci-config.json")]
+    : [];
+  await execFileAsync("mmdc", [...puppeteerConfigArgs, "-i", desktopMmd, "-o", desktopSvg, "-b", "transparent"]);
+  await execFileAsync("mmdc", [...puppeteerConfigArgs, "-i", mobileMmd, "-o", mobileSvg, "-b", "transparent"]);
   const figure = '<figure class="poc-diagram">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/' + lang + '/' + id + '-mobile.svg" />\n    <img src="/diagrams/' + lang + '/' + id + '-desktop.svg" alt="' + escapeAttribute(definition.alt[lang]) + '" />\n  </picture>\n  <figcaption>' + definition.caption[lang] + '</figcaption>\n</figure>';
   renderedDiagrams.set(cacheKey, figure);
   return figure;
