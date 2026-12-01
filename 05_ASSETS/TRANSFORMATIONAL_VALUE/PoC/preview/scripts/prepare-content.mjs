@@ -98,17 +98,17 @@ async function renderDiagram(id, lang) {
 }
 
 function ensureStarlightTitle(markdown, fallbackTitle) {
-  const frontMatter = markdown.match(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n/);
-  const heading = markdown.match(/^#\\s+(.+?)\\s*#*\\s*$/m);
+  const frontMatter = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);
+  const heading = markdown.match(/^#\s+(.+?)\s*#*\s*$/m);
   const title = (heading?.[1] || fallbackTitle).trim();
 
   if (!frontMatter) {
-    return "---\\ntitle: " + JSON.stringify(title) + "\\n---\\n\\n" + markdown;
+    return "---\ntitle: " + JSON.stringify(title) + "\n---\n\n" + markdown;
   }
-  if (/^title\\s*:/m.test(frontMatter[0].slice(4, -4))) return markdown;
+  if (/^title\s*:/m.test(frontMatter[0].slice(4, -4))) return markdown;
 
-  const insertion = "title: " + JSON.stringify(title) + "\\n";
-  const updatedFrontMatter = frontMatter[0].replace(/---\\r?\\n$/, insertion + "---\\n");
+  const insertion = "title: " + JSON.stringify(title) + "\n";
+  const updatedFrontMatter = frontMatter[0].replace(/---\r?\n$/, insertion + "---\n");
   return updatedFrontMatter + markdown.slice(frontMatter[0].length);
 }
 
