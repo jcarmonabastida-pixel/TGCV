@@ -14,8 +14,6 @@ const chapterLabel = chapterNumber ? chapterNumber + ". " + chapterTitle : "";
 const indexLabel = route.lang === "es" ? "Índice del capítulo" : "Chapter contents";
 ---
 
-<DefaultSidebar />
-
 {chapterNumber !== null && (
   <nav class="chapter-index" aria-label={indexLabel}>
     <h2>{chapterLabel}</h2>
@@ -26,6 +24,8 @@ const indexLabel = route.lang === "es" ? "Índice del capítulo" : "Chapter cont
     </ul>
   </nav>
 )}
+
+<DefaultSidebar />
 
 <style>
   .chapter-index {
