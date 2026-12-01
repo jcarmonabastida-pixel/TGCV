@@ -43,6 +43,7 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         base = DirectZTClusterRosterManifest(
             design_id="DESIGN-1", design_version="001",
             world_id="WORLD-1", world_version="001",
+            dgp_id="DGP-TEST-ONLY", dgp_version="001",
             service_unit_ids=("U1", "U2", "U3"), clusters=clusters,
             q_x_support_sha256="a" * 64,
             resource_allocation_manifest_sha256="b" * 64,
