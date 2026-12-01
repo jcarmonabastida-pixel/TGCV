@@ -34,7 +34,7 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
             execution_state=execution, trajectory_status=status,
         )
 
-    def deployment(self, z_t=1, attempted=True, controller_output="ADMIT"):
+    def deployment(self, z_t=1, attempted=True, controller_output="ADMIT", enabled_state=True):
         return DirectZTDeploymentRealizationPotential(
             design_id="DIRECT-ZT-001", design_version="001",
             interference_cluster_id="CLUSTER-1", unit_id="SERVICE-1",
@@ -46,6 +46,10 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
             claim_schedule_version="001",
             scheduled_request_id="SCHEDULED-REQUEST-1",
             scheduled_opportunity_time=Decimal("1"),
+            controller_scheduled_time=Decimal("2"),
+            enabled_state_at_controller_time=enabled_state,
+            enabled_state_source_ref="ENABLED-SNAPSHOT#SERVICE-1",
+            enabled_state_sha256="d" * 64,
             attempt_initiated=attempted,
             actual_attempt_id="ATTEMPT-1" if attempted else None,
             actual_attempt_time=Decimal("1.5") if attempted else None,
@@ -96,7 +100,7 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
             _apply_direct_zt_composite_rules(
                 initial=FunctionalState(False, "NO_ADMISSION"),
                 rules=(rule,), common_d2_stage=self.stage(),
-                deployment_outcome=self.deployment(),
+                deployment_outcome=self.deployment(enabled_state=False),
             )
 
     def test_same_time_conflicting_writes_require_explicit_unique_suborders(self):
@@ -132,7 +136,15 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
             _apply_direct_zt_composite_rules(
                 initial=FunctionalState(False, "NO_ADMISSION"),
                 rules=(trajectory_rule,), common_d2_stage=self.stage(),
-                deployment_outcome=self.deployment(),
+                deployment_outcome=self.deployment(enabled_state=False),
+            )
+
+    def test_controller_must_read_the_common_independent_enabled_state(self):
+        with self.assertRaises(ContractError):
+            _apply_direct_zt_composite_rules(
+                initial=FunctionalState(False, "NO_ADMISSION"),
+                rules=(), common_d2_stage=self.stage(),
+                deployment_outcome=self.deployment(enabled_state=True),
             )
 
     def test_attempt_schedule_is_common_and_claim_decision_is_arm_specific(self):
@@ -142,6 +154,9 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
         no_attempt_control = self.deployment(z_t=0, attempted=False)
         no_attempt_treatment = self.deployment(z_t=1, attempted=False)
         validate_direct_zt_deployment_pair(no_attempt_control, no_attempt_treatment)
+        mismatched_enabled_control = self.deployment(z_t=0, enabled_state=False)
+        with self.assertRaises(ContractError):
+            validate_direct_zt_deployment_pair(mismatched_enabled_control, treatment)
         with self.assertRaises(ContractError):
             validate_direct_zt_deployment_pair(no_attempt_control, treatment)
 

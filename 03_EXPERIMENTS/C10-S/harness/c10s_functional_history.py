@@ -92,6 +92,10 @@ class DirectZTDeploymentRealizationPotential:
     claim_decision_state: Literal[
         "ACCEPTED", "REJECTED_NO_ENTITLEMENT", "NOT_ATTEMPTED", "UNKNOWN"
     ]
+    controller_scheduled_time: Decimal
+    enabled_state_at_controller_time: bool
+    enabled_state_source_ref: str
+    enabled_state_sha256: str
     installation_state: Literal["SUCCESS", "FAILED", "NOT_ATTEMPTED", "UNKNOWN"]
     configuration_state: Literal["SUCCESS", "FAILED", "NOT_ATTEMPTED", "UNKNOWN"]
     activation_state: Literal["SUCCESS", "FAILED", "NOT_ATTEMPTED", "UNKNOWN"]
@@ -112,6 +116,16 @@ class DirectZTDeploymentRealizationPotential:
             raise ContractError("deployment realization requires a lowercase SHA-256 R_common fingerprint")
         if not isinstance(self.scheduled_opportunity_time, Decimal):
             raise ContractError("scheduled deployment opportunity time must be Decimal")
+        if (not isinstance(self.controller_scheduled_time, Decimal)
+                or self.controller_scheduled_time < self.scheduled_opportunity_time):
+            raise ContractError("controller read schedule must be Decimal and cannot precede the deployment opportunity")
+        if type(self.enabled_state_at_controller_time) is not bool:
+            raise ContractError("controller must retain the independent ENABLED state as explicit Boolean input")
+        if not self.enabled_state_source_ref or (
+            len(self.enabled_state_sha256) != 64
+            or any(char not in "0123456789abcdef" for char in self.enabled_state_sha256)
+        ):
+            raise ContractError("controller ENABLED input requires immutable evidence provenance")
         if type(self.attempt_initiated) is not bool:
             raise ContractError("attempt_initiated must be explicit Boolean")
         if self.trajectory_status not in (
@@ -160,6 +174,8 @@ class DirectZTDeploymentRealizationPotential:
                 raise ContractError("operational controller requires an explicit admission-output event")
             if self.actual_attempt_time is None or self.controller_event_time < self.actual_attempt_time:
                 raise ContractError("controller event cannot precede the deployment attempt")
+            if self.controller_event_time != self.controller_scheduled_time:
+                raise ContractError("controller output must occur at its pre-specified common read time")
         elif any(value is not None for value in (
             self.controller_event_id, self.controller_event_time, self.controller_output
         )):
@@ -178,6 +194,8 @@ def validate_direct_zt_deployment_pair(
         "design_id", "design_version", "interference_cluster_id", "unit_id",
         "common_r_fingerprint", "trajectory_target_state", "claim_schedule_id",
         "claim_schedule_version", "scheduled_request_id", "scheduled_opportunity_time",
+        "controller_scheduled_time", "enabled_state_at_controller_time",
+        "enabled_state_source_ref", "enabled_state_sha256",
         "attempt_initiated", "actual_attempt_id", "actual_attempt_time",
     )
     if any(getattr(control, field) != getattr(treatment, field) for field in common_fields):
@@ -439,6 +457,36 @@ def _apply_rules(
 
 
 
+def _direct_zt_enabled_state_at_controller_time(
+    *,
+    initial: FunctionalState,
+    rules: Sequence[FunctionalHistoryRule],
+    common_d2_stage: D2PotentialStage,
+    controller_scheduled_time: Decimal,
+) -> bool:
+    current_enabled = initial.enabled
+    d2_rules = []
+    for rule in rules:
+        if rule.source != "D2":
+            continue
+        rule.validate()
+        if getattr(common_d2_stage, rule.d2_field) is rule.d2_value and rule.event_time <= controller_scheduled_time:
+            d2_rules.append(rule)
+    same_time_writes = [
+        rule for rule in d2_rules
+        if rule.event_time == controller_scheduled_time and rule.set_enabled is not None
+    ]
+    if any(rule.suborder is None for rule in same_time_writes):
+        raise ContractError("D2 ENABLED writes at controller read time require explicit suborder")
+    for rule in sorted(
+        d2_rules,
+        key=lambda row: (row.event_time, -1 if row.suborder is None else row.suborder, row.rule_id),
+    ):
+        if rule.set_enabled is not None:
+            current_enabled = rule.set_enabled
+    return current_enabled
+
+
 def _apply_direct_zt_composite_rules(
     *,
     initial: FunctionalState,
@@ -448,6 +496,12 @@ def _apply_direct_zt_composite_rules(
 ) -> tuple[FunctionalStateChange, ...]:
     """Apply common D2 rules and downstream controller events, never trajectory/assignment shortcuts."""
     deployment_outcome.validate()
+    enabled_at_read = _direct_zt_enabled_state_at_controller_time(
+        initial=initial, rules=rules, common_d2_stage=common_d2_stage,
+        controller_scheduled_time=deployment_outcome.controller_scheduled_time,
+    )
+    if enabled_at_read != deployment_outcome.enabled_state_at_controller_time:
+        raise ContractError("PKG-FOCAL controller input differs from the common independent ENABLED process")
     if any(rule.source not in ("D2", "DEPLOYMENT") for rule in rules):
         raise ContractError("direct Z_T EventHistory permits only common D2 and downstream DEPLOYMENT rules")
     triggered: list[FunctionalHistoryRule] = []
@@ -462,6 +516,18 @@ def _apply_direct_zt_composite_rules(
             )
             if is_triggered and rule.event_time != deployment_outcome.controller_event_time:
                 raise ContractError("controller-output rule time differs from the realized downstream event time")
+            if is_triggered:
+                same_time_enabled_rules = [
+                    other for other in rules
+                    if other.source == "D2" and other.set_enabled is not None
+                    and other.event_time == rule.event_time
+                    and getattr(common_d2_stage, other.d2_field) is other.d2_value
+                ]
+                if same_time_enabled_rules and (
+                    rule.suborder is None
+                    or any(other.suborder is None or other.suborder >= rule.suborder for other in same_time_enabled_rules)
+                ):
+                    raise ContractError("controller output must be ordered after same-time common ENABLED updates")
         if is_triggered:
             triggered.append(rule)
 
@@ -585,7 +651,7 @@ def generate_direct_zt_event_history_potentials(
                 "scheduled_opportunity_time", "attempt_initiated", "actual_attempt_id",
                 "actual_attempt_time", "claim_decision_state", "installation_state",
                 "configuration_state", "activation_state", "controller_state",
-                "controller_event_time",
+                "controller_scheduled_time", "controller_event_time",
             )
             first = rows[0]
             if any(

@@ -17,6 +17,7 @@ from c10s_direct_zt_pipeline import DirectZTDesignContract, DirectZTStructuralPo
 from c10s_functional_history import (
     DirectZTDeploymentRealizationPotential, DirectZTTrajectoryPotential,
     FunctionalHistoryRule, validate_direct_zt_deployment_pair,
+    _direct_zt_enabled_state_at_controller_time,
 )
 
 
@@ -627,6 +628,14 @@ def evaluate_direct_zt_value_attribution(
         history1 = histories_by_cluster_unit_z_t[(cluster_id, unit_id, 1)]
         if history0.initial_post_z_state != history1.initial_post_z_state:
             d2_invariant = False
+        for z_t in (0, 1):
+            if _direct_zt_enabled_state_at_controller_time(
+                initial=histories_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)].initial_post_z_state,
+                rules=functional_rules,
+                common_d2_stage=common_d2_stage_by_unit[unit_id],
+                controller_scheduled_time=deployment[z_t].controller_scheduled_time,
+            ) != deployment[z_t].enabled_state_at_controller_time:
+                d2_invariant = False
         # The same frozen D2 stage and rule set are applied to both arms.
         # A D2 rule may be a no-op in one arm because the controller changed
         # state earlier; that interaction is downstream, not a D2 cointervention.
@@ -685,7 +694,7 @@ def evaluate_direct_zt_value_attribution(
                 "scheduled_opportunity_time", "attempt_initiated", "actual_attempt_id",
                 "actual_attempt_time", "claim_decision_state", "installation_state",
                 "configuration_state", "activation_state", "controller_state",
-                "controller_event_time",
+                "controller_scheduled_time", "controller_event_time",
             )
             first = rows[0]
             if any(
