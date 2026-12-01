@@ -421,16 +421,17 @@ def build_direct_zt_cluster_roster(
         raise ContractError("roster evidence verification time must be timezone-aware")
     if not issued_at or not valid_until:
         raise ContractError("roster evidence requires explicit issue and expiry times")
-    if not (issued_at <= as_of.isoformat().replace("+00:00", "Z") <= valid_until):
-        # Parse timestamps below as well; this lexical guard prevents absent bounds.
-        from datetime import datetime as _datetime
+    from datetime import datetime as _datetime
+    try:
         issued = _datetime.fromisoformat(issued_at.replace("Z", "+00:00"))
         expires = _datetime.fromisoformat(valid_until.replace("Z", "+00:00"))
-        now = as_of.astimezone(timezone.utc)
-        if issued.tzinfo is None or expires.tzinfo is None or not (
-            issued.astimezone(timezone.utc) <= now <= expires.astimezone(timezone.utc)
-        ):
-            raise ContractError("roster evidence issue/expiry window does not contain verification time")
+    except ValueError as exc:
+        raise ContractError("roster evidence issue/expiry times must be ISO-8601") from exc
+    now = as_of.astimezone(timezone.utc)
+    if issued.tzinfo is None or expires.tzinfo is None or not (
+        issued.astimezone(timezone.utc) <= now <= expires.astimezone(timezone.utc)
+    ):
+        raise ContractError("roster evidence issue/expiry window does not contain verification time")
     graph = materialization.graph
     partition = materialization.partition
     evidence_by_ref: dict[str, bytes] = {}
