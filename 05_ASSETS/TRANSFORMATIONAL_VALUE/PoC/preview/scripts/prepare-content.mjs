@@ -115,7 +115,7 @@ function insertDiagramAfterAnchor(markdown, anchor, figure, diagramId, chapterPa
   if (index < 0) throw new Error("Diagram placement anchor not found for " + diagramId + " in " + chapterPath + ": " + anchor);
   const paragraphEnd = markdown.indexOf("\n\n", index);
   if (paragraphEnd < 0) throw new Error("Could not locate paragraph boundary for " + diagramId + " in " + chapterPath);
-  const insertion = "\n\n" + figure + "\n";
+  const insertion = "\n\n" + figure + "\n\n";
   return markdown.slice(0, paragraphEnd) + insertion + markdown.slice(paragraphEnd + 2);
 }
 
