@@ -98,7 +98,7 @@ Una vez delimitado el papel de las condiciones, el análisis debe examinar **có
 
 ### Recuperar los conceptos ya introducidos
 
-Los **recursos** y la **disponibilidad efectiva** ya se explicaron en [§1.4, «Actores, capacidades, recursos y dependencias»](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md) y se retomaron desde la perspectiva de la accesibilidad en [§3.4, «Capacidad, recursos, conocimiento y preparación operativa»](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md). No repetiremos aquí esas explicaciones. La **capacidad del sistema** y la **dependencia** cuentan además con [entradas específicas en el glosario](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/capacidad-del-sistema.md) y [en el glosario](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/dependencia.md), respectivamente, cuya primera explicación en el libro se encuentra también en §1.4.
+Los **recursos** y la **disponibilidad efectiva** se explicaron en [§1.4, «Actores, capacidades, recursos y dependencias»](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md) y se retomaron desde la perspectiva de la accesibilidad en [§3.4, «Capacidad, recursos, conocimiento y preparación operativa»](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md). Las definiciones canónicas de [capacidad del sistema](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/capacidad-del-sistema.md) y [dependencia](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/dependencia.md) están recogidas en el glosario.
 
 En esta sección utilizamos esos conceptos para examinar una cuestión más concreta: qué contribución aporta cada recurso, capacidad o dependencia a la transformación considerada, bajo qué condiciones puede movilizarse y qué evidencia permite establecer su disponibilidad. La comprobación puede atender al acceso, la asignación, el estado, la compatibilidad, la oportunidad temporal y las condiciones de uso. Estas son dimensiones de análisis para el caso, no una nueva definición ni una escala universal.
 
@@ -114,7 +114,7 @@ Conviene separar varias cuestiones que a menudo se dan por supuestas:
 
 Estas comprobaciones no constituyen una escala universal ni garantizan que la transformación vaya a ejecutarse. Permiten identificar qué se sabe sobre la contribución de cada elemento y qué aspectos siguen pendientes de verificar.
 
-La capacidad debe analizarse en relación con el sistema y con el límite elegido para el análisis. Una capacidad atribuida a un componente no puede trasladarse automáticamente al sistema completo: hay que establecer qué otras funciones, recursos y condiciones permiten que esa aptitud contribuya a la transformación. Del mismo modo, que el sistema haya realizado actividades similares anteriormente no demuestra, sin examinar la configuración y las condiciones actuales, que la capacidad esté disponible para el caso presente. La definición canónica de [capacidad del sistema](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/capacidad-del-sistema.md) se mantiene en el glosario; aquí interesa cómo se acredita y articula su contribución en una evaluación de accesibilidad.
+La capacidad debe analizarse en relación con el sistema y con el límite elegido para el análisis. Una capacidad atribuida a un componente no puede trasladarse automáticamente al sistema completo: hay que establecer qué otras funciones, recursos y condiciones permiten que esa aptitud contribuya a la transformación. Del mismo modo, que el sistema haya realizado actividades similares anteriormente no demuestra, sin examinar la configuración y las condiciones actuales, que la capacidad esté disponible para el caso presente.
 
 ### Analizar las dependencias
 
@@ -128,7 +128,7 @@ Para cada dependencia conviene determinar:
 4. **Consecuencia de su ausencia:** qué parte del criterio de accesibilidad dejaría de satisfacerse si no estuviera disponible.
 5. **Alternativas:** si puede sustituirse, evitarse o proporcionarse mediante otra configuración o procedimiento.
 
-Una dependencia no es necesariamente un bloqueo ni una condición necesaria en todos los casos. La definición canónica de [dependencia](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/dependencia.md) se mantiene en el glosario; aquí se analiza su papel en el caso concreto. Su carácter indispensable solo puede justificarse después de examinar las alternativas dentro del alcance declarado. Tampoco basta con dibujar una conexión entre dos componentes: hay que especificar qué se intercambia o aporta, en qué condiciones y por qué esa contribución importa para la transformación.
+Una dependencia no es necesariamente un bloqueo ni una condición necesaria en todos los casos. Su carácter indispensable solo puede justificarse después de examinar las alternativas dentro del alcance declarado. Tampoco basta con dibujar una conexión entre dos componentes: hay que especificar qué se intercambia o aporta, en qué condiciones y por qué esa contribución importa para la transformación.
 
 ### Ejemplo: inspección remota de un tramo de tubería
 
