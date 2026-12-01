@@ -164,3 +164,32 @@ The author approved the proposed editorial boundary without changing the Detaile
 The detailed section-level implications are recorded in §11 of `TV_CH_04_SECTION_SOURCE_MAP_v0.1.md`.
 
 This approval resolves the previously pending author decision on the Chapter 1/Chapter 4 boundary. It does not itself close source coverage, approve the draft glossary or diagram, or authorise chapter drafting.
+
+
+## 9. Author approval — Chapter 4 application exercise
+
+**Decision: APPROVED — 2026-12-01.**
+
+The author approved the chapter-end application exercise design:
+
+- A fictional remote-inspection case involving a specified pipeline segment.
+- The reader assesses the candidate transformation and its conditions, dependencies, information, actors, interfaces, constraints and capability combinations.
+- The reader compares an alternative configuration and justifies one of three assessment outcomes: accessibility identified, predicate not satisfied under specified conditions, or accessibility not identified.
+- The exercise output is a reasoned assessment sheet with assumptions, evidence and limitations.
+- The exercise does not require sequence construction, reachability analysis, trajectory prediction/realisation or proof of Value.
+- The case is illustrative, not industrial evidence, and the exercise is not a validated TGCV procedure or a substitute for VALUE.
+
+**Asset decision:** no new diagram is required or approved. Use a structured worksheet and, if useful, a simple conditions table. Do not duplicate TV-DIA-002.
+
+The design must be implemented in both language versions with equivalent scope, assessment categories, epistemic qualifications and terminology IDs.
+
+### Reconciled remaining items
+
+- The previously pending author approval of the Chapter 1/Chapter 4 boundary is resolved by §8.
+- The previously pending author approval of the chapter-end exercise is resolved by this decision.
+- The option to create a new focused Chapter 4 figure is closed: no new diagram is required for the approved exercise; TV-DIA-002 remains associated with Chapter 1.
+- Full-text consultation of the cited INCOSE sections remains unavailable. The Chapter 4 claims must therefore continue to rely only on source content actually inspected; INCOSE may be cited only for the verified section headings/locator context, not detailed propositions.
+- Draft glossary entries and TV-DIA-002 remain subject to their own review and approval. The existing glossary IDs may be used as editorial working definitions, but must not be described as finally approved.
+- The detailed section source map now contains approved coverage for §§4.1–4.9 and the approved exercise design. This does not, by itself, close all source/asset readiness checks or authorise chapter drafting.
+
+**Updated readiness:** the previously open author decisions on chapter boundary and exercise design are resolved. Chapter 4 is structurally specified and its section-level source map is approved; final drafting readiness remains conditional on the separate terminology/asset review and continued observance of the documented source limitations.
