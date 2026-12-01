@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import unittest
+from decimal import Decimal
 
+from c10s_functional_history import DirectZTTrajectoryPotential
 from c10s_synthetic_components import (
     ContractError, StructuralSnapshot, StructuralTransformation,
     StructuralAtom, TransformationalStateSnapshot, EvidenceStateSnapshot,
@@ -13,7 +15,9 @@ from c10s_direct_zt_pipeline import (
     DirectZTClusterAssignment,
     DirectZTConditionEvidence,
     DirectZTDesignContract,
+    DirectZTDeploymentGenerationConfig,
     DirectZTPotentialKey,
+    generate_direct_zt_deployment_cluster_potentials,
     build_direct_zt_post_structural_snapshot,
     evaluate_direct_zt_accessibility,
     evaluate_direct_zt_accessibility_pair,
@@ -177,6 +181,97 @@ class DirectZTPipelineTests(unittest.TestCase):
                 "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
                 ("SERVICE-1", "SERVICE-2"), 1, 1.0, "STRATUM-1", "d" * 64,
             ).validate()
+
+
+    def deployment_config(self, **overrides):
+        values = dict(
+            design_id="DIRECT-ZT-001", design_version="001",
+            claim_schedule_id="CLAIM-SCHEDULE-1", claim_schedule_version="001",
+            scheduled_request_id="REQUEST-1",
+            scheduled_opportunity_time=Decimal("1"),
+            scheduled_attempt_time=Decimal("1.5"),
+            controller_scheduled_time=Decimal("2"),
+            attempt_realization_probability=1.0,
+            installation_probability=1.0, configuration_probability=1.0,
+            activation_probability=1.0, controller_operational_probability=1.0,
+            controller_error_probability=0.0,
+            randomization_namespace="C10S-DIRECT-ZT:DIRECT-ZT-001:DEPLOYMENT-DGP",
+            randomization_salt="UNIT-TEST-SALT",
+        )
+        values.update(overrides)
+        return DirectZTDeploymentGenerationConfig(**values)
+
+    def deployment_potentials(self, config, enabled_by_unit=None):
+        members = ("SERVICE-1", "SERVICE-2")
+        enabled = enabled_by_unit or {"SERVICE-1": True, "SERVICE-2": False}
+        targets = {unit_id: "TARGET-1" for unit_id in members}
+        common_r = {unit_id: "b" * 64 for unit_id in members}
+        enabled_refs = {unit_id: f"ENABLED-SNAPSHOT#{unit_id}" for unit_id in members}
+        enabled_hashes = {unit_id: "d" * 64 for unit_id in members}
+        trajectories = {}
+        for unit_id in members:
+            for z_t in (0, 1):
+                reachable = z_t == 1
+                trajectories[(unit_id, z_t, "TARGET-1")] = DirectZTTrajectoryPotential(
+                    design_id="DIRECT-ZT-001", design_version="001",
+                    interference_cluster_id="CLUSTER-1", unit_id=unit_id,
+                    z_t=z_t, target_state="TARGET-1",
+                    common_r_fingerprint="b" * 64,
+                    reach_state=1 if reachable else 0,
+                    selection_state=1 if reachable else 0,
+                    selected_route_id="ROUTE-1" if reachable else None,
+                    execution_state=1 if reachable else 0,
+                    trajectory_status="COMPLETED" if reachable else "NOT_REACHABLE",
+                )
+        return generate_direct_zt_deployment_cluster_potentials(
+            design=self.design(), interference_cluster_id="CLUSTER-1",
+            member_service_unit_ids=members,
+            trajectory_target_state_by_unit=targets,
+            trajectories_by_unit_z_t_target=trajectories,
+            common_r_fingerprint_by_unit=common_r,
+            enabled_state_by_unit=enabled,
+            enabled_state_source_ref_by_unit=enabled_refs,
+            enabled_state_sha256_by_unit=enabled_hashes,
+            config=config, seed_commitment_sha256="e" * 64,
+        )
+
+    def test_cluster_deployment_dgp_preserves_common_attempt_and_claim_only_contrast(self):
+        potentials = self.deployment_potentials(self.deployment_config())
+        for unit_id, enabled in (("SERVICE-1", True), ("SERVICE-2", False)):
+            control = potentials[("CLUSTER-1", unit_id, 0)]
+            treatment = potentials[("CLUSTER-1", unit_id, 1)]
+            self.assertTrue(control.attempt_initiated)
+            self.assertEqual(control.actual_attempt_id, treatment.actual_attempt_id)
+            self.assertEqual(control.actual_attempt_time, treatment.actual_attempt_time)
+            self.assertEqual(control.claim_decision_state, "REJECTED_NO_ENTITLEMENT")
+            self.assertEqual(treatment.claim_decision_state, "ACCEPTED")
+            self.assertEqual(control.installation_state, "NOT_ATTEMPTED")
+            self.assertEqual(treatment.installation_state, "SUCCESS")
+            self.assertEqual(treatment.controller_state, "OPERATIONAL")
+            self.assertEqual(treatment.enabled_state_at_controller_time, enabled)
+            self.assertEqual(
+                treatment.controller_output, "ADMIT" if enabled else "NO_ADMISSION"
+            )
+
+    def test_cluster_deployment_dgp_supports_null_when_common_attempt_does_not_occur(self):
+        potentials = self.deployment_potentials(
+            self.deployment_config(attempt_realization_probability=0.0)
+        )
+        for record in potentials.values():
+            self.assertFalse(record.attempt_initiated)
+            self.assertEqual(record.claim_decision_state, "NOT_ATTEMPTED")
+            self.assertEqual(record.installation_state, "NOT_ATTEMPTED")
+            self.assertEqual(record.controller_state, "NOT_ACTIVATED")
+
+    def test_cluster_deployment_dgp_preserves_adverse_controller_behavior(self):
+        potentials = self.deployment_potentials(
+            self.deployment_config(controller_error_probability=1.0),
+            enabled_by_unit={"SERVICE-1": False, "SERVICE-2": False},
+        )
+        for unit_id in ("SERVICE-1", "SERVICE-2"):
+            treatment = potentials[("CLUSTER-1", unit_id, 1)]
+            self.assertEqual(treatment.enabled_state_at_controller_time, False)
+            self.assertEqual(treatment.controller_output, "ADMIT")
 
 
 if __name__ == "__main__":

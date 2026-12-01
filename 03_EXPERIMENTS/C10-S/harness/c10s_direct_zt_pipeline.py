@@ -6,11 +6,15 @@ does not generate assignments, and does not run a scientific experiment.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from decimal import Decimal
 import math
 import re
 from typing import Literal, Sequence
 
-from c10s_functional_history import DirectZTTrajectoryPotential
+from c10s_functional_history import (
+    DirectZTDeploymentRealizationPotential, DirectZTTrajectoryPotential,
+    validate_direct_zt_deployment_pair,
+)
 from c10s_synthetic_components import (
     ContractError,
     D2ReachGenerationConfig,
@@ -449,6 +453,241 @@ def evaluate_direct_zt_accessibility_pair(
     )
     result.validate(design)
     return result
+
+@dataclass(frozen=True)
+class DirectZTDeploymentGenerationConfig:
+    design_id: str
+    design_version: str
+    claim_schedule_id: str
+    claim_schedule_version: str
+    scheduled_request_id: str
+    scheduled_opportunity_time: Decimal
+    scheduled_attempt_time: Decimal
+    controller_scheduled_time: Decimal
+    attempt_realization_probability: float
+    installation_probability: float
+    configuration_probability: float
+    activation_probability: float
+    controller_operational_probability: float
+    controller_error_probability: float
+    randomization_namespace: str
+    randomization_salt: str
+
+    def validate(self) -> None:
+        if not all((
+            self.design_id, self.design_version, self.claim_schedule_id,
+            self.claim_schedule_version, self.scheduled_request_id,
+            self.randomization_namespace, self.randomization_salt,
+        )):
+            raise ContractError("direct Z_T deployment DGP config identity/schedule is incomplete")
+        if self.randomization_namespace != (
+            f"C10S-DIRECT-ZT:{self.design_id}:DEPLOYMENT-DGP"
+        ) or "theta_a" in self.randomization_salt.lower():
+            raise ContractError("deployment DGP requires a direct-Z_T domain-separated random stream")
+        if not all(isinstance(value, Decimal) for value in (
+            self.scheduled_opportunity_time, self.scheduled_attempt_time,
+            self.controller_scheduled_time,
+        )):
+            raise ContractError("direct Z_T deployment schedule times must be Decimal")
+        if not (
+            self.scheduled_opportunity_time <= self.scheduled_attempt_time
+            <= self.controller_scheduled_time
+        ):
+            raise ContractError("deployment attempt/controller schedule must follow the pre-existing opportunity")
+        probabilities = (
+            self.attempt_realization_probability, self.installation_probability,
+            self.configuration_probability, self.activation_probability,
+            self.controller_operational_probability, self.controller_error_probability,
+        )
+        if any(not math.isfinite(value) or not 0 <= value <= 1 for value in probabilities):
+            raise ContractError("direct Z_T deployment DGP probabilities must lie in [0,1]")
+
+
+def generate_direct_zt_deployment_cluster_potentials(
+    *,
+    design: DirectZTDesignContract,
+    interference_cluster_id: str,
+    member_service_unit_ids: tuple[str, ...],
+    trajectory_target_state_by_unit: dict[str, str],
+    trajectories_by_unit_z_t_target: dict[tuple[str, int, str], DirectZTTrajectoryPotential],
+    common_r_fingerprint_by_unit: dict[str, str],
+    enabled_state_by_unit: dict[str, bool],
+    enabled_state_source_ref_by_unit: dict[str, str],
+    enabled_state_sha256_by_unit: dict[str, str],
+    config: DirectZTDeploymentGenerationConfig,
+    seed_commitment_sha256: str,
+) -> dict[tuple[str, str, int], DirectZTDeploymentRealizationPotential]:
+    """Generate paired deployment potentials under one cluster-shared opportunity.
+
+    The request/attempt draw is common to both potential arms and the whole
+    cluster. K7 changes only whether the same attempted claim is accepted.
+    Install/configure/activate/controller draws are cluster-shared; controller
+    error draws are service-unit-specific. No assignment is generated here.
+    """
+    design.validate()
+    config.validate()
+    if (config.design_id, config.design_version) != (design.design_id, design.design_version):
+        raise ContractError("deployment DGP config differs from direct Z_T design identity")
+    if (len(seed_commitment_sha256) != 64
+            or any(char not in "0123456789abcdef" for char in seed_commitment_sha256)):
+        raise ContractError("direct Z_T deployment DGP requires a new committed SHA-256 seed")
+    if not interference_cluster_id:
+        raise ContractError("direct Z_T deployment DGP requires an interference-cluster ID")
+    members = tuple(sorted(set(member_service_unit_ids)))
+    if not members or members != member_service_unit_ids:
+        raise ContractError("cluster member service-unit IDs must be unique and canonically ordered")
+    required_maps = (
+        trajectory_target_state_by_unit, common_r_fingerprint_by_unit,
+        enabled_state_by_unit, enabled_state_source_ref_by_unit,
+        enabled_state_sha256_by_unit,
+    )
+    if any(set(mapping) != set(members) for mapping in required_maps):
+        raise ContractError("deployment DGP input maps must cover the exact cluster membership")
+    if any(type(enabled_state_by_unit[unit_id]) is not bool for unit_id in members):
+        raise ContractError("independent ENABLED input must be explicit Boolean for every cluster member")
+    if any(not enabled_state_source_ref_by_unit[unit_id] for unit_id in members):
+        raise ContractError("independent ENABLED input requires a source reference for every member")
+    if any(
+        len(enabled_state_sha256_by_unit[unit_id]) != 64
+        or any(char not in "0123456789abcdef" for char in enabled_state_sha256_by_unit[unit_id])
+        for unit_id in members
+    ):
+        raise ContractError("independent ENABLED input evidence requires SHA-256 for every member")
+    common_r_values = {common_r_fingerprint_by_unit[unit_id] for unit_id in members}
+    if len(common_r_values) != 1 or any(
+        len(value) != 64 or any(char not in "0123456789abcdef" for char in value)
+        for value in common_r_values
+    ):
+        raise ContractError("one shared deployment opportunity requires one common R_common stream identity")
+    common_r = next(iter(common_r_values))
+    expected_trajectory_keys = {
+        (unit_id, z_t, trajectory_target_state_by_unit[unit_id])
+        for unit_id in members for z_t in (0, 1)
+    }
+    if set(trajectories_by_unit_z_t_target) != expected_trajectory_keys:
+        raise ContractError("deployment DGP requires exact member × potential-arm × target trajectory support")
+    trajectories = {}
+    for unit_id, z_t, target in sorted(expected_trajectory_keys):
+        trajectory = trajectories_by_unit_z_t_target[(unit_id, z_t, target)]
+        trajectory.validate()
+        if (
+            trajectory.design_id, trajectory.design_version,
+            trajectory.interference_cluster_id, trajectory.unit_id,
+            trajectory.z_t, trajectory.target_state, trajectory.common_r_fingerprint,
+        ) != (
+            design.design_id, design.design_version, interference_cluster_id,
+            unit_id, z_t, target, common_r,
+        ):
+            raise ContractError("deployment DGP trajectory identity differs from cluster/unit/arm/target support")
+        trajectories[(unit_id, z_t)] = trajectory
+
+    def draw(label: str, *parts: object) -> float:
+        return _dgp_uniform(
+            seed_commitment_sha256, config.randomization_namespace,
+            config.randomization_salt, common_r, interference_cluster_id,
+            config.scheduled_request_id, label, *parts,
+        )
+
+    # Crucially, this attempt draw contains no Z_T value.
+    attempt_initiated = draw("COMMON-REQUEST-ATTEMPT") < config.attempt_realization_probability
+    actual_attempt_id = (
+        f"{design.design_id}:{interference_cluster_id}:{config.scheduled_request_id}:ATTEMPT"
+        if attempt_initiated else None
+    )
+    actual_attempt_time = config.scheduled_attempt_time if attempt_initiated else None
+
+    treatment_trajectories_complete = all(
+        trajectories[(unit_id, 1)].trajectory_status == "COMPLETED"
+        for unit_id in members
+    )
+    installation_state = "NOT_ATTEMPTED"
+    configuration_state = "NOT_ATTEMPTED"
+    activation_state = "NOT_ATTEMPTED"
+    controller_state = "NOT_ACTIVATED"
+    if attempt_initiated and treatment_trajectories_complete:
+        installation_state = (
+            "SUCCESS" if draw("CLUSTER-INSTALL") < config.installation_probability else "FAILED"
+        )
+        if installation_state == "SUCCESS":
+            configuration_state = (
+                "SUCCESS" if draw("CLUSTER-CONFIGURE") < config.configuration_probability else "FAILED"
+            )
+        if configuration_state == "SUCCESS":
+            activation_state = (
+                "SUCCESS" if draw("CLUSTER-ACTIVATE") < config.activation_probability else "FAILED"
+            )
+        if activation_state == "SUCCESS":
+            controller_state = (
+                "OPERATIONAL"
+                if draw("CLUSTER-CONTROLLER-OPERATION") < config.controller_operational_probability
+                else "FAILED"
+            )
+
+    result = {}
+    for unit_id in members:
+        target = trajectory_target_state_by_unit[unit_id]
+        for z_t in (0, 1):
+            trajectory = trajectories[(unit_id, z_t)]
+            if not attempt_initiated:
+                claim_state = "NOT_ATTEMPTED"
+            else:
+                claim_state = "REJECTED_NO_ENTITLEMENT" if z_t == 0 else "ACCEPTED"
+            if z_t == 0 or not attempt_initiated:
+                install, configure, activate = "NOT_ATTEMPTED", "NOT_ATTEMPTED", "NOT_ATTEMPTED"
+                controller = "NOT_ACTIVATED"
+            else:
+                install, configure, activate = (
+                    installation_state, configuration_state, activation_state
+                )
+                controller = controller_state
+            event_id = None
+            event_time = None
+            output = None
+            if z_t == 1 and controller == "OPERATIONAL":
+                event_id = (
+                    f"{design.design_id}:{interference_cluster_id}:"
+                    f"{config.scheduled_request_id}:{unit_id}:CONTROLLER"
+                )
+                event_time = config.controller_scheduled_time
+                expected_output = (
+                    "ADMIT" if enabled_state_by_unit[unit_id] else "NO_ADMISSION"
+                )
+                if draw("SERVICE-CONTROLLER-ERROR", unit_id) < config.controller_error_probability:
+                    output = "NO_ADMISSION" if expected_output == "ADMIT" else "ADMIT"
+                else:
+                    output = expected_output
+            record = DirectZTDeploymentRealizationPotential(
+                design_id=design.design_id, design_version=design.design_version,
+                interference_cluster_id=interference_cluster_id, unit_id=unit_id,
+                z_t=z_t, common_r_fingerprint=common_r,
+                trajectory_target_state=target,
+                trajectory_potential_id=trajectory.potential_id,
+                trajectory_status=trajectory.trajectory_status,
+                claim_schedule_id=config.claim_schedule_id,
+                claim_schedule_version=config.claim_schedule_version,
+                scheduled_request_id=config.scheduled_request_id,
+                scheduled_opportunity_time=config.scheduled_opportunity_time,
+                attempt_initiated=attempt_initiated,
+                actual_attempt_id=actual_attempt_id,
+                actual_attempt_time=actual_attempt_time,
+                claim_decision_state=claim_state,
+                controller_scheduled_time=config.controller_scheduled_time,
+                enabled_state_at_controller_time=enabled_state_by_unit[unit_id],
+                enabled_state_source_ref=enabled_state_source_ref_by_unit[unit_id],
+                enabled_state_sha256=enabled_state_sha256_by_unit[unit_id],
+                installation_state=install, configuration_state=configure,
+                activation_state=activate, controller_state=controller,
+                controller_event_id=event_id, controller_event_time=event_time,
+                controller_output=output,
+            )
+            record.validate()
+            result[(interference_cluster_id, unit_id, z_t)] = record
+        validate_direct_zt_deployment_pair(
+            result[(interference_cluster_id, unit_id, 0)],
+            result[(interference_cluster_id, unit_id, 1)],
+        )
+    return result
+
 
 @dataclass(frozen=True)
 class DirectZTPotentialKey:
