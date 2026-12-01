@@ -15,9 +15,7 @@ jobs:
     steps:
       - run: echo "Workflow registered. No preflight or scientific execution on push."
 
-  prototype-accessibility-validation:
-    needs: register
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' }}
+  prototype_accessibility_validation:
     name: Non-confirmatory accessibility prototype validation registration
     runs-on: ubuntu-latest
     steps:
