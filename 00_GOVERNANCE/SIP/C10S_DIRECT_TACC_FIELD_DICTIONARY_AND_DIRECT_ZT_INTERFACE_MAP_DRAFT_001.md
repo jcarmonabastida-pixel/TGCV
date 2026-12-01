@@ -490,3 +490,76 @@ The shared evidence envelope's `scope_ref` is not a substitute for the canonical
 K1–K7 evidence is interpreted relative to this same L definition in both potential worlds. The evidence envelope's `scope_ref` points to the specific bounded assertion scope within L; it does not define or silently modify L. Any change to L, its boundary, applicable constraints or transformation granularity creates a different intervention/predicate version and cannot be introduced in one arm only.
 
 **S/C/L alignment:** K1–K2 principally instantiate `tau/S_t); K3 and K6 project jointly from `S_t,C_t,L`; K4, K5 and K7 project from `C_t,L), with K5 bound to the exact `tau)/package artifact. The evidence objects do not replace the canonical inputs: they provide auditable, typed evidence for the declared `(S_t,C_t,L,tau)` tuple.
+
+
+## 2.11 Pre-deployment field closure across the four evidence contracts
+
+**Review basis:** manifest §§4–6 and 10; field dictionary §§2.8–2.10; source coverage §§16–19; existing `FunctionalState`, `EventHistory`, `EventHistoryGenerationSpec`, `IntervalGrid`, `adjudicate_intervals`, structural snapshot/Reach code and `RCommonPairCertificate`. This is a design-level ownership closure, not a frozen executable schema.
+
+### 2.11.1 Four-record ownership matrix
+
+| Manifest field/group | Canonical owner | Evidence/source and cutoff | Rule / disposition |
+|---|---|---|---|
+| World/DGP/intervention/`tau`/`U_tau`/predicate identities and versions | `DirectZTDesignIdentity` (design header; governance-owned) | Frozen design artifacts and transformation card; before any potential construction | Immutable IDs/digests; candidate `tau) membership checked independently of assignment |
+| Boundary, target/service identity, package identity/version/artifact | `DirectZTUnitBaselineEvidence` → K1 | Target/service registry, approved transformation card and immutable package manifest; pre-Z cutoff | Exact target, service, boundary, operation and package match; mismatch FALSE, incomplete binding UNRESOLVED |
+| Source state and focal-capability absence | `DirectZTUnitBaselineEvidence` → K2 | Complete pre-Z service/package/capability inventory and source snapshot | Service exists and focal capability is absent; authoritative counter-evidence FALSE; incomplete inventory UNRESOLVED |
+| Compatibility, dependency closure and interfaces | `DirectZTUnitBaselineEvidence` → K3 | Versioned compatibility matrix, dependency lock/manifest, API/schema/interface records; pre-Z cutoff | All declared constraints satisfied; authoritative incompatibility FALSE; incomplete closure UNRESOLVED |
+| Install/configure/activate authority | `DirectZTUnitBaselineEvidence` → K4 | Fixed principal/agent, role, policy, credential and target-scope decision from independent IAM/target authority; pre-Z cutoff | Must be established TRUE and byte-identical across arms; K7 cannot issue or modify it |
+| Artifact integrity | `DirectZTUnitBaselineEvidence` → K5 | Package digest, signature, signer and trust-root/key status; pre-Z cutoff | Signature/digest/trust rule passes; authoritative failure FALSE; unavailable trust evidence UNRESOLVED |
+| Target configuration prerequisites | `DirectZTUnitBaselineEvidence` → K6 | Frozen target configuration plus package-declared schema/API/config prerequisite manifest; pre-Z cutoff | All prerequisites satisfied; authoritative unmet prerequisite FALSE; incomplete snapshot UNRESOLVED |
+| Analytical level, boundary, unit and admissibility constraints | `AnalyticalLevelDefinition` | Governance-frozen L record, effective before predicate evaluation | Version/digest fixed across both arms; evidence `scope_ref` only narrows an assertion within L and cannot replace L |
+| Pre-existing opportunity ID, owner, window, scheduler and existence | `DirectZTUnitBaselineEvidence` → opportunity registry section | Authoritative synthetic opportunity registry and scheduler snapshot; pre-Z cutoff | Opportunity must exist before randomization; owner maps to final assignment/interference unit |
+| Non-rivality, resource/tool/operator/queue/priority/capacity manifests | `DirectZTUnitBaselineEvidence` → resource/interference section | Complete resource-allocation and ownership manifests, including shared-resource cluster; pre-Z cutoff | Identical across arms and non-rival at the chosen assignment unit; any shared resource requires cluster randomization or redesign |
+| Common claim-request schedule and scheduled opportunity time | `DirectZTUnitBaselineEvidence` → claim-schedule section | Frozen schedule rule, request identity and opportunity window; before assignment | Same exogenous claim-request schedule in both potential worlds; it is not the actual attempt event |
+| Common exogenous pairing identity | Pair-level `DirectZTCommonRandomnessCertificate`, referenced by baseline and both potential records | Frozen R_common regime, coupling rule and exogenous-draw commitments; before potential outcome generation | Exact common-R fingerprint across arms; distinct from R_assign; no reuse of legacy theta_A bank or seed identities |
+| Arm label and K7 entitlement | `DirectZTArmEntitlementEvidence` | Separate scheduler entitlement issuer and complete token-registry snapshot; post-intervention, pre-opportunity | Arm 0 ABSENT_CONFIRMED; arm 1 PRESENT_VALID, exact claim-only scope; unresolved registry is a preflight failure |
+| `C_deploy_slot` / entitlement projection | Derived field in `DirectZTArmEntitlementEvidence` | Derived only from verified K7 evidence | Never hand-set independently of token verification; cannot grant K4, resources, privilege or priority |
+| Candidate membership guard and K1–K7 leaf results | `DirectZTPredicateEvidenceBundle` | Frozen U_tau catalogue, baseline evidence refs and arm K7 evidence; at `t_predicate_evaluated) | Guard separate from conjunction; leaf truth binary when established, evidence status may be UNRESOLVED |
+| `P_tau) value/status, rule version, evidence refs and digest | `DirectZTPredicateEvidenceBundle` | Deterministic evaluator over S_t,C_t,L,tau evidence; post-assignment/intervention, pre-opportunity | Any established false leaf → 0; all seven true plus valid candidate membership → 1; otherwise no value/UNRESOLVED; evaluator does not read Z_T label or outcomes |
+| Derived T_acc membership and structural snapshot reference | Direct potential record, referencing `DirectZTPredicateEvidenceBundle` | Derived from U_tau and P_tau only | Binary 0/1; unresolved P_tau blocks structural snapshot; no UNKNOWN membership input |
+| Need_preZ truth, stipulation and S7 observation sidecar | Separate `NeedPreZBaselineSidecar`, not one of K1–K7 or P_tau | DEC-C10-095…103 reserved stipulation at t−1; distinct S7 evidence/coverage record | Not a P_tau input, assignment covariate, filter, weight or primary-estimator adjustment; Layer B still requires formal decision |
+| Service ENABLED process, service request process and admission policy | Immutable functional-mechanism definition referenced by baseline; realized paths are downstream potential outcomes | Frozen ex-ante mechanism definitions and common-R exogenous processes | Not P_tau inputs and not altered by Z_T; service requests are distinct from deployment claim requests |
+| Assignment probability and realized assignment | `DirectZTAssignmentRecord` (separate from all four evidence records) | Approved randomization design and R_assign; assignment time | Known 0<p_i<1 at final randomization unit; p_i=0.5 candidate only; Z_T never enters predicate inputs |
+| q_X support membership and weights | Support membership in design/baseline index; exact q_X weights in evaluator-only bundle | Frozen target support before assignment; weights sealed from Generator/Analyzer | Do not put mutable q_i weights in unit baseline. If q_i denotes per-unit mass, it belongs only to evaluator-side q_X weights |
+| Reach, trajectory, actual claim/attempt, receipt, install, configuration, activation, controller and EventHistory | Downstream potential record / direct-Z_T adapters | Post-predicate events and existing generic EventHistory provenance | Not pre-deployment evidence and never P_tau inputs; actual attempt is optional and arm-specific |
+| B1, V_CONT truth and theta_T truth | Evaluator-only outcome bundle | Existing B1 rule, IntervalGrid and adjudicator applied to complete potential EventHistory | Keep truth separate from observed S3 and Analyzer output; Gate 154 scope remains admission-behaviour continuity only |
+
+### 2.11.2 Canonical names and clock rules
+
+Use these names consistently:
+- `deployment_claim_schedule_id/version` for the common ex-ante claim schedule;
+- `scheduled_deployment_request_id` and `scheduled_opportunity_time` for its scheduled request/opportunity;
+- `deployment_attempt_id/time` only for an actual downstream attempt, if one occurs;
+- `service_request_process_id/version` for eligible service demand, never for entitlement claims;
+- `t_baseline_snapshot < t_randomized ≤ t_intervention_applied ≤ t_predicate_evaluated < t_scheduled_opportunity ≤ t_actual_deployment_attempt` when an actual attempt exists.
+
+Do not use the ambiguous `t_Z` as a single timestamp for both randomization and intervention application. Do not put an actual attempt timestamp in the shared baseline or require an attempt in both arms.
+
+### 2.11.3 Required additional wrappers and boundary decisions
+
+The four named records are not, by themselves, the complete end-to-end experiment schema. They require separate wrappers:
+1. `DirectZTDesignIdentity` for frozen world/DGP/intervention/`tau`/`U_tau`/predicate/B1/grid/observation identities;
+2. `DirectZTCommonRandomnessCertificate` for the common exogenous coupling identity, separate from assignment randomness;
+3. `DirectZTPotentialKey` and potential-outcome record for `potential_arm), Reach/trajectory/EventHistory and downstream outcomes;
+4. `DirectZTAssignmentRecord` for realized `z_t), known `p_i), R_assign and observed-arm reference;
+5. evaluator-only q_X weight/truth bundle;
+6. separate Need_preZ/S7 sidecar and observed-evidence/Analyzer boundary.
+
+The existing `RCommonPairCertificate` is g_A-specific (its fingerprints are named g_A0/g_A1); it is not a direct-Z_T certificate. Reuse its general pairing principle only through a new typed direct-Z_T wrapper. Do not reuse the historical theta_A seed bank or conflate common exogenous coupling with assignment randomness.
+
+### 2.11.4 Residual closure blockers
+
+The field owners and intended rules are now mapped, but the following are not established by current source:
+- authoritative synthetic evidence constructors/registries and completeness attestations for K1–K7;
+- a real pre-existing non-rival opportunity and owner-to-randomization-unit proof;
+- exact resource/tool/operator/queue invariance manifests;
+- final L content and digest;
+- an explicit R_common coupling algorithm and direct-Z_T certificate;
+- final q_X support/weights and final assignment/interference unit;
+- the Layer B formal decision;
+- direct-Z_T structural, Reach, trajectory and functional/EventHistory adapters;
+- ideal-perfect-complete observation implementation and Analyzer truth firewall.
+
+**Disposition:** `FIELD_OWNERSHIP_MAPPED / FOUR_EVIDENCE_RECORDS_INSUFFICIENT_ALONE_FOR_END_TO_END_SCHEMA / ADDITIONAL_IDENTITY_AND_RANDOMNESS_WRAPPERS_REQUIRED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No schema is frozen, no code/tests/fixtures/DGP/data/calibration/assignments/roster are created, and no workflow or scientific execution is authorized or performed by this section.
