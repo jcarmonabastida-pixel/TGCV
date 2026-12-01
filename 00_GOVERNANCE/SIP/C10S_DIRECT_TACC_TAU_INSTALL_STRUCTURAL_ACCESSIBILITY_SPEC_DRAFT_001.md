@@ -1,6 +1,6 @@
 # C10-S — Direct T_acc: TAU-FOCAL Installation / Structural Accessibility Specification (Draft 001)
 
-**Status:** DESIGN DRAFT — NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION OR EXECUTION  
+**Status:** DESIGN DRAFT — SEMANTICALLY CONSOLIDATED / NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION OR EXECUTION  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Canonical basis:** RMA v3.38; Evidence→Claim Matrix v1.47; RMA traceability v3.38; D5.2-S  
@@ -11,9 +11,9 @@
 
 The selected synthetic meaning of `TAU-FOCAL` is:
 
-> **Installation and activation of a frozen, signed software package (`PKG-FOCAL-v1`) into a designated target system that does not currently have that package installed.**
+> **Deploying, installing, configuring, validating and activating the frozen signed service admission-management module (`PKG-FOCAL-v1`) so the designated service gains the capability to evaluate eligible admission requests under the independent ENABLED/DISABLED state and emit the corresponding ADMIT/NO_ADMISSION decision.**
 
-The single structural condition assigned by the experiment is the availability of a **dedicated deployment slot** for this installation. The slot is a narrowly defined deployment entitlement/capacity, not general compute capacity, staffing, budget, runtime performance or productive resource availability.
+The single structural condition assigned by the experiment is a **resource-neutral, exclusive logical entitlement** to claim one already-existing deployment opportunity for this package, target and fixed window. The entitlement changes claimability only; it creates no physical slot, compute, storage, network, staff, budget, authorization, priority, service capacity or operational support.
 
 This is a synthetic operational choice. It does not assert that the existing D2 variables already have this meaning. In particular, the new field defined below must not be silently mapped to or substituted for `D2Baseline.c_resource`.
 
@@ -66,27 +66,25 @@ All fields must be recorded before assignment. Missing or unresolved fields must
 
 ### 3.2 Predicate
 
-The proposed outcome-independent accessibility predicate is:
+The outcome-independent accessibility predicate is evaluated after assignment applies the entitlement and before any deployment attempt:
 
-`P_tau(S_0,C_0,L) = 1`
+`P_tau(S_0,C_0(z),L)`
 
-if and only if all of the following hold:
+Candidate membership `TAU-FOCAL ∈ U_tau` is a separate, invariant guard. The seven structural leaves are:
 
-1. `TAU-FOCAL` is a member of the ex-ante frozen `U_tau`;
-2. the designated target and package identities match the frozen specification;
-3. the target is in the eligible source state and the package is not already installed/active;
-4. package-target compatibility is satisfied;
-5. installation authorization is present;
-6. package signature/integrity is valid;
-7. the dedicated deployment slot is available.
+1. **K1 — target/package identity and boundary:** exact frozen target, service, package, version, artifact and boundary match.
+2. **K2 — eligible source state:** service exists; focal package is absent/inactive; no pre-existing focal capability.
+3. **K3 — compatibility and dependencies:** target/package compatibility and all required dependencies/interfaces are available at frozen versions.
+4. **K4 — authorization:** pre-existing installation/activation authority, identical across arms and not granted by Z_T.
+5. **K5 — integrity:** package signature, artifact digest and trust validation.
+6. **K6 — configuration prerequisites:** pre-deployment schema/API/configuration prerequisites are satisfied.
+7. **K7 — deployment entitlement:** a valid, scoped, non-transferable entitlement token permits this package to claim the same pre-existing opportunity during the fixed window.
 
-It is `0` if at least one fully observed required condition is false, and `UNKNOWN` if a required condition cannot be established.
+The aggregate result is TRUE only when candidate membership and K1–K7 are all TRUE; FALSE if candidate membership or any fully evidenced required leaf is FALSE; UNKNOWN if no observed FALSE settles the conjunction but one or more required elements are UNKNOWN. Preserve every leaf state and evidence reference. A missing token/evidence is not automatically FALSE unless its absence is affirmatively established.
 
-Formally, with the required conditions represented by `K_1,...,K_6` after candidate membership:
+`K_1,...,K_6` in the earlier shorthand meant six structural conditions after candidate membership. The later functional/source reconciliation made configuration prerequisites explicit and separated them from compatibility/dependencies, yielding seven auditable structural leaves. This is a clarification of the draft, not a change to the TGCV formal predicate.
 
-`P_tau = 1[K_1=1 AND K_2=1 AND ... AND K_6=1]`.
-
-The final machine-readable field names and complete condition list must be fixed in the DGP schema review. This document does not authorize implementation against provisional field names.
+The final machine-readable field names and complete evidence bindings must be frozen before implementation.
 
 ### 3.3 Information firewall
 
@@ -130,7 +128,7 @@ and derive:
 
 `T_acc,i(z) = {tau in U_tau | P_tau,i(z)=1}`.
 
-The intended first-stage contrast in the primary world is:
+Evaluate the predicate at `t_Z ≤ t_P < t_deployment_attempt`. The intended first-stage contrast in the primary positive-support world is:
 
 - `Z_T=0`: `T_acc,i(0) = empty set`;
 - `Z_T=1`: `T_acc,i(1) = {TAU-FOCAL}`.
@@ -139,14 +137,14 @@ This contrast is a design target, not an observed result. The implementation mus
 
 ### 4.3 Material-component and exclusion audit
 
-The dedicated slot is defined as an exclusive deployment entitlement whose only modelled consequence is whether `TAU-FOCAL` is structurally accessible. It does not change:
+The entitlement is defined as an exclusive, resource-neutral right to claim the same pre-existing deployment opportunity; its only assigned consequence is whether `TAU-FOCAL` is structurally admissible. It does not change:
 - general compute or storage available to the system;
 - staff, skill, knowledge, authorization or package integrity;
 - execution quality, runtime performance or reliability after installation;
 - the VCONT scoring rule or opportunity to score B1 independently of the focal transformation;
 - any D2/g_A variable or mechanism.
 
-These are explicit synthetic-world invariants that must be enforced and tested, not merely assumed in prose.
+These are explicit synthetic-world invariants that must be enforced and tested, not merely assumed in prose. The deployment-request/attempt schedule is generated independently of Z_T and is identical across paired potential worlds under `R_common`; the same request may be issued in both arms, but is claimable only when K7 is TRUE. Z_T must not directly trigger an attempt or change its propensity.
 
 If implementation requires the slot to change any of these quantities, that change must be represented as a material intervention component and the isolated-accessibility interpretation is blocked pending redesign. Under D5.2-S the estimand is, in the first instance, the effect of the assigned structural intervention; it must not be relabelled as a pure mediated effect or a universal effect of abstract `T_acc`.
 
@@ -158,7 +156,7 @@ For the fixed target population `q_X`, define:
 
 `theta_T(q_X) = E_qX[V_cont^{Z_T=1}(h,R_common) - V_cont^{Z_T=0}(h,R_common)]`.
 
-The same baseline history `h` and common exogenous random stream `R_common` must be used for the paired potential worlds. Only the assigned dedicated-slot condition differs.
+The same baseline history `h` and common exogenous random stream `R_common` must be used for the paired potential worlds. Only the K7 entitlement condition differs before deployment; the same request/attempt schedule is used in both worlds.
 
 The outcome remains the existing operational B1 scalar `V_cont`, subject to a separate compatibility audit of the generator and scoring path. It is not general TGCV Value or `V_H`.
 
@@ -166,7 +164,7 @@ The outcome remains the existing operational B1 scalar `V_cont`, subject to a se
 
 For each potential arm, the pipeline order is:
 
-`Z_T -> C_deploy_slot(z) -> P_tau -> T_acc(z) -> Reach(z) -> Trajectory(z) -> EventHistory(z) -> V_cont(z)`.
+`Z_T -> K7 entitlement -> P_tau -> T_acc(z) -> Reach(z) -> Trajectory(z) -> common scheduled deployment request -> claim/reject -> receipt/install/configure/activate (may fail) -> controller runtime -> EventHistory(z) -> B1 -> V_CONT(z)`.
 
 Reach and trajectory are downstream consequences/diagnostics. They must never be inputs to `P_tau`.
 
@@ -174,7 +172,7 @@ EventHistory must record the new assignment and the derived structural condition
 
 ### 5.3 Interpretation
 
-A positive estimate would support only a bounded causal effect of this specified randomized deployment-slot intervention in the newly specified synthetic world, on B1 scalar VCONT, under the audited material-component restrictions.
+A positive estimate would support only a bounded causal effect of this specified randomized structural-accessibility intervention in the newly specified synthetic world, on the B1-adjudicated V_CONT dimension, if the verified first stage and all material-path/invariance gates pass. Under D5.2-S this is the total effect of the assigned structural intervention; no separate mediation estimator is required for that total effect.
 
 It would not by itself establish:
 - a causal effect of every possible change in canonical `T_acc`;
