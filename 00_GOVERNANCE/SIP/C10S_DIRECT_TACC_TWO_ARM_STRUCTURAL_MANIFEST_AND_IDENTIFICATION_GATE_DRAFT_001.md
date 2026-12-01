@@ -1,0 +1,167 @@
+# C10-S — Direct Z_T Two-Arm Structural Manifest and Identification Gate (Draft 001)
+
+**Status:** DESIGN-ONLY ARM-MANIFEST CONTRACT — NOT IMPLEMENTED / NOT EXECUTED / NOT FROZEN  
+**Date:** 2026-12-01  
+**Branch:** `research/c10-s-accessibility-value-prototype`  
+**Basis:** direct structural accessibility assignment contract; TAU-FOCAL structural accessibility specification; PKG-FOCAL functional specification; Pτ semantic closure review; field dictionary/interface map; deployment-slot material-path audit.  
+**Governance boundary:** C09 PASS remains bounded; C10 `ΔT_acc → ΔV` OPEN. No scientific execution authorization is inferred.
+
+## 1. Decision for the causal mission
+
+Select the **resource-neutral, single-coordinate accessibility intervention** as the primary design target.
+
+The intervention is a versioned, exclusive entitlement to claim one already-existing deployment opportunity for `PKG-FOCAL-v1` at one frozen target boundary and one fixed window. The opportunity, environment, toolchain, resources, operator capacity, authorization, package artifact, dependencies, service demand and service policy exist identically in both arms. The entitlement changes only whether the focal transformation is structurally admissible.
+
+This choice is preferred over a multi-component deployment package because it offers the strongest design route to causal attribution. If the required invariance cannot be implemented and verified, fail closed and report a package effect or redesign; do not weaken the exclusion rule.
+
+## 2. Estimand naming reconciliation
+
+The existing direct-intervention assignment contract names the primary total causal effect `theta_T(q_X)`:
+
+`theta_T(q_X) = E_qX[V_CONT^{I_T(1)}(h,R_common) - V_CONT^{I_T(0)}(h,R_common)]`.
+
+Use this name for the randomized total effect of the resource-neutral direct structural intervention. Do not call it the legacy `theta_A` from DEC-C10-103: that is a different policy contrast with a different treatment definition and historical identity.
+
+Use `theta_T_pkg` only if the intervention includes material co-interventions beyond the declared accessibility-defining entitlement. Such a result is not isolated accessibility attribution.
+
+A valid positive `theta_T), combined with a verified first stage and the invariance gate below, supports a bounded causal contribution of this specified structural accessibility intervention to the Value dimension operationalized by V_CONT. It does not prove a natural indirect effect, a mediation proportion, a universal effect of arbitrary `T_acc` changes, all TGCV Value, or C10 closure.
+
+## 3. Canonical two-arm manifest
+
+### 3.1 Shared invariant record
+
+Each paired potential record must contain the same canonical values for:
+
+| Field | Invariant requirement |
+|---|---|
+| `world_id/version`, `dgp_id/version` | Same new direct-Z_T world/DGP identity |
+| `unit_id`, `baseline_history_ref` | Same eligible baseline history and interference unit |
+| `q_X_id/version/membership` | Same target support and weight |
+| `tau_id/version`, `U_tau_id/members` | `TAU-FOCAL`, same singleton frozen universe |
+| `package_id/version/artifact_digest` | Same `PKG-FOCAL-v1` bytes and version |
+| `target_system_id`, `boundary_id`, `baseline_config_id/version` | Same target and deployment boundary |
+| `package_baseline_state` | ABSENT in both arms |
+| `compatibility` and evidence reference | TRUE and identical in primary positive-support world |
+| `C_auth` and evidence reference | TRUE and identical |
+| `C_signature` and evidence reference | TRUE and identical |
+| `slot_id`, `slot_owner_id`, `slot_exclusive` | Same opportunity identity, owner and exclusivity |
+| `slot_window_start/end` | Same fixed window |
+| `deployment_agent/toolchain/scheduler` | Same versions and configuration |
+| `compute/storage/network/resource_limits` | Same pre-existing resources and limits |
+| `operator/staff/skill/support` | Same availability and support process |
+| `credentials/privileges/authorization_scope` | Same principal and permission scope |
+| `dependencies/configuration_interfaces` | Same artifacts, versions, APIs and prerequisites |
+| `service_capacity/request_process/admission_policy` | Same demand, capacity and policy |
+| `service_enabled_process` | Same exogenous ENABLED/DISABLED process |
+| `R_common` fingerprint | Exactly paired common exogenous stream |
+| `P_tau` rule/version and evidence semantics | Same deterministic outcome-independent predicate |
+| `B1` rule, interval grid, V_CONT horizon | Same scoring and measurement contract |
+
+Any field not listed but required by the implementation must be added to the shared manifest before approval. An omitted material component is not presumed invariant.
+
+### 3.2 Sole pre-deployment difference
+
+| Field | Arm 0 | Arm 1 |
+|---|---|---|
+| `Z_T` | 0 | 1 |
+| `C_deploy_slot` | FALSE | TRUE |
+| `slot_entitlement_token` | absent / not issued | issued to the same focal package/target/window |
+| All other pre-deployment fields | identical | identical |
+
+The token is not an installation authorization, package signature, resource grant, new capacity, queue priority, staffing allocation or extended time window. It only makes the already-defined common deployment opportunity claimable by the focal package.
+
+`Z_T` is the randomized assignment and is not itself a Pτ input. Pτ reads the structural condition record, including `C_deploy_slot`, plus the other pre-specified structural conditions. Assignment must not directly write `P_tau`, `T_acc`, Reach, trajectory, EventHistory, B1 or V_CONT.
+
+### 3.3 Pτ expected result in the primary positive-support world
+
+Given the shared TRUE conditions for target/package identity, eligible source state, compatibility, authorization and signature/integrity:
+
+| Predicate condition | Arm 0 | Arm 1 |
+|---|---:|---:|
+| Candidate membership in frozen Uτ | TRUE | TRUE |
+| Target/package identity match | TRUE | TRUE |
+| Eligible source state | TRUE | TRUE |
+| Compatibility | TRUE | TRUE |
+| Authorization | TRUE | TRUE |
+| Signature/integrity | TRUE | TRUE |
+| Dedicated deployment slot | FALSE | TRUE |
+| Aggregate Pτ | FALSE | TRUE |
+| Derived T_acc membership for TAU-FOCAL | FALSE | TRUE |
+
+This table is an expected design contract, not an observed test result. In non-primary or incomplete-support histories, preserve FALSE/UNKNOWN condition-level evidence; do not force the expected result.
+
+## 4. Canonical diff and fail-closed rules
+
+The future schema validator must compare canonicalized paired records after excluding only:
+- the direct assignment coordinate `Z_T`;
+- `C_deploy_slot` and the derived entitlement-token state;
+- derived Pτ/T_acc fields;
+- downstream potential identifiers that necessarily include arm identity.
+
+It must assert that every other pre-deployment field and evidence reference is identical. The validator must emit:
+1. the full sorted diff (not only a pass/fail);
+2. a typed classification for every difference;
+3. a failure for any unclassified difference;
+4. hashes of both canonical records and the diff;
+5. the source manifest version and validator version.
+
+A field difference in resources, credentials, permissions, support, opportunity duration, queue priority, service demand, service capacity, package artifact, policy or measurement rules is a **blocking co-intervention**, not an allowed exception.
+
+Do not remove the assigned entitlement coordinate from the audit trail merely because it is the intended treatment. Do not allow the validator to compare only a hand-selected subset while ignoring undeclared fields.
+
+## 5. First-stage and outcome gates
+
+The two-arm manifest is necessary but not sufficient. Before any scientific execution, the design must separately pass:
+
+**G1 — Structural first stage**
+- `P_tau(0)=FALSE` and `P_tau(1)=TRUE` in the primary positive-support world;
+- derived `T_acc(0)
+e T_acc(1)`;
+- the mapping is deterministic, independently recomputed, versioned and evidence-backed;
+- no installation/receipt/activation/runtime/outcome data are read.
+
+**G2 — Downstream non-determinism**
+- `Z_T=1` does not force attempt, receipt, install, configuration, activation, controller success or B1;
+- failures, delays, no attempt, partial installation, stale configuration, policy errors, rollback and adverse outcomes remain possible;
+- service ENABLED/DISABLED is independently generated and read by the controller, never set by it.
+
+**G3 — Value measurement integrity**
+- Value → V_CONT → B1 mapping remains the bounded accepted mapping for continuity of service-admission capability;
+- the intervention cannot change the B1 rule, interval grid, observation window or adjudication;
+- the B1 result is generated from actual event history and not from assignment or package labels;
+- V_CONT may be positive, null or negative.
+
+**G4 — Causal identification**
+- valid randomized assignment with known nonzero probabilities and frozen target weights;
+- consistency and a single well-defined intervention version;
+- common baseline history and exact common-R pairing for potential truth;
+- adequate support/positivity;
+- correct assignment/interference unit, no unmodelled spillover or crossover;
+- evaluator-only truth and separation from assignment/analysis;
+- all material-path differences classified and no unresolved non-accessibility direct path.
+
+If G1 passes but G2/G3/G4 fail, do not report an accessibility causal claim.
+
+## 6. Outcome interpretation matrix
+
+| Result | Permitted interpretation |
+|---|---|
+| First stage passes; invariance and causal gates pass; `theta_T>0` with pre-specified uncertainty criterion | Bounded positive causal contribution of this specified structural accessibility intervention to the V_CONT Value dimension |
+| First stage passes; gates pass; `theta_T≈0` under adequate precision | No detectable contribution to this V_CONT dimension under this DGP/intervention; informative bounded null |
+| First stage passes; gates pass; `theta_T<0` | Bounded adverse causal contribution under this DGP/intervention |
+| No first stage | No accessibility-effect conclusion, regardless of outcome difference |
+| Material co-intervention/direct path | Package effect only (`theta_T_pkg`) or redesign; no isolated accessibility attribution |
+| Positivity/support/interference/evaluator failure | Not identified / fail closed |
+| V_CONT contrast positive but mapping to Value dimension unsupported | Outcome effect only; no Value attribution |
+
+## 7. Immediate next engineering task
+
+Implementing the validator is not yet authorized by this draft. The next design operation is to reconcile every field in this manifest against the frozen source specifications and produce a **complete declared-field coverage report**: each required source field maps to an invariant, treatment, derived, downstream, or evaluator-only field. Any unmapped source field blocks the schema freeze.
+
+After that read-only reconciliation, present the exact proposed schema and validator contract for explicit implementation authorization. Do not generate DGP outcomes, calibration samples, assignments, rosters or scientific runs during schema validation.
+
+## 8. Authorization boundary
+
+This is a research-branch design artifact only. It authorizes no code changes, test runs, DGP/data generation, calibration, assignments, seed/roster creation, workflow dispatch or scientific execution. It does not modify D2, `g_A`, B1, the integrated benchmark, historical `theta_A` identities, main or canonical governance artefacts.
+
+**Disposition:** `ISOLATED_ACCESSIBILITY_DESIGN_SELECTED / TWO_ARM_MANIFEST_SPECIFIED / CANONICAL_DIFF_NOT_EXECUTED / DESIGN_ONLY`.
