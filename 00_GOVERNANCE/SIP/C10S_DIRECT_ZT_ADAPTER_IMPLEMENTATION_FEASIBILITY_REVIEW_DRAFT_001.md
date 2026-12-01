@@ -372,3 +372,55 @@ No new capacity, demand, resource-count, topology or scenario parameter is selec
 - Scientific roster, assignments, calibration and confirmatory data: NOT CREATED / NOT AUTHORIZED.
 
 **Next bounded operation:** implement the DGP-to-U_G materialization/partition adapter and bind it into the existing isolation verifier, reusing the existing U_G and graph contracts. Do not rebuild the cluster deployment generator, invent DGP parameters, or create a scientific roster. C10 remains OPEN.
+## 10. DGP graph partition adapter — bounded technical implementation
+
+**Implementation status:** `DGP_GRAPH_PARTITION_ADAPTER_IMPLEMENTED / TECHNICAL_CONTRACT_TESTS_PASS / GENERATOR_MATERIALIZATION_FIDELITY_OPEN`.
+
+### 10.1 Typed graph projection and partition derivation
+
+The isolation module now defines a versioned `TGCV-C10S-DGP-INTERFERENCE-GRAPH-v1` projection with typed `DGPInterferenceNode`, `DGPInterferenceEdge` and `DGPInterferenceGraphManifest` records. The projection binds world/DGP identity, exact service-unit support and q_X digest, a pre-Z baseline snapshot, declaration/randomization times, the interference window, and separate node/edge/resource/transmission/temporal coverage states.
+
+Resource-allocation edges are typed separately from potential-transmission edges and carry explicit active windows. The adapter recomputes canonical SHA-256 digests from graph content; it does not accept a digest string as a substitute for the resource manifest. It derives interference components by:
+
+- merging service units that share a resource declared mutable or rival within the interference window;
+- allowing a shared resource to remain across clusters only when both mutability/interference relevance and rivality are explicitly FALSE;
+- following TRUE potential-transmission edges transitively across graph nodes;
+- returning `UNRESOLVED` when coverage is not COMPLETE, a relevant shared resource has unknown mutability/rivality, or a transmission edge is UNKNOWN;
+- requiring each derived cluster to bind exactly one deployment opportunity that demonstrably existed by the pre-Z baseline; a merge that violates the one-opportunity cluster contract fails closed.
+
+### 10.2 Binding to the existing roster and assignment preflight
+
+`DirectZTClusterRosterManifest` now binds the recomputed DGP graph digest as well as the resource-allocation manifest digest. The HMAC evidence schema was explicitly advanced from `TGCV-C10S-ISOLATION-EVIDENCE-v1` to `...-v2`; the cross-cluster evidence binds the graph digest. The assignment entry point passes the graph manifest to the verifier, which requires exact agreement among:
+
+- world identity, q_X service-unit support and q_X digest;
+- graph-derived cluster membership and the roster membership;
+- each pre-existing opportunity identity and its cluster;
+- per-cluster resource IDs and content-derived resource-manifest digest;
+- the global resource-allocation digest and DGP graph digest;
+- authenticated membership, opportunity, singleton and cross-cluster evidence.
+
+The previous broad `ESTABLISHED` verifier interpretation has been narrowed. A successful report is `DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED`, with explicit scope `DGP_DECLARED_GRAPH_PLUS_AUTHENTICATED_DECLARATIONS_ONLY; GENERATOR_HARNESS_FIDELITY_NOT_ESTABLISHED`.
+
+### 10.3 Adversarial technical validation
+
+Added fixtures test incomplete graph coverage, UNKNOWN transmission, a shared mutable resource that merges declared clusters, a post-baseline deployment opportunity, graph-digest binding, signed inventory mismatch, missing/expired/tampered/non-canonical evidence and wrong HMAC keys. The fixture graph is deliberately synthetic and test-only.
+
+GitHub Actions run `46713870644` passed the existing 24-module suite and its clean replay: **421/421 primary and 421/421 replay**. The exact run is [here](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46713870644). The suite executed technical contract fixtures only; it did not create an experiment roster or perform scientific assignments, calibration, DGP scenario generation or confirmatory analysis.
+
+### 10.4 Remaining limitation — graph declaration is not yet Generator materialization
+
+This is a material advance over signed resource lists, but it does not yet close DGP-to-harness fidelity:
+
+1. The graph manifest is supplied as a typed DGP declaration. `SyntheticWorldBuilder` still does not emit this graph from its generated world or bind it to its exact `SyntheticWorldBundle.roster_sha256`.
+2. `COMPLETE` coverage is a declared scope property. The adapter validates consistency and fail-closed semantics within that declared graph; it cannot independently prove that the graph omitted no structural-function dependency, resource, agent, queue, operator, channel, mutable state or cross-unit transmission path.
+3. The graph is a narrow, versioned interference projection aligned with U_G node/edge semantics; it is not a new complete physical U_G schema and does not freeze the DGP's open resource, capacity, demand, topology or scenario parameters.
+4. HMAC issuer keys remain test-only. No production trust anchor, issuer authority registry, key rotation/revocation policy or independently administered evidence source has been provisioned.
+5. No actual experiment roster, assignment, DGP world, calibration data or confirmatory outcome has been generated.
+
+Accordingly, the adapter establishes that a supplied, versioned graph and authenticated roster declarations produce the same conservative cluster partition. It does **not** yet establish that the executable Generator's structural equations and potential outcomes are fully represented by that graph. It must not be interpreted as empirical or material proof of no interference.
+
+### 10.5 Next bounded technical operation
+
+Bind the graph projection to the exact generated `SyntheticWorldBundle` identity and inspect the Generator's structural/potential function inputs against the graph. The materialization check must fail if any resource, shared state, function dependency or cross-unit transmission path used by the Generator is absent from the graph. Keep graph truth in the Generator/Evaluator domain and do not expose hidden graph truth or parameters to the Analyzer. This work may use technical fixtures and source-level conformance checks only; it must not generate the experiment-level roster, assignments, calibration worlds or confirmatory data.
+
+C10 remains OPEN. No scientific claim is upgraded.
