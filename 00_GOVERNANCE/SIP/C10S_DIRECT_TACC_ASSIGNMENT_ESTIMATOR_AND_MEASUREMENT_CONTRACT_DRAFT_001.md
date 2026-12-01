@@ -160,7 +160,7 @@ The outcome remains bounded to admission-behaviour continuity. It does not repre
 
 ## 8. Identification assumptions and fail-closed gates
 
-The primary `theta_T` interpretation requires:
+The primary `theta_T` causal-effect interpretation requires:
 
 1. **Randomization:** assignment probabilities are known, positive and independent of potential outcomes.
 2. **Consistency:** each arm is one well-defined, versioned intervention; no hidden treatment versions.
@@ -173,7 +173,7 @@ The primary `theta_T` interpretation requires:
 9. **Measurement:** primary ideal-complete observation assumption is explicit and implemented without leaking truth.
 10. **Truth firewall:** potential truth and evaluator-only quantities never enter assignment or Analyzer.
 11. **Estimator:** point estimator and uncertainty procedure match the exact assignment design and are frozen before calibration.
-12. **Value-relevance gate:** Need_preZ baseline-purpose semantics and Gate 154's narrowed A_B1/V_CONT scope are reconciled without using Need to filter/condition the primary causal population or estimator.
+12. **Value-relevance gate:** Need_preZ baseline-purpose semantics and Gate 154's narrowed A_B1/V_CONT scope are reconciled without using Need to filter/condition the primary causal population or estimator. Until this passes, do not call the effect a demonstrated causal contribution to Value; report the V_CONT effect only.
 
 If any gate fails, classify the result as NOT IDENTIFIED, CONDITIONAL/PACKAGE EFFECT, or MEASUREMENT-INDETERMINATE as appropriate. Do not repair a failed design by post-treatment adjustment or relabelling.
 
@@ -181,7 +181,7 @@ If any gate fails, classify the result as NOT IDENTIFIED, CONDITIONAL/PACKAGE EF
 
 | Result | Permitted conclusion |
 |---|---|
-| First stage and all gates pass; `theta_T>0` under pre-specified inferential criterion | Bounded causal contribution of this specified structural accessibility intervention to the V_CONT Value dimension |
+| First stage and structural/measurement gates pass; `theta_T>0` under pre-specified inferential criterion | Bounded causal effect of the specified structural accessibility intervention on V_CONT; interpret as Value attribution only if the separate Need_preZ/Gate 154 value-relevance gate is also accepted |
 | First stage and gates pass; precise `theta_T≈0` | No detectable contribution to this Value dimension under the tested synthetic conditions |
 | First stage and gates pass; `theta_T<0` | Bounded adverse causal contribution under the tested conditions |
 | No first stage | No accessibility-effect conclusion |
