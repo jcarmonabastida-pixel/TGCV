@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import unittest
 from datetime import datetime, timezone
+from dataclasses import replace
 from decimal import Decimal
 
 from c10s_synthetic_components import (
@@ -716,6 +717,54 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             observed.estimate.input_boundary,
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
         )
+
+        null_plan = replace(
+            plan,
+            deployment_config=replace(
+                plan.deployment_config, attempt_realization_probability=0.0,
+            ),
+        )
+        null_run = run_direct_zt_potential_chain(null_plan)
+        self.assertAlmostEqual(null_run.value_truth.theta_t_truth, 0.0, places=12)
+        self.assertEqual(null_run.attribution.classification, "ZERO_OR_NEGLIGIBLE_EFFECT")
+
+        adverse_plan = replace(
+            plan,
+            deployment_config=replace(
+                plan.deployment_config, controller_error_probability=1.0,
+            ),
+            initial_functional_state_by_unit={
+                unit_id: FunctionalState(False, "NO_ADMISSION", "STANDARD", "PROFILE-1", "001")
+                for unit_id in self.member_ids
+            },
+        )
+        adverse_run = run_direct_zt_potential_chain(adverse_plan)
+        self.assertLess(adverse_run.value_truth.theta_t_truth, 0.0)
+        self.assertEqual(
+            adverse_run.attribution.classification,
+            "ADVERSE_CAUSAL_EFFECT_ON_ADMISSION_CONTINUITY",
+        )
+
+        alternative_rule = FunctionalHistoryRule(
+            rule_id="ALT-DIRECT-TRAJECTORY-TO-ADMISSION",
+            source="TRAJECTORY", event_time=Decimal("2"),
+            causal_family="ALTERNATIVE-DIRECT-PATH",
+            provenance_ref="ORCHESTRATOR-TEST#ALTERNATIVE-DIRECT-PATH",
+            set_admission="ADMIT", trajectory_target_state=self.TARGET_STATE,
+            trajectory_field="trajectory_status", trajectory_value="COMPLETED",
+            trajectory_axis="Z_T",
+        )
+        nonidentified_plan = replace(
+            plan,
+            functional_history_config=replace(
+                plan.functional_history_config,
+                rules=plan.functional_history_config.rules + (alternative_rule,),
+            ),
+        )
+        nonidentified_run = run_direct_zt_potential_chain(nonidentified_plan)
+        self.assertGreater(nonidentified_run.value_truth.theta_t_truth, 0.0)
+        self.assertFalse(nonidentified_run.attribution.no_direct_assignment_path)
+        self.assertEqual(nonidentified_run.attribution.classification, "NOT_IDENTIFIED")
 
 if __name__ == "__main__":
     unittest.main()
