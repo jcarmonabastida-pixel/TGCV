@@ -583,7 +583,7 @@ def materialize_c10s_complete_world(
             tuple(sorted((g_a_structural_potentials or {}).items())),
             tuple(sorted((g_a_reach_potentials or {}).items())),
             tuple(sorted((g_a_trajectory_potentials or {}).items())),
-        )) if g_a_structural_mapping_id is not None else None),
+        )) if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None),
         _policy_histories=policy_histories,
     )
     result.validate(
@@ -735,8 +735,6 @@ def materialize_c10s_complete_world_from_dgp(
         rule.source == "TRAJECTORY" and rule.trajectory_axis == "G_A"
         for rule in functional_history_config.rules
     )
-    if g_a_structural_mapping_id is not None and not g_a_trajectory_rules_declared:
-        raise ContractError("g_A accessibility evidence requires a declared G_A trajectory pathway")
     if g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared:
         source_refs = {row.history_ref for row in world.q_x}
         source_g_a0 = tuple(row for row in g_a0 if row.history_ref in source_refs)
@@ -880,9 +878,9 @@ def materialize_c10s_complete_world_from_dgp(
         theta_a_structural_support_contract=theta_a_structural_support_contract,
         prebuilt_world_bundle=world_bundle,
         static_component_cache=static_component_cache,
-        g_a_structural_potentials=structural_potentials if g_a_structural_mapping_id is not None else None,
-        g_a_reach_potentials=reach_potentials if g_a_structural_mapping_id is not None else None,
-        g_a_trajectory_potentials=trajectory_potentials if g_a_structural_mapping_id is not None else None,
+        g_a_structural_potentials=structural_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
+        g_a_reach_potentials=reach_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
+        g_a_trajectory_potentials=trajectory_potentials if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None,
         g_a_structural_mapping_id=g_a_structural_mapping_id,
         g_a_structural_mapping_version=g_a_structural_mapping_version,
     )
