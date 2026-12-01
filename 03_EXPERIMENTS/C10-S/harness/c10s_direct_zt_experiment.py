@@ -549,7 +549,6 @@ def materialize_direct_zt_assignments(
     """
     if verification_time.tzinfo is None:
         raise ContractError("direct Z_T assignment verification time must be timezone-aware")
-    randomization_config.validate()
     if any(value != 0.5 for _, value in randomization_config.probability_by_cluster):
         raise ContractError("primary direct Z_T design requires Bernoulli(0.5) assignment in every cluster")
     if any(value != "UNSTRATIFIED" for _, value in randomization_config.stratum_by_cluster):
