@@ -115,8 +115,17 @@ class DirectZTDGPParameterizationManifest:
     dgp_id: str
     dgp_version: str
     world_sha256: str
+    design_contract_sha256: str
     q_x_sha256: str
     cluster_roster_sha256: str
+    evidence_issuer_sha256: str
+    target_state_map_sha256: str
+    transformational_baseline_map_sha256: str
+    structural_baseline_map_sha256: str
+    evidence_baseline_map_sha256: str
+    evidence_post_map_sha256: str
+    reach_enumeration_complete_map_sha256: str
+    reach_search_truncated_map_sha256: str
     need_pre_z_census_sha256: str
     source_configuration_sha256: str
     route_catalog_sha256: str
@@ -158,8 +167,13 @@ class DirectZTDGPParameterizationManifest:
         )):
             raise ContractError("direct Z_T DGP parameterization identity is incomplete")
         sha_values = (
-            self.world_sha256, self.q_x_sha256, self.cluster_roster_sha256,
-            self.need_pre_z_census_sha256, self.source_configuration_sha256,
+            self.world_sha256, self.design_contract_sha256, self.q_x_sha256,
+            self.cluster_roster_sha256, self.evidence_issuer_sha256,
+            self.target_state_map_sha256, self.transformational_baseline_map_sha256,
+            self.structural_baseline_map_sha256, self.evidence_baseline_map_sha256,
+            self.evidence_post_map_sha256, self.reach_enumeration_complete_map_sha256,
+            self.reach_search_truncated_map_sha256, self.need_pre_z_census_sha256,
+            self.source_configuration_sha256,
             self.route_catalog_sha256, self.reach_configuration_sha256,
             self.trajectory_configuration_sha256, self.deployment_configuration_sha256,
             self.functional_history_configuration_sha256, self.attribution_rules_sha256,
@@ -209,7 +223,16 @@ def build_direct_zt_dgp_parameterization_manifest(
         "TGCV-C10S-DIRECT-ZT-DGP-PARAMETERIZATION", "001",
         plan.design.design_id, plan.design.design_version,
         world.world_id, world.world_version, world.dgp_id, world.dgp_version,
-        digest(world), q_x_sha, cluster_roster.cluster_roster_sha256,
+        digest(world), digest(plan.design), q_x_sha, cluster_roster.cluster_roster_sha256,
+        digest((plan.issuer_id, plan.evidence_issued_at, plan.evidence_valid_until,
+                plan.evidence_as_of.isoformat())),
+        digest(tuple(sorted(plan.target_state_by_unit.items()))),
+        digest(tuple(sorted(plan.transformational_baseline_by_unit_arm.items()))),
+        digest(tuple(sorted(plan.structural_baseline_by_unit_arm.items()))),
+        digest(tuple(sorted(plan.evidence_baseline_by_unit_arm.items()))),
+        digest(tuple(sorted(plan.evidence_post_by_unit_arm.items()))),
+        digest(tuple(sorted(plan.reach_enumeration_complete_by_unit_arm.items()))),
+        digest(tuple(sorted(plan.reach_search_truncated_by_unit_arm.items()))),
         need_pre_z_census.census_sha256, digest(plan.source_configuration),
         digest(tuple(sorted(plan.routes, key=lambda row: row.route_id))),
         digest(plan.reach_config), digest(plan.trajectory_config),
