@@ -111,6 +111,8 @@ DirectZTExperiment
 │   ├── baseline_history_ref
 │   ├── target/service/boundary identity
 │   ├── source_state, package identity/digest
+│   ├── Need_preZ stipulation_id/version at t−1; reserved need_truth_state/basis_ref
+│   ├── separate Need observed S7 evidence/opportunity/coverage sidecar
 │   ├── K1..K6 invariant condition leaves + evidence refs
 │   ├── slot opportunity/owner/window/resource/toolchain manifest
 │   ├── service_enabled_process, request_process, admission_policy
@@ -150,7 +152,7 @@ Rules:
 5. The derived `T_acc` membership is computed only from `U_tau) and P_tau. It is not written by assignment.
 6. Reach, trajectory, EventHistory, B1 and V_CONT are generated after the structural accessibility record; they may differ between potential arms but cannot feed back into P_tau.
 7. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
-8. The Evaluator may access both potential outcomes only after the Analyzer output is sealed; it computes `theta_T_truth` independently of `theta_T_hat`.
+8. The Evaluator may access both potential outcomes only after the Analyzer output is sealed; it computes `theta_T_truth` independently of `theta_T_hat`. Need_preZ truth remains a separate reserved baseline-purpose construct and is not used to filter, weight or adjust the primary theta_T estimator.
 
 This record contract must be reconciled with the field dictionary and functional-history adapter before schema freeze. No records are instantiated in this design step.
 
