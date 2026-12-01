@@ -251,6 +251,10 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
         self.monitor = self.ideal_monitor(self.histories.values())
 
     def history(self, unit_id, arm, compliant):
+        cluster_membership_digest = digest((
+            "TEST-CLUSTER-MEMBERSHIP", "CLUSTER-1", ("SERVICE-1", "SERVICE-2"),
+        ))
+        cluster_roster_sha256 = "e" * 64
         return generate_event_history(EventHistoryGenerationSpec(
             history_id=f"H-{unit_id}-ZT{arm}", history_version="001",
             run_id="RUN-DIRECT-ZT-S3", world_id="WORLD-DIRECT-ZT",
@@ -258,7 +262,7 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
             unit_id=unit_id,
             potential_id=(
                 f"DIRECT-ZT-001:001:CLUSTER-1:{unit_id}:Z_T{arm}:R:"
-                f"{'b' * 64}"
+                f"{'b' * 64}:MEMBERS:{cluster_membership_digest}:ROSTER:{cluster_roster_sha256}"
             ),
             adjudication_rules_version="B1-001",
             support_start=Decimal("0"), support_end=Decimal("2"),

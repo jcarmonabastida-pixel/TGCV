@@ -159,9 +159,11 @@ class DirectZTPipelineTests(unittest.TestCase):
             component_complete=(("U", True), ("R", True), ("C", True), ("X", True)),
             potential_axis="Z_T",
         )
-        key = DirectZTPotentialKey(
-            "DIRECT-ZT-001", "001", "CLUSTER-1", "SERVICE-1", 1,
-            "TARGET-1", "b" * 64,
+        roster = self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)})
+        key = build_direct_zt_potential_key(
+            design=self.design(), cluster_roster=roster,
+            interference_cluster_id="CLUSTER-1", service_unit_id="SERVICE-1",
+            z_t=1, target_state="TARGET-1", common_r_fingerprint="b" * 64,
         )
         evidence = EvidenceStateSnapshot(
             "EVIDENCE-1", ("K1-K7-REGISTRY",), "COMPLETE", "VALID",

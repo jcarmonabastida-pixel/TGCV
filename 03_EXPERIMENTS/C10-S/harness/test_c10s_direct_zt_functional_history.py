@@ -166,8 +166,9 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             DirectZTTrajectoryPotential(
                 design_id="DIRECT-ZT-001", design_version="001",
-                interference_cluster_id="CLUSTER-1", unit_id="SERVICE-1",
-                z_t=0, target_state="TARGET-1", common_r_fingerprint="b" * 64, reach_state=1,
+                interference_cluster_id="CLUSTER-1",
+                cluster_membership_digest="c" * 64, cluster_roster_sha256="d" * 64,
+                unit_id="SERVICE-1", z_t=0, target_state="TARGET-1", common_r_fingerprint="b" * 64, reach_state=1,
                 selection_state=1, selected_route_id=None,
                 execution_state=1, trajectory_status="COMPLETED",
             ).validate()
