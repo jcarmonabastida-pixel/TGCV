@@ -73,7 +73,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
             result.input_boundary,
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
-        self.assertEqual(result.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
+        self.assertEqual(result.inference_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
         self.assertAlmostEqual(result.confidence_level, 0.95)
         self.assertLessEqual(result.ci_lower, result.theta_t_hat)
         self.assertGreaterEqual(result.ci_upper, result.theta_t_hat)
@@ -369,7 +369,7 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
         )
         estimate = estimate_direct_zt_theta_t_ht(contributions)
         self.assertAlmostEqual(estimate.theta_t_hat, 0.5)
-        self.assertEqual(estimate.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
+        self.assertEqual(estimate.inference_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
         self.assertLessEqual(estimate.ci_lower, estimate.theta_t_hat)
         self.assertGreaterEqual(estimate.ci_upper, estimate.theta_t_hat)
 
