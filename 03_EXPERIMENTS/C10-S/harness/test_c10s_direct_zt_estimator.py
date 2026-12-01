@@ -112,6 +112,7 @@ class DirectZTValueTruthTests(unittest.TestCase):
         self.cluster_roster = DirectZTClusterRosterManifest(
             design_id=self.design_id, design_version=self.design_version,
             world_id=self.world.world_id, world_version=self.world.world_version,
+            dgp_id=self.world.dgp_id, dgp_version=self.world.dgp_version,
             service_unit_ids=members,
             clusters=(DirectZTInterferenceCluster(
                 interference_cluster_id="CLUSTER-1",
