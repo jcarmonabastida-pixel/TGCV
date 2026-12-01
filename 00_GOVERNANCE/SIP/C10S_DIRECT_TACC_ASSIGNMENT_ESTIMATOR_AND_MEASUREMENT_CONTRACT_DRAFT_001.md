@@ -222,3 +222,128 @@ Research-branch design only. This contract does not modify D2, `g_A`, B1, the in
 `claim_promotion_authorized=false`
 
 **Disposition:** `DIRECT_ZT_CAUSAL_ASSIGNMENT_CONTRACT_PROPOSED / THETA_T_PRIMARY / IDEAL_COMPLETE_OBSERVATION_ASSUMPTION / NO_IMPLEMENTATION_OR_EXECUTION`.
+
+
+## 13. Formal P_tau truth, evidence-status and paired-world contract
+
+**Purpose:** close the formal-semantic gap between TGCV's canonical binary accessibility predicate and the evidence-aware implementation required for the synthetic experiment. This is a design clarification to the existing contract, not a schema freeze or implementation authorization.
+
+### 13.1 Canonical predicate truth is binary; UNKNOWN belongs to evidence status
+
+The canonical Contribution Formalization Gate defines:
+
+`P_tau(S_t,C_t,L) ∈ {0,1}`
+
+and requires a frozen `(S,C,L,tau)` representation to yield a reproducible truth value. Therefore, the direct-Z_T implementation must not redefine the mathematical predicate itself as a three-valued truth function.
+
+Use two distinct layers:
+
+- **Predicate truth:** `P_tau_value ∈ {0,1}`, defined only when the required input/evidence is complete enough to determine it.
+- **Evidence/evaluation status:** `evidence_status ∈ {ESTABLISHED_TRUE, ESTABLISHED_FALSE, UNRESOLVED}`. UNRESOLVED is epistemic/materialization status, not a third truth value of P_tau.
+
+For each K leaf, store:
+- the leaf's canonical identity and rule version;
+- its source field/value and evidence references;
+- `leaf_evidence_status`;
+- `leaf_truth ∈ {0,1}` only when established;
+- evidence completeness, authority, scope and as-of time.
+
+Aggregate rule:
+1. If at least one required leaf is established FALSE, the conjunction is determinately `P_tau_value=0`, even if another leaf is unresolved.
+2. If every required leaf is established TRUE and the candidate guard is valid, `P_tau_value=1`.
+3. Otherwise the predicate evaluation is `UNRESOLVED`; do not materialize `P_tau_value=0`, do not call it a third truth value, and do not infer accessibility absence from missing evidence.
+
+A frozen input tuple with complete authoritative evidence must always yield the same binary result. If it does not, the evaluator/rule is nondeterministic or the input representation is incomplete and the gate fails.
+
+### 13.2 Candidate membership is outside the predicate conjunction
+
+`U_tau={TAU-FOCAL}` is frozen independently and treatment-blind. Candidate membership is a domain guard for applying the predicate, not an eighth K leaf and not an additional system condition.
+
+- If `TAU-FOCAL` is not in the frozen `U_tau`, the candidate is outside the declared domain; this is a design-integrity failure for this experiment, not `P_tau=0`.
+- If it is in `U_tau`, evaluate `P_tau(S_t,C_t,L)` using the canonical candidate definition and the condition evidence below.
+
+This preserves the formal definition `T_acc,t={tau ∈ U_tau | P_tau(S_t,C_t,L)=1}`.
+
+### 13.3 Explicit S/C/L ownership map for K1–K7
+
+The seven condition leaves are domain-specific evidence projections of the canonical `S,C,L,tau` inputs; they are not seven new Core primitives.
+
+| Leaf | Primary canonical input | Required content and evidence boundary |
+|---|---|---|
+| K1 target/package identity and boundary | `tau` identity + `S_t` | Frozen transformation definition, target/service/boundary identity, package identity/version/digest and exact operation-to-target binding |
+| K2 eligible source state | `S_t` | Service exists at baseline; package/focal capability absent or inactive; source-state snapshot and provenance |
+| K3 compatibility/dependencies | `S_t,C_t,L` | Compatibility of the defined operation with the target state; dependency/interface availability and version constraints; rule and evidence source |
+| K4 authorization | `C_t,L` | Pre-existing principal, scope and authorization state; applicable permission rule. Z_T/token must not grant authorization |
+| K5 integrity | `C_t,L` | Artifact signature/digest/trust evidence and frozen integrity rule; entitlement token is not package-integrity evidence |
+| K6 configuration prerequisites | `S_t,C_t,L` | Pre-deployment configuration/schema/API state and declared compatibility constraints; preserve separation from K3 unless the source contract proves a non-duplicative nested rule |
+| K7 deployment entitlement | `C_t,L` | Evidence-backed entitlement over the same pre-existing opportunity, package, target and fixed window; rule defines scope, exclusivity, validity and non-transferability |
+
+The analytical level `L` must explicitly declare which admissibility, compatibility, integrity, authorization, dependency, configuration and resource constraints apply. Conditions cannot be hidden in implementation code or silently added/removed from the predicate. The candidate operation `tau` remains independently defined and does not change between arms.
+
+### 13.4 Direct assignment is not a predicate input
+
+The evaluator interface receives a versioned immutable projection of `S_t,C_t,L,tau` plus evidence references and an as-of cutoff. It must not receive or inspect:
+- realized `z_t` or `assignment_id`;
+- `potential_arm` as a predicate operand (it may remain provenance metadata outside the evaluator input);
+- Reach, trajectory, request/attempt, installation, activation, controller state, EventHistory, B1, V_CONT, outcome or Value;
+- future evidence unavailable at the predicate evaluation time.
+
+The treatment changes the structural/contextual state `C_t) through one evidence-backed K7 entitlement condition. The independent evaluator reconstructs the predicate from the resulting state. The fact that K7 is caused by randomized assignment does not make the assignment label itself an input to P_tau.
+
+### 13.5 Paired potential construction and primary support
+
+For every unit with positive mass in the frozen primary `q_X), construct both counterfactual records under:
+- one immutable pre-assignment baseline `S_i,C_i,L_i,tau);
+- one common candidate universe and predicate/rule version;
+- the same `R_common` exogenous regime and paired disturbance references;
+- the same opportunity, request schedule, service policy, observation and measurement contract.
+
+The primary positive-support q_X is defined ex ante from units for which K1–K6 are established TRUE before assignment and both entitlement versions are well-defined. This is a pre-treatment support definition, not post-treatment outcome selection and not a Need_preZ filter. Freeze its membership, weights and evidence digest before assignment. Units failing this rule belong in a separately declared support-failure/diagnostic population; they are not silently removed after outcomes are observed.
+
+For every primary q_X unit, the intended structural pair is:
+- arm 0: K1–K6 TRUE; K7 established FALSE from confirmed absence of a valid entitlement; hence `P_tau_value(0)=0` and focal membership is FALSE;
+- arm 1: the same K1–K6; K7 established TRUE from a valid, correctly scoped entitlement; hence `P_tau_value(1)=1` and focal membership is TRUE.
+
+If the arm-0 absence or arm-1 validity cannot be evidenced, the pair fails the structural preflight; it is not repaired by assigning a default Boolean or treating unresolved evidence as FALSE. The q_X target remains frozen; report the failed support/identification gate rather than changing the target post hoc.
+
+### 13.6 Scheduled claim request versus actual deployment attempt
+
+The phrase “identical attempt schedule” is too ambiguous unless the event layers are separated. Use:
+
+1. **Shared deployment-claim schedule:** one ex-ante schedule object in the common baseline, with identical request IDs, times, rules and `R_common` trigger references in both potential worlds.
+2. **Claim-request event:** the scheduled exogenous request to claim the common opportunity. Its generation is assignment-independent and paired across arms.
+3. **Entitlement adjudication:** the request is denied for lack of entitlement in arm 0 and may be accepted in arm 1, using the same deterministic rule and evidence contract.
+4. **Actual deployment attempt:** a downstream event that can occur only after a claim is accepted. It is not required to be identical across arms; it is a consequence of claimability and remains downstream of P_tau/T_acc.
+
+Thus the invariant is the scheduled claim-request process, not an artificially forced equality of actual deployment attempts. Z_T must not change the probability or timing of the exogenous claim request; it changes only the structural entitlement and consequent claimability. If the intended mechanism instead defines an actual deployment attempt in both arms, the arm-0 event must be typed as a rejected claim/attempt and must not be conflated with a deployment attempt that consumes resources or executes the package.
+
+### 13.7 Paired truth, observable evidence and estimator firewall
+
+Keep four separate records/domains:
+- `potential_truth_pair`: evaluator-only binary P_tau/T_acc truths and both potential downstream truths;
+- `structural_evidence_pair`: immutable evidence used by the independent P_tau evaluator;
+- `observed_arm_event_stream`: only events/observations available under the realized assignment;
+- `analyzer_bundle`: the realized-arm passive observations and public design metadata only.
+
+The Analyzer must not receive unassigned potential records, evaluator truth, `R_common` generator state/seed, `R_assign` internals, response functions or `theta_T_truth`. The Evaluator may compare sealed Analyzer output with potential truth only after analysis is complete. Ideal-perfect-complete observation remains an explicit synthetic assumption and does not authorize direct truth injection into the Analyzer.
+
+### 13.8 Assignment probability clarification
+
+The existing §3.1 `p_i=0.5` is a candidate allocation, not a frozen parameter. Until the randomization unit, any strata, assignment replicate structure and variance procedure are approved, write the design generically as known `0<p_i<1`; `p_i=0.5` may be retained as a proposed symmetric candidate only. The estimator in §5.2 remains parameterized by the actual pre-frozen `p_i). No assignment probabilities, seeds or rosters are generated by this clarification.
+
+### 13.9 Formal gate checklist before implementation
+
+| Gate | PASS requirement | Current disposition |
+|---|---|---|
+| F-PRED-01 canonical semantics | Binary P_tau truth; unresolved evidence distinct | SEMANTIC RULE SPECIFIED; evaluator absent |
+| F-PRED-02 candidate domain | Frozen U_tau and independent candidate guard | DESIGN SPECIFIED; freeze pending |
+| F-PRED-03 S/C/L map | Every K leaf has explicit input owner, rule, evidence and cutoff | MAP PROPOSED; source evidence mapping incomplete |
+| F-PRED-04 assignment blindness | Evaluator cannot read Z_T/assignment label or downstream fields | INTERFACE REQUIREMENT; not implemented |
+| F-PRED-05 deterministic evidence | Complete frozen input tuple yields reproducible binary truth | NOT TESTED |
+| F-PRED-06 paired positive support | K1–K6 common TRUE; K7 only evidenced difference; both P_tau values determinate | CONTRACT SPECIFIED; evidence/non-rivality unverified |
+| F-PRED-07 claim process | Shared schedule/request; arm-specific entitlement adjudication and downstream attempt | SEMANTICS SPECIFIED; event adapter absent |
+| F-PRED-08 truth firewall | Potential truth sealed from Analyzer and assignment | REQUIREMENT SPECIFIED; not implemented |
+
+**Disposition:** `P_TAU_BINARY_TRUTH_SEPARATED_FROM_EPISTEMIC_UNRESOLVED / S_C_L_LEAF_MAP_PROPOSED / PAIRED_POSITIVE_SUPPORT_CONTRACT_CLARIFIED / CLAIM_REQUEST_VS_DEPLOYMENT_ATTEMPT_SEPARATED / DESIGN_ONLY`.
+
+No schema is frozen, no code or validator is implemented, and no tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution are authorized or performed by this section.
