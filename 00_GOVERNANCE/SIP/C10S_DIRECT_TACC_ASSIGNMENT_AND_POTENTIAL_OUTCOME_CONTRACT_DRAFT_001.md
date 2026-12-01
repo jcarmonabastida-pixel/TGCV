@@ -15,7 +15,7 @@ It is deliberately distinct from the existing policy contrast:
 
 `g_A ightarrow Delta T_{acc}^{*} ightarrow Delta Reach ightarrow Trajectory ightarrow EventHistory ightarrow V_{cont}(B1)`.
 
-The proposed treatment is a newly assigned structural intervention `Z_T), whose assigned version itself implements a pre-specified structural transition. The `g_A` vector is not the treatment, does not trigger the structural change, and must not provide a competing direct route to EventHistory/VCONT in the primary contrast.
+The proposed treatment is a newly assigned structural intervention `Z_T`, whose assigned version itself implements a pre-specified structural transition. The `g_A` vector is not the treatment, does not trigger the structural change, and must not provide a competing direct route to EventHistory/VCONT in the primary contrast.
 
 The contract follows D5.2-S: when the randomized intervention itself implements the structural accessibility change, the total causal effect of that intervention can be identified without requiring an additional mediation estimator. Any claim about a specific `T_acc → Reach → Trajectory` mediated contribution remains a separate question.
 
@@ -44,9 +44,9 @@ The operator acts on the minimal structural coordinates required to realize the 
 
 The assignment variable is:
 
-`Z_T in {0,1})
+`Z_T ∈ {0,1}`
 
-with `Z_T=z` applying intervention version `I_T(z)`. Assignment to `Z_T` is independent of `g_A`; `g_A` is held fixed at a declared common reference configuration or omitted from the treatment-generating path. No coordinate of `g_A` may trigger `I_T).
+with `Z_T=z` applying intervention version `I_T(z)`. Assignment to `Z_T` is independent of `g_A`; `g_A` is held fixed at a declared common reference configuration or omitted from the treatment-generating path. No coordinate of `g_A` may trigger `I_T`.
 
 ### 2.3 Intervention consistency and versions
 
@@ -88,7 +88,7 @@ The existing `g_A` policy assignment, `theta_A` oracle, bridge, and Evidence Bun
 
 ## 4. Potential structural states and downstream potential outcomes
 
-For each eligible history `i), define the paired potential structural configurations:
+For each eligible history `i`, define the paired potential structural configurations:
 
 `S_i(0), C_i(0), L_i(0)` under `I_T(0)`;  
 `S_i(1), C_i(1), L_i(1)` under `I_T(1)`.
@@ -107,7 +107,7 @@ Then derive, in order, for each same history and intervention version:
 4. potential EventHistory `EH_i(z)`;
 5. potential B1 scalar outcome `V_{cont,i}(z)`.
 
-The downstream generators may be reused only after their input contracts are shown to consume the new direct-intervention structural/trajectory potentials rather than requiring a `g_A)-policy treatment key. If the current functional-history rule uses a G_A-specific source or key, a separately versioned direct-intervention adapter/rule is required; the existing `g_A` semantics must not be silently relabelled.
+The downstream generators may be reused only after their input contracts are shown to consume the new direct-intervention structural/trajectory potentials rather than requiring a `g_A`-policy treatment key. If the current functional-history rule uses a G_A-specific source or key, a separately versioned direct-intervention adapter/rule is required; the existing `g_A` semantics must not be silently relabelled.
 
 Every paired object must retain exact alignment on:
 - history/unit identity;
