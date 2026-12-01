@@ -55,7 +55,7 @@ from c10s_direct_zt_dgp_sources import (
     DirectZTSourceCoverage, DirectZTSourceConfiguration,
     direct_zt_generator_dependency_fingerprint,
 )
-from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, materialize_direct_zt_assignments, estimate_direct_zt_observed_arm
+from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, materialize_direct_zt_assignments, estimate_direct_zt_observed_arm, build_direct_zt_dgp_parameterization_manifest
 from c10s_direct_zt_need_pre_z import DirectZTNeedPreZStipulation
 
 
@@ -687,6 +687,21 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertEqual(experiment.need_pre_z_census.truth_1_count, 1)
         self.assertEqual(experiment.need_pre_z_census.truth_0_count, 1)
         self.assertEqual(experiment.need_pre_z_census.visibility, "EVALUATOR_ONLY")
+        experiment.parameterization_manifest.validate()
+        changed_parameterization = build_direct_zt_dgp_parameterization_manifest(
+            plan=replace(
+                plan,
+                deployment_config=replace(
+                    plan.deployment_config, installation_probability=0.5,
+                ),
+            ),
+            cluster_roster=experiment.roster_build.roster,
+            need_pre_z_census=experiment.need_pre_z_census,
+        )
+        self.assertNotEqual(
+            experiment.parameterization_manifest.parameterization_sha256,
+            changed_parameterization.parameterization_sha256,
+        )
 
         # The observed estimator is wired end-to-end but remains an explicit
         # call with technical fixture assignments; the potential runner above
