@@ -275,7 +275,51 @@ A future implementation proposal must specify tests for:
 
 These are proposed acceptance checks, not tests already implemented or passed.
 
-## 11. Remaining blockers and next gate
+## 11. Reuse of the existing direct-g_A accessibility-to-V_CONT bridge
+
+A source-level review after this interface consolidation found a substantial existing implementation path that must be reused. This changes the implementation boundary: the experiment does not need a second Reach/trajectory/EventHistory/B1/V_CONT attribution engine.
+
+### 11.1 Existing components and their correct scope
+
+| Existing source | Reusable function | Limitation for direct-Z_T |
+|---|---|---|
+| `c10s_accessibility_evidence_bundle.py` | Reuses exact cached g_A structural, Reach and trajectory potentials; fails closed when cache/support is absent | Cache keys and treatment identity are g_A, not Z_T |
+| `c10s_accessibility_value_bridge.py` | Oracle-side adjudication of accessibility-specific attribution to reserved `theta_A)/V_CONT truth; verifies q_X, mapping, non-mapped coordinates, Reach/trajectory and absence of direct g_A functional paths | Does not evaluate canonical `P_τ), direct-Z_T assignment or Analyzer point recovery |
+| `c10s_functional_history.py` | Explicit, versioned trajectory-to-FunctionalState rules and EventHistory materialization | Source axes are D2, G_A, G_M and TRAJECTORY; no Z_T source |
+| `c10s_synthetic_components.py` | Structural snapshots/deltas, Reach, trajectories, EventHistory, interval B1/V_CONT adjudication | Current structural potential types/keys are Z/G_A, not direct-Z_T |
+| `theta_a_calibration_dgp.py` | Positive, negative, null and alternative-path synthetic mechanism fixtures | These are g_A policy fixtures, not a direct-Z_T / P_τ experiment |
+| `test_c10s_accessibility_value_bridge.py` | Contract tests for positive, negative, null, support failure, coordinate contamination, truth mismatch and alternative direct path | Source presence/workflow inclusion is not a test PASS or scientific execution |
+
+The g_A fixture changes vector coordinate 0, mapped to the U/TRANSFORMATION atom `TAU-FOCAL`; the bridge checks that non-mapped policy coordinates remain fixed. The functional mechanism changes admission through the declared trajectory condition, not merely because the structural atom was added. The alternative fixture includes a direct g_A functional path and is expected to be classified as not identified.
+
+### 11.2 What this already establishes — and what it does not
+
+The existing bridge is a meaningful synthetic DGP-side causal-mechanism adjudicator for:
+
+`g_A policy → structural U/TAU-FOCAL → Reach → trajectory → EventHistory → B1 → V_CONT`.
+
+It contains positive, adverse/negative and null outcome contracts, as well as a direct-path abstention control. It is not a trivial installation-success test.
+
+However:
+- it changes a g_A policy vector and derives structural state through a mapping rule; it does not evaluate the canonical predicate `P_τ(S,C,L)` or the proposed K1–K7 evidence;
+- its attribution classification reads evaluator-side reserved `theta_A) truth; it does not show that the Analyzer recovers the causal effect from observed evidence;
+- the separate `vcont_integrated_harness.py` has `theta_a_truth=None`, but that fact must not be confused with the distinct `c10s_accessibility_value_bridge.py`, which consumes `theta_A) truth from the complete-world / calibration DGP pipeline;
+- the exact nineteen-module workflow includes the bridge tests, but no test PASS is asserted here without a verified run result.
+
+### 11.3 Minimum direct-Z_T adaptation — reuse, do not rebuild
+
+The direct-Z_T implementation should retain the existing bridge's structural/Reach/trajectory/EventHistory/V_CONT algorithms and its positive/negative/null/alternative-path tests. The minimum new work is limited to:
+
+1. a direct-Z_T randomized assignment and paired-potential identity, separate from historical `theta_A) and g_A identities;
+2. K1–K7 source evidence and the canonical `P_τ) evaluator, with `T_acc) derived rather than assigned;
+3. a narrow adapter that binds the two direct-Z_T structural potentials into the existing structural delta → Reach → trajectory functions;
+4. a direct-Z_T functional-history adapter that reuses the existing trajectory-triggered FunctionalState rules and preserves ENABLED independence;
+5. an outcome/estimand binding for `θ_T(q_X)`, keeping evaluator truth separate from Analyzer-observed evidence;
+6. an Analyzer/measurement gate capable of informative identification, since a correct oracle-side bridge alone is not estimator recovery.
+
+Do not recreate the complete-world generator, structural engine, Reach engine, trajectory generator, EventHistory materializer, interval B1 adjudicator or accessibility-to-V_CONT bridge. Do not silently relabel `theta_A` as `theta_T`; preserve the new estimand identity.
+
+## 12. Remaining blockers and next gate
 
 The field dictionary's ownership closure is documentary only. The following remain OPEN:
 - authoritative synthetic evidence constructors/registries and completeness attestations for K1–K7;
@@ -287,7 +331,7 @@ The field dictionary's ownership closure is documentary only. The following rema
 - direct-`Z_T` P_τ/T_acc, Reach, trajectory, functional-history and EventHistory adapters;
 - ideal-perfect-complete observation implementation and Analyzer truth firewall.
 
-**Next operation:** conduct a focused design review of the proposed interfaces against the source-level code surfaces and the remaining source-coverage blockers, then prepare a separate, bounded implementation proposal. Do not start implementation until explicit user authorization is obtained. Scientific execution additionally requires a separate protocol freeze and explicit scientific-execution authorization.
+**Next operation:** prepare a minimal adapter specification for direct-Z_T → canonical P_τ/T_acc → existing structural/Reach/trajectory/EventHistory/V_CONT bridge, with a separate Analyzer-estimation gate. Reuse the existing g_A bridge and its positive/negative/null/alternative controls; do not rebuild the downstream engine. Do not start implementation until explicit user authorization is obtained. Scientific execution additionally requires a separate protocol freeze and explicit scientific-execution authorization.
 
 ## 12. Governance boundary
 
