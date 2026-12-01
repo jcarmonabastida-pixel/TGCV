@@ -139,7 +139,7 @@ DirectZTExperiment
 │       └── evaluator_only V_CONT_truth
 ├── assignment_record[unit_id, replicate_id]
 │   ├── realized Z_T ∈ {0,1}
-│   ├── p_i=0.5, R_assign identity/digest
+│   ├── p_i (known, 0<p_i<1; final value pending), R_assign identity/digest
 │   └── observed_outcome_ref = potential_pair[unit_id].arm_Z_T
 └── evaluator_bundle
     ├── theta_T_truth, q_X weights, paired-potential references
@@ -150,10 +150,10 @@ Rules:
 1. `potential_arm` identifies one counterfactual intervention version; it is not the realized randomization draw. The separate `assignment_record` records which arm was randomized and which outcome is observed.
 2. Both potential arms are constructed for each target unit under the same baseline history and `R_common`; only the assigned entitlement condition differs at the structural intervention layer.
 3. K1–K6 are copied from the exact same pre-Z baseline record; K7 is the post-Z entitlement condition.
-4. `t_P` must satisfy `t_Z ≤ t_P < t_deployment_attempt`. P_tau reads K1–K7 structural states/evidence plus the separate candidate-membership guard, not the realized `Z_T` label.
+4. `t_P` must satisfy `t_randomized ≤ t_intervention_applied ≤ t_P < t_scheduled_opportunity`. If an actual deployment attempt occurs, it must follow the scheduled opportunity. P_tau reads K1–K7 structural states/evidence plus the separate candidate-membership guard, not the realized `Z_T` label.
 5. The derived `T_acc` membership is computed only from `U_tau` and `P_tau`. It is not written by assignment.
 6. Reach, trajectory, EventHistory, B1 and V_CONT are generated after the structural accessibility record; they may differ between potential arms but cannot feed back into P_tau.
-7. The deployment request/attempt schedule identity and digest are identical across paired potential arms and independent of Z_T; only claimability changes. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
+7. The deployment-claim-request schedule identity and digest are identical across paired potential arms and generated independently of Z_T; only claimability changes. Actual deployment attempts are optional downstream events after accepted claims and are not required to match across arms. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
 8. The Evaluator may access both potential outcomes only after the Analyzer output is sealed; it computes `theta_T_truth` independently of `theta_T_hat`. Need_preZ truth remains a separate reserved baseline-purpose construct and is not used to filter, weight or adjust the primary theta_T estimator.
 
 This record contract must be reconciled with the field dictionary and functional-history adapter before schema freeze. No records are instantiated in this design step.
@@ -182,7 +182,7 @@ Do not remove the assigned entitlement coordinate from the audit trail merely be
 The two-arm manifest is necessary but not sufficient. Before any scientific execution, the design must separately pass:
 
 **G1 — Structural first stage**
-- predicate evaluation time satisfies `t_Z ≤ t_P < t_deployment_attempt`; all non-treatment predicate inputs/evidence are frozen pre-Z.
+- predicate evaluation time satisfies `t_randomized ≤ t_intervention_applied ≤ t_P < t_scheduled_opportunity`; all K1–K6 inputs/evidence are frozen pre-Z and K7 is evaluated post-intervention/pre-opportunity.
 - `P_tau(0)=FALSE` and `P_tau(1)=TRUE` in the primary positive-support world;
 - derived `T_acc(0) ≠ T_acc(1)`;
 - the mapping is deterministic, independently recomputed, versioned and evidence-backed;
@@ -203,7 +203,7 @@ The two-arm manifest is necessary but not sufficient. Before any scientific exec
 
 **G4 — Assignment and estimand**
 - use the isolated synthetic service instance as assignment unit, with a non-rival pre-existing opportunity per unit; if any slot/queue/operator/resource is shared, use the shared-resource cluster or redesign;
-- primary Bernoulli assignment probability `p_i=0.5`, known and fixed before assignment;
+- use a pre-frozen assignment design with known `0<p_i<1` at the final approved randomization unit; `p_i=0.5` is a candidate only, not a frozen value;
 - `R_assign` is independent of potential outcomes and `R_common`; paired potential worlds share the exact common-R fingerprint;
 - primary point estimator is q_X-weighted Horvitz–Thompson; exact `theta_T_truth` remains evaluator-only;
 - no post-treatment adjustment for Reach, trajectory, installation, activation or controller operation.
@@ -242,10 +242,10 @@ The source-field coverage report and resource-neutral entitlement audit now spec
 
 1. validate opportunity existence/ownership, unique non-rival allocation, token scope/validity and invariant resource/allocation digests;
 2. compare the complete arm records and fail on every undeclared difference;
-3. recompute K1–K7 and candidate membership using tri-state semantics without accepting Z_T as a P_tau input;
-4. enforce `t_Z ≤ t_P < t_deployment_attempt`;
+3. recompute binary K1–K7 predicate truth and candidate membership, keeping UNRESOLVED as evidence/evaluation status rather than a third P_tau truth value, without accepting Z_T as a P_tau input;
+4. enforce `t_randomized ≤ t_intervention_applied ≤ t_P < t_scheduled_opportunity`;
 5. verify `P_tau(0)=FALSE`, `P_tau(1)=TRUE` and derived `T_acc(0)≠T_acc(1)` in the primary positive-support pair;
-6. verify identical assignment-independent deployment-request/attempt schedule and common-R identity;
+6. verify the identical assignment-independent deployment-claim-request schedule and common-R identity; actual deployment attempts remain downstream and may differ by arm;
 7. test fail-closed cases: unknown evidence, missing/invalid token, extra resource/permission, shared opportunity, attempt-schedule difference, post-attempt predicate evaluation, and assignment-to-P_tau leakage.
 
 The validator may operate only on hand-authored schema fixtures; it must not generate the scientific roster, DGP outcomes, calibration data, assignment records or scientific runs. Technical implementation/validation must remain separate from scientific execution authorization.
