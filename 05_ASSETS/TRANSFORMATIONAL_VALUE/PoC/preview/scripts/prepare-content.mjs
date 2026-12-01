@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -10,92 +10,174 @@ const previewRoot = resolve(here, "..");
 const repoRoot = resolve(previewRoot, "../../../..");
 const contentRoot = resolve(repoRoot, "05_ASSETS/TRANSFORMATIONAL_VALUE");
 const outputRoot = resolve(previewRoot, "src/content/docs");
+const publicRoot = resolve(previewRoot, "public/diagrams");
+
+const chapters = [
+  { lang: "es", slug: "chapter-01", source: "book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md", diagrams: ["TV-DIA-002"] },
+  { lang: "es", slug: "chapter-02", source: "book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md", diagrams: [] },
+  { lang: "es", slug: "chapter-03", source: "book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md", diagrams: ["TV-DIA-001", "TV-DIA-002"] },
+  { lang: "en", slug: "chapter-01", source: "book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md", diagrams: ["TV-DIA-002"] },
+  { lang: "en", slug: "chapter-02", source: "book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md", diagrams: [] },
+  { lang: "en", slug: "chapter-03", source: "book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md", diagrams: ["TV-DIA-001", "TV-DIA-002"] }
+];
+
+const diagrams = {
+  "TV-DIA-001": {
+    source: {
+      es: "assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.mmd",
+      en: "assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.mmd"
+    },
+    caption: {
+      es: "De las condiciones del sistema al siguiente espacio de transformaciones accesibles.",
+      en: "From system conditions to the next accessible transformation space."
+    },
+    alt: {
+      es: "El diagrama muestra que el estado del sistema y sus condiciones relevantes permiten evaluar el espacio de transformaciones accesibles. Una transformación accesible puede realizarse o no. Si se realiza, modifica el estado del sistema; junto con las nuevas condiciones, ese estado sirve para evaluar el siguiente espacio accesible. Se distinguen accesibilidad, realización, trayectoria, resultado y valor.",
+      en: "The diagram shows how system state and relevant conditions inform the assessment of the accessible transformation space. An accessible transformation may or may not be realised. If realised, it changes the system state; together with the next relevant conditions, that state informs the assessment of the next accessible space. Accessibility, realisation, trajectory, outcome and value are distinguished."
+    }
+  },
+  "TV-DIA-002": {
+    source: {
+      es: "assets/diagrams/TV-DIA-002/source/system-relationships-water-network.es.mmd",
+      en: "assets/diagrams/TV-DIA-002/source/system-relationships-water-network.en.mmd"
+    },
+    caption: {
+      es: "Relaciones y estructura de una red de suministro de agua.",
+      en: "Relationships and structure in a water supply network."
+    },
+    alt: {
+      es: "El diagrama representa una red de suministro de agua formada por depósito, tratamiento, estación de bombeo, red de distribución y zonas de consumo. También muestra mediciones, sensores, supervisión y control, órdenes y ajustes de válvulas, así como dependencias externas de energía y mantenimiento.",
+      en: "The diagram represents a water-supply network consisting of a reservoir, treatment, a pumping station, a distribution network and demand zones. It also shows measurements, sensors, monitoring and control, commands and valve adjustments, as well as external dependencies on electricity and maintenance."
+    }
+  }
+};
 
 function normalizeMathDelimiters(markdown) {
   let fence = null;
   return markdown.split(/(\r?\n)/).map((part) => {
     if (part === "\n" || part === "\r\n") return part;
-    const fenceMatch = part.match(/^\s*(```|~~~)/);
+    const fenceMatch = part.match(/^\s*(\x60{3}|~~~)/);
     if (fenceMatch) {
       fence = fence === null ? fenceMatch[1] : (fence === fenceMatch[1] ? null : fence);
       return part;
     }
     if (fence !== null) return part;
-    return part.replace(/\\\(/g, () => "$").replace(/\\\)/g, () => "$").replace(/\\\[/g, () => "$$").replace(/\\\]/g, () => "$$");
+    return part.replace(/\\\(/g, "$").replace(/\\\)/g, "$").replace(/\\\[/g, "$$").replace(/\\\]/g, "$$");
   }).join("");
 }
 
+function addDraftFlag(markdown) {
+  if (/^draft:\s*true\s*$/m.test(markdown)) return markdown;
+  return markdown.replace(/^(---\r?\n[\s\S]*?\nstatus:\s*draft\s*\n)/, "$1draft: true\n");
+}
 
-const sources = [
-  {
-    lang: "es",
-    chapter: "book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
-    diagram: "assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.mmd"
-  },
-  {
-    lang: "en",
-    chapter: "book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
-    diagram: "assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.mmd"
+function escapeAttribute(value) {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+async function renderDiagram(id, lang) {
+  const definition = diagrams[id];
+  const assetDir = resolve(publicRoot, lang);
+  await mkdir(assetDir, { recursive: true });
+  const source = await readFile(resolve(contentRoot, definition.source[lang]), "utf8");
+  const desktopMmd = resolve(assetDir, id + "-desktop.mmd");
+  const mobileMmd = resolve(assetDir, id + "-mobile.mmd");
+  const desktopSvg = resolve(assetDir, id + "-desktop.svg");
+  const mobileSvg = resolve(assetDir, id + "-mobile.svg");
+  await writeFile(desktopMmd, source, "utf8");
+  const mobile = source.replace(/^flowchart\s+LR\s*$/m, "flowchart TB");
+  if (mobile === source) throw new Error("Could not derive mobile direction for " + id + "/" + lang + "; expected flowchart LR.");
+  await writeFile(mobileMmd, mobile, "utf8");
+  await execFileAsync("mmdc", ["-i", desktopMmd, "-o", desktopSvg, "-b", "transparent"]);
+  await execFileAsync("mmdc", ["-i", mobileMmd, "-o", mobileSvg, "-b", "transparent"]);
+  return '<figure class="poc-diagram">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/' + lang + '/' + id + '-mobile.svg" />\n    <img src="/diagrams/' + lang + '/' + id + '-desktop.svg" alt="' + escapeAttribute(definition.alt[lang]) + '" />\n  </picture>\n  <figcaption>' + definition.caption[lang] + '</figcaption>\n</figure>';
+}
+
+async function copyLinkedMarkdown(chapter, targetPath, fragment = "") {
+  const lang = chapter.lang;
+  const normalized = targetPath.replaceAll("\\", "/");
+  let outputPath;
+  let route;
+  if (normalized.startsWith("glossary/" + lang + "/")) {
+    const file = basename(normalized);
+    outputPath = resolve(outputRoot, lang, "glossary", file);
+    route = "/" + lang + "/glossary/" + file.replace(/\.md$/, "") + "/";
+  } else if (normalized === "book/" + lang + "/back-matter/" + (lang === "es" ? "bm-06-referencias-y-lecturas-adicionales.md" : "bm-06-references-and-further-reading.md")) {
+    outputPath = resolve(outputRoot, lang, "references.md");
+    route = "/" + lang + "/references/";
+  } else if (normalized === "assets/diagrams/TV-DIA-002/README.md") {
+    outputPath = resolve(outputRoot, lang, "diagrams", "tv-dia-002.md");
+    route = "/" + lang + "/diagrams/tv-dia-002/";
+  } else if (normalized.startsWith("learning-resources/research-notes/" + lang + "/")) {
+    const file = basename(normalized);
+    outputPath = resolve(outputRoot, lang, "resources", file);
+    route = "/" + lang + "/resources/" + file.replace(/\.md$/, "") + "/";
+  } else {
+    return null;
   }
-];
+  await mkdir(dirname(outputPath), { recursive: true });
+  const sourcePath = resolve(contentRoot, targetPath);
+  let linked = await readFile(sourcePath, "utf8");
+  linked = addDraftFlag(normalizeMathDelimiters(linked));
+  await writeFile(outputPath, linked, "utf8");
+  return route + (fragment ? "#" + fragment : "");
+}
 
+async function rewriteChapterLinks(markdown, chapter) {
+  const sourcePath = resolve(contentRoot, chapter.source);
+  const sourceDir = dirname(sourcePath);
+  const links = [...markdown.matchAll(/\]\(([^)]+)\)/g)];
+  let output = markdown;
+  for (const match of links) {
+    const href = match[1];
+    if (/^(?:https?:|mailto:|#|\/)/i.test(href)) continue;
+    const parts = href.split("#");
+    const target = parts[0];
+    const fragment = parts[1] || "";
+    if (!target || !target.endsWith(".md")) continue;
+    const resolved = resolve(sourceDir, target);
+    const canonicalRelative = relative(contentRoot, resolved).replaceAll("\\", "/");
+    if (canonicalRelative.startsWith("../")) continue;
+    const route = await copyLinkedMarkdown(chapter, canonicalRelative, fragment);
+    if (route) output = output.replace(match[0], match[0].replace(href, route));
+  }
+  return output;
+}
+
+await rm(outputRoot, { recursive: true, force: true });
+await rm(publicRoot, { recursive: true, force: true });
 await mkdir(outputRoot, { recursive: true });
 
-for (const item of sources) {
-  const pageDir = resolve(outputRoot, item.lang);
-  const assetDir = resolve(previewRoot, "public/diagrams", item.lang);
-  await mkdir(pageDir, { recursive: true });
-  await mkdir(assetDir, { recursive: true });
-
-  const chapterSource = resolve(contentRoot, item.chapter);
-  const canonicalChapterText = await readFile(chapterSource, "utf8");
-  // Mark the generated preview page as a Starlight draft; preserve canonical status metadata.
-  const normalizedChapterText = normalizeMathDelimiters(canonicalChapterText);
-  const chapterText = normalizedChapterText.replace(/^(---\r?\n[\s\S]*?\nstatus:\s*draft\s*\n)/, "$1draft: true\n");
-  const diagramSource = resolve(contentRoot, item.diagram);
-  const diagramText = await readFile(diagramSource, "utf8");
-
-  const desktopSource = resolve(assetDir, "diagram-desktop.mmd");
-  const mobileSource = resolve(assetDir, "diagram-mobile.mmd");
-  const desktopSvg = resolve(assetDir, "diagram-desktop.svg");
-  const mobileSvg = resolve(assetDir, "diagram-mobile.svg");
-
-  await writeFile(desktopSource, diagramText, "utf8");
-  const mobileText = diagramText.replace(/^flowchart\s+LR\s*$/m, "flowchart TB");
-  if (mobileText === diagramText) {
-    throw new Error(`Could not derive mobile direction for ${item.lang}; expected flowchart LR.`);
-  }
-  await writeFile(mobileSource, mobileText, "utf8");
-
-  await execFileAsync("mmdc", ["-i", desktopSource, "-o", desktopSvg, "-b", "transparent"]);
-  await execFileAsync("mmdc", ["-i", mobileSource, "-o", mobileSvg, "-b", "transparent"]);
-
-  const alt = item.lang === "es"
-    ? "Diagrama con seis nodos de proceso o entrada: estado del sistema y condiciones relevantes iniciales; espacio de transformaciones accesibles; transformación realizada; estado sucesor del sistema; nuevas condiciones relevantes; y siguiente espacio de transformaciones accesibles. Una flecha continua conecta el estado inicial con la evaluación del espacio accesible. Una flecha discontinua indica que una transformación accesible puede realizarse o no. Si se realiza, conduce al estado sucesor. El siguiente espacio se evalúa a partir del estado sucesor y, de forma independiente, de las nuevas condiciones relevantes. Una conexión no direccional y etiquetada vincula el espacio accesible con una nota que distingue accesibilidad, realización, trayectoria, resultado y valor. Las flechas representan relaciones analíticas, no una ley causal universal."
-    : "A diagram with six process or input nodes: initial system state and relevant conditions; accessible transformation space; realised transformation; successor system state; next relevant conditions; and next accessible transformation space. A solid arrow connects the initial state to the evaluation of the accessible space. A dashed arrow indicates that an accessible transformation may or may not be realised. If realised, it leads to the successor state. The next space is evaluated from the successor state and, independently, from the next relevant conditions. A non-directional labelled connector links the accessible space to a note distinguishing accessibility, realisation, trajectory, outcome and value. The arrows represent analytical relationships, not a universal causal law.";
-  const caption = item.lang === "es"
-    ? "El espacio de transformaciones accesibles se evalúa a partir del estado del sistema y de las condiciones relevantes. Una transformación accesible puede realizarse o no; si se realiza, conduce a un estado sucesor. El siguiente espacio accesible se evalúa considerando tanto ese estado como las nuevas condiciones relevantes."
-    : "The accessible transformation space is evaluated from the system state and relevant conditions. An accessible transformation may or may not be realised; if it is, it leads to a successor state. The next accessible space is evaluated from both that state and the next relevant conditions.";
-  const figure = `
-\n\n<figure class="poc-diagram">\n  <picture>\n    <source media="(max-width: 700px)" srcset="/diagrams/${item.lang}/diagram-mobile.svg" />\n    <img src="/diagrams/${item.lang}/diagram-desktop.svg" alt="${alt}" />\n  </picture>\n  <figcaption>${caption}</figcaption>\n</figure>\n`;
-
-  const target = resolve(pageDir, "chapter-03.md");
-  await writeFile(target, chapterText + figure, "utf8");
+for (const chapter of chapters) {
+  const source = await readFile(resolve(contentRoot, chapter.source), "utf8");
+  let markdown = addDraftFlag(normalizeMathDelimiters(source));
+  markdown = await rewriteChapterLinks(markdown, chapter);
+  const frontMatter = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);
+  if (!frontMatter) throw new Error("Missing front matter in " + chapter.source);
+  const notice = chapter.lang === "es"
+    ? "\n:::caution[PREVIEW EDITORIAL PRIVADA — NO PUBLICADA]\nEsta es una vista local y temporal de trabajo. No constituye una publicación del libro.\n:::\n"
+    : "\n:::caution[PRIVATE EDITORIAL PREVIEW — NOT PUBLISHED]\nThis is a temporary local working preview. It is not a publication of the book.\n:::\n";
+  const figures = [];
+  for (const id of chapter.diagrams) figures.push(await renderDiagram(id, chapter.lang));
+  const body = markdown.slice(frontMatter[0].length);
+  const chapterNumber = Number(chapter.slug.slice(-2));
+  const previous = chapters.find((x) => x.lang === chapter.lang && x.slug === "chapter-0" + (chapterNumber - 1));
+  const next = chapters.find((x) => x.lang === chapter.lang && x.slug === "chapter-0" + (chapterNumber + 1));
+  const nav = [];
+  if (previous) nav.push('[← ' + (chapter.lang === "es" ? "Capítulo anterior" : "Previous chapter") + '](/' + chapter.lang + '/' + previous.slug + '/)');
+  if (next) nav.push('[' + (chapter.lang === "es" ? "Capítulo siguiente" : "Next chapter") + ' →](/' + chapter.lang + '/' + next.slug + '/)');
+  const figureBlock = figures.length ? "\n\n" + figures.join("\n\n") + "\n" : "";
+  const navBlock = nav.length ? "\n\n---\n\n" + nav.join(" · ") + "\n" : "";
+  const page = frontMatter[0] + notice + body + figureBlock + navBlock;
+  await mkdir(resolve(outputRoot, chapter.lang), { recursive: true });
+  await writeFile(resolve(outputRoot, chapter.lang, chapter.slug + ".md"), page, "utf8");
 }
 
-for (const item of sources) {
-  const title = item.lang === "es" ? "Vista previa de aprendizaje" : "Learning preview";
-  const linkLabel = item.lang === "es" ? "Abrir el capítulo 3" : "Open Chapter 3";
-  const landing = `---
-title: "${title}"
----
-
-# Transformational Value — Chapter 3 PoC
-
-This is a local, non-production technical preview for the bilingual Chapter 3 publishing PoC.
-
-[${linkLabel}](./chapter-03/)
-`;
-  await writeFile(resolve(outputRoot, item.lang, "index.md"), landing, "utf8");
+for (const lang of ["es", "en"]) {
+  const landing = lang === "es"
+    ? '---\ntitle: "Vista previa de aprendizaje"\n---\n\n# TRANSFORMATIONAL VALUE — Vista previa de los capítulos 1–3\n\n:::caution[PREVIEW EDITORIAL PRIVADA — NO PUBLICADA]\nVista local y temporal. Los manuscritos canónicos siguen en GitHub; esta preview no es una edición pública.\n:::\n\nEsta preview reúne los tres primeros capítulos en español e inglés para evaluar la lectura secuencial, la navegación bilingüe y los recursos enlazados.\n\n- [1. Pensar en sistemas](./chapter-01/)\n- [2. La transformación como capacidad del sistema](./chapter-02/)\n- [3. El espacio de transformaciones accesibles](./chapter-03/)\n'
+    : '---\ntitle: "Learning preview"\n---\n\n# TRANSFORMATIONAL VALUE — Chapters 1–3 preview\n\n:::caution[PRIVATE EDITORIAL PREVIEW — NOT PUBLISHED]\nTemporary local preview. Canonical manuscripts remain in GitHub; this is not a public edition.\n:::\n\nThis preview brings together the first three chapters in Spanish and English to assess sequential reading, bilingual navigation and linked resources.\n\n- [1. Thinking in Systems](./chapter-01/)\n- [2. Transformation as a System Capability](./chapter-02/)\n- [3. The Space of Accessible Transformations](./chapter-03/)\n';
+  await writeFile(resolve(outputRoot, lang, "index.md"), landing, "utf8");
 }
-console.log("Prepared paired bilingual Chapter 3 pages and responsive diagram variants.");
+
+console.log("Prepared six paired chapter pages (TV-CH-01–03), their linked Markdown resources and the existing bilingual diagram assets.");
