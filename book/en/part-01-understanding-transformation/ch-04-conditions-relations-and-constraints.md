@@ -120,7 +120,7 @@ For each dependency, consider:
 4. **Consequence of its absence:** which part of the accessibility criterion would no longer be satisfied if it were unavailable.
 5. **Alternatives:** whether it can be substituted, avoided or provided through another configuration or procedure.
 
-A dependency is not necessarily a blockage or a necessary condition in every case. Its indispensable character can be justified only after examining the alternatives within the declared scope. Nor is it enough to draw a connection between two components: we must specify what is exchanged or contributed, under what conditions and why that contribution matters to the transformation.
+The canonical definition of the term remains in the glossary; the analysis here concerns its role in the particular case. A dependency is not necessarily a blockage or a necessary condition in every case. [TV-TERM-008] Its indispensable character can be justified only after examining the alternatives within the declared scope. Nor is it enough to draw a connection between two components: we must specify what is exchanged or contributed, under what conditions and why that contribution matters to the transformation.
 
 ### Example: remote inspection of a pipe section
 
