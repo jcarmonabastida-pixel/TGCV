@@ -17,13 +17,13 @@ from c10s_synthetic_components import (
 )
 from c10s_direct_zt_pipeline import (
     DirectZTAccessibilityPairResult, DirectZTClusterAssignment,
-    DirectZTDeploymentGenerationConfig, DirectZTDesignContract,
+    DirectZTDeploymentGenerationConfig, DirectZTDesignContract, DirectZTRandomizationConfig,
     DirectZTReachPotential, DirectZTStructuralPotential,
     DirectZTTrajectoryGenerationConfig, DirectZTTrajectoryPotential,
     build_direct_zt_potential_key, build_direct_zt_post_structural_snapshot,
     evaluate_direct_zt_accessibility_pair, evaluate_direct_zt_reach,
     evaluate_direct_zt_structural_potential, evaluate_direct_zt_trajectory,
-    generate_direct_zt_deployment_cluster_potentials,
+    generate_direct_zt_deployment_cluster_potentials, generate_direct_zt_cluster_assignments,
 )
 from c10s_direct_zt_dgp_sources import (
     DirectZTSourceConfiguration, DirectZTSourceMaterialization,
@@ -311,6 +311,34 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         world, plan.interval_grid, materialization, roster_build,
         accessibility_pairs, structural, reach, trajectories, deployment,
         histories, truth, attribution,
+    )
+
+
+def materialize_direct_zt_assignments(
+    *,
+    experiment: DirectZTExperimentRun,
+    randomization_config: DirectZTRandomizationConfig,
+    seed_material: str,
+    issuer_hmac_keys: Mapping[str, bytes],
+    verification_time: datetime,
+) -> tuple[DirectZTClusterAssignment, ...]:
+    """Explicit assignment boundary using the source-derived, authenticated roster.
+
+    This operation draws cluster assignments. It must only be invoked after
+    the applicable scientific-execution authorization and pre-dispatch gates.
+    The potential-chain runner never calls it.
+    """
+    if verification_time.tzinfo is None:
+        raise ContractError("direct Z_T assignment verification time must be timezone-aware")
+    return generate_direct_zt_cluster_assignments(
+        config=randomization_config,
+        cluster_roster=experiment.roster_build.roster,
+        seed_material=seed_material,
+        isolation_evidence_by_ref=dict(experiment.roster_build.evidence_by_ref),
+        trusted_isolation_issuers=dict(experiment.roster_build.trusted_issuers),
+        issuer_hmac_keys=dict(issuer_hmac_keys),
+        isolation_verification_time=verification_time,
+        dgp_graph_manifest=experiment.source_materialization.graph,
     )
 
 
