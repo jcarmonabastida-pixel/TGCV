@@ -14,7 +14,8 @@ from typing import Literal, Mapping
 from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
 from c10s_direct_zt_pipeline import (
     PTAU_BASELINE_CONDITION_IDS, DirectZTClusterRosterManifest,
-    DirectZTInterferenceCluster, generate_direct_zt_deployment_cluster_potentials,
+    DirectZTInterferenceCluster, DirectZTArmEntitlementEvidence,
+    generate_direct_zt_deployment_cluster_potentials,
 )
 from c10s_direct_zt_isolation_evidence import (
     DGP_GRAPH_SCHEMA,
@@ -449,6 +450,8 @@ def materialize_direct_zt_sources(
 class DirectZTRosterBuildResult:
     roster: DirectZTClusterRosterManifest
     evidence_by_ref: Mapping[str, bytes]
+    k7_evidence_by_ref: Mapping[str, bytes]
+    k7_by_cluster_arm: Mapping[tuple[str, int], DirectZTArmEntitlementEvidence]
     trusted_issuers: Mapping[str, frozenset[str]]
     verification_report: object
 
@@ -520,6 +523,8 @@ def build_direct_zt_cluster_roster(
     graph = materialization.graph
     partition = materialization.partition
     evidence_by_ref: dict[str, bytes] = {}
+    k7_evidence_by_ref: dict[str, bytes] = {}
+    k7_by_cluster_arm: dict[tuple[str, int], DirectZTArmEntitlementEvidence] = {}
     clusters: list[DirectZTInterferenceCluster] = []
     cluster_ids = tuple(
         f"C10S-DIRECT-ZT-{index:06d}"
@@ -565,6 +570,45 @@ def build_direct_zt_cluster_roster(
             )
             evidence_by_ref[singleton_ref] = singleton_raw
             singleton_sha = hashlib.sha256(singleton_raw).hexdigest()
+        registry_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster_id}:k7-registry"
+        for arm in (0, 1):
+            token_id = (
+                f"TOKEN:{materialization.design_id}:{cluster_id}:TAU-FOCAL"
+                if arm == 1 else None
+            )
+            k7_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster_id}:k7-arm-{arm}"
+            k7_raw = _signed_source_evidence(
+                ref=k7_ref, issuer_id=issuer_id,
+                evidence_type="K7_ENTITLEMENT_REGISTRY",
+                subject_id=cluster_id, issued_at=issued_at, valid_until=valid_until,
+                claims=(("ENTITLEMENT_ABSENCE_CONFIRMED",) if arm == 0 else
+                        ("SCOPED_CLAIM_ENTITLEMENT_VALID", "NON_TRANSFERABLE", "RESOURCE_NEUTRAL")),
+                service_unit_ids=members, opportunity_id=opportunity_id,
+                resource_ids=(), resource_manifest_sha256=derived.resource_manifest_sha256,
+                issuer_hmac_key=issuer_hmac_key,
+            )
+            k7_evidence_by_ref[k7_ref] = k7_raw
+            k7_by_cluster_arm[(cluster_id, arm)] = DirectZTArmEntitlementEvidence(
+                design_id=materialization.design_id,
+                design_version=materialization.design_version,
+                interference_cluster_id=cluster_id,
+                transformation_id="TAU-FOCAL",
+                potential_arm=arm,
+                opportunity_id=opportunity_id,
+                opportunity_owner_cluster_id=cluster_id,
+                status="ABSENT_CONFIRMED" if arm == 0 else "PRESENT_VALID",
+                registry_complete=True,
+                registry_snapshot_ref=registry_ref,
+                evidence_ref=k7_ref,
+                evidence_sha256=hashlib.sha256(k7_raw).hexdigest(),
+                token_id=token_id,
+                preexisting_opportunity=True,
+                scope_matches=True if arm == 1 else None,
+                token_not_expired=True if arm == 1 else None,
+                issuer_authorized=True if arm == 1 else None,
+                claim_only_scope=True if arm == 1 else None,
+                non_transferable=True if arm == 1 else None,
+            )
         clusters.append(DirectZTInterferenceCluster(
             interference_cluster_id=cluster_id,
             member_service_unit_ids=members,
@@ -619,4 +663,13 @@ def build_direct_zt_cluster_roster(
     )
     if report.status != "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED":
         raise ContractError("direct Z_T roster evidence verification did not establish the derived partition")
-    return DirectZTRosterBuildResult(roster, evidence_by_ref, trusted_issuers, report)
+    for (cluster in roster.clusters):
+        for arm in (0, 1):
+            k7_by_cluster_arm[(cluster.interference_cluster_id, arm)].validate(
+                # K7 is generated from the same frozen design identity as the roster.
+                _direct_zt_design_from_roster(roster), cluster.interference_cluster_id, arm,
+            )
+    return DirectZTRosterBuildResult(
+        roster, evidence_by_ref, k7_evidence_by_ref, k7_by_cluster_arm,
+        trusted_issuers, report,
+    )
