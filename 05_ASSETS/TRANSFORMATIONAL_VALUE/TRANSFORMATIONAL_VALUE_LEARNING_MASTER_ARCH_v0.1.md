@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -800,3 +800,19 @@ The owner-authorised scope in §22 is amended to cover a single integrated previ
 
 ### v1.1 — 2026-12-01
 - Expands the owner-authorised local preview scope to the integrated bilingual Chapters 1–3 experience, explicitly reusing the existing preview scaffold and chapter assets.
+
+
+## 25. Detailed contents structural review — decisions SR-01 and SR-02
+
+The detailed table of contents remains a proposal under structural review. On 2026-12-01, the owner resolved the first two of its ten structural questions:
+
+- **SR-01 — Part I depth:** retain six chapters; do not add a standalone chapter devoted exclusively to TGCV. Integrate relevant TGCV concepts, models and selected evidence in the appropriate conceptual chapters, including evidence in §3.8, with links to detailed research notes and records.
+- **SR-02 — TGCV technical depth:** use three levels: (1) accessible but technically precise conceptual explanation in the main narrative, with concise notation where useful; (2) mathematical/formal advanced sections within relevant chapters; and (3) linked specialist technical and research resources for extensive derivations, computational detail, algorithms, experimental procedures, results and limitations.
+
+These decisions do not imply scientific validation of formal or empirical claims. The epistemic status of definitions, formal propositions, computational demonstrations, hypotheses and empirical findings must remain explicit.
+
+Questions 3–10 remain open. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by these decisions alone. Continue the ten-question structural review, then verify dependencies and content gaps before stabilising the chapter-level structure.
+
+### Version history
+
+- **v1.2 — 2026-12-01:** Records structural review decisions SR-01 and SR-02 and confirms that questions 3–10 remain open.
