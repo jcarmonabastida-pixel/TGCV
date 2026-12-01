@@ -326,3 +326,23 @@ Detailed verification is recorded in [TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.
 - Chapter 1 already introduces the water-network case, actors, capabilities, resources, dependencies, constraints, interfaces and system boundaries. Chapter 4 must deepen the analysis of conditions affecting candidate transformations rather than repeat those introductions.
 
 Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** pending author approval of the Chapter 1/Chapter 4 boundary, full-text consultation of relevant INCOSE passages if detailed claims are needed, and final decisions on the exercise and any new focused figure.
+
+
+## 11. Approved editorial boundary with Chapter 1
+
+**Author decision: APPROVED — 2026-12-01.**
+
+Chapter 4 retains the nine sections defined in the approved Detailed TOC. The Chapter 1/Chapter 4 boundary is now explicit:
+
+- **Chapter 1 introduces** systems-thinking vocabulary and the initial understanding of system boundaries, actors, resources, capabilities, dependencies, constraints, interfaces, coordination and the illustrative water-network example.
+- **Chapter 4 analyses** how conditions, dependencies, constraints and combinations affect the accessibility of a specified candidate transformation in a defined system context.
+- Chapter 4 must not repeat introductory definitions or re-teach the water-network example. It may refer back to Chapter 1 and TV-DIA-002 where useful.
+- Chapter 4 examines whether relevant conditions are enabling, necessary, limiting, conflicting, uncertain or not yet identified. These are analytical descriptions for a candidate transformation and context, not a new TGCV ontology.
+- Multiple conditions may combine, conflict or change. The chapter may analyse those interactions without asserting universal rules or assuming that a change in one condition necessarily changes accessibility.
+- Examples must distinguish **accessible**, **not accessible under the specified conditions**, and **not identified with the available information**. Absence of evidence must not be presented as evidence of impossibility.
+- Chapter 4 stops before sequence, reachability and trajectory analysis. Those topics belong to Chapter 5.
+- The chapter-end application exercise must require analysis of a candidate transformation and its conditions/dependencies/constraints, not merely component identification in the Chapter 1 water-network figure.
+
+**TOC treatment:** no section titles or chapter structure are changed by this decision. The decision refines the instructional purpose and claim boundaries of the existing nine sections.
+
+**Status:** editorial boundary approved; Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** until the remaining source and asset readiness checks are resolved.
