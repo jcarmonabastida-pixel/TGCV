@@ -45,6 +45,20 @@ jobs:
           set -o pipefail
           npm run build 2>&1 | tee "$RUNNER_TEMP/learning-preview-build.log"
 
+      - name: Install browser verification dependency
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium for browser verification
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify rendered bilingual navigation and references
+        run: |
+          set -eu
+          npm run preview -- --host 127.0.0.1 > "$RUNNER_TEMP/learning-preview-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node scripts/verify-browser-preview.mjs
+
       - name: Reject duplicate content IDs
         run: |
           if grep -F "Duplicate id" "$RUNNER_TEMP/learning-preview-build.log"; then
