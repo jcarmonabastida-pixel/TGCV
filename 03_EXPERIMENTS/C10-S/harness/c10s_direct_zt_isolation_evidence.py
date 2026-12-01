@@ -402,6 +402,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
         raise ContractError("DGP graph partition is unresolved; assignment must fail closed")
     if (dgp_graph_manifest.world_id != roster.world_id
             or dgp_graph_manifest.world_version != roster.world_version
+            or dgp_graph_manifest.dgp_id != roster.dgp_id
+            or dgp_graph_manifest.dgp_version != roster.dgp_version
             or dgp_graph_manifest.service_unit_ids != roster.service_unit_ids
             or dgp_graph_manifest.q_x_support_sha256 != roster.q_x_support_sha256):
         raise ContractError("DGP graph world identity or q_X support does not match the cluster roster")
