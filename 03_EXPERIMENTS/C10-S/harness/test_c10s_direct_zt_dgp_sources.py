@@ -69,7 +69,8 @@ class DirectZTDGPSourceTests(unittest.TestCase):
             )
         return DirectZTSourceConfiguration(
             design_id="DIRECT-ZT-001", design_version="001", universe_version="U-TAU-001",
-            dgp_id="DGP-1", dgp_version="001",
+            dgp_id="DIRECT-ZT-DGP-001", dgp_version="001",
+            source_world_dgp_id="DGP-1", source_world_dgp_version="001",
             declared_at="2025-12-01T00:00:00Z",
             randomization_at="2026-01-02T00:00:00Z",
             interference_window_start="2026-01-03T00:00:00Z",
@@ -175,7 +176,8 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         config = DirectZTSourceConfiguration(
             design_id="DIRECT-ZT-REAL-WORLD-BINDING-TEST",
             design_version="001", universe_version="U-TAU-001",
-            dgp_id=world.dgp_id, dgp_version=world.dgp_version,
+            dgp_id="C10S-DIRECT-ZT-DGP-001", dgp_version="001",
+            source_world_dgp_id=world.dgp_id, source_world_dgp_version=world.dgp_version,
             declared_at="2025-12-01T00:00:00Z",
             randomization_at="2026-01-02T00:00:00Z",
             interference_window_start="2026-01-03T00:00:00Z",
@@ -234,7 +236,9 @@ class DirectZTDGPSourceTests(unittest.TestCase):
         )
         config = self.config()
         config = DirectZTSourceConfiguration(
-            config.design_id, config.design_version, config.universe_version, config.dgp_id, config.dgp_version,
+            config.design_id, config.design_version, config.universe_version,
+            config.dgp_id, config.dgp_version,
+            config.source_world_dgp_id, config.source_world_dgp_version,
             config.declared_at, config.randomization_at, config.interference_window_start,
             config.interference_window_end, (malformed,) + config.unit_sources[1:],
             config.opportunities, config.resources, config.transmissions, config.routes, config.coverage,
