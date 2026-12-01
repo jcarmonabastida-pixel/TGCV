@@ -743,7 +743,7 @@ During the replay audit, a pre-existing workflow discrepancy was found: the prim
 
 ### 13.5 Final technical validation
 
-GitHub Actions run [46736864983](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46736864983), commit `6441eeb78f86d78e6aae31ce2a903f49c7d5aa7d`, completed successfully:
+GitHub Actions run [46737219363](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46736864983), commit `1427aab21a55cee6ae55c15025fb8116ff067a38`, completed successfully:
 
 - exact source closure and compilation: PASS;
 - primary: **438 tests passed**;
@@ -753,8 +753,8 @@ GitHub Actions run [46736864983](https://github.com/jcarmonabastida-pixel/TGCV/a
 - execution payload and materialization manifest: uploaded.
 
 Artifact identities:
-- payload artifact `15533999371`, digest `sha256:2abf037dd95d10e09036a04fd6c50f62ae5453e1ba19971e6d143c28267cb509`;
-- manifest artifact `15536805314`, digest `sha256:f1ed073b5581e317b4299b918edcc4909649976547bc3d8bd7bb24cdd79fd532`.
+- payload artifact `15535673221`, digest `sha256:71fb0c3060b7f8e0a6a081ab4e99555c27b0bafc90a2f846d8a0890379006339`;
+- manifest artifact `15536417487`, digest `sha256:c8fe677b6eb853171bbfdf3bcbe4864c5b726364c421ac187149f6f0ddcbbb14`.
 
 The suite used synthetic software fixtures. It generated a fixture roster and a fixture assignment to exercise the observed-data boundary; it did **not** generate a scientific roster, scientific assignment bank, calibrated DGP data, confirmatory outcomes or scientific execution.
 
