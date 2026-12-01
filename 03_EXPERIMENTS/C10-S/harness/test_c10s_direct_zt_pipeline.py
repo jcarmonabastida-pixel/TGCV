@@ -50,6 +50,7 @@ class DirectZTPipelineTests(unittest.TestCase):
                 status=status, registry_complete=True,
                 registry_snapshot_ref=f"REGISTRY-Z{arm}",
                 evidence_ref=f"K7-EVIDENCE-Z{arm}",
+                evidence_sha256="c" * 64,
                 token_id="TOKEN-1" if status == "PRESENT_VALID" else None,
                 preexisting_opportunity=True,
                 scope_matches=True if status == "PRESENT_VALID" else None,

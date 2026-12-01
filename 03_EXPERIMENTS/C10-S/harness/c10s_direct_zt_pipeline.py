@@ -106,6 +106,29 @@ class DirectZTConditionEvidence:
 
 
 @dataclass(frozen=True)
+class DirectZTConditionState:
+    transformation_id: str
+    condition_id: str
+    state: Literal[0, 1, "?"]
+    evidence_ref: str
+    evidence_sha256: str
+    opportunity_id: str | None = None
+
+    def validate(self) -> None:
+        if not self.transformation_id or not self.condition_id or not self.evidence_ref:
+            raise ContractError("direct Z_T condition state requires transformation and evidence identity")
+        if type(self.state) is bool or self.state not in (0, 1, "?"):
+            raise ContractError("direct Z_T condition state must be 0, 1 or unresolved")
+        if not _is_sha256(self.evidence_sha256):
+            raise ContractError("direct Z_T condition evidence requires a lowercase SHA-256 digest")
+        if self.condition_id == "K7":
+            if not self.opportunity_id:
+                raise ContractError("K7 condition state must retain its pre-existing opportunity identity")
+        elif self.opportunity_id is not None:
+            raise ContractError("only K7 may carry a deployment opportunity identity")
+
+
+@dataclass(frozen=True)
 class DirectZTArmEntitlementEvidence:
     """Evidence-backed K7 projection; the assignment label is not a predicate input."""
 
@@ -120,6 +143,7 @@ class DirectZTArmEntitlementEvidence:
     registry_complete: bool
     registry_snapshot_ref: str
     evidence_ref: str
+    evidence_sha256: str
     token_id: str | None = None
     preexisting_opportunity: bool | None = None
     scope_matches: bool | None = None
@@ -144,6 +168,8 @@ class DirectZTArmEntitlementEvidence:
         if not all((self.transformation_id, self.opportunity_id,
                     self.registry_snapshot_ref, self.evidence_ref)):
             raise ContractError("K7 evidence requires transformation, opportunity and registry provenance")
+        if not _is_sha256(self.evidence_sha256):
+            raise ContractError("K7 evidence bundle requires a lowercase SHA-256 digest")
         if self.potential_arm != arm or arm not in (0, 1):
             raise ContractError("K7 evidence potential arm differs from requested counterfactual arm")
         if self.status not in ("PRESENT_VALID", "ABSENT_CONFIRMED", "PRESENT_INVALID", "UNKNOWN"):
@@ -208,6 +234,7 @@ class DirectZTAccessibilityResult:
     interference_cluster_id: str
     potential_arm: int
     predicate_results: tuple[DirectZTPredicateResult, ...]
+    condition_states: tuple[DirectZTConditionState, ...]
     t_acc: tuple[str, ...] | None
     unresolved_transformations: tuple[str, ...]
 
@@ -228,6 +255,27 @@ class DirectZTAccessibilityResult:
             raise ContractError("P_tau results must cover the exact bounded U_tau")
         for row in self.predicate_results:
             row.validate()
+        condition_map = {
+            (row.transformation_id, row.condition_id): row
+            for row in self.condition_states
+        }
+        expected_conditions = {
+            (transformation_id, condition_id)
+            for transformation_id in design.u_tau
+            for condition_id in (*PTAU_BASELINE_CONDITION_IDS, "K7")
+        }
+        if len(condition_map) != len(self.condition_states) or set(condition_map) != expected_conditions:
+            raise ContractError("direct Z_T result must retain every K1-K7 condition leaf exactly once")
+        for row in self.condition_states:
+            row.validate()
+        for transformation_id, predicate in results.items():
+            states = [
+                condition_map[(transformation_id, condition_id)].state
+                for condition_id in (*PTAU_BASELINE_CONDITION_IDS, "K7")
+            ]
+            expected_state = 0 if 0 in states else (None if "?" in states else 1)
+            if predicate.predicate_state != expected_state:
+                raise ContractError("aggregate P_tau state differs from its retained K1-K7 condition leaves")
         unresolved = tuple(sorted(
             row.transformation_id for row in self.predicate_results
             if row.status == "UNRESOLVED"
@@ -262,6 +310,7 @@ def evaluate_direct_zt_accessibility(
     if set(entitlement_evidence_by_transformation) != set(design.u_tau):
         raise ContractError("K7 entitlement evidence must cover the exact bounded U_tau")
     results = []
+    condition_states = []
     for transformation_id in design.u_tau:
         rows = evidence_by_transformation[transformation_id]
         mapping = {row.condition_id: row for row in rows}
@@ -273,6 +322,16 @@ def evaluate_direct_zt_accessibility(
         entitlement.validate(design, interference_cluster_id, potential_arm)
         if entitlement.transformation_id != transformation_id:
             raise ContractError("K7 entitlement transformation identity differs from U_tau member")
+        for key in PTAU_BASELINE_CONDITION_IDS:
+            row = mapping[key]
+            condition_states.append(DirectZTConditionState(
+                transformation_id, key, row.state, row.source_ref, row.source_sha256,
+            ))
+        condition_states.append(DirectZTConditionState(
+            transformation_id, "K7", entitlement.k7_state,
+            entitlement.evidence_ref, entitlement.evidence_sha256,
+            entitlement.opportunity_id,
+        ))
         states = [mapping[key].state for key in PTAU_BASELINE_CONDITION_IDS]
         states.append(entitlement.k7_state)
         refs = tuple(mapping[key].source_ref for key in PTAU_BASELINE_CONDITION_IDS) + (
@@ -295,7 +354,7 @@ def evaluate_direct_zt_accessibility(
     ))
     result = DirectZTAccessibilityResult(
         design.design_id, design.design_version, design.universe_version,
-        interference_cluster_id, potential_arm, tuple(results),
+        interference_cluster_id, potential_arm, tuple(results), tuple(condition_states),
         None if unresolved else tuple(sorted(
             row.transformation_id for row in results if row.predicate_state == 1
         )),
@@ -323,6 +382,24 @@ class DirectZTAccessibilityPairResult:
             raise ContractError("Z_T=0 accessibility result has the wrong cluster/arm identity")
         if (self.z_t1.interference_cluster_id, self.z_t1.potential_arm) != (self.interference_cluster_id, 1):
             raise ContractError("Z_T=1 accessibility result has the wrong cluster/arm identity")
+        left = {(row.transformation_id, row.condition_id): row for row in self.z_t0.condition_states}
+        right = {(row.transformation_id, row.condition_id): row for row in self.z_t1.condition_states}
+        for transformation_id in design.u_tau:
+            for condition_id in PTAU_BASELINE_CONDITION_IDS:
+                a = left[(transformation_id, condition_id)]
+                b = right[(transformation_id, condition_id)]
+                if (a.state, a.evidence_ref, a.evidence_sha256) != (
+                    b.state, b.evidence_ref, b.evidence_sha256
+                ):
+                    raise ContractError("K1-K6 evidence must be byte-identical across paired Z_T arms")
+                if a.state != 1:
+                    raise ContractError("primary q_X support requires K1-K6 established TRUE")
+            k7_control = left[(transformation_id, "K7")]
+            k7_treatment = right[(transformation_id, "K7")]
+            if (k7_control.state, k7_treatment.state) != (0, 1):
+                raise ContractError("isolated direct Z_T intervention must change only K7 from 0 to 1")
+            if k7_control.opportunity_id != k7_treatment.opportunity_id:
+                raise ContractError("paired K7 leaves must refer to the same pre-existing opportunity")
 
     @property
     def delta_t_acc(self) -> tuple[tuple[str, ...], tuple[str, ...]] | None:

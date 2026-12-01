@@ -648,14 +648,14 @@ def generate_direct_zt_event_history_potentials(
             deployment_outcome=deployment,
         )
         spec = EventHistoryGenerationSpec(
-            history_id=f"{config.run_id}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
+            history_id=f"{config.run_id}:{deployment.design_id}:{deployment.design_version}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
             history_version=config.history_version,
             run_id=config.run_id,
             world_id=world.world_id,
             world_version=world.world_version,
             dgp_version=world.dgp_version,
             unit_id=unit_id,
-            potential_id=f"{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
+            potential_id=f"{deployment.design_id}:{deployment.design_version}:{cluster_id}:{unit_id}:Z_T{z_t}:R:{common_r}",
             adjudication_rules_version=config.adjudication_rules_version,
             support_start=config.support_start,
             support_end=config.support_end,
