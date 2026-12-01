@@ -405,7 +405,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed_material)).hexdigest(),
             cluster_roster_sha256=self.roster.cluster_roster_sha256,
             probability_by_cluster=((self.CLUSTER_ID, 0.5),),
-            stratum_by_cluster=((self.CLUSTER_ID, "STRATUM-E2E"),),
+            stratum_by_cluster=((self.CLUSTER_ID, "UNSTRATIFIED"),),
         )
         assignments = generate_direct_zt_cluster_assignments(
             config=randomization, cluster_roster=self.roster,
@@ -456,10 +456,10 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             estimate.input_boundary,
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
         )
-        self.assertEqual(
-            estimate.variance_status,
-            "NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN",
-        )
+        self.assertEqual(estimate.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
+        self.assertEqual(estimate.inference_method, "HOEFFDING_TWO_SIDED_FINITE_SAMPLE")
+        self.assertLessEqual(estimate.ci_lower, estimate.theta_t_hat)
+        self.assertGreaterEqual(estimate.ci_upper, estimate.theta_t_hat)
 
     def test_no_common_attempt_produces_zero_vcont_effect_not_forced_success(self):
         scenario = self._build_scenario(
