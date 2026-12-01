@@ -46,17 +46,9 @@ No numerical population size, sample size, number of assignment replicates or st
 
 ### 3.1 Primary assignment mechanism
 
-Recommended primary design: independent Bernoulli assignment at the isolated service-instance level with:
+Candidate primary design (not frozen): independent Bernoulli assignment at the final approved randomization/interference unit, with known `0<p_i<1` for every unit with positive target mass. Symmetric `p_i=0.5` remains a candidate only; the final unit, strata, probabilities, replicate structure and variance procedure must be frozen together before calibration.
 
-`P(Z_T,i=1 | H_i)=p_i=0.5`
-
-for every eligible unit with positive target mass.
-
-The 1/2 allocation:
-- gives equal assignment probability and straightforward positivity;
-- avoids treatment allocation depending on outcomes or post-treatment variables;
-- is efficient under symmetric binary treatment costs/variance assumptions;
-- preserves a simple Horvitz–Thompson estimator.
+If a symmetric 1/2 allocation is ultimately selected, it gives equal assignment probability and straightforward positivity. It is not selected at this stage. Any approved probabilities must be fixed independently of outcomes and post-treatment variables; the Horvitz–Thompson estimator uses the exact frozen probabilities.
 
 If pre-treatment stratification is later shown necessary, freeze strata and probabilities before assignment and derive the estimator/variance from that exact design. Do not select strata after examining outcomes.
 
