@@ -7,10 +7,15 @@ never creates assignments, calibration data or scientific outcomes.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal, Sequence
+from datetime import datetime, timezone
+import hashlib, hmac, json
+from typing import Literal, Mapping
 
 from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
-from c10s_direct_zt_pipeline import PTAU_BASELINE_CONDITION_IDS
+from c10s_direct_zt_pipeline import (
+    PTAU_BASELINE_CONDITION_IDS, DirectZTClusterRosterManifest,
+    DirectZTInterferenceCluster,
+)
 from c10s_direct_zt_isolation_evidence import (
     DGP_GRAPH_SCHEMA,
     DGPInterferenceEdge,
@@ -18,7 +23,7 @@ from c10s_direct_zt_isolation_evidence import (
     DGPInterferenceNode,
     DGPInterferenceRoute,
     DGPInterferencePartition,
-    derive_dgp_interference_partition,
+    derive_dgp_interference_partition, verify_direct_zt_roster_isolation,
 )
 
 _RESOURCE_NODE_TYPES = frozenset({
@@ -353,3 +358,179 @@ def materialize_direct_zt_sources(
         raise ContractError("DGP-derived interference partition is unresolved; direct Z_T roster cannot be built")
     result.validate(world)
     return result
+
+
+@dataclass(frozen=True)
+class DirectZTRosterBuildResult:
+    roster: DirectZTClusterRosterManifest
+    evidence_by_ref: Mapping[str, bytes]
+    trusted_issuers: Mapping[str, frozenset[str]]
+    verification_report: object
+
+
+def _signed_source_evidence(
+    *, ref: str, issuer_id: str, evidence_type: str, subject_id: str,
+    issued_at: str, valid_until: str, claims: tuple[str, ...],
+    service_unit_ids: tuple[str, ...], opportunity_id: str | None,
+    resource_ids: tuple[str, ...], resource_manifest_sha256: str,
+    interference_cluster_ids: tuple[str, ...] = (),
+    q_x_support_sha256: str | None = None,
+    dgp_graph_manifest_sha256: str | None = None,
+    issuer_hmac_key: bytes,
+) -> bytes:
+    doc = {
+        "schema": "TGCV-C10S-ISOLATION-EVIDENCE-v2",
+        "issuer_id": issuer_id, "evidence_type": evidence_type,
+        "subject_id": subject_id, "issued_at": issued_at,
+        "valid_until": valid_until, "claims": list(claims),
+        "service_unit_ids": list(service_unit_ids),
+        "opportunity_id": opportunity_id, "resource_ids": list(resource_ids),
+        "resource_manifest_sha256": resource_manifest_sha256,
+        "interference_cluster_ids": list(interference_cluster_ids),
+        "q_x_support_sha256": q_x_support_sha256,
+        "dgp_graph_manifest_sha256": dgp_graph_manifest_sha256,
+    }
+    payload = json.dumps(doc, sort_keys=True, separators=(",", ":"),
+                         ensure_ascii=False, allow_nan=False).encode("utf-8")
+    doc["signature_hmac_sha256"] = hmac.new(
+        issuer_hmac_key, payload, hashlib.sha256,
+    ).hexdigest()
+    return json.dumps(doc, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def build_direct_zt_cluster_roster(
+    world: SyntheticWorldBundle,
+    materialization: DirectZTSourceMaterialization,
+    *,
+    issuer_id: str,
+    issuer_hmac_key: bytes,
+    issued_at: str,
+    valid_until: str,
+    as_of: datetime,
+) -> DirectZTRosterBuildResult:
+    """Create and authenticate a roster exclusively from the derived U_G partition.
+
+    The issuer key is an explicit trusted-channel input and is never embedded
+    in the returned evidence or materialization. No assignment is generated.
+    """
+    materialization.validate(world)
+    if not issuer_id or not isinstance(issuer_hmac_key, bytes) or len(issuer_hmac_key) < 32:
+        raise ContractError("a trusted synthetic DGP issuer and >=32-byte external HMAC key are required")
+    if as_of.tzinfo is None:
+        raise ContractError("roster evidence verification time must be timezone-aware")
+    if not issued_at or not valid_until:
+        raise ContractError("roster evidence requires explicit issue and expiry times")
+    if not (issued_at <= as_of.isoformat().replace("+00:00", "Z") <= valid_until):
+        # Parse timestamps below as well; this lexical guard prevents absent bounds.
+        from datetime import datetime as _datetime
+        issued = _datetime.fromisoformat(issued_at.replace("Z", "+00:00"))
+        expires = _datetime.fromisoformat(valid_until.replace("Z", "+00:00"))
+        now = as_of.astimezone(timezone.utc)
+        if issued.tzinfo is None or expires.tzinfo is None or not (
+            issued.astimezone(timezone.utc) <= now <= expires.astimezone(timezone.utc)
+        ):
+            raise ContractError("roster evidence issue/expiry window does not contain verification time")
+    graph = materialization.graph
+    partition = materialization.partition
+    evidence_by_ref: dict[str, bytes] = {}
+    clusters: list[DirectZTInterferenceCluster] = []
+    cluster_ids = tuple(
+        f"C10S-DIRECT-ZT-{index:06d}"
+        for index, _ in enumerate(partition.clusters, start=1)
+    )
+    for index, derived in enumerate(partition.clusters):
+        cluster_id = cluster_ids[index]
+        members = derived.member_service_unit_ids
+        opportunity_id = derived.opportunity_id
+        membership_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster_id}:membership"
+        opportunity_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster_id}:opportunity"
+        membership_raw = _signed_source_evidence(
+            ref=membership_ref, issuer_id=issuer_id, evidence_type="CLUSTER_MEMBERSHIP",
+            subject_id=cluster_id, issued_at=issued_at, valid_until=valid_until,
+            claims=("MEMBERSHIP_COMPLETE",), service_unit_ids=members,
+            opportunity_id=opportunity_id, resource_ids=derived.resource_ids,
+            resource_manifest_sha256=derived.resource_manifest_sha256,
+            issuer_hmac_key=issuer_hmac_key,
+        )
+        opportunity_raw = _signed_source_evidence(
+            ref=opportunity_ref, issuer_id=issuer_id, evidence_type="DEPLOYMENT_OPPORTUNITY",
+            subject_id=cluster_id, issued_at=issued_at, valid_until=valid_until,
+            claims=("PREEXISTING_OPPORTUNITY", "OWNER_EXCLUSIVE_TO_CLUSTER"),
+            service_unit_ids=members, opportunity_id=opportunity_id,
+            resource_ids=derived.resource_ids,
+            resource_manifest_sha256=derived.resource_manifest_sha256,
+            issuer_hmac_key=issuer_hmac_key,
+        )
+        evidence_by_ref[membership_ref] = membership_raw
+        evidence_by_ref[opportunity_ref] = opportunity_raw
+        singleton_ref = None
+        singleton_sha = None
+        if len(members) == 1:
+            singleton_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster_id}:singleton"
+            singleton_raw = _signed_source_evidence(
+                ref=singleton_ref, issuer_id=issuer_id,
+                evidence_type="SINGLETON_NON_RIVALITY", subject_id=cluster_id,
+                issued_at=issued_at, valid_until=valid_until,
+                claims=("NON_RIVAL", "NO_SPILLOVER"), service_unit_ids=members,
+                opportunity_id=opportunity_id, resource_ids=derived.resource_ids,
+                resource_manifest_sha256=derived.resource_manifest_sha256,
+                issuer_hmac_key=issuer_hmac_key,
+            )
+            evidence_by_ref[singleton_ref] = singleton_raw
+            singleton_sha = hashlib.sha256(singleton_raw).hexdigest()
+        clusters.append(DirectZTInterferenceCluster(
+            interference_cluster_id=cluster_id,
+            member_service_unit_ids=members,
+            opportunity_id=opportunity_id,
+            opportunity_owner_cluster_id=cluster_id,
+            resource_manifest_sha256=derived.resource_manifest_sha256,
+            membership_evidence_ref=membership_ref,
+            membership_evidence_sha256=hashlib.sha256(membership_raw).hexdigest(),
+            opportunity_evidence_ref=opportunity_ref,
+            opportunity_evidence_sha256=hashlib.sha256(opportunity_raw).hexdigest(),
+            singleton_non_rivality_evidence_ref=singleton_ref,
+            singleton_non_rivality_evidence_sha256=singleton_sha,
+        ))
+    isolation_ref = f"urn:tgcv:c10s:{materialization.design_id}:cross-cluster-isolation"
+    isolation_raw = _signed_source_evidence(
+        ref=isolation_ref, issuer_id=issuer_id, evidence_type="CROSS_CLUSTER_ISOLATION",
+        subject_id=materialization.design_id, issued_at=issued_at, valid_until=valid_until,
+        claims=("NO_CROSS_CLUSTER_INTERFERENCE", "RESOURCE_ALLOCATION_INVARIANT"),
+        service_unit_ids=tuple(sorted(unit.unit_id for unit in world.units)),
+        opportunity_id=None, resource_ids=(), 
+        resource_manifest_sha256=partition.resource_allocation_manifest_sha256,
+        interference_cluster_ids=tuple(sorted(cluster_ids)),
+        q_x_support_sha256=materialization.q_x_support_sha256,
+        dgp_graph_manifest_sha256=partition.graph_sha256,
+        issuer_hmac_key=issuer_hmac_key,
+    )
+    evidence_by_ref[isolation_ref] = isolation_raw
+    roster = DirectZTClusterRosterManifest(
+        design_id=materialization.design_id, design_version=materialization.design_version,
+        world_id=world.world_id, world_version=world.world_version,
+        dgp_id=world.dgp_id, dgp_version=world.dgp_version,
+        service_unit_ids=tuple(sorted(unit.unit_id for unit in world.units)),
+        clusters=tuple(clusters),
+        q_x_support_sha256=materialization.q_x_support_sha256,
+        resource_allocation_manifest_sha256=partition.resource_allocation_manifest_sha256,
+        dgp_graph_manifest_sha256=partition.graph_sha256,
+        cross_cluster_isolation_status="ESTABLISHED",
+        cross_cluster_isolation_verification_ref=isolation_ref,
+        cross_cluster_isolation_verification_sha256=hashlib.sha256(isolation_raw).hexdigest(),
+    )
+    trusted_issuers = {
+        issuer_id: frozenset({
+            "CLUSTER_MEMBERSHIP", "DEPLOYMENT_OPPORTUNITY",
+            "SINGLETON_NON_RIVALITY", "CROSS_CLUSTER_ISOLATION",
+        })
+    }
+    report = verify_direct_zt_roster_isolation(
+        roster, evidence_by_ref=evidence_by_ref,
+        trusted_issuers=trusted_issuers,
+        issuer_hmac_keys={issuer_id: issuer_hmac_key},
+        as_of=as_of, dgp_graph_manifest=graph,
+    )
+    if report.status != "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED":
+        raise ContractError("direct Z_T roster evidence verification did not establish the derived partition")
+    return DirectZTRosterBuildResult(roster, evidence_by_ref, trusted_issuers, report)
