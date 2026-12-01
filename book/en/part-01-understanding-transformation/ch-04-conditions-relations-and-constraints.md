@@ -154,3 +154,62 @@ The result should state which contributions are confirmed, which are unavailable
 The Core recognises resource acquisition and organisational change among the possible mechanisms or occasions of system transition, without treating them as unique mechanisms or guarantees of changed accessibility. [TGCV Core, §5] Acquiring a resource, adding a capability or changing a dependency may alter the conditions under which a transformation is assessed. However, none of these actions alone guarantees a change in the set of accessible transformations: the criterion must be reassessed for the new configuration. Nor can they establish that the transformation will be selected, executed or produce a particular outcome.
 
 This analysis prepares the way for the following sections: the information and knowledge needed to assess and use these contributions (4.3), relations among actors and organisations (4.4), and interfaces, coordination and interdependence (4.5).
+
+## 4.3 Knowledge and information conditions
+
+Section 3.4 has already explained that practical accessibility may depend on the knowledge needed to understand, prepare and perform a transformation, and on whether that knowledge can be used under the relevant conditions. We do not repeat that explanation here. Instead, we examine more precisely **what information and knowledge a transformation requires, who or which system function needs them, when they are needed, and what characteristics they must have to contribute to accessibility**.
+
+The presence of information does not mean that it is available to those who need it; availability does not guarantee quality; and information that is accurate and accessible may still be difficult to interpret or use. Similarly, possessing knowledge does not necessarily mean that it can be applied to a particular situation. These distinctions must be examined in relation to the transformation and accessibility criterion under consideration, not through a universal checklist.
+
+### Identifying the required informational contribution
+
+The analysis begins by specifying what must be known, observed, communicated or interpreted to assess or perform the candidate transformation. It is useful to identify:
+
+1. **Required content:** which data, signal, description, instruction, model, experience or know-how is relevant.
+2. **Recipient or function:** which actor, component or system function needs that contribution.
+3. **Timing and opportunity:** when it must be available and for how long it remains useful.
+4. **Provenance and access conditions:** where it comes from, who generates or maintains it, and what conditions allow it to be obtained and used.
+5. **Intended use:** whether it supports an action, informs a decision, controls an operation, verifies a condition or reduces uncertainty.
+
+This specification avoids treating “needing information” as a generic claim. A transformation may require a parameter to be known before action, an instruction to be available during an operation, or a signal to be interpreted to verify that a condition is met. In each case, the informational contribution and the time at which it is needed are different.
+
+### Availability, quality and interpretation
+
+The assessment should keep several related questions separate:
+
+- **Availability:** does the information exist and can the actor or function that needs it obtain it, within the relevant time and under the applicable access conditions?
+- **Quality:** are its characteristics adequate for the intended use? Depending on the case, accuracy, completeness, consistency, credibility, currency, traceability or relevance may matter.
+- **Interpretability:** can the recipient understand its meaning in the context of use? This may depend on formats, conventions, models, references, competencies and contextual knowledge.
+- **Effective use:** can it be incorporated into the activity, procedure or decision it is meant to support, without obstacles incompatible with the transformation?
+
+These dimensions do not constitute a new TGCV taxonomy or a checklist that must be applied in full in every case. ISO/IEC 25012 provides a model of data-quality characteristics for structured data retained in computer systems. It is a useful reference for formulating data-quality requirements and evaluations, but its scope should not automatically be extended to every kind of information, experience or tacit knowledge. The relevant characteristic and required level depend on the context of use and the transformation being examined. [ISO/IEC 25012:2008; TV-REF-010]
+
+A database may therefore be available and contain complete records, yet be out of date for the current decision; a report may be accurate but arrive after the operational window; an image may have been transmitted correctly but lack sufficient resolution to identify the relevant defect; or a procedure may be documented even though personnel lack the knowledge needed to apply it. These are not equivalent failures and require different evidence.
+
+### The role of information in a transformation
+
+Information and knowledge may play different roles. At least three should not be conflated:
+
+- **Condition for action:** the transformation requires specific information or knowledge to satisfy its accessibility criterion. For example, identifying a facility with sufficient certainty before intervening may be a necessary condition of the procedure.
+- **Input to a decision:** information allows alternatives to be compared, consequences to be estimated or a decision to be made about whether to select a transformation. It may influence selection without being a condition for the transformation to be within the system's reach.
+- **Uncertainty-reducing factor:** additional information may improve what is known about the system's state or possible consequences without necessarily changing the conditions that determine accessibility.
+
+The same information may play more than one of these roles, but they should not be treated as equivalent. Information that is useful for a decision is not thereby shown to be necessary for accessibility; and information that reduces uncertainty does not necessarily expand the set of accessible transformations. Conversely, the absence of information that is a condition for action may leave accessibility unidentified if it has not been established whether that condition is met.
+
+Knowledge may also be distributed across people, procedures, tools and external systems. As noted in Section 3.4, the mere existence of documentation or experience somewhere is not enough: the analysis must examine who can access, interpret and apply it in the particular situation. The loss of an expert, a failure to transfer knowledge or an inability to consult an external system may affect the contribution available. It should not be assumed that all knowledge can readily be codified, transferred or substituted.
+
+### Example: information for a remote inspection
+
+In the remote inspection of a pipe section, the team may obtain images of the interior, but merely capturing or transmitting images does not demonstrate that the information needed to assess the condition of the section is available. It is necessary to check whether the images cover the relevant area, have sufficient resolution, are associated with the correct location and reach a competent person before the operational window expires. It is also necessary to establish whether the person interpreting them knows the applicable technical criteria and can distinguish a relevant anomaly from a capture artefact.
+
+Information about the location and condition of the section may be a condition for carrying out a safe intervention. A comparative report on alternative methods may be an input to the decision about which procedure to select. An additional measurement may reduce uncertainty about the severity of an anomaly without, by itself, changing the material or authorisation conditions that determine whether the inspection is accessible.
+
+If the images do not allow the defect to be assessed and no alternative source or procedure has been confirmed as available, it does not follow automatically that the inspection is impossible. The appropriate conclusion may be that accessibility is not identified on the available evidence. If, by contrast, a particular datum is established as indispensable to satisfying the criterion and cannot be obtained under the conditions considered, the conclusion must remain limited to that configuration and scope.
+
+### Recording the assessment and its limits
+
+For traceability, the analysis should record the information or knowledge required, its recipient, the time of use, provenance, access conditions, relevant quality characteristics, the ability to interpret and apply it, the available evidence and the alternatives examined. It should also state the role played by the information: condition for action, input to a decision or uncertainty-reducing factor.
+
+The analysis must distinguish information that does not exist, information that is unavailable, information that is available but inadequate for its intended use, and situations in which one of these circumstances has not been verified. These are not interchangeable states. Lack of evidence does not demonstrate that information does not exist or that the transformation is inaccessible. Nor should it be assumed that accumulating more information always leads to better decisions: its usefulness depends on the question, its quality, the ability to interpret it, and the cost or delay involved in obtaining it.
+
+The purpose of this section is not to establish a universal classification of information and knowledge. It is to ensure that, when a transformation is assessed, the relevant informational contribution is specified, including for whom it is needed, when, and on what evidence it can be considered available and usable. This precision prepares the analysis of relations among actors, organisations and institutions in Section 4.4.
