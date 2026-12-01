@@ -557,12 +557,22 @@ Each phase should explain its purpose, the problem it addresses, its activities,
 The method explanation must remain transferable to contexts beyond the clinic case. The placement and narrative role of the complete clinic case are deliberately left open for **SR-09 — Worked case**; SR-03 does not prejudge whether that case should become a continuous thread, a dedicated chapter or an appendix.
 
 
+
+### SR-04 — VSM placement
+
+**Decision: retain a dedicated chapter in CONNECT as the primary location for the Value System Map (VSM), with later lifecycle phases referring back to and reusing the same model.**
+
+CONNECT should explain the VSM's purpose, scope, elements, relationships, construction and interpretation, as well as its limitations and the inferences it does not support. DESIGN, DECIDE, ACT and LEARN may use relevant views or revisit the map as understanding and evidence evolve, but should not redefine the VSM as separate phase-specific maps.
+
+Preserve the canonical architecture: **one VSM model with multiple views**, not a proliferation of independent maps. Later chapters should explain how they use the VSM without repeating its full introduction.
+
+
 ### Review state after these decisions
 
-- Resolved: 3 of 10 structural questions.
-- Open: questions 4–10.
+- Resolved: 4 of 10 structural questions.
+- Open: questions 5–10.
 - Not yet approved: the complete detailed table of contents.
-- Next action: continue with structural question 4, then review source dependencies and content gaps after all ten questions have been addressed.
+- Next action: continue with structural question 5, then review source dependencies and content gaps after all ten questions have been addressed.
 
 ## 7. Recommended next review sequence
 
@@ -600,3 +610,5 @@ A review record documents findings and decisions; it does not replace the chapte
 - **v0.5 — 2026-12-01:** Recorded owner decisions SR-01 and SR-02: retain six Part I chapters with contextual TGCV evidence (including §3.8), and use three levels of technical depth. Questions 3–10 remain open; the detailed contents are not frozen.
 
 - **v0.6 — 2026-12-01:** Recorded owner decision SR-03: teach VALUE phase by phase, supported by contextual examples and cross-phase connections; reserve the complete clinic-case placement decision for SR-09.
+
+- **v0.7 — 2026-12-01:** Recorded owner decision SR-04: retain a dedicated CONNECT chapter for one canonical VSM model with multiple views, reused by later phases.
