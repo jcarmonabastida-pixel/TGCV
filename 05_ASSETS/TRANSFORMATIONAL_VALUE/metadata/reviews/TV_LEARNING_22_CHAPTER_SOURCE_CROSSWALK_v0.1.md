@@ -141,3 +141,6 @@ This crosswalk does not:
 
 
 - **Chapter 4 section-map update — 2026-12-01:** [TV_CH_04_SECTION_SOURCE_MAP_v0.1.md](TV_CH_04_SECTION_SOURCE_MAP_v0.1.md) now maps all nine TOC sections to teaching claims, epistemic classifications, source roles, claim boundaries, Content Model checks and unresolved source gaps. Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. No TOC, Core or manuscript change is authorised.
+
+
+- **Chapter 4 targeted source-gap research — 2026-12-01:** [TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md](TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md) adds four registered external references (TV-REF-010–013) and narrows coverage for information/data conditions, organizational/interorganizational arrangements and complementarity. Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**; no manuscript drafting is authorised.
