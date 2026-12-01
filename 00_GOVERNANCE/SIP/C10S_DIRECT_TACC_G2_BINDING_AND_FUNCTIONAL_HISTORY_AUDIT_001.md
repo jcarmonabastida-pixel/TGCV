@@ -13,7 +13,7 @@ The direct-intervention design remains methodologically plausible under adopted 
 
 Two separate questions were audited:
 
-1. **G2-T1 — semantic binding:** does the intervention change a structural condition from which the canonical `T_acc = F(S,C,L)` is independently reconstructed using a pre-specified candidate universe `Uτ` and admissibility predicate `Pτ)?
+1. **G2-T1 — semantic binding:** does the intervention change a structural condition from which the canonical `T_acc = F(S,C,L)` is independently reconstructed using a pre-specified candidate universe `Uτ` and admissibility predicate `Pτ`?
 2. **Downstream compatibility:** can the current Reach/trajectory/EventHistory pipeline consume the resulting direct structural intervention without treating it as D2 or `g_A`?
 
 Results:
