@@ -9,6 +9,7 @@
 - Node.js 20.19+ or 22.12+
 - npm
 - Chromium available to Mermaid CLI / Puppeteer (the Mermaid CLI may download a compatible browser on first use)
+- In GitHub Actions only, Mermaid CLI uses a dedicated Puppeteer config with `--no-sandbox` because the hosted Ubuntu runner does not provide a usable Chromium sandbox. Local runs retain Puppeteer's default sandbox.
 
 ## Run locally
 
