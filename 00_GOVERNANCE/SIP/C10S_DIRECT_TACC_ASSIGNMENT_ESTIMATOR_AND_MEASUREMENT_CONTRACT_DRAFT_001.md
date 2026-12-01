@@ -166,7 +166,7 @@ The primary `theta_T` causal-effect interpretation requires:
 2. **Consistency:** each arm is one well-defined, versioned intervention; no hidden treatment versions.
 3. **First stage:** P_tau independently yields the intended accessibility contrast.
 4. **Structural isolation:** only the entitlement condition differs before deployment; all other material components are invariant or explicitly accounted for under D5.2-S.
-5. **No interference:** isolated service units have no shared slot, queue, operator, resource or cross-unit spillover; otherwise cluster assignment/design is required.
+5. **No interference:** isolated service units have no shared/mutable slot, queue, operator, dependency, agent, channel, resource or state; no cross-unit side effects or carryover are present; otherwise cluster assignment or a separately specified exposure-map design is required.
 6. **Positivity/support:** both intervention versions are defined for all target mass used in the estimand.
 7. **Common-R pairing:** paired potential worlds share the exact exogenous service/request regime; assignment stream is separate.
 8. **Outcome integrity:** B1/V_CONT is derived from actual event histories and remains blind to treatment identity.
