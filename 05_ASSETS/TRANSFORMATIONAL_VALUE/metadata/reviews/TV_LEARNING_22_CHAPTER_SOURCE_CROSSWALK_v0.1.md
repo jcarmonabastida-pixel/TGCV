@@ -144,3 +144,6 @@ This crosswalk does not:
 
 
 - **Chapter 4 targeted source-gap research — 2026-12-01:** [TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md](TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md) adds four registered external references (TV-REF-010–013) and narrows coverage for information/data conditions, organizational/interorganizational arrangements and complementarity. Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**; no manuscript drafting is authorised.
+
+
+- **Chapter 4 source/asset verification — 2026-12-01:** [TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md](TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md) records precise NASA page locators, INCOSE section locators, reuse of existing glossary IDs, and TV-DIA-002's current Chapter 1 placement and draft status. Chapter 1/4 overlap is material: Chapter 4 should deepen analysis of conditions affecting candidate transformations, not repeat introductory system vocabulary. Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**.
