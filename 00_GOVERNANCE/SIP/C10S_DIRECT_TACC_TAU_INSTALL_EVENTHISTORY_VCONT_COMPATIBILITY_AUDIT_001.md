@@ -9,7 +9,7 @@
 
 ## 1. Audit question
 
-Which existing EventHistory and B1 VCONT components can be reused for a direct `Z_T` contrast, without importing D2-Z or `g_A) as the treatment or assuming that a change in Reach/trajectory automatically changes VCONT?
+Which existing EventHistory and B1 VCONT components can be reused for a direct `Z_T` contrast, without importing D2-Z or `g_A` as the treatment or assuming that a change in Reach/trajectory automatically changes VCONT?
 
 **Disposition:** the generic EventHistory representation, generic EventHistory materializer and B1 interval adjudicator are reusable. The current D2-`Z` and theta_A-`g_A` truth evaluators and the current functional-history rule generator are not direct-`Z_T` evaluators. A new causal functional-history generator/adapter and a new `Z_T`-keyed truth evaluator/orchestrator are required.
 
@@ -54,7 +54,7 @@ The validation contract rejects duplicate IDs, out-of-order transitions, transit
 
 `EventHistoryGenerationSpec` and `generate_event_history` are generic over one explicitly supplied potential history. They do not infer functional changes from D2 accessibility, process events or S3. They can materialize a direct-`Z_T` potential history once a new DGP has supplied the full state path and causal provenance.
 
-Reuse is conditional on a new potential identity scheme covering every target history × `Z_T) arm × common-randomness identity, with separate immutable identities for each potential history.
+Reuse is conditional on a new potential identity scheme covering every target history × `Z_T` arm × common-randomness identity, with separate immutable identities for each potential history.
 
 ### 3.3 Generic B1 adjudication
 
@@ -66,9 +66,9 @@ This is a scorer reuse result, not evidence that the new treatment causes the re
 
 ### 4.1 Functional-history rule generator
 
-`FunctionalHistoryRule` currently admits D2-stage, g_A vector, g_M factor and trajectory-triggered rules. Trajectory rules explicitly declare a D2 or g_A trajectory axis. The current rule generator does not define a direct `Z_T) source or a direct-`Z_T` trajectory axis.
+`FunctionalHistoryRule` currently admits D2-stage, g_A vector, g_M factor and trajectory-triggered rules. Trajectory rules explicitly declare a D2 or g_A trajectory axis. The current rule generator does not define a direct `Z_T` source or a direct-`Z_T` trajectory axis.
 
-It must not be extended by treating `Z_T) as D2-Z or a g_A coordinate. A new direct-`Z_T` rule contract is required, or the new DGP must materialize explicit EventHistoryGenerationSpecs in a separately audited generator.
+It must not be extended by treating `Z_T` as D2-Z or a g_A coordinate. A new direct-`Z_T` rule contract is required, or the new DGP must materialize explicit EventHistoryGenerationSpecs in a separately audited generator.
 
 ### 4.2 D2 VCONT evaluator
 
@@ -80,15 +80,15 @@ It must not be extended by treating `Z_T) as D2-Z or a g_A coordinate. A new dir
 
 ### 4.4 Full pipeline
 
-`materialize_c10s_complete_world_from_dgp` composes the existing D2 and direct-g_A paths. It does not expose a direct-`Z_T) intervention axis. Reusing it unchanged would preserve the wrong treatment identities and outcome-history routing.
+`materialize_c10s_complete_world_from_dgp` composes the existing D2 and direct-g_A paths. It does not expose a direct-`Z_T` intervention axis. Reusing it unchanged would preserve the wrong treatment identities and outcome-history routing.
 
 ## 5. Required direct-Z_T functional causal contract
 
 Before implementation, the new DGP must define the following causal sequence independently of the B1 scorer:
 
-1. `Z_T) changes the pre-attempt dedicated deployment-slot condition.
+1. `Z_T` changes the pre-attempt dedicated deployment-slot condition.
 2. The ex-ante predicate derives `P_tau(S,C,L)) and `T_acc) without reading downstream installation or functional states.
-3. Reach and the trajectory generator derive the potential route/trajectory under each `Z_T) configuration using common exogenous randomness.
+3. Reach and the trajectory generator derive the potential route/trajectory under each `Z_T` configuration using common exogenous randomness.
 4. A separately specified functional mechanism maps only declared downstream realization/trajectory events and other allowed pre-specified causes into `ENABLED` and/or `admission_behavior` transitions.
 5. The EventHistory generator materializes the complete functional path for each potential arm.
 6. The unchanged B1 adjudicator computes `V_cont(z)` from those paths.
@@ -100,7 +100,7 @@ The functional mechanism must not set B1 states merely because `Z_T=1`, because 
 
 Each potential history should bind:
 - new world/DGP/roster identity and baseline history reference;
-- `Z_T) assignment and intervention version;
+- `Z_T` assignment and intervention version;
 - dedicated-slot condition and its provenance;
 - `P_tau) rule identity/version and derived `T_acc) signature;
 - Reach object identity and result;
@@ -119,7 +119,7 @@ The primary contrast may be defined as:
 
 `theta_T(q_X) = E_qX[V_cont^{Z_T=1}(h,R_common) - V_cont^{Z_T=0}(h,R_common)]`.
 
-This is a total effect of the assigned structural intervention under the new synthetic DGP. The proposed Reach/trajectory chain is a mechanism architecture, not a mediation decomposition. If the functional mechanism also includes an independent direct path from `Z_T) or the slot to ENABLED/admission, the experiment must record that path and cannot attribute the full contrast solely to the accessibility/trajectory chain.
+This is a total effect of the assigned structural intervention under the new synthetic DGP. The proposed Reach/trajectory chain is a mechanism architecture, not a mediation decomposition. If the functional mechanism also includes an independent direct path from `Z_T` or the slot to ENABLED/admission, the experiment must record that path and cannot attribute the full contrast solely to the accessibility/trajectory chain.
 
 A null VCONT contrast is compatible with a structural accessibility first stage and a trajectory effect if the B1 functional outcome does not respond. That result must be allowed by the scenario design rather than prevented by construction.
 
