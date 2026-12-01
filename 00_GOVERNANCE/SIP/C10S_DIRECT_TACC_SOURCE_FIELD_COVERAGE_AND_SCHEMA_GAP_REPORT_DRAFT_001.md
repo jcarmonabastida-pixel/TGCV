@@ -706,3 +706,62 @@ The primary positive-support q_X is frozen pre-assignment from units with K1–K
 **Disposition:** `K1_K7_MINIMAL_TYPED_EVIDENCE_CONTRACT_RECORDED / DOMAIN_SOURCES_NOT_IMPLEMENTED / QX_SUPPORT_UNVERIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 19. S/C/L and paired-manifest consistency audit
+
+A read-only cross-check was performed against the canonical Contribution Formalization Gate on `main), field dictionary §2.10, the two-arm structural manifest and the assignment/estimator contract.
+
+### 19.1 Canonical formal alignment
+
+The canonical formalization requires:
+- a transformation `tau) specified independently of membership in `T_acc);
+- binary, deterministic `P_tau(S_t,C_t,L)` for a frozen, sufficiently specified input tuple;
+- `U_tau` defined independently, with `T_acc` derived only from candidate membership and `P_tau=1);
+- pre-execution evaluability and explicit domain assumptions in `L);
+- execution/outcome kept separate from accessibility.
+
+Field dictionary §2.10 is aligned at the design level. It now includes an explicit `AnalyticalLevelDefinition` for L, so the shared evidence envelope's assertion `scope_ref` cannot silently substitute for or mutate the analytical level. K1–K7 remain evidence projections of `(S_t,C_t,L,tau)`, not new Core primitives.
+
+### 19.2 Manifest contradictions found and corrected
+
+The read-through exposed stale wording in earlier manifest sections that was contradicted by later addenda and the parent assignment contract:
+
+1. The schema example and G4 still described `p_i=0.5` as fixed, although the assignment contract leaves the final unit, strata, probabilities, replicate structure and variance procedure open. They now state known `0<p_i<1` at the final approved unit and identify `p_i=0.5` as a candidate only.
+2. The manifest still used “identical deployment request/attempt schedule”. It now specifies the identical exogenous **deployment-claim-request schedule**; actual deployment attempts are optional downstream events after accepted claims and may differ by arm.
+3. The older “tri-state semantics” wording in the schema-validation task is now explicit binary K-leaf/P_tau truth with UNRESOLVED as separate evidence/evaluation status.
+4. Predicate chronology now uses `t_randomized ≤ t_intervention_applied ≤ t_P < t_scheduled_opportunity`; an actual deployment attempt, if any, follows the scheduled opportunity.
+
+The assignment/estimator contract and field dictionary have also been aligned to the claim-request/actual-attempt distinction.
+
+### 19.3 Remaining semantic boundaries
+
+- `L` is now explicitly versioned, but its final domain-specific content and digest are not frozen.
+- K1–K7 evidence objects are proposed synthetic inputs, not existing code or observed facts.
+- Opportunity existence, non-rivality, owner/unit alignment and resource equality remain unverified.
+- K4/K7 issuer separation and independent installer/scheduler consumption remain unimplemented.
+- K3/K6 and K1/K5 non-overlap rules are specified but not tested against an executable source model.
+- The full q_X support, assignment design, variance procedure and value-relevance Layer B decision remain open.
+- No direct-Z_T predicate evaluator, structural/Reach adapter, trajectory adapter, EventHistory mechanism or truth firewall exists in executable source.
+
+### 19.4 Coverage disposition
+
+| Item | Result |
+|---|---|
+| Canonical `tau/U_tau/P_tau/T_acc` semantics | ALIGNED AT DESIGN LEVEL |
+| S/C/L leaf ownership | MAPPED; L record proposed, not frozen |
+| Evidence-envelope and typed payload contract | PROPOSED; no source classes |
+| Paired-manifest assignment probability | CONTRADICTION CORRECTED; p_i=0.5 CANDIDATE ONLY |
+| Shared schedule semantics | CLAIM-REQUEST VS ACTUAL ATTEMPT ALIGNED |
+| Binary predicate / unresolved evidence | ALIGNED |
+| Paired-record invariance | NOT EXECUTABLE OR VERIFIED |
+| Primary q_X positive support | NOT ESTABLISHED |
+| Direct-Z_T implementation | NOT AUTHORIZED / NOT IMPLEMENTED |
+
+**Overall result remains SOURCE_COVERAGE_NOT_PASS.** The documents are more internally coherent, but this is not schema freeze, implementation readiness or scientific evidence.
+
+**Next operation:** conduct one final read-only field-closure review of the proposed `DirectZTUnitBaselineEvidence`, `DirectZTArmEntitlementEvidence), `DirectZTPredicateEvidenceBundle) and `AnalyticalLevelDefinition` against every pre-deployment field in the manifest. Identify mandatory fields that still lack an owner, evidence source, cutoff or deterministic rule. Only after that closure should a separate implementation proposal be prepared.
+
+**Disposition:** `S_C_L_AND_MANIFEST_SEMANTICS_RECONCILED / STALE_ASSIGNMENT_AND_SCHEDULE_WORDING_CORRECTED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this audit.
