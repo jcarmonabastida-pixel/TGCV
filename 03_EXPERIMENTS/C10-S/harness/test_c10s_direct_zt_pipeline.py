@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import unittest
 
-from c10s_synthetic_components import ContractError, StructuralSnapshot, StructuralTransformation
+from c10s_synthetic_components import (
+    ContractError, StructuralSnapshot, StructuralTransformation,
+    StructuralAtom, TransformationalStateSnapshot, EvidenceStateSnapshot,
+)
 from c10s_direct_zt_pipeline import (
     PTAU_BASELINE_CONDITION_IDS,
     DirectZTArmEntitlementEvidence,
@@ -14,6 +17,7 @@ from c10s_direct_zt_pipeline import (
     build_direct_zt_post_structural_snapshot,
     evaluate_direct_zt_accessibility,
     evaluate_direct_zt_accessibility_pair,
+    evaluate_direct_zt_structural_potential,
 )
 
 
@@ -117,6 +121,49 @@ class DirectZTPipelineTests(unittest.TestCase):
         self.assertEqual(post.snapshot_id, "S1")
         self.assertEqual(post.transformations[0].accessible_state, 1)
         self.assertEqual(baseline.transformations[0].accessible_state, 0)
+
+
+    def test_ptau_tacc_materializes_direct_delta_tacc_on_u_only(self):
+        pair = self.pair()
+        baseline = TransformationalStateSnapshot(
+            snapshot_id="TS-B", snapshot_version="001",
+            world_id="WORLD-1", world_version="001",
+            dgp_id="DGP-1", dgp_version="001",
+            unit_id="SERVICE-1", potential_z=1, timepoint="BASELINE",
+            boundary_id="BOUNDARY-1", context_id="CONTEXT-1",
+            catalog_version="CAT-1",
+            atoms=(
+                StructuralAtom("U", "TAU-FOCAL", "TRANSFORMATION", "001", 0, (("role", "FOCAL"),)),
+                StructuralAtom("R", "REL-1", "RELATION", "001", 1, (("from", "S0"), ("to", "S1"))),
+                StructuralAtom("C", "COND-1", "CONDITION", "001", 1, (("rule", "K1-K6"),)),
+                StructuralAtom("X", "CTX-1", "CONTEXT", "001", 1, (("boundary", "B1"),)),
+            ),
+            component_complete=(("U", True), ("R", True), ("C", True), ("X", True)),
+            potential_axis="Z_T",
+        )
+        key = DirectZTPotentialKey(
+            "DIRECT-ZT-001", "001", "CLUSTER-1", "SERVICE-1", 1,
+            "TARGET-1", "b" * 64,
+        )
+        evidence = EvidenceStateSnapshot(
+            "EVIDENCE-1", ("K1-K7-REGISTRY",), "COMPLETE", "VALID",
+            "a" * 64, "001", "001",
+        )
+        potential = evaluate_direct_zt_structural_potential(
+            key, self.design(), pair.z_t1, baseline,
+            post_snapshot_id="TS-P",
+            evidence_baseline=evidence, evidence_post=evidence,
+        )
+        self.assertEqual(potential.delta.delta_state, 1)
+        self.assertEqual(len(potential.delta.delta_u), 1)
+        self.assertEqual(potential.delta.delta_u[0].change_kind, "MODIFIED")
+        self.assertEqual(potential.delta.delta_u[0].change_state, 1)
+        self.assertTrue(all(
+            row.change_state == 0
+            for rows in (potential.delta.delta_r, potential.delta.delta_c, potential.delta.delta_x)
+            for row in rows
+        ))
+        self.assertFalse(potential.delta.evidence_delta.changed)
 
     def test_assignment_is_cluster_level_and_requires_r_assign_identity(self):
         assignment = DirectZTClusterAssignment(

@@ -19,6 +19,8 @@ from c10s_synthetic_components import (
     StructuralReachabilityEngine,
     StructuralRoute,
     StructuralSnapshot,
+    StructuralAtom,
+    StructuralIdentityMatch,
     TransformationalDelta,
     TransformationalDeltaEngine,
     TransformationalStateSnapshot,
@@ -410,6 +412,109 @@ def evaluate_direct_zt_structural_delta(
         baseline, post, identity_matches=identity_matches,
         evidence_baseline=evidence_baseline, evidence_post=evidence_post,
     )
+
+
+def build_direct_zt_post_transformational_snapshot(
+    baseline: TransformationalStateSnapshot,
+    design: DirectZTDesignContract,
+    accessibility: DirectZTAccessibilityResult,
+    *,
+    potential_key: DirectZTPotentialKey,
+    post_snapshot_id: str,
+) -> TransformationalStateSnapshot:
+    """Materialize P_tau-derived T_acc in the canonical U/R/C/X atom snapshot."""
+    baseline.validate()
+    design.validate()
+    accessibility.validate(design)
+    potential_key.validate()
+    if (potential_key.design_id, potential_key.design_version) != (design.design_id, design.design_version):
+        raise ContractError("direct Z_T structural potential belongs to a different design")
+    if (baseline.potential_axis, baseline.potential_z, baseline.unit_id, baseline.timepoint) != (
+        "Z_T", potential_key.z_t, potential_key.service_unit_id, "BASELINE"
+    ):
+        raise ContractError("direct Z_T atom snapshot must match the potential key and be BASELINE")
+    if (accessibility.interference_cluster_id, accessibility.potential_arm) != (
+        potential_key.interference_cluster_id, potential_key.z_t
+    ):
+        raise ContractError("P_tau/T_acc evidence belongs to a different cluster or potential arm")
+    if not post_snapshot_id or post_snapshot_id == baseline.snapshot_id:
+        raise ContractError("direct Z_T post atom snapshot requires a new snapshot identity")
+    if not accessibility.identified or accessibility.t_acc is None:
+        raise ContractError("unresolved P_tau evidence blocks ΔT_acc* atom snapshot construction")
+    if not dict(baseline.component_complete)["U"]:
+        raise ContractError("U-component completeness is required to materialize direct T_acc membership")
+    atoms_by_id = {atom.canonical_id: atom for atom in baseline.atoms}
+    if len(atoms_by_id) != len(baseline.atoms):
+        raise ContractError("baseline atom identities must be unique")
+    for transformation_id in design.u_tau:
+        atom = atoms_by_id.get(transformation_id)
+        if atom is None or atom.component != "U" or atom.semantic_type != "TRANSFORMATION":
+            raise ContractError("baseline U atom catalog must contain every candidate transformation")
+        if atom.state != 0:
+            raise ContractError("pre-Z candidate transformations must be inaccessible in the baseline U atoms")
+    accessible = set(accessibility.t_acc)
+    candidate_ids = set(design.u_tau)
+    post_atoms = tuple(
+        replace(atom, state=(1 if atom.canonical_id in accessible else 0))
+        if atom.component == "U" and atom.canonical_id in candidate_ids else atom
+        for atom in baseline.atoms
+    )
+    post = replace(baseline, snapshot_id=post_snapshot_id, timepoint="POST", atoms=post_atoms)
+    post.validate()
+    return post
+
+
+@dataclass(frozen=True)
+class DirectZTStructuralPotential:
+    key: DirectZTPotentialKey
+    accessibility: DirectZTAccessibilityResult
+    baseline: TransformationalStateSnapshot
+    post: TransformationalStateSnapshot
+    delta: TransformationalDelta
+
+    def validate(self, design: DirectZTDesignContract) -> None:
+        self.key.validate()
+        self.accessibility.validate(design)
+        if (self.accessibility.interference_cluster_id, self.accessibility.potential_arm) != (
+            self.key.interference_cluster_id, self.key.z_t
+        ):
+            raise ContractError("direct Z_T structural potential has mismatched P_tau identity")
+        for snapshot, timepoint in ((self.baseline, "BASELINE"), (self.post, "POST")):
+            snapshot.validate()
+            if (snapshot.potential_axis, snapshot.potential_z, snapshot.unit_id, snapshot.timepoint) != (
+                "Z_T", self.key.z_t, self.key.service_unit_id, timepoint
+            ):
+                raise ContractError("direct Z_T structural potential snapshot identity mismatch")
+        self.delta.validate()
+        if (self.delta.potential_axis, self.delta.potential_z, self.delta.unit_id) != (
+            "Z_T", self.key.z_t, self.key.service_unit_id
+        ):
+            raise ContractError("direct Z_T ΔT_acc* identity differs from its potential key")
+
+
+def evaluate_direct_zt_structural_potential(
+    key: DirectZTPotentialKey,
+    design: DirectZTDesignContract,
+    accessibility: DirectZTAccessibilityResult,
+    baseline: TransformationalStateSnapshot,
+    *,
+    post_snapshot_id: str,
+    identity_matches: Sequence[StructuralIdentityMatch] = (),
+    evidence_baseline: EvidenceStateSnapshot,
+    evidence_post: EvidenceStateSnapshot,
+) -> DirectZTStructuralPotential:
+    """Complete the P_tau → T_acc → ΔT_acc* structural first-stage path."""
+    post = build_direct_zt_post_transformational_snapshot(
+        baseline, design, accessibility,
+        potential_key=key, post_snapshot_id=post_snapshot_id,
+    )
+    delta = evaluate_direct_zt_structural_delta(
+        baseline, post, identity_matches=identity_matches,
+        evidence_baseline=evidence_baseline, evidence_post=evidence_post,
+    )
+    potential = DirectZTStructuralPotential(key, accessibility, baseline, post, delta)
+    potential.validate(design)
+    return potential
 
 
 @dataclass(frozen=True)
