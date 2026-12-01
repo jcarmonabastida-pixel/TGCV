@@ -4,7 +4,7 @@
 **Version:** 0.1  
 **Date:** 2026-12-01  
 **Branch:** `strategy/transformational-value-learning`  
-**Status:** VERIFICATION COMPLETED — EDITORIAL OWNER REVIEW REQUIRED  
+**Status:** BOUNDED DRAFTING READY — DOCUMENTED SOURCE AND ASSET LIMITATIONS APPLY  
 **Related records:** `TV_CH_04_SECTION_SOURCE_MAP_v0.1.md`; `TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md`  
 **Authority:** Detailed TOC, Learning Master Architecture and Content Model v0.1 on the editorial branch; external sources are disciplinary references only.
 
@@ -242,3 +242,45 @@ The Spanish and English glossary entries have been aligned with the complete cen
 - The terms remain analytical definitions; this editorial decision does not constitute scientific validation.
 
 **Chapter 4 terminology disposition:** the nine-term working set is approved for consistent use in the planned Chapter 4 manuscript, subject to the source qualifications already recorded. Final chapter drafting, bilingual manuscript review and publication readiness remain separate gates.
+
+
+## 11. Final cross-check and bounded drafting authorisation
+
+**Decision: APPROVED — 2026-12-01.**
+
+The author approved the final cross-check correction and the readiness disposition for controlled drafting.
+
+### Content Registry correction
+
+The Chapter 4 reference list in `content-registry.yml` has been corrected to include exactly:
+
+- `TV-REF-008` — INCOSE Systems Engineering Handbook, 5th edition.
+- `TV-REF-009` — NASA Systems Engineering Handbook.
+- `TV-REF-010` — ISO/IEC 25012:2008.
+- `TV-REF-011` — Hillman et al. (2009).
+- `TV-REF-012` — Ennen & Richter (2010).
+- `TV-REF-013` — Barringer & Harrison (2000).
+
+`TV-REF-007` (Meadows) has been removed from the Chapter 4 reference association. It remains available elsewhere in the book registry and is not deleted from the bibliography. The six retained references exist in the source register; their use remains subject to the scope and access qualifications documented above and in the section source map.
+
+The nine approved working glossary IDs remain associated with Chapter 4: `TV-TERM-007`, `008`, `012`, `013`, `014`, `015`, `016`, `023` and `024`. No orphaned term IDs were identified in this set.
+
+### Readiness decision
+
+**Chapter 4 is BOUNDED DRAFTING READY.** Controlled drafting of the Spanish and English manuscripts may begin, subject to all of the following:
+
+1. Preserve the section-level claim/source classifications and the explicit limits of each source.
+2. Do not attribute detailed propositions to INCOSE sections whose full text has not been inspected; use only the verified section headings as navigation/context.
+3. Keep ISO/IEC 25012 within its data-quality scope; do not present it as a general theory of knowledge.
+4. Keep organisational/inter-organisational sources within their respective domains; do not generalise them into universal theories of social relations or complementarity.
+5. Keep the causal contribution of changes in accessibility to Reach, Trajectories, Outcome and Value open; do not present the chain as an established causal law.
+6. Maintain equivalent scope, examples, qualifications, terminology IDs and exercise outcomes in Spanish and English.
+7. Do not duplicate TV-DIA-002 or imply that its visual/publication review is complete.
+
+The glossary pages and TV-DIA-002 retain their own draft/review states. Those are publication and asset-review gates, not blockers to controlled chapter drafting, provided the working definitions and diagram limitations above are respected.
+
+The chapter manuscripts do not yet exist and remain uncreated. This decision authorises their controlled drafting; it does not approve their content, final glossary publication, visual-asset publication or book publication.
+
+This final disposition supersedes earlier statements in this record that Chapter 4 was not ready for drafting. The earlier author approvals and source limitations remain in force.
+
+**Registry disposition:** `source_readiness: bounded_drafting_ready`; manuscript language statuses remain `draft` / `draft`.
