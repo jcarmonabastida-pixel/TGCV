@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.7  
+**Version:** 1.8  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -887,3 +887,17 @@ Structural review status: 7 of 10 questions resolved; questions 8–10 remain op
 ### Version history
 
 - **v1.7 — 2026-12-01:** Records owner decision SR-07 and confirms questions 8–10 remain open.
+
+## 31. Detailed contents structural review — decision SR-08
+
+On 2026-12-01, the owner resolved structural question 8:
+
+- **SR-08 — Relationship between TGCV and VALUE:** present TGCV and VALUE as complementary but distinct. TGCV provides the conceptual and research perspective on transformations, accessible possibilities and their potential contribution to value construction. VALUE provides an applied lifecycle for exploring, orienting, designing, deciding, acting and learning in value-construction processes.
+- Explain the relationship in the book's orientation/introduction and develop it where useful, without repeating it mechanically in every chapter.
+- Distinguish TGCV concepts used as foundations, methodological choices specific to VALUE, and hypotheses or connections that remain open to research. Do not imply equivalence or transfer scientific validation automatically from TGCV to VALUE.
+
+Structural review status: 8 of 10 questions resolved; questions 9–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.8 — 2026-12-01:** Records owner decision SR-08 and confirms questions 9–10 remain open.
