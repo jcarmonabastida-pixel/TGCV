@@ -210,11 +210,11 @@ This confirms **high reuse of low-level algorithms/contracts, but no existing en
 
 ## 4. Required causal and estimand separation
 
-The first directly estimable target for the proposed slot intervention is the bounded synthetic structural-package effect:
+The primary estimand for the intended resource-neutral structural-accessibility intervention is the bounded synthetic total effect `theta_T`:
 
-`theta_T_pkg(q_X)=E_{q_X}[V_CONT^{I_T(1)}-V_CONT^{I_T(0)}]`.
+`theta_T(q_X)=E_{q_X}[V_CONT^{I_T(1)}-V_CONT^{I_T(0)}]`.
 
-It is not automatically DEC-C10-103's accessibility-policy contrast `theta_A(q_X*, r_common; V_CONT)`. Before labelling a result `theta_A`, the design must show that the intervention versions instantiate the governed accessibility policies under a common feasible regime, with the same target q_X/common-R, a valid independent T_acc first stage, no unaccounted Value-relevant co-intervention/direct paths, adequate support and interference handling. Otherwise report only `theta_T_pkg`.
+This is the notation used by the existing direct-intervention assignment contract. It is a causal effect of the assigned structural intervention, not the legacy `theta_A` policy contrast in DEC-C10-103. If the material-path audit finds treatment-induced resources, privileges, support or other co-interventions beyond the defined accessibility transition, the result must instead be labelled as an intervention-package effect (for example `theta_T_pkg`) and must not be attributed solely to accessibility. Do not relabel `theta_T` as the legacy `theta_A`; the estimands have different treatment definitions and identities.
 
 Reach and trajectory contrasts are mechanism diagnostics, not a mediation decomposition. A positive V_CONT contrast does not prove that the effect travelled through Reach/trajectory; a null V_CONT contrast despite a T_acc/Reach first stage is an admissible and informative result.
 
