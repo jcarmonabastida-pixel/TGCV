@@ -575,3 +575,61 @@ Ask the reader to identify the actors and interests, decision and authorisation 
 Reuse existing references TV-REF-011 (Hillman et al., 2009) and TV-REF-013 (Barringer & Harrison, 2000); no new bibliography entry is required for this bounded treatment. These sources provide sufficient support for a cautious discussion of organisational dependencies and interorganisational relationships, but not for a universal social or institutional taxonomy. The current Core supplies the accessibility boundary and does not formalise relations as primitives.
 
 **Section 4.4 status:** instructional purpose and claim boundaries approved; source coverage adequate for this limited treatment. This approval does not authorise drafting of Chapter 4.
+
+
+## 16. Section 4.5 — Coordination, interfaces and interdependence
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Analyse how coordination among activities and actors, interfaces between elements or systems, and interdependencies may condition a specified candidate transformation. The section moves beyond identifying actors, resources and relationships (Sections 4.2–4.4) to examine how their interactions may affect accessibility in a defined context.
+
+### Analytical distinctions
+
+Use the following as case-analysis distinctions, not as a new TGCV ontology or formal taxonomy:
+
+- **Interface:** a point or boundary of interaction between elements, functions or systems. Depending on the case, it may be physical, functional, informational or organisational; the specific type must be justified.
+- **Coordination:** alignment of activities, decisions or actions among actors or functions. The existence of an interface does not guarantee effective coordination.
+- **Interdependence:** a situation in which the operation, availability or change of one element may affect another. Specify the direction and scope of the dependence.
+
+These concepts are related but not interchangeable. Do not assume that every interdependence is restrictive or that a technically defined interface guarantees interoperability or joint operation.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Accessibility depends on the specified system configuration, conditions and limits. | Formal formulation | Current TGCV Core §2: (T_{acc}=F(S,C,L)). The Core does not define interfaces or coordination as primitives. |
+| Interfaces should be identified and managed in systems engineering. | External disciplinary foundation | NASA Systems Engineering Handbook §6.3, printed pp. 156–159. Supports interface-management practice, not a TGCV definition. |
+| Enabling systems and their interfaces may be relevant to operation of the system of interest. | External disciplinary foundation | NASA Systems Engineering Handbook §4.1.2, printed pp. 62–63. Their relevance depends on the architecture and case. |
+| An interface does not, by itself, establish effective coordination. | Applied conceptual distinction | Explain through a bounded example; do not present as a universal empirical finding. |
+| Interdependencies may create conditions or failure points relevant to a candidate transformation. | Contextual analytical hypothesis | Identify which element affects which other element and under what conditions; do not assume all interdependencies are restrictive. |
+| An unidentified interface or dependency may leave accessibility undetermined. | Epistemic distinction | Failure to identify a relationship is not proof of impossibility. |
+
+**INCOSE verification boundary:** the 5th edition contents identify §1.3.3 (*Interfacing Systems, Interoperating Systems, and Enabling Systems*) and §3.2.4 (*Interface Management*), but the full text has not been consulted. Do not attribute detailed recommendations to these sections or use them as detailed support until the passages are verified.
+
+### Illustrative case
+
+Use a hypothetical remote inspection of a pipe segment:
+
+- the inspection device transmits data to a monitoring platform, creating a technical interface;
+- the device supplier and maintenance team must agree when the inspection will take place, creating a coordination requirement;
+- platform availability depends on an external communications service, creating an interdependence;
+- the technical protocol is defined, but no agreement specifies who reports an incident or who decides to stop the inspection.
+
+Ask the reader to distinguish which interfaces exist, what coordination is needed, which interdependencies may affect the operation, and which arrangements are actually resolved. This is a hypothetical teaching case, not evidence that interfaces cause failures or that coordination is always necessary.
+
+### Boundaries with other sections and chapters
+
+- Section 4.2 analyses resources, capabilities and dependencies; Section 4.5 examines how they interact and condition one another.
+- Section 4.4 analyses actors, authority, responsibilities and agreements; Section 4.5 examines effective coordination among them.
+- Section 4.6 retains constraints, bottlenecks and conflicting requirements.
+- Chapter 5 retains sequences, reachability and trajectories.
+- Do not equate interface with coordination, treat every interdependence as a constraint, or assume a defined technical interface guarantees interoperability.
+- Do not introduce `R` as a Core primitive.
+
+### Source readiness
+
+Reuse current Core §2 and NASA TV-REF-009, §4.1.2, pp. 62–63, and §6.3, pp. 156–159. INCOSE TV-REF-008 may be retained as a navigation lead only; its full-text passages remain unverified. No new bibliography entry or diagram is required for this bounded treatment. Existing visual assets may be cross-referenced if useful, without duplication.
+
+**Section 4.5 status:** instructional purpose and claim boundaries approved; source coverage adequate for the limited treatment, with the INCOSE full-text limitation retained. This approval does not authorise drafting of Chapter 4.
