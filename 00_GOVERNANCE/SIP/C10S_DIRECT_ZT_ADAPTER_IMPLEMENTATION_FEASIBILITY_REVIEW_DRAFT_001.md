@@ -580,3 +580,102 @@ The K1-K6 semantic field values and their DGP distributions must be explicit con
 **Still open:** direct baseline source schema/generator, executable U_G projection, production roster builder, K1-K7 source provenance, and end-to-end source-coverage proof.
 
 **Not authorized/performed:** no synthetic scientific world, DGP realization, q_X roster, randomization assignment, calibration data or confirmatory execution was generated. No D2/g_A, legacy theta_A or canonical main-branch artifact was modified.
+
+---
+
+## 12. Integrated direct-Z_T DGP source layer — 2026-12-01
+
+**Status:** IMPLEMENTED AS A TECHNICAL SOURCE-AND-ROSTER BUILDER; PRIMARY + CLEAN REPLAY CONTRACT SUITE PASS. SCIENTIFIC DGP PARAMETERS AND EXECUTION REMAIN OPEN/UNAUTHORIZED.
+
+### 12.1 Single-piece implementation
+
+Added `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_dgp_sources.py` and its test module `test_c10s_direct_zt_dgp_sources.py`. The source layer now composes the previously separate interfaces in one deterministic path:
+
+`baseline population identity + q_X`
+→ `explicit per-unit K1-K6 source records`
+→ `pre-existing deployment opportunities + resource/transmission/route inventory`
+→ `Generator dependency fingerprint + U_G graph`
+→ `derived interference partition`
+→ `authenticated cluster roster`
+→ `paired K7 potential entitlement evidence`
+→ `existing P_tau pair evaluator`.
+
+The layer returns a fingerprinted materialization containing the exact source configuration, baseline source records, cluster-level K1-K6 composite evidence, graph, derived partition, q_X support digest and world identity. Validation recomputes the retained-content fingerprint and checks that world, direct DGP, design, universe, q_X and source records agree.
+
+### 12.2 D2 separation and population binding
+
+The direct experiment now has its own `dgp_id/version`, distinct from the DGP identity of the source world. The source-world identity and roster hash remain recorded as provenance.
+
+The source validator no longer calls `SyntheticWorldBundle.validate()` and does not inspect D2 accessibility, authorization, resource, capacity, dependency or potential-outcome fields. It validates only the baseline X/H0/C_c anchors, service-unit/history identity and q_X support/masses. The D2 baseline object is read solely for its stable `baseline_history_ref` identity anchor; it is not used as a K1-K6 semantic source.
+
+This allows reuse of the exact baseline population identity without treating D2 variables or potential stages as direct-Z_T conditions. A direct-Z_T-native population generator can replace the source-world projection later without changing the downstream source/roster contract.
+
+### 12.3 K1-K6, opportunity and K7 closure
+
+- K1-K6 must be supplied explicitly per service unit with state, source reference, source digest, evidence version and evaluation time. No D2 field is aliased to a K1-K6 leaf.
+- Units sharing one opportunity must have the same target/package identity and the same cluster-level K1-K6 truth states. Disagreement fails closed rather than being averaged or collapsed.
+- Each opportunity must pre-exist the frozen baseline and partition the exact q_X service-unit support.
+- K7 is generated as paired potential evidence against that same opportunity: arm 0 has confirmed entitlement absence; arm 1 has a valid, scoped, non-transferable claim entitlement. The token grants no compute, storage, network, capacity or installation authority.
+- K4 remains part of invariant K1-K6 evidence and is not inferred from K7's `issuer_authorized` property.
+- K7 registry and arm evidence are HMAC-authenticated. The signing key is an explicit trusted-channel input and is not returned in the evidence bundle.
+
+### 12.4 U_G source coverage and assignment-unit derivation
+
+The graph is now generated from the direct-Z_T source configuration, not from a pre-existing roster fixture. It contains:
+- the pre-existing deployment opportunity for each candidate cluster;
+- the deployment Generator's cluster-shared request/attempt, trajectory-completeness, install, configure, activate and controller-operation states;
+- per-unit controller-error state, explicitly non-shared;
+- common-random-number streams as shared immutable inputs, not interference;
+- declared additional resources, transmissions and routes.
+
+The dependency inventory is bound to the exact executable `generate_direct_zt_deployment_cluster_potentials` source fingerprint and required source markers. Partial/unknown graph coverage or unknown transmission states fail closed. The partition is derived from that graph, and the production roster builder consumes only the derived partition. It does not accept a pre-supplied test roster.
+
+**Important remaining limit:** the isolation verifier still reports its conservative scope as declared-graph plus authenticated declarations; it does not yet establish exhaustive fidelity of every dependency across the entire downstream trajectory/EventHistory/V_CONT pipeline. The Generator source fingerprint closes the current deployment-generator contract, not a general static proof of all future code paths. Additional dependencies must be added to the explicit inventory before calibration.
+
+### 12.5 Technical validation
+
+The new test module contains ten focused tests, including:
+- binding to a real validated `SyntheticWorldBundle` without mapping D2 variables;
+- explicit K1-K6 source completeness and cluster consistency;
+- pre-existing opportunity timing;
+- U_G partition generation and unknown/incomplete coverage abstention;
+- authenticated roster generation from the derived partition;
+- paired K7 evidence through the existing P_tau evaluator (P_tau changes only when K7 changes);
+- source-materialization tamper detection.
+
+The integrated GitHub Actions run [46732539482](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46732539482), on commit `f6c225b52bdb99b120deb956fc01bf2fbe3c1607`, completed successfully:
+- exact 25-module allowlist compiled;
+- primary: **426 tests passed**;
+- clean replay: **same 25-module suite passed**;
+- primary/replay source materializations were compared for equivalence;
+- execution payload and materialization manifest uploaded.
+
+The run used software fixtures only. It did not generate calibration worlds/data, an experiment roster for scientific use, randomization assignments or confirmatory outcomes.
+
+### 12.6 Updated readiness disposition
+
+`DIRECT_ZT_BASELINE_SOURCE_AND_QX_BINDING=TECHNICAL_PASS`
+
+`DIRECT_ZT_K1_K6_PROVENANCE_AND_CLUSTER_AGGREGATION=TECHNICAL_PASS`
+
+`DIRECT_ZT_U_G_GRAPH_AND_PARTITION_BUILDER=TECHNICAL_PASS_WITH_DECLARED-SCOPE-LIMIT`
+
+`DIRECT_ZT_AUTHENTICATED_ROSTER_AND_PAIRED_K7=TECHNICAL_PASS`
+
+`DIRECT_ZT_P_TAU_SOURCE_INTEGRATION=TECHNICAL_PASS`
+
+`DIRECT_ZT_FULL_DGP_TO_V_CONT_ORCHESTRATOR=NOT_YET_MATERIALIZED`
+
+`DIRECT_ZT_EXHAUSTIVE_GENERATOR/TRAJECTORY/EVENTHISTORY_DEPENDENCY_COVERAGE=OPEN`
+
+`DIRECT_ZT_RANDOMIZATION_VARIANCE_AND_MEASUREMENT_PROTOCOL=OPEN`
+
+`DIRECT_ZT_VALUE_RELEVANCE_LAYER_B=FORMAL_DECISION_PENDING`
+
+`DIRECT_ZT_CALIBRATION=NOT STARTED / NOT AUTHORIZED`
+
+`DIRECT_ZT_SCIENTIFIC_EXECUTION=NOT AUTHORIZED`
+
+**Next integrated work:** compose this source/roster/P_tau builder with the already implemented Reach, trajectory, deployment-potential, EventHistory, B1/V_CONT and `theta_T(q_X)` components in one deterministic DGP orchestrator. Before that orchestrator can be calibrated, close the remaining downstream dependency inventory and freeze the cluster-randomization variance and measurement protocol. No scientific parameters or effect distributions are inferred from the current technical tests.
+
+This section supersedes the earlier source-layer status in §11.7 for the current research-branch code. It does not modify main, RMA, Matrix, traceability, STATUS, C10 scientific status, or execution authorization.
