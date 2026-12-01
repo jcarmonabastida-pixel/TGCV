@@ -1,6 +1,6 @@
 # Chapter 4 — Conditions, Relations and Constraints
 
-> **Editorial status:** working draft. Includes learning objectives, introduction and sections 4.1–4.2. The chapter remains incomplete and has not been approved for publication.
+> **Editorial status:** working draft. Includes learning objectives, introduction and sections 4.1–4.3. The chapter remains incomplete and has not been approved for publication.
 >
 > **Content ID:** TV-CH-04  
 > **Language version:** English  
@@ -213,3 +213,66 @@ For traceability, the analysis should record the information or knowledge requir
 The analysis must distinguish information that does not exist, information that is unavailable, information that is available but inadequate for its intended use, and situations in which one of these circumstances has not been verified. These are not interchangeable states. Lack of evidence does not demonstrate that information does not exist or that the transformation is inaccessible. Nor should it be assumed that accumulating more information always leads to better decisions: its usefulness depends on the question, its quality, the ability to interpret it, and the cost or delay involved in obtaining it.
 
 The purpose of this section is not to establish a universal classification of information and knowledge. It is to ensure that, when a transformation is assessed, the relevant informational contribution is specified, including for whom it is needed, when, and on what evidence it can be considered available and usable. This precision prepares the analysis of relations among actors, organisations and institutions in Section 4.4.
+
+
+## 4.4 Social, organisational and institutional relations
+
+Accessibility conditions do not depend solely on the capabilities, resources and information available. In many systems, **the way roles and authority are distributed among actors, the relationships among the organisations involved, and the rules and agreements governing their actions** also matter. Actors and relationships were introduced in Chapter 1 (Sections 1.4–1.5), while Chapter 3 (Section 3.5) examined permissions, authority, rules and institutional conditions from the perspective of accessibility. Here, we revisit these elements to analyse their configuration in a particular case, rather than defining them again.
+
+### Identifying who must contribute and with what authority
+
+A transformation may require the participation of several actors, but they do not all contribute in the same way. Depending on the case, it is useful to distinguish who:
+
+- proposes or requests the transformation;
+- provides resources, knowledge, facilities or services;
+- performs the technical or operational activities;
+- authorises access or intervention;
+- establishes requirements, supervises or verifies compliance;
+- assumes responsibility for risks and consequences;
+- receives the information or result needed for subsequent work.
+
+These roles may be held by one organisation or distributed across several. Nor should we assume that the person with technical knowledge has the authority to approve an activity, that the person who can authorise it can perform it, or that the party assuming responsibility controls all the resources required.
+
+To assess each actor's contribution, identify the specific role it performs, the decisions it can make, the scope of its authority and the conditions under which it can participate. Practical influence, formal responsibility, technical capability and decision-making authority are related but distinct dimensions.
+
+### Examining relationships between organisations
+
+When a transformation crosses organisational boundaries, its accessibility may depend on agreements and arrangements governing the exchange of resources, information, services and responsibilities. A relationship between organisations may provide access to capabilities that neither organisation possesses alone. It may also introduce dependencies, coordination costs, power asymmetries, exchange risks or additional conditions.
+
+Resource-dependence research examines how organisations respond to interdependence with their environments and to uncertainty, including through relationships with other organisations. Reviews of inter-organisational relationships, in turn, bring together different perspectives—such as transaction costs, resource dependence, stakeholder theory, organisational learning and institutional theory—and show why not all relationships should be explained through a single rationale. These contributions provide disciplinary background; they do not prove that a particular partnership enables a transformation, nor do they constitute a general theory adopted by TGCV. [TV-REF-011] [TV-REF-013]
+
+It is therefore not enough to record that two organisations have a relationship or that a contract exists. We need to examine what the agreement actually covers, what commitments it establishes, what resources or access it guarantees, how it allocates responsibilities, what exchange conditions it imposes and what happens if one party cannot fulfil its obligations. It is also worth checking whether alternatives, substitutes or independent authorisation routes exist. A formal relationship may be in force and still fail to cover the activity, asset, period or data use required by the transformation.
+
+### Distinguishing organisations, institutions and effective rules
+
+An organisation is a collective actor with a particular structure and set of functions; an institution should not be treated simply as another name for an organisation. In institutional analysis, the term refers to rules, norms and shared patterns that shape expectations and conduct in a social setting. Scott offers a synthesis of different institutional perspectives and of the regulative, normative and cultural-cognitive dimensions that may guide analysis. [TV-REF-014]
+
+It is also important not to restrict the assessment to formal documents. Ostrom's Institutional Analysis and Development framework makes it possible to examine action situations and the rules operating within them, taking account of community context and material conditions. Its contribution helps us ask which rules operate in practice and how they structure interactions; it does not turn the IAD framework into a universal template for every system. [TV-REF-015]
+
+In a particular case, relevant conditions may include legislation and regulation, contracts, safety protocols, internal procedures, data-sharing agreements, professional norms and practices actually followed. These sources may coincide, complement one another or come into tension. The analysis should identify which ones apply to the transformation under consideration, who is competent to interpret or enforce them, and what evidence establishes their current status and compliance. We should not infer that customary practice is equivalent to formal authorisation, or that the existence of a rule demonstrates how it is applied.
+
+### Applying the analysis to remote pipe inspection
+
+Consider again the team seeking to inspect a section of pipe remotely. The operation may involve the asset-owning organisation, the facility operator, a specialist company providing the inspection equipment, the personnel interpreting the images and, depending on the case, an authority or body responsible for establishing or verifying requirements.
+
+The participation of these actors does not guarantee that the inspection is within the system's reach. It would be necessary to establish, for example, whether the owner has authorised access to the section; whether the operator can stop or isolate the facility during the planned window; whether the contract permits the inspection and the use or transfer of images; whether the specialist company has qualified personnel available; and whether responsibilities for safety, incidents and acceptance of results have been allocated. We would also need to identify the applicable regulatory, contractual and operational rules and determine whether the agreements are sufficient to address dependencies among the organisations.
+
+| Analytical dimension | Question | Evidence to check |
+|---|---|---|
+| Actor roles | Who requests, provides, performs, authorises, supervises and receives? | Documented responsibilities and roles actually performed. |
+| Authority and permissions | Who can authorise access and intervention? | Delegations, current permissions and the scope of each authorisation. |
+| Inter-organisational agreements | Which resources, services, data and commitments does the agreement cover? | Contracts, schedules, service agreements and exchange conditions. |
+| Institutional rules | Which formal requirements and applicable practices condition the activity? | Regulations, procedures, protocols and evidence of their application. |
+| Dependencies and alternatives | What happens if an actor cannot contribute or conditions change? | Substitutes, alternative routes, deadlines, responsibilities and constraints. |
+
+The table is not a universal checklist and does not replace any legal, contractual, regulatory or safety review that may be required. Its purpose is to make the questions needed to assess the case explicit and to prevent a nominal relationship from being mistaken for an available contribution.
+
+### Recording what is known and what remains undetermined
+
+The analysis should record the relevant actors and their position relative to the system boundary; the roles, competencies and authority attributed to them; the applicable agreements and rules; evidence that these are in force and can be complied with; dependencies between organisations; the alternatives considered; and any remaining uncertainties.
+
+A permission verified as absent must be distinguished from one whose existence could not be verified and from an existing permission whose scope does not cover the transformation under consideration. Similarly, the existence of an agreement does not demonstrate that all participants can fulfil their commitments when required. Where evidence is insufficient, the conclusion should reflect that limitation rather than turning it into a claim of absence or impossibility.
+
+Social, organisational and institutional relations may enable, limit or condition accessibility, depending on the configuration and context. **Their mere existence does not establish effective coordination, agreement, permission, sufficient authority or available capability.** Nor does it allow us to infer that the transformation will be selected, executed or produce a particular outcome. The assessment must remain tied to the accessibility criterion specified for the system, transformation and conditions under consideration.
+
+The analysis of how activities are coordinated, how interfaces are managed and how interdependencies arise is developed in Section 4.5. This separation keeps the focus here on actors, organisational arrangements and institutional conditions without conflating them with the specific mechanisms of coordination.
