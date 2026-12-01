@@ -74,19 +74,19 @@ Legend:
 | Package-target compatibility | `compatibility`, `compatibility_rule_id/version` | PARTIAL | Specify whether dependencies/interfaces are contained in compatibility or separate P_tau conditions |
 | Installation authorization | `authorization`, `installation_authorization` | COVERED | Freeze principal, scope and pre-Z evidence; Z_T must not grant it |
 | Signature/integrity | `signature_integrity`, `package_signature_integrity` | COVERED | Freeze artifact identity and trust rule |
-| Dedicated deployment slot | `C_deploy_slot`, `slot_id/owner/exclusive/window`, entitlement token | PARTIAL — BLOCKING | Resolve capacity-vs-entitlement semantics; prove same physical opportunity/resources in both arms |
-| Configuration prerequisites | Mentioned in functional spec; only broad `configuration_interfaces` in manifest | MISSING | Enumerate prerequisites; map into P_tau or document why they are not structural admissibility conditions |
-| Dependencies and interfaces | Broad invariant manifest field | PARTIAL — BLOCKING | Exact dependency IDs/versions, endpoint/API/schema compatibility and evidence refs; determine whether part of P_tau |
-| Candidate membership guard | `candidate_member`, frozen universe ref | COVERED | Keep separate from six S/C/L conditions |
-| Six P_tau conditions | identity, source state, compatibility, authorization, integrity, slot | PARTIAL — BLOCKING | Demonstrate exhaustive closure of all preconditions; preserve TRUE/FALSE/UNKNOWN and evidence per condition |
-| P_tau provenance and recomputation | predicate ID/version, input/result digests, evaluated_at | COVERED | Enforce post-Z/pre-attempt temporal boundary; no direct Z_T shortcut or outcome reads; assigned C_deploy_slot state is a legitimate P_tau input |
+| Dedicated deployment slot | `C_deploy_slot`, `slot_id/owner/exclusive/window`, entitlement token | PARTIAL — BLOCKING | Resource-neutral logical entitlement is now the recommended semantics; still prove it adds no capacity/resources and fix the non-rival allocation/interference unit |
+| Configuration prerequisites | Typed `configuration_prerequisites` manifest and evidence refs in field dictionary | PARTIAL | Enumerate exact prerequisite IDs/versions and map each to K6; retain tri-state evidence |
+| Dependencies and interfaces | `dependency_interface_state` plus exact dependency/interface manifest | PARTIAL | Freeze exact dependency IDs/versions, endpoint/API/schema compatibility and evidence refs under K3 |
+| Candidate membership guard | `candidate_member`, frozen universe ref | COVERED | Keep separate from seven structural leaves; fixed TRUE in the singleton candidate universe |
+| Seven P_tau structural leaves | identity, source state, compatibility/dependencies, authorization, integrity, configuration prerequisites, entitlement | PARTIAL — BLOCKING | Exact K1–K7 leaf mapping and exhaustive source prerequisite coverage; preserve TRUE/FALSE/UNKNOWN and evidence per leaf |
+| P_tau provenance and recomputation | predicate ID/version, input/result digests, evaluated_at | PARTIAL | Evaluate post-Z/pre-attempt: `t_Z ≤ t_P < t_deployment_attempt`; non-treatment inputs frozen pre-Z; read assigned C_deploy_slot, never Z_T as shortcut |
 | Structural completeness U/R/C/X | `component_completeness` | PARTIAL | Bind exact existing completeness semantics and field-level evidence |
 | Structural potential identity | `structural_potential_id`, direct-Z_T wrapper | PARTIAL / CODE GAP | New identity wrapper required; do not relabel `Z` or `G_A` |
-| `T_acc) and `ΔT_acc) | derived exclusively from P_tau; typed delta/digest | COVERED | Unknown membership must remain unknown, not empty/false |
+| `T_acc` and `ΔT_acc` | Derived exclusively from P_tau; typed delta/digest | PARTIAL / CODE GAP | Current source code does not derive membership through P_tau; new direct-Z_T predicate adapter required |
 | Reach identity, targets, route evaluations, completeness | `reach_id`, source structural ID, target states, completeness, digest | COVERED / CODE GAP | Existing low-level engine can be reused; new direct-Z_T wrapper required |
 | Trajectory identity/status/selection/execution/steps | trajectory fields in field dictionary | COVERED / CODE GAP | Existing trajectory validators are bound to D2/G_A keys; new direct-Z_T adapter required |
 | Common-R identity | `r_common_fingerprint` | COVERED | Exact paired stream and all non-common stream separation must be frozen |
-| Baseline controller behavior | Not fully represented in two-arm manifest | MISSING | Define ex-ante baseline admission behavior process, independent of Z_T |
+| Baseline controller behavior | Identified as a separate pre-module process in functional specification | PARTIAL | Specify versioned baseline controller process and transition/fault mechanism independently of Z_T and B1 |
 | Service ENABLED/DISABLED process | `service_enabled_process_id/version`, invariant process | PARTIAL | Define state timeline, exogenous inputs, clock and common-R binding |
 | Eligible request stream | `request_process_id/version` | PARTIAL | Freeze request identity, eligibility rule, arrivals and shared demand across arms |
 | Admission policy | `admission_policy_id/version` | PARTIAL | Freeze policy semantics, version and treatment-blind provenance |
@@ -94,19 +94,19 @@ Legend:
 | Deployment attempt/actor/request | `deployment_attempt_id` | PARTIAL | Add actor identity/role, request ID, artifact version and event provenance |
 | Receipt/integrity/install/configure/activate | distinct state fields | COVERED | Define allowed event vocabularies, ordering, retries, partial states and rollback |
 | Runtime faults/adverse decisions | fault/retry/rollback and runtime state | PARTIAL | Add explicit error/fault taxonomy, cause and actual emitted decision provenance |
-| FunctionalState | reference to existing type | PARTIAL | Bind all fields: enabled, admission_behavior, PROFILE, profile_config_id/version |
+| FunctionalState | Existing typed state includes enabled, admission_behavior, PROFILE and config identity/version | COVERED / ADAPTER OPEN | Preserve B1 admission predicate; PROFILE declarative validity remains a separate check |
 | EventHistory / transition manifest | history ID/version, potential ID, ordered transition manifest | PARTIAL | Bind exact existing EventHistory schema and transition continuity constraints |
 | Event clocks | event/observation/ingestion times | COVERED | Freeze clock authority, precision, ordering, lag and boundary rules |
 | B1 interval grid | `b1_rules_version`, `interval_grid_id/version` | PARTIAL | Add t0, horizon, K, equal-width boundaries and final-interval convention |
 | B1 interval truth 1/0/? | `v_cont_truth` bounded scalar contract | PARTIAL | Bind `A_B1(i,k)`, unknown/bounds semantics and evidence source per interval |
 | V_CONT | `v_cont_truth`, same horizon and q_X | PARTIAL | Separate evaluator truth, observed evidence and analyzer output |
 | Value interpretation | Value→V_CONT→B1 | PARTIAL | Retain only Gate-128 accepted bounded dimension: continuity of service-admission capability; not total TGCV Value |
-| S3 observation channel | not specified in the new direct-Z_T manifest | MISSING | Decide whether primary estimand uses ideal perfect-complete synthetic observation or a separately governed S3 measurement design; Gate 131 says imperfect S3 point identification is not established |
-| Randomization unit / interference cluster | mentioned as decision in audit | PARTIAL | Freeze at slot ownership/sharing level; define unit before assignment |
-| Assignment probabilities / strata | absent from structural manifest | MISSING | Define nonzero probabilities, stratification, and pre-treatment-only covariates in assignment contract |
-| Target distribution `q_X` | `q_X_id/version/membership` | PARTIAL | Include exact weights, support, positivity and target mass integrity |
+| S3 observation channel | `IDEAL_PERFECT_COMPLETE` proposed for primary direct-Z_T design | PROPOSED / NOT IMPLEMENTED | Explicit ideal synthetic assumption; imperfect S3 remains unvalidated and outside primary scope |
+| Randomization unit / interference cluster | Isolated synthetic service instance proposed as unit; cluster fallback if shared slot/resources | PROPOSED / NOT IMPLEMENTED | Verify non-rival per-unit opportunity; otherwise randomize shared-resource cluster |
+| Assignment probabilities / strata | Independent Bernoulli `p_i=0.5` proposed; no strata in primary design | PROPOSED / NOT IMPLEMENTED | Freeze new R_assign identity and validate design before calibration |
+| Target distribution `q_X` | `q_X_id/version/membership`, exact finite-population weights proposed | PARTIAL | Freeze exact weights, support, positivity and target mass integrity; no historical theta_A roster reuse |
 | Estimator and variance | `theta_T) estimand named; no complete estimator contract in manifest | MISSING | Specify design-matched estimator/variance before calibration |
-| Truth/analysis firewall | evaluator-only truth named in gate | PARTIAL | Specify exact fields visible to assignment, analyzer and evaluator; prevent potential-outcome leakage |
+| Truth/analysis firewall | `theta_T_truth` evaluator-only; Analyzer receives only assigned-arm observations under ideal-complete regime | PARTIAL | Finalize exact field-level access controls and sealed outputs; prevent potential-outcome leakage |
 | Scenario truth families | positive/null/negative/co-intervention/no-first-stage/support/invalid/direct-path candidates | PARTIAL | Map scenario classes to direct-Z_T DGP only after design freeze; no roster or calibration now |
 | Seed/stream identities | common-R fingerprint only | PARTIAL | New direct-Z_T namespace; no reuse of theta_A identity bank |
 | Workflow/authorization | design-only boundary stated | COVERED | DEC-C10-S-THETAA-EXEC-001 does not authorize this direct-Z_T DGP or execution |
@@ -170,14 +170,14 @@ Use the direct-intervention contract's `theta_T(q_X)` for the total effect of th
 - The outcome is the bounded `V_CONT` dimension accepted for continuity of service-admission capability, not all TGCV Value.
 - Gate 131 records that the temporal truth semantics of V_CONT are partially accepted but S3's signal-to-truth measurement model is not identified/validated; point identification under imperfect S3 is not established. The new design must explicitly choose a governed ideal-perfect-complete synthetic observation regime or design a separately authorized measurement model.
 
-A positive synthetic `theta_T) is evidence only within the specified DGP, intervention, support, measurement regime and assumptions. It does not by itself establish the general C10 claim.
+A positive synthetic `theta_T` is evidence only within the specified DGP, intervention, support, measurement regime and assumptions. It does not by itself establish the general C10 claim.
 
 ## 7. Required closure sequence (minimum, no duplicate work)
 
-1. **Consolidate transformation and intervention semantics:** freeze a single transformation card and explicitly define the slot as resource-neutral entitlement only if it can be shown to preserve the intended deployment opportunity without adding material capacity.
-2. **Close P_tau condition coverage:** map every compatibility, configuration, dependency and interface prerequisite to a named typed condition with pre-Z evidence and TRUE/FALSE/UNKNOWN semantics. The assigned C_deploy_slot condition is evaluated post-Z/pre-attempt; the predicate must not read Z_T directly.
+1. **Semantic consolidation:** transformation card and intervention contract drafted; still requires source-level approval/freeze.
+2. **Close P_tau condition coverage:** K1–K7 now mapped provisionally; exact source prerequisites and evidence references remain open. Freeze non-treatment inputs pre-Z; evaluate P_tau post-Z/pre-attempt using C_deploy_slot, not Z_T directly.
 3. **Complete functional/event schema:** bind the existing FunctionalState and EventHistory fields, service-enabled process, request process, admission policy, controller configuration, failure taxonomy and event clocks.
-4. **Complete assignment/measurement contract:** define randomization/interference unit, probabilities, q_X weights/support, common-R, estimator/variance, truth firewall, B1 grid/horizon and observation regime.
+4. **Assignment/measurement:** p_i=0.5, isolated-unit assignment, HT point estimator and ideal-perfect-complete observation are proposed; q_X weights, variance procedure, B1 temporal binding and access-control implementation remain open.
 5. **Re-run this coverage reconciliation read-only:** every source field must map to exactly one of invariant, treatment, derived, downstream, evaluator-only, observed-evidence or governance-only; no unmapped or multiply classified material field.
 6. Only after a PASS should the exact schema/validator contract be presented for separate implementation authorization.
 
