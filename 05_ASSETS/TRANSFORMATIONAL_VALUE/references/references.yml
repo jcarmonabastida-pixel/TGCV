@@ -114,7 +114,7 @@ references:
     url: "https://ntrs.nasa.gov/citations/20170001761"
     full_text_url: "https://ntrs.nasa.gov/api/citations/20170001761/downloads/20170001761.pdf"
     language: en
-    note: "NASA systems-engineering handbook relevant to systems-engineering fundamentals, interfaces, operational processes and decision analysis across Chapters 1 and 2. The report identifier carries 2016; the NASA Technical Reports Server catalogue records a publication date of 2017-02-17."
+    note: "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev 2 (NTRS catalogue publication date 2017-02-17). Verified printed-page locators: §4.1.1.2.2 pp. 55–56 (stakeholder expectations, constraints and organisational needs); §4.1.2 pp. 62–63 (external/enabling systems and interfaces); §4.2 pp. 63–72 (technical requirements); §6.2 pp. 150–155 (requirements management); §6.3 pp. 156–159 (interface management, including organisational structure, interface working groups and agreements). Supports systems-engineering practices only; not a TGCV ontology or universal theory of relations."
 
 
   - id: TV-REF-010
