@@ -211,3 +211,42 @@ The accepted `DEC-C10-S-THETAA-EXEC-001` is scoped to the already frozen theta_A
 Canonical bootstrap inspection confirmed current declared versions RMA v3.38, Matrix v1.47 and traceability v3.38. The README's preferred execution environment is GitHub Actions for authorized technical execution, with local execution only as a justified fallback. This operation was read-only against source artifacts; no validator or workflow was dispatched.
 
 **Updated final status:** `PARTIAL_COVERAGE_AUDIT_COMPLETE / ISOLATION_AUDIT_OPEN / SOURCE_SCHEMA_NOT_CLOSED / TWO_LAYER_VALUE_DIRECTION_USER_ACCEPTED_LAYER_B_FORMAL_DECISION_PENDING / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
+
+
+## 9. Functional-mechanism addendum — persistent B1 mode and request decisions
+
+The B1 functional-state schema proposal now contains an event-driven mechanism addendum. This updates the semantic coverage status; it does not close implementation coverage.
+
+### 9.1 Reconciliation result
+
+- `admission_behavior` is the persistent admission-control mode scored by B1, not the outcome of an individual request.
+- Request eligibility, controller evaluation and emitted request-level decisions must be recorded separately in the sidecar event log.
+- A versioned state-projection rule is required before request/controller events can update the persistent B1 mode.
+- The module may update that mode only after installation, configuration/policy validation, activation, current policy synchronization and healthy runtime evaluation.
+- The independent service-enabled process remains an input; neither the module nor `Z_T` may change it.
+- Baseline controller behavior, request arrivals, eligibility rules, policy and exogenous service-state history must be paired across the two potential worlds.
+- Assignment, `P_tau`, `T_acc`, Reach, installation or activation may not directly write a B1-compliant state.
+
+### 9.2 Updated coverage classification
+
+| Field/process family | Updated status | Remaining gap |
+|---|---|---|
+| Persistent B1 `admission_behavior` semantics | SOURCE-DEFINED | Bind exact source enum and transition invariants in direct-`Z_T` schema |
+| Request-level eligibility and decisions | SEMANTICALLY DISTINGUISHED | Typed request/decision event schema and policy evaluator not implemented |
+| Independent `enabled` process | REQUIRED / CONCEPTUALLY SPECIFIED | Process generator, state timeline and evidence contract open |
+| Baseline controller process | REQUIRED / CONCEPTUALLY SPECIFIED | Baseline transition, error and fault model open |
+| Module realization/runtime health | CONCEPTUALLY SPECIFIED | Typed lifecycle, synchronization, health and fault event schema open |
+| State-projection rule | CONCEPTUALLY SPECIFIED | Versioned executable mapping from controller events to persistent B1 mode not frozen |
+| EventHistory materialization | GENERIC MATERIALIZER REUSABLE | New direct-`Z_T` potential identities and functional-history adapter not implemented |
+| B1 interval adjudicator | REUSABLE WITHOUT SEMANTIC CHANGE | UNKNOWN/bounds truth contract still exceeds current Boolean materializer path |
+| Value interpretation | BOUNDED AND RETAINED | V_CONT remains admission-continuity dimension only; Layer B Need_preZ design pending |
+
+### 9.3 Design disposition
+
+The causal bridge is now conceptually specified, with an explicit ban on direct assignment/accessibility-to-B1 shortcuts and with null/adverse/unknown outcomes preserved. It is not yet a typed, source-complete, executable contract.
+
+The next design closure task is to specify the **baseline controller and state-projection truth/evidence contract**, including when the persistent mode is considered current, stale, faulted or unknown, and how the event clock maps those states onto B1 intervals. This must be done without selecting parameters to create a positive effect.
+
+**Updated status:** `FUNCTIONAL_MECHANISM_CONCEPTUALLY_SPECIFIED / TYPED_EVENT_AND_STATE_PROJECTION_SCHEMA_OPEN / SOURCE_COVERAGE_NOT_PASS / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
