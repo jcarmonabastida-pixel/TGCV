@@ -180,6 +180,8 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
         raise ContractError("Reach search truncation must be explicit Boolean for every unit/arm")
     for unit_id, state in plan.initial_functional_state_by_unit.items():
         state.validate()
+        if state.enabled is not plan.enabled_state_by_unit[unit_id]:
+            raise ContractError("initial FunctionalState ENABLED differs from the independent ENABLED source")
         if (state.profile_config_id, state.profile_config_version) != (
             plan.functional_history_config.profile_config_id,
             plan.functional_history_config.profile_config_version,
