@@ -79,7 +79,13 @@ def project_direct_zt_assigned_interval_s3_observations(
                     f"{assignment.design_id}:{assignment.design_version}:"
                     f"{cluster_id}:{unit_id}:Z_T{z_t}:R:"
                 )
-                if history.unit_id != unit_id or not history.potential_id.startswith(expected_prefix):
+                expected_identity_suffix = (
+                    f":MEMBERS:{assignment.cluster_membership_digest}:"
+                    f"ROSTER:{assignment.cluster_roster_sha256}"
+                )
+                if (history.unit_id != unit_id
+                        or not history.potential_id.startswith(expected_prefix)
+                        or not history.potential_id.endswith(expected_identity_suffix)):
                     raise ContractError("direct Z_T EventHistory identity differs from cluster/unit/potential-arm assignment support")
                 if (history.support_start, history.support_end) != (
                     grid.boundaries[0], grid.boundaries[-1]

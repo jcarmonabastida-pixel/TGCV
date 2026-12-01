@@ -28,8 +28,9 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
     def trajectory(self, status="COMPLETED", execution=1, z_t=1):
         return DirectZTTrajectoryPotential(
             design_id="DIRECT-ZT-001", design_version="001",
-            interference_cluster_id="CLUSTER-1", unit_id="SERVICE-1",
-            z_t=z_t, target_state="TARGET-1", common_r_fingerprint="b" * 64, reach_state=1,
+            interference_cluster_id="CLUSTER-1",
+            cluster_membership_digest="c" * 64, cluster_roster_sha256="d" * 64,
+            unit_id="SERVICE-1", z_t=z_t, target_state="TARGET-1", common_r_fingerprint="b" * 64, reach_state=1,
             selection_state=1, selected_route_id="ROUTE-1",
             execution_state=execution, trajectory_status=status,
         )
@@ -37,8 +38,9 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
     def deployment(self, z_t=1, attempted=True, controller_output="ADMIT", enabled_state=True):
         return DirectZTDeploymentRealizationPotential(
             design_id="DIRECT-ZT-001", design_version="001",
-            interference_cluster_id="CLUSTER-1", unit_id="SERVICE-1",
-            z_t=z_t, common_r_fingerprint="b" * 64,
+            interference_cluster_id="CLUSTER-1",
+            cluster_membership_digest="c" * 64, cluster_roster_sha256="d" * 64,
+            unit_id="SERVICE-1", z_t=z_t, common_r_fingerprint="b" * 64,
             trajectory_target_state="TARGET-1",
             trajectory_potential_id=self.trajectory(z_t=z_t).potential_id,
             trajectory_status="COMPLETED",

@@ -19,6 +19,7 @@ from c10s_direct_zt_pipeline import (
     DirectZTDesignContract,
     DirectZTDeploymentGenerationConfig,
     DirectZTPotentialKey,
+    build_direct_zt_potential_key,
     generate_direct_zt_deployment_cluster_potentials,
     DirectZTInterferenceCluster,
     DirectZTClusterRosterManifest,
@@ -121,9 +122,11 @@ class DirectZTPipelineTests(unittest.TestCase):
             conditions_exhaustive=True, resources_exhaustive=True,
             catalog_version="CAT-1", potential_axis="Z_T",
         )
-        key = DirectZTPotentialKey(
-            "DIRECT-ZT-001", "001", "CLUSTER-1", "SERVICE-1", 1,
-            "TARGET-1", "b" * 64,
+        roster = self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)})
+        key = build_direct_zt_potential_key(
+            design=self.design(), cluster_roster=roster,
+            interference_cluster_id="CLUSTER-1", service_unit_id="SERVICE-1",
+            z_t=1, target_state="TARGET-1", common_r_fingerprint="b" * 64,
         )
         post = build_direct_zt_post_structural_snapshot(
             baseline, self.design(), pair.z_t1,
@@ -180,14 +183,14 @@ class DirectZTPipelineTests(unittest.TestCase):
         assignment = DirectZTClusterAssignment(
             "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
             ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "d" * 64,
-            "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "e" * 64, "f" * 64,
+            "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "e" * 64, "f" * 64, "a" * 64,
         )
         assignment.validate()
         with self.assertRaises(ContractError):
             DirectZTClusterAssignment(
                 "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
                 ("SERVICE-1", "SERVICE-2"), 1, 1.0, "STRATUM-1", "d" * 64,
-                "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "e" * 64, "f" * 64,
+                "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "e" * 64, "f" * 64, "a" * 64,
             ).validate()
 
 
@@ -335,14 +338,19 @@ class DirectZTPipelineTests(unittest.TestCase):
         common_r = {unit_id: "b" * 64 for unit_id in members}
         enabled_refs = {unit_id: f"ENABLED-SNAPSHOT#{unit_id}" for unit_id in members}
         enabled_hashes = {unit_id: "d" * 64 for unit_id in members}
+        roster = self.cluster_roster({"CLUSTER-1": members})
+        cluster_membership_digest = roster.clusters[0].membership_digest
+        cluster_roster_sha256 = roster.cluster_roster_sha256
         trajectories = {}
         for unit_id in members:
             for z_t in (0, 1):
                 reachable = z_t == 1
                 trajectories[(unit_id, z_t, "TARGET-1")] = DirectZTTrajectoryPotential(
                     design_id="DIRECT-ZT-001", design_version="001",
-                    interference_cluster_id="CLUSTER-1", unit_id=unit_id,
-                    z_t=z_t, target_state="TARGET-1",
+                    interference_cluster_id="CLUSTER-1",
+                    cluster_membership_digest=cluster_membership_digest,
+                    cluster_roster_sha256=cluster_roster_sha256,
+                    unit_id=unit_id, z_t=z_t, target_state="TARGET-1",
                     common_r_fingerprint="b" * 64,
                     reach_state=1 if reachable else 0,
                     selection_state=1 if reachable else 0,
@@ -351,8 +359,8 @@ class DirectZTPipelineTests(unittest.TestCase):
                     trajectory_status="COMPLETED" if reachable else "NOT_REACHABLE",
                 )
         return generate_direct_zt_deployment_cluster_potentials(
-            design=self.design(), interference_cluster_id="CLUSTER-1",
-            member_service_unit_ids=members,
+            design=self.design(), cluster_roster=roster,
+            interference_cluster_id="CLUSTER-1", member_service_unit_ids=members,
             trajectory_target_state_by_unit=targets,
             trajectories_by_unit_z_t_target=trajectories,
             common_r_fingerprint_by_unit=common_r,

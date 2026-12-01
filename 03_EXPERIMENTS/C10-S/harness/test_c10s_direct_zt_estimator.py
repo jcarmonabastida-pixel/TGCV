@@ -40,6 +40,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
             "DIRECT-ZT-001", "001", "REP-1", cluster, tuple(members),
             z_t, 0.5, "STRATUM-1", ("a" if cluster == "C1" else "b") * 64,
             "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "d" * 64, "e" * 64,
+            digest(("TEST-CLUSTER-MEMBERSHIP", cluster, tuple(members))),
         )
 
     def test_ht_uses_preweighted_observed_cluster_mass(self):
@@ -90,6 +91,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
                 "DIRECT-ZT-001", "001", "REP-1", "C1", ("U1",),
                 1, 0.0, "STRATUM-1", "c" * 64,
                 "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "d" * 64, "e" * 64,
+                digest(("TEST-CLUSTER-MEMBERSHIP", "C1", ("U1",))),
             ).validate()
 
 
@@ -238,6 +240,7 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
             "DIRECT-ZT-001", "001", "REP-S3", "CLUSTER-1",
             ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "f" * 64,
             "C10S-DIRECT-ZT:DIRECT-ZT-001:R_ASSIGN", "d" * 64, "e" * 64,
+            digest(("TEST-CLUSTER-MEMBERSHIP", "CLUSTER-1", ("SERVICE-1", "SERVICE-2"))),
         )
         self.histories = {
             ("CLUSTER-1", "SERVICE-1", 0): self.history("SERVICE-1", 0, False),
