@@ -135,3 +135,12 @@ This audit does not:
 ## 8.1 Approved clinic-case identity update
 
 The owner approved a single canonical content identity, `TV-CASE-001`, for the clinic appointment-management case across the book and Learning. The content registry records it as `case_study`, with Spanish and English statuses both `planned`, and points to the existing Spanish source `05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md`. The English version is to be authored natively when adaptation begins. The book's BM.3 entry defines the transversal case and phase-linked access; chapters will link to relevant case sections and A1–A8 artefacts rather than reproducing the complete case. Future exercises or workshops receive separate content IDs. No source file was moved, copied, translated or modified.
+
+
+## 9. Chapter 4 section-level source map
+
+The approved next operation has been completed as a working editorial record: [TV_CH_04_SECTION_SOURCE_MAP_v0.1.md](TV_CH_04_SECTION_SOURCE_MAP_v0.1.md). It maps the nine approved TOC sections to intended teaching claims, classifies each claim as conceptual definition, formal formulation, evidence, hypothesis or open question, identifies source roles and limits, and records the work still required before drafting.
+
+The map preserves the current Core boundary: no primitive `R`, no universal relational taxonomy, and no causal inference from accessibility to trajectories or value. It reuses TV-REF-008/009 and TV-DIA-002 only within their evidenced scope. Exact handbook passages and targeted sources for social/organisational/institutional relations, information conditions and complementarity remain to be verified.
+
+**Status:** Chapter 4 has a section-level working source map, but remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. No manuscript, Core, TOC, glossary, diagram or scientific record was modified.
