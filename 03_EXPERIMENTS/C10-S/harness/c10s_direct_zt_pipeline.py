@@ -40,8 +40,149 @@ def _is_sha256(value: str) -> bool:
 
 
 @dataclass(frozen=True)
+class DirectZTInterferenceCluster:
+    """Evidence-backed membership of one deployment-opportunity interference cluster."""
+
+    interference_cluster_id: str
+    member_service_unit_ids: tuple[str, ...]
+    opportunity_id: str
+    opportunity_owner_cluster_id: str
+    resource_manifest_sha256: str
+    membership_evidence_ref: str
+    membership_evidence_sha256: str
+    opportunity_evidence_ref: str
+    opportunity_evidence_sha256: str
+    singleton_non_rivality_evidence_ref: str | None = None
+    singleton_non_rivality_evidence_sha256: str | None = None
+
+    def validate(self) -> None:
+        if not all((
+            self.interference_cluster_id, self.opportunity_id,
+            self.opportunity_owner_cluster_id, self.membership_evidence_ref,
+            self.opportunity_evidence_ref,
+        )):
+            raise ContractError("interference cluster requires cluster, opportunity and evidence identities")
+        if self.opportunity_owner_cluster_id != self.interference_cluster_id:
+            raise ContractError("pre-existing opportunity must be owned by exactly its randomization cluster")
+        if (not self.member_service_unit_ids
+                or tuple(sorted(set(self.member_service_unit_ids))) != self.member_service_unit_ids
+                or any(not item for item in self.member_service_unit_ids)):
+            raise ContractError("cluster members must be nonempty, unique and canonically ordered")
+        for value in (
+            self.resource_manifest_sha256,
+            self.membership_evidence_sha256,
+            self.opportunity_evidence_sha256,
+        ):
+            if not _is_sha256(value):
+                raise ContractError("cluster resource, membership and opportunity evidence require SHA-256 digests")
+        if len(self.member_service_unit_ids) == 1:
+            if (not self.singleton_non_rivality_evidence_ref
+                    or not _is_sha256(self.singleton_non_rivality_evidence_sha256 or "")):
+                raise ContractError("singleton service-unit clusters require explicit non-rivality/no-spillover evidence")
+        elif (self.singleton_non_rivality_evidence_ref is None) != (
+            self.singleton_non_rivality_evidence_sha256 is None
+        ):
+            raise ContractError("optional singleton non-rivality evidence reference and digest must be supplied together")
+
+    @property
+    def membership_digest(self) -> str:
+        self.validate()
+        return digest((
+            "TGCV-C10S-DIRECT-ZT-INTERFERENCE-CLUSTER-v1",
+            self.interference_cluster_id,
+            self.member_service_unit_ids,
+            self.opportunity_id,
+            self.opportunity_owner_cluster_id,
+            self.resource_manifest_sha256,
+            self.membership_evidence_ref,
+            self.membership_evidence_sha256,
+            self.opportunity_evidence_ref,
+            self.opportunity_evidence_sha256,
+            self.singleton_non_rivality_evidence_ref,
+            self.singleton_non_rivality_evidence_sha256,
+        ))
+
+
+@dataclass(frozen=True)
+class DirectZTClusterRosterManifest:
+    """Frozen q_X service-unit partition with evidence for between-cluster isolation."""
+
+    design_id: str
+    design_version: str
+    world_id: str
+    world_version: str
+    service_unit_ids: tuple[str, ...]
+    clusters: tuple[DirectZTInterferenceCluster, ...]
+    q_x_support_sha256: str
+    resource_allocation_manifest_sha256: str
+    cross_cluster_isolation_status: Literal["ESTABLISHED", "UNRESOLVED", "FAILED"]
+    cross_cluster_isolation_verification_ref: str
+    cross_cluster_isolation_verification_sha256: str
+
+    def validate(self) -> None:
+        if not all((
+            self.design_id, self.design_version, self.world_id, self.world_version,
+            self.cross_cluster_isolation_verification_ref,
+        )):
+            raise ContractError("direct Z_T cluster roster requires design, world and isolation-verification identity")
+        if (not self.service_unit_ids
+                or tuple(sorted(set(self.service_unit_ids))) != self.service_unit_ids
+                or any(not item for item in self.service_unit_ids)):
+            raise ContractError("q_X service-unit roster must be nonempty, unique and canonically ordered")
+        if not self.clusters:
+            raise ContractError("direct Z_T cluster roster must contain at least one interference cluster")
+        cluster_ids = tuple(row.interference_cluster_id for row in self.clusters)
+        if cluster_ids != tuple(sorted(set(cluster_ids))):
+            raise ContractError("interference clusters must be unique and canonically ordered")
+        for value in (
+            self.q_x_support_sha256,
+            self.resource_allocation_manifest_sha256,
+            self.cross_cluster_isolation_verification_sha256,
+        ):
+            if not _is_sha256(value):
+                raise ContractError("q_X, resource-allocation and cross-cluster-isolation evidence require SHA-256 digests")
+        if self.cross_cluster_isolation_status != "ESTABLISHED":
+            raise ContractError("assignment is blocked until no-between-cluster-interference is evidence-established")
+        observed_members: list[str] = []
+        opportunity_ids = []
+        for cluster in self.clusters:
+            cluster.validate()
+            observed_members.extend(cluster.member_service_unit_ids)
+            opportunity_ids.append(cluster.opportunity_id)
+        if len(observed_members) != len(set(observed_members)):
+            raise ContractError("a service unit cannot appear in more than one interference cluster")
+        if tuple(sorted(observed_members)) != self.service_unit_ids:
+            raise ContractError("cluster membership must partition the exact frozen q_X service-unit universe")
+        if len(opportunity_ids) != len(set(opportunity_ids)):
+            raise ContractError("a deployment opportunity cannot be shared across different randomization clusters")
+
+    @property
+    def cluster_members_by_id(self) -> dict[str, tuple[str, ...]]:
+        self.validate()
+        return {
+            row.interference_cluster_id: row.member_service_unit_ids
+            for row in self.clusters
+        }
+
+    @property
+    def cluster_roster_sha256(self) -> str:
+        self.validate()
+        return digest((
+            "TGCV-C10S-DIRECT-ZT-CLUSTER-ROSTER-MANIFEST-v1",
+            self.design_id, self.design_version, self.world_id, self.world_version,
+            self.service_unit_ids,
+            tuple(row.membership_digest for row in self.clusters),
+            self.q_x_support_sha256,
+            self.resource_allocation_manifest_sha256,
+            self.cross_cluster_isolation_status,
+            self.cross_cluster_isolation_verification_ref,
+            self.cross_cluster_isolation_verification_sha256,
+        ))
+
+
+@dataclass(frozen=True)
 class DirectZTClusterAssignment:
-    """Observed assignment at the deployment-opportunity interference-cluster level."""
+    """Observed assignment bound to the evidence-backed interference-cluster roster."""
 
     design_id: str
     design_version: str
@@ -52,6 +193,9 @@ class DirectZTClusterAssignment:
     p_c: float
     stratum_id: str
     r_assign_fingerprint: str
+    randomization_namespace: str
+    seed_commitment_sha256: str
+    cluster_roster_sha256: str
 
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.replicate_id,
@@ -59,10 +203,14 @@ class DirectZTClusterAssignment:
             raise ContractError("direct Z_T assignment requires complete design, replicate, cluster and stratum identity")
         if not _is_sha256(self.r_assign_fingerprint):
             raise ContractError("R_assign fingerprint must be a lowercase SHA-256 digest")
-        if not self.member_service_unit_ids or any(not item for item in self.member_service_unit_ids):
-            raise ContractError("direct Z_T assignment requires nonempty cluster membership")
-        if len(set(self.member_service_unit_ids)) != len(self.member_service_unit_ids):
-            raise ContractError("direct Z_T cluster membership must be unique")
+        if self.randomization_namespace != f"C10S-DIRECT-ZT:{self.design_id}:R_ASSIGN":
+            raise ContractError("assignment record requires its exact domain-separated R_assign namespace")
+        if not _is_sha256(self.seed_commitment_sha256) or not _is_sha256(self.cluster_roster_sha256):
+            raise ContractError("assignment record requires seed-commitment and cluster-roster SHA-256 identities")
+        if (not self.member_service_unit_ids
+                or tuple(sorted(set(self.member_service_unit_ids))) != self.member_service_unit_ids
+                or any(not item for item in self.member_service_unit_ids)):
+            raise ContractError("direct Z_T assignment requires canonically ordered, nonempty cluster membership")
         if self.z_t not in (0, 1):
             raise ContractError("direct Z_T cluster assignment must be 0 or 1")
         if not math.isfinite(self.p_c) or not 0 < self.p_c < 1:
@@ -71,29 +219,30 @@ class DirectZTClusterAssignment:
 
 @dataclass(frozen=True)
 class DirectZTRandomizationConfig:
-    """Predeclared independent-Bernoulli cluster assignment design.
-
-    The seed material is supplied only to the materializer and is never copied
-    into assignment records. p_c is explicit for every cluster; no default,
-    quota balancing or post-hoc probability inference is permitted.
-    """
+    """Predeclared independent-Bernoulli cluster assignment design."""
 
     design_id: str
     design_version: str
     replicate_id: str
     randomization_namespace: str
     seed_commitment_sha256: str
+    cluster_roster_sha256: str
     probability_by_cluster: tuple[tuple[str, float], ...]
     stratum_by_cluster: tuple[tuple[str, str], ...]
 
     def validate(
         self,
-        cluster_members_by_id: dict[str, tuple[str, ...]],
+        cluster_roster: DirectZTClusterRosterManifest,
         *,
         seed_material: str,
     ) -> None:
+        cluster_roster.validate()
         if not all((self.design_id, self.design_version, self.replicate_id)):
             raise ContractError("direct Z_T randomization requires design and replicate identity")
+        if (self.design_id, self.design_version) != (
+            cluster_roster.design_id, cluster_roster.design_version
+        ):
+            raise ContractError("randomization design identity differs from the evidence-backed cluster roster")
         expected_namespace = f"C10S-DIRECT-ZT:{self.design_id}:R_ASSIGN"
         if self.randomization_namespace != expected_namespace:
             raise ContractError("direct Z_T assignment requires a domain-separated R_assign namespace")
@@ -104,19 +253,9 @@ class DirectZTRandomizationConfig:
         observed_commitment = hashlib.sha256(bytes.fromhex(seed_material)).hexdigest()
         if observed_commitment != self.seed_commitment_sha256:
             raise ContractError("direct Z_T seed material does not match its precommitted SHA-256")
-        if not cluster_members_by_id:
-            raise ContractError("direct Z_T assignment requires a nonempty frozen cluster roster")
-        cluster_ids = set(cluster_members_by_id)
-        if any(not cluster_id for cluster_id in cluster_ids):
-            raise ContractError("direct Z_T cluster IDs must be nonempty")
-        seen_members: set[str] = set()
-        for cluster_id, members in cluster_members_by_id.items():
-            if (not members or tuple(sorted(set(members))) != members
-                    or any(not member for member in members)):
-                raise ContractError("cluster members must be nonempty, unique and canonically ordered")
-            if seen_members.intersection(members):
-                raise ContractError("a service unit cannot belong to multiple randomization clusters")
-            seen_members.update(members)
+        if self.cluster_roster_sha256 != cluster_roster.cluster_roster_sha256:
+            raise ContractError("randomization config is not bound to the exact evidence-backed cluster roster")
+        cluster_ids = set(cluster_roster.cluster_members_by_id)
         probabilities = dict(self.probability_by_cluster)
         strata = dict(self.stratum_by_cluster)
         if (len(probabilities) != len(self.probability_by_cluster)
@@ -138,17 +277,18 @@ class DirectZTRandomizationConfig:
 def generate_direct_zt_cluster_assignments(
     *,
     config: DirectZTRandomizationConfig,
-    cluster_members_by_id: dict[str, tuple[str, ...]],
+    cluster_roster: DirectZTClusterRosterManifest,
     seed_material: str,
 ) -> tuple[DirectZTClusterAssignment, ...]:
-    """Materialize one independent Bernoulli Z_T assignment per frozen cluster.
+    """Materialize one independent Bernoulli Z_T assignment per verified cluster.
 
     This is a technical assignment primitive, not an experiment runner. It
     creates no roster, potential outcomes, observations or scientific result.
-    The caller must supply a predeclared cluster roster, p_c values and a seed
-    whose commitment was fixed before assignment.
+    The roster must already carry evidence for exact q_X coverage and
+    no-between-cluster interference. No assignment is produced from a bare map.
     """
-    config.validate(cluster_members_by_id, seed_material=seed_material)
+    config.validate(cluster_roster, seed_material=seed_material)
+    cluster_members_by_id = cluster_roster.cluster_members_by_id
     probabilities = dict(config.probability_by_cluster)
     strata = dict(config.stratum_by_cluster)
     assignments = []
@@ -162,6 +302,7 @@ def generate_direct_zt_cluster_assignments(
             config.design_id,
             config.design_version,
             config.replicate_id,
+            cluster_roster.cluster_roster_sha256,
             cluster_id,
             members,
             seed_material,
@@ -173,6 +314,7 @@ def generate_direct_zt_cluster_assignments(
             config.design_id,
             config.design_version,
             config.replicate_id,
+            cluster_roster.cluster_roster_sha256,
             cluster_id,
             members,
             p_c,
@@ -191,6 +333,9 @@ def generate_direct_zt_cluster_assignments(
             p_c=p_c,
             stratum_id=stratum_id,
             r_assign_fingerprint=fingerprint,
+            randomization_namespace=config.randomization_namespace,
+            seed_commitment_sha256=config.seed_commitment_sha256,
+            cluster_roster_sha256=cluster_roster.cluster_roster_sha256,
         )
         assignment.validate()
         assignments.append(assignment)
