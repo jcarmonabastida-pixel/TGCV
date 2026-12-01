@@ -63,3 +63,29 @@ El *NASA Systems Engineering Handbook* ofrece un ejemplo de análisis de expecta
 
 Al evaluar una transformación, conviene por tanto registrar no solo la condición identificada, sino también por qué se considera necesaria, habilitante o limitante, para qué configuración y bajo qué supuestos. Si la evidencia disponible no permite determinar ese papel, la conclusión adecuada puede ser que la accesibilidad no está identificada, en lugar de afirmar que la transformación es imposible.
 
+
+## 4.2 Recursos, capacidades y dependencias
+
+Una transformación puede requerir elementos, aptitudes y contribuciones que no se encuentran concentrados en un único componente del sistema. Para evaluar su accesibilidad es necesario analizar cómo intervienen los recursos, las capacidades y las dependencias, sin tratarlos como conceptos intercambiables.
+
+Un **recurso** es un elemento que puede estar disponible o ser potencialmente movilizable para una actividad o transformación: por ejemplo, equipos, materiales, tiempo, energía, información, instalaciones o servicios. Identificar un recurso no demuestra que pueda utilizarse en el caso concreto. Puede existir físicamente y, aun así, no estar accesible, no encontrarse en el lugar adecuado, no estar operativo o no poder movilizarse dentro de las condiciones temporales y organizativas relevantes.
+
+Una **capacidad** expresa la aptitud de un sistema —o de uno de sus componentes, cuando el análisis lo delimita así— para realizar una clase de transformación o actividad. No debe inferirse automáticamente de la posesión de recursos. Un equipo puede estar disponible sin que el sistema disponga de la configuración, el personal, los conocimientos o las condiciones de operación que permiten utilizarlo para la transformación examinada. Del mismo modo, nombrar una capacidad no demuestra que sea suficiente para satisfacer todos los requisitos de una transformación concreta. La terminología del libro distingue la capacidad del sistema de los recursos y del rendimiento observado; aquí aplicamos esa distinción al análisis de accesibilidad. [TV-TERM-007]
+
+Por **disponibilidad efectiva** entendemos, en este análisis, que el recurso o la capacidad pertinente puede utilizarse realmente en la configuración y el contexto especificados. No basta con que exista o figure en un inventario: deben considerarse las condiciones de acceso, asignación, estado operativo, compatibilidad y oportunidad. Esta expresión describe una comprobación contextual, no una nueva propiedad universal ni una garantía de ejecución.
+
+Una **dependencia** señala que la transformación o alguna de las capacidades necesarias para ella se apoya en otro elemento, función, actor, servicio o sistema. Puede ser interna o atravesar el límite del sistema considerado. Identificarla obliga a preguntar qué se necesita de ese elemento externo o interno, bajo qué condiciones puede obtenerse esa contribución y qué alternativas existen. Pero una dependencia no es automáticamente una condición necesaria ni implica por sí sola que la transformación esté bloqueada: su papel depende de la configuración, de la transformación y de la posibilidad de sustituir, evitar o satisfacer esa dependencia de otra manera. [TV-TERM-008]
+
+Estas distinciones permiten separar cuatro preguntas que a menudo se confunden:
+
+1. ¿Existe el recurso o la capacidad?
+2. ¿Está efectivamente disponible para el sistema en el contexto considerado?
+3. ¿Es pertinente y suficiente para la transformación candidata, o requiere combinarse con otros elementos?
+4. ¿Depende su disponibilidad de otros componentes, actores o sistemas y, en tal caso, bajo qué condiciones?
+
+**Ejemplo ilustrativo.** En una inspección remota de un tramo de tubería, el dispositivo de inspección puede existir y estar físicamente disponible, pero no estar calibrado para el diámetro o las condiciones del tramo. El equipo humano puede tener experiencia general, aunque no la cualificación específica requerida para operar ese dispositivo. La capacidad de inspeccionar remotamente dependerá entonces de la configuración conjunta: dispositivo compatible y operativo, personal cualificado, procedimiento adecuado y posibilidad de transferir las imágenes a la plataforma de análisis. Esta última puede depender de un servicio de comunicaciones o de un proveedor externo. La presencia de cada recurso por separado no demuestra que el sistema, en su configuración actual, pueda realizar la transformación.
+
+El *NASA Systems Engineering Handbook* recomienda identificar sistemas externos y sistemas habilitadores, así como las interfaces físicas y funcionales relevantes para el sistema de interés (§4.1.2, pp. 62–63). Su tratamiento de la definición y descomposición de requisitos (§4.2.1, pp. 63–72) ofrece contexto adicional para examinar cómo se distribuyen las funciones y condiciones entre elementos del sistema. Estas referencias respaldan prácticas de ingeniería de sistemas; no establecen una ontología universal de recursos o dependencias ni demuestran que toda dependencia sea necesaria o suficiente. [TV-REF-009]
+
+La conclusión del análisis debe ser proporcional a lo que se conoce. Puede identificarse una dependencia cuya disponibilidad no está confirmada; en ese caso, la accesibilidad puede permanecer no identificada. También puede concluirse que una configuración concreta no satisface una condición especificada, sin generalizar esa conclusión a otras configuraciones o alternativas. La adquisición de un recurso, la incorporación de una capacidad o la resolución de una dependencia podrían modificar las condiciones de accesibilidad, pero no garantizan por sí solas que cambie (T_{acc}): el efecto debe evaluarse para la transformación y la configuración correspondientes.
+
