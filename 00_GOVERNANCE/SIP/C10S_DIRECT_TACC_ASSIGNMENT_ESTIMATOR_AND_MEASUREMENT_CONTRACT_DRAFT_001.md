@@ -1,11 +1,11 @@
 # C10-S — Direct Z_T Assignment, Estimator and Measurement Contract (Draft 001)
 
-**Status:** DESIGN CONTRACT — CAUSAL IDENTIFICATION ROUTE PROPOSED / NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION OR EXECUTION  
+**Status:** RESEARCH-BRANCH IMPLEMENTATION BASELINE — STATISTICAL/MEASUREMENT CONTRACT PARTIALLY IMPLEMENTED / SCIENTIFIC DESIGN FREEZE PENDING  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Basis:** adopted D5.2-S; DEC-C10-095…103; Gate 128, Gate 131 and Gate 154; direct-Z_T assignment/potential-outcome contract; consolidated TAU-FOCAL transformation card; canonical F/P_tau source-mapping audit.  
 **Scientific status:** C09 bounded empirical causal support; C10 `ΔT_acc → ΔV` OPEN.  
-**Authorization:** design only. No DGP generation, calibration, assignments, roster, code, tests, workflow dispatch or scientific execution.
+**Authorization:** bounded research-branch technical implementation and contract testing authorized by the user's 2026-12-01 instruction. Scientific DGP generation, calibration, scientific assignment bank, roster materialization, confirmatory dispatch, main writes and claim promotion remain unauthorized.
 
 ## 1. Purpose
 
@@ -339,3 +339,116 @@ The existing §3.1 `p_i=0.5` is a candidate allocation, not a frozen parameter. 
 **Disposition:** `P_TAU_BINARY_TRUTH_SEPARATED_FROM_EPISTEMIC_UNRESOLVED / S_C_L_LEAF_MAP_PROPOSED / PAIRED_POSITIVE_SUPPORT_CONTRACT_CLARIFIED / CLAIM_REQUEST_VS_DEPLOYMENT_ATTEMPT_SEPARATED / DESIGN_ONLY`.
 
 No schema is frozen, no code or validator is implemented, and no tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution are authorized or performed by this section.
+
+---
+
+## 14. Integrated implementation and protocol addendum — 2026-12-01
+
+This addendum records the user's explicit instruction to implement and close the statistical protocol, measurement and scientific DGP parameterization together. It supersedes the earlier design-only implementation restriction for this bounded research-branch technical phase. It does not authorize scientific calibration, assignment draws for a scientific roster, confirmatory outcomes or scientific dispatch.
+
+### 14.1 Randomization and primary inference
+
+The direct-Z_T implementation uses the **deployment-opportunity interference cluster** as the randomization unit. All service units sharing a mutable/rival deployment opportunity are assigned together; cross-cluster isolation remains a pre-assignment evidence gate. The target remains the q_X-weighted service-unit population, not an unweighted cluster population.
+
+The primary assignment is now fixed in the implementation boundary as **independent Bernoulli(0.5), unstratified cluster assignment**:
+- every cluster has known (p_c=0.5);
+- all stratum labels are `UNSTRATIFIED`;
+- `materialize_direct_zt_assignments` rejects a different probability or stratum before drawing;
+- the observed q_X weighting boundary independently rejects assignments that do not match this protocol.
+
+The primary point estimator is the cluster Horvitz–Thompson estimator:
+
+[
+\widehat{\theta}_T(q_X)=
+\sum_c\left[
+\frac{Z_c M_c}{p_c}-
+\frac{(1-Z_c)M_c}{1-p_c}
+\right],
+\qquad
+M_c=\sum_{i\in c}q_iV_{CONT,i}(Z_c).
+]
+
+For uncertainty, the implementation uses a **two-sided finite-sample Hoeffding confidence interval**, not a plug-in variance estimate. Since each cluster outcome is a q_X-weighted mean in [0,1], the restricted weighting component computes, without exposing q_c to the accumulator,
+
+[
+B=\sum_c\left(\frac{q_c}{p_c(1-p_c)}\right)^2,
+\qquad
+r_{0.95}=\sqrt{\frac12\log(40)B}.
+]
+
+The reported interval is ([\max(-1,\widehat\theta_T-r_{0.95}),\min(1,\widehat\theta_T+r_{0.95})]). It is valid under the independent cluster Bernoulli design and bounded V_CONT outcome. The estimator receives the global range-envelope scalar and its provenance, not individual q_i or q_c values.
+
+This procedure is deliberately conservative. With few or highly unequal-mass clusters it may collapse to the logical range [-1,1] and provide no useful sign resolution. Cluster count, q_X mass concentration, precision target, power and operating characteristics therefore remain to be established by the separately authorized calibration stage. No normal approximation, unvalidated variance estimator or cluster-robust correction is substituted.
+
+### 14.2 Temporal and S3 measurement protocol
+
+The primary synthetic clock is now fixed and enforced by the integrated potential-chain runner:
+
+| Item | Frozen technical value |
+|---|---:|
+| (t_0) | 0 |
+| (T^*) | 3 |
+| (Delta) | 1 synthetic time unit |
+| (K) | 3 equal intervals |
+| Scheduled opportunity | 1 |
+| Scheduled claim/deployment attempt | 1.5 |
+| Controller event | 2 |
+
+The grid is ([0,1),[1,2),[2,3]), applying DEC-C10-104's half-open/internal and final-closed convention. The controller event at t=2 is assigned to the interval beginning at t=2. The DGP has no later functional transition; the final interval observes the post-controller state. These are normalized synthetic time units, not a claim about physical deployment durations.
+
+The accepted Gate-154 scope remains binding: V_CONT measures strict temporal continuity of the effective admission behaviour required by ENABLED. PROFILE exposure is not part of this temporal score. V_CONT is not the complete B1 contract, general service quality or total TGCV Value.
+
+The primary point-analysis measurement regime is **IDEAL_PERFECT_COMPLETE S3 with zero observation, capture and ingestion lag**, explicit continuous event coverage and complete ENABLED/admission signals in every interval. The observed-run result now carries the monitor/kernel, grid and observation-seed commitment identities.
+
+If S3 is imperfect/uncalibrated, missing, delayed, invalid, censored, lagged or otherwise unresolved, the observed-run orchestrator returns `MEASUREMENT_INDETERMINATE`, with no point estimate and no imputation. This closes the abstention behaviour; it does not validate an imperfect S3 measurement model. A calibrated imperfect-measurement estimator or informative bounds remain outside the current primary protocol.
+
+### 14.3 Need_preZ truth and Value-relevance boundary
+
+Added `c10s_direct_zt_need_pre_z.py` and an evaluator-only census to the integrated plan. It enforces:
+- exactly one explicit, versioned baseline stipulation per package-bound service unit / B1-UE binding;
+- stipulation time strictly before direct Z_T randomization;
+- explicit inclusion → 1; explicit exclusion in a closed B1-service scope → 0; explicit semantic indeterminacy → ?;
+- omission, invalid identity, digest mismatch, package mismatch or post-Z stipulation is a materialization block, not truth=? or truth=0;
+- no stochastic Need generator and no derivation from ENABLED, compatibility, P_tau, Z_T, Reach, trajectory, installation, requests or outcomes;
+- complete census coverage and binary truth=1/0 support under DEC-C10-095/096;
+- evaluator-only visibility; the primary q_X estimator remains all-unit and does not receive or condition on Need.
+
+The census is now part of the content-addressed DGP parameterization manifest. The separate E1/E2 observable evidence/adjudication package is not yet materialized. The user-accepted two-layer reporting direction remains in force as a design direction, but the Layer-B value-relevance estimand and post-seal evaluator procedure still require formal reconciliation with DEC-C10-095…103 before implementation. Until then, Layer A may support a bounded causal effect on V_CONT; stronger per-unit baseline-purpose attribution remains conditional. Need=0 is not negative Value; Need=? is not imputed.
+
+### 14.4 DGP parameterization and provenance
+
+The integrated plan now emits an evaluator-only, content-addressed `DirectZTDGPParameterizationManifest`. It binds:
+- exact world/DGP, design, q_X, source-derived cluster roster and Need_preZ census;
+- source configuration, evidence issuer/cutoff, target map and K1–K6/K7 source closure;
+- structural and transformational baselines, pre/post evidence snapshots, Reach completeness/truncation declarations and route catalog;
+- trajectory configuration, deployment configuration and all six explicit deployment probabilities;
+- ENABLED, initial functional state, common D2 background and R_common maps;
+- EventHistory/adjudication rules, interval grid and separate seed commitments.
+
+The six deployment parameters are explicit: attempt realization, installation, configuration, activation, controller operation and controller error probabilities. Each is validated in [0,1]. Trajectory target-selection, route-selection, route-execution and step-execution settings are versioned in the trajectory configuration digest. No outcome-derived defaults are permitted.
+
+The technical scenario set must retain, at minimum:
+1. positive structural-accessibility path;
+2. null due to no common attempt;
+3. null due to no Reach/trajectory realization;
+4. adverse controller path;
+5. alternative/direct path challenge → `NOT_IDENTIFIED`;
+6. P_tau/first-stage or support failure;
+7. co-intervention/cluster-isolation failure;
+8. imperfect or incomplete S3 → `MEASUREMENT_INDETERMINATE`.
+
+The existing positive/null/adverse/alternative-path cases are software-contract fixtures only. They are not calibrated scientific scenarios and their parameter values must not be copied into the scientific run as a preselected effect. The manifest makes each later scenario's exact values and component identities reproducible.
+
+### 14.5 Remaining gates before scientific calibration
+
+The technical contract and implementation are now materially more complete, but the following are still not frozen:
+- formal amendment/specialization of DEC-C10-103 for the cluster-randomized direct-Z_T design;
+- formal acceptance of the Bernoulli(0.5)/unstratified and Hoeffding inference protocol;
+- Layer-B Need_preZ value-relevance estimand and post-seal firewall;
+- exact scientific q_X roster/weights, cluster count and cluster-mass concentration;
+- precision target, power/coverage acceptance criteria and assignment-replicate count;
+- scientific scenario parameter values and calibration sweep/operating-characteristic plan;
+- E1/E2 observable Need_preZ package and its truth/evidence firewall;
+- calibrated imperfect S3 model if any point/bounds analysis beyond the ideal-complete primary regime is sought.
+
+The next gate is a read-only scientific preflight against these frozen contracts, followed by a separate, explicit authorization for calibration. No scientific roster, scientific assignment bank, calibrated DGP data, confirmatory outcomes or scientific execution has been generated by this addendum.
