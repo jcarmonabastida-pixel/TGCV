@@ -135,8 +135,26 @@ def adjudicate_accessibility_to_vcont(
 
     changed_by_history = []
     contrast_by_history = []
+    expected_bundle_sha = None
+    if bundle_sha and structural and reach and trajectories:
+        expected_bundle_sha = digest((
+            complete_world_result.world.world_id,
+            complete_world_result.world.world_version,
+            complete_world_result.world.dgp_id,
+            complete_world_result.world.dgp_version,
+            digest(complete_world_result.world.q_x),
+            complete_world_result.g_a_structural_mapping_id,
+            complete_world_result.g_a_structural_mapping_version,
+            tuple(sorted({row.mapping_sha256 for row in structural.values()})),
+            complete_world_result.g_a_structural_potentials,
+            complete_world_result.g_a_reach_potentials,
+            complete_world_result.g_a_trajectory_potentials,
+            tuple(sorted(direct_path_ids)),
+            tuple(sorted(mapping_targets)),
+        ))
     support_valid = bool(
-        bundle_sha and structural and reach and trajectories
+        bundle_sha and bundle_sha == expected_bundle_sha
+        and structural and reach and trajectories
         and set(structural) == set(reach)
         and len(mapping_ids) == 1 and len(mapping_versions) == 1
         and mapping_is_accessibility_specific
