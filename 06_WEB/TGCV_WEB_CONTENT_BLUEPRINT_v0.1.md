@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 4.7
-**Date:** 2026-11-26  
+**Version:** 4.8
+**Date:** 2026-12-01  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v1.9; Information Architecture v3.5; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
+**Parent documents:** Web Master Brief v2.0; Information Architecture v3.7; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -29,7 +29,7 @@ It must let a first-time visitor:
 
 The germinal site must be useful without the future Playground, without a new interactive simulator, without a community platform and without an unvalidated product proposition.
 
-**First-release scope:** the Home page plus eight top-level navigation destinations: Explore, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, About and Contact. Contact is part of the planned website; preparation of its page content and activation of its live communication channel are deferred until the domain-associated account is available. Do not publish a provisional address or a non-operational form.
+**First-release scope:** the Home page plus nine top-level navigation destinations: Explore, Learning, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, About and Contact. Learning presents the complete *TRANSFORMATIONAL VALUE* book in Spanish and English as one coherent edition; no partial chapter publication. Contact is part of the planned website; preparation of its page content and activation of its live communication channel are deferred until the domain-associated account is available. Do not publish a provisional address or a non-operational form.
 
 ## 1. Editorial architecture and first-release page set
 
@@ -43,7 +43,8 @@ The germinal site must be useful without the future Playground, without a new in
 5. **Value Construction** — VALUE as a complementary applied framework, including its lifecycle and a clearly labelled fictional clinic case.
 6. **Labs & Applications** — bounded demonstrators, synthetic work and exploratory application contexts.
 7. **About** — purpose, scope and governance.
-8. **Contact** — questions, corrections and initial conversations; page content and live communication channel to be prepared when the domain-associated account is available.
+8. **Learning** — the complete bilingual *TRANSFORMATIONAL VALUE* book, structured reading, glossary/references and community feedback after launch.
+9. **Contact** — questions, corrections and initial conversations; page content and live communication channel to be prepared when the domain-associated account is available.
 Systems Thinking is transversal, not a separate first-release destination. Do not expose a top-level Community area or publish empty/placeholder destinations. The footer may link to research sources, evidence/governance information, the repository and Contact once its destination is implemented.
 
 ### 1.2 First-release page inventory
@@ -58,7 +59,8 @@ Systems Thinking is transversal, not a separate first-release destination. Do no
 | P06 | Value Construction | P1 | How can a system explore opportunities and organise decisions, action and learning to build value? | VALUE is presented as a complementary applied framework, not as validated by TGCV; fictional case labelled |
 | P07 | Labs & Applications | P1 | What can I inspect in practice, and in which domains is the perspective explored? | Every asset and case has a maturity/evidence label |
 | P08 | About / Governance | P0 | What is TGCV, why does the programme exist, and how are claims and evidence communicated? | Identity, scope and governance statements accurate |
-| P09 | Contact / Participate | P0 planned | How can I ask, correct, suggest or connect? | Page content and monitored communication channel prepared when the domain-associated account is available |
+| P09 | Learning | P0 | How can I read and navigate the complete *TRANSFORMATIONAL VALUE* book? | Complete Spanish and English editions ready together; whole-book links, glossary, references, edition metadata and feedback route verified |
+| P10 | Contact | P0 planned | How can I ask, correct, suggest or connect? | Page content and monitored communication channel prepared when the domain-associated account is available |
 
 P04–P07 may initially be concise pages or carefully structured sections. They must not be padded to look like mature departments. P09 may be a simple contact route, not a registration system.
 
@@ -68,7 +70,7 @@ Do not build or advertise these as active first-release destinations:
 - Open Playground / app subdomain;
 - community platform, member directory or events programme;
 - tool marketplace or connector catalogue;
-- learning academy or courses;
+- a course platform, academy or structured training programme (distinct from the Learning book destination);
 - full application case library;
 - product/pricing pages or consultancy conversion funnel;
 - interactive transformation-space explorer;
@@ -944,3 +946,28 @@ A repository being public, or a file being technically accessible, does not by i
 - Adds the global Legal & Licensing footer structure, separating site-use policies, research-content licensing, software licences and third-party attributions.
 - Records CC BY 4.0, MIT and Apache 2.0 as candidate options only; no licence or legal policy is adopted or approved by this planning update.
 - Defines asset-level rights checks and publication gates, preserving Contact as a planned footer destination without implying a live channel.
+
+
+## 12. Learning — whole-book content and release contract (2026-12-01)
+
+**Learning** is added to the first-release page set as the public reading experience for *TRANSFORMATIONAL VALUE*. It is not a course catalogue or a community platform.
+
+The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The Learning experience must support:
+
+- hierarchical navigation by part, chapter and section;
+- stable URLs and previous/next navigation;
+- responsive reading and accessible semantic structure;
+- contextual table of contents and breadcrumbs;
+- glossary, terminology and reference links;
+- Spanish/English edition switching with equivalent complete content;
+- edition identifier, content version and update information;
+- a visible community feedback/contribution route at launch;
+- source traceability to canonical GitHub manuscripts and metadata.
+
+Website design, navigation, publishing pipeline, accessibility, metadata and non-public preview may be prepared in parallel with manuscript development. Do not expose partial book content publicly. The complete bilingual edition is released only after whole-book editorial, cross-language, source, rights and destination checks. Independent specialist review remains optional under the solo-author editorial policy.
+
+### v4.8 — 2026-12-01
+- Adds Learning to the first-release navigation and page inventory.
+- Defines the complete bilingual book as one coordinated publication unit.
+- Distinguishes the Learning book experience from a course platform, academy or community portal.
+- Records parallel website preparation with non-public previews and a post-launch community feedback route.
