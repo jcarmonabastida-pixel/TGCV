@@ -841,3 +841,102 @@ Reuse current TGCV Core §2 as the principal formal foundation; Reachability Lin
 No new references are required. The available foundation is sufficient for a bounded conceptual and formal introduction, with explicit limits regarding Reach, Trajectory and Value.
 
 **Section 4.8 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
+
+
+## 20. Section 4.9 — Chapter synthesis and reflection questions
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Consolidate a disciplined way to examine the conditions affecting a specified candidate transformation. Readers should understand that accessibility is assessed relative to a candidate transformation and a specified system configuration; relevant conditions may be technical, material, informational, organisational or institutional; conditions may act individually or in combination; and their effects must be identified and justified rather than assumed.
+
+The assessment may be positive, negative or not identified, depending on the specified predicate and available evidence. This section must not present a universal recipe for determining accessibility.
+
+### Integrative synthesis
+
+Use the following nine-step sequence as an editorial teaching device:
+
+1. **Delimit the system:** state the system, configuration and relevant context/boundary (current Core §§1–2).
+2. **Specify the transformation:** identify the candidate transformation to be assessed (Core §2).
+3. **Identify conditions:** declare relevant conditions and limits (Section 4.1).
+4. **Examine resources and capabilities:** identify resources, capabilities and dependencies (Section 4.2).
+5. **Examine information and knowledge:** identify what information is needed, what is available and how it can be interpreted (Section 4.3).
+6. **Analyse social and organisational context:** identify relevant actors, responsibilities, agreements and rules (Section 4.4).
+7. **Analyse interactions and restrictions:** examine interfaces, coordination, interdependencies, constraints and bottlenecks (Sections 4.5–4.6).
+8. **Examine combinations and changes:** consider how capabilities interact and what may change when conditions are reconfigured (Sections 4.7–4.8).
+9. **Evaluate and state limitations:** assess accessibility only against the specified predicate and available evidence (Core §2).
+
+This sequence is an editorial synthesis, not a new formal TGCV model or a validated procedure. It may be iterative: identifying a dependency, for example, may require revisiting the system boundary or the candidate transformation.
+
+### Classification of assessment conclusions
+
+Close the chapter by distinguishing three possible assessment outcomes:
+
+- **Accessibility identified:** the available conditions and evidence permit assessment of the specified accessibility predicate for the candidate transformation.
+- **Inaccessibility identified:** the predicate is not satisfied under the specified configuration and conditions.
+- **Accessibility not identified:** the available information or supporting basis is insufficient to determine whether the predicate is satisfied.
+
+The third outcome is essential: insufficient evidence does not demonstrate impossibility. These are outcomes of a case assessment, not a new ontological taxonomy in the Core.
+
+### Reflection questions
+
+Organise the questions into four groups.
+
+**A. Conditions and dependencies**
+- Which conditions are genuinely necessary for the transformation being considered?
+- Which factors appear enabling but are not individually sufficient?
+- Which dependencies cross the system boundary?
+- Which restrictions are effective constraints, and which are preferences or assumptions?
+
+**B. Information and relationships**
+- What information is needed, and what is actually available?
+- Who can interpret and use that information?
+- Does an identified relationship also establish authority, agreement or coordination?
+- Which interfaces or interdependencies may affect the transformation?
+
+**C. Combinations and changes**
+- Which capabilities need to be combined for the transformation to be admissible?
+- Are alternatives, substitutions or redundancies available?
+- Which conditions would need to change to alter the assessment?
+- Could reconfiguration introduce new dependencies or constraints?
+
+**D. Evidence and limits**
+- What evidence supports the accessibility assessment?
+- What is assumed, and what remains unidentified?
+- What additional information could change the conclusion?
+- Are accessibility, reachability, realisation and Value being kept distinct?
+
+### Conceptual close and transition
+
+The analysis of conditions helps establish under what circumstances a candidate transformation may satisfy its accessibility predicate. However, identifying an accessible transformation does not demonstrate that a sequence exists to reach a particular state, that such a sequence will be executed, or that it will produce a valuable outcome.
+
+Chapter 5 will address the next analytical level: reachability and trajectories. The dynamic relationship in the TGCV architecture must be developed with its conditions and limits explicit, without turning it into a universal empirical claim. The subsequent connection to Outcome and Value requires separate evaluation.
+
+### Claim classification and source coverage
+
+| Claim / teaching element | Classification | Source and boundary |
+|---|---|---|
+| System state/configuration and conditions frame accessibility assessment. | Formal formulation | Current TGCV Core §§1–2. |
+| The dimensions analysed in Chapter 4 may condition a candidate transformation. | Editorial synthesis grounded in prior sections | Sections 4.1–4.7 and their approved source maps; retain each section's individual source limitations. |
+| The accessibility structure may undergo expansion, contraction, reconfiguration or substitution. | Formal/conceptual formulation | Current TGCV Core §3 and Section 4.8. Do not reduce change to expansion alone. |
+| Accessibility does not itself establish reachability or a realised trajectory. | Conceptual/formal boundary | Current Core §4 and the current supporting architecture; detailed treatment belongs in Chapter 5. |
+| Accessibility does not itself establish Outcome or Value. | Conceptual and empirical boundary | Current Core §6 and open C10 status; do not imply causal validation. |
+| The nine-step sequence and reflection questions support disciplined analysis. | Editorial teaching device | Derived from the current Core and the chapter's approved section-level explanations; not an empirically validated procedure or replacement for VALUE. |
+| The assessment may be identified, not identified, or show the predicate is not satisfied. | Applied assessment distinction | Ground in the independently specified predicate in Core §2; not a new ontological taxonomy. |
+
+### Boundaries
+
+- Do not turn the synthesis sequence into a universal or validated method.
+- Do not imply the sequence must always be followed linearly; analysis may require iteration.
+- Do not infer impossibility from missing evidence.
+- Do not reduce changes in (T_{acc}) to expansion; the current Core also allows contraction, reconfiguration and substitution.
+- Do not conflate accessibility with reachability, trajectory realisation, Outcome or Value.
+- Do not present the dynamic chain as universal empirical validation, or imply that C10 has established the causal contribution of (\Delta T_{acc}) to Value.
+- Do not create a new TGCV ontology, taxonomy or glossary entry through the synthesis.
+
+### Source readiness
+
+No new references, diagrams or glossary terms are required for this bounded synthesis. Reuse the current TGCV Core §§1–4 and §6, the approved section-level maps for 4.1–4.8, and the current C10 status. Preserve all source qualifications and limitations from those sections.
+
+**Section 4.9 status:** instructional purpose, synthesis sequence, reflection prompts and claim boundaries approved; source coverage adequate for a bounded editorial synthesis. This approval closes the Chapter 4 source-fundamentation phase; it does not authorise drafting of Chapter 4.
