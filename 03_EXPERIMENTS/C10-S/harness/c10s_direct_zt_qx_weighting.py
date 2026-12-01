@@ -53,6 +53,12 @@ def project_direct_zt_assigned_interval_s3_observations(
         identities.add((assignment.design_id, assignment.design_version, assignment.replicate_id))
     if len(identities) != 1:
         raise ContractError("direct Z_T S3 assignments must share design and replicate identity")
+    randomization_contracts = {
+        (row.randomization_namespace, row.seed_commitment_sha256, row.cluster_roster_sha256)
+        for row in assignments
+    }
+    if len(randomization_contracts) != 1:
+        raise ContractError("direct Z_T S3 assignments must share one seed commitment and exact cluster roster")
 
     expected_keys = {
         (cluster_id, unit_id, z_t)
@@ -140,6 +146,12 @@ def build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
         identities.add((assignment.design_id, assignment.design_version, assignment.replicate_id))
     if not assignments or len(identities) != 1:
         raise ContractError("direct Z_T S3 weighting requires one coherent assignment replicate")
+    randomization_contracts = {
+        (row.randomization_namespace, row.seed_commitment_sha256, row.cluster_roster_sha256)
+        for row in assignments
+    }
+    if len(randomization_contracts) != 1:
+        raise ContractError("direct Z_T S3 weighting requires one seed commitment and exact cluster roster")
     expected_clusters = set(interference_cluster_id_by_unit.values())
     if set(assignment_by_cluster) != expected_clusters:
         raise ContractError("direct Z_T S3 assignments must cover every and only q_X target cluster")
