@@ -63,3 +63,29 @@ The *NASA Systems Engineering Handbook* provides an example of analysing project
 
 When assessing a transformation, it is therefore useful to record not only the condition identified, but also why it is considered necessary, enabling or limiting, for which configuration and under which assumptions. If the available evidence does not allow us to determine its role, the appropriate conclusion may be that accessibility has not been identified, rather than that the transformation is impossible.
 
+
+## 4.2 Resources, capabilities and dependencies
+
+A transformation may require elements, aptitudes and contributions that are not concentrated in a single component of the system. To assess its accessibility, we need to examine how resources, capabilities and dependencies are involved, without treating them as interchangeable concepts.
+
+A **resource** is an element that may be available or potentially mobilised for an activity or transformation: for example, equipment, materials, time, energy, information, facilities or services. Identifying a resource does not demonstrate that it can be used in the particular case. It may physically exist and yet be inaccessible, located elsewhere, inoperative or impossible to mobilise within the relevant temporal and organisational conditions.
+
+A **capability** expresses the aptitude of a system—or of one of its components, where the analysis defines that boundary—to perform a class of transformation or activity. It should not be inferred automatically from the possession of resources. Equipment may be available without the system having the configuration, personnel, knowledge or operating conditions required to use it for the transformation being examined. Likewise, naming a capability does not demonstrate that it is sufficient to satisfy all the requirements of a particular transformation. The book's terminology distinguishes system capability from resources and observed performance; here we apply that distinction to the accessibility analysis. [TV-TERM-007]
+
+By **effective availability**, this analysis means that the relevant resource or capability can actually be used in the specified configuration and context. It is not enough for it to exist or appear in an inventory: access, allocation, operational condition, compatibility and timing must also be considered. This expression describes a contextual assessment, not a new universal property or a guarantee of execution.
+
+A **dependency** indicates that a transformation, or one of the capabilities it requires, relies on another element, function, actor, service or system. It may be internal or cross the boundary of the system under consideration. Identifying it prompts questions about what is required from that internal or external element, under what conditions its contribution can be obtained, and what alternatives may exist. A dependency, however, is not automatically a necessary condition and does not by itself mean that the transformation is blocked: its role depends on the configuration, the transformation and whether the dependency can be substituted, avoided or satisfied in another way. [TV-TERM-008]
+
+These distinctions help separate four questions that are often conflated:
+
+1. Does the resource or capability exist?
+2. Is it effectively available to the system in the context being considered?
+3. Is it relevant and sufficient for the candidate transformation, or must it be combined with other elements?
+4. Does its availability depend on other components, actors or systems and, if so, under what conditions?
+
+**Illustrative example.** In a remote inspection of a specific section of pipe, the inspection device may exist and be physically available but not be calibrated for the pipe's diameter or conditions. The team may have general experience but lack the specific qualification required to operate that device. The capability for remote inspection will therefore depend on the combined configuration: a compatible and operational device, qualified personnel, a suitable procedure and the ability to transfer images to the analysis platform. The latter may depend on a communications service or an external provider. The presence of each resource separately does not demonstrate that the system, in its current configuration, can perform the transformation.
+
+The *NASA Systems Engineering Handbook* recommends identifying external and enabling systems, as well as the physical and functional interfaces relevant to the system of interest (§4.1.2, pp. 62–63). Its treatment of requirements definition and decomposition (§4.2.1, pp. 63–72) provides further context for examining how functions and conditions are distributed across system elements. These references support systems-engineering practices; they do not establish a universal ontology of resources or dependencies, nor do they demonstrate that every dependency is necessary or sufficient. [TV-REF-009]
+
+The conclusion of the analysis should be proportionate to what is known. A dependency may be identified while its availability remains unconfirmed; in that case, accessibility may remain unidentified. It may also be concluded that a particular configuration does not satisfy a specified condition, without generalising that conclusion to other configurations or alternatives. Acquiring a resource, adding a capability or resolving a dependency could modify accessibility conditions, but none of these actions alone guarantees a change in (T_{acc}): the effect must be assessed for the relevant transformation and configuration.
+
