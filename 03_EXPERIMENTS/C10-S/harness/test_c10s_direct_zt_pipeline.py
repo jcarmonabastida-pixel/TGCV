@@ -90,7 +90,9 @@ class DirectZTPipelineTests(unittest.TestCase):
     def test_primary_support_rejects_non_true_invariant_k1_k6(self):
         with self.assertRaises(ContractError):
             evaluate_direct_zt_accessibility_pair(
-                self.design(), interference_cluster_id="CLUSTER-1",
+                self.design(),
+                cluster_roster=self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)}),
+                interference_cluster_id="CLUSTER-1",
                 invariant_k1_k6_evidence=self.k1_k6(state="?"),
                 k7_evidence_z_t0=self.k7(0, "ABSENT_CONFIRMED"),
                 k7_evidence_z_t1=self.k7(1, "PRESENT_VALID"),
@@ -103,8 +105,9 @@ class DirectZTPipelineTests(unittest.TestCase):
         )
         with self.assertRaises(ContractError):
             evaluate_direct_zt_accessibility(
-                self.design(), interference_cluster_id="CLUSTER-1",
-                potential_arm=1, evidence_by_transformation=self.k1_k6(),
+                self.design(),
+                cluster_roster=self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)}),
+                interference_cluster_id="CLUSTER-1", potential_arm=1, evidence_by_transformation=self.k1_k6(),
                 entitlement_evidence_by_transformation=bad,
             )
 
