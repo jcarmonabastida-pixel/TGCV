@@ -138,6 +138,25 @@ The scenario envelope must include positive, null/no-attempt, null/no-Reach-or-t
 
 **Open before calibration:** exact scientific parameter values and sensitivity grid, q_X target weights, cluster count, precision/power criteria, number of assignment replicates and resource/runtime profile. No empirical rates or prevalence are inferred from software fixtures.
 
+### 6.1 Recommended synthetic support and parameter grid
+
+To avoid ceiling/floor effects in B1, the recommended scientific target roster is a balanced 2×2 pre-treatment support design over:
+- ENABLED ∈ {0,1};
+- initial admission behaviour ∈ {NO_ADMISSION, ADMIT}.
+
+The four cells are baseline-compliant/non-compliant combinations. Equal q_X mass across the four cells is a **synthetic design balance**, not an estimate of any real population prevalence. Each direct-Z_T interference cluster should contain the same declared composition where the resource topology permits; otherwise the q_X cluster-mass distribution must be frozen and its effective-cluster count reported. This factorial support lets the DGP produce improvement, no change and deterioration without changing ENABLED or initial state after assignment.
+
+For every Bernoulli probability parameter in deployment and trajectory generation, use the symmetric stress levels `{0, 0.5, 1}`. The recommended calibration design is:
+1. a central reference configuration at 0.5 for all stochastic probabilities;
+2. one-factor-at-a-time endpoint sweeps to 0 and 1 for each parameter;
+3. joint boundary scenarios: all downstream stages succeed/no controller error; no attempt; no Reach/trajectory; controller error=1;
+4. selected interaction checks for attempt×installation, activation×controller operation and controller error×baseline compliance;
+5. separate identification/measurement challenges: alternate direct path, co-intervention, unresolved P_tau/U_G, and imperfect S3.
+
+This is a finite synthetic sensitivity design, not empirical calibration. No probability distribution over the grid is assumed. The common-random-number namespace is held constant across paired Z_T potential arms; assignment randomness is independently domain-separated. Need_preZ stipulations remain separate from this parameter grid and cannot drive outcome generation or the primary q_X weights.
+
+The actual number of clusters and assignment replicates must be selected by the precision/coverage target and the runtime preflight. Under the primary Hoeffding interval, a half-width target of 0.10 requires at least 2,952 effective clusters under equal q_X cluster mass; a 0.20 target requires at least 738. These are design diagnostics, not accepted sample sizes.
+
 ## 7. Implementation and validation status
 
 Research-branch implementation now contains:
