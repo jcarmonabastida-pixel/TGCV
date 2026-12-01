@@ -453,3 +453,63 @@ Do not claim that all resources become capabilities, every dependency blocks a t
 The conceptual scope and claim boundaries are approved. NASA source locators are verified. INCOSE full-text passages—especially §§1.3.3 and 3.2.4—remain unconsulted; only publisher table-of-contents headings have been verified. This limitation must remain visible if the section makes detailed claims about interface or enabling-system practice.
 
 **Section 4.2 status:** instructional purpose and claim boundaries approved; partial source coverage. No new bibliography entry is required at this stage. This approval does not authorise drafting of Chapter 4.
+
+
+## 14. Section 4.3 — Knowledge and information conditions
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Teach the reader to identify when information and knowledge matter to a specified candidate transformation, distinguishing the information the system needs, the information actually available, and the knowledge required to interpret and use it.
+
+### Analytical dimensions
+
+Use the following as practical questions, not as an exhaustive classification or formal TGCV taxonomy:
+
+- **Availability:** does relevant information exist and can the people or functions that need it access it?
+- **Quality and fitness for purpose:** is it sufficiently reliable and appropriate for the particular use?
+- **Currency:** does it correspond to the relevant time and state of the system?
+- **Interpretation:** is there sufficient knowledge to understand its meaning?
+- **Application:** can it inform a decision or be used in carrying out the transformation?
+- **Uncertainty:** what remains unknown, insufficiently determined or unverified?
+
+Do not collapse data, information and knowledge into synonyms. Do not introduce a general theory of observability or a new TGCV ontology of knowledge.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Accessibility is evaluated relative to conditions specified for a candidate transformation. | Formal formulation | Current TGCV Core §2: (T_{acc}=F(S,C,L)). The Core does not define an ontology of information or knowledge. |
+| Information may be required for particular functions, decisions or transformations. | Applied conceptual definition | Establish for each case; do not present as a universal requirement. |
+| Data quality should be assessed against relevant use and requirements. | External foundation | ISO/IEC 25012:2008, Data Quality Model. Its scope is data in structured formats within computer systems; it is not a general theory of knowledge or information. ISO confirmed its currency in 2025, as recorded in the research review. |
+| Information and knowledge management are addressed in systems-engineering practice. | External foundation — limited verification | INCOSE Systems Engineering Handbook, 5th ed., §§2.3.3.6 and 2.3.4.6 (Knowledge Management and Information Management). The table of contents and starting pages have been identified, but the full text has not been consulted; do not attribute detailed recommendations until verified. |
+| Lack of available information does not demonstrate that a transformation is impossible. | Epistemic/conceptual distinction | Keep system properties distinct from what an analyst can establish about them. Inadequate information may leave accessibility unidentified. |
+| More information does not necessarily produce better decisions or greater accessibility. | Interpretive limit | Do not assert a general causal relationship without specific evidence. |
+
+### Illustrative case
+
+Use a hypothetical remote inspection of a pipe segment before deciding on an intervention:
+
+- sensor readings exist, but some are out of date;
+- technical drawings are available but do not reflect a recent modification;
+- maintenance personnel have relevant experience for interpreting some indicators;
+- available information is insufficient to determine the condition of a particular area with confidence.
+
+Ask the reader to distinguish what information exists, what is accessible and relevant, what is inadequate in quality or currency, what knowledge is needed to interpret it, and what remains undetermined. The conclusion is not that intervention is impossible; its feasibility or accessibility may remain unidentified given the available information. This is a hypothetical teaching example, not observed industrial evidence.
+
+### Boundaries
+
+- Chapter 1 introduces the general vocabulary of systems, information and knowledge.
+- Section 4.2 analyses resources, capabilities and dependencies.
+- Section 4.3 analyses information and knowledge conditions relevant to a candidate transformation.
+- Section 4.4 addresses social, organisational and institutional relations.
+- Section 4.8 addresses changes in conditions and possible effects on accessibility.
+- Do not equate uncertainty with impossibility, information with knowledge, or improved information with guaranteed accessibility.
+- Reuse existing reference TV-REF-010 (ISO/IEC 25012); do not create a duplicate bibliographic identity or new glossary terms at this stage.
+
+### Source readiness
+
+ISO/IEC 25012 provides a sufficiently bounded foundation for data quality. INCOSE's relevant headings are identified, but full-text verification remains outstanding. The Core supplies the accessibility framing but does not define information or knowledge as primitives or establish a general causal relationship between information quality and accessibility.
+
+**Section 4.3 status:** instructional purpose and claim boundaries approved; partial external source coverage, with the INCOSE full-text limitation explicitly retained. This approval does not authorise drafting of Chapter 4.
