@@ -283,3 +283,85 @@ The next operation is a **read-only field-level reconciliation** across the dire
 **Updated status:** `BASELINE_AND_TEMPORAL_TRUTH_EVIDENCE_SEMANTICS_DEFINED / TYPED_SCHEMA_AND_MATERIALIZER_OPEN / GATE131_S3_LIMITS_PRESERVED / SOURCE_COVERAGE_NOT_PASS / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 11. Read-only typed-field reconciliation — canonical ownership and unresolved collisions
+
+**Scope:** crosswalk of the current paired-potential contract, two-arm manifest, direct-Z_T field dictionary, functional sidecar schema, and actual source declarations in `c10s_synthetic_components.py` and `c10s_functional_history.py`. This is a static source review; no schema, code, tests or runtime records were changed.
+
+### 11.1 Canonical field ownership
+
+Every field must have one authoritative owner. Repeated references in potential arms are references/copies of that owner, not independently mutable values.
+
+| Field family | Canonical owner/class | Fields and treatment | Source/adapter disposition |
+|---|---|---|---|
+| Experiment and governance identity | GOVERNANCE-ONLY | `world_id/version`, `dgp_id/version`, `intervention_id/version`, rule/schema versions, provenance digests | New direct-Z_T namespace; never relabel D2/g_A identities |
+| Unit and baseline | INVARIANT | `unit_id`, baseline history/snapshot, target/service/boundary, baseline configuration, package baseline state | New baseline record; same immutable reference in both potential arms |
+| Target support | INVARIANT + EVALUATOR-ONLY WEIGHTS | `q_X_id/version/membership/support_digest`; exact `q_i) values owned by evaluator/analysis contract | Membership/support shared; weights must be sealed from assignment and frozen separately |
+| Need_preZ | INVARIANT RESERVED TRUTH + OBSERVED-EVIDENCE SIDECAR | stipulation identity/time and reserved `need_truth_state/basis_ref`; separate observation opportunity/state/coverage | Not P_tau input, assignment covariate, filter, weight or primary-estimator adjustment; Layer B remains a separate decision |
+| Candidate transformation | INVARIANT | `tau_id/version`, `U_tau_id/version/members`, package/capability/operation identity | Singleton `TAU-FOCAL` only; no general T_acc inference beyond this frozen universe |
+| K1–K6 structural prerequisites | INVARIANT + OBSERVED-EVIDENCE REFERENCES | identity, source state, compatibility/dependencies, authorization, integrity/signature, configuration prerequisites | One pre-Z source field per prerequisite; P_tau leaf rows reference these fields and their evidence |
+| Opportunity and resources | INVARIANT + OBSERVED-EVIDENCE | opportunity/owner/exclusivity/window, scheduler/agent, resource/allocation manifests, toolchain/operator, permissions, service capacity/policy | Pre-existing, resource-neutral and non-rival; assignment unit must equal opportunity/interference unit |
+| Direct intervention | TREATMENT | realized `Z_T` assignment record; post-assignment entitlement K7 evidence | New independent assignment namespace and R_assign; no historical theta_A roster/seed reuse |
+| P_tau and T_acc | DERIVED | candidate guard, seven tri-state leaves, aggregate P_tau, derived focal T_acc membership and ΔT_acc | Recompute from evidence-bearing structural state; never read assignment label or downstream outcomes |
+| Reach and trajectory | DOWNSTREAM MECHANISM OUTPUTS | Reach result, trajectory status/steps/terminal state and common-R identity | New direct-Z_T wrapper/potential keys required; not evidence of mediation by themselves |
+| Deployment and controller lifecycle | DOWNSTREAM EVENTS + OBSERVED-EVIDENCE | scheduled request, actual attempt, claim result, receipt, install, config validation, activation, runtime, fault/recovery/rollback | New sidecar event schema; never mutate P_tau/T_acc or B1 directly |
+| Functional state and B1 history | DOWNSTREAM DGP TRUTH | `enabled`, persistent `admission_behavior`, PROFILE/config identity; complete state transitions | Existing FunctionalState/EventHistory materialization is reusable only after a new direct-Z_T mechanism supplies a fully specified path |
+| B1 interval truth and V_CONT truth | EVALUATOR-ONLY | `A_B1(i,k)), bounds, `V_CONT_truth`, `theta_T_truth` | Must remain inaccessible to Analyzer until its output is sealed |
+| S3 / observed channel | OBSERVED-EVIDENCE | passive event observations, event/observation/ingestion clocks, coverage and provenance | Ideal-perfect-complete regime is only a proposed synthetic assumption; Gate 131 imperfect-S3 limitations remain |
+| Assignment estimator | ANALYSIS OUTPUT | realized assignment, observed-arm outcome, `theta_T_hat`, uncertainty | Must use frozen assignment design; no access to unassigned potential arm or evaluator truth |
+
+### 11.2 Field collisions that must be resolved before schema freeze
+
+| Collision / ambiguity | Finding | Required canonicalization |
+|---|---|---|
+| `z_t` vs `potential_arm` vs realized assignment | The manifest uses `potential_arm=0/1` for counterfactual arm identity, while the dictionary also places `z_t` in potential identity and the assignment record | Reserve `potential_arm` for counterfactual version labels; reserve `z_t` for the realized randomized assignment record only. Do not serialize a realized treatment assignment into both potential-arm records |
+| `c_deploy_slot` vs `entitlement_token_state` | Both encode the same K7 entitlement state; independently mutable copies can disagree | Store one evidence-backed token state/scope record; derive `C_deploy_slot/K7` as a typed projection. A missing/invalid token must preserve UNKNOWN/FALSE according to evidence rules, not a second hand-set flag |
+| `slot_id` vs `opportunity_id` | Manifest names both, but does not yet establish whether they are the same object | Use one canonical opportunity ID if they denote the same pre-existing slot. Retain both only if a typed, evidence-backed one-to-one mapping distinguishes the logical opportunity from a physical slot |
+| `request_process_id` vs `deployment_request_process_id` | One refers to service-level eligible requests; the other to the common deployment claim/attempt schedule | Keep distinct typed processes: service request arrivals/eligibility and deployment claim schedule. The latter must be stored once in the shared baseline and referenced by both arms |
+| `deployment_request_id` / `scheduled_attempt_time` vs `deployment_attempt_id` / actual event time | Scheduled opportunity is common and exogenous; actual attempt/claim may be absent, rejected or arm-specific | Put schedule identity/time in the invariant common-process record. Put actual attempt ID/time and claim result in downstream arm-specific events. Do not require an actual attempt in both arms |
+| `t_randomization`, `t_Z`, `t_intervention_applied`, `t_P`, scheduled time and actual attempt time | Multiple drafts use partially overlapping clock names | Freeze distinct event-time fields and enforce: randomization ≤ intervention application ≤ P_tau evaluation < common scheduled opportunity. Actual attempt, if any, is a later downstream event; event/observation/ingestion clocks remain distinct |
+| P_tau leaf values repeated in baseline and predicate record | Same prerequisite can be represented as a baseline truth, copied arm field and aggregate predicate input | Baseline is the sole source of K1–K6 truth/evidence. Arm records reference immutable baseline fields. Predicate record stores evaluated leaf results with source refs and the derived aggregate only |
+| `P_tau` candidate membership vs seven structural leaves | Candidate guard is not a mutable S/C/L condition; seven structural leaves include K7 entitlement | Preserve separate `U_tau` membership guard plus exactly seven evidenced structural leaves. Do not count the guard as K8 or collapse it into K1 |
+| `FunctionalState.admission_behavior` vs request-level decision | B1 scores persistent mode; request decisions are individual sidecar events | Keep separate fields/events; only an explicit versioned controller projection may transition persistent mode |
+| DGP truth vs S3 observed evidence | Perfect-observation proposal can be mistaken for direct truth access | Keep evaluator-only functional truth and passive observed event stream in separate schemas/access domains; Gate 131 remains open for imperfect S3 |
+
+### 11.3 Actual source compatibility — verified boundaries
+
+The following are source facts, not merely proposed schema statements:
+
+- `StructuralSnapshot.potential_axis` and `TransformationalStateSnapshot.potential_axis` are typed only as `Z | G_A`; validation rejects any other axis. The direct intervention cannot be represented as a native `Z_T` potential in these classes.
+- `TransformationalDeltaEngine` requires baseline and post snapshots to match on world, DGP, unit, potential axis/label, boundary, context and catalog. It cannot safely compare a new direct-Z_T pair by relabelling it to D2-Z or G_A.
+- `StructuralReachabilityEngine.evaluate` accepts and validates `StructuralSnapshot`. Consequently, the current claim that its low-level algorithm is reusable through an adapter is **conditional**, not yet source-compatible: an adapter cannot simply instantiate the current class with `potential_axis="Z_T"`, nor silently relabel direct-Z_T as `Z`. A separately versioned projection/interface or a minimal governed source extension is required before reuse can be claimed.
+- `FunctionalHistoryRule.Source` is exactly `D2 | G_A | G_M | TRAJECTORY`; trajectory axis is `D2 | G_A`. There is no direct-Z_T or module-event source. Do not route the new mechanism through this rule by relabelling.
+- Generic `EventHistory` and `EventHistoryGenerationSpec` carry a string `potential_id` and explicit state transitions; `generate_event_history` materializes the supplied path and does not infer the causal mechanism. This is a valid reuse boundary if a new direct-Z_T mechanism supplies complete paths and provenance.
+- `adjudicate_intervals` consumes a complete EventHistory and IntervalGrid, not treatment or accessibility. The current materialized FunctionalState path is Boolean; the full UNKNOWN/bounds truth contract is not established by this code path and must not be claimed as implemented.
+
+### 11.4 Minimum typed schema still missing
+
+The reconciliation does not pass schema closure. The minimum missing contracts are:
+
+1. **Direct-Z_T identity wrapper:** unique potential key `(world,dgp,unit,intervention,potential_arm,R_common)`, with `potential_arm` distinct from realized `z_t`; baseline/post structural snapshots must retain this identity without misusing the existing D2/g_A axis.
+2. **K7 canonical evidence object:** token issuer, immutable token ID, exact package/target/opportunity/window scope, issue/expiry/validity, non-transferability and provenance; derive the K7/C_deploy_slot predicate from that evidence.
+3. **Common deployment schedule:** one shared schedule record with request ID, scheduled opportunity time, rule version and R_common; distinguish it from arm-specific actual attempt/claim events.
+4. **P_tau evaluator contract:** source refs for K1–K6, derived K7 evidence, separate U_tau membership guard, tri-state Kleene conjunction and deterministic digest; no assignment label or downstream inputs.
+5. **Structural/Reach/Trajectory adapters:** a first-class direct-Z_T wrapper and explicit, non-relabelled interface into the structural/Reach/trajectory algorithms; current snapshot axis validation is a hard blocker.
+6. **Functional sidecar/event schema:** separate service requests, deployment attempts, module lifecycle, policy freshness, runtime health, controller decisions, persistent mode transitions, fault/fallback/recovery and event-time provenance.
+7. **Truth/evidence/Analyzer firewall:** separate DGP functional truth, A_B1/V_CONT truth, passive observed event records and Analyzer-visible adjudication; define ideal-perfect-complete as an explicit synthetic observation regime if selected.
+8. **Tri-state temporal evaluator:** preserve UNKNOWN and V_CONT bounds through direct-Z_T EventHistory construction and adjudication; current Boolean materializer path is insufficient.
+9. **Assignment/analysis schema:** distinct R_assign and R_common, realized assignment record, q_X support/weights, estimator and design-matched variance procedure; p_i=0.5 remains proposed, not frozen.
+
+### 11.5 Reconciliation disposition
+
+- **Field ownership:** PARTIAL — canonical classes assigned, but duplicate representations and clock/process collisions remain.
+- **Source compatibility:** PARTIAL/BLOCKED — generic EventHistory materialization is reusable; direct-Z_T structural/Reach axis is not currently supported.
+- **Potential-pair manifest:** NOT RECONCILED — common schedule is described in the parent contract but still asymmetric in the manifest schema; it must be moved to shared baseline and referenced from both arms.
+- **Functional state/event bridge:** SEMANTICALLY SPECIFIED, NOT TYPED/IMPLEMENTED.
+- **Truth and measurement firewall:** CONCEPTUALLY SPECIFIED; no implemented access-control/ideal-observation pipeline.
+- **Overall field coverage:** NOT PASS; do not begin adapter or validator implementation.
+
+**Next operation:** produce one canonical schema delta table resolving the collisions above and then re-run this same read-only coverage check. The next step is not a new experiment, DGP, test family or validator implementation.
+
+**Disposition:** `FIELD_OWNERSHIP_PARTIALLY_MAPPED / DUPLICATE_AND_CLOCK_COLLISIONS_OPEN / DIRECT_ZT_STRUCTURAL_AXIS_BLOCKED / EVENTHISTORY_GENERIC_REUSE_CONDITIONAL / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
