@@ -4,14 +4,12 @@ on:
   push:
     branches:
       - research/c10-s-accessibility-value-prototype
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   prototype-contract-tests:
-    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
     name: Bounded software-contract tests only
     runs-on: ubuntu-24.04
     timeout-minutes: 30
