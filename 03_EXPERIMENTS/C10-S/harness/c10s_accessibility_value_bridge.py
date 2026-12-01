@@ -26,6 +26,8 @@ class AccessibilityValueBridgeResult:
     classification: str
     accessibility_policy_changed: bool
     per_history_policy_accessibility_changed: tuple[tuple[str, bool], ...]
+    trajectory_policy_changed: bool
+    per_history_policy_trajectory_changed: tuple[tuple[str, bool], ...]
     per_history_vcont_contrast: tuple[tuple[str, float], ...]
     mapping_id: str
     mapping_version: str
@@ -58,6 +60,8 @@ class AccessibilityValueBridgeResult:
             "classification": self.classification,
             "accessibility_policy_changed": self.accessibility_policy_changed,
             "per_history_policy_accessibility_changed": self.per_history_policy_accessibility_changed,
+            "trajectory_policy_changed": self.trajectory_policy_changed,
+            "per_history_policy_trajectory_changed": self.per_history_policy_trajectory_changed,
             "per_history_vcont_contrast": self.per_history_vcont_contrast,
             "mapping_id": self.mapping_id, "mapping_version": self.mapping_version,
             "mapping_sha256s": self.mapping_sha256s,
@@ -134,6 +138,7 @@ def adjudicate_accessibility_to_vcont(
     mapping_version = next(iter(mapping_versions), "MISSING-GA-MAPPING-VERSION")
 
     changed_by_history = []
+    trajectory_changed_by_history = []
     contrast_by_history = []
     expected_bundle_sha = None
     if bundle_sha and structural and reach and trajectories:
@@ -163,9 +168,11 @@ def adjudicate_accessibility_to_vcont(
     for history_ref, contribution in sorted(contributions.items()):
         contrast_by_history.append((history_ref, contribution.contrast))
         policy_signatures = []
+        policy_trajectory_signatures = []
         if history_ref not in policy_maps[0] or history_ref not in policy_maps[1]:
             support_valid = False
             changed_by_history.append((history_ref, False))
+            trajectory_changed_by_history.append((history_ref, False))
             continue
         history_structural = {
             key: row for key, row in structural.items() if key[0] == history_ref
@@ -174,6 +181,7 @@ def adjudicate_accessibility_to_vcont(
         if len(r_fingerprints) != 1:
             support_valid = False
             changed_by_history.append((history_ref, False))
+            trajectory_changed_by_history.append((history_ref, False))
             continue
         r_fingerprint = next(iter(r_fingerprints))
         baseline_signatures = set()
@@ -181,6 +189,7 @@ def adjudicate_accessibility_to_vcont(
         for arm, policy in enumerate(policy_maps):
             row = policy[history_ref]
             signature_mass = {}
+            trajectory_signature_mass = {}
             total = 0.0
             for vector, probability in row.distribution:
                 if not math.isfinite(probability) or probability < 0:
@@ -203,30 +212,65 @@ def adjudicate_accessibility_to_vcont(
                     break
                 baseline_signatures.add(baseline_sig)
                 signature_mass[post_sig] = signature_mass.get(post_sig, 0.0) + probability
+                reach_potential = reach.get(key)
+                if reach_potential is None:
+                    history_ok = False
+                    break
+                target_trajectory_signatures = []
+                for target_state, _reach_state in reach_potential.post.target_states:
+                    trajectory_key = (history_ref, key[1], key[2], target_state)
+                    trajectory = trajectories.get(trajectory_key)
+                    if trajectory is None:
+                        history_ok = False
+                        break
+                    steps = tuple((step.transformation_id, step.state_before,
+                                   step.state_after, step.success, step.duration)
+                                  for step in trajectory.executed_steps)
+                    target_trajectory_signatures.append((
+                        target_state, trajectory.reach_state, trajectory.selection_state,
+                        trajectory.selected_route_id, trajectory.execution_state,
+                        trajectory.trajectory_status, steps, trajectory.terminal_state,
+                    ))
+                if not history_ok:
+                    break
+                trajectory_signature = tuple(sorted(target_trajectory_signatures))
+                trajectory_signature_mass[trajectory_signature] = (
+                    trajectory_signature_mass.get(trajectory_signature, 0.0) + probability
+                )
                 total += probability
             if not history_ok or abs(total - 1.0) > tolerance:
                 history_ok = False
                 break
             policy_signatures.append(signature_mass)
+            policy_trajectory_signatures.append(trajectory_signature_mass)
         if len(baseline_signatures) != 1:
             history_ok = False
         changed = False
-        if history_ok and len(policy_signatures) == 2:
+        trajectory_changed = False
+        if history_ok and len(policy_signatures) == 2 and len(policy_trajectory_signatures) == 2:
             keys = set(policy_signatures[0]) | set(policy_signatures[1])
             changed = any(
                 abs(policy_signatures[0].get(key, 0.0)
                     - policy_signatures[1].get(key, 0.0)) > tolerance
                 for key in keys
             )
+            trajectory_keys = set(policy_trajectory_signatures[0]) | set(policy_trajectory_signatures[1])
+            trajectory_changed = any(
+                abs(policy_trajectory_signatures[0].get(key, 0.0)
+                    - policy_trajectory_signatures[1].get(key, 0.0)) > tolerance
+                for key in trajectory_keys
+            )
         else:
             support_valid = False
         changed_by_history.append((history_ref, changed))
+        trajectory_changed_by_history.append((history_ref, trajectory_changed))
 
     any_accessibility_change = any(value for _, value in changed_by_history)
+    any_trajectory_change = any(value for _, value in trajectory_changed_by_history)
     theta = float(truth.theta_a_truth)
     if not math.isfinite(theta):
         raise ContractError("reserved theta_A truth is not finite")
-    if support_valid and any_accessibility_change:
+    if support_valid and any_accessibility_change and any_trajectory_change:
         classification = (
             "ACCESSIBILITY_POLICY_EFFECT_IDENTIFIED_WITHIN_SYNTHETIC_DGP"
             if theta > tolerance
@@ -243,6 +287,8 @@ def adjudicate_accessibility_to_vcont(
         "theta_a_policy_contrast": theta, "classification": classification,
         "accessibility_policy_changed": any_accessibility_change,
         "per_history_policy_accessibility_changed": tuple(changed_by_history),
+        "trajectory_policy_changed": any_trajectory_change,
+        "per_history_policy_trajectory_changed": tuple(trajectory_changed_by_history),
         "per_history_vcont_contrast": tuple(contrast_by_history),
         "mapping_id": mapping_id, "mapping_version": mapping_version,
         "mapping_sha256s": mapping_sha256s,
