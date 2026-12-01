@@ -521,6 +521,8 @@ class DirectZTAccessibilityResult:
     design_version: str
     universe_version: str
     interference_cluster_id: str
+    cluster_membership_digest: str
+    cluster_roster_sha256: str
     potential_arm: int
     predicate_results: tuple[DirectZTPredicateResult, ...]
     condition_states: tuple[DirectZTConditionState, ...]
@@ -539,6 +541,8 @@ class DirectZTAccessibilityResult:
             raise ContractError("T_acc result identity differs from direct Z_T design")
         if not self.interference_cluster_id or self.potential_arm not in (0, 1):
             raise ContractError("T_acc result must bind its interference cluster and potential arm")
+        if not _is_sha256(self.cluster_membership_digest) or not _is_sha256(self.cluster_roster_sha256):
+            raise ContractError("T_acc result must bind exact cluster membership and q_X roster SHA-256 identities")
         results = {row.transformation_id: row for row in self.predicate_results}
         if set(results) != set(design.u_tau) or len(results) != len(self.predicate_results):
             raise ContractError("P_tau results must cover the exact bounded U_tau")
@@ -585,6 +589,7 @@ class DirectZTAccessibilityResult:
 def evaluate_direct_zt_accessibility(
     design: DirectZTDesignContract,
     *,
+    cluster_roster: DirectZTClusterRosterManifest,
     interference_cluster_id: str,
     potential_arm: int,
     evidence_by_transformation: dict[str, tuple[DirectZTConditionEvidence, ...]],
@@ -592,6 +597,17 @@ def evaluate_direct_zt_accessibility(
 ) -> DirectZTAccessibilityResult:
     """Evaluate K1-K6 plus separately verified K7; never read realized Z_T assignment."""
     design.validate()
+    cluster_roster.validate()
+    if (design.design_id, design.design_version) != (
+        cluster_roster.design_id, cluster_roster.design_version
+    ):
+        raise ContractError("P_tau design differs from the evidence-backed cluster roster")
+    cluster_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster_record = cluster_by_id.get(interference_cluster_id)
+    if cluster_record is None:
+        raise ContractError("P_tau cluster is absent from the evidence-backed cluster roster")
     if not interference_cluster_id or potential_arm not in (0, 1):
         raise ContractError("direct Z_T predicate evaluation requires cluster and counterfactual arm identity")
     if set(evidence_by_transformation) != set(design.u_tau):
@@ -609,6 +625,10 @@ def evaluate_direct_zt_accessibility(
             row.validate()
         entitlement = entitlement_evidence_by_transformation[transformation_id]
         entitlement.validate(design, interference_cluster_id, potential_arm)
+        if (entitlement.opportunity_id, entitlement.opportunity_owner_cluster_id) != (
+            cluster_record.opportunity_id, cluster_record.interference_cluster_id
+        ):
+            raise ContractError("K7 entitlement must refer to the exact pre-existing opportunity owned by this roster cluster")
         if entitlement.transformation_id != transformation_id:
             raise ContractError("K7 entitlement transformation identity differs from U_tau member")
         for key in PTAU_BASELINE_CONDITION_IDS:
@@ -643,7 +663,9 @@ def evaluate_direct_zt_accessibility(
     ))
     result = DirectZTAccessibilityResult(
         design.design_id, design.design_version, design.universe_version,
-        interference_cluster_id, potential_arm, tuple(results), tuple(condition_states),
+        interference_cluster_id, cluster_record.membership_digest,
+        cluster_roster.cluster_roster_sha256, potential_arm,
+        tuple(results), tuple(condition_states),
         None if unresolved else tuple(sorted(
             row.transformation_id for row in results if row.predicate_state == 1
         )),
@@ -658,6 +680,8 @@ class DirectZTAccessibilityPairResult:
     design_id: str
     design_version: str
     interference_cluster_id: str
+    cluster_membership_digest: str
+    cluster_roster_sha256: str
     z_t0: DirectZTAccessibilityResult
     z_t1: DirectZTAccessibilityResult
 
@@ -667,6 +691,14 @@ class DirectZTAccessibilityPairResult:
             raise ContractError("paired T_acc result differs from design identity")
         self.z_t0.validate(design)
         self.z_t1.validate(design)
+        if not _is_sha256(self.cluster_membership_digest) or not _is_sha256(self.cluster_roster_sha256):
+            raise ContractError("paired T_acc result must bind cluster membership and q_X roster")
+        if (self.z_t0.cluster_membership_digest, self.z_t1.cluster_membership_digest) != (
+            self.cluster_membership_digest, self.cluster_membership_digest
+        ) or (self.z_t0.cluster_roster_sha256, self.z_t1.cluster_roster_sha256) != (
+            self.cluster_roster_sha256, self.cluster_roster_sha256
+        ):
+            raise ContractError("paired T_acc arms must share exact cluster membership and q_X roster identity")
         if (self.z_t0.interference_cluster_id, self.z_t0.potential_arm) != (self.interference_cluster_id, 0):
             raise ContractError("Z_T=0 accessibility result has the wrong cluster/arm identity")
         if (self.z_t1.interference_cluster_id, self.z_t1.potential_arm) != (self.interference_cluster_id, 1):
@@ -701,6 +733,7 @@ class DirectZTAccessibilityPairResult:
 def evaluate_direct_zt_accessibility_pair(
     design: DirectZTDesignContract,
     *,
+    cluster_roster: DirectZTClusterRosterManifest,
     interference_cluster_id: str,
     invariant_k1_k6_evidence: dict[str, tuple[DirectZTConditionEvidence, ...]],
     k7_evidence_z_t0: dict[str, DirectZTArmEntitlementEvidence],
@@ -708,6 +741,17 @@ def evaluate_direct_zt_accessibility_pair(
 ) -> DirectZTAccessibilityPairResult:
     """Evaluate both potential intervention states using common K1-K6 and arm-specific K7."""
     design.validate()
+    cluster_roster.validate()
+    if (design.design_id, design.design_version) != (
+        cluster_roster.design_id, cluster_roster.design_version
+    ):
+        raise ContractError("paired P_tau design differs from evidence-backed cluster roster")
+    cluster_by_id = {
+        row.interference_cluster_id: row for row in cluster_roster.clusters
+    }
+    cluster_record = cluster_by_id.get(interference_cluster_id)
+    if cluster_record is None:
+        raise ContractError("paired P_tau cluster is absent from evidence-backed cluster roster")
     if set(invariant_k1_k6_evidence) != set(design.u_tau):
         raise ContractError("primary q_X support must cover the exact bounded U_tau")
     for transformation_id in design.u_tau:
@@ -723,18 +767,28 @@ def evaluate_direct_zt_accessibility_pair(
             raise ContractError("primary direct Z_T intervention requires confirmed K7 absence in arm 0 and valid claim-only entitlement in arm 1")
         if left_k7.opportunity_id != right_k7.opportunity_id:
             raise ContractError("paired Z_T arms must reference the same pre-existing deployment opportunity")
+        if (left_k7.opportunity_id, left_k7.opportunity_owner_cluster_id) != (
+            cluster_record.opportunity_id, cluster_record.interference_cluster_id
+        ) or (right_k7.opportunity_id, right_k7.opportunity_owner_cluster_id) != (
+            cluster_record.opportunity_id, cluster_record.interference_cluster_id
+        ):
+            raise ContractError("paired K7 evidence must bind the exact pre-existing opportunity in the cluster roster")
     left = evaluate_direct_zt_accessibility(
-        design, interference_cluster_id=interference_cluster_id, potential_arm=0,
+        design, cluster_roster=cluster_roster,
+        interference_cluster_id=interference_cluster_id, potential_arm=0,
         evidence_by_transformation=invariant_k1_k6_evidence,
         entitlement_evidence_by_transformation=k7_evidence_z_t0,
     )
     right = evaluate_direct_zt_accessibility(
-        design, interference_cluster_id=interference_cluster_id, potential_arm=1,
+        design, cluster_roster=cluster_roster,
+        interference_cluster_id=interference_cluster_id, potential_arm=1,
         evidence_by_transformation=invariant_k1_k6_evidence,
         entitlement_evidence_by_transformation=k7_evidence_z_t1,
     )
     result = DirectZTAccessibilityPairResult(
-        design.design_id, design.design_version, interference_cluster_id, left, right,
+        design.design_id, design.design_version, interference_cluster_id,
+        cluster_record.membership_digest, cluster_roster.cluster_roster_sha256,
+        left, right,
     )
     result.validate(design)
     return result
@@ -1143,6 +1197,10 @@ class DirectZTStructuralPotential:
             self.key.interference_cluster_id, self.key.z_t
         ):
             raise ContractError("direct Z_T structural potential has mismatched P_tau identity")
+        if (self.accessibility.cluster_membership_digest, self.accessibility.cluster_roster_sha256) != (
+            self.key.cluster_membership_digest, self.key.cluster_roster_sha256
+        ):
+            raise ContractError("direct Z_T structural potential and P_tau evidence bind different cluster rosters")
         for snapshot, timepoint in ((self.baseline, "BASELINE"), (self.post, "POST")):
             snapshot.validate()
             if (snapshot.potential_axis, snapshot.potential_z, snapshot.unit_id, snapshot.timepoint) != (

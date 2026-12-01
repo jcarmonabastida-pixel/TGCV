@@ -73,8 +73,9 @@ class DirectZTPipelineTests(unittest.TestCase):
         }
 
     def pair(self):
+        roster = self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)})
         return evaluate_direct_zt_accessibility_pair(
-            self.design(), interference_cluster_id="CLUSTER-1",
+            self.design(), cluster_roster=roster, interference_cluster_id="CLUSTER-1",
             invariant_k1_k6_evidence=self.k1_k6(),
             k7_evidence_z_t0=self.k7(0, "ABSENT_CONFIRMED"),
             k7_evidence_z_t1=self.k7(1, "PRESENT_VALID"),
@@ -202,7 +203,7 @@ class DirectZTPipelineTests(unittest.TestCase):
             clusters.append(DirectZTInterferenceCluster(
                 interference_cluster_id=cluster_id,
                 member_service_unit_ids=tuple(sorted(member_ids)),
-                opportunity_id=f"OPPORTUNITY-{cluster_id}",
+                opportunity_id=("OPPORTUNITY-1" if cluster_id == "CLUSTER-1" else f"OPPORTUNITY-{cluster_id}"),
                 opportunity_owner_cluster_id=cluster_id,
                 resource_manifest_sha256=str(index + 1) * 64,
                 membership_evidence_ref=f"MEMBERSHIP#{cluster_id}",
