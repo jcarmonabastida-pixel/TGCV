@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import hashlib, hmac, inspect, json
+import hashlib, hmac, inspect, json, math
 from typing import Literal, Mapping
 
 from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
