@@ -71,7 +71,13 @@ function normalizeMathDelimiters(markdown) {
       return part;
     }
     if (fence !== null) return part;
-    return part.replace(/\\\(/g, () => "$").replace(/\\\)/g, () => "$").replace(/\\\[/g, () => "$").replace(/\\\]/g, () => "$");
+    const dollar = String.fromCharCode(36);
+    const displayMath = dollar + dollar;
+    return part
+      .replace(/\\\(/g, () => dollar)
+      .replace(/\\\)/g, () => dollar)
+      .replace(/\\\[/g, () => displayMath)
+      .replace(/\\\]/g, () => displayMath);
   }).join("");
 }
 
