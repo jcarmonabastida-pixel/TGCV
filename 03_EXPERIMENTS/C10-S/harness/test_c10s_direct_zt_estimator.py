@@ -15,7 +15,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
     def assignment(self, cluster, z_t, members):
         return DirectZTClusterAssignment(
             "DIRECT-ZT-001", "001", "REP-1", cluster, tuple(members),
-            z_t, 0.5, "STRATUM-1", ("r" + cluster) * 32,
+            z_t, 0.5, "STRATUM-1", ("a" if cluster == "C1" else "b") * 64,
         )
 
     def test_ht_uses_preweighted_observed_cluster_mass(self):
@@ -56,7 +56,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             DirectZTClusterAssignment(
                 "DIRECT-ZT-001", "001", "REP-1", "C1", ("U1",),
-                1, 0.0, "STRATUM-1", "r" * 64,
+                1, 0.0, "STRATUM-1", "c" * 64,
             ).validate()
 
 

@@ -121,13 +121,13 @@ class DirectZTPipelineTests(unittest.TestCase):
     def test_assignment_is_cluster_level_and_requires_r_assign_identity(self):
         assignment = DirectZTClusterAssignment(
             "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
-            ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "r" * 64,
+            ("SERVICE-1", "SERVICE-2"), 1, 0.5, "STRATUM-1", "d" * 64,
         )
         assignment.validate()
         with self.assertRaises(ContractError):
             DirectZTClusterAssignment(
                 "DIRECT-ZT-001", "001", "REP-1", "CLUSTER-1",
-                ("SERVICE-1", "SERVICE-2"), 1, 1.0, "STRATUM-1", "r" * 64,
+                ("SERVICE-1", "SERVICE-2"), 1, 1.0, "STRATUM-1", "d" * 64,
             ).validate()
 
 

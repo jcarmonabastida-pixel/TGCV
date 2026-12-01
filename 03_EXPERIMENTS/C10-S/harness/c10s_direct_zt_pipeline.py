@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import math
+import re
 from typing import Literal, Sequence
 
 from c10s_functional_history import DirectZTTrajectoryPotential
@@ -25,6 +26,10 @@ from c10s_synthetic_components import (
 )
 
 
+def _is_sha256(value: str) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
 @dataclass(frozen=True)
 class DirectZTClusterAssignment:
     """Observed assignment at the deployment-opportunity interference-cluster level."""
@@ -41,8 +46,10 @@ class DirectZTClusterAssignment:
 
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.replicate_id,
-                    self.interference_cluster_id, self.stratum_id, self.r_assign_fingerprint)):
+                    self.interference_cluster_id, self.stratum_id)):
             raise ContractError("direct Z_T assignment requires complete design, replicate, cluster and stratum identity")
+        if not _is_sha256(self.r_assign_fingerprint):
+            raise ContractError("R_assign fingerprint must be a lowercase SHA-256 digest")
         if not self.member_service_unit_ids or any(not item for item in self.member_service_unit_ids):
             raise ContractError("direct Z_T assignment requires nonempty cluster membership")
         if len(set(self.member_service_unit_ids)) != len(self.member_service_unit_ids):
@@ -88,8 +95,10 @@ class DirectZTConditionEvidence:
     evidence_version: str
 
     def validate(self) -> None:
-        if not all((self.condition_id, self.source_ref, self.source_sha256, self.evidence_version)):
+        if not all((self.condition_id, self.source_ref, self.evidence_version)):
             raise ContractError("P_tau condition evidence requires source and version provenance")
+        if not _is_sha256(self.source_sha256):
+            raise ContractError("P_tau evidence source digest must be a lowercase SHA-256 value")
         if self.state not in (0, 1, "?") or isinstance(self.state, bool):
             raise ContractError("P_tau condition evidence state must be 0, 1 or ?")
 
@@ -374,8 +383,10 @@ class DirectZTPotentialKey:
 
     def validate(self) -> None:
         if not all((self.design_id, self.design_version, self.interference_cluster_id,
-                    self.service_unit_id, self.target_state, self.common_r_fingerprint)):
-            raise ContractError("direct Z_T potential key requires complete identity and common-R fingerprint")
+                    self.service_unit_id, self.target_state)):
+            raise ContractError("direct Z_T potential key requires complete design, cluster, unit and target identity")
+        if not _is_sha256(self.common_r_fingerprint):
+            raise ContractError("R_common fingerprint must be a lowercase SHA-256 digest")
         if self.z_t not in (0, 1):
             raise ContractError("direct Z_T potential arm must be 0 or 1")
 
@@ -417,6 +428,8 @@ class DirectZTReachPotential:
         self.reach.validate()
         if self.reach.snapshot_id != snapshot.snapshot_id:
             raise ContractError("direct Z_T Reach result belongs to a different structural snapshot")
+        if self.key.target_state not in dict(self.reach.target_states):
+            raise ContractError("direct Z_T Reach result omits the potential key target")
 
 
 def evaluate_direct_zt_reach(
@@ -562,8 +575,8 @@ def evaluate_direct_zt_trajectory(
     reach_potential.validate(snapshot)
     reach_config.validate()
     trajectory_config.validate(reach_config, key.design_id)
-    if not seed_commitment_sha256:
-        raise ContractError("direct Z_T trajectory requires a seed commitment")
+    if not _is_sha256(seed_commitment_sha256):
+        raise ContractError("direct Z_T trajectory requires a lowercase SHA-256 seed commitment")
     if reach_potential.key != key:
         raise ContractError("direct Z_T Reach and trajectory potential keys differ")
     if set(dict(reach_potential.reach.target_states)) != set(reach_config.target_states):
@@ -584,9 +597,9 @@ def evaluate_direct_zt_trajectory(
     confirmed = [row for row in candidates if row.route_state == 1]
     unknown = [row for row in candidates if row.route_state == "?"]
     common = (
-        key.design_id, trajectory_config.randomization_salt,
-        key.design_id, key.common_r_fingerprint, key.interference_cluster_id,
-        key.service_unit_id, target,
+        key.design_id, trajectory_config.randomization_namespace,
+        trajectory_config.randomization_salt, key.common_r_fingerprint,
+        key.interference_cluster_id, key.service_unit_id, target,
     )
     if confirmed:
         total_weight = sum(route_weights[row.route_id] for row in confirmed)
