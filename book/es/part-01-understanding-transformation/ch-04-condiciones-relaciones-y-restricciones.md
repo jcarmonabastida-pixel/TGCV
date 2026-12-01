@@ -38,3 +38,28 @@ También será importante distinguir entre lo que puede determinarse y lo que pe
 Por último, examinaremos cómo la modificación de las condiciones puede cambiar el conjunto de transformaciones accesibles. Este análisis permite cerrar el estudio de las condiciones de accesibilidad y preparar el paso siguiente: comprender cómo las posibilidades accesibles se relacionan con las elecciones, las transiciones y las trayectorias de un sistema.
 
 **El límite central del capítulo es deliberado:** identificar una transformación como accesible no significa que vaya a seleccionarse, ejecutarse o producir un resultado determinado. Tampoco demuestra que se construya valor. Estas cuestiones requieren análisis adicionales, que abordaremos en los capítulos siguientes.
+
+---
+
+## 4.1 Condiciones necesarias, habilitantes y limitantes
+
+Para analizar si una transformación candidata está al alcance de un sistema, primero hay que precisar qué condiciones son relevantes para esa transformación y para la configuración y el contexto considerados. No basta con enumerar factores del entorno: es necesario explicar qué papel desempeña cada uno en la evaluación.
+
+Como distinción analítica, podemos examinar tres funciones:
+
+- **Una condición necesaria** debe cumplirse para que la transformación sea admisible bajo las condiciones y los supuestos especificados. Si no se cumple, el predicado de accesibilidad definido para ese caso no queda satisfecho.
+- **Una condición habilitante** contribuye a que la transformación pueda ser admisible. Su presencia puede facilitar o hacer posible satisfacer otras condiciones, pero no demuestra por sí sola que la transformación sea accesible.
+- **Una condición limitante** restringe las circunstancias, configuraciones o alternativas bajo las que la transformación puede ser admisible. Puede reducir el conjunto de transformaciones consideradas o delimitar cuándo una transformación concreta está al alcance del sistema.
+
+Estas funciones no constituyen una clasificación universal y excluyente. Una misma condición puede desempeñar papeles distintos según el sistema, la transformación y el contexto. Una autorización, por ejemplo, puede ser necesaria para una inspección en una instalación determinada, mientras que en otro contexto puede ser una condición habilitante o no resultar relevante. Del mismo modo, una limitación de tiempo puede excluir una transformación que requiere más tiempo del disponible, sin excluir necesariamente otras formas de realizar la tarea.
+
+La formulación de TGCV sitúa la accesibilidad en relación con el estado o configuración del sistema y las condiciones y límites especificados: (T_{acc}=F(S,C,L)). La evaluación de una transformación candidata requiere, además, un predicado explícito para el caso considerado, como (P_\tau(S,C,L)). Esta formulación ayuda a mantener la pregunta acotada: no se pregunta si una transformación sería deseable en abstracto, sino si satisface los criterios de accesibilidad definidos para ese sistema y esas condiciones. [TGCV Core, §2]
+
+La distinción también evita confundir accesibilidad con selección o ejecución. Una condición puede ser necesaria para que una transformación sea admisible, pero su cumplimiento no implica que alguien la seleccione o la ejecute. A la inversa, que una transformación se haya ejecutado no justifica reconstruir retrospectivamente una lista universal de condiciones necesarias: la evaluación debe especificar de antemano el sistema, el contexto, la transformación y los criterios aplicados.
+
+**Ejemplo ilustrativo.** Imaginemos que un equipo debe inspeccionar un tramo concreto de una tubería mediante un dispositivo remoto. Para la configuración examinada, la autorización de acceso al recinto podría ser una condición necesaria; disponer de un dispositivo compatible y de personal cualificado podría contribuir a habilitar la transformación; y una ventana operativa de dos horas podría limitar las alternativas si el procedimiento requiere más tiempo. Estas etiquetas dependen de los supuestos del ejemplo: si cambia el procedimiento, el sistema o el contexto, también puede cambiar el papel de cada condición.
+
+El *NASA Systems Engineering Handbook* ofrece un ejemplo de análisis de expectativas y límites de un proyecto que incluye recursos, tiempo, objetivos de rendimiento, restricciones operativas y necesidades organizativas (§4.1.1.2.2, pp. 55–56). Es una referencia de práctica de ingeniería de sistemas que ayuda a contextualizar el análisis; no establece la distinción de TGCV ni una taxonomía universal de condiciones. [TV-REF-009]
+
+Al evaluar una transformación, conviene por tanto registrar no solo la condición identificada, sino también por qué se considera necesaria, habilitante o limitante, para qué configuración y bajo qué supuestos. Si la evidencia disponible no permite determinar ese papel, la conclusión adecuada puede ser que la accesibilidad no está identificada, en lugar de afirmar que la transformación es imposible.
+
