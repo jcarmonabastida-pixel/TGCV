@@ -55,10 +55,8 @@ class DirectZTNeedPreZCensusTests(unittest.TestCase):
             "SEMANTICALLY_INDETERMINATE", "STIP-U2", "001",
             "2026-01-01T00:00:00Z", "RESERVED#U2", "b" * 64,
         )
-        result = self.build(rows=tuple(rows))
-        self.assertEqual((result.truth_1_count, result.truth_0_count, result.truth_unknown_count), (1, 0, 1))
         with self.assertRaisesRegex(ContractError, "binary truth=1 and truth=0 support"):
-            result.validate()
+            self.build(rows=tuple(rows))
 
     def test_absent_stipulation_is_not_relabelled_unknown(self):
         with self.assertRaisesRegex(ContractError, "exact package-bound service-unit support"):
