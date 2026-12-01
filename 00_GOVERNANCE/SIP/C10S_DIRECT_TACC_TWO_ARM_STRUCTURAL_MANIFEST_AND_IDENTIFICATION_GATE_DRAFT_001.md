@@ -299,7 +299,7 @@ The token is represented by one immutable `entitlement_evidence_ref` and verifie
 - arm 1: `PRESENT_VALID`, scoped to the same package, target, opportunity and window;
 - `PRESENT_INVALID` or `UNKNOWN` remain explicit failure/indeterminate states.
 
-The verifier derives `k7_entitlement_state` and the semantic `C_deploy_slot) projection. These must not be independently hand-set copies. Token evidence does not grant installation authorization or resources.
+The verifier derives `k7_entitlement_state` and the semantic `C_deploy_slot` projection. These must not be independently hand-set copies. Token evidence does not grant installation authorization or resources.
 
 ### 10.4 Canonical P_tau leaves and clocks
 
