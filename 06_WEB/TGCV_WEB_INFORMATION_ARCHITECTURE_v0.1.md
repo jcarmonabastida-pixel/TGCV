@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 3.8  
+**Version:** 3.9  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -931,7 +931,7 @@ The footer may reserve the planned destinations before their documents are ready
 
 **Publication rule:** the complete book is the publication unit. Both complete language editions are released together as one coherent edition. Chapters may be drafted, reviewed and marked internally ready individually, but no partial chapter or batch is published publicly. Website architecture, navigation, templates, metadata, publishing pipeline, accessibility, responsive behaviour and non-public preview may be prepared in parallel.
 
-**Experience specification:** `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md` defines the reader experience and its testable requirements.
+**Experience specification:** `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md` defines the reader experience and its testable requirements; `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md` defines source-to-publication traceability and whole-book release controls.
 
 **Experience requirements:** persistent hierarchical book navigation; responsive/mobile navigation; readable chapter and section pages; previous/next navigation; contextual table of contents; glossary and references; stable URLs; Spanish/English edition switching; visible edition/version/update information; accessible diagrams and semantic structure; and a visible route for community feedback after launch.
 
@@ -944,3 +944,11 @@ Learning is not a course platform, academy or Community portal. Community partic
 
 ### v3.8 — 2026-12-01
 - Adds the Learning Experience specification as the detailed reader-experience document for the Learning destination.
+
+
+## 28. Learning publishing and release contract (2026-12-01)
+
+The reader experience is governed by `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`. Its content-source, private-preview, whole-book validation, bilingual manifest, atomic deployment and rollback requirements are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. Both documents are framework-neutral. The publishing contract does not authorise production implementation or public release.
+
+### v3.9 — 2026-12-01
+- Adds the Learning Publishing and Release Contract as the detailed source-to-publication and whole-book release authority.
