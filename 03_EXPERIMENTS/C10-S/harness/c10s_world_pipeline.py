@@ -179,6 +179,7 @@ class C10SCompleteWorldResult:
     g_a_trajectory_potentials: tuple[tuple[tuple[str, str, str, str], object], ...] = ()
     g_a_structural_mapping_id: str | None = None
     g_a_structural_mapping_version: str | None = None
+    g_a_accessibility_sha256: str | None = None
 
     def validate(
         self,
@@ -260,6 +261,15 @@ class C10SCompleteWorldResult:
                 reach_g_a[key].validate(potential, reach_config)
             if len(mapping_hashes) != 1:
                 raise ContractError("g_A accessibility bundle mixes structural mapping hashes")
+            bundle_payload = (
+                world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+                digest(world.q_x), self.g_a_structural_mapping_id,
+                self.g_a_structural_mapping_version, tuple(sorted(mapping_hashes)),
+                self.g_a_structural_potentials, self.g_a_reach_potentials,
+                self.g_a_trajectory_potentials,
+            )
+            if self.g_a_accessibility_sha256 != digest(bundle_payload):
+                raise ContractError("g_A accessibility evidence bundle content hash is invalid")
             for key, trajectory in trajectory_g_a.items():
                 reach_key = key[:3]
                 if key != (trajectory.history_ref, trajectory.vector_sha256,
@@ -566,6 +576,14 @@ def materialize_c10s_complete_world(
         g_a_trajectory_potentials=tuple(sorted((g_a_trajectory_potentials or {}).items())),
         g_a_structural_mapping_id=g_a_structural_mapping_id,
         g_a_structural_mapping_version=g_a_structural_mapping_version,
+        g_a_accessibility_sha256=(digest((
+            world.world_id, world.world_version, world.dgp_id, world.dgp_version,
+            digest(world.q_x), g_a_structural_mapping_id, g_a_structural_mapping_version,
+            tuple(sorted({row.mapping_sha256 for row in (g_a_structural_potentials or {}).values()})),
+            tuple(sorted((g_a_structural_potentials or {}).items())),
+            tuple(sorted((g_a_reach_potentials or {}).items())),
+            tuple(sorted((g_a_trajectory_potentials or {}).items())),
+        )) if g_a_structural_mapping_id is not None else None),
         _policy_histories=policy_histories,
     )
     result.validate(
@@ -717,6 +735,8 @@ def materialize_c10s_complete_world_from_dgp(
         rule.source == "TRAJECTORY" and rule.trajectory_axis == "G_A"
         for rule in functional_history_config.rules
     )
+    if g_a_structural_mapping_id is not None and not g_a_trajectory_rules_declared:
+        raise ContractError("g_A accessibility evidence requires a declared G_A trajectory pathway")
     if g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared:
         source_refs = {row.history_ref for row in world.q_x}
         source_g_a0 = tuple(row for row in g_a0 if row.history_ref in source_refs)
