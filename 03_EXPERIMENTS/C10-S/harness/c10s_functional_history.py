@@ -16,6 +16,46 @@ from c10s_synthetic_components import (
 )
 
 Source = Literal["D2", "G_A", "G_M", "TRAJECTORY"]
+
+
+@dataclass(frozen=True)
+class DirectZTTrajectoryPotential:
+    """Trajectory outcome keyed to the direct cluster-level Z_T potential."""
+
+    design_id: str
+    design_version: str
+    interference_cluster_id: str
+    unit_id: str
+    z_t: int
+    target_state: str
+    reach_state: Literal[0, 1, "?"]
+    selection_state: Literal[0, 1, "?"]
+    selected_route_id: str | None
+    execution_state: Literal[0, 1, "?"]
+    trajectory_status: Literal[
+        "COMPLETED", "PARTIAL", "NOT_SELECTED", "EXECUTION_FAILED",
+        "NOT_REACHABLE", "UNKNOWN",
+    ]
+
+    def validate(self) -> None:
+        if not all((self.design_id, self.design_version, self.interference_cluster_id,
+                    self.unit_id, self.target_state)):
+            raise ContractError("direct Z_T trajectory requires complete design, cluster, unit and target identity")
+        if self.z_t not in (0, 1):
+            raise ContractError("direct Z_T trajectory arm must be 0 or 1")
+        for value in (self.reach_state, self.selection_state, self.execution_state):
+            if value not in (0, 1, "?") or isinstance(value, bool):
+                raise ContractError("direct Z_T trajectory states must be 0, 1 or ?")
+        if self.selection_state == 1 and not self.selected_route_id:
+            raise ContractError("selected direct Z_T trajectory must identify its route")
+        if self.selection_state != 1 and self.selected_route_id is not None:
+            raise ContractError("unselected/unknown direct Z_T trajectory cannot identify a route")
+        if self.trajectory_status == "COMPLETED" and self.execution_state != 1:
+            raise ContractError("completed direct Z_T trajectory requires successful execution")
+        if self.trajectory_status == "PARTIAL" and self.execution_state != 0:
+            raise ContractError("partial direct Z_T trajectory requires failed execution")
+        if self.trajectory_status in ("NOT_SELECTED", "EXECUTION_FAILED", "NOT_REACHABLE", "UNKNOWN") and self.execution_state == 1:
+            raise ContractError("non-completed direct Z_T trajectory cannot claim successful execution")
 D2_FIELDS = {
     "w_programmed", "w_attempt", "receipt", "s_install",
     "c_dep_star", "a_f_post", "d_f_opening",
@@ -45,7 +85,7 @@ class FunctionalHistoryRule:
     trajectory_value: object | None = None
     # Legacy trajectory rules default to the D2 potential axis; g_A rules
     # must declare their axis explicitly to avoid cross-path contamination.
-    trajectory_axis: Literal["D2", "G_A"] = "D2"
+    trajectory_axis: Literal["D2", "G_A", "Z_T"] = "D2"
     suborder: int | None = None
 
     def validate(self) -> None:
@@ -95,8 +135,8 @@ class FunctionalHistoryRule:
                     or self.trajectory_field is not None or self.trajectory_value is not None):
                 raise ContractError("G_M rule requires only an explicit Boolean factor_m_value predicate")
         elif self.source == "TRAJECTORY":
-            if self.trajectory_axis not in ("D2", "G_A"):
-                raise ContractError("trajectory rule must declare the D2 or G_A potential axis")
+            if self.trajectory_axis not in ("D2", "G_A", "Z_T"):
+                raise ContractError("trajectory rule must declare the D2, G_A or Z_T potential axis")
             if (not self.trajectory_target_state
                     or self.trajectory_field not in ("trajectory_status", "execution_state")
                     or self.trajectory_value is None):
@@ -239,6 +279,188 @@ def _apply_rules(
             elif any(value is None for value in supplied):
                 raise ContractError("same-time functional rules must declare all suborders or none")
     return tuple(changes)
+
+
+
+def _apply_direct_zt_composite_rules(
+    *,
+    initial: FunctionalState,
+    rules: Sequence[FunctionalHistoryRule],
+    common_d2_stage: D2PotentialStage,
+    trajectories_by_target: dict[str, DirectZTTrajectoryPotential],
+) -> tuple[FunctionalStateChange, ...]:
+    """Apply common D2 background rules and direct-Z_T trajectory rules together."""
+    if any(
+        rule.source not in ("D2", "TRAJECTORY")
+        or (rule.source == "TRAJECTORY" and rule.trajectory_axis != "Z_T")
+        for rule in rules
+    ):
+        raise ContractError("direct Z_T EventHistory excludes G_A/G_M and non-Z_T trajectory rules")
+    selected = tuple(
+        rule for rule in rules
+        if rule.source == "D2"
+        or (rule.source == "TRAJECTORY" and rule.trajectory_axis == "Z_T")
+    )
+    triggered: list[FunctionalHistoryRule] = []
+    for rule in selected:
+        rule.validate()
+        if rule.source == "D2":
+            is_triggered = getattr(common_d2_stage, rule.d2_field) is rule.d2_value
+        else:
+            if rule.trajectory_target_state not in trajectories_by_target:
+                raise ContractError("composite EventHistory lacks an exact direct-Z_T target trajectory")
+            trajectory = trajectories_by_target[rule.trajectory_target_state]
+            is_triggered = getattr(trajectory, rule.trajectory_field) == rule.trajectory_value
+        if is_triggered:
+            triggered.append(rule)
+
+    # A same-time write collision on the same state field needs explicit,
+    # unique suborders. Different fields do not conflict.
+    writes: dict[tuple[Decimal, str], list[FunctionalHistoryRule]] = {}
+    for rule in triggered:
+        fields = []
+        if rule.set_enabled is not None:
+            fields.append("enabled")
+        if rule.set_admission is not None:
+            fields.append("admission_behavior")
+        for field in fields:
+            writes.setdefault((rule.event_time, field), []).append(rule)
+    for (event_time, field), rows in writes.items():
+        if len(rows) > 1:
+            orders = [row.suborder for row in rows]
+            if any(order is None for order in orders) or len(set(orders)) != len(orders):
+                raise ContractError(
+                    f"same-time direct Z_T rules writing {field} require explicit unique suborders"
+                )
+
+    current = initial
+    changes: list[FunctionalStateChange] = []
+    for rule in sorted(
+        triggered,
+        key=lambda row: (row.event_time, -1 if row.suborder is None else row.suborder, row.rule_id),
+    ):
+        after = FunctionalState(
+            enabled=current.enabled if rule.set_enabled is None else rule.set_enabled,
+            admission_behavior=(
+                current.admission_behavior if rule.set_admission is None else rule.set_admission
+            ),
+            profile=current.profile,
+            profile_config_id=current.profile_config_id,
+            profile_config_version=current.profile_config_version,
+        )
+        if after == current:
+            continue
+        changes.append(FunctionalStateChange(
+            event_time=rule.event_time,
+            state_after=after,
+            causal_family=rule.causal_family,
+            provenance_ref=rule.provenance_ref,
+            suborder=rule.suborder,
+        ))
+        current = after
+    return tuple(changes)
+
+
+def generate_direct_zt_event_history_potentials(
+    world: SyntheticWorldBundle,
+    config: FunctionalHistoryDGPConfig,
+    interference_cluster_id_by_unit: dict[str, str],
+    initial_state_by_cluster_unit_z_t: dict[tuple[str, str, int], FunctionalState],
+    common_d2_stage_by_unit: dict[str, D2PotentialStage],
+    trajectories_by_cluster_unit_z_t_target: dict[
+        tuple[str, str, int, str], DirectZTTrajectoryPotential
+    ] | None = None,
+) -> dict[tuple[str, str, int], EventHistory]:
+    """Generate direct-Z_T histories with common D2 rules plus Z_T trajectory rules.
+
+    The D2 stage and initial FunctionalState are fixed across the paired Z_T arms.
+    Cluster assignment identity is distinct from service-unit outcome identity.
+    """
+    config.validate(world)
+    unit_ids = {unit.unit_id for unit in world.units}
+    if set(interference_cluster_id_by_unit) != unit_ids or any(
+        not value for value in interference_cluster_id_by_unit.values()
+    ):
+        raise ContractError("direct Z_T cluster mapping must cover every world service unit exactly")
+    if set(common_d2_stage_by_unit) != unit_ids:
+        raise ContractError("direct Z_T requires one frozen common D2 background stage per service unit")
+    for unit_id, stage in common_d2_stage_by_unit.items():
+        if stage.unit_id != unit_id or stage.z not in (0, 1):
+            raise ContractError("common D2 stage identity must match its service unit and retain its source Z")
+    expected = {
+        (interference_cluster_id_by_unit[unit.unit_id], unit.unit_id, z_t)
+        for unit in world.units for z_t in (0, 1)
+    }
+    if set(initial_state_by_cluster_unit_z_t) != expected:
+        raise ContractError("direct Z_T initial states must cover exact cluster × service-unit × arm support")
+    for cluster_id, unit_id, _ in expected:
+        left = initial_state_by_cluster_unit_z_t[(cluster_id, unit_id, 0)]
+        right = initial_state_by_cluster_unit_z_t[(cluster_id, unit_id, 1)]
+        left.validate()
+        right.validate()
+        if digest(left) != digest(right):
+            raise ContractError("paired direct Z_T arms must share the exact initial FunctionalState")
+        if (left.profile_config_id, left.profile_config_version) != (
+            config.profile_config_id, config.profile_config_version
+        ):
+            raise ContractError("direct Z_T initial PROFILE identity/version differs from config")
+
+    trajectory_rules = tuple(
+        rule for rule in config.rules
+        if rule.source == "TRAJECTORY" and rule.trajectory_axis == "Z_T"
+    )
+    required_targets = {rule.trajectory_target_state for rule in trajectory_rules}
+    trajectory_maps: dict[tuple[str, str, int], dict[str, DirectZTTrajectoryPotential]] = {}
+    if trajectory_rules:
+        if trajectories_by_cluster_unit_z_t_target is None:
+            raise ContractError("direct Z_T trajectory rules require explicit potential trajectories")
+        expected_trajectory_keys = {
+            (cluster_id, unit_id, z_t, target)
+            for cluster_id, unit_id, z_t in expected for target in required_targets
+        }
+        if set(trajectories_by_cluster_unit_z_t_target) != expected_trajectory_keys:
+            raise ContractError("direct Z_T trajectories must cover exact cluster × unit × arm × target support")
+        for key, trajectory in trajectories_by_cluster_unit_z_t_target.items():
+            trajectory.validate()
+            if (
+                trajectory.interference_cluster_id,
+                trajectory.unit_id,
+                trajectory.z_t,
+                trajectory.target_state,
+            ) != key:
+                raise ContractError("direct Z_T trajectory identity differs from its declared potential key")
+            trajectory_maps.setdefault(key[:3], {})[key[3]] = trajectory
+    elif trajectories_by_cluster_unit_z_t_target is not None:
+        raise ContractError("direct Z_T trajectories supplied without declared Z_T trajectory rules")
+
+    result: dict[tuple[str, str, int], EventHistory] = {}
+    for cluster_id, unit_id, z_t in sorted(expected):
+        initial = initial_state_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
+        changes = _apply_direct_zt_composite_rules(
+            initial=initial,
+            rules=config.rules,
+            common_d2_stage=common_d2_stage_by_unit[unit_id],
+            trajectories_by_target=trajectory_maps.get((cluster_id, unit_id, z_t), {}),
+        )
+        spec = EventHistoryGenerationSpec(
+            history_id=f"{config.run_id}:{cluster_id}:{unit_id}:Z_T{z_t}",
+            history_version=config.history_version,
+            run_id=config.run_id,
+            world_id=world.world_id,
+            world_version=world.world_version,
+            dgp_version=world.dgp_version,
+            unit_id=unit_id,
+            potential_id=f"{cluster_id}:{unit_id}:Z_T{z_t}",
+            adjudication_rules_version=config.adjudication_rules_version,
+            support_start=config.support_start,
+            support_end=config.support_end,
+            initial_post_z_state=initial,
+            changes=changes,
+            profile_config_id=config.profile_config_id,
+            profile_config_version=config.profile_config_version,
+        )
+        result[(cluster_id, unit_id, z_t)] = generate_event_history(spec)
+    return result
 
 
 def _materialize(
