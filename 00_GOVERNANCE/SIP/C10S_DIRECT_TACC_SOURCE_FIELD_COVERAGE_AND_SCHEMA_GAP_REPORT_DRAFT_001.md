@@ -403,3 +403,50 @@ The manifest's current arm representation still places a deployment-attempt time
 **Disposition:** `CANONICAL_FIELD_DELTA_PROPOSED / MANIFEST_RECONCILIATION_PENDING / DIRECT_ZT_IMPLEMENTATION_BLOCKED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 13. Post-reconciliation coverage check
+
+A second static review was performed after the field dictionary §2.8 delta and manifest §10 addendum were recorded. The expected canonical field names and rules were verified in both updated artifacts.
+
+### 13.1 Reconciliation results
+
+| Collision / requirement | Result |
+|---|---|
+| Counterfactual `potential_arm` vs realized `z_t` | RESOLVED IN PROPOSED SCHEMA; assignment record remains separate |
+| `assignment_id` ownership | RESOLVED; realized assignment only |
+| Direct potential identity key | RESOLVED IN PROPOSED SCHEMA; direct typed wrapper still absent from code |
+| `C_deploy_slot` / token state / K7 | RESOLVED AS DERIVED EVIDENCE PATH; verifier absent |
+| Logical opportunity vs physical slot | RESOLVED SEMANTICALLY; non-rival allocation still unverified |
+| Opportunity owner vs randomization unit | RULE DEFINED; ownership evidence not yet verified |
+| Service request process vs deployment claim schedule | RESOLVED AS TWO DISTINCT INVARIANT PROCESSES |
+| Shared scheduled opportunity vs actual attempt | RESOLVED; schedule in shared baseline, actual event optional/downstream |
+| Clock names and ordering | RESOLVED SEMANTICALLY; executable chronology validator absent |
+| Seven K1–K7 leaves + candidate guard | NAMES/OWNERSHIP RESOLVED; P_tau evaluator absent |
+| K1–K6 duplicated arm fields | RESOLVED; baseline is sole owner, arms reference evidence |
+| R_common vs R_assign | RESOLVED AS DISTINCT STREAMS |
+| q_X support vs q_i weights | RESOLVED; weights evaluator-side |
+| Need_preZ | RESERVED; no primary estimator filtering/adjustment |
+| Truth vs observation vs Analyzer evidence | ACCESS DOMAINS SPECIFIED; firewall not implemented |
+| p_i=0.5 | CONFLICT RESOLVED; candidate only, not frozen |
+
+### 13.2 Remaining source-level blockers
+
+1. **Direct identity/interface blocker:** existing structural potential classes still accept only `Z/G_A`. The new `DirectZTPotentialKey` and namespaced adapter do not exist. No relabelling is allowed.
+2. **P_tau blocker:** no independent seven-leaf tri-state evaluator or evidence verifier exists.
+3. **Structural derivation blocker:** no code derives `T_acc` from the direct structural evidence record and canonical `P_tau`.
+4. **Reach/trajectory blocker:** low-level reuse remains conditional; no direct-Z_T wrapper preserves identity end to end.
+5. **Functional/EventHistory blocker:** no direct-Z_T event adapter consumes module lifecycle/controller events and emits complete paired functional histories.
+6. **Measurement blocker:** no implemented Analyzer/evaluator truth firewall or ideal-perfect-complete passive observation pipeline; Gate 131 remains open for imperfect S3.
+7. **Tri-state temporal blocker:** the current materialized path does not implement the complete UNKNOWN/bounds truth contract.
+8. **Empirical isolation blocker:** opportunity pre-existence, non-rivality, token validity, resource equality and no-interference have not been verified by evidence or an executable validator.
+
+### 13.3 Overall result
+
+The naming/ownership collisions and manifest schema asymmetry are now reconciled at the design-contract level. This is a genuine design clarification, not implementation or scientific evidence.
+
+**Coverage remains NOT PASS.** The direct-Z_T implementation boundary remains blocked until a first-class identity wrapper, independent P_tau derivation and source-compatible downstream adapters are separately designed and authorized. No adapter or validator implementation should begin merely because the logical field table is now coherent.
+
+**Disposition:** `FIELD_COLLISIONS_RECONCILED_DESIGN_LEVEL / MANIFEST_ALIGNED_TO_FIELD_DICTIONARY / DIRECT_ZT_SOURCE_INTERFACE_BLOCKED / NONRIVALITY_UNVERIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this reconciliation.
