@@ -3,7 +3,7 @@
 **Status:** DESIGN-ONLY ARM-MANIFEST CONTRACT — NOT IMPLEMENTED / NOT EXECUTED / NOT FROZEN  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
-**Basis:** direct structural accessibility assignment contract; TAU-FOCAL structural accessibility specification; PKG-FOCAL functional specification; Pτ semantic closure review; field dictionary/interface map; deployment-slot material-path audit.  
+**Basis:** direct structural accessibility assignment contract; TAU-FOCAL structural accessibility specification; PKG-FOCAL functional specification; Pτ semantic closure review; field dictionary/interface map; deployment-slot material-path audit; Transformation Card consolidation review; canonical F/Pτ source-mapping audit; Direct Z_T Assignment, Estimator and Measurement Contract.  
 **Governance boundary:** C09 PASS remains bounded; C10 `ΔT_acc → ΔV` OPEN. No scientific execution authorization is inferred.
 
 ## 1. Decision for the causal mission
@@ -39,9 +39,11 @@ Each paired potential record must contain the same canonical values for:
 | `q_X_id/version/membership` | Same target support and weight |
 | `tau_id/version`, `U_tau_id/members` | `TAU-FOCAL`, same singleton frozen universe |
 | `package_id/version/artifact_digest` | Same `PKG-FOCAL-v1` bytes and version |
-| `target_system_id`, `boundary_id`, `baseline_config_id/version` | Same target and deployment boundary |
+| `target_system_id`, `target_service_id`, `boundary_id`, `baseline_config_id/version` | Same target/service and deployment boundary |
+| `source_state_id`, `target_capability_id`, `operation_spec_id/version` | Same source/target semantics and operation definition |
 | `package_baseline_state` | ABSENT in both arms |
-| `compatibility` and evidence reference | TRUE and identical in primary positive-support world |
+| `compatibility`, dependency/interface manifest and evidence refs | TRUE and identical in primary positive-support world |
+| `configuration_prerequisites` and evidence refs | TRUE and identical in primary positive-support world |
 | `C_auth` and evidence reference | TRUE and identical |
 | `C_signature` and evidence reference | TRUE and identical |
 | `slot_id`, `slot_owner_id`, `slot_exclusive` | Same opportunity identity, owner and exclusivity |
@@ -74,17 +76,18 @@ The token is not an installation authorization, package signature, resource gran
 
 ### 3.3 Pτ expected result in the primary positive-support world
 
-Given the shared TRUE conditions for target/package identity, eligible source state, compatibility, authorization and signature/integrity:
+Given the shared TRUE conditions for candidate membership, target/package identity, eligible source state, compatibility/dependencies, authorization, signature/integrity and configuration prerequisites:
 
 | Predicate condition | Arm 0 | Arm 1 |
 |---|---:|---:|
 | Candidate membership in frozen Uτ | TRUE | TRUE |
 | Target/package identity match | TRUE | TRUE |
 | Eligible source state | TRUE | TRUE |
-| Compatibility | TRUE | TRUE |
+| Compatibility and dependencies/interfaces | TRUE | TRUE |
 | Authorization | TRUE | TRUE |
 | Signature/integrity | TRUE | TRUE |
-| Dedicated deployment slot | FALSE | TRUE |
+| Configuration prerequisites | TRUE | TRUE |
+| Dedicated deployment entitlement | FALSE | TRUE |
 | Aggregate Pτ | FALSE | TRUE |
 | Derived T_acc membership for TAU-FOCAL | FALSE | TRUE |
 
@@ -128,11 +131,24 @@ e T_acc(1)`;
 
 **G3 — Value measurement integrity**
 - Value → V_CONT → B1 mapping remains the bounded accepted mapping for continuity of service-admission capability;
+- B1 adjudicates admission behaviour against ENABLED/DISABLED only; PROFILE declarative validity/exposure remains a separate governed check;
 - the intervention cannot change the B1 rule, interval grid, observation window or adjudication;
 - the B1 result is generated from actual event history and not from assignment or package labels;
 - V_CONT may be positive, null or negative.
 
-**G4 — Causal identification**
+**G4 — Assignment and estimand**
+- use the isolated synthetic service instance as assignment unit, with a non-rival pre-existing opportunity per unit; if any slot/queue/operator/resource is shared, use the shared-resource cluster or redesign;
+- primary Bernoulli assignment probability `p_i=0.5`, known and fixed before assignment;
+- `R_assign` is independent of potential outcomes and `R_common`; paired potential worlds share the exact common-R fingerprint;
+- primary point estimator is q_X-weighted Horvitz–Thompson; exact `theta_T_truth` remains evaluator-only;
+- no post-treatment adjustment for Reach, trajectory, installation, activation or controller operation.
+
+**G5 — Measurement regime**
+- primary observation is explicitly `IDEAL_PERFECT_COMPLETE`, because Gate 131 has not validated imperfect S3 measurement;
+- Analyzer receives complete passive observations sufficient to reconstruct B1 but not Generator truth, paired potentials, response functions or `theta_T_truth`;
+- imperfect S3/error/missingness claims remain out of scope until a separate measurement model is approved.
+
+**G6 — Causal identification**
 - valid randomized assignment with known nonzero probabilities and frozen target weights;
 - consistency and a single well-defined intervention version;
 - common baseline history and exact common-R pairing for potential truth;
@@ -141,7 +157,7 @@ e T_acc(1)`;
 - evaluator-only truth and separation from assignment/analysis;
 - all material-path differences classified and no unresolved non-accessibility direct path.
 
-If G1 passes but G2/G3/G4 fail, do not report an accessibility causal claim.
+If any of G1–G6 fails, do not report an isolated accessibility causal claim.
 
 ## 6. Outcome interpretation matrix
 
@@ -165,4 +181,4 @@ After that read-only reconciliation, present the exact proposed schema and valid
 
 This is a research-branch design artifact only. It authorizes no code changes, test runs, DGP/data generation, calibration, assignments, seed/roster creation, workflow dispatch or scientific execution. It does not modify D2, `g_A`, B1, the integrated benchmark, historical `theta_A` identities, main or canonical governance artefacts.
 
-**Disposition:** `ISOLATED_ACCESSIBILITY_DESIGN_SELECTED / TWO_ARM_MANIFEST_SPECIFIED / CANONICAL_DIFF_NOT_EXECUTED / DESIGN_ONLY`.
+**Disposition:** `ISOLATED_ACCESSIBILITY_DESIGN_SELECTED / TWO_ARM_MANIFEST_SPECIFIED / P_TAU_POST_Z_PRE_ATTEMPT / CANONICAL_DIFF_NOT_EXECUTED / DESIGN_ONLY`.
