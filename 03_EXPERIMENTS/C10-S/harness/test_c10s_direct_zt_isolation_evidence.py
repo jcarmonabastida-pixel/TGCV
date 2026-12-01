@@ -184,6 +184,32 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             self.verify(roster, evidence, shared)
 
+
+    def test_shared_immutable_non_rival_resource_does_not_merge_clusters(self):
+        roster, evidence, graph = self.fixture()
+        shared = graph_fixture_for_roster(
+            roster, shared_resource_between=(0, 1, "SHARED:IMMUTABLE", False, False),
+        )
+        partition = derive_dgp_interference_partition(shared)
+        self.assertEqual(partition.status, "DGP_GRAPH_PARTITION_DERIVED")
+        self.assertEqual(len(partition.clusters), 2)
+        for cluster in partition.clusters:
+            self.assertIn("SHARED:IMMUTABLE", cluster.resource_ids)
+            self.assertNotIn("SHARED:IMMUTABLE", cluster.interference_resource_ids)
+
+    def test_shared_resource_with_unknown_mutability_is_unresolved(self):
+        roster, evidence, graph = self.fixture()
+        shared = graph_fixture_for_roster(
+            roster, shared_resource_between=(0, 1, "SHARED:UNKNOWN", None, False),
+        )
+        self.assertEqual(derive_dgp_interference_partition(shared).status, "UNRESOLVED")
+
+    def test_graph_must_match_exact_dgp_identity_and_version(self):
+        roster, evidence, graph = self.fixture()
+        wrong = replace(graph, dgp_id="DGP-OTHER")
+        with self.assertRaises(ContractError):
+            self.verify(roster, evidence, wrong)
+
     def test_opportunity_created_after_baseline_is_rejected(self):
         roster, evidence, graph = self.fixture()
         late = graph_fixture_for_roster(roster, opportunity_created_at="2026-12-01T09:30:00Z")
