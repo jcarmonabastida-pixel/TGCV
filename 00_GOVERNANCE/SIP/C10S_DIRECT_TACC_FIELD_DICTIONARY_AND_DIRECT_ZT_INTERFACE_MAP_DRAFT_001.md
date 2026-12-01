@@ -229,7 +229,7 @@ Value→V_CONT→B1 remains the accepted bounded synthetic outcome mapping; the 
 5. **Trajectory adapter:** bind exact Reach and trajectory objects to direct-Z_T potential keys and common-R.
 6. **Functional mechanism:** specify baseline controller, request eligibility, policy evaluation, runtime faults and adverse transitions ex ante.
 7. **Truth/evidence firewall:** implement separate truth oracle, observed evidence and analyzer interfaces; no evaluator truth leakage.
-8. **Estimand:** determine whether this intervention can instantiate DEC-C10-103 theta_A or only theta_T_pkg.
+8. **Estimand naming:** the direct-intervention assignment contract defines `theta_T(q_X)` as the primary total effect. Do not relabel it as DEC-C10-103 `theta_A`; use a package-effect label only if material non-accessibility co-interventions remain.
 9. **Governance:** separate design approval, implementation/technical-validation authorization, DGP/calibration authorization and scientific-execution authorization.
 
 ## 6. Next operation
