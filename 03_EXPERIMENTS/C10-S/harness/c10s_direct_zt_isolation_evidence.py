@@ -37,6 +37,8 @@ class DGPInterferenceEdge:
     relation_type: str
     resource_allocation: bool = False
     interference_potential: bool | None = None
+    active_from: str | None = None
+    active_until: str | None = None
 
 
 @dataclass(frozen=True)
@@ -108,11 +110,15 @@ class DGPInterferenceGraphManifest:
             if node.node_type == "DEPLOYMENT_OPPORTUNITY":
                 if not node.opportunity_id or not node.created_at:
                     raise ContractError("deployment opportunity requires identity and creation time")
+                if node.interference_relevant is not True or node.rivality is not True:
+                    raise ContractError("deployment opportunity must be explicitly mutable/rival for assignment clustering")
         for edge in self.edges:
             if (not edge.edge_id or edge.source_node_id not in nodes
                     or edge.target_node_id not in nodes or edge.source_node_id == edge.target_node_id
-                    or not edge.relation_type):
-                raise ContractError("DGP graph edge endpoints or identity are invalid")
+                    or not edge.relation_type or not edge.active_from or not edge.active_until):
+                raise ContractError("DGP graph edge endpoints, identity and active window are required")
+            if _graph_time(edge.active_from) >= _graph_time(edge.active_until):
+                raise ContractError("DGP graph edge active window must have positive duration")
             source, target = nodes[edge.source_node_id], nodes[edge.target_node_id]
             if edge.resource_allocation:
                 if edge.relation_type not in _RESOURCE_EDGE_TYPES:
@@ -189,6 +195,13 @@ def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DG
     window_end = _graph_time(graph.interference_window_end)
     if not (declared_at <= baseline_at < randomization_at <= window_start < window_end):
         raise ContractError("DGP graph declaration, baseline, randomization and interference-window order is invalid")
+    window_start = _graph_time(graph.interference_window_start)
+    window_end = _graph_time(graph.interference_window_end)
+    active_edges = tuple(
+        edge for edge in graph.edges
+        if _graph_time(edge.active_from or "") < window_end
+        and _graph_time(edge.active_until or "") > window_start
+    )
     nodes = {row.node_id: row for row in graph.nodes}
     unit_node_by_id = {
         row.service_unit_id: row.node_id for row in graph.nodes
@@ -207,7 +220,7 @@ def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DG
         if a != b:
             parent[max(a, b)] = min(a, b)
 
-    allocation_edges = [row for row in graph.edges if row.resource_allocation]
+    allocation_edges = [row for row in active_edges if row.resource_allocation]
     resource_members = {}
     for edge in allocation_edges:
         source, target = nodes[edge.source_node_id], nodes[edge.target_node_id]
@@ -231,7 +244,7 @@ def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DG
                 for unit_id in sorted(member_ids):
                     union(unit_node_by_id[unit_id], node_id)
 
-    for edge in graph.edges:
+    for edge in active_edges:
         if edge.resource_allocation:
             continue
         if edge.interference_potential is None:
