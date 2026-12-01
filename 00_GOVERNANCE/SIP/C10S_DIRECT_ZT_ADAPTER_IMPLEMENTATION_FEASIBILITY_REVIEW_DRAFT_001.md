@@ -390,7 +390,7 @@ Resource-allocation edges are typed separately from potential-transmission edges
 
 ### 10.2 Binding to the existing roster and assignment preflight
 
-`DirectZTClusterRosterManifest` now binds the recomputed DGP graph digest as well as the resource-allocation manifest digest. The HMAC evidence schema was explicitly advanced from `TGCV-C10S-ISOLATION-EVIDENCE-v1` to `...-v2`; the cross-cluster evidence binds the graph digest. The assignment entry point passes the graph manifest to the verifier, which requires exact agreement among:
+`DirectZTClusterRosterManifest` now binds the exact DGP identity/version, recomputed DGP graph digest and resource-allocation manifest digest. The HMAC evidence schema was explicitly advanced from `TGCV-C10S-ISOLATION-EVIDENCE-v1` to `...-v2`; the cross-cluster evidence binds the graph digest. The assignment entry point passes the graph manifest to the verifier, which requires exact agreement among:
 
 - world identity, q_X service-unit support and q_X digest;
 - graph-derived cluster membership and the roster membership;
@@ -403,9 +403,9 @@ The previous broad `ESTABLISHED` verifier interpretation has been narrowed. A su
 
 ### 10.3 Adversarial technical validation
 
-Added fixtures test incomplete graph coverage, UNKNOWN transmission, a shared mutable resource that merges declared clusters, a post-baseline deployment opportunity, graph-digest binding, signed inventory mismatch, missing/expired/tampered/non-canonical evidence and wrong HMAC keys. The fixture graph is deliberately synthetic and test-only.
+Added fixtures test incomplete graph coverage, UNKNOWN transmission, a shared mutable resource that forces cluster merging, a shared immutable/non-rival resource that does not merge clusters, unknown resource status, a post-baseline opportunity, exact DGP identity/version and graph-digest binding, signed inventory mismatch, and an assignment preflight that fails before its first draw when graph coverage is unresolved. Existing adversarial authentication tests cover missing/expired/tampered/non-canonical evidence and wrong HMAC keys. The fixture graph is deliberately synthetic and test-only.
 
-GitHub Actions run `46713870644` passed the existing 24-module suite and its clean replay: **421/421 primary and 421/421 replay**. The exact run is [here](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46713870644). The suite executed technical contract fixtures only; it did not create an experiment roster or perform scientific assignments, calibration, DGP scenario generation or confirmatory analysis.
+GitHub Actions run `46714907595` passed the existing 24-module suite and its clean replay: **425/425 primary and 425/425 replay**. The exact run is [here](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46714907595). The suite executed technical contract fixtures only. It did not create an experiment-level roster or scientific assignments, calibrate or generate an experiment DGP scenario, or perform confirmatory analysis. Existing deterministic software fixtures may instantiate synthetic worlds and assignment records solely to exercise code paths.
 
 ### 10.4 Remaining limitation — graph declaration is not yet Generator materialization
 
