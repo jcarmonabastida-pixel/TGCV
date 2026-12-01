@@ -166,3 +166,10 @@ INCOSE TV-REF-008 publisher contents confirm relevant section numbers, but full-
 The review also identifies substantial Chapter 1/4 content overlap. Chapter 4 must add analytical depth on conditions, dependencies, interfaces and constraints relative to candidate transformations, rather than repeat Chapter 1's introductory explanations.
 
 **Status:** source/asset verification is complete, but Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** pending author approval of the chapter boundary and exercise/asset decisions.
+
+
+## 12. Author-approved Chapter 1 / Chapter 4 boundary
+
+**Approved 2026-12-01.** Chapter 1 introduces systems-thinking vocabulary and the initial water-network example. Chapter 4 analyses how conditions, dependencies, constraints and their combinations affect a specified candidate transformation in a defined context. It must not repeat introductory definitions or duplicate TV-DIA-002. It distinguishes accessible, not accessible under specified conditions, and not identified with available information. Chapter 5 retains sequence, reachability and trajectory analysis. The Detailed TOC remains unchanged.
+
+The section-level implementation is in `TV_CH_04_SECTION_SOURCE_MAP_v0.1.md` §11. This approval resolves the editorial boundary dependency only; it does not close source coverage or authorise drafting.
