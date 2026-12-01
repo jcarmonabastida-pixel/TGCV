@@ -646,3 +646,63 @@ If the implementation cannot meet these conditions, stop isolated theta_T and cl
 **Disposition:** K4_K7_SEMANTIC_NON_OVERLAP_SPECIFIED / SOURCE_AUTHORITY_BINDING_ABSENT / ISOLATED_T_THETA_NOT_IDENTIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY.
 
 No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this section.
+
+
+## 18. Minimal typed K1–K7 evidence contract
+
+Field dictionary §2.10 now proposes one shared evidence envelope and a minimal set of typed domain records. This is a proposed synthetic-world source contract, not a claim that those sources exist in the current harness.
+
+### 18.1 Minimum record family
+
+| Evidence domain | Proposed source object | Existing C10-S implementation |
+|---|---|---|
+| K1 identity/boundary | `TargetPackageIdentityEvidence` | ABSENT |
+| K2 eligible source state | `EligibleSourceStateEvidence` | ABSENT |
+| K3 compatibility/dependencies | `CompatibilityDependencyEvidence` | ABSENT |
+| K4 install authorization | `InstallationAuthorizationEvidence` | ABSENT |
+| K5 artifact integrity | `ArtifactIntegrityEvidence` | ABSENT |
+| K6 configuration prerequisites | `ConfigurationPrerequisiteEvidence` | ABSENT |
+| K7 scheduler entitlement | `DeploymentEntitlementEvidence` + `OpportunityRegistrySnapshot` | ABSENT |
+| Shared immutable evidence metadata | Common evidence envelope with authority, scope, validity, completeness, source refs and digest | ABSENT |
+| Paired baseline bundle | `DirectZTUnitBaselineEvidence` | ABSENT |
+| Arm-specific entitlement bundle | `DirectZTArmEntitlementEvidence` | ABSENT |
+| Derived predicate bundle | `DirectZTPredicateEvidenceBundle` | ABSENT |
+
+The proposal deliberately uses one shared record family and typed evidence payloads rather than seven independent subsystems. It also distinguishes synthetic structural/evidence inputs from later Analyzer-facing S3 observations.
+
+### 18.2 Source-ownership rules
+
+- K1–K6 are immutable pre-assignment evidence owned by the shared unit baseline.
+- K7 is the only arm-specific pre-attempt evidence, owned by a separate scheduler entitlement authority.
+- K4 is not supplied by K7; the installer re-checks K4 independently.
+- K3 and K6 retain separate technical-compatibility and target-configuration semantics.
+- K1 identifies the intended artifact; K5 verifies its digest/signature/trust chain.
+- K2 uses a complete pre-Z source-state inventory; a failed deployment cannot establish baseline absence.
+- K1–K6 source references/digests must be identical across the two potential records.
+
+### 18.3 Binary truth and unresolved evidence
+
+Each evidence object must have an authoritative issuer, exact scope, validity/as-of times, complete source coverage and deterministic rule version. A verified positive/negative assertion establishes a binary leaf truth. Incomplete evidence, missing records or incomplete inventories produce UNRESOLVED evidence status; they do not automatically produce FALSE.
+
+The primary positive-support q_X is frozen pre-assignment from units with K1–K6 established TRUE, a valid candidate guard, and a pre-existing non-rival opportunity whose allocation/interference unit is explicit. Both K7 potential records must then be independently constructible: arm 0 confirmed no valid entitlement; arm 1 valid claim-only entitlement. No post-outcome q_X changes are permitted.
+
+### 18.4 Coverage status
+
+| Requirement | Design state | Implementation/evidence state |
+|---|---|---|
+| Shared evidence envelope | SPECIFIED | NOT IMPLEMENTED |
+| K1–K6 typed evidence payloads | SEMANTICALLY SPECIFIED | DOMAIN SOURCE OBJECTS ABSENT |
+| K7 token + authoritative absence proof | SEMANTICALLY SPECIFIED | ISSUER/REGISTRY/VERIFIER ABSENT |
+| Authority separation K4/K7 | SPECIFIED | NOT IMPLEMENTED OR VERIFIED |
+| K3/K6 semantic non-overlap | SPECIFIED | NOT IMPLEMENTED OR TESTED |
+| K1/K5 identity/integrity separation | SPECIFIED | NOT IMPLEMENTED OR TESTED |
+| K1–K6 arm-invariant digests | REQUIRED | NO PAIRED SOURCE BUNDLE/VALIDATOR |
+| q_X pre-assignment positive support | RULE SPECIFIED | ACTUAL SUPPORT NOT ESTABLISHED |
+| Binary P_tau evaluator | RULE SPECIFIED | NOT IMPLEMENTED |
+| Synthetic evidence vs S3 observation | ACCESS-BOUNDARY SPECIFIED | FIREWALL NOT IMPLEMENTED |
+
+**Overall result remains SOURCE_COVERAGE_NOT_PASS.** The next operation is a read-only contract-consistency review of the proposed evidence envelope against the canonical S/C/L input semantics and the two-arm manifest. Resolve any duplicated or contradictory fields before requesting separate authorization for schema implementation. No evaluator/validator or DGP should be built from this proposal yet.
+
+**Disposition:** `K1_K7_MINIMAL_TYPED_EVIDENCE_CONTRACT_RECORDED / DOMAIN_SOURCES_NOT_IMPLEMENTED / QX_SUPPORT_UNVERIFIED / SOURCE_COVERAGE_NOT_PASS / DESIGN_ONLY`.
+
+No code, schema freeze, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
