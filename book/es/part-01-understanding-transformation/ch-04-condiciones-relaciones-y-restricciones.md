@@ -1,6 +1,6 @@
 # Capítulo 4 — Condiciones, relaciones y restricciones
 
-> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.4. El capítulo sigue incompleto y no está aprobado para publicación.
+> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.5. El capítulo sigue incompleto y no está aprobado para publicación.
 >
 > **Identificador de contenido:** TV-CH-04  
 > **Versión lingüística:** Español  
@@ -276,6 +276,71 @@ Hay que distinguir entre una autorización que se ha comprobado como ausente, un
 Las relaciones sociales, organizativas e institucionales pueden habilitar, limitar o condicionar la accesibilidad, según la configuración y el contexto. **Su mera existencia no demuestra que haya coordinación efectiva, acuerdo, permiso, autoridad suficiente ni capacidad disponible.** Tampoco permite inferir que la transformación será seleccionada, ejecutada o producirá un resultado determinado. La evaluación debe seguir vinculada al criterio de accesibilidad especificado para el sistema, la transformación y las condiciones consideradas.
 
 El análisis de cómo se coordinan las actividades, cómo se gestionan las interfaces y cómo surgen las interdependencias se desarrolla en el apartado 4.5. Esta separación permite centrar aquí la atención en los actores, los arreglos organizativos y las condiciones institucionales, sin confundirlos con los mecanismos concretos de coordinación.
+
+
+## 4.5 Coordinación, interfaces e interdependencias
+
+Los apartados anteriores han examinado las condiciones, los recursos, las capacidades, las dependencias, la información, los actores y los arreglos organizativos que pueden intervenir en la accesibilidad de una transformación. El paso siguiente consiste en analizar **cómo interactúan en la práctica los elementos y las actividades implicados**. No basta con identificar quién participa o qué contribución aporta: también hay que determinar cómo se intercambia esa contribución, qué actividades deben alinearse y de qué manera la operación o disponibilidad de un elemento puede afectar a otros.
+
+Conviene mantener separadas tres nociones relacionadas, pero no equivalentes:
+
+- **Interfaz:** punto o límite de interacción entre elementos, funciones o sistemas. Según el caso, puede ser física, funcional, informativa u organizativa. Describir una interfaz requiere especificar qué elementos conecta y qué se intercambia, transfiere o coordina a través de ella.
+- **Coordinación:** alineación de actividades, decisiones o acciones de distintos actores o funciones para que sus contribuciones puedan encajar en el contexto considerado. Puede requerir acuerdos sobre secuencia, tiempos, responsabilidades, información o condiciones de intervención.
+- **Interdependencia:** situación en la que la operación, disponibilidad o modificación de un elemento puede afectar a otro. Para analizarla hay que identificar qué elemento depende de cuál, en qué dirección y bajo qué condiciones.
+
+Estas nociones se solapan en algunos casos, pero no deben utilizarse como sinónimos. Una interfaz puede existir sin que haya coordinación efectiva; puede haber coordinación entre actividades sin una interfaz técnica directa; y una interdependencia puede estar presente aunque los elementos implicados no interactúen de forma simultánea. Tampoco toda interdependencia constituye una restricción: su efecto depende de la configuración, de las alternativas disponibles y del criterio de accesibilidad aplicado.
+
+### Analizar las interfaces como puntos de interacción
+
+La identificación de una interfaz debe ir más allá de dibujar una conexión entre dos componentes. Hay que precisar qué elementos o funciones interactúan, qué información, materia, energía, servicio o decisión atraviesa el límite, qué formato o condiciones se requieren y quién es responsable de mantener la interacción cuando resulte pertinente.
+
+La naturaleza de la interfaz depende de la arquitectura del sistema y del análisis que se esté realizando. Por ejemplo, una conexión física entre un dispositivo y una instalación no plantea las mismas cuestiones que el intercambio de datos entre una plataforma y un sistema de análisis. Una interfaz organizativa, por su parte, puede establecer cómo se transfiere una solicitud o quién recibe una decisión. En cada caso deben identificarse las propiedades relevantes, sin asumir que una conexión definida garantiza compatibilidad, interoperabilidad o funcionamiento conjunto.
+
+El *NASA Systems Engineering Handbook* trata la identificación de sistemas externos y habilitadores y la gestión de interfaces como prácticas de ingeniería de sistemas, incluyendo interfaces relevantes para la arquitectura y su gestión organizativa (§4.1.2, pp. 62–63; §6.3, pp. 156–159). Esta referencia proporciona contexto para examinar y gestionar interfaces en proyectos de ingeniería; no establece una definición TGCV ni una clasificación universal de todas las interfaces. [Hirshorn, Voss y Bromley (2016)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
+
+### Examinar qué coordinación requiere la transformación
+
+La coordinación se refiere a la relación práctica entre actividades y decisiones, no a la mera existencia de actores, acuerdos o canales de comunicación. Para una transformación concreta conviene preguntar:
+
+- qué actividades deben alinearse y cuáles pueden realizarse de forma independiente;
+- qué orden o ventana temporal requiere cada contribución;
+- quién debe comunicar, confirmar o autorizar cada paso;
+- qué información debe estar disponible para los demás participantes y en qué momento;
+- qué ocurre si una actividad se retrasa, cambia o no puede realizarse;
+- qué mecanismos alternativos permitirían ajustar la operación.
+
+Estas preguntas no presuponen que toda transformación requiera coordinación compleja ni que exista un único mecanismo adecuado. La coordinación necesaria puede ser mínima en una configuración y crítica en otra. Además, un procedimiento documentado o una reunión programada no demuestran por sí solos que las actividades estén efectivamente alineadas cuando se necesitan. La evidencia debe referirse a las condiciones y al momento relevantes para la transformación examinada.
+
+### Especificar las interdependencias
+
+Una interdependencia debe describirse indicando qué elemento o actividad puede afectar a cuál, mediante qué contribución y bajo qué condiciones. También conviene examinar si el efecto es recíproco o asimétrico, si se produce de forma directa o a través de otros elementos, y si existen alternativas que reduzcan o eviten esa dependencia.
+
+Por ejemplo, la disponibilidad de una plataforma puede depender de un servicio externo de comunicaciones. Si el servicio deja de estar disponible, la transferencia o el análisis de imágenes podría verse afectado. Sin embargo, no debe concluirse que la inspección sea imposible sin comprobar si existe almacenamiento local, otro canal de transmisión o un procedimiento alternativo que satisfaga el criterio definido. La interdependencia identifica una posible vía de influencia; no determina por sí sola que exista un bloqueo.
+
+La distinción entre dependencia e interdependencia también ayuda a evitar afirmaciones demasiado amplias. Que un elemento necesite una contribución de otro no significa que ambos dependan mutuamente en el mismo grado. La dirección, el alcance y las condiciones de la relación deben especificarse en lugar de inferirse a partir de la proximidad, la conexión o la pertenencia a una misma red.
+
+### Aplicar las distinciones a la inspección remota de una tubería
+
+Considérese el equipo que pretende inspeccionar remotamente un tramo de tubería. El dispositivo transmite imágenes a una plataforma de monitorización, que constituye una interfaz técnica entre el equipo de inspección y el sistema que recibe los datos. El proveedor del dispositivo y el equipo de mantenimiento deben acordar cuándo se realizará la inspección y cómo se coordinará con la ventana de acceso de la instalación. A su vez, la disponibilidad de la plataforma puede depender de un servicio externo de comunicaciones.
+
+Son cuestiones diferentes. La interfaz técnica exige comprobar que los sistemas pueden intercambiar los datos necesarios en las condiciones previstas. La coordinación exige comprobar que las actividades y decisiones de los participantes encajan en el tiempo y en las condiciones operativas. La interdependencia exige examinar cómo la disponibilidad del servicio de comunicaciones puede afectar a la plataforma y qué alternativas existen si falla.
+
+| Dimensión | Pregunta de análisis | Evidencia o comprobación pertinente |
+|---|---|---|
+| Interfaz | ¿Qué elementos interactúan y qué se intercambia a través del límite? | Especificaciones, formatos, compatibilidad, pruebas de conexión y responsabilidades de mantenimiento. |
+| Coordinación | ¿Qué actividades o decisiones deben alinearse, por quién y cuándo? | Planes de trabajo, confirmaciones, autorizaciones, secuencias y disponibilidad efectiva de participantes. |
+| Interdependencia | ¿Qué elemento puede afectar a otro y bajo qué condiciones? | Dependencias técnicas u operativas, condiciones del servicio, registros de disponibilidad y alternativas. |
+| Respuesta ante cambios | ¿Qué sucede si una interfaz falla, una actividad se retrasa o una contribución deja de estar disponible? | Procedimientos alternativos, sustitutos, márgenes temporales y condiciones para reconfigurar la operación. |
+
+La tabla organiza preguntas para este caso hipotético; no es una lista universal ni afirma que las interfaces, acuerdos o alternativas descritos estén implementados o disponibles. Cada conclusión requiere evidencia adecuada a la configuración y al criterio de accesibilidad considerados.
+
+### Registrar interacciones y límites de la conclusión
+
+El análisis debe dejar constancia de las interfaces relevantes y de sus extremos; de lo que se intercambia a través de ellas; de las actividades y decisiones que requieren coordinación; de las interdependencias identificadas, incluida su dirección y sus condiciones; de las alternativas consideradas; y de la evidencia que respalda cada afirmación. También debe registrar los aspectos no verificados y distinguir entre una interacción que se ha comprobado que no funciona, una que no se ha podido probar y otra cuya existencia o condiciones siguen siendo desconocidas.
+
+Las interfaces y las interdependencias pueden introducir condiciones, restricciones o puntos de fallo relevantes para una transformación. Pero no todas lo hacen, ni sus efectos pueden deducirse únicamente de la existencia de una conexión o relación. Del mismo modo, identificar un mecanismo de coordinación no demuestra que opere eficazmente en el momento requerido. Cuando la evidencia no permita resolver estas cuestiones, la accesibilidad debe permanecer no identificada en el alcance correspondiente, en lugar de concluir que la transformación es imposible.
+
+Este análisis tampoco decide qué transformación debe preferirse, seleccionarse o ejecutarse. Se limita a examinar cómo las interacciones entre elementos y actividades pueden condicionar el cumplimiento del criterio de accesibilidad especificado. El apartado siguiente profundiza en las restricciones, los cuellos de botella y los requisitos en competencia que pueden surgir en estas configuraciones.
 
 
 ## Referencias
