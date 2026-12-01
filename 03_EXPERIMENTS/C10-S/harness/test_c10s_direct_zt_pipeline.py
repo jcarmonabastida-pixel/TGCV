@@ -222,6 +222,7 @@ class DirectZTPipelineTests(unittest.TestCase):
         roster = DirectZTClusterRosterManifest(
             design_id="DIRECT-ZT-001", design_version="001",
             world_id="WORLD-1", world_version="001",
+            dgp_id="DGP-TEST-ONLY", dgp_version="001",
             service_unit_ids=tuple(sorted(
                 unit_id for member_ids in members.values() for unit_id in member_ids
             )),
