@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.4  
+**Version:** 1.5  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -844,3 +844,17 @@ Structural review status: 4 of 10 questions resolved; questions 5–10 remain op
 ### Version history
 
 - **v1.4 — 2026-12-01:** Records owner decision SR-04 and confirms questions 5–10 remain open.
+
+
+## 28. Detailed contents structural review — decision SR-05
+
+On 2026-12-01, the owner resolved structural question 5:
+
+- **SR-05 — Evidence across the VALUE lifecycle:** address evidence as a recurring concern in every VALUE phase, explaining what evidence is needed, why it is needed, how it informs phase decisions, and relevant quality, provenance and uncertainty considerations. Retain Chapter 13 as a concise cross-cutting integration chapter for shared approaches to evaluating, organising, comparing and using evidence across the lifecycle. It should add a coherent cross-phase perspective rather than repeat phase-specific explanations.
+- Preserve epistemic distinctions between observed evidence, inference, hypothesis and matters that remain unidentified. Do not overstate the status or scope of evidence.
+
+Structural review status: 5 of 10 questions resolved; questions 6–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.5 — 2026-12-01:** Records owner decision SR-05 and confirms questions 6–10 remain open.
