@@ -15,6 +15,86 @@ jobs:
     steps:
       - run: echo "Workflow registered. No preflight or scientific execution on push."
 
+  prototype-accessibility-validation:
+    needs: register
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' }}
+    name: Non-confirmatory accessibility prototype contract tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact prototype commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked harness dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Materialize identical primary and replay source trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"
+          cp -a 03_EXPERIMENTS/C10-S/harness/. "$RUNNER_TEMP/c10s-accessibility-primary/"
+          cp -a 03_EXPERIMENTS/C10-S/harness/. "$RUNNER_TEMP/c10s-accessibility-replay/"
+          diff -qr "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"
+
+      - name: Syntax-check changed modules and tests without bytecode
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/c10s-accessibility-primary"
+          python -B - <<'PY'
+          import ast
+          from pathlib import Path
+          for name in (
+              "c10s_world_pipeline.py",
+              "c10s_accessibility_value_bridge.py",
+              "test_c10s_accessibility_evidence_bundle.py",
+              "test_c10s_accessibility_value_bridge.py",
+          ):
+              ast.parse(Path(name).read_text(encoding="utf-8"), filename=name)
+              print(f"PASS syntax: {name}")
+          PY
+
+      - name: Run primary non-confirmatory software-contract suites
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/c10s-accessibility-primary"
+          python -B -m unittest -v test_c10s_accessibility_evidence_bundle test_c10s_accessibility_value_bridge test_c10s_world_pipeline_integration
+
+      - name: Run identical suites from independent clean replay tree
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/c10s-accessibility-replay"
+          python -B -m unittest -v test_c10s_accessibility_evidence_bundle test_c10s_accessibility_value_bridge test_c10s_world_pipeline_integration
+
+      - name: Verify source trees remain byte-identical and cache-free
+        shell: bash
+        run: |
+          set -euo pipefail
+          for root in "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"; do
+            if find "$root" \\( -type d -name __pycache__ -o -type f -name '*.pyc' \\) -print -quit | grep -q .; then
+              echo "Unexpected bytecode cache in $root" >&2
+              exit 1
+            fi
+          done
+          diff -qr "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"
+
   preflight:
     if: ${{ github.event_name == 'workflow_dispatch' }}
     name: Verify setup, recover checkpoints and profile one synthetic fixture
