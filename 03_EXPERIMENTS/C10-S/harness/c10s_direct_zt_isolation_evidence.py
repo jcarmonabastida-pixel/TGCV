@@ -31,6 +31,7 @@ class _Evidence:
     resource_ids: tuple[str, ...]
     resource_manifest_sha256: str | None
     interference_cluster_ids: tuple[str, ...]
+    q_x_support_sha256: str | None
 
 def _time(value: str) -> datetime:
     try:
@@ -75,7 +76,7 @@ def _load(ref, expected_sha256, evidence_by_ref, trusted_issuers, authenticate, 
         raise ContractError(f"evidence contains duplicate members or resources: {ref}")
     return _Evidence(ref, kind, str(doc.get("subject_id", "")), tuple(claims),
         tuple(sorted(members)), doc.get("opportunity_id"), tuple(sorted(resources)),
-        doc.get("resource_manifest_sha256"), tuple(sorted(cluster_ids)))
+        doc.get("resource_manifest_sha256"), tuple(sorted(cluster_ids)), doc.get("q_x_support_sha256"))
 
 def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
     evidence_by_ref: Mapping[str, bytes], trusted_issuers: Mapping[str, frozenset[str]],
@@ -129,6 +130,8 @@ def verify_direct_zt_roster_isolation(roster: DirectZTClusterRosterManifest, *,
         raise ContractError("cross-cluster evidence does not bind the design")
     if isolation.resource_manifest_sha256 != roster.resource_allocation_manifest_sha256:
         raise ContractError("cross-cluster evidence does not bind the exact resource-allocation manifest")
+    if isolation.q_x_support_sha256 != roster.q_x_support_sha256:
+        raise ContractError("cross-cluster evidence does not bind the exact q_X support digest")
     if not {"NO_CROSS_CLUSTER_INTERFERENCE", "RESOURCE_ALLOCATION_INVARIANT"}.issubset(isolation.claims):
         raise ContractError("cross-cluster isolation claims are incomplete")
     if set(isolation.service_unit_ids) != set(roster.service_unit_ids):
