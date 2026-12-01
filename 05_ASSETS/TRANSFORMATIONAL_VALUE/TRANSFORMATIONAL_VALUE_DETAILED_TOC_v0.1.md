@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 0.4  
+**Version:** 0.5  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -524,6 +524,36 @@ These questions should be resolved before treating the contents as approved:
 
 ---
 
+
+## 6.1 Structural review decisions — 2026-12-01
+
+The first two of the ten structural questions have been reviewed and provisionally resolved by the book owner. The remaining questions stay open; this record does not approve or freeze the complete table of contents.
+
+### SR-01 — Part I depth
+
+**Decision: retain the six-chapter structure of Part I; do not create a separate chapter devoted exclusively to the TGCV research programme, its models and its evidence.**
+
+TGCV concepts, models and evidence should be integrated where they directly support the conceptual progression. The book should not become an institutional exposition of the research programme.
+
+The decision explicitly preserves the use of selected TGCV evidence in the relevant chapter narrative, including **§3.8, “Describing and comparing accessible transformation spaces.”** Such evidence is part of the explanatory argument where relevant, not merely decorative citation. Links to research notes and technical records should provide access to fuller methods, results, conditions and limitations. The Learning book remains a conceptual and applied reference work; the TGCV Research destination remains the place for the programme-wide research status and evidence portfolio.
+
+### SR-02 — TGCV technical depth
+
+**Decision: use three complementary levels of technical depth throughout Part I.**
+
+1. **Main narrative — conceptual understanding.** Explain the necessary concepts and distinctions in accessible, technically precise language. Use concise mathematical notation when it materially improves clarity.
+2. **Advanced sections — formalisation.** Include relevant mathematical and formal definitions, notation, representations of states, transformations and accessible spaces, conditions and relations of accessibility, structural properties, and formal comparisons. Place these sections within the relevant chapters rather than creating a separate general-purpose formalism chapter by default.
+3. **Linked technical and research resources — specialist detail.** Reserve extensive derivations, computational specifications, algorithms, implementation details, experimental procedures, full results, evidence conditions and limitations for linked technical notes and research resources.
+
+**Epistemic safeguard:** mathematical or computational rigour does not by itself establish empirical validity. Formal propositions, computational results and empirical findings must be labelled and interpreted according to their actual status. The main narrative must distinguish conceptual definitions, formal properties, hypotheses, computational demonstrations and empirical evidence.
+
+### Review state after these decisions
+
+- Resolved: 2 of 10 structural questions.
+- Open: questions 3–10.
+- Not yet approved: the complete detailed table of contents.
+- Next action: continue with structural question 3, then review source dependencies and content gaps after all ten questions have been addressed.
+
 ## 7. Recommended next review sequence
 
 1. Review the overall three-part progression and chapter boundaries.
@@ -556,3 +586,5 @@ A review record documents findings and decisions; it does not replace the chapte
 ### Version history
 
 - **v0.3 — 2026-11-27:** Added the chapter-level conceptual review and correction sequence, aligned with the governing Content Model & Editorial Workflow.
+
+- **v0.5 — 2026-12-01:** Recorded owner decisions SR-01 and SR-02: retain six Part I chapters with contextual TGCV evidence (including §3.8), and use three levels of technical depth. Questions 3–10 remain open; the detailed contents are not frozen.
