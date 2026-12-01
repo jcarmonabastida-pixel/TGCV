@@ -81,8 +81,9 @@ class DirectZTValueTruthTests(unittest.TestCase):
             ("CLUSTER-1", unit.unit_id): "b" * 64 for unit in self.world.units
         }
         self.grid = IntervalGrid(
-            "GRID-DIRECT-ZT-TRUTH", "001",
-            (Decimal("0"), Decimal("1"), Decimal("2")),
+            boundaries=(Decimal("0"), Decimal("1"), Decimal("2")),
+            grid_id="GRID-DIRECT-ZT-TRUTH",
+            grid_version="001",
         )
 
     def histories(self):
