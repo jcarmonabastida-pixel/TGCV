@@ -769,3 +769,75 @@ The analytical question is not simply how many capabilities exist, but whether a
 Reuse current Core §2 and TV-REF-012 (Ennen & Richter, 2010). TR-131 may be retained as a candidate formal reference only if a specific representation is needed, with its non-empirical status explicit. No new reference or diagram is required for this bounded instructional treatment. The organisational scope of the external review must remain visible; it does not support a universal theory of capability combinations across all system types.
 
 **Section 4.7 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
+
+
+## 19. Section 4.8 — Changes in conditions and the reconfiguration of possibilities
+
+**Author decision: APPROVED — 2026-12-01.**
+
+### Instructional purpose
+
+Close the Chapter 4 analysis of conditions affecting accessibility and prepare the transition to Reachability and Trajectories in Chapter 5. Explain how changes in system state/configuration, conditions or limits may alter the accessibility assessment of a specified candidate transformation.
+
+Readers should understand that conditions are not necessarily permanent; a transformation inaccessible under one configuration may become accessible under another, and an accessible transformation may cease to be accessible when relevant conditions change. The effect must be assessed relative to a specific candidate transformation, not inferred from an isolated change in one factor.
+
+### Analytical distinctions
+
+Use the following as explanatory and analytical distinctions, not as a new formal taxonomy of the TGCV Core:
+
+- **Change in a condition:** modification of a condition relevant to a candidate transformation, such as resource availability, operational capability, information, authorisation, interface or constraint.
+- **System reconfiguration:** a change in the system state or configuration that may alter the conditions under which a transformation is assessed.
+- **Change in accessibility:** a modification in the accessibility assessment of one or more candidate transformations. Not every change in a condition necessarily changes accessibility.
+- **Persistence or reversibility:** a transformation may remain accessible while specified conditions persist, cease to be accessible when they disappear, and potentially recover accessibility if the conditions are restored.
+
+### Claim classification and support
+
+| Claim | Classification | Support and qualification |
+|---|---|---|
+| Accessibility depends on the specified state/configuration and conditions and limits. | Formal formulation | Current TGCV Core §2: (T_{acc}=F(S,C,L)). |
+| A change in a condition may alter the accessibility assessment. | Conditional conceptual implication | Follows as a possibility from the formal framing; it does not mean every change necessarily has an effect. |
+| The same candidate transformation may be assessed differently under different configurations. | Applied conceptual formulation | Keep the transformation definition constant and state explicitly which conditions have changed. |
+| A change in (T_{acc}) does not by itself establish a change in Reach or a realised trajectory. | Formal/conceptual limit | Reachability Link / Trajectory Sufficiency Gate v0.1; the relationship requires additional conditions and analysis. |
+| A change in accessibility does not by itself establish a change in Outcome or Value. | Open question / empirical limit | C10 leaves open the causal contribution of (\Delta T_{acc}) to Value. Do not present the relationship as validated. |
+
+### Illustrative case
+
+Continue the hypothetical remote inspection of a pipe segment.
+
+In the first configuration, the inspection device exists but is not calibrated; trained personnel are available; the communications connection is unavailable in the relevant area; and remote access to the platform has not been authorised.
+
+In a later configuration, the device has been calibrated, the connection has been enabled and the required authorisation has been granted.
+
+The candidate transformation — carrying out a remote inspection of a specified pipe segment — could move from inadmissible under the first configuration to admissible under the second, provided the remaining conditions of the case are satisfied.
+
+Keep three distinct outcomes visible:
+
+1. **Accessibility:** the candidate transformation may now satisfy the accessibility predicate.
+2. **Realisation:** an actor decides to undertake it and actually executes it.
+3. **Outcome and Value:** the inspection produces an outcome; whether it contributes to Value must be analysed separately.
+
+The example does not show that the new configuration automatically produces a trajectory, a favourable outcome or Value. It is a hypothetical teaching illustration, not industrial evidence.
+
+### Transition to Chapter 5
+
+Chapter 4 has examined which conditions may make a transformation admissible. Chapter 5 will analyse what it means for a transformation to be reachable and how reachability relates to sequences and trajectories.
+
+Accessibility must not be confused with the existence of a sequence through which a state can be reached. Nor should a realised trajectory be inferred from an accessible possibility. The relationship among (\Delta T_{acc}), (\Delta Reach) and (\Delta Trajectory) requires further analysis and must not be presented as an already demonstrated causal chain.
+
+### Boundaries with other sections and chapters
+
+- Sections 4.1–4.7 provide the types of conditions, resources, dependencies, information, relationships, constraints and capability combinations whose changes may be analysed.
+- Section 4.8 examines how changes may alter the accessibility assessment.
+- Section 4.9 will synthesise the Chapter 4 analysis.
+- Chapter 5 develops reachability and trajectories.
+- Do not claim that every change in a condition modifies (T_{acc}), or treat (T_{acc}) as a quantity that must increase or decrease.
+- Do not conflate accessibility with reachability, infer that an accessible possibility will be realised, or present (\Delta T_{acc}\rightarrow\Delta Reach\rightarrow\Delta Trajectory\rightarrow\Delta V) as an established causal law.
+- Keep the example hypothetical and do not introduce new Core primitives or taxonomies.
+
+### Source readiness
+
+Reuse current TGCV Core §2 as the principal formal foundation; Reachability Link / Trajectory Sufficiency Gate v0.1 to preserve the distinctions among accessibility, reachability and trajectories; and the current C10 status to retain the open causal question concerning (\Delta T_{acc}) and Value. TR-131 may be consulted as a candidate formal reference only if a specific representation is useful; it is not essential to this introductory treatment and is not empirical evidence.
+
+No new references are required. The available foundation is sufficient for a bounded conceptual and formal introduction, with explicit limits regarding Reach, Trajectory and Value.
+
+**Section 4.8 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
