@@ -42,7 +42,13 @@ try {
     const links = index.locator("a");
     const count = await links.count();
     if (count !== expectedSections) {
-      throw new Error(`Expected ${expectedSections} section links on ${url}; found ${count}`);
+      const renderedHeadings = await page.locator("main h1, main h2, main h3, main h4").allTextContents();
+      const sidebarText = await index.textContent();
+      throw new Error(
+        `Expected ${expectedSections} section links on ${url}; found ${count}. ` +
+        `Rendered headings: ${JSON.stringify(renderedHeadings.slice(0, 40))}. ` +
+        `Sidebar text: ${JSON.stringify(sidebarText)}`
+      );
     }
 
     const invalidAnchors = await links.evaluateAll((items) =>
