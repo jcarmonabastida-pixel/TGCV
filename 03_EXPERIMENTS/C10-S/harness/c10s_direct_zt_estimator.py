@@ -62,6 +62,12 @@ def estimate_direct_zt_theta_t_ht(
     identities = {(row.design_id, row.design_version, row.replicate_id) for row in assignments}
     if len(identities) != 1:
         raise ContractError("observed direct Z_T records must share one design and replicate identity")
+    randomization_contracts = {
+        (row.randomization_namespace, row.seed_commitment_sha256, row.cluster_roster_sha256)
+        for row in assignments
+    }
+    if len(randomization_contracts) != 1:
+        raise ContractError("observed direct Z_T assignments must share one seed commitment and exact cluster roster")
     cluster_ids = [row.interference_cluster_id for row in assignments]
     if len(set(cluster_ids)) != len(cluster_ids):
         raise ContractError("direct Z_T estimator requires exactly one observed contribution per cluster")
