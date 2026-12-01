@@ -37,12 +37,12 @@ The germinal site must be useful without the future Playground, without a new in
 
 **Approved first-release navigation** (Contact is included as a planned destination; its implementation is deferred until the domain-associated account is available):
 1. **Explore** — understand the central idea and analytical distinctions.
-2. **Research** — TGCV, research questions, methods, evidence and limitations.
-3. **Systems Engineering** — established engineering practices and their relationship to the TGCV research object.
-4. **Transformational Intelligence** — the developing capability concept, its candidate dimensions, boundaries and relationship to AI.
-5. **Value Construction** — VALUE as a complementary applied framework, including its lifecycle and a clearly labelled fictional clinic case.
-6. **Labs & Applications** — bounded demonstrators, synthetic work and exploratory application contexts.
-7. **Learning** — the complete bilingual *TRANSFORMATIONAL VALUE* book, structured reading, glossary/references and community feedback after launch.
+2. **Learning** — the complete bilingual *TRANSFORMATIONAL VALUE* book, structured reading, glossary/references and community feedback after launch.
+3. **Research** — TGCV, research questions, methods, evidence and limitations.
+4. **Systems Engineering** — established engineering practices and their relationship to the TGCV research object.
+5. **Transformational Intelligence** — the developing capability concept, its candidate dimensions, boundaries and relationship to AI.
+6. **Value Construction** — VALUE as a complementary applied framework, including its lifecycle and a clearly labelled fictional clinic case.
+7. **Labs & Applications** — bounded demonstrators, synthetic work and exploratory application contexts.
 8. **About** — purpose, scope and governance.
 9. **Contact** — questions, corrections and initial conversations; page content and live communication channel to be prepared when the domain-associated account is available.
 Systems Thinking is transversal, not a separate first-release destination. Do not expose a top-level Community area or publish empty/placeholder destinations. The footer may link to research sources, evidence/governance information, the repository and Contact once its destination is implemented.
