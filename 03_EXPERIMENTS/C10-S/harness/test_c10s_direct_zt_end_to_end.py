@@ -454,7 +454,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertTrue(float("-inf") < estimate.theta_t_hat < float("inf"))
         self.assertEqual(
             estimate.input_boundary,
-            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
+            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
         self.assertEqual(estimate.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
         self.assertEqual(estimate.inference_method, "HOEFFDING_TWO_SIDED_FINITE_SAMPLE")
@@ -677,7 +677,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             seed_commitment_sha256=hashlib.sha256(bytes.fromhex(seed_material)).hexdigest(),
             cluster_roster_sha256=experiment.roster_build.roster.cluster_roster_sha256,
             probability_by_cluster=((cluster.interference_cluster_id, 0.5),),
-            stratum_by_cluster=((cluster.interference_cluster_id, "STRATUM-ORCH"),),
+            stratum_by_cluster=((cluster.interference_cluster_id, "UNSTRATIFIED"),),
         )
         assignments = materialize_direct_zt_assignments(
             experiment=experiment, randomization_config=randomization,
@@ -712,7 +712,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertEqual(observed.estimate.service_unit_count, len(self.member_ids))
         self.assertEqual(
             observed.estimate.input_boundary,
-            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
+            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
 
         null_plan = replace(
