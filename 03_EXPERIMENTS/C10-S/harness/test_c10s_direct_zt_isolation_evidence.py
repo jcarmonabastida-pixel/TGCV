@@ -91,6 +91,14 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         roster=replace(roster,clusters=(cluster,roster.clusters[1]))
         with self.assertRaises(ContractError): self.verify(roster,evidence)
 
+    def test_cross_cluster_evidence_must_bind_exact_qx_support_digest(self):
+        roster,evidence=self.fixture(); doc=json.loads(evidence["CROSS-ISOLATION"])
+        doc["q_x_support_sha256"]="0"*64
+        raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        evidence["CROSS-ISOLATION"]=raw
+        roster=replace(roster,cross_cluster_isolation_verification_sha256=hashlib.sha256(raw).hexdigest())
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
     def test_opportunity_requires_preexistence_and_exclusive_owner_claims(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["OPPORTUNITY:C1"])
         doc["claims"]=["OWNER_EXCLUSIVE_TO_CLUSTER"]; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
