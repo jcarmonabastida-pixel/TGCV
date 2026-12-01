@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.6  
+**Version:** 1.7  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -872,3 +872,18 @@ Structural review status: 6 of 10 questions resolved; questions 7–10 remain op
 ### Version history
 
 - **v1.6 — 2026-12-01:** Records owner decision SR-06 and confirms questions 7–10 remain open.
+
+
+## 30. Detailed contents structural review — decision SR-07
+
+On 2026-12-01, the owner resolved structural question 7:
+
+- **SR-07 — Part III scope:** retain a Part III in the main book for principles and system-level implications of value construction, including governance principles, responsibilities, coordination, collective learning and conditions for sustaining value construction. Do not turn it into an exhaustive institutional governance manual.
+- Detailed procedures, organisational structures, decision mechanisms, operating rules and participation models requiring independent maintenance may be developed in a separate governance guide.
+- Community and standardisation are possible routes for future evolution and adoption, not existing institutional capabilities or guaranteed outcomes. Do not imply that a formal community, governance body or standard exists unless independently established.
+
+Structural review status: 7 of 10 questions resolved; questions 8–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.7 — 2026-12-01:** Records owner decision SR-07 and confirms questions 8–10 remain open.
