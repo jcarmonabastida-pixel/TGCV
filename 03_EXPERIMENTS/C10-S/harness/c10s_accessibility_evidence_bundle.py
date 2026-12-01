@@ -18,6 +18,7 @@ class AccessibilityAugmentedWorldResult:
     g_a_structural_mapping_version: str
     g_a_direct_path_rule_ids: tuple[str, ...]
     g_a_mapping_targets: tuple[tuple[str, str, str, str], ...]
+    g_a_mapping_vector_indices: tuple[int, ...]
     g_a_accessibility_sha256: str
 
     @property
@@ -60,6 +61,11 @@ class AccessibilityAugmentedWorldResult:
             self.g_a_structural_mapping_version
         }:
             raise ContractError("accessibility bundle mapping identity is inconsistent")
+        if (not self.g_a_mapping_vector_indices
+                or len(set(self.g_a_mapping_vector_indices)) != len(self.g_a_mapping_vector_indices)
+                or any(type(index) is not int or index not in range(4)
+                       for index in self.g_a_mapping_vector_indices)):
+            raise ContractError("accessibility bundle mapping vector indices are invalid or incomplete")
         expected_sha = digest((
             world.world_id, world.world_version, world.dgp_id, world.dgp_version,
             digest(world.q_x), self.g_a_structural_mapping_id,
@@ -69,6 +75,7 @@ class AccessibilityAugmentedWorldResult:
             self.g_a_trajectory_potentials,
             tuple(sorted(self.g_a_direct_path_rule_ids)),
             tuple(sorted(self.g_a_mapping_targets)),
+            self.g_a_mapping_vector_indices,
         ))
         if self.g_a_accessibility_sha256 != expected_sha:
             raise ContractError("accessibility bundle content hash is invalid")
@@ -100,11 +107,16 @@ def build_accessibility_evidence_bundle(
         (rule.atom.component, rule.atom.semantic_type, rule.atom.canonical_id, rule.action)
         for rule in fixture["g_a_structural_rules"]
     ))
+    mapping_vector_indices = tuple(sorted({
+        index
+        for rule in fixture["g_a_structural_rules"]
+        for index, _value in rule.vector_predicates
+    }))
 
     def empty():
         return AccessibilityAugmentedWorldResult(
             complete_world_result, (), (), (), mapping_id, mapping_version,
-            direct_path_ids, mapping_targets, "",
+            direct_path_ids, mapping_targets, mapping_vector_indices, "",
         )
 
     if (not trajectory_rules_declared or not isinstance(static_component_cache, dict)):
@@ -155,10 +167,12 @@ def build_accessibility_evidence_bundle(
         tuple(sorted({row.mapping_sha256 for row in structural.values()})),
         structural_rows, reach_rows, trajectory_rows,
         tuple(sorted(direct_path_ids)), tuple(sorted(mapping_targets)),
+        mapping_vector_indices,
     ))
     adapter = AccessibilityAugmentedWorldResult(
         complete_world_result, structural_rows, reach_rows, trajectory_rows,
-        mapping_id, mapping_version, direct_path_ids, mapping_targets, sha,
+        mapping_id, mapping_version, direct_path_ids, mapping_targets,
+        mapping_vector_indices, sha,
     )
     adapter.validate()
     return adapter

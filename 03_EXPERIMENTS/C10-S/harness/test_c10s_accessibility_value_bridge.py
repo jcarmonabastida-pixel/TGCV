@@ -62,6 +62,8 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertEqual(bridge.classification, "ACCESSIBILITY_POLICY_EFFECT_IDENTIFIED_WITHIN_SYNTHETIC_DGP")
         self.assertTrue(bridge.accessibility_policy_changed)
         self.assertTrue(bridge.trajectory_policy_changed)
+        self.assertEqual(bridge.mapping_vector_indices, (0,))
+        self.assertTrue(bridge.non_mapping_policy_coordinates_fixed)
         nonzero = {h for h, contrast in bridge.per_history_vcont_contrast if abs(contrast) > 1e-12}
         support = dict(bridge.per_history_vcont_attribution_supported)
         self.assertTrue(nonzero)
@@ -150,6 +152,17 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
         self.assertFalse(bridge.accessibility_policy_changed)
         self.assertFalse(bridge.trajectory_policy_changed)
+
+    def test_non_accessibility_vector_coordinate_change_forces_nonidentification(self):
+        fixture, adapter = self._run("positive")
+        changed_first_policy = replace(
+            fixture["g_a1"][0],
+            distribution=(((1.0, 1.0, 0.0, 0.0), 1.0),),
+        )
+        altered_g_a1 = (changed_first_policy,) + fixture["g_a1"][1:]
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], altered_g_a1)
+        self.assertFalse(bridge.non_mapping_policy_coordinates_fixed)
+        self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
 
     def test_positive_bridge_exposes_exact_qx_masses_and_reproduces_weighted_aggregate(self):
         fixture, adapter = self._run("positive")

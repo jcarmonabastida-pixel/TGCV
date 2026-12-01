@@ -42,6 +42,8 @@ class AccessibilityValueBridgeResult:
     mapping_id: str
     mapping_version: str
     mapping_sha256s: tuple[str, ...]
+    mapping_vector_indices: tuple[int, ...]
+    non_mapping_policy_coordinates_fixed: bool
     direct_path_rule_ids: tuple[str, ...]
     mapping_targets: tuple[tuple[str, str, str, str], ...]
     accessibility_bundle_sha256: str
@@ -112,6 +114,8 @@ class AccessibilityValueBridgeResult:
             "per_history_vcont_attribution_supported": self.per_history_vcont_attribution_supported,
             "mapping_id": self.mapping_id, "mapping_version": self.mapping_version,
             "mapping_sha256s": self.mapping_sha256s,
+            "mapping_vector_indices": self.mapping_vector_indices,
+            "non_mapping_policy_coordinates_fixed": self.non_mapping_policy_coordinates_fixed,
             "direct_path_rule_ids": self.direct_path_rule_ids,
             "mapping_targets": self.mapping_targets,
             "accessibility_bundle_sha256": self.accessibility_bundle_sha256,
@@ -166,6 +170,49 @@ def _history_level_outcome_linkage(
         for history_ref, _contrast in per_history_vcont_contrast
     )
     return bool(linked) and outcome_histories.issubset(linked), supported
+
+
+def _non_mapping_policy_coordinates_fixed(
+    g_a0: Sequence[JointPolicyHistory],
+    g_a1: Sequence[JointPolicyHistory],
+    mapping_vector_indices: Sequence[int],
+    *,
+    tolerance: float,
+) -> bool:
+    """Require the joint distribution of every non-mapped vector coordinate to stay fixed."""
+    mapped = set(mapping_vector_indices)
+    if not mapped or any(type(index) is not int or index not in range(4) for index in mapped):
+        return False
+    maps = []
+    for rows in (g_a0, g_a1):
+        policy_map = {row.history_ref: row for row in rows}
+        if len(policy_map) != len(rows):
+            return False
+        maps.append(policy_map)
+    if set(maps[0]) != set(maps[1]):
+        return False
+    non_mapped = tuple(index for index in range(4) if index not in mapped)
+    for history_ref in maps[0]:
+        projected = []
+        for policy_map in maps:
+            row = policy_map[history_ref]
+            masses = {}
+            total = 0.0
+            for vector, probability in row.distribution:
+                if (len(vector) != 4 or not math.isfinite(probability)
+                        or probability < 0.0):
+                    return False
+                projection = tuple(vector[index] for index in non_mapped)
+                masses[projection] = masses.get(projection, 0.0) + probability
+                total += probability
+            if abs(total - 1.0) > tolerance:
+                return False
+            projected.append(masses)
+        keys = set(projected[0]) | set(projected[1])
+        if any(abs(projected[0].get(key, 0.0) - projected[1].get(key, 0.0)) > tolerance
+               for key in keys):
+            return False
+    return True
 
 
 def adjudicate_accessibility_to_vcont(
@@ -262,6 +309,10 @@ def adjudicate_accessibility_to_vcont(
     )
 
     mapping_targets = tuple(complete_world_result.g_a_mapping_targets)
+    mapping_vector_indices = tuple(complete_world_result.g_a_mapping_vector_indices)
+    non_mapping_policy_coordinates_fixed = _non_mapping_policy_coordinates_fixed(
+        g_a0, g_a1, mapping_vector_indices, tolerance=tolerance,
+    )
     direct_path_ids = tuple(complete_world_result.g_a_direct_path_rule_ids)
     mapping_is_accessibility_specific = bool(mapping_targets) and all(
         component == "U" and semantic_type == "TRANSFORMATION"
@@ -293,6 +344,7 @@ def adjudicate_accessibility_to_vcont(
             complete_world_result.g_a_trajectory_potentials,
             tuple(sorted(direct_path_ids)),
             tuple(sorted(mapping_targets)),
+            mapping_vector_indices,
         ))
     support_valid = bool(
         bundle_sha and bundle_sha == expected_bundle_sha
@@ -302,6 +354,7 @@ def adjudicate_accessibility_to_vcont(
         and set(structural) == set(reach)
         and len(mapping_ids) == 1 and len(mapping_versions) == 1
         and mapping_is_accessibility_specific
+        and non_mapping_policy_coordinates_fixed
         and not direct_path_ids
     )
     for history_ref, contribution in sorted(contributions.items()):
@@ -446,6 +499,8 @@ def adjudicate_accessibility_to_vcont(
         "per_history_vcont_attribution_supported": per_history_attribution,
         "mapping_id": mapping_id, "mapping_version": mapping_version,
         "mapping_sha256s": mapping_sha256s,
+        "mapping_vector_indices": mapping_vector_indices,
+        "non_mapping_policy_coordinates_fixed": non_mapping_policy_coordinates_fixed,
         "direct_path_rule_ids": direct_path_ids,
         "mapping_targets": mapping_targets,
         "accessibility_bundle_sha256": bundle_sha or "MISSING-ACCESSIBILITY-BUNDLE",
