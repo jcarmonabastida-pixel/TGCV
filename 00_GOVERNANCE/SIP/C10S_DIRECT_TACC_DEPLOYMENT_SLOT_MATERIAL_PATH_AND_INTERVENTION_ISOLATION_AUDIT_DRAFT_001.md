@@ -213,3 +213,70 @@ Re-run the source-field coverage audit read-only. Only when every material field
 No code, validator, tests, DGP, data, calibration, assignment, roster, workflow dispatch or scientific execution is authorized by this audit.
 
 **Disposition:** `RESOURCE_NEUTRAL_INTERVENTION_SPECIFIED / MATERIAL_PATH_INVENTORY_DEFINED / DIRECT_ZT_ISOLATION_NOT_IMPLEMENTED_OR_VERIFIED / SCHEMA_CLOSURE_REQUIRED / IMPLEMENTATION_NOT_AUTHORIZED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED`.
+
+
+## 10. K4/K7 authorization-entitlement non-overlap audit
+
+### 10.1 Why the distinction is a causal identification requirement
+
+The current predicate assigns different meanings to:
+- **K4 — installation/activation authorization:** pre-existing authority for the named principal/agent to install, configure and activate the exact package on the target, under a fixed role, scope and policy.
+- **K7 — deployment-opportunity entitlement:** narrowly scoped eligibility to claim the one pre-existing opportunity under the common scheduler, for the same package, target and fixed window.
+
+These are not interchangeable permissions. K4 authorizes the operation once a valid deployment claim is admitted; K7 determines whether that package may claim the common deployment opportunity at all. The K7 token must not be accepted by the installation authorization service as a credential, role grant, privilege, identity assertion or policy override.
+
+### 10.2 Required separation of authorities and evidence
+
+The source contract must enforce all of the following:
+
+| Dimension | K4 authorization (invariant) | K7 opportunity entitlement (assigned) |
+|---|---|---|
+| Decision question | May this pre-existing principal/agent install and activate this package on this target? | May this package claim this already-existing opportunity in this window? |
+| Issuer/authority | Existing identity/access-management or target authorization authority | Separate opportunity/scheduler entitlement authority |
+| Subject | Fixed principal/agent identity | Focal package + target + opportunity + window tuple |
+| Scope | Install/configure/activate operations and target scope | Claim-only scope for one opportunity/window |
+| Timing | Established and evidenced before randomization | Token absent/present after assignment, before P_tau |
+| Arm values | Same TRUE authorization decision and evidence digest in both arms | Arm 0 absent/established FALSE; arm 1 present/established TRUE |
+| Downstream consumer | Installer/activation authorization check | Scheduler claim adjudicator only |
+| Forbidden effect | Must not read K7, Z_T or token presence | Must not grant or alter K4 privileges |
+
+Additional invariants:
+1. K4 must be valid in both arms before assignment; K7 cannot be the source of K4.
+2. The K4 issuer, principal, policy, scope, decision, credential set and evidence digest must be identical across arms.
+3. K7 issuer and token schema must be incapable of minting/altering K4 credentials or role membership.
+4. The scheduler may consult K7 only for claim eligibility; after acceptance, the installer must independently re-check the unchanged K4 authorization.
+5. The token must not grant access to new APIs, secrets, package registries, credentials, operator support or resources.
+6. Token absence in arm 0 must be affirmatively evidenced by the authoritative scheduler/token registry at the frozen cutoff. Mere failure to find a token is UNRESOLVED, not established FALSE.
+7. Token presence in arm 1 must be verified for issuer, signature, subject, exact scope, opportunity, target, package, fixed window, validity interval and non-transferability.
+8. The scheduler must not use the token to change queue priority, resource allocation, service capacity, attempt generation or unrelated work.
+
+### 10.3 Counterfactual test of non-overlap
+
+The design is internally coherent only if these statements are simultaneously true for each primary q_X unit:
+
+- K4 is TRUE with the same evidence in both arms.
+- The common opportunity and scheduler exist pre-Z in both arms.
+- The arm-0 claim request is rejected only because K7 entitlement is absent.
+- The arm-1 claim request is accepted as eligible only because K7 entitlement is present.
+- If an accepted arm-1 claim proceeds to installation, the same independent K4 check is applied; it does not become more permissive because the token exists.
+- Any installation/activation rejection due to K4 must be possible in both arms under the same authorization rule, although the primary positive-support pair expects K4 established TRUE before assignment.
+
+This gives a single assigned difference in the pre-deployment structural predicate without silently adding installation privilege. If the real scheduler cannot distinguish claim entitlement from installation authorization, or if K7 is implemented as a role/permission grant, the isolation design fails. The result must then be labelled a multi-component entitlement/authorization package effect (theta_T_pkg) or redesigned; it must not be reported as isolated theta_T.
+
+### 10.4 Source-coverage result
+
+Current C10-S source inspection found no direct K4 principal/role/scope evidence, no independent K7 token/issuer/claim-scope evidence, and no separate authorization-service versus scheduler-consumer adapter. The existing generic authorization/integrity fields in draft dictionaries are not executable evidence.
+
+| Requirement | Design disposition | Code disposition |
+|---|---|---|
+| K4 pre-existing install/activation authorization | Semantically distinct and invariant | NOT IMPLEMENTED |
+| K7 scheduler-only claim entitlement | Semantically distinct and sole assigned coordinate | NOT IMPLEMENTED |
+| Separate issuer/authority namespaces | REQUIRED | NOT IMPLEMENTED |
+| Installer re-checks K4 independently | REQUIRED | NOT IMPLEMENTED |
+| Scheduler checks K7 only for claim | REQUIRED | NOT IMPLEMENTED |
+| Token cannot change privileges/resources/priority | REQUIRED | NOT IMPLEMENTED / NOT TESTED |
+| Arm-invariant K4 evidence digest | REQUIRED | NOT IMPLEMENTED / NOT VERIFIED |
+
+**Disposition:** K4_INSTALL_AUTHORIZATION_SEPARATE_FROM_K7_CLAIM_ENTITLEMENT / SEMANTIC_BOUNDARY_SPECIFIED / SOURCE_EVIDENCE_AND_ENFORCEMENT_ABSENT / ISOLATION_GATE_OPEN / DESIGN_ONLY.
+
+No code, schema, tests, fixtures, DGP/data, calibration, assignments, roster, workflow dispatch or scientific execution is authorized or performed by this section.
