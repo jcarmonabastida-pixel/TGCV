@@ -24,7 +24,7 @@ Use this name for the randomized total effect of the resource-neutral direct str
 
 Use `theta_T_pkg` only if the intervention includes material co-interventions beyond the declared accessibility-defining entitlement. Such a result is not isolated accessibility attribution.
 
-A valid positive `theta_T), combined with a verified first stage and the invariance gate below, supports a bounded causal contribution of this specified structural accessibility intervention to the Value dimension operationalized by V_CONT. It does not prove a natural indirect effect, a mediation proportion, a universal effect of arbitrary `T_acc` changes, all TGCV Value, or C10 closure.
+A valid positive `theta_T, combined with a verified first stage and the invariance gate below, supports a bounded causal contribution of this specified structural accessibility intervention to the Value dimension operationalized by V_CONT. It does not prove a natural indirect effect, a mediation proportion, a universal effect of arbitrary `T_acc` changes, all TGCV Value, or C10 closure.
 
 ## 3. Canonical two-arm manifest
 
