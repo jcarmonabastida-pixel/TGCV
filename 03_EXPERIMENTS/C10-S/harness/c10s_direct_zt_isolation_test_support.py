@@ -16,7 +16,7 @@ TRUSTED_FIXTURE_ISSUERS = {
 }
 
 def _artifact(ref, kind, subject, *, claims, members=(), opportunity=None,
-              resources=(), resource_manifest=None, cluster_ids=()):
+              resources=(), resource_manifest=None, cluster_ids=(), q_x_support=None):
     doc = {
         "schema": SCHEMA, "issuer_id": "TEST-REGISTRY",
         "evidence_type": kind, "subject_id": subject,
@@ -25,7 +25,7 @@ def _artifact(ref, kind, subject, *, claims, members=(), opportunity=None,
         "claims": list(claims), "service_unit_ids": list(members),
         "opportunity_id": opportunity, "resource_ids": list(resources),
         "resource_manifest_sha256": resource_manifest,
-        "interference_cluster_ids": list(cluster_ids),
+        "interference_cluster_ids": list(cluster_ids), "q_x_support_sha256": q_x_support,
     }
     raw = json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return ref, raw, hashlib.sha256(raw).hexdigest()
@@ -71,6 +71,7 @@ def synthetic_isolation_fixture(roster):
         members=bound_roster.service_unit_ids,
         resource_manifest=bound_roster.resource_allocation_manifest_sha256,
         cluster_ids=tuple(row.interference_cluster_id for row in bound_roster.clusters),
+        q_x_support=bound_roster.q_x_support_sha256,
     )
     evidence[iref] = iraw
     bound_roster = replace(
