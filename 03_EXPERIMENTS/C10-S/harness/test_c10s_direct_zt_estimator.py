@@ -71,7 +71,7 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
         self.assertEqual(result.service_unit_count, 3)
         self.assertEqual(
             result.input_boundary,
-            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS",
+            "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
         self.assertEqual(result.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
         self.assertAlmostEqual(result.confidence_level, 0.95)
