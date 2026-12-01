@@ -313,3 +313,16 @@ The targeted investigation is documented in [TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.m
 - §4.7 is supported for a cautious explanation of complementarity, not a universal or TGCV-specific law.
 
 Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. Exact INCOSE/NASA passage verification and glossary/diagram review remain.
+
+
+## 10. Verified source, glossary and asset locations
+
+Detailed verification is recorded in [TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md](TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md).
+
+- NASA TV-REF-009 exact locators: §4.1.1.2.2 pp. 55–56; §4.1.2 pp. 62–63; §4.2 pp. 63–72; §6.2 pp. 150–155; §6.3 pp. 156–159. Correct the earlier candidate reference to pp. 64–65 as the primary interface source: the main interface-management source is §6.3, pp. 156–159.
+- INCOSE TV-REF-008 publisher contents verify §1.3.3, §2.3.2, §2.3.3.6, §2.3.4.6, §2.3.5.2, §2.3.5.4 and §3.2.4. Full-text passages and page numbers remain unverified; use these as navigation locators only.
+- Reuse existing glossary IDs: TV-TERM-007 system capability, TV-TERM-008 dependency, TV-TERM-012 constraint, TV-TERM-013 bottleneck, TV-TERM-014 requirement, TV-TERM-015 performance objective and TV-TERM-016 preference. Their glossary files remain draft; do not create duplicate terms.
+- TV-DIA-002 is already linked and explained in Chapter 1. Keep its primary placement there; Chapter 4 may cross-reference it but should not duplicate the full figure by default. It remains a draft asset with visual/publication checks pending.
+- Chapter 1 already introduces the water-network case, actors, capabilities, resources, dependencies, constraints, interfaces and system boundaries. Chapter 4 must deepen the analysis of conditions affecting candidate transformations rather than repeat those introductions.
+
+Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING** pending author approval of the Chapter 1/Chapter 4 boundary, full-text consultation of relevant INCOSE passages if detailed claims are needed, and final decisions on the exercise and any new focused figure.
