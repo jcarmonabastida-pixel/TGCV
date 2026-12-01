@@ -1,11 +1,11 @@
 # TGCV — Learning Experience Specification
 
 **Identifier:** TGCV-WEB-LEARNING-EXP-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-01  
 **Status:** EXPERIENCE DESIGN — WORKING SPECIFICATION  
 **Branch:** `strategy/tgcv-web-master`  
-**Parent documents:** Web Master Brief v2.0; Web Information Architecture v3.7; Web Content Blueprint v4.8  
+**Parent documents:** Web Master Brief v2.2; Web Information Architecture v3.9; Web Content Blueprint v5.0; Learning Publishing Contract v0.1  
 **Book authorities:** Learning Master Architecture v0.9; Content Model & Editorial Workflow v0.9; Detailed Table of Contents v0.4
 
 > This document specifies the reader experience for the Learning destination. It authorises experience and content planning only. It does not select a web framework, authorise production implementation, publish book content, or alter scientific or VALUE methodological governance.
@@ -223,6 +223,8 @@ Test at minimum:
 
 ## 10. Content-source and publishing principles
 
+The detailed source-to-publication process, whole-book release gate, release manifest and deployment/rollback requirements are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`.
+
 - GitHub Markdown manuscripts and structured metadata remain canonical.
 - The website is a rendered/publication surface, not the only copy of the book.
 - Stable content IDs connect language variants, glossary entries, references and assets.
@@ -271,3 +273,8 @@ The Learning experience design is sufficiently specified when:
 ## 14. Change history
 
 - **v0.1 — 2026-12-01:** Initial framework-neutral Learning experience specification for the complete bilingual book, including whole-book release, reader navigation, bilingual behaviour, feedback, accessibility and source/publishing requirements.
+
+
+## 14. Change history
+
+- **v0.2 — 2026-12-01:** Synchronises parent-document versions and links the framework-neutral Learning Publishing and Release Contract.
