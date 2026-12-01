@@ -17,17 +17,20 @@ from c10s_direct_zt_experiment import DirectZTExperimentPlan
 class DirectZTDGPScenarioSpec:
     scenario_id: str
     factor_id: str
-    level: float
-    role: Literal["CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH"]
+    level: float | None
+    role: Literal["CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH", "JOINT_BOUNDARY"]
     plan: DirectZTExperimentPlan
     scenario_sha256: str
 
     def validate(self) -> None:
         if not self.scenario_id or not self.factor_id:
             raise ContractError("direct Z_T scenario identity and factor are mandatory")
-        if self.role not in ("CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH"):
+        if self.role not in ("CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH", "JOINT_BOUNDARY"):
             raise ContractError("unsupported direct Z_T sensitivity-grid scenario role")
-        if self.level not in (0.0, 0.5, 1.0):
+        if self.role == "JOINT_BOUNDARY":
+            if self.level is not None:
+                raise ContractError("joint-boundary scenarios do not have a single factor level")
+        elif self.level not in (0.0, 0.5, 1.0):
             raise ContractError("direct Z_T sensitivity-grid levels are fixed at 0, 0.5 and 1")
         payload = (
             self.scenario_id, self.factor_id, self.level, self.role,
@@ -77,6 +80,134 @@ def _central_plan(plan: DirectZTExperimentPlan) -> DirectZTExperimentPlan:
     deployment.validate()
     trajectory.validate(plan.reach_config, plan.design.design_id)
     return replace(plan, deployment_config=deployment, trajectory_config=trajectory)
+
+
+def build_direct_zt_joint_boundary_scenarios(
+    base_plan: DirectZTExperimentPlan,
+) -> tuple[DirectZTDGPScenarioSpec, ...]:
+    """Return explicit boundary and selected-interaction plans; never run them."""
+    central = _central_plan(base_plan)
+
+    def deployment_all(
+        *, attempt: float, installation: float, configuration: float,
+        activation: float, controller: float, error: float,
+    ):
+        return replace(
+            central.deployment_config,
+            attempt_realization_probability=attempt,
+            installation_probability=installation,
+            configuration_probability=configuration,
+            activation_probability=activation,
+            controller_operational_probability=controller,
+            controller_error_probability=error,
+        )
+
+    def trajectory_all(
+        *, selection: float, route_execution: float, step_execution: float,
+    ):
+        return replace(
+            central.trajectory_config,
+            selection_probability_by_target=_set_rows(
+                central.trajectory_config.selection_probability_by_target, selection,
+            ),
+            route_execution_probability=_set_rows(
+                central.trajectory_config.route_execution_probability, route_execution,
+            ),
+            step_execution_probability=_set_rows(
+                central.trajectory_config.step_execution_probability, step_execution,
+            ),
+        )
+
+    all_success = deployment_all(
+        attempt=1.0, installation=1.0, configuration=1.0,
+        activation=1.0, controller=1.0, error=0.0,
+    )
+    all_trajectory = trajectory_all(selection=1.0, route_execution=1.0, step_execution=1.0)
+    base_success_plan = replace(
+        central, deployment_config=all_success, trajectory_config=all_trajectory,
+    )
+    specs: list[DirectZTDGPScenarioSpec] = []
+
+    def add(scenario_id: str, plan: DirectZTExperimentPlan) -> None:
+        plan.deployment_config.validate()
+        plan.trajectory_config.validate(plan.reach_config, plan.design.design_id)
+        payload = (
+            scenario_id, "JOINT_BOUNDARY", None,
+            plan.deployment_config, plan.trajectory_config,
+            plan.design.design_id, plan.design.design_version,
+        )
+        spec = DirectZTDGPScenarioSpec(
+            scenario_id, "JOINT_BOUNDARY", None, "JOINT_BOUNDARY",
+            plan, digest(payload),
+        )
+        spec.validate()
+        specs.append(spec)
+
+    add("DIRECT-ZT-BOUNDARY-ALL-SUCCESS-NO-ERROR", base_success_plan)
+    add(
+        "DIRECT-ZT-BOUNDARY-NO-ATTEMPT",
+        replace(
+            base_success_plan,
+            deployment_config=replace(all_success, attempt_realization_probability=0.0),
+        ),
+    )
+    add(
+        "DIRECT-ZT-BOUNDARY-NO-REACH",
+        replace(
+            base_success_plan,
+            trajectory_config=trajectory_all(
+                selection=0.0, route_execution=1.0, step_execution=1.0,
+            ),
+        ),
+    )
+    add(
+        "DIRECT-ZT-BOUNDARY-NO-TRAJECTORY",
+        replace(
+            base_success_plan,
+            trajectory_config=trajectory_all(
+                selection=1.0, route_execution=0.0, step_execution=0.0,
+            ),
+        ),
+    )
+    add(
+        "DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER",
+        replace(
+            base_success_plan,
+            deployment_config=replace(all_success, controller_error_probability=1.0),
+        ),
+    )
+    add(
+        "DIRECT-ZT-INTERACTION-ATTEMPT-INSTALLATION",
+        replace(
+            central,
+            deployment_config=replace(
+                central.deployment_config,
+                attempt_realization_probability=0.5,
+                installation_probability=0.0,
+            ),
+        ),
+    )
+    add(
+        "DIRECT-ZT-INTERACTION-ACTIVATION-CONTROLLER",
+        replace(
+            central,
+            deployment_config=replace(
+                central.deployment_config,
+                activation_probability=0.0,
+                controller_operational_probability=0.0,
+            ),
+        ),
+    )
+    add(
+        "DIRECT-ZT-INTERACTION-CONTROLLER-ERROR-BASELINE",
+        replace(
+            base_success_plan,
+            deployment_config=replace(all_success, controller_error_probability=1.0),
+        ),
+    )
+    if len({row.scenario_id for row in specs}) != len(specs):
+        raise ContractError("direct Z_T joint-boundary scenario IDs must be unique")
+    return tuple(specs)
 
 
 def build_direct_zt_probability_sensitivity_grid(
