@@ -25,7 +25,7 @@ from c10s_direct_zt_isolation_evidence import (
     DGPInterferenceNode,
     DGPInterferenceRoute,
     DGPInterferencePartition,
-    derive_dgp_interference_partition, verify_direct_zt_roster_isolation,
+    derive_dgp_interference_partition, verify_direct_zt_roster_isolation, _load as _load_evidence,
 )
 
 _RESOURCE_NODE_TYPES = frozenset({
@@ -622,6 +622,16 @@ def build_direct_zt_cluster_roster(
             evidence_by_ref[singleton_ref] = singleton_raw
             singleton_sha = hashlib.sha256(singleton_raw).hexdigest()
         registry_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster_id}:k7-registry"
+        registry_raw = _signed_source_evidence(
+            ref=registry_ref, issuer_id=issuer_id,
+            evidence_type="K7_ENTITLEMENT_REGISTRY", subject_id=cluster_id,
+            issued_at=issued_at, valid_until=valid_until,
+            claims=("REGISTRY_SNAPSHOT_COMPLETE", "PREEXISTING_OPPORTUNITY"),
+            service_unit_ids=members, opportunity_id=opportunity_id,
+            resource_ids=(), resource_manifest_sha256=derived.resource_manifest_sha256,
+            issuer_hmac_key=issuer_hmac_key,
+        )
+        k7_evidence_by_ref[registry_ref] = registry_raw
         for arm in (0, 1):
             token_id = (
                 f"TOKEN:{materialization.design_id}:{cluster_id}:TAU-FOCAL"
@@ -704,6 +714,7 @@ def build_direct_zt_cluster_roster(
         issuer_id: frozenset({
             "CLUSTER_MEMBERSHIP", "DEPLOYMENT_OPPORTUNITY",
             "SINGLETON_NON_RIVALITY", "CROSS_CLUSTER_ISOLATION",
+            "K7_ENTITLEMENT_REGISTRY",
         })
     }
     report = verify_direct_zt_roster_isolation(
@@ -714,15 +725,33 @@ def build_direct_zt_cluster_roster(
     )
     if report.status != "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED":
         raise ContractError("direct Z_T roster evidence verification did not establish the derived partition")
-    for (cluster in roster.clusters):
+    for cluster in roster.clusters:
+        registry_ref = f"urn:tgcv:c10s:{materialization.design_id}:{cluster.interference_cluster_id}:k7-registry"
+        registry = _load_evidence(
+            registry_ref, hashlib.sha256(k7_evidence_by_ref[registry_ref]).hexdigest(),
+            k7_evidence_by_ref, trusted_issuers, {issuer_id: issuer_hmac_key}, as_of,
+        )
+        if (registry.evidence_type, registry.subject_id, registry.opportunity_id) != (
+            "K7_ENTITLEMENT_REGISTRY", cluster.interference_cluster_id, cluster.opportunity_id
+        ) or "REGISTRY_SNAPSHOT_COMPLETE" not in registry.claims:
+            raise ContractError("K7 registry snapshot does not authenticate the exact pre-existing opportunity")
         for arm in (0, 1):
-            k7_by_cluster_arm[(cluster.interference_cluster_id, arm)].validate(
-                # K7 is generated from the same frozen design identity as the roster.
+            record = k7_by_cluster_arm[(cluster.interference_cluster_id, arm)]
+            record.validate(
                 DirectZTDesignContract(
                     roster.design_id, roster.design_version, materialization.universe_version,
                     ("TAU-FOCAL",), PTAU_BASELINE_CONDITION_IDS,
                 ), cluster.interference_cluster_id, arm,
             )
+            signed = _load_evidence(
+                record.evidence_ref, record.evidence_sha256, k7_evidence_by_ref,
+                trusted_issuers, {issuer_id: issuer_hmac_key}, as_of,
+            )
+            expected_claim = "ENTITLEMENT_ABSENCE_CONFIRMED" if arm == 0 else "SCOPED_CLAIM_ENTITLEMENT_VALID"
+            if (signed.evidence_type, signed.subject_id, signed.opportunity_id) != (
+                "K7_ENTITLEMENT_REGISTRY", cluster.interference_cluster_id, cluster.opportunity_id
+            ) or expected_claim not in signed.claims:
+                raise ContractError("paired K7 evidence does not authenticate the exact potential entitlement state")
     return DirectZTRosterBuildResult(
         roster, evidence_by_ref, k7_evidence_by_ref, k7_by_cluster_arm,
         trusted_issuers, report,
