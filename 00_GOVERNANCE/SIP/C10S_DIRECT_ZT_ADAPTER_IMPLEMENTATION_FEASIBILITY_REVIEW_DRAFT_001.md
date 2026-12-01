@@ -679,3 +679,113 @@ The run used software fixtures only. It did not generate calibration worlds/data
 **Next integrated work:** compose this source/roster/P_tau builder with the already implemented Reach, trajectory, deployment-potential, EventHistory, B1/V_CONT and `theta_T(q_X)` components in one deterministic DGP orchestrator. Before that orchestrator can be calibrated, close the remaining downstream dependency inventory and freeze the cluster-randomization variance and measurement protocol. No scientific parameters or effect distributions are inferred from the current technical tests.
 
 This section supersedes the earlier source-layer status in §11.7 for the current research-branch code. It does not modify main, RMA, Matrix, traceability, STATUS, C10 scientific status, or execution authorization.
+
+---
+
+## 13. Full direct-Z_T experiment orchestration — 2026-12-01
+
+**Status:** IMPLEMENTED; EXACT PRIMARY + CLEAN REPLAY TECHNICAL CONTRACT SUITE PASS. The orchestrator is ready for governed scientific-plan finalization, not for automatic calibration or scientific dispatch.
+
+### 13.1 Single-entry potential-outcome chain
+
+Added `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_experiment.py`.
+
+The explicit `DirectZTExperimentPlan` binds the source-world population, direct-Z_T design/source configuration, trusted evidence issuer, per-unit target and R_common identities, per-unit/per-arm structural and transformational baselines, separate baseline/post evidence snapshots, explicit Reach enumeration-completeness and search-truncation declarations, exact route catalog, trajectory and deployment DGP configurations, independent ENABLED evidence, common D2 background, functional-history configuration, attribution audit rules and interval grid. It supplies no scientific defaults.
+
+`run_direct_zt_potential_chain(plan)` composes the existing components in one deterministic path:
+
+`baseline X/H0/C_c + q_X`
+→ `K1-K6 provenance + U_G + derived interference partition`
+→ `authenticated source-derived roster + paired K7`
+→ `P_tau(Z_T=0/1)`
+→ `ΔT_acc structural potentials`
+→ `Reach`
+→ `trajectory potentials`
+→ `cluster-shared deployment/controller potentials`
+→ `paired EventHistory`
+→ `B1 interval adjudication / V_CONT`
+→ `evaluator-only θ_T(q_X) truth`
+→ `causal-attribution bridge`.
+
+The runner validates exact support for every unit/arm input map, explicit Boolean ENABLED and Reach coverage declarations, the identity of the initial FunctionalState against the independent ENABLED source, and exact agreement between executable Reach routes and the frozen route-template catalog. It keeps baseline and post-intervention evidence separate. Unknown or truncated Reach coverage is not silently converted into complete enumeration.
+
+The runner does **not** create assignment draws. The source/roster/P_tau and potential-outcome chain is distinct from observed-arm randomization and estimation.
+
+### 13.2 Explicit assignment and observed-estimation boundary
+
+The same module exposes two downstream operations:
+
+- `materialize_direct_zt_assignments(...)` is the explicit assignment-generation boundary. It uses the authenticated source-derived roster, signed isolation evidence, trusted issuers and DGP graph. It must only be invoked after the applicable scientific-execution authorization and pre-dispatch gates. The potential-chain runner never calls it.
+- `estimate_direct_zt_observed_arm(...)` consumes externally materialized assignments, projects only the assigned-arm interval S3 observations, applies the restricted q_X weighting component, and sends only observed q_X-weighted cluster outcome masses to the HT accumulator. The HT accumulator does not receive evaluator truth or unassigned potential outcomes.
+
+The current point estimator remains explicitly limited to `IDEAL_PERFECT_COMPLETE` measurement. `IMPERFECT_UNCALIBRATED` measurement abstains; the estimator's variance status remains `NOT_SPECIFIED_PENDING_FROZEN_CLUSTER_DESIGN`.
+
+### 13.3 Attribution audit is separate from EventHistory generation
+
+The plan distinguishes executable `functional_history_config.rules` from `attribution_rules`. Every executable rule must appear in the attribution audit set, but the audit set may additionally declare plausible alternative direct paths. Such a path is not silently injected into EventHistory generation; its presence causes the attribution bridge to return `NOT_IDENTIFIED`. This preserves the distinction between the mechanism actually generated and an alternative path that would defeat accessibility-specific attribution if present.
+
+The integrated technical fixture exercises:
+- positive contribution to the bounded admission-continuity Value dimension;
+- zero effect when no common attempt occurs;
+- adverse contribution when controller behavior is erroneous;
+- positive observed truth but `NOT_IDENTIFIED` when an alternative direct path is declared;
+- the explicit assignment → assigned-arm S3 → restricted q_X → HT boundary.
+
+These are software-contract fixtures, not scientific calibration scenarios or evidence that the effect exists in a calibrated DGP.
+
+### 13.4 Full-pipeline dependency fingerprint and replay correction
+
+The direct-Z_T dependency fingerprint is now versioned as `TGCV-C10S-DIRECT-ZT-FULL-PIPELINE-DEPENDENCIES-v2`. It binds stage-level source fingerprints for source materialization/roster, P_tau, structural accessibility projection, Reach, trajectory, deployment, deployment-pair validation, EventHistory, B1 adjudication, V_CONT truth and attribution, S3 projection, q_X observed weighting, HT estimation, and both orchestration entrypoints.
+
+This is a stage-level executable-source manifest. It is **not** a proof of every transitive Python dependency or a general static proof of all possible future code paths. The interference graph remains specific to the declared synthetic DGP and its authenticated resource/transmission/route inventory; no real-world generalization is claimed.
+
+During the replay audit, a pre-existing workflow discrepancy was found: the primary allowlist included `test_c10s_direct_zt_dgp_sources`, but the clean replay command omitted it. The replay command has been corrected. The final run below executes the exact same 25 test modules in both environments.
+
+### 13.5 Final technical validation
+
+GitHub Actions run [46736864983](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46736864983), commit `6441eeb78f86d78e6aae31ce2a903f49c7d5aa7d`, completed successfully:
+
+- exact source closure and compilation: PASS;
+- primary: **438 tests passed**;
+- clean replay: **438 tests passed**;
+- primary and replay source materializations: byte-identical;
+- exact 25-module allowlist: same in primary and replay;
+- execution payload and materialization manifest: uploaded.
+
+Artifact identities:
+- payload artifact `15533999371`, digest `sha256:2abf037dd95d10e09036a04fd6c50f62ae5453e1ba19971e6d143c28267cb509`;
+- manifest artifact `15536805314`, digest `sha256:f1ed073b5581e317b4299b918edcc4909649976547bc3d8bd7bb24cdd79fd532`.
+
+The suite used synthetic software fixtures. It generated a fixture roster and a fixture assignment to exercise the observed-data boundary; it did **not** generate a scientific roster, scientific assignment bank, calibrated DGP data, confirmatory outcomes or scientific execution.
+
+### 13.6 Updated readiness disposition
+
+`DIRECT_ZT_SOURCE_POPULATION_AND_QX_BINDING=TECHNICAL_PASS`
+
+`DIRECT_ZT_K1_K6_K7_AND_P_TAU_INTEGRATION=TECHNICAL_PASS`
+
+`DIRECT_ZT_U_G_PARTITION_AND_AUTHENTICATED_ROSTER=TECHNICAL_PASS_WITH_DECLARED-SCOPE-LIMIT`
+
+`DIRECT_ZT_DELTA_T_ACC_REACH_TRAJECTORY_DEPLOYMENT_EVENTHISTORY_B1_VCONT=TECHNICAL_PASS_ON_SYNTHETIC_FIXTURES`
+
+`DIRECT_ZT_THETA_T_QX_TRUTH_AND_ATTRIBUTION_BRIDGE=TECHNICAL_PASS_ON_SYNTHETIC_FIXTURES`
+
+`DIRECT_ZT_ASSIGNMENT_TO_S3_QX_HT_BOUNDARY=TECHNICAL_PASS_ON_IDEAL_COMPLETE_FIXTURE`
+
+`DIRECT_ZT_PRIMARY_REPLAY_ALLOWLIST_PARITY=TECHNICAL_PASS`
+
+`DIRECT_ZT_EXHAUSTIVE_TRANSITIVE_INTERFERENCE_DEPENDENCY_PROOF=OPEN`
+
+`DIRECT_ZT_CLUSTER_RANDOMIZATION_STRATA_AND_VARIANCE_PROTOCOL=OPEN`
+
+`DIRECT_ZT_IMPERFECT_S3_MEASUREMENT_CALIBRATION=OPEN`
+
+`DIRECT_ZT_VALUE_RELEVANCE_LAYER_B=FORMAL_DECISION_PENDING`
+
+`DIRECT_ZT_SCIENTIFIC_DGP_PARAMETERIZATION_AND_CALIBRATION=NOT STARTED`
+
+`DIRECT_ZT_SCIENTIFIC_EXECUTION=NOT AUTHORIZED`
+
+**Next governed step:** freeze the scientific DGP/scenario parameterization, cluster randomization/stratification and variance protocol, and the measurement plan (including whether the primary analysis remains restricted to the ideal/complete observation case). Then produce the read-only preflight and seek the specific authorization required for calibration. No scientific parameters, effect distributions, assignment bank or calibration data are inferred from this technical integration.
+
+This section supersedes §12.6's `DIRECT_ZT_FULL_DGP_TO_V_CONT_ORCHESTRATOR=NOT_YET_MATERIALIZED` and the earlier deployment-generator-only dependency fingerprint description. It does not modify `main`, RMA, Matrix, traceability, STATUS, canonical scientific claim status or execution authorization.
