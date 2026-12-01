@@ -737,6 +737,11 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
                 unit_id: FunctionalState(False, "NO_ADMISSION", "STANDARD", "PROFILE-1", "001")
                 for unit_id in self.member_ids
             },
+            enabled_state_by_unit={unit_id: False for unit_id in self.member_ids},
+            enabled_state_source_ref_by_unit={
+                unit_id: f"INDEPENDENT-ENABLED-ADVERSE#{unit_id}" for unit_id in self.member_ids
+            },
+            enabled_state_sha256_by_unit={unit_id: "7" * 64 for unit_id in self.member_ids},
         )
         adverse_run = run_direct_zt_potential_chain(adverse_plan)
         self.assertLess(adverse_run.value_truth.theta_t_truth, 0.0)
