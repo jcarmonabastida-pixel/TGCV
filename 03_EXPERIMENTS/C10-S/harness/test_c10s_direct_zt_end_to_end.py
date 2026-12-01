@@ -702,6 +702,28 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             experiment.parameterization_manifest.parameterization_sha256,
             changed_parameterization.parameterization_sha256,
         )
+        swapped_need = tuple(
+            replace(
+                row,
+                stipulation_state=(
+                    "EXPLICIT_EXCLUSION"
+                    if row.stipulation_state == "EXPLICIT_INCLUSION"
+                    else "EXPLICIT_INCLUSION"
+                ),
+            )
+            for row in plan.need_pre_z_stipulations
+        )
+        swapped_need_experiment = run_direct_zt_potential_chain(
+            replace(plan, need_pre_z_stipulations=swapped_need)
+        )
+        self.assertEqual(
+            swapped_need_experiment.value_truth.theta_t_truth,
+            experiment.value_truth.theta_t_truth,
+        )
+        self.assertNotEqual(
+            swapped_need_experiment.need_pre_z_census.census_sha256,
+            experiment.need_pre_z_census.census_sha256,
+        )
 
         # The observed estimator is wired end-to-end but remains an explicit
         # call with technical fixture assignments; the potential runner above
