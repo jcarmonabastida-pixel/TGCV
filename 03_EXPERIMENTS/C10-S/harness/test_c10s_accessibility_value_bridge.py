@@ -30,8 +30,12 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         )
         self.assertTrue(bridge.accessibility_policy_changed)
         self.assertTrue(bridge.trajectory_policy_changed)
-        self.assertTrue(all(ok for _, ok in bridge.per_history_vcont_attribution_supported
-                            if dict(bridge.per_history_vcont_contrast)[_] != 0.0))
+        nonzero_histories = {history_ref for history_ref, contrast
+                             in bridge.per_history_vcont_contrast if abs(contrast) > 1e-12}
+        attribution_support = dict(bridge.per_history_vcont_attribution_supported)
+        self.assertTrue(nonzero_histories)
+        self.assertTrue(all(attribution_support[history_ref]
+                            for history_ref in nonzero_histories))
         self.assertGreater(bridge.theta_a_policy_contrast, 0)
         self.assertEqual(bridge.direct_path_rule_ids, ())
         bridge.validate()
