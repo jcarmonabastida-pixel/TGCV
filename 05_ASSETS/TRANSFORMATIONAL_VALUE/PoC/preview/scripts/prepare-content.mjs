@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rm, copyFile } from "node:fs/promises";
 import { dirname, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
@@ -11,6 +11,7 @@ const repoRoot = resolve(previewRoot, "../../../..");
 const contentRoot = resolve(repoRoot, "05_ASSETS/TRANSFORMATIONAL_VALUE");
 const outputRoot = resolve(previewRoot, "src/content/docs");
 const publicRoot = resolve(previewRoot, "public/diagrams");
+const publicReferencesRoot = resolve(previewRoot, "public/references");
 
 const chapters = [
   { lang: "es", slug: "chapter-01", source: "book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md", diagrams: ["TV-DIA-002"] },
@@ -171,6 +172,8 @@ async function rewriteChapterLinks(markdown, chapter) {
 await rm(outputRoot, { recursive: true, force: true });
 await rm(publicRoot, { recursive: true, force: true });
 await mkdir(outputRoot, { recursive: true });
+await mkdir(publicReferencesRoot, { recursive: true });
+await copyFile(resolve(contentRoot, "references/references.yml"), resolve(publicReferencesRoot, "references.yml"));
 
 for (const chapter of chapters) {
   const source = await readFile(resolve(contentRoot, chapter.source), "utf8");
