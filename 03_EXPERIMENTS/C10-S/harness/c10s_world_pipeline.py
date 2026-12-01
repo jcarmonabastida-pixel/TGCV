@@ -592,7 +592,7 @@ def materialize_c10s_complete_world(
             tuple(sorted((g_a_trajectory_potentials or {}).items())),
             tuple(sorted(g_a_direct_path_rule_ids)),
             tuple(sorted(g_a_mapping_targets)),
-        )) if (g_a_structural_mapping_id is not None and g_a_trajectory_rules_declared) else None),
+        )) if (g_a_structural_mapping_id is not None and g_a_trajectory_potentials is not None) else None),
         _policy_histories=policy_histories,
     )
     result.validate(

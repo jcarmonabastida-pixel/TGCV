@@ -84,7 +84,7 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         valid, support = _history_level_outcome_linkage(
             (("h1", 0.25), ("h2", 0.0)),
             (("h1", True), ("h2", True)),
-            (("h1", True), ("h2", False)),
+            (("h1", False), ("h2", True)),
             tolerance=1e-12,
         )
         self.assertFalse(valid)
