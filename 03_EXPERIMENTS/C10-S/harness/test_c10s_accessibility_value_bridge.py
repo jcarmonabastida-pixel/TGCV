@@ -25,6 +25,7 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
             "ACCESSIBILITY_POLICY_EFFECT_IDENTIFIED_WITHIN_SYNTHETIC_DGP",
         )
         self.assertTrue(bridge.accessibility_policy_changed)
+        self.assertTrue(bridge.trajectory_policy_changed)
         self.assertGreater(bridge.theta_a_policy_contrast, 0)
         self.assertEqual(bridge.direct_path_rule_ids, ())
         bridge.validate()
