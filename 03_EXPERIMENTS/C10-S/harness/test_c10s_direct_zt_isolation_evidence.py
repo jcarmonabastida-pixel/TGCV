@@ -168,9 +168,13 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
     def test_incomplete_graph_coverage_returns_unresolved_and_blocks(self):
         roster, evidence, graph = self.fixture()
         partial = replace(graph, resource_coverage="PARTIAL")
+        route_partial = replace(graph, route_coverage="PARTIAL")
         self.assertEqual(derive_dgp_interference_partition(partial).status, "UNRESOLVED")
+        self.assertEqual(derive_dgp_interference_partition(route_partial).status, "UNRESOLVED")
         with self.assertRaises(ContractError):
             self.verify(roster, evidence, partial)
+        with self.assertRaises(ContractError):
+            self.verify(roster, evidence, route_partial)
 
     def test_unknown_transmission_edge_returns_unresolved_and_blocks(self):
         roster, evidence, graph = self.fixture()
