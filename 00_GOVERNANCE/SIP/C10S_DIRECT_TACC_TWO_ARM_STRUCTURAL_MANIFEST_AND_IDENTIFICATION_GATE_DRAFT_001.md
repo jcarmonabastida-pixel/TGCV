@@ -111,20 +111,19 @@ DirectZTExperiment
 │   ├── baseline_history_ref
 │   ├── target/service/boundary identity
 │   ├── source_state, package identity/digest
-│   ├── Need_preZ stipulation_id/version at t−1; reserved need_truth_state/basis_ref
-│   ├── separate Need observed S7 evidence/opportunity/coverage sidecar
+│   ├── Need_preZ/S7 sidecar references only (reserved truth and observed evidence remain outside structural P_tau inputs)
 │   ├── K1..K6 invariant condition leaves + evidence refs; K7 is assigned entitlement
 │   ├── opportunity ID/owner/pre-Z existence/window/scheduler/agent/token-scope evidence
 │   ├── resource/allocation manifest digests; non-rivality/interference cluster
 │   ├── slot opportunity/owner/window/resource/toolchain manifest
 │   ├── service_enabled_process, request_process, admission_policy
-│   ├── q_i, R_common_fingerprint
+│   ├── q_X support-membership reference (no unit weight); R_common identity/version/fingerprint reference
 │   └── baseline_time, baseline_digest
 ├── potential_pair[unit_id]
 │   ├── arm_0
 │   │   ├── potential_arm=0 (counterfactual version label)
 │   │   ├── C_deploy_slot=FALSE; entitlement_token=ABSENT
-│   │   ├── t_Z, t_P; K1..K6 copied from invariant baseline; K7 derived from arm-specific entitlement evidence
+│   │   ├── t_randomized, t_intervention_applied, t_predicate_evaluated; K1..K6 reference invariant baseline; K7 derived from arm-specific entitlement evidence
 │   │   ├── P_tau leaf evidence/result/digest
 │   │   ├── derived T_acc membership/digest
 │   │   ├── Reach/Trajectory/EventHistory/B1/V_CONT potential references
@@ -132,7 +131,7 @@ DirectZTExperiment
 │   └── arm_1
 │       ├── potential_arm=1 (counterfactual version label)
 │       ├── C_deploy_slot=TRUE; entitlement_token=PRESENT; K7 evidence=valid scoped token
-│       ├── t_Z, t_P, t_deployment_attempt; K1..K6 copied from invariant baseline; K7 derived from arm-specific entitlement evidence
+│       ├── t_randomized, t_intervention_applied, t_predicate_evaluated; K1..K6 reference invariant baseline; K7 derived from arm-specific entitlement evidence; actual deployment attempt is downstream and optional
 │       ├── P_tau leaf evidence/result/digest
 │       ├── derived T_acc membership/digest
 │       ├── Reach/Trajectory/EventHistory/B1/V_CONT potential references
@@ -148,9 +147,9 @@ DirectZTExperiment
 
 Rules:
 1. `potential_arm` identifies one counterfactual intervention version; it is not the realized randomization draw. The separate `assignment_record` records which arm was randomized and which outcome is observed.
-2. Both potential arms are constructed for each target unit under the same baseline history and `R_common`; only the assigned entitlement condition differs at the structural intervention layer.
-3. K1–K6 are copied from the exact same pre-Z baseline record; K7 is the post-Z entitlement condition.
-4. `t_P` must satisfy `t_randomized ≤ t_intervention_applied ≤ t_P < t_scheduled_opportunity`. If an actual deployment attempt occurs, it must follow the scheduled opportunity. P_tau reads K1–K7 structural states/evidence plus the separate candidate-membership guard, not the realized `Z_T` label.
+2. Both potential arms are constructed for each target unit under the same baseline history and direct-Z_T common-randomness coupling certificate; only the assigned entitlement condition differs at the structural intervention layer. `R_common` is not `R_assign` and does not reuse legacy theta_A seed identities.
+3. K1–K6 reference the exact same pre-Z baseline evidence records; K7 is the post-intervention, pre-opportunity entitlement condition. Need_preZ/S7, q_X weights and assignment probabilities are not P_tau inputs.
+4. Use distinct timestamps: `t_baseline_snapshot < t_randomized ≤ t_intervention_applied ≤ t_predicate_evaluated < t_scheduled_opportunity`. An actual deployment attempt, if any, occurs at or after the scheduled opportunity. P_tau reads K1–K7 structural states/evidence plus the separate candidate-membership guard, not the realized `Z_T` label.
 5. The derived `T_acc` membership is computed only from `U_tau` and `P_tau`. It is not written by assignment.
 6. Reach, trajectory, EventHistory, B1 and V_CONT are generated after the structural accessibility record; they may differ between potential arms but cannot feed back into P_tau.
 7. The deployment-claim-request schedule identity and digest are identical across paired potential arms and generated independently of Z_T; only claimability changes. Actual deployment attempts are optional downstream events after accepted claims and are not required to match across arms. The assignment/Analyzer interface sees only the realized assignment and its observed-arm evidence. It cannot access the unassigned potential arm or evaluator bundle.
@@ -390,3 +389,17 @@ The parent assignment/estimator contract now explicitly treats `p_i=0.5` as a ca
 **Disposition:** `P_TAU_BINARY_TRUTH / EVIDENCE_STATUS_SEPARATE / S_C_L_MAPPING_ALIGNED / COMMON_CLAIM_REQUEST_CALENDAR / DEPLOYMENT_ATTEMPT_DOWNSTREAM / DESIGN_ONLY`.
 
 No schema freeze, implementation, test, fixture, DGP/data generation, calibration, assignment, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 12. Field-closure disposition and corrected record ownership
+
+The field-level closure is recorded in the field dictionary §2.11. Apply these ownership corrections to this logical manifest:
+
+- The unit baseline carries q_X **support membership**, not a mutable per-unit q_X weight. Exact q_X weights belong only in the evaluator-only bundle. Assignment probabilities p_i belong only in the realized assignment record.
+- Need_preZ truth and S7 observation evidence are separate sidecars referenced by the experiment; they are not structural K1–K7 fields and are not inputs to P_tau.
+- R_common is represented by a direct-Z_T common-randomness certificate and fingerprint; R_assign is independent assignment randomness. Neither may be inferred from or reuse the legacy theta_A seed bank.
+- t_randomized, t_intervention_applied, t_predicate_evaluated and optional downstream t_actual_deployment_attempt are distinct clocks. Do not use a single t_Z or place an actual attempt in the pre-deployment record.
+- The common ex-ante claim schedule is a baseline object. Service demand requests are a separate process. Actual deployment attempts are optional arm-specific downstream events after an accepted claim.
+- The four evidence records do not alone define the full experiment: design identity, common-randomness certificate, direct potential key/outcome record, assignment record, evaluator-only q_X/truth bundle and Need_preZ/S7 sidecar remain separate interfaces.
+
+These corrections are ownership clarifications only. They do not freeze the final randomization unit, q_X support/weights, assignment probabilities, L definition, common-randomness algorithm, or schema.
