@@ -19,6 +19,7 @@ from c10s_direct_zt_estimator import (
     DirectZTObservedClusterContribution, estimate_direct_zt_theta_t_ht,
 )
 from c10s_direct_zt_qx_weighting import (
+    DirectZTMeasurementAbstention,
     project_direct_zt_assigned_interval_s3_observations,
     build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3,
 )
@@ -373,10 +374,26 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
         self.assertLessEqual(estimate.ci_lower, estimate.theta_t_hat)
         self.assertGreaterEqual(estimate.ci_upper, estimate.theta_t_hat)
 
-    def test_uncalibrated_imperfect_s3_forces_abstention(self):
-        imperfect = replace(self.monitor, measurement_mode="IMPERFECT_UNCALIBRATED")
+    def test_uncalibrated_missing_s3_forces_measurement_indeterminate(self):
+        missing_rows = []
+        for row in self.monitor.joint_kernel:
+            sequence = list(row.observed_sequences[0][0])
+            sequence[0] = IntervalS3Emission(
+                None, None, None, "MISSING", "MISSING", "MISSING", "MISSING",
+            )
+            missing_rows.append(IntervalS3KernelRow(
+                row.truth_sequence, ((tuple(sequence), 1.0),),
+            ))
+        imperfect = replace(
+            self.monitor, measurement_mode="IMPERFECT_UNCALIBRATED",
+            joint_kernel=tuple(missing_rows),
+        )
         observations = self.observed_records(imperfect)
-        with self.assertRaises(ContractError):
+        self.assertTrue(any(
+            row.observation_status == "MISSING"
+            for rows in observations.values() for row in rows
+        ))
+        with self.assertRaises(DirectZTMeasurementAbstention) as caught:
             build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
                 q_x_mass_by_unit={"SERVICE-1": 0.25, "SERVICE-2": 0.75},
                 observations_by_unit=observations,
@@ -389,6 +406,7 @@ class DirectZTObservedS3PathTests(unittest.TestCase):
                 weighting_provenance_ref="QX-SNAPSHOT#DIRECT-ZT",
                 observation_bundle_ref="S3-BUNDLE#DIRECT-ZT",
             )
+        self.assertEqual(caught.exception.status_code, "MEASUREMENT_INDETERMINATE")
 
     def test_wrong_potential_arm_history_identity_is_rejected(self):
         wrong = self.history("SERVICE-1", 1, True)
