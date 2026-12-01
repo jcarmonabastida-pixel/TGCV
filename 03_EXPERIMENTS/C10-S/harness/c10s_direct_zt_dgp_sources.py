@@ -136,12 +136,14 @@ def direct_zt_generator_dependency_fingerprint() -> tuple[str, str]:
         estimate_direct_zt_observed_arm, build_direct_zt_dgp_parameterization_manifest,
     )
     from c10s_direct_zt_need_pre_z import build_direct_zt_need_pre_z_census
+    from c10s_direct_zt_scenario_grid import build_direct_zt_probability_sensitivity_grid
     from c10s_synthetic_components import StructuralReachabilityEngine, adjudicate_intervals
     from theta_a_interval_observation import project_interval_s3
 
     stages = (
         ("source.materialize", materialize_direct_zt_sources),
         ("need_pre_z.census", build_direct_zt_need_pre_z_census),
+        ("scenario_grid.probability_sensitivity", build_direct_zt_probability_sensitivity_grid),
         ("source.roster", build_direct_zt_cluster_roster),
         ("accessibility.p_tau", evaluate_direct_zt_accessibility_pair),
         ("structural.delta_t_acc", build_direct_zt_post_transformational_snapshot),
