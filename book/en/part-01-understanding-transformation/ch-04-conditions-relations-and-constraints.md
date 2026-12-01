@@ -45,7 +45,9 @@ Finally, we will examine how changing conditions may alter the set of accessible
 
 An accessibility assessment does not end when a candidate transformation has been identified or when circumstances that appear relevant to it have been listed. The task is to determine **what role each condition plays in satisfying the accessibility criterion defined for a particular system, configuration and context**. The same circumstance may be decisive in one case and secondary or irrelevant in another.
 
-The distinctions between necessary, enabling and limiting conditions are used here as analytical instruments. They do not form a universal or mutually exclusive classification. Their usefulness depends on whether each attribution can be justified in relation to the transformation being examined and the assumptions that have been declared.
+In this section, a **necessary condition** is a condition whose absence prevents the accessibility criterion established for the specified transformation and configuration from being satisfied. An **enabling condition** contributes to making that criterion satisfiable, although it need not be sufficient on its own. A **limiting condition** restricts the circumstances, configurations, procedures or alternatives under which the transformation could satisfy the criterion.
+
+These definitions are analytical and context-dependent: they do not form a universal, exhaustive or mutually exclusive classification. The same condition may play more than one role, and each attribution must be justified in relation to the transformation being examined, the criterion applied and the declared assumptions.
 
 ### Determining the role of a condition
 
@@ -93,6 +95,17 @@ This section concerns the assessment of admissibility conditions. It does not de
 ## 4.2 Resources, capabilities and dependencies
 
 Having specified the role of conditions, the analysis must examine **how the contributions required by a transformation are assembled and made available**. In many cases, these contributions are not concentrated in a single system component: they may be distributed across equipment, people, functions, facilities, services and external systems. Identifying resources or attributing a capability to the system is therefore not enough to conclude that a transformation is accessible.
+
+### Distinctions required for the analysis
+
+This section uses four working distinctions:
+
+- **Resource:** a material or immaterial element available to the system, or potentially mobilisable by it, to contribute to a transformation.
+- **System capability:** the ability of the system, considered within a specified boundary and configuration, to perform a transformation. This formulation situates the term in the accessibility analysis; it does not replace the canonical glossary definition or allow system capability to be inferred from that of an individual component.
+- **Effective availability:** the possibility of using a resource or mobilising a capability in the particular case, taking account of access, allocation, condition, compatibility, timing and conditions of use.
+- **Dependency:** a reliance relation through which a transformation, function or capability requires the contribution of another element, function, actor or system. It may be internal or cross the boundary of the system under consideration; whether it is indispensable must be established case by case.
+
+These formulations make explicit how the concepts are used in this chapter's analysis. They do not create a new formal taxonomy or alter canonical definitions already recorded.
 
 ### From existence to an available contribution
 
