@@ -11,7 +11,7 @@ from typing import Mapping
 from c10s_synthetic_components import ContractError, digest
 
 SCHEMA = "TGCV-C10S-ISOLATION-EVIDENCE-v2"
-DGP_GRAPH_SCHEMA = "TGCV-C10S-DGP-INTERFERENCE-GRAPH-v1"
+DGP_GRAPH_SCHEMA = "TGCV-C10S-DGP-INTERFERENCE-GRAPH-v2"
 _COVERAGE = frozenset({"COMPLETE", "PARTIAL", "NONE"})
 _RESOURCE_EDGE_TYPES = frozenset({"ALLOCATES_RESOURCE", "USES_RESOURCE", "CONSUMES_RESOURCE", "USES_OPPORTUNITY"})
 _RESOURCE_NODE_TYPES = frozenset({"RESOURCE", "QUEUE", "OPERATOR", "AGENT", "CHANNEL", "MUTABLE_STATE", "DEPLOYMENT_OPPORTUNITY"})
@@ -42,6 +42,16 @@ class DGPInterferenceEdge:
 
 
 @dataclass(frozen=True)
+class DGPInterferenceRoute:
+    route_id: str
+    node_path: tuple[str, ...]
+    edge_ids: tuple[str, ...]
+    interference_potential: bool | None
+    active_from: str
+    active_until: str
+
+
+@dataclass(frozen=True)
 class DGPInterferenceGraphManifest:
     schema: str
     world_id: str
@@ -61,8 +71,10 @@ class DGPInterferenceGraphManifest:
     resource_coverage: str
     transmission_coverage: str
     temporal_coverage: str
+    route_coverage: str
     nodes: tuple[DGPInterferenceNode, ...]
     edges: tuple[DGPInterferenceEdge, ...]
+    routes: tuple[DGPInterferenceRoute, ...]
 
     def validate(self) -> None:
         if self.schema != DGP_GRAPH_SCHEMA:
@@ -82,7 +94,7 @@ class DGPInterferenceGraphManifest:
         for label, value in (
             ("node", self.node_coverage), ("edge", self.edge_coverage),
             ("resource", self.resource_coverage), ("transmission", self.transmission_coverage),
-            ("temporal", self.temporal_coverage),
+            ("temporal", self.temporal_coverage), ("route", self.route_coverage),
         ):
             if value not in _COVERAGE:
                 raise ContractError(f"invalid {label} coverage state")
@@ -92,6 +104,9 @@ class DGPInterferenceGraphManifest:
             raise ContractError("DGP graph node IDs must be nonempty and unique")
         if len(edge_ids) != len(set(edge_ids)):
             raise ContractError("DGP graph edge IDs must be unique")
+        route_ids = tuple(row.route_id for row in self.routes)
+        if len(route_ids) != len(set(route_ids)):
+            raise ContractError("DGP graph route IDs must be unique")
         nodes = {row.node_id: row for row in self.nodes}
         unit_nodes = [row for row in self.nodes if row.node_type == "LOGICAL_SERVICE_UNIT"]
         unit_ids = tuple(sorted(row.service_unit_id or "" for row in unit_nodes))
@@ -132,6 +147,22 @@ class DGPInterferenceGraphManifest:
                     raise ContractError("resource-allocation edge must join a service unit and a resource node")
             elif edge.interference_potential not in (True, False, None):
                 raise ContractError("transmission edge requires explicit TRUE/FALSE/UNKNOWN state")
+        edge_by_id = {row.edge_id: row for row in self.edges}
+        for route in self.routes:
+            if (not route.route_id or len(route.node_path) < 2
+                    or len(route.edge_ids) != len(route.node_path) - 1
+                    or any(node_id not in nodes for node_id in route.node_path)
+                    or any(edge_id not in edge_by_id for edge_id in route.edge_ids)
+                    or not route.active_from or not route.active_until):
+                raise ContractError("DGP graph route must bind a complete ordered node/edge path and active window")
+            if _graph_time(route.active_from) >= _graph_time(route.active_until):
+                raise ContractError("DGP graph route active window must have positive duration")
+            for index, edge_id in enumerate(route.edge_ids):
+                edge = edge_by_id[edge_id]
+                if (edge.source_node_id, edge.target_node_id) != (
+                    route.node_path[index], route.node_path[index + 1]
+                ):
+                    raise ContractError("DGP graph route edge sequence does not match its ordered node path")
 
 
 @dataclass(frozen=True)
@@ -181,7 +212,7 @@ def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DG
     reasons = []
     coverage = (
         graph.node_coverage, graph.edge_coverage, graph.resource_coverage,
-        graph.transmission_coverage, graph.temporal_coverage,
+        graph.transmission_coverage, graph.temporal_coverage, graph.route_coverage,
     )
     if any(value != "COMPLETE" for value in coverage):
         return DGPInterferencePartition(
@@ -254,6 +285,21 @@ def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DG
             )
         if edge.interference_potential:
             union(edge.source_node_id, edge.target_node_id)
+
+    active_routes = tuple(
+        route for route in graph.routes
+        if _graph_time(route.active_from) < window_end
+        and _graph_time(route.active_until) > window_start
+    )
+    for route in active_routes:
+        if route.interference_potential is None:
+            return DGPInterferencePartition(
+                "UNRESOLVED", (), digest(graph), digest(_graph_resource_payload(graph.nodes, graph.edges)),
+                graph.q_x_support_sha256, ("TRANSMISSION_ROUTE_UNRESOLVED",),
+            )
+        if route.interference_potential:
+            for node_id in route.node_path[1:]:
+                union(route.node_path[0], node_id)
 
     members_by_component = {}
     for unit_id, node_id in unit_node_by_id.items():
