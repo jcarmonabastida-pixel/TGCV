@@ -113,6 +113,8 @@ content:
       - TV-REF-011
       - TV-REF-012
       - TV-REF-013
+      - TV-REF-014
+      - TV-REF-015
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
