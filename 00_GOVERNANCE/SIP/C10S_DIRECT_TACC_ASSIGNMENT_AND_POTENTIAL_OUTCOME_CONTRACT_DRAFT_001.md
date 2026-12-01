@@ -290,7 +290,7 @@ The later estimator contract recommends independent Bernoulli assignment with `p
 ### 12.3 Reconciliation disposition
 
 - The paired-potential contract remains the parent design contract; the two-arm manifest is its field-level instantiation, not a competing estimand or a new treatment definition.
-- Shared baseline, `q_X), `R_common`, both potential arms, evaluator-only `theta_T_truth`, and observed-arm `theta_T_hat` remain as already specified.
+- Shared baseline, `q_X`, `R_common`, both potential arms, evaluator-only `theta_T_truth`, and observed-arm `theta_T_hat` remain as already specified.
 - The common request/attempt schedule must be represented once and referenced by both arms; the manifest's current arm asymmetry is a schema defect to correct before schema freeze.
 - `p_i=0.5` remains the recommended candidate until the assignment protocol is formally frozen.
 - This addendum does not close G2-T1 (canonical `F(S,C,L)` to `P_tau) mapping, G2-T4 (direct-Z_T downstream compatibility), the Need_preZ/Value-relevance gate, or any other open gate.
