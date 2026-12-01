@@ -57,6 +57,7 @@ from c10s_direct_zt_dgp_sources import (
 )
 from c10s_direct_zt_experiment import DirectZTExperimentPlan, run_direct_zt_potential_chain, materialize_direct_zt_assignments, estimate_direct_zt_observed_arm, build_direct_zt_dgp_parameterization_manifest
 from c10s_direct_zt_need_pre_z import DirectZTNeedPreZStipulation
+from c10s_direct_zt_scenario_grid import build_direct_zt_probability_sensitivity_grid
 
 
 class DirectZTEndToEndCausalChainTests(unittest.TestCase):
@@ -673,6 +674,26 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
                 unit_id: self._stage(unit_id) for unit_id in self.member_ids
             },
             functional_history_config=history_config, attribution_rules=(rule,), interval_grid=self.GRID,
+        )
+        original_attempt_probability = plan.deployment_config.attempt_realization_probability
+        scenario_grid = build_direct_zt_probability_sensitivity_grid(plan)
+        self.assertEqual(len(scenario_grid), 19)
+        self.assertEqual(scenario_grid[0].role, "CENTRAL_REFERENCE")
+        self.assertEqual(scenario_grid[0].level, 0.5)
+        self.assertTrue(all(row.scenario_sha256 for row in scenario_grid))
+        self.assertEqual(
+            {row.factor_id for row in scenario_grid[1:]},
+            {
+                "attempt_realization_probability", "installation_probability",
+                "configuration_probability", "activation_probability",
+                "controller_operational_probability", "controller_error_probability",
+                "selection_probability_by_target", "route_execution_probability",
+                "step_execution_probability",
+            },
+        )
+        self.assertEqual(
+            plan.deployment_config.attempt_realization_probability,
+            original_attempt_probability,
         )
         experiment = run_direct_zt_potential_chain(plan)
         self.assertEqual(len(experiment.source_materialization.partition.clusters), 1)
