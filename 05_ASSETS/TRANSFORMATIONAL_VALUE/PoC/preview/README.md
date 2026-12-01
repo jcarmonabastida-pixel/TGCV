@@ -44,6 +44,8 @@ The chapter prose is copied without editorial rewriting. The preview adds a priv
 
 ## Current limitations
 
+- The preparation script copies the canonical `references/references.yml` registry unchanged to `public/references/references.yml`, making it available at `/references/references.yml` in the local preview. The YAML remains a data asset, not a Starlight content page.
+
 - GitHub Actions run `46634238852` completed successfully on 2026-12-01 (commit `434361f6`). Astro/Starlight built 91 pages; Pagefind indexed 90 pages, 5,763 words and both languages. The workflow verified all six chapter routes and eight responsive SVG variants, and rejected duplicate content IDs.
 - The workflow does not deploy the site or upload build artifacts. The rendered output remains on the ephemeral runner. Because the repository is public, do not treat source material in the repository as private.
 - A Starlight content schema extension preserves additional canonical TGCV metadata; actual parsing must be verified by a successful build.
