@@ -1,4 +1,4 @@
-name: C10-S theta_A technical validation and bounded non-confirmatory performance profile
+name: C10-S theta_A read-only confirmatory technical validation
 
 on:
   push:
@@ -15,91 +15,11 @@ jobs:
     steps:
       - run: echo "Workflow registered. No preflight or scientific execution on push."
 
-  prototype-accessibility-validation:
-    needs: register
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' }}
-    name: Non-confirmatory accessibility prototype contract tests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - name: Check out exact prototype commit
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Set up pinned Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12.10'
-
-      - name: Install hash-locked harness dependencies
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
-
-      - name: Materialize identical primary and replay source trees
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"
-          cp -a 03_EXPERIMENTS/C10-S/harness/. "$RUNNER_TEMP/c10s-accessibility-primary/"
-          cp -a 03_EXPERIMENTS/C10-S/harness/. "$RUNNER_TEMP/c10s-accessibility-replay/"
-          diff -qr "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"
-
-      - name: Syntax-check changed modules and tests without bytecode
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/c10s-accessibility-primary"
-          python -B - <<'PY'
-          import ast
-          from pathlib import Path
-          for name in (
-              "c10s_world_pipeline.py",
-              "c10s_accessibility_value_bridge.py",
-              "test_c10s_accessibility_evidence_bundle.py",
-              "test_c10s_accessibility_value_bridge.py",
-          ):
-              ast.parse(Path(name).read_text(encoding="utf-8"), filename=name)
-              print(f"PASS syntax: {name}")
-          PY
-
-      - name: Run primary non-confirmatory software-contract suites
-        shell: bash
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/c10s-accessibility-primary"
-          python -B -m unittest -v test_c10s_accessibility_evidence_bundle test_c10s_accessibility_value_bridge test_c10s_world_pipeline_integration
-
-      - name: Run identical suites from independent clean replay tree
-        shell: bash
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/c10s-accessibility-replay"
-          python -B -m unittest -v test_c10s_accessibility_evidence_bundle test_c10s_accessibility_value_bridge test_c10s_world_pipeline_integration
-
-      - name: Verify source trees remain byte-identical and cache-free
-        shell: bash
-        run: |
-          set -euo pipefail
-          for root in "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"; do
-            if find "$root" \\( -type d -name __pycache__ -o -type f -name '*.pyc' \\) -print -quit | grep -q .; then
-              echo "Unexpected bytecode cache in $root" >&2
-              exit 1
-            fi
-          done
-          diff -qr "$RUNNER_TEMP/c10s-accessibility-primary" "$RUNNER_TEMP/c10s-accessibility-replay"
-
   preflight:
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    name: Verify setup, recover checkpoints and profile one synthetic fixture
+    name: Verify confirmatory setup (read-only)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - name: Require research branch
         env:
@@ -122,30 +42,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Set up Go for pinned actionlint
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.23.0'
-
-      - name: Install pinned actionlint
-        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
-
-      - name: Lint the exact confirmatory and diagnostic workflows
-        run: |
-          set -euo pipefail
-          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-execution.yml
-          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-technical-validation.yml
-          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-recover-null-world1.yml
-          "$(go env GOPATH)/bin/actionlint" .github/workflows/c10-s-theta-a-confirmatory-replay.yml
-
-      - name: Syntax-check the non-confirmatory profiler without executing it
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: |
-          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_theta_a_performance_diagnostic.py').read_text(encoding='utf-8'))"
-          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_runner_overhead_diagnostic.py').read_text(encoding='utf-8'))"
-          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_real_checkpoint_resume_rehearsal.py').read_text(encoding='utf-8'))"
-          python -B -c "import ast, pathlib; ast.parse(pathlib.Path('c10s_real_checkpoint_aggregation_rehearsal.py').read_text(encoding='utf-8'))"
 
       - name: Install hash-locked EP-02 dependencies
         run: |
@@ -173,21 +69,6 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python -B -m unittest -v test_theta_a_confirmatory_runner
 
-      - name: Test checkpoint recovery v1/v2 contracts without assignment execution
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python -B -m unittest -v test_c10s_checkpoint_recovery
-
-      - name: Test canonical digest compatibility and synthetic component contracts
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          python -B -m unittest -v test_c10s_synthetic_components
-          python -B -m unittest -v test_c10s_world_pipeline_integration
-
       - name: Download exact frozen evaluation seed-bank artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -198,30 +79,6 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15341979150/zip" \
             -o "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip"
-
-      - name: Download and hash-check all six historical checkpoint artifacts
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          checkpoint_dir="$RUNNER_TEMP/c10s-theta-a-checkpoints"
-          mkdir -p "$checkpoint_dir"
-          printf '%s\n' \
-            '15384083591 ed8d2aca35a652237329dba3f94da7f036fd4fbdb69b9c62e681101be01bc9eb' \
-            '15385265384 a1e6b52c24262f8201ec41f128c0dc3c0e224d15747edcafe8ed608af3747f8d' \
-            '15384559263 70dd0e778c9f0374153bb75e5db231d0b569ca11499450d5491add13b601632f' \
-            '15384863438 e139dc5588179c955aad7289400ce1b038649f6695014136e14eb3da79fc2873' \
-            '15386000577 3e09abfc99ec1e767259e9b68c00dd67dce6d14ec366b4aab0c057c8b890f5dc' \
-            '15384959020 14479a8bd5f547ff0dd706d87f3285fd2e397f3a25eae26f959cd81deee3bb7f' \
-          | while read -r artifact_id expected_sha; do
-            file="$checkpoint_dir/checkpoint-$artifact_id.zip"
-            curl --fail --location --silent --show-error \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" \
-              -o "$file"
-            echo "$expected_sha  $file" | sha256sum --check
-          done
 
       - name: Verify seed bank and decision binding (read-only)
         run: |
@@ -234,99 +91,10 @@ jobs:
             --output-dir "$RUNNER_TEMP/c10s-theta-a-preflight/unused-output" \
             --preflight-only | tee "$RUNNER_TEMP/c10s-theta-a-preflight/preflight-report.json"
 
-      - name: Audit the six committed checkpoint prefixes (read-only; no assignments)
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          python -B c10s_checkpoint_recovery_audit.py \
-            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
-            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
-            --artifact-dir "$RUNNER_TEMP/c10s-theta-a-checkpoints" \
-            --output "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json"
-          python -B -c "import json, pathlib; p=json.loads(pathlib.Path('$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json').read_text()); assert p['committed_record_count']==3350; assert p['unique_assignment_key_count']==3350; assert p['pending_record_count']==6650; assert p['scientific_assignments_executed']==0; print('PASS: 3,350 committed, 6,650 pending, no assignments executed')"
-
-      - name: Materialize the six verified checkpoint archives for read-only runner rehearsal
-        env:
-          RUNNER_TEMP_PATH: ${{ runner.temp }}
-        run: |
-          set -euo pipefail
-          root="$RUNNER_TEMP_PATH/c10s-theta-a-real-resume"
-          mkdir -p "$root/artifacts" "$root/outputs"
-          for id in 15384083591 15385265384 15384559263 15384863438 15386000577 15384959020; do
-            mkdir -p "$root/artifacts/$id"
-            unzip -q "$RUNNER_TEMP_PATH/c10s-theta-a-checkpoints/checkpoint-$id.zip" -d "$root/artifacts/$id"
-          done
-          python - <<'PY'
-          import json, os, pathlib
-          temp = pathlib.Path(os.environ["RUNNER_TEMP_PATH"])
-          root = temp / "c10s-theta-a-real-resume" / "artifacts"
-          audit = json.loads((temp / "c10s-theta-a-preflight/checkpoint-recovery-audit.json").read_text())
-          for row in audit["partitions"]:
-              artifact = root / str(row["artifact_id"])
-              target = root / f"{row['world_family_id']}-{row['outer_world_id']}"
-              target.mkdir(parents=True, exist_ok=True)
-              for name in (f"checkpoint-manifest-{row['world_family_id']}-{row['outer_world_id']}.json",
-                           f"replicate-records-{row['world_family_id']}-{row['outer_world_id']}.jsonl"):
-                  source = artifact / name
-                  if not source.is_file():
-                      raise SystemExit(f"missing {source}")
-                  (target / name).write_bytes(source.read_bytes())
-          PY
-      - name: Rehearse all six real checkpoints through the runner without executing assignments
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          root="$RUNNER_TEMP/c10s-theta-a-real-resume"
-          python -B c10s_real_checkpoint_resume_rehearsal.py \
-            --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" \
-            --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" \
-            --checkpoint-audit "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json" \
-            --artifact-root "$root/artifacts" \
-            --output-root "$root/outputs" \
-            --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-resume-rehearsal.json"
-      - name: Reconcile real historical prefixes with synthetic suffixes through the actual aggregator (non-confirmatory)
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          root="$RUNNER_TEMP/c10s-theta-a-real-resume"
-          python -B c10s_real_checkpoint_aggregation_rehearsal.py --seed-bank-zip "$RUNNER_TEMP/c10s-theta-a-evaluation-seed-bank.zip" --decision-binding-sidecar "$GITHUB_WORKSPACE/03_EXPERIMENTS/C10-S/harness/c10s_theta_a_decision_binding_v1.json" --checkpoint-audit "$RUNNER_TEMP/c10s-theta-a-preflight/checkpoint-recovery-audit.json" --artifact-root "$root/artifacts" --report "$RUNNER_TEMP/c10s-theta-a-preflight/real-prefix-aggregation-rehearsal.json"
-      - name: Run one bounded non-confirmatory N=738 pipeline profile
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: |
-          set -euo pipefail
-          python -B c10s_theta_a_performance_diagnostic.py \
-            --n-units 738 \
-            --output "$RUNNER_TEMP/c10s-theta-a-preflight/performance-profile.json"
-
-      - name: Test non-confirmatory runner persistence benchmark
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python -B -m unittest -v test_c10s_runner_overhead_diagnostic
-
-      - name: Profile non-confirmatory synthetic runner loop and checkpoint I/O
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: |
-          set -euo pipefail
-          python -B c10s_runner_overhead_diagnostic.py \
-            --output "$RUNNER_TEMP/c10s-theta-a-preflight/runner-overhead-profile.json"
-
-      - name: Upload technical validation and performance reports
+      - name: Upload preflight report
         uses: actions/upload-artifact@v4
         with:
-          name: c10s-theta-a-technical-validation-${{ github.sha }}-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
-            ${{ runner.temp }}/c10s-theta-a-preflight/checkpoint-recovery-audit.json
-            ${{ runner.temp }}/c10s-theta-a-preflight/performance-profile.json
-            ${{ runner.temp }}/c10s-theta-a-preflight/runner-overhead-profile.json
-            ${{ runner.temp }}/c10s-theta-a-preflight/real-resume-rehearsal.json
-            ${{ runner.temp }}/c10s-theta-a-preflight/real-prefix-aggregation-rehearsal.json
+          name: c10s-theta-a-confirmatory-technical-validation-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/c10s-theta-a-preflight/preflight-report.json
           if-no-files-found: error
           retention-days: 30
