@@ -58,6 +58,54 @@ DIRECT_ZT_SHARED_GENERATOR_STATES = (
 )
 
 
+def _validate_and_fingerprint_baseline_population(world: SyntheticWorldBundle) -> str:
+    """Validate only X/H0/C_c and q_X anchors; never inspect D2 potentials/conditions."""
+    required_identity = (
+        getattr(world, "world_id", None), getattr(world, "world_version", None),
+        getattr(world, "dgp_id", None), getattr(world, "dgp_version", None),
+        getattr(world, "roster_sha256", None),
+    )
+    if any(not value for value in required_identity):
+        raise ContractError("baseline population requires source-world identity and roster fingerprint")
+    units = tuple(getattr(world, "units", ()))
+    q_x = tuple(getattr(world, "q_x", ()))
+    unit_ids = tuple(unit.unit_id for unit in units)
+    if not units or len(unit_ids) != len(set(unit_ids)):
+        raise ContractError("baseline population requires a nonempty uniquely keyed service-unit roster")
+    if len(q_x) != len(units):
+        raise ContractError("baseline population q_X must bind exactly one history per service unit")
+    baseline_refs = []
+    payload = []
+    qx_by_history = {row.history_ref: row for row in q_x}
+    if len(qx_by_history) != len(q_x):
+        raise ContractError("baseline population q_X history references must be unique")
+    for unit in units:
+        # Only the historical identity anchor is read from D2Baseline. No D2
+        # accessibility, authorization, resource, capacity or potential fields
+        # enter the direct-Z_T baseline contract.
+        baseline = getattr(unit, "d2_baseline", None)
+        if baseline is None or baseline.unit_id != unit.unit_id or not baseline.baseline_history_ref:
+            raise ContractError("baseline population lacks its stable unit/history identity anchor")
+        qx = qx_by_history.get(baseline.baseline_history_ref)
+        if qx is None or (qx.x_ref, qx.h0_ref, qx.c_c_ref) != (
+            unit.x_ref, unit.h0_ref, unit.c_c_ref
+        ):
+            raise ContractError("baseline population q_X X/H0/C_c anchors do not match the exact service unit")
+        if not unit.x or not unit.h0 or not unit.c_c:
+            raise ContractError("baseline population X/H0/C_c values must be materialized")
+        if not math.isfinite(qx.mass) or qx.mass <= 0:
+            raise ContractError("baseline population q_X masses must be finite and positive")
+        baseline_refs.append(baseline.baseline_history_ref)
+        payload.append({
+            "unit_id": unit.unit_id, "x_ref": unit.x_ref, "h0_ref": unit.h0_ref,
+            "c_c_ref": unit.c_c_ref, "x": unit.x, "h0": unit.h0, "c_c": unit.c_c,
+            "history_ref": qx.history_ref, "q_x_mass": qx.mass,
+        })
+    if set(baseline_refs) != set(qx_by_history) or abs(sum(row.mass for row in q_x) - 1.0) > 1e-12:
+        raise ContractError("baseline population q_X support must equal the exact service-unit history roster and sum to one")
+    return digest(tuple(sorted(payload, key=lambda row: row["unit_id"])))
+
+
 def direct_zt_generator_dependency_fingerprint() -> tuple[str, str]:
     """Fingerprint the exact executable deployment Generator dependency source."""
     source = inspect.getsource(generate_direct_zt_deployment_cluster_potentials)
@@ -251,7 +299,7 @@ class DirectZTSourceConfiguration:
     coverage: DirectZTSourceCoverage
 
     def validate(self, world: SyntheticWorldBundle) -> None:
-        world.validate()
+        _validate_and_fingerprint_baseline_population(world)
         if (self.source_world_dgp_id, self.source_world_dgp_version) != (world.dgp_id, world.dgp_version):
             raise ContractError("direct Z_T baseline population source must bind the exact source-world DGP identity")
         if not self.dgp_id or not self.dgp_version:
@@ -302,6 +350,7 @@ class DirectZTSourceMaterialization:
     world_id: str
     world_version: str
     world_roster_sha256: str
+    baseline_population_sha256: str
     q_x_support_sha256: str
     design_id: str
     design_version: str
@@ -318,10 +367,13 @@ class DirectZTSourceMaterialization:
     source_configuration: DirectZTSourceConfiguration
 
     def validate(self, world: SyntheticWorldBundle) -> None:
-        world.validate()
+        baseline_population_sha256 = _validate_and_fingerprint_baseline_population(world)
         self.source_configuration.validate(world)
+        if self.baseline_population_sha256 != baseline_population_sha256:
+            raise ContractError("direct Z_T baseline population fingerprint differs from its X/H0/C_c and q_X source")
         expected_source_sha = digest({
             "source_configuration": self.source_configuration,
+            "baseline_population_sha256": self.baseline_population_sha256,
             "world_identity": (self.world_id, self.world_version, self.world_roster_sha256),
             "baseline_sources": self.baseline_sources,
             "cluster_k1_k6_evidence": self.cluster_k1_k6_evidence,
@@ -369,6 +421,7 @@ def materialize_direct_zt_sources(
 ) -> DirectZTSourceMaterialization:
     """Build K1-K6 provenance, U_G and the interference partition from one source."""
     config.validate(world)
+    baseline_population_sha256 = _validate_and_fingerprint_baseline_population(world)
     unit_ids = tuple(sorted(unit.unit_id for unit in world.units))
     q_x_support_sha256 = digest(tuple(sorted(world.q_x, key=lambda row: row.history_ref)))
     baseline = config.unit_sources[0]
@@ -525,6 +578,7 @@ def materialize_direct_zt_sources(
     cluster_k1_k6_evidence = tuple(cluster_evidence)
     source_sha = digest({
         "source_configuration": config,
+        "baseline_population_sha256": baseline_population_sha256,
         "world_identity": (world.world_id, world.world_version, world.roster_sha256),
         "baseline_sources": baseline_sources,
         "cluster_k1_k6_evidence": cluster_k1_k6_evidence,
@@ -534,6 +588,7 @@ def materialize_direct_zt_sources(
     result = DirectZTSourceMaterialization(
         world_id=world.world_id, world_version=world.world_version,
         world_roster_sha256=world.roster_sha256,
+        baseline_population_sha256=baseline_population_sha256,
         q_x_support_sha256=q_x_support_sha256,
         design_id=config.design_id, design_version=config.design_version,
         universe_version=config.universe_version,
