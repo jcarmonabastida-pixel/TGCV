@@ -1,12 +1,13 @@
 """Adversarial technical fixtures for evidence-backed Z_T roster isolation."""
 from dataclasses import replace
 from datetime import datetime, timezone
-import hashlib, json, unittest
+import hashlib, hmac, json, unittest
 from c10s_synthetic_components import ContractError
 from c10s_direct_zt_pipeline import DirectZTInterferenceCluster, DirectZTClusterRosterManifest
 from c10s_direct_zt_isolation_evidence import SCHEMA, verify_direct_zt_roster_isolation
 
 NOW = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+TEST_ISSUER_HMAC_KEY = b"TGCV-C10S-TEST-ONLY-KEY-DO-NOT-USE-IN-PRODUCTION-2026"
 TRUST = {"TEST-REGISTRY": frozenset({"CLUSTER_MEMBERSHIP","DEPLOYMENT_OPPORTUNITY","SINGLETON_NON_RIVALITY","CROSS_CLUSTER_ISOLATION"})}
 
 def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resources=(), resource_manifest=None, cluster_ids=(), q_x_support=None):
@@ -14,7 +15,9 @@ def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resour
         "issued_at":"2026-12-01T00:00:00Z","valid_until":"2027-12-01T00:00:00Z",
         "claims":list(claims),"service_unit_ids":list(members),"opportunity_id":opportunity,"resource_ids":list(resources),
         "resource_manifest_sha256":resource_manifest,"interference_cluster_ids":list(cluster_ids),"q_x_support_sha256":q_x_support}
-    raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+    payload=json.dumps(doc,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
+    doc["signature_hmac_sha256"]=hmac.new(TEST_ISSUER_HMAC_KEY,payload,hashlib.sha256).hexdigest()
+    raw=json.dumps(doc,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
     return ref,raw,hashlib.sha256(raw).hexdigest()
 
 class DirectZTIsolationEvidenceTests(unittest.TestCase):
@@ -40,13 +43,9 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
             tuple(clusters),"a"*64,"b"*64,"ESTABLISHED",iref,isha)
         return roster,evidence
 
-    def auth(self,ref,raw,doc):
-        # Fixture-only trust anchor; never use for real evidence.
-        return doc.get("issuer_id")=="TEST-REGISTRY"
-
     def verify(self,roster,evidence):
         return verify_direct_zt_roster_isolation(roster,evidence_by_ref=evidence,
-            trusted_issuers=TRUST,authenticate=self.auth,as_of=NOW)
+            trusted_issuers=TRUST,issuer_hmac_keys={"TEST-REGISTRY":TEST_ISSUER_HMAC_KEY},as_of=NOW)
 
     def test_valid_fixture_verifies_content_and_all_references(self):
         roster,evidence=self.fixture(); report=self.verify(roster,evidence)
@@ -65,7 +64,22 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         roster,evidence=self.fixture()
         with self.assertRaises(ContractError):
             verify_direct_zt_roster_isolation(roster,evidence_by_ref=evidence,trusted_issuers=TRUST,
-                authenticate=lambda *_:False,as_of=NOW)
+                issuer_hmac_keys={"TEST-REGISTRY":b"WRONG-KEY-THAT-IS-LONG-ENOUGH-TO-BE-TEST-ONLY"},as_of=NOW)
+
+    def test_signature_is_required_even_when_digest_matches(self):
+        roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C1"])
+        doc.pop("signature_hmac_sha256"); raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        evidence["MEMBERSHIP:C1"]=raw
+        cluster=replace(roster.clusters[0],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
+        roster=replace(roster,clusters=(cluster,roster.clusters[1]))
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
+
+    def test_noncanonical_json_fails_even_with_recomputed_digest(self):
+        roster,evidence=self.fixture(); raw=evidence["MEMBERSHIP:C1"]+b" "
+        evidence["MEMBERSHIP:C1"]=raw
+        cluster=replace(roster.clusters[0],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
+        roster=replace(roster,clusters=(cluster,roster.clusters[1]))
+        with self.assertRaises(ContractError): self.verify(roster,evidence)
 
     def test_expired_evidence_fails(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C1"])
