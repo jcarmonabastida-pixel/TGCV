@@ -353,3 +353,42 @@ The only allowed pre-deployment difference in the primary positive-support pair 
 ### 2.8.3 Explicit non-freeze boundary
 
 This delta resolves naming and ownership proposals only. It does not decide the final randomization unit/strata/probability, freeze `p_i=0.5`, establish opportunity non-rivality, prove the focal transformation's general mapping to TGCV-wide `T_acc`, close G2-T1/G2-T4, validate S3, or authorize implementation/execution.
+
+
+## 2.9 P_tau binary truth and epistemic evidence status
+
+This section controls the interpretation of the earlier shorthand “tri-state P_tau leaves”. TGCV's canonical Contribution Formalization Gate defines `P_tau(S,C,L) ∈ {0,1}` and requires deterministic truth for a frozen, sufficiently specified input tuple. Accordingly, **UNKNOWN is not a third truth value of P_tau**.
+
+For each K1–K7 leaf, distinguish:
+- `leaf_truth ∈ {0,1}`, present only when established by complete, authoritative evidence under the frozen rule;
+- `leaf_evidence_status ∈ {ESTABLISHED_TRUE, ESTABLISHED_FALSE, UNRESOLVED}`;
+- evidence references, authority, scope, completeness, as-of cutoff and rule version.
+
+The aggregate predicate is:
+- `P_tau_value=0` if any required K leaf is established FALSE;
+- `P_tau_value=1` if all required K leaves are established TRUE and the candidate `tau` is in the frozen `U_tau);
+- `P_tau_evaluation_status=UNRESOLVED` with no `P_tau_value` if no leaf is established FALSE but one or more required leaves are unresolved.
+
+The candidate-membership guard `tau ∈ U_tau` is outside the K1–K7 conjunction. If candidate membership fails, the experiment's candidate-domain integrity gate fails; do not encode this as `P_tau=0`.
+
+### 2.9.1 S/C/L ownership
+
+K1–K7 are typed evidence projections of the canonical inputs, not new ontological primitives:
+
+| Leaf | Canonical owner | Scope |
+|---|---|---|
+| K1 target/package identity and boundary | `tau` identity + `S_t` | Defined operation, target/service/boundary and package identity/digest |
+| K2 eligible source state | `S_t` | Existing service/source state and absence of pre-existing focal capability |
+| K3 compatibility/dependencies | `S_t,C_t,L` | Operation/target compatibility, dependencies/interfaces and version constraints |
+| K4 authorization | `C_t,L` | Pre-existing principal/scope/permission and applicable authorization rule |
+| K5 integrity | `C_t,L` | Artifact signature/digest/trust evidence and integrity rule |
+| K6 configuration prerequisites | `S_t,C_t,L` | Pre-deployment configuration/schema/API state and declared constraints |
+| K7 deployment entitlement | `C_t,L` | Evidence-backed entitlement over the same pre-existing opportunity, target, package and window |
+
+The analytical level `L` must explicitly declare applicable admissibility, compatibility, integrity, authorization, dependency, configuration and resource constraints. K3/K6 may be nested only where their non-duplicative semantics and evidence ownership are explicit. The evaluator receives the frozen `S_t,C_t,L,tau` projection and evidence references, never the realized `z_t`, assignment ID or downstream outcomes.
+
+### 2.9.2 Paired-world interpretation
+
+For the primary positive-support `q_X), K1–K6 are established TRUE in the shared pre-assignment baseline. Arm 0 has K7 established FALSE from confirmed absence of a valid entitlement; arm 1 has K7 established TRUE from a valid, correctly scoped entitlement. Thus the intended determinate predicate pair is `P_tau(0)=0`, `P_tau(1)=1`. An unresolved token/evidence state is a preflight failure, not a coerced Boolean and not a third predicate truth.
+
+**Disposition:** `CANONICAL_P_TAU_BINARY / EVIDENCE_UNRESOLVED_SEPARATE / S_C_L_LEAF_OWNERSHIP_PROPOSED / DESIGN_ONLY`.
