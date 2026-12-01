@@ -1,7 +1,7 @@
 # Local Learning preview prototype
 
-**Status:** Existing scaffold extended for the integrated Chapters 1–3 preview; execution and visual validation remain pending.  
-**Purpose:** Isolated, non-production, non-public technical preview of the first three canonical chapters in Spanish and English.  
+**Status:** Integrated bilingual Chapters 1–3 preview build passes in GitHub Actions; browser-based visual and accessibility validation remain pending.  
+**Purpose:** Isolated, non-production preview build of the first three canonical chapters in Spanish and English. The generated site is not deployed or published; source visibility remains governed by the public repository.  
 **Candidate:** Existing Astro + Starlight scaffold. This is not a final production framework decision.
 
 ## Requirements
@@ -27,7 +27,7 @@ npm run build
 npm run preview
 ```
 
-The preview is local. Do not deploy it or publish its output. The generator preserves canonical frontmatter, including `status: draft`, but does not add Starlight's `draft: true` exclusion flag. This allows the preview routes to be built without changing the manuscript's editorial status. The preview is not deployed or published.
+The preview must not be deployed or published. The generator preserves canonical frontmatter, including `status: draft`, but does not add Starlight's `draft: true` exclusion flag. This allows preview routes to be built without changing the manuscript's editorial status.
 
 ## Source-of-truth behaviour
 
@@ -44,14 +44,17 @@ The chapter prose is copied without editorial rewriting. The preview adds a priv
 
 ## Current limitations
 
-- The first local build completed, but the result was incomplete: only the two language landing pages were generated because the generator added Starlight's `draft: true` flag to copied content. The flag has now been removed; a complete build and route verification remain pending.
-- GitHub Actions will run the build on pushes to this branch. Because this repository is public, the workflow will not upload the rendered site as an artifact; doing so would make the preview downloadable by repository readers.
+- GitHub Actions run `46634238852` completed successfully on 2026-12-01 (commit `434361f6`). Astro/Starlight built 91 pages; Pagefind indexed 90 pages, 5,763 words and both languages. The workflow verified all six chapter routes and eight responsive SVG variants, and rejected duplicate content IDs.
+- The workflow does not deploy the site or upload build artifacts. The rendered output remains on the ephemeral runner. Because the repository is public, do not treat source material in the repository as private.
 - A Starlight content schema extension preserves additional canonical TGCV metadata; actual parsing must be verified by a successful build.
 - KaTeX rendering is configured through remark-math and rehype-katex, but inline and display equations have not been verified in a browser.
 - The locale selector, generated chapter navigation and route behaviour must be checked in a browser.
-- Linked glossary/reference/resource routes must be checked for completeness and correct anchors.
+- Linked glossary/reference/resource routes and their anchors still need systematic link validation.
+- The sitemap integration reports that `site` is unset and skips sitemap generation. This is intentional until a canonical public URL is approved.
 - SVG accessibility, diagram legibility, keyboard navigation, contrast and mobile layout remain unverified.
 
 ## Test record
 
-Record actual command, runtime versions, exit status, browser/viewport, observations and defects in the PoC validation workspace. A successful build alone does not pass visual or accessibility criteria.
+**Build record:** GitHub Actions run `46634238852`; Node.js 22; `npm install --no-audit --no-fund`; `npm run build`; exit status 0; six chapter routes and eight responsive SVG files verified; no deployment or artifact upload.
+
+**Outstanding validation:** Browser/viewport rendering, equations, locale selector, navigation, linked-route anchors, SVG accessibility, keyboard navigation, contrast and mobile layout. A successful build alone does not pass visual or accessibility criteria.
