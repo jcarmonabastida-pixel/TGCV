@@ -303,7 +303,7 @@ The verifier derives `k7_entitlement_state` and the semantic `C_deploy_slot` pro
 
 ### 10.4 Canonical P_tau leaves and clocks
 
-Use the seven individually evidenced tri-state leaves:
+Use the seven individually evidenced leaves with binary truth and separate epistemic evidence status (see field dictionary §2.9):
 
 - `k1_target_identity`;
 - `k2_eligible_source_state`;
@@ -313,7 +313,7 @@ Use the seven individually evidenced tri-state leaves:
 - `k6_configuration_prerequisites`;
 - `k7_entitlement`.
 
-Keep the frozen `candidate_membership_guard` separate from those seven leaves. K1–K6 are owned once by the immutable pre-Z baseline; each potential arm's predicate record references the same field/evidence IDs. K7 is derived from that arm's entitlement evidence. Aggregate P_tau uses tri-state conjunction; UNKNOWN is not coerced.
+Keep the frozen `candidate_membership_guard` separate from those seven leaves. K1–K6 are owned once by the immutable pre-Z baseline; each potential arm's predicate record references the same field/evidence IDs. K7 is derived from that arm's entitlement evidence. Each leaf has `leaf_truth ∈ {0,1}` only when established and `leaf_evidence_status ∈ {ESTABLISHED_TRUE, ESTABLISHED_FALSE, UNRESOLVED}`. The mathematical `P_tau` remains binary: any established FALSE leaf yields `P_tau=0`; all seven established TRUE yields `P_tau=1`; otherwise the evaluation status is UNRESOLVED and no predicate value is emitted. UNKNOWN is not a third truth value and is never coerced to FALSE.
 
 Use distinct clocks:
 
@@ -345,3 +345,48 @@ The same applies to the isolated synthetic service instance as assignment unit: 
 **Disposition:** `MANIFEST_RECONCILED_TO_FIELD_DICTIONARY_PROPOSED_DELTA / SCHEMA_NOT_FROZEN / VALIDATOR_NOT_IMPLEMENTED / DESIGN_ONLY`.
 
 No code, tests, fixtures, DGP/data, calibration, assignments, seed/roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
+
+
+## 11. Binary predicate and claim-process semantic reconciliation
+
+The canonical Contribution Formalization Gate on `main` defines `P_tau(S_t,C_t,L) ∈ {0,1}`. The earlier wording “tri-state P_tau leaves / tri-state conjunction” in this manifest was an imprecise shorthand and is superseded by this clarification.
+
+### 11.1 Predicate truth versus evidence status
+
+- `P_tau_value` is binary and exists only when the evidence is sufficient to determine the predicate.
+- Each K1–K7 leaf carries binary truth only when established, plus separate evidence status `ESTABLISHED_TRUE / ESTABLISHED_FALSE / UNRESOLVED`.
+- Any established FALSE required leaf determines `P_tau_value=0).
+- All seven required leaves established TRUE, with valid candidate membership, determines `P_tau_value=1).
+- Otherwise the aggregate status is UNRESOLVED and no `P_tau_value` is emitted.
+- Candidate membership in frozen `U_tau` is a domain guard, not an eighth K leaf. Candidate-domain failure blocks the experiment's predicate application; it is not `P_tau=0).
+
+### 11.2 S/C/L ownership
+
+Use the field dictionary §2.9 map:
+- K1: `tau) identity plus target/package/boundary state in `S_t);
+- K2: eligible source state in `S_t);
+- K3: compatibility/dependencies from `S_t,C_t,L);
+- K4: authorization from `C_t,L);
+- K5: integrity from `C_t,L);
+- K6: configuration prerequisites from `S_t,C_t,L);
+- K7: entitlement from `C_t,L).
+
+The evaluator consumes the immutable structural/contextual projection and evidence references. It must not receive `z_t), assignment ID, potential-arm label as an operand, or any downstream event/outcome. K7 is a treatment-induced contextual condition, but its value is independently evidenced and evaluated; the assignment label itself is not a predicate input.
+
+### 11.3 Scheduled request versus actual deployment attempt
+
+The common baseline contains one immutable `deployment_claim_schedule`. Its exogenous scheduled claim-request trigger is identical in both potential worlds and is generated independently of `Z_T). At the scheduled time:
+- the same claim request is emitted in both arms;
+- the entitlement adjudicator denies the claim in arm 0 because K7 is false;
+- the adjudicator may accept it in arm 1 because K7 is true;
+- an actual deployment attempt can follow only an accepted claim and is therefore a downstream arm-specific event.
+
+This is the precise interpretation of the identical attempt/request calendar. It does not force an actual deployment attempt or resource-consuming deployment action to occur in both arms. If the event vocabulary uses “attempt” for the claim request, name it explicitly `claim_request_event`; reserve `deployment_attempt_event` for the post-acceptance downstream event.
+
+### 11.4 Assignment probability status
+
+The parent assignment/estimator contract now explicitly treats `p_i=0.5` as a candidate, not a frozen value. This manifest's §10.5 remains consistent: the final randomization unit, strata, probabilities, replicate count and variance method remain open. No assignments or seed material are generated.
+
+**Disposition:** `P_TAU_BINARY_TRUTH / EVIDENCE_STATUS_SEPARATE / S_C_L_MAPPING_ALIGNED / COMMON_CLAIM_REQUEST_CALENDAR / DEPLOYMENT_ATTEMPT_DOWNSTREAM / DESIGN_ONLY`.
+
+No schema freeze, implementation, test, fixture, DGP/data generation, calibration, assignment, roster, workflow dispatch or scientific execution is authorized or performed by this addendum.
