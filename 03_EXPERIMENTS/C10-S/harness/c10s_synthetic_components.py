@@ -647,7 +647,7 @@ class StructuralSnapshot:
     conditions_exhaustive: bool
     resources_exhaustive: bool
     catalog_version: str
-    potential_axis: Literal["Z", "G_A"] = "Z"
+    potential_axis: Literal["Z", "G_A", "Z_T"] = "Z"
     potential_label: str | None = None
 
     def validate(self) -> None:
@@ -661,8 +661,11 @@ class StructuralSnapshot:
         elif self.potential_axis == "G_A":
             if self.potential_z is not None or not self.potential_label:
                 raise ContractError("g_A structural snapshot must identify its vector potential without a Z value")
+        elif self.potential_axis == "Z_T":
+            if self.potential_z not in (0, 1) or self.potential_label is not None:
+                raise ContractError("direct Z_T structural snapshot must identify Z_T=0/1 and no factorial label")
         else:
-            raise ContractError("structural snapshot potential axis must be Z or G_A")
+            raise ContractError("structural snapshot potential axis must be Z, G_A or Z_T")
         if not math.isfinite(self.horizon) or self.horizon <= 0:
             raise ContractError("structural horizon must be positive and finite")
         ids = [item.transformation_id for item in self.transformations]
@@ -1015,7 +1018,7 @@ class TransformationalStateSnapshot:
     catalog_version: str
     atoms: tuple[StructuralAtom, ...]
     component_complete: tuple[tuple[StructuralComponent, bool], ...]
-    potential_axis: Literal["Z", "G_A"] = "Z"
+    potential_axis: Literal["Z", "G_A", "Z_T"] = "Z"
     potential_label: str | None = None
 
     def validate(self) -> None:
@@ -1029,8 +1032,11 @@ class TransformationalStateSnapshot:
         elif self.potential_axis == "G_A":
             if self.potential_z is not None or not self.potential_label:
                 raise ContractError("g_A-axis snapshot must use a vector-specific label and no Z value")
+        elif self.potential_axis == "Z_T":
+            if self.potential_z not in (0, 1) or self.potential_label is not None:
+                raise ContractError("direct Z_T snapshot must identify Z_T=0/1 and no factorial label")
         else:
-            raise ContractError("snapshot potential axis must be Z or G_A")
+            raise ContractError("snapshot potential axis must be Z, G_A or Z_T")
         if self.timepoint not in ("BASELINE", "POST"):
             raise ContractError("snapshot must identify BASELINE/POST timepoint")
         atom_ids = [atom.canonical_id for atom in self.atoms]
@@ -1101,7 +1107,7 @@ class TransformationalDelta:
     delta_state: ReachState
     evidence_delta: EvidenceDelta
     result_sha256: str
-    potential_axis: Literal["Z", "G_A"] = "Z"
+    potential_axis: Literal["Z", "G_A", "Z_T"] = "Z"
     potential_label: str | None = None
 
     def validate(self) -> None:
