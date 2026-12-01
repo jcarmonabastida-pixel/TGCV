@@ -13,7 +13,8 @@ from typing import Literal, Mapping
 
 from c10s_synthetic_components import ContractError, SyntheticWorldBundle, digest
 from c10s_direct_zt_pipeline import (
-    PTAU_BASELINE_CONDITION_IDS, DirectZTDesignContract, DirectZTClusterRosterManifest,
+    PTAU_BASELINE_CONDITION_IDS, DirectZTDesignContract, DirectZTConditionEvidence,
+    DirectZTClusterRosterManifest,
     DirectZTInterferenceCluster, DirectZTArmEntitlementEvidence,
     generate_direct_zt_deployment_cluster_potentials,
 )
@@ -285,6 +286,7 @@ class DirectZTSourceMaterialization:
     design_id: str
     design_version: str
     baseline_sources: tuple[DirectZTUnitBaselineSource, ...]
+    cluster_k1_k6_evidence: tuple[tuple[str, tuple[DirectZTConditionEvidence, ...]], ...]
     graph: DGPInterferenceGraphManifest
     partition: DGPInterferencePartition
     source_configuration_sha256: str
@@ -301,6 +303,21 @@ class DirectZTSourceMaterialization:
             raise ContractError("direct Z_T partition is not derived from the retained exact graph")
         if self.partition.status != "DGP_GRAPH_PARTITION_DERIVED":
             raise ContractError("direct Z_T source materialization cannot accept unresolved graph partition")
+        evidence_by_opportunity = dict(self.cluster_k1_k6_evidence)
+        expected_opportunities = {row.opportunity_id for row in self.partition.clusters}
+        if set(evidence_by_opportunity) != expected_opportunities:
+            raise ContractError("cluster K1-K6 evidence must cover the exact derived opportunity partition")
+        for rows in evidence_by_opportunity.values():
+            if tuple(row.condition_id for row in rows) != PTAU_BASELINE_CONDITION_IDS:
+                raise ContractError("cluster K1-K6 composite evidence must preserve the exact invariant leaf set")
+            for row in rows:
+                row.validate()
+
+    def k1_k6_for_cluster(self, opportunity_id: str) -> dict[str, tuple[DirectZTConditionEvidence, ...]]:
+        evidence = dict(self.cluster_k1_k6_evidence).get(opportunity_id)
+        if evidence is None:
+            raise ContractError("cluster K1-K6 evidence is absent for the requested opportunity")
+        return {"TAU-FOCAL": evidence}
 
 
 def materialize_direct_zt_sources(
@@ -431,12 +448,43 @@ def materialize_direct_zt_sources(
     )
     graph.validate()
     partition = derive_dgp_interference_partition(graph)
+    source_by_unit = {row.service_unit_id: row for row in config.unit_sources}
+    cluster_evidence = []
+    for cluster in partition.clusters:
+        member_sources = tuple(source_by_unit[unit_id] for unit_id in cluster.member_service_unit_ids)
+        identities = {
+            (row.target_system_id, row.package_id, row.package_version)
+            for row in member_sources
+        }
+        if len(identities) != 1:
+            raise ContractError("all service units sharing one deployment opportunity must bind the same target/package identity")
+        rows = []
+        for condition_id in PTAU_BASELINE_CONDITION_IDS:
+            condition_sources = tuple(
+                next(item for item in unit.conditions if item.condition_id == condition_id)
+                for unit in member_sources
+            )
+            states = {item.state for item in condition_sources}
+            if len(states) != 1:
+                raise ContractError("cluster-level P_tau requires identical K1-K6 truth states across opportunity members")
+            rows.append(DirectZTConditionEvidence(
+                condition_id=condition_id,
+                state=condition_sources[0].state,
+                source_ref=f"urn:tgcv:c10s:{config.design_id}:{cluster.opportunity_id}:{condition_id}",
+                source_sha256=digest(tuple(
+                    (item.source_ref, item.source_sha256, item.evidence_version, item.evaluated_at)
+                    for item in condition_sources
+                )),
+                evidence_version="DIRECT-ZT-CLUSTER-COMPOSITE-v1",
+            ))
+        cluster_evidence.append((cluster.opportunity_id, tuple(rows)))
     result = DirectZTSourceMaterialization(
         world_id=world.world_id, world_version=world.world_version,
         world_roster_sha256=world.roster_sha256,
         q_x_support_sha256=q_x_support_sha256,
         design_id=config.design_id, design_version=config.design_version,
         baseline_sources=tuple(sorted(config.unit_sources, key=lambda row: row.service_unit_id)),
+        cluster_k1_k6_evidence=tuple(cluster_evidence),
         graph=graph, partition=partition,
         source_configuration_sha256=digest(config),
     )
