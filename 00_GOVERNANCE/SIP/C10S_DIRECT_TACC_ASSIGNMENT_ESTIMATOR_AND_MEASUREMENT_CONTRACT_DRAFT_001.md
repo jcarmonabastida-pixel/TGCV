@@ -139,7 +139,7 @@ This is an explicit ideal measurement assumption for a bounded synthetic causal 
 Under this regime:
 - the Analyzer receives complete, error-free passive observations sufficient to reconstruct the B1 interval state;
 - the Analyzer does not receive Generator truth, paired potential outcomes, seeds, response functions or `theta_T_truth`;
-- the Evaluator retains `A_B1(i,k)) and `V_CONT_truth) separately and compares them with sealed Analyzer outputs only after analysis is complete;
+- the Evaluator retains `A_B1(i,k)` and `V_CONT_truth` separately and compares them with sealed Analyzer outputs only after analysis is complete;
 - B1 rules, interval grid, t0 and horizon are identical across arms and frozen before assignment.
 
 ### 6.2 Imperfect S3 is a separate question
@@ -160,7 +160,7 @@ The outcome remains bounded to admission-behaviour continuity. It does not repre
 
 ## 8. Identification assumptions and fail-closed gates
 
-The primary `theta_T interpretation requires:
+The primary `theta_T` interpretation requires:
 
 1. **Randomization:** assignment probabilities are known, positive and independent of potential outcomes.
 2. **Consistency:** each arm is one well-defined, versioned intervention; no hidden treatment versions.
