@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 4.8
+**Version:** 4.9
 **Date:** 2026-12-01  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.0; Information Architecture v3.7; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
+**Parent documents:** Web Master Brief v2.1; Information Architecture v3.8; Learning Experience v0.1; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -952,7 +952,7 @@ A repository being public, or a file being technically accessible, does not by i
 
 **Learning** is added to the first-release page set as the public reading experience for *TRANSFORMATIONAL VALUE*. It is not a course catalogue or a community platform.
 
-The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The Learning experience must support:
+The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The detailed reader-experience requirements are specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`. The Learning experience must support:
 
 - hierarchical navigation by part, chapter and section;
 - stable URLs and previous/next navigation;
@@ -971,3 +971,6 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 - Defines the complete bilingual book as one coordinated publication unit.
 - Distinguishes the Learning book experience from a course platform, academy or community portal.
 - Records parallel website preparation with non-public previews and a post-launch community feedback route.
+
+### v4.9 — 2026-12-01
+- Adds Learning Experience v0.1 as the detailed reader-experience specification and synchronises parent-document references.
