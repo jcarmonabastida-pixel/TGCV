@@ -216,11 +216,11 @@ class DirectZTPipelineTests(unittest.TestCase):
                 unit_id for member_ids in members.values() for unit_id in member_ids
             )),
             clusters=tuple(clusters),
-            q_x_support_sha256="q" * 64,
-            resource_allocation_manifest_sha256="r" * 64,
+            q_x_support_sha256="a" * 64,
+            resource_allocation_manifest_sha256="b" * 64,
             cross_cluster_isolation_status="ESTABLISHED",
             cross_cluster_isolation_verification_ref="CROSS-CLUSTER-ISOLATION#EVIDENCE",
-            cross_cluster_isolation_verification_sha256="s" * 64,
+            cross_cluster_isolation_verification_sha256="c" * 64,
         )
 
     def randomization_config(self, roster, seed_material="ab" * 32, replicate_id="REP-1"):
