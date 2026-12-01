@@ -73,9 +73,13 @@ class DirectZTObservedEstimatorTests(unittest.TestCase):
     def test_duplicate_interference_cluster_is_rejected(self):
         first = DirectZTObservedClusterContribution(
             self.assignment("C1", 1, ("U1",)), 0.2, "W1", "O1",
+            "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
+            "GRID-TEST", "001",
         )
         second = DirectZTObservedClusterContribution(
             self.assignment("C1", 0, ("U2",)), 0.1, "W2", "O2",
+            "IDEAL_PERFECT_COMPLETE", "MONITOR-TEST", "001", "f" * 64,
+            "GRID-TEST", "001",
         )
         with self.assertRaises(ContractError):
             estimate_direct_zt_theta_t_ht((first, second))
