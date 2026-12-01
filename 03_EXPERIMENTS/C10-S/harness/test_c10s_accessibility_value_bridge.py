@@ -11,6 +11,7 @@ from c10s_accessibility_value_bridge import (
 from c10s_synthetic_components import ContractError, digest
 from c10s_functional_history import FunctionalHistoryRule
 from theta_a_calibration_dgp import ThetaACalibrationDGPFactory
+from theta_a_calibration_protocol import ThetaACalibrationDGPProfile, ThetaACalibrationScenario
 
 
 class AccessibilityValueBridgeTests(unittest.TestCase):
@@ -99,6 +100,42 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         fixture, adapter = self._run("positive")
         bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"][:-1])
         self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
+
+    def test_typed_target_only_population_support_forces_bundle_abstention(self):
+        fixture = self.factory.build_fixture("positive", n_units=4)
+        profile = ThetaACalibrationDGPProfile(
+            profile_id="TEST-TARGET-ONLY-SUPPORT",
+            profile_version="1",
+            structural_support_contract_id="TEST-TARGET-ONLY-CONTRACT",
+            structural_support_contract_version="1",
+            support_relation="TARGET_HAS_UNSUPPORTED_HISTORIES",
+            target_unsupported_history_masses=(("TARGET-ONLY-HISTORY-TEST", 0.2),),
+            expected_abstention_reason="TARGET_HISTORY_OUTSIDE_SOURCE_SUPPORT",
+            generator_variant="positive_target_only",
+            expected_theta_a_truth=None,
+        )
+        scenario = ThetaACalibrationScenario(
+            scenario_id="TEST-TARGET-ONLY-SCENARIO",
+            scenario_version="1",
+            world_version="1",
+            dgp_id="DGP-INTERVAL-INTEGRATION-INTERACTION",
+            dgp_version="1",
+            roster_version="1",
+            unit_id_prefix="U",
+            expected_identification="NOT_IDENTIFIED",
+            unit_independence_certified=False,
+            dgp_profile=profile,
+        )
+        fixture = self.factory.configure_target_only_support_fixture(fixture, scenario)
+        result = self.factory.run_pipeline(fixture)
+        adapter = build_accessibility_evidence_bundle(
+            result, fixture, self.factory._static_component_cache,
+        )
+        self.assertEqual(adapter.g_a_accessibility_sha256, "")
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
+        self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
+        self.assertFalse(bridge.accessibility_policy_changed)
+        self.assertFalse(bridge.trajectory_policy_changed)
 
     def test_target_history_outside_source_qx_support_fails_closed_at_bundle_boundary(self):
         fixture, adapter = self._run("positive")
