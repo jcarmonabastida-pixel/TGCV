@@ -11,9 +11,11 @@
 - Chromium available to Mermaid CLI / Puppeteer (the Mermaid CLI may download a compatible browser on first use)
 - In GitHub Actions only, Mermaid CLI uses a dedicated Puppeteer config with `--no-sandbox` because the hosted Ubuntu runner does not provide a usable Chromium sandbox. Local runs retain Puppeteer's default sandbox.
 
-## Run locally
+## Preferred execution and local fallback
 
-From this directory:
+GitHub Actions is the preferred execution environment for this PoC. The workflow on `strategy/transformational-value-learning` builds the preview, checks the six chapter routes and generated assets, runs browser checks, and retains temporary screenshots as a one-day Actions artifact. It does not deploy the site. Use local execution only when Actions cannot perform a required inspection or diagnostic adequately, and record the reason.
+
+For an authorised local fallback, from this directory:
 
 ```bash
 npm install
@@ -60,3 +62,11 @@ The chapter prose is copied without editorial rewriting. The preview adds a priv
 **Build record:** GitHub Actions run `46634238852`; Node.js 22; `npm install --no-audit --no-fund`; `npm run build`; exit status 0; six chapter routes and eight responsive SVG files verified; no deployment or artifact upload.
 
 **Outstanding validation:** Browser/viewport rendering, equations, locale selector, navigation, linked-route anchors, SVG accessibility, keyboard navigation, contrast and mobile layout. A successful build alone does not pass visual or accessibility criteria.
+
+## Current validation record
+
+Successful Actions runs: #26 (`46647111180`) and #27 (`46648024298`). Current automated checks cover six bilingual chapter routes, numbered sidebar section links and their anchors, the references YAML endpoint, no horizontal overflow at a 390px viewport, no browser page errors, eight responsive SVG files, duplicate content IDs, and byte-identical canonical references YAML. Screenshots from run #27 were visually inspected after the chapter index was moved above the general sidebar navigation.
+
+This is not full PoC acceptance. Language switching, sequential chapter navigation, systematic glossary/bibliography/research-resource anchors, equation rendering, keyboard and semantic accessibility, complete diagram placement/description review, fault injection, and full source-blob traceability remain open. See `../LEARNING_PUBLISHING_POC_PLAN_v0.1.md` for the reconciled POC-01–POC-17 matrix.
+
+The repository is public; only the generated preview is unpublished and the Actions screenshots are short-lived artifacts. Do not describe the source files as private.
