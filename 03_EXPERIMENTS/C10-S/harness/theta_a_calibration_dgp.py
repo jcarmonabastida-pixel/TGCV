@@ -54,7 +54,7 @@ class ThetaACalibrationDGPFactory:
         self, theta_a_mode="positive", seed_assignment=None, n_units=None,
         prebuilt_world_bundle=None,
     ):
-        if theta_a_mode not in ("positive", "null", "negative", "alternative"):
+        if theta_a_mode not in ("positive", "null", "negative", "alternative", "null_mediated"):
             raise ValueError("unsupported focal theta_A scenario")
         # Positive and alternative regimes share one base DGP/population.
         scenario = "INTERACTION" if theta_a_mode in ("positive", "alternative") else theta_a_mode.upper()
@@ -73,7 +73,7 @@ class ThetaACalibrationDGPFactory:
             unit_id_prefix=(seed_assignment.unit_id_prefix if seed_assignment is not None else "U"),
             n_units=n_units,
             seed=(seed_assignment.world_seed if seed_assignment is not None else
-                  20261116 + {"positive": 0, "null": 1, "negative": 2, "alternative": 0}[theta_a_mode]),
+                  20261116 + {"positive": 0, "null": 1, "negative": 2, "alternative": 0, "null_mediated": 3}[theta_a_mode]),
             x_dimension=1,
             h0_distribution=(("H0", 1.0),),
             c_c_dimension=1,
@@ -257,34 +257,62 @@ class ThetaACalibrationDGPFactory:
                             trajectory_axis="G_A",
                             trajectory_value="NOT_REACHABLE",
                         ),
-                        *(
-                            (FunctionalHistoryRule(
-                                rule_id="GA-ALTERNATIVE-DISABLES-ADMISSION",
-                                source="G_A",
-                                event_time=Decimal("0.5"),
-                                causal_family="ALTERNATIVE_FUNCTIONAL_PATH",
-                                provenance_ref="FUNCTIONAL-DGP#GA-ALTERNATIVE-DISABLES-ADMISSION",
-                                set_enabled=False,
-                                set_admission="NO_ADMISSION",
-                                vector_index=1,
-                                vector_value=1.0,
-                            ),)
-                            if theta_a_mode == "alternative" else ()
+                    )
+                    if theta_a_mode in ("positive", "alternative", "null_mediated")
+                    else ()
+                ),
+                *(
+                    (
+                        FunctionalHistoryRule(
+                            rule_id="GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-NULL-MEDIATED",
+                            source="TRAJECTORY",
+                            event_time=Decimal("1"),
+                            causal_family="FOCAL_TRAJECTORY_TO_FUNCTIONAL_ADMISSION",
+                            provenance_ref="FUNCTIONAL-DGP#GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-NULL-MEDIATED",
+                            set_admission="NO_ADMISSION",
+                            trajectory_target_state="TARGET",
+                            trajectory_field="trajectory_status",
+                            trajectory_axis="G_A",
+                            trajectory_value="COMPLETED",
                         ),
                     )
-                    if theta_a_mode in ("positive", "alternative")
-                    else (() if theta_a_mode == "null" else (FunctionalHistoryRule(
-                        rule_id=f"GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-{scenario}",
-                        source="TRAJECTORY",
-                        event_time=Decimal("1"),
-                        causal_family="FOCAL_TRAJECTORY_TO_FUNCTIONAL_ADMISSION",
-                        provenance_ref=f"FUNCTIONAL-DGP#GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-{scenario}",
-                        set_admission="NO_ADMISSION",
-                        trajectory_target_state="TARGET",
-                        trajectory_field="trajectory_status",
+                    if theta_a_mode == "null_mediated"
+                    else ()
+                ),
+                *(
+                    (
+                        FunctionalHistoryRule(
+                            rule_id="GA-ALTERNATIVE-DISABLES-ADMISSION",
+                            source="G_A",
+                            event_time=Decimal("0.5"),
+                            causal_family="ALTERNATIVE_FUNCTIONAL_PATH",
+                            provenance_ref="FUNCTIONAL-DGP#GA-ALTERNATIVE-DISABLES-ADMISSION",
+                            set_enabled=False,
+                            set_admission="NO_ADMISSION",
+                            vector_index=1,
+                            vector_value=1.0,
+                        ),
+                    )
+                    if theta_a_mode == "alternative"
+                    else ()
+                ),
+                *(
+                    (
+                        FunctionalHistoryRule(
+                            rule_id=f"GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-{scenario}",
+                            source="TRAJECTORY",
+                            event_time=Decimal("1"),
+                            causal_family="FOCAL_TRAJECTORY_TO_FUNCTIONAL_ADMISSION",
+                            provenance_ref=f"FUNCTIONAL-DGP#GA-FOCAL-COMPLETED-INTERRUPTS-ADMISSION-{scenario}",
+                            set_admission="NO_ADMISSION",
+                            trajectory_target_state="TARGET",
+                            trajectory_field="trajectory_status",
                             trajectory_axis="G_A",
-                        trajectory_value="COMPLETED",
-                    ),))
+                            trajectory_value="COMPLETED",
+                        ),
+                    )
+                    if theta_a_mode == "negative"
+                    else ()
                 ),
             ),
         )

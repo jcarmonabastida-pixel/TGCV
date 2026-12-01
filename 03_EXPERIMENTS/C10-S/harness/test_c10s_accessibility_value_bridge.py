@@ -37,6 +37,51 @@ class AccessibilityValueBridgeTests(unittest.TestCase):
         self.assertEqual(bridge.direct_path_rule_ids, ())
         bridge.validate()
 
+    def test_negative_accessibility_path_is_classified_as_adverse_not_positive(self):
+        fixture, adapter = self._run("negative")
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
+        self.assertEqual(bridge.classification, "ZERO_OR_ADVERSE_WITHIN_SYNTHETIC_DGP")
+        self.assertTrue(bridge.accessibility_policy_changed)
+        self.assertTrue(bridge.trajectory_policy_changed)
+        self.assertLess(bridge.theta_a_policy_contrast, 0)
+        nonzero = {h for h, contrast in bridge.per_history_vcont_contrast if abs(contrast) > 1e-12}
+        support = dict(bridge.per_history_vcont_attribution_supported)
+        self.assertTrue(nonzero)
+        self.assertTrue(all(support[h] for h in nonzero))
+        self.assertEqual(bridge.direct_path_rule_ids, ())
+        bridge.validate()
+
+    def test_zero_vcont_effect_with_accessibility_and_trajectory_changes_is_classified_null(self):
+        fixture, adapter = self._run("null_mediated")
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
+        self.assertEqual(bridge.classification, "ZERO_OR_ADVERSE_WITHIN_SYNTHETIC_DGP")
+        self.assertTrue(bridge.accessibility_policy_changed)
+        self.assertTrue(bridge.trajectory_policy_changed)
+        self.assertAlmostEqual(bridge.theta_a_policy_contrast, 0.0, delta=1e-12)
+        self.assertTrue(all(abs(value) <= 1e-12 for _, value in bridge.per_history_vcont_contrast))
+        self.assertTrue(all(supported for _, supported in bridge.per_history_vcont_attribution_supported))
+        self.assertEqual(bridge.direct_path_rule_ids, ())
+        bridge.validate()
+
+    def test_missing_target_history_in_policy_support_forces_nonidentification(self):
+        fixture, adapter = self._run("positive")
+        bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"][:-1])
+        self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
+
+    def test_target_history_outside_source_qx_support_fails_closed_at_bundle_boundary(self):
+        fixture, adapter = self._run("positive")
+        from dataclasses import replace as dc_replace
+        altered_world = dc_replace(adapter.world, q_x=adapter.world.q_x[:-1])
+        altered_result = dc_replace(adapter.base_result, world=altered_world)
+        incomplete = build_accessibility_evidence_bundle(
+            altered_result, fixture, self.factory._static_component_cache,
+        )
+        self.assertEqual(incomplete.g_a_accessibility_sha256, "")
+        bridge = adjudicate_accessibility_to_vcont(incomplete, fixture["g_a0"], fixture["g_a1"])
+        self.assertEqual(bridge.classification, "NOT_IDENTIFIED_OR_MAPPING_NOT_SPECIFIC")
+        self.assertFalse(bridge.accessibility_policy_changed)
+        self.assertFalse(bridge.trajectory_policy_changed)
+
     def test_alternative_direct_g_a_path_forces_nonidentification_of_accessibility_attribution(self):
         fixture, adapter = self._run("alternative")
         bridge = adjudicate_accessibility_to_vcont(adapter, fixture["g_a0"], fixture["g_a1"])
