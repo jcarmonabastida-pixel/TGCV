@@ -193,3 +193,52 @@ The design must be implemented in both language versions with equivalent scope, 
 - The detailed section source map now contains approved coverage for §§4.1–4.9 and the approved exercise design. This does not, by itself, close all source/asset readiness checks or authorise chapter drafting.
 
 **Updated readiness:** the previously open author decisions on chapter boundary and exercise design are resolved. Chapter 4 is structurally specified and its section-level source map is approved; final drafting readiness remains conditional on the separate terminology/asset review and continued observance of the documented source limitations.
+
+
+## 10. Author-approved terminology reconciliation — Chapter 4
+
+**Decision: APPROVED AND PERSISTED — 2026-12-01.**
+
+The author approved the Chapter 4 terminology policy: reuse existing preferred terms and stable IDs; do not introduce new canonical glossary concepts for the analytical distinctions in §§4.1–4.8; retain the current epistemic classification as analytical definitions; and distinguish author approval of a definition from scientific validation and publication status.
+
+### Reviewed term set
+
+The Chapter 4 working set reuses the following existing bilingual IDs:
+
+- TV-TERM-007 — system capability / capacidad del sistema.
+- TV-TERM-008 — dependency / dependencia.
+- TV-TERM-012 — constraint / restricción.
+- TV-TERM-013 — bottleneck / cuello de botella.
+- TV-TERM-014 — requirement / requisito.
+- TV-TERM-015 — performance objective / objetivo de rendimiento.
+- TV-TERM-016 — preference / preferencia.
+- TV-TERM-023 — candidate transformation / transformación candidata.
+- TV-TERM-024 — accessible transformation / transformación accesible.
+
+The author-approved definitions for TV-TERM-007, 008 and 012–016 are reused without changing their meaning. Their preferred terms remain unchanged. The synonym review remains pending and is not a blocker for using the preferred terms.
+
+### Approved definition adjustments
+
+**TV-TERM-013 — Bottleneck / Cuello de botella**
+
+The bilingual definition has been broadened beyond system performance alone. It now covers a significant limitation of system performance, operational capacity or flow relative to a specified transformation or objective under defined conditions. The distinction remains explicit: not every constraint is a bottleneck, and low performance of an isolated element is not sufficient without examining its effect on the whole.
+
+**TV-TERM-023 — Candidate transformation / Transformación candidata**
+
+The Spanish and English glossary entries have been aligned with the complete central terminology definition: a sufficiently concrete description of a possible system change, formulated as an object of analysis to determine feasibility or accessibility. Candidate status does not demonstrate that the system can perform it or that it is available for realisation.
+
+**TV-TERM-024 — Accessible transformation / Transformación accesible**
+
+The Spanish and English glossary entries have been aligned with the complete central terminology definition. The definition explicitly includes the specified system state, contextual conditions, constraints, resources and operating conditions; satisfaction of an explicit accessibility criterion; and availability for realisation. Accessibility remains independent of selection, planning, attempt, execution and subsequent outcomes.
+
+### Persistence and status boundaries
+
+- Both language versions of glossary entries TV-TERM-013, 023 and 024 were updated and re-read after persistence.
+- Central terminology definitions for TV-TERM-013, 023 and 024 were reconciled.
+- The definition review status for TV-TERM-023 and TV-TERM-024 is now `author_approved`; TV-TERM-013 already carried that status.
+- The glossary content `status: draft` is deliberately preserved. Author approval of a definition does not approve the glossary page for publication.
+- `accepted_synonyms.review_status: pending` remains unchanged. Synonym review is a separate activity.
+- No new term IDs were created, and no scientific Core or VALUE methodology definitions were changed.
+- The terms remain analytical definitions; this editorial decision does not constitute scientific validation.
+
+**Chapter 4 terminology disposition:** the nine-term working set is approved for consistent use in the planned Chapter 4 manuscript, subject to the source qualifications already recorded. Final chapter drafting, bilingual manuscript review and publication readiness remain separate gates.
