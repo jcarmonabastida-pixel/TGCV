@@ -440,7 +440,7 @@ For substantive book chapters, editorial review must include a distinct conceptu
 5. **Integrate accepted corrections into both original manuscripts.** Apply agreed changes to the Spanish and English texts, composing each naturally in its own language. Neither language is the translation source of the other.
 6. **Verify the integration.** Re-read the modified passages in both manuscripts; confirm every accepted finding has been addressed; check conceptual equivalence, examples, qualifications, references and terminology. Record intentionally different expression and deferred items.
 7. **Verify repository persistence.** Re-fetch or otherwise inspect the committed files. A review record marked resolved does not prove that the manuscript was updated; manuscript changes are not complete until the canonical files have been verified.
-8. **Continue the editorial workflow.** Once this cycle is complete, the author may make the chapter available as a clearly labelled draft / work in progress. Independent subject-matter review may be invited in parallel or after publication; it is not a general publication prerequisite. Completion of one section's review does not complete the whole chapter.
+8. **Continue the editorial workflow.** Once this cycle is complete, the chapter may be marked internally ready for inclusion in the complete book edition. This does not authorise standalone or partial public chapter publication. The complete Spanish and English editions are released together under §11.6. Independent subject-matter review may be invited but is not a general publication prerequisite. Completion of one section's review does not complete the whole chapter.
 
 The cycle may be iterative: later sections can reveal dependencies that require revisiting earlier findings. Preserve the review history and record superseded decisions rather than erasing their rationale.
 
@@ -473,7 +473,7 @@ Editorial review cannot change scientific status, approve a scientific execution
 
 ### 11.5 Cross-language review
 
-The author checks both versions for equivalent scope, meaning, claims, examples, qualifications, references and terminology, then separately checks that each reads naturally. A bilingual community reviewer may contribute additional feedback, but their participation is optional and must not be represented as having occurred when it has not. If one language is materially less complete, disclose that clearly rather than claiming bilingual completeness.
+The author checks both versions for equivalent scope, meaning, claims, examples, qualifications, references and terminology, then separately checks that each reads naturally. A bilingual community reviewer may contribute additional feedback, but their participation is optional and must not be represented as having occurred when it has not. If one language is materially less complete, record that clearly in the internal readiness record and continue the work; neither language edition is released publicly until the complete Spanish and English books are ready together under §11.6.
 
 ### 11.6 Whole-book readiness and coordinated public release
 
