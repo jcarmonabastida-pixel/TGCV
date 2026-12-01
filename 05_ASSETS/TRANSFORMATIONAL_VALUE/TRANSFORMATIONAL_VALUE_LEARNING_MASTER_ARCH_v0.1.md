@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.2  
+**Version:** 1.3  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -816,3 +816,17 @@ Questions 3–10 remain open. The detailed table of contents is not frozen, and 
 ### Version history
 
 - **v1.2 — 2026-12-01:** Records structural review decisions SR-01 and SR-02 and confirms that questions 3–10 remain open.
+
+
+## 26. Detailed contents structural review — decision SR-03
+
+On 2026-12-01, the owner resolved structural question 3:
+
+- **SR-03 — Part II teaching balance:** teach the VALUE lifecycle phase by phase as the main instructional structure. Explain each phase's purpose, activities, decisions, artefacts and exit criteria. Support this with contextual examples and cross-phase connections, explicitly showing iteration, feedback, return paths and stop/review decisions. Do not let a linear worked case replace or dominate the method explanation.
+- Keep the method transferable beyond the fictional clinic case. The placement and narrative role of the complete case remain open for SR-09; SR-03 does not decide whether it should be a continuous thread, dedicated chapter or appendix.
+
+Structural review status: 3 of 10 questions resolved; questions 4–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.3 — 2026-12-01:** Records owner decision SR-03 and confirms questions 4–10 remain open.
