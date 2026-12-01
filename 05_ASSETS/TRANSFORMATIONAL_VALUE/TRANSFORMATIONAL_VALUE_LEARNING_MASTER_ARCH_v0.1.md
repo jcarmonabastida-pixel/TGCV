@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 1.3  
+**Version:** 1.4  
 **Date:** 2026-12-01  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -830,3 +830,17 @@ Structural review status: 3 of 10 questions resolved; questions 4–10 remain op
 ### Version history
 
 - **v1.3 — 2026-12-01:** Records owner decision SR-03 and confirms questions 4–10 remain open.
+
+
+## 27. Detailed contents structural review — decision SR-04
+
+On 2026-12-01, the owner resolved structural question 4:
+
+- **SR-04 — VSM placement:** retain a dedicated chapter in CONNECT as the primary location for explaining the Value System Map. The chapter covers its purpose, scope, elements, relationships, construction, interpretation and limitations. Later phases (DESIGN, DECIDE, ACT and LEARN) refer to and reuse the same model through relevant views; they do not redefine it as separate phase-specific maps.
+- Preserve the canonical architecture: one VSM model with multiple views, not multiple independent maps. Avoid repeating the complete VSM introduction in later chapters.
+
+Structural review status: 4 of 10 questions resolved; questions 5–10 remain open. Source dependencies and content gaps must still be checked after all ten questions are reviewed. The detailed table of contents is not frozen, and no new chapter drafting phase is authorised by this decision.
+
+### Version history
+
+- **v1.4 — 2026-12-01:** Records owner decision SR-04 and confirms questions 5–10 remain open.
