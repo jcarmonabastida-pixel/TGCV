@@ -119,8 +119,7 @@ The two-arm manifest is necessary but not sufficient. Before any scientific exec
 **G1 — Structural first stage**
 - predicate evaluation time satisfies `t_Z ≤ t_P < t_deployment_attempt`; all non-treatment predicate inputs/evidence are frozen pre-Z.
 - `P_tau(0)=FALSE` and `P_tau(1)=TRUE` in the primary positive-support world;
-- derived `T_acc(0)
-e T_acc(1)`;
+- derived `T_acc(0) ≠ T_acc(1)`;
 - the mapping is deterministic, independently recomputed, versioned and evidence-backed;
 - no installation/receipt/activation/runtime/outcome data are read.
 
