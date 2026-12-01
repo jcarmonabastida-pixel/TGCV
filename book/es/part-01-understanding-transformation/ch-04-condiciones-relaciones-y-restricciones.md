@@ -120,7 +120,7 @@ Para cada dependencia conviene determinar:
 4. **Consecuencia de su ausencia:** qué parte del criterio de accesibilidad dejaría de satisfacerse si no estuviera disponible.
 5. **Alternativas:** si puede sustituirse, evitarse o proporcionarse mediante otra configuración o procedimiento.
 
-Una dependencia no es necesariamente un bloqueo ni una condición necesaria en todos los casos. Su carácter indispensable solo puede justificarse después de examinar las alternativas dentro del alcance declarado. Tampoco basta con dibujar una conexión entre dos componentes: hay que especificar qué se intercambia o aporta, en qué condiciones y por qué esa contribución importa para la transformación.
+Una dependencia no es necesariamente un bloqueo ni una condición necesaria en todos los casos. La definición canónica del término se mantiene en el glosario; aquí se analiza su papel en el caso concreto. [TV-TERM-008] Su carácter indispensable solo puede justificarse después de examinar las alternativas dentro del alcance declarado. Tampoco basta con dibujar una conexión entre dos componentes: hay que especificar qué se intercambia o aporta, en qué condiciones y por qué esa contribución importa para la transformación.
 
 ### Ejemplo: inspección remota de un tramo de tubería
 
