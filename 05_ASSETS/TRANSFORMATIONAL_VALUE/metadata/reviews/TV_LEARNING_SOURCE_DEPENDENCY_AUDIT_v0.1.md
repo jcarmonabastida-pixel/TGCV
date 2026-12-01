@@ -144,3 +144,12 @@ The approved next operation has been completed as a working editorial record: [T
 The map preserves the current Core boundary: no primitive `R`, no universal relational taxonomy, and no causal inference from accessibility to trajectories or value. It reuses TV-REF-008/009 and TV-DIA-002 only within their evidenced scope. Exact handbook passages and targeted sources for social/organisational/institutional relations, information conditions and complementarity remain to be verified.
 
 **Status:** Chapter 4 has a section-level working source map, but remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. No manuscript, Core, TOC, glossary, diagram or scientific record was modified.
+
+
+## 10. Chapter 4 targeted source-gap research
+
+The investigation is recorded in [TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md](TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md). Four sources have been registered as TV-REF-010–013 and added to the existing TV-BM-06 references entry.
+
+The findings narrow, but do not eliminate, the Chapter 4 gaps: structured data quality is supported but broader knowledge conditions remain open; organizational/interorganizational arrangements are supported within scope but not a universal social/institutional taxonomy; complementarity is supported as a cautious external concept but not as a universal or TGCV-specific law.
+
+**Status:** Chapter 4 remains **PARTIAL SOURCE COVERAGE — NOT READY FOR DRAFTING**. No manuscript, Core, TOC or glossary amendment was made.
