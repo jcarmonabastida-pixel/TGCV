@@ -68,16 +68,6 @@ function normalizeMathDelimiters(markdown) {
   }).join("");
 }
 
-function addDraftFlag(markdown, title = "Preview resource") {
-  if (/^draft:\s*true\s*$/m.test(markdown)) return markdown;
-  const frontMatter = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);
-  if (frontMatter) {
-    const updatedFrontMatter = frontMatter[0].replace(/\r?\n---\r?\n$/, "\ndraft: true\n---\n");
-    return updatedFrontMatter + markdown.slice(frontMatter[0].length);
-  }
-  return '---\ntitle: "' + title.replaceAll('"', "") + '"\ndraft: true\n---\n\n' + markdown;
-}
-
 function escapeAttribute(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
@@ -129,7 +119,7 @@ async function copyLinkedMarkdown(chapter, targetPath, fragment = "") {
   await mkdir(dirname(outputPath), { recursive: true });
   const sourcePath = resolve(contentRoot, targetPath);
   let linked = await readFile(sourcePath, "utf8");
-  linked = addDraftFlag(normalizeMathDelimiters(linked), basename(targetPath).replace(/\.md$/, ""));
+  linked = normalizeMathDelimiters(linked);
   if (normalized === "assets/diagrams/TV-DIA-002/README.md") {
     linked = linked.replaceAll("source/system-relationships-water-network.es.mmd", "/diagrams/es/TV-DIA-002-desktop.mmd");
     linked = linked.replaceAll("source/system-relationships-water-network.en.mmd", "/diagrams/en/TV-DIA-002-desktop.mmd");
@@ -165,7 +155,7 @@ await mkdir(outputRoot, { recursive: true });
 
 for (const chapter of chapters) {
   const source = await readFile(resolve(contentRoot, chapter.source), "utf8");
-  let markdown = addDraftFlag(normalizeMathDelimiters(source));
+  let markdown = normalizeMathDelimiters(source);
   markdown = await rewriteChapterLinks(markdown, chapter);
   const frontMatter = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);
   if (!frontMatter) throw new Error("Missing front matter in " + chapter.source);
