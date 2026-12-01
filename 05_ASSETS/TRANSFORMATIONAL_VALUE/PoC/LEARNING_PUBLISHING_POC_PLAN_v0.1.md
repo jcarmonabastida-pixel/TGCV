@@ -50,6 +50,15 @@ Existing diagram sources:
 - TV-DIA-001: accessible transformation-space sequence, Spanish and English;
 - TV-DIA-002: water-supply network relationships, Spanish and English.
 
+| Diagram source | Blob SHA |
+|---|---|
+| TV-DIA-001 — ES | 8e42c3e3aa6ab94001d3b4f647339f95f433f630 |
+| TV-DIA-001 — EN | 19c3fb4374abadc1334c4f498e20f0d4600f9a41 |
+| TV-DIA-002 — ES | f487d1df35b846843a85c8a5ad5ecc84a9726121 |
+| TV-DIA-002 — EN | 7b3819de59e5b260ff37a1c76b2063d2835c7fdd |
+
+The content registry blob recovered for the initial source inventory was `76a19267a0745d42da7dffae46f64ae8549104f3`. Re-fetch the registry and diagram source identities at execution time and pin the resulting source commit; the values above are preparation-time provenance, not a substitute for a commit-pinned build.
+
 Diagram placement in the preview:
 - Chapter 1: TV-DIA-002;
 - Chapter 2: no diagram is added;
