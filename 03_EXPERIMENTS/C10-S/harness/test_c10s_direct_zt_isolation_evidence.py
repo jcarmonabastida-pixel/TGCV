@@ -20,6 +20,12 @@ def artifact(ref, kind, subject, *, claims, members=(), opportunity=None, resour
     raw=json.dumps(doc,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
     return ref,raw,hashlib.sha256(raw).hexdigest()
 
+def resign(doc):
+    payload=dict(doc); payload.pop("signature_hmac_sha256",None)
+    canonical=json.dumps(payload,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
+    payload["signature_hmac_sha256"]=hmac.new(TEST_ISSUER_HMAC_KEY,canonical,hashlib.sha256).hexdigest()
+    return json.dumps(payload,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
+
 class DirectZTIsolationEvidenceTests(unittest.TestCase):
     def fixture(self):
         evidence, clusters = {}, []
@@ -83,7 +89,7 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
 
     def test_expired_evidence_fails(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C1"])
-        doc["valid_until"]="2026-11-30T00:00:00Z"; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        doc["valid_until"]="2026-11-30T00:00:00Z"; raw=resign(doc)
         evidence["MEMBERSHIP:C1"]=raw
         cluster=replace(roster.clusters[0],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
         roster=replace(roster,clusters=(cluster,roster.clusters[1]))
@@ -91,7 +97,7 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
 
     def test_cross_cluster_shared_resource_fails(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C2"])
-        doc["resource_ids"].append("QUEUE:C1"); raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        doc["resource_ids"].append("QUEUE:C1"); raw=resign(doc)
         evidence["MEMBERSHIP:C2"]=raw
         cluster=replace(roster.clusters[1],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
         roster=replace(roster,clusters=(roster.clusters[0],cluster))
@@ -99,7 +105,7 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
 
     def test_membership_must_match_exact_roster(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["MEMBERSHIP:C1"])
-        doc["service_unit_ids"]=["U1"]; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        doc["service_unit_ids"]=["U1"]; raw=resign(doc)
         evidence["MEMBERSHIP:C1"]=raw
         cluster=replace(roster.clusters[0],membership_evidence_sha256=hashlib.sha256(raw).hexdigest())
         roster=replace(roster,clusters=(cluster,roster.clusters[1]))
@@ -108,14 +114,14 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
     def test_cross_cluster_evidence_must_bind_exact_qx_support_digest(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["CROSS-ISOLATION"])
         doc["q_x_support_sha256"]="0"*64
-        raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        raw=resign(doc)
         evidence["CROSS-ISOLATION"]=raw
         roster=replace(roster,cross_cluster_isolation_verification_sha256=hashlib.sha256(raw).hexdigest())
         with self.assertRaises(ContractError): self.verify(roster,evidence)
 
     def test_opportunity_requires_preexistence_and_exclusive_owner_claims(self):
         roster,evidence=self.fixture(); doc=json.loads(evidence["OPPORTUNITY:C1"])
-        doc["claims"]=["OWNER_EXCLUSIVE_TO_CLUSTER"]; raw=json.dumps(doc,sort_keys=True,separators=(",",":")).encode()
+        doc["claims"]=["OWNER_EXCLUSIVE_TO_CLUSTER"]; raw=resign(doc)
         evidence["OPPORTUNITY:C1"]=raw
         cluster=replace(roster.clusters[0],opportunity_evidence_sha256=hashlib.sha256(raw).hexdigest())
         roster=replace(roster,clusters=(cluster,roster.clusters[1]))
