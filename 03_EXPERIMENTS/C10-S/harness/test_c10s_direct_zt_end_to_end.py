@@ -457,7 +457,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             estimate.input_boundary,
             "OBSERVED_CLUSTER_ASSIGNMENT_PLUS_RESTRICTED_QX_WEIGHTED_OUTCOME_MASS_AND_RANGE_ENVELOPE",
         )
-        self.assertEqual(estimate.variance_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
+        self.assertEqual(estimate.inference_status, "FINITE_SAMPLE_HOEFFDING_95_CI")
         self.assertEqual(estimate.inference_method, "HOEFFDING_TWO_SIDED_FINITE_SAMPLE")
         self.assertLessEqual(estimate.ci_lower, estimate.theta_t_hat)
         self.assertGreaterEqual(estimate.ci_upper, estimate.theta_t_hat)
