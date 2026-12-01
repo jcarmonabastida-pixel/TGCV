@@ -3,7 +3,7 @@
 **Status:** READ-ONLY SOURCE-COMPATIBILITY DESIGN — PROPOSED SCHEMA; NOT FROZEN / NOT APPROVED FOR IMPLEMENTATION  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
-**Canonical governance:** main README re-read; RMA v3.38; Evidence→Claim Matrix v1.47; traceability v3.38; STATUS 2026-11-06.  
+**Canonical governance:** main README re-read; RMA v3.38; Evidence→Claim Matrix v1.47; traceability v3.38; STATUS 2026-11-06. **Reused C10-S decisions:** DEC-C10-095…103; Gate 128; Gate 131; Gate 154.  
 **Reviewed branch sources:** TAU structural specification; TAU-FOCAL functional specification; Pτ semantic closure review; minimal-reuse crosswalk; source compatibility audits; `c10s_synthetic_components.py`, `c10s_functional_history.py`, `c10s_world_pipeline.py`.  
 **Execution boundary:** no code, tests, DGP/data, assignments, calibration, seed/roster, workflow dispatch or scientific execution changed/run. No main/RMA/Matrix/traceability/STATUS write.
 
@@ -38,6 +38,32 @@ Required uniqueness key:
 `(world_id, world_version, dgp_id, dgp_version, unit_id, baseline_history_ref, intervention_id, intervention_version, z_t, r_common_fingerprint)`.
 
 The two potential records for one unit/history must share baseline history, q_X membership, invariant structural inputs and common-R fingerprint; only the assigned slot-entitlement condition differs in the structural intervention pair.
+
+### 2.1.1 Baseline Need_preZ purpose record — separate from causal treatment
+
+If the direct-Z_T design retains the C10-S B1/UE Value interpretation, preserve the DEC-C10-095 semantics with new direct-experiment identities. This record is fixed at baseline t−1 before assignment and is not part of `P_tau).
+
+| Field | Proposed type | Meaning / access |
+|---|---|---|
+| `b1_ue_service_binding_ref` | immutable reference | Exact B1–UE–service binding |
+| `need_stipulation_id/version` | non-empty string | Explicit, versioned baseline objective stipulation |
+| `need_stipulation_time` | governed timestamp | t−1, before Z_T at t0 |
+| `need_truth_state` | enum `1/0/?` | Reserved truth derived deterministically from the stipulation; Evaluator/truth custodian only |
+| `need_truth_basis_ref` | immutable reference | Reserved provenance of truth; never exposed to Analyzer/E1/E2 |
+| `need_observation_opportunity_ref` | immutable reference | Separate observable S7 opportunity under DEC-C10-098 |
+| `need_observed_state` | enum `1/0/?` | Separate E1/E2 adjudication output; not truth |
+| `need_evidence_coverage` | enum `NONE/PARTIAL/COMPLETE` | Separate source-opportunity coverage under DEC-C10-097 |
+| `need_truth_digest`, `need_observation_digest` | SHA-256 | Separate integrity digests |
+
+Rules:
+- explicit inclusion → truth=1; explicit focal exclusion within a closed B1–service scope → truth=0; explicit semantic indeterminacy → truth=?;
+- omitted/missing/corrupt/misbinding stipulation is an integrity/materialization block, not truth=0 or truth=?;
+- no stochastic Need generator and no derivation from configuration, ENABLED/PROFILE, Z_T, C_deploy_slot, T_acc, Reach, trajectory, installation, requests, outcomes or Value;
+- truth and truth_basis remain reserved; observable evidence is generated separately; absence/loss/non-emission is never observed=0;
+- Need_preZ is not a treatment, P_tau input, assignment covariate, causal eligibility criterion, ITT filter or post-treatment adjustment;
+- DEC-C10-096's Need validation census is not automatically the causal target population;
+- do not reuse historical B1/UE roster, Need truth, S7 source or theta_A identities in the new direct-Z_T DGP;
+- exact mapping from per-unit Need truth to the value-relevance interpretation of V_CONT remains open and blocks an unqualified Value-attribution claim.
 
 ### 2.2 Frozen transformation card (invariant across arms)
 
@@ -198,7 +224,7 @@ Reuse the existing B1 contract unchanged; add the direct-Z_T causal input and ev
 
 The service-enabled process remains independent and common across paired potential arms. The controller reads it; it does not set it. Admission behavior changes only from actual policy/controller evaluation events. Assignment, P_tau, installation or activation alone must never set B1-compliant state. Failures, delay, policy error, stale configuration, rollback and adverse outcomes remain possible under an ex-ante mechanism.
 
-The current `FunctionalState` fields and `EventHistory` schema, `EventHistoryGenerationSpec`/`generate_event_history`, `IntervalGrid` and `adjudicate_intervals` are reusable as typed state/history/scoring contracts. The current `FunctionalHistoryRule` and D2/g_A truth evaluators are not direct-Z_T mechanisms/evaluators.
+The current `FunctionalState` fields and `EventHistory` schema, `EventHistoryGenerationSpec`/`generate_event_history`, `IntervalGrid` and `adjudicate_intervals` are reusable as typed state/history/scoring contracts. Under Gate 154, A_B1/V_CONT temporally adjudicates admission/non-admission behaviour under ENABLED only; PROFILE remains a declarative contract field, but PROFILE exposure is outside the current V_CONT temporal score. The current `FunctionalHistoryRule` and D2/g_A truth evaluators are not direct-Z_T mechanisms/evaluators.
 
 ## 3. Interface map and reuse disposition
 
@@ -236,7 +262,7 @@ This is the notation used by the existing direct-intervention assignment contrac
 
 Reach and trajectory contrasts are mechanism diagnostics, not a mediation decomposition. A positive V_CONT contrast does not prove that the effect travelled through Reach/trajectory; a null V_CONT contrast despite a T_acc/Reach first stage is an admissible and informative result.
 
-Value→V_CONT→B1 remains the accepted bounded synthetic outcome mapping; the claim is limited to that V_CONT dimension and must not be generalized to all TGCV Value.
+Value→V_CONT→B1 remains the accepted bounded synthetic outcome mapping, narrowed by Gate 154 to admission-behaviour continuity; PROFILE exposure is outside the current temporal score. Need_preZ truth must be preserved separately per B1/UE, but its value-relevance role remains unresolved. The claim is limited to the V_CONT dimension and must not be generalized to all TGCV Value.
 
 ## 5. Open items and blocking decisions
 
