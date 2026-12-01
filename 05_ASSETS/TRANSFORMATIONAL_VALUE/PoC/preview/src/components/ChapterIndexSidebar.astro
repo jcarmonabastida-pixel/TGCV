@@ -1,0 +1,66 @@
+---
+import DefaultSidebar from "@astrojs/starlight/components/Sidebar.astro";
+
+const route = Astro.locals.starlightRoute;
+const chapterMatch = Astro.url.pathname.match(/\\/chapter-(\\d{2})\\/?$/);
+const chapterNumber = chapterMatch ? Number(chapterMatch[1]) : null;
+const sectionHeadings = chapterNumber
+  ? route.headings.filter(({ depth, text }) =>
+      depth === 2 && new RegExp("^" + chapterNumber + "\\\\.\\\\d+\\\\.").test(text.trim())
+    )
+  : [];
+const chapterTitle = route.entry.data.title;
+const chapterLabel = chapterNumber ? chapterNumber + ". " + chapterTitle : "";
+const indexLabel = route.lang === "es" ? "Índice del capítulo" : "Chapter contents";
+---
+
+<DefaultSidebar />
+
+{sectionHeadings.length > 0 && (
+  <nav class="chapter-index" aria-label={indexLabel}>
+    <h2>{chapterLabel}</h2>
+    <ul>
+      {sectionHeadings.map((heading) => (
+        <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .chapter-index {
+    margin-block: 1.25rem;
+    padding-inline: var(--sl-sidebar-pad-x);
+  }
+
+  .chapter-index h2 {
+    margin: 0 0 0.65rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 650;
+  }
+
+  .chapter-index ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chapter-index li {
+    margin: 0;
+  }
+
+  .chapter-index a {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.25rem;
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-xs);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .chapter-index a:hover {
+    color: var(--sl-color-text-accent);
+    background: var(--sl-color-gray-6);
+  }
+</style>
