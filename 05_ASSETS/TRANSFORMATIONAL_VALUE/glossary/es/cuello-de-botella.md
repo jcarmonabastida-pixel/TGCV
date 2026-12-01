@@ -5,7 +5,7 @@ title: "Cuello de botella"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-28
 updated: 2026-11-28
 authors: []
@@ -23,13 +23,13 @@ license: null
 
 ## Definición
 
-Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
+Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento, la capacidad operativa o el flujo del sistema respecto a una transformación u objetivo especificado, bajo unas condiciones determinadas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
 ## Distinción y uso
 
 - Un cuello de botella se identifica en relación con un resultado y unas condiciones determinados; no es una propiedad absoluta de un elemento.
-- No toda restricción es un cuello de botella: para serlo, su limitación debe restringir de manera significativa el rendimiento del sistema respecto del resultado considerado.
-- No basta con que un elemento tenga un rendimiento bajo; debe examinarse cómo su limitación afecta al rendimiento del conjunto.
+- No toda restricción es un cuello de botella: para serlo, su limitación debe restringir de manera significativa el rendimiento, la capacidad operativa o el flujo del sistema respecto de la transformación u objetivo considerado.
+- No basta con que un elemento tenga un rendimiento bajo; debe examinarse cómo su limitación afecta al funcionamiento, la capacidad operativa o el flujo del conjunto respecto de la transformación u objetivo considerado.
 - Su localización puede cambiar cuando se modifican las capacidades, la configuración o las condiciones de funcionamiento del sistema.
 - Una mejora local puede aliviar un cuello de botella y hacer que otra limitación pase a ser la dominante.
 
