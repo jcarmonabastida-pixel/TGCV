@@ -31,10 +31,10 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         self.assertTrue(all(abs(row.mass - 1 / 16) < 1e-12 for row in self.plan.world.q_x))
         self.assertTrue(self.plan.world.dgp_id.startswith("C10S-DIRECT-ZT-CALIBRATION-DGP"))
         self.assertEqual(self.plan.source_configuration.source_world_dgp_id, self.plan.world.dgp_id)
-        self.assertEqual(len(self.plan.source_configuration.opportunities), 16)
+        self.assertEqual(len(self.plan.source_configuration.opportunities), 4)
         self.assertEqual(
             len({row.opportunity_id for row in self.plan.source_configuration.opportunities}),
-            16,
+            4,
         )
 
     def test_factorial_support_and_statistical_preflight_use_source_derived_clusters(self):
@@ -58,8 +58,8 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
             interference_cluster_id_by_unit={unit_id: f"CLUSTER::{unit_id}" for unit_id in unit_ids},
         )
         self.assertEqual(preflight.unit_count, 16)
-        self.assertEqual(preflight.cluster_count, 16)
-        self.assertAlmostEqual(preflight.effective_cluster_count, 16.0)
+        self.assertEqual(preflight.cluster_count, 4)
+        self.assertAlmostEqual(preflight.effective_cluster_count, 4.0)
 
     def test_all_27_scenarios_are_parameter_plans_and_native_chain_runs(self):
         one_factor = build_direct_zt_probability_sensitivity_grid(self.plan)
@@ -68,7 +68,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         self.assertEqual(len(boundaries), 8)
         self.assertEqual(len({row.scenario_id for row in one_factor + boundaries}), 27)
         run = run_direct_zt_potential_chain(self.plan)
-        self.assertEqual(len(run.roster_build.roster.clusters), 16)
+        self.assertEqual(len(run.roster_build.roster.clusters), 4)
         self.assertEqual(len(run.accessibility_pairs_by_cluster), 16)
         self.assertEqual(len(run.structural_potentials), 32)
         self.assertEqual(len(run.reach_potentials), 32)
@@ -96,7 +96,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
 
     def test_calibration_plan_is_bounded_and_confirmatory_scope_is_absent(self):
         plan = default_calibration_design_plan()
-        self.assertEqual(plan.population_sizes, (16, 64, 256, 740, 2952))
+        self.assertEqual(plan.population_sizes, (16, 64, 256, 744, 11808))
         self.assertEqual(plan.assignment_replicates_per_cell, 100)
         self.assertEqual(plan.maximum_wall_minutes, 180)
         self.assertEqual(plan.maximum_parallel_jobs, 1)
