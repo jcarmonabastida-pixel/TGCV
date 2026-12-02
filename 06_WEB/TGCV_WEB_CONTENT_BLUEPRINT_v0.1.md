@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 5.0
-**Date:** 2026-12-01  
+**Version:** 5.1
+**Date:** 2026-12-02  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.2; Information Architecture v3.9; Learning Experience v0.2; Learning Publishing Contract v0.1; Home Experience v1.9; Home Copy v1.7; Explore Experience v1.2; Explore Copy v1.1; Research Experience v0.9; Research Copy v0.9; Systems Engineering Experience v0.2; Systems Engineering Copy v0.2; Transformational Intelligence Experience v0.1; Transformational Intelligence Copy v0.2; Value Construction Experience v0.3; Value Construction Copy v0.3; Labs & Applications Experience v0.8; Labs & Applications Copy v0.8; About Experience v0.3; About Copy v0.3.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v4.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -978,3 +978,66 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 ### v5.0 — 2026-12-01
 - Corrects the first-release navigation order so Learning is immediately after Explore and before Research, matching the Information Architecture.
 - Synchronises Learning reader-experience and publishing-contract references.
+
+---
+
+## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
+
+**Authority:** current visitor-facing page system is defined by Information Architecture v4.0, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+
+### 20.1 Current page inventory
+
+| Destination | Spanish | English | Page type | Visitor purpose |
+|---|---|---|---|---|
+| Home | Inicio | Home | Astrowind; Hero component | Understand TGCV, why it exists and where to go |
+| 1 | Explora | Explore | Short Astrowind landing + Astrolight detail page(s) | Discover the core idea |
+| 2 | Investiga | Investigate | Short Astrowind landing + Astrolight research pages | Inspect research, evidence and open questions |
+| 3 | Aprende | Learn | Astrowind landing with dropdown and three sections | Build knowledge |
+| 3A | Fundamentos | Foundations | Astrolight detail pages | Understand the four complementary concepts |
+| 3B | Cursos y guías | Courses & Guides | Astrolight book/guide pages | Read Valor Transformacional / Transformational Value |
+| 3C | Lecturas (working label) | Readings (working label) | Blog-style archive + Astrolight articles | Follow ongoing exploration and publications |
+| 4 | Experimenta | Experiment | Astrowind landing with Astro islands | Inspect laboratories and application contexts |
+| 4A | Laboratorios | Labs | Astro islands/cards + Astrolight usage guides | Try or inspect demos and prototypes |
+| 4B | Aplicaciones | Applications | Concise overview + detailed Astrolight pages as needed | Explore candidate contexts and broader opportunities |
+| 5 | Conecta | Connect | Astrowind landing + contact form when operational | Find participation routes and contact TGCV |
+
+### 20.2 Home content brief
+
+The new Home is shorter and more executive than the former specification. It contains, in order: Hero/tagline; Why TGCV and the explicit research gap; four ecosystem concepts in their correct categories; a short playground preview (format OPEN and public-release gated); candidate application contexts; concise invitations to the five destinations; global footer.
+
+The current working tagline is recorded in IA Section 29.3 and remains subject to bilingual copy review. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
+
+### 20.3 Landing/detail-page content model
+
+Explora and Investiga landing pages must be short, question-led and designed to invite a next action rather than reproduce the complete former pages. Detailed explanations, diagrams, methods, evidence and publications move to Astrolight pages, with Markdown as the maintainable content source.
+
+Investiga has two distinct actions: detailed research content and participation in research. The latter routes to an Astrolight contribution guide listing genuinely open research topics, evidence gaps, contribution types and submission expectations.
+
+### 20.4 Learn content model
+
+Learn has three sections:
+1. **Foundations:** Systems Thinking, Systems Engineering, Transformational Intelligence and Value Construction, presented as four complementary but categorically distinct blocks or a learning route.
+2. **Courses & Guides:** initially the didactic book Valor Transformacional / Transformational Value, linked to its complete Astrolight reading experience. Reuse the existing whole-book bilingual publishing contract.
+3. **Readings:** a continuing blog-style stream of explanatory articles, exploration and updates. The final public label remains open.
+
+### 20.5 Experiment content model
+
+Experiment has two sections:
+- **Labs:** Astro island components for named demonstrators, playgrounds and prototypes. Each includes a concise description, truthful maturity/availability label and an Astrolight User Guide.
+- **Applications:** a short introduction to current exploratory contexts, additional candidate contexts and broader opportunity areas. Do not conflate an existing demonstrator with a candidate application or a broad opportunity family.
+
+Approved proper names remain unchanged in both languages. In particular, TGCV Full Chain Demo, TGCV Cross Domain Demo, TGCV Playground, Value Explorer and ValueLabOS Preview are not translated. Proposed experiences must not be represented as operational tools.
+
+### 20.6 Connect content model
+
+Connect presents genuine ways to join or contribute to the programme and provides a direct contact form as the target experience. The form must not be activated until its monitored destination, processing, privacy, security and response process are real. The global footer retains a quick Contact link. No provisional email, placeholder form or fictitious community is permitted.
+
+### 20.7 Archive and reuse
+
+Frozen snapshots of the previous visitor-facing Experience and Copy documents are stored under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Their content remains reusable after editorial reconciliation; their former page structure and navigation are not current authority. Evidence notes and the Learning Publishing Contract remain supporting assets.
+
+### v5.1 — 2026-12-02
+- Aligns the Content Blueprint with Information Architecture v4.0 and the five action-oriented destinations.
+- Replaces the former nine-destination content inventory with the new Home, landing/detail, Learn, Experiment and Connect content model.
+- Records the page-template split, contribution-guide route, Astro-island laboratories, bilingual book and blog-style reading stream.
+- Defines archive and reuse rules without changing scientific or publication status.

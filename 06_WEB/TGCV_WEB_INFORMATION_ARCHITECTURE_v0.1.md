@@ -1,7 +1,7 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 3.9  
-**Date:** 2026-12-01  
+**Version:** 4.0  
+**Date:** 2026-12-02  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
 **Branch:** `strategy/tgcv-web-master`  
@@ -10,7 +10,7 @@
 
 ---
 
-> **Current editorial authority (2026-11-24):** the approved decision-lock section at the end of this document is authoritative for the first public web release. It supersedes any earlier working text that conflicts with the approved audience, identity architecture, Home narrative, software-migration illustration, first-release navigation, Spanish/English requirement or non-blocking Efecto Ajá status. Earlier material is retained as design history until the next full editorial rewrite; it must not be treated as current instruction where it conflicts with the decision lock.
+> **Current information-architecture authority (2026-12-02):** Section 29 defines the current working direction: five action-oriented destinations in Spanish and English, a shorter Home, concise Astrowind entry pages, Astrolight detail pages, and the Learn / Experiment / Connect page systems. Sections 0–28 preserve the previous architecture and decision history. Where they conflict with Section 29 on navigation, page roles, page hierarchy or visitor journeys, Section 29 supersedes them. Their compatible scientific, evidence, naming, licensing and publication constraints remain reusable.
 
 ## 0. Executive decision
 
@@ -952,3 +952,170 @@ The reader experience is governed by `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.m
 
 ### v3.9 — 2026-12-01
 - Adds the Learning Publishing and Release Contract as the detailed source-to-publication and whole-book release authority.
+
+---
+
+## 29. Superseding information architecture — five action-oriented destinations (2026-12-02)
+
+**Decision status:** USER-DIRECTED WORKING ARCHITECTURE — CURRENT AUTHORITY  
+**Scope:** Navigation, page hierarchy, visitor journeys, page templates and content routing.  
+**Authority boundary:** This changes the website architecture only. It does not change TGCV scientific governance, research status, evidence, execution authorization, asset rights or publication permissions.
+
+### 29.1 Five-action navigation
+
+Replace the previous multi-destination navigation with five distinct visitor actions. Do not retain the old menu as a parallel primary navigation.
+
+| Spanish | English | Visitor intention |
+|---|---|---|
+| **Explora** | **Explore** | Discover the central idea and understand the TGCV proposition |
+| **Investiga** | **Investigate** | Examine the research programme, methods, evidence and open questions |
+| **Aprende ▾** | **Learn ▾** | Build knowledge through foundations, the book/guides and ongoing reading |
+| **Experimenta** | **Experiment** | Inspect demonstrators, playgrounds and laboratories; explore application contexts |
+| **Conecta** | **Connect** | Find ways to contribute, join programme activities and contact TGCV |
+
+The Learn menu item opens its landing page. Its dropdown exposes three in-page destinations: Fundamentos / Foundations, Cursos y guías / Courses & Guides, and Lecturas / Readings. The three sections are also visible on the Learn landing page. The reading area uses a blog-style chronological format. Its final label (Lecturas, Publicaciones or Blog / Readings, Publications or Blog) remains an editorial decision for the copy pass.
+
+### 29.2 Page-template system
+
+- **Astrowind pages:** concise, action-oriented entry pages with short sections and prominent next actions. Home uses the Astrowind Hero component. Explora/Explore and Investiga/Investigate are deliberately short, low-friction landing pages.
+- **Astrolight pages:** long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Astrolight page template.
+
+This is an information/content architecture decision. It does not itself authorise implementation, public release or any interaction beyond what is specified here.
+
+### 29.3 Home — short executive entry point
+
+**Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
+
+**Working tagline for bilingual copy development (not final approved copy):**
+- ES: *Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
+- EN: *Understanding how systems' possibilities change—and what value they may open.*
+
+**Required sequence:**
+1. **Hero:** TGCV name, concise tagline and one short explanatory sentence. Use the Astrowind Hero component.
+2. **Why TGCV?** State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
+3. **Ecosystem concepts:** introduce briefly, in Spanish on the Spanish page and English on the English page:
+   - pensamiento sistémico / systems thinking — a perspective for understanding systems, boundaries, relations and context;
+   - ingeniería de sistemas / systems engineering — an established engineering discipline and practice;
+   - inteligencia transformacional / transformational intelligence — a developing integrative capability concept, not generally validated;
+   - construcción de valor / value construction — an applied complementary framework, not a proven causal consequence of TGCV.
+   Explain their different natures; do not present them as four equivalent disciplines or departments.
+4. **Short playground preview:** a small guided experience based on the bounded synthetic Direct ZT work may be explored. The choice between a static image, animated GIF and interactive component remains OPEN. Before public use, verify the exact asset, reproducibility, rights, scientific status and publication permission. Calibration/execution authorization is not publication or public-demo authorization. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
+5. **Application contexts:** introduce selected areas where TGCV may offer a different perspective, including AI agents/tools/permissions; digital twins and predictive maintenance; and energy, mobility and vehicle/grid coordination (EV–Grid). Label them as exploratory contexts or hypotheses, not validated applications or proven value opportunities.
+6. **Five action invitations:** one short description per primary destination, stating what visitors will find and what they can do there.
+7. **Global footer:** include the footer structure defined in Section 26 and retain the quick Contact link.
+
+Home must be materially shorter and more executive than the previous Home specification. Detailed conceptual narrative belongs in Explora, Investiga or Astrolight pages.
+
+### 29.4 Explora / Explore
+
+**Role:** create curiosity and explain the core idea at a glance, without requiring prior knowledge.
+
+- Use a concise Astrowind landing page with a small number of high-value questions, concepts and messages distilled from the former Explore Experience and Copy.
+- Keep scrolling short. Prioritise the system, candidate versus accessible transformations, conditions that change accessibility, and the distinction between accessibility, execution, outcome and value.
+- Use the existing software-migration illustration only as a bounded explanatory example, not as an empirical case.
+- End with a clear “Aprende más” / “Learn more” or “Descubre más” / “Discover more” action.
+- The action opens an Astrolight detail page or a small set of related Astrolight pages with the full conceptual explanation, diagrams and Markdown-managed content.
+
+### 29.5 Investiga / Investigate
+
+**Role:** make the research programme, evidence discipline and open questions visible, then invite meaningful participation.
+
+- Use a concise Astrowind landing page derived from the former Research Experience and Copy.
+- Surface the research question, method, selected evidence, limitations and most important open questions. Do not reproduce the full evidence catalogue on the landing page.
+- A primary “Investiga más” / “Explore the research” action opens detailed Astrolight research pages for longer Markdown content, evidence summaries, methods and publications.
+- A distinct second action, “Participa en la investigación” / “Contribute to the research”, opens an Astrolight contribution-guide page explaining genuinely open research areas, questions and evidence gaps, useful contribution types, expected standards and how to propose or submit work.
+- Maintain the guide against the current research state. Do not present resolved questions as open or imply a formal community/contribution process is operational before the route and review process exist.
+
+### 29.6 Aprende / Learn
+
+**Role:** provide an accessible knowledge path from core concepts to deeper study and continuing publications.
+
+The landing page has three sections:
+
+**A. Fundamentos / Foundations**
+
+Introduce four complementary perspectives, disciplines or concepts in TGCV context:
+1. Pensamiento sistémico / Systems Thinking.
+2. Ingeniería de sistemas / Systems Engineering.
+3. Inteligencia transformacional / Transformational Intelligence.
+4. Construcción de valor / Value Construction.
+
+Present them as a four-part route or four clear blocks. Explain their distinct roles: perspective, established discipline, developing capability concept and complementary applied framework. Do not imply that Value Construction is a proven derivation of TGCV or that Transformational Intelligence is a validated discipline. “Aprende más” / “Learn more” opens Astrolight detail pages with the full concepts.
+
+**B. Cursos y guías / Courses & Guides**
+
+The initial resource is the didactic book **Valor Transformacional** (English edition: **Transformational Value**). Include its title and a concise introduction. “Lee más” / “Read more” opens the complete book in its Astrolight reading experience. Reuse the existing Learning publishing contract for source traceability, bilingual completeness, accessibility and whole-book release controls. Release the complete Spanish and English editions together; do not publish partial chapters as a public book.
+
+**C. Lecturas / Readings**
+
+A continuing editorial stream for explanatory articles, exploration, updates and publications. The destination is a blog-style reading page with dated entries, topics and links to longer Astrolight articles or original publications. Final public label remains OPEN.
+
+### 29.7 Experimenta / Experiment
+
+**Role:** let visitors inspect practical work and explore where the perspective may be useful.
+
+The landing page contains two sections:
+
+**A. Laboratorios / Labs**
+
+Use Astro island components/cards for demonstrators, playgrounds and prototypes. Each item includes:
+- approved public name, preserved exactly in both languages;
+- concise description of purpose and what can be inspected or tried;
+- explicit maturity/availability status;
+- “Guía de uso” / “User guide” action opening an Astrolight usage page;
+- assumptions, limits and provenance appropriate to its maturity.
+
+Reuse compatible material, including TGCV Full Chain Demo, TGCV Cross Domain Demo, TGCV Playground, Value Explorer and ValueLabOS Preview. Do not imply a proposed experience is an operational tool. Preserve the distinction between an existing prototype, a synthetic demonstrator, a proposal and an available interactive playground. Keep EV–Grid as recognised domain terminology. Do not expose internal codenames.
+
+**B. Aplicaciones / Applications**
+
+Briefly present contexts currently being explored, additional contexts worth investigating, and broader system domains in which visitors may discover potential opportunities. Clearly distinguish active demonstrators, exploratory Application-Fit contexts and broad opportunity areas. Presence on the page is not evidence of fit, effectiveness or value creation. Invite visitors to identify other problems worth exploring without implying that this invitation is already a formal intake or assessment service.
+
+### 29.8 Conecta / Connect
+
+**Role:** make routes for joining or contributing to the programme clear and provide a direct way to write to TGCV.
+
+Present the ways to participate or contribute first (including the research contribution guide linked from Investiga), followed immediately below or alongside by a direct contact form.
+
+The form is part of the target architecture, not permission to publish a non-operational form. Before activation, establish a real monitored destination, processing responsibilities, privacy information, secure handling and a functioning submission/response process. Do not fabricate an address, backend or active community. Participation language must not imply a staffed institute, established membership scheme or events programme unless these exist.
+
+Retain a quick **Contact** link in the global footer for visitors who expect a conventional contact destination. It may lead to the Connect contact area or a dedicated Contact anchor/page. The footer link does not replace Conecta or imply that an email address is available.
+
+### 29.9 Bilingual and terminology rules
+
+- Maintain equivalent information architecture in Spanish and English, with navigation verbs adapted naturally to each language.
+- On Spanish pages, use Spanish concept names in visitor-facing explanatory copy: **pensamiento sistémico**, **ingeniería de sistemas**, **inteligencia transformacional** and **construcción de valor**. English names may appear only where needed as references, not as unexplained substitutes.
+- Preserve approved proper names exactly in both languages, including **TGCV Full Chain Demo**, **TGCV Cross Domain Demo**, **TGCV Playground**, **Value Explorer**, **ValueLabOS Preview**, **ValueLabOS**, **VALUE**, **Value Discovery Sprint** and **EV–Grid**.
+- Do not expose internal project, experiment, workflow or evaluator identifiers in visitor-facing content unless expressly approved.
+- Keep the distinctions among TGCV, Systems Thinking, Systems Engineering, Transformational Intelligence, VALUE and ValueLabOS. Shorter navigation does not collapse them into one category.
+
+### 29.10 Reuse, archive and transition
+
+The former page specifications and bilingual copy are reusable source material, not current navigation authority. Preserve the previous page-level Experience and Copy documents as frozen snapshots in:
+
+**06_WEB/archive/2026-12-02_pre-five-menu-architecture/**
+
+The archive index identifies original paths and blob identities. Copies preserve the former Home, Explore, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, Learning and About specifications/copy. Do not delete the originals or rewrite their historical content as part of this transition.
+
+The evidence portfolio and individual evidence notes remain supporting research assets; they are not obsolete pages and should be reused selectively in Investiga and its Astrolight detail pages. The Learning Publishing Contract also remains a reusable publishing-control artifact, not a visitor-facing page to be discarded.
+
+New active page-specific Experience and bilingual Copy specifications should be derived from this Section 29, reusing compatible archived content and preserving scientific, naming, evidence, legal and publication constraints. Do not bulk-convert old pages without editorial reconciliation.
+
+### 29.11 Supersession and next design work
+
+Section 29 supersedes Sections 0–28 only where they define a conflicting primary navigation, sitemap, page role, page hierarchy, visitor journey or page-template allocation. Prior content, research constraints, evidence labels, naming rules, Legal & Licensing structure, Learning book controls and other compatible decisions remain available for reuse.
+
+Next content-design sequence:
+1. create the new bilingual Home Experience and Copy;
+2. create concise Explora/Explore and Investiga/Investigate landing experiences and their Astrolight detail-page inventories;
+3. define the Learn landing page and its three content streams;
+4. define Experimenta's laboratory islands, usage-guide destinations and application overview;
+5. define Conecta's participation routes, contribution guide and contact-form publication gate;
+6. reconcile the global footer and bilingual routes across all five pages.
+
+### v4.0 — 2026-12-02
+- Replaces the previous multi-destination navigation with five action-oriented destinations: Explora, Investiga, Aprende, Experimenta and Conecta (Explore, Investigate, Learn, Experiment and Connect).
+- Defines a shorter executive Home, concise Astrowind entry pages and Astrolight long-form detail pages.
+- Defines the three Learn sections, two Experiment sections and Connect participation/contact experience.
+- Preserves previous page specifications and copy as frozen snapshots in a dedicated archive folder.
+- Carries forward scientific, evidence, naming, publication, Contact and Legal & Licensing constraints; no scientific or asset-publication status is changed.
