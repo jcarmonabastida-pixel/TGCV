@@ -15,7 +15,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import resource
 import subprocess
 import sys
 import time
@@ -109,7 +108,6 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
 
     rows_out = []
     scenario_summaries = []
-    resource_samples = []
     for n in plan.population_sizes:
         dgp_id = f"DGP-N{n:06d}-001"
         native = build_native_direct_zt_experiment_plan(
@@ -243,10 +241,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     positive / reps if truth > 0 else
                     negative / reps if truth < 0 else None
                 ),
-                "potential_chain_seconds": potential_elapsed,
             }
             scenario_summaries.append(summary)
-            resource_samples.append(potential_elapsed)
             print(json.dumps({"scenario": scenario.scenario_id, "n": n, "truth": truth,
                               "replicates": reps, "elapsed_s": potential_elapsed}, sort_keys=True),
                   flush=True)
@@ -261,7 +257,6 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     with (out_dir / "direct_zt_calibration_scenarios.json").open("w", encoding="utf-8") as handle:
         json.dump(scenario_summaries, handle, sort_keys=True, indent=2, allow_nan=False)
         handle.write("\n")
-    elapsed = time.monotonic() - started
     manifest = {
         "schema": "TGCV-C10S-DIRECT-ZT-CALIBRATION-RESULT-001",
         "scope": "CALIBRATION_ONLY_NON_CONFIRMATORY",
@@ -275,8 +270,6 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
         "issuer_key_commitment_sha256": hashlib.sha256(issuer_key).hexdigest(),
         "runner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "python": sys.version, "platform": platform.platform(),
-        "elapsed_seconds": elapsed,
-        "max_rss_kb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "result_files": {},
     }
     for name in ("direct_zt_calibration_replicates.csv", "direct_zt_calibration_scenarios.json"):
