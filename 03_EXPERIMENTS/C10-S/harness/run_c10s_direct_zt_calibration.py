@@ -21,6 +21,7 @@ import time
 
 from c10s_direct_zt_calibration_builder import (
     build_native_direct_zt_experiment_plan, default_calibration_design_plan,
+    build_direct_zt_controller_error_effect_curve,
 )
 from c10s_direct_zt_scenario_grid import (
     build_direct_zt_joint_boundary_scenarios,
@@ -71,11 +72,12 @@ def _monitor(experiment):
 def _scenario_set(plan, n):
     grid = build_direct_zt_probability_sensitivity_grid(plan)
     boundaries = build_direct_zt_joint_boundary_scenarios(plan)
+    effect_curve = build_direct_zt_controller_error_effect_curve(plan)
     if n == 16:
-        rows = grid + boundaries
+        rows = grid + boundaries + effect_curve
     else:
         selected = set(default_calibration_design_plan().sample_size_scenario_ids)
-        rows = tuple(row for row in grid + boundaries if row.scenario_id in selected)
+        rows = tuple(row for row in grid + boundaries if row.scenario_id in selected) + effect_curve
     if not rows:
         raise RuntimeError(f"no calibration scenarios selected for N={n}")
     return tuple(rows)
