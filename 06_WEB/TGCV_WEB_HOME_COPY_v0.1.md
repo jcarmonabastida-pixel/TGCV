@@ -1,7 +1,7 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.0  
+**Version:** 2.1  
 **Date:** 2026-12-02  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
 **Parent:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.0  
@@ -62,19 +62,19 @@ No damos por supuesta la respuesta. Que una transformación se vuelva accesible 
 
 TGCV conecta perspectivas, disciplinas y marcos de trabajo distintos. No son cuatro disciplinas equivalentes ni departamentos separados.
 
-**Pensamiento sistémico — Systems Thinking**
+**Pensamiento sistémico**
 
 Una perspectiva para comprender los sistemas, sus límites, relaciones, dependencias, contexto y dinámicas. Ayuda a entender el sistema y las condiciones que influyen en sus posibilidades.
 
-**Ingeniería de sistemas — Systems Engineering**
+**Ingeniería de sistemas**
 
 Una disciplina y práctica de ingeniería para modelar, diseñar, desarrollar, integrar y transformar sistemas. Aporta métodos para intervenir en sistemas complejos y evaluar sus propiedades.
 
-**Inteligencia transformacional — Transformational Intelligence**
+**Inteligencia transformacional**
 
 Un concepto de capacidad integradora en desarrollo, orientado a comprender y razonar sobre las transformaciones de un sistema, los cambios en aquello que está a su alcance y las posibles trayectorias. Su validez general no se considera demostrada.
 
-**Construcción de valor — Value Construction**
+**Construcción de valor**
 
 Un marco aplicado complementario para explorar oportunidades, estructurar alternativas y orientar decisiones, acción y aprendizaje. No es una consecuencia causal demostrada de TGCV ni su eficacia queda validada por la investigación de TGCV.
 
@@ -309,4 +309,4 @@ Legal and licensing links will be activated when their documents and terms are f
 9. **Navigation:** use the five approved action labels. Do not reintroduce the former page names as parallel top-level destinations.
 10. **Footer:** preserve the Legal & Licensing structure in IA §26; no candidate licence is represented as adopted merely by appearing here.
 
-**Next step:** integral bilingual editorial review of this copy against Home Experience v2.0, followed by user review before any publication approval.
+**Next step:** user review of the revised Spanish concept labels, followed by the remaining integral bilingual editorial review before any publication approval.
