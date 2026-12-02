@@ -501,3 +501,59 @@ El análisis de combinaciones permite comprender mejor cómo distintas contribuc
 - [Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013)
 - [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-014)
 - [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-015)
+
+## 4.8 Cambios en las condiciones y reconfiguración de las posibilidades
+
+Las condiciones bajo las que se evalúa una transformación no son necesariamente estables. Pueden cambiar el estado de los recursos, la disponibilidad de capacidades, el acceso al conocimiento, las relaciones con otros actores, las reglas aplicables, las condiciones operativas o el entorno. También pueden cambiar los requisitos y restricciones que delimitan lo admisible. Por ello, una transformación que no satisfacía un criterio de accesibilidad en una configuración puede llegar a satisfacerlo en otra; y una transformación previamente accesible puede dejar de serlo.
+
+Para determinar si se ha reconfigurado el conjunto de transformaciones accesibles no basta con constatar que algo ha cambiado. Es necesario hacer explícitos el sistema examinado, la transformación candidata, el criterio de accesibilidad y las condiciones bajo las que se realiza cada evaluación. Si esos elementos cambian simultáneamente y no se distinguen, puede resultar imposible saber qué explica la diferencia observada.
+
+### Qué puede cambiar en la evaluación de accesibilidad
+
+Un cambio en una condición puede eliminar una limitación, introducir otra, modificar la contribución de un recurso o alterar la compatibilidad entre elementos. También puede no afectar al criterio relevante. No debe suponerse que todo cambio de condición modifica necesariamente la accesibilidad.
+
+La comparación puede conducir, por ejemplo, a cuatro conclusiones descriptivas:
+
+- **Una transformación pasa a ser accesible:** no satisfacía el criterio en la configuración anterior, pero sí lo satisface en la nueva.
+- **Una transformación deja de ser accesible:** satisfacía el criterio anteriormente, pero ya no lo satisface.
+- **La accesibilidad se mantiene:** el cambio de condiciones no altera la evaluación respecto del criterio considerado.
+- **El cambio no puede determinarse:** la información disponible no permite establecer si la transformación satisface el criterio en una o ambas configuraciones.
+
+Estas expresiones describen el resultado de una comparación concreta; no constituyen una clasificación exhaustiva ni implican que una condición sea la causa única de la diferencia. Pueden cambiar varias condiciones a la vez, producirse interacciones o persistir incertidumbre sobre la configuración efectiva.
+
+### Comparar configuraciones sin confundir cambio y explicación
+
+Una comparación rigurosa debe hacer visibles, al menos, los siguientes aspectos:
+
+| Aspecto | Pregunta de análisis |
+|---|---|
+| Referencia temporal | ¿Qué momento o periodo corresponde a cada configuración? |
+| Sistema y alcance | ¿Se mantiene el mismo sistema de interés y el mismo límite de análisis? |
+| Transformación candidata | ¿Se evalúa la misma transformación, descrita con igual precisión? |
+| Criterio | ¿Se aplica el mismo criterio de accesibilidad en ambas situaciones? |
+| Condiciones | ¿Qué condiciones han cambiado y cuáles permanecen? |
+| Configuración conjunta | ¿Cómo interactúan los cambios con los recursos, capacidades, dependencias y restricciones restantes? |
+| Evidencia | ¿Qué observaciones respaldan cada evaluación y qué aspectos siguen siendo desconocidos? |
+
+Mantener constante el criterio no significa que todas las condiciones deban permanecer iguales: precisamente se pretende examinar qué ocurre cuando algunas cambian. Significa evitar que se modifique inadvertidamente la regla utilizada para decidir si la transformación está disponible. Si cambia el propio criterio o el alcance del sistema, esa modificación debe identificarse y justificarse por separado.
+
+Tampoco debe atribuirse automáticamente el resultado a la condición más visible. Una nueva herramienta puede coincidir con una mejora de conectividad, una modificación de permisos, formación del personal o cambios en los procedimientos. La comparación puede mostrar que la accesibilidad difiere entre configuraciones sin identificar cuál de esos cambios explica la diferencia. La atribución causal requiere análisis adicional y evidencia adecuada; no se obtiene únicamente observando una secuencia temporal.
+
+### Ejemplo: cambios en la inspección remota de una tubería
+
+Supongamos que la inspección remota de un tramo de tubería requiere obtener imágenes, transmitirlas o disponer de ellas localmente, analizarlas y producir un informe que satisfaga un criterio técnico previamente establecido.
+
+En una primera configuración, el equipo dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir las imágenes dentro de la ventana operativa requerida. La inspección remota, tal como se ha definido, no satisface entonces el criterio de accesibilidad. Más adelante se habilita un canal alternativo de transmisión. Si las demás condiciones relevantes siguen siendo adecuadas y se verifica que el nuevo canal permite completar la transferencia dentro de la ventana establecida, la transformación puede pasar a considerarse accesible bajo esa nueva configuración.
+
+Sin embargo, la mera instalación del canal alternativo no basta para concluirlo. La cobertura puede ser irregular, el volumen de imágenes puede exceder la capacidad disponible, el procedimiento puede no permitir almacenamiento local o el personal puede no estar autorizado para utilizar el canal. También es posible que la alternativa ya existiera y que el cambio relevante fuera una modificación del procedimiento o de los permisos. La evaluación debe atender a la configuración efectiva y a la evidencia, no solo a la presencia de una nueva tecnología.
+
+El movimiento inverso también es posible. Una inspección que antes satisfacía el criterio puede dejar de hacerlo si se pierde el acceso al tramo, se retira una autorización, deja de estar disponible un recurso indispensable o cambian las condiciones de seguridad. No obstante, la pérdida de un recurso concreto no demuestra por sí sola que la transformación haya dejado de ser accesible si existe un sustituto o un procedimiento alternativo que satisface el mismo criterio.
+
+### Reconfiguración de posibilidades y evolución posterior
+
+Una modificación del conjunto de transformaciones accesibles cambia lo que el sistema tiene disponible bajo las condiciones examinadas. No determina qué opción se elegirá, si se intentará realizar, si llegará a ejecutarse ni qué resultado producirá. Tampoco demuestra por sí sola que se haya iniciado una trayectoria distinta.
+
+La relación entre posibilidades accesibles, elecciones, transiciones efectivas y trayectorias se estudia en el capítulo siguiente. Del mismo modo, que una transformación nueva llegue a ser accesible no implica que genere valor: su relevancia depende de qué se haga con esa posibilidad, de los resultados que se produzcan y de cómo se valoren en el contexto correspondiente. Estas distinciones se desarrollan en el capítulo 6.
+
+El análisis debe concluir en el nivel que permite la evidencia: qué transformaciones parecen haber ganado o perdido accesibilidad, cuáles mantienen su situación y cuáles no pueden evaluarse con suficiente fundamento. Cuando los cambios concurrentes impiden identificar la contribución de una condición concreta, esa limitación debe permanecer explícita. Así se describe la reconfiguración de las posibilidades sin convertir una comparación de accesibilidad en una afirmación no demostrada sobre causalidad, trayectorias o valor.
+
