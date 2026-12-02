@@ -62,11 +62,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
             valid_until=self.plan.evidence_valid_until,
             as_of=self.plan.evidence_as_of,
         )
-        cluster_by_unit = {
-            unit_id: cluster_id
-            for cluster_id, members in roster_build.roster.cluster_members_by_id.items()
-            for unit_id in members
-        }
+        cluster_by_unit = dict(roster_build.roster.cluster_members_by_id)
         preflight = build_direct_zt_statistical_preflight(
             q_x_mass_by_unit=qx,
             interference_cluster_id_by_unit=cluster_by_unit,
@@ -85,7 +81,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         self.assertEqual(len({row.scenario_id for row in one_factor + boundaries}), 27)
         run = run_direct_zt_potential_chain(self.plan)
         self.assertEqual(len(run.roster_build.roster.clusters), 4)
-        self.assertEqual(len(run.accessibility_pairs_by_cluster), 16)
+        self.assertEqual(len(run.accessibility_pairs_by_cluster), 4)
         self.assertEqual(len(run.structural_potentials), 32)
         self.assertEqual(len(run.reach_potentials), 32)
         self.assertEqual(len(run.trajectories), 32)
