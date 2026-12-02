@@ -457,8 +457,8 @@ def build_direct_zt_controller_error_effect_curve(
         candidate.deployment_config.validate()
         candidate.trajectory_config.validate(candidate.reach_config, candidate.design.design_id)
         payload = (
-            scenario_id, "CONTROLLER_ERROR_EFFECT_CURVE", effect,
-            "ONE_FACTOR_EFFECT_GRID", candidate.deployment_config,
+            scenario_id, "CONTROLLER_ERROR_TO_KNOWN_TRUTH_EFFECT", effect,
+            ("ONE_FACTOR_LOW" if effect < 0 else ("CENTRAL_REFERENCE" if effect == 0 else "ONE_FACTOR_HIGH")), candidate.deployment_config,
             candidate.trajectory_config, candidate.design.design_id,
             candidate.design.design_version,
         )
@@ -466,9 +466,7 @@ def build_direct_zt_controller_error_effect_curve(
             scenario_id=scenario_id,
             factor_id="CONTROLLER_ERROR_TO_KNOWN_TRUTH_EFFECT",
             level=effect,
-            role="ONE_FACTOR_LOW" if effect < 0 else (
-                "CENTRAL_REFERENCE" if effect == 0 else "ONE_FACTOR_HIGH"
-            ),
+            role="EFFECT_CURVE",
             plan=candidate,
             scenario_sha256=digest(payload),
         ))
