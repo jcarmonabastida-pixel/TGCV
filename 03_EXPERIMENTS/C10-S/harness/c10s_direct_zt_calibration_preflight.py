@@ -237,6 +237,46 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
     return payload
 
 
+
+def verify_pre_dispatch_audit(audit):
+    """Fast integrity verification of a completed read-only audit; performs no DGP rebuild."""
+    if not isinstance(audit, dict) or audit.get("schema") != "TGCV-C10S-DIRECT-ZT-CALIBRATION-PREDISPATCH-AUDIT-001":
+        raise ValueError("unrecognized direct-Z_T pre-dispatch audit schema")
+    if audit.get("disposition") != "PASS":
+        raise PermissionError("direct-Z_T pre-dispatch audit is not PASS")
+    if audit.get("potential_outcomes_generated") or audit.get("assignment_draws_generated"):
+        raise ValueError("pre-dispatch audit must be read-only")
+    if audit.get("confirmatory_execution_authorized") or audit.get("legacy_theta_a_bank_consumed"):
+        raise ValueError("pre-dispatch audit violates the calibration-only firewall")
+    supplied = audit.get("audit_sha256")
+    stable = {key: value for key, value in audit.items()
+              if key not in ("created_at_utc", "elapsed_seconds", "audit_sha256")}
+    if supplied != digest(stable):
+        raise ValueError("pre-dispatch audit content digest mismatch")
+    design = default_calibration_design_plan()
+    if audit.get("plan_sha256") != digest(design):
+        raise ValueError("pre-dispatch audit plan identity differs from current DEC-C10-106 plan")
+    source_hashes = audit.get("source_hashes")
+    if not isinstance(source_hashes, dict) or not source_hashes:
+        raise ValueError("pre-dispatch audit has no source closure inventory")
+    for name, expected in source_hashes.items():
+        path = (Path(__file__).resolve().parents[3] / name
+                if name.startswith(".github/")
+                else Path(__file__).parent / name)
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError("pre-dispatch source identity changed: " + name)
+    if audit.get("source_closure_sha256") != digest(tuple(sorted(source_hashes.items()))):
+        raise ValueError("pre-dispatch source closure digest mismatch")
+    populations = audit.get("population_audits")
+    if not isinstance(populations, list) or len(populations) != len(design.population_sizes):
+        raise ValueError("pre-dispatch audit population coverage is incomplete")
+    if any(not isinstance(row.get("checks"), dict) or not all(row["checks"].values())
+           for row in populations):
+        raise ValueError("pre-dispatch audit contains failed population checks")
+    if sum(int(row.get("scenario_count", 0)) for row in populations) != 74:
+        raise ValueError("pre-dispatch audit does not bind the authorized 74 configurations")
+    return audit
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
