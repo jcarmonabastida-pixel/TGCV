@@ -501,3 +501,59 @@ The analysis of combinations makes it possible to understand more clearly how di
 - [Barringer, B. R., & Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-013)
 - [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-014)
 - [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-015)
+
+## 4.8 Changes in Conditions and the Reconfiguration of Possibilities
+
+The conditions under which a transformation is assessed are not necessarily stable. The state of resources, the availability of capabilities, access to knowledge, relationships with other actors, applicable rules, operating conditions or the surrounding environment may change. The requirements and constraints that define what is admissible may also change. As a result, a transformation that did not meet an accessibility criterion in one configuration may meet it in another; conversely, a transformation that was previously accessible may cease to be so.
+
+Determining whether the set of accessible transformations has been reconfigured requires more than observing that something has changed. We need to make explicit the system being examined, the candidate transformation, the accessibility criterion and the conditions under which each assessment is made. If these elements change simultaneously and are not distinguished, it may be impossible to determine what explains the observed difference.
+
+### What may change in an accessibility assessment
+
+A change in a condition may remove a limitation, introduce a new one, alter the contribution of a resource or change the compatibility among elements. It may also have no effect on the relevant criterion. We should not assume that every change in conditions necessarily changes accessibility.
+
+A comparison may lead, for example, to four descriptive conclusions:
+
+- **A transformation becomes accessible:** it did not meet the criterion in the earlier configuration but meets it in the new one.
+- **A transformation ceases to be accessible:** it met the criterion in the earlier configuration but no longer meets it.
+- **Accessibility is maintained:** the change in conditions does not alter the assessment against the criterion being considered.
+- **The change cannot be determined:** the available information does not establish whether the transformation meets the criterion in one or both configurations.
+
+These expressions describe the result of a particular comparison; they are not an exhaustive classification and do not imply that one condition is the sole cause of the difference. Several conditions may change at once, interact with one another or remain uncertain in their actual configuration.
+
+### Comparing configurations without confusing change with explanation
+
+A rigorous comparison should make at least the following explicit:
+
+| Aspect | Analytical question |
+|---|---|
+| Time reference | Which moment or period corresponds to each configuration? |
+| System and scope | Are the same system of interest and analytical boundary being retained? |
+| Candidate transformation | Is the same transformation being assessed, described at the same level of specificity? |
+| Criterion | Is the same accessibility criterion applied in both situations? |
+| Conditions | Which conditions have changed and which have remained stable? |
+| Combined configuration | How do the changes interact with the remaining resources, capabilities, dependencies and constraints? |
+| Evidence | Which observations support each assessment, and what remains unknown? |
+
+Keeping the criterion constant does not mean that all conditions must remain unchanged: the purpose is precisely to examine what happens when some of them change. It means avoiding an inadvertent change to the rule used to determine whether the transformation is available. If the criterion or the system scope itself changes, that modification must be identified and justified separately.
+
+Nor should the result automatically be attributed to the most visible condition. A new tool may coincide with improved connectivity, a change in permissions, staff training or revised procedures. The comparison may show that accessibility differs between configurations without identifying which of these changes explains the difference. Causal attribution requires further analysis and appropriate evidence; it cannot be established merely by observing a temporal sequence.
+
+### Example: changes in the remote inspection of a pipe
+
+Suppose that remotely inspecting a section of pipe requires obtaining images, transmitting them or making them available locally, analysing them and producing a report that meets a previously specified technical criterion.
+
+In an initial configuration, the team has a suitable camera and trained personnel, but the available connectivity does not allow the images to be transferred within the required operating window. The remote inspection, as defined, therefore does not meet the accessibility criterion. Later, an alternative transmission channel is made available. If the other relevant conditions remain adequate and it is verified that the new channel allows the transfer to be completed within the specified window, the transformation may now be considered accessible under this new configuration.
+
+However, merely installing the alternative channel is not enough to reach that conclusion. Coverage may be irregular, the volume of images may exceed available capacity, the procedure may not allow local storage, or personnel may not be authorised to use the channel. It is also possible that the alternative already existed and that the relevant change was a revision to the procedure or permissions. The assessment must address the effective configuration and the evidence, not simply the presence of a new technology.
+
+The reverse change is also possible. An inspection that previously met the criterion may cease to do so if access to the pipe section is lost, an authorisation is withdrawn, an indispensable resource becomes unavailable or safety conditions change. However, losing a particular resource does not by itself demonstrate that the transformation has become inaccessible if a substitute or alternative procedure meets the same criterion.
+
+### Reconfiguration of possibilities and what follows
+
+A change in the set of accessible transformations changes what is available to the system under the conditions being examined. It does not determine which option will be chosen, whether anyone will attempt it, whether it will be executed or what outcome it will produce. Nor does it by itself demonstrate that a different trajectory has begun.
+
+The relationship between accessible possibilities, choices, actual transitions and trajectories is examined in the next chapter. Similarly, making a new transformation accessible does not imply that it creates value: its significance depends on what is done with that possibility, the outcomes produced and how they are valued in the relevant context. These distinctions are developed in Chapter 6.
+
+The analysis should therefore conclude at the level supported by the evidence: which transformations appear to have gained or lost accessibility, which retain their status and which cannot be assessed on a sufficiently sound basis. When concurrent changes prevent the contribution of a particular condition from being identified, that limitation must remain explicit. This is how we describe the reconfiguration of possibilities without turning an accessibility comparison into an unsupported claim about causality, trajectories or value.
+
