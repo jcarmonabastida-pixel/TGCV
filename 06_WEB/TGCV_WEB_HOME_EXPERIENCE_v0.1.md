@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.1  
+**Version:** 2.2  
 **Date:** 2026-12-02  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -146,7 +146,7 @@ The presentation format remains OPEN: static image, animated GIF or interactive 
 
 Until a completed and reviewed asset exists, do not show a false live control, non-functional interaction, invented result or claim of current availability. The Home must remain coherent without this preview.
 
-Do not expose internal experiment codes, workflow names, private run identifiers or internal implementation details in visitor-facing content.
+Do not expose internal experiment codes, workflow names, private run identifiers or internal implementation details in visitor-facing content. In particular, do not use the internal label “Direct ZT” as a public-facing name or heading; describe the work generically as a synthetic experiment about changes in accessible transformation possibilities.
 
 ### 5.5 Candidate application contexts
 
