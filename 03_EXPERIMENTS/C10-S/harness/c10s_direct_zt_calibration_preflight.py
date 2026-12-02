@@ -88,11 +88,7 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
                                if row.history_ref == unit.d2_baseline.baseline_history_ref)
             for unit in native.world.units
         }
-        cluster_by_unit = {
-            unit_id: cluster_id
-            for cluster_id, members in roster.cluster_members_by_id.items()
-            for unit_id in members
-        }
+        cluster_by_unit = dict(roster.cluster_members_by_id)
         cells = {
             unit.unit_id: (
                 native.enabled_state_by_unit[unit.unit_id],
