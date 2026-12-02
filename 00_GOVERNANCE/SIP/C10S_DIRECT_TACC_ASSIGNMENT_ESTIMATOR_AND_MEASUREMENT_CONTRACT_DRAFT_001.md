@@ -1,6 +1,6 @@
-# C10-S — Direct Z_T Assignment, Estimator and Measurement Contract (Draft 001)
+# C10-S — Direct Z_T Assignment, Estimator and Measurement Contract (Accepted Research-Branch Design)
 
-**Status:** RESEARCH-BRANCH IMPLEMENTATION BASELINE — STATISTICAL/MEASUREMENT CONTRACT PARTIALLY IMPLEMENTED / SCIENTIFIC DESIGN FREEZE PENDING  
+**Status:** ACCEPTED DIRECT-Z_T RESEARCH-BRANCH DESIGN — PROTOCOL FROZEN / SCIENTIFIC PARAMETERIZATION AND CALIBRATION OPEN  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Basis:** adopted D5.2-S; DEC-C10-095…103; Gate 128, Gate 131 and Gate 154; direct-Z_T assignment/potential-outcome contract; consolidated TAU-FOCAL transformation card; canonical F/P_tau source-mapping audit.  
@@ -15,18 +15,13 @@ The primary route follows D5.2-S: the randomized intervention itself implements 
 
 ## 2. Target population and randomization unit
 
-### 2.1 Recommended unit: isolated synthetic service instance
+### 2.1 Accepted unit: deployment-opportunity interference cluster
 
-For the primary causal design, define one assignment unit as one synthetic service instance with:
-- its own fixed target/deployment boundary;
-- its own pre-existing, non-rival deployment opportunity and fixed window;
-- identical pre-existing deployment agent/toolchain, resource limits and authorization scope;
-- an independently generated service-enabled/request process;
-- no shared deployment queue, slot, operator allocation or capacity with another randomized unit.
+The direct-Z_T randomization unit is the **deployment-opportunity interference cluster**. All service units sharing a mutable or rival deployment opportunity/slot, queue, operator allocation, capacity or relevant transmission path receive one common cluster assignment. Arbitrary interference is permitted within a cluster; no interference between clusters is an evidence-backed pre-assignment U_G/resource/transmission/route gate.
 
-This isolates the intervention and makes the service instance the randomization unit. The entitlement token does not create or reserve additional physical capacity; it only makes the unit's own pre-existing opportunity claimable by the focal package.
+The cluster is the assignment and inferential unit. The target and estimand remain the q_X-weighted service-unit population; the analysis is not converted into an unweighted cluster average. Cluster membership and q_X cluster masses must be fixed before assignment. If the isolation audit cannot establish cross-cluster separation, merge the affected clusters or abstain; cluster-robust standard errors do not repair assignment interference.
 
-If the final implementation uses a shared slot, queue, operator or resource pool, this unit definition is invalid. The randomization unit must then be the entire shared-resource cluster, or a separately specified interference design must be adopted. Do not retain individual randomization under hidden shared capacity.
+The entitlement token does not create or reserve additional physical capacity. It only changes claimability of the same pre-existing deployment opportunity. The same opportunity cannot be assigned independently to multiple service units that share it.
 
 ### 2.2 Eligibility and target support
 
@@ -46,11 +41,7 @@ No numerical population size, sample size, number of assignment replicates or st
 
 ### 3.1 Primary assignment mechanism
 
-Candidate primary design (not frozen): independent Bernoulli assignment at the final approved randomization/interference unit, with known `0<p_i<1` for every unit with positive target mass. Symmetric `p_i=0.5` remains a candidate only; the final unit, strata, probabilities, replicate structure and variance procedure must be frozen together before calibration.
-
-If a symmetric 1/2 allocation is ultimately selected, it gives equal assignment probability and straightforward positivity. It is not selected at this stage. Any approved probabilities must be fixed independently of outcomes and post-treatment variables; the Horvitz–Thompson estimator uses the exact frozen probabilities.
-
-If pre-treatment stratification is later shown necessary, freeze strata and probabilities before assignment and derive the estimator/variance from that exact design. Do not select strata after examining outcomes.
+Accepted primary assignment: independent Bernoulli(0.5) at deployment-opportunity cluster level, unstratified. Every positive-mass cluster has `p_c=0.5`; the stratum label is `UNSTRATIFIED`. Assignment is independently domain-separated from `R_common` and all DGP response streams. The exact random seed/commitment and assignment realization identities remain open until separately authorized scientific execution. No alternative probabilities or post-hoc strata are permitted within this frozen protocol.
 
 ### 3.2 Separate random streams
 
@@ -118,7 +109,7 @@ Before calibration, freeze an uncertainty procedure compatible with the exact as
 - sign recovery in positive and negative scenarios;
 - correct abstention under no-first-stage, co-intervention and support-failure scenarios.
 
-For independent Bernoulli assignment, an appropriate conservative design-based variance/interval procedure must be specified and validated. The exact finite-population oracle variance may be reported by the evaluator as a benchmark diagnostic, but it must not be passed to the Analyzer. No uncertainty threshold, sample size or replicate count is selected in this draft.
+Use the two-sided finite-sample Hoeffding interval at 95%. For each cluster let `q_c=Σ_{i∈c}q_i` and `M_c=Σ_{i∈c}q_iV_CONT,i(Z_c)`. Define `B=Σ_c(q_c/[p_c(1-p_c)])²`, `r_0.95=sqrt(0.5·log(40)·B)`, and report `[theta_T_hat-r_0.95, theta_T_hat+r_0.95]` without truncation to [-1,1]. The estimand remains bounded in [-1,1]. This is a conservative concentration interval, not a variance estimate or normal approximation. The restricted q_X boundary computes B; the HT accumulator receives only the scalar envelope/provenance, not individual q_i/q_c values. Precision target, q_X mass concentration, cluster count and replicate count remain open.
 
 ## 6. Measurement and observation regime
 
@@ -130,13 +121,14 @@ This is an explicit ideal measurement assumption for a bounded synthetic causal 
 
 Under this regime:
 - the Analyzer receives complete, error-free passive observations sufficient to reconstruct the B1 interval state;
+- the synthetic time grid is frozen at `t0=0`, `T*=3`, `Δ=1`, `K=3`, with intervals `[0,1)`, `[1,2)`, `[2,3]` and the opportunity/claim/controller event coordinates specified in DEC-C10-105;
 - the Analyzer does not receive Generator truth, paired potential outcomes, seeds, response functions or `theta_T_truth`;
 - the Evaluator retains `A_B1(i,k)` and `V_CONT_truth` separately and compares them with sealed Analyzer outputs only after analysis is complete;
 - B1 rules, interval grid, t0 and horizon are identical across arms and frozen before assignment.
 
 ### 6.2 Imperfect S3 is a separate question
 
-No error rates, lag distributions, missingness mechanisms or calibration parameters are invented here. A later imperfect-S3 study would require an explicit measurement model, calibration evidence and its own authorization. If imperfect S3 is required for the primary scientific claim, this design must remain blocked until Gate 131's measurement limitation is resolved.
+No error rates, lag distributions, missingness mechanisms or calibration parameters are invented here. If S3 is imperfect, uncalibrated, missing, delayed, invalid, censored, lagged or unresolved, the primary observed-run path must return `MEASUREMENT_INDETERMINATE` and no point estimate; no absence-to-zero imputation is permitted. A calibrated imperfect-S3 estimator or informative bounds require a separate measurement model, calibration evidence and authorization. This preserves Gate 131's limitation.
 
 ## 7. Value outcome and functional independence
 
@@ -148,7 +140,7 @@ Preserve the accepted bounded chain:
 
 The admission-management module's functional contract must be specified independently of B1 scoring. The B1 evaluator must not read `Z_T`, package identity, P_tau, Reach or trajectory. FunctionalState transitions must arise from actual controller decisions and independent service/request inputs. No direct assignment/install/activation-to-compliance mapping is permitted.
 
-The outcome remains bounded to admission-behaviour continuity. It does not represent complete B1 contractual compliance (including PROFILE exposure), total/contextual Value, net benefit, business success, demand satisfaction, user welfare or productivity. DEC-C10-095 Need_preZ truth must be preserved per B1/UE, but Gate 128 did not settle its per-unit value role. Until the separate Need_preZ/Gate154 reconciliation is accepted, the primary causal result may be reported as an effect on V_CONT; Value attribution remains conditional.
+The outcome remains bounded to admission-behaviour continuity. It does not represent complete B1 contractual compliance (including PROFILE exposure), total/contextual Value, net benefit, business success, demand satisfaction, user welfare or productivity. DEC-C10-095 Need_preZ truth must be preserved per B1/UE, but Gate 128 did not settle its per-unit value role. DEC-C10-105 accepts the separate Need_preZ/Gate-154 value-relevance protocol: Layer A remains the all-unit primary q_X effect; Layer B is a secondary evaluator-only effect over Need_preZ=1, computed only after the Analyzer output and observation bundle are sealed and hash-verified. The Analyzer receives neither Need truth nor Need-derived weights. The Layer-B estimator and post-seal implementation still require technical implementation and validation. Any result remains limited to the Gate-154 admission-continuity Value dimension, not total/contextual Value.
 
 ## 8. Identification assumptions and fail-closed gates
 
@@ -158,7 +150,7 @@ The primary `theta_T` causal-effect interpretation requires:
 2. **Consistency:** each arm is one well-defined, versioned intervention; no hidden treatment versions.
 3. **First stage:** P_tau independently yields the intended accessibility contrast.
 4. **Structural isolation:** only the entitlement condition differs before deployment; all other material components are invariant or explicitly accounted for under D5.2-S.
-5. **No interference:** isolated service units have no shared/mutable opportunity ID, slot, queue, operator allocation, dependency, agent, channel, resource or state; no cross-unit side effects or carryover are present; otherwise cluster assignment or a separately specified exposure-map design is required.
+5. **No interference:** isolated service units have no shared/mutable opportunity ID, slot, queue, operator allocation, dependency, agent, channel, resource or state; no cross-unit side effects or carryover are present; the accepted cluster assignment applies, with arbitrary within-cluster interference and no cross-cluster interference subject to the pre-assignment evidence audit.
 6. **Claim-request-process invariance:** the same exogenous deployment-claim-request schedule is used under both potential arms for each unit; entitlement changes claimability, not request generation. Actual deployment attempts are downstream of accepted claims and may differ between arms.
 7. **Positivity/support:** both intervention versions are defined for all target mass used in the estimand.
 8. **Common-R pairing:** paired potential worlds share the exact exogenous service/request regime; assignment stream is separate.
@@ -179,7 +171,7 @@ If any gate fails, classify the result as NOT IDENTIFIED, CONDITIONAL/PACKAGE EF
 | First stage and gates pass; `theta_T<0` | Bounded adverse causal contribution under the tested conditions |
 | No first stage | No accessibility-effect conclusion |
 | Material non-accessibility component changes | Package effect only or redesign; isolated attribution blocked |
-| Shared-resource interference or positivity failure | Not identified under the individual-unit design |
+| Cross-cluster interference or positivity failure | Not identified under the accepted cluster design; merge before assignment or abstain |
 | Measurement assumption fails | Measurement-indeterminate; no point causal attribution |
 | Positive outcome with truth/assignment leakage | Invalid experiment; no causal claim |
 
@@ -190,9 +182,7 @@ Do not label `theta_T as legacy `theta_A`. Do not claim a Reach/trajectory media
 - exact target population size and q_X weights;
 - sample size and number of independent assignment replicates;
 - assignment seed commitment and stream derivation;
-- final variance/interval procedure and pre-specified inferential threshold;
 - exact controller fault probabilities and functional transition parameters;
-- precise time grid/horizon inherited from the applicable accepted temporal contracts;
 - full source-field coverage and canonical P_tau adapter;
 - final resource-equivalence evidence and confirmation of non-rival slot ownership.
 
@@ -200,11 +190,11 @@ These require source reconciliation and/or authorized calibration. They must not
 
 ## 11. Next operation
 
-Reconcile this contract against the direct-Z_T field dictionary and source coverage report. Then produce a complete schema-only paired-potential specification and a gate checklist. No code or executable validator should be implemented until the user separately authorizes that implementation step; no DGP data, calibration, assignments, roster or scientific execution is authorized here.
+Complete the remaining technical implementation of the accepted Layer-B estimator/post-seal evaluator firewall, then perform a read-only scientific preflight for q_X, cluster masses, effective-cluster count, precision/power, the accepted ENABLED × initial-admission support design, DGP scenario values and runtime budget. Scientific calibration, roster materialization, assignment draws and dispatch require a separate explicit authorization.
 
 ## 12. Governance boundary
 
-Research-branch design only. This contract does not modify D2, `g_A`, B1, the integrated benchmark, the historical `theta_A) bank, main, RMA, Matrix, traceability, STATUS, DEC-C10 records or TGCV Core.
+Accepted direct-Z_T research-branch design only. DEC-C10-105 specializes DEC-C10-103 for this direct-Z_T cluster assignment/estimand/inference and specializes DEC-C10-104 for the selected synthetic clock values. It does not modify D2, `g_A`, B1, the integrated benchmark, the historical `theta_A` bank, main, RMA, Matrix, traceability, STATUS or TGCV Core.
 
 `scientific_execution=false`  
 `DGP_generation_authorized=false`  
@@ -213,7 +203,7 @@ Research-branch design only. This contract does not modify D2, `g_A`, B1, the in
 `main_write_authorized=false`  
 `claim_promotion_authorized=false`
 
-**Disposition:** `DIRECT_ZT_CAUSAL_ASSIGNMENT_CONTRACT_PROPOSED / THETA_T_PRIMARY / IDEAL_COMPLETE_OBSERVATION_ASSUMPTION / NO_IMPLEMENTATION_OR_EXECUTION`.
+**Disposition:** `DIRECT_ZT_PROTOCOL_ACCEPTED_AND_FROZEN / THETA_T_PRIMARY / CLUSTER_BERNOULLI_0_5 / HOEFFDING_95 / IDEAL_COMPLETE_PRIMARY_MEASUREMENT / LAYER_B_ACCEPTED_IMPLEMENTATION_PENDING / NO_SCIENTIFIC_CALIBRATION_OR_EXECUTION`.
 
 
 ## 13. Formal P_tau truth, evidence-status and paired-world contract
@@ -413,7 +403,7 @@ Added `c10s_direct_zt_need_pre_z.py` and an evaluator-only census to the integra
 - complete pre-Z stipulation coverage for the direct-Z_T target context; DEC-C10-096 binary truth=1/0 support is applied only to the separately designated validation cohort, not imposed on the causal target roster;
 - evaluator-only visibility; the primary q_X estimator remains all-unit and does not receive or condition on Need.
 
-The census is now part of the content-addressed DGP parameterization manifest. The separate E1/E2 observable evidence/adjudication package is not yet materialized. The user-accepted two-layer reporting direction remains in force as a design direction, but the Layer-B value-relevance estimand and post-seal evaluator procedure still require formal reconciliation with DEC-C10-095…103 before implementation. Until then, Layer A may support a bounded causal effect on V_CONT; stronger per-unit baseline-purpose attribution remains conditional. Need=0 is not negative Value; Need=? is not imputed.
+The census is now part of the content-addressed DGP parameterization manifest. The separate E1/E2 observable evidence/adjudication package is not yet materialized. DEC-C10-105 formally accepts the Layer-B value-relevance estimand and post-seal evaluator firewall as the secondary protocol, specializing DEC-C10-095…103 for this direct-Z_T design. The executable Layer-B estimator and post-seal procedure remain to be implemented and validated. Need=0 is not negative Value; Need=? is not imputed.
 
 ### 14.4 DGP parameterization and provenance
 
@@ -442,9 +432,7 @@ The existing positive/null/adverse/alternative-path cases are software-contract 
 ### 14.5 Remaining gates before scientific calibration
 
 The technical contract and implementation are now materially more complete, but the following are still not frozen:
-- formal amendment/specialization of DEC-C10-103 for the cluster-randomized direct-Z_T design;
-- formal acceptance of the Bernoulli(0.5)/unstratified and Hoeffding inference protocol;
-- Layer-B Need_preZ value-relevance estimand and post-seal firewall;
+- executable Layer-B Need_preZ estimator and post-seal evaluator firewall, implementing the accepted DEC-C10-105 protocol;
 - exact scientific q_X roster/weights, cluster count and cluster-mass concentration;
 - precision target, power/coverage acceptance criteria and assignment-replicate count;
 - scientific scenario parameter values and calibration sweep/operating-characteristic plan;
