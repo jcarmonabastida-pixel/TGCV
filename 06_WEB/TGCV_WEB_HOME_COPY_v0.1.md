@@ -1,24 +1,20 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.3  
+**Version:** 2.4  
 **Date:** 2026-12-02  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.2  
-**Supersedes:** v1.7 as the active Home copy. The former copy remains in the historical archive under `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
-**Branch:** `strategy/tgcv-web-master`
+**Parent:** 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md — v2.3  
+**Supersedes:** v2.3 as the active Home copy. Earlier versions remain in Git history.  
+**Branch:** strategy/tgcv-web-master
 
 ---
 
 ## 1. Editorial purpose
 
-This document provides concise Spanish and English working copy for the Home page under the approved five-action architecture. The two versions are conceptually equivalent editorial adaptations.
+This is the concise bilingual copy for the TGCV Home page. It introduces the programme, explains its practical focus and guides visitors to the five main areas of the website.
 
-The page introduces TGCV, explains why its research question matters, orients visitors to four complementary concepts, previews a bounded synthetic experiment when its public asset is ready, and directs visitors to the five primary destinations.
-
-This is not the full explanation of TGCV. Detailed concepts, examples, methods, evidence, guides and laboratory instructions belong in the relevant destination pages.
-
-Do not publish until the copy, scientific status, bilingual equivalence, links, assets, accessibility, legal information and contact route have been reviewed.
+The Home page should be clear, engaging and easy to scan. Detailed explanations, research qualifications and technical limitations belong on the relevant destination pages, not in long introductory paragraphs.
 
 # 2. Spanish version
 
@@ -34,13 +30,13 @@ TGCV — Transformaciones Generativas y Construcción de Valor
 
 **Titular**
 
-# Comprende cómo cambian las posibilidades de los sistemas.
+# Descubre cómo pueden cambiar las posibilidades de un sistema.
 
 **Texto de apoyo**
 
-TGCV es un programa de investigación aplicada e innovación que estudia cómo los cambios en las condiciones de un sistema pueden modificar las transformaciones que están a su alcance y qué consecuencias puede tener eso para sus trayectorias y la construcción de valor.
+TGCV es un programa de investigación aplicada e innovación que explora cómo ampliar lo que un sistema puede hacer y cómo esas nuevas posibilidades pueden contribuir a construir valor.
 
-**Tagline de trabajo**
+**Tagline**
 
 *Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
 
@@ -48,95 +44,87 @@ TGCV es un programa de investigación aplicada e innovación que estudia cómo l
 
 ## 2.2 ¿Por qué TGCV?
 
-### Comprender un sistema también implica preguntarse qué puede llegar a hacer.
+### No basta con saber qué puede hacer hoy un sistema. También importa qué podría llegar a hacer.
 
-Conocer las capacidades, relaciones y condiciones actuales de un sistema es esencial. Pero, cuando esas condiciones cambian, también puede cambiar qué transformaciones están a su alcance.
+Cuando cambian sus condiciones, recursos o conexiones, un sistema puede acceder a nuevas posibilidades de transformación.
 
-Las disciplinas y enfoques existentes ya estudian capacidades, dependencias, restricciones y dinámicas. TGCV pone el foco de investigación en cómo cambia el espacio de transformaciones accesibles y en cómo esos cambios pueden relacionarse con las trayectorias, los resultados y la construcción de valor.
+TGCV estudia cómo se producen esos cambios y cómo pueden influir en las opciones, las trayectorias y el valor que un sistema puede generar.
 
-**La pregunta que investigamos:** ¿Cuándo y cómo ampliar las transformaciones que están al alcance de un sistema puede contribuir a la construcción de valor?
+**La pregunta que nos guía:** ¿Cómo pueden las nuevas posibilidades de transformación contribuir a construir valor?
 
-No damos por supuesta la respuesta. Que una transformación se vuelva accesible no significa que vaya a ejecutarse; que se ejecute no garantiza un resultado favorable; y un resultado no constituye valor sin una evaluación contextual.
+Hacer posible algo nuevo es el comienzo: también importa llevarlo a la práctica y comprobar qué valor aporta.
 
-## 2.3 Cuatro conceptos complementarios
+## 2.3 Cuatro conceptos que se complementan
 
-TGCV conecta perspectivas, disciplinas y marcos de trabajo distintos. No son cuatro disciplinas equivalentes ni departamentos separados.
+TGCV combina distintas formas de comprender, diseñar y transformar sistemas, junto con enfoques para orientar la construcción de valor.
 
 **Pensamiento sistémico**
 
-Una perspectiva para comprender los sistemas, sus límites, relaciones, dependencias, contexto y dinámicas. Ayuda a entender el sistema y las condiciones que influyen en sus posibilidades.
+Una perspectiva para comprender los sistemas, sus relaciones y el contexto en el que funcionan.
 
 **Ingeniería de sistemas**
 
-Una disciplina y práctica de ingeniería para modelar, diseñar, desarrollar, integrar y transformar sistemas. Aporta métodos para intervenir en sistemas complejos y evaluar sus propiedades.
+La disciplina que permite diseñar, desarrollar, integrar y transformar sistemas.
 
 **Inteligencia transformacional**
 
-Un concepto de capacidad integradora en desarrollo, orientado a comprender y razonar sobre las transformaciones de un sistema, los cambios en aquello que está a su alcance y las posibles trayectorias. Su validez general no se considera demostrada.
+Una capacidad integradora en desarrollo para comprender cómo cambian las posibilidades de un sistema y orientar sus transformaciones.
 
 **Construcción de valor**
 
-Un marco aplicado complementario para explorar oportunidades, estructurar alternativas y orientar decisiones, acción y aprendizaje. No es una consecuencia causal demostrada de TGCV ni su eficacia queda validada por la investigación de TGCV.
+Un marco práctico para explorar oportunidades, comparar alternativas y orientar decisiones y acciones hacia la construcción de valor.
 
 **Conoce los fundamentos en Aprende.**
 
-## 2.4 Un experimento sintético: explorar cambios en las posibilidades
+## 2.4 Explora un experimento sintético
 
-### ¿Qué ocurre cuando cambian las condiciones de un sistema?
+### ¿Qué nuevas opciones aparecen cuando cambian las condiciones de un sistema?
 
-El experimento sintético sobre cambios en las posibilidades de transformación permite examinar de forma controlada cómo las condiciones pueden modificar qué transformaciones están al alcance de un sistema.
+Una experiencia guiada basada en un experimento sintético para explorar cómo cambian las posibilidades de transformación de un sistema bajo distintas condiciones.
 
-**Texto de presentación previsto para el playground:**
+## 2.5 Ámbitos donde explorar nuevas posibilidades
 
-Un recorrido guiado por un experimento sintético que permite examinar cómo cambian las posibilidades de transformación de un sistema bajo condiciones definidas.
-
-Este contenido se publicará cuando el experimento esté completado y el recurso represente fielmente sus resultados trazables. Se identificará expresamente como sintético y se explicarán su alcance y limitaciones. No constituye por sí mismo evidencia empírica sobre sistemas reales.
-
-**Estado editorial:** recurso previsto; no presentar como experiencia interactiva disponible hasta que el recurso público esté preparado y revisado.
-
-## 2.5 Ámbitos donde investigar nuevas posibilidades
-
-Las preguntas de TGCV pueden explorarse en distintos contextos. Estos ejemplos son ámbitos de investigación y aplicación potencial, no aplicaciones validadas ni resultados demostrados.
+Estas preguntas pueden abrir líneas de trabajo en ámbitos muy diferentes:
 
 **Agentes de IA, herramientas y permisos**
 
-¿Cómo cambia lo que un agente puede hacer cuando dispone de nuevas herramientas, permisos, recursos o conexiones?
+¿Qué nuevas acciones puede realizar un agente cuando dispone de otras herramientas, permisos o conexiones?
 
 **Gemelos digitales y mantenimiento predictivo**
 
-¿Qué intervenciones pueden pasar a estar al alcance cuando cambian los datos, los modelos, las interfaces o los recursos de mantenimiento?
+¿Qué intervenciones se hacen posibles cuando cambian los datos, los modelos o los recursos disponibles?
 
 **Energía y movilidad — EV–Grid**
 
-¿Qué nuevas opciones de coordinación pueden surgir de las condiciones y relaciones entre vehículos eléctricos y sistemas de red?
+¿Cómo pueden surgir nuevas opciones de coordinación entre los vehículos eléctricos y los sistemas de red?
 
 ## 2.6 ¿Por dónde quieres continuar?
 
 **Explora**
 
-Descubre la idea central de TGCV, sus conceptos clave y cómo cambian las posibilidades de un sistema.
+Descubre la idea central de TGCV y cómo pueden cambiar las posibilidades de un sistema.
 
 **Investiga**
 
-Conoce las preguntas, los métodos, los experimentos, las evidencias y sus límites. Descubre también cómo contribuir a la investigación.
+Conoce las preguntas, los métodos y los resultados de la investigación.
 
 **Aprende**
 
-Construye una base de conocimiento con los fundamentos, los cursos y guías, y las lecturas de TGCV.
+Explora los fundamentos, los cursos y guías, y las lecturas de TGCV.
 
 **Experimenta**
 
-Explora laboratorios, demostradores, playgrounds y contextos de aplicación, con información clara sobre su estado y alcance.
+Descubre demostradores, laboratorios y ámbitos donde poner a prueba nuevas ideas.
 
 **Conecta**
 
-Descubre cómo participar en el programa y cómo ponerte en contacto con TGCV cuando el canal de comunicación esté operativo.
+Conoce cómo participar y colaborar con el programa.
 
 ## 2.7 Cierre
 
-### Explora lo que un sistema puede llegar a hacer.
+### ¿Y si un sistema pudiera hacer algo que antes estaba fuera de su alcance?
 
-Investiga cómo cambian sus posibilidades, aprende los conceptos que ayudan a comprenderlas y explora dónde podrían abrir nuevas trayectorias.
+Explora, aprende y descubre dónde pueden llevarnos esas nuevas posibilidades.
 
 **Acción principal:** Explora.
 
@@ -144,7 +132,7 @@ Investiga cómo cambian sus posibilidades, aprende los conceptos que ayudan a co
 
 **TGCV — Transformaciones Generativas y Construcción de Valor**
 
-Un programa de investigación aplicada e innovación sobre cómo la ampliación de las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor.
+Un programa de investigación aplicada e innovación sobre cómo ampliar las posibilidades de transformación de los sistemas y contribuir a la construcción de valor.
 
 **Explora · Investiga · Aprende · Experimenta · Conecta**
 
@@ -153,8 +141,6 @@ Un programa de investigación aplicada e innovación sobre cómo la ampliación 
 **Investigación abierta y software:** Licencia de contenidos de investigación · Licencias de software · Licencias y atribuciones de terceros
 
 **Contact**
-
-Los enlaces legales y de licencias se activarán cuando sus documentos y condiciones sean definitivos. Contact permanecerá como destino previsto hasta que exista un canal real, monitorizado y con las condiciones de privacidad y respuesta correspondientes. No mostrar formularios ni direcciones provisionales como canales operativos.
 
 ---
 
@@ -172,13 +158,13 @@ What would need to change for a system to do something it cannot do today?
 
 **Headline**
 
-# Understand how systems' possibilities can change.
+# Discover how a system's possibilities can change.
 
 **Supporting copy**
 
-TGCV is a programme of applied research and innovation exploring how changes in a system's conditions may alter the transformations available to it, and what consequences this may have for its trajectories and value construction.
+TGCV is a programme of applied research and innovation exploring how to expand what a system can do, and how those new possibilities may contribute to value construction.
 
-**Working tagline**
+**Tagline**
 
 *Understanding how systems' possibilities change—and what value they may open.*
 
@@ -186,95 +172,87 @@ TGCV is a programme of applied research and innovation exploring how changes in 
 
 ## 3.2 Why TGCV?
 
-### Understanding a system also means asking what it may become able to do.
+### It is not enough to know what a system can do today. We also need to understand what it could become able to do.
 
-Understanding a system's current capabilities, relationships and conditions is essential. But when those conditions change, the transformations within its reach may change as well.
+When a system's conditions, resources or connections change, new transformations may become available to it.
 
-Existing disciplines and approaches already examine capabilities, dependencies, constraints and dynamics. TGCV makes changes in the space of accessible transformations an explicit research focus, and investigates how those changes may relate to trajectories, outcomes and value construction.
+TGCV explores how these changes happen and how they may shape a system's options, trajectories and potential to create value.
 
-**The question we investigate:** When and how can expanding the transformations available to a system contribute to value construction?
+**The question that guides us:** How can new transformation possibilities contribute to value construction?
 
-We do not assume the answer. A transformation becoming accessible does not mean it will be executed; execution does not guarantee a favourable outcome; and an outcome is not value without contextual evaluation.
+Making something new possible is only the beginning. It also matters whether it is put into practice and what value it delivers.
 
 ## 3.3 Four complementary concepts
 
-TGCV brings together different perspectives, disciplines and working frameworks. They are not four equivalent disciplines or separate departments.
+TGCV brings together different ways to understand, design and transform systems, alongside approaches that help guide value construction.
 
 **Systems Thinking**
 
-A perspective for understanding systems, their boundaries, relationships, dependencies, context and dynamics. It helps make sense of the system and the conditions that shape its possibilities.
+A perspective for understanding systems, their relationships and the context in which they operate.
 
 **Systems Engineering**
 
-An established engineering discipline and practice for modelling, designing, developing, integrating and transforming systems. It provides methods for intervening in complex systems and evaluating their properties.
+The discipline of designing, developing, integrating and transforming systems.
 
 **Transformational Intelligence**
 
-A developing integrative capability concept concerned with understanding and reasoning about system transformations, changes in what is accessible, and possible trajectories. Its general validity is not established.
+A developing integrative capability for understanding how a system's possibilities change and for guiding its transformations.
 
 **Value Construction**
 
-A complementary applied framework for exploring opportunities, structuring alternatives, and guiding decisions, action and learning. It is not a proven causal consequence of TGCV, nor is its effectiveness validated by TGCV research.
+A practical framework for exploring opportunities, comparing alternatives and guiding decisions and action towards value.
 
 **Explore the foundations in Learn.**
 
-## 3.4 A synthetic experiment: exploring changes in possibilities
+## 3.4 Explore a synthetic experiment
 
-### What happens when a system's conditions change?
+### What new options emerge when a system's conditions change?
 
-The synthetic experiment on changing transformation possibilities examines, under controlled conditions, how changes in a system's conditions may alter which transformations are available to it.
+A guided experience based on a synthetic experiment, exploring how a system's transformation possibilities change under different conditions.
 
-**Planned playground introduction:**
+## 3.5 Where new possibilities can be explored
 
-A guided exploration of a synthetic experiment examining how a system's transformation possibilities change under defined conditions.
-
-This content will be published once the experiment is complete and the public resource faithfully represents its traceable results. It will be clearly identified as synthetic, with its scope and limitations explained. It is not, by itself, empirical evidence about real-world systems.
-
-**Editorial status:** planned resource; do not present it as an available interactive experience until the public asset has been prepared and reviewed.
-
-## 3.5 Areas where new possibilities may be investigated
-
-TGCV's questions can be explored in different contexts. These examples are potential research and application areas, not validated applications or demonstrated results.
+These questions can open up lines of exploration in many different fields:
 
 **AI agents, tools and permissions**
 
-How does what an agent can do change when new tools, permissions, resources or connections become available?
+What new actions can an agent take when different tools, permissions or connections become available?
 
 **Digital twins and predictive maintenance**
 
-Which interventions may become accessible when data, models, interfaces or maintenance resources change?
+Which interventions become possible when data, models or available resources change?
 
 **Energy and mobility — EV–Grid**
 
-What new coordination options may emerge from the conditions and relationships between electric vehicles and grid systems?
+How might new coordination options emerge between electric vehicles and grid systems?
 
 ## 3.6 Where would you like to go next?
 
 **Explore**
 
-Discover TGCV's central idea, its key concepts and how a system's possibilities can change.
+Discover TGCV's central idea and how a system's possibilities can change.
 
 **Investigate**
 
-Examine the research questions, methods, experiments, evidence and limitations. Find out how to contribute to the research.
+Explore the research questions, methods and findings.
 
 **Learn**
 
-Build your understanding through foundations, courses and guides, and TGCV readings.
+Discover the foundations, courses and guides, and TGCV readings.
 
 **Experiment**
 
-Explore laboratories, demonstrators, playgrounds and application contexts, with clear information about their status and scope.
+Explore demonstrators, labs and fields where new ideas can be tested.
 
 **Connect**
 
-Find out how to take part in the programme and how to contact TGCV once an operational communication channel is in place.
+Find out how to take part and contribute to the programme.
 
 ## 3.7 Closing
 
-### Explore what a system may become able to do.
+### What if a system could do something that was once beyond its reach?
 
-Investigate how its possibilities change, learn the concepts that help explain them, and explore where they might open up new trajectories.
+Explore, learn and discover where new possibilities could lead.
 
 **Primary action:** Explore.
 
@@ -292,21 +270,19 @@ A programme of applied research and innovation exploring how expanding the trans
 
 **Contact**
 
-Legal and licensing links will be activated when their documents and terms are final. Contact remains a planned destination until a real, monitored communication channel and the corresponding privacy and response arrangements are in place. Do not present provisional forms or addresses as operational contact channels.
-
 ---
 
-## 4. Editorial notes and publication checks
+## 4. Editorial and publication notes — not visitor-facing copy
 
-1. **Working tagline:** retained from IA §29.3; subject to final bilingual review.
-2. **Research-gap wording:** deliberately avoids claiming that existing disciplines overlook capabilities, dependencies, constraints or change. TGCV's distinction is its explicit research focus.
-3. **Value wording:** the contribution of expanded accessibility to value remains a research question, not an established general causal claim.
-4. **Concept categories:** Systems Thinking is a perspective; Systems Engineering is an established discipline and practice; Transformational Intelligence is a developing capability concept; Value Construction is a complementary applied framework.
-5. **Synthetic experiment preview:** publication is intended after completion and faithful representation. Its synthetic nature does not require a separate publication authorization. The format (static image, GIF or interactive component) remains open.
-6. **Application contexts:** the three examples are exploratory contexts only.
-7. **Proper names:** approved names remain unchanged in both language versions. In particular, EV–Grid is retained; no internal experiment codes or private workflow identifiers appear.
-8. **Availability:** proposed playgrounds, demos, forms, contact channels, legal documents and licences must not be presented as live or effective until their actual status is verified.
-9. **Navigation:** use the five approved action labels. Do not reintroduce the former page names as parallel top-level destinations.
-10. **Footer:** preserve the Legal & Licensing structure in IA §26; no candidate licence is represented as adopted merely by appearing here.
+1. The Spanish Home uses Spanish concept labels only. The English Home uses the corresponding English labels.
+2. Keep the distinction between accessibility, execution, outcome and value, but explain it in detail on Explore and Investigate rather than repeating caveats on Home.
+3. The four concepts retain distinct roles: Systems Thinking is a perspective; Systems Engineering is an established discipline; Transformational Intelligence is a developing capability concept; Value Construction is a practical complementary framework.
+4. The synthetic experiment preview is intended for publication when the experiment is complete and the public resource faithfully represents its results. Identify it as synthetic and provide a concise explanation of its scope. The synthetic nature of the work does not require separate publication authorization.
+5. The three application areas are exploratory contexts, not claims of validated deployment or proven results. Explain their status on the relevant destination pages.
+6. Do not expose internal experiment labels, workflow names, private run identifiers or internal implementation details in public copy.
+7. Do not present playgrounds, demos, contact channels, legal documents or licences as operational until their actual status has been checked.
+8. Keep approved proper names unchanged, including TGCV Full Chain Demo, TGCV Cross Domain Demo, TGCV Playground, Value Explorer, ValueLabsOS Preview, ValueLabOS and EV–Grid.
+9. Preserve the approved five navigation labels in each language.
+10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Next step:** user review of the revised Spanish concept labels, followed by the remaining integral bilingual editorial review before any publication approval.
+**Review status:** revised for a more practical, accessible and concise Home experience. Awaiting user review before publication approval.
