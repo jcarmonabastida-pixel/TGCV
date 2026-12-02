@@ -1,10 +1,51 @@
-# Chapter 4 — Conditions, Relations and Constraints
+---
+content_id: TV-CH-04
+language_pair_id: TV-CH-04
+title: "Conditions, Relations and Constraints"
+language: en
+content_type: chapter
+status: draft
+version: 0.2
+created: 2026-12-01
+updated: 2026-12-02
+authors: []
+reviewers: []
+summary: "Examines how conditions, resources, information, relationships and constraints affect the accessibility of candidate transformations, and how changes in system configuration may reconfigure available possibilities."
+part: TV-P1
+chapter: TV-CH-04
+parent_id: TV-P1-OV
+concepts:
+  - TV-TERM-007
+  - TV-TERM-008
+  - TV-TERM-012
+  - TV-TERM-013
+  - TV-TERM-014
+  - TV-TERM-015
+  - TV-TERM-016
+  - TV-TERM-023
+  - TV-TERM-024
+prerequisites:
+  - TV-CH-03
+related:
+  - TV-CH-05
+  - TV-CH-06
+references:
+  - TV-REF-009
+  - TV-REF-010
+  - TV-REF-011
+  - TV-REF-012
+  - TV-REF-013
+  - TV-REF-014
+  - TV-REF-015
+  - TV-REF-016
+source_assets:
+  - 01_CORE/architecture/TGCV_CORE_v_current.md
+  - 05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md
+  - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_04_SECTION_SOURCE_MAP_v0.1.md
+  - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md
+---
 
-> **Editorial status:** working draft. Includes learning objectives, introduction and Sections 4.1–4.8. The chapter remains under review and has not been approved for publication.
->
-> **Content ID:** TV-CH-04  
-> **Language version:** English  
-> **Coordinated version:** Spanish — `book/es/part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md`
+# Chapter 4 — Conditions, Relations and Constraints
 
 ## Learning objectives
 
@@ -405,7 +446,7 @@ The table organises the analysis of this hypothetical case; it is not an exhaust
 
 ### Using formal models without confusing them with the real system
 
-A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. In PDDL, for example, action schemas specify parameters, preconditions and effects; an action's applicability is assessed against the represented state. This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
+A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. The *Planning Domain Description Language* (PDDL) provides a formal language for representing planning domains and parameterised actions. In PDDL2.1, for example, action schemas include parameters, preconditions and effects, and applicability is assessed relative to the represented state (Fox & Long, 2003). This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
 
 However, the representation depends on the objects, predicates, rules and assumptions included in the model. It does not automatically capture every material, institutional, temporal or informational constraint in a real system. An internal methodological audit examined PDDL as a formal candidate but concluded that no valid bridge to an independent, execution-ready longitudinal empirical domain had been identified. This example should therefore be understood as a formal analogy, not as empirical evidence, a universal TGCV implementation or validation of accessibility in real systems.
 
@@ -544,41 +585,96 @@ The analysis should therefore conclude at the level supported by the evidence: w
 
 ## 4.9 Chapter Synthesis and Reflection Questions
 
-Assessing whether a transformation is accessible requires examining the specific conditions under which it may be within a system's reach. It is not enough to describe a candidate transformation or identify resources and capabilities that appear relevant: we must determine how conditions, relationships and constraints affect the satisfaction of an explicit accessibility criterion.
+Assessing whether a transformation is accessible requires examining the specific conditions under which it may be within a system's reach. It is not enough to describe a candidate transformation or identify resources and capabilities that appear relevant: we must determine how conditions, relationships and constraints affect the satisfaction of an explicit criterion.
 
 Throughout this chapter, we have distinguished necessary, enabling and limiting conditions; examined the effective availability of resources and capabilities and the dependencies that may condition it; and considered the role of information, knowledge, organisational and institutional relations, interfaces, coordination and interdependence. We have also analysed constraints, bottlenecks, competing requirements and combinations of capabilities without assuming that the presence or combination of elements guarantees accessibility.
 
 These dimensions are analytical perspectives, not a universal taxonomy or a checklist to be applied identically to every system. Their relevance depends on the transformation being examined, the accessibility criterion, the system configuration and the context. Conclusions should therefore make their scope explicit, together with the available evidence, assumptions and remaining uncertainties.
 
-Changes in conditions may reconfigure the transformations accessible to a system. However, observing a difference between configurations does not automatically identify its cause. And determining that a transformation is within a system's reach does not allow us to infer that it will be chosen, attempted or executed, that it will produce an outcome, or that it will contribute to value construction. These levels of analysis must remain distinct.
+### A sequence for integrating the analysis
 
-**Questions for checking and extending understanding**
+The following sequence may help organise a particular assessment. It is a teaching aid for structuring questions, not a universal recipe or a validated procedure. It may be necessary to revisit earlier steps when new dependencies emerge, the system boundary changes or the candidate transformation is reconsidered.
 
-1. Why does the presence of a resource or capability not, by itself, demonstrate that a transformation is accessible?
-2. How would you distinguish a necessary condition from an enabling condition in a particular case? What evidence would you need to justify the distinction?
-3. How do an interface, coordination and interdependence differ? What analytical errors might arise from treating them as equivalent?
-4. When can an element be considered a bottleneck? Why must that conclusion be linked to a particular transformation, objective and configuration?
-5. If a transformation becomes accessible after several simultaneous changes, what can be concluded, and what further evidence would be needed to attribute causality to one of them?
-6. What additional information would you need to move from accessibility analysis to the study of choices, actual transitions and trajectories?
+1. **Delimit the system:** specify the system, configuration and relevant context or boundary.
+2. **Specify the transformation:** identify the candidate transformation to be assessed.
+3. **Identify the conditions:** state the conditions and limits relevant to that transformation.
+4. **Examine resources and capabilities:** identify the resources, capabilities and dependencies that may be involved.
+5. **Examine information and knowledge:** specify what information is needed, what is available and how it can be interpreted and used.
+6. **Analyse the social and organisational context:** identify the actors, responsibilities, agreements, authority and applicable rules.
+7. **Analyse interactions and constraints:** examine interfaces, coordination, interdependencies, constraints and bottlenecks.
+8. **Examine combinations and changes:** consider how capabilities interact and what may change when conditions are reconfigured.
+9. **Evaluate and state limitations:** assess accessibility only against the specified predicate and available evidence, making assumptions and unidentified aspects explicit.
+
+### Interpreting the assessment outcome
+
+The conclusion should distinguish among three possible outcomes:
+
+- **Accessibility identified:** the available conditions and evidence make it possible to determine that the candidate transformation's accessibility predicate is satisfied.
+- **Inaccessibility identified:** the predicate is not satisfied under the specified configuration and conditions. This conclusion is limited to that scope; it does not demonstrate general impossibility under every configuration.
+- **Accessibility not identified:** the available information or supporting basis is insufficient to determine whether the predicate is satisfied.
+
+The third outcome is essential: insufficient evidence does not demonstrate impossibility. These outcomes describe the status of a particular assessment; they do not constitute a new ontological classification within TGCV.
+
+Changes in conditions may lead to an expansion, contraction, reconfiguration or substitution within the accessible transformation space. A change in the number of transformations, by itself, does not necessarily describe which possibilities have been added, lost or replaced. Moreover, observing a difference between configurations does not automatically identify which change caused it.
+
+Determining that a transformation is accessible does not demonstrate that it will be selected, attempted or executed, that a sequence exists to reach a particular state, or that a particular trajectory will occur. Nor does it demonstrate that the transformation will produce a valuable outcome or establish a causal relationship between a change in accessibility and value construction. These levels require independent analysis and evidence.
+
+### Reflection questions
+
+**A. Conditions and dependencies**
+
+1. Which conditions are genuinely necessary for the transformation being considered?
+2. Which factors appear enabling but are not individually sufficient?
+3. Which dependencies cross the system boundary?
+4. Which restrictions are effective constraints, and which are preferences or assumptions?
+
+**B. Information and relationships**
+
+5. What information is needed, and what is actually available?
+6. Who can interpret and use that information?
+7. Does an identified relationship also establish authority, agreement or coordination?
+8. Which interfaces or interdependencies may affect the transformation?
+
+**C. Combinations and changes**
+
+9. Which capabilities need to be combined for the transformation to be admissible?
+10. Are alternatives, substitutions or redundancies available?
+11. Which conditions would need to change to alter the assessment?
+12. Could reconfiguration introduce new dependencies or constraints?
+
+**D. Evidence and limits**
+
+13. What evidence supports the accessibility assessment?
+14. What is assumed, and what remains unidentified?
+15. What additional information could change the conclusion?
+16. Are accessibility, reachability, trajectory realisation and value construction being kept distinct?
+
+The analysis of conditions helps establish under what circumstances a candidate transformation may satisfy its accessibility predicate. However, identifying an accessible transformation does not demonstrate that a sequence exists to reach a particular state, that such a sequence will be executed, or that it will produce a valuable outcome.
+
+The next chapter addresses the subsequent analytical level: accessible possibilities, choices, actual transitions, reachability and trajectories. The dynamic relationship among these elements must be developed with its conditions and limits explicit, without turning it into a universal empirical claim. The subsequent connection to outcomes and value requires independent evaluation.
 
 ## Application Exercise
 
 ### Assessing a reconfiguration of possibilities
 
-A company carries out remote inspections of pipelines. In the initial configuration, it has a suitable camera and trained personnel, but connectivity does not allow images to be transferred within the specified operating window. The organisation subsequently installs an alternative transmission channel. At the same time, it revises the inspection procedure and updates access authorisations.
+A company carries out remote inspections of pipelines. In the initial configuration, it has a suitable camera and trained personnel, but connectivity does not allow images to be transferred within the specified operating window. The organisation subsequently installs an alternative transmission channel. During the same period, it revises the inspection procedure and updates access authorisations.
 
-Prepare a short analysis that:
+Prepare a structured assessment sheet covering:
 
-1. Defines the candidate transformation precisely and states the criterion it must meet to be considered accessible.
-2. Describes the two configurations and distinguishes which conditions change and which remain stable.
-3. Examines whether the transformation meets the criterion in each configuration. Identify the evidence required and the aspects that must not be assumed.
-4. Considers at least one alternative explanation for the observed difference and explains why temporal sequence alone is insufficient to attribute causality to the installation of the channel.
-5. Reaches a proportionate conclusion: accessibility gained, accessibility unchanged or status undetermined, depending on the available evidence. Keep that conclusion separate from any claim about execution, trajectory or value.
+1. **System and candidate transformation:** delimit the system and the configurations being compared, identify the specific transformation and state the criterion it must meet to be considered accessible.
+2. **Conditions:** distinguish the necessary, enabling and limiting conditions for that transformation, and justify each attribution.
+3. **Resources, capabilities and dependencies:** identify the required contributions, their effective availability, relevant dependencies and possible alternatives or substitutes.
+4. **Information and knowledge:** specify what information is needed, who must have access to it, its availability, quality and interpretability, and the uncertainties that remain.
+5. **Actors and relationships:** identify relevant actors, functions, responsibilities, authority, authorisations, agreements, rules and interfaces, as well as coordination requirements.
+6. **Constraints and combinations:** examine constraints, possible bottlenecks, competing requirements and combinations of capabilities; distinguish complementarity, substitution, redundancy and conflict where there is a basis for doing so.
+7. **Comparison of configurations:** determine which conditions change and which remain stable, assess the accessibility predicate in each configuration, and identify the evidence required and the aspects that must not be assumed.
+8. **Conclusion and limitations:** state, for each configuration, whether accessibility is identified, the predicate is not satisfied under the specified conditions, or accessibility cannot be identified. If the comparison shows a difference, consider alternative explanations and explain why temporal sequence alone is insufficient to attribute causality to the installation of the channel, the procedure revision or the updated authorisations.
 
-**Expected output:** a structured comparison of the two configurations, making the accessibility criterion explicit and identifying the relevant conditions, required evidence and limits of the conclusion. Readers are not expected to invent missing data; they should identify it as information still needed.
+**Expected output:** a reasoned accessibility-assessment sheet making the conditions, assumptions, available evidence, uncertainties and limits of the conclusion explicit. The case is fictional and does not constitute industrial evidence. The exercise is a learning activity, not a validated TGCV procedure or a substitute for VALUE.
 
 ## References
 
+- [Fox, M., & Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-016)
 - [Ennen, E., & Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-012)
 
 - [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
