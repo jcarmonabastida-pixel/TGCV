@@ -16,8 +16,16 @@ on:
         required: true
         type: string
         default: ""
+      execution_stage:
+        description: "Run only the bounded pilot benchmark, or continue the authorized batch after a benchmark PASS"
+        required: true
+        type: choice
+        options:
+          - benchmark
+          - complete
+        default: benchmark
       resume_run_id:
-        description: "Prior run ID with checkpoints from this exact commit (optional)"
+        description: "Required for complete stage: benchmark run ID with checkpoints from this exact commit"
         required: false
         type: string
         default: ""
@@ -93,11 +101,18 @@ jobs:
           WORKFLOW_SHA: ${{ github.sha }}
           CONFIRM_CALIBRATION: ${{ inputs.confirm_calibration }}
           EXPECTED_COMMIT: ${{ inputs.expected_source_commit }}
+          EXECUTION_STAGE: ${{ inputs.execution_stage }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
         run: |
           set -euo pipefail
           test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
           test "$CONFIRM_CALIBRATION" = "true"
           test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
+          case "$EXECUTION_STAGE" in
+            benchmark) test -z "$RESUME_RUN_ID" ;;
+            complete) test -n "$RESUME_RUN_ID" ;;
+            *) echo "::error::Unknown execution stage"; exit 1 ;;
+          esac
           if [[ "$WORKFLOW_SHA" == "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | awk '{print $1}')" ]]; then
             echo "::error::Calibration must not run from main"
             exit 1
@@ -204,8 +219,8 @@ jobs:
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
           python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_calibration_checkpoint test_c10s_direct_zt_functional_history
 
-      - name: Restore checkpoints from a previous run of this exact commit
-        if: inputs.resume_run_id != ''
+      - name: Restore checkpoints from the benchmark run of this exact commit
+        if: inputs.execution_stage == 'complete' && inputs.resume_run_id != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: c10s-direct-zt-checkpoints-${{ inputs.resume_run_id }}
@@ -215,7 +230,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Verify recovery run is the exact same authorized source commit
-        if: inputs.resume_run_id != ''
+        if: inputs.execution_stage == 'complete' && inputs.resume_run_id != ''
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -227,7 +242,7 @@ jobs:
           python -c 'import json,os,sys; x=json.loads(sys.argv[1]); assert x["head_sha"]==os.environ["GITHUB_SHA"], "resume run commit differs"; assert x["head_branch"]=="research/c10-s-accessibility-value-prototype", "resume run branch differs"; assert x["event"]=="workflow_dispatch", "resume source was not an explicit calibration dispatch"; assert x["path"]==".github/workflows/c10-s-direct-zt-calibration.yml", "resume workflow differs"' "$metadata"
 
       - name: Validate restored checkpoint bundle
-        if: inputs.resume_run_id != ''
+        if: inputs.execution_stage == 'complete' && inputs.resume_run_id != ''
         shell: bash
         run: |
           set -euo pipefail
@@ -240,10 +255,21 @@ jobs:
           cp "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json" "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json"
           test -f "$RUNNER_TEMP/direct-zt-recovery/direct-zt-runtime-benchmark.json"
           cp "$RUNNER_TEMP/direct-zt-recovery/direct-zt-runtime-benchmark.json" "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
-          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS"; assert x["pilot_records_included_in_authorized_total"] is True; assert x["primary_and_clean_replay_included"] is True' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
+          python - "$RUNNER_TEMP/direct-zt-runtime-benchmark.json" "$RUNNER_TEMP/direct-zt-preflight.json" "$GITHUB_SHA" <<'PY'
+          import json,sys
+          report=json.load(open(sys.argv[1])); audit=json.load(open(sys.argv[2])); sha=sys.argv[3]
+          assert report["disposition"]=="PASS"
+          assert report["pilot_records"]==10 and report["remaining_after_pilot"]==7390
+          assert report["pilot_records_included_in_authorized_total"] is True
+          assert report["primary_and_clean_replay_included"] is True
+          assert report["workflow_commit"]==sha
+          assert report["pre_dispatch_audit_sha256"]==audit["audit_sha256"]
+          assert report["source_closure_sha256"]==audit["source_closure_sha256"]
+          assert report["plan_sha256"]==audit["plan_sha256"]
+          PY
 
       - name: Benchmark representative cells before calibration assignments
-        if: inputs.resume_run_id == ''
+        if: inputs.execution_stage == 'benchmark'
         shell: bash
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -272,7 +298,8 @@ jobs:
           test -f "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
           python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS"; assert x["pilot_records"]==10; assert x["remaining_after_pilot"]==7390; assert x["primary_and_clean_replay_included"] is True' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
 
-      - name: Execute primary calibration only after audit PASS and explicit input
+      - name: Execute primary calibration only after benchmark PASS and explicit input
+        if: inputs.execution_stage == 'complete'
         shell: bash
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -292,6 +319,7 @@ jobs:
             --budget-minutes 165 --confirm-calibration
 
       - name: Execute exact clean-source calibration replay
+        if: inputs.execution_stage == 'complete'
         shell: bash
         env:
           PYTHONDONTWRITEBYTECODE: '1'
