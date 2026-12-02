@@ -112,6 +112,11 @@ This appendix consolidates the references cited or recommended in the chapter ma
 
   Presents the Institutional Analysis and Development (IAD) framework for examining action situations, rules and community attributes. Used as a bounded analytical resource, not as a universal template for every system.
 
+<a id="tv-ref-016"></a>
+- Fox, M., & Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”. *Journal of Artificial Intelligence Research, 20*, 61–124. https://doi.org/10.1613/jair.1129
+
+  Describes the PDDL2.1 extension to the Planning Domain Description Language and its parameterised action schemas, preconditions and effects. Cited in Chapter 4.6 only as a bounded formal illustration; it is not a TGCV model or empirical evidence about real systems.
+
 ## Datasets
 
 <a id="tv-ref-006"></a>
