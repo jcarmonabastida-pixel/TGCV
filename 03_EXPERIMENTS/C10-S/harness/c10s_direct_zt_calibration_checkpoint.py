@@ -9,11 +9,13 @@ def canonical_sha(value):
 
 class ScenarioCheckpoint:
     def __init__(self, root: Path, *, n: int, scenario_id: str, scenario_sha256: str,
-                 plan_sha256: str, seed_commitment: str, source_closure_sha256: str,\n                 audit_sha256: str, replicates: int):
+                 plan_sha256: str, seed_commitment: str, source_closure_sha256: str,
+                 audit_sha256: str, replicates: int):
         self.path=root/f"N{n:06d}"/(scenario_id+".checkpoint.json")
         self.identity={"schema":"TGCV-C10S-DIRECT-ZT-CHECKPOINT-001","n_units":n,
             "scenario_id":scenario_id,"scenario_sha256":scenario_sha256,
             "plan_sha256":plan_sha256,"root_seed_commitment_sha256":seed_commitment,
+            "source_closure_sha256":source_closure_sha256,"audit_sha256":audit_sha256,
             "assignment_replicates":replicates}
         self.rows=[]
         self.completed=False
