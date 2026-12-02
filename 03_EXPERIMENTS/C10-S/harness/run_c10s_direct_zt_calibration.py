@@ -83,7 +83,19 @@ def _scenario_set(plan, n):
 
 
 def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
+                    preflight_audit_path: Path, confirm_calibration: bool,
                     assignment_replicates: int | None = None):
+    if confirm_calibration is not True:
+        raise PermissionError("calibration runner requires explicit confirm_calibration=true")
+    from c10s_direct_zt_calibration_preflight import build_pre_dispatch_audit
+    supplied_audit = json.loads(preflight_audit_path.read_text(encoding="utf-8"))
+    recomputed_audit = build_pre_dispatch_audit(
+        root_seed_hex=root_seed_hex, issuer_key_hex=issuer_key_hex,
+    )
+    if supplied_audit.get("disposition") != "PASS":
+        raise PermissionError("DEC-C10-106 pre-dispatch audit is not PASS")
+    if supplied_audit.get("audit_sha256") != recomputed_audit.get("audit_sha256"):
+        raise PermissionError("pre-dispatch audit digest does not bind the exact current plan/code/seed identities")
     started = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
     plan = default_calibration_design_plan()
@@ -258,6 +270,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
         "population_sizes": list(plan.population_sizes),
         "scenario_count": len(scenario_summaries),
         "replicate_record_count": len(rows_out),
+        "pre_dispatch_audit_sha256": supplied_audit["audit_sha256"],
         "root_seed_commitment_sha256": hashlib.sha256(root).hexdigest(),
         "issuer_key_commitment_sha256": hashlib.sha256(issuer_key).hexdigest(),
         "runner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -279,11 +292,15 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--root-seed-hex", required=True)
     parser.add_argument("--issuer-key-hex", required=True)
+    parser.add_argument("--preflight-audit", required=True)
+    parser.add_argument("--confirm-calibration", action="store_true", default=False)
     parser.add_argument("--assignment-replicates", type=int, default=None)
     args = parser.parse_args()
     manifest = run_calibration(
         out_dir=Path(args.out), root_seed_hex=args.root_seed_hex,
         issuer_key_hex=args.issuer_key_hex,
+        preflight_audit_path=Path(args.preflight_audit),
+        confirm_calibration=args.confirm_calibration,
         assignment_replicates=args.assignment_replicates,
     )
     print(json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False))
