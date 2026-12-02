@@ -1,10 +1,51 @@
-# Capítulo 4 — Condiciones, relaciones y restricciones
+---
+content_id: TV-CH-04
+language_pair_id: TV-CH-04
+title: "Condiciones, relaciones y restricciones"
+language: es
+content_type: chapter
+status: draft
+version: 0.2
+created: 2026-12-01
+updated: 2026-12-02
+authors: []
+reviewers: []
+summary: "Analiza cómo las condiciones, los recursos, la información, las relaciones y las restricciones afectan a la accesibilidad de transformaciones candidatas, y cómo los cambios de configuración pueden reconfigurar las posibilidades disponibles."
+part: TV-P1
+chapter: TV-CH-04
+parent_id: TV-P1-OV
+concepts:
+  - TV-TERM-007
+  - TV-TERM-008
+  - TV-TERM-012
+  - TV-TERM-013
+  - TV-TERM-014
+  - TV-TERM-015
+  - TV-TERM-016
+  - TV-TERM-023
+  - TV-TERM-024
+prerequisites:
+  - TV-CH-03
+related:
+  - TV-CH-05
+  - TV-CH-06
+references:
+  - TV-REF-009
+  - TV-REF-010
+  - TV-REF-011
+  - TV-REF-012
+  - TV-REF-013
+  - TV-REF-014
+  - TV-REF-015
+  - TV-REF-016
+source_assets:
+  - 01_CORE/architecture/TGCV_CORE_v_current.md
+  - 05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md
+  - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_04_SECTION_SOURCE_MAP_v0.1.md
+  - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_04_SOURCE_AND_ASSET_VERIFICATION_v0.1.md
+---
 
-> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.9. El capítulo sigue en revisión y no está aprobado para publicación.
->
-> **Identificador de contenido:** TV-CH-04  
-> **Versión lingüística:** Español  
-> **Versión coordinada:** Inglés — `book/en/part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md`
+# Capítulo 4 — Condiciones, relaciones y restricciones
 
 ## Objetivos de aprendizaje
 
@@ -405,7 +446,7 @@ La tabla organiza el análisis del caso hipotético; no es una taxonomía exhaus
 
 ### Utilizar modelos formales sin confundirlos con el sistema real
 
-Un modelo formal de acciones puede ayudar a representar que una acción solo es aplicable cuando se cumplen determinadas precondiciones en un estado simbólico declarado. En PDDL, por ejemplo, los esquemas de acción especifican parámetros, precondiciones y efectos; la aplicabilidad de una acción se evalúa respecto del estado representado. Esta estructura permite ilustrar de manera acotada cómo una condición puede delimitar la aplicabilidad de una acción.
+Un modelo formal de acciones puede ayudar a representar que una acción solo es aplicable cuando se cumplen determinadas precondiciones en un estado simbólico declarado. El *Planning Domain Description Language* (PDDL, lenguaje de descripción de dominios de planificación) permite representar dominios de planificación y acciones parametrizadas. En PDDL2.1, por ejemplo, los esquemas de acción incluyen parámetros, precondiciones y efectos, y su aplicabilidad se evalúa respecto del estado representado (Fox y Long, 2003). Esta estructura permite ilustrar de manera acotada cómo una condición puede delimitar la aplicabilidad de una acción.
 
 Sin embargo, la representación depende de los objetos, predicados, reglas y supuestos incluidos en el modelo. No recoge automáticamente todas las restricciones materiales, institucionales, temporales o informativas de un sistema real. Una auditoría metodológica interna examinó PDDL como candidato formal, pero concluyó que no se había identificado un puente válido hacia un dominio empírico longitudinal independiente y listo para ejecución. Por tanto, este ejemplo debe entenderse como analogía formal y no como evidencia empírica, implementación universal de TGCV ni validación de la accesibilidad en sistemas reales.
 
@@ -550,35 +591,90 @@ A lo largo del capítulo hemos distinguido las condiciones necesarias, habilitan
 
 Estas dimensiones son perspectivas de análisis, no una taxonomía universal ni una lista que deba aplicarse de forma idéntica a todos los sistemas. Su relevancia depende de la transformación examinada, del criterio de accesibilidad, de la configuración del sistema y del contexto. Por ello, las conclusiones deben explicitar su alcance, la evidencia disponible, los supuestos y las incertidumbres que permanecen.
 
-El cambio de las condiciones puede reconfigurar las transformaciones accesibles. Sin embargo, constatar una diferencia entre configuraciones no identifica automáticamente su causa. Y determinar que una transformación está al alcance del sistema no permite inferir que vaya a elegirse, intentarse o ejecutarse, ni que produzca un resultado o contribuya a construir valor. Esos niveles de análisis deben mantenerse diferenciados.
+### Una secuencia para integrar el análisis
 
-**Preguntas para comprobar y ampliar la comprensión**
+Para organizar una evaluación concreta puede resultar útil la siguiente secuencia. Es un recurso didáctico para ordenar preguntas, no una receta universal ni un procedimiento validado. Puede ser necesario volver sobre pasos anteriores cuando aparezcan nuevas dependencias, cambie la delimitación del sistema o se revise la transformación candidata.
 
-1. ¿Por qué la presencia de un recurso o una capacidad no demuestra, por sí sola, que una transformación sea accesible?
-2. ¿Cómo distinguirías una condición necesaria de una condición habilitante en un caso concreto? ¿Qué evidencia necesitarías para justificar esa distinción?
-3. ¿En qué se diferencian una interfaz, la coordinación y la interdependencia? ¿Qué errores de análisis podrían surgir al tratarlas como equivalentes?
-4. ¿Cuándo puede considerarse que un elemento constituye un cuello de botella? ¿Por qué esa conclusión debe vincularse a una transformación, un objetivo y una configuración determinados?
-5. Si una transformación pasa a ser accesible después de varios cambios simultáneos, ¿qué puede concluirse y qué evidencia adicional sería necesaria para atribuir causalidad a uno de ellos?
-6. ¿Qué información adicional necesitarías para pasar del análisis de accesibilidad al estudio de las elecciones, las transiciones efectivas y las trayectorias?
+1. **Delimitar el sistema:** especificar el sistema, la configuración y el contexto o límite relevante.
+2. **Precisar la transformación:** identificar la transformación candidata que se va a evaluar.
+3. **Identificar las condiciones:** declarar las condiciones y los límites relevantes para esa transformación.
+4. **Examinar recursos y capacidades:** identificar los recursos, las capacidades y las dependencias que pueden intervenir.
+5. **Examinar información y conocimiento:** precisar qué información se necesita, cuál está disponible y cómo puede interpretarse y utilizarse.
+6. **Analizar el contexto social y organizativo:** identificar los actores, las responsabilidades, los acuerdos, la autoridad y las reglas aplicables.
+7. **Analizar interacciones y restricciones:** examinar interfaces, coordinación, interdependencias, restricciones y cuellos de botella.
+8. **Examinar combinaciones y cambios:** considerar cómo interactúan las capacidades y qué puede cambiar cuando se reconfiguran las condiciones.
+9. **Evaluar y declarar los límites:** valorar la accesibilidad únicamente frente al predicado especificado y la evidencia disponible, explicitando los supuestos y aspectos no determinados.
+
+### Interpretar el resultado de la evaluación
+
+La conclusión debe distinguir entre tres resultados posibles:
+
+- **Accesibilidad identificada:** las condiciones y la evidencia disponibles permiten determinar que se satisface el predicado de accesibilidad de la transformación candidata.
+- **Inaccesibilidad identificada:** el predicado no se satisface bajo la configuración y las condiciones especificadas. Esta conclusión se limita a ese alcance; no demuestra una imposibilidad general bajo cualquier configuración.
+- **Accesibilidad no identificada:** la información o la base justificativa disponible no permite determinar si se satisface el predicado.
+
+El tercer resultado es esencial: la insuficiencia de evidencia no demuestra imposibilidad. Estos resultados describen el estado de una evaluación concreta; no constituyen una nueva clasificación ontológica de TGCV.
+
+Los cambios en las condiciones pueden dar lugar a una ampliación, una contracción, una reconfiguración o una sustitución dentro del espacio de transformaciones accesibles. El cambio en el número de transformaciones, por sí solo, no describe necesariamente qué posibilidades se han incorporado, perdido o reemplazado. Además, observar una diferencia entre configuraciones no identifica automáticamente qué cambio la ha causado.
+
+Determinar que una transformación es accesible tampoco demuestra que vaya a seleccionarse, intentarse o ejecutarse, que exista una secuencia para alcanzar un estado determinado o que se produzca una trayectoria concreta. Tampoco demuestra que la transformación genere un resultado valioso ni establece una relación causal entre un cambio en la accesibilidad y la construcción de valor. Esos niveles requieren análisis y evidencia independientes.
+
+### Preguntas de reflexión
+
+**A. Condiciones y dependencias**
+
+1. ¿Qué condiciones son realmente necesarias para la transformación considerada?
+2. ¿Qué factores parecen habilitantes, pero no son suficientes por sí solos?
+3. ¿Qué dependencias atraviesan el límite del sistema?
+4. ¿Qué restricciones son efectivas y cuáles son preferencias o supuestos?
+
+**B. Información y relaciones**
+
+5. ¿Qué información se necesita y cuál está realmente disponible?
+6. ¿Quién puede interpretar y utilizar esa información?
+7. ¿Una relación identificada demuestra también autoridad, acuerdo o coordinación?
+8. ¿Qué interfaces o interdependencias pueden afectar a la transformación?
+
+**C. Combinaciones y cambios**
+
+9. ¿Qué capacidades deben combinarse para que la transformación sea admisible?
+10. ¿Existen alternativas, sustituciones o redundancias?
+11. ¿Qué condiciones tendrían que cambiar para modificar la evaluación?
+12. ¿Podría una reconfiguración introducir nuevas dependencias o restricciones?
+
+**D. Evidencia y límites**
+
+13. ¿Qué evidencia respalda la evaluación de accesibilidad?
+14. ¿Qué aspectos se han supuesto y cuáles siguen sin identificarse?
+15. ¿Qué información adicional podría cambiar la conclusión?
+16. ¿Se mantienen diferenciadas la accesibilidad, la alcanzabilidad, la realización de trayectorias y la construcción de valor?
+
+El análisis de las condiciones permite establecer bajo qué circunstancias una transformación candidata puede satisfacer su predicado de accesibilidad. Sin embargo, identificar una transformación accesible no demuestra que exista una secuencia para alcanzar un estado concreto, que esa secuencia vaya a ejecutarse ni que produzca un resultado valioso.
+
+El capítulo siguiente aborda el nivel analítico posterior: las posibilidades accesibles, las elecciones, las transiciones efectivas, la alcanzabilidad y las trayectorias. La relación dinámica entre estos elementos debe desarrollarse con sus condiciones y límites explícitos, sin convertirla en una afirmación empírica universal. La conexión posterior con los resultados y el valor requiere una evaluación independiente.
 
 ## Ejercicio de aplicación
 
 ### Evaluar una reconfiguración de posibilidades
 
-Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. La organización instala después un canal alternativo de transmisión. Al mismo tiempo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
+Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. Posteriormente, la organización instala un canal alternativo de transmisión. En el mismo periodo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
 
-Prepara un análisis breve que:
+Prepara una ficha estructurada de evaluación que incluya:
 
-1. Defina con precisión la transformación candidata y el criterio que debe satisfacer para considerarse accesible.
-2. Describa las dos configuraciones y distinga qué condiciones cambian y cuáles se mantienen.
-3. Examine si la transformación satisface el criterio en cada configuración. Identifique qué evidencia sería necesaria y qué aspectos no pueden darse por supuestos.
-4. Considere al menos una explicación alternativa para la diferencia observada y explique por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal.
-5. Formule una conclusión proporcionada: accesibilidad ganada, accesibilidad no modificada o situación no determinada, según la evidencia disponible. Separe esa conclusión de cualquier afirmación sobre ejecución, trayectoria o valor.
+1. **Sistema y transformación candidata:** delimita el sistema y las configuraciones comparadas, identifica la transformación concreta y establece el criterio que debe satisfacer para considerarse accesible.
+2. **Condiciones:** distingue las condiciones necesarias, habilitantes y limitantes para esa transformación, justificando cada atribución.
+3. **Recursos, capacidades y dependencias:** identifica las contribuciones necesarias, su disponibilidad efectiva, las dependencias relevantes y las alternativas o sustitutos posibles.
+4. **Información y conocimiento:** especifica qué información se necesita, quién debe disponer de ella, su disponibilidad, calidad e interpretabilidad, y las incertidumbres que permanecen.
+5. **Actores y relaciones:** identifica actores, funciones, responsabilidades, autoridad, autorizaciones, acuerdos, reglas e interfaces relevantes, así como las necesidades de coordinación.
+6. **Restricciones y combinaciones:** examina restricciones, posibles cuellos de botella, requisitos en competencia y combinaciones de capacidades; distingue complementariedad, sustitución, redundancia y conflicto cuando haya base para hacerlo.
+7. **Comparación de configuraciones:** determina qué condiciones cambian y cuáles permanecen, evalúa el predicado de accesibilidad en cada configuración e identifica la evidencia necesaria y los aspectos que no pueden darse por supuestos.
+8. **Conclusión y límites:** indica, para cada configuración, si la accesibilidad está identificada, si el predicado no se satisface bajo las condiciones especificadas o si la accesibilidad no puede identificarse. Si la comparación muestra una diferencia, considera explicaciones alternativas y explica por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal, a la revisión del procedimiento o a la actualización de autorizaciones.
 
-**Resultado esperado:** una comparación estructurada de las dos configuraciones, con el criterio de accesibilidad explícito, las condiciones relevantes, la evidencia requerida y los límites de la conclusión. No se espera que el lector invente datos ausentes: debe señalarlos como información pendiente.
+**Resultado esperado:** una ficha razonada de evaluación de accesibilidad que explicite las condiciones, los supuestos, la evidencia disponible, las incertidumbres y los límites de la conclusión. El caso es ficticio y no constituye evidencia industrial. El ejercicio es una actividad de aprendizaje, no un procedimiento TGCV validado ni un sustituto de VALUE.
 
 ## Referencias
 
+- [Fox, M. y Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016)
 - [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
 
 - [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
