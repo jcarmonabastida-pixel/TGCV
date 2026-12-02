@@ -30,6 +30,7 @@ references:
   - TV-REF-009
   - TV-REF-010
   - TV-REF-011
+  - TV-REF-012
   - TV-REF-013
   - TV-REF-014
   - TV-REF-015
@@ -90,6 +91,11 @@ This appendix consolidates the references cited or recommended in the chapter ma
 - Hillman, A. J., Withers, M. C., & Collins, B. J. (2009). “Resource Dependence Theory: A Review”. *Journal of Management, 35*(6), 1404–1427. https://doi.org/10.1177/0149206309343469
 
   Review of resource-dependence theory and its empirical applications. Used as disciplinary background for analysing organisational interdependencies and uncertainty, not as a TGCV ontology.
+
+<a id="tv-ref-012"></a>
+- Ennen, E., & Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”. *Journal of Management, 36*(1), 207–233. https://doi.org/10.1177/0149206309350083
+
+  Review of empirical studies of complementarities in organisations. It identifies context-dependent findings and cautions that no general theory can predict which elements will be complementary or the conditions under which they will be. Used in Section 4.7 as bounded disciplinary background, not as a universal TGCV law.
 
 <a id="tv-ref-013"></a>
 - Barringer, B. R., & Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”. *Journal of Management, 26*(3), 367–403. https://doi.org/10.1177/014920630002600302
