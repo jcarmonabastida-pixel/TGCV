@@ -1,6 +1,6 @@
 # Capítulo 4 — Condiciones, relaciones y restricciones
 
-> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.6. El capítulo sigue incompleto y no está aprobado para publicación.
+> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.8. El capítulo sigue en revisión y no está aprobado para publicación.
 >
 > **Identificador de contenido:** TV-CH-04  
 > **Versión lingüística:** Español  
@@ -492,6 +492,22 @@ Cuando la complementariedad sea solo plausible, debe registrarse como hipótesis
 
 El análisis de combinaciones permite comprender mejor cómo distintas contribuciones pueden participar en la accesibilidad de una transformación. No establece que la combinación produzca necesariamente una nueva capacidad, una mejora neta o valor. El apartado siguiente examina cómo los cambios en las condiciones pueden modificar la evaluación del conjunto de transformaciones accesibles, manteniendo separadas esas posibilidades de sus efectos sobre la alcanzabilidad y las trayectorias.
 
+## Ejercicio de aplicación
+
+### Evaluar una reconfiguración de posibilidades
+
+Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. La organización instala después un canal alternativo de transmisión. Al mismo tiempo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
+
+Prepara un análisis breve que:
+
+1. Defina con precisión la transformación candidata y el criterio que debe satisfacer para considerarse accesible.
+2. Describa las dos configuraciones y distinga qué condiciones cambian y cuáles se mantienen.
+3. Examine si la transformación satisface el criterio en cada configuración. Identifique qué evidencia sería necesaria y qué aspectos no pueden darse por supuestos.
+4. Considere al menos una explicación alternativa para la diferencia observada y explique por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal.
+5. Formule una conclusión proporcionada: accesibilidad ganada, accesibilidad no modificada o situación no determinada, según la evidencia disponible. Separe esa conclusión de cualquier afirmación sobre ejecución, trayectoria o valor.
+
+**Resultado esperado:** una comparación estructurada de las dos configuraciones, con el criterio de accesibilidad explícito, las condiciones relevantes, la evidencia requerida y los límites de la conclusión. No se espera que el lector invente datos ausentes: debe señalarlos como información pendiente.
+
 
 ## Referencias
 
@@ -556,4 +572,3 @@ Una modificación del conjunto de transformaciones accesibles cambia lo que el s
 La relación entre posibilidades accesibles, elecciones, transiciones efectivas y trayectorias se estudia en el capítulo siguiente. Del mismo modo, que una transformación nueva llegue a ser accesible no implica que genere valor: su relevancia depende de qué se haga con esa posibilidad, de los resultados que se produzcan y de cómo se valoren en el contexto correspondiente. Estas distinciones se desarrollan en el capítulo 6.
 
 El análisis debe concluir en el nivel que permite la evidencia: qué transformaciones parecen haber ganado o perdido accesibilidad, cuáles mantienen su situación y cuáles no pueden evaluarse con suficiente fundamento. Cuando los cambios concurrentes impiden identificar la contribución de una condición concreta, esa limitación debe permanecer explícita. Así se describe la reconfiguración de las posibilidades sin convertir una comparación de accesibilidad en una afirmación no demostrada sobre causalidad, trayectorias o valor.
-
