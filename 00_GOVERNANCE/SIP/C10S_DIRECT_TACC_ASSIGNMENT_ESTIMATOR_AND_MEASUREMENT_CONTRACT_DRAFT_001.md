@@ -443,3 +443,20 @@ The next gate is a read-only scientific preflight against these frozen contracts
 
 
 **Precision implication (design diagnostic):** under equal cluster q_X masses and p=0.5, the Hoeffding half-width is \(r=\sqrt{8\log(40)/C_{eff}}\), where \(C_{eff}=1/\sum_cq_c^2\). A target half-width of 0.10 would require at least 2,952 effective clusters; 0.20 would require at least 738. These are mathematical implications of the conservative bound, not selected sample sizes or an approved precision target.
+
+
+## 15. Acceptance reconciliation — DEC-C10-105 (2026-12-02)
+
+**Status:** ACCEPTED DIRECT-Z_T PROTOCOL — RESEARCH-BRANCH DESIGN FROZEN.
+
+The explicit user approval recorded in DEC-C10-105 on 2026-12-02 accepts this contract's direct-Z_T cluster assignment, independent unstratified Bernoulli(0.5), q_X-weighted cluster HT estimator and two-sided finite-sample 95% Hoeffding interval; the normalized temporal grid and IDEAL_PERFECT_COMPLETE S3 primary regime with fail-closed abstention; and the separate evaluator-only Need_preZ Layer-B estimand with post-seal firewall.
+
+This acceptance supersedes the earlier candidate/pending wording in this document concerning assignment, uncertainty, measurement, and Need_preZ/Layer B. It does not select q_X weights, a scientific roster, cluster count/composition, precision target, power/coverage thresholds, assignment replicate count, numerical DGP parameters or runtime budget. It does not validate imperfect S3 measurement or establish a Value effect.
+
+Layer B is accepted as a secondary estimand:
+`Q_+ = Σ_i q_i 1(Need_preZ,i=1)` and `q_i^+ = q_i 1(Need_preZ,i=1)/Q_+`.
+It must be computed only by the evaluator after the Analyzer output and assigned-arm observation bundle are sealed and content-hash verified. Need truth and q_X+ weights must never enter Analyzer inputs. If Q_+=0, Layer B is undefined and abstains; Need=? is not imputed. Layer B concerns only the Gate-154 admission-continuity dimension, not total/contextual Value.
+
+**Implementation status after acceptance:** the census and primary Layer-A estimator are implemented. The executable Layer-B post-seal evaluator, its content-hash seal contract and adversarial tests remain a bounded technical implementation task. The separate E1/E2 observable Need_preZ evidence package remains an evidence/measurement limitation and must not be silently treated as implemented by the truth census.
+
+**Authorization:** scientific calibration, scientific roster materialization, assignment draws, confirmatory execution and workflow dispatch remain NOT AUTHORIZED. A separate explicit authorization is required.
