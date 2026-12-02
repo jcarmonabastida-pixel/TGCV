@@ -36,6 +36,7 @@ from c10s_direct_zt_need_pre_z import (
     build_direct_zt_statistical_preflight, validate_direct_zt_balanced_factorial_support,
 )
 from c10s_synthetic_components import digest
+from c10s_direct_zt_calibration_checkpoint import ScenarioCheckpoint
 from theta_a_interval_observation import (
     IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
     interval_truth_sequence, summarize_interval_truth_path,
@@ -85,7 +86,9 @@ def _scenario_set(plan, n):
 
 def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     preflight_audit_path: Path, confirm_calibration: bool,
-                    assignment_replicates: int | None = None):
+                    assignment_replicates: int | None = None,
+                    checkpoint_dir: Path | None = None, block_size: int = 1,
+                    block_budget_seconds: int = 600):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
     from c10s_direct_zt_calibration_preflight import build_pre_dispatch_audit
@@ -103,6 +106,11 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     reps = assignment_replicates or plan.assignment_replicates_per_cell
     if reps < 1:
         raise ValueError("assignment replicate count must be positive")
+    if block_size < 1 or block_budget_seconds < 1:
+        raise ValueError("checkpoint block size and time budget must be positive")
+    checkpoint_root = checkpoint_dir or (out_dir / "checkpoints")
+    plan_sha256 = hashlib.sha256(json.dumps(plan.__dict__, sort_keys=True).encode()).hexdigest()
+    root_commitment = hashlib.sha256(bytes.fromhex(root_seed_hex)).hexdigest()
     root = bytes.fromhex(root_seed_hex)
     issuer_key = bytes.fromhex(issuer_key_hex)
     if len(root) != 32 or len(issuer_key) < 32:
@@ -149,12 +157,22 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 target_radii=plan.target_radii,
             )
             truth = experiment.value_truth.theta_t_truth
-            replicate_estimates = []
-            covered = 0
-            positive = 0
-            negative = 0
-            indeterminate = 0
-            for replicate in range(reps):
+            checkpoint = ScenarioCheckpoint(
+                checkpoint_root, n=n, scenario_id=scenario.scenario_id,
+                scenario_sha256=scenario.scenario_sha256, plan_sha256=plan_sha256,
+                seed_commitment=root_commitment, replicates=reps,
+            )
+            if checkpoint.completed:
+                print(json.dumps({"event":"scenario_checkpoint_reused","n":n,
+                    "scenario":scenario.scenario_id,"replicates":len(checkpoint.rows)},sort_keys=True),flush=True)
+            scenario_rows = list(checkpoint.rows)
+            replicate_estimates = [row["estimate_theta_t_qx"] for row in scenario_rows]
+            covered = sum(bool(row["covered"]) for row in scenario_rows)
+            positive = sum(row["ci_lower"] is not None and row["ci_lower"] > 0.0 for row in scenario_rows)
+            negative = sum(row["ci_upper"] is not None and row["ci_upper"] < 0.0 for row in scenario_rows)
+            indeterminate = sum(row["disposition"] == "MEASUREMENT_INDETERMINATE" for row in scenario_rows)
+            block_started = time.monotonic()
+            for replicate in range(checkpoint.next_replicate, reps):
                 rep_id = f"CAL-{n:06d}-{scenario.scenario_id}-{replicate:05d}"
                 assign_seed = _derive(root, f"R_ASSIGN:{n}:{scenario.scenario_id}:{replicate}")
                 assign_commitment = hashlib.sha256(bytes.fromhex(assign_seed)).hexdigest()
@@ -205,7 +223,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     positive += int(lower > 0.0)
                     negative += int(upper < 0.0)
                 replicate_estimates.append(estimate)
-                rows_out.append({
+                scenario_rows.append({
                     "scope": "CALIBRATION_ONLY_NON_CONFIRMATORY",
                     "n_units": n, "scenario_id": scenario.scenario_id,
                     "scenario_sha256": scenario.scenario_sha256,
@@ -221,6 +239,22 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     "roster_sha256": experiment.roster_build.roster.cluster_roster_sha256,
                     "parameterization_sha256": experiment.parameterization_manifest.parameterization_sha256,
                 })
+                completed_count = replicate + 1
+                if completed_count % block_size == 0 or completed_count == reps:
+                    checkpoint.save(scenario_rows, completed=completed_count == reps,
+                        last_block=(completed_count + block_size - 1) // block_size,
+                        elapsed_seconds=checkpoint.elapsed_seconds + time.monotonic() - block_started)
+                    print(json.dumps({"event":"checkpoint","n":n,"scenario":scenario.scenario_id,
+                        "replicates_completed":completed_count,"replicates_total":reps,
+                        "block_elapsed_s":round(time.monotonic()-block_started,3),
+                        "scenario_elapsed_s":round(checkpoint.elapsed_seconds,3),
+                        "run_elapsed_s":round(time.monotonic()-started,3)},sort_keys=True),flush=True)
+                    block_started = time.monotonic()
+                    if time.monotonic() - started > plan.maximum_wall_minutes * 60:
+                        raise TimeoutError("DEC-C10-106 wall-clock budget reached at a durable checkpoint; resume from checkpoint_dir")
+                    if time.monotonic() - block_started > block_budget_seconds:
+                        raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
+            rows_out.extend(scenario_rows)
             valid_estimates = [x for x in replicate_estimates if x is not None]
             bias = (sum(valid_estimates) / len(valid_estimates) - truth) if valid_estimates else None
             summary = {
@@ -290,6 +324,9 @@ def main():
     parser.add_argument("--preflight-audit", required=True)
     parser.add_argument("--confirm-calibration", action="store_true", default=False)
     parser.add_argument("--assignment-replicates", type=int, default=None)
+    parser.add_argument("--checkpoint-dir", default=None)
+    parser.add_argument("--block-size", type=int, default=1)
+    parser.add_argument("--block-budget-seconds", type=int, default=600)
     args = parser.parse_args()
     manifest = run_calibration(
         out_dir=Path(args.out), root_seed_hex=args.root_seed_hex,
@@ -297,6 +334,8 @@ def main():
         preflight_audit_path=Path(args.preflight_audit),
         confirm_calibration=args.confirm_calibration,
         assignment_replicates=args.assignment_replicates,
+        checkpoint_dir=Path(args.checkpoint_dir) if args.checkpoint_dir else None,
+        block_size=args.block_size, block_budget_seconds=args.block_budget_seconds,
     )
     print(json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False))
 
