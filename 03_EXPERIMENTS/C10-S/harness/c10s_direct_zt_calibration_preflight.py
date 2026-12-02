@@ -199,7 +199,12 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "platform": platform.platform(),
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }
-    payload["audit_sha256"] = digest(payload)
+    # Stable audit identity excludes wall-clock metadata; the workflow may
+    # rerun this exact preflight and compare the same digest before dispatch.
+    payload["audit_sha256"] = digest({
+        key: value for key, value in payload.items()
+        if key not in ("created_at_utc", "elapsed_seconds", "audit_sha256")
+    })
     return payload
 
 
