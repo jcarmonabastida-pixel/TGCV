@@ -32,6 +32,7 @@ from c10s_direct_zt_dgp_sources import (
 )
 from c10s_direct_zt_need_pre_z import DirectZTNeedPreZStipulation
 from c10s_direct_zt_experiment import DirectZTExperimentPlan
+from c10s_direct_zt_scenario_grid import DirectZTDGPScenarioSpec, build_direct_zt_probability_sensitivity_grid
 from c10s_functional_history import FunctionalHistoryDGPConfig, FunctionalHistoryRule
 
 
@@ -428,3 +429,47 @@ def default_calibration_design_plan() -> DirectZTCalibrationDesignPlan:
     )
     plan.validate()
     return plan
+
+
+def build_direct_zt_controller_error_effect_curve(
+    base_plan: DirectZTExperimentPlan,
+) -> tuple[DirectZTDGPScenarioSpec, ...]:
+    """Build a predeclared monotone truth grid via controller error probability.
+
+    For balanced ENABLED × initial-admission support, all other probabilities
+    remain at the central 0.5 profile. The grid spans expected continuity
+    effects from -0.5 to +0.5 without selecting a favourable observed result.
+    """
+    central = build_direct_zt_probability_sensitivity_grid(base_plan)[0].plan
+    rows = []
+    for effect in default_calibration_design_plan().effect_grid_for_reporting:
+        error_probability = 0.5 - effect
+        if not 0.0 <= error_probability <= 1.0:
+            raise ContractError("effect-grid value maps outside controller error probability [0,1]")
+        scenario_id = f"DIRECT-ZT-EFFECT-CURVE-{effect:+.3f}"
+        candidate = replace(
+            central,
+            deployment_config=replace(
+                central.deployment_config,
+                controller_error_probability=error_probability,
+            ),
+        )
+        candidate.deployment_config.validate()
+        candidate.trajectory_config.validate(candidate.reach_config, candidate.design.design_id)
+        payload = (
+            scenario_id, "CONTROLLER_ERROR_EFFECT_CURVE", effect,
+            "ONE_FACTOR_EFFECT_GRID", candidate.deployment_config,
+            candidate.trajectory_config, candidate.design.design_id,
+            candidate.design.design_version,
+        )
+        rows.append(DirectZTDGPScenarioSpec(
+            scenario_id=scenario_id,
+            factor_id="CONTROLLER_ERROR_TO_KNOWN_TRUTH_EFFECT",
+            level=effect,
+            role="ONE_FACTOR_LOW" if effect < 0 else (
+                "CENTRAL_REFERENCE" if effect == 0 else "ONE_FACTOR_HIGH"
+            ),
+            plan=candidate,
+            scenario_sha256=digest(payload),
+        ))
+    return tuple(rows)
