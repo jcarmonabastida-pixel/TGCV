@@ -46,7 +46,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         cells = {
             unit.unit_id: (
                 self.plan.enabled_state_by_unit[unit.unit_id],
-                self.plan.initial_functional_state_by_unit[unit.unit_id].admission,
+                self.plan.initial_functional_state_by_unit[unit.unit_id].admission_behavior,
             )
             for unit in self.plan.world.units
         }
