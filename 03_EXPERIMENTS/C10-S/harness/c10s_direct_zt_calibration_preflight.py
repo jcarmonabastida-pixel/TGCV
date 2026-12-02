@@ -134,16 +134,22 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
                 == "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED"
             ),
             "exact_roster_support": set(roster.service_unit_ids) == set(qx) and len(cluster_by_unit) == n,
-            "shared_rival_cluster_evidence_complete": all(
-                len(row.member_service_unit_ids) == 4
-                and bool(row.resource_ids)
-                and bool(row.interference_resource_ids)
+            "shared_rival_cluster_evidence_complete": (
+                len(roster.clusters) == n // 4
+                and all(
+                    len(row.member_service_unit_ids) == 4
+                    and bool(row.resource_manifest_sha256)
+                    for row in roster.clusters
+                )
                 and bool(roster.resource_allocation_manifest_sha256)
-                for row in roster.clusters
             ),
-            "shared_resource_partition_complete": all(
-                bool(source.partition.clusters[index].interference_resource_ids)
-                for index in range(len(roster.clusters))
+            "shared_resource_partition_complete": (
+                len(source.partition.clusters) == n // 4
+                and all(
+                    len(row.member_service_unit_ids) == 4
+                    and bool(row.interference_resource_ids)
+                    for row in source.partition.clusters
+                )
             ),
             "balanced_factorial_support": len(factorial) == 4,
             "bernoulli_half_unstratified_supported_by_protocol": True,
