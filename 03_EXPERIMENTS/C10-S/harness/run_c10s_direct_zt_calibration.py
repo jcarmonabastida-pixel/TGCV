@@ -111,6 +111,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     checkpoint_root = checkpoint_dir or (out_dir / "checkpoints")
     plan_sha256 = hashlib.sha256(json.dumps(plan.__dict__, sort_keys=True).encode()).hexdigest()
     root_commitment = hashlib.sha256(bytes.fromhex(root_seed_hex)).hexdigest()
+    source_closure_sha256 = recomputed_audit["source_closure_sha256"]
+    audit_sha256 = recomputed_audit["audit_sha256"]
     root = bytes.fromhex(root_seed_hex)
     issuer_key = bytes.fromhex(issuer_key_hex)
     if len(root) != 32 or len(issuer_key) < 32:
@@ -146,7 +148,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             checkpoint = ScenarioCheckpoint(
                 checkpoint_root, n=n, scenario_id=scenario.scenario_id,
                 scenario_sha256=scenario.scenario_sha256, plan_sha256=plan_sha256,
-                seed_commitment=root_commitment, replicates=reps,
+                seed_commitment=root_commitment, source_closure_sha256=source_closure_sha256,
+                audit_sha256=audit_sha256, replicates=reps,
             )
             if checkpoint.completed:
                 scenario_rows = list(checkpoint.rows)
