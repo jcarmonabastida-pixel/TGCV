@@ -59,6 +59,10 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "c10s_direct_zt_value_bridge.py",
         "c10s_functional_history.py",
         "c10s_synthetic_components.py",
+        "theta_a_interval_observation.py",
+        "test_c10s_direct_zt_calibration_builder.py",
+        "test_c10s_direct_zt_calibration_preflight.py",
+        "requirements-vcont-integrated.lock",
     )
     source_hashes = {
         name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
