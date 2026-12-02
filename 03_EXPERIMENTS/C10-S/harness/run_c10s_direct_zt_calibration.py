@@ -138,7 +138,11 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             experiment = run_direct_zt_potential_chain(scenario_plan)
             potential_elapsed = time.monotonic() - base_run_started
             monitor = _monitor(experiment)
-            cluster_by_unit = dict(experiment.roster_build.roster.cluster_members_by_id)
+            cluster_by_unit = {
+                unit_id: cluster.interference_cluster_id
+                for cluster in experiment.roster_build.roster.clusters
+                for unit_id in cluster.member_service_unit_ids
+            }
             preflight = build_direct_zt_statistical_preflight(
                 q_x_mass_by_unit=qx,
                 interference_cluster_id_by_unit=cluster_by_unit,
