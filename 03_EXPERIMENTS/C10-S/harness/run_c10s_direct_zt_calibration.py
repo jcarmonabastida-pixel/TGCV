@@ -84,11 +84,54 @@ def _scenario_set(plan, n):
     return tuple(rows)
 
 
+
+def project_runtime_budget(measurements, scenario_counts, *, assignment_replicates=100,
+                           safety_factor=1.5, overhead_seconds=600,
+                           execution_budget_seconds=165*60):
+    """Conservative primary+replay projection from pilot records included in the batch."""
+    if len(measurements) != 10 or len(scenario_counts) != 5:
+        raise ValueError("runtime pilot requires two measured scenarios at each of five populations")
+    total_work = 0.0
+    by_n = {}
+    for n, scenario_count in scenario_counts.items():
+        rows = [row for row in measurements if row["n_units"] == n]
+        if len(rows) != 2 or any(row["replicate_count"] != 1 for row in rows):
+            raise ValueError(f"runtime pilot requires exactly two one-replicate scenarios at N={n}")
+        builder = max(row["builder_seconds"] for row in rows)
+        catalog = max(row["scenario_catalog_seconds"] for row in rows)
+        setup = max(row["scenario_setup_seconds"] for row in rows)
+        replicate = max(row["replicate_seconds"] for row in rows)
+        one_execution = builder + catalog + scenario_count * (setup + assignment_replicates * replicate)
+        total_work += 2.0 * one_execution
+        by_n[str(n)] = {
+            "scenario_count": scenario_count, "builder_seconds": builder,
+            "scenario_catalog_seconds": catalog, "scenario_setup_seconds_upper": setup,
+            "replicate_seconds_upper": replicate,
+            "estimated_primary_plus_replay_seconds": 2.0 * one_execution,
+        }
+    projected = overhead_seconds + safety_factor * total_work
+    return {
+        "schema": "TGCV-C10S-DIRECT-ZT-RUNTIME-BENCHMARK-001",
+        "scope": "CALIBRATION_ONLY_NON_CONFIRMATORY",
+        "pilot_records": 10, "pilot_records_included_in_authorized_total": True,
+        "authorized_assignment_records": 7400, "remaining_after_pilot": 7390,
+        "assignment_replicates_per_configuration": assignment_replicates,
+        "primary_and_clean_replay_included": True,
+        "safety_factor": safety_factor, "workflow_overhead_reserve_seconds": overhead_seconds,
+        "execution_budget_seconds": execution_budget_seconds,
+        "projected_total_seconds": projected,
+        "projected_total_minutes": projected / 60.0,
+        "disposition": "PASS" if projected <= execution_budget_seconds else "BLOCKED_OVER_BUDGET",
+        "population_projections": by_n, "measurements": measurements,
+    }
+
 def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     preflight_audit_path: Path, confirm_calibration: bool,
                     assignment_replicates: int | None = None,
                     checkpoint_dir: Path | None = None, block_size: int = 5,
-                    block_budget_seconds: int = 600, budget_ledger_path: Path | None = None):
+                    block_budget_seconds: int = 600, budget_ledger_path: Path | None = None,
+                    benchmark_only: bool = False, benchmark_report_path: Path | None = None,
+                    budget_seconds: int = 165 * 60):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
     from c10s_direct_zt_calibration_preflight import verify_pre_dispatch_audit
@@ -114,17 +157,21 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     ledger_path = budget_ledger_path or (checkpoint_root.parent / "budget-ledger.json")
     ledger = RunBudgetLedger(ledger_path, source_closure_sha256=source_closure_sha256,
         audit_sha256=audit_sha256, seed_commitment=root_commitment,
-        maximum_wall_seconds=plan.maximum_wall_minutes * 60)
+        maximum_wall_seconds=budget_seconds)
     ledger_base_elapsed = ledger.elapsed_seconds
 
     rows_out = []
     scenario_summaries = []
+    benchmark_measurements = []
+    scenario_counts = {16: 34, 64: 10, 256: 10, 744: 10, 11808: 10}
     for n in plan.population_sizes:
         dgp_id = f"DGP-N{n:06d}-001"
+        builder_started = time.monotonic()
         native = build_native_direct_zt_experiment_plan(
             n_units=n, root_seed_hex=_derive(root, f"world:{n}"),
             issuer_hmac_key=issuer_key, dgp_replicate_id=dgp_id,
         )
+        builder_elapsed = time.monotonic() - builder_started
         qx = {
             unit.unit_id: next(row.mass for row in native.world.q_x
                                if row.history_ref == unit.d2_baseline.baseline_history_ref)
@@ -140,8 +187,14 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
         validate_direct_zt_balanced_factorial_support(
             q_x_mass_by_unit=qx, enabled_and_initial_admission_by_unit=cells,
         )
-        base_run_started = time.monotonic()
+        catalog_started = time.monotonic()
         scenarios = _scenario_set(native, n)
+        catalog_elapsed = time.monotonic() - catalog_started
+        if benchmark_only:
+            pilot_ids = {"DIRECT-ZT-CENTRAL-REFERENCE", "DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER"}
+            scenarios = tuple(row for row in scenarios if row.scenario_id in pilot_ids)
+            if {row.scenario_id for row in scenarios} != pilot_ids:
+                raise RuntimeError(f"runtime pilot scenario coverage incomplete at N={n}")
         for scenario in scenarios:
             scenario_plan = scenario.plan
             checkpoint = ScenarioCheckpoint(
@@ -176,6 +229,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 print(json.dumps({"event":"scenario_checkpoint_reused","n":n,
                     "scenario":scenario.scenario_id,"replicates":len(scenario_rows)},sort_keys=True),flush=True)
                 continue
+            if benchmark_only and checkpoint.next_replicate != 0:
+                raise RuntimeError("runtime pilot requires fresh checkpoints; resume only after a PASS benchmark")
             print(json.dumps({"event":"scenario_start","n":n,"scenario":scenario.scenario_id,
                 "completed_replicates":checkpoint.next_replicate,"replicates_total":reps},sort_keys=True),flush=True)
             scenario_started = time.monotonic()
@@ -183,17 +238,21 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             potential_elapsed = time.monotonic() - scenario_started
             print(json.dumps({"event":"potential_chain_ready","n":n,"scenario":scenario.scenario_id,
                 "elapsed_s":round(potential_elapsed,3)},sort_keys=True),flush=True)
+            monitor_started = time.monotonic()
             monitor = _monitor(experiment)
+            monitor_elapsed = time.monotonic() - monitor_started
             cluster_by_unit = {
                 unit_id: cluster.interference_cluster_id
                 for cluster in experiment.roster_build.roster.clusters
                 for unit_id in cluster.member_service_unit_ids
             }
+            stats_started = time.monotonic()
             preflight = build_direct_zt_statistical_preflight(
                 q_x_mass_by_unit=qx,
                 interference_cluster_id_by_unit=cluster_by_unit,
                 target_radii=plan.target_radii,
             )
+            stats_elapsed = time.monotonic() - stats_started
             truth = experiment.value_truth.theta_t_truth
             scenario_rows = list(checkpoint.rows)
             replicate_estimates = [row["estimate_theta_t_qx"] for row in scenario_rows]
@@ -202,7 +261,9 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             negative = sum(row["ci_upper"] is not None and row["ci_upper"] < 0.0 for row in scenario_rows)
             indeterminate = sum(row["disposition"] == "MEASUREMENT_INDETERMINATE" for row in scenario_rows)
             block_started = time.monotonic()
-            for replicate in range(checkpoint.next_replicate, reps):
+            pilot_assignment_elapsed = pilot_observation_elapsed = pilot_checkpoint_elapsed = 0.0
+            replicate_limit = min(reps, 1) if benchmark_only else reps
+            for replicate in range(checkpoint.next_replicate, replicate_limit):
                 rep_id = f"CAL-{n:06d}-{scenario.scenario_id}-{replicate:05d}"
                 assign_seed = _derive(root, f"R_ASSIGN:{n}:{scenario.scenario_id}:{replicate}")
                 assign_commitment = hashlib.sha256(bytes.fromhex(assign_seed)).hexdigest()
@@ -225,19 +286,23 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                         for row in sorted(clusters, key=lambda x: x.interference_cluster_id)
                     ),
                 )
+                assignment_started = time.monotonic()
                 assignments = materialize_direct_zt_assignments(
                     experiment=experiment, randomization_config=randomization,
                     seed_material=assign_seed,
                     issuer_hmac_keys={scenario_plan.issuer_id: scenario_plan.issuer_hmac_key},
                     verification_time=scenario_plan.evidence_as_of,
                 )
+                assignment_elapsed = time.monotonic() - assignment_started
                 observation_seed = _derive(root, f"S3:{n}:{scenario.scenario_id}:{replicate}")
+                observation_started = time.monotonic()
                 observed = estimate_direct_zt_observed_arm(
                     experiment=experiment, assignments=assignments,
                     monitor_config=monitor, observation_seed_material=observation_seed,
                     weighting_provenance_ref=f"CALIBRATION-ONLY:{rep_id}:QX",
                     observation_bundle_ref=f"CALIBRATION-ONLY:{rep_id}:S3",
                 )
+                observation_elapsed = time.monotonic() - observation_started
                 if observed.estimate is None:
                     indeterminate += 1
                     estimate = None
@@ -273,11 +338,16 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 block_elapsed = time.monotonic() - block_started
                 accumulated = checkpoint.elapsed_seconds + block_elapsed
                 # Persist every replicate so interruption cannot lose a completed identity.
+                checkpoint_started = time.monotonic()
                 checkpoint.save(scenario_rows, completed=completed_count == reps,
                     last_block=(completed_count + block_size - 1) // block_size,
                     elapsed_seconds=accumulated)
                 cumulative_elapsed = ledger_base_elapsed + (time.monotonic() - started)
                 ledger.save(cumulative_elapsed)
+                checkpoint_elapsed = time.monotonic() - checkpoint_started
+                pilot_assignment_elapsed += assignment_elapsed
+                pilot_observation_elapsed += observation_elapsed
+                pilot_checkpoint_elapsed += checkpoint_elapsed
                 if completed_count % block_size == 0 or completed_count == reps:
                     print(json.dumps({"event":"checkpoint","n":n,"scenario":scenario.scenario_id,
                         "replicates_completed":completed_count,"replicates_total":reps,
@@ -290,6 +360,21 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 if cumulative_elapsed >= ledger.identity["maximum_wall_seconds"]:
                     raise TimeoutError("DEC-C10-106 cumulative primary+replay wall-clock budget reached at a durable checkpoint")
             rows_out.extend(scenario_rows)
+            if benchmark_only:
+                if len(scenario_rows) != 1:
+                    raise RuntimeError("runtime pilot must contain exactly one durable assignment record per representative scenario")
+                benchmark_measurements.append({
+                    "n_units": n, "scenario_id": scenario.scenario_id, "replicate_count": len(scenario_rows),
+                    "builder_seconds": builder_elapsed, "scenario_catalog_seconds": catalog_elapsed,
+                    "scenario_setup_seconds": potential_elapsed + monitor_elapsed + stats_elapsed,
+                    "potential_chain_seconds": potential_elapsed, "monitor_seconds": monitor_elapsed,
+                    "statistical_preflight_seconds": stats_elapsed,
+                    "assignment_seconds": pilot_assignment_elapsed,
+                    "observation_and_estimation_seconds": pilot_observation_elapsed,
+                    "checkpoint_and_ledger_seconds": pilot_checkpoint_elapsed,
+                    "replicate_seconds": pilot_assignment_elapsed + pilot_observation_elapsed + pilot_checkpoint_elapsed,
+                })
+                continue
             valid_estimates = [x for x in replicate_estimates if x is not None]
             bias = (sum(valid_estimates) / len(valid_estimates) - truth) if valid_estimates else None
             summary = {
@@ -319,6 +404,30 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                   flush=True)
             if time.monotonic() - started > plan.maximum_wall_minutes * 60:
                 raise TimeoutError("DEC-C10-106 calibration wall-clock budget exceeded; outputs retained as partial calibration only")
+
+
+    if benchmark_only:
+        if benchmark_report_path is None:
+            raise ValueError("benchmark-only mode requires --benchmark-report")
+        report = project_runtime_budget(
+            benchmark_measurements, scenario_counts,
+            assignment_replicates=reps, execution_budget_seconds=budget_seconds,
+        )
+        report.update({
+            "pre_dispatch_audit_sha256": audit_sha256,
+            "source_closure_sha256": source_closure_sha256,
+            "plan_sha256": plan_sha256,
+            "runner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "root_seed_commitment_sha256": root_commitment,
+            "measured_benchmark_wall_seconds": time.monotonic() - started,
+            "workflow_commit": os.environ.get("GITHUB_SHA"),
+        })
+        benchmark_report_path.parent.mkdir(parents=True, exist_ok=True)
+        benchmark_report_path.write_text(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print(json.dumps(report, sort_keys=True, indent=2, allow_nan=False), flush=True)
+        if report["disposition"] != "PASS":
+            raise TimeoutError("runtime projection exceeds the bounded execution budget; stopped after the 10 pilot records included in the authorized 7,400")
+        return report
 
     fieldnames = list(rows_out[0])
     with (out_dir / "direct_zt_calibration_replicates.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -363,6 +472,9 @@ def main():
     parser.add_argument("--block-size", type=int, default=5)
     parser.add_argument("--block-budget-seconds", type=int, default=600)
     parser.add_argument("--budget-ledger", default=None)
+    parser.add_argument("--benchmark-only", action="store_true", default=False)
+    parser.add_argument("--benchmark-report", default=None)
+    parser.add_argument("--budget-minutes", type=int, default=165)
     args = parser.parse_args()
     manifest = run_calibration(
         out_dir=Path(args.out), root_seed_hex=args.root_seed_hex,
@@ -373,6 +485,9 @@ def main():
         checkpoint_dir=Path(args.checkpoint_dir) if args.checkpoint_dir else None,
         block_size=args.block_size, block_budget_seconds=args.block_budget_seconds,
         budget_ledger_path=Path(args.budget_ledger) if args.budget_ledger else None,
+        benchmark_only=args.benchmark_only,
+        benchmark_report_path=Path(args.benchmark_report) if args.benchmark_report else None,
+        budget_seconds=args.budget_minutes * 60,
     )
     print(json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False))
 
