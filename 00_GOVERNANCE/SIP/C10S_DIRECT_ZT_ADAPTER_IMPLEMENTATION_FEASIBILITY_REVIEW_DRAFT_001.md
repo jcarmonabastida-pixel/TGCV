@@ -878,3 +878,22 @@ The suite used only synthetic software fixtures. It did not create a scientific 
 A research-only Need_preZ source file was accidentally created on `main` when the initial create-file operation omitted its branch argument. It was deleted immediately from `main`; a fresh branch-scoped copy was then created and all subsequent work remained on `research/c10-s-accessibility-value-prototype`. The file is confirmed absent from the current `main` tree. The temporary create/delete commits remain visible in main's history; no RMA, Matrix, traceability, STATUS or canonical scientific claim content was changed. This incident is recorded rather than hidden.
 
 **Next governed step:** review and explicitly accept/reject proposed DEC-C10-105. If accepted, complete the remaining preflight for q_X/cluster precision, sample size, scenario grid and resource budget. Then request a separate, explicit authorization for scientific calibration. No scientific parameters, assignment draws, calibration data or confirmatory outcomes have been generated.
+
+
+## 15. Post-acceptance reconciliation — DEC-C10-105 (2026-12-02)
+
+**Status:** ACCEPTED DIRECT-Z_T PROTOCOL / RESEARCH-BRANCH DESIGN FROZEN / SCIENTIFIC PREFLIGHT OPEN.
+
+DEC-C10-105 records the user's explicit acceptance on 2026-12-02. This acceptance supersedes the pre-acceptance wording in §14.7 and any earlier statements in this review that Layer B or the protocol decision remained pending approval.
+
+The accepted scope includes:
+- deployment-opportunity cluster randomization, independent unstratified Bernoulli(0.5), q_X-weighted cluster HT and the two-sided finite-sample 95% Hoeffding interval;
+- the normalized t0=0, T*=3, K=3 measurement grid and IDEAL_PERFECT_COMPLETE S3 primary point-analysis regime, with fail-closed abstention for unresolved measurement;
+- the evaluator-only Need_preZ census and separate secondary q_X+ Layer-B estimand, with post-seal computation and no Need truth/weights exposed to the Analyzer;
+- the balanced ENABLED × initial-admission synthetic support design and the 27 design-only DGP sensitivity/boundary plans.
+
+The acceptance freezes the protocol architecture, not the scientific population or numerical calibration. The executable Layer-B estimator and post-seal evaluator procedure remain to be implemented and technically validated. The E1/E2 observable Need_preZ evidence package, q_X weights, cluster count/composition, precision and power criteria, replicate count, selected scientific parameter values and runtime budget remain open.
+
+**Current next operation:** complete the read-only scientific preflight over the accepted protocol, reusing the existing DGP manifest and scenario plans. Quantify q_X/cluster-mass feasibility, Hoeffding precision implications, operating-characteristic requirements, replicate/sample-size alternatives and runtime/resource cost. In parallel within the technical workstream, implement and validate the accepted Layer-B evaluator-only post-seal estimator without changing Layer A or exposing Need_preZ to the Analyzer.
+
+**Authorization boundary unchanged:** no scientific roster, assignment bank, calibration outcomes or confirmatory outcomes may be generated; calibration and scientific execution remain unauthorized pending separate explicit authorization. No main/RMA/Matrix/traceability/STATUS update or claim promotion follows from this acceptance.
