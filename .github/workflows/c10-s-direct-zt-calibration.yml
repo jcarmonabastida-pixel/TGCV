@@ -232,14 +232,45 @@ jobs:
         run: |
           set -euo pipefail
           test -d "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints"
-          test -d "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints"
-          find "$RUNNER_TEMP/direct-zt-recovery" -name '*.checkpoint.json' -type f | grep -q .
-          mkdir -p "$RUNNER_TEMP/direct-zt-primary/checkpoints" "$RUNNER_TEMP/direct-zt-replay/checkpoints"
+          find "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints" -name '*.checkpoint.json' -type f | grep -q .
+          mkdir -p "$RUNNER_TEMP/direct-zt-primary/checkpoints" "$RUNNER_TEMP/direct-zt-replay/checkpoints" "$RUNNER_TEMP/direct-zt-budget"
           cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints/." "$RUNNER_TEMP/direct-zt-primary/checkpoints/"
-          # Clean replay must not inherit primary or prior replay checkpoints.
-          mkdir -p "$RUNNER_TEMP/direct-zt-budget"
+          if [ -d "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints" ]; then cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints/." "$RUNNER_TEMP/direct-zt-replay/checkpoints/"; fi
           test -f "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json"
           cp "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json" "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json"
+          test -f "$RUNNER_TEMP/direct-zt-recovery/direct-zt-runtime-benchmark.json"
+          cp "$RUNNER_TEMP/direct-zt-recovery/direct-zt-runtime-benchmark.json" "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS"; assert x["pilot_records_included_in_authorized_total"] is True; assert x["primary_and_clean_replay_included"] is True' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
+
+      - name: Benchmark representative cells before calibration assignments
+        if: inputs.resume_run_id == ''
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          CONFIRM_CALIBRATION: ${{ inputs.confirm_calibration }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRM_CALIBRATION" = "true"
+          cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
+          python -B run_c10s_direct_zt_calibration.py \
+            --out "$RUNNER_TEMP/direct-zt-primary" \
+            --root-seed-hex "$CALIBRATION_ROOT_SEED_HEX" \
+            --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
+            --preflight-audit "$RUNNER_TEMP/direct-zt-preflight.json" \
+            --checkpoint-dir "$RUNNER_TEMP/direct-zt-primary/checkpoints" \
+            --block-size 5 --block-budget-seconds 600 \
+            --budget-ledger "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json" \
+            --budget-minutes 165 --benchmark-only \
+            --benchmark-report "$RUNNER_TEMP/direct-zt-runtime-benchmark.json" \
+            --confirm-calibration
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS", "runtime estimate exceeds 165-minute budget"' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
+
+      - name: Require retained runtime benchmark PASS
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS"; assert x["pilot_records"]==10; assert x["remaining_after_pilot"]==7390; assert x["primary_and_clean_replay_included"] is True' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
 
       - name: Execute primary calibration only after audit PASS and explicit input
         shell: bash
@@ -258,7 +289,7 @@ jobs:
             --checkpoint-dir "$RUNNER_TEMP/direct-zt-primary/checkpoints" \
             --block-size 5 --block-budget-seconds 600 \
             --budget-ledger "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json" \
-            --confirm-calibration
+            --budget-minutes 165 --confirm-calibration
 
       - name: Execute exact clean-source calibration replay
         shell: bash
@@ -293,6 +324,7 @@ jobs:
             ${{ runner.temp }}/direct-zt-primary/checkpoints/**
             ${{ runner.temp }}/direct-zt-replay/checkpoints/**
             ${{ runner.temp }}/direct-zt-budget/budget-ledger.json
+            ${{ runner.temp }}/direct-zt-runtime-benchmark.json
           if-no-files-found: warn
           retention-days: 90
 
@@ -303,6 +335,7 @@ jobs:
           name: c10s-direct-zt-calibration-payload-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/direct-zt-preflight.json
+            ${{ runner.temp }}/direct-zt-runtime-benchmark.json
             ${{ runner.temp }}/direct-zt-primary/**
             ${{ runner.temp }}/direct-zt-replay/**
           if-no-files-found: warn
