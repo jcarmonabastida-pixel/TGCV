@@ -487,131 +487,6 @@ Cuando la complementariedad sea solo plausible, debe registrarse como hipótesis
 
 El análisis de combinaciones permite comprender mejor cómo distintas contribuciones pueden participar en la accesibilidad de una transformación. No establece que la combinación produzca necesariamente una nueva capacidad, una mejora neta o valor. El apartado siguiente examina cómo los cambios en las condiciones pueden modificar la evaluación del conjunto de transformaciones accesibles, manteniendo separadas esas posibilidades de sus efectos sobre la alcanzabilidad y las trayectorias.
 
-
-
-## Ejercicio de aplicación
-
-### Evaluar una reconfiguración de posibilidades
-
-Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. La organización instala después un canal alternativo de transmisión. Al mismo tiempo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
-
-Prepara un análisis breve que:
-
-1. Defina con precisión la transformación candidata y el criterio que debe satisfacer para considerarse accesible.
-2. Describa las dos configuraciones y distinga qué condiciones cambian y cuáles se mantienen.
-3. Examine si la transformación satisface el criterio en cada configuración. Identifique qué evidencia sería necesaria y qué aspectos no pueden darse por supuestos.
-4. Considere al menos una explicación alternativa para la diferencia observada y explique por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal.
-5. Formule una conclusión proporcionada: accesibilidad ganada, accesibilidad no modificada o situación no determinada, según la evidencia disponible. Separe esa conclusión de cualquier afirmación sobre ejecución, trayectoria o valor.
-
-**Resultado esperado:** una comparación estructurada de las dos configuraciones, con el criterio de accesibilidad explícito, las condiciones relevantes, la evidencia requerida y los límites de la conclusión. No se espera que el lector invente datos ausentes: debe señalarlos como información pendiente.
-
-## Referencias
-
-- [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
-
-- [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
-- [International Organization for Standardization e International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-010)
-- [Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-011)
-- [Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013)
-- [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-014)
-- [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-015)
-
-
-
-## 4.9 Síntesis del capítulo y preguntas de reflexión
-
-El análisis de la accesibilidad de una transformación exige examinar las condiciones concretas bajo las que podría estar al alcance de un sistema. No basta con describir una transformación candidata ni con identificar recursos o capacidades que parezcan relevantes: es necesario determinar cómo intervienen las condiciones, relaciones y restricciones en el cumplimiento de un criterio explícito.
-
-A lo largo del capítulo hemos distinguido las condiciones necesarias, habilitantes y limitantes; examinado la disponibilidad efectiva de recursos y capacidades y las dependencias que pueden condicionarla; y considerado el papel de la información, el conocimiento, las relaciones organizativas e institucionales, las interfaces, la coordinación y la interdependencia. También hemos analizado restricciones, cuellos de botella, requisitos en competencia y combinaciones de capacidades, sin asumir que la presencia o combinación de elementos garantice por sí misma la accesibilidad.
-
-Estas dimensiones son perspectivas de análisis, no una taxonomía universal ni una lista que deba aplicarse de forma idéntica a todos los sistemas. Su relevancia depende de la transformación examinada, del criterio de accesibilidad, de la configuración del sistema y del contexto. Por ello, las conclusiones deben explicitar su alcance, la evidencia disponible, los supuestos y las incertidumbres que permanecen.
-
-El cambio de las condiciones puede reconfigurar las transformaciones accesibles. Sin embargo, constatar una diferencia entre configuraciones no identifica automáticamente su causa. Y determinar que una transformación está al alcance del sistema no permite inferir que vaya a elegirse, intentarse o ejecutarse, ni que produzca un resultado o contribuya a construir valor. Esos niveles de análisis deben mantenerse diferenciados.
-
-**Preguntas para comprobar y ampliar la comprensión**
-
-1. ¿Por qué la presencia de un recurso o una capacidad no demuestra, por sí sola, que una transformación sea accesible?
-2. ¿Cómo distinguirías una condición necesaria de una condición habilitante en un caso concreto? ¿Qué evidencia necesitarías para justificar esa distinción?
-3. ¿En qué se diferencian una interfaz, la coordinación y la interdependencia? ¿Qué errores de análisis podrían surgir al tratarlas como equivalentes?
-4. ¿Cuándo puede considerarse que un elemento constituye un cuello de botella? ¿Por qué esa conclusión debe vincularse a una transformación, un objetivo y una configuración determinados?
-5. Si una transformación pasa a ser accesible después de varios cambios simultáneos, ¿qué puede concluirse y qué evidencia adicional sería necesaria para atribuir causalidad a uno de ellos?
-6. ¿Qué información adicional necesitarías para pasar del análisis de accesibilidad al estudio de las elecciones, las transiciones efectivas y las trayectorias?
-
-## Ejercicio de aplicación
-
-### Evaluar una reconfiguración de posibilidades
-
-Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. La organización instala después un canal alternativo de transmisión. Al mismo tiempo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
-
-Prepara un análisis breve que:
-
-1. Defina con precisión la transformación candidata y el criterio que debe satisfacer para considerarse accesible.
-2. Describa las dos configuraciones y distinga qué condiciones cambian y cuáles se mantienen.
-3. Examine si la transformación satisface el criterio en cada configuración. Identifique qué evidencia sería necesaria y qué aspectos no pueden darse por supuestos.
-4. Considere al menos una explicación alternativa para la diferencia observada y explique por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal.
-5. Formule una conclusión proporcionada: accesibilidad ganada, accesibilidad no modificada o situación no determinada, según la evidencia disponible. Separe esa conclusión de cualquier afirmación sobre ejecución, trayectoria o valor.
-
-**Resultado esperado:** una comparación estructurada de las dos configuraciones, con el criterio de accesibilidad explícito, las condiciones relevantes, la evidencia requerida y los límites de la conclusión. No se espera que el lector invente datos ausentes: debe señalarlos como información pendiente.
-
-## Referencias
-
-- [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
-
-- [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
-- [International Organization for Standardization e International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-010)
-- [Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-011)
-- [Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013)
-- [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-014)
-- [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-015)
-
-
-
-## 4.9 Síntesis del capítulo y preguntas de reflexión
-
-El análisis de la accesibilidad de una transformación exige examinar las condiciones concretas bajo las que podría estar al alcance de un sistema. No basta con describir una transformación candidata ni con identificar recursos o capacidades que parezcan relevantes: es necesario determinar cómo intervienen las condiciones, relaciones y restricciones en el cumplimiento de un criterio explícito.
-
-A lo largo del capítulo hemos distinguido las condiciones necesarias, habilitantes y limitantes; examinado la disponibilidad efectiva de recursos y capacidades y las dependencias que pueden condicionarla; y considerado el papel de la información, el conocimiento, las relaciones organizativas e institucionales, las interfaces, la coordinación y la interdependencia. También hemos analizado restricciones, cuellos de botella, requisitos en competencia y combinaciones de capacidades, sin asumir que la presencia o combinación de elementos garantice por sí misma la accesibilidad.
-
-Estas dimensiones son perspectivas de análisis, no una taxonomía universal ni una lista que deba aplicarse de forma idéntica a todos los sistemas. Su relevancia depende de la transformación examinada, del criterio de accesibilidad, de la configuración del sistema y del contexto. Por ello, las conclusiones deben explicitar su alcance, la evidencia disponible, los supuestos y las incertidumbres que permanecen.
-
-El cambio de las condiciones puede reconfigurar las transformaciones accesibles. Sin embargo, constatar una diferencia entre configuraciones no identifica automáticamente su causa. Y determinar que una transformación está al alcance del sistema no permite inferir que vaya a elegirse, intentarse o ejecutarse, ni que produzca un resultado o contribuya a construir valor. Esos niveles de análisis deben mantenerse diferenciados.
-
-**Preguntas para comprobar y ampliar la comprensión**
-
-1. ¿Por qué la presencia de un recurso o una capacidad no demuestra, por sí sola, que una transformación sea accesible?
-2. ¿Cómo distinguirías una condición necesaria de una condición habilitante en un caso concreto? ¿Qué evidencia necesitarías para justificar esa distinción?
-3. ¿En qué se diferencian una interfaz, la coordinación y la interdependencia? ¿Qué errores de análisis podrían surgir al tratarlas como equivalentes?
-4. ¿Cuándo puede considerarse que un elemento constituye un cuello de botella? ¿Por qué esa conclusión debe vincularse a una transformación, un objetivo y una configuración determinados?
-5. Si una transformación pasa a ser accesible después de varios cambios simultáneos, ¿qué puede concluirse y qué evidencia adicional sería necesaria para atribuir causalidad a uno de ellos?
-6. ¿Qué información adicional necesitarías para pasar del análisis de accesibilidad al estudio de las elecciones, las transiciones efectivas y las trayectorias?
-
-## Ejercicio de aplicación
-
-### Evaluar una reconfiguración de posibilidades
-
-Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. La organización instala después un canal alternativo de transmisión. Al mismo tiempo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
-
-Prepara un análisis breve que:
-
-1. Defina con precisión la transformación candidata y el criterio que debe satisfacer para considerarse accesible.
-2. Describa las dos configuraciones y distinga qué condiciones cambian y cuáles se mantienen.
-3. Examine si la transformación satisface el criterio en cada configuración. Identifique qué evidencia sería necesaria y qué aspectos no pueden darse por supuestos.
-4. Considere al menos una explicación alternativa para la diferencia observada y explique por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal.
-5. Formule una conclusión proporcionada: accesibilidad ganada, accesibilidad no modificada o situación no determinada, según la evidencia disponible. Separe esa conclusión de cualquier afirmación sobre ejecución, trayectoria o valor.
-
-**Resultado esperado:** una comparación estructurada de las dos configuraciones, con el criterio de accesibilidad explícito, las condiciones relevantes, la evidencia requerida y los límites de la conclusión. No se espera que el lector invente datos ausentes: debe señalarlos como información pendiente.
-
-## Referencias
-
-- [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
-
-- [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
-- [International Organization for Standardization e International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-010)
-- [Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-011)
-- [Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013)
-- [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-014)
-- [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-015)
-
 ## 4.8 Cambios en las condiciones y reconfiguración de las posibilidades
 
 Las condiciones bajo las que se evalúa una transformación no son necesariamente estables. Pueden cambiar el estado de los recursos, la disponibilidad de capacidades, el acceso al conocimiento, las relaciones con otros actores, las reglas aplicables, las condiciones operativas o el entorno. También pueden cambiar los requisitos y restricciones que delimitan lo admisible. Por ello, una transformación que no satisfacía un criterio de accesibilidad en una configuración puede llegar a satisfacerlo en otra; y una transformación previamente accesible puede dejar de serlo.
@@ -666,3 +541,49 @@ Una modificación del conjunto de transformaciones accesibles cambia lo que el s
 La relación entre posibilidades accesibles, elecciones, transiciones efectivas y trayectorias se estudia en el capítulo siguiente. Del mismo modo, que una transformación nueva llegue a ser accesible no implica que genere valor: su relevancia depende de qué se haga con esa posibilidad, de los resultados que se produzcan y de cómo se valoren en el contexto correspondiente. Estas distinciones se desarrollan en el capítulo 6.
 
 El análisis debe concluir en el nivel que permite la evidencia: qué transformaciones parecen haber ganado o perdido accesibilidad, cuáles mantienen su situación y cuáles no pueden evaluarse con suficiente fundamento. Cuando los cambios concurrentes impiden identificar la contribución de una condición concreta, esa limitación debe permanecer explícita. Así se describe la reconfiguración de las posibilidades sin convertir una comparación de accesibilidad en una afirmación no demostrada sobre causalidad, trayectorias o valor.
+
+## 4.9 Síntesis del capítulo y preguntas de reflexión
+
+El análisis de la accesibilidad de una transformación exige examinar las condiciones concretas bajo las que podría estar al alcance de un sistema. No basta con describir una transformación candidata ni con identificar recursos o capacidades que parezcan relevantes: es necesario determinar cómo intervienen las condiciones, relaciones y restricciones en el cumplimiento de un criterio explícito.
+
+A lo largo del capítulo hemos distinguido las condiciones necesarias, habilitantes y limitantes; examinado la disponibilidad efectiva de recursos y capacidades y las dependencias que pueden condicionarla; y considerado el papel de la información, el conocimiento, las relaciones organizativas e institucionales, las interfaces, la coordinación y la interdependencia. También hemos analizado restricciones, cuellos de botella, requisitos en competencia y combinaciones de capacidades, sin asumir que la presencia o combinación de elementos garantice por sí misma la accesibilidad.
+
+Estas dimensiones son perspectivas de análisis, no una taxonomía universal ni una lista que deba aplicarse de forma idéntica a todos los sistemas. Su relevancia depende de la transformación examinada, del criterio de accesibilidad, de la configuración del sistema y del contexto. Por ello, las conclusiones deben explicitar su alcance, la evidencia disponible, los supuestos y las incertidumbres que permanecen.
+
+El cambio de las condiciones puede reconfigurar las transformaciones accesibles. Sin embargo, constatar una diferencia entre configuraciones no identifica automáticamente su causa. Y determinar que una transformación está al alcance del sistema no permite inferir que vaya a elegirse, intentarse o ejecutarse, ni que produzca un resultado o contribuya a construir valor. Esos niveles de análisis deben mantenerse diferenciados.
+
+**Preguntas para comprobar y ampliar la comprensión**
+
+1. ¿Por qué la presencia de un recurso o una capacidad no demuestra, por sí sola, que una transformación sea accesible?
+2. ¿Cómo distinguirías una condición necesaria de una condición habilitante en un caso concreto? ¿Qué evidencia necesitarías para justificar esa distinción?
+3. ¿En qué se diferencian una interfaz, la coordinación y la interdependencia? ¿Qué errores de análisis podrían surgir al tratarlas como equivalentes?
+4. ¿Cuándo puede considerarse que un elemento constituye un cuello de botella? ¿Por qué esa conclusión debe vincularse a una transformación, un objetivo y una configuración determinados?
+5. Si una transformación pasa a ser accesible después de varios cambios simultáneos, ¿qué puede concluirse y qué evidencia adicional sería necesaria para atribuir causalidad a uno de ellos?
+6. ¿Qué información adicional necesitarías para pasar del análisis de accesibilidad al estudio de las elecciones, las transiciones efectivas y las trayectorias?
+
+## Ejercicio de aplicación
+
+### Evaluar una reconfiguración de posibilidades
+
+Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. La organización instala después un canal alternativo de transmisión. Al mismo tiempo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
+
+Prepara un análisis breve que:
+
+1. Defina con precisión la transformación candidata y el criterio que debe satisfacer para considerarse accesible.
+2. Describa las dos configuraciones y distinga qué condiciones cambian y cuáles se mantienen.
+3. Examine si la transformación satisface el criterio en cada configuración. Identifique qué evidencia sería necesaria y qué aspectos no pueden darse por supuestos.
+4. Considere al menos una explicación alternativa para la diferencia observada y explique por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal.
+5. Formule una conclusión proporcionada: accesibilidad ganada, accesibilidad no modificada o situación no determinada, según la evidencia disponible. Separe esa conclusión de cualquier afirmación sobre ejecución, trayectoria o valor.
+
+**Resultado esperado:** una comparación estructurada de las dos configuraciones, con el criterio de accesibilidad explícito, las condiciones relevantes, la evidencia requerida y los límites de la conclusión. No se espera que el lector invente datos ausentes: debe señalarlos como información pendiente.
+
+## Referencias
+
+- [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
+
+- [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
+- [International Organization for Standardization e International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-010)
+- [Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-011)
+- [Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013)
+- [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-014)
+- [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-015)
