@@ -136,8 +136,9 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
             "exact_roster_support": set(roster.service_unit_ids) == set(qx) and len(cluster_by_unit) == n,
             "shared_rival_cluster_evidence_complete": all(
                 len(row.member_service_unit_ids) == 4
-                and bool(roster_build.verification_report.checked_refs)
-                and bool(roster_build.verification_report.resource_manifest_sha256)
+                and bool(row.resource_ids)
+                and bool(row.interference_resource_ids)
+                and bool(roster.resource_allocation_manifest_sha256)
                 for row in roster.clusters
             ),
             "shared_resource_partition_complete": all(
