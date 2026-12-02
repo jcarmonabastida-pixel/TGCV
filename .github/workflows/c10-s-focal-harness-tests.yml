@@ -4,34 +4,59 @@ on:
   push:
     branches:
       - research/c10-s-consolidation-draft
-      - research/c10-s-accessibility-value-prototype
   workflow_dispatch:
+    inputs:
+      target_commit:
+        description: "Exact Direct-ZT optimization commit authorized by DEC-C10S-TECHNICAL-VERIFICATION-001"
+        required: true
+        type: string
+        default: "a472944a3092db5e7374ebd809112f335f1cab64"
 
 permissions:
   contents: read
 
 jobs:
   integrated-synthetic-contract-tests:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-consolidation-draft')
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype')
     name: Explicitly authorized integrated synthetic contract suite
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      TARGET_SOURCE_COMMIT: ${{ inputs.target_commit || github.sha }}
+      ALLOWED_TARGET_COMMIT: "a472944a3092db5e7374ebd809112f335f1cab64"
     steps:
-      - name: Validate dispatch branch
+      - name: Validate exact research-branch execution
         shell: bash
         env:
           WORKFLOW_REF: ${{ github.ref }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if [[ "$WORKFLOW_REF" != "refs/heads/research/c10-s-consolidation-draft" && "$WORKFLOW_REF" != "refs/heads/research/c10-s-accessibility-value-prototype" ]]; then
-            echo "::error::FAIL_CLOSED: dispatch must target research/c10-s-consolidation-draft"
-            exit 1
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
+            test "$TARGET_SOURCE_COMMIT" = "$ALLOWED_TARGET_COMMIT"
+          else
+            test "$WORKFLOW_REF" = "refs/heads/research/c10-s-consolidation-draft"
+            test "$TARGET_SOURCE_COMMIT" = "$GITHUB_SHA"
           fi
 
-      - name: Check out exact research-branch commit
+      - name: Check out exact authorized source commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.target_commit || github.sha }}
+          fetch-depth: 0
+
+      - name: Verify target commit belongs to authorized research branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            git fetch --no-tags origin refs/heads/research/c10-s-accessibility-value-prototype:refs/remotes/origin/research/c10-s-accessibility-value-prototype
+            git merge-base --is-ancestor "$TARGET_SOURCE_COMMIT" refs/remotes/origin/research/c10-s-accessibility-value-prototype
+          fi
+          test "$(git rev-parse HEAD)" = "$TARGET_SOURCE_COMMIT"
+          echo "WORKFLOW_DEFINITION_COMMIT=$GITHUB_SHA" >> "$GITHUB_ENV"
+          echo "WORKFLOW_DEFINITION_BLOB_SHA=$(git rev-parse "$GITHUB_SHA:.github/workflows/c10-s-focal-harness-tests.yml")" >> "$GITHUB_ENV"
 
       - name: Set up pinned Python
         uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
@@ -140,8 +165,8 @@ jobs:
             03_EXPERIMENTS/C10-S/calibration/p178_focal_monte_carlo.py
             03_EXPERIMENTS/C10-S/calibration/p178_reference_N700.csv
           )
-          git archive "$GITHUB_SHA" "${profile_paths[@]}" | tar -x -C "$primary_root"
-          git archive "$GITHUB_SHA" "${profile_paths[@]}" | tar -x -C "$replay_root"
+          git archive "$TARGET_SOURCE_COMMIT" "${profile_paths[@]}" | tar -x -C "$primary_root"
+          git archive "$TARGET_SOURCE_COMMIT" "${profile_paths[@]}" | tar -x -C "$replay_root"
           diff -qr "$primary_root" "$replay_root"
 
       - name: Compile exact integrated source and test allowlist in primary materialization
@@ -200,7 +225,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: c10s-integrated-payload-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: c10s-integrated-payload-${{ inputs.target_commit || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/c10s-primary-stdout.txt
             ${{ runner.temp }}/c10s-primary-stderr.txt
@@ -292,11 +317,13 @@ jobs:
             "schema":"TGCV-C10S-EXECUTION-MATERIALIZATION-1","profile":"EP-02-INTEGRATED-SYNTHETIC-CONTRACTS-PLUS-ACCESSIBILITY-PROTOTYPE",
             "workflow_path":".github/workflows/c10-s-focal-harness-tests.yml",
             "workflow_blob_sha":subprocess.check_output(["git","hash-object",".github/workflows/c10-s-focal-harness-tests.yml"],text=True).strip(),
-            "repository":os.environ["GITHUB_REPOSITORY"],"commit":os.environ["GITHUB_SHA"],
+            "repository":os.environ["GITHUB_REPOSITORY"],"commit":os.environ["TARGET_SOURCE_COMMIT"],
+            "workflow_definition_commit":os.environ["WORKFLOW_DEFINITION_COMMIT"],
+            "workflow_definition_blob_sha":os.environ["WORKFLOW_DEFINITION_BLOB_SHA"],
             "tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
             "event":os.environ["GITHUB_EVENT_NAME"],"ref":os.environ["GITHUB_REF"],
             "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"job":os.environ.get("GITHUB_JOB"),"manifest_step_id":"manifest","job_status":os.environ.get("JOB_STATUS"),
-            "authorization":{"mechanism":"explicit user authorization recorded in conversation; workflow_dispatch remains restricted to research/c10-s-consolidation-draft; accessibility prototype validation runs only from a push to research/c10-s-accessibility-value-prototype","scope":"exact twenty-five-test-module direct-Z_T implementation contract suite and clean replay only; no calibration or scientific execution"},
+            "authorization":{"decision":"DEC-C10S-TECHNICAL-VERIFICATION-001","mechanism":"workflow_dispatch from research/c10-s-accessibility-value-prototype with pinned target commit a472944a3092db5e7374ebd809112f335f1cab64 and ancestry verification; existing consolidation-branch push trigger retained","scope":"the existing twenty-nine-module integrated synthetic contract suite plus exact clean-source replay; no calibration dispatch, assignment draws or scientific execution"},
             "actions":{"checkout":"de0fac2e4500dabe0009e67214ff5f5447ce83dd","setup-python":"83679a892e2d95755f2dac6acb0bfd1e9ac5d548","upload-artifact":"b7c566a772e6b6bfb58ed0dc250532a479d7789f"},
             "runner":{"image_os":os.environ.get("ImageOS"),"image_version":os.environ.get("ImageVersion"),"os_release":Path("/etc/os-release").read_text(),"uname":subprocess.check_output(["uname","-a"],text=True).strip(),"architecture":platform.machine(),"libc":platform.libc_ver()},
             "runtime":{"python":subprocess.check_output(["python","-c","import sys;print(sys.version)"],text=True).strip(),"pip":subprocess.check_output(["python","-m","pip","--version"],text=True).strip(),"installed":subprocess.check_output(["python","-m","pip","freeze"],text=True).splitlines()},
@@ -313,7 +340,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: c10s-integrated-manifest-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: c10s-integrated-manifest-${{ inputs.target_commit || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/c10s-integrated-execution-materialization-manifest.json
           if-no-files-found: warn
           retention-days: 30
