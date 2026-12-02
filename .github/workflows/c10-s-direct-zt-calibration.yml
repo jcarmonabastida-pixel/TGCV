@@ -224,7 +224,7 @@ jobs:
           find "$RUNNER_TEMP/direct-zt-recovery" -name '*.checkpoint.json' -type f | grep -q .
           mkdir -p "$RUNNER_TEMP/direct-zt-primary/checkpoints" "$RUNNER_TEMP/direct-zt-replay/checkpoints"
           cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints/." "$RUNNER_TEMP/direct-zt-primary/checkpoints/"
-          cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints/." "$RUNNER_TEMP/direct-zt-replay/checkpoints/"
+          # Clean replay must not inherit primary or prior replay checkpoints.
           mkdir -p "$RUNNER_TEMP/direct-zt-budget"
           test -f "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json"
           cp "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json" "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json"
