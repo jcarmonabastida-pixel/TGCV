@@ -146,7 +146,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     if block_size < 1 or block_budget_seconds < 1:
         raise ValueError("checkpoint block size and time budget must be positive")
     checkpoint_root = checkpoint_dir or (out_dir / "checkpoints")
-    plan_sha256 = hashlib.sha256(json.dumps(plan.__dict__, sort_keys=True).encode()).hexdigest()
+    plan_sha256 = digest(plan)
     root_commitment = hashlib.sha256(bytes.fromhex(root_seed_hex)).hexdigest()
     source_closure_sha256 = verified_audit["source_closure_sha256"]
     audit_sha256 = verified_audit["audit_sha256"]
