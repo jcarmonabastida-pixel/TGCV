@@ -105,6 +105,7 @@ jobs:
           replay="$RUNNER_TEMP/direct-zt-clean-replay"
           mkdir -p "$primary" "$replay"
           paths=(
+            .github/workflows/c10-s-direct-zt-calibration.yml
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_builder.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_preflight.py
             03_EXPERIMENTS/C10-S/harness/run_c10s_direct_zt_calibration.py
