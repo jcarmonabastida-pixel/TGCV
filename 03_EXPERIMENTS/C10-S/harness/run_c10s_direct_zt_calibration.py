@@ -36,7 +36,7 @@ from c10s_direct_zt_need_pre_z import (
     build_direct_zt_statistical_preflight, validate_direct_zt_balanced_factorial_support,
 )
 from c10s_synthetic_components import digest
-from c10s_direct_zt_calibration_checkpoint import ScenarioCheckpoint
+from c10s_direct_zt_calibration_checkpoint import ScenarioCheckpoint, RunBudgetLedger
 from theta_a_interval_observation import (
     IntervalMonitorConfig, IntervalS3Emission, IntervalS3KernelRow,
     interval_truth_sequence, summarize_interval_truth_path,
@@ -87,8 +87,8 @@ def _scenario_set(plan, n):
 def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     preflight_audit_path: Path, confirm_calibration: bool,
                     assignment_replicates: int | None = None,
-                    checkpoint_dir: Path | None = None, block_size: int = 1,
-                    block_budget_seconds: int = 600):
+                    checkpoint_dir: Path | None = None, block_size: int = 5,
+                    block_budget_seconds: int = 600, budget_ledger_path: Path | None = None):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
     from c10s_direct_zt_calibration_preflight import build_pre_dispatch_audit
@@ -117,6 +117,11 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     issuer_key = bytes.fromhex(issuer_key_hex)
     if len(root) != 32 or len(issuer_key) < 32:
         raise ValueError("root seed must be 32 bytes and synthetic issuer key at least 32 bytes")
+    ledger_path = budget_ledger_path or (checkpoint_root.parent / "budget-ledger.json")
+    ledger = RunBudgetLedger(ledger_path, source_closure_sha256=source_closure_sha256,
+        audit_sha256=audit_sha256, seed_commitment=root_commitment,
+        maximum_wall_seconds=plan.maximum_wall_minutes * 60)
+    ledger_base_elapsed = ledger.elapsed_seconds
 
     rows_out = []
     scenario_summaries = []
@@ -277,16 +282,18 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     checkpoint.save(scenario_rows, completed=completed_count == reps,
                         last_block=(completed_count + block_size - 1) // block_size,
                         elapsed_seconds=accumulated)
+                    cumulative_elapsed = ledger_base_elapsed + (time.monotonic() - started)
+                    ledger.save(cumulative_elapsed)
                     print(json.dumps({"event":"checkpoint","n":n,"scenario":scenario.scenario_id,
                         "replicates_completed":completed_count,"replicates_total":reps,
                         "block_elapsed_s":round(block_elapsed,3),
                         "scenario_elapsed_s":round(accumulated,3),
-                        "run_elapsed_s":round(time.monotonic()-started,3)},sort_keys=True),flush=True)
+                        "run_elapsed_s":round(cumulative_elapsed,3),"budget_remaining_s":round(ledger.identity["maximum_wall_seconds"]-cumulative_elapsed,3)},sort_keys=True),flush=True)
                     if block_elapsed > block_budget_seconds:
                         raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
                     block_started = time.monotonic()
-                    if time.monotonic() - started > plan.maximum_wall_minutes * 60:
-                        raise TimeoutError("DEC-C10-106 wall-clock budget reached at a durable checkpoint; resume from checkpoint_dir")
+                    if cumulative_elapsed >= ledger.identity["maximum_wall_seconds"]:
+                        raise TimeoutError("DEC-C10-106 cumulative primary+replay wall-clock budget reached at a durable checkpoint")
             rows_out.extend(scenario_rows)
             valid_estimates = [x for x in replicate_estimates if x is not None]
             bias = (sum(valid_estimates) / len(valid_estimates) - truth) if valid_estimates else None
@@ -360,6 +367,7 @@ def main():
     parser.add_argument("--checkpoint-dir", default=None)
     parser.add_argument("--block-size", type=int, default=1)
     parser.add_argument("--block-budget-seconds", type=int, default=600)
+    parser.add_argument("--budget-ledger", default=None)
     args = parser.parse_args()
     manifest = run_calibration(
         out_dir=Path(args.out), root_seed_hex=args.root_seed_hex,
@@ -369,6 +377,7 @@ def main():
         assignment_replicates=args.assignment_replicates,
         checkpoint_dir=Path(args.checkpoint_dir) if args.checkpoint_dir else None,
         block_size=args.block_size, block_budget_seconds=args.block_budget_seconds,
+        budget_ledger_path=Path(args.budget_ledger) if args.budget_ledger else None,
     )
     print(json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False))
 
