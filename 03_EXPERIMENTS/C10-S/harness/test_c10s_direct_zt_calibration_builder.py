@@ -4,7 +4,6 @@ import unittest
 
 from c10s_direct_zt_calibration_builder import (
     build_native_direct_zt_experiment_plan,
-    build_direct_zt_statistical_preflight,
     default_calibration_design_plan,
 )
 from c10s_direct_zt_scenario_grid import (
@@ -12,7 +11,7 @@ from c10s_direct_zt_scenario_grid import (
     build_direct_zt_probability_sensitivity_grid,
 )
 from c10s_direct_zt_experiment import run_direct_zt_potential_chain
-from c10s_direct_zt_need_pre_z import validate_direct_zt_balanced_factorial_support
+from c10s_direct_zt_need_pre_z import build_direct_zt_statistical_preflight, validate_direct_zt_balanced_factorial_support
 from c10s_synthetic_components import digest
 
 
