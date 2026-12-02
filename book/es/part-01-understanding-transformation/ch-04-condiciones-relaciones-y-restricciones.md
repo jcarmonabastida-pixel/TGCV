@@ -1,6 +1,6 @@
 # Capítulo 4 — Condiciones, relaciones y restricciones
 
-> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.5. El capítulo sigue incompleto y no está aprobado para publicación.
+> **Estado editorial:** borrador de trabajo. Incluye objetivos de aprendizaje, introducción y los apartados 4.1–4.6. El capítulo sigue incompleto y no está aprobado para publicación.
 >
 > **Identificador de contenido:** TV-CH-04  
 > **Versión lingüística:** Español  
@@ -341,6 +341,85 @@ El análisis debe dejar constancia de las interfaces relevantes y de sus extremo
 Las interfaces y las interdependencias pueden introducir condiciones, restricciones o puntos de fallo relevantes para una transformación. Pero no todas lo hacen, ni sus efectos pueden deducirse únicamente de la existencia de una conexión o relación. Del mismo modo, identificar un mecanismo de coordinación no demuestra que opere eficazmente en el momento requerido. Cuando la evidencia no permita resolver estas cuestiones, la accesibilidad debe permanecer no identificada en el alcance correspondiente, en lugar de concluir que la transformación es imposible.
 
 Este análisis tampoco decide qué transformación debe preferirse, seleccionarse o ejecutarse. Se limita a examinar cómo las interacciones entre elementos y actividades pueden condicionar el cumplimiento del criterio de accesibilidad especificado. El apartado siguiente profundiza en las restricciones, los cuellos de botella y los requisitos en competencia que pueden surgir en estas configuraciones.
+
+
+## 4.6 Restricciones, cuellos de botella y requisitos en competencia
+
+Los apartados anteriores han examinado distintas condiciones que pueden intervenir en la accesibilidad de una transformación. En este punto conviene precisar **qué limita realmente las alternativas disponibles, cuándo una limitación se convierte en un cuello de botella y cómo tratar los requisitos que no pueden satisfacerse simultáneamente o que generan tensiones entre sí**. El análisis no consiste en reunir todos los factores desfavorables, sino en determinar su efecto respecto de una transformación candidata, un sistema y unas condiciones especificadas.
+
+El capítulo 1 (§1.8) ya introdujo las distinciones entre restricciones, cuellos de botella, requisitos, objetivos de rendimiento y preferencias. Aquí no se vuelven a definir: se aplican al examen de una transformación concreta y a la determinación de qué condiciones afectan a su admisibilidad. Estas categorías están relacionadas, pero no son intercambiables.
+
+### Determinar qué tipo de límite se está observando
+
+Una restricción reduce las alternativas, acciones o condiciones de operación disponibles, o limita el rendimiento o los resultados que pueden alcanzarse en una situación determinada. Para analizarla hay que especificar qué limita, respecto de qué transformación u objetivo, bajo qué condiciones y con qué evidencia. Una misma condición puede ser restrictiva para una transformación y no serlo para otra.
+
+No toda dificultad observada constituye una restricción efectiva. Conviene distinguir, al menos, entre:
+
+- **Límites obligatorios o no negociables en el marco considerado:** por ejemplo, una prohibición legal aplicable, una condición de seguridad que debe cumplirse o una autorización sin la cual no puede realizarse una intervención. Su carácter obligatorio depende de la regla y del marco de decisión pertinentes.
+- **Límites de recursos y capacidad operativa:** disponibilidad insuficiente de personal, equipos, presupuesto, tiempo, energía o capacidad de procesamiento. Pueden restringir la transformación en una configuración y dejar de hacerlo si se movilizan recursos adicionales o se modifica la operación.
+- **Reglas y políticas organizativas:** procedimientos, prioridades, criterios de acceso o condiciones contractuales que limitan lo que una organización permite o puede realizar. Debe comprobarse su vigencia, alcance y aplicabilidad, sin asumir que toda política tiene el mismo carácter que una obligación legal o un requisito obligatorio.
+- **Supuestos e incertidumbres:** condiciones adoptadas para el análisis o aspectos cuyo valor, existencia o efecto no se conoce suficientemente. Pueden influir en la conclusión, pero no deben presentarse automáticamente como restricciones comprobadas.
+
+Esta distinción evita convertir cualquier escasez, dificultad, política o incertidumbre en una imposibilidad. Una limitación de recursos puede ser real en el momento considerado, pero contingente; una regla puede ser modificable por quien tenga autoridad; y una incertidumbre puede requerir información adicional antes de concluir si existe una restricción. Del mismo modo, una condición que no se ha verificado no equivale a una condición ausente.
+
+### Identificar cuándo una limitación es un cuello de botella
+
+Un cuello de botella es una limitación que restringe de manera significativa el rendimiento, la capacidad operativa o el flujo del sistema respecto de una transformación u objetivo especificado y bajo unas condiciones determinadas. No es una propiedad absoluta de un componente ni un sinónimo de cualquier restricción.
+
+Para identificarlo hay que explicar:
+
+- qué transformación, flujo u objetivo se está examinando;
+- qué elemento, capacidad, proceso o condición limita su consecución;
+- cómo se transmite esa limitación al funcionamiento del conjunto;
+- qué evidencia muestra que el efecto es significativo en las condiciones consideradas;
+- qué otras limitaciones o rutas alternativas podrían alterar la conclusión.
+
+Un elemento con menor capacidad nominal que otros no es necesariamente el cuello de botella relevante. Puede existir capacidad redundante, una ruta alternativa o una demanda que no llegue a utilizar el recurso. A la inversa, una limitación aparentemente pequeña puede ser determinante si afecta a una actividad indispensable y no existen sustitutos viables. La identificación depende de la configuración, de la transformación y del objetivo considerados.
+
+Tampoco debe inferirse que un único cuello de botella explique todo el comportamiento del sistema. Puede haber varias limitaciones simultáneas, y la que resulta dominante para una transformación puede no serlo para otra. Si se modifica la configuración o se alivia una limitación, otra puede adquirir mayor importancia; pero ese desplazamiento debe comprobarse, no darse por supuesto.
+
+### Diferenciar restricciones, requisitos, objetivos y preferencias
+
+Las restricciones y los requisitos desempeñan funciones distintas en el análisis. Una restricción delimita las alternativas, acciones o condiciones disponibles. Un requisito expresa una condición, capacidad o característica que una solución debe satisfacer para ser aceptable dentro de un marco de decisión. Un objetivo de rendimiento expresa un resultado o nivel que se pretende alcanzar o mejorar. Una preferencia permite comparar alternativas que ya cumplen los requisitos aplicables, según la importancia atribuida a determinados atributos.
+
+La distinción es importante cuando se evalúa si una transformación satisface las condiciones de admisibilidad. Un objetivo ambicioso no debe convertirse sin justificación en un umbral obligatorio; una preferencia no debe presentarse como una prohibición; y el incumplimiento de un requisito obligatorio aplicable no queda compensado automáticamente por un mejor resultado en otro criterio. El carácter obligatorio de un requisito depende del marco de decisión, de su fuente y de las condiciones en las que resulta aplicable.
+
+En la práctica, los requisitos pueden proceder de fuentes diferentes: legislación y regulación, condiciones de seguridad, especificaciones técnicas, contratos, políticas organizativas o criterios establecidos para aceptar una solución. Antes de tratarlos como incompatibles hay que comprobar que se refieren al mismo sistema, alcance, periodo, configuración y escenario de operación. Dos requisitos que parecen entrar en conflicto pueden aplicarse a contextos distintos o admitir una solución mediante una configuración alternativa. Si el conflicto persiste y ambos son obligatorios, no corresponde resolverlo ponderándolos como preferencias: habrá que identificar la autoridad competente y determinar si alguno puede modificarse legítimamente, si existe una alternativa admisible o si la transformación no satisface el marco vigente.
+
+La ingeniería de sistemas ofrece prácticas para explicitar expectativas, restricciones y requisitos técnicos, gestionar su trazabilidad y examinar alternativas. El *NASA Systems Engineering Handbook* trata las expectativas de las partes interesadas y las restricciones del proyecto (§4.1.1.2.2, pp. 55–56), los requisitos técnicos (§4.2, pp. 63–72) y la gestión de requisitos (§6.2, pp. 150–155). Estas referencias respaldan prácticas de ingeniería para identificar y gestionar requisitos y límites; no establecen las distinciones conceptuales de TGCV ni una regla universal para resolver cualquier conflicto. [Hirshorn, Voss y Bromley (2016)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
+
+### Aplicar el análisis a la inspección remota de una tubería
+
+Considérese la transformación candidata de inspeccionar remotamente un tramo de tubería dentro de una ventana operativa determinada. El análisis podría identificar una autorización de acceso y una condición de seguridad como requisitos obligatorios; una disponibilidad limitada de personal especializado como restricción de recursos; y la capacidad de procesar las imágenes dentro del plazo como posible limitación operativa.
+
+No todos estos factores constituyen necesariamente cuellos de botella. La falta de personal solo sería un cuello de botella para esta inspección si limita de manera significativa la posibilidad de realizarla en la ventana considerada y no existe un sustituto o una alternativa viable. La capacidad de procesamiento podría ser más relevante si el volumen de imágenes y el plazo requerido superan lo que la plataforma puede gestionar. La identificación exige datos sobre la configuración y las condiciones reales, no solo una comparación aislada de capacidades nominales.
+
+También pueden aparecer requisitos o criterios en tensión. Por ejemplo, la operación podría tener que respetar simultáneamente una ventana de acceso breve, un nivel mínimo de cobertura de inspección y un límite de interrupción del servicio. Si todos son obligatorios, habría que determinar si existe una configuración que los satisfaga conjuntamente. Si alguno expresa un objetivo o una preferencia, podrá evaluarse el grado de consecución o el compromiso aceptable, sin rebajar implícitamente los requisitos obligatorios.
+
+| Elemento de análisis | Pregunta | Qué debe comprobarse |
+|---|---|---|
+| Restricción | ¿Qué alternativas, acciones o condiciones quedan limitadas? | Fuente, alcance, condiciones de aplicación y evidencia de su efecto. |
+| Cuello de botella | ¿Qué limitación restringe significativamente la inspección respecto del objetivo y la ventana considerados? | Efecto sobre el conjunto, capacidad efectiva, demanda y alternativas disponibles. |
+| Requisito | ¿Qué condiciones deben cumplirse para que la inspección sea aceptable? | Fuente, carácter obligatorio, criterio de aceptación y autoridad competente. |
+| Objetivo de rendimiento | ¿Qué resultado o nivel se pretende alcanzar? | Indicador pertinente y grado de consecución esperado. |
+| Preferencia | ¿Qué atributos se valoran más al comparar alternativas admisibles? | Prioridades, importancia relativa y compromisos aceptables. |
+| Incertidumbre o supuesto | ¿Qué condición no está verificada o se ha adoptado para el análisis? | Evidencia pendiente, justificación y efecto sobre la conclusión. |
+
+La tabla organiza el análisis del caso hipotético; no es una taxonomía exhaustiva ni determina de antemano qué factores son obligatorios, restrictivos o dominantes. Esas conclusiones dependen de la evidencia y del marco de decisión aplicables.
+
+### Utilizar modelos formales sin confundirlos con el sistema real
+
+Un modelo formal de acciones puede ayudar a representar que una acción solo es aplicable cuando se cumplen determinadas precondiciones en un estado simbólico declarado. En PDDL, por ejemplo, los esquemas de acción especifican parámetros, precondiciones y efectos; la aplicabilidad de una acción se evalúa respecto del estado representado. Esta estructura permite ilustrar de manera acotada cómo una condición puede delimitar la aplicabilidad de una acción.
+
+Sin embargo, la representación depende de los objetos, predicados, reglas y supuestos incluidos en el modelo. No recoge automáticamente todas las restricciones materiales, institucionales, temporales o informativas de un sistema real. La auditoría D-OPS-20 examinó PDDL como candidato formal, pero concluyó que no se había identificado un puente válido hacia un dominio empírico longitudinal independiente y listo para ejecución. Por tanto, este ejemplo debe entenderse como analogía formal y no como evidencia empírica, implementación universal de TGCV ni validación de la accesibilidad en sistemas reales.
+
+### Registrar el alcance y los límites de la conclusión
+
+Para cada restricción o requisito relevante conviene registrar su fuente, alcance, condiciones de aplicación, carácter obligatorio cuando corresponda, evidencia disponible, incertidumbres, alternativas y relación con la transformación candidata. Si se identifica un cuello de botella, también debe documentarse el objetivo respecto del que se considera limitante y la evidencia de su efecto sobre el conjunto.
+
+La conclusión debe distinguir entre una transformación cuyo criterio de accesibilidad no se satisface bajo las condiciones especificadas, una situación en la que no se ha identificado una configuración admisible y otra en la que la evidencia es insuficiente para determinarlo. No debe inferirse imposibilidad general a partir de una restricción contextual, ni accesibilidad a partir de la mera existencia de una alternativa no verificada.
+
+El análisis de restricciones, cuellos de botella y requisitos en competencia permite delimitar con mayor precisión las condiciones bajo las que una transformación puede considerarse accesible. No determina qué alternativa debe preferirse, ni demuestra que vaya a seleccionarse, ejecutarse o producir un resultado o valor. El apartado siguiente examina cómo las capacidades pueden combinarse o complementarse, y por qué esa combinación tampoco garantiza por sí sola la suficiencia de una configuración.
 
 
 ## Referencias
