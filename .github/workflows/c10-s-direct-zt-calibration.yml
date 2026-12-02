@@ -15,7 +15,7 @@ on:
         description: "Exact research commit reviewed for this calibration"
         required: true
         type: string
-        default: "8f1e60e2beed5c712da83adb9ff8329e37c226aa"
+        default: ""
 
 permissions:
   contents: read
