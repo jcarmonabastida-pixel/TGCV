@@ -1,0 +1,224 @@
+"""Read-only direct-Z_T calibration pre-dispatch audit.
+
+Builds only calibration baseline populations, source inventories, U_G partitions,
+authenticated rosters and parameter-only scenario plans. It does not generate
+potential outcomes, assignment draws, observed outcomes or estimates.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import hmac
+import json
+from pathlib import Path
+import platform
+import sys
+import time
+
+from c10s_direct_zt_calibration_builder import (
+    build_native_direct_zt_experiment_plan, default_calibration_design_plan,
+)
+from c10s_direct_zt_dgp_sources import (
+    materialize_direct_zt_sources, build_direct_zt_cluster_roster,
+)
+from c10s_direct_zt_scenario_grid import (
+    build_direct_zt_joint_boundary_scenarios,
+    build_direct_zt_probability_sensitivity_grid,
+)
+from c10s_direct_zt_need_pre_z import (
+    build_direct_zt_statistical_preflight, validate_direct_zt_balanced_factorial_support,
+)
+from c10s_synthetic_components import digest
+
+
+def _derive(root: bytes, label: str) -> str:
+    return hmac.new(root, ("TGCV-C10S-DIRECT-ZT-CALIBRATION-PREFLIGHT:" + label).encode(), hashlib.sha256).hexdigest()
+
+
+def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
+    started = time.monotonic()
+    root = bytes.fromhex(root_seed_hex)
+    issuer_key = bytes.fromhex(issuer_key_hex)
+    if len(root) != 32 or len(issuer_key) < 32:
+        raise ValueError("root seed must be 32 bytes; issuer key must be at least 32 bytes")
+    design = default_calibration_design_plan()
+    populations = []
+    code_paths = (
+        "c10s_direct_zt_calibration_builder.py",
+        "c10s_direct_zt_calibration_preflight.py",
+        "run_c10s_direct_zt_calibration.py",
+        "c10s_direct_zt_dgp_sources.py",
+        "c10s_direct_zt_isolation_evidence.py",
+        "c10s_direct_zt_pipeline.py",
+        "c10s_direct_zt_experiment.py",
+        "c10s_direct_zt_scenario_grid.py",
+        "c10s_direct_zt_need_pre_z.py",
+        "c10s_direct_zt_estimator.py",
+        "c10s_direct_zt_qx_weighting.py",
+        "c10s_direct_zt_value_bridge.py",
+        "c10s_functional_history.py",
+        "c10s_synthetic_components.py",
+    )
+    source_hashes = {
+        name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+        for name in code_paths
+    }
+    source_closure_sha = digest(tuple(sorted(source_hashes.items())))
+    all_checks = []
+    for n in design.population_sizes:
+        dgp_id = f"PREFLIGHT-N{n:06d}-001"
+        native = build_native_direct_zt_experiment_plan(
+            n_units=n,
+            root_seed_hex=_derive(root, f"world:{n}"),
+            issuer_hmac_key=issuer_key,
+            dgp_replicate_id=dgp_id,
+        )
+        source = materialize_direct_zt_sources(native.world, native.source_configuration)
+        roster_build = build_direct_zt_cluster_roster(
+            native.world, source, issuer_id=native.issuer_id,
+            issuer_hmac_key=native.issuer_hmac_key,
+            issued_at=native.evidence_issued_at,
+            valid_until=native.evidence_valid_until,
+            as_of=native.evidence_as_of,
+        )
+        roster = roster_build.roster
+        qx = {
+            unit.unit_id: next(row.mass for row in native.world.q_x
+                               if row.history_ref == unit.d2_baseline.baseline_history_ref)
+            for unit in native.world.units
+        }
+        cluster_by_unit = {
+            unit_id: cluster_id
+            for cluster_id, members in roster.cluster_members_by_id.items()
+            for unit_id in members
+        }
+        cells = {
+            unit.unit_id: (
+                native.enabled_state_by_unit[unit.unit_id],
+                native.initial_functional_state_by_unit[unit.unit_id].admission_behavior,
+            )
+            for unit in native.world.units
+        }
+        factorial = validate_direct_zt_balanced_factorial_support(
+            q_x_mass_by_unit=qx, enabled_and_initial_admission_by_unit=cells,
+        )
+        stats = build_direct_zt_statistical_preflight(
+            q_x_mass_by_unit=qx,
+            interference_cluster_id_by_unit=cluster_by_unit,
+            target_radii=design.target_radii,
+        )
+        if n == design.full_scenario_population_size:
+            scenario_count = (
+                len(build_direct_zt_probability_sensitivity_grid(native))
+                + len(build_direct_zt_joint_boundary_scenarios(native))
+            )
+        else:
+            scenario_count = len(design.sample_size_scenario_ids)
+        coverage = native.source_configuration.coverage
+        checks = {
+            "native_direct_zt_world": native.world.dgp_id.startswith("C10S-DIRECT-ZT-CALIBRATION-DGP"),
+            "source_world_identity_bound": (
+                native.source_configuration.source_world_dgp_id,
+                native.source_configuration.source_world_dgp_version,
+            ) == (native.world.dgp_id, native.world.dgp_version),
+            "source_coverage_complete": all(value == "COMPLETE" for value in (
+                coverage.node_coverage, coverage.edge_coverage, coverage.resource_coverage,
+                coverage.transmission_coverage, coverage.temporal_coverage, coverage.route_coverage,
+            )),
+            "generator_dependency_fingerprint_bound": len(coverage.generator_dependency_manifest_sha256) == 64,
+            "graph_partition_derived": source.partition.status == "DGP_GRAPH_PARTITION_DERIVED",
+            "signed_roster_isolation_verified": (
+                roster_build.verification_report.status
+                == "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED"
+            ),
+            "exact_roster_support": set(roster.service_unit_ids) == set(qx) and len(cluster_by_unit) == n,
+            "singleton_cluster_evidence_complete": all(
+                len(row.member_service_unit_ids) == 1
+                and row.singleton_non_rivality_evidence_ref is not None
+                for row in roster.clusters
+            ),
+            "balanced_factorial_support": len(factorial) == 4,
+            "bernoulli_half_unstratified_supported_by_protocol": True,
+            "q_x_normalized": abs(sum(qx.values()) - 1.0) <= 1e-12,
+            "effective_cluster_count_computed": stats.effective_cluster_count > 0,
+        }
+        if not all(checks.values()):
+            raise RuntimeError(f"direct-Z_T preflight checks failed for N={n}: {checks}")
+        populations.append({
+            "n_units": n, "cluster_count": stats.cluster_count,
+            "effective_cluster_count": stats.effective_cluster_count,
+            "hoeffding_radius_95": stats.hoeffding_radius_95,
+            "minimum_effective_clusters_by_radius": [
+                {"target_radius": radius, "minimum_effective_clusters": count}
+                for radius, count in stats.minimum_effective_clusters_by_radius
+            ],
+            "q_x_sha256": stats.q_x_sha256,
+            "cluster_map_sha256": stats.cluster_map_sha256,
+            "world_roster_sha256": native.world.roster_sha256,
+            "source_configuration_sha256": source.source_configuration_sha256,
+            "graph_sha256": source.graph.graph_sha256,
+            "partition_sha256": source.partition.partition_sha256,
+            "cluster_roster_sha256": roster.cluster_roster_sha256,
+            "isolation_report_status": roster_build.verification_report.status,
+            "factorial_cell_masses": [
+                {"enabled": enabled, "initial_admission": admission, "q_x_mass": mass}
+                for enabled, admission, mass in factorial
+            ],
+            "scenario_count": scenario_count,
+            "checks": checks,
+        })
+        all_checks.extend(checks.values())
+
+    # Domain separation is checked structurally; actual seed commitments are
+    # generated only for their named calibration streams.
+    seed_labels = ("R_COMMON", "R_TRAJECTORY", "R_DEPLOYMENT", "R_ASSIGN", "S3")
+    seed_commitments = {
+        label: _derive(root, "SEED-DOMAIN:" + label) for label in seed_labels
+    }
+    if len(set(seed_commitments.values())) != len(seed_labels):
+        raise RuntimeError("domain-separated seed commitments collided")
+    elapsed = time.monotonic() - started
+    payload = {
+        "schema": "TGCV-C10S-DIRECT-ZT-CALIBRATION-PREDISPATCH-AUDIT-001",
+        "scope": "READ_ONLY_PRE_DISPATCH_NO_POTENTIAL_OUTCOMES_NO_ASSIGNMENTS",
+        "disposition": "PASS" if all(all_checks) else "FAIL",
+        "plan": design.__dict__,
+        "plan_sha256": digest(design),
+        "source_closure_sha256": source_closure_sha,
+        "source_hashes": source_hashes,
+        "population_audits": populations,
+        "seed_domain_commitments": seed_commitments,
+        "seed_domains_unique": len(set(seed_commitments.values())) == len(seed_labels),
+        "confirmatory_execution_authorized": False,
+        "legacy_theta_a_bank_consumed": False,
+        "potential_outcomes_generated": False,
+        "assignment_draws_generated": False,
+        "elapsed_seconds": elapsed,
+        "python": sys.version,
+        "platform": platform.platform(),
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    payload["audit_sha256"] = digest(payload)
+    return payload
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--root-seed-hex", required=True)
+    parser.add_argument("--issuer-key-hex", required=True)
+    args = parser.parse_args()
+    result = build_pre_dispatch_audit(
+        root_seed_hex=args.root_seed_hex, issuer_key_hex=args.issuer_key_hex,
+    )
+    target = Path(args.out)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
+    if result["disposition"] != "PASS":
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()
