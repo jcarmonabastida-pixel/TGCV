@@ -62,6 +62,7 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "theta_a_interval_observation.py",
         "test_c10s_direct_zt_calibration_builder.py",
         "test_c10s_direct_zt_calibration_preflight.py",
+        "test_c10s_direct_zt_functional_history.py",
         "requirements-vcont-integrated.lock",
     )
     source_hashes = {
