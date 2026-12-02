@@ -451,9 +451,10 @@ def build_direct_zt_controller_error_effect_curve(
 ) -> tuple[DirectZTDGPScenarioSpec, ...]:
     """Build a predeclared monotone truth grid via controller error probability.
 
-    For balanced ENABLED × initial-admission support, all other probabilities
-    remain at the central 0.5 profile. The grid spans expected continuity
-    effects from -0.5 to +0.5 without selecting a favourable observed result.
+    For balanced ENABLED × initial-admission support, upstream deployment and
+    trajectory success are fixed at one to isolate controller accuracy. Because
+    the controller event affects only interval 3 of 3, theta_T(q_X)=(0.5-e)/3.
+    The declared grid spans [-1/6,+1/6] without outcome-driven selection.
     """
     central = build_direct_zt_probability_sensitivity_grid(base_plan)[0].plan
     rows = []
@@ -466,7 +467,24 @@ def build_direct_zt_controller_error_effect_curve(
             central,
             deployment_config=replace(
                 central.deployment_config,
+                attempt_realization_probability=1.0,
+                installation_probability=1.0,
+                configuration_probability=1.0,
+                activation_probability=1.0,
+                controller_operational_probability=1.0,
                 controller_error_probability=error_probability,
+            ),
+            trajectory_config=replace(
+                central.trajectory_config,
+                selection_probability_by_target=tuple(
+                    (key, 1.0) for key, _ in central.trajectory_config.selection_probability_by_target
+                ),
+                route_execution_probability=tuple(
+                    (key, 1.0) for key, _ in central.trajectory_config.route_execution_probability
+                ),
+                step_execution_probability=tuple(
+                    (key, 1.0) for key, _ in central.trajectory_config.step_execution_probability
+                ),
             ),
         )
         candidate.deployment_config.validate()
