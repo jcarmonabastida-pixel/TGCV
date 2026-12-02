@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.0  
+**Version:** 2.1  
 **Date:** 2026-12-02  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -125,7 +125,7 @@ Avoid claiming that existing disciplines ignore system dynamics, capabilities, d
 
 ### 5.3 Four concepts
 
-Present the four concepts as a compact orientation, not as four equal departments or a mandatory sequence. Each item should contain:
+Present the four concepts as a compact orientation, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each item should contain:
 
 - its name in the page language;
 - one concise sentence describing its nature;
