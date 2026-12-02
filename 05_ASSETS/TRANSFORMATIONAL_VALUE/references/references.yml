@@ -194,3 +194,16 @@ references:
     url: "https://doi.org/10.1515/9781400831739"
     language: en
     note: "Presents the Institutional Analysis and Development framework for analysing action situations, rules and community attributes in diverse institutional settings. Relevant to Chapter 4.4 as a bounded analytical resource for examining rules-in-use and governance arrangements; not a universal model for every social or organisational relation."
+
+  - id: TV-REF-016
+    type: journal_article
+    authors:
+      - Maria Fox
+      - Derek Long
+    year: 2003
+    title: "PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains"
+    publication: "Journal of Artificial Intelligence Research, 20, 61–124"
+    doi: "10.1613/jair.1129"
+    url: "https://doi.org/10.1613/jair.1129"
+    language: en
+    note: "Defines the PDDL2.1 extension to the Planning Domain Description Language and describes parameterised action schemas, preconditions and effects. Cited in Chapter 4.6 only for this bounded formal illustration; it is not a TGCV model or empirical evidence about real systems."
