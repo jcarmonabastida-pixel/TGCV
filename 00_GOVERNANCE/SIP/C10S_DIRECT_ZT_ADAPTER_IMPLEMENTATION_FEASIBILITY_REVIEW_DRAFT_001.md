@@ -901,7 +901,7 @@ The acceptance freezes the protocol architecture, not the scientific population 
 
 ## 16. Integrated Layer-B evaluator and statistical preflight — 2026-12-02
 
-**Status:** IMPLEMENTED IN RESEARCH BRANCH; technical CI validation pending. This section supersedes earlier pending-implementation wording.
+**Status:** IMPLEMENTED AND TECHNICALLY VALIDATED IN RESEARCH BRANCH. This section supersedes earlier pending-implementation wording.
 
 Layer B is implemented in `c10s_direct_zt_need_pre_z.py`. A post-Analyzer seal binds the Analyzer result, complete assigned-arm S3 bundle, assignment roster, q_X population, unit-to-cluster map, Need_preZ census digest and measurement grid/monitor contract. The seal binds the census by digest only; it does not derive Need truth or q_X+ weights. The evaluator verifies all hashes before reading Need truth.
 
@@ -912,3 +912,18 @@ The deterministic preflight computes C_eff = 1/Σ_c q_c², the accepted 95% Hoef
 **Remaining inputs:** the actual scientific q_X mass map, cluster map, population/cluster count and factorial cell allocation have not been materialized. Consequently the realised C_eff and achievable precision are not yet calculable. A conventional power value and replicate count also remain open until a minimum relevant effect and operating-characteristic criterion are specified. No runtime estimate is reported without a measured benchmark. The E1/E2 observable Need_preZ evidence package remains a separate open measurement requirement.
 
 **Readiness:** integrated technical implementation complete; numerical population feasibility and scientific calibration remain open. No scientific roster, assignment draw, calibration outcome or confirmatory outcome has been generated. Calibration and scientific execution remain unauthorized pending separate explicit authorization.
+
+
+### CI validation record — 2026-12-02
+
+GitHub Actions run [46783195445](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46783195445) completed successfully on commit `c7610277740846facddaaccd84f9593e0af44446`.
+
+- Exact integrated suite: **452 tests passed**.
+- Clean replay: **452 tests passed**.
+- Primary and replay source materializations were identical.
+- The Layer-B cases passed for explicit Need=1 selection, preservation of original cluster randomization, Need=? non-imputation, Q_+=0 abstention, post-seal mutation rejection, effective-cluster/Hoeffding arithmetic and balanced factorial support.
+- Workflow compile, pinned dependency installation and bytecode-clean checks passed.
+- Payload artifact: `15557498510`; SHA-256 `c20f8bf56f312afe9ec2f018daa95d9b4baa8fc902ac424716425a1a050baed5`.
+- Materialization manifest artifact: `15558356516`; ZIP SHA-256 `f8423e99dd7905ff79ef1de82bd1540edf55cd5926042500306a117d8b059512`.
+
+This is technical contract/replay validation only. It is not a scientific calibration result and does not authorize scientific execution.
