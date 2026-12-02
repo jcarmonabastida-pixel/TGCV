@@ -110,6 +110,8 @@ jobs:
             03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py
             03_EXPERIMENTS/C10-S/harness/c10s_synthetic_components.py
             03_EXPERIMENTS/C10-S/harness/theta_a_interval_observation.py
+            03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_builder.py
+            03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_preflight.py
             03_EXPERIMENTS/C10-S/harness/requirements-vcont-integrated.lock
           )
           git archive "$GITHUB_SHA" "${paths[@]}" | tar -x -C "$primary"
