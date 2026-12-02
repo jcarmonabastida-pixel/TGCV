@@ -591,7 +591,42 @@ def _apply_direct_zt_composite_rules(
             suborder=rule.suborder,
         ))
         current = after
-    return tuple(changes)
+
+    # A declared rule suborder is conditional on the corresponding state
+    # transition actually occurring. When sibling rules are not triggered (or
+    # are functionally neutral), the surviving transition is the only event at
+    # that time and must not retain a dangling suborder. For multiple surviving
+    # same-time transitions, compact the declared ordering after neutral rows
+    # have been removed while preserving their relative order.
+    by_time: dict[Decimal, list[FunctionalStateChange]] = {}
+    for change in changes:
+        by_time.setdefault(change.event_time, []).append(change)
+    normalized: list[FunctionalStateChange] = []
+    for event_time in sorted(by_time):
+        rows = by_time[event_time]
+        if len(rows) == 1:
+            row = rows[0]
+            normalized.append(FunctionalStateChange(
+                row.event_time, row.state_after, row.causal_family,
+                row.provenance_ref, None,
+            ))
+            continue
+        rows = sorted(
+            rows,
+            key=lambda row: (-1 if row.suborder is None else row.suborder),
+        )
+        if any(row.suborder is None for row in rows):
+            raise ContractError(
+                "multiple effective same-time direct Z_T transitions require explicit suborders"
+            )
+        normalized.extend(
+            FunctionalStateChange(
+                row.event_time, row.state_after, row.causal_family,
+                row.provenance_ref, index,
+            )
+            for index, row in enumerate(rows)
+        )
+    return tuple(normalized)
 
 
 def generate_direct_zt_event_history_potentials(
