@@ -122,7 +122,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
         cells = {
             unit.unit_id: (
                 native.enabled_state_by_unit[unit.unit_id],
-                native.initial_functional_state_by_unit[unit.unit_id].admission,
+                native.initial_functional_state_by_unit[unit.unit_id].admission_behavior,
             )
             for unit in native.world.units
         }
