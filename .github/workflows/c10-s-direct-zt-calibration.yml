@@ -226,8 +226,8 @@ jobs:
           cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints/." "$RUNNER_TEMP/direct-zt-primary/checkpoints/"
           cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints/." "$RUNNER_TEMP/direct-zt-replay/checkpoints/"
           mkdir -p "$RUNNER_TEMP/direct-zt-budget"
-          test -f "$RUNNER_TEMP/direct-zt-recovery/budget-ledger.json"
-          cp "$RUNNER_TEMP/direct-zt-recovery/budget-ledger.json" "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json"
+          test -f "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json"
+          cp "$RUNNER_TEMP/direct-zt-recovery/direct-zt-budget/budget-ledger.json" "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json"
 
       - name: Execute primary calibration only after audit PASS and explicit input
         shell: bash
@@ -264,7 +264,8 @@ jobs:
             --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
             --preflight-audit "$RUNNER_TEMP/direct-zt-replay-preflight.json" \
             --checkpoint-dir "$RUNNER_TEMP/direct-zt-replay/checkpoints" \
-            --block-size 1 --block-budget-seconds 600 \
+            --block-size 5 --block-budget-seconds 600 \
+            --budget-ledger "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json" \
             --confirm-calibration
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_replicates.csv" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_replicates.csv"
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_scenarios.json" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_scenarios.json"
