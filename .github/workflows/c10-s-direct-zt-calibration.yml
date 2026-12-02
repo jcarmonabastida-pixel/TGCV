@@ -1,6 +1,9 @@
 name: C10-S direct-Z_T bounded synthetic calibration
 
 on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
   workflow_dispatch:
     inputs:
       confirm_calibration:
@@ -18,6 +21,13 @@ permissions:
   contents: read
 
 jobs:
+  register:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register calibration workflow without execution
+        run: echo "Workflow registered. Push events never generate calibration data or assignments."
+
   direct-zt-calibration:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_calibration == true
     name: DEC-C10-106 direct-Z_T calibration, primary and clean replay
