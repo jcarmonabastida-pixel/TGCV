@@ -50,9 +50,9 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
-          python -B c10s_direct_zt_calibration_preflight.py \\
-            --out "$RUNNER_TEMP/direct-zt-preflight.json" \\
-            --root-seed-hex "4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1" \\
+          python -B c10s_direct_zt_calibration_preflight.py \
+            --out "$RUNNER_TEMP/direct-zt-preflight.json" \
+            --root-seed-hex "4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1" \
             --issuer-key-hex "6e5d4c3b2a1908172635445362718099aabbccddeeff001122334455667788aa"
           python - <<'PY'
           import json, os
