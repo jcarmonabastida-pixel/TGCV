@@ -92,6 +92,21 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
         self.assertEqual(changes[0].state_after.admission_behavior, "NO_ADMISSION")
         self.assertEqual(changes[1].state_after.admission_behavior, "ADMIT")
 
+    def test_single_surviving_transition_drops_conditional_suborder(self):
+        rule = FunctionalHistoryRule(
+            rule_id="D2-CONDITIONAL-ENABLE", source="D2",
+            event_time=Decimal("1"), causal_family="COMMON_D2",
+            provenance_ref="DGP#D2-CONDITIONAL", set_enabled=True,
+            d2_field="d_f_opening", d2_value=True, suborder=1,
+        )
+        changes = _apply_direct_zt_composite_rules(
+            initial=FunctionalState(False, "NO_ADMISSION"),
+            rules=(rule,), common_d2_stage=self.stage(),
+            deployment_outcome=self.deployment(attempted=False),
+        )
+        self.assertEqual(len(changes), 1)
+        self.assertIsNone(changes[0].suborder)
+
     def test_g_a_or_g_m_rule_is_rejected_from_primary_composite_path(self):
         rule = FunctionalHistoryRule(
             rule_id="GA-FORBIDDEN", source="G_A", event_time=Decimal("1"),
