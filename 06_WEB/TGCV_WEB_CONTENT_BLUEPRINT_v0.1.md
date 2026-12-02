@@ -1003,6 +1003,9 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.0. The former Home Experience/Copy are historical references and must be reconciled before reuse; the new bilingual Home Copy is to be authored from v2.0.
+
+
 The new Home is shorter and more executive than the former specification. It contains, in order: Hero/tagline; Why TGCV and the explicit research gap; four ecosystem concepts in their correct categories; a short guided preview of the synthetic Direct ZT experiment, intended for publication once the experiment is complete and the demonstrator faithfully represents its traceable results; presentation format (static image, GIF or interactive component) remains OPEN; candidate application contexts; concise invitations to the five destinations; global footer.
 
 The current working tagline is recorded in IA Section 29.3 and remains subject to bilingual copy review. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
