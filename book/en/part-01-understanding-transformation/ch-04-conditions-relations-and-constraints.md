@@ -1,6 +1,6 @@
 # Chapter 4 — Conditions, Relations and Constraints
 
-> **Editorial status:** working draft. Includes learning objectives, introduction and Sections 4.1–4.6. The chapter remains incomplete and has not been approved for publication.
+> **Editorial status:** working draft. Includes learning objectives, introduction and Sections 4.1–4.8. The chapter remains under review and has not been approved for publication.
 >
 > **Content ID:** TV-CH-04  
 > **Language version:** English  
@@ -492,6 +492,22 @@ When complementarity is only plausible, it should be recorded as a hypothesis or
 
 The analysis of combinations makes it possible to understand more clearly how different contributions may participate in the accessibility of a transformation. It does not establish that a combination necessarily produces a new capability, a net improvement or value. The next section examines how changes in conditions may alter the assessment of the set of accessible transformations, while keeping these possibilities distinct from their effects on reachability and trajectories.
 
+## Application Exercise
+
+### Assessing a reconfiguration of possibilities
+
+A company carries out remote inspections of pipelines. In the initial configuration, it has a suitable camera and trained personnel, but connectivity does not allow images to be transferred within the specified operating window. The organisation subsequently installs an alternative transmission channel. At the same time, it revises the inspection procedure and updates access authorisations.
+
+Prepare a short analysis that:
+
+1. Defines the candidate transformation precisely and states the criterion it must meet to be considered accessible.
+2. Describes the two configurations and distinguishes which conditions change and which remain stable.
+3. Examines whether the transformation meets the criterion in each configuration. Identify the evidence required and the aspects that must not be assumed.
+4. Considers at least one alternative explanation for the observed difference and explains why temporal sequence alone is insufficient to attribute causality to the installation of the channel.
+5. Reaches a proportionate conclusion: accessibility gained, accessibility unchanged or status undetermined, depending on the available evidence. Keep that conclusion separate from any claim about execution, trajectory or value.
+
+**Expected output:** a structured comparison of the two configurations, making the accessibility criterion explicit and identifying the relevant conditions, required evidence and limits of the conclusion. Readers are not expected to invent missing data; they should identify it as information still needed.
+
 
 ## References
 
@@ -556,4 +572,3 @@ A change in the set of accessible transformations changes what is available to t
 The relationship between accessible possibilities, choices, actual transitions and trajectories is examined in the next chapter. Similarly, making a new transformation accessible does not imply that it creates value: its significance depends on what is done with that possibility, the outcomes produced and how they are valued in the relevant context. These distinctions are developed in Chapter 6.
 
 The analysis should therefore conclude at the level supported by the evidence: which transformations appear to have gained or lost accessibility, which retain their status and which cannot be assessed on a sufficiently sound basis. When concurrent changes prevent the contribution of a particular condition from being identified, that limitation must remain explicit. This is how we describe the reconfiguration of possibilities without turning an accessibility comparison into an unsupported claim about causality, trajectories or value.
-
