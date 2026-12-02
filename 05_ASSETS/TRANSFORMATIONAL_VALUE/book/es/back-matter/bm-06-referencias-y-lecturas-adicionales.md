@@ -30,6 +30,7 @@ references:
   - TV-REF-009
   - TV-REF-010
   - TV-REF-011
+  - TV-REF-012
   - TV-REF-013
   - TV-REF-014
   - TV-REF-015
@@ -90,6 +91,11 @@ Este apéndice reúne las referencias citadas o recomendadas en los capítulos d
 - Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”. *Journal of Management, 35*(6), 1404–1427. https://doi.org/10.1177/0149206309343469
 
   Revisión de la teoría de dependencia de recursos y sus aplicaciones empíricas. Se utiliza como antecedente disciplinar para analizar interdependencias organizativas e incertidumbre, no como ontología TGCV.
+
+<a id="tv-ref-012"></a>
+- Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”. *Journal of Management, 36*(1), 207–233. https://doi.org/10.1177/0149206309350083
+
+  Revisión de estudios empíricos sobre complementariedades en organizaciones. Identifica resultados dependientes del contexto y advierte que no existe una teoría general capaz de predecir qué elementos serán complementarios ni bajo qué condiciones. Se utiliza en el apartado 4.7 como antecedente disciplinar acotado, no como ley universal de TGCV.
 
 <a id="tv-ref-013"></a>
 - Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”. *Journal of Management, 26*(3), 367–403. https://doi.org/10.1177/014920630002600302
