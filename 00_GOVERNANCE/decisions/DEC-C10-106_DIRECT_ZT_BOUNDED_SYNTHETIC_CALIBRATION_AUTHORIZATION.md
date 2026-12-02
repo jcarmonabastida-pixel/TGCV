@@ -113,3 +113,31 @@ claim_promotion_authorized=false
 ```
 
 **Operative disposition:** `DIRECT_ZT_CALIBRATION_AUTHORIZED_CONDITIONALLY / PRE_DISPATCH_PLAN_AND_AUDIT_REQUIRED / CONFIRMATORY_EXECUTION_BLOCKED`.
+
+
+---
+
+## 9. Authorized bounded execution profile — 2026-12-02
+
+Following the explicit user confirmation on 2026-12-02, the following operational profile is approved as the single bounded calibration batch under this decision. This section resolves the previously open operational choices in §6; it does not waive any §6 precondition or replace the accepted scientific scenario envelope.
+
+| Parameter | Authorized value |
+|---|---:|
+| Population sizes | 16, 64, 256, 744, 11,808 service units |
+| Interference cluster composition | 4 service units per cluster |
+| Scenario/population configurations | 74 total: 34 at N=16 and 10 at each of N=64, 256, 744, 11,808 |
+| Assignment replicates | 100 per configuration |
+| Total assignment-replicate records | 7,400 |
+| DGP replicates | 1 per configuration |
+| Assignment | independent Bernoulli(0.5), cluster-level, unstratified |
+| Diagnostic precision radii | 0.20 and 0.10 |
+| Measurement | ideal-complete S3; t0=0, T*=3, K=3 |
+| Maximum wall time | 180 minutes |
+| Parallel jobs | 1 |
+| Memory ceiling | 7 GB |
+
+At N=16, the runner selects the complete probability-sensitivity grid, joint boundary scenarios and seven-point controller-error effect curve (34 configurations). At each larger N, it selects the three predeclared sample-size diagnostic scenarios (central reference, no-attempt boundary, adverse-controller boundary) and the seven-point controller-error effect curve (10 configurations). The effect-curve truth grid is {-1/6, -1/9, -1/18, 0, 1/18, 1/9, 1/6}. This is a synthetic operating-characteristic design, not an estimate of real-world effect prevalence.
+
+The batch is authorized only once, on `research/c10-s-accessibility-value-prototype`, and only after the read-only pre-dispatch audit and all other §6 controls PASS on the exact commit. The primary execution and exact clean-source replay must use the same code, configuration, seed commitments and audit identity. Any incomplete or over-budget run is PARTIAL/INDETERMINATE, not a completed calibration.
+
+This approval does not authorize an expanded grid, further replicate batches, a second calibration, confirmatory execution, or any scientific status/claim promotion. All generated outputs must be labelled `CALIBRATION_ONLY_NON_CONFIRMATORY`.
