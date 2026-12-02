@@ -1,6 +1,6 @@
 # Chapter 4 — Conditions, Relations and Constraints
 
-> **Editorial status:** working draft. Includes learning objectives, introduction and Sections 4.1–4.5. The chapter remains incomplete and has not been approved for publication.
+> **Editorial status:** working draft. Includes learning objectives, introduction and Sections 4.1–4.6. The chapter remains incomplete and has not been approved for publication.
 >
 > **Content ID:** TV-CH-04  
 > **Language version:** English  
@@ -341,6 +341,85 @@ The analysis should record the relevant interfaces and their endpoints; what is 
 Interfaces and interdependencies may introduce conditions, constraints or failure points relevant to a transformation. But not all of them do, and their effects cannot be inferred merely from the existence of a connection or relationship. Likewise, identifying a coordination mechanism does not demonstrate that it operates effectively at the required time. Where the evidence cannot resolve these questions, accessibility should remain unidentified within the relevant scope rather than leading to a conclusion that the transformation is impossible.
 
 This analysis also does not decide which transformation should be preferred, selected or executed. It examines only how interactions among elements and activities may condition satisfaction of the specified accessibility criterion. The next section considers in greater depth the constraints, bottlenecks and competing requirements that may arise in these configurations.
+
+
+## 4.6 Constraints, Bottlenecks and Competing Requirements
+
+The preceding sections have examined different conditions that may affect the accessibility of a transformation. At this point, it is useful to clarify **what actually limits the available alternatives, when a limitation becomes a bottleneck, and how to deal with requirements that cannot be met simultaneously or that create tensions with one another**. The analysis is not a matter of collecting every unfavourable factor. It is about determining its effect in relation to a candidate transformation, a system and specified conditions.
+
+Chapter 1 (Section 1.8) has already introduced the distinctions among constraints, bottlenecks, requirements, performance objectives and preferences. They are not redefined here; instead, they are applied to the examination of a particular transformation and to determining which conditions affect its admissibility. These categories are related, but they are not interchangeable.
+
+### Determining what kind of limit is being observed
+
+A constraint reduces the available alternatives, actions or operating conditions, or limits the performance or outcomes that can be achieved in a given situation. To analyse one, we need to specify what it limits, in relation to which transformation or objective, under what conditions and on what evidence. The same condition may constrain one transformation but not another.
+
+Not every observed difficulty constitutes an effective constraint. It is useful to distinguish at least among:
+
+- **Mandatory or non-negotiable limits within the framework under consideration:** for example, an applicable legal prohibition, a safety condition that must be met, or an authorisation without which an intervention cannot be carried out. Whether a limit is mandatory depends on the relevant rule and decision framework.
+- **Resource and operational-capacity limits:** insufficient availability of personnel, equipment, budget, time, energy or processing capacity. They may constrain a transformation in one configuration and cease to do so if additional resources are mobilised or the operation is changed.
+- **Organisational rules and policies:** procedures, priorities, access criteria or contractual conditions that limit what an organisation permits or can perform. Their validity, scope and applicability must be checked; not every policy has the same status as a legal obligation or mandatory requirement.
+- **Assumptions and uncertainties:** conditions adopted for the analysis or aspects whose value, existence or effect are not sufficiently known. They may influence the conclusion, but should not automatically be presented as verified constraints.
+
+This distinction prevents every shortage, difficulty, policy or uncertainty from being turned into an impossibility. A resource limitation may be real at the time under consideration but contingent; a rule may be modifiable by someone with the relevant authority; and an uncertainty may require further information before we can conclude whether a constraint exists. Likewise, a condition that has not been verified is not equivalent to an absent condition.
+
+### Identifying when a limitation is a bottleneck
+
+A bottleneck is a limitation that significantly constrains system performance, operational capacity or flow in relation to a specified transformation or objective under defined conditions. It is not an absolute property of a component, nor is it a synonym for any constraint.
+
+To identify one, we need to explain:
+
+- which transformation, flow or objective is being examined;
+- which element, capability, process or condition limits its achievement;
+- how that limitation affects the operation of the whole;
+- what evidence shows that the effect is significant under the conditions considered;
+- which other limitations or alternative routes might change the conclusion.
+
+An element with a lower nominal capacity than others is not necessarily the relevant bottleneck. There may be redundant capacity, an alternative route or a level of demand that does not use the resource. Conversely, an apparently minor limitation may be decisive if it affects an indispensable activity and no viable substitute exists. Identification depends on the configuration, transformation and objective under consideration.
+
+Nor should we infer that a single bottleneck explains all system behaviour. Several limitations may exist simultaneously, and the one that is dominant for one transformation may not be dominant for another. If the configuration changes or one limitation is eased, another may become more significant; but this shift must be established rather than assumed.
+
+### Distinguishing constraints, requirements, objectives and preferences
+
+Constraints and requirements play different roles in the analysis. A constraint delimits the available alternatives, actions or operating conditions. A requirement states a condition, capability or characteristic that a solution must satisfy to be acceptable within a given decision framework. A performance objective expresses an outcome or level intended to be achieved or improved. A preference helps compare alternatives that already meet the applicable requirements, according to the importance assigned to particular attributes.
+
+This distinction matters when assessing whether a transformation satisfies the conditions of admissibility. An ambitious objective should not become a mandatory threshold without justification; a preference should not be presented as a prohibition; and failure to meet an applicable mandatory requirement is not automatically offset by a better result against another criterion. Whether a requirement is mandatory depends on the decision framework, its source and the conditions under which it applies.
+
+In practice, requirements may come from different sources: legislation and regulation, safety conditions, technical specifications, contracts, organisational policies or criteria established for accepting a solution. Before treating them as incompatible, we need to check whether they concern the same system, scope, period, configuration and operating scenario. Two requirements that appear to conflict may apply to different contexts or may be accommodated through an alternative configuration. If the conflict persists and both requirements are mandatory, it is not appropriate to resolve it by weighting them as preferences. The competent authority must be identified, and it must be determined whether either requirement can legitimately be changed, whether an admissible alternative exists, or whether the transformation fails to meet the current framework.
+
+Systems engineering provides practices for making expectations, constraints and requirements explicit, managing their traceability and examining alternatives. The *NASA Systems Engineering Handbook* addresses stakeholder expectations and project constraints (§4.1.1.2.2, pp. 55–56), technical requirements (§4.2, pp. 63–72) and requirements management (§6.2, pp. 150–155). These references support engineering practices for identifying and managing requirements and limits; they do not establish TGCV's conceptual distinctions or a universal rule for resolving every conflict. [Hirshorn, Voss and Bromley (2016)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
+
+### Applying the analysis to remote pipe inspection
+
+Consider the candidate transformation of remotely inspecting a section of pipe within a specified operating window. The analysis might identify access authorisation and a safety condition as mandatory requirements; limited availability of specialist personnel as a resource constraint; and the ability to process the images within the required time as a possible operational limitation.
+
+Not all these factors necessarily constitute bottlenecks. A shortage of personnel would be a bottleneck for this inspection only if it significantly limits the possibility of carrying it out within the relevant window and no viable substitute or alternative exists. Processing capacity might be more significant if the volume of images and the required deadline exceed what the platform can handle. Identification requires data about the actual configuration and conditions, not merely an isolated comparison of nominal capacities.
+
+Requirements or criteria may also come into tension. For example, the operation might have to respect a short access window, a minimum level of inspection coverage and a limit on service interruption at the same time. If all three are mandatory, we need to determine whether a configuration exists that satisfies them jointly. If one expresses an objective or preference, its degree of attainment or the acceptable trade-off may be assessed without implicitly downgrading mandatory requirements.
+
+| Analytical element | Question | What needs to be checked |
+|---|---|---|
+| Constraint | Which alternatives, actions or conditions are limited? | Source, scope, conditions of application and evidence of its effect. |
+| Bottleneck | Which limitation significantly constrains the inspection relative to the objective and window under consideration? | Effect on the whole, effective capacity, demand and available alternatives. |
+| Requirement | Which conditions must be met for the inspection to be acceptable? | Source, mandatory status, acceptance criterion and competent authority. |
+| Performance objective | What outcome or level is intended? | Relevant indicator and expected degree of attainment. |
+| Preference | Which attributes are valued more when comparing admissible alternatives? | Priorities, relative importance and acceptable trade-offs. |
+| Uncertainty or assumption | Which condition is unverified or adopted for the analysis? | Outstanding evidence, rationale and effect on the conclusion. |
+
+The table organises the analysis of this hypothetical case; it is not an exhaustive taxonomy and does not determine in advance which factors are mandatory, constraining or dominant. Those conclusions depend on the applicable evidence and decision framework.
+
+### Using formal models without confusing them with the real system
+
+A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. In PDDL, for example, action schemas specify parameters, preconditions and effects; an action's applicability is assessed against the represented state. This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
+
+However, the representation depends on the objects, predicates, rules and assumptions included in the model. It does not automatically capture every material, institutional, temporal or informational constraint in a real system. The D-OPS-20 audit examined PDDL as a formal candidate but concluded that no valid bridge to an independent, execution-ready longitudinal empirical domain had been identified. This example should therefore be understood as a formal analogy, not as empirical evidence, a universal TGCV implementation or validation of accessibility in real systems.
+
+### Recording the scope and limits of the conclusion
+
+For each relevant constraint or requirement, it is useful to record its source, scope, conditions of application, mandatory status where relevant, available evidence, uncertainties, alternatives and relationship to the candidate transformation. If a bottleneck is identified, the objective relative to which it is limiting and the evidence of its effect on the whole should also be documented.
+
+The conclusion should distinguish among a transformation whose accessibility criterion is not met under the specified conditions, a situation in which no admissible configuration has been identified, and one in which the evidence is insufficient to determine the matter. General impossibility should not be inferred from a contextual constraint, nor should accessibility be inferred from the mere existence of an unverified alternative.
+
+The analysis of constraints, bottlenecks and competing requirements makes it possible to delimit more precisely the conditions under which a transformation may be considered accessible. It does not determine which alternative should be preferred, nor does it demonstrate that it will be selected, executed or produce an outcome or value. The next section examines how capabilities may be combined or complement one another, and why such combinations do not in themselves guarantee that a configuration is sufficient.
 
 
 ## References
