@@ -427,7 +427,7 @@ def default_calibration_design_plan() -> DirectZTCalibrationDesignPlan:
         plan_id="C10S-DIRECT-ZT-CALIBRATION-OPERATING-CHARACTERISTICS",
         plan_version="001",
         scenario_policy="ALL_27_AT_16; CENTRAL_NO_ATTEMPT_ADVERSE_AT_EACH_LARGER_SIZE; SEVEN_ISOLATED_CONTROLLER_ERROR_EFFECT_LEVELS_AT_EACH_SIZE",
-        population_sizes=(16, 64, 256, 744, 2952),
+        population_sizes=(16, 64, 256, 744, 11808),
         full_scenario_population_size=16,
         sample_size_scenario_ids=(
             "DIRECT-ZT-CENTRAL-REFERENCE",
