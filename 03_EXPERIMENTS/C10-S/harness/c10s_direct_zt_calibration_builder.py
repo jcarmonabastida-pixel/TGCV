@@ -72,8 +72,8 @@ def _sha(value: object) -> str:
 
 
 def _world_config(n_units: int, root_seed: bytes, dgp_replicate_id: str) -> tuple[SyntheticWorldConfig, D2MechanismConfig]:
-    if type(n_units) is not int or n_units < 4 or n_units % 4:
-        raise ContractError("native direct-Z_T population size must be a positive multiple of four")
+    if type(n_units) is not int or n_units < 8 or n_units % 8:
+        raise ContractError("native direct-Z_T population size must be a positive multiple of eight to balance Need_preZ within every factorial cell")
     seed_hex = _derive(root_seed, f"world:{dgp_replicate_id}")
     seed = int(seed_hex[:16], 16)
     q_mass = 1.0 / n_units
@@ -407,8 +407,8 @@ class DirectZTCalibrationDesignPlan:
             raise ContractError("unsupported direct-Z_T calibration plan schema")
         if tuple(sorted(set(self.population_sizes))) != self.population_sizes:
             raise ContractError("calibration population sizes must be unique and ascending")
-        if any(n < 4 or n % 4 for n in self.population_sizes):
-            raise ContractError("all calibration population sizes must be multiples of four")
+        if any(n < 8 or n % 8 for n in self.population_sizes):
+            raise ContractError("all calibration population sizes must be multiples of eight")
         if self.full_scenario_population_size not in self.population_sizes:
             raise ContractError("full-scenario population size must be present in population sizes")
         if self.assignment_replicates_per_cell < 1 or self.dgp_replicates_at_full_grid < 1:
@@ -427,7 +427,7 @@ def default_calibration_design_plan() -> DirectZTCalibrationDesignPlan:
         plan_id="C10S-DIRECT-ZT-CALIBRATION-OPERATING-CHARACTERISTICS",
         plan_version="001",
         scenario_policy="ALL_27_AT_16; CENTRAL_NO_ATTEMPT_ADVERSE_AT_EACH_LARGER_SIZE; SEVEN_ISOLATED_CONTROLLER_ERROR_EFFECT_LEVELS_AT_EACH_SIZE",
-        population_sizes=(16, 64, 256, 740, 2952),
+        population_sizes=(16, 64, 256, 744, 2952),
         full_scenario_population_size=16,
         sample_size_scenario_ids=(
             "DIRECT-ZT-CENTRAL-REFERENCE",
