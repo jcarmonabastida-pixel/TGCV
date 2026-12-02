@@ -15,7 +15,7 @@ class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
         self.assertEqual(result["scope"], "READ_ONLY_PRE_DISPATCH_NO_POTENTIAL_OUTCOMES_NO_ASSIGNMENTS")
         self.assertEqual(
             [row["n_units"] for row in result["population_audits"]],
-            [16, 64, 256, 740, 2952],
+            [16, 64, 256, 744, 11808],
         )
         self.assertTrue(all(
             all(row["checks"].values()) for row in result["population_audits"]
