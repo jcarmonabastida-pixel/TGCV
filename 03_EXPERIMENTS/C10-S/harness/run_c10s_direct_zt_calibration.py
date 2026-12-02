@@ -91,15 +91,9 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     block_budget_seconds: int = 600, budget_ledger_path: Path | None = None):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
-    from c10s_direct_zt_calibration_preflight import build_pre_dispatch_audit
+    from c10s_direct_zt_calibration_preflight import verify_pre_dispatch_audit
     supplied_audit = json.loads(preflight_audit_path.read_text(encoding="utf-8"))
-    recomputed_audit = build_pre_dispatch_audit(
-        root_seed_hex=root_seed_hex, issuer_key_hex=issuer_key_hex,
-    )
-    if supplied_audit.get("disposition") != "PASS":
-        raise PermissionError("DEC-C10-106 pre-dispatch audit is not PASS")
-    if supplied_audit.get("audit_sha256") != recomputed_audit.get("audit_sha256"):
-        raise PermissionError("pre-dispatch audit digest does not bind the exact current plan/code/seed identities")
+    verified_audit = verify_pre_dispatch_audit(supplied_audit)
     started = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
     plan = default_calibration_design_plan()
@@ -111,8 +105,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     checkpoint_root = checkpoint_dir or (out_dir / "checkpoints")
     plan_sha256 = hashlib.sha256(json.dumps(plan.__dict__, sort_keys=True).encode()).hexdigest()
     root_commitment = hashlib.sha256(bytes.fromhex(root_seed_hex)).hexdigest()
-    source_closure_sha256 = recomputed_audit["source_closure_sha256"]
-    audit_sha256 = recomputed_audit["audit_sha256"]
+    source_closure_sha256 = verified_audit["source_closure_sha256"]
+    audit_sha256 = verified_audit["audit_sha256"]
     root = bytes.fromhex(root_seed_hex)
     issuer_key = bytes.fromhex(issuer_key_hex)
     if len(root) != 32 or len(issuer_key) < 32:
@@ -365,7 +359,7 @@ def main():
     parser.add_argument("--confirm-calibration", action="store_true", default=False)
     parser.add_argument("--assignment-replicates", type=int, default=None)
     parser.add_argument("--checkpoint-dir", default=None)
-    parser.add_argument("--block-size", type=int, default=1)
+    parser.add_argument("--block-size", type=int, default=5)
     parser.add_argument("--block-budget-seconds", type=int, default=600)
     parser.add_argument("--budget-ledger", default=None)
     args = parser.parse_args()
