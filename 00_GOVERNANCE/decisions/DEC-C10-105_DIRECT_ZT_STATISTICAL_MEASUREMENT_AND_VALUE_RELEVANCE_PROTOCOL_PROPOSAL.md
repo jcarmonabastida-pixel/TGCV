@@ -1,15 +1,16 @@
 # DEC-C10-105 — Direct Z_T statistical, measurement and Value-relevance protocol proposal
 
-**Status:** PROPOSAL ONLY / USER ACCEPTANCE REQUIRED / NOT DESIGN FREEZE  
+**Status:** ACCEPTED WORKING DESIGN — DIRECT-Z_T PROTOCOL FROZEN ON RESEARCH BRANCH / SCIENTIFIC PARAMETERS AND EXECUTION OPEN  
 **Date:** 2026-12-01  
 **Branch:** `research/c10-s-accessibility-value-prototype`  
 **Scope:** Direct structural Z_T experiment only; no amendment to the legacy theta_A design  
 **Scientific status:** C09 bounded empirical causal support; C10 `ΔT_acc → ΔV` OPEN  
-**Authorization:** research-branch technical implementation/testing only; scientific calibration and execution NOT AUTHORIZED
+**Acceptance:** explicit user approval on 2026-12-02 of DEC-C10-105 as the operative direct-Z_T protocol and research-branch design freeze.  
+**Authorization:** protocol/design freeze accepted; scientific calibration, scientific roster materialization, assignment draws, confirmatory execution and dispatch remain NOT AUTHORIZED.
 
 ## 1. Purpose
 
-This proposal consolidates the direct-Z_T randomization/inference, temporal measurement, Need_preZ value-relevance and DGP parameterization choices. It is the formal acceptance point for the choices now represented by the research-branch implementation. It does not silently amend accepted historical decisions.
+This decision consolidates and freezes the direct-Z_T randomization/inference, temporal measurement, Need_preZ value-relevance and DGP parameterization protocol represented by the research-branch implementation. It specializes earlier accepted decisions only for this direct-Z_T design; it does not silently amend their wider C10-S or legacy theta_A scope.
 
 The proposal is limited to the direct structural intervention on the claimability of the same pre-existing deployment opportunity for `TAU-FOCAL`. It does not generalize cluster randomization to all C10-S experiments.
 
@@ -173,12 +174,21 @@ The exact primary/replay technical test result is [GitHub Actions run 4674332698
 
 ## 8. Acceptance and execution boundary
 
-This proposal requires explicit user acceptance before it is treated as the operative scientific design. Acceptance would not itself authorize scientific calibration or execution. A later authorization must specify the scientific roster/replicate plan, calibrated DGP scenarios, precision/power acceptance criteria, resource budget and exact workflow dispatch.
+**Acceptance record (2026-12-02):** The user explicitly accepted DEC-C10-105 as the base protocol for the direct-Z_T scientific design, including deployment-opportunity cluster randomization, independent unstratified Bernoulli(0.5), q_X-weighted cluster Horvitz–Thompson estimation, the two-sided finite-sample Hoeffding interval, the synthetic temporal grid, ideal-complete S3 primary regime with fail-closed abstention for unresolved measurement, the separate evaluator-only Need_preZ Layer-B estimand/firewall, and the 27-profile design-only DGP sensitivity/boundary scenario envelope.
 
-Until then:
+This acceptance freezes the **protocol architecture**, not the scientific population or numerical calibration. The recommended balanced ENABLED × initial-admission support is accepted as the design target for preflight/calibration planning, but no actual roster, q_X weights, cluster composition, cluster count, scientific probability values, replicate count, precision/power target or stopping rule is created or frozen. The Layer-B estimand and post-seal evaluator procedure are accepted as the secondary value-relevance protocol; its executable estimator remains to be implemented and validated.
+
+This decision specializes DEC-C10-103 for direct-Z_T only: cluster is the assignment unit where shared mutable/rival deployment opportunity creates interference; the estimand remains the q_X-weighted service-unit effect, not an unweighted cluster average. It also specializes DEC-C10-104 for this direct-Z_T synthetic clock, without changing its interval-boundary convention or UNKNOWN semantics. All unrelated C10-S and legacy theta_A designs remain unchanged.
+
+Acceptance does **not** authorize scientific calibration or execution. A later, separate authorization must specify the scientific roster/replicate plan, selected DGP calibration scenarios, precision/power acceptance criteria, resource budget and exact workflow dispatch.
+
+Despite acceptance of the protocol, until a separate scientific-execution authorization:
 - `scientific_execution=false`;
 - `execution_authorized=false`;
 - no scientific roster or assignment bank;
 - no calibration data or confirmatory outcomes;
 - no main/RMA/Matrix/traceability/STATUS changes;
 - no claim promotion.
+
+
+**Operative disposition:** `ACCEPTED_DIRECT_ZT_PROTOCOL / RESEARCH_BRANCH_DESIGN_FROZEN / SCIENTIFIC_PARAMETERIZATION_OPEN / CALIBRATION_NOT_AUTHORIZED / EXECUTION_NOT_AUTHORIZED`.
