@@ -270,14 +270,15 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     "parameterization_sha256": experiment.parameterization_manifest.parameterization_sha256,
                 })
                 completed_count = replicate + 1
+                block_elapsed = time.monotonic() - block_started
+                accumulated = checkpoint.elapsed_seconds + block_elapsed
+                # Persist every replicate so interruption cannot lose a completed identity.
+                checkpoint.save(scenario_rows, completed=completed_count == reps,
+                    last_block=(completed_count + block_size - 1) // block_size,
+                    elapsed_seconds=accumulated)
+                cumulative_elapsed = ledger_base_elapsed + (time.monotonic() - started)
+                ledger.save(cumulative_elapsed)
                 if completed_count % block_size == 0 or completed_count == reps:
-                    block_elapsed = time.monotonic() - block_started
-                    accumulated = checkpoint.elapsed_seconds + block_elapsed
-                    checkpoint.save(scenario_rows, completed=completed_count == reps,
-                        last_block=(completed_count + block_size - 1) // block_size,
-                        elapsed_seconds=accumulated)
-                    cumulative_elapsed = ledger_base_elapsed + (time.monotonic() - started)
-                    ledger.save(cumulative_elapsed)
                     print(json.dumps({"event":"checkpoint","n":n,"scenario":scenario.scenario_id,
                         "replicates_completed":completed_count,"replicates_total":reps,
                         "block_elapsed_s":round(block_elapsed,3),
@@ -286,8 +287,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     if block_elapsed > block_budget_seconds:
                         raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
                     block_started = time.monotonic()
-                    if cumulative_elapsed >= ledger.identity["maximum_wall_seconds"]:
-                        raise TimeoutError("DEC-C10-106 cumulative primary+replay wall-clock budget reached at a durable checkpoint")
+                if cumulative_elapsed >= ledger.identity["maximum_wall_seconds"]:
+                    raise TimeoutError("DEC-C10-106 cumulative primary+replay wall-clock budget reached at a durable checkpoint")
             rows_out.extend(scenario_rows)
             valid_estimates = [x for x in replicate_estimates if x is not None]
             bias = (sum(valid_estimates) / len(valid_estimates) - truth) if valid_estimates else None
