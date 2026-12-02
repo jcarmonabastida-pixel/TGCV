@@ -157,8 +157,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
             "cluster_map_sha256": stats.cluster_map_sha256,
             "world_roster_sha256": native.world.roster_sha256,
             "source_configuration_sha256": source.source_configuration_sha256,
-            "graph_sha256": source.graph.graph_sha256,
-            "partition_sha256": source.partition.partition_sha256,
+            "graph_sha256": source.partition.graph_sha256,
+            "partition_sha256": digest(source.partition),
             "cluster_roster_sha256": roster.cluster_roster_sha256,
             "isolation_report_status": roster_build.verification_report.status,
             "factorial_cell_masses": [
