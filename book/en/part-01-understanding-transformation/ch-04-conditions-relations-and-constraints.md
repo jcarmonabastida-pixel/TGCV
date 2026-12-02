@@ -411,7 +411,7 @@ The table organises the analysis of this hypothetical case; it is not an exhaust
 
 A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. In PDDL, for example, action schemas specify parameters, preconditions and effects; an action's applicability is assessed against the represented state. This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
 
-However, the representation depends on the objects, predicates, rules and assumptions included in the model. It does not automatically capture every material, institutional, temporal or informational constraint in a real system. The D-OPS-20 audit examined PDDL as a formal candidate but concluded that no valid bridge to an independent, execution-ready longitudinal empirical domain had been identified. This example should therefore be understood as a formal analogy, not as empirical evidence, a universal TGCV implementation or validation of accessibility in real systems.
+However, the representation depends on the objects, predicates, rules and assumptions included in the model. It does not automatically capture every material, institutional, temporal or informational constraint in a real system. An internal methodological audit examined PDDL as a formal candidate but concluded that no valid bridge to an independent, execution-ready longitudinal empirical domain had been identified. This example should therefore be understood as a formal analogy, not as empirical evidence, a universal TGCV implementation or validation of accessibility in real systems.
 
 ### Recording the scope and limits of the conclusion
 
