@@ -53,13 +53,29 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         validate_direct_zt_balanced_factorial_support(
             q_x_mass_by_unit=qx, enabled_and_initial_admission_by_unit=cells,
         )
+        from c10s_direct_zt_dgp_sources import materialize_direct_zt_sources, build_direct_zt_cluster_roster
+        source = materialize_direct_zt_sources(self.plan.world, self.plan.source_configuration)
+        roster_build = build_direct_zt_cluster_roster(
+            self.plan.world, source, issuer_id=self.plan.issuer_id,
+            issuer_hmac_key=self.plan.issuer_hmac_key,
+            issued_at=self.plan.evidence_issued_at,
+            valid_until=self.plan.evidence_valid_until,
+            as_of=self.plan.evidence_as_of,
+        )
+        cluster_by_unit = {
+            unit_id: cluster_id
+            for cluster_id, members in roster_build.roster.cluster_members_by_id.items()
+            for unit_id in members
+        }
         preflight = build_direct_zt_statistical_preflight(
             q_x_mass_by_unit=qx,
-            interference_cluster_id_by_unit={unit_id: f"CLUSTER::{unit_id}" for unit_id in unit_ids},
+            interference_cluster_id_by_unit=cluster_by_unit,
         )
         self.assertEqual(preflight.unit_count, 16)
         self.assertEqual(preflight.cluster_count, 4)
         self.assertAlmostEqual(preflight.effective_cluster_count, 4.0)
+        self.assertTrue(all(len(cluster.member_service_unit_ids) == 4 for cluster in roster_build.roster.clusters))
+        self.assertTrue(all(cluster.interference_resource_ids for cluster in source.partition.clusters))
 
     def test_all_27_scenarios_are_parameter_plans_and_native_chain_runs(self):
         one_factor = build_direct_zt_probability_sensitivity_grid(self.plan)
