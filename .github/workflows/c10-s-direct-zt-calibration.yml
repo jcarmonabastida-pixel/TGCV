@@ -16,9 +16,15 @@ on:
         required: true
         type: string
         default: ""
+      resume_run_id:
+        description: "Prior run ID with checkpoints from this exact commit (optional)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   register:
@@ -198,6 +204,28 @@ jobs:
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
           python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_calibration_checkpoint test_c10s_direct_zt_functional_history
 
+      - name: Restore checkpoints from a previous run of this exact commit
+        if: inputs.resume_run_id != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: c10s-direct-zt-checkpoints-${{ inputs.resume_run_id }}
+          path: ${{ runner.temp }}/direct-zt-recovery
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+
+      - name: Validate restored checkpoint bundle
+        if: inputs.resume_run_id != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/direct-zt-recovery/primary"
+          test -d "$RUNNER_TEMP/direct-zt-recovery/replay"
+          find "$RUNNER_TEMP/direct-zt-recovery" -name '*.checkpoint.json' -type f | grep -q .
+          mkdir -p "$RUNNER_TEMP/direct-zt-primary/checkpoints" "$RUNNER_TEMP/direct-zt-replay/checkpoints"
+          cp -a "$RUNNER_TEMP/direct-zt-recovery/primary/." "$RUNNER_TEMP/direct-zt-primary/checkpoints/"
+          cp -a "$RUNNER_TEMP/direct-zt-recovery/replay/." "$RUNNER_TEMP/direct-zt-replay/checkpoints/"
+
       - name: Execute primary calibration only after audit PASS and explicit input
         shell: bash
         env:
@@ -212,6 +240,8 @@ jobs:
             --root-seed-hex "$CALIBRATION_ROOT_SEED_HEX" \
             --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
             --preflight-audit "$RUNNER_TEMP/direct-zt-preflight.json" \
+            --checkpoint-dir "$RUNNER_TEMP/direct-zt-primary/checkpoints" \
+            --block-size 1 --block-budget-seconds 600 \
             --confirm-calibration
 
       - name: Execute exact clean-source calibration replay
@@ -229,11 +259,24 @@ jobs:
             --root-seed-hex "$CALIBRATION_ROOT_SEED_HEX" \
             --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
             --preflight-audit "$RUNNER_TEMP/direct-zt-replay-preflight.json" \
+            --checkpoint-dir "$RUNNER_TEMP/direct-zt-replay/checkpoints" \
+            --block-size 1 --block-budget-seconds 600 \
             --confirm-calibration
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_replicates.csv" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_replicates.csv"
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_scenarios.json" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_scenarios.json"
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_manifest.json" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_manifest.json"
           diff -qr "$RUNNER_TEMP/direct-zt-primary-source" "$RUNNER_TEMP/direct-zt-clean-replay"
+
+      - name: Preserve resumable primary and replay checkpoints
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-direct-zt-checkpoints-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/direct-zt-primary/checkpoints/**
+            ${{ runner.temp }}/direct-zt-replay/checkpoints/**
+          if-no-files-found: warn
+          retention-days: 90
 
       - name: Capture immutable calibration payload and preflight audit
         if: always()
