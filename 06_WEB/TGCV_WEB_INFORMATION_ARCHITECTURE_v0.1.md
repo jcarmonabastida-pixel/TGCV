@@ -984,7 +984,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.0. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.2. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
