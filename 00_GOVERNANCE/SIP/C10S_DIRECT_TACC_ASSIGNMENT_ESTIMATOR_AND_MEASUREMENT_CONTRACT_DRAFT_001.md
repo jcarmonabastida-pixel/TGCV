@@ -464,7 +464,7 @@ It must be computed only by the evaluator after the Analyzer output and assigned
 
 ## 16. Executable Layer-B post-seal implementation and preflight — 2026-12-02
 
-**Status:** IMPLEMENTED IN RESEARCH BRANCH; technical CI validation pending. This section supersedes the earlier §15 implementation-pending wording.
+**Status:** IMPLEMENTED AND TECHNICALLY VALIDATED IN RESEARCH BRANCH. This section supersedes the earlier §15 implementation-pending wording.
 
 The Need_preZ module now implements a post-Analyzer seal over the Analyzer output, full assigned-arm S3 bundle, assignment roster, q_X weights, cluster map, Need census digest and frozen measurement contract. The evaluator verifies those bindings before deriving q_X+ from explicit Need=1 units. Need=? is never imputed; Q_+=0 is undefined.
 
@@ -475,3 +475,18 @@ The same module provides deterministic C_eff/Hoeffding precision diagnostics and
 Actual q_X and cluster inputs, population size, precision/power criteria, replicate count, measured runtime and the separate observable E1/E2 Need_preZ evidence package remain open. This implementation therefore closes the technical Layer-B task but does not by itself establish numerical calibration readiness.
 
 **Authorization remains unchanged:** calibration, assignment draws, confirmatory execution and claim promotion require separate explicit authorization.
+
+
+### CI validation record — 2026-12-02
+
+GitHub Actions run [46783195445](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/46783195445) completed successfully on commit `c7610277740846facddaaccd84f9593e0af44446`.
+
+- Exact integrated suite: **452 tests passed**.
+- Clean replay: **452 tests passed**.
+- Primary and replay source materializations were identical.
+- The Layer-B cases passed for explicit Need=1 selection, preservation of original cluster randomization, Need=? non-imputation, Q_+=0 abstention, post-seal mutation rejection, effective-cluster/Hoeffding arithmetic and balanced factorial support.
+- Workflow compile, pinned dependency installation and bytecode-clean checks passed.
+- Payload artifact: `15557498510`; SHA-256 `c20f8bf56f312afe9ec2f018daa95d9b4baa8fc902ac424716425a1a050baed5`.
+- Materialization manifest artifact: `15558356516`; ZIP SHA-256 `f8423e99dd7905ff79ef1de82bd1540edf55cd5926042500306a117d8b059512`.
+
+This is technical contract/replay validation only. It is not a scientific calibration result and does not authorize scientific execution.
