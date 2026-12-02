@@ -927,3 +927,57 @@ GitHub Actions run [46783195445](https://github.com/jcarmonabastida-pixel/TGCV/a
 - Materialization manifest artifact: `15558356516`; ZIP SHA-256 `f8423e99dd7905ff79ef1de82bd1540edf55cd5926042500306a117d8b059512`.
 
 This is technical contract/replay validation only. It is not a scientific calibration result and does not authorize scientific execution.
+
+
+## 17. DEC-C10-106 bounded calibration authorization and read-only pre-dispatch assessment — 2026-12-02
+
+**Authorization:** DEC-C10-106 was created on this research branch at commit `db92edc8918f96cb11e558ca7fb875d42da555a8`, following the user's explicit approval on 2026-12-02. It authorizes direct-Z_T synthetic calibration only, conditional on §6 pre-dispatch PASS. Confirmatory execution remains expressly unauthorized.
+
+### 17.1 Authorization interpretation
+
+The authorization covers calibration-only population/roster construction, assignment draws, potential outcomes, assigned-arm observations and calibration analyses, but only after the plan, source/code identities, seed separation, statistical criteria, runtime budget and dedicated workflow have passed a read-only audit. The authorization is not itself a dispatch and does not waive the frozen DEC-C10-105 protocol.
+
+### 17.2 Read-only inspection findings
+
+The current branch contains:
+- the accepted 27 design-only sensitivity/boundary plan structure (19 central/one-factor plans and 8 joint boundary/interaction plans);
+- the direct-Z_T potential-chain orchestrator and a separate explicit assignment/observed-estimation boundary;
+- the DGP source/graph/partition/roster builder and content-addressed parameterization manifest;
+- the accepted Bernoulli(0.5) cluster HT/Hoeffding and ideal-complete S3 contracts;
+- the post-seal evaluator-only Layer-B implementation;
+- technical contract/replay validation recorded in the preceding sections.
+
+The following are **not** present as a completed calibration execution package:
+1. A direct-Z_T-native population/world builder and a fully materialized, calibration-only `DirectZTExperimentPlan` input set. The current end-to-end integration fixture obtains a baseline `SyntheticWorldBundle` from the legacy theta_A fixture factory; that fixture is acceptable for software contract tests only and must not be repurposed as the scientific direct-Z_T calibration population.
+2. A materialized q_X target roster and source-derived U_G cluster partition for calibration. Consequently actual cluster masses, (C_{eff}), factorial cell support and realized Hoeffding radius are not yet available.
+3. Frozen calibration replicate counts, seed commitments and a calibration identity ledger. These must be new and domain-separated from every theta_A and confirmatory identity.
+4. A dedicated direct-Z_T calibration runner/workflow that can generate calibration-only outcomes and replay them without importing or invoking the confirmatory theta_A runner.
+5. A measured runtime/resource profile for the actual direct-Z_T builder, assignment, potential-chain and observed-estimator path.
+6. A pre-dispatch audit artifact binding the exact calibration plan, source coverage, code, seed plan and workflow blob.
+
+### 17.3 Statistical calibration policy
+
+DEC-C10-106 does not invent a single minimum relevant effect. The calibration plan must report operating-characteristic curves over a declared range of true effects, including estimator bias, Hoeffding coverage, type-I error under nulls, sign recovery, power, inconclusive intervals and abstention. Precision is evaluated from the actual cluster q_X masses, not from unit count alone. The 27 scenarios must retain null, adverse, no-first-stage, alternative-path, interference and measurement-indeterminate cases; no parameter selection may be driven by a desired positive outcome.
+
+The E1/E2 observable Need_preZ evidence package remains an independent limitation on the substantive interpretation of Layer B. It does not authorize filtering or modifying the primary all-unit q_X estimator.
+
+### 17.4 Dispatch disposition
+
+```text
+DEC_C10_106_AUTHORIZATION=ACCEPTED
+DIRECT_ZT_PROTOCOL=FROZEN_BY_DEC_C10_105
+DIRECT_ZT_TECHNICAL_CONTRACTS=PASS
+DIRECT_ZT_CALIBRATION_PLAN=NOT_YET_MATERIALIZED
+DIRECT_ZT_CALIBRATION_WORLD_AND_QX_ROSTER=NOT_YET_MATERIALIZED
+DIRECT_ZT_ACTUAL_CLUSTER_PRECISION=NOT_COMPUTABLE
+DIRECT_ZT_REPLICATE_AND_SEED_PLAN=OPEN
+DIRECT_ZT_RUNTIME_PROFILE=NOT_MEASURED
+DIRECT_ZT_CALIBRATION_WORKFLOW=NOT_IMPLEMENTED
+DIRECT_ZT_READ_ONLY_PRE_DISPATCH_AUDIT=BLOCKED
+DIRECT_ZT_CALIBRATION_DISPATCH=NOT PERFORMED
+DIRECT_ZT_CONFIRMATORY_EXECUTION=NOT AUTHORIZED
+```
+
+**Disposition:** `CALIBRATION_AUTHORIZED_CONDITIONALLY / PRE_DISPATCH_BLOCKED_PENDING_NATIVE_DGP_AND_EXECUTION_PACKAGE`.
+
+The next implementation is not another redesign of the statistical protocol or another test-fixture suite. It is the calibration-only native population/plan materializer and its dedicated runner/workflow, followed by a read-only pre-dispatch audit. No assignment, scientific world or calibration outcome has been generated under DEC-C10-106 at this point.
