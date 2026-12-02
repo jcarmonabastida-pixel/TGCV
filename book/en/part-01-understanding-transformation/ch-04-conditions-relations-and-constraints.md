@@ -492,6 +492,8 @@ When complementarity is only plausible, it should be recorded as a hypothesis or
 
 The analysis of combinations makes it possible to understand more clearly how different contributions may participate in the accessibility of a transformation. It does not establish that a combination necessarily produces a new capability, a net improvement or value. The next section examines how changes in conditions may alter the assessment of the set of accessible transformations, while keeping these possibilities distinct from their effects on reachability and trajectories.
 
+
+
 ## Application Exercise
 
 ### Assessing a reconfiguration of possibilities
@@ -508,8 +510,9 @@ Prepare a short analysis that:
 
 **Expected output:** a structured comparison of the two configurations, making the accessibility criterion explicit and identifying the relevant conditions, required evidence and limits of the conclusion. Readers are not expected to invent missing data; they should identify it as information still needed.
 
-
 ## References
+
+- [Ennen, E., & Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-012)
 
 - [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
 - [International Organization for Standardization & International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-010)
