@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from c10s_direct_zt_calibration_checkpoint import ScenarioCheckpoint, RunBudgetLedger
+from run_c10s_direct_zt_calibration import project_runtime_budget
 
 class CheckpointTests(unittest.TestCase):
     def make(self, root, scenario='S1', scenario_sha='a'*64):
@@ -52,5 +53,24 @@ class CheckpointTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 RunBudgetLedger(path, source_closure_sha256='a'*64,
                     audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=100)
+
+    def test_runtime_projection_includes_primary_replay_and_budget_margin(self):
+        rows=[]
+        for n in (16,64,256,744,11808):
+            for scenario in ("DIRECT-ZT-CENTRAL-REFERENCE","DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER"):
+                rows.append({"n_units":n,"scenario_id":scenario,"replicate_count":1,
+                    "builder_seconds":2.0,"scenario_catalog_seconds":3.0,
+                    "scenario_setup_seconds":4.0,"replicate_seconds":0.5})
+        report=project_runtime_budget(rows,{16:34,64:10,256:10,744:10,11808:10},
+            assignment_replicates=100,safety_factor=1.5,overhead_seconds=600,
+            execution_budget_seconds=9900)
+        self.assertEqual(report["disposition"],"PASS")
+        self.assertTrue(report["primary_and_clean_replay_included"])
+        self.assertEqual(report["pilot_records_included_in_authorized_total"],True)
+        self.assertEqual(report["remaining_after_pilot"],7390)
+        blocked=project_runtime_budget(rows,{16:34,64:10,256:10,744:10,11808:10},
+            assignment_replicates=100,safety_factor=1.5,overhead_seconds=600,
+            execution_budget_seconds=1)
+        self.assertEqual(blocked["disposition"],"BLOCKED_OVER_BUDGET")
 
 if __name__ == '__main__': unittest.main()
