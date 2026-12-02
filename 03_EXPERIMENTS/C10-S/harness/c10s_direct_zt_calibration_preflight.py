@@ -64,6 +64,12 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
         for name in code_paths
     }
+    workflow_path = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "c10-s-direct-zt-calibration.yml"
+    if not workflow_path.is_file():
+        raise RuntimeError("dedicated direct-Z_T calibration workflow is absent from the audited source closure")
+    source_hashes[".github/workflows/c10-s-direct-zt-calibration.yml"] = hashlib.sha256(
+        workflow_path.read_bytes()
+    ).hexdigest()
     source_closure_sha = digest(tuple(sorted(source_hashes.items())))
     all_checks = []
     for n in design.population_sizes:
@@ -115,7 +121,10 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
                 + len(__import__("c10s_direct_zt_calibration_builder").build_direct_zt_controller_error_effect_curve(native))
             )
         else:
-            scenario_count = len(design.sample_size_scenario_ids)
+            scenario_count = (
+                len(design.sample_size_scenario_ids)
+                + len(__import__("c10s_direct_zt_calibration_builder").build_direct_zt_controller_error_effect_curve(native))
+            )
         coverage = native.source_configuration.coverage
         checks = {
             "native_direct_zt_world": native.world.dgp_id.startswith("C10S-DIRECT-ZT-CALIBRATION-DGP"),
