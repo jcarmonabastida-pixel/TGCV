@@ -1,6 +1,6 @@
 # C10-S — Direct-Z_T Adapter Implementation Feasibility Review (Draft 001)
 
-**Status:** POST-IMPLEMENTATION READINESS RECONCILIATION — TECHNICAL CONTRACT SUITE PASS; SCIENTIFIC PREPARATION OPEN  
+**Status:** POST-IMPLEMENTATION READINESS RECONCILIATION — TECHNICAL CONTRACT SUITE PASS; DEC-C10-105 ACCEPTED / SCIENTIFIC PREFLIGHT OPEN  
 **Date:** 2026-12-01  
 **Branch:** research/c10-s-accessibility-value-prototype  
 **Scope:** exact code compatibility and minimum file-by-file implementation boundary for direct randomized Z_T.  
@@ -794,13 +794,13 @@ This section supersedes §12.6's `DIRECT_ZT_FULL_DGP_TO_V_CONT_ORCHESTRATOR=NOT_
 
 ## 14. Statistical, measurement, Need_preZ and DGP parameterization closure — 2026-12-01
 
-**Status:** IMPLEMENTED ON RESEARCH BRANCH / TECHNICALLY VALIDATED / SCIENTIFIC DESIGN ACCEPTANCE AND CALIBRATION PENDING.
+**Status:** IMPLEMENTED ON RESEARCH BRANCH / TECHNICALLY VALIDATED / DEC-C10-105 ACCEPTED AND PROTOCOL FROZEN / SCIENTIFIC CALIBRATION PENDING.
 
 ### 14.1 Statistical protocol implementation
 
 The direct-Z_T observed estimator now enforces independent Bernoulli(0.5) assignment at the deployment-opportunity cluster, with `UNSTRATIFIED` labels. The pre-draw assignment boundary rejects any other probability or stratum. The q_X observed-weighting boundary independently checks the assignment contract.
 
-The HT accumulator now reports a two-sided 95% finite-sample Hoeffding interval using the restricted q_X component's global sum of squared HT range widths. It does not receive q_i/q_c and does not use evaluator truth. The result is explicitly named an inference interval, not a variance estimate. Its range is clipped to the logical parameter space [-1,1].
+The HT accumulator now reports a two-sided 95% finite-sample Hoeffding interval using the restricted q_X component's global sum of squared HT range widths. It does not receive q_i/q_c and does not use evaluator truth. The result is explicitly named an inference interval, not a variance estimate. Its reported interval is untruncated; the estimand itself remains bounded in [-1,1].
 
 This closes the executable point-estimator/uncertainty algorithm for the selected design. It does **not** close cluster count, q_X mass concentration, power, precision target or Monte Carlo operating characteristics. With a small number of clusters the interval may remain non-informative; that limitation is visible and not replaced by an unvalidated normal approximation. The Hoeffding interval is reported untruncated (the estimand remains in [-1,1]). Under equal q_X cluster masses, a half-width of 0.10 requires at least 2,952 effective clusters; a half-width of 0.20 requires 738. These are mathematical diagnostics, not selected sample sizes.
 
@@ -865,7 +865,7 @@ The suite used only synthetic software fixtures. It did not create a scientific 
 
 `DIRECT_ZT_DGP_PARAMETERIZATION_MANIFEST=TECHNICAL_PASS`
 
-`DIRECT_ZT_LAYER_B_QX_PLUS_ESTIMAND=FORMAL_ACCEPTANCE_PENDING / NOT_IMPLEMENTED`
+`DIRECT_ZT_LAYER_B_QX_PLUS_ESTIMAND=ACCEPTED_BY_DEC_C10_105 / EXECUTABLE_ESTIMATOR_AND_POST_SEAL_FIREWALL_NOT_IMPLEMENTED`
 
 `DIRECT_ZT_CLUSTER_COUNT_PRECISION_POWER_AND_REPLICATION=OPEN`
 
