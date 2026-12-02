@@ -1,0 +1,182 @@
+name: C10-S direct-Z_T bounded synthetic calibration
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_calibration:
+        description: "Explicitly authorize DEC-C10-106 bounded non-confirmatory calibration"
+        required: true
+        type: boolean
+        default: false
+      expected_source_commit:
+        description: "Exact research commit reviewed for this calibration"
+        required: true
+        type: string
+        default: "SET_FROM_RESEARCH_BRANCH_HEAD"
+
+permissions:
+  contents: read
+
+jobs:
+  direct-zt-calibration:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_calibration == true
+    name: DEC-C10-106 direct-Z_T calibration, primary and clean replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Require exact research branch, commit and explicit authorization
+        shell: bash
+        env:
+          WORKFLOW_REF: \${{ github.ref }}
+          WORKFLOW_SHA: \${{ github.sha }}
+          CONFIRM_CALIBRATION: \${{ inputs.confirm_calibration }}
+          EXPECTED_COMMIT: \${{ inputs.expected_source_commit }}
+        run: |
+          set -euo pipefail
+          test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
+          test "$CONFIRM_CALIBRATION" = "true"
+          test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
+          if [[ "$WORKFLOW_SHA" == "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | awk '{print $1}')" ]]; then
+            echo "::error::Calibration must not run from main"
+            exit 1
+          fi
+
+      - name: Checkout exact authorized research commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: \${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked EP-02 dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Define domain-separated calibration-only synthetic key material
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "CALIBRATION_ROOT_SEED_HEX=4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1"
+            echo "CALIBRATION_ISSUER_KEY_HEX=6e5d4c3b2a1908172635445362718099aabbccddeeff001122334455667788aa"
+          } >> "$GITHUB_ENV"
+
+      - name: Run read-only DEC-C10-106 pre-dispatch audit
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B c10s_direct_zt_calibration_preflight.py \
+            --out "$RUNNER_TEMP/direct-zt-preflight.json" \
+            --root-seed-hex "$CALIBRATION_ROOT_SEED_HEX" \
+            --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          audit=json.loads(Path(os.environ["RUNNER_TEMP"]+"/direct-zt-preflight.json").read_text())
+          if audit["disposition"] != "PASS": raise SystemExit("pre-dispatch audit did not PASS")
+          if audit["potential_outcomes_generated"] or audit["assignment_draws_generated"]:
+              raise SystemExit("preflight must not generate potential outcomes or assignments")
+          if audit["confirmatory_execution_authorized"]: raise SystemExit("confirmatory flag must remain false")
+          print("PASS: read-only pre-dispatch audit")
+          PY
+
+      - name: Materialize identical primary and clean-replay source closures
+        shell: bash
+        run: |
+          set -euo pipefail
+          primary="$RUNNER_TEMP/direct-zt-primary-source"
+          replay="$RUNNER_TEMP/direct-zt-clean-replay"
+          mkdir -p "$primary" "$replay"
+          paths=(
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_builder.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_preflight.py
+            03_EXPERIMENTS/C10-S/harness/run_c10s_direct_zt_calibration.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_dgp_sources.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_isolation_evidence.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_pipeline.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_experiment.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_scenario_grid.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_need_pre_z.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_estimator.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_qx_weighting.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_value_bridge.py
+            03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py
+            03_EXPERIMENTS/C10-S/harness/c10s_synthetic_components.py
+            03_EXPERIMENTS/C10-S/harness/theta_a_interval_observation.py
+            03_EXPERIMENTS/C10-S/harness/requirements-vcont-integrated.lock
+          )
+          git archive "$GITHUB_SHA" "\${paths[@]}" | tar -x -C "$primary"
+          git archive "$GITHUB_SHA" "\${paths[@]}" | tar -x -C "$replay"
+          diff -qr "$primary" "$replay"
+
+      - name: Compile native calibration source closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
+          python -B -m py_compile c10s_direct_zt_calibration_builder.py c10s_direct_zt_calibration_preflight.py run_c10s_direct_zt_calibration.py c10s_direct_zt_dgp_sources.py c10s_direct_zt_isolation_evidence.py c10s_direct_zt_pipeline.py c10s_direct_zt_experiment.py c10s_direct_zt_scenario_grid.py c10s_direct_zt_need_pre_z.py c10s_direct_zt_estimator.py c10s_direct_zt_qx_weighting.py c10s_direct_zt_value_bridge.py c10s_functional_history.py c10s_synthetic_components.py theta_a_interval_observation.py
+
+      - name: Run native builder and read-only preflight contract tests
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
+          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight
+
+      - name: Execute primary calibration only after audit PASS and explicit input
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          CONFIRM_CALIBRATION: \${{ inputs.confirm_calibration }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRM_CALIBRATION" = "true"
+          cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
+          python -B run_c10s_direct_zt_calibration.py \
+            --out "$RUNNER_TEMP/direct-zt-primary" \
+            --root-seed-hex "$CALIBRATION_ROOT_SEED_HEX" \
+            --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
+            --preflight-audit "$RUNNER_TEMP/direct-zt-preflight.json" \
+            --confirm-calibration
+
+      - name: Execute exact clean-source calibration replay
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          CONFIRM_CALIBRATION: \${{ inputs.confirm_calibration }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRM_CALIBRATION" = "true"
+          cp "$RUNNER_TEMP/direct-zt-preflight.json" "$RUNNER_TEMP/direct-zt-replay-preflight.json"
+          cd "$RUNNER_TEMP/direct-zt-clean-replay/03_EXPERIMENTS/C10-S/harness"
+          python -B run_c10s_direct_zt_calibration.py \
+            --out "$RUNNER_TEMP/direct-zt-replay" \
+            --root-seed-hex "$CALIBRATION_ROOT_SEED_HEX" \
+            --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
+            --preflight-audit "$RUNNER_TEMP/direct-zt-replay-preflight.json" \
+            --confirm-calibration
+          cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_replicates.csv" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_replicates.csv"
+          cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_scenarios.json" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_scenarios.json"
+          cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_manifest.json" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_manifest.json"
+          diff -qr "$RUNNER_TEMP/direct-zt-primary-source" "$RUNNER_TEMP/direct-zt-clean-replay"
+
+      - name: Capture immutable calibration payload and preflight audit
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-direct-zt-calibration-payload-\${{ github.sha }}-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: |
+            \${{ runner.temp }}/direct-zt-preflight.json
+            \${{ runner.temp }}/direct-zt-primary/**
+            \${{ runner.temp }}/direct-zt-replay/**
+          if-no-files-found: warn
+          retention-days: 90
