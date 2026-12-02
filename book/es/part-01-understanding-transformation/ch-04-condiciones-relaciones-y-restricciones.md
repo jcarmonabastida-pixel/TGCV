@@ -422,6 +422,77 @@ La conclusión debe distinguir entre una transformación cuyo criterio de accesi
 El análisis de restricciones, cuellos de botella y requisitos en competencia permite delimitar con mayor precisión las condiciones bajo las que una transformación puede considerarse accesible. No determina qué alternativa debe preferirse, ni demuestra que vaya a seleccionarse, ejecutarse o producir un resultado o valor. El apartado siguiente examina cómo las capacidades pueden combinarse o complementarse, y por qué esa combinación tampoco garantiza por sí sola la suficiencia de una configuración.
 
 
+## 4.7 Complementariedad y combinaciones de capacidades
+
+Una transformación candidata puede depender de varias condiciones y capacidades que deben estar disponibles de forma conjunta. Sin embargo, identificar varios elementos necesarios o relevantes no basta para concluir que se complementan, que su combinación es suficiente o que el sistema adquiere una capacidad efectiva. El análisis debe examinar **qué aporta cada elemento, cómo interactúan sus contribuciones y qué cambia cuando se consideran en una misma configuración**.
+
+El capítulo 1 (§§1.4 y 1.8) ya introdujo la capacidad del sistema y la importancia de razonar sobre el conjunto, no solo sobre sus componentes. El apartado 4.2 examinó recursos, capacidades y dependencias; los apartados 4.5 y 4.6 trataron interfaces, interdependencias y restricciones. Aquí el foco es distinto: analizar qué ocurre cuando varias contribuciones se consideran conjuntamente respecto de una transformación concreta. No se propone una nueva definición de capacidad ni una taxonomía universal de combinaciones.
+
+### No toda combinación implica complementariedad
+
+Varias capacidades pueden concurrir en una misma transformación sin que exista complementariedad entre ellas. Conviene distinguir, como posibilidades analíticas dependientes del caso:
+
+- **Contribuciones conjuntamente necesarias:** dos o más condiciones deben cumplirse para que la transformación sea admisible. Que sean necesarias en conjunto no demuestra que sus efectos se refuercen mutuamente.
+- **Complementariedad:** la contribución de un elemento aumenta o mejora la contribución que otro puede aportar respecto de un resultado especificado. La relación debe observarse o justificarse en el dominio considerado; no se deduce de la mera presencia simultánea de los elementos.
+- **Sustitución:** una capacidad, recurso o procedimiento puede reemplazar total o parcialmente la contribución de otro bajo determinadas condiciones. La sustitución puede estar limitada por alcance, calidad, coste, tiempo o requisitos obligatorios.
+- **Redundancia:** existen contribuciones alternativas o duplicadas que pueden proporcionar continuidad, tolerancia a fallos o margen operativo. Su presencia no implica que ambas sean necesarias para cada ejecución.
+- **Conflicto o interferencia:** la combinación puede generar incompatibilidades, competencia por recursos, cargas adicionales o efectos que reduzcan la contribución conjunta.
+
+Estas posibilidades no constituyen categorías mutuamente excluyentes ni una clasificación exhaustiva. Una configuración puede combinar, por ejemplo, complementariedad entre dos capacidades y redundancia entre dos canales alternativos. También puede ser complementaria para un objetivo y conflictiva para otro.
+
+La complementariedad merece especial cuidado porque suele asociarse a la idea de que el conjunto produce más que la suma de sus partes. En la literatura empírica sobre organizaciones, Ennen y Richter (2010) revisan estudios que examinan interacciones entre recursos y elementos organizativos. Su revisión encuentra ejemplos en los que la combinación adecuada de recursos heterogéneos genera rendimientos adicionales a los que producirían por separado, pero también recoge resultados empíricos mixtos para determinadas prácticas organizativas y advierte que no existe una teoría general capaz de predecir qué elementos serán complementarios ni bajo qué condiciones aparecerá esa relación. Por tanto, la revisión respalda la relevancia de estudiar combinaciones en contextos concretos; no establece una ley universal ni una medida general de complementariedad aplicable a TGCV. [Ennen y Richter (2010)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
+
+### Analizar la contribución conjunta
+
+Para examinar una combinación conviene especificar:
+
+1. **La transformación y el resultado de referencia.** Qué se pretende hacer y qué criterio permite evaluar si la configuración puede contribuir a ello.
+2. **Las contribuciones requeridas.** Qué aporta cada capacidad, recurso, función o condición y qué evidencia respalda esa atribución.
+3. **La relación entre contribuciones.** Si son conjuntamente necesarias, complementarias, sustituibles, redundantes, conflictivas o si su relación todavía no está identificada.
+4. **Las condiciones de integración.** Qué interfaces, coordinación, secuencia temporal, información, compatibilidad o dependencias hacen posible que las contribuciones se articulen.
+5. **La suficiencia de la configuración.** Qué otras condiciones pueden seguir faltando y qué criterio debe satisfacerse para considerar admisible la transformación.
+
+El análisis debe distinguir entre la existencia de una capacidad, su disponibilidad en el momento requerido y su contribución efectiva dentro de la configuración. También debe considerar si los elementos pueden operar simultáneamente, si requieren una secuencia determinada, si compiten por un recurso compartido o si dependen de condiciones externas. Una lista de capacidades no describe por sí sola cómo funcionan conjuntamente.
+
+### Aplicar el análisis a la inspección remota de una tubería
+
+Considérese de nuevo la inspección remota de un tramo de tubería. La configuración hipotética puede incluir un dispositivo de captura de imágenes, una persona capaz de operarlo e interpretar la información, un canal de transmisión y una plataforma de análisis. Cada elemento puede aportar algo diferente, pero su presencia no garantiza que la inspección cumpla el criterio establecido.
+
+Por ejemplo, podría existir una relación complementaria entre la calidad de las imágenes y la capacidad del personal para interpretarlas: imágenes más claras pueden facilitar la identificación de defectos, mientras que la experiencia del personal puede permitir extraer información relevante de imágenes que, por sí solas, no ofrecen una conclusión suficiente. Esta es una hipótesis ilustrativa sobre una posible interacción, no un resultado empírico demostrado para la inspección de tuberías. Para sostenerla habría que definir qué se entiende por calidad de imagen e interpretación adecuada, especificar el resultado de inspección y aportar evidencia de que la contribución conjunta supera la que cabría esperar de cada elemento por separado.
+
+En cambio, un almacenamiento local podría sustituir temporalmente a la transmisión continua si permite conservar las imágenes y transferirlas después sin incumplir el plazo ni otros requisitos. Dos canales de comunicación podrían aportar redundancia si uno mantiene la transferencia cuando el otro falla. Pero si ambos dependen de la misma infraestructura externa, esa redundancia podría ser solo aparente. Asimismo, el dispositivo y la plataforma podrían entrar en conflicto si utilizan formatos incompatibles o si la resolución de captura excede la capacidad de procesamiento disponible.
+
+| Relación posible | Pregunta para el caso | Evidencia que permitiría evaluarla |
+|---|---|---|
+| Contribuciones conjuntamente necesarias | ¿Qué elementos o condiciones deben estar presentes para satisfacer el criterio de inspección? | Criterio explícito, especificaciones y pruebas de cada condición. |
+| Complementariedad | ¿La contribución de un elemento mejora la que otro puede aportar? | Comparación de resultados con contribuciones separadas y combinadas, manteniendo explícitas las condiciones relevantes. |
+| Sustitución | ¿Puede otra capacidad o procedimiento cubrir la función si falla el elemento previsto? | Prueba de la alternativa frente al mismo criterio, plazo y restricciones. |
+| Redundancia | ¿Existe una vía alternativa que mantenga la función ante un fallo? | Análisis de fallos y verificación de que las alternativas no comparten la misma dependencia crítica. |
+| Conflicto o interferencia | ¿La combinación introduce incompatibilidades o competencia por recursos? | Pruebas de integración, capacidad disponible, secuencias operativas y registros de incidencias. |
+
+La tabla no determina qué relación existe en el caso real. Organiza preguntas que requieren evidencia específica. Una combinación puede parecer complementaria desde el punto de vista técnico y no serlo respecto del criterio de inspección elegido; también puede resultar suficiente para una inspección preliminar, pero no para una inspección que exija mayor cobertura o precisión.
+
+### La combinación no demuestra suficiencia
+
+Incluso cuando varias capacidades se complementan, su combinación puede no satisfacer el criterio de accesibilidad. Puede faltar una autorización, una condición de seguridad, información adecuada, una ventana operativa o una interfaz compatible. También puede ocurrir que las contribuciones existan, pero no estén disponibles en el momento necesario o no puedan integrarse en la configuración considerada.
+
+Por ello, deben mantenerse separadas tres preguntas:
+
+- **¿Qué capacidades y condiciones existen?** Identifica los elementos y contribuciones potenciales.
+- **¿Cómo se relacionan cuando se combinan?** Examina complementariedad, sustitución, redundancia, conflicto y dependencias.
+- **¿La configuración satisface el criterio de accesibilidad?** Evalúa la combinación completa frente a las condiciones y al predicado especificados.
+
+La respuesta a una pregunta no resuelve automáticamente las otras. En particular, la complementariedad no es una prueba de suficiencia, y una configuración que satisface un criterio de accesibilidad no demuestra por sí misma que vaya a seleccionarse, ejecutarse o generar valor.
+
+### Registrar las combinaciones y lo que sigue sin determinarse
+
+Para que el análisis sea revisable, conviene registrar la transformación candidata, el sistema y la configuración considerados; las contribuciones atribuidas a cada elemento; la relación propuesta entre ellas y su justificación; las condiciones de disponibilidad e integración; las alternativas o sustitutos; los conflictos y dependencias compartidas; el criterio de accesibilidad; y la evidencia que respalda o limita la conclusión.
+
+Cuando la complementariedad sea solo plausible, debe registrarse como hipótesis o cuestión pendiente, no como propiedad demostrada de la configuración. Si no se conoce el efecto conjunto, la conclusión adecuada es que la relación no está identificada. La ausencia de evidencia de complementariedad tampoco demuestra que las capacidades sean independientes o incompatibles.
+
+El análisis de combinaciones permite comprender mejor cómo distintas contribuciones pueden participar en la accesibilidad de una transformación. No establece que la combinación produzca necesariamente una nueva capacidad, una mejora neta o valor. El apartado siguiente examina cómo los cambios en las condiciones pueden modificar la evaluación del conjunto de transformaciones accesibles, manteniendo separadas esas posibilidades de sus efectos sobre la alcanzabilidad y las trayectorias.
+
+
 ## Referencias
 
 - [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
