@@ -1,4 +1,4 @@
-# DEC-C10-105 — Direct Z_T statistical, measurement and Value-relevance protocol proposal
+# DEC-C10-105 — Direct Z_T statistical, measurement and Value-relevance protocol
 
 **Status:** ACCEPTED WORKING DESIGN — DIRECT-Z_T PROTOCOL FROZEN ON RESEARCH BRANCH / SCIENTIFIC PARAMETERS AND EXECUTION OPEN  
 **Date:** 2026-12-01  
@@ -12,7 +12,7 @@
 
 This decision consolidates and freezes the direct-Z_T randomization/inference, temporal measurement, Need_preZ value-relevance and DGP parameterization protocol represented by the research-branch implementation. It specializes earlier accepted decisions only for this direct-Z_T design; it does not silently amend their wider C10-S or legacy theta_A scope.
 
-The proposal is limited to the direct structural intervention on the claimability of the same pre-existing deployment opportunity for `TAU-FOCAL`. It does not generalize cluster randomization to all C10-S experiments.
+This decision is limited to the direct structural intervention on the claimability of the same pre-existing deployment opportunity for `TAU-FOCAL`. It does not generalize cluster randomization to all C10-S experiments.
 
 ## 2. Direct-Z_T randomization unit
 
@@ -20,7 +20,7 @@ The proposal is limited to the direct structural intervention on the claimabilit
 
 DEC-C10-103 prefers individual UE assignment only when material isolation is established. The implemented direct-Z_T design uses a shared deployment opportunity/slot. Service units sharing that mutable or rival opportunity therefore form one deployment-opportunity interference cluster and receive one common assignment.
 
-The proposal is to accept:
+Accept and freeze:
 - cluster as the randomization unit for this direct-Z_T design;
 - arbitrary interference within a cluster;
 - no interference between distinct clusters, subject to the pre-assignment evidence-backed U_G/resource/transmission/route audit;
@@ -30,13 +30,13 @@ If the graph audit cannot establish cross-cluster isolation, the affected cluste
 
 ### 2.2 Assignment mechanism
 
-Adopt independent Bernoulli(0.5) assignment at cluster level, with no stratification:
+Freeze independent Bernoulli(0.5) assignment at cluster level, with no stratification:
 - (p_c=0.5) for every positive-mass cluster;
 - stratum label `UNSTRATIFIED`;
 - `R_assign` domain-separated from `R_common` and trajectory/deployment streams;
 - assignment draws occur only after a separate scientific-execution authorization.
 
-This is a direct-Z_T specialization. It supersedes the earlier candidate-only status of symmetric 0.5 allocation for this design, if accepted.
+This is the accepted direct-Z_T specialization. It supersedes the earlier candidate-only status of symmetric 0.5 allocation for this design.
 
 ## 3. Primary estimand, estimator and uncertainty
 
@@ -90,7 +90,7 @@ Imperfect, uncalibrated, missing, delayed, invalid, censored, lagged or unresolv
 
 Gate 154 remains binding: V_CONT covers effective admission behaviour required by ENABLED; PROFILE exposure is outside the current temporal score. V_CONT is not the full B1 contract or total TGCV Value.
 
-## 5. Need_preZ and the two-layer reporting proposal
+## 5. Need_preZ and the accepted two-layer reporting protocol
 
 The DEC-C10-095/096 truth mechanism is implemented as an evaluator-only census:
 - one explicit, versioned stipulation per package-bound B1/UE;
@@ -101,7 +101,7 @@ The DEC-C10-095/096 truth mechanism is implemented as an evaluator-only census:
 - the complete target-context census is required; DEC-C10-096 truth=1/0 support is checked only when the census is explicitly designated as the validation cohort, not by treating that cohort as the causal target;
 - Need does not alter q_X, assignment, primary estimator, P_tau or DGP outcome generation.
 
-The user has accepted the two-layer reporting direction. This proposal formalizes the separate secondary value-relevance estimand:
+DEC-C10-105 accepts and freezes the separate secondary value-relevance estimand:
 
 [
 Q_+=\sum_iq_i\mathbb{1}(Need_{preZ,i}=1),
@@ -112,14 +112,14 @@ q_i^+=\frac{q_i\mathbb{1}(Need_{preZ,i}=1)}{Q_+},
 ]
 
 Rules:
-1. Layer A remains the primary all-unit (	heta_T(q_X)). It is never filtered, weighted or adjusted by Need.
+1. Layer A remains the primary all-unit `theta_T(q_X)`. It is never filtered, weighted or adjusted by Need.
 2. Layer B is a separate, secondary evaluator-side analysis over the pre-Z objective-membership subset. It does not replace Layer A and does not change assignment.
 3. The Analyzer receives neither Need truth nor its basis nor Need-derived weights. The evaluator may compute Layer B only after the observed Analyzer output and observation bundle are sealed and content-hash verified.
 4. Need=0 is not negative Value or harm; it means the focal baseline objective is outside that unit's declared purpose. Need=? remains indeterminate and is not imputed.
 5. The Layer-B result is only the causal effect on the Gate-154 admission-continuity dimension for the Need=1 target; it is not total/contextual Value, PROFILE continuity, welfare or net benefit.
 6. If (Q_+=0), Layer B is undefined/abstains; no post-hoc roster repair is allowed.
 
-This is a new secondary estimand and requires explicit acceptance as a specialization of DEC-C10-095/096/103. It is not yet implemented as an estimator.
+This is the accepted secondary estimand and specialization of DEC-C10-095/096/103 for the direct-Z_T design. Its executable estimator and post-seal evaluator procedure are not yet implemented or validated.
 
 ## 6. Scientific DGP parameterization
 
@@ -139,15 +139,15 @@ The scenario envelope must include positive, null/no-attempt, null/no-Reach-or-t
 
 **Open before calibration:** exact scientific parameter values and sensitivity grid, q_X target weights, cluster count, precision/power criteria, number of assignment replicates and resource/runtime profile. No empirical rates or prevalence are inferred from software fixtures.
 
-### 6.1 Recommended synthetic support and parameter grid
+### 6.1 Accepted synthetic support design and parameter grid
 
-To avoid ceiling/floor effects in B1, the recommended scientific target roster is a balanced 2×2 pre-treatment support design over:
+To avoid ceiling/floor effects in B1, the accepted scientific target-support design for preflight/calibration planning is a balanced 2×2 pre-treatment factorial over:
 - ENABLED ∈ {0,1};
 - initial admission behaviour ∈ {NO_ADMISSION, ADMIT}.
 
-The four cells are baseline-compliant/non-compliant combinations. Equal q_X mass across the four cells is a **synthetic design balance**, not an estimate of any real population prevalence. Each direct-Z_T interference cluster should contain the same declared composition where the resource topology permits; otherwise the q_X cluster-mass distribution must be frozen and its effective-cluster count reported. This factorial support lets the DGP produce improvement, no change and deterioration without changing ENABLED or initial state after assignment.
+The four cells are baseline-compliant/non-compliant combinations. Equal q_X mass across the four cells is the accepted **synthetic design balance**, not an estimate of any real population prevalence. Each direct-Z_T interference cluster should contain the same declared composition where the resource topology permits; otherwise the q_X cluster-mass distribution must be frozen and its effective-cluster count reported. This factorial support lets the DGP produce improvement, no change and deterioration without changing ENABLED or initial state after assignment. This freezes the support-design rule only; it does not materialize a roster or select cluster sizes.
 
-For every Bernoulli probability parameter in deployment and trajectory generation, use the symmetric stress levels `{0, 0.5, 1}`. The recommended calibration design is:
+For every Bernoulli probability parameter in deployment and trajectory generation, use the frozen symmetric sensitivity levels `{0, 0.5, 1}`. The accepted calibration-design structure is:
 1. a central reference configuration at 0.5 for all stochastic probabilities;
 2. one-factor-at-a-time endpoint sweeps to 0 and 1 for each parameter;
 3. joint boundary scenarios: all downstream stages succeed/no controller error; no attempt; no Reach/trajectory; controller error=1;
