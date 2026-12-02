@@ -219,12 +219,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -d "$RUNNER_TEMP/direct-zt-recovery/primary"
-          test -d "$RUNNER_TEMP/direct-zt-recovery/replay"
+          test -d "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints"
+          test -d "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints"
           find "$RUNNER_TEMP/direct-zt-recovery" -name '*.checkpoint.json' -type f | grep -q .
           mkdir -p "$RUNNER_TEMP/direct-zt-primary/checkpoints" "$RUNNER_TEMP/direct-zt-replay/checkpoints"
-          cp -a "$RUNNER_TEMP/direct-zt-recovery/primary/." "$RUNNER_TEMP/direct-zt-primary/checkpoints/"
-          cp -a "$RUNNER_TEMP/direct-zt-recovery/replay/." "$RUNNER_TEMP/direct-zt-replay/checkpoints/"
+          cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-primary/checkpoints/." "$RUNNER_TEMP/direct-zt-primary/checkpoints/"
+          cp -a "$RUNNER_TEMP/direct-zt-recovery/direct-zt-replay/checkpoints/." "$RUNNER_TEMP/direct-zt-replay/checkpoints/"
 
       - name: Execute primary calibration only after audit PASS and explicit input
         shell: bash
@@ -241,7 +241,7 @@ jobs:
             --issuer-key-hex "$CALIBRATION_ISSUER_KEY_HEX" \
             --preflight-audit "$RUNNER_TEMP/direct-zt-preflight.json" \
             --checkpoint-dir "$RUNNER_TEMP/direct-zt-primary/checkpoints" \
-            --block-size 1 --block-budget-seconds 600 \
+            --block-size 5 --block-budget-seconds 600 \
             --confirm-calibration
 
       - name: Execute exact clean-source calibration replay
