@@ -3,7 +3,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 import hashlib, json, unittest
 
-from c10s_synthetic_components import ContractError
+from c10s_synthetic_components import ContractError, digest
 from c10s_direct_zt_pipeline import (
     DirectZTInterferenceCluster, DirectZTClusterRosterManifest,
     DirectZTRandomizationConfig, generate_direct_zt_cluster_assignments,
@@ -202,6 +202,53 @@ class DirectZTIsolationEvidenceTests(unittest.TestCase):
         self.assertEqual(partition.status, "DGP_GRAPH_PARTITION_DERIVED")
         self.assertEqual(len(partition.clusters), 2)
         for cluster in partition.clusters:
+            self.assertIn("SHARED:IMMUTABLE", cluster.resource_ids)
+            self.assertNotIn("SHARED:IMMUTABLE", cluster.interference_resource_ids)
+
+    def test_partition_manifests_match_reference_full_scan_for_shared_immutable_resource(self):
+        roster, evidence, _ = self.fixture()
+        graph = graph_fixture_for_roster(
+            roster, shared_resource_between=(0, 1, "SHARED:IMMUTABLE", False, False),
+        )
+        partition = derive_dgp_interference_partition(graph)
+        self.assertEqual(partition.status, "DGP_GRAPH_PARTITION_DERIVED")
+        self.assertEqual(len(partition.clusters), 2)
+
+        # Reference the former full-scan assembly so resource membership,
+        # non-rival cross-component sharing and canonical cluster digests
+        # remain byte-for-byte equivalent after indexing.
+        nodes = {row.node_id: row for row in graph.nodes}
+        allocation_edges = [row for row in graph.edges if row.resource_allocation]
+        resource_members = {}
+        for edge in allocation_edges:
+            source, target = nodes[edge.source_node_id], nodes[edge.target_node_id]
+            unit_node = source if source.node_type == "LOGICAL_SERVICE_UNIT" else target
+            resource_node = target if unit_node is source else source
+            resource_members.setdefault(resource_node.node_id, set()).add(unit_node.service_unit_id)
+
+        for cluster in partition.clusters:
+            member_set = set(cluster.member_service_unit_ids)
+            resources = []
+            interference_resources = []
+            for resource_node_id, associated in resource_members.items():
+                if member_set & associated:
+                    node = nodes[resource_node_id]
+                    resources.append(resource_node_id)
+                    if node.interference_relevant or node.rivality:
+                        interference_resources.append(resource_node_id)
+            cluster_edges = [
+                edge for edge in allocation_edges
+                if (
+                    nodes[edge.source_node_id].service_unit_id in member_set
+                    if nodes[edge.source_node_id].node_type == "LOGICAL_SERVICE_UNIT"
+                    else nodes[edge.target_node_id].service_unit_id in member_set
+                )
+            ]
+            cluster_nodes = tuple(sorted((nodes[item] for item in resources), key=lambda x: x.node_id))
+            cluster_edge_payload = tuple(sorted(cluster_edges, key=lambda x: x.edge_id))
+            self.assertEqual(cluster.resource_ids, tuple(sorted(resources)))
+            self.assertEqual(cluster.interference_resource_ids, tuple(sorted(interference_resources)))
+            self.assertEqual(cluster.resource_manifest_sha256, digest((cluster_nodes, cluster_edge_payload)))
             self.assertIn("SHARED:IMMUTABLE", cluster.resource_ids)
             self.assertNotIn("SHARED:IMMUTABLE", cluster.interference_resource_ids)
 

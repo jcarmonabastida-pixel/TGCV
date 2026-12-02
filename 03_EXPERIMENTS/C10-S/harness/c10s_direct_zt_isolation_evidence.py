@@ -302,39 +302,53 @@ def derive_dgp_interference_partition(graph: DGPInterferenceGraphManifest) -> DG
                 union(route.node_path[0], node_id)
 
     members_by_component = {}
+    component_by_unit = {}
     for unit_id, node_id in unit_node_by_id.items():
-        members_by_component.setdefault(find(node_id), []).append(unit_id)
+        component_id = find(node_id)
+        members_by_component.setdefault(component_id, []).append(unit_id)
+        component_by_unit[unit_id] = component_id
     components = sorted(
         (tuple(sorted(values)) for values in members_by_component.values()),
         key=lambda values: values,
     )
+
+    # Index resource and allocation-edge membership once. The previous
+    # component-by-component full scans were O(C * (R + E)) and dominated
+    # large populations despite the partition itself being near-linear.
+    resources_by_component = {}
+    for resource_node_id, associated in resource_members.items():
+        for unit_id in associated:
+            component_id = component_by_unit.get(unit_id)
+            if component_id is not None:
+                resources_by_component.setdefault(component_id, set()).add(resource_node_id)
+
+    allocation_edges_by_component = {}
+    for edge in allocation_edges:
+        source = nodes[edge.source_node_id]
+        unit_node = source if source.node_type == "LOGICAL_SERVICE_UNIT" else nodes[edge.target_node_id]
+        component_id = component_by_unit.get(unit_node.service_unit_id)
+        if component_id is not None:
+            allocation_edges_by_component.setdefault(component_id, []).append(edge)
+
     result_clusters = []
     for members in components:
-        member_set = set(members)
-        opportunities = []
-        resources = []
-        interference_resources = []
-        for resource_node_id, associated in resource_members.items():
-            overlap = member_set & associated
-            if overlap:
-                node = nodes[resource_node_id]
-                resources.append(resource_node_id)
-                if node.interference_relevant or node.rivality:
-                    interference_resources.append(resource_node_id)
-                if node.node_type == "DEPLOYMENT_OPPORTUNITY":
-                    opportunities.append(node.opportunity_id)
+        component_id = component_by_unit[members[0]]
+        resources = resources_by_component.get(component_id, set())
+        opportunities = [
+            nodes[resource_node_id].opportunity_id
+            for resource_node_id in resources
+            if nodes[resource_node_id].node_type == "DEPLOYMENT_OPPORTUNITY"
+        ]
         if len(opportunities) != 1:
             return DGPInterferencePartition(
                 "UNRESOLVED", (), digest(graph), digest(_graph_resource_payload(graph.nodes, graph.edges)),
                 graph.q_x_support_sha256, ("CLUSTER_MUST_BIND_EXACTLY_ONE_PREEXISTING_OPPORTUNITY",),
             )
-        cluster_edges = [
-            edge for edge in allocation_edges
-            if (
-                (nodes[edge.source_node_id].service_unit_id in member_set if nodes[edge.source_node_id].node_type == "LOGICAL_SERVICE_UNIT" else
-                 nodes[edge.target_node_id].service_unit_id in member_set)
-            )
-        ]
+        interference_resources = {
+            resource_node_id for resource_node_id in resources
+            if nodes[resource_node_id].interference_relevant or nodes[resource_node_id].rivality
+        }
+        cluster_edges = allocation_edges_by_component.get(component_id, ())
         cluster_nodes = tuple(sorted((nodes[item] for item in resources), key=lambda x: x.node_id))
         cluster_edge_payload = tuple(sorted(cluster_edges, key=lambda x: x.edge_id))
         cluster_digest = digest((cluster_nodes, cluster_edge_payload))
