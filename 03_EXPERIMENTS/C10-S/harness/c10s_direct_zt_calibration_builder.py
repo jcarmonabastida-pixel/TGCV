@@ -26,7 +26,7 @@ from c10s_direct_zt_pipeline import (
     DirectZTDeploymentGenerationConfig, DirectZTTrajectoryGenerationConfig,
 )
 from c10s_direct_zt_dgp_sources import (
-    DirectZTConditionSource, DirectZTUnitBaselineSource,
+    DirectZTConditionSource, DirectZTUnitBaselineSource, DirectZTResourceSource,
     DirectZTOpportunitySource, DirectZTSourceCoverage,
     DirectZTSourceConfiguration, direct_zt_generator_dependency_fingerprint,
 )
@@ -211,13 +211,6 @@ def build_native_direct_zt_experiment_plan(
             baseline_snapshot_id=BASELINE_SNAPSHOT_ID,
             baseline_snapshot_at=BASELINE_AT, conditions=conditions,
         ))
-        opportunities.append(DirectZTOpportunitySource(
-            opportunity_id=f"OPPORTUNITY-{uid}", service_unit_ids=(uid,),
-            created_at="2026-04-30T12:00:00Z",
-            evidence_ref=f"SYNTHETIC-CALIBRATION-OPPORTUNITY:{uid}",
-            evidence_sha256=_sha((WORLD_DGP_ID, uid, "PREEXISTING_OPPORTUNITY")),
-        ))
-
         enabled, initial_admission = _factorial_cell(index)
         enabled_by_unit[uid] = enabled
         initial_states[uid] = FunctionalState(
@@ -225,14 +218,14 @@ def build_native_direct_zt_experiment_plan(
         )
         enabled_source_refs[uid] = f"SYNTHETIC-CALIBRATION-ENABLED:{uid}"
         enabled_source_hashes[uid] = _sha((WORLD_DGP_ID, uid, "ENABLED", enabled))
-        common_r_by_unit[uid] = _derive(root_seed, f"{dgp_replicate_id}:R_COMMON:{uid}")
+        common_r_by_unit[uid] = _derive(root_seed, f"{dgp_replicate_id}:R_COMMON:CLUSTER-{index // 4:06d}")
         target_by_unit[uid] = TARGET_STATE
         need_stipulations.append(DirectZTNeedPreZStipulation(
             service_unit_id=uid, b1_ue_id=f"B1-UE-{uid}",
             package_id=PACKAGE_ID, package_version=PACKAGE_VERSION,
             focal_objective_id="B1-FOCAL-ADMISSION",
             objective_scope_id="B1-SERVICE-SCOPE-001", scope_closed=True,
-            stipulation_state=("EXPLICIT_INCLUSION" if index % 4 in (0, 3) else "EXPLICIT_EXCLUSION"),
+            stipulation_state=("EXPLICIT_INCLUSION" if (index // 4) % 2 == 0 else "EXPLICIT_EXCLUSION"),
             stipulation_id=f"NEED-PREZ-{uid}", stipulation_version="001",
             stipulated_at="2026-05-31T00:00:00Z",
             source_ref=f"SYNTHETIC-CALIBRATION-NEED-PREZ:{uid}",
@@ -258,6 +251,28 @@ def build_native_direct_zt_experiment_plan(
         # proxy for Z_T, K1-K7, accessibility or the focal outcome.
         common_d2[uid] = unit.d2_potentials.potentials_by_z[0]
 
+    # Four-unit deployment-opportunity clusters share one rival queue.
+    # Each cluster contains exactly one member of each ENABLED × initial-admission
+    # cell; Need_preZ inclusion alternates by cluster to balance within every cell.
+    resource_sources = []
+    for group_index in range(n_units // 4):
+        members = tuple(unit_ids[group_index * 4:(group_index + 1) * 4])
+        opportunity_id = f"OPPORTUNITY-CLUSTER-{group_index:06d}"
+        resource_id = f"QUEUE-SHARED-{group_index:06d}"
+        opportunities.append(DirectZTOpportunitySource(
+            opportunity_id=opportunity_id, service_unit_ids=members,
+            created_at="2026-04-30T12:00:00Z",
+            evidence_ref=f"SYNTHETIC-CALIBRATION-OPPORTUNITY:{opportunity_id}",
+            evidence_sha256=_sha((WORLD_DGP_ID, dgp_replicate_id, opportunity_id, members)),
+        ))
+        resource_sources.append(DirectZTResourceSource(
+            resource_id=resource_id, resource_class="SHARED_DEPLOYMENT_SLOT",
+            node_type="QUEUE", service_unit_ids=members,
+            interference_relevant=True, rivality=True,
+            evidence_ref=f"SYNTHETIC-CALIBRATION-RESOURCE:{resource_id}",
+            evidence_sha256=_sha((WORLD_DGP_ID, dgp_replicate_id, resource_id, members, "RIVAL_QUEUE")),
+        ))
+
     dependency_ref, dependency_sha = direct_zt_generator_dependency_fingerprint()
     source_configuration = DirectZTSourceConfiguration(
         design_id=DESIGN_ID, design_version=DESIGN_VERSION,
@@ -268,7 +283,7 @@ def build_native_direct_zt_experiment_plan(
         interference_window_start=INTERFERENCE_START,
         interference_window_end=INTERFERENCE_END,
         unit_sources=tuple(unit_sources), opportunities=tuple(opportunities),
-        resources=(), transmissions=(), routes=(),
+        resources=tuple(resource_sources), transmissions=(), routes=(),
         coverage=DirectZTSourceCoverage(
             "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE", "COMPLETE",
             dependency_ref, dependency_sha,
