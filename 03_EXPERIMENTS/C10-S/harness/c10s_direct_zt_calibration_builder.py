@@ -422,7 +422,7 @@ def default_calibration_design_plan() -> DirectZTCalibrationDesignPlan:
         assignment_replicates_per_cell=100,
         dgp_replicates_at_full_grid=1,
         target_radii=(0.20, 0.10),
-        effect_grid_for_reporting=(-0.5, -0.375, -0.25, -0.125, 0.0, 0.125, 0.25, 0.375, 0.5),
+        effect_grid_for_reporting=(-1/6, -1/9, -1/18, 0.0, 1/18, 1/9, 1/6),
         maximum_wall_minutes=180,
         maximum_parallel_jobs=1,
         maximum_memory_gb=7.0,
@@ -443,7 +443,7 @@ def build_direct_zt_controller_error_effect_curve(
     central = build_direct_zt_probability_sensitivity_grid(base_plan)[0].plan
     rows = []
     for effect in default_calibration_design_plan().effect_grid_for_reporting:
-        error_probability = 0.5 - effect
+        error_probability = 0.5 - 3.0 * effect
         if not 0.0 <= error_probability <= 1.0:
             raise ContractError("effect-grid value maps outside controller error probability [0,1]")
         scenario_id = f"DIRECT-ZT-EFFECT-CURVE-{effect:+.3f}"
@@ -458,7 +458,7 @@ def build_direct_zt_controller_error_effect_curve(
         candidate.trajectory_config.validate(candidate.reach_config, candidate.design.design_id)
         payload = (
             scenario_id, "CONTROLLER_ERROR_TO_KNOWN_TRUTH_EFFECT", effect,
-            ("ONE_FACTOR_LOW" if effect < 0 else ("CENTRAL_REFERENCE" if effect == 0 else "ONE_FACTOR_HIGH")), candidate.deployment_config,
+            "EFFECT_CURVE", candidate.deployment_config,
             candidate.trajectory_config, candidate.design.design_id,
             candidate.design.design_version,
         )
