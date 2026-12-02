@@ -64,7 +64,8 @@ jobs:
 
       - name: Install hash-locked EP-02 dependencies
         working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
 
       - name: Define domain-separated calibration-only synthetic key material
         shell: bash
