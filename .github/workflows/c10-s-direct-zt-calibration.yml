@@ -167,9 +167,10 @@ jobs:
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_value_bridge.py
             03_EXPERIMENTS/C10-S/harness/c10s_functional_history.py
             03_EXPERIMENTS/C10-S/harness/c10s_synthetic_components.py
-            03_EXPERIMENTS/C10-S/harness/theta_a_interval_observation.py
+            03_EXPERIMENTS/C10-S/harness/theta_a_interval_observation.py test_c10s_direct_zt_functional_history.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_builder.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_preflight.py
+            03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_functional_history.py
             03_EXPERIMENTS/C10-S/harness/requirements-vcont-integrated.lock
           )
           git archive "$GITHUB_SHA" "${paths[@]}" | tar -x -C "$primary"
@@ -192,7 +193,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
-          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight
+          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_functional_history
 
       - name: Execute primary calibration only after audit PASS and explicit input
         shell: bash
