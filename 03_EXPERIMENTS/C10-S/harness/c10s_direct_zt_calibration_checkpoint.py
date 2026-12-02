@@ -21,6 +21,9 @@ class ScenarioCheckpoint:
         self.elapsed_seconds=0.0
         if self.path.exists():
             payload=json.loads(self.path.read_text(encoding="utf-8"))
+            supplied_digest=payload.pop("checkpoint_sha256",None)
+            if supplied_digest != canonical_sha(payload):
+                raise ValueError(f"checkpoint content digest mismatch: {self.path}")
             if payload.get("identity") != self.identity:
                 raise ValueError(f"checkpoint identity mismatch: {self.path}")
             rows=payload.get("rows")
