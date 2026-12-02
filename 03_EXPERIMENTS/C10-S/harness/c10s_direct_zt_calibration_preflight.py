@@ -48,6 +48,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "c10s_direct_zt_calibration_builder.py",
         "c10s_direct_zt_calibration_preflight.py",
         "run_c10s_direct_zt_calibration.py",
+        "c10s_direct_zt_calibration_checkpoint.py",
+        "test_c10s_direct_zt_calibration_checkpoint.py",
         "c10s_direct_zt_dgp_sources.py",
         "c10s_direct_zt_isolation_evidence.py",
         "c10s_direct_zt_pipeline.py",
