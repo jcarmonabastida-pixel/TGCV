@@ -143,8 +143,44 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
         scenarios = _scenario_set(native, n)
         for scenario in scenarios:
             scenario_plan = scenario.plan
+            checkpoint = ScenarioCheckpoint(
+                checkpoint_root, n=n, scenario_id=scenario.scenario_id,
+                scenario_sha256=scenario.scenario_sha256, plan_sha256=plan_sha256,
+                seed_commitment=root_commitment, replicates=reps,
+            )
+            if checkpoint.completed:
+                scenario_rows = list(checkpoint.rows)
+                rows_out.extend(scenario_rows)
+                estimates = [r["estimate_theta_t_qx"] for r in scenario_rows if r["estimate_theta_t_qx"] is not None]
+                truth = scenario_rows[0]["truth_theta_t_qx"]
+                covered = sum(bool(r["covered"]) for r in scenario_rows)
+                positive = sum(r["ci_lower"] is not None and r["ci_lower"] > 0.0 for r in scenario_rows)
+                negative = sum(r["ci_upper"] is not None and r["ci_upper"] < 0.0 for r in scenario_rows)
+                indeterminate = sum(r["disposition"] == "MEASUREMENT_INDETERMINATE" for r in scenario_rows)
+                scenario_summaries.append({
+                    "scope":"CALIBRATION_ONLY_NON_CONFIRMATORY","n_units":n,
+                    "scenario_id":scenario.scenario_id,"scenario_sha256":scenario.scenario_sha256,
+                    "truth_theta_t_qx":truth,"assignment_replicates":reps,
+                    "cluster_count":scenario_rows[0]["cluster_count"],
+                    "effective_cluster_count":scenario_rows[0]["effective_cluster_count"],
+                    "hoeffding_radius_95":scenario_rows[0]["hoeffding_radius_95"],
+                    "mean_estimate_bias":(sum(estimates)/len(estimates)-truth) if estimates else None,
+                    "empirical_interval_coverage":covered/reps,
+                    "positive_interval_rate":positive/reps,"negative_interval_rate":negative/reps,
+                    "measurement_abstention_rate":indeterminate/reps,
+                    "type_i_error_rate":((positive+negative)/reps if abs(truth)<=1e-12 else None),
+                    "sign_recovery_rate":(positive/reps if truth>0 else negative/reps if truth<0 else None),
+                })
+                print(json.dumps({"event":"scenario_checkpoint_reused","n":n,
+                    "scenario":scenario.scenario_id,"replicates":len(scenario_rows)},sort_keys=True),flush=True)
+                continue
+            print(json.dumps({"event":"scenario_start","n":n,"scenario":scenario.scenario_id,
+                "completed_replicates":checkpoint.next_replicate,"replicates_total":reps},sort_keys=True),flush=True)
+            scenario_started = time.monotonic()
             experiment = run_direct_zt_potential_chain(scenario_plan)
-            potential_elapsed = time.monotonic() - base_run_started
+            potential_elapsed = time.monotonic() - scenario_started
+            print(json.dumps({"event":"potential_chain_ready","n":n,"scenario":scenario.scenario_id,
+                "elapsed_s":round(potential_elapsed,3)},sort_keys=True),flush=True)
             monitor = _monitor(experiment)
             cluster_by_unit = {
                 unit_id: cluster.interference_cluster_id
@@ -157,14 +193,6 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 target_radii=plan.target_radii,
             )
             truth = experiment.value_truth.theta_t_truth
-            checkpoint = ScenarioCheckpoint(
-                checkpoint_root, n=n, scenario_id=scenario.scenario_id,
-                scenario_sha256=scenario.scenario_sha256, plan_sha256=plan_sha256,
-                seed_commitment=root_commitment, replicates=reps,
-            )
-            if checkpoint.completed:
-                print(json.dumps({"event":"scenario_checkpoint_reused","n":n,
-                    "scenario":scenario.scenario_id,"replicates":len(checkpoint.rows)},sort_keys=True),flush=True)
             scenario_rows = list(checkpoint.rows)
             replicate_estimates = [row["estimate_theta_t_qx"] for row in scenario_rows]
             covered = sum(bool(row["covered"]) for row in scenario_rows)
