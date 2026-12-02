@@ -112,6 +112,7 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
             scenario_count = (
                 len(build_direct_zt_probability_sensitivity_grid(native))
                 + len(build_direct_zt_joint_boundary_scenarios(native))
+                + len(__import__("c10s_direct_zt_calibration_builder").build_direct_zt_controller_error_effect_curve(native))
             )
         else:
             scenario_count = len(design.sample_size_scenario_ids)
@@ -133,10 +134,15 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
                 == "DGP_GRAPH_PARTITION_AND_SIGNED_DECLARATIONS_MATCHED"
             ),
             "exact_roster_support": set(roster.service_unit_ids) == set(qx) and len(cluster_by_unit) == n,
-            "singleton_cluster_evidence_complete": all(
-                len(row.member_service_unit_ids) == 1
-                and row.singleton_non_rivality_evidence_ref is not None
+            "shared_rival_cluster_evidence_complete": all(
+                len(row.member_service_unit_ids) == 4
+                and bool(roster_build.verification_report.checked_refs)
+                and bool(roster_build.verification_report.resource_manifest_sha256)
                 for row in roster.clusters
+            ),
+            "shared_resource_partition_complete": all(
+                bool(source.partition.clusters[index].interference_resource_ids)
+                for index in range(len(roster.clusters))
             ),
             "balanced_factorial_support": len(factorial) == 4,
             "bernoulli_half_unstratified_supported_by_protocol": True,
