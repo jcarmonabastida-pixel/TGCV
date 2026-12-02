@@ -521,6 +521,54 @@ Prepare a short analysis that:
 - [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-014)
 - [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-015)
 
+
+
+## 4.9 Chapter Synthesis and Reflection Questions
+
+Assessing whether a transformation is accessible requires examining the specific conditions under which it may be within a system's reach. It is not enough to describe a candidate transformation or identify resources and capabilities that appear relevant: we must determine how conditions, relationships and constraints affect the satisfaction of an explicit accessibility criterion.
+
+Throughout this chapter, we have distinguished necessary, enabling and limiting conditions; examined the effective availability of resources and capabilities and the dependencies that may condition it; and considered the role of information, knowledge, organisational and institutional relations, interfaces, coordination and interdependence. We have also analysed constraints, bottlenecks, competing requirements and combinations of capabilities without assuming that the presence or combination of elements guarantees accessibility.
+
+These dimensions are analytical perspectives, not a universal taxonomy or a checklist to be applied identically to every system. Their relevance depends on the transformation being examined, the accessibility criterion, the system configuration and the context. Conclusions should therefore make their scope explicit, together with the available evidence, assumptions and remaining uncertainties.
+
+Changes in conditions may reconfigure the transformations accessible to a system. However, observing a difference between configurations does not automatically identify its cause. And determining that a transformation is within a system's reach does not allow us to infer that it will be chosen, attempted or executed, that it will produce an outcome, or that it will contribute to value construction. These levels of analysis must remain distinct.
+
+**Questions for checking and extending understanding**
+
+1. Why does the presence of a resource or capability not, by itself, demonstrate that a transformation is accessible?
+2. How would you distinguish a necessary condition from an enabling condition in a particular case? What evidence would you need to justify the distinction?
+3. How do an interface, coordination and interdependence differ? What analytical errors might arise from treating them as equivalent?
+4. When can an element be considered a bottleneck? Why must that conclusion be linked to a particular transformation, objective and configuration?
+5. If a transformation becomes accessible after several simultaneous changes, what can be concluded, and what further evidence would be needed to attribute causality to one of them?
+6. What additional information would you need to move from accessibility analysis to the study of choices, actual transitions and trajectories?
+
+## Application Exercise
+
+### Assessing a reconfiguration of possibilities
+
+A company carries out remote inspections of pipelines. In the initial configuration, it has a suitable camera and trained personnel, but connectivity does not allow images to be transferred within the specified operating window. The organisation subsequently installs an alternative transmission channel. At the same time, it revises the inspection procedure and updates access authorisations.
+
+Prepare a short analysis that:
+
+1. Defines the candidate transformation precisely and states the criterion it must meet to be considered accessible.
+2. Describes the two configurations and distinguishes which conditions change and which remain stable.
+3. Examines whether the transformation meets the criterion in each configuration. Identify the evidence required and the aspects that must not be assumed.
+4. Considers at least one alternative explanation for the observed difference and explains why temporal sequence alone is insufficient to attribute causality to the installation of the channel.
+5. Reaches a proportionate conclusion: accessibility gained, accessibility unchanged or status undetermined, depending on the available evidence. Keep that conclusion separate from any claim about execution, trajectory or value.
+
+**Expected output:** a structured comparison of the two configurations, making the accessibility criterion explicit and identifying the relevant conditions, required evidence and limits of the conclusion. Readers are not expected to invent missing data; they should identify it as information still needed.
+
+## References
+
+- [Ennen, E., & Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-012)
+
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
+- [International Organization for Standardization & International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-010)
+- [Hillman, A. J., Withers, M. C., & Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-011)
+- [Barringer, B. R., & Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-013)
+- [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-014)
+- [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-015)
+
 ## 4.8 Changes in Conditions and the Reconfiguration of Possibilities
 
 The conditions under which a transformation is assessed are not necessarily stable. The state of resources, the availability of capabilities, access to knowledge, relationships with other actors, applicable rules, operating conditions or the surrounding environment may change. The requirements and constraints that define what is admissible may also change. As a result, a transformation that did not meet an accessibility criterion in one configuration may meet it in another; conversely, a transformation that was previously accessible may cease to be so.
