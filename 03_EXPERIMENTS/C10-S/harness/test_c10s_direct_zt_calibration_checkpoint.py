@@ -60,7 +60,7 @@ class CheckpointTests(unittest.TestCase):
             for scenario in ("DIRECT-ZT-CENTRAL-REFERENCE","DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER"):
                 rows.append({"n_units":n,"scenario_id":scenario,"replicate_count":1,
                     "builder_seconds":2.0,"scenario_catalog_seconds":3.0,
-                    "scenario_setup_seconds":4.0,"replicate_seconds":0.5})
+                    "scenario_setup_seconds":4.0,"replicate_seconds":0.01})
         report=project_runtime_budget(rows,{16:34,64:10,256:10,744:10,11808:10},
             assignment_replicates=100,safety_factor=1.5,overhead_seconds=600,
             execution_budget_seconds=9900)
