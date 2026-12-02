@@ -51,14 +51,14 @@ source_assets:
 
 By the end of this chapter, readers should be able to:
 
-1. **Distinguish** necessary, enabling and limiting conditions for a candidate transformation, recognising that their roles depend on the system, transformation and context being considered.
+1. **Distinguish** necessary, enabling and limiting conditions for a [candidate transformation](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/candidate-transformation.md), recognising that their roles depend on the system, transformation and context being considered.
 2. **Analyse** how resources, capabilities and dependencies may condition a transformation's accessibility, without confusing their existence with their effective availability.
 3. **Recognise** the role of information and knowledge, distinguishing the information that is needed, the information that is available, and the information that can be properly interpreted and used.
 4. **Examine** how actors, responsibilities, organisational relationships and institutional conditions may enable or constrain transformations.
 5. **Differentiate** interfaces, coordination and interdependence, identifying how they may affect interactions between elements of a system.
-6. **Identify** constraints, bottlenecks and competing requirements, distinguishing actual limitations from preferences, assumptions and situations of uncertainty.
+6. **Identify** [constraints](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/constraint.md), [bottlenecks](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/bottleneck.md) and [competing requirements](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/requirement.md), distinguishing actual limitations from [preferences](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/preference.md), assumptions and situations of uncertainty.
 7. **Analyse** how different capabilities may be combined, complement one another, substitute for one another or come into conflict, without assuming that their combination guarantees accessibility.
-8. **Explain** how changes in conditions may reconfigure accessible transformations, distinguishing such reconfiguration from the realisation of transformations, trajectories and value construction.
+8. **Explain** how changes in conditions may reconfigure [accessible transformations](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/accessible-transformation.md), distinguishing such reconfiguration from the realisation of transformations, trajectories and value construction.
 
 ## Introduction
 
@@ -116,7 +116,7 @@ The analysis should make the reasoning explicit. For example:
 
 The table does not resolve the case by itself. It makes the claims that need to be examined visible and prevents a label from replacing justification. If the procedure or configuration changes, the role of each condition must be reassessed.
 
-The *NASA Systems Engineering Handbook* provides systems-engineering context for analysing project expectations and bounds, including resources, time, performance objectives, operational constraints and organisational needs (§4.1.1.2.2, pp. 55–56). This reference supports the practice of making and managing bounds explicit in an engineering context; it does not establish TGCV's distinctions or a universal classification of conditions. [Hirshorn, Voss and Bromley (2016)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
+The systems engineering handbook published by the National Aeronautics and Space Administration (NASA), *NASA Systems Engineering Handbook*, provides systems-engineering context for analysing project expectations and bounds, including resources, time, [performance objectives](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/performance-objective.md), operational constraints and organisational needs (§4.1.1.2.2, pp. 55–56). This reference supports the practice of making and managing bounds explicit in an engineering context; it does not establish TGCV's distinctions or a universal classification of conditions. [Hirshorn, Voss and Bromley (2016)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
 
 ### Recording conclusions and limits
 
@@ -222,7 +222,7 @@ The assessment should keep several related questions separate:
 - **Interpretability:** can the recipient understand its meaning in the context of use? This may depend on formats, conventions, models, references, competencies and contextual knowledge.
 - **Effective use:** can it be incorporated into the activity, procedure or decision it is meant to support, without obstacles incompatible with the transformation?
 
-These dimensions do not constitute a new TGCV taxonomy or a checklist that must be applied in full in every case. ISO/IEC 25012 provides a model of data-quality characteristics for structured data retained in computer systems. It is a useful reference for formulating data-quality requirements and evaluations, but its scope should not automatically be extended to every kind of information, experience or tacit knowledge. The relevant characteristic and required level depend on the context of use and the transformation being examined. [ISO/IEC 25012:2008](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-010)
+These dimensions do not constitute a new TGCV taxonomy or a checklist that must be applied in full in every case. The 25012 standard jointly issued by the International Organization for Standardization (ISO) and the International Electrotechnical Commission (IEC), designated ISO/IEC 25012, provides a model of data-quality characteristics for structured data retained in computer systems. It is a useful reference for formulating data-quality requirements and evaluations, but its scope should not automatically be extended to every kind of information, experience or tacit knowledge. The relevant characteristic and required level depend on the context of use and the transformation being examined. [ISO/IEC 25012:2008](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-010)
 
 A database may therefore be available and contain complete records, yet be out of date for the current decision; a report may be accurate but arrive after the operational window; an image may have been transmitted correctly but lack sufficient resolution to identify the relevant defect; or a procedure may be documented even though personnel lack the knowledge needed to apply it. These are not equivalent failures and require different evidence.
 
@@ -446,7 +446,7 @@ The table organises the analysis of this hypothetical case; it is not an exhaust
 
 ### Using formal models without confusing them with the real system
 
-A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. The Planning Domain Description Language (PDDL) is a formal language for representing planning domains and parameterised actions. In PDDL2.1, for example, action schemas include parameters, preconditions and effects, and applicability is assessed relative to the represented state (Fox & Long, 2003). This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
+A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. The Planning Domain Description Language (PDDL) is a formal language for representing planning domains and parameterised actions. In PDDL2.1, the extension of PDDL described by Fox and Long (2003), action schemas include parameters, preconditions and effects, and applicability is assessed relative to the represented state [Fox & Long (2003)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-016). This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
 
 However, the representation depends on the objects, predicates, rules and assumptions included in the model. It does not automatically capture every material, institutional, temporal or informational constraint in a real system. An internal methodological audit examined PDDL as a formal candidate but concluded that no valid bridge to an independent, execution-ready longitudinal empirical domain had been identified. This example should therefore be understood as a formal analogy, not as empirical evidence, a universal TGCV implementation or validation of accessibility in real systems.
 
