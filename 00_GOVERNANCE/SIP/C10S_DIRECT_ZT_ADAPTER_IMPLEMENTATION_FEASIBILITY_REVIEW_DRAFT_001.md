@@ -897,3 +897,18 @@ The acceptance freezes the protocol architecture, not the scientific population 
 **Current next operation:** complete the read-only scientific preflight over the accepted protocol, reusing the existing DGP manifest and scenario plans. Quantify q_X/cluster-mass feasibility, Hoeffding precision implications, operating-characteristic requirements, replicate/sample-size alternatives and runtime/resource cost. In parallel within the technical workstream, implement and validate the accepted Layer-B evaluator-only post-seal estimator without changing Layer A or exposing Need_preZ to the Analyzer.
 
 **Authorization boundary unchanged:** no scientific roster, assignment bank, calibration outcomes or confirmatory outcomes may be generated; calibration and scientific execution remain unauthorized pending separate explicit authorization. No main/RMA/Matrix/traceability/STATUS update or claim promotion follows from this acceptance.
+
+
+## 16. Integrated Layer-B evaluator and statistical preflight — 2026-12-02
+
+**Status:** IMPLEMENTED IN RESEARCH BRANCH; technical CI validation pending. This section supersedes earlier pending-implementation wording.
+
+Layer B is implemented in `c10s_direct_zt_need_pre_z.py`. A post-Analyzer seal binds the Analyzer result, complete assigned-arm S3 bundle, assignment roster, q_X population, unit-to-cluster map, Need_preZ census digest and measurement grid/monitor contract. The seal binds the census by digest only; it does not derive Need truth or q_X+ weights. The evaluator verifies all hashes before reading Need truth.
+
+The secondary estimator forms q_X+ from explicit Need=1 units but **preserves the original randomized clusters and their Bernoulli(0.5) assignment**. It sums q_X+-weighted V_CONT only over Need=1 members inside each original cluster. Need=? is counted but never imputed; Q_+=0 returns an undefined disposition without an estimate. Imperfect, incomplete, delayed, censored or unresolved S3 causes explicit measurement abstention. The result remains evaluator-only and limited to Gate-154 admission continuity, not total/contextual Value, PROFILE continuity, welfare or net benefit.
+
+The deterministic preflight computes C_eff = 1/Σ_c q_c², the accepted 95% Hoeffding radius and effective-cluster requirements for target half-widths. A separate validator verifies q_X mass 0.25 in each of the four accepted ENABLED × initial-admission cells. These functions do not generate rosters, assignments, potential outcomes or calibration results.
+
+**Remaining inputs:** the actual scientific q_X mass map, cluster map, population/cluster count and factorial cell allocation have not been materialized. Consequently the realised C_eff and achievable precision are not yet calculable. A conventional power value and replicate count also remain open until a minimum relevant effect and operating-characteristic criterion are specified. No runtime estimate is reported without a measured benchmark. The E1/E2 observable Need_preZ evidence package remains a separate open measurement requirement.
+
+**Readiness:** integrated technical implementation complete; numerical population feasibility and scientific calibration remain open. No scientific roster, assignment draw, calibration outcome or confirmatory outcome has been generated. Calibration and scientific execution remain unauthorized pending separate explicit authorization.

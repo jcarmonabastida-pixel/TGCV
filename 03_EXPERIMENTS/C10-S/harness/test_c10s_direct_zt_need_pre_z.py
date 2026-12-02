@@ -99,5 +99,117 @@ class DirectZTNeedPreZCensusTests(unittest.TestCase):
             self.build(rows=tuple(rows))
 
 
+
+
+import math
+from dataclasses import replace
+from c10s_direct_zt_need_pre_z import (
+    DirectZTNeedPreZStipulation, build_direct_zt_need_pre_z_census,
+    seal_direct_zt_layer_b_inputs, evaluate_direct_zt_layer_b_post_seal,
+    build_direct_zt_statistical_preflight, validate_direct_zt_balanced_factorial_support,
+)
+from c10s_direct_zt_estimator import estimate_direct_zt_theta_t_ht
+from c10s_direct_zt_qx_weighting import build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3
+from test_c10s_direct_zt_estimator import DirectZTObservedS3PathTests
+
+
+class DirectZTLayerBAndPreflightTests(unittest.TestCase):
+    def setUp(self):
+        self.fx = DirectZTObservedS3PathTests()
+        self.fx.setUp()
+        self.qx = {"SERVICE-1": 0.25, "SERVICE-2": 0.75}
+        self.clusters = {"SERVICE-1": "CLUSTER-1", "SERVICE-2": "CLUSTER-1"}
+        self.observations = self.fx.observed_records()
+        rows = build_direct_zt_qx_weighted_observed_cluster_contributions_from_s3(
+            q_x_mass_by_unit=self.qx, observations_by_unit=self.observations,
+            interference_cluster_id_by_unit=self.clusters, assignments=(self.fx.assignment,),
+            grid=self.fx.grid, monitor_config=self.fx.monitor,
+            weighting_provenance_ref="LAYER-A-QX", observation_bundle_ref="LAYER-A-S3",
+        )
+        self.analyzer = estimate_direct_zt_theta_t_ht(rows)
+
+    def census(self, states=("EXPLICIT_INCLUSION", "EXPLICIT_EXCLUSION")):
+        rows = tuple(DirectZTNeedPreZStipulation(
+            unit, f"B1-UE-{i+1}", "PKG-FOCAL-v1", "001",
+            "B1-FOCAL-ADMISSION", "B1-SERVICE-SCOPE-001", True, state,
+            f"STIP-{i+1}", "001", "2026-01-01T00:00:00Z",
+            f"RESERVED#{unit}", ("a" if i == 0 else "b") * 64,
+        ) for i, (unit, state) in enumerate(zip(("SERVICE-1", "SERVICE-2"), states)))
+        return build_direct_zt_need_pre_z_census(
+            census_id="LAYER-B-CENSUS", census_version="001", stipulations=rows,
+            package_by_service_unit={
+                "SERVICE-1": ("PKG-FOCAL-v1", "001"),
+                "SERVICE-2": ("PKG-FOCAL-v1", "001"),
+            }, randomization_at="2026-01-02T00:00:00Z",
+        )
+
+    def seal(self, census, obs=None):
+        return seal_direct_zt_layer_b_inputs(
+            seal_id="LAYER-B-SEAL", analyzer_result=self.analyzer,
+            observations_by_unit=obs or self.observations, assignments=(self.fx.assignment,),
+            q_x_mass_by_unit=self.qx, need_pre_z_census=census,
+            interference_cluster_id_by_unit=self.clusters,
+            grid=self.fx.grid, monitor_config=self.fx.monitor,
+        )
+
+    def evaluate(self, census, seal, obs=None):
+        return evaluate_direct_zt_layer_b_post_seal(
+            seal=seal, analyzer_result=self.analyzer,
+            observations_by_unit=obs or self.observations, assignments=(self.fx.assignment,),
+            q_x_mass_by_unit=self.qx, need_pre_z_census=census,
+            interference_cluster_id_by_unit=self.clusters,
+            grid=self.fx.grid, monitor_config=self.fx.monitor,
+        )
+
+    def test_layer_b_uses_need_one_subset_and_preserves_original_cluster(self):
+        census = self.census()
+        result = self.evaluate(census, self.seal(census))
+        self.assertEqual(result.status, "ESTIMATED")
+        self.assertEqual(result.visibility, "EVALUATOR_ONLY")
+        self.assertEqual((result.need_1_count, result.need_0_count, result.need_unknown_count), (1, 1, 0))
+        self.assertAlmostEqual(result.q_x_plus_mass, 0.25)
+        self.assertAlmostEqual(result.theta_t_hat, 2.0)
+        self.assertEqual(result.target_cluster_count, 1)
+        result.validate()
+
+    def test_unknown_need_is_not_imputed_and_zero_qplus_abstains(self):
+        census = self.census(("EXPLICIT_INCLUSION", "SEMANTICALLY_INDETERMINATE"))
+        result = self.evaluate(census, self.seal(census))
+        self.assertEqual((result.need_1_count, result.need_0_count, result.need_unknown_count), (1, 0, 1))
+        empty = self.census(("EXPLICIT_EXCLUSION", "EXPLICIT_EXCLUSION"))
+        undefined = self.evaluate(empty, self.seal(empty))
+        self.assertEqual(undefined.status, "UNDEFINED_NO_NEED_PREZ_ONE_MASS")
+        self.assertIsNone(undefined.theta_t_hat)
+
+    def test_post_seal_observation_mutation_is_rejected(self):
+        census = self.census()
+        seal = self.seal(census)
+        changed = dict(self.observations)
+        changed["SERVICE-1"] = (
+            replace(changed["SERVICE-1"][0], observed_compliance=False),
+            *changed["SERVICE-1"][1:],
+        )
+        with self.assertRaisesRegex(ContractError, "post-seal content hash"):
+            self.evaluate(census, seal, changed)
+
+    def test_preflight_precision_and_effective_cluster_math(self):
+        result = build_direct_zt_statistical_preflight(
+            q_x_mass_by_unit={f"U{i}": 0.25 for i in range(4)},
+            interference_cluster_id_by_unit={f"U{i}": f"C{i}" for i in range(4)},
+        )
+        self.assertAlmostEqual(result.effective_cluster_count, 4)
+        self.assertAlmostEqual(result.hoeffding_radius_95, math.sqrt(8 * math.log(40) / 4))
+        self.assertEqual(result.minimum_effective_clusters_by_radius, ((0.2, 738), (0.1, 2952)))
+
+    def test_balanced_factorial_support_is_verified_not_generated(self):
+        qx = {f"U{i}": 0.25 for i in range(4)}
+        cells = {
+            "U0": (False, "NO_ADMISSION"), "U1": (False, "ADMIT"),
+            "U2": (True, "NO_ADMISSION"), "U3": (True, "ADMIT"),
+        }
+        self.assertEqual(len(validate_direct_zt_balanced_factorial_support(
+            q_x_mass_by_unit=qx, enabled_and_initial_admission_by_unit=cells,
+        )), 4)
+
 if __name__ == "__main__":
     unittest.main()

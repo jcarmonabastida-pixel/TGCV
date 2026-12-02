@@ -460,3 +460,18 @@ It must be computed only by the evaluator after the Analyzer output and assigned
 **Implementation status after acceptance:** the census and primary Layer-A estimator are implemented. The executable Layer-B post-seal evaluator, its content-hash seal contract and adversarial tests remain a bounded technical implementation task. The separate E1/E2 observable Need_preZ evidence package remains an evidence/measurement limitation and must not be silently treated as implemented by the truth census.
 
 **Authorization:** scientific calibration, scientific roster materialization, assignment draws, confirmatory execution and workflow dispatch remain NOT AUTHORIZED. A separate explicit authorization is required.
+
+
+## 16. Executable Layer-B post-seal implementation and preflight — 2026-12-02
+
+**Status:** IMPLEMENTED IN RESEARCH BRANCH; technical CI validation pending. This section supersedes the earlier §15 implementation-pending wording.
+
+The Need_preZ module now implements a post-Analyzer seal over the Analyzer output, full assigned-arm S3 bundle, assignment roster, q_X weights, cluster map, Need census digest and frozen measurement contract. The evaluator verifies those bindings before deriving q_X+ from explicit Need=1 units. Need=? is never imputed; Q_+=0 is undefined.
+
+The Layer-B HT calculation preserves the original randomized cluster and treatment assignment, restricting only the weighted outcome mass to the Need=1 members of each cluster. This is essential when a cluster contains both eligible and ineligible units. The output is evaluator-only and limited to Gate-154 admission continuity. Incomplete or imperfect S3 abstains.
+
+The same module provides deterministic C_eff/Hoeffding precision diagnostics and validation of the accepted balanced 2×2 ENABLED × initial-admission q_X support. No roster, assignment, potential outcome or calibration data are generated.
+
+Actual q_X and cluster inputs, population size, precision/power criteria, replicate count, measured runtime and the separate observable E1/E2 Need_preZ evidence package remain open. This implementation therefore closes the technical Layer-B task but does not by itself establish numerical calibration readiness.
+
+**Authorization remains unchanged:** calibration, assignment draws, confirmatory execution and claim promotion require separate explicit authorization.
