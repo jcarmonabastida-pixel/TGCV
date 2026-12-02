@@ -91,7 +91,6 @@ This prevents a condition necessary for one procedure from being treated as nece
 
 This section concerns the assessment of admissibility conditions. It does not decide which transformation is preferable, prescribe its selection or execution, or anticipate its outcomes. A more focused treatment of constraints, bottlenecks and competing requirements is provided in Section 4.6; changes in conditions and their possible effects on the accessible set are revisited in Section 4.8.
 
-
 ## 4.2 Resources, capabilities and dependencies
 
 Having specified the role of conditions, the analysis must examine **how the contributions required by a transformation are assembled and made available**. In many cases, these contributions are not concentrated in a single system component: they may be distributed across equipment, people, functions, facilities, services and external systems. Identifying resources or attributing a capability to the system is therefore not enough to conclude that a transformation is accessible.
@@ -214,7 +213,6 @@ The analysis must distinguish information that does not exist, information that 
 
 The purpose of this section is not to establish a universal classification of information and knowledge. It is to ensure that, when a transformation is assessed, the relevant informational contribution is specified, including for whom it is needed, when, and on what evidence it can be considered available and usable. This precision prepares the analysis of relations among actors, organisations and institutions in Section 4.4.
 
-
 ## 4.4 Social, organisational and institutional relations
 
 Accessibility conditions do not depend solely on the capabilities, resources and information available. In many systems, **the way roles and authority are distributed among actors, the relationships among the organisations involved, and the rules and agreements governing their actions** also matter. Actors and relationships were introduced in Chapter 1 (Sections 1.4–1.5), while Chapter 3 (Section 3.5) examined permissions, authority, rules and institutional conditions from the perspective of accessibility. Here, we revisit these elements to analyse their configuration in a particular case, rather than defining them again.
@@ -276,7 +274,6 @@ A permission verified as absent must be distinguished from one whose existence c
 Social, organisational and institutional relations may enable, limit or condition accessibility, depending on the configuration and context. **Their mere existence does not establish effective coordination, agreement, permission, sufficient authority or available capability.** Nor does it allow us to infer that the transformation will be selected, executed or produce a particular outcome. The assessment must remain tied to the accessibility criterion specified for the system, transformation and conditions under consideration.
 
 The analysis of how activities are coordinated, how interfaces are managed and how interdependencies arise is developed in Section 4.5. This separation keeps the focus here on actors, organisational arrangements and institutional conditions without conflating them with the specific mechanisms of coordination.
-
 
 ## 4.5 Coordination, interfaces and interdependence
 
@@ -341,7 +338,6 @@ The analysis should record the relevant interfaces and their endpoints; what is 
 Interfaces and interdependencies may introduce conditions, constraints or failure points relevant to a transformation. But not all of them do, and their effects cannot be inferred merely from the existence of a connection or relationship. Likewise, identifying a coordination mechanism does not demonstrate that it operates effectively at the required time. Where the evidence cannot resolve these questions, accessibility should remain unidentified within the relevant scope rather than leading to a conclusion that the transformation is impossible.
 
 This analysis also does not decide which transformation should be preferred, selected or executed. It examines only how interactions among elements and activities may condition satisfaction of the specified accessibility criterion. The next section considers in greater depth the constraints, bottlenecks and competing requirements that may arise in these configurations.
-
 
 ## 4.6 Constraints, Bottlenecks and Competing Requirements
 
@@ -421,7 +417,6 @@ The conclusion should distinguish among a transformation whose accessibility cri
 
 The analysis of constraints, bottlenecks and competing requirements makes it possible to delimit more precisely the conditions under which a transformation may be considered accessible. It does not determine which alternative should be preferred, nor does it demonstrate that it will be selected, executed or produce an outcome or value. The next section examines how capabilities may be combined or complement one another, and why such combinations do not in themselves guarantee that a configuration is sufficient.
 
-
 ## 4.7 Complementarity and Capability Combinations
 
 A candidate transformation may depend on several conditions and capabilities being available together. However, identifying several necessary or relevant elements is not enough to conclude that they complement one another, that their combination is sufficient, or that the system acquires an effective capability. The analysis must examine **what each element contributes, how those contributions interact, and what changes when they are considered within the same configuration**.
@@ -493,6 +488,54 @@ When complementarity is only plausible, it should be recorded as a hypothesis or
 The analysis of combinations makes it possible to understand more clearly how different contributions may participate in the accessibility of a transformation. It does not establish that a combination necessarily produces a new capability, a net improvement or value. The next section examines how changes in conditions may alter the assessment of the set of accessible transformations, while keeping these possibilities distinct from their effects on reachability and trajectories.
 
 
+
+## Application Exercise
+
+### Assessing a reconfiguration of possibilities
+
+A company carries out remote inspections of pipelines. In the initial configuration, it has a suitable camera and trained personnel, but connectivity does not allow images to be transferred within the specified operating window. The organisation subsequently installs an alternative transmission channel. At the same time, it revises the inspection procedure and updates access authorisations.
+
+Prepare a short analysis that:
+
+1. Defines the candidate transformation precisely and states the criterion it must meet to be considered accessible.
+2. Describes the two configurations and distinguishes which conditions change and which remain stable.
+3. Examines whether the transformation meets the criterion in each configuration. Identify the evidence required and the aspects that must not be assumed.
+4. Considers at least one alternative explanation for the observed difference and explains why temporal sequence alone is insufficient to attribute causality to the installation of the channel.
+5. Reaches a proportionate conclusion: accessibility gained, accessibility unchanged or status undetermined, depending on the available evidence. Keep that conclusion separate from any claim about execution, trajectory or value.
+
+**Expected output:** a structured comparison of the two configurations, making the accessibility criterion explicit and identifying the relevant conditions, required evidence and limits of the conclusion. Readers are not expected to invent missing data; they should identify it as information still needed.
+
+## References
+
+- [Ennen, E., & Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-012)
+
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
+- [International Organization for Standardization & International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-010)
+- [Hillman, A. J., Withers, M. C., & Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-011)
+- [Barringer, B. R., & Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-013)
+- [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-014)
+- [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-015)
+
+
+
+## 4.9 Chapter Synthesis and Reflection Questions
+
+Assessing whether a transformation is accessible requires examining the specific conditions under which it may be within a system's reach. It is not enough to describe a candidate transformation or identify resources and capabilities that appear relevant: we must determine how conditions, relationships and constraints affect the satisfaction of an explicit accessibility criterion.
+
+Throughout this chapter, we have distinguished necessary, enabling and limiting conditions; examined the effective availability of resources and capabilities and the dependencies that may condition it; and considered the role of information, knowledge, organisational and institutional relations, interfaces, coordination and interdependence. We have also analysed constraints, bottlenecks, competing requirements and combinations of capabilities without assuming that the presence or combination of elements guarantees accessibility.
+
+These dimensions are analytical perspectives, not a universal taxonomy or a checklist to be applied identically to every system. Their relevance depends on the transformation being examined, the accessibility criterion, the system configuration and the context. Conclusions should therefore make their scope explicit, together with the available evidence, assumptions and remaining uncertainties.
+
+Changes in conditions may reconfigure the transformations accessible to a system. However, observing a difference between configurations does not automatically identify its cause. And determining that a transformation is within a system's reach does not allow us to infer that it will be chosen, attempted or executed, that it will produce an outcome, or that it will contribute to value construction. These levels of analysis must remain distinct.
+
+**Questions for checking and extending understanding**
+
+1. Why does the presence of a resource or capability not, by itself, demonstrate that a transformation is accessible?
+2. How would you distinguish a necessary condition from an enabling condition in a particular case? What evidence would you need to justify the distinction?
+3. How do an interface, coordination and interdependence differ? What analytical errors might arise from treating them as equivalent?
+4. When can an element be considered a bottleneck? Why must that conclusion be linked to a particular transformation, objective and configuration?
+5. If a transformation becomes accessible after several simultaneous changes, what can be concluded, and what further evidence would be needed to attribute causality to one of them?
+6. What additional information would you need to move from accessibility analysis to the study of choices, actual transitions and trajectories?
 
 ## Application Exercise
 
