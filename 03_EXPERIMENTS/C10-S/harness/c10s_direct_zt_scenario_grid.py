@@ -18,18 +18,21 @@ class DirectZTDGPScenarioSpec:
     scenario_id: str
     factor_id: str
     level: float | None
-    role: Literal["CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH", "JOINT_BOUNDARY"]
+    role: Literal["CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH", "JOINT_BOUNDARY", "EFFECT_CURVE"]
     plan: DirectZTExperimentPlan
     scenario_sha256: str
 
     def validate(self) -> None:
         if not self.scenario_id or not self.factor_id:
             raise ContractError("direct Z_T scenario identity and factor are mandatory")
-        if self.role not in ("CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH", "JOINT_BOUNDARY"):
+        if self.role not in ("CENTRAL_REFERENCE", "ONE_FACTOR_LOW", "ONE_FACTOR_HIGH", "JOINT_BOUNDARY", "EFFECT_CURVE"):
             raise ContractError("unsupported direct Z_T sensitivity-grid scenario role")
         if self.role == "JOINT_BOUNDARY":
             if self.level is not None:
                 raise ContractError("joint-boundary scenarios do not have a single factor level")
+        elif self.role == "EFFECT_CURVE":
+            if self.level is None or not -0.5 <= self.level <= 0.5:
+                raise ContractError("direct Z_T effect-curve level must lie in [-0.5,0.5]")
         elif self.level not in (0.0, 0.5, 1.0):
             raise ContractError("direct Z_T sensitivity-grid levels are fixed at 0, 0.5 and 1")
         payload = (
