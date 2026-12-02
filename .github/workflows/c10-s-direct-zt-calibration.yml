@@ -178,6 +178,8 @@ jobs:
 
       - name: Compile native calibration source closure
         shell: bash
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/direct-zt-pycache
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
