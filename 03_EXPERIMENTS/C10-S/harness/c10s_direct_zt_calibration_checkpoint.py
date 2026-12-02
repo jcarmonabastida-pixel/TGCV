@@ -92,7 +92,7 @@ class RunBudgetLedger:
         try:
             with os.fdopen(fd,"w",encoding="utf-8") as f:
                 json.dump(payload,f,sort_keys=True,separators=(",",":"),allow_nan=False)
-                f.write("\\n"); f.flush(); os.fsync(f.fileno())
+                f.write("\n"); f.flush(); os.fsync(f.fileno())
             os.replace(tmp,self.path)
         finally:
             if os.path.exists(tmp): os.unlink(tmp)
