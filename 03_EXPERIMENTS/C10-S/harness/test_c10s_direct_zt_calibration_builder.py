@@ -5,6 +5,7 @@ import unittest
 from c10s_direct_zt_calibration_builder import (
     build_native_direct_zt_experiment_plan,
     default_calibration_design_plan,
+    build_direct_zt_controller_error_effect_curve,
 )
 from c10s_direct_zt_scenario_grid import (
     build_direct_zt_joint_boundary_scenarios,
@@ -77,6 +78,21 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         self.assertEqual(run.need_pre_z_census.truth_1_count, 8)
         self.assertEqual(run.need_pre_z_census.truth_0_count, 8)
         run.parameterization_manifest.validate()
+
+
+    def test_known_truth_effect_curve_is_predeclared_and_domain_validated(self):
+        curve = build_direct_zt_controller_error_effect_curve(self.plan)
+        expected = default_calibration_design_plan().effect_grid_for_reporting
+        self.assertEqual(tuple(row.level for row in curve), expected)
+        self.assertEqual(len(curve), 7)
+        for row in curve:
+            row.validate()
+            error = row.plan.deployment_config.controller_error_probability
+            self.assertAlmostEqual(error, 0.5 - 3.0 * row.level)
+            self.assertEqual(row.role, "EFFECT_CURVE")
+            self.assertEqual(row.factor_id, "CONTROLLER_ERROR_TO_KNOWN_TRUTH_EFFECT")
+        self.assertEqual(curve[0].plan.deployment_config.attempt_realization_probability, 1.0)
+        self.assertEqual(curve[0].plan.trajectory_config.route_execution_probability[0][1], 1.0)
 
     def test_calibration_plan_is_bounded_and_confirmatory_scope_is_absent(self):
         plan = default_calibration_design_plan()
