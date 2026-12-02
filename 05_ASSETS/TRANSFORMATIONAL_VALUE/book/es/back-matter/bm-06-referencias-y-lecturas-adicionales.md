@@ -112,6 +112,11 @@ Este apéndice reúne las referencias citadas o recomendadas en los capítulos d
 
   Presenta el marco de Análisis Institucional y Desarrollo (IAD) para examinar situaciones de acción, reglas y atributos comunitarios. Se utiliza como recurso analítico acotado, no como plantilla universal para cualquier sistema.
 
+<a id="tv-ref-016"></a>
+- Fox, M. y Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”. *Journal of Artificial Intelligence Research, 20*, 61–124. https://doi.org/10.1613/jair.1129
+
+  Describe la extensión PDDL2.1 del lenguaje de descripción de dominios de planificación y sus esquemas de acciones parametrizadas, precondiciones y efectos. Se cita en el capítulo 4.6 únicamente como ilustración formal acotada; no es un modelo TGCV ni evidencia empírica sobre sistemas reales.
+
 ## Conjuntos de datos
 
 <a id="tv-ref-006"></a>
