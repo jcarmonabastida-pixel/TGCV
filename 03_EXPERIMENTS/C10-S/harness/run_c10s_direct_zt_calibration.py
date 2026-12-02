@@ -261,6 +261,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             negative = sum(row["ci_upper"] is not None and row["ci_upper"] < 0.0 for row in scenario_rows)
             indeterminate = sum(row["disposition"] == "MEASUREMENT_INDETERMINATE" for row in scenario_rows)
             block_started = time.monotonic()
+            block_elapsed_base = checkpoint.elapsed_seconds
             pilot_assignment_elapsed = pilot_observation_elapsed = pilot_checkpoint_elapsed = 0.0
             replicate_limit = min(reps, 1) if benchmark_only else reps
             for replicate in range(checkpoint.next_replicate, replicate_limit):
@@ -336,7 +337,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 })
                 completed_count = replicate + 1
                 block_elapsed = time.monotonic() - block_started
-                accumulated = checkpoint.elapsed_seconds + block_elapsed
+                accumulated = block_elapsed_base + block_elapsed
                 # Persist every replicate so interruption cannot lose a completed identity.
                 checkpoint_started = time.monotonic()
                 checkpoint.save(scenario_rows, completed=completed_count == reps,
@@ -354,8 +355,10 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                         "block_elapsed_s":round(block_elapsed,3),
                         "scenario_elapsed_s":round(accumulated,3),
                         "run_elapsed_s":round(cumulative_elapsed,3),"budget_remaining_s":round(ledger.identity["maximum_wall_seconds"]-cumulative_elapsed,3)},sort_keys=True),flush=True)
-                    if block_elapsed > block_budget_seconds:
-                        raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
+                if block_elapsed > block_budget_seconds:
+                    raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
+                if completed_count % block_size == 0 or completed_count == replicate_limit:
+                    block_elapsed_base = accumulated
                     block_started = time.monotonic()
                 if cumulative_elapsed >= ledger.identity["maximum_wall_seconds"]:
                     raise TimeoutError("DEC-C10-106 cumulative primary+replay wall-clock budget reached at a durable checkpoint")
