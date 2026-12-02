@@ -214,6 +214,18 @@ jobs:
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
 
+      - name: Verify recovery run is the exact same authorized source commit
+        if: inputs.resume_run_id != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+        run: |
+          set -euo pipefail
+          test "$RESUME_RUN_ID" != "$GITHUB_RUN_ID"
+          metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN_ID")"
+          python -c 'import json,os,sys; x=json.loads(sys.argv[1]); assert x["head_sha"]==os.environ["GITHUB_SHA"], "resume run commit differs"; assert x["head_branch"]=="research/c10-s-accessibility-value-prototype", "resume run branch differs"; assert x["event"]=="workflow_dispatch", "resume source was not an explicit calibration dispatch"; assert x["path"]==".github/workflows/c10-s-direct-zt-calibration.yml", "resume workflow differs"' "$metadata"
+
       - name: Validate restored checkpoint bundle
         if: inputs.resume_run_id != ''
         shell: bash
