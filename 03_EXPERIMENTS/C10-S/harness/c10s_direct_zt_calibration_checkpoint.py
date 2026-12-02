@@ -60,3 +60,40 @@ class ScenarioCheckpoint:
             if os.path.exists(tmp): os.unlink(tmp)
         self.rows=rows; self.completed=completed; self.last_block=last_block
         self.elapsed_seconds=elapsed_seconds
+
+
+class RunBudgetLedger:
+    """Atomic cumulative execution-time ledger shared by primary and replay."""
+    def __init__(self, path: Path, *, source_closure_sha256: str,
+                 audit_sha256: str, seed_commitment: str, maximum_wall_seconds: int):
+        self.path=path
+        self.identity={"schema":"TGCV-C10S-DIRECT-ZT-BUDGET-LEDGER-001",
+            "source_closure_sha256":source_closure_sha256,"audit_sha256":audit_sha256,
+            "root_seed_commitment_sha256":seed_commitment,
+            "maximum_wall_seconds":maximum_wall_seconds}
+        self.elapsed_seconds=0.0
+        if self.path.exists():
+            payload=json.loads(self.path.read_text(encoding="utf-8"))
+            supplied=payload.pop("ledger_sha256",None)
+            if supplied != canonical_sha(payload):
+                raise ValueError(f"budget ledger content digest mismatch: {self.path}")
+            if payload.get("identity") != self.identity:
+                raise ValueError(f"budget ledger identity mismatch: {self.path}")
+            self.elapsed_seconds=float(payload.get("elapsed_seconds",0.0))
+            if self.elapsed_seconds < 0 or self.elapsed_seconds > maximum_wall_seconds:
+                raise ValueError("budget ledger elapsed time is outside the authorized limit")
+    def save(self, elapsed_seconds: float):
+        if elapsed_seconds < self.elapsed_seconds or elapsed_seconds > self.identity["maximum_wall_seconds"]:
+            raise ValueError("cumulative calibration wall time exceeds or reverses the authorized budget")
+        self.path.parent.mkdir(parents=True,exist_ok=True)
+        payload={"identity":self.identity,"elapsed_seconds":elapsed_seconds}
+        payload["ledger_sha256"]=canonical_sha(payload)
+        fd,tmp=tempfile.mkstemp(prefix=self.path.name+".",suffix=".tmp",dir=self.path.parent)
+        try:
+            with os.fdopen(fd,"w",encoding="utf-8") as f:
+                json.dump(payload,f,sort_keys=True,separators=(",",":"),allow_nan=False)
+                f.write("\\n"); f.flush(); os.fsync(f.fileno())
+            os.replace(tmp,self.path)
+        finally:
+            if os.path.exists(tmp): os.unlink(tmp)
+        self.elapsed_seconds=elapsed_seconds
