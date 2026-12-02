@@ -615,10 +615,11 @@ def _apply_direct_zt_composite_rules(
             rows,
             key=lambda row: (-1 if row.suborder is None else row.suborder),
         )
-        if any(row.suborder is None for row in rows):
-            raise ContractError(
-                "multiple effective same-time direct Z_T transitions require explicit suborders"
-            )
+        # Some causal precedence constraints are structural rather than
+        # user-authored suborders (notably common ENABLED state before the
+        # controller's same-time admission response). Preserve the already
+        # deterministic rule order: unspecific structural predecessors first,
+        # then explicit suborders. Compact the effective sequence to 0..m-1.
         normalized.extend(
             FunctionalStateChange(
                 row.event_time, row.state_after, row.causal_family,
