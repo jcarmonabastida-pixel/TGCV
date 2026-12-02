@@ -422,6 +422,77 @@ The conclusion should distinguish among a transformation whose accessibility cri
 The analysis of constraints, bottlenecks and competing requirements makes it possible to delimit more precisely the conditions under which a transformation may be considered accessible. It does not determine which alternative should be preferred, nor does it demonstrate that it will be selected, executed or produce an outcome or value. The next section examines how capabilities may be combined or complement one another, and why such combinations do not in themselves guarantee that a configuration is sufficient.
 
 
+## 4.7 Complementarity and Capability Combinations
+
+A candidate transformation may depend on several conditions and capabilities being available together. However, identifying several necessary or relevant elements is not enough to conclude that they complement one another, that their combination is sufficient, or that the system acquires an effective capability. The analysis must examine **what each element contributes, how those contributions interact, and what changes when they are considered within the same configuration**.
+
+Chapter 1 (Sections 1.4 and 1.8) has already introduced system capability and the importance of reasoning about the whole rather than only its components. Section 4.2 examined resources, capabilities and dependencies; Sections 4.5 and 4.6 addressed interfaces, interdependencies and constraints. The focus here is different: examining what happens when several contributions are considered together in relation to a particular transformation. This section does not propose a new definition of capability or a universal taxonomy of combinations.
+
+### Not every combination implies complementarity
+
+Several capabilities may contribute to the same transformation without being complementary. It is useful to distinguish the following case-dependent analytical possibilities:
+
+- **Jointly necessary contributions:** two or more conditions must be met for the transformation to be admissible. Their joint necessity does not show that their effects reinforce one another.
+- **Complementarity:** the contribution of one element increases or improves the contribution another can make in relation to a specified outcome. The relationship must be observed or justified in the domain under consideration; it cannot be inferred merely from the elements being present at the same time.
+- **Substitution:** one capability, resource or procedure can replace all or part of another's contribution under specified conditions. Substitution may be limited by scope, quality, cost, time or mandatory requirements.
+- **Redundancy:** alternative or duplicated contributions are available and may provide continuity, fault tolerance or operational margin. Their presence does not mean that both are necessary for every execution.
+- **Conflict or interference:** a combination may create incompatibilities, competition for resources, additional loads or effects that reduce the joint contribution.
+
+These possibilities are neither mutually exclusive nor an exhaustive classification. A configuration may, for example, combine complementarity between two capabilities with redundancy between two alternative channels. It may also be complementary for one objective and conflicting for another.
+
+Complementarity requires particular care because it is often associated with the idea that the whole produces more than the sum of its parts. In the empirical literature on organisations, Ennen and Richter (2010) review studies examining interactions among resources and organisational elements. Their review identifies examples in which the appropriate matching of heterogeneous resources generates returns beyond those produced by the resources separately. It also reports mixed empirical findings for certain organisational practices and cautions that no general theory can predict which elements will be complementary or the conditions under which such a relationship will emerge. The review therefore supports the relevance of studying combinations in specific contexts; it does not establish a universal law or a general measure of complementarity applicable to TGCV. [Ennen and Richter (2010)](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-012)
+
+### Analysing the joint contribution
+
+To examine a combination, it is useful to specify:
+
+1. **The transformation and reference outcome.** What is to be done, and which criterion allows us to assess whether the configuration can contribute to it?
+2. **The required contributions.** What does each capability, resource, function or condition contribute, and what evidence supports that attribution?
+3. **The relationship between contributions.** Are they jointly necessary, complementary, substitutable, redundant, conflicting, or is their relationship still unidentified?
+4. **The conditions for integration.** Which interfaces, coordination, timing, information, compatibility or dependencies allow the contributions to be brought together?
+5. **The sufficiency of the configuration.** Which other conditions may still be missing, and which criterion must be met for the transformation to be considered admissible?
+
+The analysis must distinguish the existence of a capability, its availability when required and its effective contribution within the configuration. It should also consider whether the elements can operate simultaneously, require a particular sequence, compete for a shared resource or depend on external conditions. A list of capabilities does not, by itself, describe how they work together.
+
+### Applying the analysis to remote pipe inspection
+
+Consider again the remote inspection of a pipe section. The hypothetical configuration may include an image-capture device, a person able to operate it and interpret the information, a transmission channel and an analysis platform. Each element may contribute something different, but their presence does not guarantee that the inspection will meet the specified criterion.
+
+For example, there might be a complementary relationship between image quality and the personnel's ability to interpret the images: clearer images may facilitate the identification of defects, while staff experience may help extract relevant information from images that do not, on their own, support a sufficient conclusion. This is an illustrative hypothesis about a possible interaction, not an empirically demonstrated result for pipe inspection. To substantiate it, we would need to define image quality and adequate interpretation, specify the inspection outcome, and provide evidence that the joint contribution exceeds what would be expected from each element separately.
+
+By contrast, local storage might temporarily substitute for continuous transmission if it allows images to be retained and transferred later without violating the deadline or other requirements. Two communications channels might provide redundancy if one maintains transmission when the other fails. But if both depend on the same external infrastructure, that redundancy may be only apparent. The device and platform might also conflict if they use incompatible formats or if capture resolution exceeds available processing capacity.
+
+| Possible relationship | Question for the case | Evidence that could support an assessment |
+|---|---|---|
+| Jointly necessary contributions | Which elements or conditions must be present to meet the inspection criterion? | Explicit criterion, specifications and tests of each condition. |
+| Complementarity | Does one element's contribution improve what another can contribute? | Comparison of outcomes with separate and combined contributions, while making relevant conditions explicit. |
+| Substitution | Can another capability or procedure cover the function if the intended element fails? | Testing the alternative against the same criterion, deadline and constraints. |
+| Redundancy | Is there an alternative route that maintains the function when a failure occurs? | Failure analysis and verification that the alternatives do not share the same critical dependency. |
+| Conflict or interference | Does the combination introduce incompatibilities or competition for resources? | Integration tests, available capacity, operating sequences and incident records. |
+
+The table does not determine which relationship exists in a real case. It organises questions that require specific evidence. A combination may appear complementary from a technical perspective but not in relation to the selected inspection criterion; it may also be sufficient for a preliminary inspection but not for one requiring greater coverage or accuracy.
+
+### A combination does not establish sufficiency
+
+Even when several capabilities complement one another, their combination may fail to satisfy the accessibility criterion. An authorisation, safety condition, adequate information, operating window or compatible interface may still be missing. It is also possible that contributions exist but are not available when required or cannot be integrated within the configuration under consideration.
+
+Three questions must therefore remain distinct:
+
+- **Which capabilities and conditions exist?** This identifies the elements and potential contributions.
+- **How are they related when combined?** This examines complementarity, substitution, redundancy, conflict and dependencies.
+- **Does the configuration satisfy the accessibility criterion?** This assesses the complete combination against the specified conditions and predicate.
+
+An answer to one question does not automatically resolve the others. In particular, complementarity is not proof of sufficiency, and a configuration that satisfies an accessibility criterion does not by itself demonstrate that it will be selected, executed or generate value.
+
+### Recording combinations and what remains undetermined
+
+For the analysis to be reviewable, it is useful to record the candidate transformation, system and configuration under consideration; the contributions attributed to each element; the proposed relationship between them and its justification; conditions of availability and integration; alternatives or substitutes; conflicts and shared dependencies; the accessibility criterion; and the evidence supporting or limiting the conclusion.
+
+When complementarity is only plausible, it should be recorded as a hypothesis or an outstanding question, not as a demonstrated property of the configuration. If the joint effect is unknown, the appropriate conclusion is that the relationship has not been identified. The absence of evidence for complementarity does not demonstrate that the capabilities are independent or incompatible either.
+
+The analysis of combinations makes it possible to understand more clearly how different contributions may participate in the accessibility of a transformation. It does not establish that a combination necessarily produces a new capability, a net improvement or value. The next section examines how changes in conditions may alter the assessment of the set of accessible transformations, while keeping these possibilities distinct from their effects on reachability and trajectories.
+
+
 ## References
 
 - [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../../../05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md#tv-ref-009)
