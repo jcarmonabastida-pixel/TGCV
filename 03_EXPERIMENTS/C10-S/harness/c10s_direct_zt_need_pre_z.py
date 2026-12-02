@@ -308,7 +308,7 @@ def evaluate_direct_zt_layer_b_post_seal(*, seal, analyzer_result, observations_
     common = dict(
         visibility="EVALUATOR_ONLY", estimand_id="THETA_T_QX_PLUS_DIRECT_ZT_VCONT",
         need_1_count=len(selected), need_0_count=n0, need_unknown_count=nu,
-        q_x_plus_mass=qplus, target_cluster_count=len({amap[u] for u in selected}),
+        q_x_plus_mass=qplus, target_cluster_count=len(assignments),
         target_unit_count=len(selected), seal_sha256=seal.seal_sha256,
     )
     if not selected or qplus <= 0:
@@ -318,10 +318,13 @@ def evaluate_direct_zt_layer_b_post_seal(*, seal, analyzer_result, observations_
         )
     else:
         qplus_i = {u: q_x_mass_by_unit[u] / qplus for u in selected}
-        by_cluster = {}
-        for u in selected:
-            by_cluster.setdefault(amap[u], []).append(u)
         assignment_by_cluster = {a.interference_cluster_id: a for a in assignments}
+        # Preserve every randomized cluster, including clusters with no Need=1
+        # members. Such clusters contribute observed zero mass but remain in
+        # the HT randomization denominator and Hoeffding envelope.
+        by_cluster = {c: [] for c in assignment_by_cluster}
+        for u in selected:
+            by_cluster[amap[u]].append(u)
         qc = {c: sum(qplus_i[u] for u in us) for c, us in by_cluster.items()}
         range_sq = 16.0 * sum(x*x for x in qc.values())
         contributions = []
