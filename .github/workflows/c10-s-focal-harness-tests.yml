@@ -64,6 +64,7 @@ jobs:
           replay_root="$RUNNER_TEMP/c10s-clean-replay"
           mkdir -p "$primary_root" "$replay_root"
           profile_paths=(
+            .github/workflows/c10-s-direct-zt-calibration.yml
             03_EXPERIMENTS/C10-S/harness/test_focal_harness.py
             03_EXPERIMENTS/C10-S/harness/test_p178_analyzer_bridge.py
             03_EXPERIMENTS/C10-S/harness/test_p178_analyzer_monte_carlo.py
