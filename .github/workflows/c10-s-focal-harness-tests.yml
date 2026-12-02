@@ -14,8 +14,8 @@ permissions:
 
 jobs:
   integrated-synthetic-contract-tests:
-    if: github.event_name == 'workflow_dispatch'
-    name: Explicitly authorized integrated synthetic contract suite
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
+    name: Direct-ZT 17-module technical regression verification
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -28,7 +28,7 @@ jobs:
           WORKFLOW_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          test "$WORKFLOW_REF" = "refs/heads/main"
+          test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
           test "$TARGET_SOURCE_COMMIT" = "$ALLOWED_TARGET_COMMIT"
 
       - name: Check out exact authorized research commit
@@ -152,7 +152,7 @@ jobs:
           done
           diff -qr "$RUNNER_TEMP/c10s-primary-source" "$RUNNER_TEMP/c10s-clean-replay"
 
-      - name: Run exact sixteen-module integrated suite
+      - name: Run exact seventeen-module integrated suite
         id: primary
         shell: bash
         env:
@@ -167,7 +167,7 @@ jobs:
           cat "$RUNNER_TEMP/c10s-primary-stderr.txt" >&2
           exit "$status"
 
-      - name: Replay exact sixteen-module suite from equivalent source materialization
+      - name: Replay exact seventeen-module suite from equivalent source materialization
         if: steps.primary.outputs.exit_code == '0'
         shell: bash
         run: |
@@ -272,7 +272,7 @@ jobs:
             "tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
             "event":os.environ["GITHUB_EVENT_NAME"],"workflow_ref":os.environ["GITHUB_REF"],
             "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"job":os.environ.get("GITHUB_JOB"),"manifest_step_id":"manifest","job_status":os.environ.get("JOB_STATUS"),
-            "authorization":{"decision":"DEC-C10S-TECHNICAL-VERIFICATION-001","mechanism":"workflow_dispatch on main; fixed exact target commit; target ancestry verified against research/c10-s-accessibility-value-prototype","scope":"Direct-ZT partition regression test plus legacy sixteen-module suite and clean replay; no assignment draws, potential-outcome generation, calibration or confirmatory execution"},
+            "authorization":{"decision":"DEC-C10S-TECHNICAL-VERIFICATION-001","mechanism":"workflow_dispatch from research/c10-s-accessibility-value-prototype; fixed exact target commit; target ancestry verified against research/c10-s-accessibility-value-prototype","scope":"Direct-ZT partition regression test plus sixteen legacy modules (seventeen modules total) and clean replay; no assignment draws, potential-outcome generation, calibration or confirmatory execution"},
             "actions":{"checkout":"de0fac2e4500dabe0009e67214ff5f5447ce83dd","setup-python":"83679a892e2d95755f2dac6acb0bfd1e9ac5d548","upload-artifact":"b7c566a772e6b6bfb58ed0dc250532a479d7789f"},
             "runner":{"image_os":os.environ.get("ImageOS"),"image_version":os.environ.get("ImageVersion"),"os_release":Path("/etc/os-release").read_text(),"uname":subprocess.check_output(["uname","-a"],text=True).strip(),"architecture":platform.machine(),"libc":platform.libc_ver()},
             "runtime":{"python":subprocess.check_output(["python","-c","import sys;print(sys.version)"],text=True).strip(),"pip":subprocess.check_output(["python","-m","pip","--version"],text=True).strip(),"installed":subprocess.check_output(["python","-m","pip","freeze"],text=True).splitlines()},
