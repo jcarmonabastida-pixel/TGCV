@@ -1,7 +1,7 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.1  
+**Version:** 2.2  
 **Date:** 2026-12-02  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
 **Parent:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.0  
@@ -38,13 +38,13 @@ TGCV — Transformaciones Generativas y Construcción de Valor
 
 **Texto de apoyo**
 
-TGCV es un programa de investigación aplicada e innovación que estudia cómo los cambios en las transformaciones que están al alcance de un sistema pueden abrir nuevas opciones, trayectorias y oportunidades de construcción de valor.
+TGCV es un programa de investigación aplicada e innovación que estudia cómo los cambios en las condiciones de un sistema pueden modificar las transformaciones que están a su alcance y qué consecuencias puede tener eso para sus trayectorias y la construcción de valor.
 
 **Tagline de trabajo**
 
 *Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
 
-**Acción principal:** Explora → Explora.
+**Acción principal:** Explora.
 
 ## 2.2 ¿Por qué TGCV?
 
@@ -54,7 +54,7 @@ Conocer las capacidades, relaciones y condiciones actuales de un sistema es esen
 
 Las disciplinas y enfoques existentes ya estudian capacidades, dependencias, restricciones y dinámicas. TGCV pone el foco de investigación en cómo cambia el espacio de transformaciones accesibles y en cómo esos cambios pueden relacionarse con las trayectorias, los resultados y la construcción de valor.
 
-**La pregunta que investigamos:** ¿Cuándo y cómo ampliar las transformaciones accesibles a un sistema puede contribuir a generar valor?
+**La pregunta que investigamos:** ¿Cuándo y cómo ampliar las transformaciones que están al alcance de un sistema puede contribuir a la construcción de valor?
 
 No damos por supuesta la respuesta. Que una transformación se vuelva accesible no significa que vaya a ejecutarse; que se ejecute no garantiza un resultado favorable; y un resultado no constituye valor sin una evaluación contextual.
 
@@ -84,7 +84,7 @@ Un marco aplicado complementario para explorar oportunidades, estructurar altern
 
 ### ¿Qué ocurre cuando cambian las condiciones de un sistema?
 
-El experimento sintético Direct ZT permite explorar de forma controlada cómo los cambios en las condiciones pueden modificar las transformaciones que están al alcance de un sistema.
+El experimento sintético sobre cambios en las posibilidades de transformación permite examinar de forma controlada cómo las condiciones pueden modificar qué transformaciones están al alcance de un sistema.
 
 **Texto de presentación previsto para el playground:**
 
@@ -176,7 +176,7 @@ What would need to change for a system to do something it cannot do today?
 
 **Supporting copy**
 
-TGCV is a programme of applied research and innovation exploring how changes in the transformations accessible to a system may open up new options, trajectories and opportunities for value construction.
+TGCV is a programme of applied research and innovation exploring how changes in a system's conditions may alter the transformations available to it, and what consequences this may have for its trajectories and value construction.
 
 **Working tagline**
 
@@ -192,7 +192,7 @@ Understanding a system's current capabilities, relationships and conditions is e
 
 Existing disciplines and approaches already examine capabilities, dependencies, constraints and dynamics. TGCV makes changes in the space of accessible transformations an explicit research focus, and investigates how those changes may relate to trajectories, outcomes and value construction.
 
-**The question we investigate:** When and how can expanding the transformations accessible to a system contribute to value creation?
+**The question we investigate:** When and how can expanding the transformations available to a system contribute to value construction?
 
 We do not assume the answer. A transformation becoming accessible does not mean it will be executed; execution does not guarantee a favourable outcome; and an outcome is not value without contextual evaluation.
 
@@ -222,7 +222,7 @@ A complementary applied framework for exploring opportunities, structuring alter
 
 ### What happens when a system's conditions change?
 
-The synthetic Direct ZT experiment provides a controlled way to explore how changes in conditions may alter the transformations accessible to a system.
+The synthetic experiment on changing transformation possibilities examines, under controlled conditions, how changes in a system's conditions may alter which transformations are available to it.
 
 **Planned playground introduction:**
 
