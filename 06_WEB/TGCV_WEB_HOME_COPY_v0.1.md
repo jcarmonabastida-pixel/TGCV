@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.2  
+**Version:** 2.3  
 **Date:** 2026-12-02  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.0  
+**Parent:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.2  
 **Supersedes:** v1.7 as the active Home copy. The former copy remains in the historical archive under `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -302,7 +302,7 @@ Legal and licensing links will be activated when their documents and terms are f
 2. **Research-gap wording:** deliberately avoids claiming that existing disciplines overlook capabilities, dependencies, constraints or change. TGCV's distinction is its explicit research focus.
 3. **Value wording:** the contribution of expanded accessibility to value remains a research question, not an established general causal claim.
 4. **Concept categories:** Systems Thinking is a perspective; Systems Engineering is an established discipline and practice; Transformational Intelligence is a developing capability concept; Value Construction is a complementary applied framework.
-5. **Direct ZT:** publication is intended after completion and faithful representation. Its synthetic nature does not require a separate publication authorization. The format (static image, GIF or interactive component) remains open.
+5. **Synthetic experiment preview:** publication is intended after completion and faithful representation. Its synthetic nature does not require a separate publication authorization. The format (static image, GIF or interactive component) remains open.
 6. **Application contexts:** the three examples are exploratory contexts only.
 7. **Proper names:** approved names remain unchanged in both language versions. In particular, EV–Grid is retained; no internal experiment codes or private workflow identifiers appear.
 8. **Availability:** proposed playgrounds, demos, forms, contact channels, legal documents and licences must not be presented as live or effective until their actual status is verified.
