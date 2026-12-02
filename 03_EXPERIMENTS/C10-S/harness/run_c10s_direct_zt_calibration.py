@@ -241,19 +241,21 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 })
                 completed_count = replicate + 1
                 if completed_count % block_size == 0 or completed_count == reps:
+                    block_elapsed = time.monotonic() - block_started
+                    accumulated = checkpoint.elapsed_seconds + block_elapsed
                     checkpoint.save(scenario_rows, completed=completed_count == reps,
                         last_block=(completed_count + block_size - 1) // block_size,
-                        elapsed_seconds=checkpoint.elapsed_seconds + time.monotonic() - block_started)
+                        elapsed_seconds=accumulated)
                     print(json.dumps({"event":"checkpoint","n":n,"scenario":scenario.scenario_id,
                         "replicates_completed":completed_count,"replicates_total":reps,
-                        "block_elapsed_s":round(time.monotonic()-block_started,3),
-                        "scenario_elapsed_s":round(checkpoint.elapsed_seconds,3),
+                        "block_elapsed_s":round(block_elapsed,3),
+                        "scenario_elapsed_s":round(accumulated,3),
                         "run_elapsed_s":round(time.monotonic()-started,3)},sort_keys=True),flush=True)
+                    if block_elapsed > block_budget_seconds:
+                        raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
                     block_started = time.monotonic()
                     if time.monotonic() - started > plan.maximum_wall_minutes * 60:
                         raise TimeoutError("DEC-C10-106 wall-clock budget reached at a durable checkpoint; resume from checkpoint_dir")
-                    if time.monotonic() - block_started > block_budget_seconds:
-                        raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
             rows_out.extend(scenario_rows)
             valid_estimates = [x for x in replicate_estimates if x is not None]
             bias = (sum(valid_estimates) / len(valid_estimates) - truth) if valid_estimates else None
