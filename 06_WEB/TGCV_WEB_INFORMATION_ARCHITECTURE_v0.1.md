@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.7  
+**Version:** 6.8  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.4  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.5  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1323,3 +1323,13 @@ Every call to action on Home must be presented as a **text link**, never as a bu
 - Specifies a restrained, consistent link colour that distinguishes CTAs from body text, without button fills, borders, shadows, pill shapes or button-like containers.
 - Applies the same CTA treatment on desktop and mobile and preserves Home Copy v2.14 unchanged.
 - Synchronises active references to Home Experience v3.18, Content Blueprint v7.8 and Web Master Brief v3.4. No implementation is implied.
+
+
+### 29.3.3 Home Hero — two-colour TGCV identity relationship (2026-12-03)
+
+The TGCV wordmark is intended to use two distinct brand colours, one assigned to **TG** and one to **CV**. The Home Hero headline reflects the same semantic pairing: **“Abre nuevas posibilidades.”** takes the **TG** colour and **“Construye valor.”** takes the **CV** colour. In English, apply the equivalent mapping to **“Unlock new possibilities.”** (**TG**) and **“Build value.”** (**CV**). Keep both headline statements at the same typographic scale and weight; the colour mapping expresses correspondence with the two parts of the wordmark, not a difference in importance. The exact hues, contrast values and broader colour applications remain open for the later shared TGCV visual-identity/look-and-feel definition. This is a design direction only: it does not alter approved bilingual copy, select a final palette or imply implementation.
+
+### v6.8 — 2026-12-03
+- Records the two-colour TGCV wordmark direction and its corresponding two-colour treatment for the two Hero headline statements, in both languages.
+- Keeps the two headline statements typographically equal and leaves exact hues and wider palette decisions open.
+- Synchronises active references to Home Experience v3.19, Content Blueprint v7.9 and Web Master Brief v3.5. No implementation is implied.
