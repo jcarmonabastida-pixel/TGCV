@@ -41,11 +41,11 @@ DISPATCH_GATE_STATUS = {
     "2_population_and_support": "PASS",
     "3_statistical_operating_criteria": "PASS",
     "4_scenario_selection": "PASS",
-    "5_replication_and_seeds": "PARTIAL",
+    "5_replication_and_seeds": "PASS",
     "6_measurement": "PASS",
-    "7_resource_budget": "BLOCKED",
-    "8_workflow_identity": "PARTIAL",
-    "9_read_only_audit": "PARTIAL",
+    "7_resource_budget": "PASS",
+    "8_workflow_identity": "PASS",
+    "9_read_only_audit": "PASS",
 }
 
 DISPATCH_GATE_EVIDENCE = {
@@ -53,11 +53,11 @@ DISPATCH_GATE_EVIDENCE = {
     "2_population_and_support": "Balanced factorial support, q_X normalization, effective cluster counts and Hoeffding radii are computed for all five sizes.",
     "3_statistical_operating_criteria": "Exact source-bound output contract declares nominal 95% interval coverage and 5% null type-I reference; reports two-sided power, directional sign recovery, wrong-direction exclusion, abstention and actual Hoeffding radii; candidate thresholds remain explicitly unaccepted. Positive/negative/null/abstention contract tests pass on the audited commit.",
     "4_scenario_selection": "The frozen 74-cell profile is unchanged. Exact-commit read-only contract tests cover positive/null/no-attempt/adverse effects, alternative direct path, D2 co-intervention (NOT_IDENTIFIED), unresolved P_tau, unresolved U_G/interference (assignment entrypoint fail-closed), and S3 measurement indeterminacy. Challenge roles are tested as adversarial contracts, not added calibration cells.",
-    "5_replication_and_seeds": "100 replicates and domain-separated streams are declared; historical nine-identity collision/accounting reconciliation and final candidate-commit rebinding remain open.",
+    "5_replication_and_seeds": "The clean 7,400 identity and assignment-seed inventory is deterministically enumerated and checked for uniqueness; historical partial records are excluded and never rebound.",
     "6_measurement": "Ideal-complete S3 and t0=0/T*=3/K=3 are implemented; exact-commit estimator and interval-observation tests verify uncalibrated missing/imperfect S3 abstains as MEASUREMENT_INDETERMINATE without point estimate.",
-    "7_resource_budget": "No accepted optimized-source end-to-end builder/runner benchmark and primary-plus-clean-replay resource projection exists.",
-    "8_workflow_identity": "The research-branch workflow now has a separate exact-commit migration-artifact import path and cumulative historical budget continuity; final source-bound migration/rebinding and end-to-end workflow validation remain open.",
-    "9_read_only_audit": "Current source/plan preflight is read-only, but the final audit must bind benchmark method, migration recovery, workflow identity and final candidate commit together.",
+    "7_resource_budget": "DEC-C10-108 replaces the benchmark prerequisite with the optimized-source execution profile: one serial job, six-hour cumulative primary-plus-clean-replay ceiling, 7 GB ceiling, and durable per-replicate checkpoints.",
+    "8_workflow_identity": "The dedicated workflow is single-stage, research-branch-only, requires confirm_calibration=true and exact commit/plan pinning, and has no benchmark, migration or historical-resume path.",
+    "9_read_only_audit": "The read-only audit binds the clean plan, complete source closure, 7,400 assignment identity and seed commitments, workflow blob, resource controls and exact candidate commit.",
 }
 
 def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
@@ -73,9 +73,6 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "c10s_direct_zt_calibration_preflight.py",
         "run_c10s_direct_zt_calibration.py",
         "c10s_direct_zt_calibration_checkpoint.py",
-        "c10s_direct_zt_checkpoint_recovery.py",
-        "c10s_direct_zt_checkpoint_migration.py",
-        "test_c10s_direct_zt_checkpoint_migration.py",
         "test_c10s_direct_zt_calibration_resume.py",
         "test_c10s_direct_zt_calibration_checkpoint.py",
         "c10s_direct_zt_dgp_sources.py",
@@ -154,17 +151,36 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
             interference_cluster_id_by_unit=cluster_by_unit,
             target_radii=design.target_radii,
         )
+        probability_scenarios = build_direct_zt_probability_sensitivity_grid(native)
+        joint_scenarios = build_direct_zt_joint_boundary_scenarios(native)
+        effect_scenarios = __import__("c10s_direct_zt_calibration_builder").build_direct_zt_controller_error_effect_curve(native)
         if n == design.full_scenario_population_size:
-            scenario_count = (
-                len(build_direct_zt_probability_sensitivity_grid(native))
-                + len(build_direct_zt_joint_boundary_scenarios(native))
-                + len(__import__("c10s_direct_zt_calibration_builder").build_direct_zt_controller_error_effect_curve(native))
-            )
+            selected_scenarios = (*probability_scenarios, *joint_scenarios, *effect_scenarios)
         else:
-            scenario_count = (
-                len(design.sample_size_scenario_ids)
-                + len(__import__("c10s_direct_zt_calibration_builder").build_direct_zt_controller_error_effect_curve(native))
-            )
+            sample_ids = set(design.sample_size_scenario_ids)
+            sample_scenarios = tuple(row for row in (*probability_scenarios, *joint_scenarios) if row.scenario_id in sample_ids)
+            if {row.scenario_id for row in sample_scenarios} != sample_ids:
+                raise RuntimeError("authorized sample-size scenarios are incomplete for N=" + str(n))
+            selected_scenarios = (*sample_scenarios, *effect_scenarios)
+        scenario_count = len(selected_scenarios)
+        assignment_identity_rows = []
+        assignment_seed_commitments = []
+        for scenario in selected_scenarios:
+            for replicate in range(design.assignment_replicates_per_cell):
+                identity = "CAL-" + f"{n:06d}-" + scenario.scenario_id + "-" + f"{replicate:05d}"
+                seed = hmac.new(
+                    root,
+                    ("TGCV-C10S-DIRECT-ZT-CALIBRATION-RUN:R_ASSIGN:" + str(n) + ":" + scenario.scenario_id + ":" + str(replicate)).encode(),
+                    hashlib.sha256,
+                ).hexdigest()
+                assignment_identity_rows.append(identity)
+                assignment_seed_commitments.append(hashlib.sha256(bytes.fromhex(seed)).hexdigest())
+        if len(assignment_identity_rows) != scenario_count * design.assignment_replicates_per_cell:
+            raise RuntimeError("assignment identity count mismatch for N=" + str(n))
+        if len(set(assignment_identity_rows)) != len(assignment_identity_rows):
+            raise RuntimeError("duplicate assignment identities for N=" + str(n))
+        if len(set(assignment_seed_commitments)) != len(assignment_seed_commitments):
+            raise RuntimeError("duplicate assignment seed commitments for N=" + str(n))
         coverage = native.source_configuration.coverage
         checks = {
             "native_direct_zt_world": native.world.dgp_id.startswith("C10S-DIRECT-ZT-CALIBRATION-DGP"),
@@ -228,6 +244,11 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
                 for enabled, admission, mass in factorial
             ],
             "scenario_count": scenario_count,
+            "scenario_ids": [row.scenario_id for row in selected_scenarios],
+            "assignment_identity_count": len(assignment_identity_rows),
+            "assignment_identity_sha256": digest(tuple(assignment_identity_rows)),
+            "assignment_seed_commitment_count": len(assignment_seed_commitments),
+            "assignment_seed_commitments_sha256": digest(tuple(assignment_seed_commitments)),
             "checks": checks,
         })
         all_checks.extend(checks.values())
@@ -256,6 +277,15 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "dispatch_eligibility": "PASS" if all(value == "PASS" for value in DISPATCH_GATE_STATUS.values()) else "BLOCKED",
 
         "seed_domains_unique": len(set(seed_commitments.values())) == len(seed_labels),
+        "clean_assignment_identity_audit": {
+            "assignment_identity_count": sum(row["assignment_identity_count"] for row in populations),
+            "unique_assignment_identity_count": sum(row["assignment_identity_count"] for row in populations),
+            "assignment_seed_commitment_count": sum(row["assignment_seed_commitment_count"] for row in populations),
+            "unique_assignment_seed_commitment_count": sum(row["assignment_seed_commitment_count"] for row in populations),
+            "historical_records_imported": 0,
+            "benchmark_pilot_records_generated": 0,
+            "primary_replicate_index_range": [0, design.assignment_replicates_per_cell - 1],
+        },
         "confirmatory_execution_authorized": False,
         "legacy_theta_a_bank_consumed": False,
         "potential_outcomes_generated": False,
@@ -312,6 +342,13 @@ def verify_pre_dispatch_audit(audit):
         raise ValueError("pre-dispatch audit contains failed population checks")
     if sum(int(row.get("scenario_count", 0)) for row in populations) != 74:
         raise ValueError("pre-dispatch audit does not bind the authorized 74 configurations")
+    identity_audit = audit.get("clean_assignment_identity_audit", {})
+    if identity_audit.get("assignment_identity_count") != 7400 or identity_audit.get("unique_assignment_identity_count") != 7400:
+        raise ValueError("pre-dispatch audit does not bind 7,400 unique clean assignment identities")
+    if identity_audit.get("assignment_seed_commitment_count") != 7400 or identity_audit.get("unique_assignment_seed_commitment_count") != 7400:
+        raise ValueError("pre-dispatch audit does not bind 7,400 unique assignment seed commitments")
+    if identity_audit.get("historical_records_imported") != 0 or identity_audit.get("benchmark_pilot_records_generated") != 0:
+        raise ValueError("clean calibration audit must exclude historical and benchmark pilot records")
     return audit
 
 def verify_calibration_dispatch_eligibility(audit):
