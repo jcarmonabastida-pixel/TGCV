@@ -436,6 +436,7 @@ def run_direct_zt_potential_chain(
             as_of=plan.evidence_as_of,
         )
         roster = roster_build.roster
+        roster.validate()
         if set(roster.service_unit_ids) != unit_ids:
             raise ContractError("source-derived roster differs from exact q_X service-unit support")
         cluster_by_id = {row.interference_cluster_id: row for row in roster.clusters}
@@ -455,6 +456,7 @@ def run_direct_zt_potential_chain(
                 invariant_k1_k6_evidence=materialization.k1_k6_for_cluster(cluster.opportunity_id),
                 k7_evidence_z_t0={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 0)]},
                 k7_evidence_z_t1={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 1)]},
+                cluster_record=cluster, roster_prevalidated=True,
             )
 
         structural, reach, post_snapshots = {}, {}, {}
@@ -567,6 +569,7 @@ def run_direct_zt_potential_chain(
             enabled_state_sha256_by_unit={u: plan.enabled_state_sha256_by_unit[u] for u in members},
             config=plan.deployment_config,
             seed_commitment_sha256=plan.deployment_seed_commitment_sha256,
+            cluster_record=cluster_by_id[cluster_id], roster_prevalidated=True,
         ))
 
     initial_states = {
