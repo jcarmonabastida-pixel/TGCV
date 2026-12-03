@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.2  
+**Versión:** 4.3  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1520,3 +1520,12 @@ The responsive narrative also records the approved transitions from the syntheti
 - Synchronises the Master Brief with Home Experience v3.26.
 - Records reconciliation of the simultaneous Before/After demonstrator, shared four-concept surface, active Home Copy v2.15 references and the two final responsive transitions.
 - Confirms that this is a specification/documentation update only; no implementation or publication readiness is implied.
+
+
+### 27.19 Home Experience v3.27 — active reference correction (2026-12-03)
+
+Home Experience is now v3.27. This minor correction updates the remaining active Hero design note to reference Home Copy v2.15. Historical changelog entries retain the version references that were correct when those decisions were recorded. No visitor-facing copy or design decision changes.
+
+### v4.3 — 2026-12-03
+- Synchronises the Master Brief with Home Experience v3.27.
+- Records that the active bilingual Home copy reference is v2.15; historical changelog references remain historical.
