@@ -1,7 +1,7 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
 **Versión:** 2.8  
-**Fecha:** 2026-12-01  
+**Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
