@@ -203,9 +203,9 @@ No push-triggered workflow on this branch is intended to generate assignments or
 
 ## 8. Required gates before any continuation
 
-1. Implement and execute a read-only optimized-source identity rebuild for the nine configurations, comparing roster and parameterization digests to the preserved historical rows before migration.
-2. Confirm uniqueness across all retained artifacts and account for each identity exactly once.
-3. Reconcile the nine records within the 7,400 ceiling only if the audit passes.
+1. CLOSED: the historical-versus-optimized identity audit passed for all nine records (run `47015804968`); seed, scenario, parameterization, roster and statistical-support bindings were independently recomputed.
+2. CLOSED for the recovered checkpoint bundle: nine unique identities are verified and accounted for once within the 7,400 ceiling; 7,391 identities remain.
+3. Define and review a provenance-preserving checkpoint migration/continuation contract. Preserve original run, commit, source-closure hash, checkpoint hashes and nine identities; bind all subsequent work to the optimized source without rewriting historical provenance.
 4. Define a governed checkpoint migration or continuation mechanism that preserves old source hashes and binds all new work to the optimized source commit. If no safe migration is possible, classify the nine records as preserved historical partials and determine a compliant route under DEC-C10-107 without silently repeating them.
 5. Correct the workflow's ten-record/7,390 assumption to reflect the reconciled state, or formally retain a separate benchmark that uses no assignment/outcome records. Do not silently change the approved design.
 6. Measure representative builder/runner performance and bound the full primary plus clean replay within 180 minutes and 7 GB.
@@ -234,7 +234,7 @@ confirmatory_execution = NOT_AUTHORIZED
 scientific_status_change = NOT_AUTHORIZED
 ```
 
-**Next permitted action:** read-only record-level reconciliation and performance diagnostics. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
+**Next permitted action:** design and audit the migration/continuation contract, inspect the runner's resume semantics and perform non-assignment performance diagnostics. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
 
 
 ## 3E. Independent historical-versus-optimized identity audit
