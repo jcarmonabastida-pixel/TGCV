@@ -28,6 +28,8 @@ jobs:
         run: python -m unittest -v test_c10s_direct_zt_confirmatory_profiles test_c10s_direct_zt_confirmatory_aggregation test_c10s_direct_zt_confirmatory_phase test_c10s_direct_zt_end_to_end test_c10s_direct_zt_isolation_evidence test_c10s_direct_zt_estimator test_c10s_direct_zt_need_pre_z
       - name: Functional adapter checks on separate technical fixtures
         run: python -m unittest -v test_c10s_direct_zt_confirmatory_adapter
+      - name: Evaluator persistence and replay gates
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_evaluator
       - name: Seal technical candidate inventory
         run: |
           python - <<'PY'
