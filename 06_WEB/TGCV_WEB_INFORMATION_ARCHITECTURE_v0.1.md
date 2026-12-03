@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.0  
+**Version:** 8.1  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.9  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.1  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1489,3 +1489,18 @@ Esta es una excepción limitada a los dos CTA del Hero. Todos los demás CTA de 
 - Define los dos CTA del Hero como botones, con etiquetas bilingües y jerarquía principal/secundaria.
 - Mantiene los restantes CTA de Home como enlaces de texto y no modifica navegación ni rutas.
 - Sincroniza Web Master Brief v5.0, Home Experience v3.34 y Content Blueprint v9.1.
+
+
+### 29.9 Separadores editoriales específicos de Home (2026-12-03)
+
+Home podrá utilizar dos separadores gráficos breves y funcionales aprobados en el boceto:
+
+- una línea horizontal corta y fina bajo la pregunta «¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?»;
+- líneas verticales cortas y finas entre los cuatro conceptos cuando se presenten en paralelo.
+
+Son recursos locales de jerarquía y lectura, no componentes decorativos reutilizables por defecto. La segunda regla constituye una excepción expresa a la ausencia previa de líneas internas entre los cuatro conceptos. Si el diseño móvil apila los conceptos, no se mantendrán líneas verticales; se resolverá la separación con espaciado y jerarquía. No cambia la arquitectura, los destinos, el contenido ni las reglas científicas, y no implica implementación.
+
+### v8.1 — 2026-12-03
+- Añade dos separadores editoriales discretos y acotados a Home: subrayado bajo la segunda pregunta y líneas verticales entre conceptos en disposición paralela.
+- Resuelve la excepción a la regla anterior de no usar separadores internos entre conceptos y define su adaptación móvil.
+- Sincroniza Web Master Brief v5.1, Home Experience v3.35 y Content Blueprint v9.2; no modifica rutas ni navegación.
