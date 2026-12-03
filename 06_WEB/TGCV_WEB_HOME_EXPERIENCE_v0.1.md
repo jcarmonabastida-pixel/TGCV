@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.26  
+**Version:** 3.27  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.3); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.4)  
@@ -109,7 +109,7 @@ The question, headline and supporting copy have distinct roles. Preserve the cur
 
 Visual direction: use the approved TGCV logo as the sole brand identifier in the Hero; do not repeat the expanded programme name as a separate text line beside or below it. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. The same logo-led identity treatment applies to the Spanish and English pages.
 
-**Two-colour brand relationship — desktop and mobile:** the TGCV wordmark is intended to use two distinct brand colours: one for **TG** and one for **CV**. The Hero headline carries that same two-part colour relationship by sentence: **“Abre nuevas posibilidades.”** uses the colour assigned to **TG**, and **“Construye valor.”** uses the colour assigned to **CV**. Apply the equivalent mapping in English: **“Unlock new possibilities.”** uses the **TG** colour and **“Build value.”** uses the **CV** colour. Keep both headline lines at the same typographic scale and weight; the colour distinction supplies the semantic pairing, not a hierarchy between the two statements. The exact hues, contrast values and broader colour applications remain OPEN for the later visual-identity/look-and-feel definition. This is a design direction only; it does not select a final palette, alter Home Copy v2.14 or imply implementation.
+**Two-colour brand relationship — desktop and mobile:** the TGCV wordmark is intended to use two distinct brand colours: one for **TG** and one for **CV**. The Hero headline carries that same two-part colour relationship by sentence: **“Abre nuevas posibilidades.”** uses the colour assigned to **TG**, and **“Construye valor.”** uses the colour assigned to **CV**. Apply the equivalent mapping in English: **“Unlock new possibilities.”** uses the **TG** colour and **“Build value.”** uses the **CV** colour. Keep both headline lines at the same typographic scale and weight; the colour distinction supplies the semantic pairing, not a hierarchy between the two statements. The exact hues, contrast values and broader colour applications remain OPEN for the later visual-identity/look-and-feel definition. This is a design direction only; it does not select a final palette, alter Home Copy v2.15 or imply implementation.
 
 ### 5.2 Why TGCV?
 
@@ -535,3 +535,8 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 - Corrects the overall acceptance criterion for the four concepts: shared softly tinted surface with equal-weight editorial groupings, not individual cards.
 - Records the approved responsive transitions from the synthetic demonstrator to opportunity areas and from opportunity areas to **Descubre TGCV / Discover TGCV**, without additional transition copy or decoration.
 - Updates the implementation-readiness next step; no implementation, experiment completion or publication readiness is implied.
+
+
+### v3.27 — 2026-12-03
+- Corrects the remaining active Hero design note to reference Home Copy v2.15; historical changelog entries retain their original version references.
+- No visitor-facing copy or design decision is changed.
