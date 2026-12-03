@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.7  
+**Version:** 2.8  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.6  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.7  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -76,7 +76,7 @@ Un marco práctico para explorar oportunidades, comparar alternativas y orientar
 
 ### ¿Qué nuevas opciones aparecen cuando cambian las condiciones de un sistema?
 
-Una experiencia guiada basada en un experimento sintético para explorar cómo cambian las posibilidades de transformación de un sistema bajo distintas condiciones.
+Una experiencia guiada basada en un experimento sintético para explorar cómo distintas condiciones pueden cambiar las transformaciones que están al alcance de un sistema.
 
 ## 2.5 Ámbitos donde explorar nuevas posibilidades
 
@@ -200,7 +200,7 @@ A practical framework for exploring opportunities, comparing alternatives and gu
 
 ### What new options emerge when a system's conditions change?
 
-A guided experience based on a synthetic experiment, exploring how a system's transformation possibilities change under different conditions.
+A guided experience based on a synthetic experiment, exploring how different conditions can change the transformations available to a system.
 
 ## 3.5 Where new possibilities can be explored
 
@@ -277,4 +277,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.7 refines the introduction to the four complementary concepts in Spanish and English, clarifying that they help explain TGCV's approach without implying that they have identical roles or maturity. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.8 refines the synthetic experiment preview in Spanish and English, describing the exploration of changes in available transformations without implying that accessibility entails execution or that unverified interface controls are available. The Home remains a working copy and is not approved for publication.
