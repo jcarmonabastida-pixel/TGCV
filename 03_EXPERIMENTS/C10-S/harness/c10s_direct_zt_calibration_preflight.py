@@ -125,8 +125,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
         and "Verify accepted DEC-C10-112 matches dispatched candidate" in workflow_text
         and "DEC-C10-112_DIRECT_ZT_REDUCED_POPULATION_CALIBRATION_AUTHORIZATION.md" in workflow_text
         and "ACCEPTED([[:space:]]|$)" in workflow_text
-        and 'Candidate commit: `$WORKFLOW_SHA`' in workflow_text
-        and 'Frozen plan SHA-256: `$EXPECTED_PLAN_SHA256`' in workflow_text
+        and 'Candidate commit: \\`$WORKFLOW_SHA\\`' in workflow_text
+        and 'Frozen plan SHA-256: \\`$EXPECTED_PLAN_SHA256\\`' in workflow_text
         and declared_jobs == ["clean-calibration"]
         and "benchmark" not in workflow_text.lower()
         and "migration" not in workflow_text.lower()
