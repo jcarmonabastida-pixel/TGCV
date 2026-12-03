@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.33  
+**Version:** 3.34  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -611,3 +611,23 @@ El boceto no sustituye Home Experience ni Home Copy y no autoriza a inventar sec
 - Define el boceto como referencia de dirección, subordinada a Home Experience y Home Copy y a las decisiones de composición ya aprobadas.
 - Añade precauciones para evitar contenido inventado, iconografía decorativa, falsa apariencia de evidencia y pérdida de accesibilidad o legibilidad.
 - Sincroniza Information Architecture v7.9, Content Blueprint v9.0 y Web Master Brief v4.9. No implica implementación.
+
+
+## 27.19 Hero: dos CTA en forma de botón (2026-12-03)
+
+El Hero incluye dos acciones complementarias, presentadas como botones y no como enlaces de texto:
+
+1. **Explorar el programa** / **Explore the programme** — CTA principal, dirige a Explora / Explore.
+2. **Ver el demostrador** / **View the demo** — CTA secundario, dirige al demostrador sintético de TGCV.
+
+La pareja de botones debe mantener una jerarquía clara: el CTA principal recibe el énfasis visual; el secundario conserva suficiente contraste y reconocimiento sin competir con él. Se aplicarán la paleta y tipografía aprobadas, con estados hover/focus/active, foco visible, contraste suficiente y áreas de interacción cómodas. En móvil los botones se apilan o adaptan al espacio sin perder orden ni legibilidad.
+
+**Regla de alcance y compatibilidad con decisiones anteriores:** esta excepción reemplaza la indicación previa de CTA exclusivamente textuales únicamente para los dos controles del Hero. El CTA de la sección de conceptos y las cinco invitaciones de destino continúan siendo enlaces de texto. No añadir botones a otras secciones. No modificar copy, jerarquía, transiciones ni superficies ya aprobadas.
+
+Los destinos se conectarán a las páginas/secciones correspondientes cuando se implementen; no se fijan rutas no verificadas en esta especificación. La pareja de CTA se incorporará también a la composición inglesa con etiquetas equivalentes.
+
+### v3.34 — 2026-12-03
+- Añade dos botones al Hero: «Explorar el programa» (principal) y «Ver el demostrador» (secundario), con equivalentes ingleses.
+- Precisa jerarquía, accesibilidad y adaptación móvil.
+- Mantiene como enlaces de texto todos los demás CTA de Home y no modifica el copy restante.
+- Sincroniza Information Architecture v8.0, Content Blueprint v9.1 y Web Master Brief v5.0. No implica implementación.
