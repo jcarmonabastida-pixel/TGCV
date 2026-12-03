@@ -1,0 +1,28 @@
+name: C10-S confirmatory profile checks
+on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
+    paths:
+      - '.github/workflows/c10-s-confirmatory-profile-checks.yml'
+      - '03_EXPERIMENTS/C10-S/harness/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile-contracts:
+    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Compile candidate modules
+        run: python -m py_compile c10s_direct_zt_confirmatory_design.py c10s_direct_zt_confirmatory_profiles.py test_c10s_direct_zt_confirmatory_profiles.py
+      - name: Baseline-only contract checks
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_profiles
