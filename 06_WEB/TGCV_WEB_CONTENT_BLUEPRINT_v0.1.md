@@ -1126,4 +1126,4 @@ These are design and content-planning decisions only. They do not authorise impl
 
 
 ### v6.5 — 2026-12-03
-- Corrects the detail-page framework name from **Astrolight** to **Starlight** throughout the active content blueprint, including route/page-system descriptions and historical change notes where they describe the current intended implementation. The AstroWind + Starlight direction remains the same; no content, design or implementation scope is otherwise changed.
+- Standardises the detail-page framework name as **Starlight** throughout the active content blueprint, including route/page-system descriptions and historical change notes where they describe the current intended implementation. The AstroWind + Starlight direction remains the same; no content, design or implementation scope is otherwise changed.
