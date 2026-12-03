@@ -1,11 +1,11 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.4  
-**Date:** 2026-12-02  
+**Version:** 2.5  
+**Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md — v2.3  
-**Supersedes:** v2.3 as the active Home copy. Earlier versions remain in Git history.  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.4  
+**Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
 ---
@@ -30,7 +30,7 @@ TGCV — Transformaciones Generativas y Construcción de Valor
 
 **Titular**
 
-# Descubre cómo pueden cambiar las posibilidades de un sistema.
+# Abre nuevas posibilidades. Construye valor.
 
 **Texto de apoyo**
 
@@ -44,15 +44,11 @@ TGCV es un programa de investigación aplicada e innovación que explora cómo a
 
 ## 2.2 ¿Por qué TGCV?
 
-### No basta con saber qué puede hacer hoy un sistema. También importa qué podría llegar a hacer.
+Los sistemas pueden llegar a realizar transformaciones que hoy están fuera de su alcance.
 
-Cuando cambian sus condiciones, recursos o conexiones, un sistema puede acceder a nuevas posibilidades de transformación.
+TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un sistema y qué nuevas oportunidades surgen de ello.
 
-TGCV estudia cómo se producen esos cambios y cómo pueden influir en las opciones, las trayectorias y el valor que un sistema puede generar.
-
-**La pregunta que nos guía:** ¿Cómo pueden las nuevas posibilidades de transformación contribuir a construir valor?
-
-Hacer posible algo nuevo es el comienzo: también importa llevarlo a la práctica y comprobar qué valor aporta.
+Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a construir valor.
 
 ## 2.3 Cuatro conceptos que se complementan
 
@@ -158,7 +154,7 @@ What would need to change for a system to do something it cannot do today?
 
 **Headline**
 
-# Discover how a system's possibilities can change.
+# Unlock new possibilities. Build value.
 
 **Supporting copy**
 
@@ -172,15 +168,11 @@ TGCV is a programme of applied research and innovation exploring how to expand w
 
 ## 3.2 Why TGCV?
 
-### It is not enough to know what a system can do today. We also need to understand what it could become able to do.
+Systems can come to carry out transformations that were previously beyond their reach.
 
-When a system's conditions, resources or connections change, new transformations may become available to it.
+TGCV studies how the set of transformations accessible to a system can be expanded, and what new opportunities this creates.
 
-TGCV explores how these changes happen and how they may shape a system's options, trajectories and potential to create value.
-
-**The question that guides us:** How can new transformation possibilities contribute to value construction?
-
-Making something new possible is only the beginning. It also matters whether it is put into practice and what value it delivers.
+Its purpose is to put these new options into practice and explore how they can contribute to value construction.
 
 ## 3.3 Four complementary concepts
 
@@ -285,4 +277,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** revised for a more practical, accessible and concise Home experience. Awaiting user review before publication approval.
+**Review status:** v2.5 incorporates the revised Hero headline and the three-paragraph Spanish and English “Why TGCV?” copy. The Home remains a working copy and is not approved for publication.
