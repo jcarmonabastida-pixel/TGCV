@@ -1101,7 +1101,7 @@ The Home desktop composition and design-to-template principles are specified in 
 
 **Synthetic demonstrator direction:** progressive visual revelation is preferred, showing the initial state, the predefined intervention and the resulting accessibility comparison. This must remain faithful to completed, traceable experimental results. Do not build a bespoke simulation engine or introduce arbitrary controls solely to create interactivity. A clear static sequence or paired before/after states is an acceptable fallback where animation or interaction adds disproportionate complexity.
 
-These are design and content-planning decisions only. They do not authorise implementation, imply template customisation has begun, or establish that the demonstrator is ready or available. Home Copy v2.13 remains unchanged.
+These are design and content-planning decisions only. They do not authorise implementation, imply template customisation has begun, or establish that the demonstrator is ready or available. Home Copy v2.14 remains the active bilingual copy source.
 
 ### v6.0 — 2026-12-03
 - Synchronises the active Home Experience reference to v3.1 and Information Architecture to v5.0.
