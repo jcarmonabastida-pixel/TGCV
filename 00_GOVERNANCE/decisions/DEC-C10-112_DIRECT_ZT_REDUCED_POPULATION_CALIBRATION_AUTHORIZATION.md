@@ -134,6 +134,9 @@ For N=744, the audit verified 186 four-unit interference clusters, effective clu
 The enclosing workflow then failed at its wrapper assertion because the committed workflow still contains stale 7,400-record identity assertions and labels. The equivalence/contract test step was skipped; no calibration or replay step ran. This is a workflow-reconciliation failure, not a scientific or calibration result. The workflow file update was not completed, so the candidate remains unvalidated and must not be dispatched.
 
 
+A follow-up read-only workflow run on candidate `d3d702c204886c3bcdde85525c76aece5ffcd6d5` (run `47150366812`) verified the fail-closed correction: the preflight wrapper rejected dispatch eligibility because the workflow still contains stale 7,400-record labels/assertions. The run stopped before the test suite, source materialization, assignment generation or calibration. This block is intentional until the active workflow is reconciled to 6,400/64 and the exact-candidate tests pass.
+
+
 ## 8. Approval and operative status
 
 This document remains:
