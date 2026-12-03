@@ -779,11 +779,13 @@ def evaluate_direct_zt_value_attribution(
                 controller_linkage_valid = False
 
     # A cluster shares one deployment slot and one installation/configuration/activation result.
-    for cluster_id in sorted({row.interference_cluster_id for row in truth_bundle.unit_contributions}):
-        members = sorted(
-            row.service_unit_id for row in truth_bundle.unit_contributions
-            if row.interference_cluster_id == cluster_id
-        )
+    # Index once: repeatedly filtering all unit contributions per cluster is O(C*N).
+    members_by_cluster = _group_cluster_unit_members(
+        (row.interference_cluster_id, row.service_unit_id)
+        for row in truth_bundle.unit_contributions
+    )
+    for cluster_id in sorted(members_by_cluster):
+        members = members_by_cluster[cluster_id]
         for z_t in (0, 1):
             rows = [
                 deployment_outcomes_by_cluster_unit_z_t[(cluster_id, unit_id, z_t)]
