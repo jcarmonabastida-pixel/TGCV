@@ -5,7 +5,7 @@
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.2; Information Architecture v5.2. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v5.3. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1079,7 +1079,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.3, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. The fifth block's five opportunity cards use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. Mobile composition is a separate review step and is not considered closed by the desktop specification.
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.4, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. The fifth block's five opportunity cards use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. Mobile composition is a separate review step and is not considered closed by the desktop specification.
 
 **Template allocation and continuity:**
 - Astrowind is the common base for Home and the five concise landing pages.
@@ -1111,3 +1111,9 @@ These are design and content-planning decisions only. They do not authorise impl
 - Synchronises the active Home Experience reference to v3.3 and Information Architecture to v5.2.
 - Records the approved desktop composition for the five opportunity areas: balanced 3 + 2 cards of equal weight, soft background/moderate contrast, no icons, illustrations or individual CTAs, and natural card-height balance.
 - Retains the guided synthetic-demonstrator direction and its traceability, fidelity, readiness and proportional-complexity safeguards. Home Copy v2.13 remains unchanged; no implementation or publication readiness is implied.
+
+
+### v6.3 — 2026-12-03
+- Synchronises the active Home Experience reference to v3.4 and Information Architecture to v5.3.
+- Records the approved desktop composition for the **Descubre TGCV / Discover TGCV** invitation block: five equal-weight destinations in a balanced 3 + 2 arrangement, second row centred, with an editorial low-chrome treatment, emphasized names, concise descriptions and discreet text links.
+- Preserves the separation from primary navigation, no prominent bordered cards/icons/illustrations/button-like CTAs, and mobile single-column reflow. Home Copy v2.13 remains unchanged; no implementation or publication readiness is implied.
