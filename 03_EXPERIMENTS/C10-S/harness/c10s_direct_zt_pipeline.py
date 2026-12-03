@@ -627,19 +627,23 @@ def evaluate_direct_zt_accessibility(
     potential_arm: int,
     evidence_by_transformation: dict[str, tuple[DirectZTConditionEvidence, ...]],
     entitlement_evidence_by_transformation: dict[str, DirectZTArmEntitlementEvidence],
+    cluster_record: DirectZTInterferenceCluster | None = None,
+    roster_prevalidated: bool = False,
 ) -> DirectZTAccessibilityResult:
     """Evaluate K1-K6 plus separately verified K7; never read realized Z_T assignment."""
     design.validate()
-    cluster_roster.validate()
+    if not roster_prevalidated:
+        cluster_roster.validate()
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
         raise ContractError("P_tau design differs from the evidence-backed cluster roster")
-    cluster_by_id = {
-        row.interference_cluster_id: row for row in cluster_roster.clusters
-    }
-    cluster_record = cluster_by_id.get(interference_cluster_id)
     if cluster_record is None:
+        cluster_by_id = {
+            row.interference_cluster_id: row for row in cluster_roster.clusters
+        }
+        cluster_record = cluster_by_id.get(interference_cluster_id)
+    if cluster_record is None or cluster_record.interference_cluster_id != interference_cluster_id:
         raise ContractError("P_tau cluster is absent from the evidence-backed cluster roster")
     if not interference_cluster_id or potential_arm not in (0, 1):
         raise ContractError("direct Z_T predicate evaluation requires cluster and counterfactual arm identity")
@@ -771,19 +775,23 @@ def evaluate_direct_zt_accessibility_pair(
     invariant_k1_k6_evidence: dict[str, tuple[DirectZTConditionEvidence, ...]],
     k7_evidence_z_t0: dict[str, DirectZTArmEntitlementEvidence],
     k7_evidence_z_t1: dict[str, DirectZTArmEntitlementEvidence],
+    cluster_record: DirectZTInterferenceCluster | None = None,
+    roster_prevalidated: bool = False,
 ) -> DirectZTAccessibilityPairResult:
     """Evaluate both potential intervention states using common K1-K6 and arm-specific K7."""
     design.validate()
-    cluster_roster.validate()
+    if not roster_prevalidated:
+        cluster_roster.validate()
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
         raise ContractError("paired P_tau design differs from evidence-backed cluster roster")
-    cluster_by_id = {
-        row.interference_cluster_id: row for row in cluster_roster.clusters
-    }
-    cluster_record = cluster_by_id.get(interference_cluster_id)
     if cluster_record is None:
+        cluster_by_id = {
+            row.interference_cluster_id: row for row in cluster_roster.clusters
+        }
+        cluster_record = cluster_by_id.get(interference_cluster_id)
+    if cluster_record is None or cluster_record.interference_cluster_id != interference_cluster_id:
         raise ContractError("paired P_tau cluster is absent from evidence-backed cluster roster")
     if set(invariant_k1_k6_evidence) != set(design.u_tau):
         raise ContractError("primary q_X support must cover the exact bounded U_tau")
@@ -811,12 +819,14 @@ def evaluate_direct_zt_accessibility_pair(
         interference_cluster_id=interference_cluster_id, potential_arm=0,
         evidence_by_transformation=invariant_k1_k6_evidence,
         entitlement_evidence_by_transformation=k7_evidence_z_t0,
+        cluster_record=cluster_record, roster_prevalidated=roster_prevalidated,
     )
     right = evaluate_direct_zt_accessibility(
         design, cluster_roster=cluster_roster,
         interference_cluster_id=interference_cluster_id, potential_arm=1,
         evidence_by_transformation=invariant_k1_k6_evidence,
         entitlement_evidence_by_transformation=k7_evidence_z_t1,
+        cluster_record=cluster_record, roster_prevalidated=roster_prevalidated,
     )
     result = DirectZTAccessibilityPairResult(
         design.design_id, design.design_version, interference_cluster_id,
@@ -889,6 +899,8 @@ def generate_direct_zt_deployment_cluster_potentials(
     enabled_state_sha256_by_unit: dict[str, str],
     config: DirectZTDeploymentGenerationConfig,
     seed_commitment_sha256: str,
+    cluster_record: DirectZTInterferenceCluster | None = None,
+    roster_prevalidated: bool = False,
 ) -> dict[tuple[str, str, int], DirectZTDeploymentRealizationPotential]:
     """Generate paired deployment potentials under one cluster-shared opportunity.
 
@@ -898,17 +910,19 @@ def generate_direct_zt_deployment_cluster_potentials(
     error draws are service-unit-specific. No assignment is generated here.
     """
     design.validate()
-    cluster_roster.validate()
+    if not roster_prevalidated:
+        cluster_roster.validate()
     config.validate()
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
         raise ContractError("deployment DGP design differs from evidence-backed cluster roster")
-    cluster_by_id = {
-        row.interference_cluster_id: row for row in cluster_roster.clusters
-    }
-    cluster_record = cluster_by_id.get(interference_cluster_id)
     if cluster_record is None:
+        cluster_by_id = {
+            row.interference_cluster_id: row for row in cluster_roster.clusters
+        }
+        cluster_record = cluster_by_id.get(interference_cluster_id)
+    if cluster_record is None or cluster_record.interference_cluster_id != interference_cluster_id:
         raise ContractError("deployment DGP cluster is absent from the evidence-backed cluster roster")
     cluster_membership_digest = cluster_record.membership_digest
     cluster_roster_sha256 = cluster_roster.cluster_roster_sha256
