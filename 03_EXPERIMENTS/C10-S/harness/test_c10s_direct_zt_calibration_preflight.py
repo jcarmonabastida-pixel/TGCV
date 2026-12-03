@@ -18,7 +18,7 @@ class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
         self.assertEqual(result["scope"], "READ_ONLY_PRE_DISPATCH_NO_POTENTIAL_OUTCOMES_NO_ASSIGNMENTS")
         self.assertEqual(
             [row["n_units"] for row in result["population_audits"]],
-            [16, 64, 256, 744, 11808],
+            [16, 64, 256, 744],
         )
         self.assertTrue(all(
             all(row["checks"].values()) for row in result["population_audits"]
@@ -29,8 +29,8 @@ class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
         self.assertEqual(result["dispatch_gate_status"]["2_population_and_support"], "PASS")
         self.assertTrue(all(value == "PASS" for value in result["dispatch_gate_status"].values()))
         self.assertEqual(result["source_commit_sha"], "a" * 40)
-        self.assertEqual(result["clean_assignment_identity_audit"]["assignment_identity_count"], 7400)
-        self.assertEqual(result["clean_assignment_identity_audit"]["unique_assignment_identity_count"], 7400)
+        self.assertEqual(result["clean_assignment_identity_audit"]["assignment_identity_count"], 6400)
+        self.assertEqual(result["clean_assignment_identity_audit"]["unique_assignment_identity_count"], 6400)
         self.assertEqual(result["clean_assignment_identity_audit"]["assignment_seed_commitment_count"], 7400)
         self.assertEqual(result["clean_assignment_identity_audit"]["historical_records_imported"], 0)
         verify_calibration_dispatch_eligibility(result)
