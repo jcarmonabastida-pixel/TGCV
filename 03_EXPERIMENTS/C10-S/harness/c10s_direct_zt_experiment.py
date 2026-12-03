@@ -544,6 +544,8 @@ def run_direct_zt_potential_chain(
                     trajectory_config=plan.trajectory_config,
                     seed_commitment_sha256=plan.trajectory_seed_commitment_sha256,
                 )
+        # Retain only the most recent trajectory variant to bound peak memory.
+        trajectory_cache.clear()
         trajectory_cache[trajectory_cache_key] = trajectories
     deployment = {}
     for cluster_id, cluster in sorted(cluster_by_id.items()):
