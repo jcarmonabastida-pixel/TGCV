@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.4  
+**Version:** 7.5  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.4  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.5  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -984,17 +984,17 @@ The Learn menu item opens its landing page. Its dropdown exposes three in-page d
 
 ### 29.2 Page-template system
 
-- **One Astro project, two presentation families:** the public site is to be implemented as one Astro project, not as two separate websites. A single shared TGCV design system governs both families. The official Astro project generator provides the structural base for Home and the five concise action-oriented discovery pages (Explora, Investiga, Aprende, Experimenta and Conecta); select its smallest supported starter option and remove example content/components if the current CLI's smallest option includes them. TGCV-specific layouts and reusable components provide the visitor-facing presentation and visual language.
+- **One Astro project, two presentation families:** the public site is to be implemented as one Astro project, not as two separate websites. A single shared TGCV design system governs both families. The official Astro project generator provides the structural base for Home and the five concise action-oriented discovery pages (Explora, Investiga, Aprende, Experimenta and Conecta); select its documented `minimal` starter from `create-astro@5.3.3`. TGCV-specific layouts and reusable components provide the visitor-facing presentation and visual language.
 - **Starlight pages:** integrate Starlight into the same Astro project for long-form detail pages covering concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through Starlight.
 - **AstroWind status:** AstroWind is not the selected template, runtime dependency or source of the site's design system. Its components or patterns may be inspected selectively as external references, but the project must not inherit its complete template, configuration layer or dependency set.
 - **Shared identity:** discovery and Starlight pages must share the TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment so visitors experience one coherent website.
-- **Implementation principle:** verify the current Astro starter options, Astro release, Node.js requirements, Starlight compatibility, component structures and integration constraints before creating the project or installing dependencies. Build reusable TGCV components where needed; do not assume every Experience element requires bespoke code.
+- **Verified baseline:** `astro@7.4.14`, `@astrojs/starlight@0.43.2`, peer ranges `astro ^7.2.10` and `@astrojs/markdown-remark ^7.3.0`, and local Node.js `v22.23.5` (generator minimum `>=22.23.4`). Pin the generator and use no-install/no-git scaffolding in the existing worktree after reviewing the directory and command. Test the actual integration/build after installation. Build reusable TGCV components where needed; do not assume every Experience element requires bespoke code.
 
 This is an information/content architecture decision. It does not itself authorise implementation, public release or any interaction beyond what is specified here.
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.28. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.29. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1388,3 +1388,9 @@ The transition from the four-concept section to the Home synthetic-demonstrator 
 - Clarifies that AstroWind may be consulted selectively as an external component/pattern reference only; its full template, configuration and dependencies are not adopted.
 - Updates the implementation-preparation sequence to verify the current Astro CLI starter options, Node.js requirements and Astro–Starlight compatibility before project creation or installation.
 - Synchronises Home Experience v3.28, Content Blueprint v8.5 and Web Master Brief v4.4. No implementation is implied.
+
+### v7.5 — 2026-12-03
+- Selects the documented official Astro `minimal` starter using pinned `create-astro@5.3.3`.
+- Records `astro@7.4.14`, `@astrojs/starlight@0.43.2`, Starlight's peer ranges and local Node.js compatibility.
+- Requires reviewed no-install/no-git scaffolding inside the existing worktree, then a separate install/build integration test.
+- Synchronises Home Experience v3.29, Content Blueprint v8.6 and Web Master Brief v4.5. No creation or implementation is implied.
