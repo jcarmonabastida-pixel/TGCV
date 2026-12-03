@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.41  
+**Version:** 3.42  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -716,3 +716,10 @@ Tras la revisión visual se aprueba acercar el indicador desplegable móvil a Ap
 
 ### v3.41 — 2026-12-03
 - Aprueba refinamiento de espaciado y cabecera móvil sin alterar la jerarquía de contenido.
+
+## 27.26 Refinamiento de ¿Por qué TGCV? (2026-12-03)
+
+Decisión aprobada: reducir el espacio superior para dar continuidad al Hero; equilibrar el texto destacado en dos líneas en escritorio cuando el ancho lo permita, evitando palabras aisladas y moderando su tamaño si es necesario; oscurecer ligeramente los párrafos secundarios, con revisión transversal posterior del contraste. Conservar íntegramente el copy y la jerarquía editorial (encabezado discreto, afirmación destacada, dos párrafos explicativos), alineación izquierda en escritorio y centrada en móvil. Las dimensiones y el contraste concretos se validarán en navegador. Se prevé una ilustración conceptual a la derecha del texto en escritorio, pendiente de creación y aprobación posterior por el usuario; adaptar su composición en móvil y preservar la legibilidad, sin representar resultados experimentales ni añadirla todavía. No modifica requisitos de publicación.
+
+### v3.42 — 2026-12-03
+- Registra criterios de refinamiento de ¿Por qué TGCV? y la ilustración conceptual pendiente.
