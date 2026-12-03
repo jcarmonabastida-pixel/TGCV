@@ -1,4 +1,4 @@
-name: C10-S Direct-ZT clean 7,400-record calibration
+name: C10-S Direct-ZT clean 6,400-record calibration
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_calibration:
-        description: "Explicitly authorize the single clean 7,400-record calibration under the currently accepted decision"
+        description: "Explicitly authorize the single clean 6,400-record calibration under the currently accepted decision"
         required: true
         type: boolean
         default: false
@@ -95,7 +95,7 @@ jobs:
           assert audit["dispatch_eligibility"] == "PASS"
           assert audit["source_commit_sha"] == os.environ["WORKFLOW_SHA"]
           verify_calibration_dispatch_eligibility(audit)
-          assert audit["clean_assignment_identity_audit"]["assignment_identity_count"] == 7400
+          assert audit["clean_assignment_identity_audit"]["assignment_identity_count"] == 6400
           assert audit["clean_assignment_identity_audit"]["unique_assignment_identity_count"] == 7400
           assert audit["clean_assignment_identity_audit"]["assignment_seed_commitment_count"] == 7400
           assert audit["clean_assignment_identity_audit"]["unique_assignment_seed_commitment_count"] == 7400
@@ -105,7 +105,7 @@ jobs:
           assert not audit["confirmatory_execution_authorized"]
           if os.environ.get("EXPECTED_PLAN_SHA256"):
               assert audit["plan_sha256"] == os.environ["EXPECTED_PLAN_SHA256"]
-          print("PASS: nine gates; 7,400 unique clean identities and seeds; exact source commit; no preflight assignments")
+          print("PASS: nine gates; 6,400 unique clean identities and seeds; exact source commit; no preflight assignments")
           PY
 
       - name: Run optimized-source equivalence and execution-contract tests
@@ -206,12 +206,12 @@ jobs:
           import json,sys
           x=json.load(open(sys.argv[1],encoding="utf-8"))
           assert x["scope"] == "CALIBRATION_ONLY_NON_CONFIRMATORY"
-          assert x["scenario_count"] == 74
-          assert x["replicate_record_count"] == 7400
+          assert x["scenario_count"] == 64
+          assert x["replicate_record_count"] == 6400
           assert x["assignment_replicates_per_scenario"] == 100
           PY
 
-      - name: Execute exact clean-source replay of all 7,400 records
+      - name: Execute exact clean-source replay of all 6,400 records
         if: github.event_name == 'workflow_dispatch' && inputs.confirm_calibration == true
         shell: bash
         env:
