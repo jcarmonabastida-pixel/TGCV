@@ -1270,15 +1270,14 @@ Next design and implementation-preparation sequence:
 
 The mobile presentation uses the four-stage visitor sequence from §29.3.1 as a single vertical flow, with one stage per row and no horizontal scrolling. The baseline and resulting accessibility states must be visible simultaneously within the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically rather than compressed side-by-side cards. Keep the single predefined intervention visible as the link between the two states. Do not rely on animation, colour alone or a hidden toggle to communicate the comparison. Use only transformations, distinctions and results supported by the completed experiment; do not invent example transformations, values, outcomes or state changes. The final interpretation must preserve the distinction between accessibility, execution, favourable outcomes and value creation. This is an approved responsive design direction only; it does not imply implementation, experimental completion or publication readiness.
 
+### 29.3.4 Home opportunity areas — approved mobile composition
+
+Stack the five opportunity-area blocks in one column, one per row. Place a fine, low-contrast horizontal rule above each block, including the first, and use generous but controlled vertical spacing. Do not use individual card borders, background panels, icons, illustrations or buttons. Align titles and descriptions to the left. Place the non-exclusivity clarification beneath the fifth block as a quieter, visually separate note. This is the mobile reflow of the same editorial treatment used on desktop; only the layout changes. It is an approved responsive design direction, not evidence of implementation.
+
 ### v6.1 — 2026-12-03
 - Approves the mobile Home synthetic-demonstrator composition: four stages in one vertical column, with a simultaneous Before/After comparison stacked within the reading flow.
 - Keeps the predefined intervention visible and prohibits unsupported or invented experimental details.
 - Preserves the distinction between accessibility, execution, outcomes and value; no implementation or publication readiness is implied.
-
-
-### 29.3.4 Home opportunity areas — approved mobile composition
-
-Stack the five opportunity-area blocks in one column, one per row. Place a fine, low-contrast horizontal rule above each block, including the first, and use generous but controlled vertical spacing. Do not use individual card borders, background panels, icons, illustrations or buttons. Align titles and descriptions to the left. Place the non-exclusivity clarification beneath the fifth block as a quieter, visually separate note. This is the mobile reflow of the same editorial treatment used on desktop; only the layout changes. It is an approved responsive design direction, not evidence of implementation.
 
 ### v6.2 — 2026-12-03
 - Establishes the Home's restrained visual language: open editorial text blocks, soft borderless concept surfaces, a subtly differentiated synthetic-demonstrator surface and fine-rule opportunity-area blocks.
