@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.6  
+**Versión:** 5.7  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1771,3 +1771,10 @@ Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Exp
 
 ### v5.6 — 2026-12-03
 - Elimina la duplicación de identidad del Hero, completa la cabecera móvil y corrige la disposición del submenú móvil.
+
+## 27.31 Refinamiento inicial de cabecera y Hero (2026-12-03)
+
+Tras la revisión visual se aprueba acercar el indicador desplegable móvil a Aprende y favorecer una cabecera móvil de una fila cuando la identidad completa sea legible, permitiendo dos filas cuando sea necesario. Reducir el espacio anterior a la pregunta del Hero, equilibrar su salto de línea evitando palabras aisladas, acercar el titular a la pregunta, moderar las separaciones entre titular, descripción y CTA y reducir el espacio hasta ¿Por qué TGCV?. Procurar que ambos CTA sean visibles en una primera pantalla de escritorio habitual sin imponer una altura fija ni sacrificar legibilidad. Mantener por ahora escala y colores del titular, copy y alineaciones aprobadas. Las dimensiones CSS concretas son provisionales hasta revisión visual responsive. No modifica otras secciones ni condiciones de publicación.
+
+### v5.7 — 2026-12-03
+- Aprueba refinamiento de espaciado y cabecera móvil sin alterar la jerarquía de contenido.
