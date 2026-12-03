@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.3
+**Version:** 8.4
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.8; Information Architecture v7.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v4.0; Information Architecture v7.3. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1263,3 +1263,14 @@ The Hero-to-**Why TGCV?** transition is an open editorial transition marked by v
 ### 20.12 Home Why TGCV → four concepts transition — approved responsive composition (2026-12-03)
 
 The transition from **Why TGCV? / ¿Por qué TGCV?** to **Four complementary concepts / Cuatro conceptos que se complementan** is marked by vertical whitespace and the entry into the four-concept section's single, very softly tinted neutral surface. Do not add a horizontal rule, divider, border, background band, card, panel, decorative element, transition copy or internal separator lines between the four groupings. Preserve the Why TGCV block's desktop left alignment and mobile centred alignment. The four-concept heading is followed directly by the four existing groupings. Keep the four groupings on the same shared surface, without individual card fills, borders, shadows or icons. Use a balanced four-column desktop grid and a single-column mobile layout. Titles, descriptions and category labels remain left-aligned at both breakpoints; the mobile alignment intentionally changes from the centred preceding Why TGCV block to left-aligned concept content. Distinguish groupings through typography and comfortable vertical spacing only. Preserve equal visual weight, approved bilingual wording, category distinctions and the existing Learn text-link CTA. This is a presentation decision only and does not imply implementation.
+
+
+### 20.13 Home four-concept section → synthetic demonstrator transition (2026-12-03)
+
+The transition from the four Home concept groupings to the synthetic-demonstrator block uses generous but controlled vertical whitespace only. Do not add a horizontal rule, divider, border, background band, card, panel, decorative element or transition sentence. The four-concept section's shared, softly tinted surface ends before the demonstrator and must not extend into or merge with the demonstrator's separate, subtly differentiated principal surface. The demonstrator retains its existing contained heading/explanation and wide before/after comparison as the visual focus. Preserve equal weighting of both states, the approved mobile vertical composition, the schematic/non-results clarification where applicable and all experimental-fidelity, traceability and interpretation constraints. This is a presentation decision only; no copy change, implementation, completion claim or publication readiness is implied.
+
+### v8.4 — 2026-12-03
+- Records the approved whitespace-led transition from the four-concept section to the synthetic demonstrator.
+- Clarifies that the shared concept surface ends before the demonstrator's distinct principal surface; no divider, decorative element or transition copy is added.
+- Preserves the approved demonstrator composition, responsive behaviour, copy and scientific/evidence safeguards.
+- Synchronises Home Experience v3.24, Information Architecture v7.3 and Web Master Brief v4.0. No implementation is implied.
