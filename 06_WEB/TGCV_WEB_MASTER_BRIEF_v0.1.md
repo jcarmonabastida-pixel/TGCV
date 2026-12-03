@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.7  
+**Versión:** 4.8  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1589,3 +1589,50 @@ The build emitted non-fatal warnings because `src/content/docs` contains no Mark
 - Clarifies that only the starter routes are built; no visitor-facing pages or substantive Starlight documents have been implemented.
 - Records the non-fatal empty-content, absent optional `i18n` collection and missing sitemap `site` warnings as pending tasks.
 - Synchronises Information Architecture v7.7, Home Experience v3.31 and Content Blueprint v8.8.
+
+
+### 27.23 Dirección estética y primeras decisiones del sistema visual (2026-12-03)
+
+**Estado:** dirección estética aprobada; paleta y tipografía adoptadas como decisiones iniciales de diseño, pendientes de comprobación en aplicación real.
+
+La web TGCV adopta una dirección **editorial técnico-contemporánea**: una identidad visual sobria, clara y estructurada, con afinidad por la investigación aplicada, el pensamiento sistémico y la ingeniería de sistemas. Debe transmitir rigor, exploración y construcción sin parecer una consultora convencional, una empresa tecnológica genérica ni una publicación académica tradicional.
+
+**Principios de composición y presentación**
+- Diseño ligero, abierto y ordenado, basado en una retícula clara, alineaciones precisas y espacios en blanco generosos.
+- Jerarquía tipográfica explícita y lectura cómoda; diagramas y esquemas accesibles cuando ayuden a explicar sistemas, mecanismos o relaciones.
+- Decoración mínima. Los recursos visuales deben cumplir una función de orientación, explicación o identidad.
+- Un único lenguaje visual compartido por las páginas breves de descubrimiento y las páginas extensas de Starlight, respetando las necesidades de cada formato.
+- Mantener las decisiones específicas ya aprobadas para Home: relación cromática TG/CV en el wordmark y el Hero; superficies compartidas suaves y sin tarjetas para los cuatro conceptos; demostrador sintético contenido y claramente diferenciado; bloques editoriales separados por espacio y reglas finas solo donde ya se han aprobado; enlaces de texto en lugar de botones para las llamadas a la acción.
+
+**Paleta cromática inicial**
+| Función | Color | Código |
+|---|---|---|
+| TG — azul petróleo | Acento principal TG | `#176B78` |
+| CV — terracota | Acento principal CV | `#9C542F` |
+| Fondo principal | Blanco cálido / neutro claro | `#F7F7F4` |
+| Texto principal | Grafito | `#242B31` |
+| Superficie secundaria | Gris verdoso muy claro | `#E9ECE9` |
+| Texto secundario | Gris pizarra | `#667078` |
+
+El azul petróleo identifica TG y el terracota identifica CV. En el Hero, “Abre nuevas posibilidades.” utiliza el color TG y “Construye valor.” el color CV; se mantiene la misma escala y peso tipográfico en ambas frases. La correspondencia se conserva en inglés. Los neutros estructuran fondos, superficies y niveles de lectura; no deben competir con los dos acentos de identidad.
+
+**Tipografía inicial**
+- Familia propuesta: **IBM Plex Sans**.
+- Uso previsto: una única familia para titulares, cuerpo, navegación y elementos de interfaz, aprovechando su carácter técnico y editorial.
+- No se fija todavía una escala tipográfica completa ni pesos definitivos; deberán comprobarse en las composiciones reales y en los distintos tamaños de pantalla.
+
+**Qué evitamos**
+- Estética genérica de IA/startup, gradientes neón y efectos visuales tecnológicos por defecto.
+- Apariencia de consultoría corporativa o de web académica tradicional.
+- Uso excesivo de tarjetas, paneles, iconos decorativos, sombras pronunciadas y bordes sin función.
+- Ilustraciones abstractas que puedan interpretarse como resultados científicos, evidencia o validación.
+- Decoración que distraiga de la explicación de mecanismos, sistemas, métodos y límites.
+- Contrastes cromáticos débiles o dependencia exclusiva del color para transmitir significado.
+
+**Límite de decisión:** esta definición fija una dirección y una primera paleta/tipografía, no un sistema de diseño terminado. Los colores deben pasar comprobaciones de contraste y legibilidad en texto, enlaces, superficies y estados interactivos; IBM Plex Sans debe probarse en jerarquías reales y en ambos idiomas. No se autoriza ni se implica implementación de estilos, carga de fuentes, creación de componentes o publicación.
+
+### v4.8 — 2026-12-03
+- Incorpora la dirección editorial técnico-contemporánea aprobada y sus principios de composición.
+- Registra la paleta cromática inicial (`#176B78`, `#9C542F`, `#F7F7F4`, `#242B31`, `#E9ECE9`, `#667078`) y la tipografía IBM Plex Sans como decisiones iniciales pendientes de validación en contexto.
+- Consolida los recursos visuales que se evitan y mantiene explícito que no se ha implementado el sistema de diseño.
+- Sincroniza Information Architecture v7.8, Home Experience v3.32 y Content Blueprint v8.9.
