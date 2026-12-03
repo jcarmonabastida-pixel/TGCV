@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.7  
+**Versión:** 3.8  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1469,3 +1469,14 @@ This is a design reference, not implementation approval. It does not choose the 
 - Records the approved desktop composition for the Home synthetic demonstrator: contained heading/explanation and a wide before/after comparison as the focal visual element.
 - Confirms equal visual weight for both states, separate internal comparison surfaces, generous transition spacing and no added transition copy or decorative divider.
 - Synchronises active references to Home Experience v3.21, Information Architecture v7.0 and Content Blueprint v8.1. No implementation or publication readiness is implied.
+
+
+### 27.14 Home Hero → Why TGCV transition — approved responsive composition (2026-12-03)
+
+The transition from the Home Hero to **Why TGCV?** remains open and editorial. Use vertical whitespace only: do not insert a horizontal line, divider, border, background band, card, panel or decorative element. The horizontal separator shown in the review schematic has been removed from the approved composition. On desktop, retain left alignment for both the Hero and the contained Why TGCV text block. On mobile, centre the full Hero composition and centre the Why TGCV section label and all three paragraphs in a single readable column. Preserve the existing order and hierarchy: the Hero's discreet text-link CTA closes the first block; after the whitespace, the Why TGCV label is followed directly by the three approved paragraphs, with the first receiving stronger typographic emphasis. Do not add transition copy, a framing question, a subheading or another CTA. Home Copy v2.15 remains unchanged. This is a design decision only, not implementation approval.
+
+### v3.8 — 2026-12-03
+- Records the approved Hero → Why TGCV transition using vertical whitespace only; explicitly removes the horizontal line shown in the review schematic.
+- Reaffirms left alignment on desktop and centred single-column composition on mobile for both blocks.
+- Preserves existing bilingual copy, hierarchy and text-link CTA; no additional transition copy, decorative separator or implementation is implied.
+- Synchronises Home Experience v3.22, Information Architecture v7.1 and Content Blueprint v8.2.
