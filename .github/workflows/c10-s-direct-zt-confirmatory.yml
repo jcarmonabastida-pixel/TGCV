@@ -16,7 +16,7 @@ on:
         type: string
         required: true
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: c10s-direct-zt-confirmatory
   cancel-in-progress: false
@@ -37,6 +37,7 @@ jobs:
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python -B - <<'PY'
           import json, os, subprocess
