@@ -230,10 +230,10 @@ The desktop composition is the current design-review baseline. It is a visual di
 The desktop composition is not to be compressed mechanically for mobile. Mobile must preserve the same hierarchy and narrative while reflowing to one readable column where appropriate, avoiding horizontal scrolling and retaining usable spacing, type sizes and interaction targets. Detailed mobile composition remains the next design-review stage after the desktop direction is closed.
 
 **Astro template handoff**
-The intended implementation uses Astrowind as the common base for Home and the five concise action-oriented landing pages, and Astrolight for long-form detail and reading pages. The Experience specification defines the desired visitor experience; it does not require rebuilding either template from scratch.
+The intended implementation uses Astrowind as the common base for Home and the five concise action-oriented landing pages, and Starlight for long-form detail and reading pages. The Experience specification defines the desired visitor experience; it does not require rebuilding either template from scratch.
 - First map existing template capabilities (Hero, navigation, footer, grids, typography, responsive breakpoints and Markdown rendering) against the approved experience.
 - Adapt existing components before creating bespoke ones. Create reusable TGCV components only where the template does not express the approved design adequately.
-- Share identity, typography, colour tokens, navigation behaviour, spacing principles and footer treatment across both template families so the transition from an Astrowind landing page to an Astrolight detail page feels like one TGCV website.
+- Share identity, typography, colour tokens, navigation behaviour, spacing principles and footer treatment across both template families so the transition from an Astrowind landing page to an Starlight detail page feels like one TGCV website.
 - Reuse common card and content components where practical; do not duplicate five landing-page implementations.
 - Keep content separate from presentation wherever the templates support Markdown or structured content.
 - Do not begin detailed implementation estimates or claim technical simplicity until the actual template versions, dependencies and component structure have been inspected.
@@ -345,7 +345,7 @@ This is the active Home Experience specification v3.2, aligned with Information 
 ### v3.2 — 2026-12-03
 - Records the approved desktop composition direction for all seven Home blocks, including the restrained editorial visual language, balanced card groups and four-area footer.
 - Adopts progressive visual revelation as the preferred direction for the synthetic demonstrator, subject to completed experimental results, traceability and proportional implementation effort; a static sequence remains acceptable if animation or interaction adds unnecessary complexity.
-- Defines the design-to-template handoff: Astrowind for Home and the five concise landing pages; Astrolight for long-form detail pages; shared identity and reusable components across both.
+- Defines the design-to-template handoff: Astrowind for Home and the five concise landing pages; Starlight for long-form detail pages; shared identity and reusable components across both.
 - Clarifies that the desktop design is a review baseline, mobile composition remains to be reviewed, and no implementation or demonstrator availability is implied.
 
 
@@ -365,3 +365,7 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Closes the approved visual composition of the global footer: four desktop columns with a wider TGCV identity area; four vertically stacked areas on mobile; restrained styling, subtle background distinction, generous spacing and understated links.
 - Specifies a subtle divider above a compact copyright/rights line and keeps the identity visible without creating a second Hero.
 - Preserves the Legal & Licensing and monitored-Contact publication gates; no legal page, licence, contact channel or implementation is represented as live.
+
+
+### v3.6 — 2026-12-03
+- Corrects the detail-page framework name from **Astrolight** to **Starlight** throughout this specification. The intended architecture remains one Astro project with AstroWind-based discovery pages and Starlight-based long-form pages, sharing TGCV identity and components; no design or implementation decision is otherwise changed.
