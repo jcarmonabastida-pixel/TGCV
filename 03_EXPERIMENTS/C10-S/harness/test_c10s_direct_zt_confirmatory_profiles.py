@@ -13,9 +13,9 @@ class ConfirmatoryProfileTests(unittest.TestCase):
 
     def test_inventory(self):
         identities = candidate_identity_inventory()
-        self.assertEqual(len(identities), 2600)
-        self.assertEqual(len(set(identities)), 2600)
-        self.assertAlmostEqual(conditional_radius(), 0.0366730067)
+        self.assertEqual(len(identities), 1800)
+        self.assertEqual(len(set(identities)), 1800)
+        self.assertAlmostEqual(conditional_radius(), 0.0355784882)
 
     def test_profiles_preserve_baseline_contracts(self):
         for cell in CELLS:
