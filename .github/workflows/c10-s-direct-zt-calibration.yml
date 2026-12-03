@@ -267,7 +267,9 @@ jobs:
             03_EXPERIMENTS/C10-S/harness/run_c10s_direct_zt_calibration.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_checkpoint.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_recovery.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_migration.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_checkpoint_migration.py
+            03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_resume.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_checkpoint.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_dgp_sources.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_isolation_evidence.py
@@ -298,7 +300,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
-          python -B -m py_compile c10s_direct_zt_calibration_builder.py c10s_direct_zt_calibration_preflight.py c10s_direct_zt_calibration_checkpoint.py c10s_direct_zt_checkpoint_recovery.py test_c10s_direct_zt_checkpoint_migration.py test_c10s_direct_zt_calibration_checkpoint.py run_c10s_direct_zt_calibration.py c10s_direct_zt_dgp_sources.py c10s_direct_zt_isolation_evidence.py c10s_direct_zt_pipeline.py c10s_direct_zt_experiment.py c10s_direct_zt_scenario_grid.py c10s_direct_zt_need_pre_z.py c10s_direct_zt_estimator.py c10s_direct_zt_qx_weighting.py c10s_direct_zt_value_bridge.py c10s_functional_history.py c10s_synthetic_components.py theta_a_interval_observation.py test_c10s_direct_zt_functional_history.py
+          python -B -m py_compile c10s_direct_zt_calibration_builder.py c10s_direct_zt_calibration_preflight.py c10s_direct_zt_calibration_checkpoint.py c10s_direct_zt_checkpoint_recovery.py c10s_direct_zt_checkpoint_migration.py test_c10s_direct_zt_checkpoint_migration.py test_c10s_direct_zt_calibration_resume.py test_c10s_direct_zt_calibration_checkpoint.py run_c10s_direct_zt_calibration.py c10s_direct_zt_dgp_sources.py c10s_direct_zt_isolation_evidence.py c10s_direct_zt_pipeline.py c10s_direct_zt_experiment.py c10s_direct_zt_scenario_grid.py c10s_direct_zt_need_pre_z.py c10s_direct_zt_estimator.py c10s_direct_zt_qx_weighting.py c10s_direct_zt_value_bridge.py c10s_functional_history.py c10s_synthetic_components.py theta_a_interval_observation.py test_c10s_direct_zt_functional_history.py
 
       - name: Run native builder and read-only preflight contract tests
         shell: bash
@@ -307,7 +309,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
-          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_calibration_checkpoint test_c10s_direct_zt_checkpoint_migration test_c10s_direct_zt_functional_history
+          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_calibration_checkpoint test_c10s_direct_zt_checkpoint_migration test_c10s_direct_zt_calibration_resume test_c10s_direct_zt_functional_history
 
       - name: Restore checkpoints from the benchmark run of this exact commit
         if: inputs.execution_stage == 'complete' && inputs.resume_run_id != ''
