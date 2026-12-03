@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.0  
+**Versión:** 3.1  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1392,7 +1392,7 @@ This decision approves the visual direction only. It does not imply implementati
 
 ### 27.9 Responsive Home direction — five destination invitations (2026-12-03)
 
-The approved mobile composition for **Descubre TGCV / Discover TGCV** is a single column of five equal-weight destination invitations, separated by vertical whitespace only. Do not use horizontal rules, card surfaces, individual backgrounds, borders or shadows between the blocks. Emphasise each destination name, place its concise approved description beneath it, and present the call to action as a discreet text link—not as a button or button-like control. Keep the treatment visually distinct from the fine-rule opportunity-area blocks: these are navigable invitations, not a second taxonomy or menu. Preserve the approved bilingual copy and link labels. This is a visual/responsive design decision only; it does not imply implementation.
+The approved **desktop and mobile** compositions for **Descubre TGCV / Discover TGCV** use five equal-weight destination invitations and the same CTA treatment at both breakpoints: discreet text links only, never buttons or button-like controls. On desktop, arrange the blocks in a balanced 3 + 2 layout with the second row centred; use an editorial, low-chrome presentation with emphasized destination names and concise descriptions. On mobile, stack the five blocks in one column, separated by vertical whitespace only, with no horizontal rules, card surfaces, individual backgrounds, borders or shadows. Keep the treatment visually distinct from the fine-rule opportunity-area blocks: these are navigable invitations, not a second taxonomy or menu. Preserve the approved bilingual copy and link labels. This is a visual/responsive design decision only; it does not imply implementation.
 
 ### v2.8 — 2026-12-03
 - Approves the mobile Home synthetic-demonstrator sequence and simultaneous vertically stacked Before/After comparison.
@@ -1410,3 +1410,9 @@ The approved mobile composition for **Descubre TGCV / Discover TGCV** is a singl
 - Approves the mobile composition of **Descubre TGCV / Discover TGCV**: five equal-weight invitations in one column, separated by whitespace only, with no rules or card-like containers.
 - Specifies discreet text-link CTAs rather than buttons and distinguishes this treatment from the fine-rule opportunity-area blocks.
 - Synchronises active references to Home Experience v3.14, Information Architecture v6.3 and Content Blueprint v7.4; the footer remains open for mobile review. No implementation is implied.
+
+
+### v3.1 — 2026-12-03
+- Extends the approved text-link-only CTA treatment for **Descubre TGCV / Discover TGCV** to desktop as well as mobile: the calls to action are never rendered as buttons or button-like controls.
+- Confirms that desktop retains the balanced 3 + 2 arrangement and mobile retains the single-column, whitespace-only separation.
+- Synchronises active references to Home Experience v3.15, Information Architecture v6.4 and Content Blueprint v7.5. No implementation is implied.
