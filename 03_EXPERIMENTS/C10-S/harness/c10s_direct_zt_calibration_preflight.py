@@ -112,8 +112,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
     ).hexdigest()
     source_closure_sha = digest(tuple(sorted(source_hashes.items())))
     commit_bound = isinstance(source_commit_sha, str) and re.fullmatch(r"[0-9a-f]{40}", source_commit_sha) is not None
-    jobs_block = workflow_text.split("\\njobs:\\n", 1)[1] if "\\njobs:\\n" in workflow_text else ""
-    declared_jobs = re.findall(r"^  ([A-Za-z0-9_-]+):\\s*$", jobs_block, flags=re.MULTILINE)
+    jobs_block = workflow_text.split("\njobs:\n", 1)[1] if "\njobs:\n" in workflow_text else ""
+    declared_jobs = re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", jobs_block, flags=re.MULTILINE)
     clean_workflow_identity = (
         "refs/heads/research/c10-s-accessibility-value-prototype" in workflow_text
         and "workflow_dispatch:" in workflow_text
@@ -133,32 +133,6 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
         and "--budget-minutes 360" in workflow_text
         and design.maximum_parallel_jobs == 1
         and design.maximum_memory_gb == 7.0
-    )
-    dispatch_gate_status = dict(DISPATCH_GATE_STATUS)
-    dispatch_gate_evidence = dict(DISPATCH_GATE_EVIDENCE)
-    dispatch_gate_status["7_resource_budget"] = "PASS" if clean_resource_controls else "BLOCKED"
-    dispatch_gate_evidence["7_resource_budget"] = (
-        "Exact workflow enforces a 360-minute job ceiling, 7 GiB process address-space cap, "
-        "360-minute cumulative primary-plus-replay ledger, 3,600-second checkpoint block, "
-        "one job and the plan's 7 GB ceiling."
-        if clean_resource_controls else "Required six-hour, 7 GB and serial execution controls are not all bound by the exact workflow."
-    )
-    dispatch_gate_status["8_workflow_identity"] = "PASS" if clean_workflow_identity else "BLOCKED"
-    dispatch_gate_evidence["8_workflow_identity"] = (
-        "One research-branch-only workflow; explicit confirm_calibration, exact source commit and plan digest; "
-        "no benchmark, migration, resume or pilot stage."
-        if clean_workflow_identity else "The committed workflow is not yet the single-stage clean DEC-C10-108 workflow."
-    )
-    dispatch_gate_status["9_read_only_audit"] = "PASS" if (
-        commit_bound and source_hashes.get(".github/workflows/c10-s-direct-zt-calibration.yml")
-        and len(all_assignment_identity_rows) == 7400 and len(set(all_assignment_identity_rows)) == 7400
-        and len(all_assignment_seed_commitments) == 7400 and len(set(all_assignment_seed_commitments)) == 7400
-    ) else "PARTIAL"
-    dispatch_gate_evidence["9_read_only_audit"] = (
-        "Read-only audit binds the exact candidate commit, workflow SHA-256, full source closure, "
-        "plan, all 7,400 unique assignment identities and seed commitments, and excludes historical/pilot records."
-        if dispatch_gate_status["9_read_only_audit"] == "PASS"
-        else "Final audit needs the exact candidate commit and complete clean identity/source binding."
     )
     all_checks = []
     all_assignment_identity_rows = []
@@ -313,6 +287,32 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
         raise RuntimeError("clean calibration assignment identities are not globally unique across all populations")
     if len(all_assignment_seed_commitments) != 7400 or len(set(all_assignment_seed_commitments)) != 7400:
         raise RuntimeError("clean calibration assignment seed commitments are not globally unique across all populations")
+    dispatch_gate_status = dict(DISPATCH_GATE_STATUS)
+    dispatch_gate_evidence = dict(DISPATCH_GATE_EVIDENCE)
+    dispatch_gate_status["7_resource_budget"] = "PASS" if clean_resource_controls else "BLOCKED"
+    dispatch_gate_evidence["7_resource_budget"] = (
+        "Exact workflow enforces a 360-minute job ceiling, 7 GiB process address-space cap, "
+        "360-minute cumulative primary-plus-replay ledger, 3,600-second checkpoint block, "
+        "one job and the plan's 7 GB ceiling."
+        if clean_resource_controls else "Required six-hour, 7 GB and serial execution controls are not all bound by the exact workflow."
+    )
+    dispatch_gate_status["8_workflow_identity"] = "PASS" if clean_workflow_identity else "BLOCKED"
+    dispatch_gate_evidence["8_workflow_identity"] = (
+        "One research-branch-only workflow; explicit confirm_calibration, exact source commit and plan digest; "
+        "no benchmark, migration, resume or pilot stage."
+        if clean_workflow_identity else "The committed workflow is not yet the single-stage clean DEC-C10-108 workflow."
+    )
+    dispatch_gate_status["9_read_only_audit"] = "PASS" if (
+        commit_bound and source_hashes.get(".github/workflows/c10-s-direct-zt-calibration.yml")
+        and len(all_assignment_identity_rows) == 7400 and len(set(all_assignment_identity_rows)) == 7400
+        and len(all_assignment_seed_commitments) == 7400 and len(set(all_assignment_seed_commitments)) == 7400
+    ) else "PARTIAL"
+    dispatch_gate_evidence["9_read_only_audit"] = (
+        "Read-only audit binds the exact candidate commit, workflow SHA-256, full source closure, "
+        "plan, all 7,400 unique assignment identities and seed commitments, and excludes historical/pilot records."
+        if dispatch_gate_status["9_read_only_audit"] == "PASS"
+        else "Final audit needs the exact candidate commit and complete clean identity/source binding."
+    )
 
     # Domain separation is checked structurally; actual seed commitments are
     # generated only for their named calibration streams.
