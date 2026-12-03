@@ -134,9 +134,9 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     budget_seconds: int = 165 * 60):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
-    from c10s_direct_zt_calibration_preflight import verify_pre_dispatch_audit
+    from c10s_direct_zt_calibration_preflight import verify_calibration_dispatch_eligibility
     supplied_audit = json.loads(preflight_audit_path.read_text(encoding="utf-8"))
-    verified_audit = verify_pre_dispatch_audit(supplied_audit)
+    verified_audit = verify_calibration_dispatch_eligibility(supplied_audit)
     started = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
     plan = default_calibration_design_plan()
