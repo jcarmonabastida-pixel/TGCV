@@ -1082,9 +1082,10 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 The Home desktop composition and design-to-template principles are specified in Home Experience v3.4, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. The fifth block's five opportunity cards use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. Mobile composition is a separate review step and is not considered closed by the desktop specification.
 
 **Template allocation and continuity:**
-- Astrowind is the common base for Home and the five concise landing pages.
-- Starlight is the base for long-form detail, research, concept, guide, publication and laboratory-usage pages.
-- Both template families must share TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment.
+- The site is **one Astro project**, not two separate websites or independently maintained front ends.
+- A single shared TGCV design system governs two integrated presentation families: **AstroWind** is the base for Home and the five concise discovery/landing pages; **Starlight** is the base for long-form detail, research, concept, guide, publication and laboratory-usage pages.
+- AstroWind and Starlight are presentation foundations inside the same site, not separate identities or products.
+- The shared design system covers TGCV identity, typography, colour tokens, navigation and routes, spacing, responsive rules, accessibility conventions, reusable components and global footer.
 - Implementation preparation should map approved Experience requirements to the actual components available in the selected template versions. Prefer adapting existing components and creating reusable TGCV components only where needed.
 - The five landing pages should not become five independently designed implementations. Reuse common page sections and card patterns where practical.
 
@@ -1126,4 +1127,9 @@ These are design and content-planning decisions only. They do not authorise impl
 
 
 ### v6.5 — 2026-12-03
-- Standardises the detail-page framework name as **Starlight** throughout the active content blueprint, including route/page-system descriptions and historical change notes where they describe the current intended implementation. The AstroWind + Starlight direction remains the same; no content, design or implementation scope is otherwise changed.
+- Standardises the detail-page framework name as **Starlight** throughout the active content blueprint, including route/page-system descriptions and historical change notes where they describe the current intended implementation.
+
+### v6.6 — 2026-12-03
+- Establishes one Astro project with one shared TGCV design system and two integrated presentation families: AstroWind for concise discovery pages and Starlight for in-depth content pages.
+- Clarifies that these are not two websites or separate identities; navigation, routes, visual language, responsive behaviour, accessibility, reusable components and footer remain coherent across the site.
+- Preserves the implementation guardrail: inspect selected versions and map requirements to existing components before deciding adaptations or bespoke components. No production implementation is implied.
