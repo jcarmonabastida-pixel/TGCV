@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.1  
+**Versión:** 4.2  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1508,3 +1508,15 @@ All existing publication gates remain in force: draft policies and candidate lic
 - Confirms whitespace-only transition, a subtly differentiated footer surface, four stacked mobile areas and the compact rights line; preserves the approved four-column desktop layout.
 - Reaffirms legal, licensing and contact-readiness publication gates; no implementation or publication readiness is implied.
 - Synchronises Home Experience v3.25 with Information Architecture v7.3 and Content Blueprint v8.4.
+
+
+### 27.18 Home Experience v3.26 — integral editorial reconciliation (2026-12-03)
+
+The active Home Experience specification is now v3.26. This reconciliation aligns its active copy references with Home Copy v2.15, updates the current parent/version status, and resolves a stale desktop demonstrator direction that previously suggested progressive reveal or animation as the primary experience. The approved Before/After states must be visible simultaneously and equally weighted; the predefined intervention remains visible, and understanding must not depend on animation, hidden toggles or colour alone. The four concepts are editorial groupings on one shared softly tinted surface, not individual cards.
+
+The responsive narrative also records the approved transitions from the synthetic demonstrator to the five opportunity areas, and from those areas to **Descubre TGCV / Discover TGCV**. Both transitions use controlled vertical whitespace without added copy or decoration; the distinct visual treatment of each following section remains intact. No Home Copy wording is changed. The next step is implementation-readiness handoff against the actual AstroWind components and dependencies, subject to all experimental, accessibility, bilingual, legal and publication-readiness constraints.
+
+### v4.2 — 2026-12-03
+- Synchronises the Master Brief with Home Experience v3.26.
+- Records reconciliation of the simultaneous Before/After demonstrator, shared four-concept surface, active Home Copy v2.15 references and the two final responsive transitions.
+- Confirms that this is a specification/documentation update only; no implementation or publication readiness is implied.
