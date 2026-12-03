@@ -341,7 +341,13 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             scenario_started = time.monotonic()
             shared_cache_hit = bool(prepared_chain_cache)
             experiment = run_direct_zt_potential_chain(
-                scenario_plan, prepared_cache=prepared_chain_cache,
+                scenario_plan,
+                prepared_cache=prepared_chain_cache,
+                progress_callback=lambda stage: print(json.dumps({
+                    "event": "potential_chain_stage", "n": n,
+                    "scenario": scenario.scenario_id, "stage": stage,
+                    "elapsed_s": round(time.monotonic() - scenario_started, 3),
+                }, sort_keys=True), flush=True),
             )
             potential_elapsed = time.monotonic() - scenario_started
             print(json.dumps({"event":"potential_chain_ready","n":n,"scenario":scenario.scenario_id,
