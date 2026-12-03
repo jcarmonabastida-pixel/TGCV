@@ -13,12 +13,12 @@ on:
         default: false
       expected_source_commit:
         description: "Exact research commit reviewed for this calibration"
-        required: false
+        required: true
         type: string
         default: ""
       expected_plan_sha256:
         description: "Exact clean plan digest from the read-only preflight artifact"
-        required: false
+        required: true
         type: string
         default: ""
 
@@ -41,12 +41,14 @@ jobs:
           WORKFLOW_SHA: ${{ github.sha }}
           CONFIRM_CALIBRATION: ${{ inputs.confirm_calibration }}
           EXPECTED_COMMIT: ${{ inputs.expected_source_commit }}
+          EXPECTED_PLAN_SHA256: ${{ inputs.expected_plan_sha256 }}
         run: |
           set -euo pipefail
           test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
           test "$CONFIRM_CALIBRATION" = "true"
           test -n "$EXPECTED_COMMIT"
           test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
+          test -n "$EXPECTED_PLAN_SHA256"
           if [[ "$WORKFLOW_SHA" == "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | awk '{print $1}')" ]]; then
             echo "::error::Calibration must not run from main"
             exit 1
