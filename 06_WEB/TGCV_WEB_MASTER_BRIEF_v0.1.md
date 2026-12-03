@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.5  
+**Versión:** 3.6  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1447,3 +1447,13 @@ The intended TGCV wordmark uses two distinct brand colours: one for **TG** and o
 - Records the intended two-colour TGCV wordmark, with one colour assigned to **TG** and another to **CV**.
 - Aligns the two Hero headline statements with those same colours in Spanish and English, retaining equal typographic scale and weight.
 - Leaves exact hues, contrast values and wider palette applications open for the later shared visual-identity definition; no copy change or implementation is implied.
+
+
+### 27.12 Home four-concept section — copy-density reduction (2026-12-03)
+
+The bilingual Home section **Cuatro conceptos que se complementan / Four complementary concepts** moves directly from its heading to the four concept groupings. Remove the introductory sentence previously placed between the heading and the groupings. This is an intentional reduction of continuous prose before the synthetic experiment preview. Preserve the four concept names, descriptions, conceptual-category labels, equal visual weight, shared softly tinted neutral surface and existing text-link CTA. The Spanish and English copy are synchronised in Home Copy v2.15. This decision does not change the conceptual framework, scientific status, implementation status or publication readiness.
+
+### v3.6 — 2026-12-03
+- Approves the removal of the introductory sentence from the bilingual Home four-concept section, so the heading is followed directly by the four groupings.
+- Preserves the approved concept wording, categories, visual treatment and CTA; records the copy-density rationale before the synthetic experiment preview.
+- Synchronises Home Copy v2.15, Home Experience v3.20, Information Architecture v6.9 and Content Blueprint v8.0. No implementation or publication readiness is implied.
