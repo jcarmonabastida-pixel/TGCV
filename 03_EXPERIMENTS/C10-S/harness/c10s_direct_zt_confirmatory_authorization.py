@@ -25,6 +25,8 @@ def verify_authorization(env,actual,provenance,budget):
     decision=json.loads(raw)
     if decision.get("status")!="ACCEPTED" or decision.get("scope")!="C10-S-DIRECT-ZT-CONFIRMATORY":
         raise PermissionError("decision not accepted")
+    if not env.get("GITHUB_RUN_ID") or decision.get("authorized_run_id")!=env["GITHUB_RUN_ID"]:
+        raise PermissionError("authorization is bound to a single run")
     if inputs.get("decision_sha256")!=sha256(raw).hexdigest():
         raise PermissionError("decision digest mismatch")
     if decision.get("pins")!=actual or decision.get("audit_sha256")!=provenance.get("audit_sha256"):
