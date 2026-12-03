@@ -54,7 +54,25 @@ The read-only validation run `47088940380` is accepted as technical verification
 
 The dispatch must use the dedicated workflow and the explicit `confirm_calibration=true` input. No assignment or outcome generation may occur in a push-triggered or read-only validation workflow.
 
-## 6. Supersession and interpretation
+## 6. Verified replacement dispatch identities
+
+The latest read-only audit and the live research-branch head were checked before dispatch:
+
+- Research branch head / source commit: `042b32957c875b1f38d6f39015ccd5f1981cbea4`.
+- Clean calibration plan SHA-256: `bf3da6b1b528adfc2d1ee0dd4ad7700347726c5f1a3e7af3dcbff650faad88fd`.
+- Workflow file SHA-256: `bfea16eac9adc160181738a9fc6312637717e4978c7378862343bc44c8dcd81d`.
+- Read-only pre-dispatch audit: run `47088940380`, artifact `15709628447`, artifact SHA-256 `10aff78269e26994bf64b10cf349d9ff4cebaa1abb7492f8b8f7ca9497ab4717`.
+
+The audit records all nine gates as PASS, 7,400 unique assignment identities, 7,400 unique seed commitments, zero historical records imported, and no assignment draws or potential outcomes generated. The research branch head was independently confirmed to equal the audited source commit.
+
+For the sole authorized dispatch, pass these exact workflow inputs:
+- `confirm_calibration=true`
+- `expected_source_commit=042b32957c875b1f38d6f39015ccd5f1981cbea4`
+- `expected_plan_sha256=bf3da6b1b528adfc2d1ee0dd4ad7700347726c5f1a3e7af3dcbff650faad88fd`
+
+The workflow must reject any mismatch. If the branch head, workflow SHA-256, plan digest, or any audited source identity changes, stop and repeat the full read-only audit before dispatch. The push-triggered audit above is not itself the calibration dispatch.
+
+## 7. Supersession and interpretation
 
 This decision supersedes DEC-C10-108 §2.6 and its finality language in §7 **only to the extent necessary to authorize the one replacement execution specified here**, because run `47043347038` was incomplete. It does not otherwise modify DEC-C10-108 or any scientific design.
 
