@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.9  
+**Version:** 2.10  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.8  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.9  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -106,23 +106,23 @@ Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y 
 
 **Explora**
 
-Descubre la idea central de TGCV y cómo pueden cambiar las posibilidades de un sistema.
+Comprende la propuesta de TGCV y las ideas que la sustentan.
 
 **Investiga**
 
-Conoce las preguntas, los métodos y los resultados de la investigación.
+Consulta las preguntas abiertas, los métodos y la evidencia disponible.
 
 **Aprende**
 
-Explora los fundamentos, los cursos y guías, y las lecturas de TGCV.
+Profundiza en los fundamentos y accede a cursos, guías y lecturas.
 
 **Experimenta**
 
-Descubre demostradores, laboratorios y ámbitos donde poner a prueba nuevas ideas.
+Explora demostradores, laboratorios y posibles aplicaciones.
 
 **Conecta**
 
-Conoce cómo participar y colaborar con el programa.
+Descubre cómo participar y contribuir al programa.
 
 ## 2.7 Cierre
 
@@ -238,23 +238,23 @@ New strategic options that emerge when assessing which changes could be made pos
 
 **Explore**
 
-Discover TGCV's central idea and how a system's possibilities can change.
+Understand TGCV's proposition and the ideas behind it.
 
 **Investigate**
 
-Explore the research questions, methods and findings.
+Explore the open questions, methods and available evidence.
 
 **Learn**
 
-Discover the foundations, courses and guides, and TGCV readings.
+Build on the foundations and access courses, guides and readings.
 
 **Experiment**
 
-Explore demonstrators, labs and fields where new ideas can be tested.
+Explore demonstrators, labs and potential applications.
 
 **Connect**
 
-Find out how to take part and contribute to the programme.
+Find out how to take part in and contribute to the programme.
 
 ## 3.7 Closing
 
@@ -293,4 +293,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.9 replaces the three illustrative application contexts on Home with five broader opportunity families in Spanish and English. These are exploratory fields, not claims of validated application fit or outcomes. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.10 refines the five navigation descriptions in Spanish and English to reduce repetition and make each visitor action clearer. The Home remains a working copy and is not approved for publication.
