@@ -48,6 +48,10 @@ def audit_phase(path):
     path=Path(path)
     raw=(path/"complete.json").read_bytes()
     package=json.loads(raw)
+    if not isinstance(package,dict) or set(package)!={"provenance","rows","summaries"}:
+        raise ValueError("invalid phase package schema")
+    if not isinstance(package["rows"],list) or not package["rows"]:
+        raise ValueError("invalid phase rows")
     if canonical_bytes(package)!=raw:
         raise ValueError("noncanonical phase package")
     if (path/"provenance.json").read_bytes()!=canonical_bytes(package["provenance"]):
