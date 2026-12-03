@@ -558,3 +558,58 @@ new_assignments_or_outcomes_generated_by_guard_hardening = 0
 calibration_dispatch = BLOCKED_PENDING_ALL_SECTION_6_GATES
 confirmatory_execution = NOT_AUTHORIZED
 ```
+
+
+## 3J. Statistical-output and scenario-role audit (read-only)
+
+**Audit basis:** DEC-C10-105, DEC-C10-106 §§6.3–6.4, the exact 74-cell calibration design, the current scenario selector and the current runner summary contract at the branch head reviewed on 2026-12-03.
+
+### §6.3 — Statistical operating criteria: PARTIAL
+
+The current runner already emits, per scenario, the known synthetic truth, mean estimate bias, empirical interval coverage, positive- and negative-direction interval-exclusion rates, measurement-abstention rate, null-only type-I error rate and non-null sign-recovery rate. The estimator contract uses a two-sided 95% finite-sample Hoeffding interval. The frozen seven-point truth grid is `{-1/6, -1/9, -1/18, 0, 1/18, 1/9, 1/6}`; the population preflight reports the actual Hoeffding radius and the target-radius checks.
+
+Two output-contract gaps remain:
+
+1. There is no explicit `power_rate` field. The existing positive/negative interval rates permit it to be derived, but the report should distinguish **two-sided rejection power** (either interval endpoint excludes zero for a non-null truth) from **directionally correct sign recovery** (only exclusion in the truth's direction). Otherwise wrong-direction exclusions are not visible as a separate component of power.
+2. The report does not carry a separately identified candidate-decision-threshold section. No minimum relevant effect or acceptance threshold has been accepted. The output contract must therefore report candidate thresholds as unaccepted/not specified, rather than silently selecting one from the seven-point curve.
+
+The next implementation should define these fields once in the canonical output contract, add unit tests for positive, negative, null and abstaining records, and bind the resulting test and output schema to the exact workflow/source closure. The nominal 95% interval, null type-I-error evaluation, actual Hoeffding radii and declared target radii remain reporting criteria; no empirical acceptance cut-off is inferred here.
+
+**Disposition:** `PARTIAL`; no calibration data have been generated and no statistical operating characteristic has been empirically established.
+
+### §6.4 — Scenario selection: PARTIAL; design-envelope reconciliation required
+
+The exact current selector binds the 74 approved configurations as follows:
+
+- At N=16: the 19 one-factor design-only sensitivity profiles, the 8 joint-boundary/interaction profiles, and the seven-point controller-error effect curve (34 configurations).
+- At N=64, 256, 744 and 11,808: the three sample-size diagnostic profiles (central reference, no-attempt boundary and adverse-controller boundary), plus the seven-point effect curve (10 per population).
+
+This matches the accepted 74-cell operational profile. It covers the central/null and adverse/no-first-stage/effect-curve roles that are represented in that selection.
+
+However, DEC-C10-105 separately identifies challenge roles for an alternative/direct path, co-intervention, unresolved P_tau/U_G and imperfect S3. Those are not selected by the current 74-cell scenario selector. The reviewed component tests provide partial technical evidence: the estimator tests reject an alternative direct path as identified and force abstention for uncalibrated missing S3; the isolation tests fail closed for unresolved graph, transmission, route and shared-resource evidence. The reviewed tests do not establish a co-intervention challenge as part of the selected calibration scenario set. Component-level tests are not equivalent to calibration scenario inclusion.
+
+This exposes a reconciliation question, not permission to enlarge the frozen batch: DEC-C10-106 §6.4 says to preserve these challenge cases, while the accepted operational profile fixes the batch at 74 configurations and its current selector does not include the separate challenge roles. Before marking §6.4 PASS, the project must decide—without changing the 7,400-record authorization—whether each challenge is to be satisfied by source-bound, assignment-free adversarial contract tests in the read-only pre-dispatch audit, or whether any challenge is intended to consume calibration cells and therefore requires an explicit design/authorization amendment. Do not silently add cells or assignments.
+
+**Disposition:** `PARTIAL`; no additional scenario, assignment or outcome has been generated.
+
+### Gate register consequence
+
+- §6.3 remains `PARTIAL` until the explicit power/sign-recovery and candidate-threshold output contract is implemented, tested and source-bound.
+- §6.4 remains `PARTIAL` until the DEC-C10-105 challenge-role reconciliation is explicitly resolved and the required evidence is bound to the exact candidate workflow. The 74-cell/7,400-record scope is unchanged.
+- Dispatch remains blocked by the independent fail-closed guard. This audit changed documentation only; it generated zero assignments and zero potential outcomes.
+
+```text
+statistical_output_audit = PARTIAL
+explicit_power_rate_field = NOT_IMPLEMENTED
+directional_sign_recovery_rate = IMPLEMENTED
+candidate_decision_thresholds = NOT_ACCEPTED_NOT_SPECIFIED
+scenario_selector = 74_CELL_PROFILE_CONFIRMED
+dec_c10_105_separate_challenge_roles = NOT_INCLUDED_IN_74_CELL_SELECTOR
+co_intervention_calibration_or_contract_test = NOT_ESTABLISHED_IN_REVIEWED_TESTS
+scenario_role_reconciliation = OPEN
+assignment_draws_generated_by_this_audit = 0
+potential_outcomes_generated_by_this_audit = 0
+calibration_dispatch = BLOCKED
+```
+
+**Next operation:** implement the explicit statistical-output contract and its tests, then resolve the challenge-role treatment without expanding the authorized batch. Keep both gates PARTIAL until the tests and exact-commit audit prove closure.
