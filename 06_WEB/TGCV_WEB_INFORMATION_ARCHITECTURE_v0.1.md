@@ -1,7 +1,7 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.0  
-**Date:** 2026-12-02  
+**Version:** 4.1  
+**Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
 **Branch:** `strategy/tgcv-web-master`  
@@ -1007,6 +1007,26 @@ This is an information/content architecture decision. It does not itself authori
 6. **Five action invitations:** one short description per primary destination, stating what visitors will find and what they can do there.
 7. **Global footer:** include the footer structure defined in Section 26 and retain the quick Contact link.
 
+### 29.3.1 Home playground — intended visitor experience
+
+The short Home playground preview is based on the bounded synthetic Direct ZT causal demonstration. Its purpose is to let visitors discover, through a concrete before/after comparison, how changing a declared system condition can change which transformations are accessible.
+
+**Intended visitor sequence:**
+1. **Observe the starting system:** introduce the bounded synthetic system, its relevant starting conditions and the transformations initially accessible under those conditions.
+2. **Change a condition:** let the visitor inspect or apply the intervention represented in the Direct ZT demonstration. The eventual interface must make clear which condition changes and which relevant conditions remain fixed.
+3. **Compare the possibilities:** show the resulting accessible-transformation set alongside the baseline. Make visible which transformations become accessible, which remain unchanged and which remain inaccessible, to the extent represented by the completed experiment.
+4. **Understand the consequence:** explain that the observed difference is the effect of the intervention within this synthetic model and its declared conditions. Increased accessibility does not mean that the newly accessible transformations were executed, that their outcomes are favourable, or that value was created.
+
+**Experience-design requirements:**
+- The visitor should be able to understand the intervention and the before/after contrast, not merely watch an animation or receive a predetermined conclusion.
+- The interface must distinguish the starting conditions, the intervention and the resulting accessibility state.
+- Do not imply that visitors can freely vary parameters or explore scenarios beyond the controls actually implemented and validated against the experiment.
+- Keep the system boundary, assumptions, fixed conditions and relevant limitations available in concise, accessible language.
+- Identify the resource as synthetic. Do not present its results as empirical observations or as predictions about real-world systems.
+- The exact interaction model, exposed controls and visual representation remain design decisions. Select them only after checking that they faithfully represent the completed, traceable experiment.
+
+This visitor sequence is a content and experience requirement; it does not authorise scientific execution, alter the experiment specification or establish a general causal claim.
+
 Home must be materially shorter and more executive than the previous Home specification. Detailed conceptual narrative belongs in Explora, Investiga or Astrolight pages.
 
 ### 29.4 Explora / Explore
@@ -1103,6 +1123,13 @@ The archive index identifies original paths and blob identities. Copies preserve
 The evidence portfolio and individual evidence notes remain supporting research assets; they are not obsolete pages and should be reused selectively in Investiga and its Astrolight detail pages. The Learning Publishing Contract also remains a reusable publishing-control artifact, not a visitor-facing page to be discarded.
 
 New active page-specific Experience and bilingual Copy specifications should be derived from this Section 29, reusing compatible archived content and preserving scientific, naming, evidence, legal and publication constraints. Do not bulk-convert old pages without editorial reconciliation.
+
+
+
+### v4.1 — 2026-12-03
+- Specifies the intended visitor sequence for the Home playground preview based on the bounded synthetic Direct ZT causal demonstration.
+- Adds requirements for baseline observation, visible intervention, before/after accessibility comparison and interpretation within synthetic scope.
+- Preserves the distinction between accessibility, execution, outcome and value, and leaves the exact interaction model open pending fidelity checks.
 
 ### 29.11 Supersession and next design work
 
