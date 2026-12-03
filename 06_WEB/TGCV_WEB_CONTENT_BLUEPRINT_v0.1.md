@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.1
+**Version:** 9.2
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v4.9; Information Architecture v7.9. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v5.1; Information Architecture v8.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1384,3 +1384,18 @@ La excepción de botones se limita al Hero. El resto de llamadas a la acción de
 - Incorpora las dos etiquetas de CTA del Hero y su función diferenciada.
 - Establece el botón principal/secundario y la excepción limitada frente a la regla general de enlaces de texto.
 - Sincroniza Web Master Brief v5.0, Information Architecture v8.0 y Home Experience v3.34. No implica implementación ni preparación para publicación.
+
+
+## 20.18 Separadores editoriales específicos en Home (2026-12-03)
+
+La composición de Home incorpora dos separadores discretos aprobados en el boceto:
+
+- línea horizontal corta y fina bajo la pregunta «¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?»;
+- líneas verticales cortas y finas entre los cuatro conceptos cuando se presentan en paralelo.
+
+Su función es reforzar jerarquía y lectura, no decorar ni convertir los conceptos en tarjetas. La línea vertical constituye una excepción explícita a la regla anterior que descartaba separadores internos entre los conceptos. Cuando la composición móvil apile las agrupaciones, se omitirán las líneas verticales y se conservarán separación y claridad mediante espacio y tipografía. El uso queda limitado a estos puntos de Home; no se generaliza a otros bloques. No cambia contenido, secuencia ni afirmaciones, y no implica implementación.
+
+### v9.2 — 2026-12-03
+- Registra el subrayado editorial bajo la segunda pregunta y las líneas verticales cortas entre conceptos en composición paralela.
+- Documenta la excepción acotada a la regla previa de ausencia de separadores internos y su adaptación móvil.
+- Sincroniza Web Master Brief v5.1, Information Architecture v8.1 y Home Experience v3.35. No implica implementación.
