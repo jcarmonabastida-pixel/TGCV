@@ -11,6 +11,7 @@ from c10s_functional_history import (
     validate_direct_zt_deployment_pair,
     FunctionalHistoryRule,
     _apply_direct_zt_composite_rules,
+    _group_cluster_unit_members,
 )
 
 
@@ -187,6 +188,18 @@ class DirectZTCompositeFunctionalHistoryTests(unittest.TestCase):
                 selection_state=1, selected_route_id=None,
                 execution_state=1, trajectory_status="COMPLETED",
             ).validate()
+
+
+class DirectZTClusterIndexPerformanceContractTests(unittest.TestCase):
+    def test_cluster_member_index_matches_reference_filter_and_is_sorted(self):
+        pairs = {("C2", "U4"), ("C1", "U3"), ("C1", "U1"), ("C2", "U2")}
+        optimized = _group_cluster_unit_members(pairs)
+        reference = {
+            cluster_id: sorted(unit_id for c_id, unit_id in pairs if c_id == cluster_id)
+            for cluster_id in sorted({c_id for c_id, _ in pairs})
+        }
+        self.assertEqual(optimized, reference)
+        self.assertEqual(optimized, {"C1": ["U1", "U3"], "C2": ["U2", "U4"]})
 
 
 if __name__ == "__main__":

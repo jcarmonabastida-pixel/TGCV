@@ -202,6 +202,16 @@ class DirectZTValueTruthBundle:
             raise ContractError("direct Z_T Value truth result digest mismatch")
 
 
+def _group_cluster_unit_members(cluster_unit_pairs):
+    """Index service units by interference cluster in one deterministic pass."""
+    members_by_cluster = {}
+    for cluster_id, unit_id in cluster_unit_pairs:
+        members_by_cluster.setdefault(cluster_id, []).append(unit_id)
+    for members in members_by_cluster.values():
+        members.sort()
+    return members_by_cluster
+
+
 def compute_direct_zt_vcont_truth(
     *,
     design_id: str,
@@ -251,10 +261,12 @@ def compute_direct_zt_vcont_truth(
         raise ContractError("direct Z_T interference-cluster IDs must be nonempty")
     if set(common_r_fingerprint_by_cluster_unit) != cluster_unit_pairs:
         raise ContractError("direct Z_T R_common fingerprints must cover every cluster/service-unit pair")
-    for cluster_id in {row[0] for row in cluster_unit_pairs}:
+    # Index once instead of rescanning every unit/cluster pair for each cluster.
+    members_by_cluster = _group_cluster_unit_members(cluster_unit_pairs)
+    for cluster_id, members in members_by_cluster.items():
         fingerprints = {
             common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)]
-            for c_id, unit_id in cluster_unit_pairs if c_id == cluster_id
+            for unit_id in members
         }
         if len(fingerprints) != 1 or any(not _sha256(value) for value in fingerprints):
             raise ContractError("members sharing a deployment opportunity must share one valid R_common stream identity")

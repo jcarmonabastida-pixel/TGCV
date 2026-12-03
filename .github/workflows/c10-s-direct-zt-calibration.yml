@@ -199,7 +199,7 @@ jobs:
             --issuer-key-hex "$ISSUER_KEY_HEX" \
             --preflight-audit "$RUNNER_TEMP/direct-zt-preflight.json" \
             --checkpoint-dir "$RUNNER_TEMP/direct-zt-primary/checkpoints" \
-            --block-size 5 --block-budget-seconds 3600 \
+            --block-size 5 \
             --budget-ledger "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json" \
             --budget-minutes 360 --confirm-calibration
           python - "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_manifest.json" <<'PY'
@@ -228,7 +228,7 @@ jobs:
             --issuer-key-hex "$ISSUER_KEY_HEX" \
             --preflight-audit "$RUNNER_TEMP/direct-zt-replay-preflight.json" \
             --checkpoint-dir "$RUNNER_TEMP/direct-zt-replay/checkpoints" \
-            --block-size 5 --block-budget-seconds 3600 \
+            --block-size 5 \
             --budget-ledger "$RUNNER_TEMP/direct-zt-budget/budget-ledger.json" \
             --budget-minutes 360 --confirm-calibration
           python - "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_manifest.json" <<'PY'

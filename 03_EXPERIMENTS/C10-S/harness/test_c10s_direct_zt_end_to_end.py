@@ -44,6 +44,7 @@ from c10s_functional_history import (
 )
 from c10s_direct_zt_value_bridge import (
     compute_direct_zt_vcont_truth, evaluate_direct_zt_value_attribution,
+    _group_cluster_unit_members,
 )
 from c10s_direct_zt_qx_weighting import (
     project_direct_zt_assigned_interval_s3_observations,
@@ -951,6 +952,19 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertGreater(nonidentified_run.value_truth.theta_t_truth, 0.0)
         self.assertFalse(nonidentified_run.attribution.no_direct_assignment_path)
         self.assertEqual(nonidentified_run.attribution.classification, "NOT_IDENTIFIED")
+
+
+class DirectZTValueClusterIndexPerformanceContractTests(unittest.TestCase):
+    def test_cluster_member_index_matches_reference_filter_and_is_sorted(self):
+        pairs = {("C2", "U4"), ("C1", "U3"), ("C1", "U1"), ("C2", "U2")}
+        optimized = _group_cluster_unit_members(pairs)
+        reference = {
+            cluster_id: sorted(unit_id for c_id, unit_id in pairs if c_id == cluster_id)
+            for cluster_id in sorted({c_id for c_id, _ in pairs})
+        }
+        self.assertEqual(optimized, reference)
+        self.assertEqual(optimized, {"C1": ["U1", "U3"], "C2": ["U2", "U4"]})
+
 
 if __name__ == "__main__":
     unittest.main()

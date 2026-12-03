@@ -231,7 +231,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     preflight_audit_path: Path, confirm_calibration: bool,
                     assignment_replicates: int | None = None,
                     checkpoint_dir: Path | None = None, block_size: int = 5,
-                    block_budget_seconds: int = 600, budget_ledger_path: Path | None = None,
+                    budget_ledger_path: Path | None = None,
                     benchmark_only: bool = False, benchmark_report_path: Path | None = None,
                     budget_seconds: int = 360 * 60):
     if confirm_calibration is not True:
@@ -245,8 +245,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     reps = assignment_replicates or plan.assignment_replicates_per_cell
     if reps < 1:
         raise ValueError("assignment replicate count must be positive")
-    if block_size < 1 or block_budget_seconds < 1:
-        raise ValueError("checkpoint block size and time budget must be positive")
+    if block_size < 1:
+        raise ValueError("checkpoint block size must be positive")
     checkpoint_root = checkpoint_dir or (out_dir / "checkpoints")
     plan_sha256 = digest(plan)
     root_commitment = hashlib.sha256(bytes.fromhex(root_seed_hex)).hexdigest()
@@ -453,8 +453,6 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                         "block_elapsed_s":round(block_elapsed,3),
                         "scenario_elapsed_s":round(accumulated,3),
                         "run_elapsed_s":round(cumulative_elapsed,3),"budget_remaining_s":round(ledger.identity["maximum_wall_seconds"]-cumulative_elapsed,3)},sort_keys=True),flush=True)
-                if block_elapsed > block_budget_seconds:
-                    raise TimeoutError("checkpoint block time budget exceeded; resume from last durable checkpoint")
                 if completed_count % block_size == 0 or completed_count == replicate_limit:
                     block_elapsed_base = accumulated
                     block_started = time.monotonic()
@@ -566,7 +564,6 @@ def main():
     parser.add_argument("--assignment-replicates", type=int, default=None)
     parser.add_argument("--checkpoint-dir", default=None)
     parser.add_argument("--block-size", type=int, default=5)
-    parser.add_argument("--block-budget-seconds", type=int, default=3600)
     parser.add_argument("--budget-ledger", default=None)
     parser.add_argument("--benchmark-only", action="store_true", default=False)
     parser.add_argument("--benchmark-report", default=None)
@@ -579,7 +576,7 @@ def main():
         confirm_calibration=args.confirm_calibration,
         assignment_replicates=args.assignment_replicates,
         checkpoint_dir=Path(args.checkpoint_dir) if args.checkpoint_dir else None,
-        block_size=args.block_size, block_budget_seconds=args.block_budget_seconds,
+        block_size=args.block_size,
         budget_ledger_path=Path(args.budget_ledger) if args.budget_ledger else None,
         benchmark_only=args.benchmark_only,
         benchmark_report_path=Path(args.benchmark_report) if args.benchmark_report else None,

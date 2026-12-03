@@ -630,6 +630,16 @@ def _apply_direct_zt_composite_rules(
     return tuple(normalized)
 
 
+def _group_cluster_unit_members(cluster_unit_pairs):
+    """Index service units by interference cluster in one deterministic pass."""
+    members_by_cluster = {}
+    for cluster_id, unit_id in cluster_unit_pairs:
+        members_by_cluster.setdefault(cluster_id, []).append(unit_id)
+    for members in members_by_cluster.values():
+        members.sort()
+    return members_by_cluster
+
+
 def generate_direct_zt_event_history_potentials(
     world: SyntheticWorldBundle,
     config: FunctionalHistoryDGPConfig,
@@ -698,8 +708,10 @@ def generate_direct_zt_event_history_potentials(
 
     # A shared deployment slot is one cluster-level resource: all members share
     # the same claim attempt and package installation/configuration/activation.
-    for cluster_id in sorted({item[0] for item in cluster_unit_pairs}):
-        members = sorted(unit_id for c_id, unit_id in cluster_unit_pairs if c_id == cluster_id)
+    # Index once; filtering the full pair set once per cluster was O(C*N).
+    members_by_cluster = _group_cluster_unit_members(cluster_unit_pairs)
+    for cluster_id in sorted(members_by_cluster):
+        members = members_by_cluster[cluster_id]
         fingerprints = {common_r_fingerprint_by_cluster_unit[(cluster_id, unit_id)] for unit_id in members}
         if len(fingerprints) != 1:
             raise ContractError("members sharing one deployment opportunity must share one R_common stream identity")
