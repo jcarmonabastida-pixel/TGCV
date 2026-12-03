@@ -3,7 +3,7 @@ from pathlib import Path
 from math import isfinite, fsum, sqrt
 from c10s_direct_zt_confirmatory_persistence import canonical_bytes, atomic_write
 
-def seal_evaluator(path, worlds, truth, observed_package):
+def evaluator_payload(worlds, truth, observed_package):
     expected=tuple(w.dgp_id for w in worlds)
     if tuple(t["dgp_id"] for t in truth)!=expected:
         raise ValueError("evaluator world inventory mismatch")
@@ -27,8 +27,20 @@ def seal_evaluator(path, worlds, truth, observed_package):
             "sign_recovery":None if t["theta_truth"]==0 else fsum(
                 by_id[a]["observed"]["estimate"]*t["theta_truth"]>0 for a in w.assignment_ids)/len(errors)})
     payload=canonical_bytes({"truth":truth,"diagnostics":diagnostics})
+    return payload
+
+def seal_evaluator(path, worlds, truth, observed_package):
+    payload=evaluator_payload(worlds,truth,observed_package)
     atomic_write(Path(path),payload)
     return payload
+
+def audit_evaluator(path, worlds, observed_package):
+    import json
+    raw=Path(path).read_bytes()
+    data=json.loads(raw)
+    if raw!=evaluator_payload(worlds,data['truth'],observed_package):
+        raise ValueError('persisted evaluator mismatch')
+    return raw
 
 def verify_evaluator_replay(primary,replay):
     a,b=Path(primary).read_bytes(),Path(replay).read_bytes()
