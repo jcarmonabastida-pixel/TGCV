@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.43  
+**Version:** 3.44  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -730,3 +730,10 @@ Tras revisión visual en escritorio y móvil se aprueba la ilustración conceptu
 
 ### v3.43 — 2026-12-03
 - Consolida ilustración conceptual y composición responsive aprobadas de ¿Por qué TGCV?.
+
+## 27.28 Iconografía de los cuatro conceptos (2026-12-03)
+
+Dirección gráfica aprobada: cuatro iconos SVG vectoriales reutilizables, transparentes, de trazo uniforme y geometría común, basados en los bocetos aprobados: red de elementos y contexto (Pensamiento sistémico), módulos isométricos integrados (Ingeniería de sistemas), ramificación hacia nuevas posibilidades (Inteligencia transformacional), alternativas convergentes hacia una construcción (Construcción de valor). Azul petróleo #176B78 y acentos terracota #9C542F en los dos últimos motivos; no depender del color para transmitir significado. Icono encima del nombre, igual peso visual, cuatro columnas y separadores verticales cortos en escritorio, composición vertical alineada a la izquierda sin separadores en móvil. Mantener superficie compartida, sin tarjetas ni fondos individuales, categorías y copy aprobados, enlace final textual. Aplicar gris #59636B a descripciones, pendiente de consolidación transversal. Iconos redundantes con títulos, ocultos a tecnologías de asistencia. Dimensiones concretas y composición final pendientes de validación visual y responsive. No representan evidencia experimental ni garantizan valor.
+
+### v3.44 — 2026-12-03
+- Registra dirección iconográfica aprobada y criterios de integración de los cuatro conceptos.
