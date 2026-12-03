@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.5  
+**Versión:** 4.6  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1559,3 +1559,17 @@ This is a technical direction for the next implementation-preparation step. It d
 - Requires pinned no-install/no-git scaffolding in the existing worktree; directory and command remain subject to review.
 - Distinguishes declared compatibility from an actual integration/build test. No project creation or implementation is implied.
 - Synchronises Information Architecture v7.5, Content Blueprint v8.6 and Home Experience v3.29.
+
+### 27.21 Implementation status — Astro scaffold and Starlight declaration (2026-12-03)
+
+The official `create-astro@5.3.3` generator has successfully created the official `minimal` starter inside the existing repository worktree at `web/`. The reviewed command used `--no-install --no-git`, so the scaffold did not install dependencies or create a nested Git repository. The generated structure includes the Astro configuration, package manifest, source page and starter support files.
+
+The local `web/package.json` was then explicitly set to exact dependency versions: `astro@7.4.14`, `@astrojs/starlight@0.43.2` and `@astrojs/markdown-remark@7.3.0`. The Node engine requirement remains `>=22.23.4`. The local `web/astro.config.mjs` now imports Starlight and declares it as an Astro integration with the title `TGCV`.
+
+**Status boundary:** the project scaffold and the two local configuration-file edits have been completed and inspected. Dependencies have **not** been installed; no lockfile, content collection configuration, integration run or production build has yet been verified. Therefore, the Starlight integration is declared in configuration but is not yet installation-, content-configuration- or build-verified. This state does not imply that the site routes, visual components or publication experience have been implemented.
+
+### v4.6 — 2026-12-03
+- Records successful creation of the official Astro `minimal` scaffold in the existing `web/` directory using pinned `create-astro@5.3.3` with `--no-install --no-git`.
+- Records exact local dependency declarations for Astro 7.4.14, Starlight 0.43.2 and `@astrojs/markdown-remark` 7.3.0, plus the Starlight integration declaration in `astro.config.mjs`.
+- Distinguishes completed scaffolding/config-file edits from pending dependency installation, content collection configuration, integration verification and build verification. No route, design-system or publication implementation is implied.
+- Synchronises Information Architecture v7.6, Home Experience v3.30 and Content Blueprint v8.7.
