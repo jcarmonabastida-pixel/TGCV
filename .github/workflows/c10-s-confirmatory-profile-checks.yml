@@ -41,7 +41,7 @@ jobs:
       - name: Candidate entry and provenance gates
         run: |
           git status --porcelain --untracked-files=all
-          python -m unittest -v test_c10s_direct_zt_confirmatory_entry
+          python -m unittest -v test_c10s_direct_zt_confirmatory_entry test_c10s_direct_zt_confirmatory_authorization
       - name: Seal technical candidate inventory
         run: |
           python - <<'PY'
