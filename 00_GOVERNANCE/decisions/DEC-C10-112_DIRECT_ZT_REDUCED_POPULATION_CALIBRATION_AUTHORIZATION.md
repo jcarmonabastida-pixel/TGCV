@@ -125,6 +125,15 @@ Even if the reduced calibration and exact replay complete and agree:
 - It does not alter C09 or any other scientific status.
 - It does not support general, predictive, universal or real-world value claims.
 
+## 9. Initial reduced-design read-only validation status
+
+A first read-only GitHub Actions preflight was run automatically on research candidate `ed8822e8329e594d611d61c021fea4624a9a2b36` (run `47150060934`). The preflight audit itself completed with `disposition=PASS` and all nine dispatch gates marked PASS. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments, imported zero historical records, and generated neither assignments nor potential outcomes.
+
+For N=744, the audit verified 186 four-unit interference clusters, effective cluster count approximately 186, balanced factorial q_X mass 0.25 in each cell, and a 95% Hoeffding radius of 0.3983233384.
+
+The enclosing workflow then failed at its wrapper assertion because the committed workflow still contains stale 7,400-record identity assertions and labels. The equivalence/contract test step was skipped; no calibration or replay step ran. This is a workflow-reconciliation failure, not a scientific or calibration result. The workflow file update was not completed, so the candidate remains unvalidated and must not be dispatched.
+
+
 ## 8. Approval and operative status
 
 This document remains:
