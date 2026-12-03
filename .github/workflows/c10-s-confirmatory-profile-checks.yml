@@ -25,4 +25,4 @@ jobs:
       - name: Compile candidate modules
         run: python -m py_compile c10s_direct_zt_confirmatory_design.py c10s_direct_zt_confirmatory_profiles.py test_c10s_direct_zt_confirmatory_profiles.py
       - name: Baseline-only contract checks
-        run: python -m unittest -v test_c10s_direct_zt_confirmatory_profiles test_c10s_direct_zt_confirmatory_aggregation
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_profiles test_c10s_direct_zt_confirmatory_aggregation test_c10s_direct_zt_confirmatory_phase test_c10s_direct_zt_end_to_end
