@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.4  
+**Version:** 4.5  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -984,7 +984,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.5. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.6. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -995,7 +995,7 @@ This is an information/content architecture decision. It does not itself authori
 
 **Required sequence:**
 1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Use the Astrowind Hero component.
-2. **Why TGCV?** Retain the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
+2. **Why TGCV?** Retain the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Present it as a restrained editorial text block, not cards: give the first paragraph stronger typographic emphasis, keep the other two as supporting text, use a contained left-aligned column with generous whitespace, and adapt to one readable column on mobile. Do not add icons, decorative diagrams, buttons or extra explanatory copy. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
 3. **Ecosystem concepts:** present the four concise definitions as a compact four-card grid, in Spanish on the Spanish page and English on the English page:
    - pensamiento sistémico / systems thinking — a perspective for understanding systems, boundaries, relations and context;
    - ingeniería de sistemas / systems engineering — an established engineering discipline and practice;
@@ -1160,3 +1160,7 @@ Next content-design sequence:
 
 ### v4.4 — 2026-12-03
 - Aligns the Home specification reference to Experience v2.5 and specifies the TGCV logo as the sole brand identifier in the bilingual Hero, without a repeated expanded-name text line.
+
+
+### v4.5 — 2026-12-03
+- Aligns the Home Experience reference to v2.6 and specifies the restrained editorial presentation of the three-paragraph Why TGCV section, without changing its approved copy.
