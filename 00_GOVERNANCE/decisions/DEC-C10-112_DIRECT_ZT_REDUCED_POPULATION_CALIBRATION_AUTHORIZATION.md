@@ -3,8 +3,8 @@
 **Decision ID:** DEC-C10-112  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** DRAFT — NOT AUTHORIZED  
-**Authority:** Preparation record only. No assignment generation, potential-outcome generation, calibration, replay or workflow dispatch is authorized by this draft.
+**Status:** READY FOR EXPLICIT USER APPROVAL — NOT AUTHORIZED  
+**Authority:** Approval-ready proposal only. No assignment generation, potential-outcome generation, calibration, replay or workflow dispatch is authorized until explicit user approval is recorded and the status is changed to ACCEPTED.
 
 ## 1. Purpose and relationship to prior decisions
 
