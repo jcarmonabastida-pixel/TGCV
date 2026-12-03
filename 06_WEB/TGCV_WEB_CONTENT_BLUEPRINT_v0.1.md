@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.7
+**Version:** 7.8
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.3; Information Architecture v6.6. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.4; Information Architecture v6.7. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1205,3 +1205,11 @@ These are design and content-planning decisions only. They do not authorise impl
 - Confirms that Contact is an action within Conecta / Connect, with the form at the end of that page and the existing operational, privacy, security and response-readiness gates unchanged.
 - Specifies a lightly tinted neutral surface for the four Home concepts, distinct from the white/page background and without white card fills, borders, pronounced shadows or icons; desktop and mobile use the same surface treatment.
 - Synchronises active references to Home Experience v3.17, Home Copy v2.14, Information Architecture v6.6 and Web Master Brief v3.3.
+
+
+### v7.8 — 2026-12-03
+- Records the page-wide Home CTA presentation rule: every call to action is a text link, never a button or button-like control.
+- Covers the Hero primary action, the four-concept section link and all five **Descubre TGCV / Discover TGCV** invitation links; any future Home CTA is subject to the same rule.
+- Specifies a restrained link colour that clearly distinguishes CTAs from body text, without button fills, borders, shadows, pill shapes or button-like containers. The treatment is consistent on desktop and mobile.
+- Preserves the exact bilingual visitor-facing wording in Home Copy v2.14; this is a presentation decision only.
+- Synchronises active references to Home Experience v3.18, Information Architecture v6.7 and Web Master Brief v3.4. No implementation is implied.
