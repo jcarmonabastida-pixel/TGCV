@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.5
+**Version:** 7.6
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.1; Information Architecture v6.4. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.2; Information Architecture v6.5. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -909,7 +909,7 @@ Recheck current versions, exact filenames, internal consistency, terminology and
 | Footer area | Destination / content | Publication condition |
 |---|---|---|
 | **TGCV identity / Identidad TGCV** | TGCV logo and concise approved programme descriptor | Use the approved identity and descriptor; do not add a second promotional block or imply an institutional structure that does not exist. |
-| **Discover TGCV / Descubre TGCV** | Five primary destinations and quick **Contact / Contacto** link | Spanish group label is **Descubre TGCV**, not **Explora TGCV**. Contact remains planned; do not imply that its page or monitored communication channel is live. |
+| **Discover TGCV / Descubre TGCV** | Five primary destinations only | Spanish group label is **Descubre TGCV**, not **Explora TGCV**. Contacto / Contact is integrated as an action within Conecta / Connect and is not a separate footer destination. |
 | **Legal** | **Terms of Use / Términos de uso** | Site-use conditions, scope and responsibilities; draft only until reviewed against the actual site and services. |
 | **Legal** | **Privacy Policy / Política de privacidad** | Actual data controller/contact details, purposes, legal bases, recipients/processors, retention and rights, as applicable; do not invent details. |
 | **Legal** | **Cookie Policy / Política de cookies** | Actual cookies/trackers and consent behaviour, based on a verified technical audit; do not publish generic claims about cookies. |
@@ -1006,10 +1006,10 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.14; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.16; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
-The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
+The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contact is an action integrated within Conecta, not a separate footer destination. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
 
@@ -1046,7 +1046,7 @@ Approved proper names remain unchanged in both languages. In particular, TGCV Fu
 
 ### 20.6 Connect content model
 
-Connect presents genuine ways to join or contribute to the programme and provides a direct contact form as the target experience. The form must not be activated until its monitored destination, processing, privacy, security and response process are real. The global footer retains a quick Contact link. No provisional email, placeholder form or fictitious community is permitted.
+Connect presents genuine ways to join or contribute to the programme and integrates the contact action and form at the end of the page, after the participation and collaboration information. Contact is not a separate primary-navigation or footer destination. The form must not be activated until its monitored destination, processing responsibilities, privacy information, secure handling and response process are real. No provisional email, placeholder form or fictitious community is permitted.
 
 ### 20.7 Archive and reuse
 
@@ -1193,3 +1193,8 @@ These are design and content-planning decisions only. They do not authorise impl
 ### v7.5 — 2026-12-03
 - Confirms that the five Home destination-invitation CTAs are discreet text links on both desktop and mobile, with no button or button-like styling.
 - Preserves the desktop 3 + 2 layout and mobile single-column whitespace-only layout, and synchronises the active Home Experience reference to v3.15, Information Architecture to v6.4 and Web Master Brief to v3.1.
+
+### v7.6 — 2026-12-03
+- Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate quick Contact link from the footer.
+- Specifies the contact form at the end of Conecta, after participation and collaboration information, with activation gated by monitored receipt, processing, privacy, security and response readiness.
+- Synchronises active references to Home Experience v3.16, Information Architecture v6.5 and Web Master Brief v3.2.
