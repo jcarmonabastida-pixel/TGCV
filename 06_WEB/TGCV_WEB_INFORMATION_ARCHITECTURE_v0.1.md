@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 5.1  
+**Version:** 5.2  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -993,7 +993,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.2. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.3. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1014,7 +1014,7 @@ This is an information/content architecture decision. It does not itself authori
    - construcción de valor / value construction — an applied complementary framework, not a proven causal consequence of TGCV.
    Explain their different natures; do not present them as four equivalent disciplines or departments.
 4. **New possibilities — synthetic experiment preview:** give the guided experience visual prominence and follow the four-step visitor sequence in §29.3.1. Publish the preview once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
-5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent compact cards with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. Do not group them under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
+5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent compact cards with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. For the desktop composition, use a balanced **three-plus-two (3 + 2) layout**. Give all five cards equal visual weight; centre or otherwise balance the second row so it does not read as secondary. Use a soft background and moderate contrast to distinguish this block from the four concept cards, while keeping it visually lighter than the synthetic demonstrator. Do not use icons, illustrations or individual buttons/CTAs. Balance card heights through consistent padding and spacing without forcing identical heights or line counts. Do not group the five areas under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
 6. **Five action invitations — “Descubre TGCV” / “Discover TGCV”:** introduce five brief visual destination blocks under this section heading, each stating what visitors will find or be able to do there; do not duplicate the navigation menu. The heading must not reuse “Explora / Explore”, which remains the first navigation destination. Give all five blocks equal visual weight; a three-plus-two desktop arrangement and a single mobile column are appropriate. Use no icons or illustrations.
 7. **Global footer:** use the four-area structure in Section 26: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. Apply the responsive layout and publication gates defined there.
 
@@ -1210,3 +1210,9 @@ Next design and implementation-preparation sequence:
 - Requires shared TGCV identity and visual conventions across both template families, with implementation based on inspection and adaptation of existing components rather than unnecessary bespoke rebuilding.
 - Records progressive visual revelation as the preferred synthetic-demonstrator direction, with a proportional-complexity guardrail and a static sequence as an acceptable fallback.
 - Reorders the next design work: close desktop composition, review mobile reflow, then map the Experience to actual template components. No implementation or demonstrator availability is implied.
+
+
+### v5.2 — 2026-12-03
+- Synchronises the active Home Experience reference to v3.3.
+- Closes the desktop composition for the five Home opportunity areas: balanced 3 + 2 layout, equal visual weight, soft background and moderate contrast, no icons/illustrations or individual CTAs, and naturally balanced rather than forced-identical card heights.
+- Retains the five independent exploratory areas, non-exclusivity clarification and all evidence/application-fit boundaries. The synthetic demonstrator's guided, predefined intervention and readiness/fidelity requirements remain unchanged.
