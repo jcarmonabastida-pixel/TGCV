@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.8  
+**Version:** 4.9  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -903,9 +903,16 @@ The page is an orientation layer, not a substitute for Research's scientific acc
 
 ### 26.1 Footer information groups
 
-- **Explore TGCV:** links to the principal website destinations, including **Contact**. Contact remains a planned destination and Home invitation; its page/channel must not be represented as operational until a real monitored channel exists.
-- **Legal:** **Terms of Use**, **Privacy Policy** and **Cookie Policy**. These are separate policy documents, not content licences. Their publication depends on the actual website functionality, data processing, hosting, analytics and cookie use.
-- **Open Research & Software:** **Research Content License**, **Software Licenses** and **Third-Party Licenses & Attributions**. These destinations explain the licence applicable to specific assets or repositories; they do not imply that every research asset or software component is openly licensed.
+The global footer uses four distinct areas in both language versions:
+
+1. **Identidad TGCV / TGCV identity:** the TGCV logo and the concise approved programme descriptor. This area establishes identity without repeating the Home Hero or adding promotional copy.
+2. **Descubre TGCV / Discover TGCV:** links to the five primary destinations (**Explora, Investiga, Aprende, Experimenta, Conecta** / **Explore, Investigate, Learn, Experiment, Connect**) and the quick **Contacto / Contact** link. Use **Descubre TGCV**, not **Explora TGCV**, as the Spanish group label; this avoids confusion with the first navigation destination.
+3. **Legal:** **Términos de uso / Terms of Use**, **Política de privacidad / Privacy Policy** and **Política de cookies / Cookie Policy**. These are separate policy documents, not content licences.
+4. **Investigación abierta y software / Open Research & Software:** **Licencia de contenidos de investigación / Research Content License**, **Licencias de software / Software Licenses** and **Licencias y atribuciones de terceros / Third-Party Licenses & Attributions**. These destinations explain the licence applicable to specific assets or repositories; they do not imply that every research asset or software component is openly licensed.
+
+### 26.1.1 Footer visual composition
+
+Use four areas with a restrained visual hierarchy. On desktop, arrange them as four columns and give the TGCV identity area more width than the link groups. On mobile, stack the four areas vertically. A subtle background distinction and clear, understated links are sufficient. Do not add decorative icons or social links for channels that have not been established.
 
 ### 26.2 Licence allocation principles
 
@@ -1005,7 +1012,7 @@ This is an information/content architecture decision. It does not itself authori
 4. **New possibilities — synthetic experiment preview:** give the guided experience visual prominence and follow the four-step visitor sequence in §29.3.1. Publish the preview once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
 5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent compact cards with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. Do not group them under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
 6. **Five action invitations — “Descubre TGCV” / “Discover TGCV”:** introduce five brief visual destination blocks under this section heading, each stating what visitors will find or be able to do there; do not duplicate the navigation menu. The heading must not reuse “Explora / Explore”, which remains the first navigation destination. Give all five blocks equal visual weight; a three-plus-two desktop arrangement and a single mobile column are appropriate. Use no icons or illustrations.
-7. **Global footer:** include the footer structure defined in Section 26 and retain the quick Contact link.
+7. **Global footer:** use the four-area structure in Section 26: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. Apply the responsive layout and publication gates defined there.
 
 ### 29.3.1 Home playground — intended visitor experience
 
@@ -1179,3 +1186,10 @@ Next content-design sequence:
 - Synchronises the active Home Experience reference to v2.9.
 - Names the five-destination Home invitation block **Descubre TGCV / Discover TGCV**, distinguishing its section heading from the **Explora / Explore** navigation destination.
 - Records equal visual weight and the restrained responsive layout for the five invitations.
+
+
+### v4.9 — 2026-12-03
+- Adopts a four-area global footer: TGCV identity; **Descubre TGCV / Discover TGCV**; Legal; and **Investigación abierta y software / Open Research & Software**.
+- Distinguishes the footer's **Descubre TGCV** label from the **Explora** primary navigation destination.
+- Defines a wider identity column plus three link areas on desktop, stacked areas on mobile, and a restrained visual treatment without decorative icons or unestablished social links.
+- Preserves all existing legal-policy, licence-adoption, third-party-rights and monitored-Contact publication gates.
