@@ -16,7 +16,10 @@ def _candidate_world_rows(identity, root, issuer_key):
     """Implementation for future reviewed runner; not a dispatch interface."""
     if identity not in world_inventory():
         raise ValueError("unknown world identity")
-    native=build_native_direct_zt_experiment_plan(n_units=N_UNITS,
+    yield from _world_rows(identity, root, issuer_key, N_UNITS, None)
+
+def _world_rows(identity, root, issuer_key, n_units, evaluator_sink):
+    native=build_native_direct_zt_experiment_plan(n_units=n_units,
         root_seed_hex=derive_seed(root,"WORLD",identity.dgp_id),
         issuer_hmac_key=issuer_key,dgp_replicate_id=identity.dgp_id)
     plan=apply_candidate_profile(native,identity.cell_id)
@@ -33,6 +36,11 @@ def _candidate_world_rows(identity, root, issuer_key):
         interference_cluster_id_by_unit=by_unit,target_radii=(0.05,))
     if experiment.attribution.classification=="NOT_IDENTIFIED":
         raise RuntimeError("scientific cell identification failed")
+    if evaluator_sink is not None:
+        evaluator_sink({"dgp_id":identity.dgp_id,"cell_id":identity.cell_id,
+            "theta_truth":experiment.value_truth.theta_t_truth,
+            "attribution":experiment.attribution.classification,
+            "parameterization_sha256":experiment.parameterization_manifest.parameterization_sha256})
     monitor=_monitor(experiment)
     for a,rep_id in enumerate(identity.assignment_ids):
         seed=derive_seed(root,"R_ASSIGN",rep_id)
