@@ -69,6 +69,41 @@ The row-level `roster_sha256` is emitted by the runner from `experiment.roster_b
 
 The payload report confirms the plan has the frozen 74-configuration shape (34 at N=16 and 10 at each larger N), with 100 replicates per configuration and the approved population sizes. The nine observed scenario labels are CENTRAL-REFERENCE and BOUNDARY-ADVERSE-CONTROLLER; they are named in the authorized plan's scenario selection policy. A complete source-level mapping from each `scenario_sha256` to its exact scenario definition and the corresponding population-plan cell is still required before the nine records can be counted as part of the 7,400.
 
+
+## 3B. Follow-up source-to-record provenance audit
+
+The original runner source at commit `1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c` resolves the apparent roster mismatch:
+
+- `run_direct_zt_potential_chain(scenario_plan)` constructs the scenario-specific experiment (runner lines 237–238).
+- The assignment randomization config takes `cluster_roster_sha256` from `experiment.roster_build.roster.cluster_roster_sha256` (lines 271–280).
+- The persisted row writes `roster_sha256` from that exact same object (lines 322–336).
+- The scenario-specific `cluster_by_unit` map is also built from that experiment roster (lines 244–248).
+
+Therefore the row-level roster hash is not intended to equal the preflight's population-level `cluster_roster_sha256` or `world_roster_sha256`. These are distinct provenance objects. The source-level dataflow is explicit, so the prior apparent mismatch is resolved as a comparison of different layers, not a demonstrated defect.
+
+For all nine records, an independent comparison against the same population's preflight audit confirms exact equality of:
+- `n_units`;
+- `cluster_count`;
+- `effective_cluster_count`;
+- `hoeffding_radius_95`.
+
+The row-level roster hash is also identical across both recovered scenarios at each population size, as expected from the runner's shared scenario-population roster construction. It changes across population sizes. This supports internal consistency but does not make it interchangeable with the source-world preflight roster hash.
+
+The frozen calibration plan's `sample_size_scenario_ids` explicitly includes both recovered scenario IDs: `DIRECT-ZT-CENTRAL-REFERENCE` and `DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER`. The old runner's scenario-selection code selects these IDs at larger population sizes; at N=16 it includes the full grid. Thus the recovered scenario labels are members of the declared sample-size scenario set.
+
+The runner persists `scenario_sha256` directly from the selected `DirectZTDGPScenarioSpec`; that specification's validator recomputes its digest from the scenario ID, factor, level, role, deployment config, trajectory config and design identity. The row similarly persists `parameterization_sha256` directly from the constructed experiment's `parameterization_manifest`. This establishes the source-code binding of both fields. However, an independent recomputation of all nine scenario digests and parameterization-manifest digests from the exact old source closure has not yet been performed. That remains the final record-level provenance check before counting the nine toward the 7,400.
+
+The optimized-commit read-only preflight was also re-run automatically after the diagnostic update:
+- Run `47013274427`, exact commit `8a4cdf6c377af02943b5dbc852246d4df99f63de`;
+- disposition `PASS`, elapsed 26.552 seconds;
+- plan digest unchanged: `6abbe996220e364e2ffe44a2ed8aba8bf0b0d90c648f50864b7014cadaafc204`;
+- `assignment_draws_generated=false`;
+- `potential_outcomes_generated=false`;
+- `confirmatory_execution_authorized=false`;
+- preflight artifact ZIP SHA-256: `d2b6414cf60318d8767cc37576ad6b7f6c5c4616ad9717db00ab8b9e3ea9fd99`.
+
+This is a fresh read-only preflight PASS only. It does not authorize or execute calibration.
+
 ## 4. Authorized-count interpretation
 
 DEC-C10-106 §9 authorizes exactly 74 configurations × 100 assignment replicates = 7,400 records. DEC-C10-107 §4 states that the proposed ten-record benchmark split was an implementation proposal, not an amendment to the frozen design. Benchmark records may be counted inside the 7,400 only when their exact configuration and identity mapping are demonstrated to be part of the DEC-C10-106 plan; they may never be added on top.
@@ -121,7 +156,7 @@ No push-triggered workflow on this branch is intended to generate assignments or
 
 ## 8. Required gates before any continuation
 
-1. Produce a read-only record-level audit of all nine recovered records against the frozen plan and seed/identity derivation.
+1. Independently recompute all nine scenario digests and parameterization-manifest digests from the exact historical source closure, and finish the row-level seed/identity audit. The roster dataflow and population-level count/radius bindings are now source-verified.
 2. Confirm uniqueness across all retained artifacts and account for each identity exactly once.
 3. Reconcile the nine records within the 7,400 ceiling only if the audit passes.
 4. Define a governed checkpoint migration or continuation mechanism that preserves old source hashes and binds all new work to the optimized source commit. If no safe migration is possible, classify the nine records as preserved historical partials and determine a compliant route under DEC-C10-107 without silently repeating them.
@@ -136,10 +171,11 @@ No push-triggered workflow on this branch is intended to generate assignments or
 partition_optimization_tests = PASS
 historical_nine_records = PRESERVED_PARTIAL / RECONCILIATION_PENDING
 historical_checkpoint_resume_on_optimized_commit = BLOCKED
-nine_records_counted_within_7400 = PENDING_RECORD_LEVEL_AUDIT
+nine_records_counted_within_7400 = PENDING_SCENARIO_AND_PARAMETERIZATION_DIGEST_RECOMPUTATION
 ten_record_benchmark_contract = INCOMPATIBLE_WITH_CURRENT_RECOVERY_STATE
 full_primary_plus_replay_runtime = NOT_ESTABLISHED
 DEC_C10_106_SECTION_6 = NOT_YET_CLOSED
+latest_read_only_preflight = PASS (run 47013274427)
 calibration_dispatch = NOT_AUTHORIZED
 confirmatory_execution = NOT_AUTHORIZED
 scientific_status_change = NOT_AUTHORIZED
