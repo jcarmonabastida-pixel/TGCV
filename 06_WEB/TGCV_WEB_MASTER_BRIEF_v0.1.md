@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.0  
+**Versión:** 5.1  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1691,3 +1691,20 @@ Esta decisión sustituye cualquier regla anterior de CTA exclusivamente textuale
 - Establece jerarquía principal/secundaria y adaptación responsive accesible.
 - Limita la excepción al Hero; el resto de CTA de Home continúa como enlaces de texto.
 - Sincroniza Information Architecture v8.0, Home Experience v3.34 y Content Blueprint v9.1. No implica implementación.
+
+
+## 27.26 Reglas editoriales finas en Home: pregunta y conceptos (2026-12-03)
+
+Se aprueban dos recursos gráficos discretos observados en el boceto de Home:
+
+- **Pregunta «¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?»**: incorporar una línea horizontal corta y fina inmediatamente debajo, como subrayado editorial que aporta énfasis y separa la pregunta del contenido posterior. No convertirla en una barra gruesa ni en un elemento ornamental dominante.
+- **Cuatro conceptos**: incorporar líneas verticales cortas y finas entre agrupaciones adyacentes cuando la composición las presente en paralelo. Deben ayudar a distinguir los conceptos sin encerrarlos, crear tarjetas ni competir con los títulos y descripciones.
+
+Estas reglas concretan el uso de separadores editoriales funcionales y constituyen una excepción específica a la indicación anterior de no usar líneas internas entre las cuatro agrupaciones. No se generalizan a otras secciones. En móvil, no forzar separadores verticales si el contenido se apila; preservar la lectura mediante espacio y jerarquía, salvo que una adaptación equivalente resulte claramente legible.
+
+Mantener el trazo, longitud, contraste y espaciado discretos y coherentes con la paleta aprobada. Los separadores no deben depender del color para transmitir significado. Especificación visual únicamente: no implica implementación ni modifica copy, arquitectura, orden de contenido o estatus de evidencia.
+
+### v5.1 — 2026-12-03
+- Incorpora el subrayado editorial bajo la segunda pregunta de Home y los separadores verticales cortos entre conceptos en composiciones paralelas.
+- Declara explícitamente la excepción limitada a la regla previa que descartaba líneas internas entre conceptos y evita trasladar el recurso a otras secciones.
+- Establece adaptación móvil sin separadores verticales forzados; no implica implementación.
