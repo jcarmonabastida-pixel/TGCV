@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.4  
+**Versión:** 5.5  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1753,3 +1753,12 @@ Sincronización: Home Experience v3.38 y Web Master Brief v5.4.
 - Aprueba el desarrollo local de la estructura visual y editorial antes de completar C10-S Direct ZT.
 - Difiere la integración experimental y su publicación hasta disponer de evidencia revisada y trazable.
 - Mantiene las decisiones de diseño y los límites científicos existentes.
+
+## 27.29 Cabecera de navegación general (2026-12-03)
+
+Cabecera global compartida por páginas de descubrimiento y contenidos Astro/Starlight. En escritorio, identidad compacta con wordmark continuo TGCV bicolor IBM Plex Sans, separador vertical fino y nombre completo en dos líneas; navegación Explora / Investiga / Aprende / Experimenta / Conecta y selector ES / EN. Aprende conserva su destino principal y un control desplegable independiente, accesible mediante teclado y pulsación (no solo hover), con Fundamentos, Cursos y guías y Lecturas. En móvil se prioriza visualmente el wordmark, manteniendo el nombre completo accesible, selector de idioma y control de menú accesible. Cabecera inicialmente no fija, ligera, sin sombras, CTA promocionales ni decoración. Mantener la identidad completa del Hero hasta revisar la posible redundancia en la composición integral. Los destinos y el cambio efectivo de idioma quedan pendientes de implementación; no simular su funcionamiento ni inventar rutas. Validar adaptación responsive, foco, teclado y legibilidad antes de publicación. Para las llamadas a la acción se conserva el infinitivo y para los nombres de navegación e invitaciones editoriales el imperativo. No modifica copy, arquitectura de destinos ni requisitos de publicación.
+
+Sincronización: Web Master Brief v5.5, Information Architecture v8.2 y Home Experience v3.39.
+
+### v5.5 — 2026-12-03
+- Aprueba composición, comportamiento responsive y accesibilidad de la cabecera global; conserva identidad del Hero hasta revisión integral.
