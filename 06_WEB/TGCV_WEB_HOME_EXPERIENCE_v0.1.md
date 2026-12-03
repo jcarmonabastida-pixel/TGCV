@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.45  
+**Version:** 3.46  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -744,3 +744,10 @@ Tras compilación local satisfactoria y revisión de capturas de escritorio y m�
 
 ### v3.45 — 2026-12-03
 - Consolida composición e iconografía aprobadas de los cuatro conceptos tras revisión visual.
+
+## 27.30 Dirección visual aprobada y refinamiento experimental diferido (2026-12-04)
+
+Tras revisión de capturas de escritorio, el usuario aprueba mantener la maqueta estructural local de ¿Qué nuevas posibilidades pueden abrirse? sin refinamiento adicional por ahora. Conservar título e introducción alineados a la izquierda en escritorio, superficie diferenciada, representaciones comparables de igual peso visual, intervención intermedia con flecha discreta azul petróleo y segunda pregunta centrada con línea horizontal corta. El demostrador será protagonista gráfico, sin iconografía ni ilustración decorativa adicional. Mantener adaptación móvil prevista. No cerrar dimensiones de paneles, representación de intervención, interacción ni conclusión hasta disponer del experimento C10-S Direct ZT completado y revisado. El texto provisional bajo la segunda pregunta no queda aprobado como copy definitivo: deberá conectar constructivamente la experiencia con oportunidades de construcción de valor, preservando la distinción entre accesibilidad, ejecución, resultados favorables y valor, sin sobreafirmaciones. No introducir datos, controles o resultados ficticios. La maqueta sigue siendo de desarrollo, no publicable; se mantienen las condiciones de integración y publicación previamente establecidas. No se autoriza ejecución científica. Continuar el refinamiento de las restantes secciones de Home, comenzando por Ámbitos para descubrir oportunidades, sin esperar al experimento. La dirección visual está aprobada, no la implementación experimental definitiva.
+
+### v3.46 — 2026-12-04
+- Registra aprobación de dirección visual del demostrador y aplazamiento de su refinamiento definitivo sin bloquear el resto de Home.
