@@ -51,6 +51,18 @@ def verify_candidate_pins(repository,root,pins):
         raise PermissionError("candidate pin mismatch")
     return actual
 
+def _supervise_candidate(output,root,issuer,provenance,maximum_wall_seconds):
+    from c10s_direct_zt_confirmatory_supervisor import _supervise
+    import os
+    def command(name,path):
+        return [sys.executable,"-m","c10s_direct_zt_confirmatory_entry",
+            "--worker",name,str(path),root.hex(),issuer.hex(),
+            canonical_bytes(provenance).decode()]
+    return _supervise(output=output,phase_command=command,
+        cwd=Path(__file__).resolve().parent,env=os.environ.copy(),
+        maximum_wall_seconds=maximum_wall_seconds,
+        phase_audit=lambda path,name:audit_candidate_phase(path,name,provenance,root))
+
 def run_confirmatory(*args,**kwargs):
     raise PermissionError("No accepted confirmatory decision or dispatch authorization")
 
