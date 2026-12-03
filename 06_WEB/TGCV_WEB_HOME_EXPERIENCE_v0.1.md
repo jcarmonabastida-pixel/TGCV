@@ -230,10 +230,10 @@ The desktop composition is the current design-review baseline. It is a visual di
 The desktop composition is not to be compressed mechanically for mobile. Mobile must preserve the same hierarchy and narrative while reflowing to one readable column where appropriate, avoiding horizontal scrolling and retaining usable spacing, type sizes and interaction targets. Detailed mobile composition remains the next design-review stage after the desktop direction is closed.
 
 **Astro template handoff**
-The intended implementation uses Astrowind as the common base for Home and the five concise action-oriented landing pages, and Starlight for long-form detail and reading pages. The Experience specification defines the desired visitor experience; it does not require rebuilding either template from scratch.
+The intended implementation is **one Astro project**, not two separate websites or independently maintained front ends. Within that project, use one shared TGCV design system and two presentation families: **AstroWind-based discovery pages** for Home and the five concise action-oriented landing pages; and **Starlight-based in-depth pages** for long-form detail, research, concepts, guides, publications and laboratory usage. AstroWind and Starlight are presentation foundations integrated into the same site, not separate identities or separate products. The Experience specification defines the desired visitor experience; it does not require rebuilding either foundation from scratch.
 - First map existing template capabilities (Hero, navigation, footer, grids, typography, responsive breakpoints and Markdown rendering) against the approved experience.
 - Adapt existing components before creating bespoke ones. Create reusable TGCV components only where the template does not express the approved design adequately.
-- Share identity, typography, colour tokens, navigation behaviour, spacing principles and footer treatment across both template families so the transition from an Astrowind landing page to an Starlight detail page feels like one TGCV website.
+- Maintain a single shared TGCV design system across both presentation families: logo and identity, typography, colour tokens, navigation and route behaviour, spacing, responsive rules, accessibility conventions, reusable components and global footer. A visitor moving from an AstroWind discovery page to a Starlight in-depth page must experience one continuous TGCV website.
 - Reuse common card and content components where practical; do not duplicate five landing-page implementations.
 - Keep content separate from presentation wherever the templates support Markdown or structured content.
 - Do not begin detailed implementation estimates or claim technical simplicity until the actual template versions, dependencies and component structure have been inspected.
@@ -368,4 +368,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 
 
 ### v3.6 — 2026-12-03
-- Standardises the detail-page framework name as **Starlight** throughout this specification. The intended architecture remains one Astro project with AstroWind-based discovery pages and Starlight-based long-form pages, sharing TGCV identity and components; no design or implementation decision is otherwise changed.
+- Standardises the detail-page framework name as **Starlight** throughout this specification.
+
+### v3.7 — 2026-12-03
+- Makes the implementation architecture explicit: one Astro project, one shared TGCV design system and two presentation families—AstroWind-based discovery pages and Starlight-based in-depth pages.
+- Clarifies that AstroWind and Starlight are integrated presentation foundations, not separate websites, identities or independently maintained front ends.
+- Defines the shared design-system scope across identity, typography, colour tokens, navigation/routes, spacing, responsive rules, accessibility conventions, reusable components and global footer. No production implementation is implied.
