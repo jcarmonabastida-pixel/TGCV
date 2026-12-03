@@ -516,25 +516,35 @@ def run_direct_zt_potential_chain(
     )
     # Trajectory, deployment, EventHistory and value are scenario-dependent.
     # Only invariant source/roster/accessibility/structural/Reach layers are reused.
-    trajectories = {}
-    for unit_id in sorted(unit_ids):
-        cluster_id = unit_to_cluster[unit_id]
-        for z_t in (0, 1):
-            target = plan.target_state_by_unit[unit_id]
-            reach_key = (cluster_id, unit_id, z_t, target)
-            key = build_direct_zt_potential_key(
-                design=design, cluster_roster=roster_build.roster,
-                interference_cluster_id=cluster_id, service_unit_id=unit_id,
-                z_t=z_t, target_state=target,
-                common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
-            )
-            trajectories[reach_key] = evaluate_direct_zt_trajectory(
-                key=key, reach_potential=reach[reach_key],
-                snapshot=post_snapshots[reach_key],
-                reach_config=plan.reach_config,
-                trajectory_config=plan.trajectory_config,
-                seed_commitment_sha256=plan.trajectory_seed_commitment_sha256,
-            )
+    trajectory_cache = (
+        prepared_cache.setdefault("__trajectory_cache__", {})
+        if prepared_cache is not None else {}
+    )
+    trajectory_cache_key = (
+        id(plan.trajectory_config), plan.trajectory_seed_commitment_sha256,
+    )
+    trajectories = trajectory_cache.get(trajectory_cache_key)
+    if trajectories is None:
+        trajectories = {}
+        for unit_id in sorted(unit_ids):
+            cluster_id = unit_to_cluster[unit_id]
+            for z_t in (0, 1):
+                target = plan.target_state_by_unit[unit_id]
+                reach_key = (cluster_id, unit_id, z_t, target)
+                key = build_direct_zt_potential_key(
+                    design=design, cluster_roster=roster_build.roster,
+                    interference_cluster_id=cluster_id, service_unit_id=unit_id,
+                    z_t=z_t, target_state=target,
+                    common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
+                )
+                trajectories[reach_key] = evaluate_direct_zt_trajectory(
+                    key=key, reach_potential=reach[reach_key],
+                    snapshot=post_snapshots[reach_key],
+                    reach_config=plan.reach_config,
+                    trajectory_config=plan.trajectory_config,
+                    seed_commitment_sha256=plan.trajectory_seed_commitment_sha256,
+                )
+        trajectory_cache[trajectory_cache_key] = trajectories
     deployment = {}
     for cluster_id, cluster in sorted(cluster_by_id.items()):
         members = cluster.member_service_unit_ids
