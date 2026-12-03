@@ -1,7 +1,7 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 5.7
+**Version:** 5.8
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
@@ -1003,10 +1003,10 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.7; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.9; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
-The new Home is shorter and more executive than the former specification. It contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations; and the global footer. The opportunity-area block includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
+The new Home is shorter and more executive than the former specification. It contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global footer. The opportunity-area block includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
 
@@ -1066,3 +1066,8 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 ### v5.7 — 2026-12-03
 - Synchronises the Home Experience and Information Architecture references to v2.8 and v4.7.
 - Records five independent, equally weighted Home opportunity-area cards, without higher-level groupings or an implied application-domain taxonomy, plus the approved non-exclusivity/overlap clarification. Home Copy v2.13 remains unchanged.
+
+
+### v5.8 — 2026-12-03
+- Synchronises the active Home Experience reference to v2.9.
+- Records **Descubre TGCV / Discover TGCV** as the heading for the five Home destination invitations, avoiding duplication with the **Explora / Explore** navigation label.
