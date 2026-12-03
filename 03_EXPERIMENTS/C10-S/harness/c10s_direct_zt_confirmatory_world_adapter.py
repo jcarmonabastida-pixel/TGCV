@@ -27,7 +27,7 @@ def _candidate_world_rows(identity, root, issuer_key):
             plan.initial_functional_state_by_unit[u].admission_behavior) for u in qx})
     experiment=run_direct_zt_potential_chain(plan)
     roster=experiment.roster_build.roster
-    clusters=roster.clusters
+    clusters=tuple(sorted(roster.clusters,key=lambda c:c.interference_cluster_id))
     by_unit={u:c.interference_cluster_id for c in clusters for u in c.member_service_unit_ids}
     stats=build_direct_zt_statistical_preflight(q_x_mass_by_unit=qx,
         interference_cluster_id_by_unit=by_unit,target_radii=(0.05,))
