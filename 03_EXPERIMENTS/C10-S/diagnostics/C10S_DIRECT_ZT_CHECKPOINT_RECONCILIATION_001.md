@@ -45,11 +45,29 @@ The interrupted benchmark run `46934444309` durably retained nine one-replicate 
 The tenth proposed pilot cell, N=11,808 / BOUNDARY-ADVERSE-CONTROLLER, produced no durable assignment record. It must not be represented as completed.
 
 The nine checkpoints are partial: each configuration requires 100 assignment replicates. The old run's checkpoint bundle binds:
-- plan SHA-256: `6abbe996220e364e2ffe44a2ed8aba8bf0b0d90c648f64b7014cadaafc204`
+- plan SHA-256: `6abbe996220e364e2ffe44a2ed8aba8bf0b0d90c648f50864b7014cadaafc204`
 - preflight audit SHA-256: `2e949e4789c5c80a03a88eadd030e6469ab841981ea6ecb681139a7d58a887f0`
 - source-closure SHA-256: `59d9c5747e4e7bf82813106f1b0c26bd09878f540c9c34e632cd4eb08b2d8d27`
 
-The checkpoint and payload artifacts from run `46934444309` remain the immutable recovery sources. They must be preserved unchanged.
+The checkpoint and payload artifacts from run `46934444309` remain the immutable recovery sources. Their downloaded ZIP hashes were independently recomputed and match the retained diagnostic: checkpoint/budget ZIP `26d406ec3253816ddcb5fc3c87cd64e55a0f2329a70b52ebd968323fc90f4e69`; payload ZIP `79a6e001b80facd1afe8199e6d944baed2fde6f3635a64bf76d2541ceca66f52`. All nine checkpoint JSON `checkpoint_sha256` values also recompute successfully using the checkpoint module's canonical sorted-key JSON digest. Each checkpoint contains exactly one row, `completed=false`, `last_block=1`, and the row ID is the deterministic contiguous prefix `...-00000`. Across all nine, plan, audit, source-closure and root-seed commitments are identical; the nine row-level assignment seed commitments are distinct.
+
+
+
+## 3A. Artifact-level integrity checks performed on 2026-12-03
+
+The checkpoint/budget ZIP and the payload ZIP were downloaded from the original run artifacts and inspected locally. Their SHA-256 values match the values recorded in the recovery diagnostic and the artifact metadata. The payload's embedded preflight report states:
+- `disposition=PASS`;
+- `assignment_draws_generated=false`;
+- `potential_outcomes_generated=false`;
+- `confirmatory_execution_authorized=false`;
+- `legacy_theta_a_bank_consumed=false`;
+- `seed_domains_unique=true`.
+
+The preflight plan digest is exactly `6abbe996220e364e2ffe44a2ed8aba8bf0b0d90c648f50864b7014cadaafc204), correcting the transcribed digest in the first version of this reconciliation note. The same digest is present in all nine checkpoints. All nine checkpoint self-digests validate; every checkpoint contains one durable row and is marked incomplete. The nine assignment IDs are unique and each is the first deterministic replicate index (`00000`) for its population/scenario checkpoint. The nine row-level assignment seed commitments are distinct, while the root-seed commitment is shared as expected for this calibration batch.
+
+The row-level `roster_sha256` is emitted by the runner from `experiment.roster_build.roster.cluster_roster_sha256`. The preflight report separately exposes `cluster_roster_sha256`, `world_roster_sha256`, `cluster_map_sha256` and `partition_sha256` for each population. These values are not interchangeable merely because their names are similar. The row-level roster digest is not equal to the preflight's population-level cluster-roster or world-roster digest in the nine examined cases. This is not yet evidence of corruption: the serialization and scope may differ between the source-world preflight and scenario-specific experiment roster. However, the binding between those layers must be demonstrated from the builder and experiment source before the roster/partition provenance gate can be marked PASS.
+
+The payload report confirms the plan has the frozen 74-configuration shape (34 at N=16 and 10 at each larger N), with 100 replicates per configuration and the approved population sizes. The nine observed scenario labels are CENTRAL-REFERENCE and BOUNDARY-ADVERSE-CONTROLLER; they are named in the authorized plan's scenario selection policy. A complete source-level mapping from each `scenario_sha256` to its exact scenario definition and the corresponding population-plan cell is still required before the nine records can be counted as part of the 7,400.
 
 ## 4. Authorized-count interpretation
 
