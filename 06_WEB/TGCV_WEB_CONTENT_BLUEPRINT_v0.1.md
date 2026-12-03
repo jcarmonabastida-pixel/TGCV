@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.6
+**Version:** 8.7
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v4.5; Information Architecture v7.5. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v4.6; Information Architecture v7.6. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -13,7 +13,7 @@
 
 ---
 
-> **Current editorial authority (2026-12-03):** Section 20 and the latest version record define the active page inventory and implementation allocation. Earlier sections and changelog entries preserve design history; where they conflict with the current Astro foundation or page-system allocation, the latest Section 20 decision supersedes them. Scientific, evidence, naming, licensing and publication constraints remain reusable.
+> **Current editorial authority (2026-12-03):** Section 20 and the latest version record define the active page inventory, implementation allocation and verified implementation-status boundary. Earlier sections and changelog entries preserve design history; where they conflict with the current Astro foundation or page-system allocation, the latest Section 20 decision supersedes them. Scientific, evidence, naming, licensing and publication constraints remain reusable.
 
 ## 0. Executive decision
 
@@ -1288,3 +1288,17 @@ The transition from the four Home concept groupings to the synthetic-demonstrato
 - Records `astro@7.4.14`, `@astrojs/starlight@0.43.2`, declared peer ranges and local Node.js compatibility.
 - Requires reviewed no-install/no-git scaffolding inside the existing worktree, followed by a separate integration/build test.
 - Aligns active Information Architecture v7.5 and Home Experience v3.29. No project creation or implementation is implied.
+
+
+## 20.14 Implementation status — Astro scaffold and Starlight declaration (2026-12-03)
+
+The implementation foundation has been created inside the existing repository worktree at `web/` using the official `create-astro@5.3.3` CLI with the `minimal` starter and the reviewed `--no-install --no-git` options. The generated starter files are present, including `src/pages/index.astro`, `astro.config.mjs` and `package.json`.
+
+The local package manifest now declares exact versions `astro@7.4.14`, `@astrojs/starlight@0.43.2` and `@astrojs/markdown-remark@7.3.0`. The Astro config imports Starlight and declares `starlight({ title: 'TGCV' })` as an integration.
+
+**Verified:** scaffold creation and inspection of the two edited configuration files. **Not yet verified:** dependency installation, lockfile generation, Starlight content collection configuration, development-server startup, integration behaviour or production build. The current state must not be described as a functioning integrated site, nor as implementation of the approved Home or other visitor-facing pages. The next technical step is to review and complete the Starlight content configuration and install/test the pinned dependency set before proceeding with page implementation.
+
+### v8.7 — 2026-12-03
+- Records successful minimal Astro scaffolding in `web/` and the exact dependency declarations plus Starlight integration declaration.
+- Distinguishes the completed scaffold/configuration edits from pending installation, content collection setup, integration and build verification.
+- Aligns parent references to Web Master Brief v4.6 and Information Architecture v7.6, and Home Experience v3.30. No page implementation or publication readiness is implied.
