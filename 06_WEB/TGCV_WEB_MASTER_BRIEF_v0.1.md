@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.6  
+**Versión:** 3.7  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1457,3 +1457,15 @@ The bilingual Home section **Cuatro conceptos que se complementan / Four complem
 - Approves the removal of the introductory sentence from the bilingual Home four-concept section, so the heading is followed directly by the four groupings.
 - Preserves the approved concept wording, categories, visual treatment and CTA; records the copy-density rationale before the synthetic experiment preview.
 - Synchronises Home Copy v2.15, Home Experience v3.20, Information Architecture v6.9 and Content Blueprint v8.0. No implementation or publication readiness is implied.
+
+
+### 27.13 Home synthetic-demonstrator — approved desktop composition (2026-12-03)
+
+The Home synthetic-demonstrator block uses a contained upper area for its existing heading and explanatory sentence, followed by a wide, visually dominant before/after comparison. On desktop, the comparison may use nearly the full main content width and must be clearly more expansive than the preceding editorial reading columns. Present **Before / Estado inicial** and **After / Nueva condición** side by side with equal visual weight and distinct internal surfaces within the demonstrator's subtly differentiated principal surface. Neither state may be presented as preferable or successful. Use generous transition spacing; do not add explanatory transition copy or a decorative divider. Where the representation is schematic, retain a visible clarification that it is illustrative and not experimental results.
+
+This is a design reference, not implementation approval. It does not choose the final asset/interaction format or imply experimental completion or publication readiness. Preserve all synthetic-experiment fidelity, traceability, scope and interpretation limits.
+
+### v3.7 — 2026-12-03
+- Records the approved desktop composition for the Home synthetic demonstrator: contained heading/explanation and a wide before/after comparison as the focal visual element.
+- Confirms equal visual weight for both states, separate internal comparison surfaces, generous transition spacing and no added transition copy or decorative divider.
+- Synchronises active references to Home Experience v3.21, Information Architecture v7.0 and Content Blueprint v8.1. No implementation or publication readiness is implied.
