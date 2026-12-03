@@ -126,10 +126,6 @@ Even if the reduced calibration and exact replay complete and agree:
 
 ## 9. Reduced-design implementation and read-only validation status
 
-The reduced implementation is committed on the research branch:
-
-## 9. Reduced-design implementation and read-only validation status
-
 The final research-branch candidate is pinned as follows:
 
 - Candidate commit: `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`
