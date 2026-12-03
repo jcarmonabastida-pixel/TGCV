@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.5  
+**Version:** 7.6  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.5  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.6  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1394,3 +1394,16 @@ The transition from the four-concept section to the Home synthetic-demonstrator 
 - Records `astro@7.4.14`, `@astrojs/starlight@0.43.2`, Starlight's peer ranges and local Node.js compatibility.
 - Requires reviewed no-install/no-git scaffolding inside the existing worktree, then a separate install/build integration test.
 - Synchronises Home Experience v3.29, Content Blueprint v8.6 and Web Master Brief v4.5. No creation or implementation is implied.
+
+### 29.4 Implementation status — Astro scaffold and Starlight declaration (2026-12-03)
+
+The Astro implementation foundation has now been scaffolded in the existing repository worktree at `web/` using the official `create-astro@5.3.3` CLI and its `minimal` starter. The command used `--no-install --no-git`; no dependencies were installed and no nested Git repository was created.
+
+The local package manifest declares exact versions `astro@7.4.14`, `@astrojs/starlight@0.43.2` and `@astrojs/markdown-remark@7.3.0`. The Astro configuration imports Starlight and declares the integration with the site title `TGCV`.
+
+This is a verified scaffold and configuration-file state, not a verified working integration. Dependency installation, Starlight's content collection configuration, a development/build run and any resulting corrections remain pending. The approved information architecture remains unchanged: one Astro project, one TGCV design system, concise discovery pages and Starlight long-form pages.
+
+### v7.6 — 2026-12-03
+- Records successful minimal Astro scaffolding in `web/` and the exact local dependency declarations plus Starlight integration declaration.
+- Separates scaffold/configuration completion from dependency installation, content collection setup and integration/build verification.
+- Synchronises Web Master Brief v4.6, Home Experience v3.30 and Content Blueprint v8.7; no visitor-facing information architecture or publication readiness is implied.
