@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.0
+**Version:** 7.1
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.6; Information Architecture v5.9. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.7; Information Architecture v6.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1006,12 +1006,14 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.9; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.11; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area cards, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 card arrangement, soft background and moderate contrast, no icons, illustrations or individual CTAs, and naturally balanced card heights without forcing identical dimensions or line counts. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
+
+**Mobile Home concept cards:** use a single-column stack with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Preserve the distinctions among perspective, discipline, developing integrative capability and applied framework without implying a ranking. Desktop retains the balanced four-card grid. This is a design specification only; implementation is not implied.
 
 ### 20.3 Landing/detail-page content model
 
@@ -1153,3 +1155,9 @@ These are design and content-planning decisions only. They do not authorise impl
 - Selects the concise Home variant without an added framing question; the approved section label is followed directly by the original three-paragraph copy.
 - Records the centred, single-column mobile presentation and updates the active Home Experience and parent-document references to v3.10, IA v5.9 and Master Brief v2.6.
 - No implementation or publication readiness is implied.
+
+
+### v7.1 — 2026-12-03
+- Records the approved single-column mobile presentation for the four Home concept cards and the equal-weight/no-icon treatment.
+- Updates the active Home Experience reference to v3.11 and parent references to Information Architecture v6.0 and Web Master Brief v2.7.
+- No implementation or publication readiness is implied; Home Copy remains unchanged.
