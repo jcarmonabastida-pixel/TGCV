@@ -259,8 +259,7 @@ For each of the nine rows, the audit independently recomputed and verified:
 - cluster count, effective cluster count and Hoeffding radius;
 - membership in the frozen plan and uniqueness across the recovered nine records.
 
-The historical and optimized reports agree on all nine records and every reconstructed population/scenario binding. Both reports explicitly state:
-`assignment_draws_generated=false`, `potential_outcomes_generated=false`, and `observations_generated=false`.
+The historical and optimized reports agree on all nine records and every reconstructed population/scenario binding. Both reports explicitly state that the identity-audit operation itself generated no new assignments, potential outcomes or observations (`assignment_draws_generated=false`, `potential_outcomes_generated=false`, `observations_generated=false`). These flags describe the audit run only; the nine historical checkpoint rows retain their previously generated assignment/observation results.
 
 This closes the historical-to-optimized identity-equivalence gate for the nine recovered records. Together with the previously verified 9/9 seed commitments and frozen-plan membership, the nine records are accounted for inside the single authorized 7,400-record ceiling. The remaining unique assignment-record count is **7,391**. This accounting does not authorize continuation or dispatch.
 
