@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 6.0
+**Version:** 6.1
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.2; Information Architecture v5.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v5.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -986,7 +986,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
 
-**Authority:** current visitor-facing page system is defined by Information Architecture v4.3, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+**Authority:** current visitor-facing page system is defined by Information Architecture v5.1, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
 
 ### 20.1 Current page inventory
 
@@ -1006,7 +1006,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.1; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.2; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area cards, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
@@ -1076,8 +1076,32 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 - Records **Descubre TGCV / Discover TGCV** as the heading for the five Home destination invitations, avoiding duplication with the **Explora / Explore** navigation label.
 
 
+
+### 20.8 Home design and template handoff
+
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.2, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. Mobile composition is a separate review step and is not considered closed by the desktop specification.
+
+**Template allocation and continuity:**
+- Astrowind is the common base for Home and the five concise landing pages.
+- Astrolight is the base for long-form detail, research, concept, guide, publication and laboratory-usage pages.
+- Both template families must share TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment.
+- Implementation preparation should map approved Experience requirements to the actual components available in the selected template versions. Prefer adapting existing components and creating reusable TGCV components only where needed.
+- The five landing pages should not become five independently designed implementations. Reuse common page sections and card patterns where practical.
+
+**Synthetic demonstrator direction:** progressive visual revelation is preferred, showing the initial state, the predefined intervention and the resulting accessibility comparison. This must remain faithful to completed, traceable experimental results. Do not build a bespoke simulation engine or introduce arbitrary controls solely to create interactivity. A clear static sequence or paired before/after states is an acceptable fallback where animation or interaction adds disproportionate complexity.
+
+These are design and content-planning decisions only. They do not authorise implementation, imply template customisation has begun, or establish that the demonstrator is ready or available. Home Copy v2.13 remains unchanged.
+
 ### v6.0 — 2026-12-03
 - Synchronises the active Home Experience reference to v3.1 and Information Architecture to v5.0.
 - Adopts the four-area global footer: TGCV identity; **Descubre TGCV / Discover TGCV**; Legal; and **Investigación abierta y software / Open Research & Software**.
 - Records the approved responsive composition and preserves all legal, licensing, third-party-rights and monitored-Contact publication gates. Home Copy v2.13 remains unchanged.
 - Records the three-moment Home narrative arc—Discover, Understand and Explore possibilities—without imposing a linear visitor funnel.
+
+
+### v6.1 — 2026-12-03
+- Synchronises the active Home Experience reference to v3.2 and Information Architecture to v5.1.
+- Adds the approved Home desktop composition and the separate mobile-review step to the content/design handoff.
+- Records Astrowind for Home and the five concise landing pages, Astrolight for long-form detail pages, and the shared visual identity/component principles across both.
+- Records progressive synthetic-demonstrator reveal as the preferred direction, with fidelity and proportional complexity as constraints and a static sequence as an acceptable fallback.
+- Home Copy v2.13 remains unchanged; no implementation, scientific result or publication readiness is implied.
