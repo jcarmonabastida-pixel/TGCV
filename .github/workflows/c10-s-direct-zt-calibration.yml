@@ -111,7 +111,9 @@ jobs:
             test_c10s_direct_zt_isolation_evidence \
             test_c10s_direct_zt_estimator \
             test_c10s_direct_zt_pipeline \
-            test_theta_a_interval_observation
+            test_theta_a_interval_observation \
+            test_c10s_direct_zt_checkpoint_migration \
+            test_c10s_direct_zt_calibration_resume
 
   direct-zt-calibration:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_calibration == true

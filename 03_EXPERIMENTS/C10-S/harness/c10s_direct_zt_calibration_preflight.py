@@ -56,7 +56,7 @@ DISPATCH_GATE_EVIDENCE = {
     "5_replication_and_seeds": "100 replicates and domain-separated streams are declared; historical nine-identity collision/accounting reconciliation and final candidate-commit rebinding remain open.",
     "6_measurement": "Ideal-complete S3 and t0=0/T*=3/K=3 are implemented; exact-commit estimator and interval-observation tests verify uncalibrated missing/imperfect S3 abstains as MEASUREMENT_INDETERMINATE without point estimate.",
     "7_resource_budget": "No accepted optimized-source end-to-end builder/runner benchmark and primary-plus-clean-replay resource projection exists.",
-    "8_workflow_identity": "Dedicated research-branch workflow exists, but migrated-checkpoint recovery and cumulative historical budget continuity are not integrated.",
+    "8_workflow_identity": "The research-branch workflow now has a separate exact-commit migration-artifact import path and cumulative historical budget continuity; final source-bound migration/rebinding and end-to-end workflow validation remain open.",
     "9_read_only_audit": "Current source/plan preflight is read-only, but the final audit must bind benchmark method, migration recovery, workflow identity and final candidate commit together.",
 }
 

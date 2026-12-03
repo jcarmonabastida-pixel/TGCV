@@ -16,6 +16,10 @@ from c10s_direct_zt_calibration_checkpoint import canonical_sha
 
 BRANCH = "research/c10-s-accessibility-value-prototype"
 WORKFLOW_PATH = ".github/workflows/c10-s-direct-zt-checkpoint-migration.yml"
+HISTORICAL_RUN_ID = 46934444309
+HISTORICAL_COMMIT = "1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c"
+HISTORICAL_SOURCE_CLOSURE = "59d9c5747e4e7bf82813106f1b0c26bd09878f540c9c34e632cd4eb08b2d8d27"
+HISTORICAL_AUDIT = "2e949e4789c5c80a03a88eadd030e6469ab841981ea6ecb681139a7d58a887f0"
 PLAN_SHA256 = "6abbe996220e364e2ffe44a2ed8aba8bf0b0d90c648f50864b7014cadaafc204"
 ROOT_SEED_COMMITMENT = "40cdcb996159075eb0d124ab1ebdb4aba5f8ae39b4c4d5afdce124c123475c85"
 HISTORICAL_ELAPSED_SECONDS = 3043.131721383
@@ -114,6 +118,19 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
     }:
         raise ValueError("migration accounting mismatch")
 
+    historical = manifest.get("historical_origin", {})
+    if (historical.get("run_id") != HISTORICAL_RUN_ID
+            or historical.get("source_commit") != HISTORICAL_COMMIT
+            or historical.get("source_closure_sha256") != HISTORICAL_SOURCE_CLOSURE
+            or historical.get("audit_sha256") != HISTORICAL_AUDIT):
+        raise ValueError("migration historical-origin provenance mismatch")
+    expected_files = {"migration-manifest.json", BUDGET_PATH} | set(EXPECTED_PATHS)
+    actual_files = {
+        item.relative_to(migration_root).as_posix()
+        for item in migration_root.rglob("*") if item.is_file()
+    }
+    if actual_files != expected_files:
+        raise ValueError("migration output contains missing or unrecognized files")
     mappings = manifest.get("checkpoint_mappings")
     if not isinstance(mappings, list) or len(mappings) != 9:
         raise ValueError("migration manifest must contain exactly nine checkpoint mappings")
@@ -149,6 +166,16 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
                 or expected_id != item.get("assignment_replicate_id")
                 or canonical_sha(rows) != item.get("row_payload_sha256")):
             raise ValueError("historical checkpoint row identity or payload mismatch")
+        row = rows[0]
+        if (identity.get("scenario_sha256") != item.get("scenario_sha256")
+                or row.get("scenario_sha256") != item.get("scenario_sha256")
+                or row.get("parameterization_sha256") != item.get("parameterization_sha256")
+                or row.get("roster_sha256") != item.get("roster_sha256")
+                or row.get("seed_commitment_sha256") != item.get("seed_commitment_sha256")
+                or row.get("cluster_count") != item.get("cluster_count")
+                or row.get("effective_cluster_count") != item.get("effective_cluster_count")
+                or row.get("hoeffding_radius_95") != item.get("hoeffding_radius_95")):
+            raise ValueError("checkpoint row provenance differs from the migration manifest")
         expected_destination = PurePosixPath(relative).relative_to(CHECKPOINT_PREFIX)
         staged.append((primary_checkpoint_dir.joinpath(*expected_destination.parts), raw))
 
@@ -168,9 +195,15 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
             or budget_identity.get("root_seed_commitment_sha256") != ROOT_SEED_COMMITMENT
             or budget_identity.get("maximum_wall_seconds") != MAXIMUM_WALL_SECONDS
             or budget.get("elapsed_seconds") != HISTORICAL_ELAPSED_SECONDS
+            or provenance.get("historical_run_id") != HISTORICAL_RUN_ID
+            or provenance.get("historical_source_commit") != HISTORICAL_COMMIT
+            or provenance.get("historical_source_closure_sha256") != HISTORICAL_SOURCE_CLOSURE
+            or provenance.get("historical_audit_sha256") != HISTORICAL_AUDIT
             or provenance.get("historical_elapsed_seconds") != HISTORICAL_ELAPSED_SECONDS
+            or provenance.get("historical_ledger_sha256") != budget_meta.get("historical_ledger_sha256")
             or provenance.get("elapsed_time_reset") is not False
-            or budget_meta.get("elapsed_time_reset") is not False):
+            or budget_meta.get("elapsed_time_reset") is not False
+            or budget_meta.get("maximum_wall_seconds") != MAXIMUM_WALL_SECONDS):
         raise ValueError("derivative cumulative budget ledger continuity mismatch")
 
     destinations = [path for path, _ in staged] + [budget_ledger_path]

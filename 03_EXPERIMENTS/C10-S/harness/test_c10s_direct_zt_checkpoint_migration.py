@@ -207,7 +207,14 @@ class CheckpointMigrationTests(unittest.TestCase):
                     "maximum_wall_seconds": 9900,
                 },
                 "elapsed_seconds": 3043.131721383,
-                "provenance": {"historical_elapsed_seconds": 3043.131721383, "elapsed_time_reset": False},
+                "provenance": {
+                    "historical_run_id": migration.HISTORICAL_RUN_ID,
+                    "historical_source_commit": migration.HISTORICAL_COMMIT,
+                    "historical_source_closure_sha256": migration.HISTORICAL_SOURCE_CLOSURE,
+                    "historical_audit_sha256": migration.HISTORICAL_AUDIT,
+                    "historical_ledger_sha256": "9" * 64,
+                    "historical_elapsed_seconds": 3043.131721383, "elapsed_time_reset": False,
+                },
             }
             budget["ledger_sha256"] = canonical_sha(budget)
             budget_raw = (json.dumps(budget, sort_keys=True, separators=(",", ":")) + "\n").encode()
@@ -221,6 +228,12 @@ class CheckpointMigrationTests(unittest.TestCase):
                     "branch": "research/c10-s-accessibility-value-prototype",
                     "commit": "1" * 40,
                     "workflow_path": ".github/workflows/c10-s-direct-zt-checkpoint-migration.yml",
+                },
+                "historical_origin": {
+                    "run_id": migration.HISTORICAL_RUN_ID,
+                    "source_commit": migration.HISTORICAL_COMMIT,
+                    "source_closure_sha256": migration.HISTORICAL_SOURCE_CLOSURE,
+                    "audit_sha256": migration.HISTORICAL_AUDIT,
                 },
                 "target_binding": {
                     "source_closure_sha256": source, "audit_sha256": audit,
@@ -243,6 +256,7 @@ class CheckpointMigrationTests(unittest.TestCase):
                     "path": "direct-zt-migrated/budget-ledger.json",
                     "file_sha256": __import__("hashlib").sha256(budget_raw).hexdigest(),
                     "ledger_sha256": budget["ledger_sha256"],
+                    "historical_ledger_sha256": "9" * 64,
                     "elapsed_seconds": 3043.131721383,
                     "maximum_wall_seconds": 9900,
                     "elapsed_time_reset": False,
