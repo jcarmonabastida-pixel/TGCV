@@ -14,6 +14,9 @@ jobs:
     if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/c10s-pycache
     defaults:
       run:
         working-directory: 03_EXPERIMENTS/C10-S/harness
@@ -35,7 +38,9 @@ jobs:
       - name: Isolated supervisor and primary stop gates
         run: python -m unittest -v test_c10s_direct_zt_confirmatory_supervisor
       - name: Candidate entry and provenance gates
-        run: python -m unittest -v test_c10s_direct_zt_confirmatory_entry
+        run: |
+          git status --porcelain --untracked-files=all
+          python -m unittest -v test_c10s_direct_zt_confirmatory_entry
       - name: Seal technical candidate inventory
         run: |
           python - <<'PY'
