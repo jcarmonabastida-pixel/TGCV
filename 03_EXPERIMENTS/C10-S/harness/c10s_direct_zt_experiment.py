@@ -209,9 +209,20 @@ def build_direct_zt_dgp_parameterization_manifest(
     plan: DirectZTExperimentPlan,
     cluster_roster: DirectZTClusterRosterManifest,
     need_pre_z_census: DirectZTNeedPreZTruthCensus,
+    invariant_digest_cache: dict | None = None,
 ) -> DirectZTDGPParameterizationManifest:
     world = plan.world
-    q_x_sha = digest(tuple(sorted(world.q_x, key=lambda row: row.history_ref)))
+
+    def invariant_digest(label: str, value) -> str:
+        if invariant_digest_cache is None:
+            return digest(value)
+        if label not in invariant_digest_cache:
+            invariant_digest_cache[label] = digest(value)
+        return invariant_digest_cache[label]
+
+    q_x_sha = invariant_digest(
+        "q_x", tuple(sorted(world.q_x, key=lambda row: row.history_ref)),
+    )
     probability_parameters = (
         ("attempt_realization_probability", plan.deployment_config.attempt_realization_probability),
         ("installation_probability", plan.deployment_config.installation_probability),
@@ -224,26 +235,26 @@ def build_direct_zt_dgp_parameterization_manifest(
         "TGCV-C10S-DIRECT-ZT-DGP-PARAMETERIZATION", "001",
         plan.design.design_id, plan.design.design_version,
         world.world_id, world.world_version, world.dgp_id, world.dgp_version,
-        digest(world), digest(plan.design), q_x_sha, cluster_roster.cluster_roster_sha256,
-        digest((plan.issuer_id, plan.evidence_issued_at, plan.evidence_valid_until,
+        invariant_digest("world", world), invariant_digest("design", plan.design), q_x_sha, cluster_roster.cluster_roster_sha256,
+        invariant_digest("issuer", (plan.issuer_id, plan.evidence_issued_at, plan.evidence_valid_until,
                 plan.evidence_as_of.isoformat())),
-        digest(tuple(sorted(plan.target_state_by_unit.items()))),
-        digest(tuple(sorted(plan.transformational_baseline_by_unit_arm.items()))),
-        digest(tuple(sorted(plan.structural_baseline_by_unit_arm.items()))),
-        digest(tuple(sorted(plan.evidence_baseline_by_unit_arm.items()))),
-        digest(tuple(sorted(plan.evidence_post_by_unit_arm.items()))),
-        digest(tuple(sorted(plan.reach_enumeration_complete_by_unit_arm.items()))),
-        digest(tuple(sorted(plan.reach_search_truncated_by_unit_arm.items()))),
-        need_pre_z_census.census_sha256, digest(plan.source_configuration),
-        digest(tuple(sorted(plan.routes, key=lambda row: row.route_id))),
-        digest(plan.reach_config), digest(plan.trajectory_config),
-        digest(plan.deployment_config), digest(plan.functional_history_config),
-        digest(plan.attribution_rules),
-        digest(tuple(sorted(plan.enabled_state_by_unit.items()))),
-        digest(tuple(sorted(plan.initial_functional_state_by_unit.items()))),
-        digest(tuple(sorted(plan.common_d2_stage_by_unit.items()))),
-        digest(tuple(sorted(plan.common_r_fingerprint_by_unit.items()))),
-        digest(plan.interval_grid), plan.trajectory_seed_commitment_sha256,
+        invariant_digest("target_state", tuple(sorted(plan.target_state_by_unit.items()))),
+        invariant_digest("transformational_baselines", tuple(sorted(plan.transformational_baseline_by_unit_arm.items()))),
+        invariant_digest("structural_baselines", tuple(sorted(plan.structural_baseline_by_unit_arm.items()))),
+        invariant_digest("evidence_baselines", tuple(sorted(plan.evidence_baseline_by_unit_arm.items()))),
+        invariant_digest("evidence_post", tuple(sorted(plan.evidence_post_by_unit_arm.items()))),
+        invariant_digest("reach_complete", tuple(sorted(plan.reach_enumeration_complete_by_unit_arm.items()))),
+        invariant_digest("reach_truncated", tuple(sorted(plan.reach_search_truncated_by_unit_arm.items()))),
+        need_pre_z_census.census_sha256, invariant_digest("source_configuration", plan.source_configuration),
+        invariant_digest("routes", tuple(sorted(plan.routes, key=lambda row: row.route_id))),
+        invariant_digest("reach_config", plan.reach_config), digest(plan.trajectory_config),
+        digest(plan.deployment_config), invariant_digest("functional_history_config", plan.functional_history_config),
+        invariant_digest("attribution_rules", plan.attribution_rules),
+        invariant_digest("enabled_state", tuple(sorted(plan.enabled_state_by_unit.items()))),
+        invariant_digest("initial_state", tuple(sorted(plan.initial_functional_state_by_unit.items()))),
+        invariant_digest("common_d2", tuple(sorted(plan.common_d2_stage_by_unit.items()))),
+        invariant_digest("common_r", tuple(sorted(plan.common_r_fingerprint_by_unit.items()))),
+        invariant_digest("interval_grid", plan.interval_grid), plan.trajectory_seed_commitment_sha256,
         plan.deployment_seed_commitment_sha256, probability_parameters,
         len(world.units), len(cluster_roster.clusters), len(plan.routes),
         len(plan.functional_history_config.rules), "EVALUATOR_ONLY", "",
@@ -512,9 +523,14 @@ def run_direct_zt_potential_chain(
     roster = roster_build.roster
     # This manifest intentionally remains scenario-specific: its identity binds
     # the exact trajectory/deployment parameterization and their seed commitments.
+    manifest_digest_cache = (
+        prepared_cache.setdefault("__manifest_digest_cache__", {})
+        if prepared_cache is not None else None
+    )
     parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
         plan=plan, cluster_roster=roster_build.roster,
         need_pre_z_census=need_pre_z_census,
+        invariant_digest_cache=manifest_digest_cache,
     )
     # Trajectory, deployment, EventHistory and value are scenario-dependent.
     # Only invariant source/roster/accessibility/structural/Reach layers are reused.
