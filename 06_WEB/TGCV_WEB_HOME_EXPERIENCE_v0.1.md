@@ -84,7 +84,7 @@ Home follows this seven-block sequence, with visual hierarchy doing more work th
 
 1. **Hero — question, proposition and explanation.** The question creates curiosity; the headline states the proposition; the supporting sentence identifies TGCV. The tagline is not a fourth visible Hero message.
 2. **Why TGCV? — problem and research focus.** Retain the approved three-paragraph progression: the phenomenon of interest, the research focus and its practical orientation.
-3. **Four concepts — orientation to the ecosystem.** Present the four short definitions as a compact four-card grid, with a route to Aprende / Learn.
+3. **Four concepts — orientation to the ecosystem.** Present the four short definitions as equal-weight editorial groupings on a softly tinted neutral surface, with a route to Aprende / Learn.
 4. **New possibilities — synthetic experiment preview.** Give the planned guided experience visual prominence, using the four-step visitor sequence in §5.4. If the reviewed asset is not ready, the Home must remain coherent and must not simulate an unavailable interaction.
 5. **Opportunity areas — where to discover possibilities.** Present the five approved broad families as independent editorial blocks, each with one concise sentence and a fine horizontal rule above it; concrete examples remain in Experimenta / Experiment.
 6. **Five action invitations — choose where to go.** Use five brief visual destination blocks, not a second copy of the navigation menu.
