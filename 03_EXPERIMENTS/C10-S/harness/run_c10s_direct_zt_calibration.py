@@ -233,7 +233,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     checkpoint_dir: Path | None = None, block_size: int = 5,
                     block_budget_seconds: int = 600, budget_ledger_path: Path | None = None,
                     benchmark_only: bool = False, benchmark_report_path: Path | None = None,
-                    budget_seconds: int = 165 * 60):
+                    budget_seconds: int = 360 * 60):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
     from c10s_direct_zt_calibration_preflight import verify_calibration_dispatch_eligibility
@@ -566,11 +566,11 @@ def main():
     parser.add_argument("--assignment-replicates", type=int, default=None)
     parser.add_argument("--checkpoint-dir", default=None)
     parser.add_argument("--block-size", type=int, default=5)
-    parser.add_argument("--block-budget-seconds", type=int, default=600)
+    parser.add_argument("--block-budget-seconds", type=int, default=3600)
     parser.add_argument("--budget-ledger", default=None)
     parser.add_argument("--benchmark-only", action="store_true", default=False)
     parser.add_argument("--benchmark-report", default=None)
-    parser.add_argument("--budget-minutes", type=int, default=165)
+    parser.add_argument("--budget-minutes", type=int, default=360)
     args = parser.parse_args()
     manifest = run_calibration(
         out_dir=Path(args.out), root_seed_hex=args.root_seed_hex,
