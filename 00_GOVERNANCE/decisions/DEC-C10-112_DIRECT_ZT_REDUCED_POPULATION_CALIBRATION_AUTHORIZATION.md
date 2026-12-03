@@ -3,7 +3,7 @@
 **Decision ID:** DEC-C10-112  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** READY FOR EXPLICIT USER APPROVAL — NOT AUTHORIZED  
+**Status:** ACCEPTED — EXPLICIT USER APPROVAL RECORDED — CALIBRATION AUTHORIZED, NOT YET DISPATCHED  
 **Authority:** Approval-ready proposal only. No assignment generation, potential-outcome generation, calibration, replay or workflow dispatch is authorized until explicit user approval is recorded and the status is changed to ACCEPTED.
 
 ## 1. Purpose and relationship to prior decisions
@@ -145,12 +145,12 @@ This validation is technical/read-only evidence only. It does not authorize cali
 
 ## 8. Approval and operative status
 
-This document remains:
+This document is ACCEPTED following the user's explicit approval in ChatGPT on 2026-12-03:
 
-`READY FOR EXPLICIT USER APPROVAL / REDUCED-POPULATION CALIBRATION / NO EXECUTION AUTHORIZED`.
+> “Sí, apruebo DEC-C10-112”.
 
-The implementation, exact-candidate read-only validation, pins, hashes, resource controls and stop conditions are complete and recorded above. It becomes an authorization only after:
-1. the user explicitly approves this final version; and
-2. the decision status is then changed to ACCEPTED with the approval recorded.
+The approval applies to this exact final version and to the candidate, workflow, frozen plan, source-closure pins, population sizes, workload, resource limits, replay requirements, interpretation firewall and stop conditions recorded above. No design or pin changes are implied.
 
-Until then, no assignment draw, potential-outcome generation, calibration, replay or workflow dispatch may occur under DEC-C10-112.
+**Operative authorization:** one reduced-population, non-confirmatory synthetic calibration primary run (6,400 identities) followed, only if the primary completes successfully and satisfies the frozen gates, by the exact clean-source replay of those same 6,400 identities. The workflow must be dispatched on `research/c10-s-accessibility-value-prototype` with its required explicit confirmation input. No historical records may be reused. Any stop condition in §6 applies; no retry, resume, replacement or continuation is authorized.
+
+**Current execution state:** authorized but NOT DISPATCHED. This approval records the decision; it does not itself launch GitHub Actions. No assignment draws, potential outcomes, calibration or replay have yet been generated under DEC-C10-112.
