@@ -29,6 +29,12 @@ class PhaseTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 _run_candidate_phases(output=output,provenance=provenance,
                     maximum_wall_seconds=120,world_rows=rows)
+            record=output/"primary"/"000000.json"
+            original=record.read_bytes()
+            record.write_text("{}")
+            with self.assertRaises(ValueError):
+                verify_exact_replay(output/"primary",output/"replay")
+            record.write_bytes(original)
             (output/"replay"/"complete.json").write_text("{}")
             with self.assertRaises(ValueError):
                 verify_exact_replay(output/"primary",output/"replay")
