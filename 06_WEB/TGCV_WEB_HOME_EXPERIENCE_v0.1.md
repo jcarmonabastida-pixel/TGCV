@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.9  
+**Version:** 3.0  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -182,11 +182,14 @@ Give all five blocks equal visual weight. A three-plus-two desktop arrangement i
 
 ### 5.7 Footer
 
-Use the shared footer structure already defined in IA §26 and the Content Blueprint:
+Use the shared four-area footer defined in IA §26 and the Content Blueprint. Preserve the same structure in Spanish and English:
 
-- Explore TGCV: links to the five primary destinations and quick Contact.
-- Legal: Terms of Use, Privacy Policy and Cookie Policy.
-- Open Research & Software: Research Content License, Software Licenses, Third-Party Licenses & Attributions.
+1. **Identidad TGCV / TGCV identity:** display the TGCV logo and the concise approved programme descriptor. This is the identity area, not a second Hero or promotional block.
+2. **Descubre TGCV / Discover TGCV:** link to the five primary destinations (**Explora, Investiga, Aprende, Experimenta, Conecta** / **Explore, Investigate, Learn, Experiment, Connect**) and retain the quick **Contacto / Contact** link.
+3. **Legal:** link to **Términos de uso / Terms of Use**, **Política de privacidad / Privacy Policy** and **Política de cookies / Cookie Policy**.
+4. **Investigación abierta y software / Open Research & Software:** link to **Licencia de contenidos de investigación / Research Content License**, **Licencias de software / Software Licenses** and **Licencias y atribuciones de terceros / Third-Party Licenses & Attributions**.
+
+**Visual composition:** use four areas in a restrained footer. On desktop, arrange them as four columns, giving the identity area more width; on mobile, stack the four areas vertically. Use a subtle background distinction and clear, understated links. Do not add decorative icons or social links for channels that have not been established.
 
 Do not present draft policies or candidate licences as effective. Their publication and activation depend on the actual website, services, data processing, rights and adopted licence records. The Contact link may point to the planned Contact destination, but no non-operational form, provisional address or unmonitored channel may be presented as live.
 
@@ -259,7 +262,7 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v2.7, aligned with Information Architecture v4.6 and Home Copy v2.13. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v3.0, aligned with Information Architecture v4.9 and Content Blueprint v5.9; Home Copy v2.13 remains unchanged. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
@@ -278,3 +281,9 @@ This is the active Home Experience specification v2.7, aligned with Information 
 ### v2.9 — 2026-12-03
 - Gives the five-destination invitation block the heading **Descubre TGCV / Discover TGCV**, avoiding repetition of **Explora / Explore** while preserving it as the name of the first navigation destination.
 - Records the approved concise bilingual invitations and link labels, with equal visual weight and a restrained five-block layout.
+
+
+### v3.0 — 2026-12-03
+- Adopts the approved four-area global footer: TGCV identity; **Descubre TGCV / Discover TGCV**; Legal; and **Investigación abierta y software / Open Research & Software**.
+- Specifies the footer's responsive composition: four desktop columns with a wider identity area, stacked areas on mobile, restrained styling, and no decorative icons or unestablished social links.
+- Preserves the publication gates for legal policies, adopted licences and a genuinely monitored Contact route; Home Copy v2.13 remains unchanged.
