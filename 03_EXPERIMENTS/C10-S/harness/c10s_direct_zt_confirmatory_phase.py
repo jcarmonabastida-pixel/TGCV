@@ -1,5 +1,7 @@
 """Candidate orchestration, not a dispatch entry point."""
 from pathlib import Path
+import json
+from c10s_direct_zt_confirmatory_aggregation import ObservedRecord
 from time import monotonic
 from c10s_direct_zt_confirmatory_inventory import world_inventory, validate_inventory
 from c10s_direct_zt_confirmatory_runner_contract import aggregate_complete_inventory, summarize_contrasts
@@ -40,7 +42,17 @@ def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_row
         if any("estimate" not in s for s in summaries):
             raise RuntimeError("phase identification or measurement gate failed")
         phase.finish({"cells":summaries,"contrasts":summarize_contrasts(summaries)})
-        audit_phase(output/name)
+        package=json.loads(audit_phase(output/name))
+        persisted=package["rows"]
+        if tuple(r["evidence"]["assignment_id"] for r in persisted)!=expected:
+            raise ValueError("persisted assignment inventory mismatch")
+        expected_keys=tuple((w.cell_id,w.world,a) for w in worlds for a in range(len(w.assignment_ids)))
+        reconstructed=[ObservedRecord(**r["observed"]) for r in persisted]
+        if tuple((r.cell_id,r.world,r.assignment) for r in reconstructed)!=expected_keys:
+            raise ValueError("persisted observed identity mismatch")
+        recomputed=aggregate_complete_inventory(reconstructed)
+        if package["summaries"]!=json.loads(json.dumps({"cells":recomputed,"contrasts":summarize_contrasts(recomputed)})):
+            raise ValueError("persisted summary mismatch")
         budget()
     digest=verify_exact_replay(output/"primary",output/"replay")
     budget()
