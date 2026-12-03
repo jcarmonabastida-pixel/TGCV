@@ -1013,7 +1013,7 @@ The new Home is shorter and more executive than the former specification. Its na
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
 
-**Home concept-card visual treatment (desktop and mobile):** retain four equal-weight cards with a very soft neutral background surface, no visible border, pronounced shadow or icon. Desktop uses a balanced four-card grid; mobile uses a single-column stack with one card per row. Preserve left-aligned titles/descriptions and the descriptive category labels—Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework. This is a design specification only; implementation is not implied.
+**Home four-concept visual treatment (desktop and mobile):** use four equal-weight editorial groupings on a very soft, lightly tinted neutral surface visibly distinct from the white/page background—not white card fills. Do not add visible borders, pronounced shadows or icons. Desktop uses a balanced four-column grid; mobile reflows the same groupings into one column, one per row, retaining the same surface treatment. Preserve left-aligned titles/descriptions and the descriptive category labels—Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework. This is a design specification only; implementation is not implied.
 
 **Synthetic experiment preview:** use a subtly differentiated background surface as the principal container, without a pronounced outer border or shadow. On mobile, use the approved four-stage vertical sequence, one stage per row, with no horizontal scrolling. Show the initial and resulting accessibility states simultaneously in the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically. Keep the predefined intervention visible. Use internal surfaces only where they clarify the comparison; do not rely on animation, colour alone or a hidden toggle. Use only transformations and distinctions supported by the completed experiment. This is a responsive design decision only; it does not imply implementation or publication readiness.
 
@@ -1065,7 +1065,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 
 ### v5.4 — 2026-12-03
-- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.14 remains unchanged.
+- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.14 remains the active bilingual copy source.
 
 
 ### v5.5 — 2026-12-03
@@ -1089,7 +1089,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.15, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept cards, synthetic experiment preview, opportunity-area blocks and destination invitations now have approved mobile directions; the footer remains subject to its own mobile review.
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.17, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
@@ -1197,7 +1197,7 @@ These are design and content-planning decisions only. They do not authorise impl
 ### v7.6 — 2026-12-03
 - Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate quick Contact link from the footer.
 - Specifies the contact form at the end of Conecta, after participation and collaboration information, with activation gated by monitored receipt, processing, privacy, security and response readiness.
-- Synchronises active references to Home Experience v3.17, Information Architecture v6.6 and Web Master Brief v3.2.
+- Synchronises active references to Home Experience v3.16, Information Architecture v6.5 and Web Master Brief v3.2.
 
 
 ### v7.7 — 2026-12-03
