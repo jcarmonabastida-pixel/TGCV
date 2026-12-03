@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.12  
+**Versión:** 5.13  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1813,3 +1813,10 @@ Tras revisión de capturas de escritorio, el usuario aprueba mantener la maqueta
 
 ### v5.12 — 2026-12-04
 - Registra aprobación de dirección visual del demostrador y aplazamiento de su refinamiento definitivo sin bloquear el resto de Home.
+
+## 27.37 Refinamiento de Ámbitos para descubrir oportunidades (2026-12-04)
+
+El usuario aprueba conservar la composición editorial 3+2 centrada en escritorio, alineación izquierda, fondo general claro, ausencia de tarjetas individuales, nota final de menor protagonismo y copy íntegro. Aplicar gris #59636B a introducción, descripciones y nota, y mejorar distribución tipográfica evitando últimas líneas excesivamente cortas sin modificar contenido. Probar líneas horizontales cortas en azul petróleo encima de cada ámbito en escritorio, manteniendo líneas grises completas y discretas en móvil. Longitud, grosor y espaciado pendientes de validación visual. No añadir iconos ni ilustraciones: preservar variedad editorial respecto a las secciones precedentes. No presentar ámbitos como aplicaciones validadas. Mantener revisión transversal de accesibilidad, contraste y tablet pendiente.
+
+### v5.13 — 2026-12-04
+- Registra criterios aprobados de refinamiento de Ámbitos para descubrir oportunidades, pendientes de comprobación visual.
