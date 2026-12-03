@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.10  
+**Versión:** 5.11  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1799,3 +1799,10 @@ Dirección gráfica aprobada: cuatro iconos SVG vectoriales reutilizables, trans
 
 ### v5.10 — 2026-12-03
 - Registra dirección iconográfica aprobada y criterios de integración de los cuatro conceptos.
+
+## 27.35 Composición aprobada de los cuatro conceptos (2026-12-03)
+
+Tras compilación local satisfactoria y revisión de capturas de escritorio y móvil, el usuario aprueba la composición implementada en Concepts.astro sin cambios adicionales. Se mantienen los cuatro SVG de public/icons/ (systems-thinking.svg, systems-engineering.svg, transformational-intelligence.svg y value-construction.svg), viewBox 100 × 80, trazo 2, ancho de presentación 4rem y altura automática, encima de cada título con margen inferior space-4. Separadores cortos de 3rem a la altura de los títulos en escritorio, dos columnas en tablet y una en móvil sin separadores; alineación izquierda, superficie compartida, categorías y copy intactos, descripciones #59636B con text-wrap: pretty y enlace final textual. Iconos redundantes con títulos (alt vacío y aria-hidden). No igualar artificialmente las longitudes de las descripciones ni añadir decoración. Esta aprobación cierra el refinamiento visual de la sección en las dimensiones revisadas; quedan pendientes revisión transversal de contraste, accesibilidad y tablet, y condiciones de publicación. La implementación permanece local y no se presume incorporada al repositorio remoto.
+
+### v5.11 — 2026-12-03
+- Consolida composición e iconografía aprobadas de los cuatro conceptos tras revisión visual.
