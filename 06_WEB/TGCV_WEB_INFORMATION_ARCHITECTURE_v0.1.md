@@ -993,7 +993,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.3. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.9. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1006,7 +1006,7 @@ This is an information/content architecture decision. It does not itself authori
 
 **Required sequence:**
 1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Use the AstroWind Hero component. **Mobile composition:** centre the logo, question, headline, supporting copy and primary action in one column. Preserve the approved order, copy and hierarchy; allow supporting copy to continue below the first viewport rather than shrinking typography to force-fit the complete Hero. The desktop Hero remains left-aligned.
-2. **Why TGCV?** Retain the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Present it as a restrained editorial text block, not cards: give the first paragraph stronger typographic emphasis, keep the other two as supporting text, use a contained left-aligned column with generous whitespace, and adapt to one readable column on mobile. Do not add icons, decorative diagrams, buttons or extra explanatory copy. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
+2. **Why TGCV?** Retain the section label “Why TGCV?” / “¿Por qué TGCV?” and add the approved framing question “¿Por qué necesitamos otra perspectiva?” / “Why do we need another perspective?” immediately beneath it as an editorial subheading. Preserve the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Present it as a restrained editorial text block, not cards: give the framing question clear but subordinate emphasis, give the first paragraph stronger typographic emphasis, keep the other two as supporting text, and use a contained left-aligned column with generous whitespace on desktop. On mobile, centre the section label, framing question and all three paragraphs in one readable column, with comfortable line length and generous spacing. Do not add icons, decorative diagrams or buttons. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
 3. **Ecosystem concepts:** present the four concise definitions as a compact four-card grid, in Spanish on the Spanish page and English on the English page:
    - pensamiento sistémico / systems thinking — a perspective for understanding systems, boundaries, relations and context;
    - ingeniería de sistemas / systems engineering — an established engineering discipline and practice;
@@ -1247,3 +1247,9 @@ Next design and implementation-preparation sequence:
 - Records the approved centred, single-column mobile Hero while retaining the left-aligned desktop composition.
 - Preserves the bilingual copy and hierarchy and explicitly prioritises legibility over forcing the full Hero into the first viewport.
 - Clarifies that this is a responsive design decision, not an implementation claim.
+
+
+### v5.8 — 2026-12-03
+- Adds the approved bilingual “Why do we need another perspective?” framing question beneath the existing Why TGCV section label.
+- Records the mobile composition of this block as centred and single-column, preserving the first paragraph's emphasis and the supporting role of the other two.
+- Retains the restrained, left-aligned desktop composition and clarifies that this is design specification only.
