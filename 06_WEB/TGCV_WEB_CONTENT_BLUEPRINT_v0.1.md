@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.9
+**Version:** 8.0
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.5; Information Architecture v6.8. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.6; Information Architecture v6.9. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1006,12 +1006,14 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.16; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.20; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.15.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contact is an action integrated within Conecta, not a separate footer destination. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
+
+**Home four-concept copy hierarchy:** the section heading is followed directly by the four concept groupings. Do not include an introductory sentence or paragraph between them. The Spanish and English Home Copy v2.15 implement this reduction; all four concept names, descriptions, category labels and the existing Learn CTA remain unchanged.
 
 **Home four-concept visual treatment (desktop and mobile):** use four equal-weight editorial groupings on a very soft, lightly tinted neutral surface visibly distinct from the white/page background—not white card fills. Do not add visible borders, pronounced shadows or icons. Desktop uses a balanced four-column grid; mobile reflows the same groupings into one column, one per row, retaining the same surface treatment. Preserve left-aligned titles/descriptions and the descriptive category labels—Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework. This is a design specification only; implementation is not implied.
 
@@ -1065,7 +1067,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 
 ### v5.4 — 2026-12-03
-- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.14 remains the active bilingual copy source.
+- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.15 remains the active bilingual copy source.
 
 
 ### v5.5 — 2026-12-03
@@ -1089,7 +1091,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.17, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.20, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
@@ -1223,3 +1225,15 @@ The Home Hero uses the approved headline wording unchanged. Its visual treatment
 - Adds the two-colour TGCV wordmark relationship to the Home Hero content/presentation contract, mapping each headline sentence to the corresponding **TG** or **CV** colour in both languages.
 - Preserves exact Home Copy v2.14 wording and equal typographic emphasis; exact palette values remain open.
 - Synchronises active references to Home Experience v3.19, Information Architecture v6.8 and Web Master Brief v3.5. No implementation is implied.
+
+
+### 20.9 Home four-concept copy-density decision (2026-12-03)
+- Removes the introductory sentence beneath **Cuatro conceptos que se complementan / Four complementary concepts** in both languages.
+- Requires the four concept groupings to follow the section heading directly, reducing continuous prose before the synthetic experiment preview.
+- Preserves all four approved names, descriptions, category distinctions, shared soft-surface visual treatment and Learn CTA.
+- Synchronises Home Copy v2.15, Home Experience v3.20, Information Architecture v6.9 and Web Master Brief v3.6. This is a content/experience decision, not an implementation or publication claim.
+
+### v8.0 — 2026-12-03
+- Records the approved reduction in Home copy density: the four-concept heading now leads directly into its four groupings in Spanish and English.
+- Synchronises active Home references to Copy v2.15, Experience v3.20, Information Architecture v6.9 and Web Master Brief v3.6.
+- Preserves concept wording, categories, visual treatment, CTAs and all scientific/evidence boundaries; no implementation is implied.
