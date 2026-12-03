@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.15  
+**Version:** 3.16  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.4); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.5)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.5); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.6)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -88,7 +88,7 @@ Home follows this seven-block sequence, with visual hierarchy doing more work th
 4. **New possibilities — synthetic experiment preview.** Give the planned guided experience visual prominence, using the four-step visitor sequence in §5.4. If the reviewed asset is not ready, the Home must remain coherent and must not simulate an unavailable interaction.
 5. **Opportunity areas — where to discover possibilities.** Present the five approved broad families as independent editorial blocks, each with one concise sentence and a fine horizontal rule above it; concrete examples remain in Experimenta / Experiment.
 6. **Five action invitations — choose where to go.** Use five brief visual destination blocks, not a second copy of the navigation menu.
-7. **Global footer.** Use the approved common footer, including Legal & Licensing destinations and a quick Contact link, without activating unpublished destinations.
+7. **Global footer.** Use the approved common footer, including Legal & Licensing destinations. Contact is an action within Conecta, not a separate footer destination.
 
 The page should be materially shorter and more executive than the former Home specification. Do not reproduce the former long software-migration example, seven-stage conceptual explanation, extensive ecosystem map or full catalogue of opportunity families. Those details belong in Explore, Investigate, Learn and Experiment.
 
@@ -197,13 +197,13 @@ Present five concise visual destination blocks, using the approved menu names an
 Use the shared four-area footer defined in IA §26 and the Content Blueprint. Preserve the same structure in Spanish and English:
 
 1. **Identidad TGCV / TGCV identity:** display the TGCV logo and the concise approved programme descriptor. This is the identity area, not a second Hero or promotional block.
-2. **Descubre TGCV / Discover TGCV:** link to the five primary destinations (**Explora, Investiga, Aprende, Experimenta, Conecta** / **Explore, Investigate, Learn, Experiment, Connect**) and retain the quick **Contacto / Contact** link.
+2. **Descubre TGCV / Discover TGCV:** link only to the five primary destinations (**Explora, Investiga, Aprende, Experimenta, Conecta** / **Explore, Investigate, Learn, Experiment, Connect**). Do not add a separate Contacto / Contact link; contact is an action integrated within Conecta on both desktop and mobile.
 3. **Legal:** link to **Términos de uso / Terms of Use**, **Política de privacidad / Privacy Policy** and **Política de cookies / Cookie Policy**.
 4. **Investigación abierta y software / Open Research & Software:** link to **Licencia de contenidos de investigación / Research Content License**, **Licencias de software / Software Licenses** and **Licencias y atribuciones de terceros / Third-Party Licenses & Attributions**.
 
 **Approved visual composition:** use four areas in a restrained footer. On desktop, arrange them as four columns, giving the identity area more width; on mobile, stack the four areas vertically in the same order. Use a subtle background distinction, generous separation and clear, understated links. Keep the TGCV logo and descriptor identifiable without turning the footer into a second Hero. Add a subtle horizontal divider above a compact bottom line for copyright/rights information. Do not add decorative icons, social links for channels that have not been established, or excessive visual emphasis.
 
-Do not present draft policies or candidate licences as effective. Their publication and activation depend on the actual website, services, data processing, rights and adopted licence records. The Contact link may point to the planned Contact destination, but no non-operational form, provisional address or unmonitored channel may be presented as live.
+Do not present draft policies or candidate licences as effective. Their publication and activation depend on the actual website, services, data processing, rights and adopted licence records. The contact action belongs at the end of Conecta and must not be presented as operational until its form has a monitored destination, defined processing responsibilities, appropriate privacy information, secure handling and a functioning submission/response process. Do not provide a separate Contact link in the footer.
 
 ### 6.1 Overall narrative arc
 
@@ -437,7 +437,7 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Updates parent references to Information Architecture v6.3 and Content Blueprint v7.4. This is a visual/responsive decision only; no implementation is implied.
 
 
-### v3.15 — 2026-12-03
-- Confirms that all five **Descubre TGCV / Discover TGCV** calls to action are discreet text links on both desktop and mobile, never buttons or button-like controls.
-- Keeps the approved desktop 3 + 2 composition and mobile single-column, whitespace-separated composition; only the layout changes across breakpoints.
-- Updates parent references to Information Architecture v6.4 and Content Blueprint v7.5. No implementation is implied.
+### v3.16 — 2026-12-03
+- Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate quick Contact link from the global footer.
+- Specifies that the contact form appears at the end of Conecta, after participation and collaboration information, and remains inactive until its operational, privacy, security and response requirements are met.
+- Updates parent references to Information Architecture v6.5 and Content Blueprint v7.6. Home Copy v2.13 remains unchanged; no implementation is implied.
