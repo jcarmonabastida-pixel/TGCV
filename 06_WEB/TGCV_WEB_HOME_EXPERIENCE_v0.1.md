@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.29  
+**Version:** 3.30  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.5); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.6)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.6); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v8.7)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -552,3 +552,8 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 - Records `astro@7.4.14`, `@astrojs/starlight@0.43.2` and local Node.js v22.23.5 meeting the generator minimum.
 - Requires review of the no-install/no-git scaffolding command and target directory before project creation in the existing worktree.
 - Package-level compatibility is not an integration/build test; no implementation is implied.
+
+### v3.30 — 2026-12-03
+- Updates parent-document references to Information Architecture v7.6 and Content Blueprint v8.7.
+- Records the implementation-status distinction: the minimal Astro scaffold exists in `web/` and Starlight is declared in the local Astro configuration, but dependencies, content collection configuration, integration and build remain unverified.
+- No Home copy, composition, responsive behaviour or visitor-experience requirement changes; this version update records implementation context only.
