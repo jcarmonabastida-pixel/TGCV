@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.0
+**Version:** 8.1
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.6; Information Architecture v6.9. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.7; Information Architecture v7.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1237,3 +1237,15 @@ The Home Hero uses the approved headline wording unchanged. Its visual treatment
 - Records the approved reduction in Home copy density: the four-concept heading now leads directly into its four groupings in Spanish and English.
 - Synchronises active Home references to Copy v2.15, Experience v3.20, Information Architecture v6.9 and Web Master Brief v3.6.
 - Preserves concept wording, categories, visual treatment, CTAs and all scientific/evidence boundaries; no implementation is implied.
+
+
+## 20.10 Home synthetic-demonstrator — desktop composition (2026-12-03)
+
+The Home demonstrator uses a contained upper area for its existing heading and explanatory sentence, followed by a wide visual comparison that becomes the block's focal point. On desktop, the comparison may occupy nearly the full main content width and must read as substantially more expansive than the preceding editorial text sections. Present **Before / Estado inicial** and **After / Nueva condición** side by side, with equal visual weight and separate internal surfaces within the demonstrator's subtly differentiated principal surface. Neither state should appear preferred, successful or superior. Use generous spacing around the comparison to signal the shift from conceptual understanding to observing the synthetic experiment. Do not add transition copy, decorative dividers or unsupported experimental details. Where the image/diagram is illustrative, retain the explicit clarification that it is schematic and not experimental results.
+
+This composition does not change the approved Home copy, choose between static, animated or interactive delivery, or imply that the experiment or demonstrator is complete, implemented or ready for publication. The existing requirements for traceability, fidelity, synthetic-scope disclosure and the distinction between accessibility, execution, outcomes and value remain mandatory.
+
+### v8.1 — 2026-12-03
+- Records the approved desktop composition of the Home synthetic demonstrator: contained heading and explanatory copy, a wide before/after comparison as the visual focus, equal emphasis for both states and differentiated internal comparison surfaces.
+- Specifies generous transition spacing without additional transition copy or decorative dividers, and preserves the schematic/non-results clarification where applicable.
+- Synchronises active references to Home Experience v3.21, Information Architecture v7.0 and Web Master Brief v3.7. No implementation or publication readiness is implied.
