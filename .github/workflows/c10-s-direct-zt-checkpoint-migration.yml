@@ -51,7 +51,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
-          python -B -m py_compile c10s_direct_zt_checkpoint_migration.py test_c10s_direct_zt_checkpoint_migration.py
+          python -B -m py_compile c10s_direct_zt_checkpoint_migration.py c10s_direct_zt_checkpoint_recovery.py test_c10s_direct_zt_checkpoint_migration.py
           python -B -m unittest -v test_c10s_direct_zt_checkpoint_migration
 
   migrate-historical-checkpoints:
