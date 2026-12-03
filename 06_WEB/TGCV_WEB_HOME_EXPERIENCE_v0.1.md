@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.19  
+**Version:** 3.20  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.8); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.3 (v7.9)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.3 (v8.0)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -129,7 +129,9 @@ Avoid claiming that existing disciplines ignore system dynamics, capabilities, d
 
 ### 5.3 Four concepts
 
-Present the four concepts as four equal-weight editorial groupings in a compact grid, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each concept grouping should contain:
+Present the four concepts as four equal-weight editorial groupings in a compact grid, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. The section heading must be followed directly by the four concept groupings; do not include an introductory sentence or paragraph between the heading and the groupings. This removes redundant prose and improves the reading rhythm before the synthetic experiment preview. Preserve all four approved names, descriptions, category labels and the Learn text-link CTA unchanged.
+
+Each concept grouping should contain:
 
 - its name in the page language;
 - the current approved one-sentence description, without adding a second explanatory paragraph;
@@ -464,3 +466,13 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Records the intended two-colour TGCV wordmark: one brand colour for **TG** and another for **CV**.
 - Maps the two Hero headline sentences to the corresponding wordmark colours in Spanish and English, while keeping equal typographic scale and weight.
 - Leaves exact hues, contrast values and wider colour applications open for the later visual-identity definition; no copy change or implementation is implied.
+
+
+### 27.12 Home four-concept section — remove introductory sentence (2026-12-03)
+
+The **Cuatro conceptos que se complementan / Four complementary concepts** section proceeds directly from its heading to the four approved concept groupings. Do not insert an introductory sentence or paragraph. This reduces continuous prose before the synthetic experiment preview. Preserve all four concept names, descriptions, category labels, equal visual weight, shared softly tinted neutral surface and existing text-link CTA unchanged. Apply the same content hierarchy in Spanish and English. This is a copy-density and composition decision; it does not imply implementation.
+
+### v3.20 — 2026-12-03
+- Removes the introductory paragraph from the four-concept section in both languages and specifies a direct transition from heading to the four groupings.
+- Preserves the four concept descriptions, categories, approved desktop/mobile surface treatment and CTA.
+- Updates parent references to Information Architecture v6.9 and Content Blueprint v8.0; no implementation is implied.
