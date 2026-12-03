@@ -216,25 +216,25 @@ No push-triggered workflow on this branch is intended to generate assignments or
 
 ```text
 partition_optimization_tests = PASS
-historical_nine_records = PRESERVED_PARTIAL / IDENTITY_EQUIVALENCE_PASS
-historical_checkpoint_resume_on_optimized_commit = BLOCKED
-nine_records_counted_within_7400 = 9_OF_7400_ACCOUNTED / MIGRATION_CONTRACT_PENDING
+historical_nine_records = PRESERVED / IDENTITY_EQUIVALENCE_PASS
+historical_checkpoint_resume_on_optimized_commit = BLOCKED_PENDING_MIGRATION_ARTIFACT_AND_CONTINUATION_CONTRACT
+nine_records_counted_within_7400 = 9_OF_7400_ACCOUNTED / MIGRATION_CONTRACT_ACCEPTED
 remaining_unique_assignment_records = 7391
 assignment_seed_commitments = VERIFIED_9_OF_9
 historical_vs_optimized_identity_audit = PASS (run 47015804968)
 scenario_parameterization_roster_digests = RECOMPUTED_AND_MATCHED_9_OF_9
 historical_scenario_and_parameterization_validation = INDEPENDENTLY_RECOMPUTED_AND_VERIFIED_9_OF_9
 ten_record_benchmark_contract = MUST_BE_AMENDED_TO_NINE_HISTORICAL_RECORDS
-checkpoint_migration = TECHNICALLY_PLAUSIBLE / NOT_IMPLEMENTED
+checkpoint_migration = IMPLEMENTED / UNIT_TESTS_PASS / NOT_DISPATCHED
 full_primary_plus_replay_runtime = NOT_ESTABLISHED
 DEC_C10_106_SECTION_6 = NOT_YET_CLOSED
-latest_read_only_preflight = PASS (run 47013274427)
+latest_read_only_preflight = PASS (run 47019855444; exact commit 6b00acd87dd1ad625c296a8b3184d11a159b5fd3)
 calibration_dispatch = NOT_AUTHORIZED
 confirmatory_execution = NOT_AUTHORIZED
 scientific_status_change = NOT_AUTHORIZED
 ```
 
-**Next permitted action:** complete the migration design and implement its isolated read-only workflow only after the migration contract is reviewed. Do not invoke the existing benchmark or complete stage. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
+**Next permitted action:** resolve the default-branch registration constraint for the isolated migration workflow, then obtain a separate explicit `confirm_migration=true` dispatch confirmation. Do not invoke the existing benchmark or complete stage. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
 
 
 ## 3E. Independent historical-versus-optimized identity audit
@@ -321,3 +321,66 @@ The original job log records potential_chain_ready times for the nine recovered 
 The interrupted run's retained payload has the nine checkpoints and original read-only preflight, but no direct-zt-runtime-benchmark.json or budget-ledger.json. Thus the full primary-plus-replay runtime and 7 GB resource ceiling remain unproven.
 
 **No new assignments, potential outcomes or observations were generated during this resume-contract inspection.**
+
+
+## 3G. Accepted migration contract and isolated implementation
+
+The user accepted the provenance-preserving migration contract in the coordination session on 2026-12-03. The accepted contract is recorded at:
+
+`03_EXPERIMENTS/C10-S/diagnostics/C10S_DIRECT_ZT_CHECKPOINT_MIGRATION_CONTRACT_DRAFT_001.md`
+
+Its status is `ACCEPTED TECHNICAL CONTRACT / IMPLEMENTATION IN PROGRESS / NO MIGRATION DISPATCH AUTHORIZED`. The contract retains the original historical provenance, requires only two derivative identity bindings to change, mandates a one-to-one manifest, and requires independent verification. It explicitly preserves the nine/7,391 accounting and rejects the former ten/7,390 benchmark assumption.
+
+Implementation was committed on the research branch:
+
+- Implementation commit: `6b00acd87dd1ad625c296a8b3184d11a159b5fd3`
+- Migration module: `03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_migration.py`
+- Migration tests: `03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_checkpoint_migration.py`
+- Isolated workflow: `.github/workflows/c10-s-direct-zt-checkpoint-migration.yml`
+
+The module verifies the three immutable historical ZIPs (checkpoint/budget, payload/preflight, and historical-versus-optimized identity audit), validates the budget ledger and nine original checkpoints, creates derivative files with only `source_closure_sha256` and `audit_sha256` rebound to the exact target preflight, and writes a self-digested manifest. A separate verifier reopens both original archives and derivative files and rejects any changed row, unrecognized entry, identity mismatch, or digest discrepancy. The module does not import or call the calibration runner.
+
+Automated branch-push validation completed:
+
+- Workflow run `47019855491`: `success`
+- Migration-only unit tests: `5/5 PASS`
+- Python compilation: `PASS`
+- The migration job itself was skipped on push; no migration was executed.
+
+The same commit's existing Direct-Z_T workflow completed its read-only preflight:
+
+- Run `47019855444`: `success`
+- Read-only DEC-C10-106 preflight: `PASS`
+- Assignment/calibration job: `skipped`
+
+Theta_A push workflows ran registration-only steps; their execution jobs were skipped. No assignment, potential outcome, observation, calibration or confirmatory execution was initiated by these push workflows.
+
+The three historical ZIPs were downloaded and their SHA-256 values independently matched the frozen values in this reconciliation. The original nine checkpoint files are present in both checkpoint and payload ZIPs with byte-identical contents. This verifies the immutable inputs; it does not yet verify a migration output because no migration dispatch has occurred.
+
+### Dispatch registration constraint
+
+The new workflow file currently exists on `research/c10-s-accessibility-value-prototype`; the corresponding path does not exist on `main`. No default-branch workflow registration or other main write was performed. Therefore the manual-dispatch entry point has not been registered in the canonical default branch. This is a separate operational prerequisite, not a reason to bypass the explicit migration confirmation.
+
+### Updated disposition
+
+```text
+migration_contract = ACCEPTED
+migration_implementation = COMMITTED_ON_RESEARCH_BRANCH
+migration_unit_tests = PASS (5/5; run 47019855491)
+migration_workflow_push_validation = PASS
+target_read_only_preflight = PASS (run 47019855444; commit 6b00acd87dd1ad625c296a8b3184d11a159b5fd3)
+historical_source_artifacts = SHA256_VERIFIED
+historical_checkpoint_copies = BYTE_IDENTICAL_9_OF_9
+migration_artifact = NOT_CREATED
+migration_dispatch_registration_on_main = PENDING / NO_MAIN_WRITE_AUTHORIZED
+migration_dispatch = NOT_AUTHORIZED
+historical_records_counted = 9_OF_7400
+remaining_unique_assignment_records = 7391
+runtime_primary_plus_replay = NOT_ESTABLISHED
+DEC_C10_106_SECTION_6 = NOT_YET_CLOSED
+calibration_dispatch = NOT_AUTHORIZED
+confirmatory_execution = NOT_AUTHORIZED
+scientific_status_change = NOT_AUTHORIZED
+```
+
+**Next permitted step:** decide whether to authorize the narrowly scoped default-branch registration needed to expose the migration workflow for manual dispatch. Even after that registration, the migration itself requires its own explicit `confirm_migration=true` confirmation. No calibration authorization follows from either step.
