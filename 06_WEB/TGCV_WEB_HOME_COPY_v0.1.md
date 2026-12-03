@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.10  
+**Version:** 2.11  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.9  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.10  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -124,15 +124,7 @@ Explora demostradores, laboratorios y posibles aplicaciones.
 
 Descubre cómo participar y contribuir al programa.
 
-## 2.7 Cierre
-
-### ¿Y si un sistema pudiera hacer algo que antes estaba fuera de su alcance?
-
-Explora, aprende y descubre dónde pueden llevarnos esas nuevas posibilidades.
-
-**Acción principal:** Explora.
-
-## 2.8 Footer
+## 2.7 Footer
 
 **TGCV — Transformaciones Generativas y Construcción de Valor**
 
@@ -256,15 +248,7 @@ Explore demonstrators, labs and potential applications.
 
 Find out how to take part in and contribute to the programme.
 
-## 3.7 Closing
-
-### What if a system could do something that was once beyond its reach?
-
-Explore, learn and discover where new possibilities could lead.
-
-**Primary action:** Explore.
-
-## 3.8 Footer
+## 3.7 Footer
 
 **TGCV — Generative Transformations and Value Construction**
 
@@ -286,11 +270,11 @@ A programme of applied research and innovation exploring how expanding the trans
 2. Keep the distinction between accessibility, execution, outcome and value, but explain it in detail on Explore and Investigate rather than repeating caveats on Home.
 3. The four concepts retain distinct roles: Systems Thinking is a perspective; Systems Engineering is an established discipline; Transformational Intelligence is a developing capability concept; Value Construction is a practical complementary framework.
 4. The synthetic experiment preview is intended for publication when the experiment is complete and the public resource faithfully represents its results. Identify it as synthetic and provide a concise explanation of its scope. The synthetic nature of the work does not require separate publication authorization.
-5. The three application areas are exploratory contexts, not claims of validated deployment or proven results. Explain their status on the relevant destination pages.
+5. The five opportunity families are exploratory fields, not claims of validated application fit or proven outcomes. Explain their status and concrete contexts on the relevant destination pages.
 6. Do not expose internal experiment labels, workflow names, private run identifiers or internal implementation details in public copy.
 7. Do not present playgrounds, demos, contact channels, legal documents or licences as operational until their actual status has been checked.
 8. Keep approved proper names unchanged, including TGCV Full Chain Demo, TGCV Cross Domain Demo, TGCV Playground, Value Explorer, ValueLabsOS Preview, ValueLabOS and EV–Grid.
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.10 refines the five navigation descriptions in Spanish and English to reduce repetition and make each visitor action clearer. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.11 removes the repetitive closing sections in Spanish and English so the Home moves directly from navigation to the footer. The Home remains a working copy and is not approved for publication.
