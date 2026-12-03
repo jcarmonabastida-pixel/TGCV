@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.4  
+**Version:** 6.5  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.1  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.2  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -906,7 +906,7 @@ The page is an orientation layer, not a substitute for Research's scientific acc
 The global footer uses four distinct areas in both language versions:
 
 1. **Identidad TGCV / TGCV identity:** the TGCV logo and the concise approved programme descriptor. This area establishes identity without repeating the Home Hero or adding promotional copy.
-2. **Descubre TGCV / Discover TGCV:** links to the five primary destinations (**Explora, Investiga, Aprende, Experimenta, Conecta** / **Explore, Investigate, Learn, Experiment, Connect**) and the quick **Contacto / Contact** link. Use **Descubre TGCV**, not **Explora TGCV**, as the Spanish group label; this avoids confusion with the first navigation destination.
+2. **Descubre TGCV / Discover TGCV:** links only to the five primary destinations (**Explora, Investiga, Aprende, Experimenta, Conecta** / **Explore, Investigate, Learn, Experiment, Connect**). Contacto / Contact is not a separate footer destination; it is an action integrated within Conecta on both desktop and mobile. Use **Descubre TGCV**, not **Explora TGCV**, as the Spanish group label; this avoids confusion with the first navigation destination.
 3. **Legal:** **Términos de uso / Terms of Use**, **Política de privacidad / Privacy Policy** and **Política de cookies / Cookie Policy**. These are separate policy documents, not content licences.
 4. **Investigación abierta y software / Open Research & Software:** **Licencia de contenidos de investigación / Research Content License**, **Licencias de software / Software Licenses** and **Licencias y atribuciones de terceros / Third-Party Licenses & Attributions**. These destinations explain the licence applicable to specific assets or repositories; they do not imply that every research asset or software component is openly licensed.
 
@@ -1017,7 +1017,7 @@ This is an information/content architecture decision. It does not itself authori
 4. **New possibilities — synthetic experiment preview:** give the guided experience visual prominence and follow the four-step visitor sequence in §29.3.1. Publish the preview once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
 5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent editorial blocks with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. For the desktop composition, use a balanced **three-plus-two (3 + 2) layout**. Give all five editorial blocks equal visual weight; centre or otherwise balance the second row so it does not read as secondary. Introduce each block with a fine, low-contrast horizontal rule. Do not enclose them in individual cards, add background panels, icons, illustrations or individual buttons/CTAs. Use generous but controlled spacing and left-aligned titles and descriptions. Keep the section visually lighter than the synthetic demonstrator. Do not group the five areas under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
 6. **Five action invitations — “Descubre TGCV” / “Discover TGCV”:** introduce five brief visual destination blocks under this section heading, each stating what visitors will find or be able to do there; do not duplicate the navigation menu. The heading must not reuse “Explora / Explore”, which remains the first navigation destination. Give all five blocks equal visual weight in a balanced 3 + 2 desktop arrangement, with the second row centred, and a single mobile column. Use an editorial, low-chrome treatment: emphasized destination names, concise descriptions and discreet text links, with generous separation from the primary navigation. Avoid prominent bordered cards, icons, illustrations and button-like CTAs.
-7. **Global footer:** use the four-area structure in Section 26: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. Apply the responsive layout and publication gates defined there.
+7. **Global footer:** use the four-area structure in Section 26: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contacto / Contact is integrated as an action at the end of Conecta and is not repeated as a separate footer link. Apply the responsive layout and publication gates defined there.
 
 ### 29.3.1 Home playground — intended visitor experience
 
@@ -1116,11 +1116,11 @@ Briefly present contexts currently being explored, additional contexts worth inv
 
 **Role:** make routes for joining or contributing to the programme clear and provide a direct way to write to TGCV.
 
-Present the ways to participate or contribute first (including the research contribution guide linked from Investiga), followed immediately below or alongside by a direct contact form.
+Present the ways to participate or contribute first (including the research contribution guide linked from Investiga), followed by the contact action and form at the end of the page. Contact is an integrated action within Conecta, not a separate top-level destination or footer link. Keep the form visually and semantically part of the Conecta experience in both desktop and mobile layouts.
 
 The form is part of the target architecture, not permission to publish a non-operational form. Before activation, establish a real monitored destination, processing responsibilities, privacy information, secure handling and a functioning submission/response process. Do not fabricate an address, backend or active community. Participation language must not imply a staffed institute, established membership scheme or events programme unless these exist.
 
-Retain a quick **Contact** link in the global footer for visitors who expect a conventional contact destination. It may lead to the Connect contact area or a dedicated Contact anchor/page. The footer link does not replace Conecta or imply that an email address is available.
+Do not add a separate **Contact / Contacto** destination to the global footer or primary navigation. Visitors reach the contact action within Conecta, where the form appears at the end of the page after the participation and collaboration information.
 
 ### 29.9 Bilingual and terminology rules
 
@@ -1300,3 +1300,8 @@ On mobile, stack the five invitations in one column and separate them with verti
 - Extends the approved text-link-only CTA treatment for **Descubre TGCV / Discover TGCV** to both desktop and mobile; buttons and button-like controls are excluded at both breakpoints.
 - Retains the desktop 3 + 2 layout and mobile single-column whitespace-separated layout, with equal visual weight and no card-like containers.
 - Updates active references to Home Experience v3.15 and Web Master Brief v3.1; no implementation is implied.
+
+### v6.5 — 2026-12-03
+- Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate Contact link from the global footer and keeps the five primary destinations unchanged.
+- Places the contact form at the end of Conecta, after participation and collaboration information, subject to a monitored destination, processing responsibilities, privacy, security and response-process readiness.
+- Updates active references to Home Experience v3.16, Content Blueprint v7.6 and Web Master Brief v3.2; no implementation is implied.
