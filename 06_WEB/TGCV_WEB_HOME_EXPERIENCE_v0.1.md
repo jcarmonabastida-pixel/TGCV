@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.16  
+**Version:** 3.17  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.5); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.6)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.6); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.7)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -103,7 +103,7 @@ The Hero has three communicative layers and one primary action, in this order:
 3. **Supporting copy — explanation:** retain the current approved bilingual sentence identifying TGCV as a programme of applied research and innovation exploring how to expand what a system can do and how those new possibilities may contribute to value construction.
 4. **Primary action:** “Explora” / “Explore”.
 
-The question, headline and supporting copy have distinct roles. Preserve the current approved wording in Home Copy v2.13; this specification changes its presentation hierarchy, not the approved copy itself.
+The question, headline and supporting copy have distinct roles. Preserve the current approved wording in Home Copy v2.14; this specification changes its presentation hierarchy, not the approved copy itself.
 
 **Do not display the working tagline as a fourth, independent message in the Hero.** It may remain available as a wider identity line for other appropriate site elements, but it is not part of the Hero composition. This decision does not approve or require a new tagline placement elsewhere.
 
@@ -127,7 +127,7 @@ Avoid claiming that existing disciplines ignore system dynamics, capabilities, d
 
 ### 5.3 Four concepts
 
-Present the four concepts as a compact four-card grid, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each card should contain:
+Present the four concepts as four equal-weight editorial groupings in a compact grid, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each concept grouping should contain:
 
 - its name in the page language;
 - the current approved one-sentence description, without adding a second explanatory paragraph;
@@ -135,7 +135,7 @@ Present the four concepts as a compact four-card grid, not as four equal departm
 
 Use the categories and limits in §3.2. Do not introduce unexplained acronyms such as TI, VALUE, CCV or IVS in visitor-facing Home copy. Use the full approved names. Avoid iconography or visual metaphors that imply four equivalent disciplines, departments or organisational units.
 
-**Visual treatment (desktop and mobile):** retain four equal-weight concept cards, but use a very soft, neutral background surface without a visible border, pronounced shadow or icon. The cards should read as quiet editorial groupings rather than boxed UI modules. On desktop, arrange them in a balanced four-card grid. On mobile, reflow them into a single column, one card per row, retaining the same surface treatment, equal visual weight and conceptual order. Keep the descriptive category labels in the page language—**Perspectiva / Perspective**, **Disciplina / Discipline**, **Capacidad integradora / Integrative capability** and **Marco aplicado / Applied framework**—to distinguish the different natures of the concepts; they are explanatory labels, not rankings or additional navigation. Align titles and descriptions to the left and use comfortable spacing without making the sequence unnecessarily tall. Do not add icons, carousel or horizontal scrolling. This is a visual/responsive design decision only; it does not imply implementation.
+**Visual treatment (desktop and mobile):** present the four concepts on a very soft, lightly tinted neutral surface that is visibly distinct from the white/page background. Do not use white card fills, visible borders, pronounced shadows or icons. The surface should subtly group the content without making it look like four conventional cards or boxed UI modules. On desktop, arrange the four equal-weight groupings in a balanced four-column grid. On mobile, reflow the same groupings into a single column, one per row, retaining exactly the same tinted surface treatment, equal visual weight and conceptual order. Keep the descriptive category labels in the page language—**Perspectiva / Perspective**, **Disciplina / Discipline**, **Capacidad integradora / Integrative capability** and **Marco aplicado / Applied framework**—to distinguish the different natures of the concepts; they are explanatory labels, not rankings or additional navigation. Align titles and descriptions to the left and use comfortable spacing without making the sequence unnecessarily tall. Do not add icons, carousel or horizontal scrolling. This is a visual/responsive design decision only; it does not imply implementation.
 
 ### 5.4 New possibilities — synthetic experiment preview
 
@@ -230,7 +230,7 @@ The desktop composition is the current design-review baseline. It is a visual di
 **Desktop block composition**
 1. **Hero:** typographic and logo-led; no decorative illustration. The question is subordinate to the headline, supporting copy has a contained measure, and the Explore action is immediately visible.
 2. **Why TGCV?:** one contained editorial column, approximately two-thirds of the available content width, with the first paragraph receiving stronger typographic emphasis. No cards or decorative media.
-3. **Four concepts:** four cards of equal visual weight, with no iconography and no visual emphasis that elevates Transformational Intelligence above the other concepts. Use a balanced grid appropriate to the available width.
+3. **Four concepts:** four equal-weight editorial groupings on a very soft, lightly tinted neutral surface distinct from the white/page background; no white card fills, visible borders, pronounced shadows or icons. Use a balanced grid appropriate to the available width, without elevating Transformational Intelligence.
 4. **Synthetic demonstrator:** the principal experiential visual moment. Use a progressive reveal to move from the initial system and accessible transformations, through the predefined condition change, to the resulting accessibility comparison. A before/after state must remain understandable at a glance. The progression may be implemented as a short animation or a simple guided reveal only if it faithfully represents the completed, traceable experiment. Do not build a bespoke simulation engine or add arbitrary controls merely to create motion. If that would add disproportionate complexity, use a well-designed static sequence or paired states. Fidelity and clarity take priority over animation.
 5. **Opportunity areas:** five independent, equally weighted editorial blocks in the approved three-plus-two (3 + 2) desktop arrangement. Introduce each with a fine, low-contrast horizontal rule; do not use individual card borders or background panels. Keep this block visually lighter than the synthetic demonstrator. Use no icons, illustrations or individual buttons. The layout must not imply ranking or taxonomy.
 6. **Discover TGCV invitations:** five concise destination blocks, also suitable for a three-plus-two arrangement. Keep the treatment distinct from the primary navigation and avoid repeating it as a second menu.
@@ -441,3 +441,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate quick Contact link from the global footer.
 - Specifies that the contact form appears at the end of Conecta, after participation and collaboration information, and remains inactive until its operational, privacy, security and response requirements are met.
 - Updates parent references to Information Architecture v6.5 and Content Blueprint v7.6. Home Copy v2.13 remains unchanged; no implementation is implied.
+
+
+### v3.17 — 2026-12-03
+- Reconciles the bilingual Home Copy with the approved experience: the invitation section is **Descubre TGCV / Discover TGCV**, and Contacto / Contact is not a separate footer item.
+- Clarifies that the four concepts use a lightly tinted neutral surface distinct from the white/page background, without white card fills, borders, shadows or icons; the same treatment applies on desktop and mobile, with responsive reflow only.
+- Updates parent references to Information Architecture v6.6 and Content Blueprint v7.7, and aligns the active copy reference to Home Copy v2.14. No implementation is implied.
