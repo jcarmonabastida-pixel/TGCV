@@ -4,7 +4,7 @@
 **Version:** 3.22  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.1); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.10 (v8.2)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.2); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.12 (v8.3)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -494,3 +494,7 @@ The **Cuatro conceptos que se complementan / Four complementary concepts** secti
 - Reaffirms desktop left alignment for both blocks and centred, single-column alignment for the complete Hero and Why TGCV block on mobile.
 - Preserves the existing bilingual copy, order, hierarchy and text-link CTA; no added transition copy or decorative separator, and no implementation is implied.
 - Synchronises active references to Information Architecture v7.1, Content Blueprint v8.2 and Web Master Brief v3.8.
+
+## 6.3 Why TGCV → four concepts — approved responsive transition (2026-12-03)
+
+The transition from **Why TGCV? / ¿Por qué TGCV?** to **Four complementary concepts / Cuatro conceptos que se complementan** is open and editorial. Use vertical whitespace and the change to the four-concept section's shared, very softly tinted neutral surface to signal the shift. Do not insert a horizontal rule, divider, border, background band, card, panel, decorative element or transition copy between the sections. The Why TGCV block retains its approved alignment: left-aligned on desktop and centred on mobile, including its section label and three paragraphs. The four-concept section begins directly with its heading and then the four unchanged concept groupings. On both desktop and mobile, keep the four groupings on one shared softly tinted surface, distinct from the white/page background, with no individual card fills, borders, shadows, icons or internal separator lines. Desktop uses a balanced four-column grid; mobile uses one column with one grouping per row. Titles, descriptions and category labels within all four groupings remain left-aligned on mobile as well as desktop, even though the preceding Why TGCV block is centred on mobile. Distinguish the groupings through typography and comfortable vertical spacing only; avoid excessive vertical height. Preserve equal visual weight, conceptual order, approved wording and the existing Learn text-link CTA. This decision resolves the transition and interior-separator question; it changes presentation only and does not imply implementation.
