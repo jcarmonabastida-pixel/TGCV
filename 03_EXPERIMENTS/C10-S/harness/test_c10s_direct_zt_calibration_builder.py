@@ -196,8 +196,9 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
 
     def test_calibration_plan_is_bounded_and_confirmatory_scope_is_absent(self):
         plan = default_calibration_design_plan()
-        self.assertEqual(plan.population_sizes, (16, 64, 256, 744, 11808))
+        self.assertEqual(plan.population_sizes, (16, 64, 256, 744))
         self.assertEqual(plan.assignment_replicates_per_cell, 100)
+        self.assertEqual(plan.target_radii, (0.40,))
         self.assertEqual(plan.maximum_wall_minutes, 360)
         self.assertEqual(plan.maximum_parallel_jobs, 1)
         self.assertNotIn("theta_a", repr(plan).lower())
