@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.12  
+**Version:** 3.13  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.1); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.2)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.2); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.3)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -135,7 +135,7 @@ Present the four concepts as a compact four-card grid, not as four equal departm
 
 Use the categories and limits in §3.2. Do not introduce unexplained acronyms such as TI, VALUE, CCV or IVS in visitor-facing Home copy. Use the full approved names. Avoid iconography or visual metaphors that imply four equivalent disciplines, departments or organisational units.
 
-**Approved mobile composition:** reflow the four concepts into a single column, with one card per row and no carousel or horizontal scrolling. Preserve equal visual weight and the same conceptual order as desktop. Keep the descriptive category labels in the page language—**Perspectiva / Perspective**, **Disciplina / Discipline**, **Capacidad integradora / Integrative capability** and **Marco aplicado / Applied framework**—to distinguish the different natures of the concepts; they are explanatory labels, not rankings or additional navigation. Align card titles and descriptions to the left, retain the approved concise descriptions and use comfortable spacing without making the sequence unnecessarily tall. Do not add icons. Desktop remains a balanced four-card grid with equal visual weight. This is a responsive design decision only; it does not imply implementation.
+**Visual treatment (desktop and mobile):** retain four equal-weight concept cards, but use a very soft, neutral background surface without a visible border, pronounced shadow or icon. The cards should read as quiet editorial groupings rather than boxed UI modules. On desktop, arrange them in a balanced four-card grid. On mobile, reflow them into a single column, one card per row, retaining the same surface treatment, equal visual weight and conceptual order. Keep the descriptive category labels in the page language—**Perspectiva / Perspective**, **Disciplina / Discipline**, **Capacidad integradora / Integrative capability** and **Marco aplicado / Applied framework**—to distinguish the different natures of the concepts; they are explanatory labels, not rankings or additional navigation. Align titles and descriptions to the left and use comfortable spacing without making the sequence unnecessarily tall. Do not add icons, carousel or horizontal scrolling. This is a visual/responsive design decision only; it does not imply implementation.
 
 ### 5.4 New possibilities — synthetic experiment preview
 
@@ -146,7 +146,7 @@ This section is intended to become the visual discovery moment of the Home, base
 3. **Compare the possibilities:** show the before/after accessibility difference, including what becomes accessible, what remains unchanged and what remains inaccessible where the completed experiment supports those distinctions.
 4. **Understand the consequence:** explain that increased accessibility is not itself execution, a favourable outcome or value creation.
 
-Give the section more visual prominence and presence than the preceding conceptual blocks, using a clear before/after composition or reviewed demonstrator asset. The visitor follows a guided experience centred on the single intervention defined by the experiment: the interface may invite the visitor to reveal, inspect or apply that predefined intervention, but must not suggest that they can invent interventions, freely vary parameters or explore arbitrary scenarios. Keep the synthetic scope, system boundary, assumptions and limitations accessible without overwhelming the Home.
+Give the section more visual prominence and presence than the preceding conceptual blocks. Use a subtly differentiated background surface as the principal container, without a pronounced outer border or shadow; use internal surfaces only where they materially clarify the before/after comparison or intervention. The visitor follows a guided experience centred on the single intervention defined by the experiment: the interface may invite the visitor to reveal, inspect or apply that predefined intervention, but must not suggest that they can invent interventions, freely vary parameters or explore arbitrary scenarios. Keep the synthetic scope, system boundary, assumptions and limitations accessible without overwhelming the Home.
 
 Publication intent is established once the experiment is complete and the preview faithfully represents its traceable results. Before publication, verify fidelity, reproducibility/traceability, rights and clear explanation of synthetic scope and limitations. The format (static image, animated GIF or interactive component) remains OPEN until those checks and the design review are complete.
 
@@ -160,15 +160,17 @@ Do not expose internal experiment codes, workflow names, private run identifiers
 
 ### 5.5 Opportunity areas — compact cards
 
-Present the five broad opportunity families from the approved Home Copy as five independent, compact cards with equal visual weight. Each card contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. The card arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
+Present the five broad opportunity families from the approved Home Copy as five independent editorial blocks with equal visual weight. Each block contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
 
-**Approved desktop composition:** arrange the five cards in a **three-plus-two (3 + 2) layout**. All five cards have the same visual weight; the second row is centred or otherwise balanced within the content grid, without making its cards appear secondary. Use a soft background treatment and moderate contrast to distinguish this block from the four concept cards immediately above it, while keeping the section visually lighter and quieter than the synthetic demonstrator. Do not use icons, illustrations or individual buttons/CTAs. The cards open perspectives; they are not five products or services. Keep card heights visually balanced through consistent padding and spacing, but do not force identical heights or artificial line counts. Preserve natural text wrapping and allow each card to fit its own copy. The section heading and introductory sentence sit above the card grid; the non-exclusivity clarification sits beneath it.
+**Approved desktop composition:** arrange the five blocks in a **three-plus-two (3 + 2) layout**. All five have the same visual weight; centre or otherwise balance the second row within the content grid, without making its blocks appear secondary. Use a fine, low-contrast horizontal rule above each block as the primary separator. Do not enclose the blocks in individual cards, add individual background panels or use icons, illustrations or buttons/CTAs. Give each block generous but controlled vertical spacing, with the title and description aligned to the left. The section heading and introductory sentence sit above the arrangement; the non-exclusivity clarification sits beneath it. The blocks open perspectives; they are not five products or services.
 
 1. **Transformación organizativa / Organisational transformation.**
 2. **Innovación de productos y servicios / Product and service innovation.**
 3. **Operaciones y procesos / Operations and processes.**
 4. **IA y sistemas tecnológicos / AI and technological systems.**
 5. **Alternativas de transformación e inversión / Transformation and investment alternatives.**
+
+**Approved mobile composition:** stack the five blocks in one column, one per row. Place a fine, low-contrast horizontal rule above each block, including the first, and use generous but controlled vertical spacing. Do not use individual card borders, background panels, icons, illustrations or buttons. Align titles and descriptions to the left. Keep the non-exclusivity clarification below the fifth block as a quieter, visually separate note. This treatment preserves the same editorial language as desktop; only the layout changes. This is a responsive design decision only and does not imply implementation.
 
 These are broad exploratory fields, not specific application cases or a taxonomy of TGCV application domains. Add this brief editorial clarification in the page language: ES **“Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden conectar varios de ellos.”** / EN **“These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.”** Keep the cards visually light and avoid turning them into long descriptions. The clarification communicates overlap without introducing a formal classification. Keep concrete examples such as AI agents and permissions, digital twins and predictive maintenance, and energy/mobility coordination for **Experimenta / Experiment**. There, distinguish active demonstrators, exploratory Application-Fit contexts and broader opportunity areas. Do not imply validated applications, qualified Application-Fit, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** when it appears in the relevant destination; do not replace it with an internal code.
 
@@ -417,3 +419,10 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Requires a simultaneous, clearly labelled Before/After comparison in a single mobile reading column, with the predefined intervention visible between the states.
 - Prohibits invented experiment details and preserves the distinction between accessibility, execution, outcomes and value.
 - Updates parent references to Information Architecture v6.1 and Content Blueprint v7.2; no implementation or publication readiness is implied.
+
+
+### v3.13 — 2026-12-03
+- Establishes a coherent visual language for the first five Home blocks: open editorial compositions for Hero and Why TGCV; soft, borderless surfaces for the four concepts; a subtly differentiated surface for the synthetic demonstrator; and fine-rule editorial blocks for opportunity areas.
+- Confirms that concept cards use a very soft neutral background without visible borders, pronounced shadows or icons on desktop and mobile.
+- Replaces boxed opportunity cards with five equal-weight editorial blocks in the desktop 3 + 2 arrangement and a single mobile column, each introduced by a fine, low-contrast horizontal rule.
+- Preserves the demonstrator's visual prominence without heavy framing and keeps all visual treatments restrained, functional and coherent; no implementation or publication readiness is implied.
