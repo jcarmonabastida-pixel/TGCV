@@ -1013,7 +1013,7 @@ The new Home is shorter and more executive than the former specification. Its na
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
 
-**Mobile Home concept cards:** use a single-column stack with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Preserve the distinctions among perspective, discipline, developing integrative capability and applied framework without implying a ranking. Desktop retains the balanced four-card grid. This is a design specification only; implementation is not implied.
+**Mobile Home concept cards:** use a single-column stack with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Use bilingual descriptive category labels—Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework—to distinguish the concepts without implying a ranking. Desktop retains the balanced four-card grid. This is a design specification only; implementation is not implied.
 
 ### 20.3 Landing/detail-page content model
 
