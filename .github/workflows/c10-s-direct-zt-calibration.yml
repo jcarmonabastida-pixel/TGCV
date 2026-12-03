@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_calibration:
-        description: "Explicitly authorize the single clean DEC-C10-108 calibration batch"
+        description: "Explicitly authorize the single clean 7,400-record calibration under the currently accepted decision"
         required: true
         type: boolean
         default: false
@@ -29,7 +29,7 @@ permissions:
 jobs:
   clean-calibration:
     if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
-    name: DEC-C10-108 clean 7,400-record primary and exact replay
+    name: Clean 7,400-record primary calibration and exact replay
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
