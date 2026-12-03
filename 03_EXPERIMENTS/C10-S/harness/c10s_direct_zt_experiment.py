@@ -358,7 +358,6 @@ def run_direct_zt_potential_chain(
         need_pre_z_census = cached["need_pre_z_census"]
         materialization = cached["materialization"]
         roster_build = cached["roster_build"]
-        parameterization_manifest = cached["parameterization_manifest"]
         accessibility_pairs = cached["accessibility_pairs"]
         structural = cached["structural"]
         reach = cached["reach"]
@@ -437,9 +436,6 @@ def run_direct_zt_potential_chain(
             as_of=plan.evidence_as_of,
         )
         roster = roster_build.roster
-        parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
-            plan=plan, cluster_roster=roster, need_pre_z_census=need_pre_z_census,
-        )
         if set(roster.service_unit_ids) != unit_ids:
             raise ContractError("source-derived roster differs from exact q_X service-unit support")
         cluster_by_id = {row.interference_cluster_id: row for row in roster.clusters}
@@ -502,7 +498,6 @@ def run_direct_zt_potential_chain(
                 "need_pre_z_census": need_pre_z_census,
                 "materialization": materialization,
                 "roster_build": roster_build,
-                "parameterization_manifest": parameterization_manifest,
                 "accessibility_pairs": accessibility_pairs,
                 "structural": structural,
                 "reach": reach,
@@ -512,6 +507,12 @@ def run_direct_zt_potential_chain(
                 "unit_to_cluster": unit_to_cluster,
             }
 
+    # This manifest intentionally remains scenario-specific: its identity binds
+    # the exact trajectory/deployment parameterization and their seed commitments.
+    parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
+        plan=plan, cluster_roster=roster_build.roster,
+        need_pre_z_census=need_pre_z_census,
+    )
     # Trajectory, deployment, EventHistory and value are scenario-dependent.
     # Only invariant source/roster/accessibility/structural/Reach layers are reused.
     trajectories = {}
