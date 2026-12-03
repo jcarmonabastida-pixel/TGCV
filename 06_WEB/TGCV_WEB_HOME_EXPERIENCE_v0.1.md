@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.3  
+**Version:** 2.4  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -80,15 +80,15 @@ Do not imply a formal institute, company, research centre, consortium, external 
 
 ## 4. Narrative architecture and page sequence
 
-Home follows this sequence:
+Home follows this seven-block sequence, with visual hierarchy doing more work than additional copy:
 
-1. **Hero — identity and central question.** Establish TGCV and invite the visitor to consider how a system might become able to do something currently beyond its reach.
-2. **Why TGCV? — problem and research focus.** Explain why changes in accessible transformations merit explicit investigation, without caricaturing existing systems approaches.
-3. **Four concepts — orientation to the ecosystem.** Briefly distinguish Systems Thinking, Systems Engineering, Transformational Intelligence and Value Construction.
-4. **Synthetic Direct ZT preview — see the idea explored.** A short guided preview is intended for publication after the experiment is complete and the representation faithfully reflects its traceable results. Until then, Home must not imply that a finished public playground is available.
-5. **Candidate application contexts — where to investigate.** Introduce a small number of exploratory contexts, not validated applications.
-6. **Five action invitations — choose where to go.** Give each primary destination a concise description of what visitors will find or be able to do.
-7. **Global footer.** Use the approved common footer, including Legal & Licensing destinations and a quick Contact link.
+1. **Hero — question, proposition and explanation.** The question creates curiosity; the headline states the proposition; the supporting sentence identifies TGCV. The tagline is not a fourth visible Hero message.
+2. **Why TGCV? — problem and research focus.** Retain the approved three-paragraph progression: the phenomenon of interest, the research focus and its practical orientation.
+3. **Four concepts — orientation to the ecosystem.** Present the four short definitions as a compact four-card grid, with a route to Aprende / Learn.
+4. **New possibilities — synthetic experiment preview.** Give the planned guided experience visual prominence, using the four-step visitor sequence in §5.4. If the reviewed asset is not ready, the Home must remain coherent and must not simulate an unavailable interaction.
+5. **Opportunity areas — where to discover possibilities.** Present the five approved broad families as compact cards, each with one concise sentence; concrete examples remain in Experimenta / Experiment.
+6. **Five action invitations — choose where to go.** Use five brief visual destination blocks, not a second copy of the navigation menu.
+7. **Global footer.** Use the approved common footer, including Legal & Licensing destinations and a quick Contact link, without activating unpublished destinations.
 
 The page should be materially shorter and more executive than the former Home specification. Do not reproduce the former long software-migration example, seven-stage conceptual explanation, extensive ecosystem map or full catalogue of opportunity families. Those details belong in Explore, Investigate, Learn and Experiment.
 
@@ -96,20 +96,18 @@ The page should be materially shorter and more executive than the former Home sp
 
 ### 5.1 Hero
 
-The Hero must:
+The Hero has three communicative layers and one primary action, in this order:
 
-- show the TGCV identity and approved public name;
-- use a concise tagline that communicates changing system possibilities and the value question without implying a guaranteed result;
-- provide one short explanatory sentence identifying TGCV as a programme of applied research and innovation;
-- make the central question immediately understandable;
-- offer a clear route to **Explora / Explore** as the natural conceptual next step.
+1. **Question — curiosity:** “¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?” / “What would need to change for a system to do something it cannot do today?”
+2. **Headline — proposition:** “Abre nuevas posibilidades. Construye valor.” / “Unlock new possibilities. Build value.”
+3. **Supporting copy — explanation:** retain the current approved bilingual sentence identifying TGCV as a programme of applied research and innovation exploring how to expand what a system can do and how those new possibilities may contribute to value construction.
+4. **Primary action:** “Explora” / “Explore”.
 
-Working tagline from IA §29.3 (still subject to bilingual copy review):
+The question, headline and supporting copy have distinct roles. Preserve the current approved wording in Home Copy v2.13; this specification changes its presentation hierarchy, not the approved copy itself.
 
-- ES: *Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
-- EN: *Understanding how systems' possibilities change—and what value they may open.*
+**Do not display the working tagline as a fourth, independent message in the Hero.** It may remain available as a wider identity line for other appropriate site elements, but it is not part of the Hero composition. This decision does not approve or require a new tagline placement elsewhere.
 
-Do not treat this tagline as final approved copy until the bilingual copy pass.
+Visual direction: give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen.
 
 ### 5.2 Why TGCV?
 
@@ -125,31 +123,34 @@ Avoid claiming that existing disciplines ignore system dynamics, capabilities, d
 
 ### 5.3 Four concepts
 
-Present the four concepts as a compact orientation, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each item should contain:
+Present the four concepts as a compact four-card grid, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each card should contain:
 
 - its name in the page language;
-- one concise sentence describing its nature and role in the TGCV ecosystem;
-- a route to the relevant detail in **Aprende / Learn**.
+- the current approved one-sentence description, without adding a second explanatory paragraph;
+- a concise link to the relevant detail in **Aprende / Learn**.
 
-Use the categories and limits in §3.2. Do not introduce unexplained acronyms such as TI, VALUE, CCV or IVS in visitor-facing Home copy. Use the full approved names.
+Use the categories and limits in §3.2. Do not introduce unexplained acronyms such as TI, VALUE, CCV or IVS in visitor-facing Home copy. Use the full approved names. Avoid iconography or visual metaphors that imply four equivalent disciplines, departments or organisational units.
 
-### 5.4 Synthetic Direct ZT preview
+### 5.4 New possibilities — synthetic experiment preview
 
-The preview is a planned Home feature based on the bounded synthetic Direct ZT experiment.
+This section is intended to become the visual discovery moment of the Home, based on the bounded synthetic experiment. Its visitor experience follows four steps:
 
-Publication intent is established: once the experiment is complete, the preview is intended for public presentation. Its synthetic nature is not, by itself, a reason to withhold publication or to require a separate publication authorization.
+1. **Observe the starting system:** show the relevant initial conditions and which transformations are accessible at the outset.
+2. **Change a condition:** make the intervention represented by the experiment understandable, including what changes and what remains fixed.
+3. **Compare the possibilities:** show the before/after accessibility difference, including what becomes accessible, what remains unchanged and what remains inaccessible where the completed experiment supports those distinctions.
+4. **Understand the consequence:** explain that increased accessibility is not itself execution, a favourable outcome or value creation.
 
-Before publication, check that the preview faithfully represents the completed experiment and its traceable results, that the result can be reproduced, that rights are clear, and that synthetic scope and limitations are explained. If interactive, it must not imply that a synthetic observation is an empirical observation or that synthetic outcomes predict real-world behaviour.
+Give the section visual prominence through a clear before/after composition or reviewed demonstrator asset. Do not add controls or imply free exploration beyond interactions actually implemented and validated. Keep the synthetic scope, system boundary, assumptions and limitations accessible without overwhelming the Home.
 
-The presentation format remains OPEN: static image, animated GIF or interactive component. This is a format decision, not a question of whether synthetic work may in principle be published.
+Publication intent is established once the experiment is complete and the preview faithfully represents its traceable results. Before publication, verify fidelity, reproducibility/traceability, rights and clear explanation of synthetic scope and limitations. The format (static image, animated GIF or interactive component) remains OPEN until those checks and the design review are complete.
 
-Until a completed and reviewed asset exists, do not show a false live control, non-functional interaction, invented result or claim of current availability. The Home must remain coherent without this preview.
+Until a completed and reviewed asset exists, do not show a false live control, non-functional interaction, invented result or claim of current availability. The Home must remain coherent without this preview; use a concise text-led placeholder or omit the feature rather than simulating a playground.
 
-Do not expose internal experiment codes, workflow names, private run identifiers or internal implementation details in visitor-facing content. In particular, do not use the internal label “Direct ZT” as a public-facing name or heading; describe the work generically as a synthetic experiment about changes in accessible transformation possibilities.
+Do not expose internal experiment codes, workflow names, private run identifiers or internal implementation details in visitor-facing content. Describe the work generically as a synthetic experiment about changes in accessible transformation possibilities.
 
-### 5.5 Candidate application contexts
+### 5.5 Opportunity areas — compact cards
 
-Present the five broad opportunity families from the approved Home Copy, using the same labels in both languages:
+Present the five broad opportunity families from the approved Home Copy as a compact visual grid. Each card contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Use the same labels in both languages:
 
 1. **Transformación organizativa / Organisational transformation.**
 2. **Innovación de productos y servicios / Product and service innovation.**
@@ -157,11 +158,11 @@ Present the five broad opportunity families from the approved Home Copy, using t
 4. **IA y sistemas tecnológicos / AI and technological systems.**
 5. **Alternativas de transformación e inversión / Transformation and investment alternatives.**
 
-These are broad exploratory fields, not specific application cases. Keep concrete examples such as AI agents and permissions, digital twins and predictive maintenance, and energy/mobility coordination for **Experimenta / Experiment**. There, distinguish active demonstrators, exploratory Application-Fit contexts and broader opportunity areas. Do not imply validated applications, qualified Application-Fit, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** when it appears in the relevant destination; do not replace it with an internal code.
+These are broad exploratory fields, not specific application cases. Keep the cards visually light and avoid turning them into long descriptions. Keep concrete examples such as AI agents and permissions, digital twins and predictive maintenance, and energy/mobility coordination for **Experimenta / Experiment**. There, distinguish active demonstrators, exploratory Application-Fit contexts and broader opportunity areas. Do not imply validated applications, qualified Application-Fit, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** when it appears in the relevant destination; do not replace it with an internal code.
 
 ### 5.6 Five action invitations
 
-Use the approved menu names and their language-specific labels exactly:
+Present five concise visual destination blocks, using the approved menu names and their language-specific labels exactly. These are invitations into the destinations, not a duplicate navigation bar:
 
 | Spanish | English | Home invitation should communicate |
 |---|---|---|
@@ -171,7 +172,7 @@ Use the approved menu names and their language-specific labels exactly:
 | **Experimenta** | **Experiment** | Inspect laboratories, demonstrators, playgrounds and exploratory application contexts. |
 | **Conecta** | **Connect** | Find genuine ways to participate and, when operational, contact TGCV. |
 
-Each invitation should be short and action-oriented. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items.
+Each block should contain the destination name, one short action-oriented invitation and a clear link. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items. Avoid duplicating the full menu styling or adding long descriptions.
 
 ### 5.7 Footer
 
@@ -237,21 +238,21 @@ Translate descriptive prose and navigation labels where appropriate, but keep ap
 
 The Home Experience is ready for bilingual copy development when all of the following hold:
 
-1. The page has the seven-section sequence in §4 and remains materially shorter than the archived Home v1.9.
-2. The Hero identifies TGCV and communicates the central question without a long institutional preamble.
-3. Why TGCV explains the explicit research focus without caricaturing established disciplines or overstating the contribution.
-4. The four ecosystem concepts are categorically distinguished and correctly related.
-5. The Direct ZT preview is described as intended for publication after completion and faithful representation, with no extra authorization barrier based solely on its synthetic nature.
-6. The five broad opportunity families are presented as exploratory fields; concrete application contexts are reserved for Experimenta.
-7. All five action invitations use the approved names and accurately describe their destinations.
+1. The page has the seven-block sequence in §4 and remains materially shorter than the archived Home v1.9.
+2. The Hero has a distinct question, headline, supporting explanation and primary action; the tagline is not shown as a fourth independent Hero message.
+3. Why TGCV preserves the approved three-paragraph progression and does not caricature established disciplines or overstate the contribution.
+4. The four ecosystem concepts use four compact cards, with one concise definition each, and remain categorically distinguished.
+5. The synthetic experiment section follows the four-step visitor experience, is visually prominent when ready, and does not simulate unavailable interaction.
+6. The five broad opportunity families use compact cards and remain exploratory; concrete application contexts are reserved for Experimenta.
+7. The five action invitations use short visual destination blocks, approved names and accurate descriptions.
 8. The footer follows the approved Legal & Licensing structure and does not imply live legal documents, licences or contact channels that do not yet exist.
-9. Spanish and English can be developed as complete, equivalent pages.
-10. The Home remains useful if the Direct ZT preview is not yet ready.
+9. Spanish and English can be developed as complete, equivalent pages with the same hierarchy.
+10. The Home remains useful if the synthetic preview is not yet ready.
 
 Efecto Ajá remains a desired quality objective, not a mandatory publication gate. Before public release, conduct an integral editorial review of the concept, narrative, visitor journey and examples, including representative visitor-profile simulations. External visitor testing should be added when feasible; its absence alone does not block publication.
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v2.3, aligned with Information Architecture v4.2 and Home Copy v2.13. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v2.4, aligned with Information Architecture v4.3 and Home Copy v2.13. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
-**Next step:** conduct an integral visual and visitor-journey review of the Home against the current bilingual copy and five-action architecture. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
+**Next step:** translate this hierarchy into a bilingual visual composition review and check the rendered Home at desktop and mobile widths. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
