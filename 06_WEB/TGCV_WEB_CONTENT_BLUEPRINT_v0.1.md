@@ -1,7 +1,7 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.4
+**Version:** 7.5
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
@@ -1089,7 +1089,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.14, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations now use a single column separated by whitespace only, without rules or card-like containers; their CTAs are discreet text links rather than buttons. The Hero, Why TGCV block, four concept cards, synthetic experiment preview, opportunity-area blocks and destination invitations now have approved mobile directions; the footer remains subject to its own mobile review.
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.15, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept cards, synthetic experiment preview, opportunity-area blocks and destination invitations now have approved mobile directions; the footer remains subject to its own mobile review.
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
@@ -1188,3 +1188,8 @@ These are design and content-planning decisions only. They do not authorise impl
 - Approves the mobile composition of the five Home destination invitations: one column, whitespace-only separation, no rules or card containers, and discreet text-link CTAs rather than buttons.
 - Keeps the invitation treatment distinct from the opportunity-area blocks and preserves the approved bilingual copy.
 - Updates active references to Home Experience v3.14, Information Architecture v6.3 and Web Master Brief v3.0; footer mobile review remains open.
+
+
+### v7.5 — 2026-12-03
+- Confirms that the five Home destination-invitation CTAs are discreet text links on both desktop and mobile, with no button or button-like styling.
+- Preserves the desktop 3 + 2 layout and mobile single-column whitespace-only layout, and synchronises the active Home Experience reference to v3.15, Information Architecture to v6.4 and Web Master Brief to v3.1.
