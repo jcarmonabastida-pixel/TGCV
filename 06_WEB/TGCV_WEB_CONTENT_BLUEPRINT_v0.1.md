@@ -917,7 +917,7 @@ Recheck current versions, exact filenames, internal consistency, terminology and
 | **Open Research & Software / Investigación abierta y software** | **Software Licenses / Licencias de software** | Lists the licence selected for each demonstrator/playground repository or package, with links to the applicable LICENSE and notices. |
 | **Open Research & Software / Investigación abierta y software** | **Third-Party Licenses & Attributions / Licencias y atribuciones de terceros** | Credits and licence notices for dependencies, datasets, models, images, fonts and other third-party assets. |
 
-**Visual composition:** four areas; on desktop, four columns with the TGCV identity area wider than the three link areas; on mobile, stack the areas vertically. Use restrained styling, a subtle background distinction and clear links. Do not add decorative icons or social links for channels that have not been established.
+**Approved visual composition:** four areas; on desktop, four columns with the TGCV identity area wider than the three link areas; on mobile, stack the areas vertically in the same order. Use restrained styling, a subtle background distinction, generous spacing and clear, understated links. Keep the identity visible without creating a second Hero. Add a subtle horizontal divider above a compact copyright/rights line. Do not add decorative icons or social links for channels that have not been established.
 
 The Spanish site may translate generic group descriptions and policy explanations, but must preserve approved proper names and official licence names. The footer should not label a candidate or draft licence as active.
 
@@ -1117,3 +1117,9 @@ These are design and content-planning decisions only. They do not authorise impl
 - Synchronises the active Home Experience reference to v3.4 and Information Architecture to v5.3.
 - Records the approved desktop composition for the **Descubre TGCV / Discover TGCV** invitation block: five equal-weight destinations in a balanced 3 + 2 arrangement, second row centred, with an editorial low-chrome treatment, emphasized names, concise descriptions and discreet text links.
 - Preserves the separation from primary navigation, no prominent bordered cards/icons/illustrations/button-like CTAs, and mobile single-column reflow. Home Copy v2.13 remains unchanged; no implementation or publication readiness is implied.
+
+
+### v6.4 — 2026-12-03
+- Records the approved visual composition of the shared footer: four desktop columns with a wider TGCV identity area; four vertically stacked areas on mobile; subtle background distinction, generous spacing and understated links.
+- Adds a subtle divider and compact copyright/rights line; preserves the restrained identity treatment and avoids a second Hero.
+- Reaffirms all Legal & Licensing and Contact release gates. Home Copy v2.13 remains unchanged; no legal text, licence, monitored contact channel or implementation is implied to be live.
