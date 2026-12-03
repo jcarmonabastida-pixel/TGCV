@@ -1,5 +1,6 @@
 """Candidate profile adapters. No scientific execution or assignment draws."""
 from dataclasses import replace
+from hashlib import sha256
 from c10s_direct_zt_confirmatory_design import CELLS
 from c10s_direct_zt_scenario_grid import build_direct_zt_joint_boundary_scenarios
 from c10s_synthetic_components import ContractError
@@ -14,7 +15,7 @@ def apply_candidate_profile(base_plan, cell_id):
     """Apply supported profiles to an existing plan; reject unfinished profiles."""
     if cell_id not in {cell.cell_id for cell in CELLS}:
         raise ContractError("unknown confirmatory cell")
-    if cell_id not in REFERENCE and cell_id not in ("P4-F", "P4-L", "P2-F", "P2-L", "P3-F", "P3-L", "P3-A"):
+    if cell_id not in REFERENCE and cell_id not in ("P4-F", "P4-L", "P2-F", "P2-L", "P3-F", "P3-L", "P3-A", "P5-F", "P5-L", "P5-A"):
         raise ContractError("confirmatory structural/contextual profile not implemented")
     scenarios = {s.scenario_id: s.plan for s in build_direct_zt_joint_boundary_scenarios(base_plan)}
     if cell_id in REFERENCE:
@@ -53,6 +54,21 @@ def apply_candidate_profile(base_plan, cell_id):
         deployment.validate()
         return replace(candidate, routes=(route, alt), reach_config=reach,
             trajectory_config=trajectory, deployment_config=deployment)
+    if cell_id.startswith("P5-"):
+        # Change the pre-assignment census, not factorial weights or arm inputs.
+        # This is a candidate contextual contrast; its effect on V_CONT must be audited.
+        rows = []
+        for index, row in enumerate(candidate.need_pre_z_stipulations):
+            state = "EXPLICIT_INCLUSION" if (index // 4) % 4 != 0 else "EXPLICIT_EXCLUSION"
+            source = f"CONFIRMATORY:{cell_id}:{row.service_unit_id}:{row.source_sha256}:{state}"
+            rows.append(replace(row, stipulation_state=state,
+                source_ref=source, source_sha256=sha256(source.encode()).hexdigest()))
+        deployment = replace(candidate.deployment_config,
+            attempt_realization_probability=0.2 if cell_id == "P5-L" else 0.8,
+            controller_error_probability=0.9 if cell_id == "P5-A" else 0.1)
+        deployment.validate()
+        return replace(candidate, need_pre_z_stipulations=tuple(rows),
+            deployment_config=deployment)
     # Nondegenerate operating probabilities, fixed before outcomes.
     deployment = replace(candidate.deployment_config,
         attempt_realization_probability=0.8,
