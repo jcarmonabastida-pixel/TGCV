@@ -180,7 +180,7 @@ Present five concise visual destination blocks, using the approved menu names an
 | **Experimenta** | **Experiment** | Explora demostradores, laboratorios y posibles aplicaciones. | Explore demonstrators, labs and potential applications. | Ver experiencias | View experiences |
 | **Conecta** | **Connect** | Descubre cómo participar y contribuir al programa. | Find out how to take part in and contribute to the programme. | Conocer cómo participar | Find out how to participate |
 
-Give all five blocks equal visual weight. A three-plus-two desktop arrangement is suitable; on mobile, stack them in one column. Do not use icons or illustrations. Each block contains the destination name, its short invitation and a clear, visually discreet link. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items. Avoid duplicating the full menu styling or adding long descriptions.
+**Approved desktop composition:** use a balanced **3 + 2 arrangement**, with the second row centred within the content grid. Give all five blocks equal visual weight. Use an editorial, low-chrome treatment rather than prominent bordered cards: emphasise each destination name, follow it with the concise invitation, then provide a discreet text link. Keep generous separation so the block reads as five invitations to continue, not as a second navigation bar. Do not use icons, illustrations or button-like CTAs. On mobile, stack the five blocks in one column. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items. Preserve the approved bilingual wording in the table above.
 
 ### 5.7 Footer
 
@@ -353,3 +353,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Closes the desktop composition of the fifth Home block: five independent opportunity-area cards in a balanced 3 + 2 arrangement, equal in visual weight, with a soft background and moderate contrast.
 - Specifies no icons, illustrations or individual CTAs; card heights should feel balanced without forcing identical dimensions or line counts. The section remains visually lighter than the synthetic demonstrator.
 - Confirms the approved five-area copy and non-exclusivity clarification remain unchanged. The fourth-block demonstrator direction and its readiness/fidelity gates are unchanged; no implementation or publication readiness is implied.
+
+
+### v3.4 — 2026-12-03
+- Closes the desktop composition of the sixth Home block, **Descubre TGCV / Discover TGCV**: five equal-weight destination invitations in a balanced 3 + 2 arrangement, with the second row centred.
+- Specifies an editorial, low-chrome presentation with emphasized destination names, concise descriptions and discreet text links; no prominent bordered cards, icons, illustrations or button-like CTAs.
+- Clarifies generous separation from the primary navigation and a single-column mobile reflow. Approved bilingual copy remains unchanged; no implementation is implied.
