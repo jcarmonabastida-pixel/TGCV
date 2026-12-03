@@ -58,3 +58,13 @@ def directional_disposition(lower, upper, *, identified, measurement_complete):
     if upper < 0:
         return "NEGATIVE"
     return "DIRECTION_UNCERTAIN"
+
+# Proposed prespecified contrasts; pending scientific freeze.
+CONTRASTS = (
+    ("REFERENCE_ATTEMPT", "P1-F", "P1-L"),
+    ("REFERENCE_ADVERSE", "P1-F", "P1-A"),
+    ("STRUCTURAL_REACH", "P1-F", "P2-L"),
+    ("ALTERNATIVE_EXECUTION", "P3-F", "P3-L"),
+    ("ALTERNATIVE_ADVERSE", "P3-F", "P3-A"),
+    ("OPERATIONAL_RESTRICTION", "P4-F", "P4-L"),
+)
