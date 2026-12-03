@@ -81,7 +81,7 @@ jobs:
           set -euo pipefail
           decision=".governance-main/00_GOVERNANCE/decisions/DEC-C10-112_DIRECT_ZT_REDUCED_POPULATION_CALIBRATION_AUTHORIZATION.md"
           test -f "$decision"
-          grep -Eq '^\\*\\*Status:\\*\\* ACCEPTED([[:space:]]|$)' "$decision"
+          grep -Eq '^\*\*Status:\*\* ACCEPTED([[:space:]]|$)' "$decision"
           grep -Fq "Candidate commit: `$WORKFLOW_SHA`" "$decision"
           grep -Fq "Frozen plan SHA-256: `$EXPECTED_PLAN_SHA256`" "$decision"
 
