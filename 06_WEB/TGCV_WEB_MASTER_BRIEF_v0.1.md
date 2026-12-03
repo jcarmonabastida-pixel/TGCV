@@ -1480,3 +1480,7 @@ The transition from the Home Hero to **Why TGCV?** remains open and editorial. U
 - Reaffirms left alignment on desktop and centred single-column composition on mobile for both blocks.
 - Preserves existing bilingual copy, hierarchy and text-link CTA; no additional transition copy, decorative separator or implementation is implied.
 - Synchronises Home Experience v3.22, Information Architecture v7.1 and Content Blueprint v8.2.
+
+### 27.15 Home Why TGCV → four concepts transition — approved (2026-12-03)
+
+The transition from **Why TGCV? / ¿Por qué TGCV?** to **Four complementary concepts / Cuatro conceptos que se complementan** uses vertical whitespace and the change to the four-concept section's shared, softly tinted neutral surface. No horizontal rule, divider, border, background band, card, panel, decorative element, transition copy or internal separator lines are used. The Why TGCV block remains left-aligned on desktop and centred on mobile. The four-concept heading leads directly into the four existing groupings, all placed on one shared surface without individual card treatments. Use a balanced four-column desktop grid and a single-column mobile layout. Keep concept titles, descriptions and category labels left-aligned on both desktop and mobile, despite the preceding centred mobile Why TGCV block. Distinguish groupings through typography and comfortable vertical spacing only. Preserve equal visual weight, conceptual order, approved copy and the Learn text-link CTA. This is a responsive design decision, not implementation approval.
