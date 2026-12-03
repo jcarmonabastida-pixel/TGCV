@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.6  
+**Version:** 6.7  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.3  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.4  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1312,3 +1312,14 @@ On mobile, stack the five invitations in one column and separate them with verti
 - Confirms that the Home footer has no standalone Contacto / Contact item; the contact action remains integrated within Conecta / Connect and its form remains subject to operational-readiness gates.
 - Clarifies the four-concept visual treatment: one very soft, lightly tinted neutral surface distinct from the white/page background, without white card fills, borders, pronounced shadows or icons; the same surface is used on desktop and mobile.
 - Synchronises active references to Home Experience v3.17, Home Copy v2.14, Content Blueprint v7.7 and Web Master Brief v3.3. No implementation is implied.
+
+
+### 29.3.6 Home calls to action — page-wide visual rule (2026-12-03)
+
+Every call to action on Home must be presented as a **text link**, never as a button or button-like control. This rule applies across the entire page, including the Hero primary action, the link from the four-concept section and all five **Descubre TGCV / Discover TGCV** destination invitations. Use a restrained, consistent link colour that distinguishes the CTA from ordinary body text while retaining the understated editorial style approved for Home. Do not use filled backgrounds, borders, shadows, pill shapes or button-like containers. Apply the same treatment on desktop and mobile; only layout and reflow may change. The opportunity-area blocks do not have individual CTAs, but any future CTA added to Home is covered by this rule. Preserve the approved bilingual wording in Home Copy v2.14. This is a visual specification only and does not imply implementation.
+
+### v6.7 — 2026-12-03
+- Extends the text-link-only CTA treatment from **Descubre TGCV / Discover TGCV** to every call to action across Home, including the Hero and four-concept section.
+- Specifies a restrained, consistent link colour that distinguishes CTAs from body text, without button fills, borders, shadows, pill shapes or button-like containers.
+- Applies the same CTA treatment on desktop and mobile and preserves Home Copy v2.14 unchanged.
+- Synchronises active references to Home Experience v3.18, Content Blueprint v7.8 and Web Master Brief v3.4. No implementation is implied.
