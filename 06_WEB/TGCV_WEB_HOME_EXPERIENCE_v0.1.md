@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.2  
+**Version:** 3.3  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -156,6 +156,8 @@ Do not expose internal experiment codes, workflow names, private run identifiers
 
 Present the five broad opportunity families from the approved Home Copy as five independent, compact cards with equal visual weight. Each card contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. The card arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
 
+**Approved desktop composition:** arrange the five cards in a **three-plus-two (3 + 2) layout**. All five cards have the same visual weight; the second row is centred or otherwise balanced within the content grid, without making its cards appear secondary. Use a soft background treatment and moderate contrast to distinguish this block from the four concept cards immediately above it, while keeping the section visually lighter and quieter than the synthetic demonstrator. Do not use icons, illustrations or individual buttons/CTAs. The cards open perspectives; they are not five products or services. Keep card heights visually balanced through consistent padding and spacing, but do not force identical heights or artificial line counts. Preserve natural text wrapping and allow each card to fit its own copy. The section heading and introductory sentence sit above the card grid; the non-exclusivity clarification sits beneath it.
+
 1. **Transformación organizativa / Organisational transformation.**
 2. **Innovación de productos y servicios / Product and service innovation.**
 3. **Operaciones y procesos / Operations and processes.**
@@ -220,7 +222,7 @@ The desktop composition is the current design-review baseline. It is a visual di
 2. **Why TGCV?:** one contained editorial column, approximately two-thirds of the available content width, with the first paragraph receiving stronger typographic emphasis. No cards or decorative media.
 3. **Four concepts:** four cards of equal visual weight, with no iconography and no visual emphasis that elevates Transformational Intelligence above the other concepts. Use a balanced grid appropriate to the available width.
 4. **Synthetic demonstrator:** the principal experiential visual moment. Use a progressive reveal to move from the initial system and accessible transformations, through the predefined condition change, to the resulting accessibility comparison. A before/after state must remain understandable at a glance. The progression may be implemented as a short animation or a simple guided reveal only if it faithfully represents the completed, traceable experiment. Do not build a bespoke simulation engine or add arbitrary controls merely to create motion. If that would add disproportionate complexity, use a well-designed static sequence or paired states. Fidelity and clarity take priority over animation.
-5. **Opportunity areas:** five independent, equally weighted cards. A three-plus-two desktop arrangement is suitable; the arrangement must not imply ranking or taxonomy.
+5. **Opportunity areas:** five independent, equally weighted cards in the approved three-plus-two (3 + 2) desktop arrangement. Use a soft background and moderate contrast to distinguish them from the four concept cards; keep this block visually lighter than the synthetic demonstrator. Use no icons, illustrations or individual buttons. Balance card heights through consistent spacing without forcing identical heights or line counts. The layout must not imply ranking or taxonomy.
 6. **Discover TGCV invitations:** five concise destination blocks, also suitable for a three-plus-two arrangement. Keep the treatment distinct from the primary navigation and avoid repeating it as a second menu.
 7. **Footer:** four areas/columns, with the TGCV identity area somewhat wider than the three link areas. Retain the restrained treatment and approved publication gates.
 
@@ -345,3 +347,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Adopts progressive visual revelation as the preferred direction for the synthetic demonstrator, subject to completed experimental results, traceability and proportional implementation effort; a static sequence remains acceptable if animation or interaction adds unnecessary complexity.
 - Defines the design-to-template handoff: Astrowind for Home and the five concise landing pages; Astrolight for long-form detail pages; shared identity and reusable components across both.
 - Clarifies that the desktop design is a review baseline, mobile composition remains to be reviewed, and no implementation or demonstrator availability is implied.
+
+
+### v3.3 — 2026-12-03
+- Closes the desktop composition of the fifth Home block: five independent opportunity-area cards in a balanced 3 + 2 arrangement, equal in visual weight, with a soft background and moderate contrast.
+- Specifies no icons, illustrations or individual CTAs; card heights should feel balanced without forcing identical dimensions or line counts. The section remains visually lighter than the synthetic demonstrator.
+- Confirms the approved five-area copy and non-exclusivity clarification remain unchanged. The fourth-block demonstrator direction and its readiness/fidelity gates are unchanged; no implementation or publication readiness is implied.
