@@ -1129,19 +1129,25 @@ def build_direct_zt_potential_key(
     z_t: int,
     target_state: str,
     common_r_fingerprint: str,
+    cluster_record: DirectZTInterferenceCluster | None = None,
+    roster_prevalidated: bool = False,
 ) -> DirectZTPotentialKey:
     """Bind a direct potential key to the frozen cluster membership and q_X roster."""
     design.validate()
-    cluster_roster.validate()
+    if not roster_prevalidated:
+        cluster_roster.validate()
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
         raise ContractError("direct potential design differs from the evidence-backed cluster roster")
-    cluster_by_id = {
-        row.interference_cluster_id: row for row in cluster_roster.clusters
-    }
-    cluster = cluster_by_id.get(interference_cluster_id)
-    if cluster is None or service_unit_id not in cluster.member_service_unit_ids:
+    if cluster_record is None:
+        cluster_by_id = {
+            row.interference_cluster_id: row for row in cluster_roster.clusters
+        }
+        cluster_record = cluster_by_id.get(interference_cluster_id)
+    cluster = cluster_record
+    if (cluster is None or cluster.interference_cluster_id != interference_cluster_id
+            or service_unit_id not in cluster.member_service_unit_ids):
         raise ContractError("direct potential service unit is outside its evidence-backed interference cluster")
     key = DirectZTPotentialKey(
         design_id=design.design_id,
