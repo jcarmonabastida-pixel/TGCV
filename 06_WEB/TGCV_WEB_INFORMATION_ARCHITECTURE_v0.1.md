@@ -1231,4 +1231,4 @@ Next design and implementation-preparation sequence:
 
 
 ### v5.5 — 2026-12-03
-- Corrects the detail-page framework name from **Astrolight** to **Starlight** throughout the active information architecture, including the current architecture summary and page-system references. The AstroWind + Starlight direction remains a proposed implementation basis within one coherent Astro site; no page hierarchy or content decision is changed.
+- Standardises the detail-page framework name as **Starlight** throughout the active information architecture, including the current architecture summary and page-system references. The AstroWind + Starlight direction remains a proposed implementation basis within one coherent Astro site; no page hierarchy or content decision is changed.
