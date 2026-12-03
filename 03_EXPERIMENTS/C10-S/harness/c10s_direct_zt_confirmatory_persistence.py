@@ -44,11 +44,28 @@ class CleanPhase:
         atomic_write(self.path/"complete.json",payload)
         return sha256(payload).hexdigest()
 
+def audit_phase(path):
+    path=Path(path)
+    raw=(path/"complete.json").read_bytes()
+    package=json.loads(raw)
+    if canonical_bytes(package)!=raw:
+        raise ValueError("noncanonical phase package")
+    if (path/"provenance.json").read_bytes()!=canonical_bytes(package["provenance"]):
+        raise ValueError("phase provenance mismatch")
+    rows=package["rows"]
+    if {p.name for p in path.glob("*.json")} != (
+        {"complete.json","provenance.json"} | {f"{i:06d}.json" for i in range(len(rows))}):
+        raise ValueError("phase file inventory mismatch")
+    for i,row in enumerate(rows):
+        if (path/f"{i:06d}.json").read_bytes()!=canonical_bytes(row):
+            raise ValueError("phase record mismatch")
+    return raw
+
 def verify_exact_replay(primary, replay):
     p,r=Path(primary),Path(replay)
     if p.resolve()==r.resolve():
         raise ValueError("replay must be separate")
-    a,b=(p/"complete.json").read_bytes(),(r/"complete.json").read_bytes()
+    a,b=audit_phase(p),audit_phase(r)
     if a!=b:
         raise ValueError("primary/replay mismatch")
     return sha256(a).hexdigest()
