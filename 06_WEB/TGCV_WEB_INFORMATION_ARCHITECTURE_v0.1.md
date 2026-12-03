@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.6  
+**Version:** 7.7  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.6  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.7  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1407,3 +1407,17 @@ This is a verified scaffold and configuration-file state, not a verified working
 - Records successful minimal Astro scaffolding in `web/` and the exact local dependency declarations plus Starlight integration declaration.
 - Separates scaffold/configuration completion from dependency installation, content collection setup and integration/build verification.
 - Synchronises Web Master Brief v4.6, Home Experience v3.30 and Content Blueprint v8.7; no visitor-facing information architecture or publication readiness is implied.
+
+### 29.5 Implementation status — integrated Astro/Starlight build (2026-12-03)
+
+The approved one-project architecture has a verified technical foundation in `web/`: Astro `7.4.14`, Starlight `0.43.2` and `@astrojs/markdown-remark` `7.3.0` have been installed from the pinned manifest and lockfile. The Starlight `docs` collection is configured at `src/content.config.ts`. A production `npm run build` completed successfully, including static route generation and the Pagefind search index. This verifies the Astro–Starlight integration at build time.
+
+The build currently contains only the Astro starter Home route and 404 route; no approved discovery-page routes or substantive Starlight pages exist yet. The `src/content/docs/library/` directory establishes the planned `/library/` content prefix but is empty. Non-fatal build warnings remain for the empty docs collection, the not-yet-configured optional `i18n` collection and the sitemap's missing `site` URL. These do not alter the approved information architecture or constitute publication readiness. Bilingual route implementation, content creation, shared design-system components and visitor-facing page implementation remain pending.
+
+
+### v7.7 — 2026-12-03
+- Records the installed, pinned Astro/Starlight dependency set and committed lockfile.
+- Records the Starlight content collection configuration and successful production build with Pagefind index generation.
+- Distinguishes build-time integration verification from implementation of the approved routes, content, design system or publication experience.
+- Records the empty docs collection, optional `i18n` setup and sitemap `site` configuration as pending, non-fatal warnings.
+- Synchronises Web Master Brief v4.7, Home Experience v3.31 and Content Blueprint v8.8; no visitor-facing information architecture changes.
