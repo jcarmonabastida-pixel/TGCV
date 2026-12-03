@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 6.8
+**Version:** 6.9
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.4; Information Architecture v5.7. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.5; Information Architecture v5.8. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1142,7 +1142,7 @@ These are design and content-planning decisions only. They do not authorise impl
 
 
 ### v6.8 — 2026-12-03
-- Corrects the active Home Experience and parent-document version references to the verified GitHub versions (Home Experience v3.8, Information Architecture v5.7 and Web Master Brief v2.4).
+- Corrects the active Home Experience and parent-document version references to the verified GitHub versions (Home Experience v3.9, Information Architecture v5.8 and Web Master Brief v2.5).
 
 
 ### v6.9 — 2026-12-03
