@@ -3,7 +3,7 @@
 **Decision ID:** DEC-C10-112  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** READY FOR EXPLICIT RE-APPROVAL — CANDIDATE PIN AMENDED — NOT AUTHORIZED  
+**Status:** ACCEPTED — REVISED CANDIDATE EXPLICITLY APPROVED — NOT YET DISPATCHED  
 **Authority:** The user approved the reduced scientific design on 2026-12-03. A subsequent technical correction changed the exact executable candidate pin. The previous approval does not authorize dispatch of this amended candidate until the updated pin is explicitly approved and the status is restored to ACCEPTED.
 
 ## 1. Purpose and relationship to prior decisions
@@ -145,9 +145,11 @@ This validation is technical/read-only evidence only. It does not authorize cali
 
 ## 8. Approval and operative status
 
-The user explicitly approved DEC-C10-112 on 2026-12-03:
+The user explicitly approved the revised DEC-C10-112 on 2026-12-03, including the amended exact candidate pin and hashes:
 
-> “Sí, apruebo DEC-C10-112”.
+> “sí”.
+
+This approval was given in direct response to the explicit request to approve candidate `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d` and its recorded hashes. It therefore applies to the amended candidate, not merely to the earlier design-only approval.
 
 That approval accepted the reduced scientific design, population, estimand, scenario profile, replication count, resource limits, replay requirement, interpretation firewall and stop conditions. It also pinned the then-current candidate commit `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`.
 
@@ -155,4 +157,4 @@ A subsequent implementation review identified a shell-quoting defect in the exac
 
 Because the decision requires exact candidate pinning, the previous approval does not silently transfer to this changed executable commit. The scientific design is unchanged, but this amended candidate identity must receive explicit user re-approval before the decision returns to ACCEPTED.
 
-**Current execution state:** NOT AUTHORIZED / NOT DISPATCHED. No assignment draws, potential outcomes, calibration or replay have been generated under this amended candidate. After explicit re-approval, the existing workflow will still require a separate manual `workflow_dispatch` with `confirm_calibration=true`, the exact candidate commit and frozen plan digest. No retry, resume, replacement or continuation is authorized after any stop condition.
+**Current execution state:** ACCEPTED / NOT DISPATCHED. The user explicitly re-approved this exact amended candidate on 2026-12-03. The branch head, workflow blob and read-only preflight identities were rechecked immediately before recording approval. No assignment draws, potential outcomes, calibration or replay have been generated under this candidate. Execution still requires a separate explicit dispatch of the existing workflow with `confirm_calibration=true`, `expected_source_commit=f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d`, and `expected_plan_sha256=c96d75bc18905c20b963f1ada85cb420792c015cb0462dd5b36a552cb0d586f8`. This approval authorizes only the single primary calibration and exact clean-source replay under the controls in §6; it does not authorize retries, resumes, replacements or continuations after any stop condition.
