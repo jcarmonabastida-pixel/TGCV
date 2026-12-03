@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.6  
+**Versión:** 4.7  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1573,3 +1573,19 @@ The local `web/package.json` was then explicitly set to exact dependency version
 - Records exact local dependency declarations for Astro 7.4.14, Starlight 0.43.2 and `@astrojs/markdown-remark` 7.3.0, plus the Starlight integration declaration in `astro.config.mjs`.
 - Distinguishes completed scaffolding/config-file edits from pending dependency installation, content collection configuration, integration verification and build verification. No route, design-system or publication implementation is implied.
 - Synchronises Information Architecture v7.6, Home Experience v3.30 and Content Blueprint v8.7.
+
+### 27.22 Implementation status — Astro + Starlight integrated build (2026-12-03)
+
+The local implementation in `web/` has advanced beyond the scaffold-only state. Dependencies were installed from the pinned manifest, producing the committed `web/package-lock.json`. The installed dependency tree was checked with `npm ls`: `astro@7.4.14`, `@astrojs/starlight@0.43.2` and `@astrojs/markdown-remark@7.3.0` are present, with the shared Markdown Remark dependency deduplicated.
+
+The Starlight content collection is configured in `web/src/content.config.ts` using `defineCollection`, `docsLoader()` and `docsSchema()`. The production build `npm run build` completed successfully, including Astro's content sync, static route generation and the Starlight Pagefind search-index step. The build generated the current starter routes (`/` and `/404.html`; two HTML files were indexed). This verifies that Astro and Starlight are integrated and build together; it does not verify the visitor-facing page system or any substantive Starlight content.
+
+The build emitted non-fatal warnings because `src/content/docs` contains no Markdown/MDX documents yet, the optional `i18n` collection is not configured/populated, and the sitemap integration has no `site` URL configured. These are known follow-up configuration/content tasks, not build failures. The `library/` directory exists as the planned content-route prefix but contains no pages. No approved Home/discovery page, visual design system, bilingual route implementation or publication experience has been implemented. The two implementation commits are published on `strategy/tgcv-web-master`: `8243c2624` (minimal Astro scaffold) and `3c54494e1` (Starlight collection configuration and lockfile).
+
+
+### v4.7 — 2026-12-03
+- Records installation of the pinned dependency set and the committed npm lockfile.
+- Records the Starlight `docs` content collection configuration and successful production build, including Pagefind index generation.
+- Clarifies that only the starter routes are built; no visitor-facing pages or substantive Starlight documents have been implemented.
+- Records the non-fatal empty-content, absent optional `i18n` collection and missing sitemap `site` warnings as pending tasks.
+- Synchronises Information Architecture v7.7, Home Experience v3.31 and Content Blueprint v8.8.
