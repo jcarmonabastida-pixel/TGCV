@@ -86,7 +86,7 @@ Home follows this seven-block sequence, with visual hierarchy doing more work th
 2. **Why TGCV? — problem and research focus.** Retain the approved three-paragraph progression: the phenomenon of interest, the research focus and its practical orientation.
 3. **Four concepts — orientation to the ecosystem.** Present the four short definitions as a compact four-card grid, with a route to Aprende / Learn.
 4. **New possibilities — synthetic experiment preview.** Give the planned guided experience visual prominence, using the four-step visitor sequence in §5.4. If the reviewed asset is not ready, the Home must remain coherent and must not simulate an unavailable interaction.
-5. **Opportunity areas — where to discover possibilities.** Present the five approved broad families as compact cards, each with one concise sentence; concrete examples remain in Experimenta / Experiment.
+5. **Opportunity areas — where to discover possibilities.** Present the five approved broad families as independent editorial blocks, each with one concise sentence and a fine horizontal rule above it; concrete examples remain in Experimenta / Experiment.
 6. **Five action invitations — choose where to go.** Use five brief visual destination blocks, not a second copy of the navigation menu.
 7. **Global footer.** Use the approved common footer, including Legal & Licensing destinations and a quick Contact link, without activating unpublished destinations.
 
@@ -158,7 +158,7 @@ Do not expose internal experiment codes, workflow names, private run identifiers
 
 **Approved mobile composition (2026-12-03):** present the four stages as a single vertical sequence, one stage per row, with no horizontal scrolling. The comparison must show the initial and resulting accessibility states simultaneously within the mobile reading flow: use clearly labelled **Before** and **After** states stacked vertically (not side-by-side cards that compress the content). Keep the intervention visible as the link between the two states and identify it as the single predefined intervention represented by the completed experiment. The visitor must be able to recognise what changed without relying on animation, colour alone or a hidden toggle. Use only experiment-supported transformations and distinctions; do not invent example transformations, values, outcomes or state changes. The final interpretation must state that accessibility is not execution, a favourable outcome or value creation. This responsive design decision does not imply that the demonstrator is implemented, complete or ready for publication.
 
-### 5.5 Opportunity areas — compact cards
+### 5.5 Opportunity areas — editorial blocks
 
 Present the five broad opportunity families from the approved Home Copy as five independent editorial blocks with equal visual weight. Each block contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
 
@@ -230,7 +230,7 @@ The desktop composition is the current design-review baseline. It is a visual di
 2. **Why TGCV?:** one contained editorial column, approximately two-thirds of the available content width, with the first paragraph receiving stronger typographic emphasis. No cards or decorative media.
 3. **Four concepts:** four cards of equal visual weight, with no iconography and no visual emphasis that elevates Transformational Intelligence above the other concepts. Use a balanced grid appropriate to the available width.
 4. **Synthetic demonstrator:** the principal experiential visual moment. Use a progressive reveal to move from the initial system and accessible transformations, through the predefined condition change, to the resulting accessibility comparison. A before/after state must remain understandable at a glance. The progression may be implemented as a short animation or a simple guided reveal only if it faithfully represents the completed, traceable experiment. Do not build a bespoke simulation engine or add arbitrary controls merely to create motion. If that would add disproportionate complexity, use a well-designed static sequence or paired states. Fidelity and clarity take priority over animation.
-5. **Opportunity areas:** five independent, equally weighted cards in the approved three-plus-two (3 + 2) desktop arrangement. Use a soft background and moderate contrast to distinguish them from the four concept cards; keep this block visually lighter than the synthetic demonstrator. Use no icons, illustrations or individual buttons. Balance card heights through consistent spacing without forcing identical heights or line counts. The layout must not imply ranking or taxonomy.
+5. **Opportunity areas:** five independent, equally weighted editorial blocks in the approved three-plus-two (3 + 2) desktop arrangement. Introduce each with a fine, low-contrast horizontal rule; do not use individual card borders or background panels. Keep this block visually lighter than the synthetic demonstrator. Use no icons, illustrations or individual buttons. The layout must not imply ranking or taxonomy.
 6. **Discover TGCV invitations:** five concise destination blocks, also suitable for a three-plus-two arrangement. Keep the treatment distinct from the primary navigation and avoid repeating it as a second menu.
 7. **Footer:** four areas/columns, with the TGCV identity area somewhat wider than the three link areas. Retain the restrained treatment and approved publication gates.
 
@@ -316,7 +316,7 @@ The Home Experience is ready for bilingual copy development when all of the foll
 3. Why TGCV preserves the approved three-paragraph progression and does not caricature established disciplines or overstate the contribution.
 4. The four ecosystem concepts use four compact cards, with one concise definition each, and remain categorically distinguished.
 5. The synthetic experiment section follows the four-step visitor experience, is visually prominent when ready, and does not simulate unavailable interaction.
-6. The five broad opportunity families use compact cards and remain exploratory; concrete application contexts are reserved for Experimenta.
+6. The five broad opportunity families use independent editorial blocks with fine-rule separators and remain exploratory; concrete application contexts are reserved for Experimenta.
 7. The five action invitations use short visual destination blocks, approved names and accurate descriptions.
 8. The footer follows the approved Legal & Licensing structure and does not imply live legal documents, licences or contact channels that do not yet exist.
 9. Spanish and English can be developed as complete, equivalent pages with the same hierarchy.
