@@ -216,12 +216,14 @@ No push-triggered workflow on this branch is intended to generate assignments or
 
 ```text
 partition_optimization_tests = PASS
-historical_nine_records = PRESERVED_PARTIAL / RECONCILIATION_PENDING
+historical_nine_records = PRESERVED_PARTIAL / IDENTITY_EQUIVALENCE_PASS
 historical_checkpoint_resume_on_optimized_commit = BLOCKED
 nine_records_counted_within_7400 = 9_OF_7400_ACCOUNTED / MIGRATION_CONTRACT_PENDING
 remaining_unique_assignment_records = 7391
 assignment_seed_commitments = VERIFIED_9_OF_9
-historical_scenario_and_parameterization_validation = VERIFIED_IN_RUN_TRACE_9_OF_9
+historical_vs_optimized_identity_audit = PASS (run 47015804968)
+scenario_parameterization_roster_digests = RECOMPUTED_AND_MATCHED_9_OF_9
+historical_scenario_and_parameterization_validation = INDEPENDENTLY_RECOMPUTED_AND_VERIFIED_9_OF_9
 ten_record_benchmark_contract = MUST_BE_AMENDED_TO_NINE_HISTORICAL_RECORDS
 checkpoint_migration = TECHNICALLY_PLAUSIBLE / NOT_IMPLEMENTED
 full_primary_plus_replay_runtime = NOT_ESTABLISHED
@@ -233,3 +235,39 @@ scientific_status_change = NOT_AUTHORIZED
 ```
 
 **Next permitted action:** read-only record-level reconciliation and performance diagnostics. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
+
+
+## 3E. Independent historical-versus-optimized identity audit
+
+The dedicated read-only audit workflow completed successfully:
+
+- Audit commit: `5d94582883a449f482a615b5af6b30a94886f66c`
+- Run: `47015804968` — `success`
+- Historical source: `1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c`
+- Optimized source: `a472944a3092db5e7374ebd809112f335f1cab64`
+- Original payload source: run `46934444309`
+- Retained audit artifact: `c10s-historical-checkpoint-identity-audit-5d94582883a449f482a615b5af6b30a94886f66c-47015804968`
+- Artifact SHA-256: `fba5bd794348d9549abc967218e2831b869c9c78948da9efe7729c7caa741971`
+
+Both independent reports (`historical` and `optimized`) returned `disposition=PASS` and the same audit digest, `2e949e4789c5c80a03a88eadd030e6469ab841981ea6ecb681139a7d58a887f0`. The workflow also asserted equality between both reports for all nine checkpoint identities and all five population-level audit structures.
+
+For each of the nine rows, the audit independently recomputed and verified:
+- deterministic assignment identity and row-level assignment-seed commitment;
+- scenario specification digest;
+- DGP parameterization-manifest digest;
+- authenticated cluster-roster digest;
+- cluster count, effective cluster count and Hoeffding radius;
+- membership in the frozen plan and uniqueness across the recovered nine records.
+
+The historical and optimized reports agree on all nine records and every reconstructed population/scenario binding. Both reports explicitly state:
+`assignment_draws_generated=false`, `potential_outcomes_generated=false`, and `observations_generated=false`.
+
+This closes the historical-to-optimized identity-equivalence gate for the nine recovered records. Together with the previously verified 9/9 seed commitments and frozen-plan membership, the nine records are accounted for inside the single authorized 7,400-record ceiling. The remaining unique assignment-record count is **7,391**. This accounting does not authorize continuation or dispatch.
+
+The push-triggered workflows associated with audit commit `5d945828...` were also inspected:
+- Direct-Z_T calibration: read-only DEC-C10-106 preflight succeeded; assignment/calibration job was skipped.
+- Theta_A technical validation: registration step only; read-only validation job skipped.
+- Theta_A confirmatory evaluation: registration step only; identity verification, assignment execution and sealing jobs skipped.
+
+No assignment or confirmatory execution was launched by these automatic workflows.
+
