@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.8  
+**Version:** 7.9  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.7  
@@ -1448,3 +1448,27 @@ La paleta y la tipografía quedan adoptadas como base inicial, no como sistema v
 - Registra la paleta inicial y IBM Plex Sans, con validación de contraste, legibilidad y responsividad pendiente.
 - Explicita los recursos visuales que deben evitarse; no modifica rutas, navegación ni roles de página.
 - Sincroniza Web Master Brief v4.8, Home Experience v3.32 y Content Blueprint v8.9.
+
+
+### 29.7 Recursos visuales y experiencia responsive compartidos (2026-12-03)
+
+Las páginas breves Astro y las páginas extensas Starlight compartirán cuatro criterios de presentación:
+
+1. **Ilustraciones conceptuales:** recursos gráficos con función explicativa para hacer visibles sistemas, relaciones, capacidades, restricciones o transformaciones. Deben ser fieles al concepto descrito y distinguirse claramente de datos y resultados.
+2. **Iconografía selectiva:** iconos lineales y discretos, usados solo cuando mejoren orientación o comprensión. No se utilizarán como decoración ni como sustitutos de texto.
+3. **Composición editorial:** alternancia deliberada de texto, diagramas, ilustraciones, datos y espacio en blanco. La lectura y la jerarquía informativa prevalecen; no se convertirán sistemáticamente los contenidos en tarjetas.
+4. **Adaptación real a móvil:** composición responsive diseñada y revisada en pantallas pequeñas, con reordenación, apilado y simplificación funcional de los elementos. No basta con reducir proporcionalmente el diseño de escritorio.
+
+**Construcción dentro de la arquitectura aprobada**
+- Astro implementará componentes TGCV reutilizables para las páginas de descubrimiento y sus recursos gráficos.
+- Starlight mantendrá los contenidos extensos en el mismo proyecto y compartirá los fundamentos visuales y componentes compatibles, sin crear una identidad paralela.
+- Diagramas e ilustraciones deberán disponer de alternativas textuales cuando aporten información, conservar etiquetas y relaciones en móvil y no depender solo del color.
+- La validación cubrirá escritorio y móvil, contraste, legibilidad, navegación por teclado, estados interactivos y rendimiento.
+
+**Límites:** estos criterios no cambian la arquitectura de información, las rutas, los destinos ni el contenido aprobado. El boceto de Home es una referencia de dirección, no una maqueta vinculante. No se incorporarán imágenes genéricas, iconos ornamentales ni recursos que sugieran evidencia inexistente. No se sacrificará accesibilidad o comprensión para reproducir literalmente una composición estática. Esta decisión no implica implementación.
+
+### v7.9 — 2026-12-03
+- Añade los cuatro criterios visuales comunes y su aplicación a las dos familias de presentación.
+- Describe la construcción mediante componentes Astro reutilizables y coherencia visual con Starlight.
+- Fija límites de accesibilidad, evidencia, contenido y adaptación móvil sin modificar rutas ni navegación.
+- Sincroniza Web Master Brief v4.9, Home Experience v3.33 y Content Blueprint v9.0.
