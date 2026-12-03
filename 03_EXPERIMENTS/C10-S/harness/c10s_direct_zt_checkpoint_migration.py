@@ -308,7 +308,7 @@ def migrate(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path
 
 def verify(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path,
            target_preflight_path: Path, output_dir: Path, root_seed_hex: str,
-           expected_run_id: int, expected_commit: str, expected_branch: str) -> dict:
+           expected_run_id: int, expected_run_attempt: int, expected_commit: str, expected_branch: str) -> dict:
     root = bytes.fromhex(root_seed_hex)
     if len(root) != 32 or _file_sha(root) != ROOT_SEED_COMMITMENT:
         raise ValueError("verification root seed mismatch")
@@ -346,7 +346,8 @@ def verify(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path,
     if manifest.get("manifest_sha256") != _manifest_digest(manifest):
         raise ValueError("migration manifest self-digest mismatch")
     run = manifest["migration_run"]
-    if run["run_id"] != expected_run_id or run["commit"] != expected_commit or run["branch"] != expected_branch:
+    if (run["run_id"] != expected_run_id or run["run_attempt"] != expected_run_attempt
+            or run["commit"] != expected_commit or run["branch"] != expected_branch):
         raise ValueError("migration manifest workflow identity mismatch")
     if run["workflow_path"] != ".github/workflows/c10-s-direct-zt-checkpoint-migration.yml":
         raise ValueError("migration workflow path mismatch")
@@ -463,7 +464,7 @@ def main():
         result = migrate(**common, run_id=args.run_id, run_attempt=args.run_attempt,
                          branch=args.branch, commit=args.commit, workflow_path=args.workflow_path)
     else:
-        result = verify(**common, expected_run_id=args.run_id,
+        result = verify(**common, expected_run_id=args.run_id, expected_run_attempt=args.run_attempt,
                         expected_commit=args.commit, expected_branch=args.branch)
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
     if result.get("disposition") != "PASS" and args.mode == "verify":
