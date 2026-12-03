@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.3
+**Version:** 7.4
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.9; Information Architecture v6.2. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.0; Information Architecture v6.3. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1006,7 +1006,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.13; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.14; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
@@ -1020,6 +1020,8 @@ The working tagline remains recorded in IA Section 29.3 for wider identity use, 
 
 
 **Mobile opportunity areas:** use a single column with one editorial block per row. Introduce each block with a fine, low-contrast horizontal rule, including the first; use generous but controlled vertical spacing, left-aligned titles/descriptions and no individual card borders, background panels, icons, illustrations or buttons. Place the non-exclusivity clarification below the fifth block as a quieter, separate note. This is an approved responsive direction; implementation is not implied.
+
+**Mobile destination invitations:** stack the five **Descubre TGCV / Discover TGCV** destinations in one column, using vertical whitespace only—no rules, cards, individual backgrounds, borders or shadows. Emphasise each destination name, follow it with the approved concise description, and render its CTA as a discreet text link, not a button or button-like control. Keep equal visual weight across all five. Do not repeat the fine-rule treatment used for the opportunity-area blocks. Preserve the approved bilingual copy and labels. This is a design decision only; implementation is not implied.
 
 ### 20.3 Landing/detail-page content model
 
@@ -1181,3 +1183,8 @@ These are design and content-planning decisions only. They do not authorise impl
 - Approves the opportunity-area composition on desktop (balanced 3 + 2) and mobile (single column), with no individual card borders or background panels.
 - Updates active references to Home Experience v3.13, Information Architecture v6.2 and Web Master Brief v2.9.
 - Mobile review remains open for the five destination invitations and footer; no implementation or publication readiness is implied.
+
+### v7.4 — 2026-12-03
+- Approves the mobile composition of the five Home destination invitations: one column, whitespace-only separation, no rules or card containers, and discreet text-link CTAs rather than buttons.
+- Keeps the invitation treatment distinct from the opportunity-area blocks and preserves the approved bilingual copy.
+- Updates active references to Home Experience v3.14, Information Architecture v6.3 and Web Master Brief v3.0; footer mobile review remains open.
