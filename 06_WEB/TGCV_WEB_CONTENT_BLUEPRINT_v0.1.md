@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 6.7
+**Version:** 6.8
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.3; Information Architecture v5.6. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.4; Information Architecture v5.7. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1006,7 +1006,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.7; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.8; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area cards, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 card arrangement, soft background and moderate contrast, no icons, illustrations or individual CTAs, and naturally balanced card heights without forcing identical dimensions or line counts. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
@@ -1139,3 +1139,7 @@ These are design and content-planning decisions only. They do not authorise impl
 - Records approval of the centred, single-column mobile Home Hero, with the supporting copy allowed to continue below the first viewport when needed.
 - Updates the active Home Experience reference and distinguishes the approved Hero from mobile blocks still awaiting review.
 - No implementation or publication readiness is implied; Home Copy v2.13 remains the active bilingual copy source.
+
+
+### v6.8 — 2026-12-03
+- Corrects the active Home Experience and parent-document version references to the verified GitHub versions (Home Experience v3.8, Information Architecture v5.7 and Web Master Brief v2.4).
