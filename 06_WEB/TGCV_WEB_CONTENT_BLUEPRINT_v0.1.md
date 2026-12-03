@@ -1,7 +1,7 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.8
+**Version:** 8.9
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
@@ -1311,3 +1311,31 @@ The build reports non-fatal warnings because the Starlight docs directory is emp
 - Clarifies that only the Astro starter routes are built; no approved visitor-facing pages or substantive Starlight content have been implemented.
 - Records the empty docs collection, optional `i18n` setup and sitemap `site` URL as pending, non-fatal warnings.
 - Aligns parent references to Web Master Brief v4.7 and Information Architecture v7.7, and Home Experience v3.31. No page implementation or publication readiness is implied.
+
+
+## 20.15 Dirección estética y criterios visuales compartidos (2026-12-03)
+
+La dirección visual aprobada para la web es **editorial técnico-contemporánea**. Debe expresar investigación aplicada, pensamiento sistémico e ingeniería de sistemas mediante una presentación sobria, abierta, precisa y legible. El mismo lenguaje visual debe mantenerse en las páginas de descubrimiento Astro y en el contenido extenso Starlight.
+
+**Paleta cromática inicial**
+| Función | Código |
+|---|---|
+| TG — azul petróleo | `#176B78` |
+| CV — terracota | `#9C542F` |
+| Fondo principal | `#F7F7F4` |
+| Texto principal | `#242B31` |
+| Superficie secundaria | `#E9ECE9` |
+| Texto secundario | `#667078` |
+
+**Tipografía inicial:** IBM Plex Sans para titulares, texto, navegación e interfaz. Escala y pesos pendientes de validación en páginas reales.
+
+**Criterios positivos:** retícula estructurada, alineaciones precisas, espacios en blanco generosos, jerarquía tipográfica clara, diagramas accesibles y explicativos cuando sean necesarios, decoración mínima y superficies diferenciadas solo cuando tengan función editorial o informativa.
+
+**Evitar:** estética genérica de IA/startup, gradientes neón, códigos de consultoría corporativa o academia tradicional, exceso de tarjetas y paneles, iconos decorativos, sombras pronunciadas, bordes sin función y visualizaciones abstractas que puedan interpretarse como evidencia o resultados científicos.
+
+La paleta y la familia tipográfica son decisiones iniciales adoptadas, no un sistema de diseño cerrado. Antes de implementarlas se requiere revisión de contraste, legibilidad, enlaces, estados interactivos, responsive y coherencia entre las dos familias de presentación. No se afirma que estos estilos o fuentes estén instalados o implementados.
+
+### v8.9 — 2026-12-03
+- Registra la dirección editorial técnico-contemporánea, los principios positivos de composición y los recursos visuales que deben evitarse.
+- Incorpora la paleta cromática inicial y IBM Plex Sans como decisiones de diseño adoptadas, sujetas a comprobaciones de uso real.
+- Sincroniza Web Master Brief v4.8, Information Architecture v7.8 y Home Experience v3.32. No implica implementación ni preparación para publicación.
