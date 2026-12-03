@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.9  
+**Version:** 8.0  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.9  
@@ -1318,7 +1318,7 @@ On mobile, stack the five invitations in one column and separate them with verti
 
 ### 29.3.6 Home calls to action — page-wide visual rule (2026-12-03)
 
-Every call to action on Home must be presented as a **text link**, never as a button or button-like control. This rule applies across the entire page, including the Hero primary action, the link from the four-concept section and all five **Descubre TGCV / Discover TGCV** destination invitations. Use a restrained, consistent link colour that distinguishes the CTA from ordinary body text while retaining the understated editorial style approved for Home. Do not use filled backgrounds, borders, shadows, pill shapes or button-like containers. Apply the same treatment on desktop and mobile; only layout and reflow may change. The opportunity-area blocks do not have individual CTAs, but any future CTA added to Home is covered by this rule. Preserve the approved bilingual wording in Home Copy v2.14. This is a visual specification only and does not imply implementation.
+Every call to action on Home outside the two approved Hero actions must be presented as a **text link**, never as a button or button-like control. This rule applies across the entire page, including the Hero primary action, the link from the four-concept section and all five **Descubre TGCV / Discover TGCV** destination invitations. Use a restrained, consistent link colour that distinguishes the CTA from ordinary body text while retaining the understated editorial style approved for Home. Do not use filled backgrounds, borders, shadows, pill shapes or button-like containers. Apply the same treatment on desktop and mobile; only layout and reflow may change. The opportunity-area blocks do not have individual CTAs, but any future CTA added to Home is covered by this rule. Preserve the approved bilingual wording in Home Copy v2.14. This is a visual specification only and does not imply implementation.
 
 ### v6.7 — 2026-12-03
 - Extends the text-link-only CTA treatment from **Descubre TGCV / Discover TGCV** to every call to action across Home, including the Hero and four-concept section.
@@ -1472,3 +1472,20 @@ Las páginas breves Astro y las páginas extensas Starlight compartirán cuatro 
 - Describe la construcción mediante componentes Astro reutilizables y coherencia visual con Starlight.
 - Fija límites de accesibilidad, evidencia, contenido y adaptación móvil sin modificar rutas ni navegación.
 - Sincroniza Web Master Brief v4.9, Home Experience v3.33 y Content Blueprint v9.0.
+
+
+### 29.8 CTA del Hero: dos botones con excepción acotada (2026-12-03)
+
+El Hero de Home dispone de dos acciones complementarias presentadas como botones:
+
+- **Explorar el programa** / **Explore the programme** — acción principal, enlazada con Explora / Explore.
+- **Ver el demostrador** / **View the demo** — acción secundaria, enlazada con el demostrador sintético de TGCV.
+
+Los dos botones deben aparecer como una pareja coherente, con jerarquía visual inequívoca entre acción principal y secundaria. En móvil pueden apilarse o reorganizarse según el ancho disponible, manteniendo orden, legibilidad y facilidad de interacción.
+
+Esta es una excepción limitada a los dos CTA del Hero. Todos los demás CTA de Home permanecen como enlaces de texto. No cambia el número ni el nombre de los destinos principales, las rutas aprobadas ni la arquitectura Astro + Starlight. Las rutas finales de destino se asignarán al implementar las páginas correspondientes; esta decisión no crea rutas nuevas.
+
+### v8.0 — 2026-12-03
+- Define los dos CTA del Hero como botones, con etiquetas bilingües y jerarquía principal/secundaria.
+- Mantiene los restantes CTA de Home como enlaces de texto y no modifica navegación ni rutas.
+- Sincroniza Web Master Brief v5.0, Home Experience v3.34 y Content Blueprint v9.1.
