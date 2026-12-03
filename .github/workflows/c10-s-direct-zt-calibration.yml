@@ -95,7 +95,13 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           set -euo pipefail
-          python -B -m unittest -v test_c10s_direct_zt_calibration_builder.CalibrationOperatingCharacteristicContractTests
+          python -B -m unittest -v \
+            test_c10s_direct_zt_calibration_builder.CalibrationOperatingCharacteristicContractTests \
+            test_c10s_direct_zt_end_to_end \
+            test_c10s_direct_zt_isolation_evidence \
+            test_c10s_direct_zt_estimator \
+            test_c10s_direct_zt_pipeline \
+            test_theta_a_interval_observation
 
   direct-zt-calibration:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_calibration == true

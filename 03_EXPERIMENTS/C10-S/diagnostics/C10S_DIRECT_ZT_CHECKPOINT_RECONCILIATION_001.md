@@ -618,3 +618,53 @@ calibration_dispatch = BLOCKED
 ```
 
 **Next operation:** resolve the DEC-C10-105 challenge-role treatment without expanding the authorized batch. §6.3 is closed at the output-contract level; §6.4 remains PARTIAL.
+
+
+## 3K. Consolidated DEC-C10-106 §6.4 and §6.6 adversarial contract closure
+
+**Candidate source:** this section is bound to the research-branch commit that adds the adversarial tests and includes their exact file hashes in the preflight source closure. No scenario cells or assignment records are added.
+
+### Scenario envelope reconciliation
+
+The previously open DEC-C10-105 challenge roles are treated as **assignment-free adversarial contract tests**, not as additional calibration configurations. This preserves the accepted 74-cell plan and 7,400-record ceiling:
+
+- Positive, null/no-attempt and adverse-controller roles remain in the existing 74-cell selector.
+- Alternative/direct trajectory path is tested end-to-end and must return `NOT_IDENTIFIED`.
+- Co-intervention is tested by injecting a D2 transition whose trigger is inconsistent with the shared D2 potential; the attribution bridge must set `d2_invariant=false` and return `NOT_IDENTIFIED`.
+- Unresolved P_tau must retain state `?`, produce no complete `T_acc`, and remain unresolved.
+- Unresolved U_G/resource/transmission/route evidence is already covered by isolation tests; unresolved partition blocks roster/assignment entry.
+- Imperfect or uncalibrated S3 is already covered by observed-S3 and interval-observation tests; it must return `MEASUREMENT_INDETERMINATE`, without a point estimate or absence-to-zero imputation.
+
+These tests challenge the contract boundary. They are not selected calibration scenarios and do not estimate the frequency of these failure modes. The 74-cell selector remains unchanged.
+
+**§6.4 disposition:** `PASS` for scenario-role coverage by source-bound, assignment-free contract tests. No expansion of the calibration batch.
+
+### Measurement contract
+
+The ideal-complete S3 primary regime remains an explicit synthetic measurement assumption, not empirical validation. The exact-commit tests cover observed assigned-arm S3, missing/uncalibrated S3 abstention and interval missingness under an uncalibrated model. No point estimate is permitted for an indeterminate measurement.
+
+**§6.6 disposition:** `PASS` for the pre-dispatch measurement contract and fail-closed tests. This is not a measurement-quality result from empirical data.
+
+### Remaining gates
+
+- §6.5 replication/seeds remains `PARTIAL`: nine historical identities have been independently reconciled 9/9, but the complete identity schedule, source-bound seed/accounting audit and final migration rebinding to the final candidate commit are not yet integrated.
+- §6.7 resource budget remains `BLOCKED`: no accepted representative optimized-source end-to-end benchmark and cumulative primary-plus-clean-replay projection exists. The historical ledger must retain 3,043.131721383 seconds; no reset is allowed.
+- §6.8 workflow identity remains `PARTIAL`: migration/recovery and cumulative ledger continuity are not yet integrated into the exact-commit calibration workflow.
+- §6.9 final read-only audit remains `PARTIAL`: it must bind the benchmark method, migration/recovery inputs, workflow and final source closure together.
+
+**Execution boundary:** these changes add tests and audit declarations only. They generate zero assignment draws, zero potential outcomes and zero calibration observations. The independent dispatch guard remains fail-closed.
+
+```text
+gate_3_statistical_output_contract = PASS
+gate_4_scenario_roles_assignment_free_contract_tests = PASS
+gate_5_replication_seed_identity_audit = PARTIAL
+gate_6_measurement_abstention_contract = PASS
+gate_7_resource_budget = BLOCKED
+gate_8_checkpoint_recovery_and_budget_continuity = PARTIAL
+gate_9_final_source_bound_read_only_audit = PARTIAL
+calibration_cells = 74_UNCHANGED
+assignment_record_ceiling = 7400_UNCHANGED
+new_assignments_generated = 0
+potential_outcomes_generated = 0
+calibration_dispatch = BLOCKED
+```

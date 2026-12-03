@@ -82,6 +82,19 @@ class DirectZTPipelineTests(unittest.TestCase):
             k7_evidence_z_t1=self.k7(1, "PRESENT_VALID"),
         )
 
+    def test_unresolved_p_tau_remains_unknown_and_blocks_tacc(self):
+        result = evaluate_direct_zt_accessibility(
+            self.design(),
+            cluster_roster=self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)}),
+            interference_cluster_id="CLUSTER-1", potential_arm=0,
+            evidence_by_transformation=self.k1_k6(state="?"),
+            entitlement_evidence_by_transformation=self.k7(0, "ABSENT_CONFIRMED"),
+        )
+        self.assertEqual(result.predicate_results[0].status, "UNRESOLVED")
+        self.assertIsNone(result.predicate_results[0].predicate_state)
+        self.assertIsNone(result.t_acc)
+        self.assertEqual(result.unresolved_transformations, ("TAU-FOCAL",))
+
     def test_primary_pair_changes_only_k7_and_derives_tacc(self):
         result = self.pair()
         self.assertEqual(result.z_t0.t_acc, ())

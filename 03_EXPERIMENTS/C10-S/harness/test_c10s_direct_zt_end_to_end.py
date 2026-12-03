@@ -16,7 +16,7 @@ from decimal import Decimal
 from c10s_synthetic_components import (
     ContractError, D2PotentialStage, D2ReachGenerationConfig,
     D2ReachRouteTemplate, D2ReachStepTemplate, EvidenceStateSnapshot,
-    FunctionalState, IntervalGrid, StructuralAtom, StructuralRoute,
+    FunctionalState, FunctionalTransition, IntervalGrid, StructuralAtom, StructuralRoute,
     StructuralRouteStep, StructuralSnapshot, StructuralTransformation,
     TransformationalStateSnapshot, SyntheticWorldBuilder, digest,
 )
@@ -516,6 +516,50 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         self.assertEqual(result.classification, "NOT_IDENTIFIED")
 
 
+
+    def test_d2_cointervention_in_one_potential_blocks_attribution(self):
+        scenario = self._build_scenario(
+            enabled=True, attempt_probability=1.0,
+            controller_error_probability=0.0,
+        )
+        unit_id = self.member_ids[0]
+        key = (self.CLUSTER_ID, unit_id, 1)
+        history = scenario["histories"][key]
+        stage = scenario["common_d2"][unit_id]
+        opposite_trigger = not getattr(stage, "w_programmed")
+        provenance = "E2E-TEST#UNAUTHORIZED-D2-COINTERVENTION"
+        rule = FunctionalHistoryRule(
+            rule_id="UNAUTHORIZED-D2-COINTERVENTION",
+            source="D2", event_time=Decimal("1"),
+            causal_family="D2-COINTERVENTION",
+            provenance_ref=provenance,
+            d2_field="w_programmed", d2_value=opposite_trigger,
+            set_enabled=not history.initial_post_z_state.enabled,
+        )
+        first = history.transitions[0]
+        injected_state = replace(
+            history.initial_post_z_state,
+            enabled=not history.initial_post_z_state.enabled,
+        )
+        injected = FunctionalTransition(
+            "UNAUTHORIZED-D2-COINTERVENTION-EVENT", Decimal("1"),
+            history.initial_post_z_state, injected_state,
+            "D2-COINTERVENTION", provenance,
+        )
+        continued_first = replace(
+            first, state_before=injected_state,
+            state_after=replace(first.state_after, enabled=injected_state.enabled),
+        )
+        transitions = (injected, continued_first, *history.transitions[1:])
+        scenario["histories"][key] = replace(
+            history, transitions=transitions,
+            expected_transition_ids=tuple(row.transition_id for row in transitions),
+        )
+        result = self._adjudicate(
+            scenario, scenario["functional_rules"] + (rule,),
+        )
+        self.assertFalse(result.d2_invariant)
+        self.assertEqual(result.classification, "NOT_IDENTIFIED")
 
     def test_single_entry_orchestrator_connects_source_to_truth_and_observed_ht(self):
         dependency_ref, dependency_sha = direct_zt_generator_dependency_fingerprint()
