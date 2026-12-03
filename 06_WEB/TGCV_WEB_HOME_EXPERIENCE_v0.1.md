@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.27  
+**Version:** 3.28  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.3); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.4)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.4); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.5)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -265,13 +265,13 @@ The desktop composition is not to be compressed mechanically for mobile. Mobile 
 - This is a mobile-specific alignment decision. The approved desktop Hero remains left-aligned; the shared TGCV identity, content and message hierarchy remain consistent across breakpoints.
 
 **Astro template handoff**
-The intended implementation is **one Astro project**, not two separate websites or independently maintained front ends. Within that project, use one shared TGCV design system and two presentation families: **AstroWind-based discovery pages** for Home and the five concise action-oriented landing pages; and **Starlight-based in-depth pages** for long-form detail, research, concepts, guides, publications and laboratory usage. AstroWind and Starlight are presentation foundations integrated into the same site, not separate identities or separate products. The Experience specification defines the desired visitor experience; it does not require rebuilding either foundation from scratch.
-- First map existing template capabilities (Hero, navigation, footer, grids, typography, responsive breakpoints and Markdown rendering) against the approved experience.
-- Adapt existing components before creating bespoke ones. Create reusable TGCV components only where the template does not express the approved design adequately.
-- Maintain a single shared TGCV design system across both presentation families: logo and identity, typography, colour tokens, navigation and route behaviour, spacing, responsive rules, accessibility conventions, reusable components and global footer. A visitor moving from an AstroWind discovery page to a Starlight in-depth page must experience one continuous TGCV website.
-- Reuse common card and content components where practical; do not duplicate five landing-page implementations.
-- Keep content separate from presentation wherever the templates support Markdown or structured content.
-- Do not begin detailed implementation estimates or claim technical simplicity until the actual template versions, dependencies and component structure have been inspected.
+The intended implementation is **one Astro project**, not two separate websites or independently maintained front ends. Within that project, use one shared TGCV design system and two presentation families: **TGCV discovery pages built on an Astro project generated from the smallest starter option supported by the selected CLI release** for Home and the five concise action-oriented landing pages; and **Starlight-based in-depth pages** for long-form detail, research, concepts, guides, publications and laboratory usage. Starlight is integrated into the same Astro site, not maintained as a separate website or identity. AstroWind is not the selected template or a runtime dependency; its components and patterns may be consulted selectively as external references, but no AstroWind code, configuration or design system is assumed.
+- First verify the current official Astro CLI starter options, Astro release, Node.js requirements and the compatible Starlight release/integration approach.
+- Map the approved experience to reusable TGCV components for the Hero, navigation, footer, grids, typography, responsive breakpoints and shared page structure; do not assume a template-specific component exists.
+- Maintain one shared TGCV design system across discovery and Starlight pages: logo and identity, typography, colour tokens, navigation and route behaviour, spacing, responsive rules, accessibility conventions, reusable components and global footer. A visitor moving between the two presentation families must experience one continuous TGCV website.
+- Reuse common page-section and content components where practical; do not duplicate five landing-page implementations.
+- Keep content separate from presentation wherever practical, using Markdown/MDX or structured content as appropriate.
+- Do not begin detailed implementation estimates or claim technical simplicity until the selected Astro and Starlight versions, dependencies and integration constraints have been verified.
 
 This handoff is a planning principle only. It does not authorise production implementation, imply that either template has already been adapted, or establish that the synthetic demonstrator is available.
 
@@ -345,7 +345,7 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v3.26, aligned with Information Architecture v7.3, Content Blueprint v8.4 and Web Master Brief v4.1; Home Copy v2.15 is the active bilingual working copy. This version records the approved responsive composition and narrative decisions; it does not imply implementation or publication readiness. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v3.28, aligned with Information Architecture v7.4, Content Blueprint v8.5 and Web Master Brief v4.4; Home Copy v2.15 is the active bilingual working copy. This version records the approved responsive composition and narrative decisions and the updated implementation foundation; it does not imply implementation or publication readiness. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
@@ -353,7 +353,7 @@ This is the active Home Experience specification v3.26, aligned with Information
 
 **v2.7 change:** gives the synthetic experiment preview greater visual prominence and specifies a guided visitor experience around the experiment's predefined intervention, without implying free parameter variation or arbitrary scenario exploration.
 
-**Next step:** conduct the implementation-readiness handoff by mapping this approved Experience to the actual AstroWind components and identifying only necessary adaptations or reusable TGCV components. Before any implementation or publication, verify the selected template versions, dependencies, bilingual routes, accessibility, responsive behaviour, legal/licensing readiness and the synthetic demonstrator's fidelity and traceability. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
+**Next step:** conduct the implementation-readiness handoff against the minimal Astro foundation and the planned Starlight integration. Verify the current Astro CLI starter options, selected Astro and Starlight versions, Node.js requirements, dependencies, bilingual routes, accessibility, responsive behaviour, legal/licensing readiness and the synthetic demonstrator's fidelity and traceability. Build reusable TGCV components for the approved discovery-page experience; consult AstroWind only as an optional external reference for individual components or patterns. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
 
 
 ### v2.8 — 2026-12-03
@@ -540,3 +540,9 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 ### v3.27 — 2026-12-03
 - Corrects the remaining active Hero design note to reference Home Copy v2.15; historical changelog entries retain their original version references.
 - No visitor-facing copy or design decision is changed.
+
+### v3.28 — 2026-12-03
+- Replaces AstroWind-based discovery pages with an Astro project generated from the smallest starter option supported by the selected CLI release and reusable TGCV components.
+- Retains Starlight for long-form content within the same Astro project and one shared TGCV design system.
+- Clarifies that AstroWind is an optional external reference for individual components/patterns only, not a selected template or runtime dependency.
+- Requires verification of the current Astro CLI starter options, Node.js requirements and Astro–Starlight compatibility before implementation. The approved visitor experience and copy are unchanged; no implementation is implied.
