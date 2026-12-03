@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.8  
+**Version:** 2.9  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.7  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.8  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -78,21 +78,29 @@ Un marco práctico para explorar oportunidades, comparar alternativas y orientar
 
 Una experiencia guiada basada en un experimento sintético para explorar cómo distintas condiciones pueden cambiar las transformaciones que están al alcance de un sistema.
 
-## 2.5 Ámbitos donde explorar nuevas posibilidades
+## 2.5 Ámbitos para descubrir oportunidades
 
-Estas preguntas pueden abrir líneas de trabajo en ámbitos muy diferentes:
+TGCV abre preguntas sobre cómo ampliar las posibilidades de transformación de los sistemas en distintos ámbitos:
 
-**Agentes de IA, herramientas y permisos**
+**Transformación organizativa**
 
-¿Qué nuevas acciones puede realizar un agente cuando dispone de otras herramientas, permisos o conexiones?
+Nuevas formas de organizar capacidades, estructuras, relaciones y recursos.
 
-**Gemelos digitales y mantenimiento predictivo**
+**Innovación de productos y servicios**
 
-¿Qué intervenciones se hacen posibles cuando cambian los datos, los modelos o los recursos disponibles?
+Nuevas funcionalidades, prestaciones y formas de ofrecer soluciones.
 
-**Energía y movilidad — EV–Grid**
+**Operaciones y procesos**
 
-¿Cómo pueden surgir nuevas opciones de coordinación entre los vehículos eléctricos y los sistemas de red?
+Nuevas formas de ejecutar, coordinar y mejorar actividades.
+
+**IA y sistemas tecnológicos**
+
+Nuevas capacidades mediante la evolución, integración y conexión de tecnologías y sistemas.
+
+**Alternativas de transformación e inversión**
+
+Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y qué recursos requieren.
 
 ## 2.6 ¿Por dónde quieres continuar?
 
@@ -202,21 +210,29 @@ A practical framework for exploring opportunities, comparing alternatives and gu
 
 A guided experience based on a synthetic experiment, exploring how different conditions can change the transformations available to a system.
 
-## 3.5 Where new possibilities can be explored
+## 3.5 Areas for discovering opportunities
 
-These questions can open up lines of exploration in many different fields:
+TGCV opens up questions about how to expand the transformation possibilities of systems across different fields:
 
-**AI agents, tools and permissions**
+**Organisational transformation**
 
-What new actions can an agent take when different tools, permissions or connections become available?
+New ways to organise capabilities, structures, relationships and resources.
 
-**Digital twins and predictive maintenance**
+**Product and service innovation**
 
-Which interventions become possible when data, models or available resources change?
+New features, capabilities and ways of delivering solutions.
 
-**Energy and mobility — EV–Grid**
+**Operations and processes**
 
-How might new coordination options emerge between electric vehicles and grid systems?
+New ways to carry out, coordinate and improve activities.
+
+**AI and technological systems**
+
+New capabilities through the evolution, integration and connection of technologies and systems.
+
+**Transformation and investment alternatives**
+
+New strategic options that emerge when assessing which changes could be made possible and what resources they would require.
 
 ## 3.6 Where would you like to go next?
 
@@ -277,4 +293,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.8 refines the synthetic experiment preview in Spanish and English, describing the exploration of changes in available transformations without implying that accessibility entails execution or that unverified interface controls are available. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.9 replaces the three illustrative application contexts on Home with five broader opportunity families in Spanish and English. These are exploratory fields, not claims of validated application fit or outcomes. The Home remains a working copy and is not approved for publication.
