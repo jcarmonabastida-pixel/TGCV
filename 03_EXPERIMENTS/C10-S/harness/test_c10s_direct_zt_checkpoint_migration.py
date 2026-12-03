@@ -53,6 +53,11 @@ class CheckpointMigrationTests(unittest.TestCase):
         payload["checkpoint_sha256"] = canonical_sha(payload)
         return payload
 
+
+    def test_historical_audit_digest_matches_frozen_64_character_identity(self):
+        self.assertEqual(migration.HISTORICAL_AUDIT, "2e949e4789c5c80a03a88eadd030e6469ab841981ea6ecb681139a7d58a887f0")
+        self.assertEqual(len(migration.HISTORICAL_AUDIT), 64)
+
     def test_derivative_changes_only_two_identity_bindings_and_self_digest(self):
         original = self.make_checkpoint()
         derivative = migration._derive_checkpoint(original, "e" * 64, "f" * 64)
