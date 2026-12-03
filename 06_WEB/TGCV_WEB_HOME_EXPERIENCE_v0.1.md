@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.21  
+**Version:** 3.22  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.0); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.10 (v8.1)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.1); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.10 (v8.2)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -485,3 +485,12 @@ The **Cuatro conceptos que se complementan / Four complementary concepts** secti
 - Establishes a generous spatial transition from the four concepts to the demonstrator without adding transition copy or a decorative divider.
 - Preserves the schematic/non-results disclaimer and all synthetic-experiment fidelity, traceability, scope and publication-readiness constraints.
 - Synchronises active references to Information Architecture v7.0 and Content Blueprint v8.1. The desktop design reference does not imply implementation or publication readiness.
+
+
+**Hero → Why TGCV transition — approved desktop and mobile composition (2026-12-03):** keep the transition open and editorial. Do not insert a horizontal rule, divider, border, background band, card, panel or decorative element between the Hero and **Why TGCV?**; the earlier schematic separator is not part of the design. Mark the change of section through generous but controlled vertical whitespace only. On desktop, retain the left-aligned Hero and the left-aligned, contained Why TGCV text block. On mobile, centre the complete Hero composition and centre the Why TGCV section label and all three paragraphs in a single readable column. Preserve the existing content order and hierarchy: the Hero ends with its discreet text-link CTA; after the whitespace, the Why TGCV label is followed directly by the three approved paragraphs, with the first paragraph receiving stronger typographic emphasis. Do not add transition copy, a framing question, a subheading or another CTA. This decision changes presentation only; Home Copy v2.15 remains unchanged and no implementation is implied.
+
+### v3.22 — 2026-12-03
+- Approves the Hero → Why TGCV transition as an open editorial transition using vertical whitespace only; removes the horizontal line shown in the review schematic from the design direction.
+- Reaffirms desktop left alignment for both blocks and centred, single-column alignment for the complete Hero and Why TGCV block on mobile.
+- Preserves the existing bilingual copy, order, hierarchy and text-link CTA; no added transition copy or decorative separator, and no implementation is implied.
+- Synchronises active references to Information Architecture v7.1, Content Blueprint v8.2 and Web Master Brief v3.8.
