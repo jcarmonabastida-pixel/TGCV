@@ -60,6 +60,31 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
+      - name: Checkout accepted DEC-C10-112 authorization
+        if: github.event_name == 'workflow_dispatch' && inputs.confirm_calibration == true
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: main
+          path: .governance-main
+          sparse-checkout: |
+            00_GOVERNANCE/decisions/DEC-C10-112_DIRECT_ZT_REDUCED_POPULATION_CALIBRATION_AUTHORIZATION.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Verify accepted DEC-C10-112 matches dispatched candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.confirm_calibration == true
+        shell: bash
+        env:
+          WORKFLOW_SHA: ${{ github.sha }}
+          EXPECTED_PLAN_SHA256: ${{ inputs.expected_plan_sha256 }}
+        run: |
+          set -euo pipefail
+          decision=".governance-main/00_GOVERNANCE/decisions/DEC-C10-112_DIRECT_ZT_REDUCED_POPULATION_CALIBRATION_AUTHORIZATION.md"
+          test -f "$decision"
+          grep -Eq '^\\*\\*Status:\\*\\* ACCEPTED([[:space:]]|$)' "$decision"
+          grep -Fq "Candidate commit: `$WORKFLOW_SHA`" "$decision"
+          grep -Fq "Frozen plan SHA-256: `$EXPECTED_PLAN_SHA256`" "$decision"
+
       - name: Set up pinned Python
         uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
         with:
