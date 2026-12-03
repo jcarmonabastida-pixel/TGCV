@@ -86,9 +86,9 @@ class DirectZTPipelineTests(unittest.TestCase):
         result = evaluate_direct_zt_accessibility(
             self.design(),
             cluster_roster=self.cluster_roster({"CLUSTER-1": ("SERVICE-1",)}),
-            interference_cluster_id="CLUSTER-1", potential_arm=0,
+            interference_cluster_id="CLUSTER-1", potential_arm=1,
             evidence_by_transformation=self.k1_k6(state="?"),
-            entitlement_evidence_by_transformation=self.k7(0, "ABSENT_CONFIRMED"),
+            entitlement_evidence_by_transformation=self.k7(1, "PRESENT_VALID"),
         )
         self.assertEqual(result.predicate_results[0].status, "UNRESOLVED")
         self.assertIsNone(result.predicate_results[0].predicate_state)
