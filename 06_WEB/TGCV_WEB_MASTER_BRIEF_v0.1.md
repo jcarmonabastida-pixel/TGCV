@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.6  
+**Versión:** 2.7  
 **Fecha:** 2026-12-01  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1359,3 +1359,12 @@ The selected **Why TGCV? / ¿Por qué TGCV?** block uses the existing section la
 - Selects the concise Why TGCV variant without the added framing question.
 - Confirms the mobile centred, single-column composition and preserves the three approved paragraphs and desktop alignment.
 - Synchronises the active Home Experience, Information Architecture and Content Blueprint versions.
+
+
+### 27.6 Responsive Home direction — four concept cards (2026-12-03)
+
+The four Home concepts use a single-column mobile layout, with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Retain the descriptive categories **Perspective**, **Discipline**, **Integrative capability** and **Applied framework** to distinguish the concepts' different natures; these labels do not imply ranking. The desktop layout remains a balanced four-card grid with equal visual weight. This is a responsive design specification only and does not imply implementation.
+
+### v2.7 — 2026-12-03
+- Approves the mobile single-column composition for the four Home concept cards, preserving equal weight and distinguishing their conceptual natures without hierarchy.
+- Keeps the desktop four-card grid unchanged; no implementation is implied.
