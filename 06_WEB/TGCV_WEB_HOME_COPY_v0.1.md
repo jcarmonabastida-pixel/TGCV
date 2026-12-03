@@ -136,7 +136,7 @@ Un programa de investigación aplicada e innovación sobre cómo ampliar las pos
 
 **Investigación abierta y software:** Licencia de contenidos de investigación · Licencias de software · Licencias y atribuciones de terceros
 
-**Contact**
+**Contacto**
 
 ---
 
