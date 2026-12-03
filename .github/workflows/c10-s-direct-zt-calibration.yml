@@ -162,7 +162,9 @@ jobs:
           if audit["potential_outcomes_generated"] or audit["assignment_draws_generated"]:
               raise SystemExit("preflight must not generate potential outcomes or assignments")
           if audit["confirmatory_execution_authorized"]: raise SystemExit("confirmatory flag must remain false")
-          print("PASS: read-only pre-dispatch audit")
+          from c10s_direct_zt_calibration_preflight import verify_calibration_dispatch_eligibility
+          verify_calibration_dispatch_eligibility(audit)
+          print("PASS: all DEC-C10-106 §6 gates closed; calibration dispatch eligible")
           PY
 
       - name: Materialize identical primary and clean-replay source closures
