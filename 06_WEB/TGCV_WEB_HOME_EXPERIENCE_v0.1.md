@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.32  
+**Version:** 3.33  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.7); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v8.8)  
@@ -588,3 +588,26 @@ Esta paleta debe convivir con las composiciones Home ya aprobadas, no sustituirl
 - Registra los seis colores iniciales, la correspondencia TG/CV del Hero y IBM Plex Sans como familia tipográfica inicial.
 - Preserva las decisiones previas de superficies, demostrador, áreas de oportunidad y enlaces de texto; no reabre ni sustituye la composición aprobada.
 - Sincroniza Information Architecture v7.8, Content Blueprint v8.9 y Web Master Brief v4.8. No implica implementación.
+
+
+## 27.18 Home: recursos visuales y adaptación responsive (2026-12-03)
+
+El boceto visual aprobado como referencia confirma que Home debe combinar contenido editorial con recursos gráficos selectivos. Su objetivo es evitar una página visualmente monótona sin desplazar el protagonismo del mensaje, la explicación conceptual y el demostrador sintético ya especificados.
+
+**Criterios**
+- **Ilustraciones conceptuales:** utilizar ilustraciones explicativas cuando ayuden a comprender sistemas, relaciones o posibilidades de transformación. Deben ser conceptualmente fieles y no confundirse con evidencia o resultados.
+- **Iconografía selectiva:** emplear iconos lineales y discretos solo para orientar o reforzar una idea. No añadir iconos decorativos ni introducirlos en agrupaciones cuya especificación aprobada los excluye.
+- **Composición editorial:** alternar texto, diagramas, ilustraciones y espacios en blanco con una jerarquía clara. Mantener el contenido como protagonista y respetar las superficies, transiciones, alineaciones y CTAs ya aprobados.
+- **Adaptación real a móvil:** diseñar la versión móvil como una composición propia, apilando y reordenando los elementos según su función y conservando legibilidad y jerarquía. No reducir simplemente la composición de escritorio.
+
+**Construcción prevista**
+Home se implementará con componentes reutilizables de Astro. Los recursos gráficos deberán optimizarse, tener alternativas textuales cuando transmitan información y adaptarse a las dimensiones y al orden de lectura de cada pantalla. La versión móvil se verificará con el contenido real, no solo con un wireframe reducido. El lenguaje visual deberá ser compatible con Starlight y con el sistema compartido de TGCV.
+
+**Precauciones y alcance**
+El boceto no sustituye Home Experience ni Home Copy y no autoriza a inventar secciones, textos, botones, imágenes o iconos que contradigan las decisiones previas. En particular, se mantienen las reglas de CTA como enlaces de texto, las composiciones de los cuatro conceptos y del demostrador, y las decisiones específicas de alineación y superficies. Las ilustraciones no deben parecer resultados científicos; los iconos no deben ser ornamentales; el diseño no debe perjudicar accesibilidad, rendimiento o legibilidad. Esta especificación no afirma que los recursos o componentes estén implementados.
+
+### v3.33 — 2026-12-03
+- Incorpora los cuatro criterios visuales aprobados para Home y su construcción progresiva con componentes Astro.
+- Define el boceto como referencia de dirección, subordinada a Home Experience y Home Copy y a las decisiones de composición ya aprobadas.
+- Añade precauciones para evitar contenido inventado, iconografía decorativa, falsa apariencia de evidencia y pérdida de accesibilidad o legibilidad.
+- Sincroniza Information Architecture v7.9, Content Blueprint v9.0 y Web Master Brief v4.9. No implica implementación.
