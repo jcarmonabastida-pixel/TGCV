@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.7
+**Version:** 8.8
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v4.6; Information Architecture v7.6. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v4.7; Information Architecture v7.7. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1296,9 +1296,18 @@ The implementation foundation has been created inside the existing repository wo
 
 The local package manifest now declares exact versions `astro@7.4.14`, `@astrojs/starlight@0.43.2` and `@astrojs/markdown-remark@7.3.0`. The Astro config imports Starlight and declares `starlight({ title: 'TGCV' })` as an integration.
 
-**Verified:** scaffold creation and inspection of the two edited configuration files. **Not yet verified:** dependency installation, lockfile generation, Starlight content collection configuration, development-server startup, integration behaviour or production build. The current state must not be described as a functioning integrated site, nor as implementation of the approved Home or other visitor-facing pages. The next technical step is to review and complete the Starlight content configuration and install/test the pinned dependency set before proceeding with page implementation.
+**Verified:** scaffold creation; exact pinned dependency installation and `web/package-lock.json`; Starlight `docs` collection configuration in `src/content.config.ts`; and successful `npm run build`, including static route generation and Pagefind search-index generation. The installed dependency tree was inspected and the three direct dependencies resolve to the pinned versions. The build produced only the starter `/` and `/404.html` routes; no approved Home/discovery page implementation or substantive Starlight Markdown/MDX content exists yet.
+
+The build reports non-fatal warnings because the Starlight docs directory is empty, the optional `i18n` collection has not been configured/populated, and the sitemap integration has no `site` URL. The planned `src/content/docs/library/` directory exists but contains no pages. The integration can therefore be described as build-verified, not as a completed website or publication-ready experience. Bilingual routing, real content, shared design-system components, visitor-facing page implementation and sitemap domain configuration remain pending.
 
 ### v8.7 — 2026-12-03
 - Records successful minimal Astro scaffolding in `web/` and the exact dependency declarations plus Starlight integration declaration.
 - Distinguishes the completed scaffold/configuration edits from pending installation, content collection setup, integration and build verification.
 - Aligns parent references to Web Master Brief v4.6 and Information Architecture v7.6, and Home Experience v3.30. No page implementation or publication readiness is implied.
+
+### v8.8 — 2026-12-03
+- Records installation of the pinned Astro, Starlight and Markdown Remark dependencies and the committed lockfile.
+- Records the configured Starlight `docs` collection and successful production build with Pagefind search-index generation.
+- Clarifies that only the Astro starter routes are built; no approved visitor-facing pages or substantive Starlight content have been implemented.
+- Records the empty docs collection, optional `i18n` setup and sitemap `site` URL as pending, non-fatal warnings.
+- Aligns parent references to Web Master Brief v4.7 and Information Architecture v7.7, and Home Experience v3.31. No page implementation or publication readiness is implied.
