@@ -1,7 +1,7 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.9
+**Version:** 9.0
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
@@ -1339,3 +1339,31 @@ La paleta y la familia tipográfica son decisiones iniciales adoptadas, no un si
 - Registra la dirección editorial técnico-contemporánea, los principios positivos de composición y los recursos visuales que deben evitarse.
 - Incorpora la paleta cromática inicial y IBM Plex Sans como decisiones de diseño adoptadas, sujetas a comprobaciones de uso real.
 - Sincroniza Web Master Brief v4.8, Information Architecture v7.8 y Home Experience v3.32. No implica implementación ni preparación para publicación.
+
+
+## 20.16 Recursos visuales editoriales y construcción responsive (2026-12-03)
+
+El contenido de TGCV podrá incorporar recursos visuales para facilitar la comprensión y evitar secuencias excesivamente textuales, siempre subordinados a la precisión conceptual y a la evidencia disponible.
+
+**Criterios de contenido y presentación**
+1. **Ilustraciones conceptuales:** explicar visualmente sistemas, relaciones, capacidades, restricciones y transformaciones. Identificar como esquemáticas las representaciones conceptuales y no confundirlas con datos, simulaciones o resultados.
+2. **Iconografía selectiva:** usar iconos discretos con función informativa o de orientación; evitar iconos ornamentales y usos repetitivos sin significado.
+3. **Composición editorial:** combinar texto, diagramas, ilustraciones, datos y espacios en blanco con jerarquía clara. No convertir automáticamente cada fragmento de contenido en una tarjeta o panel.
+4. **Adaptación real a móvil:** establecer orden, apilado, simplificación y escalado adecuados para pantallas pequeñas, preservando la comprensión y la secuencia narrativa. No limitarse a encoger el escritorio.
+
+**Cómo se producirán e integrarán**
+- Los recursos se vincularán a una función y a un contenido concretos, con descripciones/alternativas textuales cuando transmitan información.
+- Los componentes Astro reutilizables cubrirán los patrones de las páginas breves; Starlight conservará los contenidos extensos y compartirá las reglas visuales y recursos compatibles.
+- Los diagramas mantendrán etiquetas y relaciones legibles, con codificación redundante cuando el color represente categorías o estados.
+- Se optimizarán formatos, dimensiones y carga de recursos, y se revisarán las versiones de escritorio y móvil con el contenido final.
+
+**Precauciones editoriales**
+No usar imágenes genéricas como sustituto de explicación; no representar hipótesis como hechos; no crear visualizaciones con apariencia de resultados sin datos trazables; no introducir iconos o ilustraciones por decoración; no sacrificar legibilidad, accesibilidad o rendimiento. Los recursos visuales no modifican el estatus de evidencia ni amplían las afirmaciones autorizadas.
+
+El boceto de Home es una referencia visual de dirección, no una fuente de contenido ni una especificación que prevalezca sobre el copy, la arquitectura o las decisiones de experiencia aprobadas. La inclusión de estos criterios no implica que existan ya los activos ni que estén implementados.
+
+### v9.0 — 2026-12-03
+- Incorpora los cuatro criterios de presentación visual y su aplicación al contenido breve y extenso.
+- Define la integración mediante componentes Astro reutilizables y recursos compartidos con Starlight.
+- Establece precauciones editoriales para distinguir ilustración, hipótesis, datos y evidencia, y para preservar accesibilidad y rendimiento.
+- Sincroniza Web Master Brief v4.9, Information Architecture v7.9 y Home Experience v3.33. No implica implementación ni preparación para publicación.
