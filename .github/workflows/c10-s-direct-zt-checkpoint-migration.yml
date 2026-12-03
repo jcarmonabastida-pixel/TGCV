@@ -1,9 +1,6 @@
 name: C10-S Direct-ZT historical checkpoint migration
 
 on:
-  push:
-    branches:
-      - research/c10-s-accessibility-value-prototype
   workflow_dispatch:
     inputs:
       confirm_migration:
