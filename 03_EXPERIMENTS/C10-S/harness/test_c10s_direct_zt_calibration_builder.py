@@ -155,6 +155,28 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         run.parameterization_manifest.validate()
 
 
+    def test_scenario_cache_reuses_only_invariant_chain_layers(self):
+        scenarios = build_direct_zt_controller_error_effect_curve(self.plan)
+        scenario_plan = scenarios[0].plan
+        cache = {}
+
+        first = run_direct_zt_potential_chain(self.plan, prepared_cache=cache)
+        reused = run_direct_zt_potential_chain(scenario_plan, prepared_cache=cache)
+        fresh = run_direct_zt_potential_chain(scenario_plan)
+
+        self.assertIs(first.source_materialization, reused.source_materialization)
+        self.assertIs(first.roster_build, reused.roster_build)
+        self.assertIs(first.structural_potentials, reused.structural_potentials)
+        self.assertIs(first.reach_potentials, reused.reach_potentials)
+        self.assertEqual(reused.trajectories, fresh.trajectories)
+        self.assertEqual(reused.deployment_outcomes, fresh.deployment_outcomes)
+        self.assertEqual(reused.event_histories, fresh.event_histories)
+        self.assertEqual(reused.value_truth, fresh.value_truth)
+        self.assertNotEqual(
+            first.parameterization_manifest.parameterization_sha256,
+            reused.parameterization_manifest.parameterization_sha256,
+        )
+
     def test_known_truth_effect_curve_is_predeclared_and_domain_validated(self):
         curve = build_direct_zt_controller_error_effect_curve(self.plan)
         expected = default_calibration_design_plan().effect_grid_for_reporting
