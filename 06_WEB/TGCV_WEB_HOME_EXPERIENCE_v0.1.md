@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.5  
+**Version:** 2.6  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -110,6 +110,10 @@ The question, headline and supporting copy have distinct roles. Preserve the cur
 Visual direction: use the approved TGCV logo as the sole brand identifier in the Hero; do not repeat the expanded programme name as a separate text line beside or below it. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. The same logo-led identity treatment applies to the Spanish and English pages.
 
 ### 5.2 Why TGCV?
+
+**Visual composition:** treat this as a quiet editorial text block, not a set of cards or a corporate feature panel. Use a clear section heading, then preserve the three approved paragraphs from Home Copy v2.13 in their existing order. Give the first paragraph stronger typographic emphasis as the core idea; set the second and third paragraphs in a calmer, supporting text style. Keep the text column contained (approximately two-thirds of the available desktop content width), left-aligned, and surrounded by generous whitespace. On mobile, use one readable column with no side-by-side layout or horizontal scrolling. Do not add icons, decorative diagrams, buttons or extra explanatory copy; the following four-concept section naturally continues the page. The block should be quickly scannable and understandable in roughly ten seconds.
+
+This is a presentation decision only. Do not rewrite, shorten or expand the approved bilingual wording in Home Copy v2.13.
 
 This section must answer three questions concisely:
 
@@ -253,8 +257,10 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v2.5, aligned with Information Architecture v4.4 and Home Copy v2.13. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v2.6, aligned with Information Architecture v4.5 and Home Copy v2.13. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
+
+**v2.6 change:** defines the Why TGCV block as a restrained editorial composition, with stronger emphasis on the first approved paragraph, supporting treatment for the other two, contained width, responsive single-column layout and no decorative elements or additional copy.
 
 **Next step:** translate this hierarchy into a bilingual visual composition review and check the rendered Home at desktop and mobile widths. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
