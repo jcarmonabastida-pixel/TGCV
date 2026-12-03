@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 5.2  
+**Version:** 5.7  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -1005,7 +1005,7 @@ This is an information/content architecture decision. It does not itself authori
 **Narrative framing:** organise the Home into three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concepts and the synthetic experiment preview), and **Explore possibilities** (opportunity areas, five destination invitations and footer). This sequence provides narrative coherence and visual rhythm; it is not a mandatory linear funnel, and visitors must retain direct access to all five destinations.
 
 **Required sequence:**
-1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Use the Astrowind Hero component.
+1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Use the AstroWind Hero component. **Mobile composition:** centre the logo, question, headline, supporting copy and primary action in one column. Preserve the approved order, copy and hierarchy; allow supporting copy to continue below the first viewport rather than shrinking typography to force-fit the complete Hero. The desktop Hero remains left-aligned.
 2. **Why TGCV?** Retain the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Present it as a restrained editorial text block, not cards: give the first paragraph stronger typographic emphasis, keep the other two as supporting text, use a contained left-aligned column with generous whitespace, and adapt to one readable column on mobile. Do not add icons, decorative diagrams, buttons or extra explanatory copy. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
 3. **Ecosystem concepts:** present the four concise definitions as a compact four-card grid, in Spanish on the Spanish page and English on the English page:
    - pensamiento sistémico / systems thinking — a perspective for understanding systems, boundaries, relations and context;
@@ -1041,6 +1041,10 @@ The short Home playground preview is based on the bounded synthetic Direct ZT ca
 This visitor sequence is a content and experience requirement; it does not authorise scientific execution, alter the experiment specification or establish a general causal claim.
 
 Home must be materially shorter and more executive than the previous Home specification. Detailed conceptual narrative belongs in Explora, Investiga or Starlight pages.
+
+### 29.3.2 Home Hero — approved mobile composition
+
+The mobile Hero uses a single centred column. Centre the TGCV logo/brand mark, curiosity-building question, headline, supporting explanation and primary action. Preserve the approved bilingual copy and sequence from §29.3; do not add a separate tagline message or repeat the expanded programme name as a Hero text line. Maintain the question as subordinate to the headline, keep the supporting copy to a comfortable reading measure, and make the primary action clearly visible. Do not shrink typography or compress spacing to force all content into the first viewport: on shorter screens, the supporting copy may continue below the fold. Use natural wrapping and comfortable side margins; avoid horizontal overflow. The desktop Hero remains left-aligned. This is an approved responsive design direction, not evidence of implementation.
 
 ### 29.4 Explora / Explore
 
@@ -1237,3 +1241,9 @@ Next design and implementation-preparation sequence:
 - Establishes one Astro project with a single shared TGCV design system and two integrated presentation families: AstroWind for discovery pages and Starlight for in-depth pages.
 - Explicitly rules out treating AstroWind and Starlight as separate websites, identities or independently maintained front ends.
 - Extends the shared design-system requirement to identity, typography, colour tokens, navigation/routes, spacing, responsive behaviour, accessibility conventions, reusable components and the global footer. This is an architectural direction, not implementation authorisation.
+
+
+### v5.7 — 2026-12-03
+- Records the approved centred, single-column mobile Hero while retaining the left-aligned desktop composition.
+- Preserves the bilingual copy and hierarchy and explicitly prioritises legibility over forcing the full Hero into the first viewport.
+- Clarifies that this is a responsive design decision, not an implementation claim.
