@@ -562,6 +562,7 @@ def run_direct_zt_potential_chain(
                     interference_cluster_id=cluster_id, service_unit_id=unit_id,
                     z_t=z_t, target_state=target,
                     common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
+                    cluster_record=cluster_by_id[cluster_id], roster_prevalidated=True,
                 )
                 trajectories[reach_key] = evaluate_direct_zt_trajectory(
                     key=key, reach_potential=reach[reach_key],
