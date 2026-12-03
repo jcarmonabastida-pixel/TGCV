@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.4  
+**Versión:** 4.5  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1540,9 +1540,9 @@ Home Experience is now v3.27. This minor correction updates the remaining active
 
 ### 27.20 Implementation foundation — minimal Astro and Starlight (2026-12-03)
 
-The implementation starting point is now defined as an Astro project generated from the official Astro CLI using the smallest starter option available in the selected release. The exact CLI wording must be verified immediately before creation: do not assume that an option named **Empty** is available; if the CLI offers **Basics** as its smallest starter, use it and remove the example page and demonstration components. The result should be a minimal structural foundation with no inherited visual template.
+The implementation starting point is now defined as an Astro project generated with the official `create-astro@5.3.3` CLI and its documented `minimal` starter. The selected framework baseline is `astro@7.4.14` with `@astrojs/starlight@0.43.2`. Starlight declares peer ranges `astro ^7.2.10` and `@astrojs/markdown-remark ^7.3.0`; Astro 7.4.14 satisfies the declared Astro range. Local Node.js is `v22.23.5`, meeting the generator's `>=22.23.4` requirement. The result should be a minimal structural foundation with no inherited visual template.
 
-Starlight remains the selected presentation/documentation integration for long-form content within the same Astro project. Its compatibility with the selected Astro release and its integration requirements must be verified before installation. AstroWind is not adopted as the base template or as a dependency; it may be consulted selectively for individual components or patterns only. The TGCV design system and discovery components are to be built as shared, reusable project components.
+Starlight remains the selected presentation/documentation integration for long-form content within the same Astro project. The generator is to be pinned rather than invoked through an unpinned `@latest` tag. Use no-install/no-git scaffolding inside the existing worktree, after reviewing the target directory and exact command. Package peer compatibility is not a substitute for a later installation/build/integration test. AstroWind is not adopted as the base template or as a dependency; it may be consulted selectively for individual components or patterns only. The TGCV design system and discovery components are to be built as shared, reusable project components.
 
 This is a technical direction for the next implementation-preparation step. It does not fix package versions, authorise production implementation, or imply that the project or any integration has been created.
 
@@ -1552,3 +1552,10 @@ This is a technical direction for the next implementation-preparation step. It d
 - Defines AstroWind as an optional external component/pattern reference only, not a selected template or runtime dependency.
 - Requires verification of the current Astro CLI starter options, Node.js requirements and Astro–Starlight compatibility before project creation or installation.
 - Synchronises Information Architecture v7.4, Content Blueprint v8.5 and Home Experience v3.28. No implementation is implied.
+
+### v4.5 — 2026-12-03
+- Records the verified baseline: `create-astro@5.3.3` with `--template minimal`, `astro@7.4.14` and `@astrojs/starlight@0.43.2`.
+- Records Starlight peer ranges (`astro ^7.2.10`, `@astrojs/markdown-remark ^7.3.0`) and local Node.js v22.23.5 against the generator minimum 22.23.4.
+- Requires pinned no-install/no-git scaffolding in the existing worktree; directory and command remain subject to review.
+- Distinguishes declared compatibility from an actual integration/build test. No project creation or implementation is implied.
+- Synchronises Information Architecture v7.5, Content Blueprint v8.6 and Home Experience v3.29.
