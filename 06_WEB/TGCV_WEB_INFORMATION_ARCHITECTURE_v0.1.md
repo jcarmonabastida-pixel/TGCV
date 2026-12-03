@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.2  
+**Version:** 6.3  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v2.9  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.0  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -993,7 +993,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.13. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.14. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1274,6 +1274,10 @@ The mobile presentation uses the four-stage visitor sequence from §29.3.1 as a 
 
 Stack the five opportunity-area blocks in one column, one per row. Place a fine, low-contrast horizontal rule above each block, including the first, and use generous but controlled vertical spacing. Do not use individual card borders, background panels, icons, illustrations or buttons. Align titles and descriptions to the left. Place the non-exclusivity clarification beneath the fifth block as a quieter, visually separate note. This is the mobile reflow of the same editorial treatment used on desktop; only the layout changes. It is an approved responsive design direction, not evidence of implementation.
 
+### 29.3.5 Home destination invitations — approved mobile composition
+
+Stack the five **Descubre TGCV / Discover TGCV** invitations in one column. Separate them with vertical whitespace only: do not add horizontal rules, card surfaces, individual backgrounds, borders or shadows. Emphasise each destination name, place its concise approved description beneath it, and present the call to action as a discreet text link rather than a button or button-like control. Keep all five destinations at equal visual weight. This treatment is intentionally distinct from the fine-rule opportunity-area blocks: these are navigable invitations, not a second taxonomy or menu. Preserve the approved bilingual copy and link labels in Home Experience §5.6. This is an approved visual/responsive direction only; it does not imply implementation.
+
 ### v6.1 — 2026-12-03
 - Approves the mobile Home synthetic-demonstrator composition: four stages in one vertical column, with a simultaneous Before/After comparison stacked within the reading flow.
 - Keeps the predefined intervention visible and prohibits unsupported or invented experimental details.
@@ -1283,3 +1287,8 @@ Stack the five opportunity-area blocks in one column, one per row. Place a fine,
 - Establishes the Home's restrained visual language: open editorial text blocks, soft borderless concept surfaces, a subtly differentiated synthetic-demonstrator surface and fine-rule opportunity-area blocks.
 - Approves the five opportunity areas as equal-weight editorial blocks with fine, low-contrast rules on desktop and a single-column mobile reflow using the same treatment.
 - Updates the active Home Experience reference to v3.13 and parent reference to Web Master Brief v2.9; no implementation or publication readiness is implied.
+
+### v6.3 — 2026-12-03
+- Approves the mobile presentation of the five **Descubre TGCV / Discover TGCV** invitations as a single column separated by whitespace only, without rules or card-like containers.
+- Specifies discreet text-link CTAs rather than buttons, equal visual weight and a visual treatment distinct from the opportunity-area blocks.
+- Updates the active Home Experience reference to v3.14 and parent reference to Web Master Brief v3.0; no implementation is implied.
