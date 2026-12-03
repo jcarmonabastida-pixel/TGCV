@@ -316,7 +316,7 @@ This is the active Home Experience specification v3.2, aligned with Information 
 
 **v2.7 change:** gives the synthetic experiment preview greater visual prominence and specifies a guided visitor experience around the experiment's predefined intervention, without implying free parameter variation or arbitrary scenario exploration.
 
-**Next step:** translate this hierarchy into a bilingual visual composition review and check the rendered Home at desktop and mobile widths. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
+**Next step:** close the desktop composition, then define and review the mobile reflow. After both are approved, map the Experience to the actual Astrowind components and identify only the necessary adaptations or reusable TGCV components. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
 
 
 ### v2.8 — 2026-12-03
