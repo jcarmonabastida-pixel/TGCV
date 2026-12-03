@@ -57,28 +57,30 @@ def _supervise_candidate(output,root,issuer,provenance,maximum_wall_seconds):
     def command(name,path):
         return [sys.executable,"-m","c10s_direct_zt_confirmatory_entry",
             "--worker",name,str(path),root.hex(),issuer.hex(),
-            canonical_bytes(provenance).decode()]
+            canonical_bytes(provenance).decode(),str(maximum_wall_seconds)]
     return _supervise(output=output,phase_command=command,
         cwd=Path(__file__).resolve().parent,env=os.environ.copy(),
         maximum_wall_seconds=maximum_wall_seconds,
         phase_audit=lambda path,name:audit_candidate_phase(path,name,provenance,root))
 
 def require_authorization(repository,root,issuer,provenance,maximum_wall_seconds):
-    # No accepted decision exists yet. The future frozen decision must be
-    # independently retrieved and verified, not supplied by the caller.
-    raise PermissionError("No accepted confirmatory decision or dispatch authorization")
+    import os
+    from c10s_direct_zt_confirmatory_authorization import verify_authorization
+    actual=verify_candidate_pins(repository,root,provenance)
+    actual["issuer_key_commitment_sha256"]=sha256(issuer).hexdigest()
+    verify_authorization(os.environ,actual,provenance,maximum_wall_seconds)
 
 def run_confirmatory(output,root,issuer,provenance,maximum_wall_seconds):
     require_authorization(Path(__file__).parent,root,issuer,provenance,maximum_wall_seconds)
     return _supervise_candidate(output,root,issuer,provenance,maximum_wall_seconds)
 
 def main(argv):
-    if len(argv)!=6 or argv[0]!="--worker":
+    if len(argv)!=7 or argv[0]!="--worker":
         raise PermissionError("No authorized worker invocation")
-    _,name,output,root_hex,issuer_hex,raw=argv
+    _,name,output,root_hex,issuer_hex,raw,budget=argv
     root,issuer=bytes.fromhex(root_hex),bytes.fromhex(issuer_hex)
     provenance=json.loads(raw)
-    require_authorization(Path(__file__).parent,root,issuer,provenance,21600)
+    require_authorization(Path(__file__).parent,root,issuer,provenance,int(budget))
     _candidate_worker(output,name,provenance,root,issuer)
 
 if __name__=="__main__":
