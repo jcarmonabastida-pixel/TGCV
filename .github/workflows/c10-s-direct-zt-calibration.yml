@@ -29,6 +29,16 @@ on:
         required: false
         type: string
         default: ""
+      migration_run_id:
+        description: "Required for benchmark stage: exact-commit non-executing migration artifact run ID"
+        required: false
+        type: string
+        default: ""
+      expected_migration_manifest_sha256:
+        description: "Required for benchmark stage: reviewed migration manifest SHA-256"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -118,14 +128,24 @@ jobs:
           EXPECTED_COMMIT: ${{ inputs.expected_source_commit }}
           EXECUTION_STAGE: ${{ inputs.execution_stage }}
           RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+          MIGRATION_RUN_ID: ${{ inputs.migration_run_id }}
+          EXPECTED_MIGRATION_MANIFEST: ${{ inputs.expected_migration_manifest_sha256 }}
         run: |
           set -euo pipefail
           test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
           test "$CONFIRM_CALIBRATION" = "true"
           test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
           case "$EXECUTION_STAGE" in
-            benchmark) test -z "$RESUME_RUN_ID" ;;
-            complete) test -n "$RESUME_RUN_ID" ;;
+            benchmark)
+              test -z "$RESUME_RUN_ID"
+              test -n "$MIGRATION_RUN_ID"
+              test -n "$EXPECTED_MIGRATION_MANIFEST"
+              ;;
+            complete)
+              test -n "$RESUME_RUN_ID"
+              test -z "$MIGRATION_RUN_ID"
+              test -z "$EXPECTED_MIGRATION_MANIFEST"
+              ;;
             *) echo "::error::Unknown execution stage"; exit 1 ;;
           esac
           if [[ "$WORKFLOW_SHA" == "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | awk '{print $1}')" ]]; then
@@ -182,6 +202,57 @@ jobs:
           print("PASS: all DEC-C10-106 §6 gates closed; calibration dispatch eligible")
           PY
 
+      - name: Download exact-commit non-executing migration artifact
+        if: inputs.execution_stage == 'benchmark'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: c10s-direct-zt-checkpoint-migration-${{ github.sha }}-${{ inputs.migration_run_id }}
+          path: ${{ runner.temp }}/direct-zt-migration
+          run-id: ${{ inputs.migration_run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+
+      - name: Verify migration run identity and import nine checkpoints plus cumulative ledger
+        if: inputs.execution_stage == 'benchmark'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIGRATION_RUN_ID: ${{ inputs.migration_run_id }}
+          EXPECTED_MANIFEST_SHA: ${{ inputs.expected_migration_manifest_sha256 }}
+          WORKFLOW_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$MIGRATION_RUN_ID" > "$RUNNER_TEMP/migration-run.json"
+          python - "$RUNNER_TEMP/migration-run.json" <<'PY'
+          import json,sys
+          run=json.load(open(sys.argv[1], encoding="utf-8"))
+          assert run["head_sha"] == __import__("os").environ["WORKFLOW_SHA"]
+          assert run["head_branch"] == "research/c10-s-accessibility-value-prototype"
+          assert run["event"] == "workflow_dispatch"
+          assert run["path"] == ".github/workflows/c10-s-direct-zt-checkpoint-migration.yml"
+          assert run["conclusion"] == "success"
+          PY
+          cd 03_EXPERIMENTS/C10-S/harness
+          python -B - "$RUNNER_TEMP/direct-zt-migration" "$RUNNER_TEMP/direct-zt-preflight.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          from c10s_direct_zt_checkpoint_recovery import restore
+          audit=json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          result=restore(
+              migration_dir=Path(sys.argv[1]),
+              primary_checkpoint_dir=Path(os.environ["RUNNER_TEMP"])/"direct-zt-primary"/"checkpoints",
+              budget_ledger_path=Path(os.environ["RUNNER_TEMP"])/"direct-zt-budget"/"budget-ledger.json",
+              expected_manifest_sha256=os.environ["EXPECTED_MANIFEST_SHA"],
+              expected_source_closure_sha256=audit["source_closure_sha256"],
+              expected_audit_sha256=audit["audit_sha256"],
+              expected_commit=os.environ["WORKFLOW_SHA"],
+              expected_run_id=int(os.environ["MIGRATION_RUN_ID"]),
+          )
+          Path(os.environ["RUNNER_TEMP"],"direct-zt-recovery-import-report.json").write_text(
+              json.dumps(result,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(result,sort_keys=True,indent=2))
+          PY
+
       - name: Materialize identical primary and clean-replay source closures
         shell: bash
         run: |
@@ -195,6 +266,8 @@ jobs:
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_preflight.py
             03_EXPERIMENTS/C10-S/harness/run_c10s_direct_zt_calibration.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_calibration_checkpoint.py
+            03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_recovery.py
+            03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_checkpoint_migration.py
             03_EXPERIMENTS/C10-S/harness/test_c10s_direct_zt_calibration_checkpoint.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_dgp_sources.py
             03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_isolation_evidence.py
@@ -225,7 +298,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
-          python -B -m py_compile c10s_direct_zt_calibration_builder.py c10s_direct_zt_calibration_preflight.py c10s_direct_zt_calibration_checkpoint.py test_c10s_direct_zt_calibration_checkpoint.py run_c10s_direct_zt_calibration.py c10s_direct_zt_dgp_sources.py c10s_direct_zt_isolation_evidence.py c10s_direct_zt_pipeline.py c10s_direct_zt_experiment.py c10s_direct_zt_scenario_grid.py c10s_direct_zt_need_pre_z.py c10s_direct_zt_estimator.py c10s_direct_zt_qx_weighting.py c10s_direct_zt_value_bridge.py c10s_functional_history.py c10s_synthetic_components.py theta_a_interval_observation.py test_c10s_direct_zt_functional_history.py
+          python -B -m py_compile c10s_direct_zt_calibration_builder.py c10s_direct_zt_calibration_preflight.py c10s_direct_zt_calibration_checkpoint.py c10s_direct_zt_checkpoint_recovery.py test_c10s_direct_zt_checkpoint_migration.py test_c10s_direct_zt_calibration_checkpoint.py run_c10s_direct_zt_calibration.py c10s_direct_zt_dgp_sources.py c10s_direct_zt_isolation_evidence.py c10s_direct_zt_pipeline.py c10s_direct_zt_experiment.py c10s_direct_zt_scenario_grid.py c10s_direct_zt_need_pre_z.py c10s_direct_zt_estimator.py c10s_direct_zt_qx_weighting.py c10s_direct_zt_value_bridge.py c10s_functional_history.py c10s_synthetic_components.py theta_a_interval_observation.py test_c10s_direct_zt_functional_history.py
 
       - name: Run native builder and read-only preflight contract tests
         shell: bash
@@ -234,7 +307,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
-          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_calibration_checkpoint test_c10s_direct_zt_functional_history
+          python -B -m unittest -v test_c10s_direct_zt_calibration_builder test_c10s_direct_zt_calibration_preflight test_c10s_direct_zt_calibration_checkpoint test_c10s_direct_zt_checkpoint_migration test_c10s_direct_zt_functional_history
 
       - name: Restore checkpoints from the benchmark run of this exact commit
         if: inputs.execution_stage == 'complete' && inputs.resume_run_id != ''
@@ -276,7 +349,10 @@ jobs:
           import json,sys
           report=json.load(open(sys.argv[1])); audit=json.load(open(sys.argv[2])); sha=sys.argv[3]
           assert report["disposition"]=="PASS"
-          assert report["pilot_records"]==10 and report["remaining_after_pilot"]==7390
+          assert report["pilot_records"]==10 and report["new_pilot_records"]==10
+          assert report["historical_recovered_records"]==9
+          assert report["records_counted_after_pilot"]==19 and report["remaining_after_pilot"]==7381
+          assert report["primary_remaining_records"]==7381 and report["clean_replay_records"]==7400
           assert report["pilot_records_included_in_authorized_total"] is True
           assert report["primary_and_clean_replay_included"] is True
           assert report["workflow_commit"]==sha
@@ -313,7 +389,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
-          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS"; assert x["pilot_records"]==10; assert x["remaining_after_pilot"]==7390; assert x["primary_and_clean_replay_included"] is True' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
+          python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["disposition"]=="PASS"; assert x["pilot_records"]==10; assert x["historical_recovered_records"]==9; assert x["records_counted_after_pilot"]==19; assert x["remaining_after_pilot"]==7381; assert x["primary_remaining_records"]==7381; assert x["clean_replay_records"]==7400; assert x["primary_and_clean_replay_included"] is True' "$RUNNER_TEMP/direct-zt-runtime-benchmark.json"
 
       - name: Execute primary calibration only after benchmark PASS and explicit input
         if: inputs.execution_stage == 'complete'
@@ -370,6 +446,7 @@ jobs:
             ${{ runner.temp }}/direct-zt-replay/checkpoints/**
             ${{ runner.temp }}/direct-zt-budget/budget-ledger.json
             ${{ runner.temp }}/direct-zt-runtime-benchmark.json
+            ${{ runner.temp }}/direct-zt-recovery-import-report.json
           if-no-files-found: warn
           retention-days: 90
 

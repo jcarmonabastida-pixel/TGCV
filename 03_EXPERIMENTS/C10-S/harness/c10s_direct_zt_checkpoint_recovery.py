@@ -75,7 +75,10 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
             expected_manifest_sha256: str, expected_source_closure_sha256: str,
             expected_audit_sha256: str, expected_commit: str, expected_run_id: int,
             expected_branch: str = BRANCH) -> dict:
-    manifest_path = migration_dir / "migration-manifest.json"
+    migration_root = migration_dir
+    if not (migration_root / "migration-manifest.json").is_file() and (migration_root / "migration-output" / "migration-manifest.json").is_file():
+        migration_root = migration_root / "migration-output"
+    manifest_path = migration_root / "migration-manifest.json"
     manifest, _ = _read_json(manifest_path)
     if manifest.get("schema") != "TGCV-C10S-DIRECT-ZT-CHECKPOINT-MIGRATION-001":
         raise ValueError("unknown migration manifest schema")
@@ -122,7 +125,7 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
     staged = []
     for item in mappings:
         relative = item["derivative_path"]
-        source_path = _safe_artifact_path(migration_dir, relative)
+        source_path = _safe_artifact_path(migration_root, relative)
         derivative, raw = _read_json(source_path)
         if _sha(raw) != item.get("derivative_file_sha256"):
             raise ValueError("derivative checkpoint file digest mismatch")
@@ -150,7 +153,7 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
         staged.append((primary_checkpoint_dir.joinpath(*expected_destination.parts), raw))
 
     budget_meta = manifest.get("derivative_budget_ledger", {})
-    budget_path = _safe_artifact_path(migration_dir, budget_meta.get("path", ""))
+    budget_path = _safe_artifact_path(migration_root, budget_meta.get("path", ""))
     budget, budget_raw = _read_json(budget_path)
     if (_sha(budget_raw) != budget_meta.get("file_sha256")
             or budget.get("ledger_sha256") != budget_meta.get("ledger_sha256")

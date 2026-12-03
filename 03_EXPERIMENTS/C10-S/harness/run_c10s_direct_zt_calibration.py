@@ -146,38 +146,79 @@ def _scenario_set(plan, n):
 
 
 
+HISTORICAL_RECORDS_BY_N = {16: 2, 64: 2, 256: 2, 744: 2, 11808: 1}
+NEW_PILOT_RECORDS_BY_N = {16: 2, 64: 2, 256: 2, 744: 2, 11808: 2}
+
+
+def benchmark_replicate_limit(next_replicate: int, total_replicates: int) -> int:
+    """Permit exactly one new pilot identity after the recovered contiguous prefix."""
+    if next_replicate not in (0, 1):
+        raise ValueError("benchmark recovery accepts only an empty or one-row historical checkpoint")
+    if total_replicates < 1:
+        raise ValueError("total replicate count must be positive")
+    return min(total_replicates, next_replicate + 1)
+
+
 def project_runtime_budget(measurements, scenario_counts, *, assignment_replicates=100,
-                           safety_factor=1.5, overhead_seconds=600,
-                           execution_budget_seconds=165*60):
-    """Conservative primary+replay projection from pilot records included in the batch."""
+                           elapsed_before_projection=0.0, safety_factor=1.5,
+                           overhead_seconds=600, execution_budget_seconds=165*60):
+    """Project cumulative historic + benchmark + primary continuation + clean replay."""
     if len(measurements) != 10 or len(scenario_counts) != 5:
-        raise ValueError("runtime pilot requires two measured scenarios at each of five populations")
-    total_work = 0.0
+        raise ValueError("runtime pilot requires two newly measured scenarios at each of five populations")
+    if sum(HISTORICAL_RECORDS_BY_N.values()) != 9 or sum(NEW_PILOT_RECORDS_BY_N.values()) != 10:
+        raise ValueError("frozen recovery/pilot accounting constants are inconsistent")
+    if elapsed_before_projection < 0 or elapsed_before_projection > execution_budget_seconds:
+        raise ValueError("cumulative elapsed time is outside the authorized execution budget")
+    primary_remaining_total = clean_replay_total = 0
+    primary_work = replay_work = 0.0
     by_n = {}
     for n, scenario_count in scenario_counts.items():
         rows = [row for row in measurements if row["n_units"] == n]
         if len(rows) != 2 or any(row["replicate_count"] != 1 for row in rows):
-            raise ValueError(f"runtime pilot requires exactly two one-replicate scenarios at N={n}")
+            raise ValueError(f"runtime pilot requires exactly two newly measured scenarios at N={n}")
+        historical = HISTORICAL_RECORDS_BY_N[n]
+        new_pilot = NEW_PILOT_RECORDS_BY_N[n]
+        total_records = scenario_count * assignment_replicates
+        primary_remaining = total_records - historical - new_pilot
+        replay_records = total_records
+        if primary_remaining < 0:
+            raise ValueError("recovered and pilot records exceed the frozen population allocation")
         builder = max(row["builder_seconds"] for row in rows)
         catalog = max(row["scenario_catalog_seconds"] for row in rows)
         setup = max(row["scenario_setup_seconds"] for row in rows)
         replicate = max(row["replicate_seconds"] for row in rows)
-        one_execution = builder + catalog + scenario_count * (setup + assignment_replicates * replicate)
-        total_work += 2.0 * one_execution
+        setup_per_run = builder + catalog + scenario_count * setup
+        primary_seconds = setup_per_run + primary_remaining * replicate
+        replay_seconds = setup_per_run + replay_records * replicate
+        primary_work += primary_seconds
+        replay_work += replay_seconds
+        primary_remaining_total += primary_remaining
+        clean_replay_total += replay_records
         by_n[str(n)] = {
-            "scenario_count": scenario_count, "builder_seconds": builder,
+            "scenario_count": scenario_count, "historical_records": historical,
+            "new_pilot_records": new_pilot, "primary_remaining_records": primary_remaining,
+            "clean_replay_records": replay_records, "builder_seconds": builder,
             "scenario_catalog_seconds": catalog, "scenario_setup_seconds_upper": setup,
             "replicate_seconds_upper": replicate,
-            "estimated_primary_plus_replay_seconds": 2.0 * one_execution,
+            "estimated_primary_continuation_seconds": primary_seconds,
+            "estimated_clean_replay_seconds": replay_seconds,
         }
-    projected = overhead_seconds + safety_factor * total_work
+    if primary_remaining_total != 7381 or clean_replay_total != 7400:
+        raise ValueError("post-pilot identity accounting must be 7,381 primary + 7,400 clean replay")
+    projected_additional = overhead_seconds + safety_factor * (primary_work + replay_work)
+    projected = elapsed_before_projection + projected_additional
     return {
         "schema": "TGCV-C10S-DIRECT-ZT-RUNTIME-BENCHMARK-001",
         "scope": "CALIBRATION_ONLY_NON_CONFIRMATORY",
-        "pilot_records": 10, "pilot_records_included_in_authorized_total": True,
-        "authorized_assignment_records": 7400, "remaining_after_pilot": 7390,
+        "pilot_records": 10, "new_pilot_records": 10, "historical_recovered_records": 9,
+        "records_counted_after_pilot": 19, "pilot_records_included_in_authorized_total": True,
+        "authorized_assignment_records": 7400, "remaining_after_pilot": 7381,
+        "primary_remaining_records": primary_remaining_total,
+        "clean_replay_records": clean_replay_total,
         "assignment_replicates_per_configuration": assignment_replicates,
         "primary_and_clean_replay_included": True,
+        "historical_elapsed_seconds": elapsed_before_projection,
+        "projected_additional_seconds": projected_additional,
         "safety_factor": safety_factor, "workflow_overhead_reserve_seconds": overhead_seconds,
         "execution_budget_seconds": execution_budget_seconds,
         "projected_total_seconds": projected,
@@ -264,6 +305,11 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 seed_commitment=root_commitment, source_closure_sha256=source_closure_sha256,
                 audit_sha256=audit_sha256, replicates=reps,
             )
+            if benchmark_only and checkpoint.completed:
+                raise RuntimeError("runtime pilot checkpoint is already complete; refusing to count historical rows as new measurements")
+            if benchmark_only and checkpoint.next_replicate not in (0, 1):
+                raise RuntimeError("runtime pilot accepts only the nine one-row migrated checkpoints and the one empty pilot cell")
+            benchmark_start_replicate = checkpoint.next_replicate
             if checkpoint.completed:
                 scenario_rows = list(checkpoint.rows)
                 rows_out.extend(scenario_rows)
@@ -283,8 +329,6 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 print(json.dumps({"event":"scenario_checkpoint_reused","n":n,
                     "scenario":scenario.scenario_id,"replicates":len(scenario_rows)},sort_keys=True),flush=True)
                 continue
-            if benchmark_only and checkpoint.next_replicate != 0:
-                raise RuntimeError("runtime pilot requires fresh checkpoints; resume only after a PASS benchmark")
             print(json.dumps({"event":"scenario_start","n":n,"scenario":scenario.scenario_id,
                 "completed_replicates":checkpoint.next_replicate,"replicates_total":reps},sort_keys=True),flush=True)
             scenario_started = time.monotonic()
@@ -317,7 +361,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             block_started = time.monotonic()
             block_elapsed_base = checkpoint.elapsed_seconds
             pilot_assignment_elapsed = pilot_observation_elapsed = pilot_checkpoint_elapsed = 0.0
-            replicate_limit = min(reps, 1) if benchmark_only else reps
+            replicate_limit = benchmark_replicate_limit(checkpoint.next_replicate, reps) if benchmark_only else reps
             for replicate in range(checkpoint.next_replicate, replicate_limit):
                 rep_id = f"CAL-{n:06d}-{scenario.scenario_id}-{replicate:05d}"
                 assign_seed = _derive(root, f"R_ASSIGN:{n}:{scenario.scenario_id}:{replicate}")
@@ -418,10 +462,11 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     raise TimeoutError("DEC-C10-106 cumulative primary+replay wall-clock budget reached at a durable checkpoint")
             rows_out.extend(scenario_rows)
             if benchmark_only:
-                if len(scenario_rows) != 1:
-                    raise RuntimeError("runtime pilot must contain exactly one durable assignment record per representative scenario")
+                newly_measured = len(scenario_rows) - benchmark_start_replicate
+                if newly_measured != 1:
+                    raise RuntimeError("runtime pilot must add exactly one new durable assignment record per representative scenario")
                 benchmark_measurements.append({
-                    "n_units": n, "scenario_id": scenario.scenario_id, "replicate_count": len(scenario_rows),
+                    "n_units": n, "scenario_id": scenario.scenario_id, "replicate_count": newly_measured,
                     "builder_seconds": builder_elapsed, "scenario_catalog_seconds": catalog_elapsed,
                     "scenario_setup_seconds": potential_elapsed + monitor_elapsed + stats_elapsed,
                     "potential_chain_seconds": potential_elapsed, "monitor_seconds": monitor_elapsed,
@@ -456,9 +501,12 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     if benchmark_only:
         if benchmark_report_path is None:
             raise ValueError("benchmark-only mode requires --benchmark-report")
+        measured_benchmark_wall = time.monotonic() - started
+        ledger.save(ledger_base_elapsed + measured_benchmark_wall)
         report = project_runtime_budget(
             benchmark_measurements, scenario_counts,
-            assignment_replicates=reps, execution_budget_seconds=budget_seconds,
+            assignment_replicates=reps, elapsed_before_projection=ledger.elapsed_seconds,
+            execution_budget_seconds=budget_seconds,
         )
         report.update({
             "pre_dispatch_audit_sha256": audit_sha256,
@@ -466,14 +514,14 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             "plan_sha256": plan_sha256,
             "runner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "root_seed_commitment_sha256": root_commitment,
-            "measured_benchmark_wall_seconds": time.monotonic() - started,
+            "measured_benchmark_wall_seconds": measured_benchmark_wall,
             "workflow_commit": os.environ.get("GITHUB_SHA"),
         })
         benchmark_report_path.parent.mkdir(parents=True, exist_ok=True)
         benchmark_report_path.write_text(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(json.dumps(report, sort_keys=True, indent=2, allow_nan=False), flush=True)
         if report["disposition"] != "PASS":
-            raise TimeoutError("runtime projection exceeds the bounded execution budget; stopped after the 10 pilot records included in the authorized 7,400")
+            raise TimeoutError("runtime projection exceeds the bounded execution budget; stopped after the 10 new pilot records (19 total identities counted) included in the authorized 7,400")
         return report
 
     fieldnames = list(rows_out[0])
