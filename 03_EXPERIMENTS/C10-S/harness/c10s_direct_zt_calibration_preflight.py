@@ -130,7 +130,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
     clean_resource_controls = (
         "timeout-minutes: 360" in workflow_text
         and "prlimit --as=7516192768" in workflow_text
-        and "--block-budget-seconds 3600" in workflow_text
+        and "--checkpoint-dir" in workflow_text
+        and "--block-size 5" in workflow_text
         and "--budget-minutes 360" in workflow_text
         and design.maximum_parallel_jobs == 1
         and design.maximum_memory_gb == 7.0
@@ -293,8 +294,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
     dispatch_gate_status["7_resource_budget"] = "PASS" if clean_resource_controls else "BLOCKED"
     dispatch_gate_evidence["7_resource_budget"] = (
         "Exact workflow enforces a 360-minute job ceiling, 7 GiB process address-space cap, "
-        "360-minute cumulative primary-plus-replay ledger, 3,600-second checkpoint block, "
-        "one job and the plan's 7 GB ceiling."
+        "360-minute cumulative primary-plus-replay ledger, durable atomic checkpoints every five "
+        "replicates without an arbitrary per-block wall timeout, one job and the plan's 7 GB ceiling."
         if clean_resource_controls else "Required six-hour, 7 GB and serial execution controls are not all bound by the exact workflow."
     )
     dispatch_gate_status["8_workflow_identity"] = "PASS" if clean_workflow_identity else "BLOCKED"
