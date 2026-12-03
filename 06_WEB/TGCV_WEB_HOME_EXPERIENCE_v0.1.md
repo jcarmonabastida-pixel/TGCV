@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.11  
+**Version:** 3.12  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.0); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.1)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.1); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.2)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -153,6 +153,10 @@ Publication intent is established once the experiment is complete and the previe
 Until a completed and reviewed asset exists, do not show a false live control, non-functional interaction, invented result or claim of current availability. The Home must remain coherent without this preview; use a concise text-led placeholder or omit the feature rather than simulating a playground.
 
 Do not expose internal experiment codes, workflow names, private run identifiers or internal implementation details in visitor-facing content. Describe the work generically as a synthetic experiment about changes in accessible transformation possibilities.
+
+
+
+**Approved mobile composition (2026-12-03):** present the four stages as a single vertical sequence, one stage per row, with no horizontal scrolling. The comparison must show the initial and resulting accessibility states simultaneously within the mobile reading flow: use clearly labelled **Before** and **After** states stacked vertically (not side-by-side cards that compress the content). Keep the intervention visible as the link between the two states and identify it as the single predefined intervention represented by the completed experiment. The visitor must be able to recognise what changed without relying on animation, colour alone or a hidden toggle. Use only experiment-supported transformations and distinctions; do not invent example transformations, values, outcomes or state changes. The final interpretation must state that accessibility is not execution, a favourable outcome or value creation. This responsive design decision does not imply that the demonstrator is implemented, complete or ready for publication.
 
 ### 5.5 Opportunity areas — compact cards
 
@@ -406,3 +410,10 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Approves the mobile presentation of the four Home concepts as a single column with one equal-weight card per row.
 - Retains the four descriptive category labels to distinguish perspective, discipline, developing integrative capability and applied framework; keeps titles and descriptions left-aligned and uses no icons or carousel.
 - Preserves the balanced four-card desktop grid and makes no implementation claim.
+
+
+### v3.12 — 2026-12-03
+- Approves the mobile presentation of the synthetic experiment preview as a four-stage vertical sequence.
+- Requires a simultaneous, clearly labelled Before/After comparison in a single mobile reading column, with the predefined intervention visible between the states.
+- Prohibits invented experiment details and preserves the distinction between accessibility, execution, outcomes and value.
+- Updates parent references to Information Architecture v6.1 and Content Blueprint v7.2; no implementation or publication readiness is implied.
