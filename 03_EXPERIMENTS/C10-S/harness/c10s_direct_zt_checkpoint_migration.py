@@ -40,6 +40,9 @@ EXPECTED_CHECKPOINT_PATHS = tuple(
     for n, scenarios in SCENARIOS.items() for scenario in scenarios
 )
 BUDGET_PATH = "direct-zt-budget/budget-ledger.json"
+DERIVATIVE_BUDGET_PATH = "direct-zt-migrated/budget-ledger.json"
+HISTORICAL_BUDGET_ELAPSED_SECONDS = 3043.131721383
+HISTORICAL_BUDGET_MAXIMUM_SECONDS = 9900
 PREFLIGHT_PATH = "direct-zt-preflight.json"
 HISTORICAL_AUDIT_PATH = "c10s-checkpoint-identity-audit-historical.json"
 OPTIMIZED_AUDIT_PATH = "c10s-checkpoint-identity-audit-optimized.json"
@@ -166,6 +169,50 @@ def _manifest_digest(manifest: dict) -> str:
     return canonical_sha({k: v for k, v in manifest.items() if k != "manifest_sha256"})
 
 
+def _derive_budget_ledger(historical_budget: dict, target_source: str, target_audit: str) -> dict:
+    supplied = historical_budget.get("ledger_sha256")
+    if supplied != canonical_sha({k: v for k, v in historical_budget.items() if k != "ledger_sha256"}):
+        raise ValueError("historical budget ledger self-digest mismatch")
+    old_identity = historical_budget.get("identity", {})
+    if (old_identity.get("source_closure_sha256") != HISTORICAL_SOURCE_CLOSURE
+            or old_identity.get("audit_sha256") != HISTORICAL_AUDIT
+            or old_identity.get("root_seed_commitment_sha256") != ROOT_SEED_COMMITMENT
+            or old_identity.get("maximum_wall_seconds") != HISTORICAL_BUDGET_MAXIMUM_SECONDS):
+        raise ValueError("historical budget ledger identity mismatch")
+    elapsed = historical_budget.get("elapsed_seconds")
+    if elapsed != HISTORICAL_BUDGET_ELAPSED_SECONDS:
+        raise ValueError("historical cumulative elapsed time differs from the frozen recovery record")
+    if not isinstance(target_source, str) or len(target_source) != 64:
+        raise ValueError("target source-closure digest is invalid")
+    if not isinstance(target_audit, str) or len(target_audit) != 64:
+        raise ValueError("target audit digest is invalid")
+    ledger = {
+        "identity": {
+            "schema": "TGCV-C10S-DIRECT-ZT-BUDGET-LEDGER-001",
+            "source_closure_sha256": target_source,
+            "audit_sha256": target_audit,
+            "root_seed_commitment_sha256": ROOT_SEED_COMMITMENT,
+            "maximum_wall_seconds": HISTORICAL_BUDGET_MAXIMUM_SECONDS,
+        },
+        "elapsed_seconds": elapsed,
+        "provenance": {
+            "schema": "TGCV-C10S-DIRECT-ZT-BUDGET-LEDGER-DERIVATION-001",
+            "historical_run_id": HISTORICAL_RUN_ID,
+            "historical_source_commit": HISTORICAL_COMMIT,
+            "historical_source_closure_sha256": HISTORICAL_SOURCE_CLOSURE,
+            "historical_audit_sha256": HISTORICAL_AUDIT,
+            "historical_ledger_sha256": supplied,
+            "historical_elapsed_seconds": elapsed,
+            "historical_maximum_wall_seconds": HISTORICAL_BUDGET_MAXIMUM_SECONDS,
+            "target_source_closure_sha256": target_source,
+            "target_audit_sha256": target_audit,
+            "elapsed_time_reset": False,
+        },
+    }
+    ledger["ledger_sha256"] = canonical_sha(ledger)
+    return ledger
+
+
 def migrate(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path,
             target_preflight_path: Path, output_dir: Path, root_seed_hex: str,
             run_id: int, run_attempt: int, branch: str, commit: str,
@@ -182,14 +229,8 @@ def migrate(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path
     if any(checkpoints[name] != payload[name] for name in EXPECTED_CHECKPOINT_PATHS):
         raise ValueError("checkpoint and payload ZIP copies are not byte-identical")
     budget = json.loads(checkpoints[BUDGET_PATH])
-    if budget.get("ledger_sha256") != canonical_sha({k: v for k, v in budget.items() if k != "ledger_sha256"}):
-        raise ValueError("historical budget ledger self-digest mismatch")
+    derivative_budget = _derive_budget_ledger(budget, "0" * 64, "0" * 64)
     budget_identity = budget.get("identity", {})
-    if (budget_identity.get("source_closure_sha256") != HISTORICAL_SOURCE_CLOSURE
-            or budget_identity.get("audit_sha256") != HISTORICAL_AUDIT
-            or budget_identity.get("root_seed_commitment_sha256") != ROOT_SEED_COMMITMENT
-            or budget_identity.get("maximum_wall_seconds") != 9900):
-        raise ValueError("historical budget ledger identity mismatch")
     old_preflight = json.loads(payload[PREFLIGHT_PATH])
     if old_preflight.get("audit_sha256") != HISTORICAL_AUDIT:
         raise ValueError("historical payload preflight audit digest mismatch")
@@ -211,6 +252,7 @@ def migrate(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path
         raise ValueError("target preflight did not establish a distinct optimized source identity")
     if target.get("assignment_draws_generated") or target.get("potential_outcomes_generated") or target.get("confirmatory_execution_authorized"):
         raise ValueError("target preflight is not read-only")
+    derivative_budget = _derive_budget_ledger(budget, target_source, target_audit)
 
     output_dir.mkdir(parents=True, exist_ok=False)
     mapping = []
@@ -262,6 +304,10 @@ def migrate(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path
 
     if len(mapping) != 9 or len({x["assignment_replicate_id"] for x in mapping}) != 9:
         raise ValueError("migration did not preserve exactly nine unique historical identities")
+    derivative_budget_path = output_dir / DERIVATIVE_BUDGET_PATH
+    derivative_budget_path.parent.mkdir(parents=True, exist_ok=True)
+    derivative_budget_raw = (json.dumps(derivative_budget, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\\n").encode()
+    derivative_budget_path.write_bytes(derivative_budget_raw)
     manifest = {
         "schema": "TGCV-C10S-DIRECT-ZT-CHECKPOINT-MIGRATION-001",
         "scope": "NON_EXECUTING_CHECKPOINT_MIGRATION",
@@ -287,6 +333,15 @@ def migrate(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path
             "source_closure_sha256": target_source, "audit_sha256": target_audit,
             "plan_sha256": PLAN_SHA256, "root_seed_commitment_sha256": ROOT_SEED_COMMITMENT,
             "preflight_schema": target["schema"], "preflight_disposition": target["disposition"],
+        },
+        "derivative_budget_ledger": {
+            "path": DERIVATIVE_BUDGET_PATH,
+            "file_sha256": _file_sha(derivative_budget_raw),
+            "ledger_sha256": derivative_budget["ledger_sha256"],
+            "elapsed_seconds": derivative_budget["elapsed_seconds"],
+            "maximum_wall_seconds": derivative_budget["identity"]["maximum_wall_seconds"],
+            "elapsed_time_reset": False,
+            "historical_ledger_sha256": budget["ledger_sha256"],
         },
         "accounting": {
             "source_checkpoint_count": 9, "derivative_checkpoint_count": 9,
@@ -367,6 +422,22 @@ def verify(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path,
         raise ValueError("manifest target audit digest mismatch")
     if manifest["target_binding"]["plan_sha256"] != PLAN_SHA256:
         raise ValueError("manifest target plan digest mismatch")
+    derivative_budget_path = output_dir / DERIVATIVE_BUDGET_PATH
+    derivative_budget_raw = derivative_budget_path.read_bytes()
+    derivative_budget = json.loads(derivative_budget_raw)
+    expected_budget = _derive_budget_ledger(
+        budget, target["source_closure_sha256"], target["audit_sha256"]
+    )
+    budget_manifest = manifest.get("derivative_budget_ledger", {})
+    if (derivative_budget != expected_budget
+            or _file_sha(derivative_budget_raw) != budget_manifest.get("file_sha256")
+            or derivative_budget.get("ledger_sha256") != budget_manifest.get("ledger_sha256")
+            or budget_manifest.get("path") != DERIVATIVE_BUDGET_PATH
+            or budget_manifest.get("elapsed_seconds") != HISTORICAL_BUDGET_ELAPSED_SECONDS
+            or budget_manifest.get("maximum_wall_seconds") != HISTORICAL_BUDGET_MAXIMUM_SECONDS
+            or budget_manifest.get("elapsed_time_reset") is not False
+            or budget_manifest.get("historical_ledger_sha256") != budget["ledger_sha256"]):
+        raise ValueError("derivative cumulative budget ledger provenance or continuity mismatch")
     if manifest["side_effects"] != {
         "assignment_draws_generated": False, "potential_outcomes_generated": False,
         "observations_generated": False, "calibration_executed": False,
@@ -437,6 +508,8 @@ def verify(*, checkpoint_zip: Path, payload_zip: Path, identity_audit_zip: Path,
             "source_checkpoints_verified": 9, "derivative_checkpoints_verified": 9,
             "unique_assignment_identities": 9, "new_assignments_generated": 0,
             "remaining_unique_assignment_records": 7391,
+            "historical_elapsed_seconds_preserved": HISTORICAL_BUDGET_ELAPSED_SECONDS,
+            "derivative_budget_ledger_sha256": derivative_budget["ledger_sha256"],
             "manifest_sha256": manifest["manifest_sha256"]}
 
 

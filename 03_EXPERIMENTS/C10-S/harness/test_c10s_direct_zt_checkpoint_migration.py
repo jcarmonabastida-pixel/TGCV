@@ -102,6 +102,65 @@ class CheckpointMigrationTests(unittest.TestCase):
                 expected_n=16, expected_scenario="DIRECT-ZT-CENTRAL-REFERENCE"
             )
 
+    def test_derivative_budget_ledger_preserves_historical_elapsed_and_binds_target(self):
+        historical = {
+            "identity": {
+                "schema": "TGCV-C10S-DIRECT-ZT-BUDGET-LEDGER-001",
+                "source_closure_sha256": migration.HISTORICAL_SOURCE_CLOSURE,
+                "audit_sha256": migration.HISTORICAL_AUDIT,
+                "root_seed_commitment_sha256": migration.ROOT_SEED_COMMITMENT,
+                "maximum_wall_seconds": migration.HISTORICAL_BUDGET_MAXIMUM_SECONDS,
+            },
+            "elapsed_seconds": migration.HISTORICAL_BUDGET_ELAPSED_SECONDS,
+        }
+        historical["ledger_sha256"] = canonical_sha(historical)
+        derivative = migration._derive_budget_ledger(historical, "e" * 64, "f" * 64)
+        self.assertEqual(derivative["elapsed_seconds"], 3043.131721383)
+        self.assertEqual(derivative["identity"]["source_closure_sha256"], "e" * 64)
+        self.assertEqual(derivative["identity"]["audit_sha256"], "f" * 64)
+        self.assertEqual(derivative["identity"]["maximum_wall_seconds"], 9900)
+        self.assertFalse(derivative["provenance"]["elapsed_time_reset"])
+        self.assertEqual(derivative["provenance"]["historical_ledger_sha256"], historical["ledger_sha256"])
+        self.assertEqual(derivative["ledger_sha256"], canonical_sha({k:v for k,v in derivative.items() if k != "ledger_sha256"}))
+
+    def test_derivative_budget_ledger_rejects_elapsed_reset_or_identity_drift(self):
+        historical = {
+            "identity": {
+                "schema": "TGCV-C10S-DIRECT-ZT-BUDGET-LEDGER-001",
+                "source_closure_sha256": migration.HISTORICAL_SOURCE_CLOSURE,
+                "audit_sha256": migration.HISTORICAL_AUDIT,
+                "root_seed_commitment_sha256": migration.ROOT_SEED_COMMITMENT,
+                "maximum_wall_seconds": migration.HISTORICAL_BUDGET_MAXIMUM_SECONDS,
+            },
+            "elapsed_seconds": migration.HISTORICAL_BUDGET_ELAPSED_SECONDS + 1,
+        }
+        historical["ledger_sha256"] = canonical_sha(historical)
+        with self.assertRaisesRegex(ValueError, "elapsed time"):
+            migration._derive_budget_ledger(historical, "e" * 64, "f" * 64)
+
+    def test_budget_ledger_runtime_preserves_derivation_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "budget-ledger.json"
+            provenance = {"elapsed_time_reset": False, "historical_elapsed_seconds": 3043.131721383}
+            identity = {
+                "schema": "TGCV-C10S-DIRECT-ZT-BUDGET-LEDGER-001",
+                "source_closure_sha256": "e" * 64,
+                "audit_sha256": "f" * 64,
+                "root_seed_commitment_sha256": migration.ROOT_SEED_COMMITMENT,
+                "maximum_wall_seconds": 9900,
+            }
+            payload = {"identity": identity, "elapsed_seconds": 3043.131721383, "provenance": provenance}
+            payload["ledger_sha256"] = canonical_sha(payload)
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            from c10s_direct_zt_calibration_checkpoint import RunBudgetLedger
+            ledger = RunBudgetLedger(path, source_closure_sha256="e" * 64, audit_sha256="f" * 64,
+                seed_commitment=migration.ROOT_SEED_COMMITMENT, maximum_wall_seconds=9900)
+            ledger.save(3044.0)
+            persisted = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted["provenance"], provenance)
+            self.assertEqual(persisted["elapsed_seconds"], 3044.0)
+            self.assertEqual(persisted["ledger_sha256"], canonical_sha({k:v for k,v in persisted.items() if k != "ledger_sha256"}))
+
     def test_manifest_digest_detects_mutation(self):
         manifest = {"schema": "test", "accounting": {"remaining": 7391}}
         manifest["manifest_sha256"] = migration._manifest_digest(manifest)

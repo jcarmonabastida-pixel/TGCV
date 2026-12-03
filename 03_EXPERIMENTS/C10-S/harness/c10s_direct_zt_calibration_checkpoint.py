@@ -80,13 +80,20 @@ class RunBudgetLedger:
             if payload.get("identity") != self.identity:
                 raise ValueError(f"budget ledger identity mismatch: {self.path}")
             self.elapsed_seconds=float(payload.get("elapsed_seconds",0.0))
+            self.provenance=payload.get("provenance")
+            if self.provenance is not None and not isinstance(self.provenance,dict):
+                raise ValueError("budget ledger provenance must be an object")
             if self.elapsed_seconds < 0 or self.elapsed_seconds > maximum_wall_seconds:
                 raise ValueError("budget ledger elapsed time is outside the authorized limit")
+        else:
+            self.provenance=None
     def save(self, elapsed_seconds: float):
         if elapsed_seconds < self.elapsed_seconds or elapsed_seconds > self.identity["maximum_wall_seconds"]:
             raise ValueError("cumulative calibration wall time exceeds or reverses the authorized budget")
         self.path.parent.mkdir(parents=True,exist_ok=True)
         payload={"identity":self.identity,"elapsed_seconds":elapsed_seconds}
+        if self.provenance is not None:
+            payload["provenance"]=self.provenance
         payload["ledger_sha256"]=canonical_sha(payload)
         fd,tmp=tempfile.mkstemp(prefix=self.path.name+".",suffix=".tmp",dir=self.path.parent)
         try:
