@@ -192,7 +192,7 @@ class CheckpointMigrationTests(unittest.TestCase):
                     relative = f"direct-zt-migrated/checkpoints/N{n:06d}/{scenario}.checkpoint.json"
                     target = migration_dir / relative
                     target.parent.mkdir(parents=True, exist_ok=True)
-                    raw = (json.dumps(checkpoint, sort_keys=True, separators=(",", ":")) + "\\n").encode()
+                    raw = (json.dumps(checkpoint, sort_keys=True, separators=(",", ":")) + "\n").encode()
                     target.write_bytes(raw)
                     mappings.append({
                         "derivative_path": relative, "derivative_file_sha256": __import__("hashlib").sha256(raw).hexdigest(),
@@ -210,7 +210,7 @@ class CheckpointMigrationTests(unittest.TestCase):
                 "provenance": {"historical_elapsed_seconds": 3043.131721383, "elapsed_time_reset": False},
             }
             budget["ledger_sha256"] = canonical_sha(budget)
-            budget_raw = (json.dumps(budget, sort_keys=True, separators=(",", ":")) + "\\n").encode()
+            budget_raw = (json.dumps(budget, sort_keys=True, separators=(",", ":")) + "\n").encode()
             (migration_dir / "direct-zt-migrated").mkdir(exist_ok=True)
             (migration_dir / "direct-zt-migrated/budget-ledger.json").write_bytes(budget_raw)
             manifest = {
@@ -263,7 +263,7 @@ class CheckpointMigrationTests(unittest.TestCase):
             self.assertEqual(len(list(checkpoint_out.rglob("*.checkpoint.json"))), 9)
             self.assertEqual(json.loads(ledger_out.read_text())["elapsed_seconds"], 3043.131721383)
 
-    def test_recovery_adapter_rejects_wrong_manifest_digest_and_existing_destination(self):
+    def test_recovery_adapter_rejects_path_traversal(self):
         from c10s_direct_zt_checkpoint_recovery import _safe_artifact_path
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
