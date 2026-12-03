@@ -1,0 +1,100 @@
+name: C10-S historical checkpoint identity audit
+
+on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
+    paths:
+      - .github/workflows/c10-s-direct-zt-checkpoint-identity-audit.yml
+      - 03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_identity_audit.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    name: Recompute historical checkpoint identities on old and optimized source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout audit commit and historical Git objects
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Materialize both exact source closures
+        shell: bash
+        env:
+          HISTORICAL_COMMIT: 1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c
+          OPTIMIZED_COMMIT: a472944a3092db5e7374ebd809112f335f1cab64
+        run: |
+          set -euo pipefail
+          for spec in "historical:$HISTORICAL_COMMIT" "optimized:$OPTIMIZED_COMMIT"; do
+            name="${spec%%:*}"
+            sha="${spec#*:}"
+            dest="$RUNNER_TEMP/$name-source"
+            mkdir -p "$dest"
+            git archive "$sha" 03_EXPERIMENTS/C10-S/harness | tar -x -C "$dest"
+            cp 03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_identity_audit.py \
+              "$dest/03_EXPERIMENTS/C10-S/harness/"
+          done
+
+      - name: Install hash-locked dependencies
+        working-directory: ${{ runner.temp }}/historical-source/03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Download immutable original run payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: c10s-direct-zt-calibration-payload-1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c-46934444309-1
+          path: ${{ runner.temp }}/historical-artifact
+          run-id: 46934444309
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+
+      - name: Recompute historical and optimized identities without assignments or outcomes
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          CALIBRATION_ROOT_SEED_HEX: 4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1
+          CALIBRATION_ISSUER_KEY_HEX: 6e5d4c3b2a1908172635445362718099aabbccddeeff001122334455667788aa
+        run: |
+          set -euo pipefail
+          for name in historical optimized; do
+            harness="$RUNNER_TEMP/$name-source/03_EXPERIMENTS/C10-S/harness"
+            (cd "$harness" && python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock)
+            (cd "$harness" && python -B c10s_direct_zt_checkpoint_identity_audit.py \
+              --artifact-dir "$RUNNER_TEMP/historical-artifact" \
+              --implementation "$name" \
+              --out "$RUNNER_TEMP/c10s-checkpoint-identity-audit-$name.json")
+          done
+          python - "$RUNNER_TEMP/c10s-checkpoint-identity-audit-historical.json" \
+            "$RUNNER_TEMP/c10s-checkpoint-identity-audit-optimized.json" <<'PY'
+          import json,sys
+          a,b=(json.load(open(p)) for p in sys.argv[1:])
+          for key in ("checkpoint_count","unique_assignment_identities","records","populations"):
+              assert a[key]==b[key], f"historical/optimized mismatch: {key}"
+          assert a["disposition"]==b["disposition"]=="PASS"
+          print("PASS: historical and optimized source identities are byte-for-byte equivalent")
+          PY
+
+      - name: Retain both identity audit reports
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-historical-checkpoint-identity-audit-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/c10s-checkpoint-identity-audit-historical.json
+            ${{ runner.temp }}/c10s-checkpoint-identity-audit-optimized.json
+          if-no-files-found: warn
+          retention-days: 90
