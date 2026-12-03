@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.3  
+**Versión:** 3.4  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1424,3 +1424,16 @@ The approved **desktop and mobile** compositions for **Descubre TGCV / Discover 
 - Removes the separate Contacto / Contact item from the bilingual Home footer copy. Contact remains an action integrated within Conecta / Connect, not a footer destination.
 - Clarifies the four-concept visual language: a very soft, lightly tinted neutral surface distinct from the white/page background, not white card fills; no visible borders, pronounced shadows or icons. The same surface applies on desktop and mobile.
 - Synchronises active references to Home Experience v3.17, Home Copy v2.14, Information Architecture v6.6 and Content Blueprint v7.7. No implementation is implied.
+
+
+### 27.10 Home calls to action — global text-link treatment (2026-12-03)
+
+All Home calls to action use **text links only**, never buttons or button-like controls. This applies to every CTA across the page, including the Hero primary action, the link from the four-concept section and the five **Descubre TGCV / Discover TGCV** destination invitations. Use a restrained, consistent text colour that distinguishes each link from ordinary body text while preserving the approved understated editorial appearance. Do not use button fills, borders, shadows, pill shapes or button-like containers. Apply the same visual treatment on desktop and mobile; responsive behaviour changes layout only, not the nature of the control. Any future CTA added to Home is covered by this rule. The opportunity-area blocks currently have no individual CTAs.
+
+This decision preserves the exact visitor-facing copy in Home Copy v2.14 and changes presentation only. The visual scheme is a design reference, not evidence of implementation. Links must remain recognisable, readable and accessible.
+
+### v3.4 — 2026-12-03
+- Extends the approved text-link-only treatment from **Descubre TGCV / Discover TGCV** to every Home CTA, including the Hero and four-concept section.
+- Specifies a restrained, consistent link colour that distinguishes CTAs from ordinary text, without button-like surfaces or styling.
+- Applies the rule consistently on desktop and mobile, preserves Home Copy v2.14 unchanged and makes no implementation claim.
+- Synchronises active references to Home Experience v3.18, Information Architecture v6.7 and Content Blueprint v7.8.
