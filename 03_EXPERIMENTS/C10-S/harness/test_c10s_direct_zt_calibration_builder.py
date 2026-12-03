@@ -157,10 +157,11 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
 
     def test_scenario_cache_reuses_only_invariant_chain_layers(self):
         scenarios = build_direct_zt_controller_error_effect_curve(self.plan)
-        scenario_plan = scenarios[0].plan
+        first_plan = scenarios[0].plan
+        scenario_plan = scenarios[1].plan
         cache = {}
 
-        first = run_direct_zt_potential_chain(self.plan, prepared_cache=cache)
+        first = run_direct_zt_potential_chain(first_plan, prepared_cache=cache)
         reused = run_direct_zt_potential_chain(scenario_plan, prepared_cache=cache)
         fresh = run_direct_zt_potential_chain(scenario_plan)
 
@@ -168,6 +169,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         self.assertIs(first.roster_build, reused.roster_build)
         self.assertIs(first.structural_potentials, reused.structural_potentials)
         self.assertIs(first.reach_potentials, reused.reach_potentials)
+        self.assertIs(first.trajectories, reused.trajectories)
         self.assertEqual(reused.trajectories, fresh.trajectories)
         self.assertEqual(reused.deployment_outcomes, fresh.deployment_outcomes)
         self.assertEqual(reused.event_histories, fresh.event_histories)
