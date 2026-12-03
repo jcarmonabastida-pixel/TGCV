@@ -26,3 +26,23 @@ jobs:
         run: python -m py_compile c10s_direct_zt_confirmatory_design.py c10s_direct_zt_confirmatory_profiles.py test_c10s_direct_zt_confirmatory_profiles.py
       - name: Baseline-only contract checks
         run: python -m unittest -v test_c10s_direct_zt_confirmatory_profiles test_c10s_direct_zt_confirmatory_aggregation test_c10s_direct_zt_confirmatory_phase test_c10s_direct_zt_end_to_end test_c10s_direct_zt_isolation_evidence test_c10s_direct_zt_estimator test_c10s_direct_zt_need_pre_z
+      - name: Seal technical candidate inventory
+        run: |
+          python - <<'PY'
+          import json, hashlib, subprocess
+          from pathlib import Path
+          from c10s_direct_zt_confirmatory_inventory import validate_inventory
+          from c10s_direct_zt_confirmatory_design import CELLS, CONTROLS, CONTRASTS, conditional_radius
+          inventory = validate_inventory()
+          assert inventory["worlds"] == 180 and inventory["assignments"] == 1800
+          assert len(CELLS) == 9 and len(CONTROLS) == 4 and len(CONTRASTS) == 6
+          assert all(a != b and a in {c.cell_id for c in CELLS} and b in {c.cell_id for c in CELLS} for _,a,b in CONTRASTS)
+          files = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(".").glob("*.py"))}
+          report = {"scope":"TECHNICAL_ONLY_NOT_AUTHORIZED","commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"inventory":inventory,"controls":CONTROLS,"contrasts":CONTRASTS,"conditional_radius":conditional_radius(),"harness_files":files}
+          Path("technical-candidate-audit.json").write_text(json.dumps(report,sort_keys=True,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: confirmatory-technical-audit-${{ github.sha }}
+          path: 03_EXPERIMENTS/C10-S/harness/technical-candidate-audit.json
+          if-no-files-found: error
