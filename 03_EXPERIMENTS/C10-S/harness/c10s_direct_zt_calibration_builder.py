@@ -438,7 +438,7 @@ def default_calibration_design_plan() -> DirectZTCalibrationDesignPlan:
         dgp_replicates_at_full_grid=1,
         target_radii=(0.20, 0.10),
         effect_grid_for_reporting=(-1/6, -1/9, -1/18, 0.0, 1/18, 1/9, 1/6),
-        maximum_wall_minutes=180,
+        maximum_wall_minutes=360,
         maximum_parallel_jobs=1,
         maximum_memory_gb=7.0,
     )
