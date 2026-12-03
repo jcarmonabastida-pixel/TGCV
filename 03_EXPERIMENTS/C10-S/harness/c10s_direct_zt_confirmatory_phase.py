@@ -3,7 +3,7 @@ from pathlib import Path
 from time import monotonic
 from c10s_direct_zt_confirmatory_inventory import world_inventory, validate_inventory
 from c10s_direct_zt_confirmatory_runner_contract import aggregate_complete_inventory, summarize_contrasts
-from c10s_direct_zt_confirmatory_persistence import CleanPhase, verify_exact_replay
+from c10s_direct_zt_confirmatory_persistence import CleanPhase, verify_exact_replay, audit_phase
 from c10s_direct_zt_calibration_checkpoint import RunBudgetLedger
 
 def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_rows):
@@ -40,6 +40,7 @@ def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_row
         if any("estimate" not in s for s in summaries):
             raise RuntimeError("phase identification or measurement gate failed")
         phase.finish({"cells":summaries,"contrasts":summarize_contrasts(summaries)})
+        audit_phase(output/name)
         budget()
     digest=verify_exact_replay(output/"primary",output/"replay")
     budget()
