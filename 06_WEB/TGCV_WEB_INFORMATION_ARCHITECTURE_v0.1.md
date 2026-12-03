@@ -899,7 +899,7 @@ The page is an orientation layer, not a substitute for Research's scientific acc
 
 ## 26. Global footer — Legal & Licensing (2026-11-26)
 
-**Decision:** add a site-wide footer group titled **Legal & Licensing** (Spanish explanatory label may be *Legal y licencias*; retain the approved English navigation and proper names). The footer complements, but does not replace, the primary navigation. It must distinguish site-use policies from licences governing individual research and software materials.
+**Decision:** use a site-wide footer with four distinct areas: TGCV identity; **Descubre TGCV / Discover TGCV**; **Legal**; and **Investigación abierta y software / Open Research & Software**. The footer complements, but does not replace, the primary navigation. It must distinguish programme identity and navigation links from site-use policies and licences governing individual research and software materials.
 
 ### 26.1 Footer information groups
 
