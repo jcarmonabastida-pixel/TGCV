@@ -1,7 +1,7 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 5.3
+**Version:** 5.4
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
@@ -1049,3 +1049,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 ### v5.3 — 2026-12-03
 - Updates the active Home Experience reference to v2.4 and aligns the content brief with Information Architecture v4.3; Home Copy remains v2.13 and its approved wording is unchanged.
 - Records the Hero hierarchy and seven-block visual treatment, including card layouts and the readiness-gated synthetic experiment preview.
+
+
+### v5.4 — 2026-12-03
+- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.13 remains unchanged.
