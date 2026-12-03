@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.5  
+**Version:** 2.6  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.4  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.5  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -64,7 +64,7 @@ La disciplina que permite diseñar, desarrollar, integrar y transformar sistemas
 
 **Inteligencia transformacional**
 
-Una capacidad integradora en desarrollo para comprender cómo cambian las posibilidades de un sistema y orientar sus transformaciones.
+Una capacidad integradora en desarrollo para comprender e identificar cómo cambian las posibilidades de transformación de un sistema y evaluar qué nuevas opciones pueden abrirse.
 
 **Construcción de valor**
 
@@ -188,7 +188,7 @@ The discipline of designing, developing, integrating and transforming systems.
 
 **Transformational Intelligence**
 
-A developing integrative capability for understanding how a system's possibilities change and for guiding its transformations.
+A developing integrative capability for understanding and identifying how a system's transformation possibilities change, and assessing what new options may emerge.
 
 **Value Construction**
 
@@ -277,4 +277,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.5 incorporates the revised Hero headline and the three-paragraph Spanish and English “Why TGCV?” copy. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.6 incorporates the revised Transformational Intelligence description in Spanish and English, following the review of the four complementary concepts. The Home remains a working copy and is not approved for publication.
