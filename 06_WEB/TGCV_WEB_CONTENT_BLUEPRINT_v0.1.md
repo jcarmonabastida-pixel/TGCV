@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.6
+**Version:** 7.7
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.2; Information Architecture v6.5. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.3; Information Architecture v6.6. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1065,7 +1065,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 
 ### v5.4 — 2026-12-03
-- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.13 remains unchanged.
+- Synchronises the Home Experience reference to v2.5 and records the TGCV logo as the sole brand identifier in the bilingual Hero; approved Home Copy v2.14 remains unchanged.
 
 
 ### v5.5 — 2026-12-03
@@ -1197,4 +1197,11 @@ These are design and content-planning decisions only. They do not authorise impl
 ### v7.6 — 2026-12-03
 - Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate quick Contact link from the footer.
 - Specifies the contact form at the end of Conecta, after participation and collaboration information, with activation gated by monitored receipt, processing, privacy, security and response readiness.
-- Synchronises active references to Home Experience v3.16, Information Architecture v6.5 and Web Master Brief v3.2.
+- Synchronises active references to Home Experience v3.17, Information Architecture v6.6 and Web Master Brief v3.2.
+
+
+### v7.7 — 2026-12-03
+- Reconciles the active Home copy and experience: both language versions use **Descubre TGCV / Discover TGCV** for the five destination invitations, and the footer no longer contains a separate Contacto / Contact item.
+- Confirms that Contact is an action within Conecta / Connect, with the form at the end of that page and the existing operational, privacy, security and response-readiness gates unchanged.
+- Specifies a lightly tinted neutral surface for the four Home concepts, distinct from the white/page background and without white card fills, borders, pronounced shadows or icons; desktop and mobile use the same surface treatment.
+- Synchronises active references to Home Experience v3.17, Home Copy v2.14, Information Architecture v6.6 and Web Master Brief v3.3.
