@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.3  
+**Versión:** 4.4  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1311,10 +1311,10 @@ Learning is not a course platform, academy, community portal or ValueLabOS featu
 
 The intended TGCV website is **one Astro project**, not two separate websites, repositories or independently maintained front ends. Within this single project, the site uses one shared TGCV design system and two integrated presentation families:
 
-1. **Discovery presentation — AstroWind:** Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). These pages prioritise orientation, concise communication and clear next actions.
+1. **Discovery presentation — minimal Astro foundation with TGCV components:** Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). The official Astro project generator will be configured with the smallest starter option supported by the selected CLI release; the resulting structure is a minimal foundation, not a predesigned visual template. The visitor-facing layouts, components and visual language are designed for TGCV.
 2. **In-depth presentation — Starlight:** long-form concept, research, evidence, guide, publication, book-reading and laboratory-usage pages. These pages prioritise sustained reading, structured navigation and reference use.
 
-AstroWind and Starlight are presentation foundations integrated into one Astro site. They are not separate websites, separate brand identities or separately maintained products.
+Starlight is integrated into the same Astro project. **AstroWind is not the selected project template or a runtime dependency**; its components and patterns may be inspected selectively as external references, but no AstroWind code, configuration or design system is assumed or required.
 
 ### 27.2 Shared TGCV design system
 
@@ -1332,16 +1332,24 @@ The visual density and page composition may differ by presentation family, but t
 ### 27.3 Implementation principles and boundaries
 
 - Keep one Astro application and one coherent deployment/site identity.
-- Inspect the selected AstroWind and Starlight versions, component structures, dependencies and integration constraints before implementation planning.
-- Prefer adapting existing components and composing shared TGCV components over duplicating templates or building parallel design systems.
+- Use the official Astro project generator and select the smallest starter option supported by the chosen CLI release. Verify the actual current options before creation; if the CLI offers only a Basics starter, remove its example page/components so the resulting TGCV foundation remains minimal. Do not assume that a separately named Empty option is available.
+- Integrate Starlight into that same Astro project for long-form pages, after verifying compatibility with the selected Astro version and its dependencies.
+- Treat AstroWind only as an optional external reference for individual components or interaction patterns. Do not inherit its full template, configuration layer, dependency set or default design system.
+- Build the discovery pages from reusable TGCV components and one shared TGCV design system; avoid duplicating page implementations or creating parallel visual systems.
 - Keep content separate from presentation where practical, using Markdown/MDX or structured content as appropriate.
 - Preserve the distinction between concise discovery pages and in-depth reading pages without duplicating navigation, identity or global components.
-- This is an architectural direction for planning. It does not authorise production implementation, commit to specific package versions, or imply that either presentation family has already been integrated or customised.
+- This is an architectural direction for planning. It does not fix package versions, authorise production implementation, or imply that Astro, Starlight or TGCV components have already been installed or integrated.
 
 ### v2.3 — 2026-12-03
 - Establishes one Astro project, one shared TGCV design system and two integrated presentation families: AstroWind for discovery and Starlight for in-depth content.
 - Explicitly rejects separate websites, identities or independently maintained front ends for the two families.
 - Defines the shared design-system scope and implementation guardrails while preserving the distinction between concise discovery and long-form reading experiences.
+
+### v2.4 — 2026-12-03
+- Replaces AstroWind as the selected discovery-page foundation with the official Astro generator configured as a minimal project and reusable TGCV-built components.
+- Retains Starlight as the integrated foundation for long-form content within the same Astro project.
+- Clarifies that AstroWind is an optional external component/pattern reference only, not a project template, runtime dependency or inherited design system.
+- Requires verification of the starter options exposed by the selected CLI release, Astro/Node.js requirements and Astro–Starlight compatibility before project creation or dependency installation; no implementation is implied.
 
 
 ### 27.4 Responsive Home direction — mobile Hero (2026-12-03)
@@ -1529,3 +1537,18 @@ Home Experience is now v3.27. This minor correction updates the remaining active
 ### v4.3 — 2026-12-03
 - Synchronises the Master Brief with Home Experience v3.27.
 - Records that the active bilingual Home copy reference is v2.15; historical changelog references remain historical.
+
+### 27.20 Implementation foundation — minimal Astro and Starlight (2026-12-03)
+
+The implementation starting point is now defined as an Astro project generated from the official Astro CLI using the smallest starter option available in the selected release. The exact CLI wording must be verified immediately before creation: do not assume that an option named **Empty** is available; if the CLI offers **Basics** as its smallest starter, use it and remove the example page and demonstration components. The result should be a minimal structural foundation with no inherited visual template.
+
+Starlight remains the selected presentation/documentation integration for long-form content within the same Astro project. Its compatibility with the selected Astro release and its integration requirements must be verified before installation. AstroWind is not adopted as the base template or as a dependency; it may be consulted selectively for individual components or patterns only. The TGCV design system and discovery components are to be built as shared, reusable project components.
+
+This is a technical direction for the next implementation-preparation step. It does not fix package versions, authorise production implementation, or imply that the project or any integration has been created.
+
+### v4.4 — 2026-12-03
+- Replaces AstroWind as the selected discovery-page template with a minimal Astro project generated from the smallest starter option supported by the selected CLI release.
+- Retains Starlight for long-form content within the same Astro project and shared TGCV design system.
+- Defines AstroWind as an optional external component/pattern reference only, not a selected template or runtime dependency.
+- Requires verification of the current Astro CLI starter options, Node.js requirements and Astro–Starlight compatibility before project creation or installation.
+- Synchronises Information Architecture v7.4, Content Blueprint v8.5 and Home Experience v3.28. No implementation is implied.
