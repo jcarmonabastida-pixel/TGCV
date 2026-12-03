@@ -3,7 +3,7 @@
 **Decision ID:** DEC-C10-112  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** ACCEPTED — REVISED CANDIDATE EXPLICITLY APPROVED — NOT YET DISPATCHED  
+**Status:** EXECUTED — PASS — AUTHORIZATION CONSUMED (see §10)  
 **Authority:** The user explicitly approved the reduced scientific design and subsequently re-approved the amended exact executable candidate pin on 2026-12-03. The current ACCEPTED status applies to candidate `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d` and the hashes recorded in §9.
 
 ## 1. Purpose and relationship to prior decisions
@@ -158,3 +158,36 @@ A subsequent implementation review identified a shell-quoting defect in the exac
 Because the decision requires exact candidate pinning, the previous approval does not silently transfer to this changed executable commit. The scientific design is unchanged, but this amended candidate identity must receive explicit user re-approval before the decision returns to ACCEPTED.
 
 **Current execution state:** ACCEPTED / NOT DISPATCHED. The user explicitly re-approved this exact amended candidate on 2026-12-03. The branch head, workflow blob and read-only preflight identities were rechecked immediately before recording approval. No assignment draws, potential outcomes, calibration or replay have been generated under this candidate. Execution still requires a separate explicit dispatch of the existing workflow with `confirm_calibration=true`, `expected_source_commit=f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d`, and `expected_plan_sha256=c96d75bc18905c20b963f1ada85cb420792c015cb0462dd5b36a552cb0d586f8`. This approval authorizes only the single primary calibration and exact clean-source replay under the controls in §6; it does not authorize retries, resumes, replacements or continuations after any stop condition.
+
+
+## 10. Execution audit and descriptive calibration results — 2026-12-03
+
+Execution PASS; authorization consumed, no further dispatch. Run [47157538554](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47157538554), attempt 1, exact authorized research candidate, completed success including primary, replay and artifact preservation. Artifact [15756979198](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47157538554/artifacts/15756979198), ZIP SHA-256 765ef3bad294190136ddbcbb9248501f0e265469eb33bd93f25c27cabd85ec5e, expires 2027-03-03. Independent read-only inspection of downloaded ZIP in isolated analysis environment verified ZIP digest, byte-identical primary/replay manifest, CSV and scenario JSON, and both result-file hashes against manifest. Primary: 6400 unique assignment IDs and seed commitments; replay identical. Budget ledger: 4412.375 of 21600 seconds. Independent recalculation from primary CSV of mean estimate, bias, MAE, RMSE, sign recovery and wrong-direction rate agrees with all 64 scenario summaries (maximum numerical difference 1.67e-16). No new experiment executed.
+
+Mean metrics across ten common scenarios (sign metrics restricted to nonzero truth):
+
+| N | Bias | MAE | RMSE | Sign recovery | Wrong direction |
+|---:|---:|---:|---:|---:|---:|
+|16|-0.008708|0.391792|0.512669|0.66000|0.30000|
+|64|0.002146|0.199958|0.249805|0.65500|0.34375|
+|256|0.004917|0.101245|0.127348|0.77125|0.22875|
+|744|0.000907|0.055435|0.069033|0.86625|0.13375|
+
+N=744 effect curve and controls, 100 assignments each:
+
+| Scenario | Truth | Mean estimate | Sign recovery |
+|---|---:|---:|---:|
+| Effect -0.167 | -0.166667 | -0.163799 | 1.00 |
+| Effect -0.111 | -0.113351 | -0.116102 | 0.97 |
+| Effect -0.056 | -0.052419 | -0.054453 | 0.81 |
+| Effect +0.000 | -0.002240 | 0.000439 | 0.50 |
+| Effect +0.056 | 0.051075 | 0.047984 | 0.79 |
+| Effect +0.111 | 0.113799 | 0.114767 | 0.88 |
+| Effect +0.167 | 0.166667 | 0.166039 | 0.98 |
+| Central reference | 0 | 0.006559 | N/A |
+| No attempt | 0 | -0.000968 | N/A |
+| Adverse controller | -0.166667 | -0.161201 | 1.00 |
+
+All 6400 records have ideal complete S3 point identification, zero abstentions, coverage true and intervals including zero. Nominal zero effect setting is not exact zero truth. Matched-scenario RMSE decreases 86.5%. Small mean bias does not establish unbiasedness across worlds. Assignment replicates are conditional on fixed synthetic worlds; replay adds no independent evidence. Hoeffding diagnostics are not acceptance gates. No post-outcome threshold adopted.
+
+Scientific consequence: favorable descriptive recovery of known synthetic direct-Z_T effects on V_CONT, including negative and null controls; weaker directional recovery near zero. Calibration only, non-confirmatory. C10 OPEN; C09 unchanged. Durable raw archive preservation beyond Actions retention and full independent checkpoint/seed-derivation provenance audit remain outstanding. Review confirmatory design/readiness separately before authorization. No new execution authorized.
