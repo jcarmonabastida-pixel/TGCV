@@ -99,7 +99,7 @@ The research-branch implementation must be updated and validated before this dec
 7. Record exact candidate commit, workflow blob/content hashes, plan digest, source-closure digest and read-only preflight artifact identity in the final authorization.
 8. Verify that no execution path can start calibration without a separate accepted decision and explicit workflow-dispatch confirmation.
 
-The current candidate commit `aaa0de4ad4c5bdad009ae92d3b718e142414a376` and its 7,400-record workflow are not authorized for the reduced design. New pins must be recorded only after the implementation is complete.
+The exact reduced-design candidate has now been technically validated on `research/c10-s-accessibility-value-prototype` at commit `365820ce44ad5e2b6fd182bf523d61eb3a3b4364`. Its workflow and preflight pins are recorded in §9. This candidate remains unauthorized for calibration until this decision is finalized and explicitly approved.
 
 ## 6. Proposed resource and execution controls
 
@@ -125,17 +125,24 @@ Even if the reduced calibration and exact replay complete and agree:
 - It does not alter C09 or any other scientific status.
 - It does not support general, predictive, universal or real-world value claims.
 
-## 9. Initial reduced-design read-only validation status
+## 9. Reduced-design implementation and read-only validation status
 
-A first read-only GitHub Actions preflight was run automatically on research candidate `ed8822e8329e594d611d61c021fea4624a9a2b36` (run `47150060934`). The preflight audit itself completed with `disposition=PASS` and all nine dispatch gates marked PASS. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments, imported zero historical records, and generated neither assignments nor potential outcomes.
+The reduced implementation is committed on the research branch:
 
-For N=744, the audit verified 186 four-unit interference clusters, effective cluster count approximately 186, balanced factorial q_X mass 0.25 in each cell, and a 95% Hoeffding radius of 0.3983233384.
+- Candidate commit: `365820ce44ad5e2b6fd182bf523d61eb3a3b4364`
+- Workflow: `.github/workflows/c10-s-direct-zt-calibration.yml`
+- Workflow Git blob SHA: `691a5cd4d78ede06d3769d0a87c493ef92983062`
+- Workflow content SHA-256: `a2cbbe8e6cc4838289793403e9c8315845a2dfa3cae277bfdc22a874ebff490c`
+- Frozen plan SHA-256: `c96d75bc18905c20b963f1ada85cb420792c015cb0462dd5b36a552cb0d586f8`
+- Complete source-closure SHA-256: `8e84fba2707b8c2a2ae0ba6f344e1845041f511938b350edc03fb315f2272e43`
 
-The enclosing workflow then failed at its wrapper assertion because the committed workflow still contains stale 7,400-record identity assertions and labels. The equivalence/contract test step was skipped; no calibration or replay step ran. This is a workflow-reconciliation failure, not a scientific or calibration result. The workflow file update was not completed, so the candidate remains unvalidated and must not be dispatched.
+The read-only GitHub Actions validation run `47151597085` completed successfully on the exact candidate commit. Its preflight reported `disposition=PASS`, `dispatch_eligibility=PASS`, and all nine dispatch gates PASS. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments; verified N=744 as 186 four-unit interference clusters with balanced factorial q_X mass 0.25 per cell and Hoeffding radius 0.3983233384; imported zero historical records; and generated neither assignments nor potential outcomes.
 
+The exact-candidate equivalence and execution-contract suite passed: 103 tests in 3.455 seconds. The workflow then stopped at its read-only guard as intended. Primary calibration, replay, assignment draws and potential-outcome generation were all skipped. The preflight artifact is GitHub Actions artifact `15747604313`, ZIP SHA-256 `d8418a1758870a087c1230086fc8cb8097c334a833a1af21f98c0caace662836`.
 
-A follow-up read-only workflow run on candidate `d3d702c204886c3bcdde85525c76aece5ffcd6d5` (run `47150366812`) verified the fail-closed correction: the preflight wrapper rejected dispatch eligibility because the workflow still contains stale 7,400-record labels/assertions. The run stopped before the test suite, source materialization, assignment generation or calibration. This block is intentional until the active workflow is reconciled to 6,400/64 and the exact-candidate tests pass.
+An earlier read-only run `47150621436` on parent candidate `7d96c5118873f89c0c2f6f0080f91d120a31cdba` stopped because that commit's workflow identity did not satisfy gate 8. It generated no assignments or potential outcomes and is superseded as a technical validation attempt by the successful exact-candidate run above. The workflow was subsequently aligned in commit `365820ce44ad5e2b6fd182bf523d61eb3a3b4364`.
 
+This validation is technical/read-only evidence only. It does not authorize calibration, replay or any scientific execution.
 
 ## 8. Approval and operative status
 
