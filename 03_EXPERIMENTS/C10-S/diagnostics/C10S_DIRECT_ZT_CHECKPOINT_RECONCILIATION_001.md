@@ -206,9 +206,9 @@ No push-triggered workflow on this branch is intended to generate assignments or
 1. CLOSED: the historical-versus-optimized identity audit passed for all nine records (run `47015804968`); seed, scenario, parameterization, roster and statistical-support bindings were independently recomputed.
 2. CLOSED for the recovered checkpoint bundle: nine unique identities are verified and accounted for once within the 7,400 ceiling; 7,391 identities remain.
 3. Define and review a provenance-preserving checkpoint migration/continuation contract. Preserve original run, commit, source-closure hash, checkpoint hashes and nine identities; bind all subsequent work to the optimized source without rewriting historical provenance.
-4. Define a governed checkpoint migration or continuation mechanism that preserves old source hashes and binds all new work to the optimized source commit. If no safe migration is possible, classify the nine records as preserved historical partials and determine a compliant route under DEC-C10-107 without silently repeating them.
-5. Correct the workflow's ten-record/7,390 assumption to reflect the reconciled state, or formally retain a separate benchmark that uses no assignment/outcome records. Do not silently change the approved design.
-6. Measure representative builder/runner performance and bound the full primary plus clean replay within 180 minutes and 7 GB.
+4. Implement a separately gated, non-executing migration stage with immutable origin manifest; the current benchmark and complete stages cannot safely consume the historical bundle.
+5. Replace the ten-record/7,390 benchmark assumption with a design that accounts for nine existing records and 7,391 remaining identities, without generating duplicate replicate-00000 rows or a tenth pilot identity.
+6. Establish representative optimized-source builder/runner performance and a defensible full primary-plus-clean-replay projection within 180 minutes and 7 GB, without using the assignment-generating benchmark stage.
 7. Re-run the exact-source read-only preflight and all DEC-C10-106 §6 gates, including statistical operating criteria and DGP/source fidelity.
 8. Obtain a fresh explicit dispatch confirmation after presenting the exact commit, plan digest, run design, resource projection and remaining identity count.
 
@@ -234,7 +234,7 @@ confirmatory_execution = NOT_AUTHORIZED
 scientific_status_change = NOT_AUTHORIZED
 ```
 
-**Next permitted action:** design and audit the migration/continuation contract, inspect the runner's resume semantics and perform non-assignment performance diagnostics. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
+**Next permitted action:** complete the migration design and implement its isolated read-only workflow only after the migration contract is reviewed. Do not invoke the existing benchmark or complete stage. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
 
 
 ## 3E. Independent historical-versus-optimized identity audit
@@ -271,3 +271,54 @@ The push-triggered workflows associated with audit commit `5d945828...` were als
 
 No assignment or confirmatory execution was launched by these automatic workflows.
 
+
+## 3F. Resume-contract and benchmark-path audit
+
+A read-only inspection of the current calibration runner, checkpoint loader, workflow and original run 46934444309 establishes three further constraints.
+
+### Current benchmark mode is not a read-only performance probe
+
+In run_c10s_direct_zt_calibration.py, benchmark_only=True:
+- selects two pilot scenarios at each of the five population sizes (ten cells);
+- calls run_direct_zt_potential_chain for each selected cell;
+- sets replicate_limit=1;
+- calls materialize_direct_zt_assignments;
+- calls estimate_direct_zt_observed_arm;
+- persists the resulting replicate row and checkpoint.
+
+It therefore generates potential-chain outputs, assignments and observations. It is not a non-assignment benchmark. The workflow and runtime projection hard-code pilot_records=10 and remaining_after_pilot=7390. Re-running this mode after accounting for the nine historical identities would regenerate the same deterministic replicate-00000 identities for those nine cells and would additionally create the previously missing N=11,808 adverse-controller identity. That is not an acceptable way to benchmark or migrate the recovered records.
+
+**Disposition:** do not dispatch the current benchmark stage.
+
+### Current complete-stage resume contract rejects the historical run
+
+The workflow's complete stage requires the resume run to:
+- have the exact same head_sha as the new dispatch;
+- be on research/c10-s-accessibility-value-prototype;
+- be a workflow_dispatch event from .github/workflows/c10-s-direct-zt-calibration.yml;
+- contain the exact expected checkpoint, budget-ledger and runtime-benchmark artifacts.
+
+The recovered run 46934444309 is bound to historical commit 1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c, not optimized commit a472944a3092db5e7374ebd809112f335f1cab64. It was cancelled in the benchmark step and its retained payload contains no runtime-benchmark report or budget ledger. It cannot satisfy the current complete-stage contract.
+
+The checkpoint loader also requires exact equality of the checkpoint's source-closure hash with the current runner's expected source closure. Direct restoration is therefore correctly blocked.
+
+### Required migration shape
+
+A compliant migration must be a separate, explicitly gated, non-executing operation that:
+1. downloads and validates the immutable original run artifacts;
+2. rechecks the nine original checkpoint hashes and the PASS identity-audit report;
+3. creates a derivative checkpoint bundle without altering the original artifact or any historical row;
+4. carries an explicit migration manifest linking each derivative checkpoint to its original checkpoint SHA-256, historical run ID, historical commit and historical source-closure SHA-256;
+5. binds the derivative checkpoint's execution identity to the optimized source closure while preserving the original provenance as a distinct immutable origin record;
+6. proves that all nine assignment IDs and row payloads are byte-for-byte unchanged and that no tenth identity is introduced;
+7. produces a migration artifact/run identity that the later complete-stage workflow can validate without pretending it was the original benchmark run.
+
+The complete-stage validator must then explicitly accept this governed migration artifact as a recovery source, while rejecting ordinary cross-commit benchmark runs. It must not weaken the exact-commit check for normal benchmark resumes.
+
+### Runtime evidence available from the interrupted run
+
+The original job log records potential_chain_ready times for the nine recovered cells: N=16 (0.113 s each), N=64 (0.346–0.347 s), N=256 (2.025–2.067 s), N=744 (12.093–12.204 s), and N=11,808 central-reference (2,487.807 s). The N=11,808 adverse-controller chain was started but did not reach potential_chain_ready before cancellation. These are historical measurements from the old source closure, not a validated optimized-source runtime projection. The optimized preflight improvement (about 4.2×) must not be applied as a multiplier to full-chain timing.
+
+The interrupted run's retained payload has the nine checkpoints and original read-only preflight, but no direct-zt-runtime-benchmark.json or budget-ledger.json. Thus the full primary-plus-replay runtime and 7 GB resource ceiling remain unproven.
+
+**No new assignments, potential outcomes or observations were generated during this resume-contract inspection.**
