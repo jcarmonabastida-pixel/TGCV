@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.28  
+**Version:** 3.29  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.4); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.5)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.5); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.6)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -265,8 +265,8 @@ The desktop composition is not to be compressed mechanically for mobile. Mobile 
 - This is a mobile-specific alignment decision. The approved desktop Hero remains left-aligned; the shared TGCV identity, content and message hierarchy remain consistent across breakpoints.
 
 **Astro template handoff**
-The intended implementation is **one Astro project**, not two separate websites or independently maintained front ends. Within that project, use one shared TGCV design system and two presentation families: **TGCV discovery pages built on an Astro project generated from the smallest starter option supported by the selected CLI release** for Home and the five concise action-oriented landing pages; and **Starlight-based in-depth pages** for long-form detail, research, concepts, guides, publications and laboratory usage. Starlight is integrated into the same Astro site, not maintained as a separate website or identity. AstroWind is not the selected template or a runtime dependency; its components and patterns may be consulted selectively as external references, but no AstroWind code, configuration or design system is assumed.
-- First verify the current official Astro CLI starter options, Astro release, Node.js requirements and the compatible Starlight release/integration approach.
+The intended implementation is **one Astro project**, not two separate websites or independently maintained front ends. Within that project, use one shared TGCV design system and two presentation families: **TGCV discovery pages built on an Astro project generated from the official `create-astro@5.3.3` CLI using its documented `minimal` starter** for Home and the five concise action-oriented landing pages; and **Starlight-based in-depth pages** for long-form detail, research, concepts, guides, publications and laboratory usage. Starlight is integrated into the same Astro site, not maintained as a separate website or identity. AstroWind is not the selected template or a runtime dependency; its components and patterns may be consulted selectively as external references, but no AstroWind code, configuration or design system is assumed.
+- The checked versions are `astro@7.4.14` and `@astrojs/starlight@0.43.2`; the declared Starlight peer range includes Astro `^7.2.10`. Local Node.js `v22.23.5` meets the generator's `>=22.23.4` requirement.
 - Map the approved experience to reusable TGCV components for the Hero, navigation, footer, grids, typography, responsive breakpoints and shared page structure; do not assume a template-specific component exists.
 - Maintain one shared TGCV design system across discovery and Starlight pages: logo and identity, typography, colour tokens, navigation and route behaviour, spacing, responsive rules, accessibility conventions, reusable components and global footer. A visitor moving between the two presentation families must experience one continuous TGCV website.
 - Reuse common page-section and content components where practical; do not duplicate five landing-page implementations.
@@ -345,7 +345,7 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v3.28, aligned with Information Architecture v7.4, Content Blueprint v8.5 and Web Master Brief v4.4; Home Copy v2.15 is the active bilingual working copy. This version records the approved responsive composition and narrative decisions and the updated implementation foundation; it does not imply implementation or publication readiness. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v3.29, aligned with Information Architecture v7.5, Content Blueprint v8.6 and Web Master Brief v4.5; Home Copy v2.15 is the active bilingual working copy. This version records the approved responsive composition and narrative decisions and the updated implementation foundation; it does not imply implementation or publication readiness. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
@@ -546,3 +546,9 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 - Retains Starlight for long-form content within the same Astro project and one shared TGCV design system.
 - Clarifies that AstroWind is an optional external reference for individual components/patterns only, not a selected template or runtime dependency.
 - Requires verification of the current Astro CLI starter options, Node.js requirements and Astro–Starlight compatibility before implementation. The approved visitor experience and copy are unchanged; no implementation is implied.
+
+### v3.29 — 2026-12-03
+- Records the selected official `minimal` Astro starter and pinned generator `create-astro@5.3.3`.
+- Records `astro@7.4.14`, `@astrojs/starlight@0.43.2` and local Node.js v22.23.5 meeting the generator minimum.
+- Requires review of the no-install/no-git scaffolding command and target directory before project creation in the existing worktree.
+- Package-level compatibility is not an integration/build test; no implementation is implied.
