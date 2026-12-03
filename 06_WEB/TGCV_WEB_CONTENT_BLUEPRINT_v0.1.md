@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 5.1
-**Date:** 2026-12-02  
+**Version:** 5.2
+**Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.2; Information Architecture v4.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v4.2. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -983,7 +983,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
 
-**Authority:** current visitor-facing page system is defined by Information Architecture v4.0, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+**Authority:** current visitor-facing page system is defined by Information Architecture v4.2, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
 
 ### 20.1 Current page inventory
 
@@ -1003,7 +1003,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.2. The former Home Experience/Copy are historical references and must be reconciled before reuse; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.3.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.3; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
 The new Home is shorter and more executive than the former specification. It contains, in order: Hero/tagline; Why TGCV and the explicit research gap; four ecosystem concepts in their correct categories; a short guided preview of the synthetic Direct ZT experiment, intended for publication once the experiment is complete and the demonstrator faithfully represents its traceable results; presentation format (static image, GIF or interactive component) remains OPEN; candidate application contexts; concise invitations to the five destinations; global footer.
@@ -1044,3 +1044,8 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 - Replaces the former nine-destination content inventory with the new Home, landing/detail, Learn, Experiment and Connect content model.
 - Records the page-template split, contribution-guide route, Astro-island laboratories, bilingual book and blog-style reading stream.
 - Defines archive and reuse rules without changing scientific or publication status.
+
+
+### v5.2 — 2026-12-03
+- Updates the active Home Experience and bilingual Home Copy references to v2.3 and v2.13.
+- Aligns the Home content brief with Information Architecture v4.2 and its five broad opportunity families; concrete application contexts remain in Experimenta.
