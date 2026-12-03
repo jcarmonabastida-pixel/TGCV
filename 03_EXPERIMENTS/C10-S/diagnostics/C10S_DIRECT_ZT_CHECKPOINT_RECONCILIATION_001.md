@@ -1,0 +1,130 @@
+# C10-S Direct-Z_T partial benchmark checkpoint reconciliation
+
+**Disposition:** `RECONCILIATION_REQUIRED / NO_RESUME_AUTHORIZED / NO_CALIBRATION_DISPATCH`  
+**Date:** 2026-12-03  
+**Research branch:** `research/c10-s-accessibility-value-prototype`  
+**Reviewed source commit:** `a472944a3092db5e7374ebd809112f335f1cab64`  
+**Current branch head at review:** `377641c32ff23e7cc3d115ab1a262920b6429b11`
+
+## 1. Purpose and authority
+
+This record reconciles the nine durable assignment/observation records recovered from the interrupted run `46934444309` with the optimized source closure and the bounded calibration authorization in DEC-C10-106, as constrained by DEC-C10-107 §4.
+
+It is a technical diagnostic only. It does not amend the scientific protocol, expand the authorized batch, authorize a second batch, waive DEC-C10-106 §6, or authorize a new dispatch.
+
+## 2. Source verification correction
+
+The earlier diagnostic `C10S_DIRECT_ZT_BENCHMARK_RECOVERY_AND_PERFORMANCE_DIAGNOSTIC_001.md` stated that the optimization tests had not yet been observed passing. That statement was true when written but is superseded by the later technical verification run:
+
+- Run: `46995315242`
+- Exact commit: `a472944a3092db5e7374ebd809112f335f1cab64`
+- Branch: `research/c10-s-accessibility-value-prototype`
+- Primary suite: 359 tests, PASS
+- Clean replay suite: 359 tests, PASS
+- Primary and replay source trees: byte-identical
+- The new full-scan/reference partition-equivalence test was included in the passing suite.
+
+This closes the test gate for the partition-indexing optimization. It does not establish a full-run runtime projection or statistical calibration PASS.
+
+## 3. Recovered partial records
+
+The interrupted benchmark run `46934444309` durably retained nine one-replicate records. Each is replicate index `00000` of a predeclared population/scenario configuration:
+
+| Population | Scenario | Calibration identity |
+|---:|---|---|
+| 16 | CENTRAL-REFERENCE | `CAL-000016-DIRECT-ZT-CENTRAL-REFERENCE-00000` |
+| 16 | BOUNDARY-ADVERSE-CONTROLLER | `CAL-000016-DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER-00000` |
+| 64 | CENTRAL-REFERENCE | `CAL-000064-DIRECT-ZT-CENTRAL-REFERENCE-00000` |
+| 64 | BOUNDARY-ADVERSE-CONTROLLER | `CAL-000064-DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER-00000` |
+| 256 | CENTRAL-REFERENCE | `CAL-000256-DIRECT-ZT-CENTRAL-REFERENCE-00000` |
+| 256 | BOUNDARY-ADVERSE-CONTROLLER | `CAL-000256-DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER-00000` |
+| 744 | CENTRAL-REFERENCE | `CAL-000744-DIRECT-ZT-CENTRAL-REFERENCE-00000` |
+| 744 | BOUNDARY-ADVERSE-CONTROLLER | `CAL-000744-DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER-00000` |
+| 11,808 | CENTRAL-REFERENCE | `CAL-011808-DIRECT-ZT-CENTRAL-REFERENCE-00000` |
+
+The tenth proposed pilot cell, N=11,808 / BOUNDARY-ADVERSE-CONTROLLER, produced no durable assignment record. It must not be represented as completed.
+
+The nine checkpoints are partial: each configuration requires 100 assignment replicates. The old run's checkpoint bundle binds:
+- plan SHA-256: `6abbe996220e364e2ffe44a2ed8aba8bf0b0d90c648f64b7014cadaafc204`
+- preflight audit SHA-256: `2e949e4789c5c80a03a88eadd030e6469ab841981ea6ecb681139a7d58a887f0`
+- source-closure SHA-256: `59d9c5747e4e7bf82813106f1b0c26bd09878f540c9c34e632cd4eb08b2d8d27`
+
+The checkpoint and payload artifacts from run `46934444309` remain the immutable recovery sources. They must be preserved unchanged.
+
+## 4. Authorized-count interpretation
+
+DEC-C10-106 §9 authorizes exactly 74 configurations × 100 assignment replicates = 7,400 records. DEC-C10-107 §4 states that the proposed ten-record benchmark split was an implementation proposal, not an amendment to the frozen design. Benchmark records may be counted inside the 7,400 only when their exact configuration and identity mapping are demonstrated to be part of the DEC-C10-106 plan; they may never be added on top.
+
+The nine recovered identities appear to map to nine predeclared configurations, and each uses replicate index `00000`. This is a necessary but not sufficient reconciliation. Before counting them, an audit must independently verify for every record:
+1. exact configuration membership in the frozen 74-configuration plan;
+2. exact replicate index and deterministic assignment identity derivation;
+3. population, scenario, roster and cluster-partition binding;
+4. plan, seed commitment, DGP/potential-outcome and observation provenance;
+5. absence of duplicate identity in any other retained artifact;
+6. consistency of the row and checkpoint payload hashes.
+
+If all six checks pass, the nine records can be accounted for within—not in addition to—the 7,400 authorized records. The remaining record budget would then be 7,391. This arithmetic is conditional on the audit; it is not an authorization to generate those records.
+
+The missing tenth pilot cell is not a tenth durable record and does not create an additional identity entitlement. The current workflow's hard-coded expectation of ten benchmark records and 7,390 remaining records is therefore not compatible with the recovered state without an explicit, reviewed workflow/recovery amendment.
+
+## 5. Source-closure incompatibility
+
+The recovered checkpoints bind the old source closure and run commit `1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c`. The optimized implementation is at `a472944a3092db5e7374ebd809112f335f1cab64`.
+
+The optimization preserves the intended DGP and partition semantics, and its reference-equivalence tests pass. Nevertheless, the checkpoint source-closure hash differs from the optimized commit's closure. The current calibration workflow explicitly requires the resume run's `head_sha` to equal the dispatched `github.sha`, and validates the benchmark report against the current preflight and source-closure hashes.
+
+Therefore:
+- do not pass run `46934444309` as `resume_run_id` to the current complete-stage workflow;
+- do not edit checkpoint metadata or rewrite old hashes to make the bundle appear current;
+- do not copy old checkpoints into a new source closure without a separately audited migration/reconciliation procedure;
+- do not regenerate the nine assignment identities merely to satisfy the current ten-record benchmark assertion.
+
+A valid continuation must preserve both historical provenance and current-source provenance explicitly.
+
+## 6. Performance evidence and limits
+
+The interrupted run measured approximately 2,487.807 seconds (41.46 minutes) to construct the N=11,808 central-reference potential chain. The second N=11,808 scenario was cancelled before a durable row or completed chain event. No valid ten-record benchmark report or complete-run estimate was produced.
+
+The optimized partition implementation passed 359 primary and 359 clean-replay tests. This is a verified correctness result, not a measured end-to-end speedup. The previous diagnostic's claim of a roughly 4.2× improvement concerned the read-only preflight timing only; it must not be extrapolated to full calibration runtime.
+
+The full authorized primary-plus-replay workload must still be shown to fit the 180-minute / 7 GB ceiling. DEC-C10-106 §6 requires representative actual builder/runner benchmarking and a resource projection. A non-assignment timing fixture can inform this gate, but cannot replace it if the representative calibration builder/runner path is not measured.
+
+## 7. Workflow side-effect audit
+
+The current branch's workflow definitions were inspected before this reconciliation commit.
+
+For a push to `research/c10-s-accessibility-value-prototype`:
+- `c10-s-direct-zt-calibration.yml` runs only its read-only registration/preflight job; the calibration job is restricted to an explicitly confirmed `workflow_dispatch`.
+- `c10-s-theta-a-confirmatory-execution.yml` runs only a registration step on push; its assignment jobs require a separately confirmed manual dispatch on `research/c10-s-consolidation-draft`.
+- `c10-s-theta-a-confirmatory-technical-validation.yml` runs only a registration step on push; its preflight is manual-dispatch-only and branch-gated.
+- Other reviewed C10-S push workflows are restricted to different named branches or path filters and do not match this branch push.
+
+No push-triggered workflow on this branch is intended to generate assignments or outcomes. Any resulting automatic runs must nevertheless be inspected to confirm their actual jobs and disposition.
+
+## 8. Required gates before any continuation
+
+1. Produce a read-only record-level audit of all nine recovered records against the frozen plan and seed/identity derivation.
+2. Confirm uniqueness across all retained artifacts and account for each identity exactly once.
+3. Reconcile the nine records within the 7,400 ceiling only if the audit passes.
+4. Define a governed checkpoint migration or continuation mechanism that preserves old source hashes and binds all new work to the optimized source commit. If no safe migration is possible, classify the nine records as preserved historical partials and determine a compliant route under DEC-C10-107 without silently repeating them.
+5. Correct the workflow's ten-record/7,390 assumption to reflect the reconciled state, or formally retain a separate benchmark that uses no assignment/outcome records. Do not silently change the approved design.
+6. Measure representative builder/runner performance and bound the full primary plus clean replay within 180 minutes and 7 GB.
+7. Re-run the exact-source read-only preflight and all DEC-C10-106 §6 gates, including statistical operating criteria and DGP/source fidelity.
+8. Obtain a fresh explicit dispatch confirmation after presenting the exact commit, plan digest, run design, resource projection and remaining identity count.
+
+## 9. Current disposition
+
+```text
+partition_optimization_tests = PASS
+historical_nine_records = PRESERVED_PARTIAL / RECONCILIATION_PENDING
+historical_checkpoint_resume_on_optimized_commit = BLOCKED
+nine_records_counted_within_7400 = PENDING_RECORD_LEVEL_AUDIT
+ten_record_benchmark_contract = INCOMPATIBLE_WITH_CURRENT_RECOVERY_STATE
+full_primary_plus_replay_runtime = NOT_ESTABLISHED
+DEC_C10_106_SECTION_6 = NOT_YET_CLOSED
+calibration_dispatch = NOT_AUTHORIZED
+confirmatory_execution = NOT_AUTHORIZED
+scientific_status_change = NOT_AUTHORIZED
+```
+
+**Next permitted action:** read-only record-level reconciliation and performance diagnostics. No assignment generation, outcome generation, calibration dispatch, confirmatory execution, or canonical/main update is authorized by this record.
