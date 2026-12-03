@@ -507,6 +507,7 @@ def run_direct_zt_potential_chain(
                 "unit_to_cluster": unit_to_cluster,
             }
 
+    roster = roster_build.roster
     # This manifest intentionally remains scenario-specific: its identity binds
     # the exact trajectory/deployment parameterization and their seed commitments.
     parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
