@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 5.0  
+**Version:** 5.1  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -984,14 +984,16 @@ The Learn menu item opens its landing page. Its dropdown exposes three in-page d
 
 ### 29.2 Page-template system
 
-- **Astrowind pages:** concise, action-oriented entry pages with short sections and prominent next actions. Home uses the Astrowind Hero component. Explora/Explore and Investiga/Investigate are deliberately short, low-friction landing pages.
-- **Astrolight pages:** long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Astrolight page template.
+- **Astrowind pages:** use Astrowind as the common base for Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). Home uses the Astrowind Hero component. The landing pages should use short sections, prominent next actions and reusable TGCV components rather than five separately invented design systems.
+- **Astrolight pages:** use Astrolight for long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Astrolight page template.
+- **Shared identity:** both template families must share the TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment so visitors experience one coherent website.
+- **Implementation principle:** inspect the actual template versions and component structures before estimating or customising. Prefer adapting existing template components and creating reusable components only where needed; do not assume every Experience element requires bespoke code.
 
 This is an information/content architecture decision. It does not itself authorise implementation, public release or any interaction beyond what is specified here.
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.9. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.2. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1032,6 +1034,8 @@ The short Home playground preview is based on the bounded synthetic Direct ZT ca
 - The interface must distinguish the starting conditions, the intervention and the resulting accessibility state.
 - Keep the system boundary, assumptions, fixed conditions and relevant limitations available in concise, accessible language.
 - Identify the resource as synthetic. Do not present its results as empirical observations or as predictions about real-world systems.
+- **Preferred visual direction:** reveal the change progressively so the visitor can follow the baseline, the predefined intervention and the resulting accessibility comparison. A short animation or simple guided reveal is appropriate only if it is faithful to the completed, traceable experiment.
+- **Complexity guardrail:** do not build a bespoke simulation engine or add arbitrary controls to create apparent interactivity. If animation or interaction adds disproportionate implementation effort, a clear static sequence or paired before/after states is acceptable. Fidelity, legibility and scientific scope take priority over motion.
 - The exact interaction model, exposed controls and visual representation remain design decisions. Select them only after checking that they faithfully represent the completed, traceable experiment.
 
 This visitor sequence is a content and experience requirement; it does not authorise scientific execution, alter the experiment specification or establish a general causal claim.
@@ -1144,13 +1148,14 @@ New active page-specific Experience and bilingual Copy specifications should be 
 
 Section 29 supersedes Sections 0–28 only where they define a conflicting primary navigation, sitemap, page role, page hierarchy, visitor journey or page-template allocation. Prior content, research constraints, evidence labels, naming rules, Legal & Licensing structure, Learning book controls and other compatible decisions remain available for reuse.
 
-Next content-design sequence:
-1. create the new bilingual Home Experience and Copy;
-2. create concise Explora/Explore and Investiga/Investigate landing experiences and their Astrolight detail-page inventories;
-3. define the Learn landing page and its three content streams;
-4. define Experimenta's laboratory islands, usage-guide destinations and application overview;
-5. define Conecta's participation routes, contribution guide and contact-form publication gate;
-6. reconcile the global footer and bilingual routes across all five pages.
+Next design and implementation-preparation sequence:
+1. close the Home desktop composition, then define and review its mobile reflow;
+2. translate the approved Home Experience into a component map against the actual Astrowind template, identifying reusable components and only the necessary adaptations;
+3. derive the five Astrowind landing-page experiences and their Astrolight detail-page inventories from this architecture;
+4. define the Learn landing page and its three content streams;
+5. define Experimenta's laboratory islands, usage-guide destinations and application overview;
+6. define Conecta's participation routes, contribution guide and contact-form publication gate;
+7. reconcile the global footer, shared visual identity and bilingual routes across both template families.
 
 ### v4.0 — 2026-12-02
 - Replaces the previous multi-destination navigation with five action-oriented destinations: Explora, Investiga, Aprende, Experimenta and Conecta (Explore, Investigate, Learn, Experiment and Connect).
@@ -1197,3 +1202,11 @@ Next content-design sequence:
 - Defines a wider identity column plus three link areas on desktop, stacked areas on mobile, and a restrained visual treatment without decorative icons or unestablished social links.
 - Preserves all existing legal-policy, licence-adoption, third-party-rights and monitored-Contact publication gates.
 
+
+
+### v5.1 — 2026-12-03
+- Synchronises the active Home Experience reference to v3.2.
+- Extends the page-template decision: Astrowind is the common base for Home and the five concise landing pages; Astrolight serves long-form detail pages.
+- Requires shared TGCV identity and visual conventions across both template families, with implementation based on inspection and adaptation of existing components rather than unnecessary bespoke rebuilding.
+- Records progressive visual revelation as the preferred synthetic-demonstrator direction, with a proportional-complexity guardrail and a static sequence as an acceptable fallback.
+- Reorders the next design work: close desktop composition, review mobile reflow, then map the Experience to actual template components. No implementation or demonstrator availability is implied.
