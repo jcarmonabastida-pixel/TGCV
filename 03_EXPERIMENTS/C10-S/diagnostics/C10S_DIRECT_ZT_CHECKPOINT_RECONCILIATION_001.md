@@ -472,3 +472,12 @@ scientific_status_change = NOT_AUTHORIZED
 ```
 
 **Next operation:** implement the non-duplicating benchmark/recovery path, beginning with a source-level design review of the current runner's benchmark mode and the nine migrated checkpoint identities. No assignment generation is authorized by this reconciliation.
+
+
+### Migration binding consequence for the final candidate commit
+
+The current migration artifact is correctly bound to source closure `19b8b075da33deda634808c40906d36792d4cfa579c4346a808d4d576d6e6df5` and audit `ba45769fdc4894c7ec14d535caab496df2adce5f2c60f0c60b86b8ff61a26bf1` at commit `0e5cb5b8324a7fbb0a9f46c0e0b645697c9a2daf`. The preflight source closure explicitly hashes the runner and calibration workflow. Therefore any subsequent change to either (or to another included source file) creates a new source-closure/audit identity; the present derivative checkpoints cannot be consumed unchanged by that new identity.
+
+After the benchmark/recovery implementation is finalized, a **single final non-executing migration/rebinding** of these same nine historical checkpoints will be required against the final candidate commit and its read-only preflight. This must preserve the same nine assignment IDs and row payloads; it must not generate or add any assignment.
+
+The current migration ZIP intentionally contains no runnable budget-ledger file or runtime-benchmark report. Its manifest does preserve the original historical budget-ledger file digest, ledger digest and elapsed time (`3043.131721383` seconds). The recovery implementation must explicitly decide how to carry that historical elapsed time into the new source-bound cumulative primary+replay budget ledger, with provenance, rather than silently resetting the budget or assuming the migration ZIP already contains a compatible ledger.
