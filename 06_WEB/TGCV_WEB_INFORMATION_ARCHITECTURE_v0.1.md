@@ -3,7 +3,7 @@
 **Version:** 7.1  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.8  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.9  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1364,3 +1364,7 @@ Keep the transition between the Home Hero and **Why TGCV?** open and editorial. 
 - Reaffirms desktop left alignment and the centred single-column mobile composition for both the Hero and Why TGCV block.
 - Preserves the existing copy, paragraph order, typographic hierarchy and text-link CTA; no transition copy or implementation is implied.
 - Synchronises active references to Home Experience v3.22, Content Blueprint v8.2 and Web Master Brief v3.8.
+
+### 29.3.10 Home Why TGCV → four concepts transition — approved (2026-12-03)
+
+The transition from **Why TGCV? / ¿Por qué TGCV?** to **Four complementary concepts / Cuatro conceptos que se complementan** uses vertical whitespace and the change to the four-concept section's shared, softly tinted neutral surface. Do not add a horizontal rule, divider, border, background band, card, panel, decorative element or transition copy. Preserve the Why TGCV responsive alignment (desktop left-aligned; mobile centred). The four-concept section follows directly with its heading and four unchanged groupings. Keep all four groupings on one shared surface, without individual card treatments or internal separator lines. Desktop uses a balanced four-column grid; mobile uses one column. Titles, descriptions and category labels remain left-aligned at both breakpoints, including mobile, despite the centred Why TGCV block immediately before them. Use typography and comfortable vertical spacing—not separator lines—to distinguish groupings. Preserve equal visual weight, order, approved copy and the Learn text-link CTA. Design specification only; implementation is not implied.
