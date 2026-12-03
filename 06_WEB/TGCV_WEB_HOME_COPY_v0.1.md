@@ -1,7 +1,7 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.13  
+**Version:** 2.14  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
 **Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.11  
@@ -100,7 +100,7 @@ Nuevas capacidades mediante la evolución, integración y conexión de tecnolog�
 
 Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y qué recursos requieren.
 
-## 2.6 ¿Por dónde quieres continuar?
+## 2.6 Descubre TGCV
 
 **Explora**
 
@@ -133,8 +133,6 @@ Un programa de investigación aplicada e innovación que explora cómo ampliar l
 **Legal:** Términos de uso · Política de privacidad · Política de cookies
 
 **Investigación abierta y software:** Licencia de contenidos de investigación · Licencias de software · Licencias y atribuciones de terceros
-
-**Contacto**
 
 ---
 
@@ -222,7 +220,7 @@ New capabilities through the evolution, integration and connection of technologi
 
 New strategic options that emerge when assessing which changes could be made possible and what resources they would require.
 
-## 3.6 Where would you like to go next?
+## 3.6 Discover TGCV
 
 **Explore**
 
@@ -256,8 +254,6 @@ A programme of applied research and innovation exploring how expanding the trans
 
 **Open Research & Software:** Research Content License · Software Licenses · Third-Party Licenses & Attributions
 
-**Contact**
-
 ---
 
 ## 4. Editorial and publication notes — not visitor-facing copy
@@ -273,4 +269,10 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.13 aligns the Spanish and English Home playground copy with the intended Direct ZT visitor experience: a guided exploration of how modifying a system condition changes accessible transformations. The Home remains a bilingual working copy and is not approved for publication.
+**Review status:** v2.14 reconciles the bilingual Home copy with the approved Home Experience: both invitation sections are headed **Descubre TGCV / Discover TGCV**, and the footer contains only the four approved areas, with no separate Contacto / Contact item. Contact remains an action within Conecta / Connect. The Spanish and English Home remain working copy and are not approved for publication.
+
+
+### v2.14 — 2026-12-03
+- Aligns both invitation-section headings with Home Experience: **Descubre TGCV / Discover TGCV**, replacing the inconsistent “¿Por dónde quieres continuar?” / “Where would you like to go next?”.
+- Removes the standalone **Contacto / Contact** footer item in both languages; the contact action is integrated within **Conecta / Connect** and is not duplicated in the footer.
+- Preserves the five invitation names, descriptions and approved text-link labels; no other visitor-facing wording is changed.
