@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.0  
+**Version:** 3.1  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -193,6 +193,16 @@ Use the shared four-area footer defined in IA §26 and the Content Blueprint. Pr
 
 Do not present draft policies or candidate licences as effective. Their publication and activation depend on the actual website, services, data processing, rights and adopted licence records. The Contact link may point to the planned Contact destination, but no non-operational form, provisional address or unmonitored channel may be presented as live.
 
+### 6.1 Overall narrative arc
+
+The Home should feel like one coherent journey with three broad moments. These moments organise the page's narrative and visual rhythm; they do not impose a linear funnel or prevent visitors from jumping directly to any of the five destinations.
+
+1. **Discover — Hero and Why TGCV?** Capture attention, introduce the central question and make the purpose of the programme understandable.
+2. **Understand — four concepts and the synthetic experiment preview.** Give visitors the conceptual orientation needed to understand the approach, then make its central idea tangible through a carefully bounded before/after experience.
+3. **Explore possibilities — opportunity areas, five destination invitations and footer.** Open the view towards contexts in which new transformation possibilities may matter, then make the next steps and deeper paths easy to find.
+
+The three moments should be distinguishable through hierarchy, spacing and transitions, not through heavy decorative devices or artificial visual containers. The experiment is the experiential centre of the page, but must not visually imply that accessibility alone guarantees execution, favourable outcomes or value.
+
 ## 6. Visitor journeys
 
 Home supports multiple entry motivations without requiring a fixed sequence:
@@ -262,7 +272,7 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v3.0, aligned with Information Architecture v4.9 and Content Blueprint v5.9; Home Copy v2.13 remains unchanged. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v3.1, aligned with Information Architecture v5.0 and Content Blueprint v6.0; Home Copy v2.13 remains unchanged. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
@@ -287,3 +297,8 @@ This is the active Home Experience specification v3.0, aligned with Information 
 - Adopts the approved four-area global footer: TGCV identity; **Descubre TGCV / Discover TGCV**; Legal; and **Investigación abierta y software / Open Research & Software**.
 - Specifies the footer's responsive composition: four desktop columns with a wider identity area, stacked areas on mobile, restrained styling, and no decorative icons or unestablished social links.
 - Preserves the publication gates for legal policies, adopted licences and a genuinely monitored Contact route; Home Copy v2.13 remains unchanged.
+
+
+### v3.1 — 2026-12-03
+- Defines the Home's approved three-moment narrative arc: Discover (Hero and Why TGCV?), Understand (four concepts and synthetic experiment preview), and Explore possibilities (opportunity areas, five destination invitations and footer).
+- Clarifies that this is a narrative and visual-rhythm framework, not a mandatory linear visitor funnel; preserves direct access to all five destinations and the experiment's evidence boundaries.
