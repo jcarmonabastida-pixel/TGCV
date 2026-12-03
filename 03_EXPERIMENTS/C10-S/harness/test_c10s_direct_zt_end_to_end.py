@@ -555,6 +555,12 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
             history, transitions=transitions,
             expected_transition_ids=tuple(row.transition_id for row in transitions),
         )
+        scenario["truth"] = compute_direct_zt_vcont_truth(
+            design_id=self.DESIGN_ID, design_version=self.DESIGN_VERSION,
+            world=self.world, histories_by_cluster_unit_z_t=scenario["histories"],
+            cluster_roster=self.roster,
+            common_r_fingerprint_by_cluster_unit=self.common_r, grid=self.GRID,
+        )
         result = self._adjudicate(
             scenario, scenario["functional_rules"] + (rule,),
         )
