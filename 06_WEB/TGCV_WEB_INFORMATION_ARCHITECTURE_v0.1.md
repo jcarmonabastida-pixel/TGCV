@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.2  
+**Version:** 8.3  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.1  
@@ -1513,3 +1513,12 @@ Sincronización: Web Master Brief v5.5, Information Architecture v8.2 y Home Exp
 
 ### v8.2 — 2026-12-03
 - Aprueba composición, comportamiento responsive y accesibilidad de la cabecera global; conserva identidad del Hero hasta revisión integral.
+
+### 29.13 Identidad única en cabecera y corrección responsive (2026-12-03)
+
+Decisión aprobada tras revisar la implementación inicial en escritorio y móvil. Sustituye las instrucciones anteriores de mantener la identidad completa en el Hero y priorizar únicamente el wordmark visible en la cabecera móvil. La cabecera global presenta en ambos formatos el wordmark continuo TGCV bicolor, separador vertical fino y nombre completo en dos líneas (ES/EN según idioma). En móvil se adapta la composición y, si el ancho lo requiere, se redistribuyen los controles de idioma y menú sin sacrificar la legibilidad del nombre. El Hero elimina íntegramente su bloque de identidad en ambos formatos y comienza directamente con la pregunta aprobada; conserva titular, descripción, CTA y alineaciones. El footer mantiene su composición. En móvil, el desplegable de Aprende muestra sus tres opciones debajo de la entrada principal, con sangría discreta, no lateralmente; se mantiene el comportamiento de escritorio y la accesibilidad. Los ajustes generales de espaciado se revisarán después de estas correcciones. No modifica rutas, copy ni requisitos de publicación.
+
+Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Experience v3.40.
+
+### v8.3 — 2026-12-03
+- Elimina la duplicación de identidad del Hero, completa la cabecera móvil y corrige la disposición del submenú móvil.
