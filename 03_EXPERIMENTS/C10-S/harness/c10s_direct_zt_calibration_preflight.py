@@ -51,7 +51,7 @@ DISPATCH_GATE_STATUS = {
 
 DISPATCH_GATE_EVIDENCE = {
     "1_dgp_source_fidelity": "All five source-coverage, dependency, graph, partition and signed-roster audits pass.",
-    "2_population_and_support": "Balanced factorial support, q_X normalization, effective cluster counts and Hoeffding radii are computed for all five sizes.",
+    "2_population_and_support": "Balanced factorial support, q_X normalization, effective cluster counts and Hoeffding radii are computed for all four sizes.",
     "3_statistical_operating_criteria": "Exact source-bound output contract declares nominal 95% interval coverage and 5% null type-I reference; reports two-sided power, directional sign recovery, wrong-direction exclusion, abstention and actual Hoeffding radii; candidate thresholds remain explicitly unaccepted. Positive/negative/null/abstention contract tests pass on the audited commit.",
     "4_scenario_selection": "The reduced 64-cell profile is bound to the exact candidate plan. Exact-commit read-only contract tests cover positive/null/no-attempt/adverse effects, alternative direct path, D2 co-intervention (NOT_IDENTIFIED), unresolved P_tau, unresolved U_G/interference (assignment entrypoint fail-closed), and S3 measurement indeterminacy. Challenge roles are tested as adversarial contracts, not added calibration cells.",
     "5_replication_and_seeds": "The clean 6,400 identity and assignment-seed inventory is deterministically enumerated and checked for uniqueness; historical partial records are excluded and never rebound.",
@@ -126,6 +126,16 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
         and "migration" not in workflow_text.lower()
         and "resume_run_id" not in workflow_text
         and "execution_stage" not in workflow_text
+        and "6,400-record" in workflow_text
+        and "Clean 6,400-record primary calibration and exact replay" in workflow_text
+        and 'assignment_identity_count"] == 6400' in workflow_text
+        and 'unique_assignment_identity_count"] == 6400' in workflow_text
+        and 'assignment_seed_commitment_count"] == 6400' in workflow_text
+        and 'unique_assignment_seed_commitment_count"] == 6400' in workflow_text
+        and 'scenario_count"] == 64' in workflow_text
+        and 'replicate_record_count"] == 6400' in workflow_text
+        and "7,400" not in workflow_text
+        and "7400" not in workflow_text
     )
     clean_resource_controls = (
         "timeout-minutes: 360" in workflow_text
@@ -388,7 +398,7 @@ def verify_pre_dispatch_audit(audit):
         raise ValueError("pre-dispatch audit content digest mismatch")
     design = default_calibration_design_plan()
     if audit.get("plan_sha256") != digest(design):
-        raise ValueError("pre-dispatch audit plan identity differs from current DEC-C10-106 plan")
+        raise ValueError("pre-dispatch audit plan identity differs from current DEC-C10-112 reduced-population plan")
     source_commit = audit.get("source_commit_sha")
     if source_commit is not None and re.fullmatch(r"[0-9a-f]{40}", source_commit) is None:
         raise ValueError("pre-dispatch audit candidate commit identity is malformed")
