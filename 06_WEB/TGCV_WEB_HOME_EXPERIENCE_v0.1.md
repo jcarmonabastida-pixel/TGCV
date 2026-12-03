@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.13  
+**Version:** 3.14  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.2); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.3)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.3); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.4)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -188,7 +188,7 @@ Present five concise visual destination blocks, using the approved menu names an
 | **Experimenta** | **Experiment** | Explora demostradores, laboratorios y posibles aplicaciones. | Explore demonstrators, labs and potential applications. | Ver experiencias | View experiences |
 | **Conecta** | **Connect** | Descubre cómo participar y contribuir al programa. | Find out how to take part in and contribute to the programme. | Conocer cómo participar | Find out how to participate |
 
-**Approved desktop composition:** use a balanced **3 + 2 arrangement**, with the second row centred within the content grid. Give all five blocks equal visual weight. Use an editorial, low-chrome treatment rather than prominent bordered cards: emphasise each destination name, follow it with the concise invitation, then provide a discreet text link. Keep generous separation so the block reads as five invitations to continue, not as a second navigation bar. Do not use icons, illustrations or button-like CTAs. On mobile, stack the five blocks in one column. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items. Preserve the approved bilingual wording in the table above.
+**Approved desktop composition:** use a balanced **3 + 2 arrangement**, with the second row centred within the content grid. Give all five blocks equal visual weight. Use an editorial, low-chrome treatment rather than prominent bordered cards: emphasise each destination name, follow it with the concise invitation, then provide a discreet text link. Keep generous separation so the block reads as five invitations to continue, not as a second navigation bar. Do not use icons, illustrations or button-like CTAs. On mobile, stack the five blocks in one column, separated by vertical whitespace only: do not add horizontal rules, card surfaces, backgrounds, borders or shadows between them. Emphasise each destination name, place its concise invitation beneath it, then show the corresponding call to action as a discreet text link—not a button or button-like control. Keep all five destinations at equal visual weight and preserve the approved bilingual wording in the table above. This mobile treatment is intentionally distinct from the fine-rule opportunity-area blocks; it presents navigable invitations, not a second taxonomy or menu. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items.
 
 ### 5.7 Footer
 
@@ -426,3 +426,10 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Confirms that concept cards use a very soft neutral background without visible borders, pronounced shadows or icons on desktop and mobile.
 - Replaces boxed opportunity cards with five equal-weight editorial blocks in the desktop 3 + 2 arrangement and a single mobile column, each introduced by a fine, low-contrast horizontal rule.
 - Preserves the demonstrator's visual prominence without heavy framing and keeps all visual treatments restrained, functional and coherent; no implementation or publication readiness is implied.
+
+
+### v3.14 — 2026-12-03
+- Approves the mobile composition of **Descubre TGCV / Discover TGCV**: five equal-weight invitations in one column, separated by vertical whitespace only, without rules, cards, backgrounds, borders or shadows.
+- Specifies emphasized destination names, concise descriptions and discreet text-link CTAs; CTAs must not look or behave like buttons.
+- Keeps this treatment distinct from the fine-rule opportunity-area blocks and confirms that the bilingual invitation copy is unchanged.
+- Updates parent references to Information Architecture v6.3 and Content Blueprint v7.4. This is a visual/responsive decision only; no implementation is implied.
