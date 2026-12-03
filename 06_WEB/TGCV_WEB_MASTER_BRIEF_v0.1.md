@@ -1302,3 +1302,42 @@ Learning is not a course platform, academy, community portal or ValueLabOS featu
 
 ### v2.2 — 2026-12-01
 - Adds the Learning Publishing and Release Contract as the framework-neutral authority for source pinning, private previews, whole-book validation, release manifests and atomic bilingual publication.
+
+
+## 27. Website implementation architecture — one Astro project, shared design system (2026-12-03)
+
+### 27.1 Architectural decision
+
+The intended TGCV website is **one Astro project**, not two separate websites, repositories or independently maintained front ends. Within this single project, the site uses one shared TGCV design system and two integrated presentation families:
+
+1. **Discovery presentation — AstroWind:** Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). These pages prioritise orientation, concise communication and clear next actions.
+2. **In-depth presentation — Starlight:** long-form concept, research, evidence, guide, publication, book-reading and laboratory-usage pages. These pages prioritise sustained reading, structured navigation and reference use.
+
+AstroWind and Starlight are presentation foundations integrated into one Astro site. They are not separate websites, separate brand identities or separately maintained products.
+
+### 27.2 Shared TGCV design system
+
+Both presentation families must use one coherent design system covering:
+- TGCV logo, identity and brand application;
+- typography and typographic hierarchy;
+- colour palette and design tokens;
+- global navigation, bilingual routes and language switching;
+- spacing, grids, layout principles and responsive breakpoints;
+- accessibility conventions and interaction patterns;
+- reusable TGCV components and shared site chrome, including the global footer.
+
+The visual density and page composition may differ by presentation family, but the visitor must experience a continuous TGCV website when moving between them. The design system is the source of coherence; neither upstream template's default styling should dictate TGCV identity.
+
+### 27.3 Implementation principles and boundaries
+
+- Keep one Astro application and one coherent deployment/site identity.
+- Inspect the selected AstroWind and Starlight versions, component structures, dependencies and integration constraints before implementation planning.
+- Prefer adapting existing components and composing shared TGCV components over duplicating templates or building parallel design systems.
+- Keep content separate from presentation where practical, using Markdown/MDX or structured content as appropriate.
+- Preserve the distinction between concise discovery pages and in-depth reading pages without duplicating navigation, identity or global components.
+- This is an architectural direction for planning. It does not authorise production implementation, commit to specific package versions, or imply that either presentation family has already been integrated or customised.
+
+### v2.3 — 2026-12-03
+- Establishes one Astro project, one shared TGCV design system and two integrated presentation families: AstroWind for discovery and Starlight for in-depth content.
+- Explicitly rejects separate websites, identities or independently maintained front ends for the two families.
+- Defines the shared design-system scope and implementation guardrails while preserving the distinction between concise discovery and long-form reading experiences.
