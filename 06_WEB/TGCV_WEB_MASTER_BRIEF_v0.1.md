@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.4  
+**Versión:** 3.5  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1437,3 +1437,13 @@ This decision preserves the exact visitor-facing copy in Home Copy v2.14 and cha
 - Specifies a restrained, consistent link colour that distinguishes CTAs from ordinary text, without button-like surfaces or styling.
 - Applies the rule consistently on desktop and mobile, preserves Home Copy v2.14 unchanged and makes no implementation claim.
 - Synchronises active references to Home Experience v3.18, Information Architecture v6.7 and Content Blueprint v7.8.
+
+
+## 27.11 Home Hero — two-colour TGCV wordmark and headline relationship (2026-12-03)
+
+The intended TGCV wordmark uses two distinct brand colours: one for **TG** and one for **CV**. Carry this semantic relationship into the Home Hero headline. The first statement—**“Abre nuevas posibilidades.”** / **“Unlock new possibilities.”**—uses the **TG** colour; the second—**“Construye valor.”** / **“Build value.”**—uses the **CV** colour. Keep both statements at the same typographic scale and weight so the two parts of the proposition retain equal emphasis. The colour relationship is a brand-application direction, not a final palette decision. Exact hues, contrast values, accessibility checks and broader applications across the shared design system remain for the later visual-identity/look-and-feel definition. Preserve Home Copy v2.14 unchanged. This decision specifies intended design, not implementation.
+
+### v3.5 — 2026-12-03
+- Records the intended two-colour TGCV wordmark, with one colour assigned to **TG** and another to **CV**.
+- Aligns the two Hero headline statements with those same colours in Spanish and English, retaining equal typographic scale and weight.
+- Leaves exact hues, contrast values and wider palette applications open for the later shared visual-identity definition; no copy change or implementation is implied.
