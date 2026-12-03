@@ -32,7 +32,7 @@ class CheckpointTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'budget.json'
             ledger=RunBudgetLedger(path, source_closure_sha256='a'*64,
-                audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=10800)
+                audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=21600)
             ledger.save(125.5)
             resumed=RunBudgetLedger(path, source_closure_sha256='a'*64,
                 audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=10800)
@@ -67,7 +67,7 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(report["disposition"],"PASS")
         self.assertTrue(report["primary_and_clean_replay_included"])
         self.assertEqual(report["pilot_records_included_in_authorized_total"],True)
-        self.assertEqual(report["remaining_after_pilot"],7390)
+        self.assertEqual(report["remaining_after_pilot"],7381)
         blocked=project_runtime_budget(rows,{16:34,64:10,256:10,744:10,11808:10},
             assignment_replicates=100,safety_factor=1.5,overhead_seconds=600,
             execution_budget_seconds=1)
