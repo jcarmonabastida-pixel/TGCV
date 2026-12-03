@@ -412,9 +412,9 @@ def verify_pre_dispatch_audit(audit):
     if sum(int(row.get("scenario_count", 0)) for row in populations) != 64:
         raise ValueError("pre-dispatch audit does not bind the authorized 64 configurations")
     identity_audit = audit.get("clean_assignment_identity_audit", {})
-    if identity_audit.get("assignment_identity_count") != 6400 or identity_audit.get("unique_assignment_identity_count") != 7400:
+    if identity_audit.get("assignment_identity_count") != 6400 or identity_audit.get("unique_assignment_identity_count") != 6400:
         raise ValueError("pre-dispatch audit does not bind 6,400 unique clean assignment identities")
-    if identity_audit.get("assignment_seed_commitment_count") != 7400 or identity_audit.get("unique_assignment_seed_commitment_count") != 7400:
+    if identity_audit.get("assignment_seed_commitment_count") != 6400 or identity_audit.get("unique_assignment_seed_commitment_count") != 6400:
         raise ValueError("pre-dispatch audit does not bind 6,400 unique assignment seed commitments")
     if identity_audit.get("historical_records_imported") != 0 or identity_audit.get("benchmark_pilot_records_generated") != 0:
         raise ValueError("clean calibration audit must exclude historical and benchmark pilot records")
