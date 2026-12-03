@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.1
+**Version:** 7.2
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.7; Information Architecture v6.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.8; Information Architecture v6.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1015,6 +1015,8 @@ The working tagline remains recorded in IA Section 29.3 for wider identity use, 
 
 **Mobile Home concept cards:** use a single-column stack with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Use bilingual descriptive category labels—Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework—to distinguish the concepts without implying a ranking. Desktop retains the balanced four-card grid. This is a design specification only; implementation is not implied.
 
+**Mobile synthetic experiment preview:** use the approved four-stage vertical sequence, one stage per row, with no horizontal scrolling. Show the initial and resulting accessibility states simultaneously in the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically rather than compressed side-by-side cards. Keep the single predefined intervention visible between them. The comparison must remain understandable without animation, colour alone or a hidden toggle. Use only transformations and distinctions supported by the completed experiment; do not invent example transformations, values, outcomes or state changes. Preserve the distinction between accessibility, execution, favourable outcomes and value creation. This is a responsive design decision only; it does not imply implementation or publication readiness.
+
 ### 20.3 Landing/detail-page content model
 
 Explora and Investiga landing pages must be short, question-led and designed to invite a next action rather than reproduce the complete former pages. Detailed explanations, diagrams, methods, evidence and publications move to Starlight pages, with Markdown as the maintainable content source.
@@ -1081,7 +1083,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.8, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. The fifth block's five opportunity cards use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. Mobile composition is reviewed and approved block by block; the Hero's mobile direction is a centred single column, while the remaining blocks are still pending review.
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.12, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. The fifth block's five opportunity cards use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. Mobile composition is reviewed and approved block by block. The Hero, Why TGCV block, four concept cards and synthetic experiment preview now have approved mobile directions; the opportunity-area cards, five destination invitations and footer remain subject to their own mobile review.
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
@@ -1161,3 +1163,10 @@ These are design and content-planning decisions only. They do not authorise impl
 - Records the approved single-column mobile presentation for the four Home concept cards and the equal-weight/no-icon treatment.
 - Updates the active Home Experience reference to v3.11 and parent references to Information Architecture v6.0 and Web Master Brief v2.7.
 - No implementation or publication readiness is implied; Home Copy remains unchanged.
+
+
+### v7.2 — 2026-12-03
+- Records approval of the mobile synthetic-experiment preview: four vertical stages and a simultaneous, vertically stacked Before/After comparison with the predefined intervention visible.
+- Prohibits invented experimental content and preserves the distinction between accessibility, execution, outcomes and value.
+- Updates active references to Home Experience v3.12, Information Architecture v6.1 and Web Master Brief v2.8.
+- Clarifies that mobile review remains open for the opportunity-area cards, destination invitations and footer; no implementation or publication readiness is implied.
