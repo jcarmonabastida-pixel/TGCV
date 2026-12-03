@@ -174,6 +174,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         self.assertEqual(reused.deployment_outcomes, fresh.deployment_outcomes)
         self.assertEqual(reused.event_histories, fresh.event_histories)
         self.assertEqual(reused.value_truth, fresh.value_truth)
+        self.assertEqual(reused.parameterization_manifest, fresh.parameterization_manifest)
         self.assertNotEqual(
             first.parameterization_manifest.parameterization_sha256,
             reused.parameterization_manifest.parameterization_sha256,
