@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.8  
+**Version:** 6.9  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.5  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.6  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -993,7 +993,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.14. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.20. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1012,7 +1012,7 @@ This is an information/content architecture decision. It does not itself authori
    - ingeniería de sistemas / systems engineering — an established engineering discipline and practice;
    - inteligencia transformacional / transformational intelligence — a developing integrative capability concept, not generally validated;
    - construcción de valor / value construction — an applied complementary framework, not a proven causal consequence of TGCV.
-   Explain their different natures; do not present them as four equivalent disciplines or departments.
+   Explain their different natures; do not present them as four equivalent disciplines or departments. The section heading is followed directly by the four groupings, with no introductory sentence or paragraph between them. Preserve all four approved descriptions and category labels.
    **Responsive visual treatment:** present the four concepts as equal-weight editorial groupings on a very soft, lightly tinted neutral surface visibly distinct from the white/page background. Do not use white card fills, visible borders, pronounced shadows or icons. Desktop uses a balanced four-column grid; mobile reflows the same groupings into one column, one per row, preserving the identical tinted surface treatment and conceptual order. Retain the descriptive labels in the page language: Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework. They distinguish conceptual natures; they do not rank the concepts. Align titles and descriptions left and use comfortable spacing. This is a design decision, not an implementation claim.
 4. **New possibilities — synthetic experiment preview:** give the guided experience visual prominence and follow the four-step visitor sequence in §29.3.1. Publish the preview once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
 5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent editorial blocks with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. For the desktop composition, use a balanced **three-plus-two (3 + 2) layout**. Give all five editorial blocks equal visual weight; centre or otherwise balance the second row so it does not read as secondary. Introduce each block with a fine, low-contrast horizontal rule. Do not enclose them in individual cards, add background panels, icons, illustrations or individual buttons/CTAs. Use generous but controlled spacing and left-aligned titles and descriptions. Keep the section visually lighter than the synthetic demonstrator. Do not group the five areas under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
@@ -1333,3 +1333,13 @@ The TGCV wordmark is intended to use two distinct brand colours, one assigned to
 - Records the two-colour TGCV wordmark direction and its corresponding two-colour treatment for the two Hero headline statements, in both languages.
 - Keeps the two headline statements typographically equal and leaves exact hues and wider palette decisions open.
 - Synchronises active references to Home Experience v3.19, Content Blueprint v7.9 and Web Master Brief v3.5. No implementation is implied.
+
+
+### 29.3.4 Home four-concept section — concise transition (2026-12-03)
+
+The **Cuatro conceptos que se complementan / Four complementary concepts** heading is followed immediately by the four concept groupings. Remove the introductory sentence previously placed between the heading and the groupings. The change reduces continuous prose before the synthetic experiment preview; it does not alter the four concepts, their descriptions, their distinct conceptual natures, their softly tinted shared surface or their Learn link. Apply consistently in both languages and do not imply implementation.
+
+### v6.9 — 2026-12-03
+- Updates the active Home Experience reference to v3.20 and records the removal of the introductory sentence from the four-concept section.
+- Specifies that the heading leads directly into the four unchanged concept groupings in both languages.
+- Synchronises active references to Content Blueprint v8.0 and Web Master Brief v3.6. No implementation is implied.
