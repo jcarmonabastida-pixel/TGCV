@@ -912,7 +912,7 @@ The global footer uses four distinct areas in both language versions:
 
 ### 26.1.1 Footer visual composition
 
-Use four areas with a restrained visual hierarchy. On desktop, arrange them as four columns and give the TGCV identity area more width than the link groups. On mobile, stack the four areas vertically. A subtle background distinction and clear, understated links are sufficient. Do not add decorative icons or social links for channels that have not been established.
+**Approved visual composition:** use four areas with a restrained visual hierarchy. On desktop, arrange them as four columns and give the TGCV identity area more width than the link groups. On mobile, stack the four areas vertically in the same order. Use a subtle background distinction, generous spacing and clear, understated links. Keep the logo and descriptor identifiable without creating a second Hero. Add a subtle horizontal divider above a compact copyright/rights line. Do not add decorative icons or social links for channels that have not been established.
 
 ### 26.2 Licence allocation principles
 
@@ -1222,3 +1222,9 @@ Next design and implementation-preparation sequence:
 - Synchronises the active Home Experience reference to v3.4.
 - Closes the desktop composition of the **Descubre TGCV / Discover TGCV** invitation block: five equal-weight destinations in a balanced 3 + 2 layout, second row centred, editorial low-chrome treatment, emphasized names, concise descriptions and discreet text links.
 - Specifies generous separation from the primary navigation, no prominent bordered cards/icons/illustrations/button-like CTAs, and single-column mobile reflow. No implementation is implied.
+
+
+### v5.4 — 2026-12-03
+- Closes the global footer visual composition: four desktop columns with a wider identity area, vertically stacked on mobile in the same order, restrained styling, subtle background distinction, generous spacing and understated links.
+- Adds a subtle divider and compact copyright/rights line while preserving the footer's role as a shared utility/identity close, not a second Hero.
+- Reaffirms that planned Legal & Licensing destinations and Contact must not be presented as live until their documents, rights decisions and monitored channel are genuinely ready.
