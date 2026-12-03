@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.2  
+**Versión:** 2.4  
 **Fecha:** 2026-12-01  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1341,3 +1341,12 @@ The visual density and page composition may differ by presentation family, but t
 - Establishes one Astro project, one shared TGCV design system and two integrated presentation families: AstroWind for discovery and Starlight for in-depth content.
 - Explicitly rejects separate websites, identities or independently maintained front ends for the two families.
 - Defines the shared design-system scope and implementation guardrails while preserving the distinction between concise discovery and long-form reading experiences.
+
+
+### 27.4 Responsive Home direction — mobile Hero (2026-12-03)
+
+The approved mobile Home Hero uses a single centred column: centre the TGCV logo/brand mark, question, headline, supporting copy and primary action. Preserve the approved bilingual content and hierarchy. Do not reduce typography or compress spacing to force the entire Hero into the first viewport; the supporting copy may continue below the fold on shorter screens. The desktop Hero remains left-aligned. This decision belongs to the shared TGCV responsive design system and is a design specification only; it does not imply implementation. Other Home blocks remain subject to their own mobile review and approval.
+
+### v2.4 — 2026-12-03
+- Records the approved mobile Home Hero alignment and responsive behaviour as part of the shared design-system direction.
+- Keeps the desktop composition unchanged and distinguishes design approval from implementation.
