@@ -47,6 +47,67 @@ def _derive(root: bytes, label: str) -> str:
     return hmac.new(root, ("TGCV-C10S-DIRECT-ZT-CALIBRATION-RUN:" + label).encode(), hashlib.sha256).hexdigest()
 
 
+STATISTICAL_OUTPUT_CONTRACT = {
+    "nominal_confidence_level": 0.95,
+    "interval_coverage_reference": 0.95,
+    "null_type_i_error_reference": 0.05,
+    "power_definition": (
+        "For non-null truth, the fraction of all assignment replicates whose "
+        "two-sided 95% interval excludes zero in either direction."
+    ),
+    "sign_recovery_definition": (
+        "For non-null truth, the fraction of all assignment replicates whose "
+        "two-sided 95% interval excludes zero in the direction of the truth."
+    ),
+    "abstentions_count_as_non_rejections": True,
+    "candidate_decision_thresholds": {
+        "status": "NOT_ACCEPTED",
+        "minimum_relevant_effect": None,
+        "values": [],
+    },
+}
+
+
+def summarize_operating_characteristics(rows, truth):
+    """Summarize interval operating characteristics over all assigned replicates."""
+    denominator = len(rows)
+    if denominator < 1:
+        raise ValueError("operating-characteristic summary requires at least one assignment replicate")
+    positive = sum(
+        row.get("ci_lower") is not None and row["ci_lower"] > 0.0 for row in rows
+    )
+    negative = sum(
+        row.get("ci_upper") is not None and row["ci_upper"] < 0.0 for row in rows
+    )
+    abstentions = sum(
+        row.get("disposition") == "MEASUREMENT_INDETERMINATE" for row in rows
+    )
+    null_truth = abs(truth) <= 1e-12
+    if null_truth:
+        sign_recovery = wrong_direction = power = None
+        type_i_error = (positive + negative) / denominator
+    elif truth > 0.0:
+        power = (positive + negative) / denominator
+        sign_recovery = positive / denominator
+        wrong_direction = negative / denominator
+        type_i_error = None
+    else:
+        power = (positive + negative) / denominator
+        sign_recovery = negative / denominator
+        wrong_direction = positive / denominator
+        type_i_error = None
+    return {
+        "empirical_interval_coverage": sum(bool(row.get("covered")) for row in rows) / denominator,
+        "positive_interval_rate": positive / denominator,
+        "negative_interval_rate": negative / denominator,
+        "power_rate": power,
+        "sign_recovery_rate": sign_recovery,
+        "wrong_direction_interval_rate": wrong_direction,
+        "measurement_abstention_rate": abstentions / denominator,
+        "type_i_error_rate": type_i_error,
+    }
+
+
 def _monitor(experiment):
     kernel = {}
     for history in experiment.event_histories.values():
@@ -208,10 +269,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 rows_out.extend(scenario_rows)
                 estimates = [r["estimate_theta_t_qx"] for r in scenario_rows if r["estimate_theta_t_qx"] is not None]
                 truth = scenario_rows[0]["truth_theta_t_qx"]
-                covered = sum(bool(r["covered"]) for r in scenario_rows)
-                positive = sum(r["ci_lower"] is not None and r["ci_lower"] > 0.0 for r in scenario_rows)
-                negative = sum(r["ci_upper"] is not None and r["ci_upper"] < 0.0 for r in scenario_rows)
-                indeterminate = sum(r["disposition"] == "MEASUREMENT_INDETERMINATE" for r in scenario_rows)
+                operating = summarize_operating_characteristics(scenario_rows, truth)
                 scenario_summaries.append({
                     "scope":"CALIBRATION_ONLY_NON_CONFIRMATORY","n_units":n,
                     "scenario_id":scenario.scenario_id,"scenario_sha256":scenario.scenario_sha256,
@@ -220,11 +278,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     "effective_cluster_count":scenario_rows[0]["effective_cluster_count"],
                     "hoeffding_radius_95":scenario_rows[0]["hoeffding_radius_95"],
                     "mean_estimate_bias":(sum(estimates)/len(estimates)-truth) if estimates else None,
-                    "empirical_interval_coverage":covered/reps,
-                    "positive_interval_rate":positive/reps,"negative_interval_rate":negative/reps,
-                    "measurement_abstention_rate":indeterminate/reps,
-                    "type_i_error_rate":((positive+negative)/reps if abs(truth)<=1e-12 else None),
-                    "sign_recovery_rate":(positive/reps if truth>0 else negative/reps if truth<0 else None),
+                    **operating,
                 })
                 print(json.dumps({"event":"scenario_checkpoint_reused","n":n,
                     "scenario":scenario.scenario_id,"replicates":len(scenario_rows)},sort_keys=True),flush=True)
@@ -389,17 +443,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 "effective_cluster_count": preflight.effective_cluster_count,
                 "hoeffding_radius_95": preflight.hoeffding_radius_95,
                 "mean_estimate_bias": bias,
-                "empirical_interval_coverage": covered / reps,
-                "positive_interval_rate": positive / reps,
-                "negative_interval_rate": negative / reps,
-                "measurement_abstention_rate": indeterminate / reps,
-                "type_i_error_rate": (
-                    (positive + negative) / reps if abs(truth) <= 1e-12 else None
-                ),
-                "sign_recovery_rate": (
-                    positive / reps if truth > 0 else
-                    negative / reps if truth < 0 else None
-                ),
+                **summarize_operating_characteristics(scenario_rows, truth),
             }
             scenario_summaries.append(summary)
             print(json.dumps({"scenario": scenario.scenario_id, "n": n, "truth": truth,
@@ -448,6 +492,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
         "population_sizes": list(plan.population_sizes),
         "scenario_count": len(scenario_summaries),
         "replicate_record_count": len(rows_out),
+        "statistical_operating_criteria": STATISTICAL_OUTPUT_CONTRACT,
         "pre_dispatch_audit_sha256": supplied_audit["audit_sha256"],
         "root_seed_commitment_sha256": hashlib.sha256(root).hexdigest(),
         "issuer_key_commitment_sha256": hashlib.sha256(issuer_key).hexdigest(),

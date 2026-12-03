@@ -14,6 +14,65 @@ from c10s_direct_zt_scenario_grid import (
 from c10s_direct_zt_experiment import run_direct_zt_potential_chain
 from c10s_direct_zt_need_pre_z import build_direct_zt_statistical_preflight, validate_direct_zt_balanced_factorial_support
 from c10s_synthetic_components import digest
+from run_c10s_direct_zt_calibration import (
+    STATISTICAL_OUTPUT_CONTRACT, summarize_operating_characteristics,
+)
+
+
+class CalibrationOperatingCharacteristicContractTests(unittest.TestCase):
+    def row(self, lower, upper, *, covered=False, disposition="IDENTIFIED"):
+        return {
+            "ci_lower": lower, "ci_upper": upper,
+            "covered": covered, "disposition": disposition,
+        }
+
+    def test_positive_truth_separates_two_sided_power_from_sign_recovery(self):
+        rows = (
+            self.row(0.10, 0.40, covered=True),
+            self.row(-0.40, -0.10),
+            self.row(-0.10, 0.20),
+            self.row(None, None, disposition="MEASUREMENT_INDETERMINATE"),
+        )
+        result = summarize_operating_characteristics(rows, 0.25)
+        self.assertEqual(result["power_rate"], 0.5)
+        self.assertEqual(result["sign_recovery_rate"], 0.25)
+        self.assertEqual(result["wrong_direction_interval_rate"], 0.25)
+        self.assertEqual(result["measurement_abstention_rate"], 0.25)
+        self.assertEqual(result["empirical_interval_coverage"], 0.25)
+        self.assertIsNone(result["type_i_error_rate"])
+
+    def test_negative_truth_uses_negative_direction_for_sign_recovery(self):
+        rows = (
+            self.row(-0.40, -0.10, covered=True),
+            self.row(0.10, 0.40),
+            self.row(-0.10, 0.20),
+            self.row(None, None, disposition="MEASUREMENT_INDETERMINATE"),
+        )
+        result = summarize_operating_characteristics(rows, -0.25)
+        self.assertEqual(result["power_rate"], 0.5)
+        self.assertEqual(result["sign_recovery_rate"], 0.25)
+        self.assertEqual(result["wrong_direction_interval_rate"], 0.25)
+        self.assertIsNone(result["type_i_error_rate"])
+
+    def test_null_truth_reports_type_i_error_and_no_power_or_sign_recovery(self):
+        rows = (
+            self.row(0.10, 0.40),
+            self.row(-0.40, -0.10),
+            self.row(-0.10, 0.20, covered=True),
+            self.row(None, None, disposition="MEASUREMENT_INDETERMINATE"),
+        )
+        result = summarize_operating_characteristics(rows, 0.0)
+        self.assertEqual(result["type_i_error_rate"], 0.5)
+        self.assertIsNone(result["power_rate"])
+        self.assertIsNone(result["sign_recovery_rate"])
+        self.assertIsNone(result["wrong_direction_interval_rate"])
+
+    def test_candidate_thresholds_remain_explicitly_unaccepted(self):
+        thresholds = STATISTICAL_OUTPUT_CONTRACT["candidate_decision_thresholds"]
+        self.assertEqual(thresholds["status"], "NOT_ACCEPTED")
+        self.assertIsNone(thresholds["minimum_relevant_effect"])
+        self.assertEqual(thresholds["values"], [])
+        self.assertTrue(STATISTICAL_OUTPUT_CONTRACT["abstentions_count_as_non_rejections"])
 
 
 class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
