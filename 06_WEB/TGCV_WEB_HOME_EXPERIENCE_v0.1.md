@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.20  
+**Version:** 3.21  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.3 (v8.0)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.0); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.10 (v8.1)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -144,6 +144,8 @@ Use the categories and limits in §3.2. Do not introduce unexplained acronyms su
 ### 5.4 New possibilities — synthetic experiment preview
 
 This section is intended to become the visual discovery moment of the Home, based on the bounded synthetic experiment. Its visitor experience follows four steps:
+
+**Approved desktop composition (2026-12-03):** place the section heading and the existing explanatory sentence in a contained upper area, then give the before/after comparison the dominant visual role. The demonstrator may use nearly the full width of the main content container, clearly exceeding the reading measure of the preceding editorial blocks. Present **Before / Estado inicial** and **After / Nueva condición** as two equally weighted comparison areas, side by side on desktop; neither state may be styled as a preferred, successful or superior outcome. Use differentiated internal surfaces for the two comparison areas within the demonstrator's subtly differentiated principal background surface. Allow generous space around the comparison so the visitor recognises the transition from conceptual reading to observing an experiment. Do not add a new explanatory transition paragraph, decorative divider or unsupported result. Keep the explicit note that the representation is schematic and not experimental results wherever the visual is illustrative. The composition is approved as a desktop design reference only; the final visual content must be grounded in the completed, traceable experiment, and no implementation or publication readiness is implied.
 
 1. **Observe the starting system:** show the relevant initial conditions and which transformations are accessible at the outset.
 2. **Change a condition:** make the intervention represented by the experiment understandable, including what changes and what remains fixed.
@@ -476,3 +478,10 @@ The **Cuatro conceptos que se complementan / Four complementary concepts** secti
 - Removes the introductory paragraph from the four-concept section in both languages and specifies a direct transition from heading to the four groupings.
 - Preserves the four concept descriptions, categories, approved desktop/mobile surface treatment and CTA.
 - Updates parent references to Information Architecture v6.9 and Content Blueprint v8.0; no implementation is implied.
+
+
+### v3.21 — 2026-12-03
+- Approves the desktop composition of the Home synthetic-demonstrator block: contained heading/explanation, a wide and visually dominant before/after comparison, equal emphasis for both states and differentiated internal comparison surfaces within the principal demonstrator surface.
+- Establishes a generous spatial transition from the four concepts to the demonstrator without adding transition copy or a decorative divider.
+- Preserves the schematic/non-results disclaimer and all synthetic-experiment fidelity, traceability, scope and publication-readiness constraints.
+- Synchronises active references to Information Architecture v7.0 and Content Blueprint v8.1. The desktop design reference does not imply implementation or publication readiness.
