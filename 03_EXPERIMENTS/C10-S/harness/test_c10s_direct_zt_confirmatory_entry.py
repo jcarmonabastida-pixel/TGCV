@@ -22,3 +22,43 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(verify_candidate_pins(repo,root,pins),pins)
         with self.assertRaises(PermissionError):
             verify_candidate_pins(repo,b"u"*32,pins)
+
+    def test_authorized_fixture_primary_replay(self):
+        import tempfile
+        from hashlib import sha256
+        from c10s_direct_zt_confirmatory_entry import _candidate_worker
+        from c10s_direct_zt_confirmatory_inventory import derive_seed
+        from c10s_direct_zt_confirmatory_aggregation import ObservedRecord
+        from c10s_direct_zt_confirmatory_persistence import verify_exact_replay
+        from c10s_direct_zt_confirmatory_evaluator import verify_evaluator_replay
+        root=b"t"*32
+        issuer=b"i"*32
+        provenance={"scope":"TECHNICAL_FIXTURE_ONLY"}
+        def rows(w,r,k,n,sink):
+            sink({"dgp_id":w.dgp_id,"cell_id":w.cell_id,"theta_truth":0.1,
+                  "attribution":"FIXTURE","parameterization_sha256":"a"*64})
+            for i,a in enumerate(w.assignment_ids):
+                yield ObservedRecord(w.cell_id,w.world,i,0.1,True,True,0.3983233384), {
+                    "assignment_id":a,"seed_commitment":sha256(bytes.fromhex(
+                        derive_seed(r,"R_ASSIGN",a))).hexdigest(),
+                    "parameterization_sha256":"a"*64,"roster_sha256":"b"*64}
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/"fixture"
+            def supervisor(out,r,k,p,budget):
+                out.mkdir()
+                _candidate_worker(out,"primary",p,r,k)
+                _candidate_worker(out,"replay",p,r,k)
+                verify_evaluator_replay(out/"primary-evaluator.json",out/"replay-evaluator.json")
+                return verify_exact_replay(out/"primary",out/"replay")
+            with patch("c10s_direct_zt_confirmatory_entry.require_authorization"), patch(
+                "c10s_direct_zt_confirmatory_authorization.consume_authorization") as consume, patch(
+                "c10s_direct_zt_confirmatory_entry._world_rows",side_effect=rows), patch(
+                "c10s_direct_zt_confirmatory_entry._supervise_candidate",side_effect=supervisor):
+                pins={**provenance,"commit":"a"*40}
+                digest=run_confirmatory(output,root,issuer,pins,21600)
+                self.assertEqual(len(digest),64)
+                consume.assert_called_once()
+                consume.side_effect=PermissionError("consumed")
+                with self.assertRaises(PermissionError):
+                    run_confirmatory(Path(tmp)/"duplicate",root,issuer,pins,21600)
+                self.assertFalse((Path(tmp)/"duplicate").exists())
