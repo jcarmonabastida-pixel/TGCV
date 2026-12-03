@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.8  
+**Versión:** 2.9  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1370,6 +1370,22 @@ The four Home concepts use a single-column mobile layout, with one card per row,
 - Keeps the desktop four-card grid unchanged; no implementation is implied.
 
 
+
+
+### 27.8 Home visual language and responsive composition — approved (2026-12-03)
+
+The first five Home blocks share one restrained editorial visual language. Their visual treatments should create rhythm and orientation without turning every section into a boxed card or reducing the page to uninterrupted text:
+
+1. **Hero:** open typographic composition, without a card, border or decorative container. Desktop remains left-aligned; mobile uses the approved centred single column.
+2. **Why TGCV?:** open editorial text, without a card, background panel or decorative divider. Preserve the approved typographic hierarchy and responsive alignment.
+3. **Four concepts:** four equal-weight cards with a very soft neutral background surface, but no visible border, pronounced shadow or icons. Desktop uses a balanced grid; mobile stacks the same cards in one column, preserving their equal weight and conceptual order.
+4. **Synthetic experiment preview:** the most visually prominent experiential block among these sections, using a subtly differentiated background surface as its principal container. Avoid a pronounced outer border or shadow; use internal surfaces only where they clarify the intervention and before/after comparison. Preserve all experimental fidelity and publication-readiness gates.
+5. **Opportunity areas:** five independent, equal-weight editorial blocks, not boxed cards. On desktop use the approved balanced 3 + 2 arrangement; on mobile stack them in one column. Introduce each block with a fine, low-contrast horizontal rule, including the first; use generous but controlled spacing and left-aligned titles/descriptions. Do not add individual card borders, background panels, icons, illustrations or buttons. Keep the non-exclusivity clarification beneath the final block as a quieter note.
+
+The overall rhythm is intentional: open editorial text → soft borderless concept surfaces → a subtly differentiated demonstrator → fine-rule editorial opportunity blocks. Use typography, spacing and restrained surface changes as the primary design tools. Avoid the “everything is a card” effect, an uninterrupted wall of text, decorative gradients, heavy shadows, strong borders, gratuitous iconography and other visual noise. Desktop and mobile share the same visual language; responsive changes should primarily reflow content, not introduce unrelated treatments.
+
+This decision approves the visual direction only. It does not imply implementation, publication readiness or a final pixel-level specification. The five destination invitations and footer remain subject to their own mobile review.
+
 ### 27.7 Responsive Home direction — synthetic experiment preview (2026-12-03)
 
 The approved mobile composition for the Home synthetic experiment preview is a four-stage vertical sequence, with one stage per row and no horizontal scrolling. The initial and resulting accessibility states must be shown simultaneously within the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically rather than compressed side-by-side cards. Keep the single predefined intervention visible between the two states; do not rely on animation, colour alone or a hidden toggle to communicate the comparison. Use only transformations, distinctions and results supported by the completed experiment. Do not invent example transformations, values, outcomes or state changes. The final interpretation must state that accessibility is not execution, a favourable outcome or value creation. This is a responsive design decision only; it does not imply implementation, experimental completion or publication readiness.
@@ -1379,3 +1395,9 @@ The approved mobile composition for the Home synthetic experiment preview is a f
 - Keeps the predefined intervention visible and prohibits unsupported experimental details or invented results.
 - Preserves the distinction between accessibility, execution, outcomes and value; no implementation or publication readiness is implied.
 - Synchronises the active Home Experience, Information Architecture and Content Blueprint references to v3.12, v6.1 and v7.2 respectively.
+
+
+### v2.9 — 2026-12-03
+- Approves a coherent visual language for the first five Home blocks: open editorial Hero and Why TGCV sections, soft borderless concept cards, a subtly differentiated synthetic-demonstrator surface and fine-rule opportunity-area blocks.
+- Confirms that desktop and mobile share the same visual language, with responsive reflow rather than unrelated component treatments.
+- Synchronises the active references to Home Experience v3.13, Information Architecture v6.2 and Content Blueprint v7.3; destination invitations and footer remain open for mobile review.
