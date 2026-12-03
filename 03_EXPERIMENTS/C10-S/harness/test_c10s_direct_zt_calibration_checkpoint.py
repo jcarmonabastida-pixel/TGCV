@@ -35,11 +35,11 @@ class CheckpointTests(unittest.TestCase):
                 audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=21600)
             ledger.save(125.5)
             resumed=RunBudgetLedger(path, source_closure_sha256='a'*64,
-                audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=10800)
+                audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=21600)
             self.assertEqual(resumed.elapsed_seconds,125.5)
             with self.assertRaises(ValueError):
                 RunBudgetLedger(path, source_closure_sha256='f'*64,
-                    audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=10800)
+                    audit_sha256='b'*64, seed_commitment='c'*64, maximum_wall_seconds=21600)
 
     def test_budget_ledger_rejects_tampering_and_overrun(self):
         with tempfile.TemporaryDirectory() as d:
