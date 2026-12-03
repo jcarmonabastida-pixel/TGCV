@@ -20,59 +20,63 @@ from run_c10s_direct_zt_calibration import (
 
 
 class CalibrationOperatingCharacteristicContractTests(unittest.TestCase):
-    def row(self, lower, upper, *, covered=False, disposition="IDENTIFIED"):
+    def row(self, lower, upper, *, estimate=None, covered=False, disposition="IDENTIFIED"):
         return {
             "ci_lower": lower, "ci_upper": upper,
+            "estimate_theta_t_qx": estimate,
             "covered": covered, "disposition": disposition,
         }
 
-    def test_positive_truth_separates_two_sided_power_from_sign_recovery(self):
+    def test_positive_truth_reports_point_estimator_recovery_and_interval_diagnostics(self):
         rows = (
-            self.row(0.10, 0.40, covered=True),
-            self.row(-0.40, -0.10),
-            self.row(-0.10, 0.20),
+            self.row(0.10, 0.40, estimate=0.20, covered=True),
+            self.row(-0.40, -0.10, estimate=-0.10),
+            self.row(-0.10, 0.20, estimate=0.00),
             self.row(None, None, disposition="MEASUREMENT_INDETERMINATE"),
         )
         result = summarize_operating_characteristics(rows, 0.25)
-        self.assertEqual(result["power_rate"], 0.5)
-        self.assertEqual(result["sign_recovery_rate"], 0.25)
-        self.assertEqual(result["wrong_direction_interval_rate"], 0.25)
+        self.assertEqual(result["hoeffding_interval_excludes_zero_diagnostic_rate"], 0.5)
+        self.assertEqual(result["hoeffding_interval_directional_recovery_diagnostic_rate"], 0.25)
+        self.assertEqual(result["hoeffding_interval_wrong_direction_exclusion_diagnostic_rate"], 0.25)
+        self.assertEqual(result["point_estimate_sign_recovery_rate"], 0.25)
+        self.assertEqual(result["point_estimate_wrong_direction_rate"], 0.25)
+        self.assertAlmostEqual(result["mean_estimate"], 1/30)
+        self.assertAlmostEqual(result["mean_absolute_error"], 0.65/3)
+        self.assertAlmostEqual(result["root_mean_squared_error"], 0.25)
         self.assertEqual(result["measurement_abstention_rate"], 0.25)
-        self.assertEqual(result["empirical_interval_coverage"], 0.25)
-        self.assertIsNone(result["type_i_error_rate"])
+        self.assertEqual(result["empirical_interval_coverage_diagnostic"], 0.25)
 
-    def test_negative_truth_uses_negative_direction_for_sign_recovery(self):
+    def test_negative_truth_uses_negative_direction_for_point_recovery(self):
         rows = (
-            self.row(-0.40, -0.10, covered=True),
-            self.row(0.10, 0.40),
-            self.row(-0.10, 0.20),
+            self.row(-0.40, -0.10, estimate=-0.20, covered=True),
+            self.row(0.10, 0.40, estimate=0.10),
+            self.row(-0.10, 0.20, estimate=0.00),
             self.row(None, None, disposition="MEASUREMENT_INDETERMINATE"),
         )
         result = summarize_operating_characteristics(rows, -0.25)
-        self.assertEqual(result["power_rate"], 0.5)
-        self.assertEqual(result["sign_recovery_rate"], 0.25)
-        self.assertEqual(result["wrong_direction_interval_rate"], 0.25)
-        self.assertIsNone(result["type_i_error_rate"])
+        self.assertEqual(result["point_estimate_sign_recovery_rate"], 0.25)
+        self.assertEqual(result["point_estimate_wrong_direction_rate"], 0.25)
+        self.assertEqual(result["hoeffding_interval_directional_recovery_diagnostic_rate"], 0.25)
+        self.assertEqual(result["hoeffding_interval_wrong_direction_exclusion_diagnostic_rate"], 0.25)
 
-    def test_null_truth_reports_type_i_error_and_no_power_or_sign_recovery(self):
+    def test_null_truth_reports_interval_exclusion_only_as_diagnostic(self):
         rows = (
-            self.row(0.10, 0.40),
-            self.row(-0.40, -0.10),
-            self.row(-0.10, 0.20, covered=True),
+            self.row(0.10, 0.40, estimate=0.10),
+            self.row(-0.40, -0.10, estimate=-0.10),
+            self.row(-0.10, 0.20, estimate=0.00, covered=True),
             self.row(None, None, disposition="MEASUREMENT_INDETERMINATE"),
         )
         result = summarize_operating_characteristics(rows, 0.0)
-        self.assertEqual(result["type_i_error_rate"], 0.5)
-        self.assertIsNone(result["power_rate"])
-        self.assertIsNone(result["sign_recovery_rate"])
-        self.assertIsNone(result["wrong_direction_interval_rate"])
+        self.assertEqual(result["hoeffding_interval_null_exclusion_diagnostic_rate"], 0.5)
+        self.assertIsNone(result["point_estimate_sign_recovery_rate"])
+        self.assertIsNone(result["point_estimate_wrong_direction_rate"])
 
     def test_candidate_thresholds_remain_explicitly_unaccepted(self):
         thresholds = STATISTICAL_OUTPUT_CONTRACT["candidate_decision_thresholds"]
         self.assertEqual(thresholds["status"], "NOT_ACCEPTED")
         self.assertIsNone(thresholds["minimum_relevant_effect"])
         self.assertEqual(thresholds["values"], [])
-        self.assertTrue(STATISTICAL_OUTPUT_CONTRACT["abstentions_count_as_non_rejections"])
+        self.assertTrue(STATISTICAL_OUTPUT_CONTRACT["abstentions_count_as_non_recoveries"])
 
 
 class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
