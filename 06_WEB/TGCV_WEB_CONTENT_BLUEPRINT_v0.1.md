@@ -44,8 +44,8 @@ The germinal site must be useful without the future Playground, without a new in
 6. **Value Construction** — VALUE as a complementary applied framework, including its lifecycle and a clearly labelled fictional clinic case.
 7. **Labs & Applications** — bounded demonstrators, synthetic work and exploratory application contexts.
 8. **About** — purpose, scope and governance.
-9. **Contact** — questions, corrections and initial conversations; page content and live communication channel to be prepared when the domain-associated account is available.
-Systems Thinking is transversal, not a separate first-release destination. Do not expose a top-level Community area or publish empty/placeholder destinations. The footer may link to research sources, evidence/governance information, the repository and Contact once its destination is implemented.
+9. **Connect / Conecta** — participation and collaboration routes, with the Contact / Contacto action and form integrated at the end of the page; no separate Contact destination.
+Systems Thinking is transversal, not a separate first-release destination. Do not expose a top-level Community area or publish empty/placeholder destinations. The footer may link to research sources, evidence/governance information and the repository. Contact / Contacto is an action integrated within Connect / Conecta, not a separate footer destination; the contact form belongs at the end of that page and remains subject to operational readiness.
 
 ### 1.2 First-release page inventory
 
