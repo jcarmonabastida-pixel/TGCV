@@ -919,3 +919,50 @@ dispatch_eligibility = BLOCKED
 ```
 
 **Next operation:** resolve the §6.7 circularity without weakening the nine-gate guard: specify and test a resource-only benchmark whose permitted side effects are explicit, or amend DEC-C10-106/107 with a bounded benchmark-only authorization before any such run.
+
+
+## 3P. Resource-only benchmark — approved boundary implemented; execution pending
+
+**Implementation commit:** 1db481c50e8534e658ffec885f9d23e7a6ef4dfc  
+**Workflow:** `.github/workflows/c10-s-direct-zt-resource-benchmark.yml`  
+**Contract validation run:** 47037704892 — SUCCESS  
+**Contract tests:** 4/4 PASS  
+**Calibration dispatch workflow:** unchanged; no dispatch authorization is inferred.
+
+### Approved measurement boundary
+
+The resource-only benchmark is deliberately independent of the calibration runner and does not invoke it. It builds the native synthetic population for each authorized population size and measures two representative scenario cells per size:
+
+- `DIRECT-ZT-CENTRAL-REFERENCE`
+- `DIRECT-ZT-BOUNDARY-ADVERSE-CONTROLLER`
+
+For each of the ten cells it measures population construction, scenario catalog construction, the paired potential-chain computation in memory, ideal-complete S3 monitor construction and statistical preflight. It retains only timing, cluster/support diagnostics and peak process RSS in the aggregate resource report. The potential-chain objects are discarded without serialization.
+
+The code does not import or call assignment materialization or observed-arm estimation. It does not create assignment identities, assignment draws, observed-arm records, calibration replicate rows, checkpoints or a calibration budget ledger. Its only persistent output is one aggregate resource-measurement JSON report retained as a workflow artifact.
+
+This boundary follows DEC-C10-107 §4: it is a non-assignment technical measurement and does not create calibration assignment/outcome records. The separate manual-dispatch workflow requires `confirm_resource_benchmark=true` and an exact `expected_source_commit`; the calibration dispatch guard is not relaxed.
+
+### Validation and remaining limitation
+
+The push-triggered validation ran the four resource-only contract tests successfully. It did not execute the ten-cell benchmark; the benchmark step was correctly skipped on the push event.
+
+Even after the resource-only run, its measured scope cannot by itself establish the full 7,400-record wall-time projection. In particular, assignment materialization, observed-arm estimation and per-record checkpoint/ledger costs are intentionally excluded by the approved boundary. They must not be assigned zero cost or silently imputed from the setup timings.
+
+Therefore:
+- implementation: **PASS**;
+- side-effect contract tests: **4/4 PASS**;
+- ten-cell resource measurement: **PENDING**;
+- full-run resource projection / DEC-C10-106 §6.7: **BLOCKED pending sufficient evidence**;
+- dispatch eligibility: **BLOCKED**.
+
+```text
+resource_only_benchmark_implemented = true
+resource_only_contract_tests = 4/4_PASS
+resource_only_execution = PENDING
+assignment_draws_generated = false
+observed_arm_records_generated = false
+calibration_records_generated = false
+full_7400_record_projection = NOT_ESTABLISHED
+DEC_C10_106_6_7 = BLOCKED
+calibration_dispatch_eligibility = BLOCKED
+```
