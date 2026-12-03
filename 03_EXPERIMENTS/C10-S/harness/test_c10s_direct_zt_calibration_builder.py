@@ -173,7 +173,7 @@ class NativeDirectZTCalibrationBuilderTests(unittest.TestCase):
         plan = default_calibration_design_plan()
         self.assertEqual(plan.population_sizes, (16, 64, 256, 744, 11808))
         self.assertEqual(plan.assignment_replicates_per_cell, 100)
-        self.assertEqual(plan.maximum_wall_minutes, 180)
+        self.assertEqual(plan.maximum_wall_minutes, 360)
         self.assertEqual(plan.maximum_parallel_jobs, 1)
         self.assertNotIn("theta_a", repr(plan).lower())
         self.assertNotIn("confirmatory", plan.scenario_policy.lower())
