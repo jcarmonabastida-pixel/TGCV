@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import hashlib
 from datetime import datetime
 from decimal import Decimal
-from typing import Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 
 from c10s_synthetic_components import (
     ContractError, D2PotentialStage, D2ReachGenerationConfig, EvidenceStateSnapshot,
@@ -312,6 +312,7 @@ def run_direct_zt_potential_chain(
     plan: DirectZTExperimentPlan,
     *,
     prepared_cache: dict | None = None,
+    progress_callback: Callable[[str], None] | None = None,
 ) -> DirectZTExperimentRun:
     """Run source/K1-K7/P_tau → ΔT_acc → Reach → trajectory → deployment
     → EventHistory/B1 → q_X truth → attribution. No assignment draws occur.
@@ -522,6 +523,12 @@ def run_direct_zt_potential_chain(
             }
 
     roster = roster_build.roster
+    if progress_callback is not None:
+        progress_callback(
+            "shared_preparation_reused" if cached is not None
+            else "shared_preparation_ready"
+        )
+
     # This manifest intentionally remains scenario-specific: its identity binds
     # the exact trajectory/deployment parameterization and their seed commitments.
     manifest_digest_cache = (
@@ -566,6 +573,9 @@ def run_direct_zt_potential_chain(
         # Retain only the most recent trajectory variant to bound peak memory.
         trajectory_cache.clear()
         trajectory_cache[trajectory_cache_key] = trajectories
+    if progress_callback is not None:
+        progress_callback("trajectory_ready")
+
     deployment = {}
     for cluster_id, cluster in sorted(cluster_by_id.items()):
         members = cluster.member_service_unit_ids
@@ -589,6 +599,9 @@ def run_direct_zt_potential_chain(
             cluster_record=cluster_by_id[cluster_id], roster_prevalidated=True,
         ))
 
+    if progress_callback is not None:
+        progress_callback("deployment_ready")
+
     initial_states = {
         (unit_to_cluster[u], u, z_t): plan.initial_functional_state_by_unit[u]
         for u in unit_ids for z_t in (0, 1)
@@ -604,6 +617,9 @@ def run_direct_zt_potential_chain(
         trajectories_by_cluster_unit_z_t_target=trajectories,
         deployment_outcomes_by_cluster_unit_z_t=deployment,
     )
+    if progress_callback is not None:
+        progress_callback("event_history_ready")
+
     truth = compute_direct_zt_vcont_truth(
         design_id=design.design_id, design_version=design.design_version,
         world=world, histories_by_cluster_unit_z_t=histories,
@@ -611,6 +627,9 @@ def run_direct_zt_potential_chain(
         common_r_fingerprint_by_cluster_unit=common_r_by_cluster_unit,
         grid=plan.interval_grid,
     )
+    if progress_callback is not None:
+        progress_callback("value_truth_ready")
+
     attribution = evaluate_direct_zt_value_attribution(
         design=design, truth_bundle=truth, world=world,
         histories_by_cluster_unit_z_t=histories, cluster_roster=roster,
@@ -623,6 +642,9 @@ def run_direct_zt_potential_chain(
         common_d2_stage_by_unit=dict(plan.common_d2_stage_by_unit),
         functional_rules=plan.attribution_rules,
     )
+    if progress_callback is not None:
+        progress_callback("attribution_ready")
+
     return DirectZTExperimentRun(
         world, plan.interval_grid, materialization, roster_build, need_pre_z_census,
         parameterization_manifest, accessibility_pairs, structural, reach, trajectories, deployment,
