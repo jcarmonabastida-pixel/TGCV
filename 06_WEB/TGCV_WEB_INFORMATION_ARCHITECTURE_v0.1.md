@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.2  
+**Version:** 7.3  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.9  
@@ -1368,3 +1368,14 @@ Keep the transition between the Home Hero and **Why TGCV?** open and editorial. 
 ### 29.3.10 Home Why TGCV → four concepts transition — approved (2026-12-03)
 
 The transition from **Why TGCV? / ¿Por qué TGCV?** to **Four complementary concepts / Cuatro conceptos que se complementan** uses vertical whitespace and the change to the four-concept section's shared, softly tinted neutral surface. Do not add a horizontal rule, divider, border, background band, card, panel, decorative element or transition copy. Preserve the Why TGCV responsive alignment (desktop left-aligned; mobile centred). The four-concept section follows directly with its heading and four unchanged groupings. Keep all four groupings on one shared surface, without individual card treatments or internal separator lines. Desktop uses a balanced four-column grid; mobile uses one column. Titles, descriptions and category labels remain left-aligned at both breakpoints, including mobile, despite the centred Why TGCV block immediately before them. Use typography and comfortable vertical spacing—not separator lines—to distinguish groupings. Preserve equal visual weight, order, approved copy and the Learn text-link CTA. Design specification only; implementation is not implied.
+
+
+### 29.3.11 Home four concepts → synthetic demonstrator transition — approved (2026-12-03)
+
+The transition from the four-concept section to the Home synthetic-demonstrator block is open and editorial, marked by generous but controlled vertical whitespace only. Do not add a horizontal rule, divider, border, background band, card, panel, decorative element or transition sentence. The four-concept section's shared, softly tinted surface ends with that section and does not continue into or merge with the demonstrator's separate, subtly differentiated principal surface. The demonstrator starts with its existing heading and explanatory sentence in a contained upper area, followed by the approved wide before/after comparison. Preserve equal visual weight for both states, the approved mobile vertical sequence and all requirements for schematic clarification, experimental fidelity, traceability and interpretation limits. Presentation decision only; no copy change, implementation, experiment-completion claim or publication authorisation is implied.
+
+### v7.3 — 2026-12-03
+- Records the approved transition from the four Home concepts to the synthetic demonstrator using vertical whitespace only.
+- Confirms the concept surface ends before the demonstrator's separate principal surface; no divider, decorative element or transition copy is introduced.
+- Preserves the existing demonstrator composition and responsive behaviour, along with all experimental-fidelity and publication-readiness constraints.
+- Synchronises Home Experience v3.24, Content Blueprint v8.4 and Web Master Brief v4.0. No implementation is implied.
