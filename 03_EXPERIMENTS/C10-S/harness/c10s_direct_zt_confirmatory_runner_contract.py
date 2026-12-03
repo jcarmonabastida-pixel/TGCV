@@ -1,7 +1,7 @@
 """Non-executable orchestration contract. Dispatch remains prohibited."""
 from c10s_direct_zt_confirmatory_inventory import world_inventory, validate_inventory
-from c10s_direct_zt_confirmatory_aggregation import aggregate_cell
-from c10s_direct_zt_confirmatory_design import CELLS
+from c10s_direct_zt_confirmatory_aggregation import aggregate_cell, contrast
+from c10s_direct_zt_confirmatory_design import CELLS, CONTRASTS
 
 def execution_schedule():
     """Pure schedule; no seeds, worlds, assignments or potential outcomes generated."""
@@ -21,3 +21,10 @@ def aggregate_complete_inventory(records):
 
 def execute_confirmatory(*args, **kwargs):
     raise PermissionError("Confirmatory runner not authorized: implementation and dispatch gates pending")
+
+def summarize_contrasts(summaries):
+    by_cell={s["cell_id"]:s for s in summaries}
+    if len(summaries)!=len(CELLS) or set(by_cell)!={c.cell_id for c in CELLS}:
+        raise ValueError("incomplete cell summaries")
+    return tuple({"contrast_id":name,"left":left,"right":right,
+        **contrast(by_cell[left],by_cell[right])} for name,left,right in CONTRASTS)
