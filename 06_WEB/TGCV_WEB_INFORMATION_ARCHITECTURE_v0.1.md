@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.9  
+**Version:** 5.0  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -1000,6 +1000,8 @@ This is an information/content architecture decision. It does not itself authori
 - ES: *Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
 - EN: *Understanding how systems' possibilities change—and what value they may open.*
 
+**Narrative framing:** organise the Home into three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concepts and the synthetic experiment preview), and **Explore possibilities** (opportunity areas, five destination invitations and footer). This sequence provides narrative coherence and visual rhythm; it is not a mandatory linear funnel, and visitors must retain direct access to all five destinations.
+
 **Required sequence:**
 1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Use the Astrowind Hero component.
 2. **Why TGCV?** Retain the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Present it as a restrained editorial text block, not cards: give the first paragraph stronger typographic emphasis, keep the other two as supporting text, use a contained left-aligned column with generous whitespace, and adapt to one readable column on mobile. Do not add icons, decorative diagrams, buttons or extra explanatory copy. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
@@ -1183,13 +1185,15 @@ Next content-design sequence:
 
 
 ### v4.8 — 2026-12-03
-- Synchronises the active Home Experience reference to v2.9.
+- Synchronises the active Home Experience reference to v3.0.
 - Names the five-destination Home invitation block **Descubre TGCV / Discover TGCV**, distinguishing its section heading from the **Explora / Explore** navigation destination.
 - Records equal visual weight and the restrained responsive layout for the five invitations.
 
 
-### v4.9 — 2026-12-03
+### v5.0 — 2026-12-03
 - Adopts a four-area global footer: TGCV identity; **Descubre TGCV / Discover TGCV**; Legal; and **Investigación abierta y software / Open Research & Software**.
+- Defines the Home's three-moment narrative arc—Discover, Understand and Explore possibilities—as a coherent editorial/visual progression without imposing a linear visitor funnel.
 - Distinguishes the footer's **Descubre TGCV** label from the **Explora** primary navigation destination.
 - Defines a wider identity column plus three link areas on desktop, stacked areas on mobile, and a restrained visual treatment without decorative icons or unestablished social links.
 - Preserves all existing legal-policy, licence-adoption, third-party-rights and monitored-Contact publication gates.
+
