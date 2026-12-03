@@ -72,7 +72,7 @@ Un marco práctico para explorar oportunidades, comparar alternativas y orientar
 
 **Conoce los fundamentos en Aprende.**
 
-## 2.4 Explora un experimento sintético
+## 2.4 ¿Qué nuevas posibilidades pueden abrirse?
 
 ### ¿Qué nuevas opciones aparecen cuando cambian las condiciones de un sistema?
 
