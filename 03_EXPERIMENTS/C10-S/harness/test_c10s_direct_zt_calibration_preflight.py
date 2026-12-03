@@ -31,7 +31,7 @@ class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
         self.assertEqual(result["source_commit_sha"], "a" * 40)
         self.assertEqual(result["clean_assignment_identity_audit"]["assignment_identity_count"], 6400)
         self.assertEqual(result["clean_assignment_identity_audit"]["unique_assignment_identity_count"], 6400)
-        self.assertEqual(result["clean_assignment_identity_audit"]["assignment_seed_commitment_count"], 7400)
+        self.assertEqual(result["clean_assignment_identity_audit"]["assignment_seed_commitment_count"], 6400)
         self.assertEqual(result["clean_assignment_identity_audit"]["historical_records_imported"], 0)
         verify_calibration_dispatch_eligibility(result)
 
