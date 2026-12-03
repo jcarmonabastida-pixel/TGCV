@@ -191,7 +191,7 @@ Use the shared four-area footer defined in IA §26 and the Content Blueprint. Pr
 3. **Legal:** link to **Términos de uso / Terms of Use**, **Política de privacidad / Privacy Policy** and **Política de cookies / Cookie Policy**.
 4. **Investigación abierta y software / Open Research & Software:** link to **Licencia de contenidos de investigación / Research Content License**, **Licencias de software / Software Licenses** and **Licencias y atribuciones de terceros / Third-Party Licenses & Attributions**.
 
-**Visual composition:** use four areas in a restrained footer. On desktop, arrange them as four columns, giving the identity area more width; on mobile, stack the four areas vertically. Use a subtle background distinction and clear, understated links. Do not add decorative icons or social links for channels that have not been established.
+**Approved visual composition:** use four areas in a restrained footer. On desktop, arrange them as four columns, giving the identity area more width; on mobile, stack the four areas vertically in the same order. Use a subtle background distinction, generous separation and clear, understated links. Keep the TGCV logo and descriptor identifiable without turning the footer into a second Hero. Add a subtle horizontal divider above a compact bottom line for copyright/rights information. Do not add decorative icons, social links for channels that have not been established, or excessive visual emphasis.
 
 Do not present draft policies or candidate licences as effective. Their publication and activation depend on the actual website, services, data processing, rights and adopted licence records. The Contact link may point to the planned Contact destination, but no non-operational form, provisional address or unmonitored channel may be presented as live.
 
@@ -359,3 +359,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Closes the desktop composition of the sixth Home block, **Descubre TGCV / Discover TGCV**: five equal-weight destination invitations in a balanced 3 + 2 arrangement, with the second row centred.
 - Specifies an editorial, low-chrome presentation with emphasized destination names, concise descriptions and discreet text links; no prominent bordered cards, icons, illustrations or button-like CTAs.
 - Clarifies generous separation from the primary navigation and a single-column mobile reflow. Approved bilingual copy remains unchanged; no implementation is implied.
+
+
+### v3.5 — 2026-12-03
+- Closes the approved visual composition of the global footer: four desktop columns with a wider TGCV identity area; four vertically stacked areas on mobile; restrained styling, subtle background distinction, generous spacing and understated links.
+- Specifies a subtle divider above a compact copyright/rights line and keeps the identity visible without creating a second Hero.
+- Preserves the Legal & Licensing and monitored-Contact publication gates; no legal page, licence, contact channel or implementation is represented as live.
