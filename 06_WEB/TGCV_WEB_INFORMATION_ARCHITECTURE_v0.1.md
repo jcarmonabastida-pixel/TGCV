@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.0  
+**Version:** 6.1  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v2.8  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1264,3 +1264,14 @@ Next design and implementation-preparation sequence:
 - Approves the single-column mobile composition for the four Home concept cards, retaining equal visual weight, left-aligned titles/descriptions and no icons or carousel.
 - Records the four descriptive categories as distinctions of conceptual nature, not as a hierarchy.
 - Updates the active Home Experience reference to v3.11; no implementation is implied.
+
+
+### 29.3.3 Home synthetic experiment — approved mobile composition
+
+The mobile presentation uses the four-stage visitor sequence from §29.3.1 as a single vertical flow, with one stage per row and no horizontal scrolling. The baseline and resulting accessibility states must be visible simultaneously within the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically rather than compressed side-by-side cards. Keep the single predefined intervention visible as the link between the two states. Do not rely on animation, colour alone or a hidden toggle to communicate the comparison. Use only transformations, distinctions and results supported by the completed experiment; do not invent example transformations, values, outcomes or state changes. The final interpretation must preserve the distinction between accessibility, execution, favourable outcomes and value creation. This is an approved responsive design direction only; it does not imply implementation, experimental completion or publication readiness.
+
+### v6.1 — 2026-12-03
+- Approves the mobile Home synthetic-demonstrator composition: four stages in one vertical column, with a simultaneous Before/After comparison stacked within the reading flow.
+- Keeps the predefined intervention visible and prohibits unsupported or invented experimental details.
+- Preserves the distinction between accessibility, execution, outcomes and value; no implementation or publication readiness is implied.
+- Updates the active Home Experience reference to v3.12.
