@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.0  
+**Versión:** 4.1  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1495,3 +1495,16 @@ The transition from **Cuatro conceptos que se complementan / Four complementary 
 - Confirms the shared concept surface ends before the demonstrator's distinct principal surface; no divider, decorative element or transition copy is introduced.
 - Preserves the existing demonstrator composition, responsive behaviour, copy and scientific/evidence boundaries.
 - Synchronises Home Experience v3.24, Information Architecture v7.3 and Content Blueprint v8.4. No implementation or publication readiness is implied.
+
+
+### 27.17 Home «Descubre TGCV» → global footer — approved responsive closure (2026-12-03)
+
+After the fifth **Descubre TGCV / Discover TGCV** invitation (**Conecta / Connect**), use generous but controlled vertical whitespace before the global footer. Do not add a closing slogan, transition heading, explanatory sentence, decorative element or separator line. The footer begins on its own subtly differentiated background surface. Preserve the four established footer areas and their order: TGCV identity; Descubre TGCV / Discover TGCV; Legal; Open Research & Software / Investigación abierta y software. On mobile, stack these four areas vertically in the same order; on desktop, retain four columns with the identity area wider. Keep links understated and readable, retain the complete approved programme descriptor, and separate the compact copyright/rights line with a subtle horizontal divider. The footer is a functional site-wide close, not a sixth Home content section or a second navigation menu.
+
+All existing publication gates remain in force: draft policies and candidate licences must not be presented as effective; the contact form remains inactive until its destination, processing responsibilities, privacy information, secure handling and response process are ready. This is a visual/responsive design decision only; it does not imply implementation or publication readiness.
+
+### v4.1 — 2026-12-03
+- Closes the responsive review of the Home footer and its transition from **Descubre TGCV / Discover TGCV**.
+- Confirms whitespace-only transition, a subtly differentiated footer surface, four stacked mobile areas and the compact rights line; preserves the approved four-column desktop layout.
+- Reaffirms legal, licensing and contact-readiness publication gates; no implementation or publication readiness is implied.
+- Synchronises Home Experience v3.25 with Information Architecture v7.3 and Content Blueprint v8.4.
