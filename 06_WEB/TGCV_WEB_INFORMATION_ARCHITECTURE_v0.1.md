@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.7  
+**Version:** 4.8  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -984,7 +984,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.7. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.9. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1004,7 +1004,7 @@ This is an information/content architecture decision. It does not itself authori
    Explain their different natures; do not present them as four equivalent disciplines or departments.
 4. **New possibilities — synthetic experiment preview:** give the guided experience visual prominence and follow the four-step visitor sequence in §29.3.1. Publish the preview once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
 5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent compact cards with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. Do not group them under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
-6. **Five action invitations:** use five brief visual destination blocks, each stating what visitors will find or be able to do there; do not duplicate the navigation menu.
+6. **Five action invitations — “Descubre TGCV” / “Discover TGCV”:** introduce five brief visual destination blocks under this section heading, each stating what visitors will find or be able to do there; do not duplicate the navigation menu. The heading must not reuse “Explora / Explore”, which remains the first navigation destination. Give all five blocks equal visual weight; a three-plus-two desktop arrangement and a single mobile column are appropriate. Use no icons or illustrations.
 7. **Global footer:** include the footer structure defined in Section 26 and retain the quick Contact link.
 
 ### 29.3.1 Home playground — intended visitor experience
@@ -1173,3 +1173,9 @@ Next content-design sequence:
 ### v4.7 — 2026-12-03
 - Records the approved Home opportunity-area presentation: five independent cards with equal visual weight, no higher-level grouping or implied taxonomy, and a concise non-exclusivity/overlap clarification.
 - This is a presentation and editorial-scope decision only; it does not establish an application-domain taxonomy or change evidence, Application-Fit or publication status.
+
+
+### v4.8 — 2026-12-03
+- Synchronises the active Home Experience reference to v2.9.
+- Names the five-destination Home invitation block **Descubre TGCV / Discover TGCV**, distinguishing its section heading from the **Explora / Explore** navigation destination.
+- Records equal visual weight and the restrained responsive layout for the five invitations.
