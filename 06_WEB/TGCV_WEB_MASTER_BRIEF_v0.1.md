@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.1  
+**Versión:** 5.2  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1708,3 +1708,24 @@ Mantener el trazo, longitud, contraste y espaciado discretos y coherentes con la
 - Incorpora el subrayado editorial bajo la segunda pregunta de Home y los separadores verticales cortos entre conceptos en composiciones paralelas.
 - Declara explícitamente la excepción limitada a la regla previa que descartaba líneas internas entre conceptos y evita trasladar el recurso a otras secciones.
 - Establece adaptación móvil sin separadores verticales forzados; no implica implementación.
+
+
+## 27.27 Identidad tipográfica TGCV para el Hero de Home (2026-12-03)
+
+Se aprueba una composición de identidad tipográfica sencilla, integrada con la dirección editorial técnico-contemporánea y la paleta inicial del sitio:
+
+- **Wordmark continuo `TGCV`:** sin espacio entre `TG` y `CV`. `TG` se representa en azul petróleo (`#176B78`) y `CV` en terracota (`#9C542F`). Ambos segmentos comparten tipografía, escala y peso, y se leen como una sola palabra, no como dos etiquetas.
+- **Tipografía:** IBM Plex Sans, la misma familia prevista para titulares, cuerpo, navegación e interfaz.
+- **Separador:** línea vertical fina y discreta a continuación del wordmark.
+- **Nombre desarrollado:** a la derecha del separador se muestra **«Transformaciones Generativas y Construcción de Valor»**. La versión inglesa utilizará **“Generative Transformations and Value Construction”**.
+- **Adaptación responsive:** composición horizontal en escritorio. En móvil, centrar el conjunto y ajustar escala y separación para preservar la legibilidad; mantener los elementos en línea siempre que el ancho disponible lo permita y reflujo solo cuando sea necesario.
+
+Esta decisión actualiza la aplicación de identidad en el Hero: el wordmark no aparece aislado, sino acompañado por el descriptor completo dentro del mismo bloque. El descriptor es parte de la identificación del programa, no un eslogan ni una cuarta frase promocional del Hero. La decisión sustituye la instrucción anterior de no repetir el nombre desarrollado junto al logotipo. No altera el copy aprobado, la jerarquía pregunta–titular–explicación, los dos CTA, el orden de Home ni las reglas de otras secciones.
+
+La especificación debe mantenerse sincronizada con **Home Experience v3.36**. Es una decisión de diseño; no implica que el logotipo, el bloque de identidad o el Hero estén implementados ni que exista todavía un archivo de marca independiente.
+
+### v5.2 — 2026-12-03
+- Incorpora el wordmark tipográfico continuo TGCV en dos colores, IBM Plex Sans, separador vertical y descriptor completo a la derecha.
+- Actualiza la regla previa del Hero que excluía el descriptor junto al logotipo.
+- Registra el comportamiento responsive y sincroniza Home Experience v3.36.
+- No modifica copy, arquitectura ni la composición del resto de Home; no implica implementación.
