@@ -32,6 +32,8 @@ jobs:
         run: python -m unittest -v test_c10s_direct_zt_confirmatory_evaluator
       - name: Operational seed and resource gates
         run: python -m unittest -v test_c10s_direct_zt_confirmatory_operations
+      - name: Isolated supervisor and primary stop gates
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_supervisor
       - name: Seal technical candidate inventory
         run: |
           python - <<'PY'
