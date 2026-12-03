@@ -31,3 +31,7 @@ Frozen scenario-grid source shows NO-REACH sets selection_probability_by_target 
 
 ## Approved candidate reduction (2026-12-03)
 User approved nine cells: P1-F/L/A, P2-L, P3-F/L/A, P4-F/L. P2-F duplicates the favorable reference; P5 is deferred because Need_preZ census changes have no established distinct V_CONT mechanism. Preserve all four controls. 180 worlds, 1800 primary and 1800 replay identities. This is design approval only, not freeze or dispatch authorization.
+
+## Candidate contrasts and technical audit
+Prespecified candidate contrasts: REFERENCE_ATTEMPT (P1-F minus P1-L), REFERENCE_ADVERSE (P1-F minus P1-A), STRUCTURAL_REACH (P1-F minus P2-L), ALTERNATIVE_EXECUTION (P3-F minus P3-L), ALTERNATIVE_ADVERSE (P3-F minus P3-A), OPERATIONAL_RESTRICTION (P4-F minus P4-L). These compare finite-bank cell means; do not interpret as isolated mechanism effects unless profile compatibility establishes the relevant invariants. Use conservative differences of simultaneous cell intervals. Candidate contrasts remain pending freeze.
+Technical workflow run 47198127523 at e4b9d91391ceacb82775bcb9b474bc9429b30ab4 completed successfully, including inventory sealing and artifact upload. This is technical validation only. Individual persisted records are checked against the phase package before replay and again at final comparison. Remaining gates include functional adapter validation, complete source closure, seed commitments, evaluator truth audit, resource limits, independent clean replay and explicit authorization. No scientific dispatch authorized.
