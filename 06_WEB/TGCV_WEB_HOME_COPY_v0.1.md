@@ -1,7 +1,7 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.12  
+**Version:** 2.13  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
 **Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.11  
@@ -74,9 +74,7 @@ Un marco práctico para explorar oportunidades, comparar alternativas y orientar
 
 ## 2.4 ¿Qué nuevas posibilidades pueden abrirse?
 
-### ¿Qué nuevas opciones aparecen cuando cambian las condiciones de un sistema?
-
-Una experiencia guiada basada en un experimento sintético para explorar cómo distintas condiciones pueden cambiar las transformaciones que están al alcance de un sistema.
+Una experiencia guiada basada en un experimento sintético para observar cómo cambia el conjunto de transformaciones accesibles cuando se modifica una condición del sistema.
 
 ## 2.5 Ámbitos para descubrir oportunidades
 
@@ -196,11 +194,9 @@ A practical framework for exploring opportunities, comparing alternatives and gu
 
 **Explore the foundations in Learn.**
 
-## 3.4 Explore a synthetic experiment
+## 3.4 What new possibilities can emerge?
 
-### What new options emerge when a system's conditions change?
-
-A guided experience based on a synthetic experiment, exploring how different conditions can change the transformations available to a system.
+A guided experience based on a synthetic experiment, showing how the set of accessible transformations changes when a system condition is modified.
 
 ## 3.5 Areas for discovering opportunities
 
@@ -277,4 +273,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.12 incorporates the approved integral-review adjustments to the four-concept introductions, the English Value Construction definition and the Spanish footer description. The Home remains a bilingual working copy and is not approved for publication.
+**Review status:** v2.13 aligns the Spanish and English Home playground copy with the intended Direct ZT visitor experience: a guided exploration of how modifying a system condition changes accessible transformations. The Home remains a bilingual working copy and is not approved for publication.
