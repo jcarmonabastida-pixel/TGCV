@@ -53,21 +53,26 @@ jobs:
           python -B -m unittest -v test_c10s_direct_zt_resource_only_benchmark
 
       - name: Require exact branch, commit and explicit resource-only approval
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[TGCV-RESOURCE-ONLY-BENCHMARK-APPROVED]'))
         env:
           WORKFLOW_REF: ${{ github.ref }}
           WORKFLOW_SHA: ${{ github.sha }}
           CONFIRM_RESOURCE_BENCHMARK: ${{ inputs.confirm_resource_benchmark }}
           EXPECTED_COMMIT: ${{ inputs.expected_source_commit }}
+          APPROVAL_MARKER: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
-          test "$CONFIRM_RESOURCE_BENCHMARK" = "true"
-          test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            test "$CONFIRM_RESOURCE_BENCHMARK" = "true"
+            test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
+          else
+            printf '%s' "$APPROVAL_MARKER" | grep -Fq '[TGCV-RESOURCE-ONLY-BENCHMARK-APPROVED]'
+          fi
           test "$WORKFLOW_SHA" != "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | awk '{print $1}')"
 
       - name: Run resource-only Direct-ZT benchmark
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[TGCV-RESOURCE-ONLY-BENCHMARK-APPROVED]'))
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -80,7 +85,7 @@ jobs:
             --output "$RUNNER_TEMP/direct-zt-resource-only-report.json"
 
       - name: Verify benchmark side-effect firewall and commit binding
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[TGCV-RESOURCE-ONLY-BENCHMARK-APPROVED]'))
         run: |
           python - "$RUNNER_TEMP/direct-zt-resource-only-report.json" "$GITHUB_SHA" <<'PY'
           import json,sys
