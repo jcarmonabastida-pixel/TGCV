@@ -521,7 +521,7 @@ def run_direct_zt_potential_chain(
         if prepared_cache is not None else {}
     )
     trajectory_cache_key = (
-        id(plan.trajectory_config), plan.trajectory_seed_commitment_sha256,
+        digest(plan.trajectory_config), plan.trajectory_seed_commitment_sha256,
     )
     trajectories = trajectory_cache.get(trajectory_cache_key)
     if trajectories is None:
