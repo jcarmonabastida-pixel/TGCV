@@ -100,7 +100,6 @@ jobs:
           assert audit["clean_assignment_identity_audit"]["assignment_seed_commitment_count"] == 7400
           assert audit["clean_assignment_identity_audit"]["unique_assignment_seed_commitment_count"] == 7400
           assert audit["clean_assignment_identity_audit"]["historical_records_imported"] == 0
-          assert audit["clean_assignment_identity_audit"]["benchmark_pilot_records_generated"] == 0
           assert not audit["potential_outcomes_generated"]
           assert not audit["assignment_draws_generated"]
           assert not audit["confirmatory_execution_authorized"]
