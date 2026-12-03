@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.11  
+**Version:** 2.12  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.10  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.11  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -52,7 +52,7 @@ Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pue
 
 ## 2.3 Cuatro conceptos que se complementan
 
-Cuatro conceptos ayudan a comprender el enfoque de TGCV y su relación con la transformación de los sistemas y la construcción de valor.
+En conjunto, ayudan a comprender el enfoque de TGCV y su relación con la transformación de los sistemas y la construcción de valor.
 
 **Pensamiento sistémico**
 
@@ -128,7 +128,7 @@ Descubre cómo participar y contribuir al programa.
 
 **TGCV — Transformaciones Generativas y Construcción de Valor**
 
-Un programa de investigación aplicada e innovación sobre cómo ampliar las posibilidades de transformación de los sistemas y contribuir a la construcción de valor.
+Un programa de investigación aplicada e innovación que explora cómo ampliar las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor.
 
 **Explora · Investiga · Aprende · Experimenta · Conecta**
 
@@ -176,7 +176,7 @@ Its purpose is to put these new options into practice and explore how they can c
 
 ## 3.3 Four complementary concepts
 
-Four complementary concepts help explain TGCV's approach and its relationship to system transformation and value construction.
+Together, they help explain TGCV's approach and its relationship to system transformation and value construction.
 
 **Systems Thinking**
 
@@ -192,7 +192,7 @@ A developing integrative capability for understanding and identifying how a syst
 
 **Value Construction**
 
-A practical framework for exploring opportunities, comparing alternatives and guiding decisions and action towards value.
+A practical framework for exploring opportunities, comparing alternatives and guiding decisions and actions towards value construction.
 
 **Explore the foundations in Learn.**
 
@@ -277,4 +277,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.11 removes the repetitive closing sections in Spanish and English so the Home moves directly from navigation to the footer. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.12 incorporates the approved integral-review adjustments to the four-concept introductions, the English Value Construction definition and the Spanish footer description. The Home remains a bilingual working copy and is not approved for publication.
