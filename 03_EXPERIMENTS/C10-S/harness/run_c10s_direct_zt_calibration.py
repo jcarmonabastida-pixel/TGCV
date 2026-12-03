@@ -274,9 +274,13 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             issuer_hmac_key=issuer_key, dgp_replicate_id=dgp_id,
         )
         builder_elapsed = time.monotonic() - builder_started
+        # Build the history-mass index once. The previous nested scan was
+        # O(N^2) at the largest population (11,808 units).
+        qx_mass_by_history = {
+            row.history_ref: row.mass for row in native.world.q_x
+        }
         qx = {
-            unit.unit_id: next(row.mass for row in native.world.q_x
-                               if row.history_ref == unit.d2_baseline.baseline_history_ref)
+            unit.unit_id: qx_mass_by_history[unit.d2_baseline.baseline_history_ref]
             for unit in native.world.units
         }
         cells = {
@@ -297,6 +301,9 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             scenarios = tuple(row for row in scenarios if row.scenario_id in pilot_ids)
             if {row.scenario_id for row in scenarios} != pilot_ids:
                 raise RuntimeError(f"runtime pilot scenario coverage incomplete at N={n}")
+        # Scenario plans at one N share invariant source/roster/structural/Reach layers.
+        prepared_chain_cache = {}
+        statistical_preflight_cache = {}
         for scenario in scenarios:
             scenario_plan = scenario.plan
             checkpoint = ScenarioCheckpoint(
@@ -332,10 +339,14 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
             print(json.dumps({"event":"scenario_start","n":n,"scenario":scenario.scenario_id,
                 "completed_replicates":checkpoint.next_replicate,"replicates_total":reps},sort_keys=True),flush=True)
             scenario_started = time.monotonic()
-            experiment = run_direct_zt_potential_chain(scenario_plan)
+            shared_cache_hit = bool(prepared_chain_cache)
+            experiment = run_direct_zt_potential_chain(
+                scenario_plan, prepared_cache=prepared_chain_cache,
+            )
             potential_elapsed = time.monotonic() - scenario_started
             print(json.dumps({"event":"potential_chain_ready","n":n,"scenario":scenario.scenario_id,
-                "elapsed_s":round(potential_elapsed,3)},sort_keys=True),flush=True)
+                "elapsed_s":round(potential_elapsed,3),
+                "shared_preparation_reused":shared_cache_hit},sort_keys=True),flush=True)
             monitor_started = time.monotonic()
             monitor = _monitor(experiment)
             monitor_elapsed = time.monotonic() - monitor_started
@@ -345,11 +356,15 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                 for unit_id in cluster.member_service_unit_ids
             }
             stats_started = time.monotonic()
-            preflight = build_direct_zt_statistical_preflight(
-                q_x_mass_by_unit=qx,
-                interference_cluster_id_by_unit=cluster_by_unit,
-                target_radii=plan.target_radii,
-            )
+            roster_sha = experiment.roster_build.roster.cluster_roster_sha256
+            preflight = statistical_preflight_cache.get(roster_sha)
+            if preflight is None:
+                preflight = build_direct_zt_statistical_preflight(
+                    q_x_mass_by_unit=qx,
+                    interference_cluster_id_by_unit=cluster_by_unit,
+                    target_radii=plan.target_radii,
+                )
+                statistical_preflight_cache[roster_sha] = preflight
             stats_elapsed = time.monotonic() - stats_started
             truth = experiment.value_truth.theta_t_truth
             scenario_rows = list(checkpoint.rows)
