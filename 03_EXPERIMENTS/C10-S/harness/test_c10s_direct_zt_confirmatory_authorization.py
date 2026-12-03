@@ -41,3 +41,23 @@ class AuthorizationTests(unittest.TestCase):
                     verify_authorization(env,{**actual,"seed_count":1},provenance,21600)
                 with self.assertRaises(PermissionError):
                     verify_authorization(env,actual,{"audit_sha256":"wrong"},21600)
+
+    def test_consumption_is_single_use(self):
+        from c10s_direct_zt_confirmatory_authorization import consume_authorization
+        from urllib.error import HTTPError
+        from unittest.mock import MagicMock
+        with tempfile.TemporaryDirectory() as tmp:
+            event=Path(tmp)/"event.json"
+            event.write_text(json.dumps({"inputs":{"decision_sha256":"a"*64}}))
+            env={"GITHUB_EVENT_PATH":str(event),"GITHUB_TOKEN":"fixture"}
+            response=MagicMock()
+            response.__enter__.return_value.status=201
+            duplicate=HTTPError("https://api.github.com/",422,"already exists",{},None)
+            with patch("urllib.request.urlopen",side_effect=[response,duplicate]) as request:
+                consume_authorization(env,"b"*40)
+                with self.assertRaises(HTTPError):
+                    consume_authorization(env,"b"*40)
+                self.assertEqual(request.call_count,2)
+                for call in request.call_args_list:
+                    self.assertEqual(json.loads(call.args[0].data),
+                        {"ref":"refs/tags/c10s-confirmatory-consumed-"+"a"*64,"sha":"b"*40})
