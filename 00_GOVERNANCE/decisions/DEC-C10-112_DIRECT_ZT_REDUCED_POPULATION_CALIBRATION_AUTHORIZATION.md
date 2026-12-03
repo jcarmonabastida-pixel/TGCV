@@ -4,7 +4,7 @@
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
 **Status:** ACCEPTED — REVISED CANDIDATE EXPLICITLY APPROVED — NOT YET DISPATCHED  
-**Authority:** The user approved the reduced scientific design on 2026-12-03. A subsequent technical correction changed the exact executable candidate pin. The previous approval does not authorize dispatch of this amended candidate until the updated pin is explicitly approved and the status is restored to ACCEPTED.
+**Authority:** The user explicitly approved the reduced scientific design and subsequently re-approved the amended exact executable candidate pin on 2026-12-03. The current ACCEPTED status applies to candidate `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d` and the hashes recorded in §9.
 
 ## 1. Purpose and relationship to prior decisions
 
