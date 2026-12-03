@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 5.8
+**Version:** 5.9
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.2; Information Architecture v4.7. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v4.9. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -906,15 +906,18 @@ Recheck current versions, exact filenames, internal consistency, terminology and
 
 ### 19.1 Footer groups and destinations
 
-| Footer group | Destination | Content / publication condition |
+| Footer area | Destination / content | Publication condition |
 |---|---|---|
-| Explore TGCV | Principal section links and **Contact** | Contact remains in the planned navigation/footer and Home invitation. Do not imply that its deferred page or communication channel is live. |
-| Legal | **Terms of Use** | Site-use conditions, scope and responsibilities; draft only until reviewed against the actual site and services. |
-| Legal | **Privacy Policy** | Actual data controller/contact details, purposes, legal bases, recipients/processors, retention and rights, as applicable; do not invent details. |
-| Legal | **Cookie Policy** | Actual cookies/trackers and consent behaviour, based on a verified technical audit; do not publish generic claims about cookies. |
-| Open Research & Software | **Research Content License** | Explains which original research/editorial assets carry which licence, with asset-level exclusions and third-party rights. |
-| Open Research & Software | **Software Licenses** | Lists the licence selected for each demonstrator/playground repository or package, with links to the applicable LICENSE and notices. |
-| Open Research & Software | **Third-Party Licenses & Attributions** | Credits and licence notices for dependencies, datasets, models, images, fonts and other third-party assets. |
+| **TGCV identity / Identidad TGCV** | TGCV logo and concise approved programme descriptor | Use the approved identity and descriptor; do not add a second promotional block or imply an institutional structure that does not exist. |
+| **Discover TGCV / Descubre TGCV** | Five primary destinations and quick **Contact / Contacto** link | Spanish group label is **Descubre TGCV**, not **Explora TGCV**. Contact remains planned; do not imply that its page or monitored communication channel is live. |
+| **Legal** | **Terms of Use / Términos de uso** | Site-use conditions, scope and responsibilities; draft only until reviewed against the actual site and services. |
+| **Legal** | **Privacy Policy / Política de privacidad** | Actual data controller/contact details, purposes, legal bases, recipients/processors, retention and rights, as applicable; do not invent details. |
+| **Legal** | **Cookie Policy / Política de cookies** | Actual cookies/trackers and consent behaviour, based on a verified technical audit; do not publish generic claims about cookies. |
+| **Open Research & Software / Investigación abierta y software** | **Research Content License / Licencia de contenidos de investigación** | Explains which original research/editorial assets carry which licence, with asset-level exclusions and third-party rights. |
+| **Open Research & Software / Investigación abierta y software** | **Software Licenses / Licencias de software** | Lists the licence selected for each demonstrator/playground repository or package, with links to the applicable LICENSE and notices. |
+| **Open Research & Software / Investigación abierta y software** | **Third-Party Licenses & Attributions / Licencias y atribuciones de terceros** | Credits and licence notices for dependencies, datasets, models, images, fonts and other third-party assets. |
+
+**Visual composition:** four areas; on desktop, four columns with the TGCV identity area wider than the three link areas; on mobile, stack the areas vertically. Use restrained styling, a subtle background distinction and clear links. Do not add decorative icons or social links for channels that have not been established.
 
 The Spanish site may translate generic group descriptions and policy explanations, but must preserve approved proper names and official licence names. The footer should not label a candidate or draft licence as active.
 
@@ -1006,7 +1009,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 **Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.9; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
-The new Home is shorter and more executive than the former specification. It contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global footer. The opportunity-area block includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
+The new Home is shorter and more executive than the former specification. It contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
 
@@ -1071,3 +1074,9 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 ### v5.8 — 2026-12-03
 - Synchronises the active Home Experience reference to v2.9.
 - Records **Descubre TGCV / Discover TGCV** as the heading for the five Home destination invitations, avoiding duplication with the **Explora / Explore** navigation label.
+
+
+### v5.9 — 2026-12-03
+- Synchronises the active Home Experience reference to v3.0 and Information Architecture to v4.9.
+- Adopts the four-area global footer: TGCV identity; **Descubre TGCV / Discover TGCV**; Legal; and **Investigación abierta y software / Open Research & Software**.
+- Records the approved responsive composition and preserves all legal, licensing, third-party-rights and monitored-Contact publication gates. Home Copy v2.13 remains unchanged.
