@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.3  
+**Version:** 3.8  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -227,7 +227,15 @@ The desktop composition is the current design-review baseline. It is a visual di
 7. **Footer:** four areas/columns, with the TGCV identity area somewhat wider than the three link areas. Retain the restrained treatment and approved publication gates.
 
 **Responsive intention**
-The desktop composition is not to be compressed mechanically for mobile. Mobile must preserve the same hierarchy and narrative while reflowing to one readable column where appropriate, avoiding horizontal scrolling and retaining usable spacing, type sizes and interaction targets. Detailed mobile composition remains the next design-review stage after the desktop direction is closed.
+The desktop composition is not to be compressed mechanically for mobile. Mobile must preserve the same hierarchy and narrative while reflowing to one readable column where appropriate, avoiding horizontal scrolling and retaining usable spacing, type sizes and interaction targets. The mobile review is recorded block by block; approval of a mobile block closes its responsive direction without implying implementation.
+
+**Approved mobile Hero composition (2026-12-03)**
+- Use a single-column composition with the Hero content centred on the mobile viewport. Centre the TGCV logo/brand mark, curiosity-building question, headline, supporting copy and primary action.
+- Preserve the approved order and exact bilingual copy: question, headline, supporting explanation and **Explora / Explore** action. Do not add the working tagline as a fourth Hero message or repeat the expanded programme name as a separate Hero text line.
+- Preserve the typographic hierarchy: the question is legible but subordinate; the headline is the strongest message; the supporting copy is quieter and constrained to a comfortable reading measure; the primary action is clearly visible and easy to reach.
+- Do not reduce type sizes or compress spacing merely to force the entire Hero into the first viewport. The supporting copy may continue below the fold on shorter screens when needed. Legibility and hierarchy take priority over fitting every element above the fold.
+- Use natural line wrapping and comfortable side margins. Avoid horizontal overflow, decorative illustration, extra slogans and competing actions.
+- This is a mobile-specific alignment decision. The approved desktop Hero remains left-aligned; the shared TGCV identity, content and message hierarchy remain consistent across breakpoints.
 
 **Astro template handoff**
 The intended implementation is **one Astro project**, not two separate websites or independently maintained front ends. Within that project, use one shared TGCV design system and two presentation families: **AstroWind-based discovery pages** for Home and the five concise action-oriented landing pages; and **Starlight-based in-depth pages** for long-form detail, research, concepts, guides, publications and laboratory usage. AstroWind and Starlight are presentation foundations integrated into the same site, not separate identities or separate products. The Experience specification defines the desired visitor experience; it does not require rebuilding either foundation from scratch.
@@ -374,3 +382,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Makes the implementation architecture explicit: one Astro project, one shared TGCV design system and two presentation families—AstroWind-based discovery pages and Starlight-based in-depth pages.
 - Clarifies that AstroWind and Starlight are integrated presentation foundations, not separate websites, identities or independently maintained front ends.
 - Defines the shared design-system scope across identity, typography, colour tokens, navigation/routes, spacing, responsive rules, accessibility conventions, reusable components and global footer. No production implementation is implied.
+
+
+### v3.8 — 2026-12-03
+- Closes the mobile Hero composition: one centred column, including the logo, question, headline, supporting copy and primary action.
+- Preserves the approved bilingual wording and hierarchy; allows supporting copy to continue below the first viewport rather than shrinking typography to force-fit the Hero.
+- Keeps the desktop Hero left-aligned and makes no claim that the responsive design has been implemented.
