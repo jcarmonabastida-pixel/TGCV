@@ -72,6 +72,9 @@ def require_authorization(repository,root,issuer,provenance,maximum_wall_seconds
 
 def run_confirmatory(output,root,issuer,provenance,maximum_wall_seconds):
     require_authorization(Path(__file__).parent,root,issuer,provenance,maximum_wall_seconds)
+    import os
+    from c10s_direct_zt_confirmatory_authorization import consume_authorization
+    consume_authorization(os.environ,provenance["commit"])
     return _supervise_candidate(output,root,issuer,provenance,maximum_wall_seconds)
 
 def main(argv):
