@@ -782,3 +782,60 @@ This commit implements and tests ledger derivation; it does not yet create a new
 No assignment draws, potential outcomes, observations or calibration records were generated. The migration job and calibration job were both skipped on push. Dispatch eligibility remains `BLOCKED`; the 74-cell plan, 7,400-record ceiling and nine historical identities are unchanged.
 
 **Next operation:** implement the one-to-one recovery adapter that imports the migration manifest, nine derivative checkpoints and derivative budget ledger into the exact-commit primary/replay workflow. Keep ordinary same-commit benchmark resume validation distinct; do not enable the current assignment-generating benchmark path.
+
+
+## 3N. Non-executing migration recovery adapter — implementation validated
+
+**Adapter commit:** 6974dddb18dc99ca787e3d757e8c666be26f601b  
+**Migration workflow push validation:** run 47034384928 — success; 11 isolated tests passed. Migration execution job: skipped.  
+**Exact-commit read-only preflight:** run 47034385040 — success; 75 contract tests passed. Calibration execution job: skipped.  
+**Preflight artifact:** 15684856969  
+**Artifact ZIP SHA-256:** 048cf491345a444af4ff18fff5972f842b441529c4bfe4b2d877dc277625d514  
+**Preflight audit SHA-256:** 3c01bf0612ea8dc60fb82dce643de243905ecf5dff3b469a945a9b83b0685e1a  
+**Source-closure SHA-256:** 3786ffafbf8cbf76c6d8d7fbd4dedec6d0c6d9f0e8775490d4cb9e1817fb0d9f
+
+### Adapter behavior
+
+New module: 03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_checkpoint_recovery.py.
+
+The adapter is separate from the calibration runner and performs no experiment execution. It validates, before writing any recovery files:
+
+- migration manifest schema, self-digest and externally supplied expected manifest digest;
+- migration run ID, branch, exact commit and workflow path;
+- exact target source-closure, audit, frozen plan and root-seed bindings;
+- all-false migration side-effect flags and exact 9/7,391 accounting;
+- exact nine derivative checkpoint paths, unique assignment identities, file hashes, checkpoint self-digests, target identity and unchanged row-payload digests;
+- derivative budget-ledger file/self-digests, target identity, 9,900-second maximum and preserved 3,043.131721383-second historical elapsed time/provenance.
+
+Only after all nine checkpoints and the ledger have passed validation does it copy them to the primary recovery paths. It refuses path traversal, destination collisions and overwriting existing recovery data. Its result report explicitly records zero new assignments, potential outcomes and observations.
+
+The isolated test suite now has 11 passing tests, including a complete synthetic nine-checkpoint import and ledger import. The first adapter fixture exposed an escaped-newline serialization error; the fixture was corrected and the final exact-commit run passed. No migration artifact was regenerated or dispatched.
+
+### Current gate state
+
+The exact-commit preflight remains structurally PASS, with dispatch eligibility BLOCKED:
+
+| DEC-C10-106 §6 condition | Status |
+|---|---|
+| 1. DGP source fidelity | PASS |
+| 2. Population and support | PASS |
+| 3. Statistical operating criteria | PASS |
+| 4. Scenario selection | PASS |
+| 5. Replication and seeds | PARTIAL |
+| 6. Measurement | PASS |
+| 7. Resource budget | BLOCKED |
+| 8. Workflow identity | PARTIAL |
+| 9. Read-only audit | PARTIAL |
+
+The adapter is validated in isolation but is not yet wired into the calibration workflow. The calibration runner's benchmark continuation still rejects the nine existing replicate-00000 checkpoints, and the benchmark accounting still needs the 9 historical + 10 new pilot identity model. Those are the next implementation tasks; they must remain separate from any dispatch.
+
+recovery_adapter = IMPLEMENTED_AND_UNIT_TESTED
+recovery_adapter_tests = 11/11_PASS
+derivative_budget_ledger = IMPLEMENTED_AND_UNIT_TESTED
+migration_dispatch = SKIPPED
+calibration_dispatch = SKIPPED
+historical_records = 9_OF_7400
+remaining_before_new_pilot_records = 7391
+dispatch_eligibility = BLOCKED
+
+**Next operation:** integrate the adapter into the research-branch calibration workflow and update benchmark continuation/accounting so that it preserves the nine recovered rows and, only after all §6 gates are PASS and the existing explicit authorization is dispatched, adds ten distinct pilot identities. Do not execute that benchmark while the resource-gate circularity remains unresolved.
