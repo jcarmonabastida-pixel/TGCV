@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.9  
+**Version:** 3.10  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -111,7 +111,7 @@ Visual direction: use the approved TGCV logo as the sole brand identifier in the
 
 ### 5.2 Why TGCV?
 
-**Visual composition:** treat this as a quiet editorial text block, not a set of cards or a corporate feature panel. Retain the section label **“Why TGCV?” / “¿Por qué TGCV?”** and add the approved framing question immediately beneath it as a clear editorial subheading: **“¿Por qué necesitamos otra perspectiva?” / “Why do we need another perspective?”**. Preserve the three approved paragraphs from Home Copy v2.13 in their existing order. Give the framing question clear but subordinate emphasis, and give the first paragraph stronger typographic emphasis as the core idea; set the second and third paragraphs in a calmer, supporting text style. On desktop, keep the heading and text left-aligned in a contained column (approximately two-thirds of the available content width), surrounded by generous whitespace. On mobile, centre the section label, framing question and all three paragraphs in one readable column, with comfortable line length and generous spacing; do not use a side-by-side layout or horizontal scrolling. Do not add icons, decorative diagrams or buttons. The following four-concept section naturally continues the page. The block should be quickly scannable and understandable in roughly ten seconds.
+**Visual composition:** treat this as a quiet editorial text block, not a set of cards or a corporate feature panel. Use the section label **“Why TGCV?” / “¿Por qué TGCV?”** followed directly by the three approved paragraphs from Home Copy v2.13 in their existing order; do not add a framing question or another subheading. Give the first paragraph stronger typographic emphasis as the core idea; set the second and third paragraphs in a calmer, supporting text style. On desktop, keep the heading and text left-aligned in a contained column (approximately two-thirds of the available content width), surrounded by generous whitespace. On mobile, centre the section label and all three paragraphs in one readable column, with comfortable line length and generous spacing; do not use a side-by-side layout or horizontal scrolling. Do not add icons, decorative diagrams or buttons. The following four-concept section naturally continues the page. The block should be quickly scannable and understandable in roughly ten seconds.
 
 This is a presentation decision only. Do not rewrite, shorten or expand the approved bilingual wording in Home Copy v2.13.
 
@@ -391,6 +391,10 @@ This is the active Home Experience specification v3.2, aligned with Information 
 
 
 ### v3.9 — 2026-12-03
-- Adds the approved bilingual framing question **“¿Por qué necesitamos otra perspectiva?” / “Why do we need another perspective?”** beneath the existing “Why TGCV?” section label, without changing the three approved body paragraphs.
-- Closes the mobile composition for this block: centred section label, framing question and three paragraphs in one readable column; the first paragraph retains stronger emphasis and the other two remain supporting text.
-- Keeps the desktop composition left-aligned and editorial, with a contained reading width and generous whitespace; this is a design decision, not an implementation claim.
+- Adds the proposed bilingual framing question beneath the existing “Why TGCV?” section label and records the associated mobile composition for review.
+
+
+### v3.10 — 2026-12-03
+- Records the decision to retain Variant A: the “Why TGCV? / ¿Por qué TGCV?” section label is followed directly by the original three approved paragraphs, with no added framing question or subheading.
+- Confirms the mobile composition as a centred single column for the section label and three paragraphs; the first paragraph retains stronger emphasis and the other two remain supporting text.
+- Keeps the desktop composition left-aligned and editorial, with a contained reading width and generous whitespace. This is a design decision, not an implementation claim.
