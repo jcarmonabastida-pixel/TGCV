@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.9  
+**Versión:** 3.0  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1390,6 +1390,10 @@ The overall rhythm is intentional: open editorial text → soft borderless conce
 
 This decision approves the visual direction only. It does not imply implementation, publication readiness or a final pixel-level specification. The five destination invitations and footer remain subject to their own mobile review.
 
+### 27.9 Responsive Home direction — five destination invitations (2026-12-03)
+
+The approved mobile composition for **Descubre TGCV / Discover TGCV** is a single column of five equal-weight destination invitations, separated by vertical whitespace only. Do not use horizontal rules, card surfaces, individual backgrounds, borders or shadows between the blocks. Emphasise each destination name, place its concise approved description beneath it, and present the call to action as a discreet text link—not as a button or button-like control. Keep the treatment visually distinct from the fine-rule opportunity-area blocks: these are navigable invitations, not a second taxonomy or menu. Preserve the approved bilingual copy and link labels. This is a visual/responsive design decision only; it does not imply implementation.
+
 ### v2.8 — 2026-12-03
 - Approves the mobile Home synthetic-demonstrator sequence and simultaneous vertically stacked Before/After comparison.
 - Keeps the predefined intervention visible and prohibits unsupported experimental details or invented results.
@@ -1401,3 +1405,8 @@ This decision approves the visual direction only. It does not imply implementati
 - Approves a coherent visual language for the first five Home blocks: open editorial Hero and Why TGCV sections, soft borderless concept cards, a subtly differentiated synthetic-demonstrator surface and fine-rule opportunity-area blocks.
 - Confirms that desktop and mobile share the same visual language, with responsive reflow rather than unrelated component treatments.
 - Synchronises the active references to Home Experience v3.13, Information Architecture v6.2 and Content Blueprint v7.3; destination invitations and footer remain open for mobile review.
+
+### v3.0 — 2026-12-03
+- Approves the mobile composition of **Descubre TGCV / Discover TGCV**: five equal-weight invitations in one column, separated by whitespace only, with no rules or card-like containers.
+- Specifies discreet text-link CTAs rather than buttons and distinguishes this treatment from the fine-rule opportunity-area blocks.
+- Synchronises active references to Home Experience v3.14, Information Architecture v6.3 and Content Blueprint v7.4; the footer remains open for mobile review. No implementation is implied.
