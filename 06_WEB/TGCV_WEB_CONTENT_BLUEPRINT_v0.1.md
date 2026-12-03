@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 6.1
+**Version:** 6.2
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v2.2; Information Architecture v5.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v2.2; Information Architecture v5.2. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1009,7 +1009,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 **Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.2; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.13.
 
 
-The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area cards, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
+The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area cards, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area cards with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with the five destinations and quick Contact; Legal; and **Investigación abierta y software / Open Research & Software**. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 card arrangement, soft background and moderate contrast, no icons, illustrations or individual CTAs, and naturally balanced card heights without forcing identical dimensions or line counts. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
 
 The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
 
@@ -1079,7 +1079,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.2, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. Mobile composition is a separate review step and is not considered closed by the desktop specification.
+The Home desktop composition and design-to-template principles are specified in Home Experience v3.3, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, balanced card groups, a visually prominent synthetic demonstrator and a four-area footer. The fifth block's five opportunity cards use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. Mobile composition is a separate review step and is not considered closed by the desktop specification.
 
 **Template allocation and continuity:**
 - Astrowind is the common base for Home and the five concise landing pages.
@@ -1105,3 +1105,9 @@ These are design and content-planning decisions only. They do not authorise impl
 - Records Astrowind for Home and the five concise landing pages, Astrolight for long-form detail pages, and the shared visual identity/component principles across both.
 - Records progressive synthetic-demonstrator reveal as the preferred direction, with fidelity and proportional complexity as constraints and a static sequence as an acceptable fallback.
 - Home Copy v2.13 remains unchanged; no implementation, scientific result or publication readiness is implied.
+
+
+### v6.2 — 2026-12-03
+- Synchronises the active Home Experience reference to v3.3 and Information Architecture to v5.2.
+- Records the approved desktop composition for the five opportunity areas: balanced 3 + 2 cards of equal weight, soft background/moderate contrast, no icons, illustrations or individual CTAs, and natural card-height balance.
+- Retains the guided synthetic-demonstrator direction and its traceability, fidelity, readiness and proportional-complexity safeguards. Home Copy v2.13 remains unchanged; no implementation or publication readiness is implied.
