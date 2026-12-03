@@ -1,0 +1,49 @@
+"""Candidate orchestration, not a dispatch entry point."""
+from pathlib import Path
+from time import monotonic
+from c10s_direct_zt_confirmatory_inventory import world_inventory, validate_inventory
+from c10s_direct_zt_confirmatory_runner_contract import aggregate_complete_inventory
+from c10s_direct_zt_confirmatory_persistence import CleanPhase, verify_exact_replay
+from c10s_direct_zt_calibration_checkpoint import RunBudgetLedger
+
+def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_rows):
+    """Dependency-injected orchestration for technical fixture testing only."""
+    validate_inventory()
+    worlds=world_inventory()
+    expected=tuple(a for w in worlds for a in w.assignment_ids)
+    output=Path(output)
+    output.mkdir(parents=True,exist_ok=False)
+    started=monotonic()
+    ledger=RunBudgetLedger(output/"budget-ledger.json",
+        source_closure_sha256=provenance["source_closure_sha256"],
+        audit_sha256=provenance["audit_sha256"],
+        seed_commitment=provenance["root_seed_commitment_sha256"],
+        maximum_wall_seconds=maximum_wall_seconds)
+    def budget():
+        elapsed=monotonic()-started
+        if elapsed>=maximum_wall_seconds:
+            raise TimeoutError("cumulative phase budget exhausted")
+        ledger.save(elapsed)
+    for name in ("primary","replay"):
+        budget()
+        phase=CleanPhase(output/name,expected,provenance)
+        rows=[]
+        for w in worlds:
+            budget()
+            for row,evidence in world_rows(w):
+                budget()
+                phase.append(row,evidence)
+                rows.append(row)
+                budget()
+            print(f"{name}: {phase.count}/{len(expected)} records",flush=True)
+        summaries=aggregate_complete_inventory(rows)
+        if any("estimate" not in s for s in summaries):
+            raise RuntimeError("phase identification or measurement gate failed")
+        phase.finish(summaries)
+        budget()
+    digest=verify_exact_replay(output/"primary",output/"replay")
+    budget()
+    return digest
+
+def run_confirmatory(*args,**kwargs):
+    raise PermissionError("No confirmatory execution authorization or dispatch gate")
