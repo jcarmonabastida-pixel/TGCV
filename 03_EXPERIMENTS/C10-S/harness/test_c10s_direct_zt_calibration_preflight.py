@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from c10s_direct_zt_calibration_preflight import build_pre_dispatch_audit
+from c10s_direct_zt_calibration_preflight import (\n    build_pre_dispatch_audit, verify_calibration_dispatch_eligibility,\n)
 
 
 class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
@@ -21,6 +21,17 @@ class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
             all(row["checks"].values()) for row in result["population_audits"]
         ))
         self.assertTrue(result["seed_domains_unique"])
+        self.assertEqual(result["dispatch_eligibility"], "BLOCKED")
+        self.assertEqual(result["dispatch_gate_status"]["1_dgp_source_fidelity"], "PASS")
+        self.assertEqual(result["dispatch_gate_status"]["2_population_and_support"], "PASS")
+        self.assertEqual(result["dispatch_gate_status"]["7_resource_budget"], "BLOCKED")
+        self.assertTrue(all(
+            result["dispatch_gate_status"][key] == "PASS"
+            for key in ("1_dgp_source_fidelity", "2_population_and_support")
+        ))
+        with self.assertRaises(PermissionError):
+            verify_calibration_dispatch_eligibility(result)
+
         self.assertFalse(result["potential_outcomes_generated"])
         self.assertFalse(result["assignment_draws_generated"])
         self.assertFalse(result["confirmatory_execution_authorized"])
