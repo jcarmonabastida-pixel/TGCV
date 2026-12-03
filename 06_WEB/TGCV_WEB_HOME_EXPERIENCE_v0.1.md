@@ -368,4 +368,4 @@ This is the active Home Experience specification v3.2, aligned with Information 
 
 
 ### v3.6 — 2026-12-03
-- Corrects the detail-page framework name from **Astrolight** to **Starlight** throughout this specification. The intended architecture remains one Astro project with AstroWind-based discovery pages and Starlight-based long-form pages, sharing TGCV identity and components; no design or implementation decision is otherwise changed.
+- Standardises the detail-page framework name as **Starlight** throughout this specification. The intended architecture remains one Astro project with AstroWind-based discovery pages and Starlight-based long-form pages, sharing TGCV identity and components; no design or implementation decision is otherwise changed.
