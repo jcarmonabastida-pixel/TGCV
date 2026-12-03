@@ -119,7 +119,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
         and "workflow_dispatch:" in workflow_text
         and "confirm_calibration" in workflow_text
         and "expected_source_commit" in workflow_text
-        and "expected_plan_sha256" in workflow_text
+        and re.search(r"expected_plan_sha256:\\s*\\n\\s+description:.*\\n\\s+required: true", workflow_text) is not None
+        and 'test -n "$EXPECTED_PLAN_SHA256"' in workflow_text
         and declared_jobs == ["clean-calibration"]
         and "benchmark" not in workflow_text.lower()
         and "migration" not in workflow_text.lower()
