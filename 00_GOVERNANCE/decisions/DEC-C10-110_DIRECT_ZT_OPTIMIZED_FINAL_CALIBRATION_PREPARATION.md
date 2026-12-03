@@ -3,7 +3,7 @@
 **Decision ID:** DEC-C10-110  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** DRAFT — NOT ACCEPTED / NOT AUTHORIZED  
+**Status:** DRAFT — READY FOR EXPLICIT USER REVIEW / NOT ACCEPTED / NOT AUTHORIZED  
 **Authority:** Preparatory governance record only. No scientific execution authorization is granted by this document.
 
 ## 1. Purpose
@@ -58,34 +58,38 @@ The following identities are known and are evidence for preparation only:
 | Item | Current identity |
 |---|---|
 | Optimization implementation commit | `974df950d3fc79d90457e7ea28547f3d29bdfd68` |
-| Research branch head | `219f88ee31d4f1aab77c23b88eb8c40f11ef0f50` |
+| Exact candidate commit / research branch head | `aaa0de4ad4c5bdad009ae92d3b718e142414a376` |
 | Calibration workflow path | `.github/workflows/c10-s-direct-zt-calibration.yml` |
-| Workflow blob SHA at the research branch head | `c28fdbd07c8c45fce3385ff0f49c3a827996bf7a` |
-| Latest read-only validation run | `47112569962` |
-| Latest read-only artifact ID | `15722112400` |
-| Latest read-only artifact SHA-256 | `0cde812fa536c2429ad5d35c7bc090ad8cc865061d7c3bdefdd3858b40a39de6` |
+| Workflow Git blob SHA | `099093f572ae45e0ffb6954e8b6d5b1bb8a1aef6` |
+| Workflow file SHA-256 bound by preflight | `2752097c9ad93dff8007ccde5a712b4960b735ea26ab85dcdcd1b1226078a475` |
+| Frozen plan SHA-256 | `bf3da6b1b528adfc2d1ee0dd4ad7700347726c5f1a3e7af3dcbff650faad88fd` |
+| Complete source closure SHA-256 | `cad370c29467f642beac26a65bf8f3ef1613aac0f000de78ad18821fab648a50` |
+| Exact-candidate read-only validation run | `47115138167` |
+| Exact-candidate preflight artifact ID | `15726925181` |
+| Artifact ZIP SHA-256 | `1d94284b45af1d136dffeaba401f638feb5812cc8ad9e63a21163343a64fb36e` |
+| Contained audit SHA-256 | `db7a1b06da1222bcd87c36352e52d00bfa1c1659534e3e60b6b090b47f7d8968` |
 
-The exact clean plan digest has **not yet been extracted and verified** from the latest preflight artifact. It must not be guessed or copied from an earlier candidate. The workflow currently retains DEC-C10-108 in its dispatch description and job name; those labels must be reconciled to this decision before final acceptance if this draft proceeds.
+The exact clean plan digest and source identities have now been extracted from the preflight artifact generated against the exact candidate commit. The workflow's stale DEC-C10-108 labels have been removed. The Git blob SHA and content SHA-256 are both recorded because they identify different representations of the workflow file.
 
-Before any decision can be accepted, the exact final candidate must be frozen and the following must be pinned from a fresh read-only preflight against that exact candidate:
+The exact-candidate read-only preflight recorded the following:
 
-1. research branch head commit and complete source closure;
-2. workflow file blob SHA-256 and Git blob identity;
-3. frozen plan SHA-256;
-4. read-only preflight run ID and artifact ID / SHA-256;
-5. 7,400 unique assignment identities and 7,400 unique seed commitments;
-6. zero imported historical records;
-7. all nine amended DEC-C10-106 §6 gates PASS;
-8. no assignment draws or potential outcomes generated during preflight;
-9. equivalence and execution-contract test suite PASS.
+1. Exact candidate commit: `aaa0de4ad4c5bdad009ae92d3b718e142414a376`; complete source closure SHA-256: `cad370c29467f642beac26a65bf8f3ef1613aac0f000de78ad18821fab648a50`.
+2. Workflow Git blob SHA: `099093f572ae45e0ffb6954e8b6d5b1bb8a1aef6`; workflow content SHA-256: `2752097c9ad93dff8007ccde5a712b4960b735ea26ab85dcdcd1b1226078a475`.
+3. Frozen plan SHA-256: `bf3da6b1b528adfc2d1ee0dd4ad7700347726c5f1a3e7af3dcbff650faad88fd`.
+4. Read-only run `47115138167`; artifact ID `15726925181`; ZIP SHA-256 `1d94284b45af1d136dffeaba401f638feb5812cc8ad9e63a21163343a64fb36e`; contained audit SHA-256 `db7a1b06da1222bcd87c36352e52d00bfa1c1659534e3e60b6b090b47f7d8968`.
+5. 7,400 unique assignment identities and 7,400 unique assignment seed commitments; their inventory SHA-256 values are `c187337af197a5cd6016f8c1d2c4e29afa013b7eeecdc5a213e5702ff2293969` and `1fccc7fbc787cbb64364f4e6677c608a777edca6e39d7c0d2459853907fb4dfa` respectively.
+6. Historical records imported: `0`; benchmark/pilot records generated: `0`.
+7. All nine amended DEC-C10-106 §6 gates: PASS.
+8. Assignment draws generated: `false`; potential outcomes generated: `false`; confirmatory execution authorized: `false`.
+9. Optimized-source equivalence and execution-contract tests: PASS; workflow read-only stop: PASS.
 
-A preflight PASS is technical readiness evidence only; it is not execution authorization.
+This is exact-candidate technical readiness evidence only; it is not execution authorization.
 
 ## 6. Resource and observability conditions proposed
 
 The workflow currently specifies one serial job, a 360-minute job timeout, a cumulative primary-plus-replay budget of 360 minutes, a 7 GB process memory ceiling, and durable per-replicate checkpoints.
 
-These limits must be re-evaluated against the optimized candidate before final acceptance. In particular, the decision must state unambiguously whether the 360-minute cumulative cap is retained or replaced by a justified alternative. No cap may be silently removed or exceeded by workflow behavior.
+The exact-candidate preflight independently verified these controls as Gate 7 PASS. DEC-C10-110 therefore proposes retaining—not removing or expanding—the existing resource envelope: one serial job, 360-minute job/workflow ceiling, 360-minute cumulative primary-plus-replay ledger, 7 GB process address-space ceiling, and durable atomic checkpoints every five replicates. The workflow and plan both declare the same limits. No benchmark prerequisite is introduced. If the run is incomplete or exceeds any limit, it is PARTIAL / INDETERMINATE and cannot be resumed or retried.
 
 The final workflow must preserve phase-level progress events for shared preparation, trajectory generation, deployment, EventHistory, V_CONT truth, and attribution. Logs and checkpoints must make it possible to distinguish a slow first shared preparation at N=11,808 from scenario-specific downstream bottlenecks.
 
@@ -109,7 +113,7 @@ Any incomplete, interrupted, or over-budget run must be recorded as PARTIAL / IN
 
 ## 8. Required next governance action
 
-This draft must be reconciled with the canonical decision history and the current bootstrap routing. Once the final workflow, plan, exact preflight pins, and resource envelope are verified, a revised decision may be presented for explicit user approval.
+This draft must be reconciled with the canonical decision history and the current bootstrap routing. The exact candidate, workflow, plan, preflight artifact, nine gates, test suite, and resource envelope are now pinned and verified. DEC-C10-110 is ready to be used as the basis for a separate final authorization decision, but it remains non-authorizing until the user expressly approves that decision and it is recorded as ACCEPTED.
 
 Until then, the operative state is:
 
