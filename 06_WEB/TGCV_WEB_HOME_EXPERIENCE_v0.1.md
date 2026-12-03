@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.25  
+**Version:** 3.26  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.3); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.4)  
@@ -103,7 +103,7 @@ The Hero has three communicative layers and one primary action, in this order:
 3. **Supporting copy — explanation:** retain the current approved bilingual sentence identifying TGCV as a programme of applied research and innovation exploring how to expand what a system can do and how those new possibilities may contribute to value construction.
 4. **Primary action:** “Explora” / “Explore”.
 
-The question, headline and supporting copy have distinct roles. Preserve the current approved wording in Home Copy v2.14; this specification changes its presentation hierarchy, not the approved copy itself.
+The question, headline and supporting copy have distinct roles. Preserve the current approved wording in Home Copy v2.15; this specification changes its presentation hierarchy, not the approved copy itself.
 
 **Do not display the working tagline as a fourth, independent message in the Hero.** It may remain available as a wider identity line for other appropriate site elements, but it is not part of the Hero composition. This decision does not approve or require a new tagline placement elsewhere.
 
@@ -113,9 +113,9 @@ Visual direction: use the approved TGCV logo as the sole brand identifier in the
 
 ### 5.2 Why TGCV?
 
-**Visual composition:** treat this as a quiet editorial text block, not a set of cards or a corporate feature panel. Use the section label **“Why TGCV?” / “¿Por qué TGCV?”** followed directly by the three approved paragraphs from Home Copy v2.14 in their existing order; do not add a framing question or another subheading. Give the first paragraph stronger typographic emphasis as the core idea; set the second and third paragraphs in a calmer, supporting text style. On desktop, keep the heading and text left-aligned in a contained column (approximately two-thirds of the available content width), surrounded by generous whitespace. On mobile, centre the section label and all three paragraphs in one readable column, with comfortable line length and generous spacing; do not use a side-by-side layout or horizontal scrolling. Do not add icons, decorative diagrams or buttons. The following four-concept section naturally continues the page. The block should be quickly scannable and understandable in roughly ten seconds.
+**Visual composition:** treat this as a quiet editorial text block, not a set of cards or a corporate feature panel. Use the section label **“Why TGCV?” / “¿Por qué TGCV?”** followed directly by the three approved paragraphs from Home Copy v2.15 in their existing order; do not add a framing question or another subheading. Give the first paragraph stronger typographic emphasis as the core idea; set the second and third paragraphs in a calmer, supporting text style. On desktop, keep the heading and text left-aligned in a contained column (approximately two-thirds of the available content width), surrounded by generous whitespace. On mobile, centre the section label and all three paragraphs in one readable column, with comfortable line length and generous spacing; do not use a side-by-side layout or horizontal scrolling. Do not add icons, decorative diagrams or buttons. The following four-concept section naturally continues the page. The block should be quickly scannable and understandable in roughly ten seconds.
 
-This is a presentation decision only. Do not rewrite, shorten or expand the approved bilingual wording in Home Copy v2.14.
+This is a presentation decision only. Do not rewrite, shorten or expand the approved bilingual wording in Home Copy v2.15.
 
 This section must answer three questions concisely:
 
@@ -224,6 +224,15 @@ The Home should feel like one coherent journey with three broad moments. These m
 The three moments should be distinguishable through hierarchy, spacing and transitions, not through heavy decorative devices or artificial visual containers. The experiment is the experiential centre of the page, but must not visually imply that accessibility alone guarantees execution, favourable outcomes or value.
 
 
+
+### 6.4 Synthetic demonstrator → opportunity areas — approved responsive transition (2026-12-03)
+
+After the synthetic demonstrator, allow generous but controlled vertical whitespace before the **Opportunity areas / Ámbitos para descubrir oportunidades** section. The demonstrator's subtly differentiated principal surface ends with the demonstrator; it must not extend into or visually merge with the opportunity-area blocks. Do not add a transition sentence, decorative divider, illustration or other bridge. Begin the next section with its approved heading and introductory sentence, followed by the five independent editorial blocks. On desktop retain the balanced 3 + 2 arrangement; on mobile retain one column, with a fine, low-contrast rule above every block including the first. Keep the non-exclusivity clarification below the fifth block as a quieter, separate note. This change of visual treatment marks the shift from observing one bounded synthetic experiment to considering broader exploratory fields; it does not imply that the five areas are experimental findings or validated applications.
+
+### 6.5 Opportunity areas → «Descubre TGCV» — approved responsive transition (2026-12-03)
+
+After the non-exclusivity clarification below the fifth opportunity-area block, use generous but controlled vertical whitespace before **«Descubre TGCV» / “Discover TGCV”**. Do not add a concluding sentence, decorative divider, background band, card, illustration or other transition device. The opportunity-area blocks retain their fine-rule editorial treatment; the five destination invitations begin as a distinct, open editorial group with no rules, cards, backgrounds, borders or shadows between them. On desktop retain the balanced 3 + 2 arrangement; on mobile stack the five invitations in one column, separated by vertical whitespace only. Keep the five destinations at equal visual weight, with the approved name, concise invitation and discreet text link. This transition marks the shift from exploratory fields to practical next steps without presenting the five destinations as a classification or a second navigation bar.
+
 ## 6.2 Desktop composition and design-to-template direction
 
 The desktop composition is the current design-review baseline. It is a visual direction to be refined, not a finished pixel specification or an implementation claim.
@@ -239,7 +248,7 @@ The desktop composition is the current design-review baseline. It is a visual di
 1. **Hero:** typographic and logo-led; no decorative illustration. The question is subordinate to the headline, supporting copy has a contained measure, and the Explore action is immediately visible.
 2. **Why TGCV?:** one contained editorial column, approximately two-thirds of the available content width, with the first paragraph receiving stronger typographic emphasis. No cards or decorative media.
 3. **Four concepts:** four equal-weight editorial groupings on a very soft, lightly tinted neutral surface distinct from the white/page background; no white card fills, visible borders, pronounced shadows or icons. Use a balanced grid appropriate to the available width, without elevating Transformational Intelligence.
-4. **Synthetic demonstrator:** the principal experiential visual moment. Use a progressive reveal to move from the initial system and accessible transformations, through the predefined condition change, to the resulting accessibility comparison. A before/after state must remain understandable at a glance. The progression may be implemented as a short animation or a simple guided reveal only if it faithfully represents the completed, traceable experiment. Do not build a bespoke simulation engine or add arbitrary controls merely to create motion. If that would add disproportionate complexity, use a well-designed static sequence or paired states. Fidelity and clarity take priority over animation.
+4. **Synthetic demonstrator:** the principal experiential visual moment. Use the approved before/after comparison as the central visual structure. Show the initial and resulting accessibility states simultaneously and with equal visual weight; on desktop, place them side by side, and on mobile, stack them vertically in the reading flow. Keep the single predefined intervention visible as the link between the states. Do not make the visitor depend on animation, progressive reveal, a hidden toggle or colour alone to understand what changed. A restrained animation may be considered only as a non-essential enhancement after the simultaneous comparison is already clear and only if it faithfully represents the completed, traceable experiment. Do not build a bespoke simulation engine or add arbitrary controls merely to create motion. Fidelity and clarity take priority over animation.
 5. **Opportunity areas:** five independent, equally weighted editorial blocks in the approved three-plus-two (3 + 2) desktop arrangement. Introduce each with a fine, low-contrast horizontal rule; do not use individual card borders or background panels. Keep this block visually lighter than the synthetic demonstrator. Use no icons, illustrations or individual buttons. The layout must not imply ranking or taxonomy.
 6. **Discover TGCV invitations:** five concise destination blocks, also suitable for a three-plus-two arrangement. Keep the treatment distinct from the primary navigation and avoid repeating it as a second menu.
 7. **Footer:** four areas/columns, with the TGCV identity area somewhat wider than the three link areas. Retain the restrained treatment and approved publication gates.
@@ -324,7 +333,7 @@ The Home Experience is ready for bilingual copy development when all of the foll
 1. The page has the seven-block sequence in §4 and remains materially shorter than the archived Home v1.9.
 2. The Hero has a distinct question, headline, supporting explanation and primary action; the tagline is not shown as a fourth independent Hero message.
 3. Why TGCV preserves the approved three-paragraph progression and does not caricature established disciplines or overstate the contribution.
-4. The four ecosystem concepts use four compact cards, with one concise definition each, and remain categorically distinguished.
+4. The four ecosystem concepts use four equal-weight editorial groupings on one shared, softly tinted neutral surface, with one concise definition each; they are not individual cards and remain categorically distinguished.
 5. The synthetic experiment section follows the four-step visitor experience, is visually prominent when ready, and does not simulate unavailable interaction.
 6. The five broad opportunity families use independent editorial blocks with fine-rule separators and remain exploratory; concrete application contexts are reserved for Experimenta.
 7. The five action invitations use short visual destination blocks, approved names and accurate descriptions.
@@ -336,7 +345,7 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v3.2, aligned with Information Architecture v5.1 and Content Blueprint v6.1; Home Copy v2.13 remains unchanged. This version records the approved desktop composition direction and the design-to-template implementation principles. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v3.26, aligned with Information Architecture v7.3, Content Blueprint v8.4 and Web Master Brief v4.1; Home Copy v2.15 is the active bilingual working copy. This version records the approved responsive composition and narrative decisions; it does not imply implementation or publication readiness. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
@@ -344,7 +353,7 @@ This is the active Home Experience specification v3.2, aligned with Information 
 
 **v2.7 change:** gives the synthetic experiment preview greater visual prominence and specifies a guided visitor experience around the experiment's predefined intervention, without implying free parameter variation or arbitrary scenario exploration.
 
-**Next step:** close the desktop composition, then define and review the mobile reflow. After both are approved, map the Experience to the actual Astrowind components and identify only the necessary adaptations or reusable TGCV components. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
+**Next step:** conduct the implementation-readiness handoff by mapping this approved Experience to the actual AstroWind components and identifying only necessary adaptations or reusable TGCV components. Before any implementation or publication, verify the selected template versions, dependencies, bilingual routes, accessibility, responsive behaviour, legal/licensing readiness and the synthetic demonstrator's fidelity and traceability. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
 
 
 ### v2.8 — 2026-12-03
@@ -518,3 +527,11 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 - Confirms the mobile footer's four-area vertical order and the compact rights line separated by a subtle divider.
 - Preserves the existing desktop four-column composition, bilingual group labels, approved descriptor and all legal, licensing and contact-readiness publication gates.
 - Synchronises with Information Architecture v7.3 and Content Blueprint v8.4. This is a design decision only; no implementation or publication readiness is implied.
+
+
+### v3.26 — 2026-12-03
+- Reconciles the synthetic-demonstrator desktop direction with the approved simultaneous Before/After comparison: no essential progressive reveal, hidden toggle or animation dependency; the predefined intervention remains visible.
+- Aligns active references to Home Copy v2.15 and corrects the current status/parent-version statement.
+- Corrects the overall acceptance criterion for the four concepts: shared softly tinted surface with equal-weight editorial groupings, not individual cards.
+- Records the approved responsive transitions from the synthetic demonstrator to opportunity areas and from opportunity areas to **Descubre TGCV / Discover TGCV**, without additional transition copy or decoration.
+- Updates the implementation-readiness next step; no implementation, experiment completion or publication readiness is implied.
