@@ -1,0 +1,13 @@
+name: C10-S Direct-ZT preservation and provenance audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registration-only:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo 'Select research/c10-s-accessibility-value-prototype instead of main.'
+          exit 1
