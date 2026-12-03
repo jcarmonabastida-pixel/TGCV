@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.1  
+**Version:** 8.2  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.1  
@@ -1504,3 +1504,12 @@ Son recursos locales de jerarquía y lectura, no componentes decorativos reutili
 - Añade dos separadores editoriales discretos y acotados a Home: subrayado bajo la segunda pregunta y líneas verticales entre conceptos en disposición paralela.
 - Resuelve la excepción a la regla anterior de no usar separadores internos entre conceptos y define su adaptación móvil.
 - Sincroniza Web Master Brief v5.1, Home Experience v3.35 y Content Blueprint v9.2; no modifica rutas ni navegación.
+
+### 29.12 Cabecera de navegación general (2026-12-03)
+
+Cabecera global compartida por páginas de descubrimiento y contenidos Astro/Starlight. En escritorio, identidad compacta con wordmark continuo TGCV bicolor IBM Plex Sans, separador vertical fino y nombre completo en dos líneas; navegación Explora / Investiga / Aprende / Experimenta / Conecta y selector ES / EN. Aprende conserva su destino principal y un control desplegable independiente, accesible mediante teclado y pulsación (no solo hover), con Fundamentos, Cursos y guías y Lecturas. En móvil se prioriza visualmente el wordmark, manteniendo el nombre completo accesible, selector de idioma y control de menú accesible. Cabecera inicialmente no fija, ligera, sin sombras, CTA promocionales ni decoración. Mantener la identidad completa del Hero hasta revisar la posible redundancia en la composición integral. Los destinos y el cambio efectivo de idioma quedan pendientes de implementación; no simular su funcionamiento ni inventar rutas. Validar adaptación responsive, foco, teclado y legibilidad antes de publicación. Para las llamadas a la acción se conserva el infinitivo y para los nombres de navegación e invitaciones editoriales el imperativo. No modifica copy, arquitectura de destinos ni requisitos de publicación.
+
+Sincronización: Web Master Brief v5.5, Information Architecture v8.2 y Home Experience v3.39.
+
+### v8.2 — 2026-12-03
+- Aprueba composición, comportamiento responsive y accesibilidad de la cabecera global; conserva identidad del Hero hasta revisión integral.
