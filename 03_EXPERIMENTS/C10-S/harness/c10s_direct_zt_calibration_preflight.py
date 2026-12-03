@@ -109,6 +109,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
     ).hexdigest()
     source_closure_sha = digest(tuple(sorted(source_hashes.items())))
     all_checks = []
+    all_assignment_identity_rows = []
+    all_assignment_seed_commitments = []
     for n in design.population_sizes:
         dgp_id = f"PREFLIGHT-N{n:06d}-001"
         native = build_native_direct_zt_experiment_plan(
@@ -223,6 +225,8 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         }
         if not all(checks.values()):
             raise RuntimeError(f"direct-Z_T preflight checks failed for N={n}: {checks}")
+        all_assignment_identity_rows.extend(assignment_identity_rows)
+        all_assignment_seed_commitments.extend(assignment_seed_commitments)
         populations.append({
             "n_units": n, "cluster_count": stats.cluster_count,
             "effective_cluster_count": stats.effective_cluster_count,
@@ -253,6 +257,11 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         })
         all_checks.extend(checks.values())
 
+    if len(all_assignment_identity_rows) != 7400 or len(set(all_assignment_identity_rows)) != 7400:
+        raise RuntimeError("clean calibration assignment identities are not globally unique across all populations")
+    if len(all_assignment_seed_commitments) != 7400 or len(set(all_assignment_seed_commitments)) != 7400:
+        raise RuntimeError("clean calibration assignment seed commitments are not globally unique across all populations")
+
     # Domain separation is checked structurally; actual seed commitments are
     # generated only for their named calibration streams.
     seed_labels = ("R_COMMON", "R_TRAJECTORY", "R_DEPLOYMENT", "R_ASSIGN", "S3")
@@ -279,12 +288,14 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "seed_domains_unique": len(set(seed_commitments.values())) == len(seed_labels),
         "clean_assignment_identity_audit": {
             "assignment_identity_count": sum(row["assignment_identity_count"] for row in populations),
-            "unique_assignment_identity_count": sum(row["assignment_identity_count"] for row in populations),
+            "unique_assignment_identity_count": len(set(all_assignment_identity_rows)),
             "assignment_seed_commitment_count": sum(row["assignment_seed_commitment_count"] for row in populations),
-            "unique_assignment_seed_commitment_count": sum(row["assignment_seed_commitment_count"] for row in populations),
+            "unique_assignment_seed_commitment_count": len(set(all_assignment_seed_commitments)),
             "historical_records_imported": 0,
             "benchmark_pilot_records_generated": 0,
             "primary_replicate_index_range": [0, design.assignment_replicates_per_cell - 1],
+            "assignment_identity_inventory_sha256": digest(tuple(all_assignment_identity_rows)),
+            "assignment_seed_commitment_inventory_sha256": digest(tuple(all_assignment_seed_commitments)),
         },
         "confirmatory_execution_authorized": False,
         "legacy_theta_a_bank_consumed": False,
