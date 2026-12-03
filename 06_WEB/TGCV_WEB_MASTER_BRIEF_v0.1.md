@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.3  
+**Versión:** 5.4  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1736,3 +1736,20 @@ La especificación debe mantenerse sincronizada con **Home Experience v3.37**. E
 - Establece alineación vertical centrada respecto al wordmark y un tratamiento tipográfico discreto, legible y subordinado.
 - Sincroniza la especificación con Home Experience v3.37.
 - No modifica copy, arquitectura ni la composición del resto de Home; no implica implementación.
+
+## 27.28 Home — implementación en dos fases de la experiencia de nuevas posibilidades (2026-12-03)
+
+Se aprueba una implementación en dos fases de la sección de nuevas posibilidades de Home, sin bloquear el desarrollo web por la calibración de C10-S Direct ZT.
+
+- **Fase 1 — estructura editorial y visual local:** implementar el copy vigente, la segunda pregunta y su subrayado editorial aprobado, el componente Astro modular, las superficies y la composición responsive prevista para la comparación antes/después y la intervención. Separar presentación de datos y lógica experimental. Durante el desarrollo local se permite una maqueta estructural claramente identificada como provisional, sin inventar estados, transformaciones, valores, resultados ni controles que aparenten funcionar. La maqueta no es un activo experimental ni una versión publicable del demostrador.
+- **Fase 2 — integración experimental:** incorporar únicamente estados, intervención, diferencias de accesibilidad y explicaciones sustentados por el experimento completado y revisado, con trazabilidad y verificación de fidelidad. La calibración técnica por sí sola no acredita resultados causales. Mantener el objetivo de que el visitante comprenda y experimente la idea central, sin confundir accesibilidad, ejecución, resultados favorables y construcción de valor. El formato definitivo y la interacción quedan sujetos a revisión.
+- **Publicación:** mientras no exista un activo revisado, mantener una alternativa textual concisa o excluir la experiencia visual provisional, sin controles ficticios ni promesas de disponibilidad. Continuar entretanto con las demás secciones de Home.
+
+Se conservan el copy, la jerarquía, las decisiones responsive y los requisitos de evidencia y publicación existentes. Esta decisión no autoriza ejecución científica ni modifica estados de evidencia.
+
+Sincronización: Home Experience v3.38 y Web Master Brief v5.4.
+
+### v5.4 — 2026-12-03
+- Aprueba el desarrollo local de la estructura visual y editorial antes de completar C10-S Direct ZT.
+- Difiere la integración experimental y su publicación hasta disponer de evidencia revisada y trazable.
+- Mantiene las decisiones de diseño y los límites científicos existentes.
