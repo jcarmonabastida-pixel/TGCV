@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 7.8
+**Version:** 7.9
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.4; Information Architecture v6.7. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.5; Information Architecture v6.8. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1213,3 +1213,13 @@ These are design and content-planning decisions only. They do not authorise impl
 - Specifies a restrained link colour that clearly distinguishes CTAs from body text, without button fills, borders, shadows, pill shapes or button-like containers. The treatment is consistent on desktop and mobile.
 - Preserves the exact bilingual visitor-facing wording in Home Copy v2.14; this is a presentation decision only.
 - Synchronises active references to Home Experience v3.18, Information Architecture v6.7 and Web Master Brief v3.4. No implementation is implied.
+
+
+## 20.3 Home Hero — two-colour brand relationship (2026-12-03)
+
+The Home Hero uses the approved headline wording unchanged. Its visual treatment follows the intended two-colour TGCV wordmark: one colour for **TG** and one for **CV**. Apply the **TG** colour to **“Abre nuevas posibilidades.”** and the **CV** colour to **“Construye valor.”**; in English, apply the same mapping to **“Unlock new possibilities.”** and **“Build value.”** respectively. Keep the two statements at equal typographic scale and weight. This is a presentation rule, not a copy revision. Exact hues and palette-wide use remain open for the shared visual-identity definition; no implementation is implied.
+
+### v7.9 — 2026-12-03
+- Adds the two-colour TGCV wordmark relationship to the Home Hero content/presentation contract, mapping each headline sentence to the corresponding **TG** or **CV** colour in both languages.
+- Preserves exact Home Copy v2.14 wording and equal typographic emphasis; exact palette values remain open.
+- Synchronises active references to Home Experience v3.19, Information Architecture v6.8 and Web Master Brief v3.5. No implementation is implied.
