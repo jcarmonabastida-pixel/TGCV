@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.36  
+**Version:** 3.37  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -107,7 +107,7 @@ The question, headline and supporting copy have distinct roles. Preserve the cur
 
 **Do not display the working tagline as a fourth, independent message in the Hero.** It may remain available as a wider identity line for other appropriate site elements, but it is not part of the Hero composition. This decision does not approve or require a new tagline placement elsewhere.
 
-Visual direction: use the approved TGCV identity lockup as the brand identifier in the Hero. It consists of the continuous **TGCV** wordmark, with **TG** in the TG petroleum blue and **CV** in the CV terracotta, followed by a fine vertical separator and the full programme name to its right: **«Transformaciones Generativas y Construcción de Valor»**. Use **IBM Plex Sans**, matching the website's typographic family, with no gap between TG and CV; the two colour segments must read as one wordmark, not as separate labels. The expanded programme name is part of this lockup and is not a fourth Hero message or a tagline. On mobile, centre the complete lockup and adapt its scale and spacing; preserve the side-by-side logo/separator/descriptor relationship where legibility permits, and only reflow if the available width requires it. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. Apply the equivalent identity lockup on English pages, using **“Generative Transformations and Value Construction”**.
+Visual direction: use the approved TGCV identity lockup as the brand identifier in the Hero. It consists of the continuous **TGCV** wordmark, with **TG** in the TG petroleum blue and **CV** in the CV terracotta, followed by a fine vertical separator and the full programme name to its right, set on **two lines**: **«Transformaciones Generativas»** / **«y Construcción de Valor»**. Use **IBM Plex Sans**, matching the website's typographic family, with no gap between TG and CV; the two colour segments must read as one wordmark, not as separate labels. The descriptor uses a regular or medium weight, a smaller scale than the wordmark and a restrained graphite colour; align its two-line block vertically with the centre of the wordmark. The expanded programme name is part of this lockup and is not a fourth Hero message or a tagline. On mobile, centre the complete lockup and adapt its scale and spacing without making the descriptor excessively small; preserve the two-line descriptor and the overall side-by-side relationship where legibility permits, and only reflow the lockup as a whole if the available width requires it. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. Apply the equivalent two-line identity lockup on English pages, using **“Generative Transformations”** / **“and Value Construction”**.
 
 **Two-colour brand relationship — desktop and mobile:** the TGCV wordmark is intended to use two distinct brand colours: one for **TG** and one for **CV**. The Hero headline carries that same two-part colour relationship by sentence: **“Abre nuevas posibilidades.”** uses the colour assigned to **TG**, and **“Construye valor.”** uses the colour assigned to **CV**. Apply the equivalent mapping in English: **“Unlock new possibilities.”** uses the **TG** colour and **“Build value.”** uses the **CV** colour. Keep both headline lines at the same typographic scale and weight; the colour distinction supplies the semantic pairing, not a hierarchy between the two statements. The exact hues, contrast values and broader colour applications remain OPEN for the later visual-identity/look-and-feel definition. This is a design direction only; it does not select a final palette, alter Home Copy v2.15 or imply implementation.
 
@@ -657,8 +657,9 @@ Se aprueba una composición de identidad tipográfica para el Hero, sencilla y c
 - **Wordmark:** `TGCV` como una única secuencia tipográfica, sin espacio entre `TG` y `CV`. `TG` utiliza el azul petróleo asignado a TG (`#176B78`) y `CV` el terracota asignado a CV (`#9C542F`). Ambos segmentos deben compartir familia tipográfica, escala y peso, y leerse como una sola palabra.
 - **Tipografía:** IBM Plex Sans, la misma familia tipográfica prevista para el sitio.
 - **Separador:** una línea vertical fina y discreta a continuación del wordmark.
-- **Descriptor:** a la derecha del separador, el nombre completo **«Transformaciones Generativas y Construcción de Valor»**. En inglés se utilizará **“Generative Transformations and Value Construction”**.
-- **Composición responsive:** en escritorio, wordmark, separador y descriptor se disponen en una misma línea. En móvil, el conjunto se centra y adapta tamaño y separación; se conserva la disposición horizontal siempre que la legibilidad lo permita y solo se refluye si el ancho disponible lo exige.
+- **Descriptor en dos líneas:** a la derecha del separador, el nombre completo se distribuye como **«Transformaciones Generativas»** / **«y Construcción de Valor»**. En inglés: **“Generative Transformations”** / **“and Value Construction”**.
+- **Alineación y estilo:** el bloque de dos líneas se alinea verticalmente con el centro del wordmark. Se utiliza IBM Plex Sans en peso regular o medio, tamaño menor que el wordmark y color grafito discreto; debe leerse con comodidad sin competir con la identidad TGCV.
+- **Composición responsive:** en escritorio, wordmark, separador y descriptor de dos líneas se disponen en un mismo bloque horizontal. En móvil, se centra el conjunto y se ajustan escala y separación sin reducir excesivamente el descriptor; se conserva la relación horizontal siempre que la legibilidad lo permita y solo se refluye el bloque completo si el ancho disponible lo exige.
 
 Esta composición sustituye la indicación anterior de utilizar el logotipo como identificador único sin descriptor a su derecha. El nombre desarrollado forma parte del bloque de identidad y no constituye un eslogan, una cuarta frase del Hero ni copy promocional adicional. Se mantienen sin cambios la pregunta, el titular, el texto explicativo, los CTA, sus jerarquías y el resto de la composición aprobada. Es una decisión de diseño, no una afirmación de implementación.
 
@@ -667,3 +668,9 @@ Esta composición sustituye la indicación anterior de utilizar el logotipo como
 - Sustituye la regla anterior del Hero que excluía el descriptor junto al logotipo.
 - Define el comportamiento responsive sin imponer una reducción tipográfica que perjudique la legibilidad.
 - No modifica el copy ni la arquitectura de Home y no implica implementación.
+
+### v3.37 — 2026-12-03
+- Precisa que el descriptor de identidad del Hero se presenta en dos líneas, tanto en español como en inglés.
+- Establece su alineación vertical centrada respecto al wordmark, con tipografía de peso regular/medio, menor escala y color grafito discreto.
+- Mantiene la composición horizontal del bloque en escritorio y prioriza la legibilidad en móvil sin reducir excesivamente el descriptor.
+- No modifica el copy del Hero, sus CTA ni el resto de la composición; no implica implementación.
