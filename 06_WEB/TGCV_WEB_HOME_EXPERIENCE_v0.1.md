@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.8  
+**Version:** 2.9  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -166,17 +166,19 @@ These are broad exploratory fields, not specific application cases or a taxonomy
 
 ### 5.6 Five action invitations
 
+Use **«Descubre TGCV»** as the Spanish section heading and **“Discover TGCV”** as its English counterpart. The heading introduces the five ways to continue from Home; it does not replace or rename any navigation destination.
+
 Present five concise visual destination blocks, using the approved menu names and their language-specific labels exactly. These are invitations into the destinations, not a duplicate navigation bar:
 
-| Spanish | English | Home invitation should communicate |
-|---|---|---|
-| **Explora** | **Explore** | Discover the central idea, key distinctions and explanatory examples. |
-| **Investiga** | **Investigate** | Examine research questions, methods, evidence, limitations and ways to contribute. |
-| **Aprende** | **Learn** | Build foundations, read courses and guides, and follow publications. |
-| **Experimenta** | **Experiment** | Inspect laboratories, demonstrators, playgrounds and exploratory application contexts. |
-| **Conecta** | **Connect** | Find genuine ways to participate and, when operational, contact TGCV. |
+| Spanish | English | Invitation (ES) | Invitation (EN) | Link label (ES) | Link label (EN) |
+|---|---|---|---|---|---|
+| **Explora** | **Explore** | Comprende la propuesta de TGCV y las ideas que la sustentan. | Understand TGCV's proposition and the ideas behind it. | Descubrir la propuesta | Discover the proposition |
+| **Investiga** | **Investigate** | Consulta las preguntas abiertas, los métodos y la evidencia disponible. | Examine open questions, methods and available evidence. | Conocer la investigación | Explore the research |
+| **Aprende** | **Learn** | Profundiza en los fundamentos y accede a cursos, guías y lecturas. | Build on the foundations and access courses, guides and readings. | Explorar los contenidos | Explore the content |
+| **Experimenta** | **Experiment** | Explora demostradores, laboratorios y posibles aplicaciones. | Explore demonstrators, labs and potential applications. | Ver experiencias | View experiences |
+| **Conecta** | **Connect** | Descubre cómo participar y contribuir al programa. | Find out how to take part in and contribute to the programme. | Conocer cómo participar | Find out how to participate |
 
-Each block should contain the destination name, one short action-oriented invitation and a clear link. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items. Avoid duplicating the full menu styling or adding long descriptions.
+Give all five blocks equal visual weight. A three-plus-two desktop arrangement is suitable; on mobile, stack them in one column. Do not use icons or illustrations. Each block contains the destination name, its short invitation and a clear, visually discreet link. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items. Avoid duplicating the full menu styling or adding long descriptions.
 
 ### 5.7 Footer
 
@@ -271,3 +273,8 @@ This is the active Home Experience specification v2.7, aligned with Information 
 ### v2.8 — 2026-12-03
 - Records the approved Home opportunity-area treatment: five independent cards with equal visual weight, no higher-level grouping or implied taxonomy, and a concise clarification that the areas are indicative, non-exclusive and may overlap.
 - Home Copy v2.13 remains unchanged; no application-fit, scientific or publication claim is added.
+
+
+### v2.9 — 2026-12-03
+- Gives the five-destination invitation block the heading **Descubre TGCV / Discover TGCV**, avoiding repetition of **Explora / Explore** while preserving it as the name of the first navigation destination.
+- Records the approved concise bilingual invitations and link labels, with equal visual weight and a restrained five-block layout.
