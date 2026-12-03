@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.7  
+**Version:** 2.8  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -154,7 +154,7 @@ Do not expose internal experiment codes, workflow names, private run identifiers
 
 ### 5.5 Opportunity areas — compact cards
 
-Present the five broad opportunity families from the approved Home Copy as a compact visual grid. Each card contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Use the same labels in both languages:
+Present the five broad opportunity families from the approved Home Copy as five independent, compact cards with equal visual weight. Each card contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. The card arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
 
 1. **Transformación organizativa / Organisational transformation.**
 2. **Innovación de productos y servicios / Product and service innovation.**
@@ -162,7 +162,7 @@ Present the five broad opportunity families from the approved Home Copy as a com
 4. **IA y sistemas tecnológicos / AI and technological systems.**
 5. **Alternativas de transformación e inversión / Transformation and investment alternatives.**
 
-These are broad exploratory fields, not specific application cases. Keep the cards visually light and avoid turning them into long descriptions. Keep concrete examples such as AI agents and permissions, digital twins and predictive maintenance, and energy/mobility coordination for **Experimenta / Experiment**. There, distinguish active demonstrators, exploratory Application-Fit contexts and broader opportunity areas. Do not imply validated applications, qualified Application-Fit, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** when it appears in the relevant destination; do not replace it with an internal code.
+These are broad exploratory fields, not specific application cases or a taxonomy of TGCV application domains. Add this brief editorial clarification in the page language: **“These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.”** / **“These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.”** Keep the cards visually light and avoid turning them into long descriptions. The clarification communicates overlap without introducing a formal classification. Keep concrete examples such as AI agents and permissions, digital twins and predictive maintenance, and energy/mobility coordination for **Experimenta / Experiment**. There, distinguish active demonstrators, exploratory Application-Fit contexts and broader opportunity areas. Do not imply validated applications, qualified Application-Fit, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** when it appears in the relevant destination; do not replace it with an internal code.
 
 ### 5.6 Five action invitations
 
@@ -266,3 +266,8 @@ This is the active Home Experience specification v2.7, aligned with Information 
 **v2.7 change:** gives the synthetic experiment preview greater visual prominence and specifies a guided visitor experience around the experiment's predefined intervention, without implying free parameter variation or arbitrary scenario exploration.
 
 **Next step:** translate this hierarchy into a bilingual visual composition review and check the rendered Home at desktop and mobile widths. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
+
+
+### v2.8 — 2026-12-03
+- Records the approved Home opportunity-area treatment: five independent cards with equal visual weight, no higher-level grouping or implied taxonomy, and a concise clarification that the areas are indicative, non-exclusive and may overlap.
+- Home Copy v2.13 remains unchanged; no application-fit, scientific or publication claim is added.
