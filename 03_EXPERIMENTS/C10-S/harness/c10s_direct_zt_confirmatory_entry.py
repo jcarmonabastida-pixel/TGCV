@@ -63,8 +63,23 @@ def _supervise_candidate(output,root,issuer,provenance,maximum_wall_seconds):
         maximum_wall_seconds=maximum_wall_seconds,
         phase_audit=lambda path,name:audit_candidate_phase(path,name,provenance,root))
 
-def run_confirmatory(*args,**kwargs):
+def require_authorization(repository,root,issuer,provenance,maximum_wall_seconds):
+    # No accepted decision exists yet. The future frozen decision must be
+    # independently retrieved and verified, not supplied by the caller.
     raise PermissionError("No accepted confirmatory decision or dispatch authorization")
 
+def run_confirmatory(output,root,issuer,provenance,maximum_wall_seconds):
+    require_authorization(Path(__file__).parent,root,issuer,provenance,maximum_wall_seconds)
+    return _supervise_candidate(output,root,issuer,provenance,maximum_wall_seconds)
+
+def main(argv):
+    if len(argv)!=6 or argv[0]!="--worker":
+        raise PermissionError("No authorized worker invocation")
+    _,name,output,root_hex,issuer_hex,raw=argv
+    root,issuer=bytes.fromhex(root_hex),bytes.fromhex(issuer_hex)
+    provenance=json.loads(raw)
+    require_authorization(Path(__file__).parent,root,issuer,provenance,21600)
+    _candidate_worker(output,name,provenance,root,issuer)
+
 if __name__=="__main__":
-    run_confirmatory()
+    main(sys.argv[1:])
