@@ -564,7 +564,7 @@ class DirectZTEndToEndCausalChainTests(unittest.TestCase):
         result = self._adjudicate(
             scenario, scenario["functional_rules"] + (rule,),
         )
-        self.assertFalse(result.d2_invariant)
+        self.assertFalse(result.common_d2_background_invariant)
         self.assertEqual(result.classification, "NOT_IDENTIFIED")
 
     def test_single_entry_orchestrator_connects_source_to_truth_and_observed_ht(self):
