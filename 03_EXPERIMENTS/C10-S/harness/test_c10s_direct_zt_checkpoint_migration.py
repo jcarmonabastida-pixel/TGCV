@@ -175,7 +175,10 @@ class CheckpointMigrationTests(unittest.TestCase):
                 for scenario in scenarios:
                     row = {
                         "assignment_replicate_id": f"CAL-{n:06d}-{scenario}-00000",
-                        "n_units": n, "scenario_id": scenario,
+                        "n_units": n, "scenario_id": scenario, "scenario_sha256": "a" * 64,
+                        "parameterization_sha256": "b" * 64, "roster_sha256": "c" * 64,
+                        "seed_commitment_sha256": "d" * 64, "cluster_count": 4,
+                        "effective_cluster_count": 4.0, "hoeffding_radius_95": 2.7,
                         "estimate_theta_t_qx": 0.0, "measurement_status": "POINT_IDENTIFIED",
                     }
                     identity = {
@@ -198,6 +201,13 @@ class CheckpointMigrationTests(unittest.TestCase):
                         "derivative_path": relative, "derivative_file_sha256": __import__("hashlib").sha256(raw).hexdigest(),
                         "assignment_replicate_id": row["assignment_replicate_id"], "n_units": n,
                         "scenario_id": scenario, "row_payload_sha256": canonical_sha([row]),
+                        "scenario_sha256": row["scenario_sha256"],
+                        "parameterization_sha256": row["parameterization_sha256"],
+                        "roster_sha256": row["roster_sha256"],
+                        "seed_commitment_sha256": row["seed_commitment_sha256"],
+                        "cluster_count": row["cluster_count"],
+                        "effective_cluster_count": row["effective_cluster_count"],
+                        "hoeffding_radius_95": row["hoeffding_radius_95"],
                     })
             budget = {
                 "identity": {
