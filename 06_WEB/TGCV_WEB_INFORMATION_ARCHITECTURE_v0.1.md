@@ -1,16 +1,16 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.3  
+**Version:** 7.4  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.9  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.4  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
 
 ---
 
-> **Current information-architecture authority (2026-12-02):** Section 29 defines the current working direction: five action-oriented destinations in Spanish and English, a shorter Home, concise Astrowind entry pages, Starlight detail pages, and the Learn / Experiment / Connect page systems. Sections 0–28 preserve the previous architecture and decision history. Where they conflict with Section 29 on navigation, page roles, page hierarchy or visitor journeys, Section 29 supersedes them. Their compatible scientific, evidence, naming, licensing and publication constraints remain reusable.
+> **Current information-architecture authority (2026-12-03):** Section 29 defines the current working direction: five action-oriented destinations in Spanish and English, a shorter Home, concise discovery pages built on a minimal Astro foundation with reusable TGCV components, Starlight detail pages, and the Learn / Experiment / Connect page systems. AstroWind is not the selected template; it may be consulted selectively as an external component reference. Sections 0–28 preserve previous architecture and decision history. Where they conflict with Section 29 on navigation, page roles, page hierarchy, visitor journeys or the selected implementation foundation, Section 29 and its latest change record supersede them. Compatible scientific, evidence, naming, licensing and publication constraints remain reusable.
 
 ## 0. Executive decision
 
@@ -984,16 +984,17 @@ The Learn menu item opens its landing page. Its dropdown exposes three in-page d
 
 ### 29.2 Page-template system
 
-- **One Astro project, two presentation families:** the public site is to be implemented as one Astro project, not as two separate websites. A single shared TGCV design system governs both families. **AstroWind discovery pages** provide the common presentation base for Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). Home uses the AstroWind Hero component. The landing pages use short sections, prominent next actions and reusable TGCV components rather than five separately invented design systems.
-- **Starlight pages:** use Starlight for long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Starlight page template.
-- **Shared identity:** both template families must share the TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment so visitors experience one coherent website.
-- **Implementation principle:** inspect the actual template versions and component structures before estimating or customising. Prefer adapting existing template components and creating reusable components only where needed; do not assume every Experience element requires bespoke code.
+- **One Astro project, two presentation families:** the public site is to be implemented as one Astro project, not as two separate websites. A single shared TGCV design system governs both families. The official Astro project generator provides the structural base for Home and the five concise action-oriented discovery pages (Explora, Investiga, Aprende, Experimenta and Conecta); select its smallest supported starter option and remove example content/components if the current CLI's smallest option includes them. TGCV-specific layouts and reusable components provide the visitor-facing presentation and visual language.
+- **Starlight pages:** integrate Starlight into the same Astro project for long-form detail pages covering concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through Starlight.
+- **AstroWind status:** AstroWind is not the selected template, runtime dependency or source of the site's design system. Its components or patterns may be inspected selectively as external references, but the project must not inherit its complete template, configuration layer or dependency set.
+- **Shared identity:** discovery and Starlight pages must share the TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment so visitors experience one coherent website.
+- **Implementation principle:** verify the current Astro starter options, Astro release, Node.js requirements, Starlight compatibility, component structures and integration constraints before creating the project or installing dependencies. Build reusable TGCV components where needed; do not assume every Experience element requires bespoke code.
 
 This is an information/content architecture decision. It does not itself authorise implementation, public release or any interaction beyond what is specified here.
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.21. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.28. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1005,7 +1006,7 @@ This is an information/content architecture decision. It does not itself authori
 **Narrative framing:** organise the Home into three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concepts and the synthetic experiment preview), and **Explore possibilities** (opportunity areas, five destination invitations and footer). This sequence provides narrative coherence and visual rhythm; it is not a mandatory linear funnel, and visitors must retain direct access to all five destinations.
 
 **Required sequence:**
-1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Use the AstroWind Hero component. **Mobile composition:** centre the logo, question, headline, supporting copy and primary action in one column. Preserve the approved order, copy and hierarchy; allow supporting copy to continue below the first viewport rather than shrinking typography to force-fit the complete Hero. The desktop Hero remains left-aligned.
+1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Implement the Hero as a reusable TGCV component on the minimal Astro foundation; do not assume or require a template-specific Hero component. **Mobile composition:** centre the logo, question, headline, supporting copy and primary action in one column. Preserve the approved order, copy and hierarchy; allow supporting copy to continue below the first viewport rather than shrinking typography to force-fit the complete Hero. The desktop Hero remains left-aligned.
 2. **Why TGCV?** Retain the section label “Why TGCV?” / “¿Por qué TGCV?” and follow it directly with the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Do not add the proposed framing question or another subheading. Present it as a restrained editorial text block, not cards: give the first paragraph stronger typographic emphasis, keep the other two as supporting text, and use a contained left-aligned column with generous whitespace on desktop. On mobile, centre the section label and all three paragraphs in one readable column, with comfortable line length and generous spacing. Do not add icons, decorative diagrams or buttons. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
 3. **Ecosystem concepts:** present the four concise definitions as equal-weight editorial groupings on a very soft, lightly tinted neutral surface distinct from the white/page background, in Spanish on the Spanish page and English on the English page:
    - pensamiento sistémico / systems thinking — a perspective for understanding systems, boundaries, relations and context;
@@ -1051,7 +1052,7 @@ The mobile Hero uses a single centred column. Centre the TGCV logo/brand mark, c
 
 **Role:** create curiosity and explain the core idea at a glance, without requiring prior knowledge.
 
-- Use a concise Astrowind landing page with a small number of high-value questions, concepts and messages distilled from the former Explore Experience and Copy.
+- Use a concise TGCV discovery page on the minimal Astro foundation, with a small number of high-value questions, concepts and messages distilled from the former Explore Experience and Copy.
 - Keep scrolling short. Prioritise the system, candidate versus accessible transformations, conditions that change accessibility, and the distinction between accessibility, execution, outcome and value.
 - Use the existing software-migration illustration only as a bounded explanatory example, not as an empirical case.
 - End with a clear “Aprende más” / “Learn more” or “Descubre más” / “Discover more” action.
@@ -1061,7 +1062,7 @@ The mobile Hero uses a single centred column. Centre the TGCV logo/brand mark, c
 
 **Role:** make the research programme, evidence discipline and open questions visible, then invite meaningful participation.
 
-- Use a concise Astrowind landing page derived from the former Research Experience and Copy.
+- Use a concise TGCV discovery page on the minimal Astro foundation, derived from the former Research Experience and Copy.
 - Surface the research question, method, selected evidence, limitations and most important open questions. Do not reproduce the full evidence catalogue on the landing page.
 - A primary “Investiga más” / “Explore the research” action opens detailed Starlight research pages for longer Markdown content, evidence summaries, methods and publications.
 - A distinct second action, “Participa en la investigación” / “Contribute to the research”, opens an Starlight contribution-guide page explaining genuinely open research areas, questions and evidence gaps, useful contribution types, expected standards and how to propose or submit work.
@@ -1154,13 +1155,14 @@ New active page-specific Experience and bilingual Copy specifications should be 
 Section 29 supersedes Sections 0–28 only where they define a conflicting primary navigation, sitemap, page role, page hierarchy, visitor journey or page-template allocation. Prior content, research constraints, evidence labels, naming rules, Legal & Licensing structure, Learning book controls and other compatible decisions remain available for reuse.
 
 Next design and implementation-preparation sequence:
-1. close the Home desktop composition, then define and review its mobile reflow;
-2. translate the approved Home Experience into a component map against the actual Astrowind template, identifying reusable components and only the necessary adaptations;
-3. derive the five Astrowind landing-page experiences and their Starlight detail-page inventories from this architecture;
-4. define the Learn landing page and its three content streams;
-5. define Experimenta's laboratory islands, usage-guide destinations and application overview;
-6. define Conecta's participation routes, contribution guide and contact-form publication gate;
-7. reconcile the global footer, shared design system and bilingual routes across both presentation families within the single Astro project.
+1. verify the current official Astro CLI starter options, Astro release and Node.js requirements;
+2. confirm Astro–Starlight version compatibility and the integration approach within one Astro project;
+3. map the approved Home Experience and five concise landing pages to reusable TGCV components on the minimal Astro foundation; consult AstroWind only where an individual component or pattern offers a demonstrable advantage;
+4. derive the Starlight detail-page inventory from this architecture;
+5. define the Learn landing page and its three content streams;
+6. define Experimenta's laboratory islands, usage-guide destinations and application overview;
+7. define Conecta's participation routes, contribution guide and contact-form publication gate;
+8. reconcile the global footer, shared design system and bilingual routes across both presentation families within the single Astro project.
 
 ### v4.0 — 2026-12-02
 - Replaces the previous multi-destination navigation with five action-oriented destinations: Explora, Investiga, Aprende, Experimenta and Conecta (Explore, Investigate, Learn, Experiment and Connect).
@@ -1379,3 +1381,10 @@ The transition from the four-concept section to the Home synthetic-demonstrator 
 - Confirms the concept surface ends before the demonstrator's separate principal surface; no divider, decorative element or transition copy is introduced.
 - Preserves the existing demonstrator composition and responsive behaviour, along with all experimental-fidelity and publication-readiness constraints.
 - Synchronises Home Experience v3.24, Content Blueprint v8.4 and Web Master Brief v4.0. No implementation is implied.
+
+### v7.4 — 2026-12-03
+- Replaces AstroWind as the selected foundation for Home and the five concise discovery pages with an Astro project generated from the smallest starter option supported by the selected CLI release, plus reusable TGCV components.
+- Retains Starlight for long-form content, integrated into the same Astro project and governed by the shared TGCV design system.
+- Clarifies that AstroWind may be consulted selectively as an external component/pattern reference only; its full template, configuration and dependencies are not adopted.
+- Updates the implementation-preparation sequence to verify the current Astro CLI starter options, Node.js requirements and Astro–Starlight compatibility before project creation or installation.
+- Synchronises Home Experience v3.28, Content Blueprint v8.5 and Web Master Brief v4.4. No implementation is implied.
