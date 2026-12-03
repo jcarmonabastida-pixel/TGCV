@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.5  
+**Version:** 4.6  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -984,7 +984,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.6. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.7. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1019,8 +1019,8 @@ The short Home playground preview is based on the bounded synthetic Direct ZT ca
 
 **Experience-design requirements:**
 - The visitor should be able to understand the intervention and the before/after contrast, not merely watch an animation or receive a predetermined conclusion.
+- Use a guided interaction centred on the single intervention defined by the experiment. The visitor may reveal, inspect or apply that predefined intervention; do not offer arbitrary interventions, free parameter variation or open-ended scenario exploration.
 - The interface must distinguish the starting conditions, the intervention and the resulting accessibility state.
-- Do not imply that visitors can freely vary parameters or explore scenarios beyond the controls actually implemented and validated against the experiment.
 - Keep the system boundary, assumptions, fixed conditions and relevant limitations available in concise, accessible language.
 - Identify the resource as synthetic. Do not present its results as empirical observations or as predictions about real-world systems.
 - The exact interaction model, exposed controls and visual representation remain design decisions. Select them only after checking that they faithfully represent the completed, traceable experiment.
@@ -1164,3 +1164,7 @@ Next content-design sequence:
 
 ### v4.5 — 2026-12-03
 - Aligns the Home Experience reference to v2.6 and specifies the restrained editorial presentation of the three-paragraph Why TGCV section, without changing its approved copy.
+
+
+### v4.6 — 2026-12-03
+- Aligns the Home Experience reference to v2.7 and specifies a guided interaction around the experiment's predefined intervention, without open-ended parameter or scenario exploration.
