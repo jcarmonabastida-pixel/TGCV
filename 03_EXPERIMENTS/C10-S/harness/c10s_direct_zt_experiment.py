@@ -297,7 +297,11 @@ def _exact_keys(mapping: Mapping, expected: set, label: str) -> None:
         raise ContractError(f"{label} must cover the exact required support")
 
 
-def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExperimentRun:
+def run_direct_zt_potential_chain(
+    plan: DirectZTExperimentPlan,
+    *,
+    prepared_cache: dict | None = None,
+) -> DirectZTExperimentRun:
     """Run source/K1-K7/P_tau → ΔT_acc → Reach → trajectory → deployment
     → EventHistory/B1 → q_X truth → attribution. No assignment draws occur.
     """
@@ -337,139 +341,198 @@ def run_direct_zt_potential_chain(plan: DirectZTExperimentPlan) -> DirectZTExper
     if set(design.u_tau) != {"TAU-FOCAL"}:
         raise ContractError("current source adapter is frozen to U_tau={TAU-FOCAL}")
 
-    unit_ids = {unit.unit_id for unit in world.units}
-    pair_keys = {(unit_id, z_t) for unit_id in unit_ids for z_t in (0, 1)}
-    for mapping, expected, label in (
-        (plan.target_state_by_unit, unit_ids, "target-state map"),
-        (plan.common_r_fingerprint_by_unit, unit_ids, "R_common map"),
-        (plan.enabled_state_by_unit, unit_ids, "independent ENABLED map"),
-        (plan.enabled_state_source_ref_by_unit, unit_ids, "ENABLED source map"),
-        (plan.enabled_state_sha256_by_unit, unit_ids, "ENABLED digest map"),
-        (plan.initial_functional_state_by_unit, unit_ids, "initial FunctionalState map"),
-        (plan.common_d2_stage_by_unit, unit_ids, "common D2 background map"),
-        (plan.transformational_baseline_by_unit_arm, pair_keys, "transformational baselines"),
-        (plan.structural_baseline_by_unit_arm, pair_keys, "structural baselines"),
-        (plan.evidence_baseline_by_unit_arm, pair_keys, "baseline evidence snapshots"),
-        (plan.evidence_post_by_unit_arm, pair_keys, "post-intervention evidence snapshots"),
-        (plan.reach_enumeration_complete_by_unit_arm, pair_keys, "Reach enumeration-completeness declarations"),
-        (plan.reach_search_truncated_by_unit_arm, pair_keys, "Reach search-truncation declarations"),
-    ):
-        _exact_keys(mapping, expected, label)
-    if set(plan.reach_config.target_states) != set(plan.target_state_by_unit.values()):
-        raise ContractError("Reach target universe differs from the exact per-unit target map")
-    route_by_id = {row.route_id: row for row in plan.routes}
-    template_by_id = {row.route_id: row for row in plan.reach_config.route_templates}
-    if not route_by_id or len(route_by_id) != len(plan.routes) or set(route_by_id) != set(template_by_id):
-        raise ContractError("executable Reach routes must match the exact frozen route-template catalog")
-    for route_id, route in route_by_id.items():
-        template = template_by_id[route_id]
-        if (route.target_state, tuple(step.transformation_id for step in route.steps)) != (
-            template.target_state, tuple(step.transformation_id for step in template.steps)
+    cache_key = tuple(id(value) for value in (
+        plan.world, plan.design, plan.source_configuration,
+        plan.need_pre_z_stipulations, plan.target_state_by_unit,
+        plan.common_r_fingerprint_by_unit, plan.transformational_baseline_by_unit_arm,
+        plan.structural_baseline_by_unit_arm, plan.evidence_baseline_by_unit_arm,
+        plan.evidence_post_by_unit_arm, plan.reach_enumeration_complete_by_unit_arm,
+        plan.reach_search_truncated_by_unit_arm, plan.routes, plan.reach_config,
+        plan.interval_grid, plan.functional_history_config, plan.attribution_rules,
+        plan.initial_functional_state_by_unit, plan.enabled_state_by_unit,
+        plan.enabled_state_source_ref_by_unit, plan.enabled_state_sha256_by_unit,
+        plan.common_d2_stage_by_unit,
+    ))
+    cached = prepared_cache.get(cache_key) if prepared_cache is not None else None
+    if cached is not None:
+        need_pre_z_census = cached["need_pre_z_census"]
+        materialization = cached["materialization"]
+        roster_build = cached["roster_build"]
+        parameterization_manifest = cached["parameterization_manifest"]
+        accessibility_pairs = cached["accessibility_pairs"]
+        structural = cached["structural"]
+        reach = cached["reach"]
+        post_snapshots = cached["post_snapshots"]
+        unit_ids = cached["unit_ids"]
+        cluster_by_id = cached["cluster_by_id"]
+        unit_to_cluster = cached["unit_to_cluster"]
+    else:
+        unit_ids = {unit.unit_id for unit in world.units}
+        pair_keys = {(unit_id, z_t) for unit_id in unit_ids for z_t in (0, 1)}
+        for mapping, expected, label in (
+            (plan.target_state_by_unit, unit_ids, "target-state map"),
+            (plan.common_r_fingerprint_by_unit, unit_ids, "R_common map"),
+            (plan.enabled_state_by_unit, unit_ids, "independent ENABLED map"),
+            (plan.enabled_state_source_ref_by_unit, unit_ids, "ENABLED source map"),
+            (plan.enabled_state_sha256_by_unit, unit_ids, "ENABLED digest map"),
+            (plan.initial_functional_state_by_unit, unit_ids, "initial FunctionalState map"),
+            (plan.common_d2_stage_by_unit, unit_ids, "common D2 background map"),
+            (plan.transformational_baseline_by_unit_arm, pair_keys, "transformational baselines"),
+            (plan.structural_baseline_by_unit_arm, pair_keys, "structural baselines"),
+            (plan.evidence_baseline_by_unit_arm, pair_keys, "baseline evidence snapshots"),
+            (plan.evidence_post_by_unit_arm, pair_keys, "post-intervention evidence snapshots"),
+            (plan.reach_enumeration_complete_by_unit_arm, pair_keys, "Reach enumeration-completeness declarations"),
+            (plan.reach_search_truncated_by_unit_arm, pair_keys, "Reach search-truncation declarations"),
         ):
-            raise ContractError("executable Reach route differs from its frozen route-template target/steps")
-    if any(type(value) is not bool for value in plan.enabled_state_by_unit.values()):
-        raise ContractError("independent ENABLED state must be explicit Boolean for every unit")
-    if any(type(value) is not bool for value in plan.reach_enumeration_complete_by_unit_arm.values()):
-        raise ContractError("Reach enumeration completeness must be explicit Boolean for every unit/arm")
-    if any(type(value) is not bool for value in plan.reach_search_truncated_by_unit_arm.values()):
-        raise ContractError("Reach search truncation must be explicit Boolean for every unit/arm")
-    for unit_id, state in plan.initial_functional_state_by_unit.items():
-        state.validate()
-        if state.enabled is not plan.enabled_state_by_unit[unit_id]:
-            raise ContractError("initial FunctionalState ENABLED differs from the independent ENABLED source")
-        if (state.profile_config_id, state.profile_config_version) != (
-            plan.functional_history_config.profile_config_id,
-            plan.functional_history_config.profile_config_version,
-        ):
-            raise ContractError("initial PROFILE identity differs from functional-history configuration")
-    for unit_id, stage in plan.common_d2_stage_by_unit.items():
-        if stage.unit_id != unit_id:
-            raise ContractError("common D2 background identity differs from service-unit identity")
+            _exact_keys(mapping, expected, label)
+        if set(plan.reach_config.target_states) != set(plan.target_state_by_unit.values()):
+            raise ContractError("Reach target universe differs from the exact per-unit target map")
+        route_by_id = {row.route_id: row for row in plan.routes}
+        template_by_id = {row.route_id: row for row in plan.reach_config.route_templates}
+        if not route_by_id or len(route_by_id) != len(plan.routes) or set(route_by_id) != set(template_by_id):
+            raise ContractError("executable Reach routes must match the exact frozen route-template catalog")
+        for route_id, route in route_by_id.items():
+            template = template_by_id[route_id]
+            if (route.target_state, tuple(step.transformation_id for step in route.steps)) != (
+                template.target_state, tuple(step.transformation_id for step in template.steps)
+            ):
+                raise ContractError("executable Reach route differs from its frozen route-template target/steps")
+        if any(type(value) is not bool for value in plan.enabled_state_by_unit.values()):
+            raise ContractError("independent ENABLED state must be explicit Boolean for every unit")
+        if any(type(value) is not bool for value in plan.reach_enumeration_complete_by_unit_arm.values()):
+            raise ContractError("Reach enumeration completeness must be explicit Boolean for every unit/arm")
+        if any(type(value) is not bool for value in plan.reach_search_truncated_by_unit_arm.values()):
+            raise ContractError("Reach search truncation must be explicit Boolean for every unit/arm")
+        for unit_id, state in plan.initial_functional_state_by_unit.items():
+            state.validate()
+            if state.enabled is not plan.enabled_state_by_unit[unit_id]:
+                raise ContractError("initial FunctionalState ENABLED differs from the independent ENABLED source")
+            if (state.profile_config_id, state.profile_config_version) != (
+                plan.functional_history_config.profile_config_id,
+                plan.functional_history_config.profile_config_version,
+            ):
+                raise ContractError("initial PROFILE identity differs from functional-history configuration")
+        for unit_id, stage in plan.common_d2_stage_by_unit.items():
+            if stage.unit_id != unit_id:
+                raise ContractError("common D2 background identity differs from service-unit identity")
 
-    package_by_service_unit = {
-        row.service_unit_id: (row.package_id, row.package_version)
-        for row in plan.source_configuration.unit_sources
-    }
-    need_pre_z_census = build_direct_zt_need_pre_z_census(
-        census_id=f"{design.design_id}:NEED-PREZ-CENSUS",
-        census_version=design.design_version,
-        stipulations=plan.need_pre_z_stipulations,
-        package_by_service_unit=package_by_service_unit,
-        randomization_at=plan.source_configuration.randomization_at,
-    )
-
-    materialization = materialize_direct_zt_sources(world, plan.source_configuration)
-    roster_build = build_direct_zt_cluster_roster(
-        world, materialization, issuer_id=plan.issuer_id,
-        issuer_hmac_key=plan.issuer_hmac_key,
-        issued_at=plan.evidence_issued_at,
-        valid_until=plan.evidence_valid_until,
-        as_of=plan.evidence_as_of,
-    )
-    roster = roster_build.roster
-    parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
-        plan=plan, cluster_roster=roster, need_pre_z_census=need_pre_z_census,
-    )
-    if set(roster.service_unit_ids) != unit_ids:
-        raise ContractError("source-derived roster differs from exact q_X service-unit support")
-    cluster_by_id = {row.interference_cluster_id: row for row in roster.clusters}
-    unit_to_cluster = {
-        unit_id: cluster_id
-        for cluster_id, members in roster.cluster_members_by_id.items()
-        for unit_id in members
-    }
-    for cluster in cluster_by_id.values():
-        if len({plan.common_r_fingerprint_by_unit[u] for u in cluster.member_service_unit_ids}) != 1:
-            raise ContractError("members sharing one opportunity must share one R_common identity")
-
-    accessibility_pairs = {}
-    for cluster_id, cluster in sorted(cluster_by_id.items()):
-        accessibility_pairs[cluster_id] = evaluate_direct_zt_accessibility_pair(
-            design, cluster_roster=roster, interference_cluster_id=cluster_id,
-            invariant_k1_k6_evidence=materialization.k1_k6_for_cluster(cluster.opportunity_id),
-            k7_evidence_z_t0={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 0)]},
-            k7_evidence_z_t1={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 1)]},
+        package_by_service_unit = {
+            row.service_unit_id: (row.package_id, row.package_version)
+            for row in plan.source_configuration.unit_sources
+        }
+        need_pre_z_census = build_direct_zt_need_pre_z_census(
+            census_id=f"{design.design_id}:NEED-PREZ-CENSUS",
+            census_version=design.design_version,
+            stipulations=plan.need_pre_z_stipulations,
+            package_by_service_unit=package_by_service_unit,
+            randomization_at=plan.source_configuration.randomization_at,
         )
 
-    structural, reach, trajectories = {}, {}, {}
-    for unit_id in sorted(unit_ids):
-        cluster_id = unit_to_cluster[unit_id]
-        pair = accessibility_pairs[cluster_id]
-        for z_t, accessibility in ((0, pair.z_t0), (1, pair.z_t1)):
-            key = build_direct_zt_potential_key(
-                design=design, cluster_roster=roster,
-                interference_cluster_id=cluster_id, service_unit_id=unit_id,
-                z_t=z_t, target_state=plan.target_state_by_unit[unit_id],
-                common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
-            )
-            structural_key = (cluster_id, unit_id, z_t)
-            evidence_baseline = plan.evidence_baseline_by_unit_arm[(unit_id, z_t)]
-            evidence_post = plan.evidence_post_by_unit_arm[(unit_id, z_t)]
-            structural[structural_key] = evaluate_direct_zt_structural_potential(
-                key, design, accessibility,
-                plan.transformational_baseline_by_unit_arm[(unit_id, z_t)],
-                post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:TRANSFORM-POST",
-                evidence_baseline=evidence_baseline, evidence_post=evidence_post,
-            )
-            post_snapshot = build_direct_zt_post_structural_snapshot(
-                plan.structural_baseline_by_unit_arm[(unit_id, z_t)],
-                design, accessibility, potential_key=key,
-                post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:STRUCT-POST",
-            )
-            target = plan.target_state_by_unit[unit_id]
-            reach_key = (cluster_id, unit_id, z_t, target)
-            reach[reach_key] = evaluate_direct_zt_reach(
-                key, post_snapshot, plan.routes,
-                enumeration_complete=plan.reach_enumeration_complete_by_unit_arm[(unit_id, z_t)],
-                search_truncated=plan.reach_search_truncated_by_unit_arm[(unit_id, z_t)],
-                target_states=plan.reach_config.target_states,
-            )
-            trajectories[reach_key] = evaluate_direct_zt_trajectory(
-                key=key, reach_potential=reach[reach_key], snapshot=post_snapshot,
-                reach_config=plan.reach_config, trajectory_config=plan.trajectory_config,
-                seed_commitment_sha256=plan.trajectory_seed_commitment_sha256,
+        materialization = materialize_direct_zt_sources(world, plan.source_configuration)
+        roster_build = build_direct_zt_cluster_roster(
+            world, materialization, issuer_id=plan.issuer_id,
+            issuer_hmac_key=plan.issuer_hmac_key,
+            issued_at=plan.evidence_issued_at,
+            valid_until=plan.evidence_valid_until,
+            as_of=plan.evidence_as_of,
+        )
+        roster = roster_build.roster
+        parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
+            plan=plan, cluster_roster=roster, need_pre_z_census=need_pre_z_census,
+        )
+        if set(roster.service_unit_ids) != unit_ids:
+            raise ContractError("source-derived roster differs from exact q_X service-unit support")
+        cluster_by_id = {row.interference_cluster_id: row for row in roster.clusters}
+        unit_to_cluster = {
+            unit_id: cluster_id
+            for cluster_id, members in roster.cluster_members_by_id.items()
+            for unit_id in members
+        }
+        for cluster in cluster_by_id.values():
+            if len({plan.common_r_fingerprint_by_unit[u] for u in cluster.member_service_unit_ids}) != 1:
+                raise ContractError("members sharing one opportunity must share one R_common identity")
+
+        accessibility_pairs = {}
+        for cluster_id, cluster in sorted(cluster_by_id.items()):
+            accessibility_pairs[cluster_id] = evaluate_direct_zt_accessibility_pair(
+                design, cluster_roster=roster, interference_cluster_id=cluster_id,
+                invariant_k1_k6_evidence=materialization.k1_k6_for_cluster(cluster.opportunity_id),
+                k7_evidence_z_t0={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 0)]},
+                k7_evidence_z_t1={"TAU-FOCAL": roster_build.k7_by_cluster_arm[(cluster_id, 1)]},
             )
 
+        structural, reach, post_snapshots = {}, {}, {}
+        for unit_id in sorted(unit_ids):
+            cluster_id = unit_to_cluster[unit_id]
+            pair = accessibility_pairs[cluster_id]
+            for z_t, accessibility in ((0, pair.z_t0), (1, pair.z_t1)):
+                key = build_direct_zt_potential_key(
+                    design=design, cluster_roster=roster,
+                    interference_cluster_id=cluster_id, service_unit_id=unit_id,
+                    z_t=z_t, target_state=plan.target_state_by_unit[unit_id],
+                    common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
+                )
+                structural_key = (cluster_id, unit_id, z_t)
+                evidence_baseline = plan.evidence_baseline_by_unit_arm[(unit_id, z_t)]
+                evidence_post = plan.evidence_post_by_unit_arm[(unit_id, z_t)]
+                structural[structural_key] = evaluate_direct_zt_structural_potential(
+                    key, design, accessibility,
+                    plan.transformational_baseline_by_unit_arm[(unit_id, z_t)],
+                    post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:TRANSFORM-POST",
+                    evidence_baseline=evidence_baseline, evidence_post=evidence_post,
+                )
+                post_snapshot = build_direct_zt_post_structural_snapshot(
+                    plan.structural_baseline_by_unit_arm[(unit_id, z_t)],
+                    design, accessibility, potential_key=key,
+                    post_snapshot_id=f"{design.design_id}:{cluster_id}:{unit_id}:ZT{z_t}:STRUCT-POST",
+                )
+                target = plan.target_state_by_unit[unit_id]
+                reach_key = (cluster_id, unit_id, z_t, target)
+                reach[reach_key] = evaluate_direct_zt_reach(
+                    key, post_snapshot, plan.routes,
+                    enumeration_complete=plan.reach_enumeration_complete_by_unit_arm[(unit_id, z_t)],
+                    search_truncated=plan.reach_search_truncated_by_unit_arm[(unit_id, z_t)],
+                    target_states=plan.reach_config.target_states,
+                )
+                post_snapshots[reach_key] = post_snapshot
+
+
+        if prepared_cache is not None:
+            prepared_cache[cache_key] = {
+                "need_pre_z_census": need_pre_z_census,
+                "materialization": materialization,
+                "roster_build": roster_build,
+                "parameterization_manifest": parameterization_manifest,
+                "accessibility_pairs": accessibility_pairs,
+                "structural": structural,
+                "reach": reach,
+                "post_snapshots": post_snapshots,
+                "unit_ids": unit_ids,
+                "cluster_by_id": cluster_by_id,
+                "unit_to_cluster": unit_to_cluster,
+            }
+
+    # Trajectory, deployment, EventHistory and value are scenario-dependent.
+    # Only invariant source/roster/accessibility/structural/Reach layers are reused.
+    trajectories = {}
+    for unit_id in sorted(unit_ids):
+        cluster_id = unit_to_cluster[unit_id]
+        for z_t in (0, 1):
+            target = plan.target_state_by_unit[unit_id]
+            reach_key = (cluster_id, unit_id, z_t, target)
+            key = build_direct_zt_potential_key(
+                design=design, cluster_roster=roster_build.roster,
+                interference_cluster_id=cluster_id, service_unit_id=unit_id,
+                z_t=z_t, target_state=target,
+                common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
+            )
+            trajectories[reach_key] = evaluate_direct_zt_trajectory(
+                key=key, reach_potential=reach[reach_key],
+                snapshot=post_snapshots[reach_key],
+                reach_config=plan.reach_config,
+                trajectory_config=plan.trajectory_config,
+                seed_commitment_sha256=plan.trajectory_seed_commitment_sha256,
+            )
     deployment = {}
     for cluster_id, cluster in sorted(cluster_by_id.items()):
         members = cluster.member_service_unit_ids
