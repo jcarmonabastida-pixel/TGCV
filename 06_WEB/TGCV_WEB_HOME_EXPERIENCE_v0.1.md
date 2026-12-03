@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.1  
+**Version:** 3.2  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -203,6 +203,42 @@ The Home should feel like one coherent journey with three broad moments. These m
 
 The three moments should be distinguishable through hierarchy, spacing and transitions, not through heavy decorative devices or artificial visual containers. The experiment is the experiential centre of the page, but must not visually imply that accessibility alone guarantees execution, favourable outcomes or value.
 
+
+## 6.2 Desktop composition and design-to-template direction
+
+The desktop composition is the current design-review baseline. It is a visual direction to be refined, not a finished pixel specification or an implementation claim.
+
+**Overall visual language**
+- Use a restrained editorial design with a clear content container (working desktop reference: approximately 1,160 px, subject to the selected template's grid and actual viewport).
+- Combine generous whitespace, clear typographic hierarchy and a deliberate rhythm between open editorial sections and compact card groups.
+- Use subtle background changes to distinguish major sections where they improve orientation, with the synthetic demonstrator and footer as the clearest candidates. Avoid decorative gradients, gratuitous effects, ornamental illustration and visual noise.
+- Keep body-copy measures narrower than the full content container. Align section headings and content consistently.
+- The seven blocks must feel like one page and one identity, not seven unrelated template modules.
+
+**Desktop block composition**
+1. **Hero:** typographic and logo-led; no decorative illustration. The question is subordinate to the headline, supporting copy has a contained measure, and the Explore action is immediately visible.
+2. **Why TGCV?:** one contained editorial column, approximately two-thirds of the available content width, with the first paragraph receiving stronger typographic emphasis. No cards or decorative media.
+3. **Four concepts:** four cards of equal visual weight, with no iconography and no visual emphasis that elevates Transformational Intelligence above the other concepts. Use a balanced grid appropriate to the available width.
+4. **Synthetic demonstrator:** the principal experiential visual moment. Use a progressive reveal to move from the initial system and accessible transformations, through the predefined condition change, to the resulting accessibility comparison. A before/after state must remain understandable at a glance. The progression may be implemented as a short animation or a simple guided reveal only if it faithfully represents the completed, traceable experiment. Do not build a bespoke simulation engine or add arbitrary controls merely to create motion. If that would add disproportionate complexity, use a well-designed static sequence or paired states. Fidelity and clarity take priority over animation.
+5. **Opportunity areas:** five independent, equally weighted cards. A three-plus-two desktop arrangement is suitable; the arrangement must not imply ranking or taxonomy.
+6. **Discover TGCV invitations:** five concise destination blocks, also suitable for a three-plus-two arrangement. Keep the treatment distinct from the primary navigation and avoid repeating it as a second menu.
+7. **Footer:** four areas/columns, with the TGCV identity area somewhat wider than the three link areas. Retain the restrained treatment and approved publication gates.
+
+**Responsive intention**
+The desktop composition is not to be compressed mechanically for mobile. Mobile must preserve the same hierarchy and narrative while reflowing to one readable column where appropriate, avoiding horizontal scrolling and retaining usable spacing, type sizes and interaction targets. Detailed mobile composition remains the next design-review stage after the desktop direction is closed.
+
+**Astro template handoff**
+The intended implementation uses Astrowind as the common base for Home and the five concise action-oriented landing pages, and Astrolight for long-form detail and reading pages. The Experience specification defines the desired visitor experience; it does not require rebuilding either template from scratch.
+- First map existing template capabilities (Hero, navigation, footer, grids, typography, responsive breakpoints and Markdown rendering) against the approved experience.
+- Adapt existing components before creating bespoke ones. Create reusable TGCV components only where the template does not express the approved design adequately.
+- Share identity, typography, colour tokens, navigation behaviour, spacing principles and footer treatment across both template families so the transition from an Astrowind landing page to an Astrolight detail page feels like one TGCV website.
+- Reuse common card and content components where practical; do not duplicate five landing-page implementations.
+- Keep content separate from presentation wherever the templates support Markdown or structured content.
+- Do not begin detailed implementation estimates or claim technical simplicity until the actual template versions, dependencies and component structure have been inspected.
+
+This handoff is a planning principle only. It does not authorise production implementation, imply that either template has already been adapted, or establish that the synthetic demonstrator is available.
+
+
 ## 6. Visitor journeys
 
 Home supports multiple entry motivations without requiring a fixed sequence:
@@ -272,7 +308,7 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v3.1, aligned with Information Architecture v5.0 and Content Blueprint v6.0; Home Copy v2.13 remains unchanged. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v3.2, aligned with Information Architecture v5.1 and Content Blueprint v6.1; Home Copy v2.13 remains unchanged. This version records the approved desktop composition direction and the design-to-template implementation principles. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
 **v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
@@ -302,3 +338,10 @@ This is the active Home Experience specification v3.1, aligned with Information 
 ### v3.1 — 2026-12-03
 - Defines the Home's approved three-moment narrative arc: Discover (Hero and Why TGCV?), Understand (four concepts and synthetic experiment preview), and Explore possibilities (opportunity areas, five destination invitations and footer).
 - Clarifies that this is a narrative and visual-rhythm framework, not a mandatory linear visitor funnel; preserves direct access to all five destinations and the experiment's evidence boundaries.
+
+
+### v3.2 — 2026-12-03
+- Records the approved desktop composition direction for all seven Home blocks, including the restrained editorial visual language, balanced card groups and four-area footer.
+- Adopts progressive visual revelation as the preferred direction for the synthetic demonstrator, subject to completed experimental results, traceability and proportional implementation effort; a static sequence remains acceptable if animation or interaction adds unnecessary complexity.
+- Defines the design-to-template handoff: Astrowind for Home and the five concise landing pages; Astrolight for long-form detail pages; shared identity and reusable components across both.
+- Clarifies that the desktop design is a review baseline, mobile composition remains to be reviewed, and no implementation or demonstrator availability is implied.
