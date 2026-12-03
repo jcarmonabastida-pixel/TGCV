@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.4  
+**Version:** 2.5  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
@@ -107,7 +107,7 @@ The question, headline and supporting copy have distinct roles. Preserve the cur
 
 **Do not display the working tagline as a fourth, independent message in the Hero.** It may remain available as a wider identity line for other appropriate site elements, but it is not part of the Hero composition. This decision does not approve or require a new tagline placement elsewhere.
 
-Visual direction: give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen.
+Visual direction: use the approved TGCV logo as the sole brand identifier in the Hero; do not repeat the expanded programme name as a separate text line beside or below it. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. The same logo-led identity treatment applies to the Spanish and English pages.
 
 ### 5.2 Why TGCV?
 
@@ -253,6 +253,8 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v2.4, aligned with Information Architecture v4.3 and Home Copy v2.13. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+This is the active Home Experience specification v2.5, aligned with Information Architecture v4.4 and Home Copy v2.13. The approved bilingual copy remains unchanged; this version establishes its visual hierarchy and presentation treatment. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
+
+**v2.5 change:** specifies the approved TGCV logo as the Hero's sole brand identifier, replacing a separate expanded-name text line; the rest of the approved copy and hierarchy remain unchanged.
 
 **Next step:** translate this hierarchy into a bilingual visual composition review and check the rendered Home at desktop and mobile widths. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
