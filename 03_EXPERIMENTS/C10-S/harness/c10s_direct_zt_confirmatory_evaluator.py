@@ -1,6 +1,6 @@
 """Evaluator-only audit. Never supplies inputs to observed aggregation."""
 from pathlib import Path
-from math import isfinite, fsum
+from math import isfinite, fsum, sqrt
 from c10s_direct_zt_confirmatory_persistence import canonical_bytes, atomic_write
 
 def seal_evaluator(path, worlds, truth, observed_package):
@@ -22,7 +22,10 @@ def seal_evaluator(path, worlds, truth, observed_package):
                 raise ValueError("evaluator/observed parameterization mismatch")
             errors.append(r["observed"]["estimate"]-t["theta_truth"])
         diagnostics.append({"dgp_id":w.dgp_id,"bias":fsum(errors)/len(errors),
-            "mae":fsum(abs(e) for e in errors)/len(errors)})
+            "mae":fsum(abs(e) for e in errors)/len(errors),
+            "rmse":sqrt(fsum(e*e for e in errors)/len(errors)),
+            "sign_recovery":None if t["theta_truth"]==0 else fsum(
+                by_id[a]["observed"]["estimate"]*t["theta_truth"]>0 for a in w.assignment_ids)/len(errors)})
     payload=canonical_bytes({"truth":truth,"diagnostics":diagnostics})
     atomic_write(Path(path),payload)
     return payload
