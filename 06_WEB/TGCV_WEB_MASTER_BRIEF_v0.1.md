@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.2  
+**Versión:** 3.3  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1362,7 +1362,7 @@ The selected **Why TGCV? / ¿Por qué TGCV?** block uses the existing section la
 - Synchronises the active Home Experience, Information Architecture and Content Blueprint versions.
 
 
-### 27.6 Responsive Home direction — four concept cards (2026-12-03)
+### 27.6 Responsive Home direction — four concept groupings (2026-12-03)
 
 The four Home concepts use a single-column mobile layout, with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Retain the descriptive category labels in the page language: **Perspectiva / Perspective**, **Disciplina / Discipline**, **Capacidad integradora / Integrative capability** and **Marco aplicado / Applied framework**. They distinguish the concepts' different natures and do not imply ranking. The desktop layout remains a balanced four-card grid with equal visual weight. This is a responsive design specification only and does not imply implementation.
 
@@ -1383,7 +1383,7 @@ The first five Home blocks share one restrained editorial visual language. Their
 
 1. **Hero:** open typographic composition, without a card, border or decorative container. Desktop remains left-aligned; mobile uses the approved centred single column.
 2. **Why TGCV?:** open editorial text, without a card, background panel or decorative divider. Preserve the approved typographic hierarchy and responsive alignment.
-3. **Four concepts:** four equal-weight cards with a very soft neutral background surface, but no visible border, pronounced shadow or icons. Desktop uses a balanced grid; mobile stacks the same cards in one column, preserving their equal weight and conceptual order.
+3. **Four concepts:** four equal-weight editorial groupings on a very soft, lightly tinted neutral surface distinct from the white/page background, with no white card fills, visible borders, pronounced shadows or icons. Desktop uses a balanced grid; mobile stacks the same cards in one column, preserving their equal weight and conceptual order.
 4. **Synthetic experiment preview:** the most visually prominent experiential block among these sections, using a subtly differentiated background surface as its principal container. Avoid a pronounced outer border or shadow; use internal surfaces only where they clarify the intervention and before/after comparison. Preserve all experimental fidelity and publication-readiness gates.
 5. **Opportunity areas:** five independent, equal-weight editorial blocks, not boxed cards. On desktop use the approved balanced 3 + 2 arrangement; on mobile stack them in one column. Introduce each block with a fine, low-contrast horizontal rule, including the first; use generous but controlled spacing and left-aligned titles/descriptions. Do not add individual card borders, background panels, icons, illustrations or buttons. Keep the non-exclusivity clarification beneath the final block as a quieter note.
 
@@ -1417,3 +1417,10 @@ The approved **desktop and mobile** compositions for **Descubre TGCV / Discover 
 - Extends the approved Contact/Connect architecture: Contacto / Contact is an action integrated within Conecta / Connect on both desktop and mobile, not a separate navigation or footer destination.
 - Places the contact form at the end of Conecta, after the participation and collaboration information; activation remains conditional on a monitored destination, defined processing responsibilities, privacy information, secure handling and a functioning response process.
 - Synchronises the active Home Experience, Information Architecture and Content Blueprint references to v3.16, v6.5 and v7.6 respectively. No implementation or live contact channel is implied.
+
+
+### v3.3 — 2026-12-03
+- Reconciles Home Copy with Home Experience: the Spanish and English destination-invitation headings are **Descubre TGCV / Discover TGCV**; the former “¿Por dónde quieres continuar?” / “Where would you like to go next?” headings are superseded.
+- Removes the separate Contacto / Contact item from the bilingual Home footer copy. Contact remains an action integrated within Conecta / Connect, not a footer destination.
+- Clarifies the four-concept visual language: a very soft, lightly tinted neutral surface distinct from the white/page background, not white card fills; no visible borders, pronounced shadows or icons. The same surface applies on desktop and mobile.
+- Synchronises active references to Home Experience v3.17, Home Copy v2.14, Information Architecture v6.6 and Content Blueprint v7.7. No implementation is implied.
