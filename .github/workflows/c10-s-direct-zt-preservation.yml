@@ -1,0 +1,112 @@
+name: C10-S Direct-ZT preservation and provenance audit
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout frozen scientific source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d
+          persist-credentials: false
+      - name: Download original archive
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/actions/runs/47157538554 > run.json
+          gh api repos/$GH_REPO/actions/artifacts/15756979198 > artifact.json
+          gh api repos/$GH_REPO/actions/artifacts/15756979198/zip > calibration.zip
+          echo '765ef3bad294190136ddbcbb9248501f0e265469eb33bd93f25c27cabd85ec5e  calibration.zip' | sha256sum -c
+      - name: Verify provenance without experimental execution
+        run: |
+          python - <<'PY'
+          import csv, hashlib, hmac, io, json, zipfile, re
+          from pathlib import Path
+          from collections import Counter
+          import sys
+          sys.path.insert(0,'03_EXPERIMENTS/C10-S/harness')
+          from c10s_direct_zt_calibration_checkpoint import canonical_sha
+          run=json.load(open('run.json'))
+          art=json.load(open('artifact.json'))
+          assert run['head_sha']=='f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d'
+          assert run['conclusion']=='success' and run['event']=='workflow_dispatch'
+          assert run['head_branch']=='research/c10-s-accessibility-value-prototype'
+          assert art['workflow_run']['id']==47157538554
+          root=bytes.fromhex('4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile('calibration.zip') as z:
+              names=[n for n in z.namelist() if not n.endswith('/')]
+              assert len(names)==136 and len(set(names))==136
+              def locate(suffix):
+                  matches=[n for n in names if n.endswith(suffix)]
+                  assert len(matches)==1, (suffix,matches)
+                  return z.read(matches[0])
+              audit=json.loads(locate('direct-zt-preflight.json'))
+              assert audit['source_commit_sha']==run['head_sha']
+              assert audit['plan_sha256']=='c96d75bc18905c20b963f1ada85cb420792c015cb0462dd5b36a552cb0d586f8'
+              assert audit['disposition']=='PASS' and audit['dispatch_eligibility']=='PASS'
+              assert not audit['assignment_draws_generated'] and not audit['potential_outcomes_generated']
+              for file in ('replicates.csv','scenarios.json','manifest.json'):
+                  assert locate('direct-zt-primary/direct_zt_calibration_'+file)==locate('direct-zt-replay/direct_zt_calibration_'+file)
+              manifest=json.loads(locate('direct-zt-primary/direct_zt_calibration_manifest.json'))
+              assert manifest['pre_dispatch_audit_sha256']==audit['audit_sha256']
+              assert manifest['root_seed_commitment_sha256']==sha(root)
+              for name,digest in manifest['result_files'].items():
+                  assert sha(locate('direct-zt-primary/'+name))==digest
+              rows=list(csv.DictReader(io.StringIO(locate('direct-zt-primary/direct_zt_calibration_replicates.csv').decode())))
+              assert len(rows)==6400
+              ids={r['assignment_replicate_id']:r for r in rows}
+              assert len(ids)==6400
+              assert len({r['seed_commitment_sha256'] for r in rows})==6400
+              for key,r in ids.items():
+                  m=re.fullmatch(r'CAL-(\d{6})-(.+)-(\d{5})',key)
+                  assert m
+                  n,scenario,i=m.groups()
+                  label=f'TGCV-C10S-DIRECT-ZT-CALIBRATION-RUN:R_ASSIGN:{int(n)}:{scenario}:{int(i)}'
+                  assert r['seed_commitment_sha256']==sha(hmac.new(root,label.encode(),hashlib.sha256).digest())
+              for phase in ('primary','replay'):
+                  seen=set()
+                  paths=[n for n in names if f'direct-zt-{phase}/checkpoints/' in n and n.endswith('.checkpoint.json')]
+                  assert len(paths)==64
+                  for p in paths:
+                      cp=json.loads(z.read(p))
+                      assert cp.pop('checkpoint_sha256')==canonical_sha(cp)
+                      ident=cp['identity']
+                      assert ident['plan_sha256']==audit['plan_sha256']
+                      assert ident['audit_sha256']==audit['audit_sha256']
+                      assert ident['root_seed_commitment_sha256']==sha(root)
+                      assert ident['source_closure_sha256']=='c27f3a838116b71084e97acc2e866ee831eaaab7ef2f951c135f11db03dd9fd3'
+                      assert cp['completed'] and len(cp['rows'])==100
+                      for i,r in enumerate(cp['rows']):
+                          key=f"CAL-{ident['n_units']:06d}-{ident['scenario_id']}-{i:05d}"
+                          assert key not in seen and r['assignment_replicate_id']==key
+                          assert r['seed_commitment_sha256']==ids[key]['seed_commitment_sha256']
+                          assert r['scenario_sha256']==ident['scenario_sha256']==ids[key]['scenario_sha256']
+                          seen.add(key)
+                  assert seen==set(ids)
+              ledger=json.loads(locate('direct-zt-budget/budget-ledger.json'))
+              assert ledger.pop('ledger_sha256')==canonical_sha(ledger)
+              assert 0<ledger['elapsed_seconds']<=21600
+              assert ledger['identity']['audit_sha256']==audit['audit_sha256']
+          Path('provenance-audit.json').write_text(json.dumps({'status':'PASS','run':47157538554,'artifact':15756979198,'records':6400,'checkpoints':128,'archive_sha256':sha(Path('calibration.zip').read_bytes()),'scope':'archive, manifest, per-record seed derivation, checkpoint identity and budget integrity; no new experiment'},indent=2)+'\n')
+          PY
+      - name: Preserve archive in dedicated release and verify download
+        run: |
+          set -euo pipefail
+          tag=c10s-direct-zt-dec112-evidence
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d --title "C10-S DEC-C10-112 calibration evidence" --notes "Original run 47157538554; synthetic calibration only, non-confirmatory." calibration.zip provenance-audit.json
+          fi
+          mkdir verified
+          gh release download "$tag" --pattern calibration.zip --pattern provenance-audit.json --dir verified
+          cmp calibration.zip verified/calibration.zip
+          cmp provenance-audit.json verified/provenance-audit.json
+          gh release view "$tag" --json url,tagName
