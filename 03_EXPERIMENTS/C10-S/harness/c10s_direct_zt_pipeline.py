@@ -634,6 +634,8 @@ def evaluate_direct_zt_accessibility(
     design.validate()
     if not roster_prevalidated:
         cluster_roster.validate()
+    elif cluster_record is None:
+        raise ContractError("prevalidated roster fast path requires the exact cluster record")
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
@@ -782,6 +784,8 @@ def evaluate_direct_zt_accessibility_pair(
     design.validate()
     if not roster_prevalidated:
         cluster_roster.validate()
+    elif cluster_record is None:
+        raise ContractError("prevalidated roster fast path requires the exact cluster record")
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
@@ -912,6 +916,8 @@ def generate_direct_zt_deployment_cluster_potentials(
     design.validate()
     if not roster_prevalidated:
         cluster_roster.validate()
+    elif cluster_record is None:
+        raise ContractError("prevalidated roster fast path requires the exact cluster record")
     config.validate()
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
@@ -1136,6 +1142,8 @@ def build_direct_zt_potential_key(
     design.validate()
     if not roster_prevalidated:
         cluster_roster.validate()
+    elif cluster_record is None:
+        raise ContractError("prevalidated roster fast path requires the exact cluster record")
     if (design.design_id, design.design_version) != (
         cluster_roster.design_id, cluster_roster.design_version
     ):
