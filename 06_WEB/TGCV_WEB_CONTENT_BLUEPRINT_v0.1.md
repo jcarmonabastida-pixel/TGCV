@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.5
+**Version:** 8.6
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v4.4; Information Architecture v7.4. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v4.5; Information Architecture v7.5. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -986,7 +986,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
 
-**Authority:** current visitor-facing page system is defined by Information Architecture v7.4, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+**Authority:** current visitor-facing page system is defined by Information Architecture v7.5, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
 
 ### 20.1 Current page inventory
 
@@ -1091,15 +1091,15 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-implementation principles are specified in Home Experience v3.28, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
+The Home desktop composition and design-to-implementation principles are specified in Home Experience v3.29, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
-- The official Astro project generator provides the structural base for Home and the five concise discovery pages; select its smallest supported starter option and remove example content/components if the current CLI's smallest option includes them. Reusable TGCV components and one shared TGCV design system provide the layouts, visual language and interactions.
+- The official Astro project generator provides the structural base for Home and the five concise discovery pages; select its documented `minimal` starter using `create-astro@5.3.3`. Reusable TGCV components and one shared TGCV design system provide the layouts, visual language and interactions.
 - **Starlight** is integrated into the same Astro project for long-form detail, research, concept, guide, publication and laboratory-usage pages.
 - **AstroWind is not the selected template or a runtime dependency.** Its components and patterns may be consulted selectively as external references, but the project does not adopt its complete template, configuration layer, dependencies or default design system.
 - The shared design system covers TGCV identity, typography, colour tokens, navigation and routes, spacing, responsive rules, accessibility conventions, reusable components and global footer.
-- Before creating the project or installing dependencies, verify the current official Astro CLI starter options, Astro release, Node.js requirements, Starlight compatibility and integration constraints.
+- Verified baseline: `astro@7.4.14`, `@astrojs/starlight@0.43.2`, Starlight peer ranges `astro ^7.2.10` and `@astrojs/markdown-remark ^7.3.0`, local Node.js `v22.23.5` (generator minimum `>=22.23.4`). Review the exact command and directory before no-install/no-git scaffolding in the existing worktree. Test actual Astro–Starlight integration/build after installation.
 - Map approved Experience requirements to reusable TGCV components. The five landing pages should not become five independently designed implementations; reuse common page sections and content patterns where practical.
 
 **Synthetic demonstrator direction:** present the approved initial and subsequent states simultaneously in a clear before/after comparison, with the predefined intervention visible. Give both states equal visual weight and do not make understanding depend on animation, progressive reveal or a hidden toggle. Any representation must remain faithful to completed, traceable experimental results. Do not build a bespoke simulation engine or introduce arbitrary controls solely to create interactivity.
@@ -1281,4 +1281,10 @@ The transition from the four Home concept groupings to the synthetic-demonstrato
 - Retains Starlight for long-form content, integrated into the same Astro project and shared TGCV design system.
 - Clarifies that AstroWind is an optional external component/pattern reference only; its full template, configuration and dependencies are not adopted.
 - Aligns the active page inventory and Home Experience reference with the current architecture and records the simultaneous, equally weighted Before/After demonstrator direction.
-- Synchronises Home Experience v3.28, Information Architecture v7.4 and Web Master Brief v4.4. No implementation is implied.
+- Synchronises Home Experience v3.29, Information Architecture v7.4 and Web Master Brief v4.4. No implementation is implied.
+
+### v8.6 — 2026-12-03
+- Records the official `minimal` starter and pinned `create-astro@5.3.3`.
+- Records `astro@7.4.14`, `@astrojs/starlight@0.43.2`, declared peer ranges and local Node.js compatibility.
+- Requires reviewed no-install/no-git scaffolding inside the existing worktree, followed by a separate integration/build test.
+- Aligns active Information Architecture v7.5 and Home Experience v3.29. No project creation or implementation is implied.
