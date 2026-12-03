@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.5  
+**Versión:** 2.6  
 **Fecha:** 2026-12-01  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1353,8 +1353,9 @@ The approved mobile Home Hero uses a single centred column: centre the TGCV logo
 
 ### 27.5 Responsive Home direction — Why TGCV block (2026-12-03)
 
-The approved **Why TGCV? / ¿Por qué TGCV?** block includes the bilingual framing question **“¿Por qué necesitamos otra perspectiva?” / “Why do we need another perspective?”** immediately beneath the existing section label. The three approved body paragraphs remain unchanged. On mobile, centre the section label, framing question and all three paragraphs in one readable column, with comfortable line length and generous spacing; retain stronger typographic emphasis for the first paragraph and supporting treatment for the other two. On desktop, keep the composition left-aligned, editorial and contained, with generous whitespace. This is a responsive design specification only and does not imply implementation.
+The selected **Why TGCV? / ¿Por qué TGCV?** block uses the existing section label followed directly by the three approved body paragraphs; the proposed framing question **“¿Por qué necesitamos otra perspectiva?” / “Why do we need another perspective?”** is not included. On mobile, centre the section label and all three paragraphs in one readable column, with comfortable line length and generous spacing; retain stronger typographic emphasis for the first paragraph and supporting treatment for the other two. On desktop, keep the composition left-aligned, editorial and contained, with generous whitespace. This is a responsive design specification only and does not imply implementation.
 
-### v2.5 — 2026-12-03
-- Adds the approved bilingual framing question to the Why TGCV block and records its mobile centred, single-column composition.
-- Preserves the existing body copy and desktop alignment; distinguishes design approval from implementation.
+### v2.6 — 2026-12-03
+- Selects the concise Why TGCV variant without the added framing question.
+- Confirms the mobile centred, single-column composition and preserves the three approved paragraphs and desktop alignment.
+- Synchronises the active Home Experience, Information Architecture and Content Blueprint versions.
