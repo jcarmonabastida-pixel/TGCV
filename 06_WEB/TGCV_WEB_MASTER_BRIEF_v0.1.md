@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.8  
+**Versión:** 5.9  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1785,3 +1785,10 @@ Decisión aprobada: reducir el espacio superior para dar continuidad al Hero; eq
 
 ### v5.8 — 2026-12-03
 - Registra criterios de refinamiento de ¿Por qué TGCV? y la ilustración conceptual pendiente.
+
+## 27.33 Ilustración aprobada de ¿Por qué TGCV? (2026-12-03)
+
+Tras revisión visual en escritorio y móvil se aprueba la ilustración conceptual integrada en WhyTGCV.astro, recurso local web/public/images/tgcv-why-illustration.webp, WebP optimizado. Composición de dos columnas aproximadamente 58/42 (texto/imagen), imagen centrada verticalmente a la derecha; en móvil texto centrado e imagen debajo. Sin marcos, bordes ni sombras adicionales; mantener texto alternativo y adaptación responsive. El estilo isométrico minimalista constituye una referencia selectiva para futuras ilustraciones, no una obligación general. La imagen no representa resultados experimentales ni garantiza valor. Se acepta la afirmación destacada en tres líneas en el escritorio revisado, sustituyendo el objetivo anterior de dos líneas; evitar palabras aisladas en el primer párrafo explicativo mediante ajuste de presentación, sin modificar copy ni reducir la ilustración. Se mantienen pendientes revisión transversal de contraste, tablet, accesibilidad y condiciones de publicación. La aprobación visual no implica que los archivos locales de implementación estén ya incorporados al repositorio remoto.
+
+### v5.9 — 2026-12-03
+- Consolida ilustración conceptual y composición responsive aprobadas de ¿Por qué TGCV?.
