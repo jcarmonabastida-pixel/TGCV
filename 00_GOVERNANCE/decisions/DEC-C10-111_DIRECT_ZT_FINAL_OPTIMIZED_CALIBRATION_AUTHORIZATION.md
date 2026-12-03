@@ -1,22 +1,24 @@
-# DEC-C10-111 — Final optimized Direct-ZT calibration authorization (draft)
+# DEC-C10-111 — Final optimized Direct-ZT calibration authorization
 
 **Decision ID:** DEC-C10-111  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** DRAFT — FOR EXPLICIT USER APPROVAL / NOT ACCEPTED / NOT AUTHORIZED  
-**Authority:** Proposed authorization only. It becomes operative only after explicit user approval and an accepted canonical record.
+**Status:** ACCEPTED — EXPLICIT USER APPROVAL RECORDED  
+**Authority:** Accepted one-time authorization, limited strictly to the scope, candidate identity, controls and stop conditions below.
+
+**Approval record:** On 2026-12-03, the user explicitly approved DEC-C10-111 in response to the request for approval of exactly one clean 7,400-record primary calibration and its exact clean-source replay under the pins and limits in this decision. Approval does not waive any gate or stop condition.
 
 ## 1. Purpose and relationship to prior decisions
 
-This draft proposes one final clean execution of the frozen C10-S Direct-Z_T calibration, using the optimized implementation and exact candidate identity recorded below.
+This decision authorizes one final clean execution of the frozen C10-S Direct-Z_T calibration, using the optimized implementation and exact candidate identity recorded below.
 
 The previous single replacement authorization under DEC-C10-109 was consumed by cancelled run `47093236464`. That run's partial records are immutable historical audit material and cannot be imported, resumed, counted, rebound or reused. The earlier partial records from run `47043347038` (reported as 6,405) and the nine records governed by DEC-C10-108 are likewise excluded.
 
-DEC-C10-110 records the preparation, exact pins, read-only preflight and technical validation supporting this proposal. This draft does not reinterpret or revive DEC-C10-109. It proposes a distinct, final, one-time authorization that requires explicit user approval.
+DEC-C10-110 records the preparation, exact pins, read-only preflight and technical validation supporting this authorization. This decision does not reinterpret or revive DEC-C10-109.
 
-## 2. Exact scope proposed
+## 2. Exact authorized scope
 
-If accepted, this decision would authorize exactly:
+This decision authorizes exactly:
 
 - One clean primary calibration of 7,400 new assignment-replicate records: 74 frozen configurations × 100 replicates.
 - Frozen population sizes: 16, 64, 256, 744 and 11,808.
@@ -29,7 +31,7 @@ No benchmark-only execution, pilot, migration, historical-record import, alterna
 
 ## 3. Exact candidate and pre-dispatch evidence
 
-The proposed execution is pinned to:
+The authorized execution is pinned to:
 
 | Item | Exact identity |
 |---|---|
@@ -55,7 +57,7 @@ These checks establish technical readiness and identity integrity only. They do 
 
 ## 4. Resource envelope and execution controls
 
-If accepted, the single workflow run must enforce:
+The single workflow run must enforce:
 
 - One serial GitHub Actions job on the research branch; never `main`.
 - Maximum workflow/job wall time: 360 minutes.
@@ -73,7 +75,7 @@ The 360-minute cumulative cap is not to be silently extended, removed or bypasse
 
 ## 5. Finality and stop conditions
 
-If accepted, this is one final attempt only:
+This is one final attempt only:
 
 1. All nine pre-dispatch gates must be re-run and PASS against the exact dispatched candidate before any assignment draw. The recorded preflight is supporting evidence; the dispatch-time exact-identity audit remains mandatory.
 2. The workflow must reject any source commit, workflow identity or plan digest mismatch.
@@ -93,10 +95,8 @@ Even if the primary and replay both complete and agree:
 - It does not alter C09 or any other scientific status.
 - It does not support a general causal, predictive, universal or value claim without a separate governed scientific review.
 
-## 7. Operative status before approval
+## 7. Operative status
 
-Until this draft is explicitly approved and recorded as ACCEPTED, its operative disposition is:
+`ACCEPTED / ONE_FINAL_CALIBRATION_AND_EXACT_REPLAY_AUTHORIZED / CALIBRATION_ONLY / NON_CONFIRMATORY`.
 
-`DRAFT_ONLY / NO_DISPATCH_AUTHORIZATION / NO_ASSIGNMENT_GENERATION / NO_OUTCOME_GENERATION`.
-
-**Approval requested:** explicit user approval of exactly one clean 7,400-record primary calibration and its exact clean-source replay under the pins and limits above.
+This decision authorizes the operation described above. It does not itself constitute a workflow dispatch or evidence that execution has started.
