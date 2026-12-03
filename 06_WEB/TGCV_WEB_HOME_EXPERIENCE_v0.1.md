@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.31  
+**Version:** 3.32  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.7); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v8.8)  
@@ -563,3 +563,28 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 - Records that the pinned Astro/Starlight dependencies are installed, the Starlight content collection is configured and the production build succeeds.
 - Clarifies that the build still contains only starter routes; approved Home implementation, visitor-facing pages, shared design-system components and publication readiness remain unverified.
 - No Home copy, composition, responsive behaviour or visitor-experience requirement changes.
+
+
+### 27.17 Dirección estética y aplicación inicial en Home (2026-12-03)
+
+Home adopta la dirección editorial técnico-contemporánea compartida por el sitio: composición ligera y abierta, retícula clara, alineaciones precisas, espacios en blanco generosos y jerarquía tipográfica legible. Debe comunicar rigor, exploración y construcción, sin recurrir a códigos visuales genéricos de consultoría, startup, IA o academia tradicional.
+
+**Paleta inicial aplicada a las decisiones ya aprobadas**
+- **TG — azul petróleo `#176B78`:** color de identidad TG y de la frase “Abre nuevas posibilidades.” en el Hero.
+- **CV — terracota `#9C542F`:** color de identidad CV y de la frase “Construye valor.” en el Hero.
+- **Fondo principal `#F7F7F4`**, **texto principal `#242B31`**, **superficie secundaria `#E9ECE9`** y **texto secundario `#667078`**.
+- Las dos frases del Hero conservan idéntica escala y peso. La asignación TG/CV se mantiene en inglés.
+
+La tipografía inicial es **IBM Plex Sans**, prevista como familia única para titulares, cuerpo, navegación e interfaz. La escala y los pesos concretos no se consideran cerrados.
+
+Esta paleta debe convivir con las composiciones Home ya aprobadas, no sustituirlas: los cuatro conceptos mantienen su superficie neutra compartida y sin tarjetas individuales; el demostrador conserva su superficie propia, discretamente diferenciada; las áreas de oportunidad mantienen su tratamiento editorial; las invitaciones de destino y las llamadas a la acción siguen siendo enlaces de texto, nunca botones.
+
+**Evitar en Home:** gradientes neón, estética genérica de IA/startup o consultoría, exceso de tarjetas/paneles, iconos decorativos, sombras fuertes, bordes superfluos y gráficos abstractos que puedan confundirse con resultados experimentales. El color no debe ser el único portador de significado.
+
+**Pendiente antes de implementar:** comprobar contraste y legibilidad de cada combinación, comportamiento de enlaces y estados, jerarquía tipográfica, adaptación móvil y consistencia con Starlight. Esta especificación no implica que la paleta esté implementada ni que Home esté construida.
+
+### v3.32 — 2026-12-03
+- Incorpora la dirección estética editorial técnico-contemporánea y su aplicación a la composición Home ya aprobada.
+- Registra los seis colores iniciales, la correspondencia TG/CV del Hero y IBM Plex Sans como familia tipográfica inicial.
+- Preserva las decisiones previas de superficies, demostrador, áreas de oportunidad y enlaces de texto; no reabre ni sustituye la composición aprobada.
+- Sincroniza Information Architecture v7.8, Content Blueprint v8.9 y Web Master Brief v4.8. No implica implementación.
