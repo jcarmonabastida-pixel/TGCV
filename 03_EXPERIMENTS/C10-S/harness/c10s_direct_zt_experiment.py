@@ -480,6 +480,7 @@ def run_direct_zt_potential_chain(
                     interference_cluster_id=cluster_id, service_unit_id=unit_id,
                     z_t=z_t, target_state=plan.target_state_by_unit[unit_id],
                     common_r_fingerprint=plan.common_r_fingerprint_by_unit[unit_id],
+                    cluster_record=cluster_by_id[cluster_id], roster_prevalidated=True,
                 )
                 structural_key = (cluster_id, unit_id, z_t)
                 evidence_baseline = plan.evidence_baseline_by_unit_arm[(unit_id, z_t)]
