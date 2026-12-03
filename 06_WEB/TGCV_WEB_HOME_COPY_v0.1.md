@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.14  
+**Version:** 2.15  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.11  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.14  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -51,8 +51,6 @@ TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un si
 Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a construir valor.
 
 ## 2.3 Cuatro conceptos que se complementan
-
-En conjunto, ayudan a comprender el enfoque de TGCV y su relación con la transformación de los sistemas y la construcción de valor.
 
 **Pensamiento sistémico**
 
@@ -172,8 +170,6 @@ Its purpose is to put these new options into practice and explore how they can c
 
 ## 3.3 Four complementary concepts
 
-Together, they help explain TGCV's approach and its relationship to system transformation and value construction.
-
 **Systems Thinking**
 
 A perspective for understanding systems, their relationships and the context in which they operate.
@@ -269,10 +265,16 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.14 reconciles the bilingual Home copy with the approved Home Experience: both invitation sections are headed **Descubre TGCV / Discover TGCV**, and the footer contains only the four approved areas, with no separate Contacto / Contact item. Contact remains an action within Conecta / Connect. The Spanish and English Home remain working copy and are not approved for publication.
+**Review status:** v2.15 removes the introductory sentence from the four-concept section in both languages, so the section moves directly from its heading to the four concept groupings. All four descriptions, labels and CTA remain unchanged. It also retains the v2.14 reconciliation of the bilingual Home copy with the approved Home Experience: both invitation sections are headed **Descubre TGCV / Discover TGCV**, and the footer contains only the four approved areas, with no separate Contacto / Contact item. Contact remains an action within Conecta / Connect. The Spanish and English Home remain working copy and are not approved for publication.
 
 
 ### v2.14 — 2026-12-03
 - Aligns both invitation-section headings with Home Experience: **Descubre TGCV / Discover TGCV**, replacing the inconsistent “¿Por dónde quieres continuar?” / “Where would you like to go next?”.
 - Removes the standalone **Contacto / Contact** footer item in both languages; the contact action is integrated within **Conecta / Connect** and is not duplicated in the footer.
 - Preserves the five invitation names, descriptions and approved text-link labels; no other visitor-facing wording is changed.
+
+
+### v2.15 — 2026-12-03
+- Removes the introductory sentence beneath **Cuatro conceptos que se complementan / Four complementary concepts** in both language versions.
+- Places the four concept groupings directly after the section heading; preserves all four names, descriptions, category distinctions and the existing Learn CTA unchanged.
+- This is a deliberate copy-density reduction before the synthetic experiment preview; it does not change the concepts or their approved visual treatment.
