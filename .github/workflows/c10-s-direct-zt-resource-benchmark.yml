@@ -1,9 +1,6 @@
 name: C10-S Direct-ZT resource-only benchmark
 
 on:
-  push:
-    branches:
-      - research/c10-s-accessibility-value-prototype
   workflow_dispatch:
     inputs:
       confirm_resource_benchmark:
@@ -22,7 +19,7 @@ permissions:
 
 jobs:
   resource-only:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm_resource_benchmark == true)
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_resource_benchmark == true
     name: Validate and measure Direct-ZT without assignments or observations
     runs-on: ubuntu-24.04
     timeout-minutes: 180
