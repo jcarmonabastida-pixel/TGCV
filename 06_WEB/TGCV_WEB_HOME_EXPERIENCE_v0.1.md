@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.17  
+**Version:** 3.18  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.6); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.7)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.7); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.8)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -447,3 +447,12 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Reconciles the bilingual Home Copy with the approved experience: the invitation section is **Descubre TGCV / Discover TGCV**, and Contacto / Contact is not a separate footer item.
 - Clarifies that the four concepts use a lightly tinted neutral surface distinct from the white/page background, without white card fills, borders, shadows or icons; the same treatment applies on desktop and mobile, with responsive reflow only.
 - Updates parent references to Information Architecture v6.6 and Content Blueprint v7.7, and aligns the active copy reference to Home Copy v2.14. No implementation is implied.
+
+
+### v3.18 — 2026-12-03
+- Establishes a **page-wide text-link-only rule for every Home call to action**, not only the five invitations in **Descubre TGCV / Discover TGCV**.
+- All CTAs—including the Hero primary action, the link from the four-concept section and the five destination-invitation links—must be text links, never buttons or button-like controls.
+- Give CTA links a restrained, consistent text colour that distinguishes them clearly from ordinary body text while preserving the understated editorial appearance shown in the approved composition. Do not use button fills, button borders, shadows, pill shapes or button-like containers.
+- Apply the same link treatment on desktop and mobile. Links remain recognisable, readable and accessible; responsive changes must not turn them into buttons.
+- The opportunity-area blocks have no individual CTAs. Any future CTA added elsewhere on Home is covered by this global rule.
+- The visual scheme is a design reference, not evidence that the site has been implemented. Preserve the exact visitor-facing wording in Home Copy v2.14; this revision changes presentation only.
