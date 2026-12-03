@@ -48,18 +48,20 @@ def _derive(root: bytes, label: str) -> str:
 
 
 STATISTICAL_OUTPUT_CONTRACT = {
+    "scope": "DESCRIPTIVE_ESTIMATOR_RECOVERY_AND_CONSERVATIVE_INTERVAL_DIAGNOSTICS",
     "nominal_confidence_level": 0.95,
     "interval_coverage_reference": 0.95,
-    "null_type_i_error_reference": 0.05,
-    "power_definition": (
-        "For non-null truth, the fraction of all assignment replicates whose "
-        "two-sided 95% interval excludes zero in either direction."
+    "hoeffding_interval_interpretation": (
+        "Conservative finite-sample descriptive diagnostic only. At the reduced "
+        "population ceiling, interval inclusion of zero is not evidence that the "
+        "synthetic causal contribution is absent; interval exclusion is not a "
+        "calibration acceptance criterion."
     ),
-    "sign_recovery_definition": (
-        "For non-null truth, the fraction of all assignment replicates whose "
-        "two-sided 95% interval excludes zero in the direction of the truth."
+    "primary_recovery_metrics": (
+        "mean_estimate_bias, mean_absolute_error, root_mean_squared_error, "
+        "point_estimate_sign_recovery_rate and point_estimate_wrong_direction_rate"
     ),
-    "abstentions_count_as_non_rejections": True,
+    "abstentions_count_as_non_recoveries": True,
     "candidate_decision_thresholds": {
         "status": "NOT_ACCEPTED",
         "minimum_relevant_effect": None,
@@ -69,10 +71,14 @@ STATISTICAL_OUTPUT_CONTRACT = {
 
 
 def summarize_operating_characteristics(rows, truth):
-    """Summarize interval operating characteristics over all assigned replicates."""
+    """Summarize estimator recovery; Hoeffding interval metrics are diagnostic only."""
     denominator = len(rows)
     if denominator < 1:
         raise ValueError("operating-characteristic summary requires at least one assignment replicate")
+    estimates = [
+        row.get("estimate_theta_t_qx") for row in rows
+        if row.get("estimate_theta_t_qx") is not None
+    ]
     positive = sum(
         row.get("ci_lower") is not None and row["ci_lower"] > 0.0 for row in rows
     )
@@ -82,31 +88,40 @@ def summarize_operating_characteristics(rows, truth):
     abstentions = sum(
         row.get("disposition") == "MEASUREMENT_INDETERMINATE" for row in rows
     )
-    null_truth = abs(truth) <= 1e-12
-    if null_truth:
-        sign_recovery = wrong_direction = power = None
-        type_i_error = (positive + negative) / denominator
+    mean_estimate = sum(estimates) / len(estimates) if estimates else None
+    absolute_errors = [abs(value - truth) for value in estimates]
+    squared_errors = [(value - truth) ** 2 for value in estimates]
+    mean_absolute_error = sum(absolute_errors) / len(absolute_errors) if estimates else None
+    rmse = (sum(squared_errors) / len(squared_errors)) ** 0.5 if estimates else None
+    if abs(truth) <= 1e-12:
+        point_sign_recovery = point_wrong_direction = None
+        null_interval_exclusion = (positive + negative) / denominator
+        directional_interval_recovery = wrong_direction_interval_exclusion = None
     elif truth > 0.0:
-        power = (positive + negative) / denominator
-        sign_recovery = positive / denominator
-        wrong_direction = negative / denominator
-        type_i_error = None
+        point_sign_recovery = sum(value > 0.0 for value in estimates) / denominator
+        point_wrong_direction = sum(value < 0.0 for value in estimates) / denominator
+        null_interval_exclusion = None
+        directional_interval_recovery = positive / denominator
+        wrong_direction_interval_exclusion = negative / denominator
     else:
-        power = (positive + negative) / denominator
-        sign_recovery = negative / denominator
-        wrong_direction = positive / denominator
-        type_i_error = None
+        point_sign_recovery = sum(value < 0.0 for value in estimates) / denominator
+        point_wrong_direction = sum(value > 0.0 for value in estimates) / denominator
+        null_interval_exclusion = None
+        directional_interval_recovery = negative / denominator
+        wrong_direction_interval_exclusion = positive / denominator
     return {
-        "empirical_interval_coverage": sum(bool(row.get("covered")) for row in rows) / denominator,
-        "positive_interval_rate": positive / denominator,
-        "negative_interval_rate": negative / denominator,
-        "power_rate": power,
-        "sign_recovery_rate": sign_recovery,
-        "wrong_direction_interval_rate": wrong_direction,
+        "mean_estimate": mean_estimate,
+        "mean_absolute_error": mean_absolute_error,
+        "root_mean_squared_error": rmse,
+        "point_estimate_sign_recovery_rate": point_sign_recovery,
+        "point_estimate_wrong_direction_rate": point_wrong_direction,
+        "empirical_interval_coverage_diagnostic": sum(bool(row.get("covered")) for row in rows) / denominator,
+        "hoeffding_interval_excludes_zero_diagnostic_rate": (positive + negative) / denominator,
+        "hoeffding_interval_directional_recovery_diagnostic_rate": directional_interval_recovery,
+        "hoeffding_interval_wrong_direction_exclusion_diagnostic_rate": wrong_direction_interval_exclusion,
+        "hoeffding_interval_null_exclusion_diagnostic_rate": null_interval_exclusion,
         "measurement_abstention_rate": abstentions / denominator,
-        "type_i_error_rate": type_i_error,
     }
-
 
 def _monitor(experiment):
     kernel = {}
@@ -236,6 +251,8 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
                     budget_seconds: int = 360 * 60):
     if confirm_calibration is not True:
         raise PermissionError("calibration runner requires explicit confirm_calibration=true")
+    if benchmark_only:
+        raise PermissionError("benchmark-only execution is not part of the DEC-C10-112 reduced calibration scope")
     from c10s_direct_zt_calibration_preflight import verify_calibration_dispatch_eligibility
     supplied_audit = json.loads(preflight_audit_path.read_text(encoding="utf-8"))
     verified_audit = verify_calibration_dispatch_eligibility(supplied_audit)
@@ -265,7 +282,7 @@ def run_calibration(*, out_dir: Path, root_seed_hex: str, issuer_key_hex: str,
     rows_out = []
     scenario_summaries = []
     benchmark_measurements = []
-    scenario_counts = {16: 34, 64: 10, 256: 10, 744: 10, 11808: 10}
+    scenario_counts = {16: 34, 64: 10, 256: 10, 744: 10}
     for n in plan.population_sizes:
         dgp_id = f"DGP-N{n:06d}-001"
         builder_started = time.monotonic()
