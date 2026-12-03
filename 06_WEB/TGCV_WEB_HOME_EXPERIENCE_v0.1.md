@@ -1,8 +1,8 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 2.2  
-**Date:** 2026-12-02  
+**Version:** 2.3  
+**Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
@@ -128,8 +128,7 @@ Avoid claiming that existing disciplines ignore system dynamics, capabilities, d
 Present the four concepts as a compact orientation, not as four equal departments or a mandatory sequence. On the Spanish page, display only the Spanish labels **Pensamiento sistémico**, **Ingeniería de sistemas**, **Inteligencia transformacional** and **Construcción de valor**; do not append their English names in parentheses or after a dash. On the English page, use the corresponding English labels. These four are concepts/descriptive labels to be localized, not protected product or project proper names. Each item should contain:
 
 - its name in the page language;
-- one concise sentence describing its nature;
-- one concise sentence describing its relationship to TGCV or the wider ecosystem;
+- one concise sentence describing its nature and role in the TGCV ecosystem;
 - a route to the relevant detail in **Aprende / Learn**.
 
 Use the categories and limits in §3.2. Do not introduce unexplained acronyms such as TI, VALUE, CCV or IVS in visitor-facing Home copy. Use the full approved names.
@@ -150,15 +149,15 @@ Do not expose internal experiment codes, workflow names, private run identifiers
 
 ### 5.5 Candidate application contexts
 
-Feature no more than three concise examples:
+Present the five broad opportunity families from the approved Home Copy, using the same labels in both languages:
 
-1. **AI agents, tools and permissions:** how tool availability, permissions, resources and dependencies shape which actions are accessible.
-2. **Digital twins and predictive maintenance:** how data, models, interfaces, operating conditions and maintenance resources may change which interventions are accessible.
-3. **Energy and mobility / EV–Grid:** how conditions across electric vehicles and electricity-grid systems may shape coordination options.
+1. **Transformación organizativa / Organisational transformation.**
+2. **Innovación de productos y servicios / Product and service innovation.**
+3. **Operaciones y procesos / Operations and processes.**
+4. **IA y sistemas tecnológicos / AI and technological systems.**
+5. **Alternativas de transformación e inversión / Transformation and investment alternatives.**
 
-Present these as exploratory contexts or research hypotheses. Do not imply that they are validated applications, qualified Application-Fit cases, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** where used; do not replace it with an internal code.
-
-A visitor should understand why these contexts are interesting, not be led to believe that TGCV has already solved their problems.
+These are broad exploratory fields, not specific application cases. Keep concrete examples such as AI agents and permissions, digital twins and predictive maintenance, and energy/mobility coordination for **Experimenta / Experiment**. There, distinguish active demonstrators, exploratory Application-Fit contexts and broader opportunity areas. Do not imply validated applications, qualified Application-Fit, deployed solutions or demonstrated value opportunities. Preserve the public term **EV–Grid** when it appears in the relevant destination; do not replace it with an internal code.
 
 ### 5.6 Five action invitations
 
@@ -243,7 +242,7 @@ The Home Experience is ready for bilingual copy development when all of the foll
 3. Why TGCV explains the explicit research focus without caricaturing established disciplines or overstating the contribution.
 4. The four ecosystem concepts are categorically distinguished and correctly related.
 5. The Direct ZT preview is described as intended for publication after completion and faithful representation, with no extra authorization barrier based solely on its synthetic nature.
-6. The three application contexts are explicitly exploratory and no more than three are featured.
+6. The five broad opportunity families are presented as exploratory fields; concrete application contexts are reserved for Experimenta.
 7. All five action invitations use the approved names and accurately describe their destinations.
 8. The footer follows the approved Legal & Licensing structure and does not imply live legal documents, licences or contact channels that do not yet exist.
 9. Spanish and English can be developed as complete, equivalent pages.
@@ -253,6 +252,6 @@ Efecto Ajá remains a desired quality objective, not a mandatory publication gat
 
 ## 10. Status and next editorial step
 
-This is the active Home Experience specification v2.0, replacing the former long-form v1.9 as the current design authority. The archived v1.9 and v1.7 bilingual copy remain historical source material only and may be reused selectively after reconciliation with this specification.
+This is the active Home Experience specification v2.3, aligned with Information Architecture v4.2 and Home Copy v2.13. The archived v1.9 and earlier bilingual copy remain historical source material only and may be reused selectively after reconciliation with the current architecture and copy.
 
-**Next step:** prepare a new concise bilingual Home Copy from this specification. Do not simply shorten the old copy mechanically. Rebuild it around the approved five-action architecture and preserve all scientific, naming, synthetic-publication and availability boundaries.
+**Next step:** conduct an integral visual and visitor-journey review of the Home against the current bilingual copy and five-action architecture. Do not imply that the planned synthetic preview or any proposed tool is operational before its actual asset and readiness have been verified.
