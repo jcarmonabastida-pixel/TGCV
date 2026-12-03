@@ -1,5 +1,6 @@
 """Candidate orchestration, not a dispatch entry point."""
 from pathlib import Path
+from c10s_direct_zt_confirmatory_evaluator import seal_evaluator, verify_evaluator_replay
 import json
 from c10s_direct_zt_confirmatory_aggregation import ObservedRecord
 from time import monotonic
@@ -8,7 +9,7 @@ from c10s_direct_zt_confirmatory_runner_contract import aggregate_complete_inven
 from c10s_direct_zt_confirmatory_persistence import CleanPhase, verify_exact_replay, audit_phase
 from c10s_direct_zt_calibration_checkpoint import RunBudgetLedger
 
-def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_rows):
+def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_rows, evaluator_world_rows=None):
     """Dependency-injected orchestration for technical fixture testing only."""
     validate_inventory()
     worlds=world_inventory()
@@ -30,9 +31,11 @@ def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_row
         budget()
         phase=CleanPhase(output/name,expected,provenance)
         rows=[]
+        truth=[]
         for w in worlds:
             budget()
-            for row,evidence in world_rows(w):
+            source=world_rows(w) if evaluator_world_rows is None else evaluator_world_rows(w,truth.append)
+            for row,evidence in source:
                 budget()
                 phase.append(row,evidence)
                 rows.append(row)
@@ -53,7 +56,11 @@ def _run_candidate_phases(*, output, provenance, maximum_wall_seconds, world_row
         recomputed=aggregate_complete_inventory(reconstructed)
         if package["summaries"]!=json.loads(json.dumps({"cells":recomputed,"contrasts":summarize_contrasts(recomputed)})):
             raise ValueError("persisted summary mismatch")
+        if evaluator_world_rows is not None:
+            seal_evaluator(output/f"{name}-evaluator.json",worlds,truth,package)
         budget()
+    if evaluator_world_rows is not None:
+        verify_evaluator_replay(output/"primary-evaluator.json",output/"replay-evaluator.json")
     digest=verify_exact_replay(output/"primary",output/"replay")
     budget()
     return digest
