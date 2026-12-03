@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.4  
+**Versión:** 2.5  
 **Fecha:** 2026-12-01  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1350,3 +1350,11 @@ The approved mobile Home Hero uses a single centred column: centre the TGCV logo
 ### v2.4 — 2026-12-03
 - Records the approved mobile Home Hero alignment and responsive behaviour as part of the shared design-system direction.
 - Keeps the desktop composition unchanged and distinguishes design approval from implementation.
+
+### 27.5 Responsive Home direction — Why TGCV block (2026-12-03)
+
+The approved **Why TGCV? / ¿Por qué TGCV?** block includes the bilingual framing question **“¿Por qué necesitamos otra perspectiva?” / “Why do we need another perspective?”** immediately beneath the existing section label. The three approved body paragraphs remain unchanged. On mobile, centre the section label, framing question and all three paragraphs in one readable column, with comfortable line length and generous spacing; retain stronger typographic emphasis for the first paragraph and supporting treatment for the other two. On desktop, keep the composition left-aligned, editorial and contained, with generous whitespace. This is a responsive design specification only and does not imply implementation.
+
+### v2.5 — 2026-12-03
+- Adds the approved bilingual framing question to the Why TGCV block and records its mobile centred, single-column composition.
+- Preserves the existing body copy and desktop alignment; distinguishes design approval from implementation.
