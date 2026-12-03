@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.9  
+**Versión:** 5.0  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1436,7 +1436,7 @@ The approved **desktop and mobile** compositions for **Descubre TGCV / Discover 
 
 ### 27.10 Home calls to action — global text-link treatment (2026-12-03)
 
-All Home calls to action use **text links only**, never buttons or button-like controls. This applies to every CTA across the page, including the Hero primary action, the link from the four-concept section and the five **Descubre TGCV / Discover TGCV** destination invitations. Use a restrained, consistent text colour that distinguishes each link from ordinary body text while preserving the approved understated editorial appearance. Do not use button fills, borders, shadows, pill shapes or button-like containers. Apply the same visual treatment on desktop and mobile; responsive behaviour changes layout only, not the nature of the control. Any future CTA added to Home is covered by this rule. The opportunity-area blocks currently have no individual CTAs.
+All Home calls to action outside the two approved Hero actions use **text links only**, never buttons or button-like controls. This applies to every CTA across the page, including the Hero primary action, the link from the four-concept section and the five **Descubre TGCV / Discover TGCV** destination invitations. Use a restrained, consistent text colour that distinguishes each link from ordinary body text while preserving the approved understated editorial appearance. Do not use button fills, borders, shadows, pill shapes or button-like containers. Apply the same visual treatment on desktop and mobile; responsive behaviour changes layout only, not the nature of the control. Any future CTA added to Home is covered by this rule. The opportunity-area blocks currently have no individual CTAs.
 
 This decision preserves the exact visitor-facing copy in Home Copy v2.14 and changes presentation only. The visual scheme is a design reference, not evidence of implementation. Links must remain recognisable, readable and accessible.
 
@@ -1669,3 +1669,25 @@ El boceto de Home se adopta como **referencia de dirección visual**, no como di
 - Define su realización mediante componentes reutilizables Astro y un lenguaje visual compartido con Starlight.
 - Añade precauciones sobre evidencia, decoración, fidelidad al contenido, accesibilidad, rendimiento y diseño responsive.
 - Sincroniza Information Architecture v7.9, Home Experience v3.33 y Content Blueprint v9.0. No implica implementación.
+
+
+## 27.25 Excepción de botones para los dos CTA del Hero (2026-12-03)
+
+Se aprueba una excepción específica a la regla general de CTA de texto: el Hero de Home tendrá **dos CTA presentados como botones**:
+
+- **Explorar el programa** / **Explore the programme** — acción principal, para acceder a la experiencia Explora / Explore.
+- **Ver el demostrador** / **View the demo** — acción secundaria, para acceder al demostrador sintético de TGCV.
+
+La composición mostrará ambos controles juntos y con jerarquía visual clara: el primero tendrá mayor énfasis; el segundo será reconocible como alternativa, sin competir con el principal. El tratamiento debe respetar la paleta y tipografía aprobadas, evitar efectos llamativos y mantener contraste, foco visible, estados interactivos y áreas de pulsación accesibles. En móvil se reorganizarán para conservar claridad y facilidad de uso.
+
+**Alcance de la excepción:** solo afecta a estos dos CTA del Hero. Los CTA del resto de Home —incluidos los enlaces de las secciones de conceptos y las cinco invitaciones de destino— seguirán siendo enlaces de texto, no botones. No se generaliza el patrón de botones a otras páginas.
+
+Las rutas de destino concretas se vincularán a las páginas/secciones aprobadas al implementar la navegación; no se inventan rutas nuevas con esta decisión. La versión inglesa conservará el mismo propósito y jerarquía.
+
+Esta decisión sustituye cualquier regla anterior de CTA exclusivamente textuales **solo para los dos controles del Hero**. No cambia el copy restante, la arquitectura, las secciones ni la composición editorial aprobadas. Es una especificación de diseño, no una afirmación de implementación.
+
+### v5.0 — 2026-12-03
+- Aprueba dos CTA en forma de botón en el Hero: «Explorar el programa» y «Ver el demostrador», con equivalentes ingleses.
+- Establece jerarquía principal/secundaria y adaptación responsive accesible.
+- Limita la excepción al Hero; el resto de CTA de Home continúa como enlaces de texto.
+- Sincroniza Information Architecture v8.0, Home Experience v3.34 y Content Blueprint v9.1. No implica implementación.
