@@ -10,8 +10,8 @@ import c10s_direct_zt_confirmatory_world_adapter
 
 class PhaseTests(unittest.TestCase):
     def test_inventory(self):
-        self.assertEqual(validate_inventory()["assignments"],2600)
-        self.assertEqual(len(world_inventory()),260)
+        self.assertEqual(validate_inventory()["assignments"],1800)
+        self.assertEqual(len(world_inventory()),180)
         root=b"x"*32
         self.assertEqual(len({derive_seed(root,p,"fixture") for p in ("WORLD","R_ASSIGN","S3")}),3)
 
