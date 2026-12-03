@@ -53,8 +53,8 @@ DISPATCH_GATE_EVIDENCE = {
     "1_dgp_source_fidelity": "All five source-coverage, dependency, graph, partition and signed-roster audits pass.",
     "2_population_and_support": "Balanced factorial support, q_X normalization, effective cluster counts and Hoeffding radii are computed for all five sizes.",
     "3_statistical_operating_criteria": "Exact source-bound output contract declares nominal 95% interval coverage and 5% null type-I reference; reports two-sided power, directional sign recovery, wrong-direction exclusion, abstention and actual Hoeffding radii; candidate thresholds remain explicitly unaccepted. Positive/negative/null/abstention contract tests pass on the audited commit.",
-    "4_scenario_selection": "The frozen 74-cell profile is unchanged. Exact-commit read-only contract tests cover positive/null/no-attempt/adverse effects, alternative direct path, D2 co-intervention (NOT_IDENTIFIED), unresolved P_tau, unresolved U_G/interference (assignment entrypoint fail-closed), and S3 measurement indeterminacy. Challenge roles are tested as adversarial contracts, not added calibration cells.",
-    "5_replication_and_seeds": "The clean 7,400 identity and assignment-seed inventory is deterministically enumerated and checked for uniqueness; historical partial records are excluded and never rebound.",
+    "4_scenario_selection": "The reduced 64-cell profile is bound to the exact candidate plan. Exact-commit read-only contract tests cover positive/null/no-attempt/adverse effects, alternative direct path, D2 co-intervention (NOT_IDENTIFIED), unresolved P_tau, unresolved U_G/interference (assignment entrypoint fail-closed), and S3 measurement indeterminacy. Challenge roles are tested as adversarial contracts, not added calibration cells.",
+    "5_replication_and_seeds": "The clean 6,400 identity and assignment-seed inventory is deterministically enumerated and checked for uniqueness; historical partial records are excluded and never rebound.",
     "6_measurement": "Ideal-complete S3 and t0=0/T*=3/K=3 are implemented; exact-commit estimator and interval-observation tests verify uncalibrated missing/imperfect S3 abstains as MEASUREMENT_INDETERMINATE without point estimate.",
     "7_resource_budget": "The optimized runner and plan declare the six-hour ceiling, but the currently committed workflow still applies the superseded 180-minute job timeout and 165-minute ledger budget; workflow reconciliation is pending.",
     "8_workflow_identity": "The committed workflow still contains benchmark and historical migration stages and does not implement the clean single-stage DEC-C10-108 execution profile; workflow replacement is pending.",
@@ -285,9 +285,9 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
         })
         all_checks.extend(checks.values())
 
-    if len(all_assignment_identity_rows) != 7400 or len(set(all_assignment_identity_rows)) != 7400:
+    if len(all_assignment_identity_rows) != 6400 or len(set(all_assignment_identity_rows)) != 6400:
         raise RuntimeError("clean calibration assignment identities are not globally unique across all populations")
-    if len(all_assignment_seed_commitments) != 7400 or len(set(all_assignment_seed_commitments)) != 7400:
+    if len(all_assignment_seed_commitments) != 6400 or len(set(all_assignment_seed_commitments)) != 6400:
         raise RuntimeError("clean calibration assignment seed commitments are not globally unique across all populations")
     dispatch_gate_status = dict(DISPATCH_GATE_STATUS)
     dispatch_gate_evidence = dict(DISPATCH_GATE_EVIDENCE)
@@ -306,12 +306,12 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_
     )
     dispatch_gate_status["9_read_only_audit"] = "PASS" if (
         commit_bound and source_hashes.get(".github/workflows/c10-s-direct-zt-calibration.yml")
-        and len(all_assignment_identity_rows) == 7400 and len(set(all_assignment_identity_rows)) == 7400
-        and len(all_assignment_seed_commitments) == 7400 and len(set(all_assignment_seed_commitments)) == 7400
+        and len(all_assignment_identity_rows) == 6400 and len(set(all_assignment_identity_rows)) == 6400
+        and len(all_assignment_seed_commitments) == 6400 and len(set(all_assignment_seed_commitments)) == 6400
     ) else "PARTIAL"
     dispatch_gate_evidence["9_read_only_audit"] = (
         "Read-only audit binds the exact candidate commit, workflow SHA-256, full source closure, "
-        "plan, all 7,400 unique assignment identities and seed commitments, and excludes historical/pilot records."
+        "plan, all 6,400 unique assignment identities and seed commitments, and excludes historical/pilot records."
         if dispatch_gate_status["9_read_only_audit"] == "PASS"
         else "Final audit needs the exact candidate commit and complete clean identity/source binding."
     )
@@ -409,13 +409,13 @@ def verify_pre_dispatch_audit(audit):
     if any(not isinstance(row.get("checks"), dict) or not all(row["checks"].values())
            for row in populations):
         raise ValueError("pre-dispatch audit contains failed population checks")
-    if sum(int(row.get("scenario_count", 0)) for row in populations) != 74:
-        raise ValueError("pre-dispatch audit does not bind the authorized 74 configurations")
+    if sum(int(row.get("scenario_count", 0)) for row in populations) != 64:
+        raise ValueError("pre-dispatch audit does not bind the authorized 64 configurations")
     identity_audit = audit.get("clean_assignment_identity_audit", {})
-    if identity_audit.get("assignment_identity_count") != 7400 or identity_audit.get("unique_assignment_identity_count") != 7400:
-        raise ValueError("pre-dispatch audit does not bind 7,400 unique clean assignment identities")
+    if identity_audit.get("assignment_identity_count") != 6400 or identity_audit.get("unique_assignment_identity_count") != 7400:
+        raise ValueError("pre-dispatch audit does not bind 6,400 unique clean assignment identities")
     if identity_audit.get("assignment_seed_commitment_count") != 7400 or identity_audit.get("unique_assignment_seed_commitment_count") != 7400:
-        raise ValueError("pre-dispatch audit does not bind 7,400 unique assignment seed commitments")
+        raise ValueError("pre-dispatch audit does not bind 6,400 unique assignment seed commitments")
     if identity_audit.get("historical_records_imported") != 0 or identity_audit.get("benchmark_pilot_records_generated") != 0:
         raise ValueError("clean calibration audit must exclude historical and benchmark pilot records")
     return audit
