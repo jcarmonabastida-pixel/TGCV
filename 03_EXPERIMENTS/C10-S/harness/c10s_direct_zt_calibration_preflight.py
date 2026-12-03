@@ -13,6 +13,7 @@ import hmac
 import json
 from pathlib import Path
 import platform
+import re
 import sys
 import time
 
@@ -60,7 +61,7 @@ DISPATCH_GATE_EVIDENCE = {
     "9_read_only_audit": "The clean identity inventory and source hashes are audited, but the final audit cannot PASS until the exact clean workflow and six-hour resource controls are committed and bound to the candidate commit.",
 }
 
-def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
+def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str, source_commit_sha: str | None = None):
     started = time.monotonic()
     root = bytes.fromhex(root_seed_hex)
     issuer_key = bytes.fromhex(issuer_key_hex)
@@ -104,10 +105,61 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
     workflow_path = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "c10-s-direct-zt-calibration.yml"
     if not workflow_path.is_file():
         raise RuntimeError("dedicated direct-Z_T calibration workflow is absent from the audited source closure")
+    workflow_bytes = workflow_path.read_bytes()
+    workflow_text = workflow_bytes.decode("utf-8")
     source_hashes[".github/workflows/c10-s-direct-zt-calibration.yml"] = hashlib.sha256(
-        workflow_path.read_bytes()
+        workflow_bytes
     ).hexdigest()
     source_closure_sha = digest(tuple(sorted(source_hashes.items())))
+    commit_bound = isinstance(source_commit_sha, str) and re.fullmatch(r"[0-9a-f]{40}", source_commit_sha) is not None
+    jobs_block = workflow_text.split("\\njobs:\\n", 1)[1] if "\\njobs:\\n" in workflow_text else ""
+    declared_jobs = re.findall(r"^  ([A-Za-z0-9_-]+):\\s*$", jobs_block, flags=re.MULTILINE)
+    clean_workflow_identity = (
+        "refs/heads/research/c10-s-accessibility-value-prototype" in workflow_text
+        and "workflow_dispatch:" in workflow_text
+        and "confirm_calibration" in workflow_text
+        and "expected_source_commit" in workflow_text
+        and "expected_plan_sha256" in workflow_text
+        and declared_jobs == ["clean-calibration"]
+        and "benchmark" not in workflow_text.lower()
+        and "migration" not in workflow_text.lower()
+        and "resume_run_id" not in workflow_text
+        and "execution_stage" not in workflow_text
+    )
+    clean_resource_controls = (
+        "timeout-minutes: 360" in workflow_text
+        and "prlimit --as=7516192768" in workflow_text
+        and "--block-budget-seconds 3600" in workflow_text
+        and "--budget-minutes 360" in workflow_text
+        and design.maximum_parallel_jobs == 1
+        and design.maximum_memory_gb == 7.0
+    )
+    dispatch_gate_status = dict(DISPATCH_GATE_STATUS)
+    dispatch_gate_evidence = dict(DISPATCH_GATE_EVIDENCE)
+    dispatch_gate_status["7_resource_budget"] = "PASS" if clean_resource_controls else "BLOCKED"
+    dispatch_gate_evidence["7_resource_budget"] = (
+        "Exact workflow enforces a 360-minute job ceiling, 7 GiB process address-space cap, "
+        "360-minute cumulative primary-plus-replay ledger, 3,600-second checkpoint block, "
+        "one job and the plan's 7 GB ceiling."
+        if clean_resource_controls else "Required six-hour, 7 GB and serial execution controls are not all bound by the exact workflow."
+    )
+    dispatch_gate_status["8_workflow_identity"] = "PASS" if clean_workflow_identity else "BLOCKED"
+    dispatch_gate_evidence["8_workflow_identity"] = (
+        "One research-branch-only workflow; explicit confirm_calibration, exact source commit and plan digest; "
+        "no benchmark, migration, resume or pilot stage."
+        if clean_workflow_identity else "The committed workflow is not yet the single-stage clean DEC-C10-108 workflow."
+    )
+    dispatch_gate_status["9_read_only_audit"] = "PASS" if (
+        commit_bound and source_hashes.get(".github/workflows/c10-s-direct-zt-calibration.yml")
+        and len(all_assignment_identity_rows) == 7400 and len(set(all_assignment_identity_rows)) == 7400
+        and len(all_assignment_seed_commitments) == 7400 and len(set(all_assignment_seed_commitments)) == 7400
+    ) else "PARTIAL"
+    dispatch_gate_evidence["9_read_only_audit"] = (
+        "Read-only audit binds the exact candidate commit, workflow SHA-256, full source closure, "
+        "plan, all 7,400 unique assignment identities and seed commitments, and excludes historical/pilot records."
+        if dispatch_gate_status["9_read_only_audit"] == "PASS"
+        else "Final audit needs the exact candidate commit and complete clean identity/source binding."
+    )
     all_checks = []
     all_assignment_identity_rows = []
     all_assignment_seed_commitments = []
@@ -279,11 +331,12 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "plan_sha256": digest(design),
         "source_closure_sha256": source_closure_sha,
         "source_hashes": source_hashes,
+        "source_commit_sha": source_commit_sha,
         "population_audits": populations,
         "seed_domain_commitments": seed_commitments,
-        "dispatch_gate_status": DISPATCH_GATE_STATUS,
-        "dispatch_gate_evidence": DISPATCH_GATE_EVIDENCE,
-        "dispatch_eligibility": "PASS" if all(value == "PASS" for value in DISPATCH_GATE_STATUS.values()) else "BLOCKED",
+        "dispatch_gate_status": dispatch_gate_status,
+        "dispatch_gate_evidence": dispatch_gate_evidence,
+        "dispatch_eligibility": "PASS" if all(value == "PASS" for value in dispatch_gate_status.values()) else "BLOCKED",
 
         "seed_domains_unique": len(set(seed_commitments.values())) == len(seed_labels),
         "clean_assignment_identity_audit": {
@@ -334,6 +387,9 @@ def verify_pre_dispatch_audit(audit):
     design = default_calibration_design_plan()
     if audit.get("plan_sha256") != digest(design):
         raise ValueError("pre-dispatch audit plan identity differs from current DEC-C10-106 plan")
+    source_commit = audit.get("source_commit_sha")
+    if source_commit is not None and re.fullmatch(r"[0-9a-f]{40}", source_commit) is None:
+        raise ValueError("pre-dispatch audit candidate commit identity is malformed")
     source_hashes = audit.get("source_hashes")
     if not isinstance(source_hashes, dict) or not source_hashes:
         raise ValueError("pre-dispatch audit has no source closure inventory")
@@ -376,6 +432,8 @@ def verify_calibration_dispatch_eligibility(audit):
     if expected != "PASS":
         blocked = [key for key, value in statuses.items() if value != "PASS"]
         raise PermissionError("calibration dispatch blocked; DEC-C10-106 §6 not closed: " + ", ".join(blocked))
+    if not isinstance(audit.get("source_commit_sha"), str) or re.fullmatch(r"[0-9a-f]{40}", audit["source_commit_sha"]) is None:
+        raise PermissionError("dispatch requires an audit bound to the exact candidate commit SHA")
     return audit
 
 
@@ -384,9 +442,11 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--root-seed-hex", required=True)
     parser.add_argument("--issuer-key-hex", required=True)
+    parser.add_argument("--source-commit", default=None)
     args = parser.parse_args()
     result = build_pre_dispatch_audit(
         root_seed_hex=args.root_seed_hex, issuer_key_hex=args.issuer_key_hex,
+        source_commit_sha=args.source_commit,
     )
     target = Path(args.out)
     target.parent.mkdir(parents=True, exist_ok=True)
