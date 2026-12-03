@@ -984,7 +984,7 @@ The Learn menu item opens its landing page. Its dropdown exposes three in-page d
 
 ### 29.2 Page-template system
 
-- **Astrowind pages:** use Astrowind as the common base for Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). Home uses the Astrowind Hero component. The landing pages should use short sections, prominent next actions and reusable TGCV components rather than five separately invented design systems.
+- **One Astro project, two presentation families:** the public site is to be implemented as one Astro project, not as two separate websites. A single shared TGCV design system governs both families. **AstroWind discovery pages** provide the common presentation base for Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). Home uses the AstroWind Hero component. The landing pages use short sections, prominent next actions and reusable TGCV components rather than five separately invented design systems.
 - **Starlight pages:** use Starlight for long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Starlight page template.
 - **Shared identity:** both template families must share the TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment so visitors experience one coherent website.
 - **Implementation principle:** inspect the actual template versions and component structures before estimating or customising. Prefer adapting existing template components and creating reusable components only where needed; do not assume every Experience element requires bespoke code.
@@ -1155,7 +1155,7 @@ Next design and implementation-preparation sequence:
 4. define the Learn landing page and its three content streams;
 5. define Experimenta's laboratory islands, usage-guide destinations and application overview;
 6. define Conecta's participation routes, contribution guide and contact-form publication gate;
-7. reconcile the global footer, shared visual identity and bilingual routes across both template families.
+7. reconcile the global footer, shared design system and bilingual routes across both presentation families within the single Astro project.
 
 ### v4.0 — 2026-12-02
 - Replaces the previous multi-destination navigation with five action-oriented destinations: Explora, Investiga, Aprende, Experimenta and Conecta (Explore, Investigate, Learn, Experiment and Connect).
@@ -1231,4 +1231,9 @@ Next design and implementation-preparation sequence:
 
 
 ### v5.5 — 2026-12-03
-- Standardises the detail-page framework name as **Starlight** throughout the active information architecture, including the current architecture summary and page-system references. The AstroWind + Starlight direction remains a proposed implementation basis within one coherent Astro site; no page hierarchy or content decision is changed.
+- Standardises the detail-page framework name as **Starlight** throughout the active information architecture, including the current architecture summary and page-system references.
+
+### v5.6 — 2026-12-03
+- Establishes one Astro project with a single shared TGCV design system and two integrated presentation families: AstroWind for discovery pages and Starlight for in-depth pages.
+- Explicitly rules out treating AstroWind and Starlight as separate websites, identities or independently maintained front ends.
+- Extends the shared design-system requirement to identity, typography, colour tokens, navigation/routes, spacing, responsive behaviour, accessibility conventions, reusable components and the global footer. This is an architectural direction, not implementation authorisation.
