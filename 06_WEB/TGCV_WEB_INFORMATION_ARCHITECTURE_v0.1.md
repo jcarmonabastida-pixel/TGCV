@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 7.7  
+**Version:** 7.8  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v4.7  
@@ -1421,3 +1421,30 @@ The build currently contains only the Astro starter Home route and 404 route; no
 - Distinguishes build-time integration verification from implementation of the approved routes, content, design system or publication experience.
 - Records the empty docs collection, optional `i18n` setup and sitemap `site` configuration as pending, non-fatal warnings.
 - Synchronises Web Master Brief v4.7, Home Experience v3.31 and Content Blueprint v8.8; no visitor-facing information architecture changes.
+
+
+### 29.6 Dirección estética compartida y sistema visual inicial (2026-12-03)
+
+La arquitectura de páginas y las dos familias de presentación comparten una dirección **editorial técnico-contemporánea**: clara, sobria, abierta y estructurada, con una retícula coherente, alineaciones precisas, espacios en blanco generosos y jerarquía tipográfica legible. La identidad debe reflejar investigación aplicada, pensamiento sistémico e ingeniería de sistemas, transmitiendo rigor, exploración y construcción.
+
+La misma identidad visual debe conectar las páginas breves Astro y las páginas extensas Starlight. La adaptación de componentes a cada formato no debe producir dos lenguajes visuales ni dos identidades distintas. Los diagramas y esquemas se emplean cuando aporten explicación y deben ser accesibles y fieles a la evidencia disponible.
+
+**Paleta cromática inicial**
+- TG / azul petróleo: `#176B78`.
+- CV / terracota: `#9C542F`.
+- Fondo principal: `#F7F7F4`.
+- Texto principal / grafito: `#242B31`.
+- Superficie secundaria: `#E9ECE9`.
+- Texto secundario: `#667078`.
+
+**Tipografía inicial:** IBM Plex Sans como familia común para titulares, cuerpo, navegación e interfaz. La escala, los pesos y las posibles excepciones quedan pendientes de prueba.
+
+**Límites visuales:** evitar el aspecto genérico de IA/startup, gradientes neón, estética de consultoría o academia tradicional, exceso de tarjetas, paneles, iconos decorativos, sombras y bordes, y recursos abstractos que puedan sugerir resultados científicos no demostrados. No depender solo del color para comunicar estados o categorías.
+
+La paleta y la tipografía quedan adoptadas como base inicial, no como sistema visual cerrado. Antes de implementación deben comprobarse contraste, legibilidad, estados interactivos, responsividad y consistencia entre Astro y Starlight. Esta decisión no modifica la arquitectura de navegación ni implica implementación o publicación.
+
+### v7.8 — 2026-12-03
+- Incorpora la dirección editorial técnico-contemporánea como lenguaje visual común a las dos familias de presentación.
+- Registra la paleta inicial y IBM Plex Sans, con validación de contraste, legibilidad y responsividad pendiente.
+- Explicita los recursos visuales que deben evitarse; no modifica rutas, navegación ni roles de página.
+- Sincroniza Web Master Brief v4.8, Home Experience v3.32 y Content Blueprint v8.9.
