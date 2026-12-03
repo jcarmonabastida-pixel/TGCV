@@ -1,6 +1,6 @@
 # C10-S Direct-ZT checkpoint migration contract — draft 001
 
-**Status:** DESIGN DRAFT / NOT ACCEPTED / NO MIGRATION DISPATCH AUTHORIZED  
+**Status:** ACCEPTED TECHNICAL CONTRACT / IMPLEMENTATION IN PROGRESS / NO MIGRATION DISPATCH AUTHORIZED  
 **Date:** 2026-12-03  
 **Target branch:** `research/c10-s-accessibility-value-prototype`  
 **Historical source run:** `46934444309`  
@@ -135,12 +135,12 @@ After this draft is reviewed and accepted, the next engineering step may impleme
 
 ## 10. Review checklist
 
-- [ ] Historical source artifacts and hashes confirmed.
-- [ ] Nine-row preservation and one-to-one mapping contract accepted.
-- [ ] Target preflight identity binding accepted.
-- [ ] Manifest schema and independent verifier requirements accepted.
-- [ ] Explicit no-generation workflow guards accepted.
-- [ ] Nine/7,391 accounting and rejection of the old ten/7,390 benchmark assumption accepted.
+- [x] Historical source artifacts and hashes confirmed against the retained ZIPs.
+- [x] Nine-row preservation and one-to-one mapping contract accepted.
+- [x] Target preflight identity binding accepted.
+- [x] Manifest schema and independent verifier requirements accepted.
+- [x] Explicit no-generation workflow guards accepted.
+- [x] Nine/7,391 accounting and rejection of the old ten/7,390 benchmark assumption accepted.
 - [ ] Separate runtime-benchmark and DEC-C10-106 §6 closure plan defined.
 
-**Current disposition:** `DRAFT_ONLY / NO_MIGRATION_IMPLEMENTED / NO_DISPATCH_AUTHORIZED`.
+**Current disposition:** `CONTRACT_ACCEPTED / IMPLEMENTATION_IN_PROGRESS / NO_MIGRATION_IMPLEMENTED / NO_DISPATCH_AUTHORIZED`.
