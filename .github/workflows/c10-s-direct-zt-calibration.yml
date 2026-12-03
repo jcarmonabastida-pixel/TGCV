@@ -29,7 +29,7 @@ permissions:
 jobs:
   clean-calibration:
     if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
-    name: Clean 7,400-record primary calibration and exact replay
+    name: Clean 6,400-record primary calibration and exact replay
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -96,9 +96,9 @@ jobs:
           assert audit["source_commit_sha"] == os.environ["WORKFLOW_SHA"]
           verify_calibration_dispatch_eligibility(audit)
           assert audit["clean_assignment_identity_audit"]["assignment_identity_count"] == 6400
-          assert audit["clean_assignment_identity_audit"]["unique_assignment_identity_count"] == 7400
-          assert audit["clean_assignment_identity_audit"]["assignment_seed_commitment_count"] == 7400
-          assert audit["clean_assignment_identity_audit"]["unique_assignment_seed_commitment_count"] == 7400
+          assert audit["clean_assignment_identity_audit"]["unique_assignment_identity_count"] == 6400
+          assert audit["clean_assignment_identity_audit"]["assignment_seed_commitment_count"] == 6400
+          assert audit["clean_assignment_identity_audit"]["unique_assignment_seed_commitment_count"] == 6400
           assert audit["clean_assignment_identity_audit"]["historical_records_imported"] == 0
           assert not audit["potential_outcomes_generated"]
           assert not audit["assignment_draws_generated"]
@@ -183,7 +183,7 @@ jobs:
           cd "$RUNNER_TEMP/direct-zt-primary-source/03_EXPERIMENTS/C10-S/harness"
           python -B -m py_compile c10s_direct_zt_calibration_builder.py c10s_direct_zt_calibration_preflight.py c10s_direct_zt_calibration_checkpoint.py run_c10s_direct_zt_calibration.py c10s_direct_zt_dgp_sources.py c10s_direct_zt_isolation_evidence.py c10s_direct_zt_pipeline.py c10s_direct_zt_experiment.py c10s_direct_zt_scenario_grid.py c10s_direct_zt_need_pre_z.py c10s_direct_zt_estimator.py c10s_direct_zt_qx_weighting.py c10s_direct_zt_value_bridge.py c10s_functional_history.py c10s_synthetic_components.py theta_a_interval_observation.py
 
-      - name: Execute clean 7,400-record primary calibration
+      - name: Execute clean 6,400-record primary calibration
         if: github.event_name == 'workflow_dispatch' && inputs.confirm_calibration == true
         shell: bash
         env:
@@ -235,8 +235,8 @@ jobs:
           import json,sys
           x=json.load(open(sys.argv[1],encoding="utf-8"))
           assert x["scope"] == "CALIBRATION_ONLY_NON_CONFIRMATORY"
-          assert x["scenario_count"] == 74
-          assert x["replicate_record_count"] == 7400
+          assert x["scenario_count"] == 64
+          assert x["replicate_record_count"] == 6400
           PY
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_replicates.csv" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_replicates.csv"
           cmp "$RUNNER_TEMP/direct-zt-primary/direct_zt_calibration_scenarios.json" "$RUNNER_TEMP/direct-zt-replay/direct_zt_calibration_scenarios.json"
