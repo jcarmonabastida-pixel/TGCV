@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.34  
+**Version:** 3.35  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -610,7 +610,7 @@ El boceto no sustituye Home Experience ni Home Copy y no autoriza a inventar sec
 - Incorpora los cuatro criterios visuales aprobados para Home y su construcción progresiva con componentes Astro.
 - Define el boceto como referencia de dirección, subordinada a Home Experience y Home Copy y a las decisiones de composición ya aprobadas.
 - Añade precauciones para evitar contenido inventado, iconografía decorativa, falsa apariencia de evidencia y pérdida de accesibilidad o legibilidad.
-- Sincroniza Information Architecture v7.9, Content Blueprint v9.0 y Web Master Brief v4.9. No implica implementación.
+- Sincroniza Information Architecture v8.1, Content Blueprint v9.2 y Web Master Brief v4.9. No implica implementación.
 
 
 ## 27.19 Hero: dos CTA en forma de botón (2026-12-03)
@@ -631,3 +631,20 @@ Los destinos se conectarán a las páginas/secciones correspondientes cuando se 
 - Precisa jerarquía, accesibilidad y adaptación móvil.
 - Mantiene como enlaces de texto todos los demás CTA de Home y no modifica el copy restante.
 - Sincroniza Information Architecture v8.0, Content Blueprint v9.1 y Web Master Brief v5.0. No implica implementación.
+
+
+## 27.20 Home: subrayado de pregunta y separadores entre conceptos (2026-12-03)
+
+Se aprueban dos detalles del boceto como recursos editoriales discretos:
+
+1. **Segunda pregunta del Hero / bloque introductorio:** colocar una línea horizontal corta y fina inmediatamente debajo de «¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?». La línea subraya la pregunta y crea una pausa visual antes del contenido siguiente; no debe parecer una regla pesada ni un adorno independiente.
+2. **Cuatro conceptos:** colocar líneas verticales cortas y finas entre los conceptos cuando se dispongan en columnas paralelas. Deben separar visualmente sin encerrar cada concepto ni transformarlo en tarjeta.
+
+**Responsive:** cuando los conceptos se apilen en móvil, retirar los separadores verticales y utilizar espacio y jerarquía tipográfica para mantener la distinción. No introducir separadores alternativos automáticamente.
+
+**Alcance y precedencia:** esta decisión concreta y sustituye, solo para estos cuatro conceptos, la indicación anterior de no añadir líneas internas entre agrupaciones. No autoriza líneas o separadores en otras transiciones o secciones. Se mantienen copy, orden, superficies, jerarquía, CTAs y demás decisiones aprobadas. El trazo debe ser fino, corto y visualmente secundario, con contraste suficiente y sin depender exclusivamente del color. Especificación, no implementación.
+
+### v3.35 — 2026-12-03
+- Añade una línea editorial fina bajo la segunda pregunta de Home y separadores verticales cortos entre conceptos en disposición de columnas.
+- Hace explícita la excepción a la regla previa sin extender los separadores a otras secciones.
+- Define el tratamiento móvil sin líneas verticales cuando los conceptos se apilan; no implica implementación ni cambios de copy.
