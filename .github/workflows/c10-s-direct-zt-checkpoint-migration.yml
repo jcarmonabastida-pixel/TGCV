@@ -1,0 +1,222 @@
+name: C10-S Direct-ZT historical checkpoint migration
+
+on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
+  workflow_dispatch:
+    inputs:
+      confirm_migration:
+        description: "Explicitly authorize only the non-executing historical checkpoint migration"
+        required: true
+        type: boolean
+        default: false
+      expected_source_commit:
+        description: "Exact research commit reviewed for this migration"
+        required: true
+        type: string
+        default: ""
+      historical_run_id:
+        description: "Frozen historical Direct-ZT source run"
+        required: true
+        type: string
+        default: "46934444309"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  register-and-test:
+    if: github.event_name == 'push'
+    name: Register migration workflow and run isolated unit tests only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact research commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Compile migration-only source and run unit tests
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -m py_compile c10s_direct_zt_checkpoint_migration.py test_c10s_direct_zt_checkpoint_migration.py
+          python -B -m unittest -v test_c10s_direct_zt_checkpoint_migration
+
+  migrate-historical-checkpoints:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_migration == true
+    name: Verify and migrate nine historical checkpoints (no assignments)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Require exact research branch, commit and migration-only confirmation
+        shell: bash
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+          WORKFLOW_SHA: ${{ github.sha }}
+          CONFIRM_MIGRATION: ${{ inputs.confirm_migration }}
+          EXPECTED_COMMIT: ${{ inputs.expected_source_commit }}
+          HISTORICAL_RUN_ID: ${{ inputs.historical_run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$WORKFLOW_REF" = "refs/heads/research/c10-s-accessibility-value-prototype"
+          test "$CONFIRM_MIGRATION" = "true"
+          test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
+          test "$HISTORICAL_RUN_ID" = "46934444309"
+          main_sha="$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main | awk '{print $1}')"
+          test "$WORKFLOW_SHA" != "$main_sha"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$HISTORICAL_RUN_ID" > "$RUNNER_TEMP/historical-run.json"
+          python - "$RUNNER_TEMP/historical-run.json" <<'PY'
+          import json,sys
+          run=json.load(open(sys.argv[1], encoding="utf-8"))
+          assert run["id"] == 46934444309
+          assert run["head_sha"] == "1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c"
+          assert run["head_branch"] == "research/c10-s-accessibility-value-prototype"
+          assert run["path"] == ".github/workflows/c10-s-direct-zt-calibration.yml"
+          assert run["event"] == "workflow_dispatch"
+          PY
+
+      - name: Checkout exact migration source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+
+      - name: Install hash-locked EP-02 dependencies
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
+      - name: Verify immutable historical artifact ownership and availability
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15640794048" > "$RUNNER_TEMP/checkpoint-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15641441736" > "$RUNNER_TEMP/payload-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15676706416" > "$RUNNER_TEMP/identity-audit-artifact.json"
+          python - "$RUNNER_TEMP" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          expected=((15640794048,46934444309),(15641441736,46934444309),(15676706416,47015804968))
+          names=("checkpoint-artifact.json","payload-artifact.json","identity-audit-artifact.json")
+          for name,(artifact_id,run_id) in zip(names,expected):
+              item=json.loads((root/name).read_text())
+              assert item["id"] == artifact_id and item["expired"] is False
+              assert item["workflow_run"]["id"] == run_id
+          PY
+
+      - name: Download immutable historical ZIP artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15640794048/zip" \
+            -o "$RUNNER_TEMP/historical-checkpoints.zip"
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15641441736/zip" \
+            -o "$RUNNER_TEMP/historical-payload.zip"
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15676706416/zip" \
+            -o "$RUNNER_TEMP/historical-identity-audit.zip"
+          sha256sum "$RUNNER_TEMP"/historical-*.zip
+
+      - name: Run exact-commit read-only target preflight
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B c10s_direct_zt_calibration_preflight.py \
+            --out "$RUNNER_TEMP/target-direct-zt-preflight.json" \
+            --root-seed-hex "4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1" \
+            --issuer-key-hex "6e5d4c3b2a1908172635445362718099aabbccddeeff001122334455667788aa"
+
+      - name: Run migration-only unit tests
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -m unittest -v test_c10s_direct_zt_checkpoint_migration
+
+      - name: Create derivative checkpoints and immutable provenance manifest
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          WORKFLOW_SHA: ${{ github.sha }}
+          WORKFLOW_REF_NAME: ${{ github.ref_name }}
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          WORKFLOW_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          python -B c10s_direct_zt_checkpoint_migration.py migrate \
+            --checkpoint-zip "$RUNNER_TEMP/historical-checkpoints.zip" \
+            --payload-zip "$RUNNER_TEMP/historical-payload.zip" \
+            --identity-audit-zip "$RUNNER_TEMP/historical-identity-audit.zip" \
+            --target-preflight "$RUNNER_TEMP/target-direct-zt-preflight.json" \
+            --output-dir "$RUNNER_TEMP/migration-output" \
+            --root-seed-hex "4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1" \
+            --run-id "$WORKFLOW_RUN_ID" --run-attempt "$WORKFLOW_RUN_ATTEMPT" \
+            --branch "$WORKFLOW_REF_NAME" --commit "$WORKFLOW_SHA"
+
+      - name: Independently reopen and verify every original and derivative checkpoint
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          WORKFLOW_SHA: ${{ github.sha }}
+          WORKFLOW_REF_NAME: ${{ github.ref_name }}
+          WORKFLOW_RUN_ID: ${{ github.run_id }}
+          WORKFLOW_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          python -B c10s_direct_zt_checkpoint_migration.py verify \
+            --checkpoint-zip "$RUNNER_TEMP/historical-checkpoints.zip" \
+            --payload-zip "$RUNNER_TEMP/historical-payload.zip" \
+            --identity-audit-zip "$RUNNER_TEMP/historical-identity-audit.zip" \
+            --target-preflight "$RUNNER_TEMP/target-direct-zt-preflight.json" \
+            --output-dir "$RUNNER_TEMP/migration-output" \
+            --root-seed-hex "4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1" \
+            --run-id "$WORKFLOW_RUN_ID" --run-attempt "$WORKFLOW_RUN_ATTEMPT" \
+            --branch "$WORKFLOW_REF_NAME" --commit "$WORKFLOW_SHA" \
+            | tee "$RUNNER_TEMP/migration-verification.json"
+
+      - name: Preserve migration output as a distinct artifact
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: c10s-direct-zt-checkpoint-migration-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/migration-output/**
+            ${{ runner.temp }}/migration-verification.json
+            ${{ runner.temp }}/target-direct-zt-preflight.json
+          if-no-files-found: error
+          retention-days: 90
