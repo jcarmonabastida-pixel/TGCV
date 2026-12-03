@@ -14,12 +14,45 @@ def apply_candidate_profile(base_plan, cell_id):
     """Apply supported profiles to an existing plan; reject unfinished profiles."""
     if cell_id not in {cell.cell_id for cell in CELLS}:
         raise ContractError("unknown confirmatory cell")
-    if cell_id not in REFERENCE and cell_id not in ("P4-F", "P4-L"):
+    if cell_id not in REFERENCE and cell_id not in ("P4-F", "P4-L", "P2-F", "P2-L", "P3-F", "P3-L", "P3-A"):
         raise ContractError("confirmatory structural/contextual profile not implemented")
     scenarios = {s.scenario_id: s.plan for s in build_direct_zt_joint_boundary_scenarios(base_plan)}
     if cell_id in REFERENCE:
         return scenarios[REFERENCE[cell_id]]
     candidate = scenarios[REFERENCE["P1-F"]]
+    if cell_id.startswith("P2-"):
+        feasible = int(cell_id == "P2-F")
+        routes = tuple(replace(r, temporal_feasibility_state=feasible) for r in candidate.routes)
+        reach = replace(candidate.reach_config, route_templates=tuple(
+            replace(r, temporal_feasibility_state=feasible)
+            for r in candidate.reach_config.route_templates))
+        reach.validate()
+        for route in routes:
+            route.validate()
+        return replace(candidate, routes=routes, reach_config=reach)
+    if cell_id.startswith("P3-"):
+        # Same focal transformation, distinct route timing and execution reliability.
+        route, = candidate.routes
+        template, = candidate.reach_config.route_templates
+        alt_id = "ROUTE-FOCAL-ALTERNATIVE"
+        alt = replace(route, route_id=alt_id, steps=tuple(
+            replace(s, duration=2.0) for s in route.steps))
+        alt_template = replace(template, route_id=alt_id, steps=tuple(
+            replace(s, duration=2.0) for s in template.steps))
+        reach = replace(candidate.reach_config,
+            route_templates=(template, alt_template))
+        trajectory = replace(candidate.trajectory_config,
+            route_selection_weight=((route.route_id, 1.0), (alt_id, 1.0)),
+            route_execution_probability=((route.route_id, 0.8),
+                (alt_id, 0.2 if cell_id == "P3-L" else 0.95)))
+        deployment = replace(candidate.deployment_config,
+            controller_error_probability=1.0 if cell_id == "P3-A" else 0.1)
+        reach.validate()
+        alt.validate()
+        trajectory.validate(reach, candidate.design.design_id)
+        deployment.validate()
+        return replace(candidate, routes=(route, alt), reach_config=reach,
+            trajectory_config=trajectory, deployment_config=deployment)
     # Nondegenerate operating probabilities, fixed before outcomes.
     deployment = replace(candidate.deployment_config,
         attempt_realization_probability=0.8,
