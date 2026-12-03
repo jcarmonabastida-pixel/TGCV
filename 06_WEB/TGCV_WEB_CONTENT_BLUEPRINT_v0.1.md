@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.1
+**Version:** 8.2
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v3.7; Information Architecture v7.0. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v3.8; Information Architecture v7.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -1249,3 +1249,13 @@ This composition does not change the approved Home copy, choose between static, 
 - Records the approved desktop composition of the Home synthetic demonstrator: contained heading and explanatory copy, a wide before/after comparison as the visual focus, equal emphasis for both states and differentiated internal comparison surfaces.
 - Specifies generous transition spacing without additional transition copy or decorative dividers, and preserves the schematic/non-results clarification where applicable.
 - Synchronises active references to Home Experience v3.21, Information Architecture v7.0 and Web Master Brief v3.7. No implementation or publication readiness is implied.
+
+
+### 20.11 Home Hero → Why TGCV transition — approved responsive composition (2026-12-03)
+
+The Hero-to-**Why TGCV?** transition is an open editorial transition marked by vertical whitespace only. Do not use a horizontal line, divider, border, background band, card, panel or decorative separator between these blocks; the line shown in the review schematic is not part of the approved design. Desktop: keep the Hero and the contained Why TGCV text block left-aligned. Mobile: centre the entire Hero composition and centre the Why TGCV label and all three approved paragraphs in one readable column. Preserve the Hero's existing text-link CTA and the Why TGCV paragraph sequence; the first paragraph has stronger typographic emphasis, while the other two remain supporting text. The section label is followed directly by the paragraphs. Do not add a transition sentence, framing question, subheading or CTA. Home Copy v2.15 remains unchanged. Design specification only; implementation is not implied.
+
+### v8.2 — 2026-12-03
+- Adds the approved Hero → Why TGCV transition: whitespace only, explicitly excluding the horizontal separator shown in the review schematic.
+- Records desktop left alignment and centred, single-column mobile alignment for both sections, preserving their approved hierarchy and content order.
+- Confirms no new copy, CTA, divider or implementation; synchronises Home Experience v3.22, Information Architecture v7.1 and Web Master Brief v3.8.
