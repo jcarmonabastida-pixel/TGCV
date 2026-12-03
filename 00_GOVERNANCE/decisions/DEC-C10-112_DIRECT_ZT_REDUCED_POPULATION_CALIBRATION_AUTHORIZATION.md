@@ -86,20 +86,19 @@ The existing Hoeffding interval may remain in the output for transparency, but i
 
 The synthetic evaluator truth remains separate from the Analyzer-facing estimator. Calibration evaluates recovery of known synthetic truth under repeated randomized assignments; it does not establish that a real-world system has the same effect.
 
-## 5. Technical implementation required before authorization
+## 5. Technical implementation and validation completed
 
-The research-branch implementation must be updated and validated before this decision can be accepted:
+The reduced design has been implemented and technically validated on the research branch:
 
-1. Freeze the reduced population/scenario plan and its exact 6,400-identity inventory.
-2. Update the read-only preflight, identity audit, plan digest, tests and workflow assertions from 7,400/74 to 6,400/64.
-3. Implement and test the revised estimator-recovery summaries in §4 without changing the estimator or truth boundary.
-4. Remove obsolete 11,808-specific workload assumptions from the active calibration workflow. Historical benchmark/migration tools may remain archived but must not be invoked by the new workflow.
-5. Preserve source-closure hashing, deterministic seeds, exact primary/replay source identity, atomic checkpoints and phase-level progress.
-6. Run the exact-candidate read-only audit and all relevant equivalence, contract, end-to-end, functional-history, measurement, estimator and checkpoint tests.
-7. Record exact candidate commit, workflow blob/content hashes, plan digest, source-closure digest and read-only preflight artifact identity in the final authorization.
-8. Verify that no execution path can start calibration without a separate accepted decision and explicit workflow-dispatch confirmation.
+1. The frozen reduced plan contains exactly 64 configurations and 6,400 assignment identities, with 100 randomized assignment replicates per configuration and population sizes (16, 64, 256, 744).
+2. The read-only preflight, identity inventory, seed commitments, plan digest, tests and workflow assertions are aligned to 6,400/64.
+3. The output contract reports evaluator-only synthetic truth, mean HT estimate, bias, mean absolute error, RMSE, point-estimate sign recovery and measurement abstention. Hoeffding radius and interval coverage/zero-exclusion remain descriptive diagnostics only; no interval-power acceptance criterion or outcome-selected threshold is introduced.
+4. The active workflow contains no benchmark, historical migration, resume or pilot stage. It is restricted to the research branch and enforces the 360-minute ceiling, 7 GiB process limit, five-replicate checkpoints, and exact primary/replay source identity.
+5. The workflow checks the current `main` version of DEC-C10-112 before any explicitly confirmed dispatch. It requires the decision status to be `ACCEPTED` and verifies that the accepted decision pins both the exact dispatched candidate commit and expected plan SHA-256. The read-only preflight independently verifies that this authorization guard is present.
+6. The exact-candidate read-only preflight and all relevant equivalence, contract, end-to-end, functional-history, measurement, estimator and checkpoint tests passed. No assignments, potential outcomes, calibration or replay were generated.
+7. Exact candidate, workflow, plan, source-closure and preflight artifact identities are recorded in §9.
 
-The exact reduced-design candidate has now been technically validated on `research/c10-s-accessibility-value-prototype` at commit `365820ce44ad5e2b6fd182bf523d61eb3a3b4364`. Its workflow and preflight pins are recorded in §9. This candidate remains unauthorized for calibration until this decision is finalized and explicitly approved.
+The final candidate commit is `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`. It remains unauthorized for calibration until this decision is explicitly approved and its status is changed to `ACCEPTED`.
 
 ## 6. Proposed resource and execution controls
 
@@ -129,18 +128,22 @@ Even if the reduced calibration and exact replay complete and agree:
 
 The reduced implementation is committed on the research branch:
 
-- Candidate commit: `365820ce44ad5e2b6fd182bf523d61eb3a3b4364`
+## 9. Reduced-design implementation and read-only validation status
+
+The final research-branch candidate is pinned as follows:
+
+- Candidate commit: `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`
 - Workflow: `.github/workflows/c10-s-direct-zt-calibration.yml`
-- Workflow Git blob SHA: `691a5cd4d78ede06d3769d0a87c493ef92983062`
-- Workflow content SHA-256: `a2cbbe8e6cc4838289793403e9c8315845a2dfa3cae277bfdc22a874ebff490c`
+- Workflow Git blob SHA: `3ed3288ab322264a8cc62552a310e8eda25b66e5`
+- Workflow content SHA-256: `005d56a27a49a12df78c373017d2e5766c08b9618d750fb31653dabbf3e442db`
 - Frozen plan SHA-256: `c96d75bc18905c20b963f1ada85cb420792c015cb0462dd5b36a552cb0d586f8`
-- Complete source-closure SHA-256: `8e84fba2707b8c2a2ae0ba6f344e1845041f511938b350edc03fb315f2272e43`
+- Complete source-closure SHA-256: `749770a971ae9c90402a48592efe45f550deb2c34cced4dc7e684b096715fdff`
 
-The read-only GitHub Actions validation run `47151597085` completed successfully on the exact candidate commit. Its preflight reported `disposition=PASS`, `dispatch_eligibility=PASS`, and all nine dispatch gates PASS. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments; verified N=744 as 186 four-unit interference clusters with balanced factorial q_X mass 0.25 per cell and Hoeffding radius 0.3983233384; imported zero historical records; and generated neither assignments nor potential outcomes.
+The final read-only GitHub Actions validation run `47152455322` completed successfully on the exact candidate commit. Its preflight reported `disposition=PASS`, `dispatch_eligibility=PASS`, and all nine dispatch gates PASS, including the gate that verifies the accepted DEC-C10-112 dispatch guard. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments; verified N=744 as 186 four-unit interference clusters with balanced factorial q_X mass 0.25 per cell and Hoeffding radius 0.3983233384; imported zero historical records; and generated neither assignments nor potential outcomes.
 
-The exact-candidate equivalence and execution-contract suite passed: 103 tests in 3.455 seconds. The workflow then stopped at its read-only guard as intended. Primary calibration, replay, assignment draws and potential-outcome generation were all skipped. The preflight artifact is GitHub Actions artifact `15747604313`, ZIP SHA-256 `d8418a1758870a087c1230086fc8cb8097c334a833a1af21f98c0caace662836`.
+The exact-candidate equivalence and execution-contract suite passed: 103 tests in 4.595 seconds. The workflow stopped at its read-only guard as intended. Primary calibration, replay, assignment draws and potential-outcome generation were all skipped. The preflight artifact is GitHub Actions artifact `15750541121`, ZIP SHA-256 `892aeb9146a66feb52829f74df9ee3c4bd91f36074c6d8e785a5b7aaf88afcd9`.
 
-An earlier read-only run `47150621436` on parent candidate `7d96c5118873f89c0c2f6f0080f91d120a31cdba` stopped because that commit's workflow identity did not satisfy gate 8. It generated no assignments or potential outcomes and is superseded as a technical validation attempt by the successful exact-candidate run above. The workflow was subsequently aligned in commit `365820ce44ad5e2b6fd182bf523d61eb3a3b4364`.
+Earlier read-only attempts `47150060934`, `47150366812`, `47150621436` and `47152216160` are retained as audit history. They stopped at preflight/workflow-identity reconciliation, generated no assignments or potential outcomes, and are superseded by the successful final validation. The last intermediate attempt exposed a literal-matching defect in the newly added accepted-decision guard; that defect was corrected and the final exact-candidate run passed.
 
 This validation is technical/read-only evidence only. It does not authorize calibration, replay or any scientific execution.
 
@@ -148,12 +151,10 @@ This validation is technical/read-only evidence only. It does not authorize cali
 
 This document remains:
 
-`DRAFT / REDUCED-POPULATION DESIGN PROPOSAL / NO EXECUTION AUTHORIZED`.
+`READY FOR EXPLICIT USER APPROVAL / REDUCED-POPULATION CALIBRATION / NO EXECUTION AUTHORIZED`.
 
-It becomes an authorization only after:
-1. the research-branch implementation and exact-candidate read-only validation are complete;
-2. all pins, hashes, resource controls and stop conditions are recorded in this decision;
-3. the user explicitly approves the final version; and
-4. the decision status is then changed to ACCEPTED with the approval recorded.
+The implementation, exact-candidate read-only validation, pins, hashes, resource controls and stop conditions are complete and recorded above. It becomes an authorization only after:
+1. the user explicitly approves this final version; and
+2. the decision status is then changed to ACCEPTED with the approval recorded.
 
 Until then, no assignment draw, potential-outcome generation, calibration, replay or workflow dispatch may occur under DEC-C10-112.
