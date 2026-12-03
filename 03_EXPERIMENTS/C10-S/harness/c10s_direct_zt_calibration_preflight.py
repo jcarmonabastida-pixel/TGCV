@@ -43,9 +43,9 @@ DISPATCH_GATE_STATUS = {
     "4_scenario_selection": "PASS",
     "5_replication_and_seeds": "PASS",
     "6_measurement": "PASS",
-    "7_resource_budget": "PASS",
-    "8_workflow_identity": "PASS",
-    "9_read_only_audit": "PASS",
+    "7_resource_budget": "BLOCKED",
+    "8_workflow_identity": "BLOCKED",
+    "9_read_only_audit": "PARTIAL",
 }
 
 DISPATCH_GATE_EVIDENCE = {
@@ -55,9 +55,9 @@ DISPATCH_GATE_EVIDENCE = {
     "4_scenario_selection": "The frozen 74-cell profile is unchanged. Exact-commit read-only contract tests cover positive/null/no-attempt/adverse effects, alternative direct path, D2 co-intervention (NOT_IDENTIFIED), unresolved P_tau, unresolved U_G/interference (assignment entrypoint fail-closed), and S3 measurement indeterminacy. Challenge roles are tested as adversarial contracts, not added calibration cells.",
     "5_replication_and_seeds": "The clean 7,400 identity and assignment-seed inventory is deterministically enumerated and checked for uniqueness; historical partial records are excluded and never rebound.",
     "6_measurement": "Ideal-complete S3 and t0=0/T*=3/K=3 are implemented; exact-commit estimator and interval-observation tests verify uncalibrated missing/imperfect S3 abstains as MEASUREMENT_INDETERMINATE without point estimate.",
-    "7_resource_budget": "DEC-C10-108 replaces the benchmark prerequisite with the optimized-source execution profile: one serial job, six-hour cumulative primary-plus-clean-replay ceiling, 7 GB ceiling, and durable per-replicate checkpoints.",
-    "8_workflow_identity": "The dedicated workflow is single-stage, research-branch-only, requires confirm_calibration=true and exact commit/plan pinning, and has no benchmark, migration or historical-resume path.",
-    "9_read_only_audit": "The read-only audit binds the clean plan, complete source closure, 7,400 assignment identity and seed commitments, workflow blob, resource controls and exact candidate commit.",
+    "7_resource_budget": "The optimized runner and plan declare the six-hour ceiling, but the currently committed workflow still applies the superseded 180-minute job timeout and 165-minute ledger budget; workflow reconciliation is pending.",
+    "8_workflow_identity": "The committed workflow still contains benchmark and historical migration stages and does not implement the clean single-stage DEC-C10-108 execution profile; workflow replacement is pending.",
+    "9_read_only_audit": "The clean identity inventory and source hashes are audited, but the final audit cannot PASS until the exact clean workflow and six-hour resource controls are committed and bound to the candidate commit.",
 }
 
 def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
