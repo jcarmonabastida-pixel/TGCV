@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.7  
+**Versión:** 5.8  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1778,3 +1778,10 @@ Tras la revisión visual se aprueba acercar el indicador desplegable móvil a Ap
 
 ### v5.7 — 2026-12-03
 - Aprueba refinamiento de espaciado y cabecera móvil sin alterar la jerarquía de contenido.
+
+## 27.32 Refinamiento de ¿Por qué TGCV? (2026-12-03)
+
+Decisión aprobada: reducir el espacio superior para dar continuidad al Hero; equilibrar el texto destacado en dos líneas en escritorio cuando el ancho lo permita, evitando palabras aisladas y moderando su tamaño si es necesario; oscurecer ligeramente los párrafos secundarios, con revisión transversal posterior del contraste. Conservar íntegramente el copy y la jerarquía editorial (encabezado discreto, afirmación destacada, dos párrafos explicativos), alineación izquierda en escritorio y centrada en móvil. Las dimensiones y el contraste concretos se validarán en navegador. Se prevé una ilustración conceptual a la derecha del texto en escritorio, pendiente de creación y aprobación posterior por el usuario; adaptar su composición en móvil y preservar la legibilidad, sin representar resultados experimentales ni añadirla todavía. No modifica requisitos de publicación.
+
+### v5.8 — 2026-12-03
+- Registra criterios de refinamiento de ¿Por qué TGCV? y la ilustración conceptual pendiente.
