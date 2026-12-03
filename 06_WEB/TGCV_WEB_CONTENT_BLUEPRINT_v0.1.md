@@ -1,7 +1,7 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.0
+**Version:** 9.1
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
@@ -1367,3 +1367,20 @@ El boceto de Home es una referencia visual de dirección, no una fuente de conte
 - Define la integración mediante componentes Astro reutilizables y recursos compartidos con Starlight.
 - Establece precauciones editoriales para distinguir ilustración, hipótesis, datos y evidencia, y para preservar accesibilidad y rendimiento.
 - Sincroniza Web Master Brief v4.9, Information Architecture v7.9 y Home Experience v3.33. No implica implementación ni preparación para publicación.
+
+
+## 20.17 CTA del Hero: etiquetas, función y tratamiento (2026-12-03)
+
+El contenido del Hero incorpora dos CTA en forma de botón:
+
+- **Explorar el programa** / **Explore the programme**: acción principal para entrar en Explora / Explore.
+- **Ver el demostrador** / **View the demo**: acción secundaria para acceder al demostrador sintético de TGCV.
+
+Los textos son etiquetas funcionales, no nuevas afirmaciones sobre el alcance o la validación del programa. La traducción inglesa debe conservar intención y jerarquía. El destino exacto se vinculará a la página o sección aprobada al implementar las rutas.
+
+La excepción de botones se limita al Hero. El resto de llamadas a la acción de Home conserva el formato de enlace de texto. El diseño deberá preservar claridad, accesibilidad y adaptación responsive. Esta decisión no añade contenido a otras secciones, no altera el estatus de evidencia y no implica que los botones estén implementados.
+
+### v9.1 — 2026-12-03
+- Incorpora las dos etiquetas de CTA del Hero y su función diferenciada.
+- Establece el botón principal/secundario y la excepción limitada frente a la regla general de enlaces de texto.
+- Sincroniza Web Master Brief v5.0, Information Architecture v8.0 y Home Experience v3.34. No implica implementación ni preparación para publicación.
