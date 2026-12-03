@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import unittest
 
-from c10s_direct_zt_calibration_preflight import (\n    build_pre_dispatch_audit, verify_calibration_dispatch_eligibility,\n)
+from c10s_direct_zt_calibration_preflight import (
+    build_pre_dispatch_audit, verify_calibration_dispatch_eligibility,
+)
 
 
 class NativeDirectZTCalibrationPreflightTests(unittest.TestCase):
