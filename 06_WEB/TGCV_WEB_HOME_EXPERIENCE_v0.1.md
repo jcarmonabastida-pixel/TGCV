@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.23  
+**Version:** 3.24  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.2); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.12 (v8.3)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.3); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.4)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -498,3 +498,14 @@ The **Cuatro conceptos que se complementan / Four complementary concepts** secti
 ## 6.3 Why TGCV → four concepts — approved responsive transition (2026-12-03)
 
 The transition from **Why TGCV? / ¿Por qué TGCV?** to **Four complementary concepts / Cuatro conceptos que se complementan** is open and editorial. Use vertical whitespace and the change to the four-concept section's shared, very softly tinted neutral surface to signal the shift. Do not insert a horizontal rule, divider, border, background band, card, panel, decorative element or transition copy between the sections. The Why TGCV block retains its approved alignment: left-aligned on desktop and centred on mobile, including its section label and three paragraphs. The four-concept section begins directly with its heading and then the four unchanged concept groupings. On both desktop and mobile, keep the four groupings on one shared softly tinted surface, distinct from the white/page background, with no individual card fills, borders, shadows, icons or internal separator lines. Desktop uses a balanced four-column grid; mobile uses one column with one grouping per row. Titles, descriptions and category labels within all four groupings remain left-aligned on mobile as well as desktop, even though the preceding Why TGCV block is centred on mobile. Distinguish the groupings through typography and comfortable vertical spacing only; avoid excessive vertical height. Preserve equal visual weight, conceptual order, approved wording and the existing Learn text-link CTA. This decision resolves the transition and interior-separator question; it changes presentation only and does not imply implementation.
+
+
+### 27.16 Home four concepts → synthetic demonstrator — approved transition (2026-12-03)
+
+The transition from **Four complementary concepts / Cuatro conceptos que se complementan** to the **New possibilities** synthetic-demonstrator block is open and editorial. Use generous but controlled vertical whitespace to mark the change from conceptual orientation to observing the experiment. Do not insert a horizontal rule, divider, border, background band, card, panel, decorative element or transition sentence. The shared softly tinted surface of the four-concept section ends with that section; it must not extend into or visually merge with the demonstrator's separate, subtly differentiated principal surface. The demonstrator begins with its existing heading and explanatory sentence in a contained upper area, followed by the approved wide before/after comparison as its visual focus. Preserve the equal visual weight of both states, the mobile vertical sequence and all requirements for schematic clarification, experimental fidelity, traceability and the distinction between accessibility, execution, outcomes and value. This decision changes presentation only; it does not change copy, imply implementation, establish experiment completion or authorise publication.
+
+### v3.24 — 2026-12-03
+- Approves the open, whitespace-led transition from the four-concept section to the Home synthetic demonstrator.
+- Confirms that the four-concept shared tinted surface ends before the demonstrator's separate principal surface; no divider, decorative element or transition copy is added.
+- Preserves the existing demonstrator heading, explanatory copy, wide before/after focus, equal state weighting, mobile composition and all experimental-fidelity/publication constraints.
+- Synchronises Information Architecture v7.3, Content Blueprint v8.4 and Web Master Brief v4.0. No implementation or publication readiness is implied.
