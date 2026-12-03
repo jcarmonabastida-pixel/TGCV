@@ -36,6 +36,30 @@ def _derive(root: bytes, label: str) -> str:
     return hmac.new(root, ("TGCV-C10S-DIRECT-ZT-CALIBRATION-PREFLIGHT:" + label).encode(), hashlib.sha256).hexdigest()
 
 
+DISPATCH_GATE_STATUS = {
+    "1_dgp_source_fidelity": "PASS",
+    "2_population_and_support": "PASS",
+    "3_statistical_operating_criteria": "PARTIAL",
+    "4_scenario_selection": "PARTIAL",
+    "5_replication_and_seeds": "PARTIAL",
+    "6_measurement": "PARTIAL",
+    "7_resource_budget": "BLOCKED",
+    "8_workflow_identity": "PARTIAL",
+    "9_read_only_audit": "PARTIAL",
+}
+
+DISPATCH_GATE_EVIDENCE = {
+    "1_dgp_source_fidelity": "All five source-coverage, dependency, graph, partition and signed-roster audits pass.",
+    "2_population_and_support": "Balanced factorial support, q_X normalization, effective cluster counts and Hoeffding radii are computed for all five sizes.",
+    "3_statistical_operating_criteria": "Effect grid and estimator summaries exist, but explicit operating-criteria/output audit is not closed.",
+    "4_scenario_selection": "The 74-cell selection is bound, but required null, no-first-stage, alternative-path, interference and measurement-abstention role coverage is not yet fully audited.",
+    "5_replication_and_seeds": "100 replicates and domain-separated streams are declared; historical nine-identity collision/accounting reconciliation is not yet bound into this pre-dispatch audit.",
+    "6_measurement": "Ideal-complete S3 and t0=0/T*=3/K=3 are implemented; fail-closed unresolved-measurement/abstention contract audit remains open.",
+    "7_resource_budget": "No accepted optimized-source end-to-end builder/runner benchmark and primary-plus-clean-replay resource projection exists.",
+    "8_workflow_identity": "Dedicated research-branch workflow exists, but migrated-checkpoint recovery and cumulative historical budget continuity are not integrated.",
+    "9_read_only_audit": "Current source/plan preflight is read-only, but the final audit must bind benchmark method, migration recovery, workflow identity and final candidate commit together.",
+}
+
 def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
     started = time.monotonic()
     root = bytes.fromhex(root_seed_hex)
@@ -218,6 +242,10 @@ def build_pre_dispatch_audit(*, root_seed_hex: str, issuer_key_hex: str):
         "source_hashes": source_hashes,
         "population_audits": populations,
         "seed_domain_commitments": seed_commitments,
+        "dispatch_gate_status": DISPATCH_GATE_STATUS,
+        "dispatch_gate_evidence": DISPATCH_GATE_EVIDENCE,
+        "dispatch_eligibility": "PASS" if all(value == "PASS" for value in DISPATCH_GATE_STATUS.values()) else "BLOCKED",
+
         "seed_domains_unique": len(set(seed_commitments.values())) == len(seed_labels),
         "confirmatory_execution_authorized": False,
         "legacy_theta_a_bank_consumed": False,
@@ -276,6 +304,23 @@ def verify_pre_dispatch_audit(audit):
     if sum(int(row.get("scenario_count", 0)) for row in populations) != 74:
         raise ValueError("pre-dispatch audit does not bind the authorized 74 configurations")
     return audit
+
+def verify_calibration_dispatch_eligibility(audit):
+    """Require every DEC-C10-106 §6 gate to be explicitly PASS before any generation."""
+    verify_pre_dispatch_audit(audit)
+    statuses = audit.get("dispatch_gate_status")
+    if not isinstance(statuses, dict) or set(statuses) != set(DISPATCH_GATE_STATUS):
+        raise PermissionError("pre-dispatch audit lacks the complete DEC-C10-106 §6 gate register")
+    if any(value not in ("PASS", "PARTIAL", "BLOCKED", "OPEN") for value in statuses.values()):
+        raise ValueError("pre-dispatch audit contains an unknown §6 gate status")
+    expected = "PASS" if all(value == "PASS" for value in statuses.values()) else "BLOCKED"
+    if audit.get("dispatch_eligibility") != expected:
+        raise ValueError("pre-dispatch dispatch-eligibility flag is inconsistent with its §6 gate register")
+    if expected != "PASS":
+        blocked = [key for key, value in statuses.items() if value != "PASS"]
+        raise PermissionError("calibration dispatch blocked; DEC-C10-106 §6 not closed: " + ", ".join(blocked))
+    return audit
+
 
 def main():
     parser = argparse.ArgumentParser()
