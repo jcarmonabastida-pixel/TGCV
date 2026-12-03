@@ -1,6 +1,6 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 4.1  
+**Version:** 4.2  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md`  
@@ -984,7 +984,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.2. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v2.3. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1003,7 +1003,7 @@ This is an information/content architecture decision. It does not itself authori
    - construcción de valor / value construction — an applied complementary framework, not a proven causal consequence of TGCV.
    Explain their different natures; do not present them as four equivalent disciplines or departments.
 4. **Short playground preview:** publish a small guided experience based on the bounded synthetic Direct ZT experiment once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
-5. **Application contexts:** introduce selected areas where TGCV may offer a different perspective, including AI agents/tools/permissions; digital twins and predictive maintenance; and energy, mobility and vehicle/grid coordination (EV–Grid). Label them as exploratory contexts or hypotheses, not validated applications or proven value opportunities.
+5. **Opportunity areas:** introduce the five broad opportunity families approved for Home: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
 6. **Five action invitations:** one short description per primary destination, stating what visitors will find and what they can do there.
 7. **Global footer:** include the footer structure defined in Section 26 and retain the quick Contact link.
 
@@ -1149,3 +1149,9 @@ Next content-design sequence:
 - Defines the three Learn sections, two Experiment sections and Connect participation/contact experience.
 - Preserves previous page specifications and copy as frozen snapshots in a dedicated archive folder.
 - Carries forward scientific, evidence, naming, publication, Contact and Legal & Licensing constraints; no scientific or asset-publication status is changed.
+
+
+### v4.2 — 2026-12-03
+- Aligns the Home opportunity-area requirement with the five broad families approved in Home Copy v2.13; concrete application contexts are reserved for Experimenta.
+- Updates the active Home Experience reference to v2.3.
+- No scientific status, execution authorization or publication readiness is changed.
