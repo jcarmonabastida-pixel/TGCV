@@ -3,8 +3,8 @@
 **Decision ID:** DEC-C10-112  
 **Date:** 2026-12-03  
 **Canonical branch:** `main`  
-**Status:** ACCEPTED — EXPLICIT USER APPROVAL RECORDED — CALIBRATION AUTHORIZED, NOT YET DISPATCHED  
-**Authority:** Approval-ready proposal only. No assignment generation, potential-outcome generation, calibration, replay or workflow dispatch is authorized until explicit user approval is recorded and the status is changed to ACCEPTED.
+**Status:** READY FOR EXPLICIT RE-APPROVAL — CANDIDATE PIN AMENDED — NOT AUTHORIZED  
+**Authority:** The user approved the reduced scientific design on 2026-12-03. A subsequent technical correction changed the exact executable candidate pin. The previous approval does not authorize dispatch of this amended candidate until the updated pin is explicitly approved and the status is restored to ACCEPTED.
 
 ## 1. Purpose and relationship to prior decisions
 
@@ -88,7 +88,7 @@ The synthetic evaluator truth remains separate from the Analyzer-facing estimato
 
 ## 5. Technical implementation and validation completed
 
-The reduced design has been implemented and technically validated on the research branch:
+The reduced design has been implemented and technically validated on the research branch. A dispatch-guard quoting defect was corrected so Bash compares literal backtick-delimited pins without command substitution. The preflight workflow-identity gate was updated to require this safe escaped form. The corrected exact candidate then passed the read-only workflow and all contract tests:
 
 1. The frozen reduced plan contains exactly 64 configurations and 6,400 assignment identities, with 100 randomized assignment replicates per configuration and population sizes (16, 64, 256, 744).
 2. The read-only preflight, identity inventory, seed commitments, plan digest, tests and workflow assertions are aligned to 6,400/64.
@@ -98,7 +98,7 @@ The reduced design has been implemented and technically validated on the researc
 6. The exact-candidate read-only preflight and all relevant equivalence, contract, end-to-end, functional-history, measurement, estimator and checkpoint tests passed. No assignments, potential outcomes, calibration or replay were generated.
 7. Exact candidate, workflow, plan, source-closure and preflight artifact identities are recorded in §9.
 
-The final candidate commit is `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`. It remains unauthorized for calibration until this decision is explicitly approved and its status is changed to `ACCEPTED`.
+The corrected candidate commit is `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d`. Because the approved decision previously pinned `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`, this changed executable identity requires explicit re-approval before dispatch.
 
 ## 6. Proposed resource and execution controls
 
@@ -128,29 +128,31 @@ Even if the reduced calibration and exact replay complete and agree:
 
 The final research-branch candidate is pinned as follows:
 
-- Candidate commit: `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`
+- Candidate commit: `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d`
 - Workflow: `.github/workflows/c10-s-direct-zt-calibration.yml`
-- Workflow Git blob SHA: `3ed3288ab322264a8cc62552a310e8eda25b66e5`
-- Workflow content SHA-256: `005d56a27a49a12df78c373017d2e5766c08b9618d750fb31653dabbf3e442db`
+- Workflow Git blob SHA: `a5337f6f7d9416c33d2ced2b4a07294d7156d2fd`
+- Workflow content SHA-256: `7b0208c224c18fde2418f117c1b4821ffb0fd1f7528c10a079135d65f768be8f`
 - Frozen plan SHA-256: `c96d75bc18905c20b963f1ada85cb420792c015cb0462dd5b36a552cb0d586f8`
-- Complete source-closure SHA-256: `749770a971ae9c90402a48592efe45f550deb2c34cced4dc7e684b096715fdff`
+- Complete source-closure SHA-256: `c27f3a838116b71084e97acc2e866ee831eaaab7ef2f951c135f11db03dd9fd3`
 
-The final read-only GitHub Actions validation run `47152455322` completed successfully on the exact candidate commit. Its preflight reported `disposition=PASS`, `dispatch_eligibility=PASS`, and all nine dispatch gates PASS, including the gate that verifies the accepted DEC-C10-112 dispatch guard. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments; verified N=744 as 186 four-unit interference clusters with balanced factorial q_X mass 0.25 per cell and Hoeffding radius 0.3983233384; imported zero historical records; and generated neither assignments nor potential outcomes.
+The corrected exact-candidate read-only GitHub Actions validation run `47156452891` completed successfully on candidate `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d`. Its preflight reported `disposition=PASS`, `dispatch_eligibility=PASS`, and all nine dispatch gates PASS, including the corrected workflow-identity gate. It enumerated exactly 64 configurations and 6,400 unique assignment identities and seed commitments; verified N=744 as 186 four-unit interference clusters with balanced factorial q_X mass 0.25 per cell and Hoeffding radius 0.3983233384; imported zero historical records; and generated neither assignments nor potential outcomes.
 
-The exact-candidate equivalence and execution-contract suite passed: 103 tests in 4.595 seconds. The workflow stopped at its read-only guard as intended. Primary calibration, replay, assignment draws and potential-outcome generation were all skipped. The preflight artifact is GitHub Actions artifact `15750541121`, ZIP SHA-256 `892aeb9146a66feb52829f74df9ee3c4bd91f36074c6d8e785a5b7aaf88afcd9`.
+The exact-candidate equivalence and execution-contract suite passed: 103 tests in 3.013 seconds. The workflow stopped at its read-only guard as intended. Primary calibration, replay, assignment draws and potential-outcome generation were all skipped. The preflight artifact is GitHub Actions artifact `15751337908`, ZIP SHA-256 `e00c4287e827ff7d2ae9d49bcc676b1b95f8dc4fd8f218c42c0a575217a310ba`.
 
-Earlier read-only attempts `47150060934`, `47150366812`, `47150621436` and `47152216160` are retained as audit history. They stopped at preflight/workflow-identity reconciliation, generated no assignments or potential outcomes, and are superseded by the successful final validation. The last intermediate attempt exposed a literal-matching defect in the newly added accepted-decision guard; that defect was corrected and the final exact-candidate run passed.
+Earlier read-only attempts `47150060934`, `47150366812`, `47150621436`, `47152216160` and `47156203404` are retained as audit history. They generated no assignments or potential outcomes. Run `47156203404` exposed that the preflight identity assertion had not yet been updated to recognize the safely escaped Bash pin syntax; the preflight assertion was corrected, and run `47156452891` then passed.
 
 This validation is technical/read-only evidence only. It does not authorize calibration, replay or any scientific execution.
 
 ## 8. Approval and operative status
 
-This document is ACCEPTED following the user's explicit approval in ChatGPT on 2026-12-03:
+The user explicitly approved DEC-C10-112 on 2026-12-03:
 
 > “Sí, apruebo DEC-C10-112”.
 
-The approval applies to this exact final version and to the candidate, workflow, frozen plan, source-closure pins, population sizes, workload, resource limits, replay requirements, interpretation firewall and stop conditions recorded above. No design or pin changes are implied.
+That approval accepted the reduced scientific design, population, estimand, scenario profile, replication count, resource limits, replay requirement, interpretation firewall and stop conditions. It also pinned the then-current candidate commit `b4cae0f87a7752e8bf49c627f6e402ebdac78c7f`.
 
-**Operative authorization:** one reduced-population, non-confirmatory synthetic calibration primary run (6,400 identities) followed, only if the primary completes successfully and satisfies the frozen gates, by the exact clean-source replay of those same 6,400 identities. The workflow must be dispatched on `research/c10-s-accessibility-value-prototype` with its required explicit confirmation input. No historical records may be reused. Any stop condition in §6 applies; no retry, resume, replacement or continuation is authorized.
+A subsequent implementation review identified a shell-quoting defect in the exact-pin guard. The correction was made on the research branch, and the preflight's workflow-identity assertion was aligned with the safe literal comparison. The corrected candidate `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d` passed the read-only preflight and 103 contract/equivalence tests in run `47156452891`.
 
-**Current execution state:** authorized but NOT DISPATCHED. This approval records the decision; it does not itself launch GitHub Actions. No assignment draws, potential outcomes, calibration or replay have yet been generated under DEC-C10-112.
+Because the decision requires exact candidate pinning, the previous approval does not silently transfer to this changed executable commit. The scientific design is unchanged, but this amended candidate identity must receive explicit user re-approval before the decision returns to ACCEPTED.
+
+**Current execution state:** NOT AUTHORIZED / NOT DISPATCHED. No assignment draws, potential outcomes, calibration or replay have been generated under this amended candidate. After explicit re-approval, the existing workflow will still require a separate manual `workflow_dispatch` with `confirm_calibration=true`, the exact candidate commit and frozen plan digest. No retry, resume, replacement or continuation is authorized after any stop condition.
