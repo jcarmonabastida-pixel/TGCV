@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.6  
+**Version:** 2.7  
 **Date:** 2026-12-03  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.5  
+**Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.6  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -52,7 +52,7 @@ Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pue
 
 ## 2.3 Cuatro conceptos que se complementan
 
-TGCV combina distintas formas de comprender, diseñar y transformar sistemas, junto con enfoques para orientar la construcción de valor.
+Cuatro conceptos ayudan a comprender el enfoque de TGCV y su relación con la transformación de los sistemas y la construcción de valor.
 
 **Pensamiento sistémico**
 
@@ -176,7 +176,7 @@ Its purpose is to put these new options into practice and explore how they can c
 
 ## 3.3 Four complementary concepts
 
-TGCV brings together different ways to understand, design and transform systems, alongside approaches that help guide value construction.
+Four complementary concepts help explain TGCV's approach and its relationship to system transformation and value construction.
 
 **Systems Thinking**
 
@@ -277,4 +277,4 @@ A programme of applied research and innovation exploring how expanding the trans
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
 
-**Review status:** v2.6 incorporates the revised Transformational Intelligence description in Spanish and English, following the review of the four complementary concepts. The Home remains a working copy and is not approved for publication.
+**Review status:** v2.7 refines the introduction to the four complementary concepts in Spanish and English, clarifying that they help explain TGCV's approach without implying that they have identical roles or maturity. The Home remains a working copy and is not approved for publication.
