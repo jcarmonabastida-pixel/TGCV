@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.9  
+**Versión:** 5.10  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1792,3 +1792,10 @@ Tras revisión visual en escritorio y móvil se aprueba la ilustración conceptu
 
 ### v5.9 — 2026-12-03
 - Consolida ilustración conceptual y composición responsive aprobadas de ¿Por qué TGCV?.
+
+## 27.34 Iconografía de los cuatro conceptos (2026-12-03)
+
+Dirección gráfica aprobada: cuatro iconos SVG vectoriales reutilizables, transparentes, de trazo uniforme y geometría común, basados en los bocetos aprobados: red de elementos y contexto (Pensamiento sistémico), módulos isométricos integrados (Ingeniería de sistemas), ramificación hacia nuevas posibilidades (Inteligencia transformacional), alternativas convergentes hacia una construcción (Construcción de valor). Azul petróleo #176B78 y acentos terracota #9C542F en los dos últimos motivos; no depender del color para transmitir significado. Icono encima del nombre, igual peso visual, cuatro columnas y separadores verticales cortos en escritorio, composición vertical alineada a la izquierda sin separadores en móvil. Mantener superficie compartida, sin tarjetas ni fondos individuales, categorías y copy aprobados, enlace final textual. Aplicar gris #59636B a descripciones, pendiente de consolidación transversal. Iconos redundantes con títulos, ocultos a tecnologías de asistencia. Dimensiones concretas y composición final pendientes de validación visual y responsive. No representan evidencia experimental ni garantizan valor.
+
+### v5.10 — 2026-12-03
+- Registra dirección iconográfica aprobada y criterios de integración de los cuatro conceptos.
