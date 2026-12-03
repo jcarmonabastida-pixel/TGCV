@@ -1363,7 +1363,7 @@ The selected **Why TGCV? / ¿Por qué TGCV?** block uses the existing section la
 
 ### 27.6 Responsive Home direction — four concept cards (2026-12-03)
 
-The four Home concepts use a single-column mobile layout, with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Retain the descriptive categories **Perspective**, **Discipline**, **Integrative capability** and **Applied framework** to distinguish the concepts' different natures; these labels do not imply ranking. The desktop layout remains a balanced four-card grid with equal visual weight. This is a responsive design specification only and does not imply implementation.
+The four Home concepts use a single-column mobile layout, with one card per row, equal visual weight, left-aligned titles and descriptions, comfortable spacing, and no icons, carousel or horizontal scrolling. Retain the descriptive category labels in the page language: **Perspectiva / Perspective**, **Disciplina / Discipline**, **Capacidad integradora / Integrative capability** and **Marco aplicado / Applied framework**. They distinguish the concepts' different natures and do not imply ranking. The desktop layout remains a balanced four-card grid with equal visual weight. This is a responsive design specification only and does not imply implementation.
 
 ### v2.7 — 2026-12-03
 - Approves the mobile single-column composition for the four Home concept cards, preserving equal weight and distinguishing their conceptual natures without hierarchy.
