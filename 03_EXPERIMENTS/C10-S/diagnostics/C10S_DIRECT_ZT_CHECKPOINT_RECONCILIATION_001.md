@@ -104,6 +104,53 @@ The optimized-commit read-only preflight was also re-run automatically after the
 
 This is a fresh read-only preflight PASS only. It does not authorize or execute calibration.
 
+
+## 3C. Historical execution trace and assignment-seed recomputation
+
+The original run metadata confirms:
+- run `46934444309`;
+- branch `research/c10-s-accessibility-value-prototype`;
+- event `workflow_dispatch`;
+- exact `head_sha=1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c`;
+- workflow `.github/workflows/c10-s-direct-zt-calibration.yml`;
+- terminal status `cancelled` after the nine durable rows.
+
+The original job log contains nine successful `potential_chain_ready` events, one for each recovered row's population/scenario pair. In the exact historical source:
+- scenario specs validate their digest when the scenario set is constructed;
+- `run_direct_zt_potential_chain` constructs the Need_preZ census, source materialization and authenticated roster, then calls `build_direct_zt_dgp_parameterization_manifest`;
+- the parameterization manifest validates its own digest before the potential chain returns;
+- the runner emits `potential_chain_ready` only after that function returns, and writes the row only afterwards.
+
+Consequently, all nine persisted `scenario_sha256` and `parameterization_sha256` values passed the exact historical implementation's in-run validation before their rows were written. This is source-and-execution-trace validation, not a second independent implementation of those digest calculations. The historical log also confirms the ninth row's chain completed; the tenth proposed cell (N=11,808 / BOUNDARY-ADVERSE-CONTROLLER) did not reach `potential_chain_ready` and has no checkpoint row.
+
+The assignment seed commitments were independently recomputed from the fixed calibration root seed recorded in the original job log, using the exact runner derivation namespace `TGCV-C10S-DIRECT-ZT-CALIBRATION-RUN:` and the label `R_ASSIGN:{n}:{scenario}:{replicate}`. Results:
+- root seed SHA-256 matches the checkpoint root-seed commitment;
+- all nine row-level assignment seed commitments recompute exactly;
+- all nine assignment IDs match the deterministic `CAL-{n}-{scenario}-00000` identity;
+- all nine IDs and assignment seed commitments are unique;
+- all nine rows are replicate index `00000`, within the frozen 100-replicate configuration;
+- all nine population/scenario pairs are members of the frozen 74-configuration plan (the two selected scenarios at each of N=16, 64, 256 and 744, and the central-reference scenario at N=11,808).
+
+This closes the historical identity and frozen-plan membership audit for the nine durable records. They can be accounted for as **9 of the 7,400 authorized assignment records**, not as a separate pilot added on top. The remaining unique assignment-record budget is therefore **7,391**, conditional only on preserving this explicit historical accounting in the amended execution/recovery contract. The missing tenth pilot cell remains ungenerated and is not counted.
+
+## 3D. Consequence for continuation and migration
+
+The code comparison from the old run commit `1f3bed8fdd38134d3c1b4f9aa45c288f8ac54e7c` to optimized source `a472944a3092db5e7374ebd809112f335f1cab64` contains only two changed files:
+- `c10s_direct_zt_isolation_evidence.py`: component-indexed resource/edge assembly replaces repeated component-wide scans;
+- `test_c10s_direct_zt_isolation_evidence.py`: a reference full-scan equivalence test was added.
+
+No calibration builder, scenario, estimator, checkpoint, assignment, or observation code changed. The optimized partition test checks byte-for-byte equivalence of resource membership, interference membership and canonical cluster digests. The 65/65 structural preflight comparison across all five population sizes also found identical population, graph, partition, roster and calibration-plan identities.
+
+This makes a provenance-preserving checkpoint migration technically plausible, but it does not waive the current workflow's exact-commit check. Directly supplying run `46934444309` as `resume_run_id` remains invalid. A governed migration must:
+1. validate the original checkpoint bundle and its historical identity unchanged;
+2. independently rebuild the optimized source-world/roster/parameterization identities and compare them to the nine historical rows;
+3. create a migration manifest that retains the original run ID, source commit, source-closure hash, checkpoint hashes and all nine assignment IDs;
+4. import the nine rows without regenerating or renumbering them, while binding the migrated checkpoint to the optimized source closure;
+5. amend the workflow's hard-coded ten-record/7,390 pilot assumptions to the reconciled nine-record/7,391 state;
+6. ensure clean replay independently regenerates the same nine identities from the same deterministic seeds and compares exact outputs, without counting replay rows as additional authorized identities.
+
+Until those migration and workflow changes are reviewed and committed, no continuation run is valid.
+
 ## 4. Authorized-count interpretation
 
 DEC-C10-106 §9 authorizes exactly 74 configurations × 100 assignment replicates = 7,400 records. DEC-C10-107 §4 states that the proposed ten-record benchmark split was an implementation proposal, not an amendment to the frozen design. Benchmark records may be counted inside the 7,400 only when their exact configuration and identity mapping are demonstrated to be part of the DEC-C10-106 plan; they may never be added on top.
@@ -156,7 +203,7 @@ No push-triggered workflow on this branch is intended to generate assignments or
 
 ## 8. Required gates before any continuation
 
-1. Independently recompute all nine scenario digests and parameterization-manifest digests from the exact historical source closure, and finish the row-level seed/identity audit. The roster dataflow and population-level count/radius bindings are now source-verified.
+1. Implement and execute a read-only optimized-source identity rebuild for the nine configurations, comparing roster and parameterization digests to the preserved historical rows before migration.
 2. Confirm uniqueness across all retained artifacts and account for each identity exactly once.
 3. Reconcile the nine records within the 7,400 ceiling only if the audit passes.
 4. Define a governed checkpoint migration or continuation mechanism that preserves old source hashes and binds all new work to the optimized source commit. If no safe migration is possible, classify the nine records as preserved historical partials and determine a compliant route under DEC-C10-107 without silently repeating them.
@@ -171,8 +218,12 @@ No push-triggered workflow on this branch is intended to generate assignments or
 partition_optimization_tests = PASS
 historical_nine_records = PRESERVED_PARTIAL / RECONCILIATION_PENDING
 historical_checkpoint_resume_on_optimized_commit = BLOCKED
-nine_records_counted_within_7400 = PENDING_SCENARIO_AND_PARAMETERIZATION_DIGEST_RECOMPUTATION
-ten_record_benchmark_contract = INCOMPATIBLE_WITH_CURRENT_RECOVERY_STATE
+nine_records_counted_within_7400 = 9_OF_7400_ACCOUNTED / MIGRATION_CONTRACT_PENDING
+remaining_unique_assignment_records = 7391
+assignment_seed_commitments = VERIFIED_9_OF_9
+historical_scenario_and_parameterization_validation = VERIFIED_IN_RUN_TRACE_9_OF_9
+ten_record_benchmark_contract = MUST_BE_AMENDED_TO_NINE_HISTORICAL_RECORDS
+checkpoint_migration = TECHNICALLY_PLAUSIBLE / NOT_IMPLEMENTED
 full_primary_plus_replay_runtime = NOT_ESTABLISHED
 DEC_C10_106_SECTION_6 = NOT_YET_CLOSED
 latest_read_only_preflight = PASS (run 47013274427)
