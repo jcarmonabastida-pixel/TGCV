@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 4.8  
+**Versión:** 4.9  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1636,3 +1636,36 @@ El azul petróleo identifica TG y el terracota identifica CV. En el Hero, “Abr
 - Registra la paleta cromática inicial (`#176B78`, `#9C542F`, `#F7F7F4`, `#242B31`, `#E9ECE9`, `#667078`) y la tipografía IBM Plex Sans como decisiones iniciales pendientes de validación en contexto.
 - Consolida los recursos visuales que se evitan y mantiene explícito que no se ha implementado el sistema de diseño.
 - Sincroniza Information Architecture v7.8, Home Experience v3.32 y Content Blueprint v8.9.
+
+
+## 27.24 Lenguaje visual aplicado: ilustración, iconografía, composición y móvil (2026-12-03)
+
+La referencia visual aprobada para Home confirma que la dirección editorial técnico-contemporánea debe combinar contenido riguroso con recursos gráficos selectivos. La web no debe resolverse como una sucesión de bloques de texto, pero tampoco como una composición decorativa que compita con la explicación.
+
+**Cuatro criterios de experiencia visual**
+1. **Ilustraciones conceptuales.** Crear ilustraciones propias o adaptadas que hagan visibles estructuras, relaciones, capacidades, restricciones y dinámicas de transformación. Deben explicar o contextualizar una idea concreta; no ser imágenes tecnológicas genéricas. Cuando una ilustración sea esquemática, debe distinguirse de una representación de datos o de resultados experimentales.
+2. **Iconografía selectiva.** Utilizar iconos lineales, discretos y coherentes como apoyo de orientación o identificación. Cada icono debe tener una función reconocible; evitar su uso como relleno, adorno o sustituto de etiquetas comprensibles.
+3. **Composición editorial.** Alternar texto, diagramas, ilustraciones, datos y espacios en blanco para crear ritmo y facilitar la comprensión. La jerarquía del contenido y la lectura deben conservar el protagonismo; evitar convertir cada idea en una tarjeta o panel.
+4. **Adaptación real a móvil.** Diseñar y comprobar composiciones específicas para pantallas pequeñas. Reordenar, apilar, simplificar o redimensionar elementos según su función; no limitarse a encoger la versión de escritorio. Mantener legibilidad, jerarquía, navegación y comprensión de diagramas.
+
+**Cómo se construirá**
+- Astro alojará Home y las páginas breves de descubrimiento mediante componentes TGCV reutilizables para Hero, secciones editoriales, ilustraciones, diagramas, iconos y patrones responsive.
+- Starlight alojará el contenido extenso dentro del mismo proyecto Astro y compartirá tokens, tipografía, paleta, iconografía y criterios de composición; sus plantillas podrán adaptarse sin crear una identidad visual separada.
+- Las ilustraciones y diagramas se tratarán como recursos de contenido: formatos adecuados y optimizados, escalabilidad cuando proceda, texto alternativo o descripción equivalente y versiones/composiciones apropiadas para móvil.
+- La iconografía seguirá un conjunto limitado y consistente de trazos, proporciones y tamaños. Los diagramas deberán conservar etiquetas, relaciones y significado sin depender exclusivamente del color.
+- La implementación se validará en escritorio y móvil con contenido real, incluyendo contraste, legibilidad, navegación por teclado, estados interactivos y comportamiento de zoom/reflow.
+
+**Precauciones**
+- No introducir imágenes de stock o metáforas visuales genéricas que no expliquen el contenido.
+- No presentar ilustraciones conceptuales como evidencia, datos observados, simulaciones ejecutadas o resultados científicos.
+- No añadir iconos o ilustraciones solo para llenar espacios ni aumentar la densidad visual.
+- No alterar el contenido, la arquitectura aprobada, las jerarquías ni las llamadas a la acción para acomodar el boceto.
+- No sacrificar accesibilidad, rendimiento, legibilidad o coherencia móvil por fidelidad literal a una imagen estática.
+
+El boceto de Home se adopta como **referencia de dirección visual**, no como diseño cerrado ni como especificación literal de todos sus elementos. Los cuatro criterios orientan la construcción progresiva. No implican que las ilustraciones, iconos, componentes o adaptaciones estén ya implementados.
+
+### v4.9 — 2026-12-03
+- Incorpora los cuatro criterios visuales aprobados.
+- Define su realización mediante componentes reutilizables Astro y un lenguaje visual compartido con Starlight.
+- Añade precauciones sobre evidencia, decoración, fidelidad al contenido, accesibilidad, rendimiento y diseño responsive.
+- Sincroniza Information Architecture v7.9, Home Experience v3.33 y Content Blueprint v9.0. No implica implementación.
