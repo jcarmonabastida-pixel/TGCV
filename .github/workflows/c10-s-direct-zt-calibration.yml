@@ -88,6 +88,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+      - name: Run read-only statistical output contract tests
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python -B -m unittest -v test_c10s_direct_zt_calibration_builder.CalibrationOperatingCharacteristicContractTests
+
   direct-zt-calibration:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_calibration == true
     name: DEC-C10-106 direct-Z_T calibration, primary and clean replay
