@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 8.4
+**Version:** 8.5
 **Date:** 2026-12-03  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v4.0; Information Architecture v7.3. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v4.4; Information Architecture v7.4. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -13,7 +13,7 @@
 
 ---
 
-> **Current editorial authority (2026-11-24):** the approved decision-lock section at the end of this document is authoritative for the first public web release. It supersedes any earlier working text that conflicts with the approved audience, identity architecture, Home narrative, software-migration illustration, first-release navigation, Spanish/English requirement or non-blocking Efecto Ajá status. Earlier material is retained as design history until the next full editorial rewrite; it must not be treated as current instruction where it conflicts with the decision lock.
+> **Current editorial authority (2026-12-03):** Section 20 and the latest version record define the active page inventory and implementation allocation. Earlier sections and changelog entries preserve design history; where they conflict with the current Astro foundation or page-system allocation, the latest Section 20 decision supersedes them. Scientific, evidence, naming, licensing and publication constraints remain reusable.
 
 ## 0. Executive decision
 
@@ -986,27 +986,27 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
 
-**Authority:** current visitor-facing page system is defined by Information Architecture v5.1, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+**Authority:** current visitor-facing page system is defined by Information Architecture v7.4, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
 
 ### 20.1 Current page inventory
 
 | Destination | Spanish | English | Page type | Visitor purpose |
 |---|---|---|---|---|
-| Home | Inicio | Home | Astrowind; Hero component | Understand TGCV, why it exists and where to go |
-| 1 | Explora | Explore | Short Astrowind landing + Starlight detail page(s) | Discover the core idea |
-| 2 | Investiga | Investigate | Short Astrowind landing + Starlight research pages | Inspect research, evidence and open questions |
-| 3 | Aprende | Learn | Astrowind landing with dropdown and three sections | Build knowledge |
+| Home | Inicio | Home | Minimal Astro foundation; reusable TGCV Hero | Understand TGCV, why it exists and where to go |
+| 1 | Explora | Explore | Short TGCV Astro discovery page + Starlight detail page(s) | Discover the core idea |
+| 2 | Investiga | Investigate | Short TGCV Astro discovery page + Starlight research pages | Inspect research, evidence and open questions |
+| 3 | Aprende | Learn | TGCV Astro discovery page with dropdown and three sections | Build knowledge |
 | 3A | Fundamentos | Foundations | Starlight detail pages | Understand the four complementary concepts |
 | 3B | Cursos y guías | Courses & Guides | Starlight book/guide pages | Read Valor Transformacional / Transformational Value |
 | 3C | Lecturas (working label) | Readings (working label) | Blog-style archive + Starlight articles | Follow ongoing exploration and publications |
-| 4 | Experimenta | Experiment | Astrowind landing with Astro islands | Inspect laboratories and application contexts |
+| 4 | Experimenta | Experiment | TGCV Astro discovery page with Astro islands | Inspect laboratories and application contexts |
 | 4A | Laboratorios | Labs | Astro islands/cards + Starlight usage guides | Try or inspect demos and prototypes |
 | 4B | Aplicaciones | Applications | Concise overview + detailed Starlight pages as needed | Explore candidate contexts and broader opportunities |
-| 5 | Conecta | Connect | Astrowind landing + contact form when operational | Find participation routes and contact TGCV |
+| 5 | Conecta | Connect | TGCV Astro discovery page + contact form when operational | Find participation routes and contact TGCV |
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.20; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.15.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.28; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.15.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contact is an action integrated within Conecta, not a separate footer destination. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
@@ -1091,19 +1091,20 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-template principles are specified in Home Experience v3.20, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
+The Home desktop composition and design-to-implementation principles are specified in Home Experience v3.28, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
-- A single shared TGCV design system governs two integrated presentation families: **AstroWind** is the base for Home and the five concise discovery/landing pages; **Starlight** is the base for long-form detail, research, concept, guide, publication and laboratory-usage pages.
-- AstroWind and Starlight are presentation foundations inside the same site, not separate identities or products.
+- The official Astro project generator provides the structural base for Home and the five concise discovery pages; select its smallest supported starter option and remove example content/components if the current CLI's smallest option includes them. Reusable TGCV components and one shared TGCV design system provide the layouts, visual language and interactions.
+- **Starlight** is integrated into the same Astro project for long-form detail, research, concept, guide, publication and laboratory-usage pages.
+- **AstroWind is not the selected template or a runtime dependency.** Its components and patterns may be consulted selectively as external references, but the project does not adopt its complete template, configuration layer, dependencies or default design system.
 - The shared design system covers TGCV identity, typography, colour tokens, navigation and routes, spacing, responsive rules, accessibility conventions, reusable components and global footer.
-- Implementation preparation should map approved Experience requirements to the actual components available in the selected template versions. Prefer adapting existing components and creating reusable TGCV components only where needed.
-- The five landing pages should not become five independently designed implementations. Reuse common page sections and card patterns where practical.
+- Before creating the project or installing dependencies, verify the current official Astro CLI starter options, Astro release, Node.js requirements, Starlight compatibility and integration constraints.
+- Map approved Experience requirements to reusable TGCV components. The five landing pages should not become five independently designed implementations; reuse common page sections and content patterns where practical.
 
-**Synthetic demonstrator direction:** progressive visual revelation is preferred, showing the initial state, the predefined intervention and the resulting accessibility comparison. This must remain faithful to completed, traceable experimental results. Do not build a bespoke simulation engine or introduce arbitrary controls solely to create interactivity. A clear static sequence or paired before/after states is an acceptable fallback where animation or interaction adds disproportionate complexity.
+**Synthetic demonstrator direction:** present the approved initial and subsequent states simultaneously in a clear before/after comparison, with the predefined intervention visible. Give both states equal visual weight and do not make understanding depend on animation, progressive reveal or a hidden toggle. Any representation must remain faithful to completed, traceable experimental results. Do not build a bespoke simulation engine or introduce arbitrary controls solely to create interactivity.
 
-These are design and content-planning decisions only. They do not authorise implementation, imply template customisation has begun, or establish that the demonstrator is ready or available. Home Copy v2.14 remains the active bilingual copy source.
+These are design and content-planning decisions only. They do not authorise implementation, imply template customisation has begun, or establish that the demonstrator is ready or available. Home Copy v2.15 remains the active bilingual copy source.
 
 ### v6.0 — 2026-12-03
 - Synchronises the active Home Experience reference to v3.1 and Information Architecture to v5.0.
@@ -1274,3 +1275,10 @@ The transition from the four Home concept groupings to the synthetic-demonstrato
 - Clarifies that the shared concept surface ends before the demonstrator's distinct principal surface; no divider, decorative element or transition copy is added.
 - Preserves the approved demonstrator composition, responsive behaviour, copy and scientific/evidence safeguards.
 - Synchronises Home Experience v3.24, Information Architecture v7.3 and Web Master Brief v4.0. No implementation is implied.
+
+### v8.5 — 2026-12-03
+- Replaces AstroWind as the selected foundation for Home and the five concise discovery pages with an Astro project generated from the smallest starter option supported by the selected CLI release and reusable TGCV components.
+- Retains Starlight for long-form content, integrated into the same Astro project and shared TGCV design system.
+- Clarifies that AstroWind is an optional external component/pattern reference only; its full template, configuration and dependencies are not adopted.
+- Aligns the active page inventory and Home Experience reference with the current architecture and records the simultaneous, equally weighted Before/After demonstrator direction.
+- Synchronises Home Experience v3.28, Information Architecture v7.4 and Web Master Brief v4.4. No implementation is implied.
