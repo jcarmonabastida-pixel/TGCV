@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 2.7  
+**Versión:** 2.8  
 **Fecha:** 2026-12-01  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1368,3 +1368,14 @@ The four Home concepts use a single-column mobile layout, with one card per row,
 ### v2.7 — 2026-12-03
 - Approves the mobile single-column composition for the four Home concept cards, preserving equal weight and distinguishing their conceptual natures without hierarchy.
 - Keeps the desktop four-card grid unchanged; no implementation is implied.
+
+
+### 27.7 Responsive Home direction — synthetic experiment preview (2026-12-03)
+
+The approved mobile composition for the Home synthetic experiment preview is a four-stage vertical sequence, with one stage per row and no horizontal scrolling. The initial and resulting accessibility states must be shown simultaneously within the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically rather than compressed side-by-side cards. Keep the single predefined intervention visible between the two states; do not rely on animation, colour alone or a hidden toggle to communicate the comparison. Use only transformations, distinctions and results supported by the completed experiment. Do not invent example transformations, values, outcomes or state changes. The final interpretation must state that accessibility is not execution, a favourable outcome or value creation. This is a responsive design decision only; it does not imply implementation, experimental completion or publication readiness.
+
+### v2.8 — 2026-12-03
+- Approves the mobile Home synthetic-demonstrator sequence and simultaneous vertically stacked Before/After comparison.
+- Keeps the predefined intervention visible and prohibits unsupported experimental details or invented results.
+- Preserves the distinction between accessibility, execution, outcomes and value; no implementation or publication readiness is implied.
+- Synchronises the active Home Experience, Information Architecture and Content Blueprint references to v3.12, v6.1 and v7.2 respectively.
