@@ -167,15 +167,19 @@ def restore(*, migration_dir: Path, primary_checkpoint_dir: Path, budget_ledger_
                 or canonical_sha(rows) != item.get("row_payload_sha256")):
             raise ValueError("historical checkpoint row identity or payload mismatch")
         row = rows[0]
-        if (identity.get("scenario_sha256") != item.get("scenario_sha256")
-                or row.get("scenario_sha256") != item.get("scenario_sha256")
-                or row.get("parameterization_sha256") != item.get("parameterization_sha256")
-                or row.get("roster_sha256") != item.get("roster_sha256")
-                or row.get("seed_commitment_sha256") != item.get("seed_commitment_sha256")
-                or row.get("cluster_count") != item.get("cluster_count")
-                or row.get("effective_cluster_count") != item.get("effective_cluster_count")
-                or row.get("hoeffding_radius_95") != item.get("hoeffding_radius_95")):
-            raise ValueError("checkpoint row provenance differs from the migration manifest")
+        provenance_pairs = {
+            "identity.scenario_sha256": (identity.get("scenario_sha256"), item.get("scenario_sha256")),
+            "row.scenario_sha256": (row.get("scenario_sha256"), item.get("scenario_sha256")),
+            "parameterization_sha256": (row.get("parameterization_sha256"), item.get("parameterization_sha256")),
+            "roster_sha256": (row.get("roster_sha256"), item.get("roster_sha256")),
+            "seed_commitment_sha256": (row.get("seed_commitment_sha256"), item.get("seed_commitment_sha256")),
+            "cluster_count": (row.get("cluster_count"), item.get("cluster_count")),
+            "effective_cluster_count": (row.get("effective_cluster_count"), item.get("effective_cluster_count")),
+            "hoeffding_radius_95": (row.get("hoeffding_radius_95"), item.get("hoeffding_radius_95")),
+        }
+        mismatches = {key: pair for key, pair in provenance_pairs.items() if pair[0] != pair[1]}
+        if mismatches:
+            raise ValueError(f"checkpoint row provenance differs from the migration manifest: {mismatches}")
         expected_destination = PurePosixPath(relative).relative_to(CHECKPOINT_PREFIX)
         staged.append((primary_checkpoint_dir.joinpath(*expected_destination.parts), raw))
 
