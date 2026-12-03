@@ -531,10 +531,11 @@ def run_direct_zt_potential_chain(
 
     # This manifest intentionally remains scenario-specific: its identity binds
     # the exact trajectory/deployment parameterization and their seed commitments.
-    manifest_digest_cache = (
-        prepared_cache.setdefault("__manifest_digest_cache__", {})
-        if prepared_cache is not None else None
-    )
+    manifest_digest_cache = None
+    if prepared_cache is not None:
+        manifest_digest_cache = prepared_cache.setdefault(
+            "__manifest_digest_cache__", {},
+        ).setdefault(cache_key, {})
     parameterization_manifest = build_direct_zt_dgp_parameterization_manifest(
         plan=plan, cluster_roster=roster_build.roster,
         need_pre_z_census=need_pre_z_census,
@@ -547,7 +548,8 @@ def run_direct_zt_potential_chain(
         if prepared_cache is not None else {}
     )
     trajectory_cache_key = (
-        digest(plan.trajectory_config), plan.trajectory_seed_commitment_sha256,
+        cache_key, digest(plan.trajectory_config),
+        plan.trajectory_seed_commitment_sha256,
     )
     trajectories = trajectory_cache.get(trajectory_cache_key)
     if trajectories is None:
