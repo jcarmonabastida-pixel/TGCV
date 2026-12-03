@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.10  
+**Version:** 3.11  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3; `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v6.0); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.2 (v7.1)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
@@ -134,6 +134,8 @@ Present the four concepts as a compact four-card grid, not as four equal departm
 - a concise link to the relevant detail in **Aprende / Learn**.
 
 Use the categories and limits in §3.2. Do not introduce unexplained acronyms such as TI, VALUE, CCV or IVS in visitor-facing Home copy. Use the full approved names. Avoid iconography or visual metaphors that imply four equivalent disciplines, departments or organisational units.
+
+**Approved mobile composition:** reflow the four concepts into a single column, with one card per row and no carousel or horizontal scrolling. Preserve equal visual weight and the same conceptual order as desktop. Keep the descriptive category labels—**Perspective**, **Discipline**, **Integrative capability** and **Applied framework**—to distinguish the different natures of the concepts; they are explanatory labels, not rankings or additional navigation. Align card titles and descriptions to the left, retain the approved concise descriptions and use comfortable spacing without making the sequence unnecessarily tall. Do not add icons. Desktop remains a balanced four-card grid with equal visual weight. This is a responsive design decision only; it does not imply implementation.
 
 ### 5.4 New possibilities — synthetic experiment preview
 
@@ -398,3 +400,9 @@ This is the active Home Experience specification v3.2, aligned with Information 
 - Records the decision to retain Variant A: the “Why TGCV? / ¿Por qué TGCV?” section label is followed directly by the original three approved paragraphs, with no added framing question or subheading.
 - Confirms the mobile composition as a centred single column for the section label and three paragraphs; the first paragraph retains stronger emphasis and the other two remain supporting text.
 - Keeps the desktop composition left-aligned and editorial, with a contained reading width and generous whitespace. This is a design decision, not an implementation claim.
+
+
+### v3.11 — 2026-12-03
+- Approves the mobile presentation of the four Home concepts as a single column with one equal-weight card per row.
+- Retains the four descriptive category labels to distinguish perspective, discipline, developing integrative capability and applied framework; keeps titles and descriptions left-aligned and uses no icons or carousel.
+- Preserves the balanced four-card desktop grid and makes no implementation claim.
