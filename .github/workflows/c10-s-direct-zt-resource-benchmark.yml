@@ -21,22 +21,28 @@ permissions:
   contents: read
 
 jobs:
-  contract-tests:
-    if: github.event_name == 'push'
-    name: Validate resource-only benchmark firewall
+  resource-only:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm_resource_benchmark == true)
+    name: Validate and measure Direct-ZT without assignments or observations
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 180
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Checkout exact research commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
         with:
           python-version: '3.12.10'
-      - name: Install hash-locked dependencies
+
+      - name: Install hash-locked EP-02 dependencies
         working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+        run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
+
       - name: Compile and run resource-only contract tests
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
@@ -46,13 +52,8 @@ jobs:
           python -B -m py_compile c10s_direct_zt_resource_only_benchmark.py test_c10s_direct_zt_resource_only_benchmark.py
           python -B -m unittest -v test_c10s_direct_zt_resource_only_benchmark
 
-  resource-only-benchmark:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_resource_benchmark == true
-    name: Measure ten Direct-ZT setup cells without assignment or observation records
-    runs-on: ubuntu-24.04
-    timeout-minutes: 180
-    steps:
-      - name: Require exact research branch, commit and explicit resource-only approval
+      - name: Require exact branch, commit and explicit resource-only approval
+        if: github.event_name == 'workflow_dispatch'
         env:
           WORKFLOW_REF: ${{ github.ref }}
           WORKFLOW_SHA: ${{ github.sha }}
@@ -64,25 +65,9 @@ jobs:
           test "$CONFIRM_RESOURCE_BENCHMARK" = "true"
           test "$EXPECTED_COMMIT" = "$WORKFLOW_SHA"
           test "$WORKFLOW_SHA" != "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | awk '{print $1}')"
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
-        with:
-          python-version: '3.12.10'
-      - name: Install hash-locked dependencies
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-vcont-integrated.lock
-      - name: Compile and re-run resource-only contract tests
-        working-directory: 03_EXPERIMENTS/C10-S/harness
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: |
-          set -euo pipefail
-          python -B -m py_compile c10s_direct_zt_resource_only_benchmark.py test_c10s_direct_zt_resource_only_benchmark.py
-          python -B -m unittest -v test_c10s_direct_zt_resource_only_benchmark
+
       - name: Run resource-only Direct-ZT benchmark
+        if: github.event_name == 'workflow_dispatch'
         working-directory: 03_EXPERIMENTS/C10-S/harness
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -93,7 +78,9 @@ jobs:
             --root-seed-hex "4d3c2b1a09182736455463728190aabbccddeeff00112233445566778899a0b1" \
             --issuer-key-hex "6e5d4c3b2a1908172635445362718099aabbccddeeff001122334455667788aa" \
             --output "$RUNNER_TEMP/direct-zt-resource-only-report.json"
+
       - name: Verify benchmark side-effect firewall and commit binding
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python - "$RUNNER_TEMP/direct-zt-resource-only-report.json" "$GITHUB_SHA" <<'PY'
           import json,sys
@@ -107,8 +94,9 @@ jobs:
           assert report["side_effect_firewall"]["budget_ledger_written"] is False
           assert report["resource_gate_consequence"]["dispatch_eligibility"] == "UNCHANGED_BLOCKED"
           PY
+
       - name: Retain resource-only benchmark report
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: c10s-direct-zt-resource-only-benchmark-${{ github.sha }}-${{ github.run_id }}
