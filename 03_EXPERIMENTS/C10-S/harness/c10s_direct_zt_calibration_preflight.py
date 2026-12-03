@@ -39,7 +39,7 @@ def _derive(root: bytes, label: str) -> str:
 DISPATCH_GATE_STATUS = {
     "1_dgp_source_fidelity": "PASS",
     "2_population_and_support": "PASS",
-    "3_statistical_operating_criteria": "PARTIAL",
+    "3_statistical_operating_criteria": "PASS",
     "4_scenario_selection": "PARTIAL",
     "5_replication_and_seeds": "PARTIAL",
     "6_measurement": "PARTIAL",
@@ -51,7 +51,7 @@ DISPATCH_GATE_STATUS = {
 DISPATCH_GATE_EVIDENCE = {
     "1_dgp_source_fidelity": "All five source-coverage, dependency, graph, partition and signed-roster audits pass.",
     "2_population_and_support": "Balanced factorial support, q_X normalization, effective cluster counts and Hoeffding radii are computed for all five sizes.",
-    "3_statistical_operating_criteria": "Effect grid and estimator summaries exist, but explicit operating-criteria/output audit is not closed.",
+    "3_statistical_operating_criteria": "Exact source-bound output contract declares nominal 95% interval coverage and 5% null type-I reference; reports two-sided power, directional sign recovery, wrong-direction exclusion, abstention and actual Hoeffding radii; candidate thresholds remain explicitly unaccepted. Positive/negative/null/abstention contract tests pass on the audited commit.",
     "4_scenario_selection": "The 74-cell selection is bound, but required null, no-first-stage, alternative-path, interference and measurement-abstention role coverage is not yet fully audited.",
     "5_replication_and_seeds": "100 replicates and domain-separated streams are declared; historical nine-identity collision/accounting reconciliation is not yet bound into this pre-dispatch audit.",
     "6_measurement": "Ideal-complete S3 and t0=0/T*=3/K=3 are implemented; fail-closed unresolved-measurement/abstention contract audit remains open.",

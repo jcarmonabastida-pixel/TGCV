@@ -564,18 +564,23 @@ confirmatory_execution = NOT_AUTHORIZED
 
 **Audit basis:** DEC-C10-105, DEC-C10-106 §§6.3–6.4, the exact 74-cell calibration design, the current scenario selector and the current runner summary contract at the branch head reviewed on 2026-12-03.
 
-### §6.3 — Statistical operating criteria: PARTIAL
+### §6.3 — Statistical operating criteria: PASS (output contract and read-only tests)
 
 The current runner already emits, per scenario, the known synthetic truth, mean estimate bias, empirical interval coverage, positive- and negative-direction interval-exclusion rates, measurement-abstention rate, null-only type-I error rate and non-null sign-recovery rate. The estimator contract uses a two-sided 95% finite-sample Hoeffding interval. The frozen seven-point truth grid is `{-1/6, -1/9, -1/18, 0, 1/18, 1/9, 1/6}`; the population preflight reports the actual Hoeffding radius and the target-radius checks.
 
-Two output-contract gaps remain:
+The runner now publishes an explicit, source-bound statistical output contract in the calibration manifest:
 
-1. There is no explicit `power_rate` field. The existing positive/negative interval rates permit it to be derived, but the report should distinguish **two-sided rejection power** (either interval endpoint excludes zero for a non-null truth) from **directionally correct sign recovery** (only exclusion in the truth's direction). Otherwise wrong-direction exclusions are not visible as a separate component of power.
-2. The report does not carry a separately identified candidate-decision-threshold section. No minimum relevant effect or acceptance threshold has been accepted. The output contract must therefore report candidate thresholds as unaccepted/not specified, rather than silently selecting one from the seven-point curve.
+- `power_rate`: proportion of all assigned replicates whose two-sided 95% interval excludes zero in either direction when truth is non-null.
+- `sign_recovery_rate`: proportion of all assigned replicates whose interval excludes zero in the direction of the non-null truth.
+- `wrong_direction_interval_rate`: proportion with exclusion in the opposite direction, kept distinct from sign recovery.
+- `type_i_error_rate`: two-sided rejection rate only when the synthetic truth is null.
+- Coverage and all rejection/power/sign rates use all assigned replicates as denominator; a measurement abstention is a non-rejection and remains visible in the abstention rate.
+- The manifest states the nominal 95% confidence/coverage reference and 5% null type-I reference. Actual Hoeffding radii and target-radius checks remain reported from the population preflight.
+- Candidate thresholds are reported separately as `NOT_ACCEPTED`, with no minimum relevant effect and an empty candidate list. No threshold is inferred from the seven-point curve.
 
-The next implementation should define these fields once in the canonical output contract, add unit tests for positive, negative, null and abstaining records, and bind the resulting test and output schema to the exact workflow/source closure. The nominal 95% interval, null type-I-error evaluation, actual Hoeffding radii and declared target radii remain reporting criteria; no empirical acceptance cut-off is inferred here.
+Four read-only contract tests cover positive truth, negative truth, null truth, measurement abstention and the unaccepted-threshold state. They passed in workflow run `47030783498` on commit `23305aa3ec1e07a4c32f5adc84120edc5a4b8e66`; the workflow's calibration job was skipped. The exact test and runner files are included in the preflight source-closure hash.
 
-**Disposition:** `PARTIAL`; no calibration data have been generated and no statistical operating characteristic has been empirically established.
+**Disposition:** `PASS` for the pre-dispatch statistical-output contract. This is not an empirical calibration result: no calibration curves, rates or operating characteristics have yet been generated.
 
 ### §6.4 — Scenario selection: PARTIAL; design-envelope reconciliation required
 
@@ -594,15 +599,15 @@ This exposes a reconciliation question, not permission to enlarge the frozen bat
 
 ### Gate register consequence
 
-- §6.3 remains `PARTIAL` until the explicit power/sign-recovery and candidate-threshold output contract is implemented, tested and source-bound.
+- §6.3 is now `PASS` for the declared output contract and source-bound read-only tests; empirical operating-characteristic curves remain ungenerated until authorized calibration.
 - §6.4 remains `PARTIAL` until the DEC-C10-105 challenge-role reconciliation is explicitly resolved and the required evidence is bound to the exact candidate workflow. The 74-cell/7,400-record scope is unchanged.
 - Dispatch remains blocked by the independent fail-closed guard. This audit changed documentation only; it generated zero assignments and zero potential outcomes.
 
 ```text
-statistical_output_audit = PARTIAL
-explicit_power_rate_field = NOT_IMPLEMENTED
+statistical_output_audit = PASS_OUTPUT_CONTRACT_AND_TESTS
+explicit_power_rate_field = IMPLEMENTED_AND_TESTED
 directional_sign_recovery_rate = IMPLEMENTED
-candidate_decision_thresholds = NOT_ACCEPTED_NOT_SPECIFIED
+candidate_decision_thresholds = EXPLICITLY_NOT_ACCEPTED_AND_NOT_SPECIFIED
 scenario_selector = 74_CELL_PROFILE_CONFIRMED
 dec_c10_105_separate_challenge_roles = NOT_INCLUDED_IN_74_CELL_SELECTOR
 co_intervention_calibration_or_contract_test = NOT_ESTABLISHED_IN_REVIEWED_TESTS
@@ -612,4 +617,4 @@ potential_outcomes_generated_by_this_audit = 0
 calibration_dispatch = BLOCKED
 ```
 
-**Next operation:** implement the explicit statistical-output contract and its tests, then resolve the challenge-role treatment without expanding the authorized batch. Keep both gates PARTIAL until the tests and exact-commit audit prove closure.
+**Next operation:** resolve the DEC-C10-105 challenge-role treatment without expanding the authorized batch. §6.3 is closed at the output-contract level; §6.4 remains PARTIAL.
