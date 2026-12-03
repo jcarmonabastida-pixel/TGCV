@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 3.1  
+**Versión:** 3.2  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1267,7 +1267,8 @@ About/Governance and Contact/Participate remain supporting destinations. This ad
 For all first-release website Experience and Copy documents, approved proper names, product/experience names, demonstrator names and navigation labels must be preserved exactly as approved. They must not be translated, localised, abbreviated, respelled or replaced by descriptive translations unless the user explicitly authorises that change. This rule applies equally to Spanish and English content and to headings, body text, cross-references, metadata and editorial records.
 
 - Preserve official names such as **TGCV Full Chain Demo**, **TGCV Cross Domain Demo**, **TGCV Playground**, **Value Explorer**, **ValueLabOS Preview**, **ValueLabOS**, **VALUE**, **Value Discovery Sprint**, **Transformational Intelligence**, **Systems Thinking**, **Systems Engineering** and recognised domain terminology such as **EV–Grid**, using their approved spelling, capitalisation and punctuation.
-- Preserve the approved navigation labels: **Explore**, **Learning**, **Research**, **Systems Engineering**, **Transformational Intelligence**, **Value Construction**, **Labs & Applications**, **About** and **Contact**.
+- Preserve the approved first-release navigation labels: **Explora**, **Investiga**, **Aprende**, **Experimenta** and **Conecta** (English: **Explore**, **Investigate**, **Learn**, **Experiment** and **Connect**).
+- **Contacto / Contact** is an action integrated within **Conecta / Connect**, not a separate primary-navigation destination or footer link. The contact form appears at the end of Conecta, after participation and collaboration information.
 - Translate or adapt generic explanatory descriptions when appropriate, but keep them separate from the official name. A descriptive phrase must never silently become a translated name.
 - Do not expose internal project identifiers, codenames or execution labels in visitor-facing copy unless expressly authorised. Conversely, do not remove recognised public domain terminology merely because it resembles an acronym.
 - Before closing any editorial revision, check the official names in both language versions and verify the persisted GitHub files. The GitHub branch `strategy/tgcv-web-master` remains the source of truth for this web work.
@@ -1412,7 +1413,7 @@ The approved **desktop and mobile** compositions for **Descubre TGCV / Discover 
 - Synchronises active references to Home Experience v3.14, Information Architecture v6.3 and Content Blueprint v7.4; the footer remains open for mobile review. No implementation is implied.
 
 
-### v3.1 — 2026-12-03
-- Extends the approved text-link-only CTA treatment for **Descubre TGCV / Discover TGCV** to desktop as well as mobile: the calls to action are never rendered as buttons or button-like controls.
-- Confirms that desktop retains the balanced 3 + 2 arrangement and mobile retains the single-column, whitespace-only separation.
-- Synchronises active references to Home Experience v3.15, Information Architecture v6.4 and Content Blueprint v7.5. No implementation is implied.
+### v3.2 — 2026-12-03
+- Extends the approved Contact/Connect architecture: Contacto / Contact is an action integrated within Conecta / Connect on both desktop and mobile, not a separate navigation or footer destination.
+- Places the contact form at the end of Conecta, after the participation and collaboration information; activation remains conditional on a monitored destination, defined processing responsibilities, privacy information, secure handling and a functioning response process.
+- Synchronises the active Home Experience, Information Architecture and Content Blueprint references to v3.16, v6.5 and v7.6 respectively. No implementation or live contact channel is implied.
