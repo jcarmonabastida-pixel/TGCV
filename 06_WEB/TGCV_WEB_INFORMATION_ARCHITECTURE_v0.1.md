@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 6.5  
+**Version:** 6.6  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.2  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v3.3  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -1173,7 +1173,7 @@ Next design and implementation-preparation sequence:
 ### v4.3 — 2026-12-03
 - Defines the Home Hero hierarchy: question, headline, supporting explanation and primary action; the working tagline is not a fourth independent Hero message.
 - Aligns the seven Home blocks with the visual treatment in Home Experience v2.4: concept cards, a prominent but readiness-gated synthetic experiment preview, compact opportunity cards and five destination invitations.
-- Preserves Home Copy v2.13 wording and all scientific, synthetic-scope and publication-readiness constraints.
+- Preserves Home Copy v2.14 wording and all scientific, synthetic-scope and publication-readiness constraints.
 - No scientific status, execution authorization or publication readiness is changed.
 
 
@@ -1304,4 +1304,11 @@ On mobile, stack the five invitations in one column and separate them with verti
 ### v6.5 — 2026-12-03
 - Integrates Contacto / Contact as an action within Conecta / Connect on both desktop and mobile; removes the separate Contact link from the global footer and keeps the five primary destinations unchanged.
 - Places the contact form at the end of Conecta, after participation and collaboration information, subject to a monitored destination, processing responsibilities, privacy, security and response-process readiness.
-- Updates active references to Home Experience v3.16, Content Blueprint v7.6 and Web Master Brief v3.2; no implementation is implied.
+- Updates active references to Home Experience v3.17, Content Blueprint v7.7 and Web Master Brief v3.2; no implementation is implied.
+
+
+### v6.6 — 2026-12-03
+- Reconciles the active bilingual Home copy with the approved experience: **Descubre TGCV / Discover TGCV** is the heading for the five destination invitations in both languages.
+- Confirms that the Home footer has no standalone Contacto / Contact item; the contact action remains integrated within Conecta / Connect and its form remains subject to operational-readiness gates.
+- Clarifies the four-concept visual treatment: one very soft, lightly tinted neutral surface distinct from the white/page background, without white card fills, borders, pronounced shadows or icons; the same surface is used on desktop and mobile.
+- Synchronises active references to Home Experience v3.17, Home Copy v2.14, Content Blueprint v7.7 and Web Master Brief v3.3. No implementation is implied.
