@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.24  
+**Version:** 3.25  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29.3 (v7.3); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20.13 (v8.4)  
@@ -208,6 +208,8 @@ Use the shared four-area footer defined in IA §26 and the Content Blueprint. Pr
 4. **Investigación abierta y software / Open Research & Software:** link to **Licencia de contenidos de investigación / Research Content License**, **Licencias de software / Software Licenses** and **Licencias y atribuciones de terceros / Third-Party Licenses & Attributions**.
 
 **Approved visual composition:** use four areas in a restrained footer. On desktop, arrange them as four columns, giving the identity area more width; on mobile, stack the four areas vertically in the same order. Use a subtle background distinction, generous separation and clear, understated links. Keep the TGCV logo and descriptor identifiable without turning the footer into a second Hero. Add a subtle horizontal divider above a compact bottom line for copyright/rights information. Do not add decorative icons, social links for channels that have not been established, or excessive visual emphasis.
+
+**Approved transition from «Descubre TGCV / Discover TGCV» to the footer (2026-12-03):** after the fifth invitation (**Conecta / Connect**), use generous but controlled vertical whitespace before the footer begins. Do not add a closing slogan, transition heading, explanatory sentence, decorative element or separator line. Begin the footer on its own subtly differentiated background surface. On mobile, retain the four approved footer areas stacked vertically in this order: TGCV identity; Descubre TGCV / Discover TGCV; Legal; Open Research & Software / Investigación abierta y software. Keep the identity descriptor concise in presentation but preserve the full approved programme descriptor; use understated, readable links. Separate the compact copyright/rights line with the approved subtle horizontal divider. This closes the Home functionally without creating a sixth content section or a second navigation menu. The footer remains subject to the existing legal, licensing and contact-readiness publication gates. This is a responsive composition decision only; it does not imply implementation or publication readiness.
 
 Do not present draft policies or candidate licences as effective. Their publication and activation depend on the actual website, services, data processing, rights and adopted licence records. The contact action belongs at the end of Conecta and must not be presented as operational until its form has a monitored destination, defined processing responsibilities, appropriate privacy information, secure handling and a functioning submission/response process. Do not provide a separate Contact link in the footer.
 
@@ -509,3 +511,10 @@ The transition from **Four complementary concepts / Cuatro conceptos que se comp
 - Confirms that the four-concept shared tinted surface ends before the demonstrator's separate principal surface; no divider, decorative element or transition copy is added.
 - Preserves the existing demonstrator heading, explanatory copy, wide before/after focus, equal state weighting, mobile composition and all experimental-fidelity/publication constraints.
 - Synchronises Information Architecture v7.3, Content Blueprint v8.4 and Web Master Brief v4.0. No implementation or publication readiness is implied.
+
+
+### v3.25 — 2026-12-03
+- Approves the transition from the five **Descubre TGCV / Discover TGCV** invitations to the global footer: controlled whitespace only, no extra closing copy or decorative separator, then a subtly differentiated footer surface.
+- Confirms the mobile footer's four-area vertical order and the compact rights line separated by a subtle divider.
+- Preserves the existing desktop four-column composition, bilingual group labels, approved descriptor and all legal, licensing and contact-readiness publication gates.
+- Synchronises with Information Architecture v7.3 and Content Blueprint v8.4. This is a design decision only; no implementation or publication readiness is implied.
