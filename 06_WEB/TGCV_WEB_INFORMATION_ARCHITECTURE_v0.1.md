@@ -10,7 +10,7 @@
 
 ---
 
-> **Current information-architecture authority (2026-12-02):** Section 29 defines the current working direction: five action-oriented destinations in Spanish and English, a shorter Home, concise Astrowind entry pages, Astrolight detail pages, and the Learn / Experiment / Connect page systems. Sections 0–28 preserve the previous architecture and decision history. Where they conflict with Section 29 on navigation, page roles, page hierarchy or visitor journeys, Section 29 supersedes them. Their compatible scientific, evidence, naming, licensing and publication constraints remain reusable.
+> **Current information-architecture authority (2026-12-02):** Section 29 defines the current working direction: five action-oriented destinations in Spanish and English, a shorter Home, concise Astrowind entry pages, Starlight detail pages, and the Learn / Experiment / Connect page systems. Sections 0–28 preserve the previous architecture and decision history. Where they conflict with Section 29 on navigation, page roles, page hierarchy or visitor journeys, Section 29 supersedes them. Their compatible scientific, evidence, naming, licensing and publication constraints remain reusable.
 
 ## 0. Executive decision
 
@@ -985,7 +985,7 @@ The Learn menu item opens its landing page. Its dropdown exposes three in-page d
 ### 29.2 Page-template system
 
 - **Astrowind pages:** use Astrowind as the common base for Home and the five concise action-oriented landing pages (Explora, Investiga, Aprende, Experimenta and Conecta). Home uses the Astrowind Hero component. The landing pages should use short sections, prominent next actions and reusable TGCV components rather than five separately invented design systems.
-- **Astrolight pages:** use Astrolight for long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Astrolight page template.
+- **Starlight pages:** use Starlight for long-form detail pages for concepts, research topics, guides, publications and laboratory usage instructions. Their content can be maintained as Markdown and rendered through the Starlight page template.
 - **Shared identity:** both template families must share the TGCV identity, typography, colour tokens, navigation conventions, spacing principles and footer treatment so visitors experience one coherent website.
 - **Implementation principle:** inspect the actual template versions and component structures before estimating or customising. Prefer adapting existing template components and creating reusable components only where needed; do not assume every Experience element requires bespoke code.
 
@@ -1040,7 +1040,7 @@ The short Home playground preview is based on the bounded synthetic Direct ZT ca
 
 This visitor sequence is a content and experience requirement; it does not authorise scientific execution, alter the experiment specification or establish a general causal claim.
 
-Home must be materially shorter and more executive than the previous Home specification. Detailed conceptual narrative belongs in Explora, Investiga or Astrolight pages.
+Home must be materially shorter and more executive than the previous Home specification. Detailed conceptual narrative belongs in Explora, Investiga or Starlight pages.
 
 ### 29.4 Explora / Explore
 
@@ -1050,7 +1050,7 @@ Home must be materially shorter and more executive than the previous Home specif
 - Keep scrolling short. Prioritise the system, candidate versus accessible transformations, conditions that change accessibility, and the distinction between accessibility, execution, outcome and value.
 - Use the existing software-migration illustration only as a bounded explanatory example, not as an empirical case.
 - End with a clear “Aprende más” / “Learn more” or “Descubre más” / “Discover more” action.
-- The action opens an Astrolight detail page or a small set of related Astrolight pages with the full conceptual explanation, diagrams and Markdown-managed content.
+- The action opens an Starlight detail page or a small set of related Starlight pages with the full conceptual explanation, diagrams and Markdown-managed content.
 
 ### 29.5 Investiga / Investigate
 
@@ -1058,8 +1058,8 @@ Home must be materially shorter and more executive than the previous Home specif
 
 - Use a concise Astrowind landing page derived from the former Research Experience and Copy.
 - Surface the research question, method, selected evidence, limitations and most important open questions. Do not reproduce the full evidence catalogue on the landing page.
-- A primary “Investiga más” / “Explore the research” action opens detailed Astrolight research pages for longer Markdown content, evidence summaries, methods and publications.
-- A distinct second action, “Participa en la investigación” / “Contribute to the research”, opens an Astrolight contribution-guide page explaining genuinely open research areas, questions and evidence gaps, useful contribution types, expected standards and how to propose or submit work.
+- A primary “Investiga más” / “Explore the research” action opens detailed Starlight research pages for longer Markdown content, evidence summaries, methods and publications.
+- A distinct second action, “Participa en la investigación” / “Contribute to the research”, opens an Starlight contribution-guide page explaining genuinely open research areas, questions and evidence gaps, useful contribution types, expected standards and how to propose or submit work.
 - Maintain the guide against the current research state. Do not present resolved questions as open or imply a formal community/contribution process is operational before the route and review process exist.
 
 ### 29.6 Aprende / Learn
@@ -1076,15 +1076,15 @@ Introduce four complementary perspectives, disciplines or concepts in TGCV conte
 3. Inteligencia transformacional / Transformational Intelligence.
 4. Construcción de valor / Value Construction.
 
-Present them as a four-part route or four clear blocks. Explain their distinct roles: perspective, established discipline, developing capability concept and complementary applied framework. Do not imply that Value Construction is a proven derivation of TGCV or that Transformational Intelligence is a validated discipline. “Aprende más” / “Learn more” opens Astrolight detail pages with the full concepts.
+Present them as a four-part route or four clear blocks. Explain their distinct roles: perspective, established discipline, developing capability concept and complementary applied framework. Do not imply that Value Construction is a proven derivation of TGCV or that Transformational Intelligence is a validated discipline. “Aprende más” / “Learn more” opens Starlight detail pages with the full concepts.
 
 **B. Cursos y guías / Courses & Guides**
 
-The initial resource is the didactic book **Valor Transformacional** (English edition: **Transformational Value**). Include its title and a concise introduction. “Lee más” / “Read more” opens the complete book in its Astrolight reading experience. Reuse the existing Learning publishing contract for source traceability, bilingual completeness, accessibility and whole-book release controls. Release the complete Spanish and English editions together; do not publish partial chapters as a public book.
+The initial resource is the didactic book **Valor Transformacional** (English edition: **Transformational Value**). Include its title and a concise introduction. “Lee más” / “Read more” opens the complete book in its Starlight reading experience. Reuse the existing Learning publishing contract for source traceability, bilingual completeness, accessibility and whole-book release controls. Release the complete Spanish and English editions together; do not publish partial chapters as a public book.
 
 **C. Lecturas / Readings**
 
-A continuing editorial stream for explanatory articles, exploration, updates and publications. The destination is a blog-style reading page with dated entries, topics and links to longer Astrolight articles or original publications. Final public label remains OPEN.
+A continuing editorial stream for explanatory articles, exploration, updates and publications. The destination is a blog-style reading page with dated entries, topics and links to longer Starlight articles or original publications. Final public label remains OPEN.
 
 ### 29.7 Experimenta / Experiment
 
@@ -1098,7 +1098,7 @@ Use Astro island components/cards for demonstrators, playgrounds and prototypes.
 - approved public name, preserved exactly in both languages;
 - concise description of purpose and what can be inspected or tried;
 - explicit maturity/availability status;
-- “Guía de uso” / “User guide” action opening an Astrolight usage page;
+- “Guía de uso” / “User guide” action opening an Starlight usage page;
 - assumptions, limits and provenance appropriate to its maturity.
 
 Reuse compatible material, including TGCV Full Chain Demo, TGCV Cross Domain Demo, TGCV Playground, Value Explorer and ValueLabOS Preview. Do not imply a proposed experience is an operational tool. Preserve the distinction between an existing prototype, a synthetic demonstrator, a proposal and an available interactive playground. Keep EV–Grid as recognised domain terminology. Do not expose internal codenames.
@@ -1133,7 +1133,7 @@ The former page specifications and bilingual copy are reusable source material, 
 
 The archive index identifies original paths and blob identities. Copies preserve the former Home, Explore, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, Learning and About specifications/copy. Do not delete the originals or rewrite their historical content as part of this transition.
 
-The evidence portfolio and individual evidence notes remain supporting research assets; they are not obsolete pages and should be reused selectively in Investiga and its Astrolight detail pages. The Learning Publishing Contract also remains a reusable publishing-control artifact, not a visitor-facing page to be discarded.
+The evidence portfolio and individual evidence notes remain supporting research assets; they are not obsolete pages and should be reused selectively in Investiga and its Starlight detail pages. The Learning Publishing Contract also remains a reusable publishing-control artifact, not a visitor-facing page to be discarded.
 
 New active page-specific Experience and bilingual Copy specifications should be derived from this Section 29, reusing compatible archived content and preserving scientific, naming, evidence, legal and publication constraints. Do not bulk-convert old pages without editorial reconciliation.
 
@@ -1151,7 +1151,7 @@ Section 29 supersedes Sections 0–28 only where they define a conflicting prima
 Next design and implementation-preparation sequence:
 1. close the Home desktop composition, then define and review its mobile reflow;
 2. translate the approved Home Experience into a component map against the actual Astrowind template, identifying reusable components and only the necessary adaptations;
-3. derive the five Astrowind landing-page experiences and their Astrolight detail-page inventories from this architecture;
+3. derive the five Astrowind landing-page experiences and their Starlight detail-page inventories from this architecture;
 4. define the Learn landing page and its three content streams;
 5. define Experimenta's laboratory islands, usage-guide destinations and application overview;
 6. define Conecta's participation routes, contribution guide and contact-form publication gate;
@@ -1159,7 +1159,7 @@ Next design and implementation-preparation sequence:
 
 ### v4.0 — 2026-12-02
 - Replaces the previous multi-destination navigation with five action-oriented destinations: Explora, Investiga, Aprende, Experimenta and Conecta (Explore, Investigate, Learn, Experiment and Connect).
-- Defines a shorter executive Home, concise Astrowind entry pages and Astrolight long-form detail pages.
+- Defines a shorter executive Home, concise Astrowind entry pages and Starlight long-form detail pages.
 - Defines the three Learn sections, two Experiment sections and Connect participation/contact experience.
 - Preserves previous page specifications and copy as frozen snapshots in a dedicated archive folder.
 - Carries forward scientific, evidence, naming, publication, Contact and Legal & Licensing constraints; no scientific or asset-publication status is changed.
@@ -1206,7 +1206,7 @@ Next design and implementation-preparation sequence:
 
 ### v5.1 — 2026-12-03
 - Synchronises the active Home Experience reference to v3.2.
-- Extends the page-template decision: Astrowind is the common base for Home and the five concise landing pages; Astrolight serves long-form detail pages.
+- Extends the page-template decision: Astrowind is the common base for Home and the five concise landing pages; Starlight serves long-form detail pages.
 - Requires shared TGCV identity and visual conventions across both template families, with implementation based on inspection and adaptation of existing components rather than unnecessary bespoke rebuilding.
 - Records progressive visual revelation as the preferred synthetic-demonstrator direction, with a proportional-complexity guardrail and a static sequence as an acceptable fallback.
 - Reorders the next design work: close desktop composition, review mobile reflow, then map the Experience to actual template components. No implementation or demonstrator availability is implied.
@@ -1228,3 +1228,7 @@ Next design and implementation-preparation sequence:
 - Closes the global footer visual composition: four desktop columns with a wider identity area, vertically stacked on mobile in the same order, restrained styling, subtle background distinction, generous spacing and understated links.
 - Adds a subtle divider and compact copyright/rights line while preserving the footer's role as a shared utility/identity close, not a second Hero.
 - Reaffirms that planned Legal & Licensing destinations and Contact must not be presented as live until their documents, rights decisions and monitored channel are genuinely ready.
+
+
+### v5.5 — 2026-12-03
+- Corrects the detail-page framework name from **Astrolight** to **Starlight** throughout the active information architecture, including the current architecture summary and page-system references. The AstroWind + Starlight direction remains a proposed implementation basis within one coherent Astro site; no page hierarchy or content decision is changed.
