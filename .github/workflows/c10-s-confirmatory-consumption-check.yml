@@ -5,6 +5,7 @@ on:
       - research/c10-s-accessibility-value-prototype
     paths:
       - '.github/workflows/c10-s-confirmatory-consumption-check.yml'
+      - '03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_confirmatory_authorization.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,7 +36,12 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code,json.loads(e.read())
           ref="refs/tags/"+tag
-          payload={"ref":ref,"sha":sha}
+          owner={"run_id":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],"commit":sha,"scope":"TECHNICAL_FIXTURE_ONLY"}
+          message=json.dumps(owner,sort_keys=True)
+          status,annotated=call("POST","/git/tags",{"tag":tag,"message":message,"object":sha,"type":"commit",
+              "tagger":{"name":"C10-S Actions","email":"actions@users.noreply.github.com"}})
+          assert status==201,(status,annotated)
+          payload={"ref":ref,"sha":annotated["sha"]}
           status,body=call("POST","/git/refs",payload)
           assert status==201,(status,body)
           print("CREATE PASS",ref)
@@ -50,6 +56,12 @@ jobs:
               assert status in (403,422) and "rule" in json.dumps(body).lower(),(status,body)
               print(method,"PROTECTION PASS",status,body)
           status,body=call("GET","/git/ref/tags/"+tag)
-          assert status==200 and body["object"]["sha"]==sha
+          assert status==200 and body["object"]["type"]=="tag" and body["object"]["sha"]==annotated["sha"]
+          status,stored=call("GET","/git/tags/"+annotated["sha"])
+          assert status==200 and stored["object"]["sha"]==sha and stored["object"]["type"]=="commit"
+          assert stored["tag"]==tag and stored["message"]==message
+          assert json.loads(stored["message"])==owner
+          assert json.loads(stored["message"])!={**owner,"run_id":"0"}
+          print("ANNOTATED OWNER INTEGRITY PASS")
           print("FINAL REF INTEGRITY PASS")
           PY
