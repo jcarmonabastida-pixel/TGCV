@@ -1,0 +1,59 @@
+name: C10-S Direct ZT confirmatory preservation
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download and verify original evidence
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/actions/runs/47239499158 > run.json
+          gh api repos/$GH_REPO/actions/artifacts/15815775141 > artifact.json
+          gh api repos/$GH_REPO/actions/artifacts/15815775141/zip > confirmatory.zip
+          echo 'd5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f  confirmatory.zip' | sha256sum -c
+          python - <<'PY'
+          import json, zipfile, hashlib
+          from pathlib import Path
+          r=json.load(open('run.json'))
+          a=json.load(open('artifact.json'))
+          assert r['head_sha']=='9c17fcf6b45102764e83d64aa357b1bb43c9c947'
+          assert r['conclusion']=='success' and r['event']=='workflow_dispatch' and r['run_attempt']==1
+          assert r['head_branch']=='research/c10-s-accessibility-value-prototype'
+          assert a['workflow_run']['id']==47239499158
+          with zipfile.ZipFile('confirmatory.zip') as z:
+              names=[n for n in z.namelist() if not n.endswith('/')]
+              assert len(names)==len(set(names))==3606
+              assert z.testzip() is None
+              ids=set()
+              for i in range(1800):
+                  p=f'{i:06d}.json'
+                  b=z.read('primary/'+p)
+                  assert b==z.read('replay/'+p)
+                  row=json.loads(b)
+                  ids.add(row['evidence']['assignment_id'])
+                  assert row['observed']['identified'] and row['observed']['measurement_complete']
+              assert len(ids)==1800
+              assert z.read('primary-evaluator.json')==z.read('replay-evaluator.json')
+          Path('preservation-audit.json').write_text(json.dumps({'status':'PASS','run':47239499158,'artifact':15815775141,'records':1800,'paired_identical':1800,'sha256':hashlib.sha256(Path('confirmatory.zip').read_bytes()).hexdigest(),'scope':'read-only archive preservation; no experimental execution'},sort_keys=True,indent=2)+'\n')
+          PY
+      - name: Preserve and verify release assets
+        run: |
+          set -euo pipefail
+          tag=c10s-direct-zt-confirmatory-evidence
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target 9c17fcf6b45102764e83d64aa357b1bb43c9c947 --title "C10-S Direct ZT confirmatory evidence" --notes "Original run 47239499158; bounded synthetic causal evidence only." confirmatory.zip preservation-audit.json
+          fi
+          mkdir verified
+          gh release download "$tag" --pattern confirmatory.zip --pattern preservation-audit.json --dir verified
+          cmp confirmatory.zip verified/confirmatory.zip
+          cmp preservation-audit.json verified/preservation-audit.json
+          gh release view "$tag" --json url,tagName
