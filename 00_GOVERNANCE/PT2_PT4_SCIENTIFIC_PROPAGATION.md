@@ -23,3 +23,6 @@ Editorial propagation completed on strategy/tgcv-web-master, verified head ff23f
 
 ### Final verification addendum
 Post-relocation Learning PoC preview run 47382690451 completed SUCCESS. Push-triggered runs 47387612699 and 47387612774 registered successfully; all scientific execution and result reconciliation jobs were skipped. Governance consistency workflow identified at .github/workflows/governance-current-state.yml; final PASS remains required for formal PT4 closure.
+
+## PT4 final closure — 2026-12-04
+CLOSED for selective scientific editorial propagation. Governance run 47388383454, job 145234802856, checked out strategy/tgcv-web-master at ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 and reported GOVERNANCE_CURRENT_STATE=PASS. All job steps succeeded. This validates the branch governance chain, complementing the documented editorial checks; it is not an exhaustive historical link audit or publication approval. PT1–PT4 propagation mission complete within agreed scope. No strategy branch merge, publication or new experiment authorized.
