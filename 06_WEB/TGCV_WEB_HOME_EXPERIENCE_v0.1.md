@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.50  
+**Version:** 3.51  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -779,3 +779,10 @@ Tras revisar las capturas locales de escritorio y móvil, el usuario aprueba el 
 
 ### v3.50 — 2026-12-04
 - Consolida la aprobación visual de Descubre TGCV en escritorio y móvil.
+
+## 27.35 Refinamiento del footer y previsión de canales sociales (2026-12-04)
+
+El usuario aprueba conservar las cuatro áreas, identidad bicolor, fondo gris claro, columna de identidad más ancha en escritorio, apilado móvil, línea inferior y copyright. Aplicar #59636B a descripción, enlaces y copyright; reducir ligeramente el espaciado vertical móvil sin reducir áreas interactivas; mantener enlaces sin subrayado permanente, con subrayado en hover y foco. Contacto permanece integrado en Conecta, sin enlace independiente en footer. Preparar componente reutilizable SocialLinks.astro bajo la descripción de TGCV, con iconos monocromáticos discretos y nombres accesibles para enlaces reales. En desarrollo mostrar una previsualización no interactiva de LinkedIn, GitHub y YouTube, únicamente como ejemplos de composición, sin adoptar plataformas definitivamente. En producción mostrar exclusivamente canales oficiales activos con URL configurada; sin canales configurados no renderizar iconos ni reservar espacio. No publicar enlaces vacíos ni inventar direcciones. Validar composición escritorio y móvil; quedan pendientes revisión transversal de accesibilidad, contraste, tablet y condiciones de publicación. Implementación local pendiente de comprobación.
+
+### v3.51 — 2026-12-04
+- Registra refinamiento aprobado del footer y previsualización local de futuros canales sociales.
