@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.55  
+**Version:** 3.56  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -816,3 +816,14 @@ El usuario aprueba registrar el cierre de la revisión automatizada de la implem
 
 ### v3.55 — 2026-12-04
 - Registra resultados comunicados de Lighthouse y alcance limitado del cierre automatizado; mantiene revisión manual pendiente.
+
+## 27.40 Cierre de la primera revisión manual de accesibilidad (2026-12-04)
+
+Resultados comunicados por el usuario sobre la implementación local: navegación por teclado de controles disponibles, foco visible, apertura y cierre de Aprende en escritorio mediante Enter, Escape y clic exterior; menú móvil mediante Tab, Enter y Escape con recuperación del foco; ampliación al 200 %, reflujo a 320 px sin pérdida de contenido ni funcionalidad (cabecera en dos filas aceptable), interacción táctil emulada a 390 px y estados visuales normal, hover, foco y activación satisfactorios. Las opciones de Aprende son spans sin href y los enlaces provisionales de secciones apuntan a /; no se valida navegación a destinos reales. No se crean enlaces ficticios adicionales ni focos artificiales.
+
+Se registra también la corrección aprobada e implementada localmente del token global de texto secundario de #667078 a #59636B: contraste calculado sobre fondo principal #F7F7F4 de 5,72:1 y sobre superficie #E9ECE9 de 5,16:1, frente a 4,25:1 del anterior sobre esta última. La identidad usa su texto visible como nombre accesible, manteniendo oculto únicamente el separador decorativo. En el informe móvil final el audit label-content-name-mismatch no resulta aplicable; la prueba de escritorio precede a esta última corrección.
+
+Cierre limitado a las comprobaciones realizadas; no equivale a conformidad WCAG 2.2 AA. Pendientes: destinos reales y recorrido completo de navegación, lector de pantalla, pruebas táctiles físicas, revisión final de contraste y tamaños de objetivos en todos los estados y componentes definitivos, integración accesible del demostrador y validación previa a publicación. No se requieren cambios adicionales por las comprobaciones manuales comunicadas. Implementación local aún pendiente de consolidación en GitHub.
+
+### v3.56 — 2026-12-04
+- Registra cierre acotado de revisión manual, corrección de contraste y pendientes de publicación.
