@@ -5,7 +5,7 @@
 ## Canonical asset families
 
 - `TCP/` — `TGCV-EXT-TCP-001` — **CURRENT / CONTROLLED**, v0.5
-- `Vision_Paper/` — `TGCV-EXT-VP-001` — **CURRENT / CONTROLLED**, v0.3
+- `Vision_Paper/` — `TGCV-EXT-VP-001` — **CURRENT / CONTROLLED**, v0.4
 - `Research_Prospectus/` — `TGCV-EXT-RP-001` — **CURRENT / CONTROLLED**, v0.2
   - `adaptations/IE_PhD/` contains programme-specific application adaptations.
 - `ARM/` — `TGCV-EXT-ARM-001` — **CURRENT / CONTROLLED**, v0.3
@@ -27,4 +27,4 @@ Historical or preparatory copies outside this surface are not competing current 
 
 ## Status
 
-TCP v0.5, Vision Paper v0.3, Research Prospectus v0.2, ARM v0.3, RII v0.1, MOI v0.1 and SIP v0.1 are propagated as current controlled external assets. The Research Prospectus and SIP are programme-level planning/scientific synthesis assets and do not authorize execution. MOI remains a bounded opportunity-discovery map only. These assets summarize governed evidence, including bounded C09 empirical and C10 synthetic causal support, but establish no new scientific claim, general industrial utility, superiority, predictive value or execution authorization.
+TCP v0.5, Vision Paper v0.4, Research Prospectus v0.2, ARM v0.3, RII v0.1, MOI v0.1 and SIP v0.1 are propagated as current controlled external assets. The Research Prospectus and SIP are programme-level planning/scientific synthesis assets and do not authorize execution. MOI remains a bounded opportunity-discovery map only. These assets summarize governed evidence, including bounded C09 empirical and C10 synthetic causal support, but establish no new scientific claim, general industrial utility, superiority, predictive value or execution authorization.

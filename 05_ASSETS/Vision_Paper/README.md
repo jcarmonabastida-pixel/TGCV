@@ -1,8 +1,8 @@
 # TGCV-EXT-VP-001 — Vision Paper
 
-**Current:** `TGCV-EXT-VP-001_v0.3.md`  
+**Current:** `TGCV-EXT-VP-001_v0.4.md`  
 **Status:** CURRENT / CONTROLLED  
-**Date:** 2026-09-11
+**Date:** 2026-12-04
 
 ## Role
 
@@ -20,6 +20,6 @@ The Vision Paper is the controlled external-science statement of TGCV's current 
 
 ## Evidence boundary
 
-The paper reflects the current governed Rust structural evidence and propagated methodological records. It does not establish universal validity, causal efficacy, value prediction or creation, superiority, complete originality, complete transversal validation, runtime Cargo behaviour, demonstrated industrial utility or industrial authorization.
+The paper reflects matrix v1.51, including structural and methodological evidence, C09 bounded empirical causal support and C10 bounded synthetic causal support for V_CONT only. It establishes no new claim, universal causal validity, empirical causal value linkage, predictive validity, superiority, complete originality, complete transversal validation, runtime Cargo behaviour, general industrial utility or industrial authorization.
 
-v0.2 remains historical and immutable. v0.3 is the current controlled version.
+v0.2 and v0.3 remain historical and immutable. v0.4 is the current controlled version.
