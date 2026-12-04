@@ -21,7 +21,7 @@ No es un inventario exhaustivo ni un ranking de éxitos. Los casos no tienen tod
 
 ### SWIM — adaptación de recursos en un sistema de software
 
-A partir de registros de una ejecución de un sistema auto-adaptativo se reconstruyeron transformaciones como añadir o retirar servidores y modificar parámetros de iluminación. Se identificaron momentos en que esas transformaciones entraban o salían del conjunto accesible y se reconstruyeron acciones y transiciones de estado posteriores. Esta línea se desarrolla con más detalle en la [ficha sobre accesibilidad y trayectorias posteriores](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
+A partir de registros de una ejecución de un sistema auto-adaptativo se reconstruyeron transformaciones como añadir o retirar servidores y modificar parámetros de iluminación. Se identificaron momentos en que esas transformaciones entraban o salían del conjunto accesible y se reconstruyeron acciones y transiciones de estado posteriores. Esta línea se desarrolla con más detalle en la [ficha sobre accesibilidad y trayectorias posteriores](TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
 
 Un análisis complementario examinó la separación entre accesibilidad y la política nativa que selecciona acciones. La comparabilidad entre determinados estados quedó limitada, por lo que no se afirma una independencia general de la política.
 
@@ -39,7 +39,7 @@ Un caso industrial siguió una secuencia de recuperación de una instancia de co
 
 ### Ecosistema de paquetes de software
 
-Una ficha específica presenta el análisis longitudinal de **516.061 pares temporales adyacentes** de versiones de paquetes: caracterizó persistencia, expansión, contracción y reconfiguración de transformaciones accesibles bajo una representación operacional delimitada. El 84,91 % de los pares presentó algún cambio en ese espacio. El análisis distinguió esos cambios de una medida acotada de alcance potencial a un paso. [Consultar la ficha del ecosistema de software](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_SOFTWARE_ECOSYSTEM_v0.1.md).
+Una ficha específica presenta el análisis longitudinal de **516.061 pares temporales adyacentes** de versiones de paquetes: caracterizó persistencia, expansión, contracción y reconfiguración de transformaciones accesibles bajo una representación operacional delimitada. El 84,91 % de los pares presentó algún cambio en ese espacio. El análisis distinguió esos cambios de una medida acotada de alcance potencial a un paso. [Consultar la ficha del ecosistema de software](TGCV_WEB_EVIDENCE_SOFTWARE_ECOSYSTEM_v0.1.md).
 
 **Aporta:** evidencia estructural cuantitativa a gran escala sobre la dinámica de posibilidades en el ecosistema estudiado.
 
@@ -57,7 +57,7 @@ Un caso basado en un evento técnico de una red 5G reconstruyó el estado previo
 
 ### Servicios financieros rurales — expansión estructural del acceso
 
-Un experimento de campo en India evaluó la apertura temprana y aleatorizada de sucursales de servicios financieros en áreas rurales. La intervención amplió la infraestructura local disponible para acceder a préstamos, ahorro, seguros y asesoramiento. Se analizaron consecuencias posteriores para los hogares y se reconstruyeron las variables longitudinales utilizadas en el estudio. Esta es la base de la evidencia causal acotada que se explica en la [ficha sobre accesibilidad y trayectorias posteriores](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
+Un experimento de campo en India evaluó la apertura temprana y aleatorizada de sucursales de servicios financieros en áreas rurales. La intervención amplió la infraestructura local disponible para acceder a préstamos, ahorro, seguros y asesoramiento. Se analizaron consecuencias posteriores para los hogares y se reconstruyeron las variables longitudinales utilizadas en el estudio. Esta es la base de la evidencia causal acotada que se explica en la [ficha sobre accesibilidad y trayectorias posteriores](TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
 
 **Aporta:** evidencia causal acotada de las consecuencias de una intervención estructural de expansión del acceso financiero, dentro de la población, intervención y periodo estudiados.
 
@@ -185,7 +185,7 @@ It is not an exhaustive inventory or a ranking of successes. The cases do not al
 
 ### SWIM — resource adaptation in a software system
 
-Records from an execution of a self-adaptive system were used to reconstruct transformations such as adding or removing servers and changing lighting parameters. The analysis identified moments when these transformations entered or left the accessible set and reconstructed subsequent actions and state transitions. This line is examined in more detail in the [brief on accessibility and subsequent trajectories](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
+Records from an execution of a self-adaptive system were used to reconstruct transformations such as adding or removing servers and changing lighting parameters. The analysis identified moments when these transformations entered or left the accessible set and reconstructed subsequent actions and state transitions. This line is examined in more detail in the [brief on accessibility and subsequent trajectories](TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
 
 A complementary analysis examined the separation between accessibility and the native policy that selects actions. Comparability across some states was limited, so no general policy independence is claimed.
 
@@ -203,7 +203,7 @@ An industrial case followed the recovery of a computing instance. Repairing the 
 
 ### Software package ecosystem
 
-A dedicated brief presents the longitudinal analysis of **516,061 adjacent temporal package-version pairs**: it characterised persistence, expansion, contraction and reconfiguration of accessible transformations under a bounded operational representation. Some change in that space occurred in 84.91% of pairs. The analysis distinguished these changes from a bounded one-step potential-reach measure. [Read the software ecosystem evidence brief](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_SOFTWARE_ECOSYSTEM_v0.1.md).
+A dedicated brief presents the longitudinal analysis of **516,061 adjacent temporal package-version pairs**: it characterised persistence, expansion, contraction and reconfiguration of accessible transformations under a bounded operational representation. Some change in that space occurred in 84.91% of pairs. The analysis distinguished these changes from a bounded one-step potential-reach measure. [Read the software ecosystem evidence brief](TGCV_WEB_EVIDENCE_SOFTWARE_ECOSYSTEM_v0.1.md).
 
 **Contribution:** large-scale quantitative structural evidence about the dynamics of possibilities in the ecosystem studied.
 
@@ -221,7 +221,7 @@ A case based on a technical event in a 5G network reconstructed the prior state,
 
 ### Rural financial services — structural expansion of access
 
-A field experiment in India evaluated the randomised early opening of financial-service branches in rural areas. The intervention expanded local infrastructure for access to loans, savings, insurance and advice. Subsequent household consequences were analysed, and the study's longitudinal variables were reconstructed. This is the basis of the bounded causal evidence discussed in the [brief on accessibility and subsequent trajectories](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
+A field experiment in India evaluated the randomised early opening of financial-service branches in rural areas. The intervention expanded local infrastructure for access to loans, savings, insurance and advice. Subsequent household consequences were analysed, and the study's longitudinal variables were reconstructed. This is the basis of the bounded causal evidence discussed in the [brief on accessibility and subsequent trajectories](TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md).
 
 **Contribution:** bounded causal evidence about the consequences of a structural financial-access intervention, within the population, intervention and period studied.
 
