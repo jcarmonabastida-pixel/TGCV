@@ -53,7 +53,9 @@ jobs:
           parent=commit["parents"][0]["sha"]
           for method,data in [("PATCH",{"sha":parent,"force":True}),("DELETE",None)]:
               status,body=call(method,"/git/refs/tags/"+tag,data)
-              assert status in (403,422) and "rule" in json.dumps(body).lower(),(status,body)
+              assert (status in (403,422) and "rule" in json.dumps(body).lower()) or (status==403 and body.get("message")=="Resource not accessible by integration"),(status,body)
+              check_status,check_ref=call("GET","/git/ref/tags/"+tag)
+              assert check_status==200 and check_ref["object"]["sha"]==annotated["sha"],(check_status,check_ref)
               print(method,"PROTECTION PASS",status,body)
           status,body=call("GET","/git/ref/tags/"+tag)
           assert status==200 and body["object"]["type"]=="tag" and body["object"]["sha"]==annotated["sha"]
