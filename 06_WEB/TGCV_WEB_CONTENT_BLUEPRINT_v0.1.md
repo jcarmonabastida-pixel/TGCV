@@ -144,7 +144,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 - Research questions: identifiability/non-circularity; dynamics; reachability/trajectory; cross-domain translation; outcome/value linkage; limits and falsifiers.
 - A short evidence-status summary with links to controlled external assets where approved.
 - A selected bilingual evidence portfolio summarising representative empirical, industrial, computational and synthetic cases recorded in the current Evidence-to-Claim Matrix; it must distinguish evidence types and preserve each case's claim boundary.
-- A dedicated bilingual [evidence brief on the causal contribution of accessibility to value construction](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md), alongside the existing evidence cases; distinguish bounded synthetic identification from empirical intervention evidence and preserve the positive, negative and inconclusive findings and limitations.
+- A dedicated bilingual [evidence brief on the causal contribution of accessibility to value construction](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md), alongside the existing evidence cases; distinguish bounded synthetic identification from empirical intervention evidence and preserve the positive, negative and inconclusive findings and limitations.
 - Explicit open questions, operational falsifiers and no-claims; explain what observations would support, weaken, restrict or refute specific propositions.
 
 **Recommended source assets:**
@@ -154,7 +154,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 - 05_ASSETS/Vision_Paper/TGCV-EXT-VP-001_v0.3.md — current controlled vision paper.
 - 05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.2.md — controlled architecture/research map.
 - STATUS.md, current RMA and Evidence→Claim Matrix — internal source of truth for evidence-state checks; not necessarily direct public downloads.
-- 06_WEB/TGCV_WEB_EVIDENCE_PORTFOLIO_v0.1.md (current editorial version 0.2) — public-facing selected-case overview; reconcile every entry against the current Evidence→Claim Matrix and RMA, cross-link detailed evidence briefs where available, avoid duplicate claims, and verify publication permissions before release.
+- 06_WEB/archive/2026-12-04/TGCV_WEB_EVIDENCE_PORTFOLIO_v0.1.md (current editorial version 0.2) — public-facing selected-case overview; reconcile every entry against the current Evidence→Claim Matrix and RMA, cross-link detailed evidence briefs where available, avoid duplicate claims, and verify publication permissions before release.
 
 **Editorial rule:** write a concise public explanation first; link to longer controlled documents only after publication review. Do not paste governance-heavy or superseded material into the website.
 
@@ -176,7 +176,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 
 ### P05 — Transformational Intelligence
 
-**Authoritative working reference:** `06_WEB/TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_EXPERIENCE_v0.1.md`.
+**Authoritative working reference:** `06_WEB/archive/2026-12-04/TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_EXPERIENCE_v0.1.md`.
 
 **Purpose:** explain TI as a developing capability concept and open research hypothesis concerning the use of information about accessible transformations and transformation-space evolution. It is not a validated general capability, established discipline, product or synonym for AI.
 
@@ -196,7 +196,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 
 ### P07 — Labs & Applications
 
-**Authoritative working references:** `06_WEB/TGCV_WEB_LABS_APPLICATIONS_EXPERIENCE_v0.1.md` — Experience v0.6; `06_WEB/TGCV_WEB_LABS_APPLICATIONS_COPY_v0.1.md` — bilingual Copy v0.5 (editorial draft, pending review and publication approval).
+**Authoritative working references:** `06_WEB/archive/2026-12-04/TGCV_WEB_LABS_APPLICATIONS_EXPERIENCE_v0.1.md` — Experience v0.6; `06_WEB/archive/2026-12-04/TGCV_WEB_LABS_APPLICATIONS_COPY_v0.1.md` — bilingual Copy v0.5 (editorial draft, pending review and publication approval).
 
 **Purpose:** make TGCV-related work tangible through bounded demonstrators, synthetic experiments and exploratory experiences, while helping visitors recognise further application contexts and opportunities. This is an activity and exploration space, not a physical laboratory network, product catalogue, commercial offer or portfolio of validated deployments.
 
@@ -528,8 +528,8 @@ Mandatory gates are identity coherence, clear visitor-facing message, useful and
 ## 13. P02 — Explore: integrated experience and bilingual copy
 
 **Authoritative working references:**
-- `06_WEB/TGCV_WEB_EXPLORE_EXPERIENCE_v0.1.md`
-- `06_WEB/TGCV_WEB_EXPLORE_COPY_v0.1.md`
+- `06_WEB/archive/2026-12-04/TGCV_WEB_EXPLORE_EXPERIENCE_v0.1.md`
+- `06_WEB/archive/2026-12-04/TGCV_WEB_EXPLORE_COPY_v0.1.md`
 
 **Purpose:** move the visitor from the Home insight to an understandable account of how system conditions shape the transformations within reach, without requiring prior knowledge or mathematical notation.
 
@@ -643,7 +643,7 @@ The Home remains a working draft, not publication approval. Complete the visual 
 ## 16. P03 — Research: experience and content authority
 
 **Authoritative working reference:**
-- `06_WEB/TGCV_WEB_RESEARCH_EXPERIENCE_v0.1.md` — current content version 0.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_RESEARCH_EXPERIENCE_v0.1.md` — current content version 0.2.
 
 **Purpose:** present TGCV as an integrative, falsifiable applied-research programme and explain its scientific object, current conceptual architecture, research questions, methodological logic, bounded evidence, open questions and traceable materials.
 
@@ -670,8 +670,8 @@ The Home remains a working draft, not publication approval. Complete the visual 
 ## 17. P04 — Systems Engineering: experience and content authority
 
 **Authoritative working references:**
-- `06_WEB/TGCV_WEB_SYSTEMS_ENGINEERING_EXPERIENCE_v0.2.md` — current experience version 0.2.
-- `06_WEB/TGCV_WEB_SYSTEMS_ENGINEERING_COPY_v0.2.md` — current bilingual copy version 0.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_SYSTEMS_ENGINEERING_EXPERIENCE_v0.2.md` — current experience version 0.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_SYSTEMS_ENGINEERING_COPY_v0.2.md` — current bilingual copy version 0.2.
 
 **Purpose:** explain established systems-engineering practice and its relationship to the TGCV research object. P04 is a concise first-release page (P1), not an encyclopaedic discipline overview or a claim of a mature engineering department.
 
@@ -704,7 +704,7 @@ The Home remains a working draft, not publication approval. Complete the visual 
 
 **Status:** destination approved for first-release architecture; Experience v0.3 and bilingual Copy v0.2 revised and persisted; CCV/IVS and Value Discovery Sprint now have dedicated explanatory sections. Visual design and implementation remain out of scope at this stage.
 
-**Authoritative working references:** `06_WEB/TGCV_WEB_VALUE_CONSTRUCTION_EXPERIENCE_v0.1.md` v0.3 and `06_WEB/TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md` v0.2. VALUE must be defined in plain language at its first substantive mention. The visitor journey begins with contextual value, opportunity framing and system understanding; the full VCF cycle is introduced only after the visitor has followed the reasoning through alternatives, evidence, decisions, action and learning. CCV/IVS and the Value Discovery Sprint receive separate explanatory sections after the framework and its cycle have been introduced.
+**Authoritative working references:** `06_WEB/archive/2026-12-04/TGCV_WEB_VALUE_CONSTRUCTION_EXPERIENCE_v0.1.md` v0.3 and `06_WEB/archive/2026-12-04/TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md` v0.2. VALUE must be defined in plain language at its first substantive mention. The visitor journey begins with contextual value, opportunity framing and system understanding; the full VCF cycle is introduced only after the visitor has followed the reasoning through alternatives, evidence, decisions, action and learning. CCV/IVS and the Value Discovery Sprint receive separate explanatory sections after the framework and its cycle have been introduced.
 
 **Purpose:** explain VALUE as an applied framework complementary to TGCV, showing how a system can understand a context and opportunity, connect knowledge, design alternatives, decide, act and learn in pursuit of contextually defined value.
 
@@ -956,7 +956,7 @@ A repository being public, or a file being technically accessible, does not by i
 
 **Learning** is added to the first-release page set as the public reading experience for *TRANSFORMATIONAL VALUE*. It is not a course catalogue or a community platform.
 
-The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The detailed reader-experience requirements are specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`; the source-to-publication and whole-book release controls are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. The Learning experience must support:
+The first public release must contain the complete book in Spanish and English as one coherent edition. No individual chapter or partial batch is published before the whole book is ready. The detailed reader-experience requirements are specified in `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`; the source-to-publication and whole-book release controls are specified in `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. The Learning experience must support:
 
 - hierarchical navigation by part, chapter and section;
 - stable URLs and previous/next navigation;
@@ -1404,4 +1404,4 @@ Su función es reforzar jerarquía y lectura, no decorar ni convertir los concep
 
 ### Scientific evidence reconciliation — 2026-12-04
 
-The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.

@@ -216,7 +216,7 @@ Según la base histórica STATUS.md del 23-11-2026, reconciliada el 04-12-2026 c
 - C09 mantiene un resultado de apoyo causal empírico acotado;
 - KGFS está cerrado como contribución identificada D5-A con auditoría de reproducibilidad 74/74;
 - la conexión entre accesibilidad y trayectoria tiene evidencia acotada en C09;
-- el enlace posterior entre accesibilidad y valor dispone de evidencia causal sintética acotada sobre un indicador específico, bajo condiciones explícitas de identificación; la validación causal empírica y la generalización permanecen abiertas. Véase la [ficha bilingüe](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md);
+- el enlace posterior entre accesibilidad y valor dispone de evidencia causal sintética acotada sobre un indicador específico, bajo condiciones explícitas de identificación; la validación causal empírica y la generalización permanecen abiertas. Véase la [ficha bilingüe](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md);
 - el mapa transversal de accesibilidad → ejecución → outcome/valor se conserva como síntesis analítica independiente, no como metodología normativa;
 - el resultado TI-001 V012_NEXT2 es evidencia inferencial primaria no confirmatoria y no establece una afirmación general sobre Transformational Intelligence;
 - la evidencia TSTC es metodológica y sintética, no una validación empírica transversal.
@@ -977,8 +977,8 @@ Los documentos web subordinados deben mantener esta especificación común. Si p
 
 La página Explore se desarrolla en dos documentos subordinados:
 
-- `06_WEB/TGCV_WEB_EXPLORE_EXPERIENCE_v0.1.md` — versión de contenido 0.5: especificación de experiencia, audiencia, arquitectura narrativa, visuales y controles conceptuales.
-- `06_WEB/TGCV_WEB_EXPLORE_COPY_v0.1.md` — versión de contenido 0.4: copy completo en español e inglés, con equivalencia conceptual y controles terminológicos.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_EXPLORE_EXPERIENCE_v0.1.md` — versión de contenido 0.5: especificación de experiencia, audiencia, arquitectura narrativa, visuales y controles conceptuales.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_EXPLORE_COPY_v0.1.md` — versión de contenido 0.4: copy completo en español e inglés, con equivalencia conceptual y controles terminológicos.
 
 Explore desarrolla la intuición de Home sin repetirla. Su recorrido pasa de la diferencia entre estado y posibilidades a un ejemplo acotado de migración de configuración entre dos entornos; después distingue transformación candidata, transformación accesible, ejecución, resultado, valor y trayectoria; finalmente conecta la perspectiva sistémica y la ingeniería de sistemas con Transformational Intelligence y TGCV.
 
@@ -1286,7 +1286,7 @@ No naming change is authorised by editorial preference alone. When in doubt, ret
 
 **Decision:** add **Learning** as a first-class destination in the first-release TGCV website navigation. Learning presents the complete *TRANSFORMATIONAL VALUE* book as one coherent edition, in Spanish and English. The publication unit is the complete bilingual book; no chapter-by-chapter or partial-batch public release is permitted.
 
-Learning combines an online-book reading experience with documentation-style navigation, stable chapter/section URLs, glossary and reference links, bilingual edition switching, version/update information and a community feedback route. The reader experience is specified in `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`; the framework-neutral source-to-publication and whole-book release controls are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. The canonical source remains the version-controlled book content in GitHub. The public website must not become the sole canonical authoring store.
+Learning combines an online-book reading experience with documentation-style navigation, stable chapter/section URLs, glossary and reference links, bilingual edition switching, version/update information and a community feedback route. The reader experience is specified in `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`; the framework-neutral source-to-publication and whole-book release controls are specified in `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. The canonical source remains the version-controlled book content in GitHub. The public website must not become the sole canonical authoring store.
 
 The site, navigation, templates, publishing pipeline, accessibility, responsive behaviour, metadata and non-public preview may be prepared while the manuscript is in development. Partial manuscript content must not be exposed as the public book release. The complete Spanish and English editions launch together after whole-book readiness and material-risk checks.
 
@@ -1902,4 +1902,4 @@ Cierre de la fase inicial de implementación, revisión visual responsive y prim
 
 ### Scientific evidence reconciliation — 2026-12-04
 
-The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.

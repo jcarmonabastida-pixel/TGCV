@@ -568,8 +568,8 @@ Use **Existing**, **In development** and **Exploratory** as operational content 
 
 The detailed visitor experience and bilingual copy for Explore are defined in:
 
-- `06_WEB/TGCV_WEB_EXPLORE_EXPERIENCE_v0.1.md` — current content version 1.2.
-- `06_WEB/TGCV_WEB_EXPLORE_COPY_v0.1.md` — current content version 1.1.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_EXPLORE_EXPERIENCE_v0.1.md` — current content version 1.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_EXPLORE_COPY_v0.1.md` — current content version 1.1.
 
 Explore is the conceptual deepening after Home, not a second presentation of the same discovery. Home introduces that a system's possibilities can change; Explore asks how we determine whether a candidate transformation is accessible, relative to a defined system, boundary and set of conditions. Home's numbered conceptual sequence is a reading aid, not a universal causal chain; trajectory must be visualised as the path across states and transitions, not as a discrete stage.
 
@@ -684,8 +684,8 @@ The required Home sequence is opening question → discovery → second question
 
 The Research visitor experience is specified in:
 
-- `06_WEB/TGCV_WEB_RESEARCH_EXPERIENCE_v0.1.md` — current content version 0.9.
-- `06_WEB/TGCV_WEB_RESEARCH_COPY_v0.1.md` — bilingual working copy version 0.9.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_RESEARCH_EXPERIENCE_v0.1.md` — current content version 0.9.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_RESEARCH_COPY_v0.1.md` — bilingual working copy version 0.9.
 
 Research follows Home and Explore. Home introduces the central question; Explore explains candidate transformations and accessibility under stated system boundaries and conditions; Research presents the scientific programme, current Core, research questions, methodological logic, evidence status, open questions and traceable research materials.
 
@@ -703,8 +703,8 @@ The visitor experience is progressive: accessible explanation first, research ar
 
 The P04 visitor experience and bilingual copy are specified in:
 
-- `06_WEB/TGCV_WEB_SYSTEMS_ENGINEERING_EXPERIENCE_v0.2.md` — current experience version 0.2.
-- `06_WEB/TGCV_WEB_SYSTEMS_ENGINEERING_COPY_v0.2.md` — current bilingual copy version 0.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_SYSTEMS_ENGINEERING_EXPERIENCE_v0.2.md` — current experience version 0.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_SYSTEMS_ENGINEERING_COPY_v0.2.md` — current bilingual copy version 0.2.
 
 Systems Engineering is a concise first-release destination (P1). Its visitor question is: **How does systems engineering relate to the research object of TGCV?**
 
@@ -797,16 +797,16 @@ Do not assume these versions remain current when development begins. Recheck exa
 
 The P06 page is specified by:
 
-- `06_WEB/TGCV_WEB_VALUE_CONSTRUCTION_EXPERIENCE_v0.1.md` — Experience v0.3.
-- `06_WEB/TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md` — bilingual Copy v0.3.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_VALUE_CONSTRUCTION_EXPERIENCE_v0.1.md` — Experience v0.3.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md` — bilingual Copy v0.3.
 
 The page follows the opportunity/system-understanding-first narrative before introducing the VALUE lifecycle. It includes dedicated explanations of Capability of Value Construction (CCV) and the Systemic Value Index (IVS) as development objective / exploratory measurement proposal, not validated instruments; and the Value Discovery Sprint as an untested pilot-intervention design, not an available service. The fictional clinic case and its figures are simulated, not empirical results.
 
 ## 23. P05 — Transformational Intelligence experience authority
 
 **Authoritative working references:**
-- `06_WEB/TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_EXPERIENCE_v0.1.md` — current Experience v0.1.
-- `06_WEB/TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_COPY_v0.1.md` — bilingual Copy v0.2.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_EXPERIENCE_v0.1.md` — current Experience v0.1.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_COPY_v0.1.md` — bilingual Copy v0.2.
 
 P05 presents Transformational Intelligence as a developing integrative capability concept and open research hypothesis. The page distinguishes observable transformation-space dynamics, transformation handling and the capability hypothesis. Its five candidate dimensions are representation, evaluation, selection, anticipation and adaptation; these are not validated components or necessary-and-sufficient criteria.
 
@@ -824,8 +824,8 @@ This authority supersedes earlier P05 working text that describes four dimension
 
 The current P07 visitor experience and bilingual working copy are:
 
-- `06_WEB/TGCV_WEB_LABS_APPLICATIONS_EXPERIENCE_v0.1.md` — Experience v0.8.
-- `06_WEB/TGCV_WEB_LABS_APPLICATIONS_COPY_v0.1.md` — bilingual Copy v0.8.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_LABS_APPLICATIONS_EXPERIENCE_v0.1.md` — Experience v0.8.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_LABS_APPLICATIONS_COPY_v0.1.md` — bilingual Copy v0.8.
 
 The page distinguishes existing demonstrators, proposed visitor experiences, featured and additional Application-Fit candidates, and broad Business Translation opportunity families. These are different content classes and must not be conflated. Asset maturity/availability is separate from evidence/test status.
 
@@ -838,8 +838,8 @@ The five Business Translation families are opportunity areas, not validated mark
 
 The current P08 visitor experience and bilingual working copy are:
 
-- `06_WEB/TGCV_WEB_ABOUT_EXPERIENCE_v0.1.md` — Experience v0.3.
-- `06_WEB/TGCV_WEB_ABOUT_COPY_v0.1.md` — bilingual Copy v0.3.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_ABOUT_EXPERIENCE_v0.1.md` — Experience v0.3.
+- `06_WEB/archive/2026-12-04/TGCV_WEB_ABOUT_COPY_v0.1.md` — bilingual Copy v0.3.
 
 About establishes TGCV's identity, purpose, research question, working principles, evidence discipline and transparency commitments. It must not imply a staffed institute, formal company or research centre, external scientific board, institutional affiliation, consortium, active community or formal participation programme unless independently established and authorised. It must not invent team biographies, partners, funders, endorsements or contact details.
 
@@ -938,7 +938,7 @@ The footer may reserve the planned destinations before their documents are ready
 
 **Publication rule:** the complete book is the publication unit. Both complete language editions are released together as one coherent edition. Chapters may be drafted, reviewed and marked internally ready individually, but no partial chapter or batch is published publicly. Website architecture, navigation, templates, metadata, publishing pipeline, accessibility, responsive behaviour and non-public preview may be prepared in parallel.
 
-**Experience specification:** `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md` defines the reader experience and its testable requirements; `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md` defines source-to-publication traceability and whole-book release controls.
+**Experience specification:** `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md` defines the reader experience and its testable requirements; `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md` defines source-to-publication traceability and whole-book release controls.
 
 **Experience requirements:** persistent hierarchical book navigation; responsive/mobile navigation; readable chapter and section pages; previous/next navigation; contextual table of contents; glossary and references; stable URLs; Spanish/English edition switching; visible edition/version/update information; accessible diagrams and semantic structure; and a visible route for community feedback after launch.
 
@@ -955,7 +955,7 @@ Learning is not a course platform, academy or Community portal. Community partic
 
 ## 28. Learning publishing and release contract (2026-12-01)
 
-The reader experience is governed by `06_WEB/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`. Its content-source, private-preview, whole-book validation, bilingual manifest, atomic deployment and rollback requirements are specified in `06_WEB/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. Both documents are framework-neutral. The publishing contract does not authorise production implementation or public release.
+The reader experience is governed by `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_EXPERIENCE_v0.1.md`. Its content-source, private-preview, whole-book validation, bilingual manifest, atomic deployment and rollback requirements are specified in `06_WEB/archive/2026-12-04/TGCV_WEB_LEARNING_PUBLISHING_CONTRACT_v0.1.md`. Both documents are framework-neutral. The publishing contract does not authorise production implementation or public release.
 
 ### v3.9 — 2026-12-01
 - Adds the Learning Publishing and Release Contract as the detailed source-to-publication and whole-book release authority.
@@ -1526,4 +1526,4 @@ Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Exp
 
 ### Scientific evidence reconciliation — 2026-12-04
 
-The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
