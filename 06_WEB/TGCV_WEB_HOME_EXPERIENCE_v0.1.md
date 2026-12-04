@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.56  
+**Version:** 3.57  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -827,3 +827,12 @@ Cierre limitado a las comprobaciones realizadas; no equivale a conformidad WCAG 
 
 ### v3.56 — 2026-12-04
 - Registra cierre acotado de revisión manual, corrección de contraste y pendientes de publicación.
+
+## 27.41 Consolidación de la implementación inicial de Home (2026-12-04)
+
+El usuario autoriza y confirma el push del commit ec78d8089 (feat(web): implement responsive TGCV Home and accessibility refinements) a strategy/tgcv-web-master, tras rebase sin conflictos sobre las actualizaciones documentales. Se consolidan 21 archivos de implementación, componentes Astro, estilos, recursos gráficos y dependencia tipográfica. Compilación local posterior al rebase satisfactoria: dos páginas estáticas, 14,44 s, índice Pagefind generado. Advertencias no bloqueantes: colecciones docs/i18n vacías y sitemap pendiente de site. Estado limpio y sincronizado en el momento del push. No se modifica main.
+
+Cierre de la fase inicial de implementación, revisión visual responsive y primera revisión de accesibilidad, con el alcance limitado registrado en los apartados anteriores. No equivale a autorización de publicación ni conformidad WCAG completa. Permanecen pendientes el demostrador definitivo, destinos reales, navegación completa, versión inglesa, contenidos de biblioteca, dominio, condiciones legales/contacto y validaciones finales. Las actualizaciones documentales posteriores al push deberán sincronizarse localmente antes de continuar.
+
+### v3.57 — 2026-12-04
+- Registra consolidación de la implementación inicial de Home en GitHub y compilación final comunicada por el usuario.
