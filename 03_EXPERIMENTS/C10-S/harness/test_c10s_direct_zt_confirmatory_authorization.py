@@ -43,21 +43,27 @@ class AuthorizationTests(unittest.TestCase):
                     verify_authorization(env,actual,{"audit_sha256":"wrong"},21600)
 
     def test_consumption_is_single_use(self):
-        from c10s_direct_zt_confirmatory_authorization import consume_authorization
+        from c10s_direct_zt_confirmatory_authorization import consume_authorization, verify_consumption_owner, _marker
         from urllib.error import HTTPError
-        from unittest.mock import MagicMock
         with tempfile.TemporaryDirectory() as tmp:
             event=Path(tmp)/"event.json"
             event.write_text(json.dumps({"inputs":{"decision_sha256":"a"*64}}))
-            env={"GITHUB_EVENT_PATH":str(event),"GITHUB_TOKEN":"fixture"}
-            response=MagicMock()
-            response.__enter__.return_value.status=201
+            env={"GITHUB_EVENT_PATH":str(event),"GITHUB_TOKEN":"fixture",
+                 "GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1"}
+            commit="b"*40
+            name,message=_marker(env,commit)
+            tag={"sha":"c"*40,"tag":name,"message":message,"object":{"type":"commit","sha":commit}}
+            ref={"ref":"refs/tags/"+name,"object":{"type":"tag","sha":tag["sha"]}}
             duplicate=HTTPError("https://api.github.com/",422,"already exists",{},None)
-            with patch("urllib.request.urlopen",side_effect=[response,duplicate]) as request:
-                consume_authorization(env,"b"*40)
+            with patch("c10s_direct_zt_confirmatory_authorization._api",
+                       side_effect=[tag,ref,ref,tag,tag,duplicate]) as api:
+                consume_authorization(env,commit)
                 with self.assertRaises(HTTPError):
-                    consume_authorization(env,"b"*40)
-                self.assertEqual(request.call_count,2)
-                for call in request.call_args_list:
-                    self.assertEqual(json.loads(call.args[0].data),
-                        {"ref":"refs/tags/c10s-confirmatory-consumed-"+"a"*64,"sha":"b"*40})
+                    consume_authorization(env,commit)
+                self.assertEqual(api.call_args_list[1].args[2],{"ref":ref["ref"],"sha":tag["sha"]})
+            for changed in ({**env,"GITHUB_RUN_ID":"456"}, {**env,"GITHUB_RUN_ATTEMPT":"2"}):
+                with patch("c10s_direct_zt_confirmatory_authorization._api",side_effect=[ref,tag]):
+                    with self.assertRaises(PermissionError):
+                        verify_consumption_owner(changed,commit)
+            with patch("c10s_direct_zt_confirmatory_authorization._api",side_effect=[ref,tag]):
+                verify_consumption_owner(env,commit)
