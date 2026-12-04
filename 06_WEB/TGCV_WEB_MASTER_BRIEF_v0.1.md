@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.15  
+**Versión:** 5.16  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1834,3 +1834,10 @@ Tras revisar capturas de escritorio y móvil, el usuario aprueba conservar la co
 
 ### v5.15 — 2026-12-04
 - Registra los dos ajustes aprobados para el refinamiento de Descubre TGCV.
+
+## 27.40 Cierre del refinamiento visual de Descubre TGCV (2026-12-04)
+
+Tras revisar las capturas locales de escritorio y móvil, el usuario aprueba el resultado de los dos ajustes: descripciones en #59636B y margen inferior de 0.5rem (var(--space-2)), conservando el área interactiva de los enlaces. Se mantiene la composición editorial 3+2 en escritorio y una columna en móvil, alineación izquierda, fondo general claro, títulos en grafito, enlaces textuales subrayados en azul petróleo, copy íntegro y separación entre bloques. Sin tarjetas, botones, iconos, ilustraciones ni separadores adicionales. Se aprueba la transición visual al footer mediante cambio de fondo. Refinamiento cerrado en las dimensiones revisadas; quedan pendientes revisión transversal de accesibilidad, contraste, tablet y destinos reales de enlaces, así como condiciones de publicación. La implementación sigue local y no se presume incorporada al repositorio remoto. Continuar con el footer; permanece aplazada la integración experimental del demostrador.
+
+### v5.16 — 2026-12-04
+- Consolida la aprobación visual de Descubre TGCV en escritorio y móvil.
