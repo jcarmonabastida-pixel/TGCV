@@ -5,9 +5,9 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.23
+version: 0.24
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-04
 authors: []
 reviewers: []
 summary: "Explica cómo representar las transformaciones que están disponibles para su realización por un sistema bajo condiciones especificadas, y por qué accesibilidad, realización, trayectoria, resultado y valor deben mantenerse diferenciados."
@@ -285,7 +285,9 @@ La evidencia disponible procede de estudios y análisis distintos. No constituye
 
 **Una ilustración sintética de no equivalencia.** En un entorno sintético controlado, una intervención modificó el espacio accesible mientras la trayectoria realizada especificada permanecía igual y el resultado de valor definido para ese ejercicio no cambiaba. Su función es mostrar que estos niveles pueden variar independientemente bajo una construcción especificada, no estimar la frecuencia con que ocurre esa situación en sistemas reales. No es evidencia de comportamiento real ni demuestra que las modificaciones de accesibilidad carezcan de efectos sobre trayectorias o valor en general.
 
-En conjunto, estos resultados respaldan operaciones y relaciones delimitadas: la distinción empírica entre cambios en el espacio accesible y en el alcance potencial a un paso; la operacionalización de una estructura común en dos dominios computacionales; y una relación causal acotada con trayectorias posteriores en un contexto real. También muestran límites de identificación y resultados no detectables. No demuestran una teoría universal de la dinámica de transformaciones ni resuelven la relación entre accesibilidad y valor.
+**Evidencia causal sintética sobre la construcción de valor.** En un experimento controlado de TGCV se evaluó la contribución causal de cambios estructurales en la accesibilidad a un indicador de valor definido previamente, relativo a la continuidad de admisión en el sistema estudiado. La fase confirmatoria comprendió 1.800 asignaciones experimentales distribuidas en nueve configuraciones. En la configuración favorable de referencia se estimó un efecto positivo de 17,6 puntos porcentuales, con un intervalo de confianza simultáneo del 95 % de 14,0 a 21,2 puntos, condicionado al conjunto de mundos sintéticos estudiados. Tres configuraciones mostraron efectos positivos, dos negativos y cuatro no permitieron establecer su dirección. Estos resultados aportan evidencia causal acotada al sistema sintético y a las condiciones de identificación establecidas, con un mecanismo favorable incorporado en su diseño. No demuestran que ampliar la accesibilidad genere necesariamente valor positivo, ni establecen una relación causal general en sistemas reales o capacidad predictiva.
+
+En conjunto, estos resultados respaldan operaciones y relaciones delimitadas: la distinción empírica entre cambios en el espacio accesible y en el alcance potencial a un paso; la operacionalización de una estructura común en dos dominios computacionales; y una relación causal acotada con trayectorias posteriores en un contexto real. También muestran límites de identificación y resultados no detectables. Aportan además evidencia causal sintética acotada sobre una medida específica de valor. No demuestran una teoría universal de la dinámica de transformaciones ni resuelven la relación general entre accesibilidad y valor.
 
 ## 3.9 Lo que la accesibilidad no implica: ejecución, adopción o valor
 
@@ -323,13 +325,13 @@ Esta separación evita dos errores simétricos: tratar toda posibilidad como si 
 
 **Heterogeneidad entre dominios.** Una estructura analítica común no implica que los mecanismos, las transformaciones o sus significados sean iguales en todos los sistemas. La generalidad debe probarse, no presuponerse. La transferencia de un criterio o de un resultado entre dominios requiere justificar qué aspectos son comparables y cuáles dependen del contexto.
 
-**Alcance de la evidencia disponible.** Los estudios examinados tampoco permiten realizar el mismo tipo de inferencia. Los análisis computacionales aportan evidencia estructural y metodológica bajo operacionalizaciones delimitadas; el análisis temporal de un ecosistema de paquetes de software permite observar cambios y diferencias entre la composición de los espacios y el alcance potencial a un paso, pero no demuestra alcanzabilidad efectiva ni causalidad. La intervención de expansión de servicios financieros rurales aporta evidencia causal acotada sobre trayectorias posteriores en su contexto. El análisis de infraestructura urbana no detecta el efecto en el estimando estructural examinado, sin demostrar que el efecto sea universalmente nulo, mientras que el caso de pavimentación conserva una identificación parcial. El experimento sintético ilustra una posibilidad lógica bajo una construcción especificada, no una regularidad empírica. Estas diferencias deben mantenerse al valorar el conjunto de la evidencia.
+**Alcance de la evidencia disponible.** Los estudios examinados tampoco permiten realizar el mismo tipo de inferencia. Los análisis computacionales aportan evidencia estructural y metodológica bajo operacionalizaciones delimitadas; el análisis temporal de un ecosistema de paquetes de software permite observar cambios y diferencias entre la composición de los espacios y el alcance potencial a un paso, pero no demuestra alcanzabilidad efectiva ni causalidad. La intervención de expansión de servicios financieros rurales aporta evidencia causal acotada sobre trayectorias posteriores en su contexto. El análisis de infraestructura urbana no detecta el efecto en el estimando estructural examinado, sin demostrar que el efecto sea universalmente nulo, mientras que el caso de pavimentación conserva una identificación parcial. La ilustración sintética muestra una posibilidad lógica bajo una construcción especificada; el experimento causal sintético aporta evidencia sobre una medida de valor dentro de su diseño. Ninguno establece una regularidad empírica. Estas diferencias deben mantenerse al valorar el conjunto de la evidencia.
 
 ### Preguntas científicas abiertas
 
 **Relación con las trayectorias.** Existe evidencia causal acotada de que una expansión estructural de accesibilidad afectó trayectorias posteriores en un contexto estudiado. Otros análisis aportan evidencia estructural o metodológica, pero no todos identifican una relación causal. La generalidad de la relación, los mecanismos implicados y las condiciones bajo las cuales se mantiene siguen siendo cuestiones abiertas.
 
-**Relación con el valor.** El valor requiere una evaluación adicional: qué resultados cuentan, para quién, con qué criterios y en qué horizonte temporal. Que una transformación sea accesible, o incluso que se realice, no determina por sí mismo el valor de sus consecuencias. La relación causal o predictiva entre cambios en el espacio accesible y cambios en el valor continúa abierta.
+**Relación con el valor.** El valor requiere una evaluación adicional: qué resultados cuentan, para quién, con qué criterios y en qué horizonte temporal. Que una transformación sea accesible, o incluso que se realice, no determina por sí mismo el valor de sus consecuencias. Existe evidencia sintética acotada de una contribución causal de los cambios de accesibilidad a una medida específica de valor. Su validación empírica, su generalización a otros sistemas y la capacidad predictiva de esta relación permanecen abiertas.
 
 Estas limitaciones no hacen inútil el concepto. Definen las condiciones bajo las cuales puede utilizarse de forma rigurosa, delimitan qué inferencias permite la evidencia disponible y señalan qué investigación adicional sería necesaria.
 
@@ -341,7 +343,7 @@ Su composición puede cambiar mediante expansión, contracción, reconfiguració
 
 La evidencia examinada aporta resultados de naturaleza diferente. El análisis temporal de un ecosistema de paquetes de software muestra que los cambios en el espacio accesible y en el alcance potencial a un paso pueden diferir bajo la operacionalización estudiada. El estudio en dos dominios computacionales muestra que una estructura común de transición puede operacionalizarse en esos casos, sin demostrar superioridad representacional ni validez universal. Una intervención experimental de expansión del acceso a servicios financieros rurales aporta evidencia causal acotada sobre cambios posteriores en las trayectorias de los hogares, atribuibles al paquete de intervención tal como fue implementado y en aquel contexto.
 
-Otros casos delimitan lo que todavía no puede identificarse: el análisis de infraestructura urbana no detectó un efecto en el estimando estructural examinado; el estudio de pavimentación permitió una identificación parcial, pero no reconstruir el espacio completo de transformaciones accesibles. Por su parte, la ilustración sintética muestra que accesibilidad, trayectoria y valor pueden variar independientemente bajo una construcción especificada, pero no establece que ese patrón sea frecuente en sistemas reales.
+Otros casos delimitan lo que todavía no puede identificarse: el análisis de infraestructura urbana no detectó un efecto en el estimando estructural examinado; el estudio de pavimentación permitió una identificación parcial, pero no reconstruir el espacio completo de transformaciones accesibles. Por su parte, la ilustración sintética muestra que accesibilidad, trayectoria y valor pueden variar independientemente bajo una construcción especificada, pero no establece que ese patrón sea frecuente en sistemas reales. El experimento causal sintético aporta evidencia complementaria de que los cambios de accesibilidad pueden contribuir a una medida específica de valor bajo condiciones delimitadas.
 
 Estos resultados no constituyen una única prueba ni permiten combinar sus alcances. Cada uno responde a una pregunta diferente y admite un tipo de inferencia distinto.
 
@@ -349,7 +351,7 @@ La distinción fundamental debe conservarse a lo largo de todo el análisis:
 
 **accesibilidad no es realización; realización no es trayectoria; trayectoria no es resultado; resultado no es automáticamente valor.**
 
-La relación entre cambios en el espacio accesible y creación de valor permanece abierta y requiere evidencia y evaluación adicionales.
+La contribución causal a una medida específica de valor cuenta con respaldo sintético acotado; la relación general entre cambios en el espacio accesible y creación de valor requiere evidencia y evaluación adicionales.
 
 ### Preguntas para la reflexión
 

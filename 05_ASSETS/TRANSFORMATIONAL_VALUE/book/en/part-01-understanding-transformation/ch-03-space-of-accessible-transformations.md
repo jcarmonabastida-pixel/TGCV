@@ -5,9 +5,9 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.5
+version: 1.6
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-04
 authors: []
 reviewers: []
 summary: "Explains how to represent the transformations available for realisation by a system under specified conditions, and why accessibility, realisation, trajectory, outcome and value must remain distinct."
@@ -283,7 +283,9 @@ The available evidence comes from distinct studies and analyses. It is not one c
 
 **A synthetic illustration of non-equivalence.** In a controlled synthetic environment, an intervention changed the accessible space while the specified realised trajectory remained unchanged and the value outcome defined for that exercise did not change. Its purpose is to show that these levels can vary independently under a specified construction, not to estimate how frequently this situation occurs in real systems. It is not evidence about real-world behaviour and does not demonstrate that accessibility changes generally have no effect on trajectories or value.
 
-Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. They do not demonstrate a universal theory of transformation dynamics or resolve the relationship between accessibility and value.
+**Synthetic causal evidence concerning value construction.** A controlled TGCV experiment assessed the causal contribution of structural changes in accessibility to a predefined value indicator concerning continuity of admission in the system studied. The confirmatory phase comprised 1,800 experimental assignments across nine configurations. In the favourable reference configuration, the estimated positive effect was 17.6 percentage points, with a simultaneous 95% confidence interval of 14.0 to 21.2 points, conditional on the set of synthetic worlds studied. Three configurations showed positive effects, two negative effects, and four did not establish the direction of the effect. These findings provide causal evidence bounded by the synthetic system and the specified identification conditions, with a favourable mechanism built into its design. They do not demonstrate that expanding accessibility necessarily generates positive value, establish a general causal relationship in real systems, or establish predictive capacity.
+
+Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. They also provide bounded synthetic causal evidence concerning a specific measure of value. They do not demonstrate a universal theory of transformation dynamics or resolve the general relationship between accessibility and value.
 
 ## 3.9 What accessibility does not imply: execution, adoption or value
 
@@ -321,13 +323,13 @@ This separation avoids two symmetrical errors: treating every possibility as an 
 
 **Cross-domain heterogeneity.** A common analytical structure does not mean that mechanisms, transformations or their meanings are identical across systems. Generality must be tested, not assumed. Transferring a criterion or result between domains requires justification of which aspects are comparable and which remain context-dependent.
 
-**Scope of the available evidence.** The studies examined do not support the same type of inference. The computational analyses provide structural and methodological evidence under bounded operationalisations. The temporal analysis of a software-package ecosystem identifies changes and differences between accessible-space composition and one-step potential reach, but does not establish effective reachability or causality. The rural financial-services intervention provides bounded causal evidence concerning subsequent trajectories in its setting. The urban infrastructure analysis does not detect an effect for the structural estimand examined, without establishing that the effect is universally null, while the street-paving case permits only partial identification. The synthetic experiment illustrates a logical possibility under a specified construction, not an empirical regularity. These differences must be preserved when assessing the evidence as a whole.
+**Scope of the available evidence.** The studies examined do not support the same type of inference. The computational analyses provide structural and methodological evidence under bounded operationalisations. The temporal analysis of a software-package ecosystem identifies changes and differences between accessible-space composition and one-step potential reach, but does not establish effective reachability or causality. The rural financial-services intervention provides bounded causal evidence concerning subsequent trajectories in its setting. The urban infrastructure analysis does not detect an effect for the structural estimand examined, without establishing that the effect is universally null, while the street-paving case permits only partial identification. The synthetic illustration shows a logical possibility under a specified construction; the synthetic causal experiment provides evidence concerning a value measure within its design. Neither establishes an empirical regularity. These differences must be preserved when assessing the evidence as a whole.
 
 ### Open scientific questions
 
 **Relationship with trajectories.** Bounded causal evidence exists that a structural expansion of accessibility affected subsequent trajectories in one studied setting. Other analyses provide structural or methodological evidence, but do not all identify a causal relationship. The generality of this relationship, the mechanisms involved and the conditions under which it holds remain open questions.
 
-**Relationship with value.** Value requires an additional evaluation: which outcomes count, for whom, against which criteria and over what time horizon. The fact that a transformation is accessible—or even realised—does not determine the value of its consequences. The causal or predictive relationship between changes in the accessible space and changes in value remains open.
+**Relationship with value.** Value requires an additional evaluation: which outcomes count, for whom, against which criteria and over what time horizon. The fact that a transformation is accessible—or even realised—does not determine the value of its consequences. Bounded synthetic evidence supports a causal contribution of accessibility changes to a specific measure of value. Empirical validation, generalisation to other systems and the predictive capacity of this relationship remain open.
 
 These limitations do not make the concept unusable. They define the conditions under which it can be applied rigorously, delimit the inferences supported by the available evidence and identify the additional research that would be needed.
 
@@ -339,7 +341,7 @@ Its composition may change through expansion, contraction, reconfiguration or su
 
 The evidence examined provides results of different kinds. The temporal analysis of a software-package ecosystem shows that changes in the accessible space and in one-step potential reach can differ under the operationalisation examined. The study across two computational domains shows that a common transition structure can be operationalised in those cases, without demonstrating representational superiority or universal validity. A rural financial-services intervention provides bounded causal evidence concerning subsequent changes in household trajectories, attributable to the intervention package as implemented and within that context.
 
-Other cases delimit what cannot yet be identified. The urban infrastructure analysis did not detect an effect for the structural estimand examined; the street-paving study permitted partial identification but did not allow the full accessible transformation space to be reconstructed. The synthetic illustration, in turn, shows that accessibility, trajectory and value can vary independently under a specified construction, but does not establish that this pattern is frequent in real systems.
+Other cases delimit what cannot yet be identified. The urban infrastructure analysis did not detect an effect for the structural estimand examined; the street-paving study permitted partial identification but did not allow the full accessible transformation space to be reconstructed. The synthetic illustration, in turn, shows that accessibility, trajectory and value can vary independently under a specified construction, but does not establish that this pattern is frequent in real systems. The synthetic causal experiment provides complementary evidence that accessibility changes can contribute to a specific measure of value under bounded conditions.
 
 These results do not constitute a single test, nor can their inferential scope be combined. Each addresses a different question and supports a different type of inference.
 
@@ -347,7 +349,7 @@ The fundamental distinction must be maintained throughout the analysis:
 
 **accessibility is not realisation; realisation is not trajectory; trajectory is not outcome; outcome is not automatically value.**
 
-The relationship between changes in the accessible space and value creation remains open and requires further evidence and evaluation.
+The causal contribution to a specific measure of value has bounded synthetic support; the general relationship between changes in the accessible space and value creation requires further evidence and evaluation.
 
 ### Reflection questions
 
