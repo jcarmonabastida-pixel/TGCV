@@ -1,8 +1,8 @@
 # TGCV — Value Construction Copy v0.3
 
 **Identifier:** TGCV-WEB-VALUE-CONSTRUCTION-COPY-001  
-**Version:** 0.3  
-**Date:** 2026-11-25  
+**Version:** 0.4  
+**Date:** 2026-12-04  
 **Status:** BILINGUAL COPY — WORKING DRAFT  
 **Branch:** `strategy/tgcv-web-master`  
 **Page:** P06 — Value Construction  
@@ -454,7 +454,7 @@ A public Contact route will be added when a real, monitored communication channe
 - Do not expose internal artifact identifiers, review IDs or source filenames in public copy.
 - Keep the distinctions between Value Construction, VALUE, VCF, VSM and ValueLabOS.
 - CCV and IVS are not validated measures. The Value Discovery Sprint is not an available or proven service.
-- TGCV's possible contribution to value remains a research question; do not imply that VALUE is causally derived from or validated by TGCV.
+- TGCV has bounded synthetic causal evidence concerning a specific measure of value under explicit conditions; empirical identification and generalisation remain research questions. Do not imply that VALUE is causally derived from or validated by TGCV.
 
 ## Change history
 

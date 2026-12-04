@@ -1,8 +1,8 @@
 # TGCV — Research Page Experience v0.1
 
 **Identifier:** TGCV-WEB-RESEARCH-EXP-001  
-**Version:** 0.9
-**Date:** 2026-11-25  
+**Version:** 0.10
+**Date:** 2026-12-04  
 **Status:** EDITORIAL WORKING DRAFT — NOT APPROVED FOR PUBLICATION  
 **Branch:** `strategy/tgcv-web-master`  
 **Parent documents:** Web Master Brief v1.9; Information Architecture v3.4; Content Blueprint v4.5; Explore Experience v1.1; Explore Copy v1.0.  
@@ -141,6 +141,7 @@ This block is a public-facing evidence overview, not a project-status report or 
 - [analysis of the distinction between accessible transformations and potential reachability](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_REACH_DISTINCTION_v0.1.md) — an open empirical question because the successor construction examined so far was not independent of accessibility;
 - [controlled tests and cross-domain reconstruction](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_METHODS_CROSS_DOMAIN_v0.1.md) — a bounded synthetic test of representational insufficiency and a secondary analysis of previously audited evidence from two domains;
 - [from accessibility changes to subsequent trajectories](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_ACCESSIBILITY_TRAJECTORY_v0.1.md) — a bounded temporal reconstruction, a randomised structural-access intervention and an explicit account of the limits of trajectory observation;
+- [the causal contribution of accessibility to value construction](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) — bounded synthetic causal evidence under explicit identification conditions, with positive, negative and inconclusive configurations; not real-world causality or a general value law;
 - [selected research cases and evidence portfolio](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/TGCV_WEB_EVIDENCE_PORTFOLIO_v0.1.md) — a bilingual overview of representative empirical, industrial, computational and synthetic work, including SWIM, AWS functional recovery, rural financial access, software ecosystems, EV–Grid, VSL Paired, cross-domain tests and additional methodological cases;
 - analyses identifying conditions under which accessibility cannot be determined confidently.
 
@@ -162,8 +163,8 @@ At minimum, cover:
 - **Accessibility identification:** whether T_acc can be defined from independent, pre-outcome admissibility conditions; circularity, temporal leakage or non-reproducibility limit identification.
 - **Additional explanatory/representational contribution:** whether TGCV adds information beyond domain-native models; pre-specified comparisons showing no relevant incremental contribution restrict the claim.
 - **Reach and Trajectory:** when a change in T_acc is followed by a difference in reachable states or realised trajectories; repeated null or contrary results under conditions where a difference is predicted weaken the relevant proposition.
-- **Causal contribution:** separation of the total intervention effect, the accessibility-mediated effect and residual pathways; where assumptions or data do not identify these quantities, state underidentification rather than causal confirmation.
-- **Outcome and Value:** independent outcome and value measures; no effect, invalid measurement or effects attributable to other intervention components limit any value claim.
+- **Causal contribution:** acknowledge bounded synthetic identification under explicit conditions; empirical identification remains open. Require separation of the total intervention effect, the accessibility-mediated effect and residual pathways; where assumptions or data do not identify these quantities, state underidentification rather than causal confirmation.
+- **Outcome and Value:** distinguish the specific synthetic value indicator from general or external valuations; require independent outcome and value measures; no effect, invalid measurement or effects attributable to other intervention components limit any value claim.
 - **Cross-domain transfer:** whether constructs can be reconstructed without erasing domain semantics; failed or non-reproducible operationalisation marks an applicability boundary.
 - **Transformational Intelligence:** whether the proposed capability can be distinguished and reproduced beyond stable preferences, heuristics or design artefacts.
 

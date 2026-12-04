@@ -1,8 +1,8 @@
 # TGCV — Integrated Editorial Review of the First Website Release
 
 **Identifier:** TGCV-WEB-INTEGRATED-REVIEW-001  
-**Version:** 0.7  
-**Date:** 2026-11-26  
+**Version:** 0.8  
+**Date:** 2026-12-04  
 **Status:** INTEGRATED EDITORIAL REVIEW — WORKING RECORD; NOT PUBLICATION APPROVAL  
 **Branch:** `strategy/tgcv-web-master`  
 **Scope:** Home, Explore, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, About and the planned Contact destination. Contact page implementation and live channel readiness remain pending.  
@@ -49,7 +49,7 @@ The conceptual architecture is coherent at the level of role and epistemic statu
 
 - TGCV investigates whether and under what conditions changes in accessible transformations may contribute to reachability, trajectories, outcomes and value.
 - VALUE structures applied work around opportunity, system understanding, alternatives, decisions, action and learning.
-- Neither validates the other automatically. The causal contribution of accessible-transformation changes to value remains open.
+- Neither validates the other automatically. Bounded synthetic causal evidence supports a contribution to a specific value measure under explicit conditions; empirical identification and generalisation remain open.
 
 The Value Construction Copy gives dedicated explanations to:
 - **CCV:** a capability-development objective, not a validated score or maturity scale;
@@ -117,7 +117,7 @@ Strategic indexes:
 ## 6. Explicit non-claims
 
 This editorial review does not establish:
-- that TGCV's causal contribution to value has been demonstrated;
+- that TGCV's causal contribution to value has been established generally or in real systems; the bounded synthetic result is supported by its scientific record, not by this editorial review;
 - that Transformational Intelligence is generally validated;
 - that VALUE is validated by TGCV;
 - that any Application-Fit context is a validated deployment;

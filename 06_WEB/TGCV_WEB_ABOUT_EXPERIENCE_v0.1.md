@@ -1,8 +1,8 @@
 # TGCV — About Page Experience v0.3
 
 **Identifier:** TGCV-WEB-ABOUT-EXP-001  
-**Version:** 0.3  
-**Date:** 2026-11-26  
+**Version:** 0.4  
+**Date:** 2026-12-04  
 **Status:** EDITORIAL WORKING DRAFT — NOT APPROVED FOR PUBLICATION  
 **Branch:** `strategy/tgcv-web-master`  
 **Page:** P08 — About  
@@ -157,7 +157,7 @@ Do not present these destinations as departments, organisational units or stages
 The About Experience is acceptable when:
 1. A first-time visitor can identify TGCV as an applied-research and innovation programme.
 2. The programme's purpose and central question are understandable without technical prerequisites.
-3. The open status of the causal contribution to outcomes and value is explicit.
+3. Bounded empirical evidence on structural interventions and bounded synthetic causal evidence on a specific value measure are distinguished; empirical identification of the accessibility contribution to value remains open.
 4. The interdisciplinary orientation is described without claiming a new discipline or replacing established practices.
 5. The distinctions among research, methods, synthetic experiments, prototypes, exploratory contexts and validated results are clear.
 6. Transparency and correction principles are concrete but do not expose internal governance machinery.
