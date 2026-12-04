@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.19  
+**Versión:** 5.20  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1864,3 +1864,10 @@ Revisión visual global satisfactoria tras ajustes localizados de ritmo en Hero,
 
 ### v5.19 — 2026-12-04
 - Registra revisión global de ritmo y ajuste responsive provisional aprobado.
+
+## 27.44 Cierre de revisión visual responsive (2026-12-04)
+
+El usuario aprueba consolidar el umbral de 40rem (640 px con tamaño inicial habitual de 16 px) para Conceptos, Ámbitos, Descubre TGCV y Footer. Capturas completas revisadas a 1280 × 800, 1024 × 768 (antes del ajuste), 768 × 1024, 641 × 900, 640 × 900 y 390 × 844, además de escritorio completo. Distribución tablet de dos columnas hasta el límite inferior de 641 px observado; una columna a 640 px y por debajo. Se mantienen los demás puntos de transición. No se aprecian problemas de composición en las capturas; esto no certifica legibilidad, ausencia de desbordamientos ni accesibilidad. Implementación local. Continuar con revisión automatizada y manual de accesibilidad tomando WCAG 2.2 AA como referencia, sin declarar conformidad anticipada. Demostrador, destinos reales y condiciones de publicación pendientes.
+
+### v5.20 — 2026-12-04
+- Consolida aprobación visual responsive y cierre de revisión de composición.
