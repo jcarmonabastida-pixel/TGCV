@@ -1,8 +1,8 @@
 # TGCV — Selected Research Cases and Evidence Portfolio v0.1
 
 **Identifier:** TGCV-WEB-EVIDENCE-PORTFOLIO-001  
-**Version:** 0.2  
-**Date:** 2026-11-25  
+**Version:** 0.3  
+**Date:** 2026-12-04  
 **Status:** EDITORIAL WORKING DRAFT — NOT APPROVED FOR PUBLICATION  
 **Editorial basis:** Current Evidence-to-Claim Matrix v1.47 and its material-evidence records  
 **Branch:** strategy/tgcv-web-master
@@ -132,6 +132,14 @@ Un demostrador sintético adicional, ejecutado en tres escenarios —orquestaci�
 **Aporta:** evidencia de aplicación metodológica en escenarios controlados y de identificación de limitaciones de las propias implementaciones.
 
 **Límite:** la ejecución satisfactoria de un demostrador no equivale a validación empírica, utilidad real, causalidad ni superioridad frente a otros métodos.
+
+### Contribución causal de la accesibilidad a la construcción de valor
+
+Un experimento sintético aleatorizado examinó una intervención estructural sobre la accesibilidad y un indicador específico de valor, la continuidad de admisión. La evaluación confirmatoria analizó 1.800 asignaciones primarias en nueve configuraciones. Tres mostraron efectos positivos, dos negativos y cuatro no permitieron determinar la dirección.
+
+**Aporta:** evidencia causal sintética acotada de una contribución condicionada por las circunstancias modelizadas.
+
+**Límite:** el mecanismo está incorporado en el generador sintético; el resultado valida la operacionalización causal dentro de esa construcción, no una ley general ni causalidad en sistemas reales. Véase la [ficha detallada](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md).
 
 ## 4. Experimentos sobre selección y Transformational Intelligence
 
@@ -288,6 +296,14 @@ An additional synthetic demonstrator, executed across three scenarios—technica
 **Contribution:** evidence of methodological application in controlled scenarios and identification of limitations in the implementations themselves.
 
 **Limit:** successful execution of a demonstrator is not equivalent to empirical validation, real-world utility, causality or superiority over other methods.
+
+### The causal contribution of accessibility to value construction
+
+A randomised synthetic experiment examined a structural accessibility intervention and a specific value indicator, continuity of admission. Confirmatory evaluation analysed 1,800 primary assignments across nine configurations. Three showed positive effects, two negative effects, and four did not establish the direction.
+
+**Contribution:** bounded synthetic causal evidence of a contribution conditional on the modelled circumstances.
+
+**Limit:** the mechanism is built into the synthetic generator; the result validates causal operationalisation within that construction, not a general law or real-world causality. See the [detailed brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md).
 
 ## 4. Experiments on selection and Transformational Intelligence
 
