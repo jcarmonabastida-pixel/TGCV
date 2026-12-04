@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.17  
+**Versión:** 5.18  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1848,3 +1848,12 @@ El usuario aprueba conservar las cuatro áreas, identidad bicolor, fondo gris cl
 
 ### v5.17 — 2026-12-04
 - Registra refinamiento aprobado del footer y previsualización local de futuros canales sociales.
+
+## 27.42 Cierre visual del footer y revisión transversal de Home (2026-12-04)
+
+Se acepta el resultado visual local del footer tras revisión de escritorio y móvil: cuatro áreas, identidad y fondo conservados, contraste #59636B, espaciado móvil reducido y previsualización social bajo la descripción con iconos de 20px y áreas de 44px. Compilación correcta y comprobación comunicada por el usuario de ausencia de la lista social provisional en dist/index.html. Canales definitivos, URLs, derechos de iconos y validación funcional de enlaces pendientes. Contacto integrado en Conecta. La implementación permanece local.
+
+Tras revisar capturas completas de Home en escritorio y móvil, el usuario aprueba conservar dirección estética, composición global, jerarquía, secuencia narrativa, alternancia de fondos, ilustración e iconografía selectivas y estructura de secciones. Refinar conjuntamente y de forma localizada tres espacios: transición Hero a ¿Por qué TGCV? (reducción moderada), separación entre los cuatro conceptos y enlace a Aprende (reducción ligera), transición Ámbitos para descubrir oportunidades a Descubre TGCV (reducción ligera). Mantener separación suficiente y adaptación responsive, sin cambiar tokens globales, copy, estructura, orden ni añadir decoración. Dimensiones CSS concretas pendientes de inspección y validación visual. No reabrir el demostrador hasta integración experimental revisada. Continuar después con revisión de tablet, accesibilidad, contraste, semántica y validación técnica. No implica preparación para publicación.
+
+### v5.18 — 2026-12-04
+- Consolida revisión visual del footer y registra ajustes transversales de ritmo aprobados.
