@@ -84,6 +84,9 @@ def main(argv):
     root,issuer=bytes.fromhex(root_hex),bytes.fromhex(issuer_hex)
     provenance=json.loads(raw)
     require_authorization(Path(__file__).parent,root,issuer,provenance,int(budget))
+    import os
+    from c10s_direct_zt_confirmatory_authorization import verify_consumption_owner
+    verify_consumption_owner(os.environ,provenance["commit"])
     _candidate_worker(output,name,provenance,root,issuer)
 
 if __name__=="__main__":
