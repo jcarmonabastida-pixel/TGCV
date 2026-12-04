@@ -31,3 +31,7 @@ The files below are copied byte-for-byte at the Git blob level from their origin
 | TGCV_WEB_ABOUT_COPY_v0.1.md | 06_WEB/TGCV_WEB_ABOUT_COPY_v0.1.md | dcb41d26867068c30e1c0fab4750b383862e9a2c |
 
 **Not archived as obsolete:** evidence portfolio and evidence notes remain research-support assets; the Learning Publishing Contract remains a reusable publication-control artifact; the Web Master Brief and Integrated Editorial Review remain strategic/history records. The old Information Architecture and Content Blueprint revisions remain recoverable through Git history.
+
+## Scientific reconciliation — 2026-12-04
+
+The archived blobs remain immutable historical snapshots. For reuse, earlier statements that the accessibility–value causal contribution is wholly open are superseded by bounded synthetic causal evidence concerning a specific value indicator under explicit identification conditions. Empirical identification, predictive evaluation and generalisation remain open. Use the reconciled root Research Copy/Experience, About Copy/Experience, Value Construction Copy and current master documents, together with the [bilingual evidence brief](../../TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and [portfolio](../../TGCV_WEB_EVIDENCE_PORTFOLIO_v0.1.md). Existing case-specific limitations remain valid. No publication or implementation approval is implied.

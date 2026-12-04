@@ -1,7 +1,7 @@
 # TGCV — Value Construction Copy v0.3
 
 **Identifier:** TGCV-WEB-VALUE-CONSTRUCTION-COPY-001  
-**Version:** 0.4  
+**Version:** 0.5  
 **Date:** 2026-12-04  
 **Status:** BILINGUAL COPY — WORKING DRAFT  
 **Branch:** `strategy/tgcv-web-master`  
@@ -432,7 +432,7 @@ If a Sprint leads to a proposal for a test or intervention, execution requires a
 
 VALUE is part of a broader conceptual ecosystem, but it should not be confused with its other elements.
 
-- **TGCV** is an applied research and innovation programme investigating how changes in the transformations accessible to systems may contribute to their trajectories, outcomes and value construction. That contribution remains a research question.
+- **TGCV** is an applied research and innovation programme investigating how changes in the transformations accessible to systems may contribute to their trajectories, outcomes and value construction. Bounded synthetic causal evidence supports a contribution to a specific value measure under explicit conditions; empirical identification and generalisation remain research questions.
 - **VALUE** is the applied framework that structures opportunity understanding, system modelling, alternative design, decisions, action and learning.
 - **ValueLabOS** is a proposed digital and collaborative ecosystem to facilitate the application, experimentation, documentation and evolution of VALUE. It is not the framework itself or a finished product.
 

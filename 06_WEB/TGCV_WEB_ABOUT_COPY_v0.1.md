@@ -1,8 +1,8 @@
 # TGCV — About Page Copy v0.3
 
 **Identifier:** TGCV-WEB-ABOUT-COPY-001  
-**Version:** 0.3  
-**Date:** 2026-11-26  
+**Version:** 0.4  
+**Date:** 2026-12-04  
 **Status:** BILINGUAL EDITORIAL WORKING DRAFT — NOT APPROVED FOR PUBLICATION  
 **Branch:** `strategy/tgcv-web-master`  
 **Page:** P08 — About  
@@ -32,7 +32,7 @@ TGCV investiga esta dimensión. No parte de que ampliar las posibilidades sea si
 
 **¿Cómo se relacionan los cambios en las transformaciones accesibles a un sistema con las posibilidades que puede alcanzar, las trayectorias que pueden seguirse y, en último término, los resultados y el valor?**
 
-La posible contribución de esos cambios a los resultados posteriores y al valor sigue siendo una pregunta de investigación abierta. Que una transformación sea accesible no significa que vaya a ejecutarse; que se ejecute no garantiza un resultado favorable; y un resultado no constituye por sí mismo una medida de valor.
+Un experimento sintético aporta evidencia causal acotada de una contribución a una medida específica de valor. Su identificación en sistemas reales y su generalización siguen siendo preguntas abiertas. Que una transformación sea accesible no significa que vaya a ejecutarse; que se ejecute no garantiza un resultado favorable; y un resultado no constituye por sí mismo una medida de valor.
 
 ## Cómo abordamos la investigación
 
@@ -105,7 +105,7 @@ TGCV investigates this dimension. It does not assume that expanding possibilitie
 
 **How are changes in the transformations accessible to a system related to the possibilities it can reach, the trajectories that may follow and, ultimately, outcomes and value?**
 
-Whether such changes contribute to later outcomes and value remains an open research question. An accessible transformation is not necessarily executed; execution does not guarantee a favourable outcome; and an outcome is not, by itself, a measure of value.
+A synthetic experiment provides bounded causal evidence of a contribution to a specific value measure. Identification in real systems and generalisation remain open questions. An accessible transformation is not necessarily executed; execution does not guarantee a favourable outcome; and an outcome is not, by itself, a measure of value.
 
 ## How we approach the research
 
