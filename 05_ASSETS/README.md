@@ -11,7 +11,7 @@
 - `ARM/` — `TGCV-EXT-ARM-001` — **CURRENT / CONTROLLED**, v0.3
 - `RII/` — `TGCV-EXT-RII-001` — **CURRENT / CONTROLLED**, v0.1
 - `MOI/` — `TGCV-EXT-MOI-001` — **CURRENT / CONTROLLED**, v0.1
-- `SIP/` — `TGCV-EXT-SIP-001` — **CURRENT / CONTROLLED**, v0.1
+- `SIP/` — `TGCV-EXT-SIP-001` — **CURRENT / CONTROLLED**, v0.3
 
 ## Structural rule
 
@@ -27,4 +27,4 @@ Historical or preparatory copies outside this surface are not competing current 
 
 ## Status
 
-TCP v0.5, Vision Paper v0.4, Research Prospectus v0.3, ARM v0.3, RII v0.1, MOI v0.1 and SIP v0.1 are propagated as current controlled external assets. The Research Prospectus and SIP are programme-level planning/scientific synthesis assets and do not authorize execution. MOI remains a bounded opportunity-discovery map only. These assets summarize governed evidence, including bounded C09 empirical and C10 synthetic causal support, but establish no new scientific claim, general industrial utility, superiority, predictive value or execution authorization.
+TCP v0.5, Vision Paper v0.4, Research Prospectus v0.3, ARM v0.3, RII v0.1, MOI v0.1 and SIP v0.3 are propagated as current controlled external assets. The Research Prospectus and SIP are programme-level planning/scientific synthesis assets and do not authorize execution. MOI remains a bounded opportunity-discovery map only. These assets summarize governed evidence, including bounded C09 empirical and C10 synthetic causal support, but establish no new scientific claim, general industrial utility, superiority, predictive value or execution authorization.
