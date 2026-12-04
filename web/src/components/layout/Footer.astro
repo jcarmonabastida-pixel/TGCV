@@ -1,0 +1,263 @@
+---
+import Container from './Container.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface FooterLink {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  navigation?: FooterLink[];
+  legal?: FooterLink[];
+  licenses?: FooterLink[];
+}
+
+const {
+  navigation = [
+    { label: 'Explora' },
+    { label: 'Investiga' },
+    { label: 'Aprende' },
+    { label: 'Experimenta' },
+    { label: 'Conecta' },
+  ],
+  legal = [
+    { label: 'Términos de uso' },
+    { label: 'Política de privacidad' },
+    { label: 'Política de cookies' },
+  ],
+  licenses = [
+    { label: 'Licencia de contenidos de investigación' },
+    { label: 'Licencias de software' },
+    { label: 'Licencias y atribuciones de terceros' },
+  ],
+} = Astro.props;
+
+const groups = [
+  {
+    title: 'Descubre TGCV',
+    links: navigation,
+  },
+  {
+    title: 'Legal',
+    links: legal,
+  },
+  {
+    title: 'Investigación abierta y software',
+    links: licenses,
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <Container>
+    <div class="footer__content">
+      <div class="footer__grid">
+
+        <div class="footer__identity">
+          <div class="footer__wordmark">
+            <span class="footer__tg">TG</span><span class="footer__cv">CV</span>
+          </div>
+
+          <p class="footer__name">
+            Transformaciones Generativas y Construcción de Valor
+          </p>
+
+          <p class="footer__description">
+            Un programa de investigación aplicada e innovación
+            que explora cómo ampliar las posibilidades de
+            transformación de los sistemas puede contribuir
+            a la construcción de valor.
+          </p>
+
+          <SocialLinks />
+        </div>
+
+        {groups.map((group) => (
+          <div class="footer__group">
+            <h2 class="footer__heading">
+              {group.title}
+            </h2>
+
+            <ul class="footer__links">
+              {group.links.map((link) => (
+                <li>
+                  {link.href ? (
+                    <a href={link.href}>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <span>{link.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>© {year} TGCV</p>
+      </div>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-16) var(--space-6);
+    background: var(--color-surface);
+  }
+
+  .footer__content {
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.6fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .footer__identity,
+  .footer__group {
+    min-width: 0;
+  }
+
+  .footer__wordmark {
+    margin-bottom: var(--space-4);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .footer__tg {
+    color: var(--color-tg);
+  }
+
+  .footer__cv {
+    color: var(--color-cv);
+  }
+
+  .footer__name {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+
+  .footer__description {
+    margin: 0;
+    font-size: var(--font-size-small);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .footer__heading {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .footer__links a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer__links a:hover {
+    color: var(--color-tg);
+  }
+
+  .footer__bottom {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-text-secondary) 30%,
+        transparent
+      );
+  }
+
+  .footer__bottom p {
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 64rem) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-12);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .footer {
+      padding-block: var(--space-12) var(--space-6);
+    }
+
+    .footer__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .footer__bottom {
+      margin-top: var(--space-8);
+    }
+  }
+
+  /* Refinamiento visual del footer */
+
+  .footer__description,
+  .footer__links,
+  .footer__bottom p {
+    color: var(--color-text-secondary);
+  }
+
+  .footer__links a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .footer__links a:hover,
+  .footer__links a:focus-visible {
+    color: var(--color-tg);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 40rem) {
+    .footer {
+      padding-top: var(--space-8);
+    }
+
+    .footer__grid {
+      gap: var(--space-6);
+    }
+  }
+
+</style>

@@ -1,0 +1,102 @@
+<section class="why-tgcv">
+  <div class="why-tgcv__content">
+    <h2>¿Por qué TGCV?</h2>
+
+    <p class="why-tgcv__lead">
+      Los sistemas pueden llegar a realizar transformaciones que hoy están fuera de su alcance.
+    </p>
+
+    <p class="why-tgcv__text">
+      TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un sistema y qué nuevas oportunidades surgen de ello.
+    </p>
+
+    <p class="why-tgcv__text">
+      Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a construir valor.
+    </p>
+  </div>
+
+  <figure class="why-tgcv__illustration">
+    <img
+      src="/images/tgcv-why-illustration.webp"
+      alt="Ilustración conceptual de un sistema que amplía sus posibilidades de transformación."
+      width="705"
+      height="425"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+</section>
+
+<style>
+  .why-tgcv {
+    max-width: 64rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .why-tgcv__content {
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .why-tgcv__lead {
+    margin: 0 0 var(--space-6);
+    font-size: clamp(1.5rem, 2.6vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+    color: var(--color-text);
+  }
+
+  .why-tgcv__text {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-lead);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .why-tgcv__text:last-child {
+    margin-bottom: 0;
+  }
+
+  .why-tgcv__illustration {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .why-tgcv__illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 48rem) {
+    .why-tgcv {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      text-align: center;
+    }
+
+    .why-tgcv__illustration {
+      width: 100%;
+      max-width: 28rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 48.01rem) {
+    .why-tgcv__text {
+      text-wrap: pretty;
+    }
+  }
+
+</style>

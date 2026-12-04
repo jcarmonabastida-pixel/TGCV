@@ -1,0 +1,40 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+  background?: 'default' | 'surface';
+}
+
+const {
+  class: className,
+  id,
+  background = 'default',
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['section', `section--${background}`, className]}
+>
+  <slot />
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .section--default {
+    background: var(--color-background);
+  }
+
+  .section--surface {
+    background: var(--color-surface);
+  }
+
+  @media (max-width: 48rem) {
+    .section {
+      padding-block: var(--space-12);
+    }
+  }
+</style>

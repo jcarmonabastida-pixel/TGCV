@@ -1,0 +1,244 @@
+---
+interface Props {
+  designPreview?: boolean;
+}
+
+const { designPreview = false } = Astro.props;
+---
+
+<div class="possibilities">
+  <div class="possibilities__intro">
+    <h2 class="possibilities__heading">
+      ¿Qué nuevas posibilidades pueden abrirse?
+    </h2>
+
+    <p class="possibilities__description">
+      Una experiencia guiada basada en un experimento sintético
+      para observar cómo cambia el conjunto de transformaciones
+      accesibles cuando se modifica una condición del sistema.
+    </p>
+  </div>
+
+  {designPreview && (
+    <div class="possibilities__preview">
+      <p class="possibilities__notice">
+        Maqueta de diseño · Pendiente de integración experimental
+      </p>
+
+      <div class="possibilities__comparison">
+        <div class="possibilities__state">
+          <h3>Estado inicial</h3>
+
+          <div class="possibilities__placeholder">
+            Representación del sistema inicial
+          </div>
+        </div>
+
+        <div class="possibilities__intervention">
+          <span>Intervención</span>
+          <span
+            class="possibilities__arrow"
+            aria-hidden="true"
+          ></span>
+        </div>
+
+        <div class="possibilities__state">
+          <h3>Nueva condición</h3>
+
+          <div class="possibilities__placeholder">
+            Representación del sistema modificado
+          </div>
+        </div>
+      </div>
+
+      <div class="possibilities__reflection">
+        <h3>
+          ¿Qué nuevas opciones aparecen cuando un sistema
+          puede hacer algo que antes no estaba a su alcance?
+        </h3>
+
+        <span
+          class="possibilities__rule"
+          aria-hidden="true"
+        ></span>
+
+        <p>
+          Ampliar las posibilidades de transformación de un
+          sistema no implica necesariamente que estas se
+          ejecuten ni que generen valor.
+        </p>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .possibilities {
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
+  .possibilities__intro {
+    max-width: 44rem;
+  }
+
+  .possibilities__heading {
+    margin: 0 0 var(--space-6);
+    font-size: var(--font-size-h2);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+
+  .possibilities__description {
+    margin: 0;
+    font-size: var(--font-size-lead);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .possibilities__preview {
+    margin-top: var(--space-12);
+    padding: var(--space-8);
+    background: var(--color-surface);
+  }
+
+  .possibilities__notice {
+    margin: 0 0 var(--space-8);
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+  }
+
+  .possibilities__comparison {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      7rem
+      minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .possibilities__state {
+    min-width: 0;
+    padding: var(--space-6);
+    background: var(--color-background);
+  }
+
+  .possibilities__state h3 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .possibilities__placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 15rem;
+    padding: var(--space-4);
+    border: 1px dashed var(--color-text-secondary);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-small);
+    text-align: center;
+  }
+
+  .possibilities__intervention {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-tg);
+    font-size: var(--font-size-small);
+    font-weight: 500;
+  }
+
+  .possibilities__arrow {
+    position: relative;
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-tg);
+  }
+
+  .possibilities__arrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid var(--color-tg);
+    border-right: 1px solid var(--color-tg);
+    transform: rotate(45deg);
+  }
+
+  .possibilities__reflection {
+    max-width: 44rem;
+    margin: var(--space-12) auto 0;
+    text-align: center;
+  }
+
+  .possibilities__reflection h3 {
+    margin: 0;
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .possibilities__rule {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    margin: var(--space-6) auto;
+    background: var(--color-tg);
+  }
+
+  .possibilities__reflection p {
+    margin: 0;
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 48rem) {
+    .possibilities__intro {
+      text-align: center;
+    }
+
+    .possibilities__heading {
+      font-size: 1.75rem;
+    }
+
+    .possibilities__preview {
+      padding: var(--space-4);
+      margin-top: var(--space-8);
+    }
+
+    .possibilities__notice {
+      text-align: center;
+    }
+
+    .possibilities__comparison {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .possibilities__state {
+      padding: var(--space-4);
+    }
+
+    .possibilities__placeholder {
+      min-height: 12rem;
+    }
+
+    .possibilities__arrow {
+      transform: rotate(90deg);
+      margin-block: var(--space-6);
+    }
+
+    .possibilities__reflection {
+      margin-top: var(--space-8);
+    }
+  }
+</style>

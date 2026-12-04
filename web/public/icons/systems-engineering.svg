@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 80" fill="none"
+  stroke="#176B78" stroke-width="2"
+  stroke-linecap="round" stroke-linejoin="round">
+  <path d="M34 18 l16 -9 16 9 -16 9 Z
+      m0 0 v18 l16 9 16 -9 v-18
+      m-16 9 v18"/>
+    <path d="M13 50 l16 -9 16 9 -16 9 Z
+      m0 0 v18 l16 9 16 -9 v-18
+      m-16 9 v18"/>
+    <path d="M55 50 l16 -9 16 9 -16 9 Z
+      m0 0 v18 l16 9 16 -9 v-18
+      m-16 9 v18"/>
+    <path d="M50 45 V52 M45 56 H55"
+      stroke-dasharray="3 3"/>
+</svg>

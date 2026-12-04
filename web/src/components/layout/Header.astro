@@ -1,0 +1,537 @@
+---
+import Container from './Container.astro';
+
+interface NavLink {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  navigation?: NavLink[];
+  learning?: NavLink[];
+  englishHref?: string;
+}
+
+const {
+  navigation = [
+    { label: 'Explora' },
+    { label: 'Investiga' },
+    { label: 'Aprende' },
+    { label: 'Experimenta' },
+    { label: 'Conecta' },
+  ],
+  learning = [
+    { label: 'Fundamentos' },
+    { label: 'Cursos y guías' },
+    { label: 'Lecturas' },
+  ],
+  englishHref,
+} = Astro.props;
+---
+
+<header class="site-header">
+  <Container>
+    <div class="header__inner">
+
+      <a
+        class="header__identity"
+        href="/"
+      >
+        <span class="header__wordmark">
+          <span class="header__tg">TG</span><span class="header__cv">CV</span>
+        </span>
+
+        <span class="header__separator" aria-hidden="true"></span>
+
+        <span class="header__descriptor">
+          <span>Transformaciones Generativas</span>
+          <span>y Construcción de Valor</span>
+        </span>
+      </a>
+
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+
+      <nav
+        id="primary-navigation"
+        class="header__navigation"
+        aria-label="Navegación principal"
+      >
+        <ul class="header__links">
+          {navigation.map((item) => (
+            <li class="header__item">
+              {item.href ? (
+                <a href={item.href}>{item.label}</a>
+              ) : (
+                <span>{item.label}</span>
+              )}
+
+              {item.label === 'Aprende' && (
+                <details class="header__dropdown">
+                  <summary aria-label="Mostrar opciones de Aprende">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+
+                  <ul class="header__submenu">
+                    {learning.map((link) => (
+                      <li>
+                        {link.href ? (
+                          <a href={link.href}>{link.label}</a>
+                        ) : (
+                          <span>{link.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="header__languages" aria-label="Idioma">
+        <span class="header__current-language" aria-current="true">
+          ES
+        </span>
+        <span aria-hidden="true">/</span>
+        {englishHref ? (
+          <a href={englishHref} lang="en" hreflang="en">
+            EN
+          </a>
+        ) : (
+          <span lang="en" aria-label="English, no disponible todavía">
+            EN
+          </span>
+        )}
+      </div>
+
+    </div>
+  </Container>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '.header__toggle'
+  );
+
+  const navigation = document.querySelector<HTMLElement>(
+    '#primary-navigation'
+  );
+
+  const dropdown = document.querySelector<HTMLDetailsElement>(
+    '.header__dropdown'
+  );
+
+  function setMenu(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute(
+      'aria-label',
+      open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+    );
+
+    navigation?.classList.toggle('is-open', open);
+
+    if (!open && dropdown) {
+      dropdown.open = false;
+    }
+  }
+
+  toggle?.addEventListener('click', () => {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    if (dropdown?.open) {
+      dropdown.open = false;
+      dropdown.querySelector('summary')?.focus();
+    } else if (toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (
+      dropdown?.open &&
+      event.target instanceof Node &&
+      !dropdown.contains(event.target)
+    ) {
+      dropdown.open = false;
+    }
+  });
+
+  window.matchMedia('(max-width: 64rem)')
+    .addEventListener('change', () => setMenu(false));
+</script>
+
+<style>
+  .site-header {
+    background: var(--color-background);
+    padding-block: var(--space-4);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .header__identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .header__wordmark {
+    display: inline-block;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .header__tg {
+    color: var(--color-tg);
+  }
+
+  .header__cv {
+    color: var(--color-cv);
+  }
+
+  .header__separator {
+    width: 1px;
+    height: 2rem;
+    background: var(--color-text-secondary);
+    opacity: 0.4;
+  }
+
+  .header__descriptor {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .header__navigation {
+    margin-left: auto;
+  }
+
+  .header__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .header__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-small);
+    font-weight: 500;
+  }
+
+  .header__item a,
+  .header__languages a {
+    text-decoration: none;
+  }
+
+  .header__item a:hover,
+  .header__languages a:hover {
+    color: var(--color-tg);
+  }
+
+  .header__dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .header__dropdown summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .header__dropdown[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .header__submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    min-width: 12rem;
+    list-style: none;
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--color-background);
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-text-secondary) 25%,
+        transparent
+      );
+  }
+
+  .header__submenu li + li {
+    margin-top: var(--space-3);
+  }
+
+  .header__submenu li {
+    font-weight: 400;
+  }
+
+  .header__languages {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-left: var(--space-4);
+    border-left: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-text-secondary) 30%,
+        transparent
+      );
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .header__current-language {
+    color: var(--color-tg);
+    font-weight: 600;
+  }
+
+  .header__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  @media (max-width: 64rem) {
+    .header__inner {
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .header__identity {
+      gap: 0.4rem;
+      flex-shrink: 1;
+    }
+
+    .header__wordmark {
+      font-size: 1.4rem;
+    }
+
+    .header__separator {
+      height: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .header__descriptor {
+      display: flex;
+      font-size: 0.7rem;
+      line-height: 1.35;
+    }
+
+    .header__languages {
+      margin-left: auto;
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .header__toggle {
+      display: flex;
+      order: 2;
+    }
+
+    .header__navigation {
+      display: none;
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      padding-block: var(--space-4);
+    }
+
+    .header__navigation.is-open {
+      display: block;
+    }
+
+    .header__links {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-4);
+    }
+
+    .header__item {
+      flex-wrap: wrap;
+      font-size: var(--font-size-body);
+    }
+
+    .header__dropdown {
+      display: block;
+      position: static;
+    }
+
+    .header__item:has(.header__dropdown) {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      align-items: start;
+    }
+
+    .header__dropdown[open] {
+      display: contents;
+    }
+
+    .header__dropdown summary {
+      justify-content: flex-start;
+    }
+
+    .header__dropdown[open] .header__submenu {
+      grid-column: 1 / -1;
+    }
+
+    .header__submenu {
+      position: static;
+      flex-basis: 100%;
+      min-width: 0;
+      border: 0;
+      padding: var(--space-3) var(--space-6);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .header__identity {
+      flex-basis: 100%;
+    }
+
+    .header__descriptor {
+      font-size: 0.75rem;
+    }
+
+    .header__languages {
+      margin-left: auto;
+    }
+  }
+
+
+  @media (max-width: 64rem) {
+    .header__item:has(.header__dropdown) {
+      grid-template-columns: max-content max-content 1fr;
+      align-items: center;
+      column-gap: var(--space-1);
+    }
+
+    .header__dropdown[open] .header__submenu {
+      grid-column: 1 / -1;
+    }
+
+    .header__identity {
+      flex-shrink: 0;
+      gap: 0.4rem;
+    }
+
+    .header__wordmark {
+      font-size: 1.6rem;
+    }
+
+    .header__inner {
+      column-gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .header__identity {
+      flex-basis: auto;
+    }
+
+    .header__descriptor {
+      font-size: 0.7rem;
+    }
+
+    .header__toggle {
+      width: 2rem;
+    }
+  }
+
+
+  @media (max-width: 64rem) {
+    .header__item:has(.header__dropdown) {
+      display: block;
+      position: relative;
+      min-height: 2rem;
+      padding-top: 0.25rem;
+    }
+
+    .header__item .header__dropdown,
+    .header__item .header__dropdown[open] {
+      display: block;
+      position: static;
+    }
+
+    .header__dropdown summary {
+      position: absolute;
+      top: 0;
+      left: 3.8rem;
+      width: 2rem;
+      justify-content: center;
+    }
+
+    .header__dropdown .header__submenu {
+      position: static;
+      margin-top: 0.75rem;
+      padding: 0.5rem 0 0.5rem 1rem;
+      min-width: 0;
+    }
+  }
+
+</style>

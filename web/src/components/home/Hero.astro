@@ -1,0 +1,247 @@
+---
+interface Props {
+  description: string;
+  exploreHref: string;
+  demoHref: string;
+  exploreLabel?: string;
+  demoLabel?: string;
+  class?: string;
+}
+
+const {
+  description,
+  exploreHref,
+  demoHref,
+  exploreLabel = 'Explorar el programa',
+  demoLabel = 'Ver el demostrador',
+  class: className,
+} = Astro.props;
+---
+
+<header class:list={['hero', className]}>
+  <div class="hero__content">
+
+
+
+    <p class="hero__question">
+      ¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?
+    </p>
+
+    <h1 class="hero__title">
+      <span class="hero__title-tg">Abre nuevas posibilidades.</span>
+      <span class="hero__title-cv">Construye valor.</span>
+    </h1>
+
+    <p class="hero__description">{description}</p>
+
+    <nav class="hero__actions" aria-label="Acciones principales">
+      <a class="hero__button hero__button--primary" href={exploreHref}>
+        {exploreLabel}
+      </a>
+
+      <a class="hero__button hero__button--secondary" href={demoHref}>
+        {demoLabel}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hero {
+    padding-block: clamp(5rem, 11vw, 9rem);
+    background: var(--color-background);
+  }
+
+  .hero__content {
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
+
+.hero__wordmark {
+    flex: none;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+
+.hero__wordmark-cv {
+    color: var(--color-cv);
+  }
+
+
+.hero__descriptor {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .hero__question {
+    max-width: 48rem;
+    margin: 0 0 var(--space-8);
+    color: var(--color-text);
+    font-size: var(--font-size-lead);
+    line-height: 1.5;
+  }
+
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08em;
+    margin: 0;
+    font-size: var(--font-size-h1);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .hero__title-tg {
+    color: var(--color-tg);
+  }
+
+  .hero__title-cv {
+    color: var(--color-cv);
+  }
+
+  .hero__description {
+    max-width: 44rem;
+    margin-block: var(--space-8) 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lead);
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .hero__button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--color-tg);
+    border-radius: 0.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .hero__button--primary {
+    background: var(--color-tg);
+    color: white;
+  }
+
+  .hero__button--primary:hover {
+    background: #125762;
+    border-color: #125762;
+  }
+
+  .hero__button--secondary {
+    background: transparent;
+    color: var(--color-tg);
+  }
+
+  .hero__button--secondary:hover {
+    background: var(--color-surface);
+  }
+
+  .hero__button:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (max-width: 48rem) {
+    .hero {
+      padding-block: var(--space-16);
+    }
+
+    .hero__content {
+      text-align: center;
+    }
+
+
+.hero__wordmark {
+      font-size: 2.2rem;
+    }
+
+
+.hero__descriptor {
+      font-size: 0.75rem;
+      text-align: left;
+    }
+
+    .hero__question {
+      margin-inline: auto;
+    }
+
+    .hero__title {
+      align-items: center;
+    }
+
+    .hero__description {
+      margin-inline: auto;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero__button {
+      width: min(100%, 22rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__button {
+      transition: none;
+    }
+  }
+
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.5rem) var(--space-6);
+  }
+
+  .hero__question {
+    text-wrap: balance;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero__description {
+    margin-top: var(--space-6);
+  }
+
+  .hero__actions {
+    margin-top: var(--space-6);
+  }
+
+  @media (max-width: 48rem) {
+    .hero {
+      padding-block: var(--space-6);
+    }
+
+    .hero__question {
+      margin-bottom: var(--space-6);
+    }
+  }
+
+
+  @media (min-width: 48.01rem) {
+    .hero {
+      padding-top: var(--space-6);
+    }
+  }
+
+</style>

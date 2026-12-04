@@ -1,0 +1,220 @@
+---
+const areas = [
+  {
+    title: 'Transformación organizativa',
+    description:
+      'Nuevas formas de organizar capacidades, estructuras, relaciones y recursos.',
+  },
+  {
+    title: 'Innovación de productos y servicios',
+    description:
+      'Nuevas funcionalidades, prestaciones y formas de ofrecer soluciones.',
+  },
+  {
+    title: 'Operaciones y procesos',
+    description:
+      'Nuevas formas de ejecutar, coordinar y mejorar actividades.',
+  },
+  {
+    title: 'IA y sistemas tecnológicos',
+    description:
+      'Nuevas capacidades mediante la evolución, integración y conexión de tecnologías y sistemas.',
+  },
+  {
+    title: 'Alternativas de transformación e inversión',
+    description:
+      'Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y qué recursos requieren.',
+  },
+];
+---
+
+<div class="opportunities">
+  <div class="opportunities__intro">
+    <h2 class="opportunities__heading">
+      Ámbitos para descubrir oportunidades
+    </h2>
+
+    <p class="opportunities__lead">
+      TGCV abre preguntas sobre cómo ampliar las
+      posibilidades de transformación de los sistemas
+      en distintos ámbitos:
+    </p>
+  </div>
+
+  <div class="opportunities__grid">
+    {areas.map((area) => (
+      <div class="opportunities__item">
+        <h3 class="opportunities__title">
+          {area.title}
+        </h3>
+
+        <p class="opportunities__description">
+          {area.description}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <p class="opportunities__note">
+    Estos ámbitos son orientativos y no excluyentes.
+    Las oportunidades de transformación pueden
+    conectar varios de ellos.
+  </p>
+</div>
+
+<style>
+  .opportunities {
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
+  .opportunities__intro {
+    max-width: 44rem;
+  }
+
+  .opportunities__heading {
+    margin: 0 0 var(--space-6);
+    font-size: var(--font-size-h2);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+
+  .opportunities__lead {
+    margin: 0;
+    font-size: var(--font-size-lead);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .opportunities__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--space-8);
+    row-gap: calc(var(--space-12) * 0.75);
+    margin-top: var(--space-12);
+  }
+
+  .opportunities__item {
+    grid-column: span 2;
+    min-width: 0;
+    padding-top: var(--space-6);
+    border-top: 1px solid
+      color-mix(
+        in srgb,
+        var(--color-text-secondary) 35%,
+        transparent
+      );
+  }
+
+  .opportunities__item:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .opportunities__item:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .opportunities__title {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+    overflow-wrap: break-word;
+  }
+
+  .opportunities__description {
+    margin: 0;
+    font-size: var(--font-size-body);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .opportunities__note {
+    max-width: 44rem;
+    margin: var(--space-12) 0 0;
+    font-size: var(--font-size-small);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 64rem) {
+    .opportunities__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .opportunities__item:nth-child(4) {
+      grid-column: span 2;
+    }
+
+    .opportunities__item:nth-child(5) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .opportunities__heading {
+      font-size: 1.75rem;
+    }
+
+    .opportunities__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+    }
+
+    .opportunities__item,
+    .opportunities__item:nth-child(4),
+    .opportunities__item:nth-child(5) {
+      grid-column: 1;
+    }
+
+    .opportunities__note {
+      margin-top: var(--space-8);
+    }
+  }
+
+  /* Refinamiento visual de los ámbitos */
+
+  .opportunities__lead,
+  .opportunities__description,
+  .opportunities__note {
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
+  }
+
+  .opportunities__description {
+    width: 100%;
+    max-width: none;
+    text-wrap: pretty;
+  }
+
+  @media (width > 40rem) {
+    .opportunities__title {
+      min-height: 2.6em;
+    }
+
+    .opportunities__item {
+      position: relative;
+      border-top: none;
+    }
+
+    .opportunities__item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2.5rem;
+      height: 2px;
+      background: var(--color-tg);
+    }
+  }
+
+
+  .opportunities__intro,
+  .opportunities__note {
+    max-width: 52rem;
+  }
+
+</style>
