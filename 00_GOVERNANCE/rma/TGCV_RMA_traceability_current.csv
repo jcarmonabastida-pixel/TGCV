@@ -13,7 +13,7 @@ RMA-v3.35,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.35.md,RMA-c
 RMA-v3.36,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.36.md,RMA-current,Historical operative RMA preserved immutable
 RMA-v3.37,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.37.md,RMA-current,Historical operative RMA preserved immutable; superseded as current pointer by v3.38
 RMA-v3.38,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.38.md,RMA-current,Current operative RMA; governance-maintenance alignment to current Evidence→Claim Matrix v1.47; no scientific state change
-RMA-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_current.md,RMA-v3.40,Points to TGCV_RMA_v3.40.md
+RMA-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_current.md,RMA-v3.41,Points to TGCV_RMA_v3.41.md
 CLAIM-MATRIX-v0.8,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v0.8.md,,Historical matrix preserved immutable
 CLAIM-MATRIX-v0.9,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v0.9.md,,Historical matrix preserved immutable
 CLAIM-MATRIX-v1.0,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.0.md,,Historical matrix preserved immutable
@@ -81,11 +81,13 @@ KGFS-D5A,scientific_evidence,CLOSED-D5A-IDENTIFIED-CONTRIBUTION,00_GOVERNANCE/SI
 KGFS-TRAJECTORY-AUDIT,scientific_evidence,CLOSED-74-OF-74-REPRODUCIBILITY-PASS,00_GOVERNANCE/SIP/TGCV_C09_KGFS_TRAJECTORY_VARIABLE_AUDIT_001.md,KGFS-D5A,Exact variable-level reproducibility audit; 74/74 files verified; technical audit did not itself upgrade claim
 MT5-DTS-RECONSTRUCTION,scientific_evidence,CLOSED-BOUNDED-PARTIAL,00_GOVERNANCE/SIP/TGCV_MT5_DYNAMIC_TRANSFORMATION_SPACE_RECONSTRUCTION_RESULT_001.md,RMA-v3.37,MT5 bounded partial Dynamic Transformation Space reconstruction; qualifies C02/C07/C08/C16 without claim upgrade
 D-OPS-003-R002,governance_conformance,CLOSED-PASS,00_GOVERNANCE/results/D-OPS_PACKAGE_003R002_FINAL_CLOSURE_AUDIT_001.md,RMA-current,Governed D-OPS-003 R002 conformance closure; 5/5 frozen cases PASS; execution result preserved at 00_GOVERNANCE/results/D-OPS_PACKAGE_003R002_EXECUTION_RESULT_001.json; no TGCV claim upgrade or causal/value inference
-TRACEABILITY-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_traceability_current.csv,RMA-current,Current traceability v3.40
+TRACEABILITY-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_traceability_current.csv,RMA-current,Current traceability v3.41
 ARCH-TRANS-001,governance_architectural_transition,CURRENT,00_GOVERNANCE/architecture/TGCV_ARCHITECTURAL_TRANSITION_REGISTER_v0.1.md,RMA-current,Explicit transition layer; inherited Core and Matrix remain unchanged; no experiment authorization or claim upgrade
 RMA-v3.39,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.39.md,RMA-current,Accepted bounded C10 consolidation
 CLAIM-MATRIX-v1.48,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.48.md,RMA-v3.39,Cumulative C10-S evidence and approved claim consolidation
 C10-CLAIM-LEVEL-CONSOLIDATION,scientific_evidence,ACCEPTED,00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md,CLAIM-MATRIX-v1.48,Bounded synthetic causal support only
-RMA-v3.40,governance_master,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_v3.40.md,RMA-current,Completed C10-S dossier
-CLAIM-MATRIX-v1.49,claim_control_versioned,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.49.md,RMA-v3.40,Complete cumulative C10-S evidence
+RMA-v3.40,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.40.md,RMA-current,Completed C10-S dossier
+CLAIM-MATRIX-v1.49,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.49.md,RMA-v3.40,Complete cumulative C10-S evidence
 C10-S-DIRECT-ZT-PRESERVATION,scientific_evidence,CLOSED-PASS,00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md,C10-CLAIM-LEVEL-CONSOLIDATION,Original archive verified
+RMA-v3.41,governance_master,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_v3.41.md,RMA-current,Matrix synthesis reconciliation
+CLAIM-MATRIX-v1.50,claim_control_versioned,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.50.md,RMA-v3.41,Single enriched C10-S material record

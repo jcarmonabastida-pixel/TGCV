@@ -115,3 +115,6 @@ Matrix v1.48, RMA and traceability v3.39; accepted bounded synthetic causal supp
 
 ## 2026-12-04 — C10-S dossier completion
 Matrix v1.49 and RMA/traceability v3.40; verified archive, no new claim-level changes.
+
+## 2026-12-04 — Matrix synthesis reconciliation
+Matrix v1.50; RMA/traceability v3.41; one enriched C10-S material record and current gate/routing/position corrections; no scientific change.

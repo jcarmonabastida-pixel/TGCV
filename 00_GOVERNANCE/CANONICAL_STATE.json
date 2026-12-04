@@ -2,9 +2,9 @@
   "schema": "TGCV-CANONICAL-STATE-1",
   "status": "CURRENT",
   "current_versions": {
-    "rma": "v3.40",
-    "claim_matrix": "v1.49",
-    "rma_traceability": "v3.40",
+    "rma": "v3.41",
+    "claim_matrix": "v1.50",
+    "rma_traceability": "v3.41",
     "governance_operating_principles": "v0.1"
   },
   "pointers": {
