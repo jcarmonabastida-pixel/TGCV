@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.53  
+**Version:** 3.54  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -802,3 +802,10 @@ Revisión visual global satisfactoria tras ajustes localizados de ritmo en Hero,
 
 ### v3.53 — 2026-12-04
 - Registra revisión global de ritmo y ajuste responsive provisional aprobado.
+
+## 27.38 Cierre de revisión visual responsive (2026-12-04)
+
+El usuario aprueba consolidar el umbral de 40rem (640 px con tamaño inicial habitual de 16 px) para Conceptos, Ámbitos, Descubre TGCV y Footer. Capturas completas revisadas a 1280 × 800, 1024 × 768 (antes del ajuste), 768 × 1024, 641 × 900, 640 × 900 y 390 × 844, además de escritorio completo. Distribución tablet de dos columnas hasta el límite inferior de 641 px observado; una columna a 640 px y por debajo. Se mantienen los demás puntos de transición. No se aprecian problemas de composición en las capturas; esto no certifica legibilidad, ausencia de desbordamientos ni accesibilidad. Implementación local. Continuar con revisión automatizada y manual de accesibilidad tomando WCAG 2.2 AA como referencia, sin declarar conformidad anticipada. Demostrador, destinos reales y condiciones de publicación pendientes.
+
+### v3.54 — 2026-12-04
+- Consolida aprobación visual responsive y cierre de revisión de composición.
