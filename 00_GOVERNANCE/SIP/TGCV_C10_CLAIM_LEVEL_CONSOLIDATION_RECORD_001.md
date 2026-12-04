@@ -1,9 +1,9 @@
 # TGCV C10 — Claim-Level Consolidation Record 001
 
 **Date:** 2026-12-04
-**Status:** PROPOSED — PENDING EXPLICIT CLAIM-LEVEL APPROVAL
+**Status:** ACCEPTED — BOUNDED SYNTHETIC CAUSAL SUPPORT
 **Claim (unchanged):** Accessibility changes generate/predict value.
-**Proposed gate:** PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT.
+**Accepted gate:** PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT.
 
 ## 1. Decision scope
 Following the C09 claim-level consolidation precedent, distinguish the attained evidence tier from the broader claim. This proposal consolidates accepted C10-S Direct Z_T evidence; it does not authorize execution, change Core, rewrite C10, alter falsification criteria, or assert predictive validity. Current canonical C10 remains H until explicit approval and propagation.
@@ -31,3 +31,7 @@ Explicit approval required before changing claim status. Then propagate cumulati
 
 ## 8. Proposed approval statement
 I approve C10 claim-level consolidation as PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT, limited to the specified C10-S Direct Z_T causal contribution to V_CONT and subject to the boundaries in this record. Empirical, predictive and generalization extensions remain open.
+
+## 9. Explicit approval — 2026-12-04
+User: “Apruebo formalmente la consolidación de C10 como PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT y autorizo su propagación a los documentos canónicos en las condiciones establecidas.”
+The proposal above is accepted; references to pending approval describe the pre-decision state. Canonical propagation remains pending until verified. No new experimental authorization.
