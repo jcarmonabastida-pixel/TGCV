@@ -1,8 +1,8 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.2
-**Date:** 2026-12-03  
+**Version:** 9.3
+**Date:** 2026-12-04  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
 **Parent documents:** Web Master Brief v5.1; Information Architecture v8.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
@@ -144,6 +144,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 - Research questions: identifiability/non-circularity; dynamics; reachability/trajectory; cross-domain translation; outcome/value linkage; limits and falsifiers.
 - A short evidence-status summary with links to controlled external assets where approved.
 - A selected bilingual evidence portfolio summarising representative empirical, industrial, computational and synthetic cases recorded in the current Evidence-to-Claim Matrix; it must distinguish evidence types and preserve each case's claim boundary.
+- A dedicated bilingual [evidence brief on the causal contribution of accessibility to value construction](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md), alongside the existing evidence cases; distinguish bounded synthetic identification from empirical intervention evidence and preserve the positive, negative and inconclusive findings and limitations.
 - Explicit open questions, operational falsifiers and no-claims; explain what observations would support, weaken, restrict or refute specific propositions.
 
 **Recommended source assets:**
@@ -222,7 +223,7 @@ They remain possible ecosystem capabilities, not first-release commitments.
 
 **Source basis:** canonical main STATUS and current governance pointers; TSTC v004 post-execution audit and evidence-to-claim propagation; C05 EV–Grid post-execution audit; TGCV Full Chain Demo distribution, usage, contract and package acceptance records; WP2 Application-Fit candidate register and cross-case synthesis; C03/C04/C05 deep screens; Business Translation executive bridge; TGCV–VALUE–ValueLabOS identity architecture. The Application-Fit register states that no application is qualified; the cross-case synthesis does not establish differential value.
 
-**Claim boundaries:** no claim of TGCV superiority, universal applicability, causal propagation in real systems, value creation, ROI, industrial validation or deployment readiness. The downstream ΔT_acc → ΔV / Value linkage remains open in the canonical STATUS baseline.
+**Claim boundaries:** no claim of TGCV superiority, universal applicability, causal propagation in real systems, value creation, ROI, industrial validation or deployment readiness. The downstream accessibility–value linkage has bounded synthetic causal support for a specific indicator under explicit conditions; empirical identification and generalisation remain open.
 
 
 ### P08 — About
@@ -320,7 +321,7 @@ Do not show a badge without a short explanation and a link/source where appropri
 
 ### 4.3 Claims not to communicate as established
 
-- TGCV has demonstrated that increasing accessibility causes value creation.
+- TGCV has demonstrated that increasing accessibility necessarily or generally causes value creation, or that the synthetic result establishes real-world causality.
 - TGCV is superior to conventional engineering, optimisation, workflow or control models.
 - TGCV is universally applicable across all systems/domains.
 - Transformational Intelligence is a generally validated form of intelligence or a proven product capability.
@@ -648,14 +649,14 @@ The Home remains a working draft, not publication approval. Complete the visual 
 
 **Required narrative:** identify TGCV and its public descriptor; explain the current ontological Core (S) and analytical representation (T_{acc}); describe sign-neutral changes in accessible transformations; distinguish (Delta T_{acc}), Reach, Trajectory, Outcome and Value; introduce the research questions; explain the methodological logic and falsifiability; provide a dated evidence snapshot; make open questions explicit; curate research materials and publication-ready links.
 
-**Required evidence distinctions:** canonical conceptual definition; analytical representation; working/non-canonical proposal; synthetic methodological evidence; bounded computational or empirical evidence; non-confirmatory result; unresolved relationship; superseded or historical asset. Do not collapse these categories or imply that a completed technical operation establishes a broader scientific claim.
+**Required evidence distinctions:** canonical conceptual definition; analytical representation; working/non-canonical proposal; synthetic methodological evidence; bounded synthetic causal evidence; bounded computational or empirical evidence; non-confirmatory result; unresolved relationship; superseded or historical asset. Do not collapse these categories or imply that a completed technical operation establishes a broader scientific claim.
 
 **Required scientific controls:**
 - (S) remains the current ontological Core; (T_{acc}) is analytically indispensable but not an independent ontological primitive.
 - Changes in accessibility may expand, contract, reconfigure or substitute; do not assume monotonic improvement.
 - The analytical sequence from mechanism through accessibility, Reach, Trajectory, Outcome and Value is not automatically a proven causal chain.
 - C09 bounded empirical causal support does not establish universal efficacy or Value.
-- The downstream (Delta T_{acc} ightarrow Delta V / Value) linkage remains open in the retrieved STATUS baseline.
+- The downstream accessibility–value linkage has bounded synthetic causal evidence under explicit identification conditions; empirical identification, prediction and generalisation remain open.
 - The evidence snapshot must be reconciled against current canonical governance records immediately before final copy/publication.
 - CURRENT / CONTROLLED status does not itself grant public publication permission.
 
@@ -1399,3 +1400,8 @@ Su función es reforzar jerarquía y lectura, no decorar ni convertir los concep
 - Registra el subrayado editorial bajo la segunda pregunta y las líneas verticales cortas entre conceptos en composición paralela.
 - Documenta la excepción acotada a la regla previa de ausencia de separadores internos y su adaptación móvil.
 - Sincroniza Web Master Brief v5.1, Information Architecture v8.1 y Home Experience v3.35. No implica implementación.
+
+
+### Scientific evidence reconciliation — 2026-12-04
+
+The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.

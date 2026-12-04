@@ -1,7 +1,7 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.23  
-**Fecha:** 2026-12-03  
+**Versión:** 5.24  
+**Fecha:** 2026-12-04  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
@@ -210,13 +210,13 @@ No se debe inferir automáticamente:
 
 ### 4.2 Estado actual de la evidencia que debe reflejar la web
 
-Según el STATUS.md de GitHub consultado el 23-11-2026:
+Según la base histórica STATUS.md del 23-11-2026, reconciliada el 04-12-2026 con la matriz de evidencia v1.51 y RMA v3.43:
 
 - el Core científico permanece sin cambios;
 - C09 mantiene un resultado de apoyo causal empírico acotado;
 - KGFS está cerrado como contribución identificada D5-A con auditoría de reproducibilidad 74/74;
 - la conexión entre accesibilidad y trayectoria tiene evidencia acotada en C09;
-- el enlace posterior `ΔT_acc → ΔV / Value` permanece abierto;
+- el enlace posterior entre accesibilidad y valor dispone de evidencia causal sintética acotada sobre un indicador específico, bajo condiciones explícitas de identificación; la validación causal empírica y la generalización permanecen abiertas. Véase la [ficha bilingüe](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md);
 - el mapa transversal de accesibilidad → ejecución → outcome/valor se conserva como síntesis analítica independiente, no como metodología normativa;
 - el resultado TI-001 V012_NEXT2 es evidencia inferencial primaria no confirmatoria y no establece una afirmación general sobre Transformational Intelligence;
 - la evidencia TSTC es metodológica y sintética, no una validación empírica transversal.
@@ -1087,7 +1087,7 @@ La revisión integrada por perfiles de visitante detectó tres refinamientos edi
 - TGCV is publicly presented as a **research programme**, not as an established or universally validated theory.
 - “Transformaciones Generativas” names the transformational focus: changes that can expand, reconfigure or otherwise alter the transformations available to a system. It must not be reduced to generic content generation or imply that every transformation creates new possibilities.
 - “Construcción de Valor” states the research concern. The descriptor preserves the conditional causal formulation: expanded possibilities may contribute to value construction; they do not guarantee execution, outcomes or value.
-- The public identity describes the programme's focus. It does not redefine the scientific Core or claim that the causal contribution has already been demonstrated.
+- The public identity describes the programme's focus. It does not redefine the scientific Core or claim that a general or real-world causal contribution has already been demonstrated.
 
 ### 22.2 Spanish and English identity
 Spanish master form:
@@ -1175,7 +1175,7 @@ The current Home concept and copy are directionally coherent with the approved T
 
 The public narrative should make the following roles legible:
 
-1. **TGCV — research programme:** investigates how the transformations accessible to systems change, under what conditions, and how such changes may relate to reachability, trajectories, outcomes and value. Its causal contribution to value remains a research question; do not present it as demonstrated.
+1. **TGCV — research programme:** investigates how the transformations accessible to systems change, under what conditions, and how such changes may relate to reachability, trajectories, outcomes and value. Bounded synthetic causal evidence supports a contribution to a specific value measure under explicit conditions; empirical identification and generalisation remain research questions.
 2. **Systems Thinking — perspective:** helps understand systems through boundaries, elements, relationships, context and dynamics. It is transversal, not a separate first-release destination.
 3. **Systems Engineering — discipline and practice:** provides established practices for defining, modelling, designing, developing, integrating and evaluating engineered systems. It is complementary to TGCV and is not replaced by it.
 4. **Transformational Intelligence — developing capability concept:** explores the integrative capability to understand systems, reason about accessible transformations, navigate possibilities and consider trajectories. It is under development and must not be presented as generally validated or as synonymous with AI.
@@ -1898,3 +1898,8 @@ Cierre de la fase inicial de implementación, revisión visual responsive y prim
 
 ### v5.23 — 2026-12-04
 - Registra consolidación de la implementación inicial de Home en GitHub y compilación final comunicada por el usuario.
+
+
+### Scientific evidence reconciliation — 2026-12-04
+
+The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.

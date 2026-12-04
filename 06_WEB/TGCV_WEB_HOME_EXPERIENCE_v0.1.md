@@ -1,8 +1,8 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.57  
-**Date:** 2026-12-03  
+**Version:** 3.58  
+**Date:** 2026-12-04  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
@@ -123,7 +123,7 @@ This section must answer three questions concisely:
 
 **What is the research focus?** Systems approaches and engineering disciplines already address capabilities, relationships, dependencies, constraints and change. TGCV makes changes in the space of accessible transformations an explicit object of investigation and studies how those changes may relate to trajectories, outcomes and value.
 
-**What is not yet established?** TGCV is investigating this relationship. It must not claim that it has solved the gap, that the causal contribution to value is established, or that expanding possibilities necessarily creates value.
+**What is not yet established?** TGCV has bounded synthetic causal evidence concerning a specific value measure under explicit conditions. Empirical identification and generalisation remain open. It must not claim that it has solved the gap or that expanding possibilities necessarily creates value.
 
 Avoid claiming that existing disciplines ignore system dynamics, capabilities, dependencies or constraints. The distinction is one of explicit research focus, not a claim that other fields are incapable of addressing these matters.
 
@@ -836,3 +836,8 @@ Cierre de la fase inicial de implementación, revisión visual responsive y prim
 
 ### v3.57 — 2026-12-04
 - Registra consolidación de la implementación inicial de Home en GitHub y compilación final comunicada por el usuario.
+
+
+### Scientific evidence reconciliation — 2026-12-04
+
+The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.

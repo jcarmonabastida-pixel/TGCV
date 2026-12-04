@@ -1,7 +1,7 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.3  
-**Date:** 2026-12-03  
+**Version:** 8.4  
+**Date:** 2026-12-04  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.1  
 **Branch:** `strategy/tgcv-web-master`  
@@ -843,7 +843,7 @@ The current P08 visitor experience and bilingual working copy are:
 
 About establishes TGCV's identity, purpose, research question, working principles, evidence discipline and transparency commitments. It must not imply a staffed institute, formal company or research centre, external scientific board, institutional affiliation, consortium, active community or formal participation programme unless independently established and authorised. It must not invent team biographies, partners, funders, endorsements or contact details.
 
-The page is an orientation layer, not a substitute for Research's scientific account. It preserves the open status of the causal contribution to outcomes and value and distinguishes research questions, proposals, synthetic experiments, software prototypes, exploratory contexts and validated results. Contact remains conditional on a real, monitored route.
+The page is an orientation layer, not a substitute for Research's scientific account. It distinguishes bounded empirical evidence on structural interventions and bounded synthetic causal evidence on a specific value measure from open empirical identification and generalisation questions and distinguishes research questions, proposals, synthetic experiments, software prototypes, exploratory contexts and validated results. Contact remains conditional on a real, monitored route.
 
 ### v2.6 — 2026-11-25
 - Replaces the obsolete six-destination / Community navigation draft with the approved eight-destination first-release navigation.
@@ -1522,3 +1522,8 @@ Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Exp
 
 ### v8.3 — 2026-12-03
 - Elimina la duplicación de identidad del Hero, completa la cabecera móvil y corrige la disposición del submenú móvil.
+
+
+### Scientific evidence reconciliation — 2026-12-04
+
+The bilingual [evidence brief](TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
