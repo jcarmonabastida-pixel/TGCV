@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.18  
+**Versión:** 5.19  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1857,3 +1857,10 @@ Tras revisar capturas completas de Home en escritorio y móvil, el usuario aprue
 
 ### v5.18 — 2026-12-04
 - Consolida revisión visual del footer y registra ajustes transversales de ritmo aprobados.
+
+## 27.43 Revisión de ritmo y adaptación a tablet (2026-12-04)
+
+Revisión visual global satisfactoria tras ajustes localizados de ritmo en Hero, Conceptos y transición Ámbitos–Descubre TGCV. El usuario confirma que la ilustración de ¿Por qué TGCV? aparece durante navegación móvil normal. Captura de 1024 × 768 satisfactoria visualmente. A 768 × 1024 se propone y aprueba probar dos columnas en Conceptos, Ámbitos, Descubre TGCV y Footer hasta el umbral de 640 px inclusive para composición de una columna; por encima de 640 px y hasta 1024 px mantener distribución tablet (2+2, 2+2+1, 2+2+1 y 2+2 respectivamente). Conservar otros puntos de transición, espaciado general, copy, identidad y orden. Umbral provisional sujeto a comprobación de legibilidad y desbordamientos, incluidos tamaños próximos al límite. Implementación local pendiente de validación; accesibilidad, enlaces, publicación e integración experimental pendientes.
+
+### v5.19 — 2026-12-04
+- Registra revisión global de ritmo y ajuste responsive provisional aprobado.
