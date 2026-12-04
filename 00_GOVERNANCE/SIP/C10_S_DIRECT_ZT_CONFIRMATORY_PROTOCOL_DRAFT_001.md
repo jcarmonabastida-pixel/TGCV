@@ -1,5 +1,5 @@
 # C10-S Direct Z_T — confirmatory protocol candidate
-**Status:** DRAFT / NOT FROZEN / NO EXECUTION AUTHORIZATION
+**Status:** SCIENTIFIC DESIGN FROZEN / EXECUTION AUTHORIZATION NOT GRANTED
 **Date:** 2026-12-03
 
 ## Scope and precedence
@@ -35,3 +35,16 @@ User approved nine cells: P1-F/L/A, P2-L, P3-F/L/A, P4-F/L. P2-F duplicates the 
 ## Candidate contrasts and technical audit
 Prespecified candidate contrasts: REFERENCE_ATTEMPT (P1-F minus P1-L), REFERENCE_ADVERSE (P1-F minus P1-A), STRUCTURAL_REACH (P1-F minus P2-L), ALTERNATIVE_EXECUTION (P3-F minus P3-L), ALTERNATIVE_ADVERSE (P3-F minus P3-A), OPERATIONAL_RESTRICTION (P4-F minus P4-L). These compare finite-bank cell means; do not interpret as isolated mechanism effects unless profile compatibility establishes the relevant invariants. Use conservative differences of simultaneous cell intervals. Candidate contrasts remain pending freeze.
 Technical workflow run 47198127523 at e4b9d91391ceacb82775bcb9b474bc9429b30ab4 completed successfully, including inventory sealing and artifact upload. This is technical validation only. Individual persisted records are checked against the phase package before replay and again at final comparison. Remaining gates include functional adapter validation, complete source closure, seed commitments, evaluator truth audit, resource limits, independent clean replay and explicit authorization. No scientific dispatch authorized.
+
+
+## Scientific design freeze — 2026-12-04
+User approved the separation of H3 deterministic contract controls from the nine-cell statistical inventory. Candidate source: 5c507418c56adacfa3590a0bf010babf341e17c0. The scientific design is frozen at N=744, 186 clusters, 20 worlds per cell, 10 assignments per world, 1800 primary and 1800 exact replay records. The nine cells and six contrasts above are prespecified. Earlier provisional design language is superseded by this section. No practical equivalence margin; simultaneous conditional assignment intervals and conservative contrast intervals; no superpopulation or material-system inference. Missing or nonidentified observations must not be imputed as zero.
+
+H3 controls are deterministic contract tests, not additional scientific assignments:
+- ALTERNATIVE_PATH: test_c10s_direct_zt_end_to_end.py::test_alternative_direct_trajectory_path_blocks_positive_attribution.
+- D2_COINTERVENTION: test_c10s_direct_zt_end_to_end.py::test_d2_cointervention_in_one_potential_blocks_attribution.
+- UNRESOLVED_INTERFERENCE: test_c10s_direct_zt_isolation_evidence.py::test_assignment_entrypoint_fails_before_first_draw_when_graph_is_unresolved.
+- INSUFFICIENT_S3: test_c10s_direct_zt_estimator.py::test_uncalibrated_missing_s3_forces_measurement_indeterminate.
+These controls do not establish identification of future scientific observations.
+
+Technical preflight 47234929868, artifact 15788316469, 73 tests passed; audit SHA256 791ec512e5e80ad57c872e40f78034d2e833fe0b83c5a18e74f7f2496d301e0c. User confirmed manual workflow availability. Proposed authorization remains NOT_GRANTED. Operational freeze is conditional on resolving worker consumption ownership: the current worker verifies authorization but does not bind the consumed marker to its owning run. No scientific dispatch until this gap is resolved and exact candidate pins refreshed. C10 remains OPEN.
