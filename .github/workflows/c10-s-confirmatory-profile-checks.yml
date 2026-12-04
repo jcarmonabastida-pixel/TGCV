@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/c10-s-confirmatory-profile-checks.yml'
       - '03_EXPERIMENTS/C10-S/harness/**'
+      - '.github/workflows/c10-s-confirmatory-consumption-check.yml'
+      - '.github/workflows/c10-s-direct-zt-confirmatory.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -60,6 +62,8 @@ jobs:
           root,issuer=secrets.token_bytes(32),secrets.token_bytes(32)
           pins={**source_closure(Path.cwd()),**seed_inventory(root),
                 "issuer_key_commitment_sha256":hashlib.sha256(issuer).hexdigest()}
+          report["ownership_validation_run"]=47237274698
+          report["ownership_validation_commit"]="1ded6e8c8b666b07176d83bcd1fe9c8c7726f688"
           report["pins"]=pins
           report["root_seed_hex"]=root.hex()
           report["issuer_key_hex"]=issuer.hex()
