@@ -1,0 +1,3 @@
+# PT2–PT4 scientific propagation — continuity
+
+2026-12-04. PT1 matrix v1.51 reviewed and accepted; governance PASS. PT2 updates seven controlled external assets against matrix v1.51 and RMA v3.42. Order TCP, ARM, Vision Paper, Research Prospectus, SIP, RII, MOI. PT3 book and PT4 historical web content must both correct outdated causal-status statements AND reference and summarize C10-S Direct Z_T alongside other highlighted evidence cases, including design, findings, contribution and limitations; distinguish C09 empirical and C10 synthetic. Maintain ES/EN where applicable. No new experiment or publication authorization. PT2 TCP v0.5 prepared; remaining assets pending.
