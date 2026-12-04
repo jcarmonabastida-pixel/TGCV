@@ -118,3 +118,6 @@ Matrix v1.49 and RMA/traceability v3.40; verified archive, no new claim-level ch
 
 ## 2026-12-04 — Matrix synthesis reconciliation
 Matrix v1.50; RMA/traceability v3.41; one enriched C10-S material record and current gate/routing/position corrections; no scientific change.
+
+## 2026-12-04 — Final matrix editorial reconciliation
+Matrix v1.51; RMA/traceability v3.42; historical claim wording, FOS and MT4 structure and synthetic EV–Grid classification reconciled. No scientific change.

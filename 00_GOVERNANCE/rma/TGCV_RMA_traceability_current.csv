@@ -13,7 +13,7 @@ RMA-v3.35,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.35.md,RMA-c
 RMA-v3.36,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.36.md,RMA-current,Historical operative RMA preserved immutable
 RMA-v3.37,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.37.md,RMA-current,Historical operative RMA preserved immutable; superseded as current pointer by v3.38
 RMA-v3.38,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.38.md,RMA-current,Current operative RMA; governance-maintenance alignment to current Evidence→Claim Matrix v1.47; no scientific state change
-RMA-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_current.md,RMA-v3.41,Points to TGCV_RMA_v3.41.md
+RMA-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_current.md,RMA-v3.42,Points to TGCV_RMA_v3.42.md
 CLAIM-MATRIX-v0.8,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v0.8.md,,Historical matrix preserved immutable
 CLAIM-MATRIX-v0.9,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v0.9.md,,Historical matrix preserved immutable
 CLAIM-MATRIX-v1.0,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.0.md,,Historical matrix preserved immutable
@@ -89,5 +89,7 @@ C10-CLAIM-LEVEL-CONSOLIDATION,scientific_evidence,ACCEPTED,00_GOVERNANCE/SIP/TGC
 RMA-v3.40,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.40.md,RMA-current,Completed C10-S dossier
 CLAIM-MATRIX-v1.49,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.49.md,RMA-v3.40,Complete cumulative C10-S evidence
 C10-S-DIRECT-ZT-PRESERVATION,scientific_evidence,CLOSED-PASS,00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md,C10-CLAIM-LEVEL-CONSOLIDATION,Original archive verified
-RMA-v3.41,governance_master,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_v3.41.md,RMA-current,Matrix synthesis reconciliation
-CLAIM-MATRIX-v1.50,claim_control_versioned,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.50.md,RMA-v3.41,Single enriched C10-S material record
+RMA-v3.41,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.41.md,RMA-current,Matrix synthesis reconciliation
+CLAIM-MATRIX-v1.50,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.50.md,RMA-v3.41,Single enriched C10-S material record
+RMA-v3.42,governance_master,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_v3.42.md,RMA-current,Final matrix editorial reconciliation
+CLAIM-MATRIX-v1.51,claim_control_versioned,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md,RMA-v3.42,Material structure and claim boundaries reconciled

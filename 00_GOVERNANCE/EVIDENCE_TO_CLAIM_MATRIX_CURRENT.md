@@ -1,9 +1,9 @@
-# TGCV — Evidence-to-Claim Matrix — Current v1.50
+# TGCV — Evidence-to-Claim Matrix — Current v1.51
 
 **Status:** GOVERNANCE CONTROL ARTIFACT — CURRENT  
 **Date:** 2026-12-04  
-**Predecessor:** v1.49  
-**Incremental governance update:** Reconcile current scientific synthesis and consolidate C10-S into one enriched material record; no claim-level or Core change.
+**Predecessor:** v1.50  
+**Incremental governance update:** Final editorial and semantic reconciliation of material evidence, claim boundaries and current synthesis; no scientific status changes.
 
 ## Matrix preservation rule
 This matrix is cumulative. Every new version MUST preserve the full evidentiary content and schema of its predecessor and add, qualify, bound, supersede, or explicitly retire information. A version MUST NOT silently reduce the number of claim-matrix columns, remove material evidence descriptions, collapse evidence basis into summary-only fields, or replace detailed evidence records with a short status table.
@@ -40,7 +40,7 @@ A material experimental result is propagated to this matrix when it adds, remove
 
 ## Claim boundary
 
-The v1.10 update preserves the full evidence/claim structure of v1.9 and adds the C10C-003 empirical/methodological evidence record plus bounded propagation to C02, C07, C08, C11 and C16. The complete C10C-002 and C10C-001 evidence records and prior bounded propagations remain preserved. No C01–C16 status is upgraded by C10C-003. C09 and C10 are not positively supported by C10C-003. The TGCV Core remains unchanged.
+The matrix preserves cumulative evidence for C01–C16. C09 has bounded empirical causal support through KGFS D5-A; C10 has bounded synthetic causal support through C10-S Direct Z_T for the causal-generation component of V_CONT. Neither consolidation establishes general causal validity, predictive value or transversal validity. C10C-003 qualifies C02, C07, C08, C11 and C16 without positive causal support for C09 or C10; all earlier evidence and boundaries remain preserved. The TGCV Core remains unchanged.
 
 ## Gate state
 
@@ -83,7 +83,7 @@ The v1.10 update preserves the full evidence/claim structure of v1.9 and adds th
 
 ## Current scientific position
 
-The evidence base includes **Rust Omega / RUST-DYN-2**, the closed **TI-001 / NEXT2–NEXT4** decision-selection chain, **MT5 Dynamic Transformation Space reconstruction**, and the closed **VIATRA V002 canonical scientific execution + independent replay**, together with the earlier bounded comparative and methodological evidence from IUT-A-01 U2, bounded downstream-separation/reconstructability evidence from IT-NOSD-010, bounded accessibility-closure boundary evidence from EXT-UPD-4.8, Class-II AWS fixture evidence, bounded self-adaptive software operationalization from SWIM Reactive-0 and Reactive2, bounded SWIM trajectory-linkage reconstruction, the closed IT-G1 industrial case, FOS C09 methodological/reference evidence, the closed C09 Bundle 003 Executor-2 independent reconstruction, the closed KGFS real-world causal architecture, the closed C10C-002 urban-infrastructure bounded causal experiment, and the closed C10C-003 India static inspection. The cumulative base also includes C10C-001 and C10C-004, MT4, TSTC v004, C05 EV–Grid, VSL Synthetic Minimum and Paired E1/E2, TR-131 VisitAll and PRISM V007, TI-001 V011 and V012 NEXT, and C10-S Direct Z_T. These are cumulative material evidence records. The cumulative matrix now contains two explicitly accepted claim-level consolidations: C09 (bounded empirical causal support through KGFS D5-A) and C10 (bounded synthetic causal support through C10-S Direct Z_T for V_CONT only); v1.8 added C10C-002 evidence propagation, v1.9 added C10C-001 evidence propagation, v1.10 added C10C-003 bounded evidence propagation, and v1.11 adds C10C-004 bounded methodological evidence propagation, while v1.12 adds MT4 bounded methodological domain-transfer evidence propagation and restores/enriches the foundational RUST-DYN-2 material evidence record. None of these C10-C/MT4/Rust propagations changes any claim status. C10-S adds the causal-generation layer under a stipulated synthetic mechanism, not independent material-system evidence or predictive validation. C09 does not imply C10; the two evidence tiers must remain distinct. General trajectory sufficiency, independent replication, transversal validity, empirical value causality and predictive validity remain open. The scientific Core remains unchanged.
+The evidence base includes **Rust Omega / RUST-DYN-2**, the closed **TI-001 / NEXT2–NEXT4** decision-selection chain, **MT5 Dynamic Transformation Space reconstruction**, and the closed **VIATRA V002 canonical scientific execution + independent replay**, together with the earlier bounded comparative and methodological evidence from IUT-A-01 U2, bounded downstream-separation/reconstructability evidence from IT-NOSD-010, bounded accessibility-closure boundary evidence from EXT-UPD-4.8, Class-II AWS fixture evidence, bounded self-adaptive software operationalization from SWIM Reactive-0 and Reactive2, bounded SWIM trajectory-linkage reconstruction, the closed IT-G1 industrial case, FOS C09 methodological/reference evidence, the closed C09 Bundle 003 Executor-2 independent reconstruction, the closed KGFS real-world causal architecture, the closed C10C-002 urban-infrastructure bounded causal experiment, and the closed C10C-003 India static inspection. The cumulative base also includes C10C-001 and C10C-004, MT4, TSTC v004, C05 EV–Grid, VSL Synthetic Minimum and Paired E1/E2, TR-131 VisitAll and PRISM V007, TI-001 V011 and V012 NEXT, and C10-S Direct Z_T. These are cumulative material evidence records. The cumulative matrix now contains two explicitly accepted claim-level consolidations: C09 (bounded empirical causal support through KGFS D5-A) and C10 (bounded synthetic causal support through C10-S Direct Z_T for V_CONT only); the earlier C10-C, MT4 and Rust evidence propagations remain qualifying or supporting within their own boundaries and do not themselves change claim levels. C10-S adds the causal-generation layer under a stipulated synthetic mechanism, not independent material-system evidence or predictive validation. C09 does not imply C10; the two evidence tiers must remain distinct. General trajectory sufficiency, independent replication, transversal validity, empirical value causality and predictive validity remain open. The scientific Core remains unchanged.
 
 ## Material methodological evidence — VIATRA V002 canonical scientific execution and replay
 
@@ -271,7 +271,7 @@ V011 adds bounded experimental evidence that the proposed decision-level Transfo
 
 **C16:** V011 provides a methodological qualification to the evidence base surrounding the proposed Transformational Intelligence research direction. It does **not** establish transversal validity, explanatory/predictive superiority, causal value linkage or ontological necessity, and therefore does not upgrade C16.
 
-**C10:** V011 contains no Value endpoint and does not establish or estimate `Delta T_acc -> Delta V`; C10 remains open.
+**C10:** V011 contains no Value endpoint and does not establish or estimate `Delta T_acc -> Delta V`; This case adds no positive causal support for C10; the later C10-S bounded synthetic consolidation is unaffected.
 
 No other C01–C16 claim receives a positive upgrade from V011.
 
@@ -645,7 +645,7 @@ The historical execution-result artifact remains immutable. The later diagnostic
 No claim status/level is upgraded by IT-G1.
 
 ## Material methodological evidence — FOS C09
-# FOS C09 — Evidence Disposition 001
+**Source disposition:** FOS C09 — Evidence Disposition 001
 
 **Status:** CLOSED — NOT REPORTABLE UNDER FROZEN ESTIMATOR
 
@@ -659,7 +659,7 @@ Frozen disposition:
 - no C09 claim upgrade;
 - no TGCV Core change;
 - no execution authorization;
-- resume C09 candidate screening.
+- historical next step was C09 candidate screening; superseded by the later KGFS bounded consolidation.
 
 ### Interpretation boundary
 
@@ -688,7 +688,7 @@ The result is therefore evidence of **bounded causal operationalization and inde
 
 ### Interpretation boundary
 
-The reconstruction does **not** close C09 scientifically. It does not establish an admissible real-world intervention, external validity, empirical causal effect, transversal validity, value creation, predictive value, explanatory superiority, or TGCV Core modification. It also does not supersede the FOS C09 estimator/reportability boundary; FOS remains methodological/reference evidence only.
+The reconstruction does **not** independently establish C09 causal support; the later KGFS consolidation is separate. It does not establish an admissible real-world intervention, external validity, empirical causal effect, transversal validity, value creation, predictive value, explanatory superiority, or TGCV Core modification. It also does not supersede the FOS C09 estimator/reportability boundary; FOS remains methodological/reference evidence only.
 
 ## Material empirical causal evidence — KGFS Rural Banking
 
@@ -877,7 +877,7 @@ The result must **not** be rewritten as evidence for:
 - observed Cargo/runtime reachability;
 - H>1 trajectory sufficiency.
 
-In particular, C08 remains a hypothesis, C09's causal support comes from its separately governed evidence layer, C10 remains open, and C15 remains falsified for the observed-runtime interpretation.
+In particular, C08 remains a hypothesis, C09's causal support comes from its separately governed evidence layer, C10's bounded synthetic support comes from its separately governed C10-S evidence layer, and C15 remains falsified for the observed-runtime interpretation.
 
 ### Evidence-to-claim propagation
 
@@ -926,7 +926,7 @@ The candidate TGCV analytical methodology can be transferred to a heterogeneous 
 - **C07 — boundary qualification:** separates candidate technical constraints from realized technology changes and does not establish positive `Delta T_acc`; no upgrade.
 - **C08 — bounded methodological support:** separates candidate constraints, realized transformations and state/trajectory variables, without establishing a trajectory causal estimand; no upgrade.
 - **C09 — no positive causal propagation:** MT4 does not estimate `Delta T_acc -> subsequent trajectory`; the existing bounded causal status is unchanged.
-- **C10 — material boundary qualification:** MT4-8 isolates economic parameters from CORE6 but does not establish `Delta T_acc -> Delta V`; C10 remains open.
+- **C10 — material boundary qualification:** MT4-8 isolates economic parameters from CORE6 but does not establish `Delta T_acc -> Delta V`; This case adds no positive causal support for C10; the later C10-S bounded synthetic consolidation is unaffected.
 - **C11 — bounded cross-domain evidence:** adds a heterogeneous electricity-system domain and strengthens documented methodological transfer/boundary evidence, but does not establish transversal validity.
 - **C16 — bounded methodological evidence:** preserves the separation among state, candidate transformations, accessibility, realized transformations, trajectory and economic/value-related variables; no upgrade.
 
@@ -934,37 +934,7 @@ The candidate TGCV analytical methodology can be transferred to a heterogeneous 
 
 MT4 does not establish transversal causal validity, full `P_tau` sufficiency, `Delta T_acc -> Delta V`, or a general causal value mechanism. It does not promote observed adoption, installed capacity, generation, investment cost or operating-cost parameters into accessibility or value constructs by semantic substitution. MT4 is closed as a bounded methodological domain-transfer result; further work should target full `P_tau` formalization where feasible and a genuinely downstream, independently defined outcome/value endpoint.
 
-# TGCV MT4 — Domain Transfer Result 001
-
-## Status
-**BOUNDED PASS — METHODOLOGICAL TRANSFER DEMONSTRATED WITH EXPLICIT LIMITS**
-
-## Frozen source
-Jaxa-Rozen, Wen & Trutnevyte, historic national electricity-system transitions dataset, Zenodo 6696776 v2.
-
-SHA256:
-`691F950A314015A7DE9D4CBABCC177846D74ABF7036B6A89E192B152A88E6D30`
-
-## Gate reconciliation
-- MT4-1 Domain novelty: PASS
-- MT4-2 Frozen evidence: PASS
-- MT4-3 Structural inspection: PASS
-- MT4-4 Semantic non-substitution: PASS — BOUNDED
-- MT4-5 P_tau technical formalization: OPEN / BOUNDED
-- MT4-6 Independent reproducibility: PASS
-- MT4-7 Downstream separation: BOUNDED PASS
-- MT4-8 Value isolation: BOUNDED PASS
-
-## Consolidated finding
-The candidate TGCV analytical methodology can be transferred to a genuinely heterogeneous electricity-system domain while preserving explicit separation between candidate technical constraints, realized transformations, state/trajectory variables, and economic/value-related variables.
-
-The transfer is reproducible for the frozen structural representation. CORE6 provides a partially formalized technical admissibility candidate with 92.58 percent complete country-technology-year coverage, but full P_tau remains undetermined. Economic variables are structurally disjoint from CORE6, but no independently established downstream TGCV Delta V endpoint has been demonstrated.
-
-## Boundaries
-This result does not establish transversal causal validity, full P_tau sufficiency, Delta T_acc -> Delta V, or a general causal value mechanism. It does not promote observed adoption, installed capacity, generation, investment cost, or operating-cost parameters into accessibility or value constructs by semantic substitution.
-
-## Research disposition
-MT4 is closed as a **bounded methodological domain-transfer result**. Further work should target the unresolved analytical bottlenecks rather than repeat the completed MT4 gates: (1) independent formalization of full P_tau where feasible, and (2) a genuinely downstream, independently defined value/outcome endpoint capable of testing the accessibility-to-value layer.
+**Source disposition:** TGCV MT4 — Domain Transfer Result 001. The consolidated record above retains its frozen source, all eight gates, coverage, reproducibility, findings, boundaries and research disposition.
 
 ## Material methodological evidence — TSTC v004 Application-Fit Demonstrator
 
@@ -1034,7 +1004,7 @@ The provenance fields and hashes identify the exact execution inputs, ruleset, t
 ### 10. Canonical governance effect
 This v1.14 change corrects documentation completeness only. The v1.13 cumulative evidence is preserved, the TSTC material record is made autocontained, and no experiment is rerun. Canonical claim statuses, TGCV Core and RMA remain unchanged.
 
-## Material empirical evidence — C05 EV–Grid Minimum Demonstrator v001
+## Material methodological evidence — C05 EV–Grid Minimum Demonstrator v001
 
 **Case:** `C05_EV_GRID_SYNTHETIC_MINIMUM_DEMONSTRATOR_V001`  
 **Status:** `EXECUTION COMPLETE — PASS WITH METHODOLOGICAL LIMITATIONS`  
@@ -1050,13 +1020,13 @@ This v1.14 change corrects documentation completeness only. The v1.13 cumulative
 **Preflight:** `00_GOVERNANCE/SIP/TGCV_APPLICATION_FIT_WP2_C05_EV_GRID_RUNNER_PREFLIGHT_001.md`  
 **Post-execution audit:** `00_GOVERNANCE/SIP/TGCV_APPLICATION_FIT_WP2_C05_EV_GRID_POST_EXECUTION_AUDIT_001.md`
 
-## 1. Purpose, research role and frozen scope
+### 1. Purpose, research role and frozen scope
 
 C05 is the executed EV–Grid Minimum Demonstrator for TGCV application-fit. Its purpose is to instantiate the TGCV translation chain in a compact synthetic domain while preserving the distinction among system/context state, candidate transformations, admissibility, accessible transformation space (`T_acc`), transition, post-transition state/context and bounded subsequent trajectory.
 
 Its evidentiary role is methodological and application-fit oriented. It is not a real-world EV-grid study, causal identification experiment, value/ROI test, explanatory- or predictive-superiority comparison, generality test, industrial validation, or deployment-readiness assessment. No claim-level validation is inferred from execution completion. The synthetic nature of the domain, transformation universe, admissibility predicates, transitions and trajectory generation is part of the evidence boundary.
 
-## 2. Frozen transformation universe and operational contract
+### 2. Frozen transformation universe and operational contract
 
 The frozen candidate transformation universe `U_tau` contains exactly:
 
@@ -1070,13 +1040,13 @@ The analytical separation tested by the demonstrator is therefore:
 
 The experiment does not treat downstream outcome or value as a substitute for accessibility.
 
-## 3. Provenance and execution integrity
+### 3. Provenance and execution integrity
 
 The frozen runner executed to `C05_EXECUTION_COMPLETE` under Python `3.8.10` on `Windows-10-10.0.26200-SP0`. Runner, specification and fixture provenance are pinned by the commits above. The execution output is identified by SHA-256 `27025e638c05458e19a125c00d9d86d89906bc418eec5670eddec14c89e96880`.
 
 The preflight and post-execution audit record execution-integrity PASS, runtime-contract PASS, transition-coverage PASS, negative-control PASS and observed-accessibility-delta PASS. These are execution/audit classifications within the frozen demonstrator and do not constitute broader scientific validity.
 
-## 4. Scenario coverage and quantitative findings
+### 4. Scenario coverage and quantitative findings
 
 The frozen execution contains scenarios `T1`–`T6` plus negative controls `NC1` and `NC2`. The material positive result is concentrated in T3.
 
@@ -1091,25 +1061,25 @@ Under **T1, T2, T4, T5 and T6**, the frozen execution reports no accessibility d
 
 Thus the demonstrator does not classify every represented state/context change as an accessibility-space change. The observed delta depends on the frozen admissibility structure.
 
-## 5. Interpretation of the result
+### 5. Interpretation of the result
 
 The T3 result concerns the identity and cardinality of the accessible candidate-transformation space, not downstream operational outcomes. Closing `accept_B` and `redirect_A_to_B` is evidence of a bounded synthetic `T_acc` change. It is not evidence that an EV-grid intervention caused a real-world reliability, mobility, energy, economic or value outcome.
 
 The principal methodological contribution is the executable preservation of distinctions among `U_tau`, admissibility, `T_acc`, transition, post-transition state/context and bounded trajectory fields.
 
-## 6. Baseline reconstruction limitation
+### 6. Baseline reconstruction limitation
 
 The frozen implementation defines `baseline(s,c,l)` by returning `admissible(s,c,l)`. Consequently `baseline_equivalent=true` is an implementation identity, not an independently constructed baseline model.
 
 It cannot be counted as independent baseline evidence and cannot support independent validation, explanatory superiority, predictive superiority or comparative advantage. The baseline comparison establishes consistency with the same admissibility implementation rather than an independent comparator.
 
-## 7. Negative controls and trajectory-policy limitation
+### 7. Negative controls and trajectory-policy limitation
 
 `NC1` and `NC2` show no accessibility delta in the frozen execution. `NC2` specifies `selection_tiebreak=reverse_lexical`, but the frozen `trajectory()` implementation does **not consume that field**.
 
 Consequently NC2 is **not** a valid trajectory-policy sensitivity test. It is only a negative-control execution under the frozen implementation. C05 therefore does not establish trajectory-policy robustness, sensitivity of trajectory conclusions to selection policy, a causal `Delta T_acc -> trajectory` estimand, or any downstream causal trajectory effect.
 
-## 8. Evidence-to-claim propagation
+### 8. Evidence-to-claim propagation
 
 **C02 — bounded qualification.** C05 supplies synthetic application-fit evidence that explicit candidate transformations, admissibility/accessibility and `T_acc` can be represented and executed, including the T3 reduction from 8 to 6. It does not establish general empirical accessibility or an independently validated admissibility predicate.
 
@@ -1121,19 +1091,19 @@ Consequently NC2 is **not** a valid trajectory-policy sensitivity test. It is on
 
 No propagation is made to C01, C03, C04, C05, C06, C09, C10, C11, C12, C13, C14 or C15. No claim-level status or level is changed.
 
-## 9. Scientific boundaries and explicit non-claims
+### 9. Scientific boundaries and explicit non-claims
 
 C05 does **not** establish empirical causality, generality, transversal validity, value creation, ROI, downstream operational performance, explanatory superiority, predictive superiority, real-world EV-grid validity, industrial validation, deployment readiness, or a causal `Delta T_acc -> Delta V` pathway.
 
 It does not independently validate the baseline because the baseline implementation is identical to the admissibility function. It does not establish trajectory-policy robustness because `selection_tiebreak` is not consumed by `trajectory()`. It does not establish that the synthetic admissibility predicates correspond to an independently identified real-world EV-grid mechanism.
 
-## 10. Governance disposition and closure
+### 10. Governance disposition and closure
 
 C05 is closed as **bounded synthetic methodological/application-fit evidence**. Its material result is retained because it qualifies the evidentiary basis of C02, C07, C08 and C16 without warranting a claim-level upgrade. No completed C05 gate is reopened by this enrichment, and no Core/RMA modification follows.
 
 **Claim routing:** `C02`, `C07`, `C08`, `C16` only.
 
-## 11. GL-07 disposition
+### 11. GL-07 disposition
 
 This file is the developed material expediente for C05 and is intended to support restoration of the full autocontained C05 section in the cumulative Evidence-to-Claim Matrix. The matrix section itself remains the canonical routing/index layer and must contain the developed evidence, not merely a reference to this file, under persistent GL-07.
 
@@ -1261,7 +1231,7 @@ This is a bounded methodological result. It does not imply that accessibility ch
 
 **C08:** bounded negative/qualifying evidence that accessibility-space change can occur without realized trajectory change under the specified policy. No causal trajectory estimand is established.
 
-**C10:** bounded evidence that `Delta T_acc` and `Delta V*` can be separated under the frozen construction. No causal, predictive or universal value relationship is established; C10 remains open.
+**C10:** bounded evidence that `Delta T_acc` and `Delta V*` can be separated under the frozen construction. No causal, predictive or universal value relationship is established; This case adds no positive causal support for C10; the later C10-S bounded synthetic consolidation is unaffected.
 
 **C16:** bounded methodological evidence preserving the distinction among accessibility, realized trajectory and downstream Value.
 
