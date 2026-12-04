@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSED",
+  "status": "ACCEPTED",
   "scope": "C10-S-DIRECT-ZT-CONFIRMATORY",
   "pins": {
     "commit": "9c17fcf6b45102764e83d64aa357b1bb43c9c947",
@@ -20,6 +20,8 @@
   "primary_records": 1800,
   "replay_records": 1800,
   "population": 744,
-  "authorization": "NOT_GRANTED",
-  "limitations": "Technical fixtures only; scientific design frozen; live marker integrity and unit ownership checks passed. No scientific execution or automatic retry authorized until explicit acceptance."
+  "authorization": "GRANTED",
+  "limitations": "Single scientific dispatch; no automatic retry, design changes, inventory expansion or automatic C10 closure. Technical fixtures do not establish scientific identification.",
+  "approval_date": "2026-12-04",
+  "approval_statement": "Apruebo formalmente la autorización de ejecución confirmatoria C10-S Direct ZT para el candidato 9c17fcf, con las condiciones y límites establecidos."
 }
