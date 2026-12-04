@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.24
+version: 0.25
 created: 2026-11-26
 updated: 2026-12-04
 authors: []
@@ -31,6 +31,7 @@ related:
   - TV-CH-06
   - TV-LR-001
   - TV-LR-002
+  - TV-LR-003
 references:
   - TV-REF-001
   - TV-REF-002
@@ -285,7 +286,7 @@ La evidencia disponible procede de estudios y análisis distintos. No constituye
 
 **Una ilustración sintética de no equivalencia.** En un entorno sintético controlado, una intervención modificó el espacio accesible mientras la trayectoria realizada especificada permanecía igual y el resultado de valor definido para ese ejercicio no cambiaba. Su función es mostrar que estos niveles pueden variar independientemente bajo una construcción especificada, no estimar la frecuencia con que ocurre esa situación en sistemas reales. No es evidencia de comportamiento real ni demuestra que las modificaciones de accesibilidad carezcan de efectos sobre trayectorias o valor en general.
 
-**Evidencia causal sintética sobre la construcción de valor.** En un experimento controlado de TGCV se evaluó la contribución causal de cambios estructurales en la accesibilidad a un indicador de valor definido previamente, relativo a la continuidad de admisión en el sistema estudiado. La fase confirmatoria comprendió 1.800 asignaciones experimentales distribuidas en nueve configuraciones. En la configuración favorable de referencia se estimó un efecto positivo de 17,6 puntos porcentuales, con un intervalo de confianza simultáneo del 95 % de 14,0 a 21,2 puntos, condicionado al conjunto de mundos sintéticos estudiados. Tres configuraciones mostraron efectos positivos, dos negativos y cuatro no permitieron establecer su dirección. Estos resultados aportan evidencia causal acotada al sistema sintético y a las condiciones de identificación establecidas, con un mecanismo favorable incorporado en su diseño. No demuestran que ampliar la accesibilidad genere necesariamente valor positivo, ni establecen una relación causal general en sistemas reales o capacidad predictiva.
+**Evidencia causal sintética sobre la construcción de valor.** En un experimento controlado de TGCV se evaluó la contribución causal de cambios estructurales en la accesibilidad a un indicador de valor definido previamente, relativo a la continuidad de admisión en el sistema estudiado. La fase confirmatoria comprendió 1.800 asignaciones experimentales distribuidas en nueve configuraciones. En la configuración favorable de referencia se estimó un efecto positivo de 17,6 puntos porcentuales, con un intervalo de confianza simultáneo del 95 % de 14,0 a 21,2 puntos, condicionado al conjunto de mundos sintéticos estudiados. Tres configuraciones mostraron efectos positivos, dos negativos y cuatro no permitieron establecer su dirección. Estos resultados aportan evidencia causal acotada al sistema sintético y a las condiciones de identificación establecidas, con un mecanismo favorable incorporado en su diseño. No demuestran que ampliar la accesibilidad genere necesariamente valor positivo, ni establecen una relación causal general en sistemas reales o capacidad predictiva. La [nota de investigación complementaria](../../../learning-resources/research-notes/es/contribucion-causal-de-la-accesibilidad-a-la-construccion-de-valor.md) documenta el diseño, los resultados y sus límites.
 
 En conjunto, estos resultados respaldan operaciones y relaciones delimitadas: la distinción empírica entre cambios en el espacio accesible y en el alcance potencial a un paso; la operacionalización de una estructura común en dos dominios computacionales; y una relación causal acotada con trayectorias posteriores en un contexto real. También muestran límites de identificación y resultados no detectables. Aportan además evidencia causal sintética acotada sobre una medida específica de valor. No demuestran una teoría universal de la dinámica de transformaciones ni resuelven la relación general entre accesibilidad y valor.
 

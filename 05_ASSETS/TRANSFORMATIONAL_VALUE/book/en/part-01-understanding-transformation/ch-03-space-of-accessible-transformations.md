@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.6
+version: 1.7
 created: 2026-11-26
 updated: 2026-12-04
 authors: []
@@ -31,6 +31,7 @@ related:
   - TV-CH-06
   - TV-LR-001
   - TV-LR-002
+  - TV-LR-003
 references:
   - TV-REF-001
   - TV-REF-002
@@ -283,7 +284,7 @@ The available evidence comes from distinct studies and analyses. It is not one c
 
 **A synthetic illustration of non-equivalence.** In a controlled synthetic environment, an intervention changed the accessible space while the specified realised trajectory remained unchanged and the value outcome defined for that exercise did not change. Its purpose is to show that these levels can vary independently under a specified construction, not to estimate how frequently this situation occurs in real systems. It is not evidence about real-world behaviour and does not demonstrate that accessibility changes generally have no effect on trajectories or value.
 
-**Synthetic causal evidence concerning value construction.** A controlled TGCV experiment assessed the causal contribution of structural changes in accessibility to a predefined value indicator concerning continuity of admission in the system studied. The confirmatory phase comprised 1,800 experimental assignments across nine configurations. In the favourable reference configuration, the estimated positive effect was 17.6 percentage points, with a simultaneous 95% confidence interval of 14.0 to 21.2 points, conditional on the set of synthetic worlds studied. Three configurations showed positive effects, two negative effects, and four did not establish the direction of the effect. These findings provide causal evidence bounded by the synthetic system and the specified identification conditions, with a favourable mechanism built into its design. They do not demonstrate that expanding accessibility necessarily generates positive value, establish a general causal relationship in real systems, or establish predictive capacity.
+**Synthetic causal evidence concerning value construction.** A controlled TGCV experiment assessed the causal contribution of structural changes in accessibility to a predefined value indicator concerning continuity of admission in the system studied. The confirmatory phase comprised 1,800 experimental assignments across nine configurations. In the favourable reference configuration, the estimated positive effect was 17.6 percentage points, with a simultaneous 95% confidence interval of 14.0 to 21.2 points, conditional on the set of synthetic worlds studied. Three configurations showed positive effects, two negative effects, and four did not establish the direction of the effect. These findings provide causal evidence bounded by the synthetic system and the specified identification conditions, with a favourable mechanism built into its design. They do not demonstrate that expanding accessibility necessarily generates positive value, establish a general causal relationship in real systems, or establish predictive capacity. The [companion research note](../../../learning-resources/research-notes/en/causal-contribution-of-accessibility-to-value-construction.md) documents the design, findings and limitations.
 
 Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. They also provide bounded synthetic causal evidence concerning a specific measure of value. They do not demonstrate a universal theory of transformation dynamics or resolve the general relationship between accessibility and value.
 

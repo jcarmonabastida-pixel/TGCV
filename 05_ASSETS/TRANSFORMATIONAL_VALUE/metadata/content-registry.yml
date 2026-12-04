@@ -512,3 +512,18 @@ content:
       - TV-CH-17
     epistemic_status:
       - fictional_illustrative_case
+
+  - content_id: TV-LR-003
+    content_type: learning_resource
+    title:
+      es: "Contribución causal de la accesibilidad a la construcción de valor"
+      en: "The causal contribution of accessibility to value construction"
+    paths:
+      es: learning-resources/research-notes/es/contribucion-causal-de-la-accesibilidad-a-la-construccion-de-valor.md
+      en: learning-resources/research-notes/en/causal-contribution-of-accessibility-to-value-construction.md
+    status:
+      es: draft
+      en: draft
+    related:
+      - TV-CH-03
+    epistemic_status: bounded_synthetic_causal_evidence
