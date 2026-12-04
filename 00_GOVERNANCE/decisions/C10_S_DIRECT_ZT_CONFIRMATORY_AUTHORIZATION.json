@@ -2,24 +2,24 @@
   "status": "PROPOSED",
   "scope": "C10-S-DIRECT-ZT-CONFIRMATORY",
   "pins": {
-    "commit": "5c507418c56adacfa3590a0bf010babf341e17c0",
-    "issuer_key_commitment_sha256": "5f919e679a31eeb37263d04bcfd084eb9ff2bd22ca6a0abe4df9f2ac6a6deef4",
-    "root_seed_commitment_sha256": "6f8ed669ae456234609981f596d3c9e35ce3ade9811647974fa6ebafabcdc819",
+    "commit": "9c17fcf6b45102764e83d64aa357b1bb43c9c947",
+    "issuer_key_commitment_sha256": "536d0cb23cd5cc66601b6be30d369abcf3429db0ba41915771aa79cb5fd9a588",
+    "root_seed_commitment_sha256": "9a1c76122027d91fa63d0f8a1da3f7c489332ac6b1c98b9769a543a98b43f6e4",
     "seed_count": 3780,
-    "seed_inventory_sha256": "7ef5e9095f3f79fb12b0f0282f7c376fd93efe2d3461f9ed5ec5660a1a9cd15e",
-    "source_closure_sha256": "e1584948142f93e6f461829805f15457b5f22247b2698a52e9a30bcd24253c3b",
-    "tree": "52ddbc4b4bf8fba066b11e75b542332b42e6b059"
+    "seed_inventory_sha256": "0c99d2f52e7fd375a8feec2d6dad95587fda26a31bac090ae8699d1548d0269c",
+    "source_closure_sha256": "0ee08760665397afbfe46ea5d7b7465f9408bac144fb3301d93ceee6d357cd6e",
+    "tree": "940647fa3bbecd0a780b58a9c9a2311d6c6945d2"
   },
-  "audit_sha256": "791ec512e5e80ad57c872e40f78034d2e833fe0b83c5a18e74f7f2496d301e0c",
-  "root_seed_hex": "4bbf173e3b3c6216a009852e3313a95ae14887edd9057c91da19b7716193f6b6",
-  "issuer_key_hex": "179a182b5a4a94a01dd3ff66b4843e06b3d3b395dde50928edd913d845db0c6b",
+  "audit_sha256": "1773949d55dfa58924656bfdad0bd35a8a1e5668e6e8dd28e081d7260fc54293",
+  "root_seed_hex": "54e534db71f8bc693c1cdfcaed7e4ae8168f600ae7d111d33db33b1b9b25ff00",
+  "issuer_key_hex": "f47622630fc26ab833fa66aa43141ff0f6d768bc257b024e7a0d62674d8edb07",
   "maximum_wall_seconds": 21600,
-  "preflight_run": 47234929868,
-  "preflight_artifact": 15788316469,
-  "technical_consumption_run": 47233844166,
+  "preflight_run": 47238207344,
+  "preflight_artifact": 15790296364,
+  "technical_consumption_run": 47237274698,
   "primary_records": 1800,
   "replay_records": 1800,
   "population": 744,
   "authorization": "NOT_GRANTED",
-  "limitations": "Technical fixtures only; manual dispatch availability and scientific contract freeze require verification."
+  "limitations": "Technical fixtures only; scientific design frozen; live marker integrity and unit ownership checks passed. No scientific execution or automatic retry authorized until explicit acceptance."
 }
