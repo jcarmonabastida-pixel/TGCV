@@ -33,20 +33,45 @@ def verify_authorization(env,actual,provenance,budget):
         raise PermissionError("budget mismatch")
     return decision
 
-def consume_authorization(env,commit):
-    """Atomic creation of a permanent decision-specific Git ref."""
-    import urllib.request
+def _marker(env,commit):
     event=json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text())
     digest=event["inputs"]["decision_sha256"]
+    run=env.get("GITHUB_RUN_ID","")
     if len(digest)!=64 or any(c not in "0123456789abcdef" for c in digest):
         raise PermissionError("invalid decision digest")
-    ref="refs/tags/c10s-confirmatory-consumed-"+digest
+    if not run.isdecimal() or env.get("GITHUB_RUN_ATTEMPT")!="1":
+        raise PermissionError("invalid run ownership")
+    name="c10s-confirmatory-consumed-"+digest
+    message=json.dumps({"decision_sha256":digest,"run_id":run,"attempt":"1","commit":commit},sort_keys=True)
+    return name,message
+
+def _api(env,path,data=None):
+    import urllib.request
     req=urllib.request.Request(
-        "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/refs",
-        data=json.dumps({"ref":ref,"sha":commit}).encode(),
+        "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/"+path,
+        data=None if data is None else json.dumps(data).encode(),
         headers={"Authorization":"Bearer "+env["GITHUB_TOKEN"],
                  "Accept":"application/vnd.github+json","Content-Type":"application/json"},
-        method="POST")
+        method="GET" if data is None else "POST")
     with urllib.request.urlopen(req,timeout=30) as response:
-        if response.status!=201:
-            raise PermissionError("authorization consumption failed")
+        if response.status!=(200 if data is None else 201):
+            raise PermissionError("marker API failure")
+        return json.load(response)
+
+def consume_authorization(env,commit):
+    name,message=_marker(env,commit)
+    tag=_api(env,"tags",{"tag":name,"message":message,"object":commit,"type":"commit",
+        "tagger":{"name":"C10-S Actions","email":"actions@users.noreply.github.com"}})
+    _api(env,"refs",{"ref":"refs/tags/"+name,"sha":tag["sha"]})
+    verify_consumption_owner(env,commit)
+
+def verify_consumption_owner(env,commit):
+    name,message=_marker(env,commit)
+    ref=_api(env,"ref/tags/"+name)
+    if ref["ref"]!="refs/tags/"+name or ref["object"]["type"]!="tag":
+        raise PermissionError("invalid consumption ref")
+    tag=_api(env,"tags/"+ref["object"]["sha"])
+    if (tag["sha"]!=ref["object"]["sha"] or tag["tag"]!=name or
+        tag["message"]!=message or tag["object"]["type"]!="commit" or
+        tag["object"]["sha"]!=commit):
+        raise PermissionError("consumption owner mismatch")
