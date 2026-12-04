@@ -1,0 +1,82 @@
+name: C10-S confirmatory profile checks
+on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
+    paths:
+      - '.github/workflows/c10-s-confirmatory-profile-checks.yml'
+      - '03_EXPERIMENTS/C10-S/harness/**'
+      - '.github/workflows/c10-s-confirmatory-consumption-check.yml'
+      - '.github/workflows/c10-s-direct-zt-confirmatory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile-contracts:
+    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Isolate Python cache
+        run: echo "PYTHONPYCACHEPREFIX=$RUNNER_TEMP/c10s-pycache" >> "$GITHUB_ENV"
+      - name: Compile candidate modules
+        run: python -m py_compile c10s_direct_zt_confirmatory_design.py c10s_direct_zt_confirmatory_profiles.py test_c10s_direct_zt_confirmatory_profiles.py
+      - name: Baseline-only contract checks
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_profiles test_c10s_direct_zt_confirmatory_aggregation test_c10s_direct_zt_confirmatory_phase test_c10s_direct_zt_end_to_end test_c10s_direct_zt_isolation_evidence test_c10s_direct_zt_estimator test_c10s_direct_zt_need_pre_z
+      - name: Functional adapter checks on separate technical fixtures
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_adapter
+      - name: Evaluator persistence and replay gates
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_evaluator
+      - name: Operational seed and resource gates
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_operations
+      - name: Isolated supervisor and primary stop gates
+        run: python -m unittest -v test_c10s_direct_zt_confirmatory_supervisor
+      - name: Candidate entry and provenance gates
+        run: |
+          git status --porcelain --untracked-files=all
+          python -m unittest -v test_c10s_direct_zt_confirmatory_entry test_c10s_direct_zt_confirmatory_authorization
+      - name: Seal technical candidate inventory
+        run: |
+          python - <<'PY'
+          import json, hashlib, subprocess
+          from pathlib import Path
+          from c10s_direct_zt_confirmatory_inventory import validate_inventory
+          from c10s_direct_zt_confirmatory_design import CELLS, CONTROLS, CONTRASTS, conditional_radius
+          inventory = validate_inventory()
+          assert inventory["worlds"] == 180 and inventory["assignments"] == 1800
+          assert len(CELLS) == 9 and len(CONTROLS) == 4 and len(CONTRASTS) == 6
+          assert all(a != b and a in {c.cell_id for c in CELLS} and b in {c.cell_id for c in CELLS} for _,a,b in CONTRASTS)
+          files = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(".").glob("*.py"))}
+          report = {"scope":"TECHNICAL_ONLY_NOT_AUTHORIZED","commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"inventory":inventory,"controls":CONTROLS,"contrasts":CONTRASTS,"conditional_radius":conditional_radius(),"harness_files":files}
+          from c10s_direct_zt_confirmatory_provenance import source_closure, seed_inventory
+          import secrets
+          root,issuer=secrets.token_bytes(32),secrets.token_bytes(32)
+          pins={**source_closure(Path.cwd()),**seed_inventory(root),
+                "issuer_key_commitment_sha256":hashlib.sha256(issuer).hexdigest()}
+          report["ownership_validation_run"]=47237274698
+          report["ownership_validation_commit"]="1ded6e8c8b666b07176d83bcd1fe9c8c7726f688"
+          report["pins"]=pins
+          report["root_seed_hex"]=root.hex()
+          report["issuer_key_hex"]=issuer.hex()
+          report["maximum_wall_seconds"]=21600
+          raw=json.dumps(report,sort_keys=True,indent=2).encode()
+          Path("technical-candidate-audit.json").write_bytes(raw)
+          print("FINAL PREFLIGHT PINS",json.dumps(pins,sort_keys=True))
+          print("AUDIT SHA256",hashlib.sha256(raw).hexdigest())
+          print("ROOT SEED",root.hex())
+          print("ISSUER KEY",issuer.hex())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: confirmatory-technical-audit-${{ github.sha }}
+          path: 03_EXPERIMENTS/C10-S/harness/technical-candidate-audit.json
+          if-no-files-found: error
