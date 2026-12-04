@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.16  
+**Versión:** 5.17  
 **Fecha:** 2026-12-03  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -1841,3 +1841,10 @@ Tras revisar las capturas locales de escritorio y móvil, el usuario aprueba el 
 
 ### v5.16 — 2026-12-04
 - Consolida la aprobación visual de Descubre TGCV en escritorio y móvil.
+
+## 27.41 Refinamiento del footer y previsión de canales sociales (2026-12-04)
+
+El usuario aprueba conservar las cuatro áreas, identidad bicolor, fondo gris claro, columna de identidad más ancha en escritorio, apilado móvil, línea inferior y copyright. Aplicar #59636B a descripción, enlaces y copyright; reducir ligeramente el espaciado vertical móvil sin reducir áreas interactivas; mantener enlaces sin subrayado permanente, con subrayado en hover y foco. Contacto permanece integrado en Conecta, sin enlace independiente en footer. Preparar componente reutilizable SocialLinks.astro bajo la descripción de TGCV, con iconos monocromáticos discretos y nombres accesibles para enlaces reales. En desarrollo mostrar una previsualización no interactiva de LinkedIn, GitHub y YouTube, únicamente como ejemplos de composición, sin adoptar plataformas definitivamente. En producción mostrar exclusivamente canales oficiales activos con URL configurada; sin canales configurados no renderizar iconos ni reservar espacio. No publicar enlaces vacíos ni inventar direcciones. Validar composición escritorio y móvil; quedan pendientes revisión transversal de accesibilidad, contraste, tablet y condiciones de publicación. Implementación local pendiente de comprobación.
+
+### v5.17 — 2026-12-04
+- Registra refinamiento aprobado del footer y previsualización local de futuros canales sociales.
