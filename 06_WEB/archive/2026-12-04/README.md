@@ -1,6 +1,6 @@
 # Web documentation reconciliation — 2026-12-04
 
-Former root documents retained for selective reuse, including reconciled PT4 evidence and publication-control assets. Their relocation does not establish current page specifications or publication approval. The six root documents remain the active Home and master set. Original blobs are preserved at relocation; legacy links may require path reconciliation before reuse.
+Former root documents retained for selective reuse, including reconciled PT4 evidence and publication-control assets. Their relocation does not establish current page specifications or publication approval. The five root documents remain the active Home and master set. Original blobs are preserved at relocation; legacy links may require path reconciliation before reuse.
 
 | File | Source blob |
 |---|---|
