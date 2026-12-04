@@ -2,9 +2,9 @@
   "schema": "TGCV-CANONICAL-STATE-1",
   "status": "CURRENT",
   "current_versions": {
-    "rma": "v3.39",
-    "claim_matrix": "v1.48",
-    "rma_traceability": "v3.39",
+    "rma": "v3.40",
+    "claim_matrix": "v1.49",
+    "rma_traceability": "v3.40",
     "governance_operating_principles": "v0.1"
   },
   "pointers": {
@@ -25,7 +25,8 @@
     "rust_omega_primary_u_implementation_specification_review": "00_GOVERNANCE/architecture/TGCV_RUST_OMEGA_PRIMARY_U_IMPLEMENTATION_SPECIFICATION_REVIEW_v0.1.md",
     "rust_omega_primary_u_implementation_preflight_review": "00_GOVERNANCE/architecture/TGCV_RUST_OMEGA_PRIMARY_U_IMPLEMENTATION_PREFLIGHT_REVIEW_v0.1.md",
     "omega_primary_real_data_u_construction_execution_closure": "00_GOVERNANCE/architecture/TGCV_RUST_OMEGA_PRIMARY_U_REAL_DATA_CONSTRUCTION_EXECUTION_CLOSURE_001.md",
-    "c10_claim_level_consolidation": "00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md"
+    "c10_claim_level_consolidation": "00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md",
+    "c10_confirmatory_preservation": "00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md"
   },
   "architectural_transition": {
     "status": "OPEN_ARCHITECTURAL_TRANSITION_UNDER_EMPIRICAL_EVALUATION",

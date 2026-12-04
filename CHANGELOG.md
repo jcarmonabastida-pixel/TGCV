@@ -112,3 +112,6 @@
 
 ## 2026-12-04 — C10 consolidation
 Matrix v1.48, RMA and traceability v3.39; accepted bounded synthetic causal support. Core and other claims unchanged.
+
+## 2026-12-04 — C10-S dossier completion
+Matrix v1.49 and RMA/traceability v3.40; verified archive, no new claim-level changes.

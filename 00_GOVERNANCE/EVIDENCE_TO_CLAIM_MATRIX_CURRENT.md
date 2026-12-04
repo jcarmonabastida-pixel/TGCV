@@ -1,9 +1,9 @@
-# TGCV — Evidence-to-Claim Matrix — Current v1.48
+# TGCV — Evidence-to-Claim Matrix — Current v1.49
 
 **Status:** GOVERNANCE CONTROL ARTIFACT — CURRENT  
 **Date:** 2026-12-04  
-**Predecessor:** v1.47  
-**Incremental governance update:** C10-S Direct Z_T material evidence and explicitly approved C10 bounded synthetic causal claim consolidation; all prior evidence retained; other claims and Core unchanged.
+**Predecessor:** v1.48  
+**Incremental governance update:** Complete C10-S Direct Z_T material dossier and verified preservation; no claim-level or Core changes.
 
 ## Matrix preservation rule
 This matrix is cumulative. Every new version MUST preserve the full evidentiary content and schema of its predecessor and add, qualify, bound, supersede, or explicitly retire information. A version MUST NOT silently reduce the number of claim-matrix columns, remove material evidence descriptions, collapse evidence basis into summary-only fields, or replace detailed evidence records with a short status table.
@@ -1690,4 +1690,144 @@ H1 supported within favorable synthetic reference conditional on implemented ide
 This read-only inspection independently checks ZIP integrity, paired record equality, counts and reported identification flags, and recomputes cell/contrast estimates. It does not independently reconstruct potential outcomes, verify every seed commitment against source, or rederive the conditional concentration bound from implementation. World-specific diagnostics are retained in the evaluator artifact; detailed heterogeneity review remains pending. H3 controls are not scientific assignments. The earlier live log visibility anomaly resolved at completion; no evidence of missing records. Preserve artifact before expiry 2027-03-04. No automatic claim promotion or C10 closure. The accepted authorization is consumed and must not be reused.
 
 ### Claim propagation and accepted scope
-C10 claim-level consolidation accepted 2026-12-04 in `00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md` (936ec1d). H1 supported, H2 partial, H3 deterministic contract evidence only. Scientific opinion 59a7f6b adds seed inventory and conditional inference audit; acceptance 01a4d585. C10 PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT for V_CONT only; stipulated mechanism recovery, not material-system discovery. Predictive, empirical and generalization extensions OPEN. Historical limitations in the execution record are qualified by the subsequent scientific opinion; permanent ZIP preservation pending. No other claim upgrade or Core change.
+C10 claim-level consolidation accepted 2026-12-04 in `00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md` (936ec1d). H1 supported, H2 partial, H3 deterministic contract evidence only. Scientific opinion 59a7f6b adds seed inventory and conditional inference audit; acceptance 01a4d585. C10 PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT for V_CONT only; stipulated mechanism recovery, not material-system discovery. Predictive, empirical and generalization extensions OPEN. Historical limitations in the execution record are qualified by the subsequent scientific opinion; Permanent confirmatory archive verified PASS in run 47359640029; see `00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md` and release `c10s-direct-zt-confirmatory-evidence`. No other claim upgrade or Core change.
+
+### C10-S design, calibration and scientific opinion — cumulative dossier
+The following source excerpts retain historical dispositions at their respective stages. The accepted consolidation and verified preservation supersede earlier pending gates; calibration is not confirmatory evidence and is not pooled with confirmation.
+
+#### Frozen protocol and execution reconciliation
+# C10-S Direct Z_T — confirmatory protocol candidate
+**Status:** SCIENTIFIC DESIGN FROZEN / EXECUTION AUTHORIZATION NOT GRANTED
+**Date:** 2026-12-03
+
+## Scope and precedence
+DEC-C10-112 calibration is consumed; no historical assignment is reused. Preserve its §2 causal invariants and interpretation firewall. This candidate is separate from theta_A. C10 remains OPEN. C09 unchanged. The user authorized preparation, not scientific dispatch.
+
+## Scientific target
+Estimate the q_X-weighted direct-Z_T effect on V_CONT through the complete functional chain. Attribution to accessibility requires an effective accessibility contrast, common pre-Z conditions, no unresolved alternative pathways, valid interference and S3 measurement. Distinguish identified total assignment effect from accessibility attribution. Positive, negative, structurally null, uncertain and nonidentified are distinct dispositions. Synthetic results cannot establish material-system effects. H1: positive contribution in the specified favorable reference condition; H2: contribution differs across prespecified structural, trajectory and operational conditions; H3: attribution is blocked when exclusion/identification fails. H3 is a contract test, not a statistical discovery.
+
+## Candidate matrix
+P1 reference: favorable, limiting, adverse.
+P2 structural restriction: limiting only; P1-F serves as favorable reference.
+P3 alternative trajectories: favorable, limiting, adverse.
+P4 operational restriction: favorable, limiting.
+These are 9 approved candidate cells, not yet executable specifications. Freeze exact parameters and expected accessibility contrast before any execution; avoid choosing cells based on calibration outcomes. P3 requires explicit compatibility review; do not silently change the estimand, q_X support, Need_preZ census or cluster design. If incompatible, revise matrix by explicit decision. Controls: alternative causal path, D2 cointervention, unresolved interference, insufficient S3; require appropriate nonidentification or abstention, never zero imputation.
+
+## Candidate workload and precision
+N=744, 186 four-unit clusters, 20 independently seeded worlds per cell, 10 independent Bernoulli assignment draws per world; 1800 primary identities and exact clean replay, plus separately enumerated controls. New domain-separated seeds; no reuse. Counts are provisional, not a power calculation.
+Define the primary target as the equal-weight average of the finite prespecified bank of 20 world-specific q_X effects in each cell. Conditional on the frozen potential worlds and independent assignments, average HT estimates over 200 draws. The DEC112 conservative radius 0.3983233384 scales to approximately 0.02817 for a single cell under the same bounded independent-cluster assumptions and equal weights; this is conditional assignment uncertainty only, not between-world uncertainty or a guarantee of power. For simultaneous 95% coverage across 9 cells, a Bonferroni Hoeffding radius is approximately 0.0355784882 (verify exact formula and assumptions in implementation). Contrasts between cells need their own prespecified simultaneous bounds or conservative differences of cell intervals. Do not treat 200 assignments as independent worlds. Report world-specific effects and heterogeneity descriptively; no superpopulation inference without a separate defined world distribution and valid uncertainty method. No claim that the proposed bank represents real systems.
+User-approved 2026-12-03: no arbitrary practical equivalence margin. Use zero as directional boundary, not a practical relevance threshold. Positive/negative requires the simultaneous interval entirely above/below zero, conditional on identification. Otherwise direction is uncertain. Structural null is a separate evaluator-side property of a prespecified causal mechanism; an interval including zero is not proof of nullity or equivalence. Report magnitude and interval; no practical equivalence claim. Before freeze specify primary and secondary contrasts, familywise error policy, missingness disposition and exact classification rules. No post-outcome threshold selection. No automatic claim promotion. The favorable reference hypothesis must be distinguished from deterministic boundary tests whose outcome is built into the DGP.
+
+## Implementation and gates
+Reuse frozen candidate f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d contracts where compatible. First map profile parameters to actual causal inputs and verify common-arm invariants; inspect source and tests, then implement separately on research/c10-s-accessibility-value-prototype. Preserve truth/analyzer firewall, deterministic identity inventory, source closure, progress, checkpoints, resource limits and clean replay. Technical read-only preflight must not generate assignments or potential outcomes. No benchmark or calibration rerun. Pin exact candidate, workflow, plan, seed inventory and source hashes; obtain explicit approval and separate dispatch. GitHub Actions only for scientific execution, never main. Audit primary before replay and final evidence before scientific disposition. Resource budget must be justified for increased world construction; no assumed runtime from record count alone.
+
+## Open gates
+Exact profile mapping and compatibility; inferential family and contrast definitions; workload and resource justification; control inventory; implementation and read-only preflight; exact-candidate authorization. No scientific execution authorized.
+
+## Profile compatibility review (2026-12-03)
+Frozen scenario-grid source shows NO-REACH sets selection_probability_by_target to zero, not structural Reach. Treat it as a selection blockade; do not relabel it as structural evidence. P1 and P4 can reuse existing probability configurations; P2 requires an actual structural Reach restriction, P3 route alternatives require compatibility review before implementation. Preserve within-world arm invariants and recompute the full profile identity digest, not only trajectory/deployment configuration. No new outcomes or assignments authorized.
+
+## Approved candidate reduction (2026-12-03)
+User approved nine cells: P1-F/L/A, P2-L, P3-F/L/A, P4-F/L. P2-F duplicates the favorable reference; P5 is deferred because Need_preZ census changes have no established distinct V_CONT mechanism. Preserve all four controls. 180 worlds, 1800 primary and 1800 replay identities. This is design approval only, not freeze or dispatch authorization.
+
+## Candidate contrasts and technical audit
+Prespecified candidate contrasts: REFERENCE_ATTEMPT (P1-F minus P1-L), REFERENCE_ADVERSE (P1-F minus P1-A), STRUCTURAL_REACH (P1-F minus P2-L), ALTERNATIVE_EXECUTION (P3-F minus P3-L), ALTERNATIVE_ADVERSE (P3-F minus P3-A), OPERATIONAL_RESTRICTION (P4-F minus P4-L). These compare finite-bank cell means; do not interpret as isolated mechanism effects unless profile compatibility establishes the relevant invariants. Use conservative differences of simultaneous cell intervals. Candidate contrasts remain pending freeze.
+Technical workflow run 47198127523 at e4b9d91391ceacb82775bcb9b474bc9429b30ab4 completed successfully, including inventory sealing and artifact upload. This is technical validation only. Individual persisted records are checked against the phase package before replay and again at final comparison. Remaining gates include functional adapter validation, complete source closure, seed commitments, evaluator truth audit, resource limits, independent clean replay and explicit authorization. No scientific dispatch authorized.
+
+
+## Scientific design freeze — 2026-12-04
+User approved the separation of H3 deterministic contract controls from the nine-cell statistical inventory. Candidate source: 5c507418c56adacfa3590a0bf010babf341e17c0. The scientific design is frozen at N=744, 186 clusters, 20 worlds per cell, 10 assignments per world, 1800 primary and 1800 exact replay records. The nine cells and six contrasts above are prespecified. Earlier provisional design language is superseded by this section. No practical equivalence margin; simultaneous conditional assignment intervals and conservative contrast intervals; no superpopulation or material-system inference. Missing or nonidentified observations must not be imputed as zero.
+
+H3 controls are deterministic contract tests, not additional scientific assignments:
+- ALTERNATIVE_PATH: test_c10s_direct_zt_end_to_end.py::test_alternative_direct_trajectory_path_blocks_positive_attribution.
+- D2_COINTERVENTION: test_c10s_direct_zt_end_to_end.py::test_d2_cointervention_in_one_potential_blocks_attribution.
+- UNRESOLVED_INTERFERENCE: test_c10s_direct_zt_isolation_evidence.py::test_assignment_entrypoint_fails_before_first_draw_when_graph_is_unresolved.
+- INSUFFICIENT_S3: test_c10s_direct_zt_estimator.py::test_uncalibrated_missing_s3_forces_measurement_indeterminate.
+These controls do not establish identification of future scientific observations.
+
+Technical preflight 47234929868, artifact 15788316469, 73 tests passed; audit SHA256 791ec512e5e80ad57c872e40f78034d2e833fe0b83c5a18e74f7f2496d301e0c. User confirmed manual workflow availability. Proposed authorization remains NOT_GRANTED. Operational freeze is conditional on resolving worker consumption ownership: the current worker verifies authorization but does not bind the consumed marker to its owning run. No scientific dispatch until this gap is resolved and exact candidate pins refreshed. C10 remains OPEN.
+
+## Execution and acceptance reconciliation — 2026-12-04
+Historical pending gates above were superseded by candidate 9c17fcf, preflight 47238207344, accepted authorization ac0718f, successful run 47239499158, scientific acceptance 01a4d585 and claim consolidation 936ec1d. Authorization consumed; no new dispatch. C10 synthetic tier PASS; empirical/predictive extensions OPEN.
+
+#### Calibration results and preservation (DEC-C10-112 §§10–11)
+## 10. Execution audit and descriptive calibration results — 2026-12-03
+
+Execution PASS; authorization consumed, no further dispatch. Run [47157538554](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47157538554), attempt 1, exact authorized research candidate, completed success including primary, replay and artifact preservation. Artifact [15756979198](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47157538554/artifacts/15756979198), ZIP SHA-256 765ef3bad294190136ddbcbb9248501f0e265469eb33bd93f25c27cabd85ec5e, expires 2027-03-03. Independent read-only inspection of downloaded ZIP in isolated analysis environment verified ZIP digest, byte-identical primary/replay manifest, CSV and scenario JSON, and both result-file hashes against manifest. Primary: 6400 unique assignment IDs and seed commitments; replay identical. Budget ledger: 4412.375 of 21600 seconds. Independent recalculation from primary CSV of mean estimate, bias, MAE, RMSE, sign recovery and wrong-direction rate agrees with all 64 scenario summaries (maximum numerical difference 1.67e-16). No new experiment executed.
+
+Mean metrics across ten common scenarios (sign metrics restricted to nonzero truth):
+
+| N | Bias | MAE | RMSE | Sign recovery | Wrong direction |
+|---:|---:|---:|---:|---:|---:|
+|16|-0.008708|0.391792|0.512669|0.66000|0.30000|
+|64|0.002146|0.199958|0.249805|0.65500|0.34375|
+|256|0.004917|0.101245|0.127348|0.77125|0.22875|
+|744|0.000907|0.055435|0.069033|0.86625|0.13375|
+
+N=744 effect curve and controls, 100 assignments each:
+
+| Scenario | Truth | Mean estimate | Sign recovery |
+|---|---:|---:|---:|
+| Effect -0.167 | -0.166667 | -0.163799 | 1.00 |
+| Effect -0.111 | -0.113351 | -0.116102 | 0.97 |
+| Effect -0.056 | -0.052419 | -0.054453 | 0.81 |
+| Effect +0.000 | -0.002240 | 0.000439 | 0.50 |
+| Effect +0.056 | 0.051075 | 0.047984 | 0.79 |
+| Effect +0.111 | 0.113799 | 0.114767 | 0.88 |
+| Effect +0.167 | 0.166667 | 0.166039 | 0.98 |
+| Central reference | 0 | 0.006559 | N/A |
+| No attempt | 0 | -0.000968 | N/A |
+| Adverse controller | -0.166667 | -0.161201 | 1.00 |
+
+All 6400 records have ideal complete S3 point identification, zero abstentions, coverage true and intervals including zero. Nominal zero effect setting is not exact zero truth. Matched-scenario RMSE decreases 86.5%. Small mean bias does not establish unbiasedness across worlds. Assignment replicates are conditional on fixed synthetic worlds; replay adds no independent evidence. Hoeffding diagnostics are not acceptance gates. No post-outcome threshold adopted.
+
+Scientific consequence: favorable descriptive recovery of known synthetic direct-Z_T effects on V_CONT, including negative and null controls; weaker directional recovery near zero. Calibration only, non-confirmatory. C10 OPEN; C09 unchanged. Durable raw archive preservation beyond Actions retention and full independent checkpoint/seed-derivation provenance audit remain outstanding. Review confirmatory design/readiness separately before authorization. No new execution authorized.
+
+
+## 11. Final preservation and inventory reconciliation — 2026-12-03
+
+**Disposition: PASS — calibration execution and evidence closure complete.** Preservation run [47178763185](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47178763185), research commit 0407bd62c91b4589bcde005dd0128188beb600cd, completed success: archive digest, per-record seed derivation, 128 checkpoint hashes and identity bindings, budget ledger. Original archive and audit report preserved and downloaded back byte-identically in [dedicated release](https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-dec112-evidence). Archive SHA-256 765ef3bad294190136ddbcbb9248501f0e265469eb33bd93f25c27cabd85ec5e; audit JSON SHA-256 4dd05a61161e3d7e4bccc4761e6b82d3cdeda271c0c015af1a2383449e9919f6.
+
+Supplementary independent read-only analysis of original archive used frozen digest serialization (JSON sorted keys, compact separators, UTF-8, no NaN) on ordered primary CSV identity and seed-commitment lists. Both global digests and all eight population-specific digests match original pre-dispatch inventory exactly. Counts: N16 3400, N64 1000, N256 1000, N744 1000. Global identity digest 2fe31b42d0bd7662f3a2ce812d58fd4c858acaa34ecc043857f74710c8ad802b; global seed inventory digest 70c323361bd4584737787da027f78bc9947217868815b9031a18e748a8593363. This reconciles observed records against frozen inventory; it is not an independent reconstruction of synthetic worlds or potential outcomes. No new assignments or replay. Analysis used an isolated environment, not user's local machine.
+
+Scientific interpretation remains §10: descriptive synthetic calibration only; no accepted minimum relevant effect or confirmatory threshold, no general causal claim promotion. C10 OPEN, C09 unchanged. Next: review confirmatory design and identification/readiness requirements; no confirmatory execution authorized.
+
+#### Scientific opinion and limitations
+# C10-S Direct Z_T — scientific opinion 001
+2026-12-04 | Proposed scientific disposition; C10 OPEN pending governance review.
+Basis: frozen protocol, accepted authorization ac0718f, run 47239499158, artifact 15815775141, results af74fe3. No new experimental execution.
+
+## Independent read-only checks
+ZIP SHA256 d5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f; technical audit SHA256 1773949d55dfa58924656bfdad0bd35a8a1e5668e6e8dd28e081d7260fc54293. Recomputed HMAC-SHA256 domain-separated commitments from frozen inventory/provenance source: 180 WORLD, 1800 R_ASSIGN, 1800 S3; 3780 distinct commitments; canonical inventory digest 0c99d2f52e7fd375a8feec2d6dad95587fda26a31bac090ae8699d1548d0269c matches pins. Root and issuer commitments match. All 1800 primary identities, assignment commitments, evaluator parameterization hashes and individual/package records match; all 1800 replay records byte-identical. This verifies commitments, not independent regeneration of potential outcomes or S3 observations.
+
+## Conditional inference review
+Frozen estimator bounds each independent cluster HT contribution by [-2q_c,2q_c] for Bernoulli(0.5), bounded outcome [0,1], fixed q_X. Sum of squared widths =16 sum q_c^2. Statistical preflight computes effective cluster count 1/sum q_c^2 and radius sqrt(8 log(40)/C_eff). With 186 equal-mass clusters this is 0.3983233384. For 200 independent assignments conditional on fixed worlds, equal-weight mean and Bonferroni across nine cells: radius sqrt(8 log(360)/(186*200))=0.03557848821925653; conservative contrast radius twice this. Source aggregation implements this formula using actual per-draw radii. Coverage conditional on independent cluster assignments, interference isolation, fixed weights and ideal complete S3; not a world-superpopulation confidence interval. Raw cluster masses and potential outcomes are not retained in the compact artifact, so their realized validity relies on frozen runtime gates, not independent reconstruction.
+
+## World-level descriptive diagnostics
+Ranges of world means in effect units; sign recovery per assignment (excluding zero-truth worlds), RMSE against evaluator truth.
+| Cell | Min | Max | SD | Sign recovery | RMSE |
+|---|---:|---:|---:|---:|---:|
+| P1-F | .125269 | .235663 | .028547 | .975 | .083698 |
+| P1-L | -.038710 | .036559 | .021218 | NA | .068396 |
+| P1-A | -.211470 | -.129928 | .020442 | 1 | .057526 |
+| P2-L | -.027957 | .054839 | .023954 | NA | .075499 |
+| P3-F | .002688 | .137993 | .029322 | .86 | .078594 |
+| P3-L | -.029749 | .043996 | .018429 | .55 | .070282 |
+| P3-A | -.150179 | -.032079 | .026906 | .93 | .067378 |
+| P4-F | .022760 | .076792 | .016514 | .715 | .078445 |
+| P4-L | -.051792 | .044624 | .024968 | .526316 | .070842 |
+All 20 world means in each of five directionally resolved cells have matching direction. P1-F/A truth constant +/-1/6 by construction; P1-L/P2-L truth exactly zero. P3-F truth range .064068–.091398; P3-L .002240–.012545; P3-A -.104839–-.085125; P4-F .031362–.049283; P4-L 0–.007168 (one zero world). World means combine assignment noise and true heterogeneity; not independent inferential claims.
+
+## Opinion
+H1 supported in favorable reference synthetic bank (estimate .176013, simultaneous interval [.140434,.211591]); this is recovery of a stipulated mechanism, not discovery of an unknown material-system law. H2 partially supported: five of six prespecified contrasts directional, operational restriction inconclusive; alternative execution lower bound .000572 is marginal. Cross-profile contrasts are not automatically isolated mechanism effects. H3 supported as deterministic contract behavior only, not a statistical discovery. Positive and adverse effects on V_CONT demonstrate conditional contribution within the implemented synthetic chain, not a general guarantee of Value. Null truth and uncertain statistical direction are distinct. No practical equivalence, superpopulation, external validity or claim promotion. Recommend acceptance of this confirmatory evidence within its bounded scope; no rerun required for this opinion. C10 remains OPEN; separate governance disposition required. Preserve original ZIP before expiry; permanent archive not yet verified. No changes to accepted authorization or frozen candidate.
+
+#### Verified permanent preservation
+# C10-S Direct Z_T — permanent evidence preservation
+
+Date: 2026-12-04
+Status: PASS — original confirmatory archive preserved and verified
+
+Preservation run 47359640029, job 145133418443, workflow commit b0919caedabe22b420d308842a6b84abd8b47575. Original scientific run 47239499158, artifact 15815775141, candidate 9c17fcf6b45102764e83d64aa357b1bb43c9c947. SHA256 d5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f. All 3606 files passed ZIP integrity; 1800 unique primary identities and byte-identical paired replay records; evaluator equality; all primary identification and measurement flags true. Release https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-confirmatory-evidence contains confirmatory.zip and preservation-audit.json; both downloaded and compared byte-identically by successful job. No new scientific execution. This resolves the archive preservation pending item in accepted consolidation 936ec1d; scientific limitations remain unchanged. Four secondary push workflow failures with zero jobs remain separately undiagnosed; no effect on verified archive asserted.
+
+#### Final claim routing
+C10 only: PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT for the specified V_CONT causal-generation component. No new claim promotion; C09 and all other claim statuses unchanged. Empirical, predictive and generalization extensions remain open. No new execution.
