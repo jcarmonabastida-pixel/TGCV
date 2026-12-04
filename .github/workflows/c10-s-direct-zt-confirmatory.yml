@@ -1,0 +1,62 @@
+name: C10-S Direct ZT confirmatory
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_confirmatory:
+        description: Explicit authorization to execute the accepted confirmatory decision
+        type: boolean
+        required: true
+        default: false
+      expected_source_commit:
+        description: Exact frozen research commit
+        type: string
+        required: true
+      decision_sha256:
+        description: Exact accepted decision digest
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: c10s-direct-zt-confirmatory
+  cancel-in-progress: false
+jobs:
+  confirmatory:
+    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype' && inputs.confirm_confirmatory == true && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Execute only against accepted canonical decision
+        working-directory: 03_EXPERIMENTS/C10-S/harness
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -B - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          from c10s_direct_zt_confirmatory_authorization import DECISION_PATH
+          from c10s_direct_zt_confirmatory_entry import run_confirmatory
+          subprocess.run(["git","fetch","--no-tags","https://github.com/jcarmonabastida-pixel/TGCV.git","refs/heads/main"],check=True)
+          d=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+DECISION_PATH]))
+          if d.get("status")!="ACCEPTED":
+              raise PermissionError("No accepted decision")
+          provenance={**d["pins"],"audit_sha256":d["audit_sha256"]}
+          digest=run_confirmatory(Path(os.environ["RUNNER_TEMP"])/"confirmatory",
+              bytes.fromhex(d["root_seed_hex"]),bytes.fromhex(d["issuer_key_hex"]),
+              provenance,d["maximum_wall_seconds"])
+          print("Exact replay digest:",digest)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: confirmatory-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/confirmatory/
+          if-no-files-found: warn
