@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.54  
+**Version:** 3.55  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -809,3 +809,10 @@ El usuario aprueba consolidar el umbral de 40rem (640 px con tamaño inicial hab
 
 ### v3.54 — 2026-12-04
 - Consolida aprobación visual responsive y cierre de revisión de composición.
+
+## 27.39 Revisión automatizada de la Home (2026-12-04)
+
+El usuario aprueba registrar el cierre de la revisión automatizada de la implementación local actual. Resultados comunicados de Lighthouse: 100/100 en rendimiento, accesibilidad, buenas prácticas y SEO, tanto en escritorio como en la última prueba móvil. Correcciones realizadas: región semántica main, metadescripción y nombre accesible de la identidad TGCV. Se posponen optimizaciones menores de imágenes y CSS. No se declara conformidad WCAG 2.2 AA: quedan comprobaciones manuales de teclado, foco, menús, contraste, ampliación y reflujo. Los destinos definitivos, demostrador y condiciones de publicación quedan pendientes de validación. No se requieren cambios estéticos adicionales por esta revisión.
+
+### v3.55 — 2026-12-04
+- Registra resultados comunicados de Lighthouse y alcance limitado del cierre automatizado; mantiene revisión manual pendiente.
