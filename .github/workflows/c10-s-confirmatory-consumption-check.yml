@@ -1,0 +1,55 @@
+name: C10-S technical consumption protection
+on:
+  push:
+    branches:
+      - research/c10-s-accessibility-value-prototype
+    paths:
+      - '.github/workflows/c10-s-confirmatory-consumption-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  protection:
+    if: github.ref == 'refs/heads/research/c10-s-accessibility-value-prototype'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Test permanent technical-only marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          repo=os.environ["GITHUB_REPOSITORY"]
+          sha=os.environ["GITHUB_SHA"]
+          tag="c10s-confirmatory-consumed-technical-fixture-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
+          base="https://api.github.com/repos/"+repo
+          def call(method,path,data=None):
+              req=urllib.request.Request(base+path,method=method,
+                  data=None if data is None else json.dumps(data).encode(),
+                  headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],
+                           "Accept":"application/vnd.github+json","Content-Type":"application/json"})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as r:
+                      return r.status,json.loads(r.read() or b"null")
+              except urllib.error.HTTPError as e:
+                  return e.code,json.loads(e.read())
+          ref="refs/tags/"+tag
+          payload={"ref":ref,"sha":sha}
+          status,body=call("POST","/git/refs",payload)
+          assert status==201,(status,body)
+          print("CREATE PASS",ref)
+          status,body=call("POST","/git/refs",payload)
+          assert status==422,(status,body)
+          print("DUPLICATE PASS",status)
+          status,commit=call("GET","/git/commits/"+sha)
+          assert status==200 and commit["parents"]
+          parent=commit["parents"][0]["sha"]
+          for method,data in [("PATCH",{"sha":parent,"force":True}),("DELETE",None)]:
+              status,body=call(method,"/git/refs/tags/"+tag,data)
+              assert status in (403,422) and "rule" in json.dumps(body).lower(),(status,body)
+              print(method,"PROTECTION PASS",status,body)
+          status,body=call("GET","/git/ref/tags/"+tag)
+          assert status==200 and body["object"]["sha"]==sha
+          print("FINAL REF INTEGRITY PASS")
+          PY
