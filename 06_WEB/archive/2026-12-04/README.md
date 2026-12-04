@@ -29,3 +29,13 @@ Former root documents retained for selective reuse, including reconciled PT4 evi
 | [TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_EXPERIENCE_v0.1.md](TGCV_WEB_TRANSFORMATIONAL_INTELLIGENCE_EXPERIENCE_v0.1.md) | dc3ac8627294b0fca3d970b3610e941b55a5e290 |
 | [TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md](TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md) | 3aebab1454116e97fd7a65558746a3c0f95e8003 |
 | [TGCV_WEB_VALUE_CONSTRUCTION_EXPERIENCE_v0.1.md](TGCV_WEB_VALUE_CONSTRUCTION_EXPERIENCE_v0.1.md) | 1787dd1649436c649699d9680d5cec9301944495 |
+
+## Post-relocation link repair
+
+Original hashes above remain provenance. Commit 738fa62 repaired evidence link destinations only; exact transformation and destination existence verified.
+
+| Document | Current blob | Verified evidence links |
+|---|---|---:|
+| RESEARCH_COPY | 3bf31d9dd3a2f167fb55b674c3973714ee372c42 | 12 |
+| RESEARCH_EXPERIENCE | 8a468a003120cd896116ba9ede2d4269269d179b | 6 |
+| EVIDENCE_PORTFOLIO | 33f3eba1ea046804ec312316f0c3ea3fd28ff51f | 8 |
