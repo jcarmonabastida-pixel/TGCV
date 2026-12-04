@@ -55,7 +55,21 @@ jobs:
           assert all(a != b and a in {c.cell_id for c in CELLS} and b in {c.cell_id for c in CELLS} for _,a,b in CONTRASTS)
           files = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(".").glob("*.py"))}
           report = {"scope":"TECHNICAL_ONLY_NOT_AUTHORIZED","commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"inventory":inventory,"controls":CONTROLS,"contrasts":CONTRASTS,"conditional_radius":conditional_radius(),"harness_files":files}
-          Path("technical-candidate-audit.json").write_text(json.dumps(report,sort_keys=True,indent=2))
+          from c10s_direct_zt_confirmatory_provenance import source_closure, seed_inventory
+          import secrets
+          root,issuer=secrets.token_bytes(32),secrets.token_bytes(32)
+          pins={**source_closure(Path.cwd()),**seed_inventory(root),
+                "issuer_key_commitment_sha256":hashlib.sha256(issuer).hexdigest()}
+          report["pins"]=pins
+          report["root_seed_hex"]=root.hex()
+          report["issuer_key_hex"]=issuer.hex()
+          report["maximum_wall_seconds"]=21600
+          raw=json.dumps(report,sort_keys=True,indent=2).encode()
+          Path("technical-candidate-audit.json").write_bytes(raw)
+          print("FINAL PREFLIGHT PINS",json.dumps(pins,sort_keys=True))
+          print("AUDIT SHA256",hashlib.sha256(raw).hexdigest())
+          print("ROOT SEED",root.hex())
+          print("ISSUER KEY",issuer.hex())
           PY
       - uses: actions/upload-artifact@v4
         with:
