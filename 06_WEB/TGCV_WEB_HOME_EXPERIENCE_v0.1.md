@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.48  
+**Version:** 3.49  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -765,3 +765,10 @@ Tras revisar capturas de escritorio y móvil, el usuario aprueba el resultado fi
 
 ### v3.48 — 2026-12-04
 - Consolida el diseño final aprobado de Ámbitos para descubrir oportunidades tras revisión de escritorio y móvil.
+
+## 27.33 Refinamiento de Descubre TGCV (2026-12-04)
+
+Tras revisar capturas de escritorio y móvil, el usuario aprueba conservar la composición editorial 3+2 en escritorio y una columna en móvil, alineación izquierda, fondo general claro, títulos en grafito, tamaños y pesos tipográficos, distribución de textos, separación entre bloques y enlaces textuales subrayados en azul petróleo. Aplicar #59636B a las descripciones y reducir ligeramente el espacio entre descripción y enlace, especialmente en móvil, conservando el área interactiva y la alineación por fila. No añadir tarjetas, botones, iconos, ilustraciones ni separadores. Mantener copy y destinos previstos sin cambios. Ajustes pendientes de comprobación visual local; revisión transversal de accesibilidad, contraste, tablet y destinos reales pendiente.
+
+### v3.49 — 2026-12-04
+- Registra los dos ajustes aprobados para el refinamiento de Descubre TGCV.
