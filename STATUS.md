@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-04  
 **Governance state:** CURRENT — VSL-KGFS-02 formally closed as `COMPATIBILITY_NOT_ESTABLISHED`; no claim-level status was upgraded. TI-001 V012_NEXT2 is closed as bounded non-confirmatory primary inferential evidence with a documented secondary MI traceability limitation. No claim-level status, TGCV Core element, or falsification criterion was modified. The independent cross-domain accessibility → execution → outcome/value map remains registered as an independent analytical synthesis.  
-**Current RMA:** `00_GOVERNANCE/rma/TGCV_RMA_current.md` → v3.42  
+**Current RMA:** `00_GOVERNANCE/rma/TGCV_RMA_current.md` → v3.43  
 **Current Evidence→Claim Matrix:** `00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md` → v1.51  
 **Independent analytical synthesis:** `00_GOVERNANCE/SIP/TGCV_CROSS_DOMAIN_END_TO_END_ACCESSIBILITY_OUTCOME_VALUE_MAP_001.md`
 **Map evaluation:** `00_GOVERNANCE/SIP/TGCV_CROSS_DOMAIN_MAP_EVALUATION_AND_PERSISTENCE_DECISION_001.md`
@@ -32,7 +32,7 @@
 
 ## Governance integrity
 - Canonical maintenance reconciliation (2026-11-06): RMA v3.38 corrects the stale v1.44 current-matrix declarations inherited from v3.37; traceability v3.38 restores the omitted historical RMA-v3.36 and MT5-DTS-RECONSTRUCTION rows, preserves the original Matrix v1.43 dependency, and is byte-identical to its versioned artifact. It resolves current Matrix v1.47. This is documentation/pointer maintenance only; no scientific state, claim status/level, Core element or authorization changes.
-- Canonical current versions: RMA `v3.42`, Evidence→Claim Matrix `v1.51`, RMA traceability `v3.42`, governance operating principles `v0.1`.
+- Canonical current versions: RMA `v3.43`, Evidence→Claim Matrix `v1.51`, RMA traceability `v3.43`, governance operating principles `v0.1`.
 - `EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md` is the stable alias of complete Matrix v1.51 and has the corresponding immutable versioned artifact.
 - Historical matrix versions remain immutable; v1.13 is preserved unchanged; v1.46 remains preserved as the predecessor of historical v1.47.
 - The canonical chain remains: `CANONICAL_STATE → RMA → Evidence→Claim Matrix → RMA traceability → STATUS → validator`.
@@ -51,4 +51,4 @@
 - Claim statuses, TGCV Core and RMA unchanged.
 
 ## C10 consolidation — 2026-12-04
-C10 PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT, explicitly accepted at 936ec1d. V_CONT only; empirical, predictive and generalization extensions OPEN. C09 and Core unchanged. Permanent confirmatory archive verified PASS in run 47359640029; see `00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md` and release `c10s-direct-zt-confirmatory-evidence`. Next operation: PT2 key TGCV asset inventory and scientific update, after governance validation. No new experimental dispatch.
+C10 PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT, explicitly accepted at 936ec1d. V_CONT only; empirical, predictive and generalization extensions OPEN. C09 and Core unchanged. Permanent confirmatory archive verified PASS in run 47359640029; see `00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md` and release `c10s-direct-zt-confirmatory-evidence`. Next operation: PT3 book propagation after PT2 reconciliation governance validation. No new experimental dispatch.
