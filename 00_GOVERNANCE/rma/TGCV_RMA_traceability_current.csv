@@ -12,8 +12,8 @@ RMA-v3.34,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.34.md,RMA-c
 RMA-v3.35,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.35.md,RMA-current,Historical operative RMA preserved immutable
 RMA-v3.36,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.36.md,RMA-current,Historical operative RMA preserved immutable
 RMA-v3.37,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.37.md,RMA-current,Historical operative RMA preserved immutable; superseded as current pointer by v3.38
-RMA-v3.38,governance_master,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_v3.38.md,RMA-current,Current operative RMA; governance-maintenance alignment to current Evidence→Claim Matrix v1.47; no scientific state change
-RMA-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_current.md,RMA-v3.38,Points to TGCV_RMA_v3.38.md
+RMA-v3.38,governance_master,HISTORICAL,00_GOVERNANCE/rma/TGCV_RMA_v3.38.md,RMA-current,Current operative RMA; governance-maintenance alignment to current Evidence→Claim Matrix v1.47; no scientific state change
+RMA-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_current.md,RMA-v3.39,Points to TGCV_RMA_v3.39.md
 CLAIM-MATRIX-v0.8,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v0.8.md,,Historical matrix preserved immutable
 CLAIM-MATRIX-v0.9,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v0.9.md,,Historical matrix preserved immutable
 CLAIM-MATRIX-v1.0,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.0.md,,Historical matrix preserved immutable
@@ -28,8 +28,8 @@ CLAIM-MATRIX-v1.21,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_
 CLAIM-MATRIX-v1.22,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.22.md,RMA-v3.35,Historical cumulative matrix preserved immutable
 CLAIM-MATRIX-v1.43,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.43.md,RMA-v3.36,Historical cumulative matrix preserved immutable; predecessor of v1.44
 CLAIM-MATRIX-v1.44,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.44.md,RMA-v3.37,Historical cumulative matrix; MT5 Dynamic Transformation Space propagation recorded; no claim-status upgrade
-CLAIM-MATRIX-v1.47,claim_control_versioned,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.47.md,RMA-v3.38,Current cumulative matrix; v1.47 structural reorganization only; scientific evidence and claim statuses unchanged
-CLAIM-MATRIX,current_claim_control,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md,CLAIM-MATRIX-v1.47,Current matrix alias resolves to complete v1.47; not a simplified derivative
+CLAIM-MATRIX-v1.47,claim_control_versioned,HISTORICAL,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.47.md,RMA-v3.38,Current cumulative matrix; v1.47 structural reorganization only; scientific evidence and claim statuses unchanged
+CLAIM-MATRIX,current_claim_control,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md,CLAIM-MATRIX-v1.48,Complete current matrix
 ARM-v0.1,external_asset,HISTORICAL,05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.1.md,ARM-current,Historical ARM state preserved immutable
 ARM-v0.2,external_asset,CURRENT,05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.2.md,RMA-current,Current controlled ARM; architectural reconciliation only; Core and C01-C16 unchanged
 ARM-current,pointer,CURRENT,05_ASSETS/ARM/README.md,ARM-v0.2,Current ARM pointer; RII follows as current controlled external asset
@@ -81,5 +81,8 @@ KGFS-D5A,scientific_evidence,CLOSED-D5A-IDENTIFIED-CONTRIBUTION,00_GOVERNANCE/SI
 KGFS-TRAJECTORY-AUDIT,scientific_evidence,CLOSED-74-OF-74-REPRODUCIBILITY-PASS,00_GOVERNANCE/SIP/TGCV_C09_KGFS_TRAJECTORY_VARIABLE_AUDIT_001.md,KGFS-D5A,Exact variable-level reproducibility audit; 74/74 files verified; technical audit did not itself upgrade claim
 MT5-DTS-RECONSTRUCTION,scientific_evidence,CLOSED-BOUNDED-PARTIAL,00_GOVERNANCE/SIP/TGCV_MT5_DYNAMIC_TRANSFORMATION_SPACE_RECONSTRUCTION_RESULT_001.md,RMA-v3.37,MT5 bounded partial Dynamic Transformation Space reconstruction; qualifies C02/C07/C08/C16 without claim upgrade
 D-OPS-003-R002,governance_conformance,CLOSED-PASS,00_GOVERNANCE/results/D-OPS_PACKAGE_003R002_FINAL_CLOSURE_AUDIT_001.md,RMA-current,Governed D-OPS-003 R002 conformance closure; 5/5 frozen cases PASS; execution result preserved at 00_GOVERNANCE/results/D-OPS_PACKAGE_003R002_EXECUTION_RESULT_001.json; no TGCV claim upgrade or causal/value inference
-TRACEABILITY-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_traceability_current.csv,RMA-current,Current traceability pointer for RMA v3.38; canonical matrix v1.47 alignment recorded; no scientific state change
+TRACEABILITY-current,pointer,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_traceability_current.csv,RMA-current,Current traceability v3.39
 ARCH-TRANS-001,governance_architectural_transition,CURRENT,00_GOVERNANCE/architecture/TGCV_ARCHITECTURAL_TRANSITION_REGISTER_v0.1.md,RMA-current,Explicit transition layer; inherited Core and Matrix remain unchanged; no experiment authorization or claim upgrade
+RMA-v3.39,governance_master,CURRENT,00_GOVERNANCE/rma/TGCV_RMA_v3.39.md,RMA-current,Accepted bounded C10 consolidation
+CLAIM-MATRIX-v1.48,claim_control_versioned,CURRENT,00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.48.md,RMA-v3.39,Cumulative C10-S evidence and approved claim consolidation
+C10-CLAIM-LEVEL-CONSOLIDATION,scientific_evidence,ACCEPTED,00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md,CLAIM-MATRIX-v1.48,Bounded synthetic causal support only

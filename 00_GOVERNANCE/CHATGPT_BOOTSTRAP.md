@@ -34,8 +34,8 @@ This bootstrap is an index and session-entry protocol. It does **not** replace a
 
 The bootstrap must obtain the live values below from the authoritative artifacts at session start; they are recorded here only as routing labels and must not override those artifacts.
 
-- Current scientific priority: `C10 — causal ΔT_acc → ΔV`
-- Current general next operation: recover and consolidate the canonical C10 methodological state before any new empirical execution or dataset search.
+- Current scientific priority: C10 empirical/predictive extensions after bounded synthetic causal consolidation
+- Current general next operation: preserve confirmatory artifact and verify C10 canonical propagation before any new empirical execution or dataset search.
 - General C10 execution authorization: none is implied by this routing statement.
 - **Specific C10-S Direct Z_T calibration status:** DEC-C10-109 and DEC-C10-111 consumed by cancelled runs; all historical partial records excluded. DEC-C10-112 consumed by successful run `47157538554` on exact candidate `f4628e2542cfdfbe6be6396cf74a6e35f7cd2e2d`: 6,400 primary records and exact clean replay, independent archive/hash and descriptive metric verification PASS. See DEC-C10-112 §10 for results and limitations. Permanent evidence release `c10s-direct-zt-dec112-evidence`; preservation audit run `47178763185` PASS; ordered global and population-specific identity/seed inventory reconciliation PASS. Calibration evidence closure complete (DEC-C10-112 §11). Next operation: review confirmatory design and identification/readiness requirements without new scientific execution. C10 OPEN, C09 unchanged. No further dispatch under DEC-C10-112.
 - **Specific governed exception — C10-S theta_A bounded synthetic continuation:** the accepted decision `00_GOVERNANCE/decisions/DEC-C10-S-THETAA-EXEC-001.md` explicitly authorizes only the 6,650 pending identities of the frozen 10,000-assignment bank, subject to all operational preconditions in its §5, final read-only pre-dispatch audit PASS, and the explicit `confirm_scientific_execution=true` workflow-dispatch input in its §6. The 3,350 historical committed records must remain immutable and must never be rerun. Supplemental identity and authorization-reconciliation records qualify, but do not broaden, that authorization. This exception does not authorize any other C10 execution, material-system work, or a general `ΔT_acc → ΔV` claim.
@@ -58,3 +58,6 @@ This file is intentionally small. It should remain stable and operational. Dynam
 **IGRT status:** `NOT_ESTABLISHED / NOT_REQUIRED_BY_CURRENT_CANONICAL_SCHEMA`.
 
 **Bootstrap command:** `Carga TGCV`
+
+## C10 current disposition (2026-12-04)
+Accepted consolidation 936ec1d supersedes earlier C10 OPEN routing for the synthetic tier only. C10 PASS — BOUNDED SYNTHETIC CAUSAL SUPPORT. No new execution authorized.

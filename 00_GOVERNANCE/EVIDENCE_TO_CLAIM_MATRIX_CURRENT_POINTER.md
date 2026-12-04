@@ -2,10 +2,10 @@
 
 **Status:** CURRENT CONTROL POINTER  
 **Current matrix:** `00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md`  
-**Current version:** v1.47  
-**Versioned artifact:** `00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.47.md`  
-**Predecessor:** v1.46  
-**Established:** 2026-10-08
+**Current version:** v1.48  
+**Versioned artifact:** `00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.48.md`  
+**Predecessor:** v1.47  
+**Established:** 2026-12-04
 
 v1.40 cumulatively preserves v1.39 and incorporates the closed TI-001 V012 NEXT2 direct primary contrast as bounded material evidence, with the secondary MI traceability limitation explicitly recorded. NEXT2 routes primarily to C16 as a bounded non-confirmatory mechanism qualification. No claim-level status or level changes and no TGCV Core modification is introduced.
 
@@ -26,3 +26,5 @@ v1.46 corrects the v1.45 propagation/naming omissions. It explicitly names the c
 
 
 v1.47 preserves the complete evidentiary content and claim matrix of v1.46; this increment is a structural reorganization only. The versioned artifact and stable current alias are byte-for-byte identical. No scientific content, claim status/level or TGCV Core element changes.
+
+v1.48 adds accepted C10-S material evidence and bounded synthetic causal claim consolidation; all other claim levels and Core unchanged.

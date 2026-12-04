@@ -48,3 +48,6 @@ H3 controls are deterministic contract tests, not additional scientific assignme
 These controls do not establish identification of future scientific observations.
 
 Technical preflight 47234929868, artifact 15788316469, 73 tests passed; audit SHA256 791ec512e5e80ad57c872e40f78034d2e833fe0b83c5a18e74f7f2496d301e0c. User confirmed manual workflow availability. Proposed authorization remains NOT_GRANTED. Operational freeze is conditional on resolving worker consumption ownership: the current worker verifies authorization but does not bind the consumed marker to its owning run. No scientific dispatch until this gap is resolved and exact candidate pins refreshed. C10 remains OPEN.
+
+## Execution and acceptance reconciliation — 2026-12-04
+Historical pending gates above were superseded by candidate 9c17fcf, preflight 47238207344, accepted authorization ac0718f, successful run 47239499158, scientific acceptance 01a4d585 and claim consolidation 936ec1d. Authorization consumed; no new dispatch. C10 synthetic tier PASS; empirical/predictive extensions OPEN.
