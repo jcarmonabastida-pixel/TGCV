@@ -1,7 +1,7 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.47  
+**Version:** 3.48  
 **Date:** 2026-12-03  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
@@ -758,3 +758,10 @@ El usuario aprueba conservar la composición editorial 3+2 centrada en escritori
 
 ### v3.47 — 2026-12-04
 - Registra criterios aprobados de refinamiento de Ámbitos para descubrir oportunidades, pendientes de comprobación visual.
+
+## 27.32 Cierre del refinamiento visual de Ámbitos para descubrir oportunidades (2026-12-04)
+
+Tras revisar capturas de escritorio y móvil, el usuario aprueba el resultado final del refinamiento local. Consolidar composición 3+2 centrada en escritorio y una columna en móvil, alineación izquierda, fondo general claro, copy íntegro y ausencia de tarjetas, iconos e ilustraciones. Líneas superiores azul petróleo de 2.5rem de ancho y 2px de grosor en escritorio; conservar separadores grises completos en móvil. Introducción, descripciones y nota en #59636B con text-wrap: pretty; introducción y nota con max-width: 52rem; descripciones width: 100% y max-width: none. Títulos con min-height: 2.6em en el breakpoint min-width: 48.01rem para alinear las descripciones por fila, sin imponer esa altura en móvil. Se descarta text-wrap: balance en esta sección por estrechar visualmente los bloques. Nota final discreta. No modificar copy para forzar saltos de línea ni presentar ámbitos como aplicaciones validadas. Refinamiento cerrado en las dimensiones revisadas; quedan pendientes revisión transversal de accesibilidad, contraste y tablet, y condiciones de publicación. La implementación sigue local; no se presume incorporada al repositorio remoto. Continuar con Descubre TGCV.
+
+### v3.48 — 2026-12-04
+- Consolida el diseño final aprobado de Ámbitos para descubrir oportunidades tras revisión de escritorio y móvil.
