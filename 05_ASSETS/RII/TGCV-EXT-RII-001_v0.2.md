@@ -186,7 +186,7 @@ These are internal programme routing levels, not external standards or certifica
 
 The TGCV programme remains primarily research-bound with exploratory transfer activity. Existing bounded structural, methodological and causal evidence can inform application hypotheses, but no current result authorizes an industrial solution, superiority claim, production deployment, financial/value claim or Class-I industrial admission.
 
-The existing MOI v0.1 is the next PT2 maintenance asset. No R2–R5 progression or Class-I admission is granted by this update. Bounded results may inform R1 evidence dossiers, subject to case-specific review; no application routing is promoted automatically. Future transfer requires separate controlled decisions.
+The current MOI is resolved through the asset registry. No R2–R5 progression or Class-I admission is granted by this update. Bounded results may inform R1 evidence dossiers, subject to case-specific review; no application routing is promoted automatically. Future transfer requires separate controlled decisions.
 
 ## 12. Claim boundary
 
@@ -200,4 +200,4 @@ RII v0.2 must not be interpreted as evidence that:
 - any industrial use case has been scientifically validated;
 - any current readiness level constitutes an external certification.
 
-RII v0.1 and historical RII material remain immutable and is not silently promoted as current evidence.
+RII v0.1 and historical RII material remain immutable and are not silently promoted as current evidence.

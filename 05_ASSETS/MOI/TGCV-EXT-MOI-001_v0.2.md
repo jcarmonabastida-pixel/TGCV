@@ -138,4 +138,6 @@ No standing industrial authorization is created by this asset.
 
 ## 8. Governance disposition
 
-MOI v0.2 is a **controlled opportunity-discovery map**. The bounded construction retained four entries: two evidence-bounded opportunity routes and two explicit holds. No new empirical execution, industrial dataset, utility measurement or scientific test was introduced by this asset. MOI v0.1 and historical/preparatory opportunity material remain immutable and is not silently promoted.
+MOI v0.2 is a **controlled opportunity-discovery map**. The bounded construction retained four entries: two evidence-bounded opportunity routes and two explicit holds. No new empirical execution, industrial dataset, utility measurement or scientific test was introduced by this asset. MOI v0.1 and historical/preparatory opportunity material remain immutable and are not silently promoted.
+
+The eight-entry historical discovery register and closure v0.1 remain preserved separately from the current four-entry substantive map; no automatic identifier crosswalk or new admission is implied.

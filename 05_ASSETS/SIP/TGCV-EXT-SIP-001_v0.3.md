@@ -6,7 +6,7 @@
 **Predecesor:** v0.2 sustantiva, conservada sin cambios en `TGCV-EXT-SIP-001_v0.1.md` (nombre histórico discrepante).  
 **Fecha:** 2026-12-04  
 **Asset ID:** TGCV-EXT-SIP-001  
-**Base canónica:** RMA v3.42 + Evidence→Claim Matrix v1.51 + TCP v0.5 + Vision Paper v0.4 + Research Prospectus v0.3 + ARM v0.3 + RII v0.1 + MOI v0.1
+**Base canónica:** RMA v3.42 + Evidence→Claim Matrix v1.51 + TCP v0.5 + Vision Paper v0.4 + Research Prospectus v0.3 + ARM v0.3 + RII y MOI vigentes (registro de activos)
 
 ## 1. Propósito
 
@@ -264,7 +264,7 @@ Toda nueva operación requiere consultar `CANONICAL_STATE`, Scientific Asset Reg
 
 ## 17. Próximos pasos y prioridades
 
-Prioridad documental inmediata: completar PT2 (RII, MOI y reconciliación transversal), PT3 (libro TRANSFORMATIONAL VALUE) y PT4 (contenidos históricos web). PT3/PT4 deben corregir estados causales obsoletos e incorporar C10-S como caso destacado junto a los demás, con diseño, resultados, contribución y límites. Véase [registro de continuidad](../../00_GOVERNANCE/PT2_PT4_SCIENTIFIC_PROPAGATION.md).
+Prioridad documental inmediata: completar PT3 (libro TRANSFORMATIONAL VALUE) y PT4 (contenidos históricos web). PT3/PT4 deben corregir estados causales obsoletos e incorporar C10-S como caso destacado junto a los demás, con diseño, resultados, contribución y límites. Véase [registro de continuidad](../../00_GOVERNANCE/PT2_PT4_SCIENTIFIC_PROPAGATION.md).
 
 Prioridades científicas de RMA v3.42: extensiones empírica y predictiva de C10, replicación independiente y generalidad, C11 transversalidad, C12 superioridad explicativa y C13 originalidad/absorción. La línea arquitectónica mantiene U_T de Rust Omega congelado para la siguiente derivación gobernada separada; CANONICAL_STATE registra transición abierta, ningún objeto B cualificado y autorización NONE. No se establece aquí un orden nuevo de ejecución ni se presume cierre de Gate A–F. No se reabre C10-S.
 
@@ -274,4 +274,4 @@ Este SIP no establece universalidad, causalidad general, causalidad empírica so
 
 ## 19. Estado
 
-**CURRENT / CONTROLLED — v0.3.** La versión sustantiva v0.2 permanece íntegra en el archivo histórico denominado v0.1; la v0.1 original permanece en el commit f147b94c15ccea98f6306c75d708d54f49a4e3dd referenciado por el predecesor. Se corrige el puntero vigente sin renombrar ni sobrescribir el histórico. RII y MOI siguen en v0.1 hasta su actualización PT2. El SIP no autoriza ejecución ni modifica el Core o los claims.
+**CURRENT / CONTROLLED — v0.3.** La versión sustantiva v0.2 permanece íntegra en el archivo histórico denominado v0.1; la v0.1 original permanece en el commit f147b94c15ccea98f6306c75d708d54f49a4e3dd referenciado por el predecesor. Se corrige el puntero vigente sin renombrar ni sobrescribir el histórico. RII y MOI se resuelven mediante el registro vigente. El SIP no autoriza ejecución ni modifica el Core o los claims.

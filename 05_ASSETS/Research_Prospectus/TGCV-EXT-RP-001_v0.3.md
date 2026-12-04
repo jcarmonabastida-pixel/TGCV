@@ -147,7 +147,7 @@ Toda futura operación metodológica o experimental requiere su propio diseño, 
 
 El programa puede alimentar rutas académicas, doctorales, de investigación industrial, demostradores controlados y futuras hipótesis de aplicación. La transferencia no se considera evidencia científica ni validación industrial.
 
-Las oportunidades industriales actuales permanecen en el nivel definido por el MOI v0.1 y el RII v0.1: hipótesis y rutas de descubrimiento sujetas a evidencia adicional. El prospecto no atribuye beneficios a organizaciones concretas ni establece utilidad general, superioridad, causalidad industrial o valor financiero. Los respaldos causales científicos acotados no se trasladan automáticamente a aplicaciones.
+Las oportunidades industriales actuales permanecen en el nivel definido por el MOI y RII vigentes (registro de activos): hipótesis y rutas de descubrimiento sujetas a evidencia adicional. El prospecto no atribuye beneficios a organizaciones concretas ni establece utilidad general, superioridad, causalidad industrial o valor financiero. Los respaldos causales científicos acotados no se trasladan automáticamente a aplicaciones.
 
 ## 11. No-claims
 
