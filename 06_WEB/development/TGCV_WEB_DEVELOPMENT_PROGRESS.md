@@ -209,3 +209,7 @@ Contrastadas páginas 9–14 con el Plan Maestro. Incorporadas las doce dimensio
 ### Auditoría del Plan Maestro — tercera comprobación
 
 Contrastadas páginas 15–24. Integradas directamente jerarquía A1–A8, autoridad por ámbito, matriz canónica y cierre causal, circuito de seis pasos de evidencias, diez oportunidades de reutilización, alcance de auditoría Full Chain y PoC. No reincorporada la exigencia histórica del caso clínico, sustituida por decisión páginas 110–112. Los logs, rutas detalladas y recuentos de inventario corresponden a Technical Baseline y Source Inventory, pendientes de auditoría propia. Pendiente contraste páginas 25–124, visual y transversal. Sin aceptación definitiva.
+
+### Auditoría del Plan Maestro — cuarta comprobación
+
+Contrastadas páginas 25–39. Incorporados modelo de entorno Windows/WSL y acceso selectivo, distinción reglas AGENTS/aislamiento efectivo, Stratus opcional, inventario dirigido por matriz, autonomía completa, ficha de diez campos, ocho actividades PT0.5 y propagación editorial. Contrastadas trece responsabilidades, siete principios, cinco paquetes y siete pasos de SP2 ya presentes. Conservada aclaración 3e62486 sobre demostrador único y PoC de cuatro capítulos. Cuatro perfiles conceptuales históricos sustituidos por dos técnicos y consolidación supervisada; caso clínico excluido por decisión posterior. Textos íntegros AGENTS y procedimientos locales se auditarán en sus documentos específicos. Pendientes páginas 40–124, contraste visual completo y coherencia transversal. Sin aceptación definitiva.

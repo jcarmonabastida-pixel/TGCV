@@ -135,7 +135,7 @@ WEB TGCV — strategy/tgcv-web-master (un único Astro)
 | SP2-IE.4 | Validación de fidelidad editorial y visual | Validar la fidelidad editorial y visual |
 | SP2-IE.5 | Procedimiento permanente de actualización | Establecer el procedimiento de actualización continua |
 
-SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
+SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web. La decisión aprobada exige coherencia entre Plan Maestro, Work Packages, Authorized Source Map, ambos AGENTS.md, Codex Workflow, Technical Baseline, criterios de aceptación editorial y Learning Master Architecture. Incorporar la coordinación permanente en el maestro de aprendizaje en su rama editorial durante la consolidación autorizada; no modificar capítulos por esa actualización de arquitectura.
 
 #### Procedimiento de sincronización
 
@@ -299,11 +299,27 @@ Priorizar integración y reutilización frente a reconstrucción. Consultar [Sou
 
 GitHub es autoridad documental y destino de consolidación. TGCV-web es el único entorno activo de desarrollo web, con escritura controlada. La arquitectura local objetivo utiliza un clon completo independiente de TGCV, con metadatos Git propios, en la ubicación TGCV-web existente. TGCV conserva investigación y libro; ambos comparten un único remoto GitHub, no metadatos locales. Esto evita interferencias entre ramas y permite aislamiento de Codex, gestión de ramas y sincronización editorial por referencias explícitas. La primera sesión audit reveló que el entorno anterior era un worktree con metadatos externos inaccesibles. La sustitución estructural está completada y verificada: clon independiente TGCV-web/.git, mismo commit y archivos versionados, worktree anterior conservado como TGCV-web-worktree-backup. Astro restaurado y Home confirmada en primer plano; acceso Git real audit confirmado. Migración y PT0.5.3 cerrados tras validar ambos perfiles y limpieza; conservar respaldo original todavía. Fuentes históricas externas pendientes de habilitación selectiva cuando proceda. Incidencia background resuelta operativamente en PT0.5.4.1 mediante nohup, causa raíz desconocida; scripts npm pendientes de consolidación. Consultar Technical Baseline 7.3 para aislamiento y migración y 7.4 para comandos de desarrollo. Las demás fuentes locales se consultan en solo lectura para recuperar activos concretos, sin sincronizar indiscriminadamente repositorios. Codex CLI consulta, reconcilia, implementa y valida; los cambios revisados se consolidan en GitHub. PT0.3 identifica ubicaciones; SP3 verifica materialmente cada evidencia. Configurar rutas absolutas personales fuera del control de versiones según [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md).
 
+### 7.1 Entorno y fuentes locales
+
+```text
+Windows — navegador y revisión visual
+  WSL2 Ubuntu 24.04 — Codex CLI, Git, Node/npm, Astro/Starlight y pruebas
+    TGCV-web — único entorno activo, escritura controlada
+    Fuentes locales autorizadas — consulta selectiva, solo lectura
+    GitHub — autoridad documental y consolidación verificada
+```
+
+PT0.3 delimita ubicaciones y autoridad; SP3 realiza el inventario material dirigido por la matriz, sin calcular hashes masivamente ni descomprimir paquetes indiscriminadamente durante preparación. No conceder acceso al perfil personal completo. Las copias históricas y distribuciones locales no sustituyen fuentes canónicas: contrastar referencias Git, contratos, pruebas, procedencia e integridad antes de reutilizar. Stratus es una referencia técnica opcional para herramientas de calidad, no una plantilla sustitutiva ni fuente de diseño, licencias o contribución de TGCV. No importar automáticamente sus dependencias. Consultar Local Sources Configuration Guide para ubicaciones y política de acceso; su identificación no concede permisos efectivos. AGENTS.md establece reglas de comportamiento, no aislamiento técnico: verificar permisos reales conforme a Technical Baseline antes de autorizar acceso.
+
+### 7.2 Responsabilidades y autonomía
+
 Codex dispone de autonomía técnica dentro de cada paquete autorizado, pero no puede modificar unilateralmente decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
 
 La rama de integración es `strategy/tgcv-web-master`. No trabajar sobre `main` sin decisión expresa. Las ramas propuestas `web/sp1-navigation`, `web/sp2-starlight-content`, `web/sp3-scientific-evidence` y `web/sp4-interactive-experiences` representan líneas de trabajo, no ramas que deban crearse anticipadamente. Crear ramas limpias de alcance reducido desde el último estado consolidado cuando corresponda iniciar cada paquete; evitar divergencias prolongadas. Cada paquete sigue el ciclo de sincronización, especificación, rama de trabajo, implementación, validación técnica, validación visual en escritorio y móvil, iteración, consolidación autorizada y cierre documental con verificación remota.
 
 El procedimiento común de ejecución, ramas y consolidación se define en [TGCV_WEB_CODEX_WORKFLOW.md](TGCV_WEB_CODEX_WORKFLOW.md). La incorporación inicial de Codex se rige por [TGCV_WEB_CODEX_INITIAL_PROMPT.md](TGCV_WEB_CODEX_INITIAL_PROMPT.md).
+
+La autonomía comprende lectura de fuentes autorizadas, análisis, implementación, refactorización que preserve comportamiento, pruebas técnicas y corrección de defectos dentro del alcance. Requieren autorización los cambios de diseño aprobado, cualquier nueva dependencia o actualización, ampliación de alcance, cambios científicos, ejecución de experimentos y publicación. La autorización de un paquete no equivale a autorización de commit, push, fusión o publicación. Aplicar los controles efectivos de perfiles y consolidación del Codex Workflow.
 
 ## 8. Hoja de ruta y dependencias
 
@@ -372,7 +388,7 @@ El mapa de fuentes permite recuperar documentación específica sin concentrar t
 
 ## 10. Control y seguimiento
 
-La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. Esta distribución representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con identificador, objetivo, fuentes, alcance autorizado, dependencias, criterios de aceptación, rama, commits y resultado de verificación. Permite continuar entre sesiones sin depender del historial de conversaciones.
+La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. Esta distribución representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con ficha operativa de diez campos: identificador (fase, subproyecto y paquete), objetivo (resultado esperado), alcance autorizado (qué puede hacer Codex), exclusiones (qué no debe modificar), fuentes (documentos, código y artefactos autorizados), dependencias (paquetes previos necesarios), entregables (resultados concretos), validación (pruebas y comprobaciones), aceptación (condiciones de cierre) y consolidación (rama, commits y documentación). Registrar resultado de verificación y estado. Permite continuar entre sesiones sin depender del historial de conversaciones.
 
 ## 11. Preparación para iniciar el desarrollo
 
@@ -392,6 +408,21 @@ La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a
 ## 12. Base de desarrollo
 
 Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno local WSL y revisión http://localhost:4321. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
+
+### PT0.5 — Entorno de ejecución, comandos y controles técnicos
+
+| Identificador | Actividad |
+|---|---|
+| PT0.5.1 | Verificación del entorno local |
+| PT0.5.2 | Instalación y configuración de Codex CLI |
+| PT0.5.3 | Permisos y restricciones de acceso |
+| PT0.5.4 | Dependencias y comandos de desarrollo |
+| PT0.5.5 | Pruebas automatizadas y calidad del código |
+| PT0.5.6 | Validación visual y accesibilidad |
+| PT0.5.7 | Controles de integración editorial |
+| PT0.5.8 | Flujo Git y consolidación |
+
+Avanzar por orden, sin instalar herramientas innecesarias. Aplicar los dos perfiles técnicos verificados (auditoría y desarrollo) y consolidación supervisada, según las decisiones posteriores de PT0.5.3; no habilitar acceso ilimitado. Las fuentes externas requieren habilitación selectiva. Consultar Technical Baseline para configuración y pruebas efectivas, Work Packages para entregables y Development Progress para estado.
 
 ### PT0.5-CD1 — Consolidación documental intermedia
 
