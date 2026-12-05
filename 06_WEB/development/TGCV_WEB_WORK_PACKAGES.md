@@ -93,3 +93,28 @@ Reinterpretar 4.4 como desarrollo de interacciones metodológicas VALUE dentro d
 
 ## B07 — Ficha operativa y autonomía (pp.30–34)
 Tercer nivel de instrucciones por paquete: objetivos, alcance autorizado, fuentes concretas, entregables y criterios de aceptación; identificador fase/subproyecto/paquete y objetivo resultado esperado (tabla continúa p35). Autonomía técnica dentro alcance, cambios estratégicos/científicos/editoriales/arquitectónicos requieren aprobación. Cierre con cambios, fuentes, validación, límites, maestros, Git y revisión cuando aceptación visual/editorial/científica/estratégica requerida.
+
+## B08 — Ficha operativa completa (pp.34–35)
+| Campo | Función |
+|---|---|
+| Identificador | Fase, subproyecto y paquete |
+| Objetivo | Resultado esperado |
+| Alcance autorizado | Qué puede hacer Codex |
+| Exclusiones | Qué no debe modificar |
+| Fuentes | Documentos, código y artefactos autorizados |
+| Dependencias | Paquetes previos necesarios |
+| Entregables | Resultados concretos |
+| Validación | Pruebas y comprobaciones |
+| Aceptación | Condiciones de cierre |
+| Consolidación | Rama, commits y documentación |
+## SP2 ampliado — cinco paquetes aprobados p37
+| ID | Paquete | Alcance recuperado |
+|---|---|---|
+| SP2-IE.1 | Contrato de integración editorial | Fuente canónica, aprobación, trazabilidad y separación editorial/técnica |
+| SP2-IE.2 | Mecanismo reproducible de sincronización | Auditar PoC, recuperar referencia Git explícita, transformación técnica, navegación, informe |
+| SP2-IE.3 | Integración de capítulos y recursos aprobados | Capítulos ES/EN, figuras, glosarios, referencias y recursos |
+| SP2-IE.4 | Validación de fidelidad editorial y visual | Preservar significado, estructura, alcance científico e integridad, revisión visual |
+| SP2-IE.5 | Procedimiento permanente de actualización | Capacidad continua independiente del ciclo inicial, correcciones upstream y resincronización |
+No sustituir paquetes SP2 originales. IDs aprobados; desglose de alcance deriva de principios pp36–38, dependencias y aceptación detalladas pendientes reconciliación.
+## PT0.5 — ocho actividades originales (p39)
+PT0.5.1 Verificación del entorno local; PT0.5.2 Instalación y configuración de Codex CLI; PT0.5.3 Permisos y restricciones de acceso; PT0.5.4 Dependencias y comandos de desarrollo; PT0.5.5 Pruebas automatizadas y calidad del código; PT0.5.6 Validación visual y accesibilidad; PT0.5.7 Controles de integración editorial; PT0.5.8 Flujo Git y consolidación. Orden secuencial, sin herramientas innecesarias ni modificar Astro antes determinar necesidades.

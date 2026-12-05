@@ -18,3 +18,6 @@ Decisión expresa vigente del responsable; sustituye B05-D1 en cuanto a base doc
 
 ## B06 — Confirmación y fuentes locales
 Responsable confirma DEC-SP4-INTEGRATED-001 y aplaza diseño funcional específico de correspondencia fases VALUE/operaciones TGCV a SP4. No cambio de alcance adicional. PDF pp.25–29: raíces Downloads/perfil identificadas por responsable; propuesta acceso selectivo, configuración local no versionada, inventario material SP3, Stratus opcional. Guía adicional PT0.7 recuperada. Alias portables y agrupación find de guía son propuestas editoriales, no configuración aprobada.
+
+## B08 — DEC-SP2-EDITORIAL-001
+Aprobación expresa p37 «Sí, estoy de acuerdo, apruebo esta propuesta»: libro independiente y web coordinada, cuatro SP, ampliación SP2 con cinco IDs SP2-IE.1–5, fuente única, sincronización unidireccional y reproducible, preservación aprobados, correcciones upstream, separación publicación. p38 sustitución sección 8 web AGENTS y adición raíz recuperadas completas en Workflow, amparadas por decisión. Propagación Learning Master Architecture pendiente en rama correspondiente. Tecnología concreta pendiente auditoría PoC. Inglés técnico y WCAG2.2AA propuestas p35. PT0.5 cuatro perfiles previstos, no permisos efectivos. No nueva autorización de publicación.

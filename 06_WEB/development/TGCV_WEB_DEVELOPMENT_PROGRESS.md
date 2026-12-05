@@ -25,3 +25,6 @@ Corrección de alcance persistida después de B05, sin avance de cobertura PDF n
 
 ## B07 — Estado histórico pp.30–34
 PT0.1 y PT0.2 100%; PT0.3 87.5% verificación parcial, cinco documentos de control consultados, cabeceras pendientes; PT0.4 40% diseño inicial p31, después borradores completos raíz 11 secciones y web 16 secciones pp31–34, ficha operativa comienza p34 y continúa p35. PT0.5/0.6/0.7 0% en ese punto histórico. Porcentajes hitos no esfuerzo. No cerrar PT0.3 ni PT0.4 por recuperación. Pendiente histórico caso Value Explorer eliminado por DEC-SP4-INTEGRATED-001.
+
+## B08 — Estado histórico pp.35–39
+PT0.1/0.2 100%, PT0.3 87.5%, PT0.4 90% redacción completa pendiente consolidación, PT0.5/0.6/0.7 0%. Media aritmética siete paquetes 53.9% sin ponderar esfuerzo (distinta de paquetes cerrados). Aprobada ampliación SP2 y actualizados borradores AGENTS, usuario «pasamos a PT0.5». PT0.5 estructurado ocho actividades, baseline inicial y cuatro perfiles conceptuales, aún sin ejecución nueva en p39. No cierre PT0.4. Propagación a Learning Master Architecture pendiente; persistencia histórica diferida sustituida por CD1-PERSIST-001.
