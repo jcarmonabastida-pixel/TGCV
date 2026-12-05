@@ -88,102 +88,102 @@ El proyecto web reside en web/; utiliza un único Astro con Starlight. La Home a
 
 ## Instrucciones permanentes de integración editorial aplicables a la inicialización
 
-### Editorial source independence
+### Independencia de la fuente editorial
 
-Independent editorial projects retain authority over their canonical content.
+Los proyectos editoriales independientes conservan la autoridad sobre sus contenidos canónicos.
 
-Website integration must preserve approved editorial material and maintain explicit source provenance.
+La integración en la web debe preservar el material editorial aprobado y mantener explícita la procedencia de las fuentes.
 
-Do not create competing editable versions of canonical documents.
+No crees versiones editables alternativas de los documentos canónicos.
 
-Editorial corrections must be made in the authoritative editorial source and subsequently integrated through the approved synchronization workflow.
+Las correcciones editoriales deben realizarse en la fuente editorial autorizada e integrarse posteriormente mediante el procedimiento de sincronización aprobado.
 
-## 8. Learning, Starlight and continuous editorial integration
+## 8. Aprendizaje, Starlight e integración editorial continua
 
-### 8.1. Independent editorial project
+### 8.1. Proyecto editorial independiente
 
-TRANSFORMATIONAL VALUE remains an independent editorial project, coordinated with the TGCV web development project.
+TRANSFORMATIONAL VALUE sigue siendo un proyecto editorial independiente, coordinado con el proyecto de desarrollo web TGCV.
 
-The editorial project is responsible for:
+El proyecto editorial es responsable de:
 
-- Book architecture and conceptual development.
-- Chapter writing, translation and editorial review.
-- Scientific review and content approval.
-- Development of figures, references and educational resources.
+- La arquitectura y el desarrollo conceptual del libro.
+- La redacción, traducción y revisión editorial de los capítulos.
+- La revisión científica y la aprobación de los contenidos.
+- La elaboración de figuras, referencias y recursos didácticos.
 
-The web project is responsible for technical integration, presentation, navigation, accessibility and authorized publication.
+El proyecto web es responsable de la integración técnica, la presentación, la navegación, la accesibilidad y la publicación autorizada.
 
-### 8.2. Single canonical editorial source
+### 8.2. Fuente editorial canónica única
 
-The canonical source of the book is maintained in the strategy/transformational-value-learning branch.
+La fuente canónica del libro se mantiene en la rama strategy/transformational-value-learning.
 
-Each chapter and associated editorial resource must have a single canonical editorial source.
+Cada capítulo y recurso editorial asociado debe tener una única fuente editorial canónica.
 
-Content integrated into the Astro website is a derived representation, not an independent editable editorial version.
+El contenido integrado en la web Astro es una representación derivada, no una versión editorial independiente y editable.
 
-Do not modify canonical book content from the web development branch.
+No modifiques el contenido canónico del libro desde la rama de desarrollo web.
 
-If editorial corrections are required, report them to the editorial project and integrate the corrected version after approval.
+Si se requieren correcciones editoriales, comunícalas al proyecto editorial e integra la versión corregida después de su aprobación.
 
-### 8.3. Continuous editorial integration
+### 8.3. Integración editorial continua
 
-SP2 includes the development and maintenance of a reproducible editorial integration mechanism.
+SP2 incluye el desarrollo y mantenimiento de un mecanismo reproducible de integración editorial.
 
-The integration mechanism must:
+El mecanismo de integración debe:
 
-- Identify new and updated editorial content.
-- Verify its approval status before integration.
-- Retrieve content from an explicit Git reference.
-- Preserve source provenance and version traceability.
-- Integrate approved chapters, translations, figures, glossaries, references and educational resources.
-- Apply only necessary technical transformations.
-- Update Starlight navigation and cross-references.
-- Detect editorial changes and integration discrepancies.
-- Generate a validation and integration report.
+- Identificar contenidos editoriales nuevos y actualizados.
+- Verificar su estado de aprobación antes de integrarlos.
+- Recuperar los contenidos desde una referencia Git explícita.
+- Preservar la procedencia de las fuentes y la trazabilidad de las versiones.
+- Integrar capítulos, traducciones, figuras, glosarios, referencias y recursos didácticos aprobados.
+- Aplicar únicamente las transformaciones técnicas necesarias.
+- Actualizar la navegación y las referencias cruzadas de Starlight.
+- Detectar cambios editoriales y discrepancias de integración.
+- Generar un informe de validación e integración.
 
-Review and reuse the existing learning preview PoC and content preparation mechanisms where appropriate.
+Revisa y reutiliza, cuando proceda, la prueba de concepto existente de la versión preliminar de aprendizaje y sus mecanismos de preparación de contenidos.
 
-Do not introduce a new synchronization architecture without evaluating existing capabilities.
+No introduzcas una nueva arquitectura de sincronización sin evaluar las capacidades existentes.
 
-### 8.4. Editorial integrity
+### 8.4. Integridad editorial
 
-Preserve reviewed and approved Transformational Value chapters.
+Preserva los capítulos de Transformational Value revisados y aprobados.
 
-Adapt presentation, navigation, references and technical formatting without unnecessary editorial changes.
+Adapta la presentación, la navegación, las referencias y el formato técnico sin introducir cambios editoriales innecesarios.
 
-Validate that technical transformations preserve the meaning, structure, scientific scope and integrity of the approved source material.
+Valida que las transformaciones técnicas preservan el significado, la estructura, el alcance científico y la integridad del material original aprobado.
 
-Do not automatically integrate unapproved drafts or overwrite canonical editorial sources.
+No integres automáticamente borradores no aprobados ni sobrescribas las fuentes editoriales canónicas.
 
-### 8.5. Learning experience
+### 8.5. Experiencia de aprendizaje
 
-Support:
+Proporciona soporte para:
 
-- Progressive reading.
-- Hierarchical and contextual navigation.
-- Chapter indexes.
-- Search.
-- Glossary access.
-- Bibliographic references.
-- Cross-references.
-- Mathematical notation.
-- Diagrams and educational resources.
-- Equivalent Spanish and English learning experiences.
+- Lectura progresiva.
+- Navegación jerárquica y contextual.
+- Índices de capítulos.
+- Búsqueda.
+- Acceso al glosario.
+- Referencias bibliográficas.
+- Referencias cruzadas.
+- Notación matemática.
+- Diagramas y recursos didácticos.
+- Experiencias de aprendizaje equivalentes en español e inglés.
 
-Maintain the distinction between TGCV, Transformational Value, VALUE and the proposed software ecosystem.
+Mantén la distinción entre TGCV, Transformational Value, VALUE y el ecosistema de software propuesto.
 
-Do not create a second independent production website for learning content.
+No crees una segunda web de producción independiente para los contenidos de aprendizaje.
 
-### 8.6. Integration and publication controls
+### 8.6. Controles de integración y publicación
 
-Editorial synchronization must be unidirectional, from the canonical editorial source to the web representation.
+La sincronización editorial debe ser unidireccional, desde la fuente editorial canónica hacia su representación web.
 
-Do not merge entire editorial branches merely to retrieve approved content.
+No fusiones ramas editoriales completas únicamente para recuperar contenidos aprobados.
 
-Validate each integration before consolidation into the web integration branch.
+Valida cada integración antes de consolidarla en la rama de integración web.
 
-Content integration does not constitute authorization for public publication.
+La integración de contenidos no constituye una autorización de publicación pública.
 
-Maintain the ability to integrate future approved chapters and resources independently of the initial website development cycle.
+Mantén la capacidad de integrar futuros capítulos y recursos aprobados con independencia del ciclo inicial de desarrollo web.
 
 Consulta la PoC existente y determina capacidades y carencias del mecanismo de sincronización sin implementar ni modificar contenidos durante la auditoría inicial.
