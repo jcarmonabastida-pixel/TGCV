@@ -19,78 +19,15 @@ No concentrar todo el conocimiento en un único prompt. Utilizar el mapa de fuen
 
 Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio. Codex debe leerlas junto con las instrucciones específicas de web/, los documentos maestros, el código existente y la especificación del paquete antes de actuar. El prompt inicial establece el contexto y solicita el análisis del repositorio. Las instrucciones particulares de cada paquete delimitan el trabajo autorizado.
 
-### 2.1 Requisitos de AGENTS.md raíz
+### 2.1 Aplicación de las instrucciones permanentes
 
-- GitHub es la fuente de la verdad.
-- No trabajar directamente sobre main.
-- Respetar la documentación científica y las decisiones aprobadas.
-- Identificar las fuentes vigentes antes de modificar contenidos.
-- No utilizar documentos históricos como especificaciones normativas.
-- No modificar archivos fuera del alcance autorizado.
-- No presentar como validadas funcionalidades o conclusiones no verificadas.
-- No realizar commits, push, fusiones ni publicaciones sin autorización.
-- Informar de discrepancias, bloqueos y decisiones pendientes.
-- Mantener la trazabilidad de los cambios.
+Los textos completos en inglés incluidos en este documento son los borradores autocontenidos de AGENTS.md raíz y web/AGENTS.md. Constituyen la referencia de instrucciones permanentes para su instalación posterior en PT0.4/PT0.7; no son todavía archivos activos. El mapa de fuentes autorizadas, el registro de artefactos, la guía de fuentes locales y Technical Baseline conservan los inventarios y procedimientos detallados. Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucciones válidas.
 
-### 2.2 Requisitos de web/AGENTS.md
+### 2.2 Procedimiento de seguridad y transición entre perfiles
 
-| Área | Instrucción |
-|---|---|
-| Arquitectura | Un único proyecto Astro con Starlight |
-| Diseño | Reutilizar tokens, estilos y componentes |
-| Tipografía | IBM Plex Sans |
-| Identidad TG | #176B78 |
-| Identidad CV | #9C542F |
-| Fondo | #F7F7F4 |
-| Superficies | #E9ECE9 |
-| Texto | #242B31 |
-| Referencia visual | Home aprobada |
-| Idiomas | Español e inglés |
-| Redacción | Clara, breve y no innecesariamente académica |
-| Accesibilidad | Semántica, teclado, contraste y responsive |
-| Compilación | Obligatoria antes de cerrar tareas de implementación |
-| Documentación | Actualizar maestros cuando cambie una decisión aprobada |
+Antes de iniciar una sesión, comprobar que el perfil correspondiente ha superado las pruebas de aislamiento de Technical Baseline 7.3. Usar tgcv-audit para diagnóstico, tgcv-dev para implementación autorizada y consolidación Git supervisada separadamente. Los TOML completos, creación local, permisos 600 y pruebas de lectura, escritura y red están en Technical Baseline. La matriz objetivo de fuentes se encuentra en web/AGENTS.md y el mapa autorizado; los perfiles iniciales no habilitan fuentes externas. Registrar cualquier ampliación aprobada y repetir las pruebas antes de utilizarla. Al estado histórico de página 54 faltan resultados de red y sesiones reales.
 
-Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucciones válidas. Preparar ambos archivos en PT0.4. El diagnóstico inicial debe ser contrastable mediante rutas exactas y resultados comprobables; no basta con pedir a Codex que lea el repositorio.
-
-### 2.3 Lectura transversal de fuentes
-
-Consultar las fuentes por rama, commit, ruta y vigencia conforme al mapa autorizado. La matriz científica debe consultarse mediante su puntero canónico en main, en lectura, aunque el desarrollo se realice sobre una rama derivada de strategy/tgcv-web-master. No utilizar la matriz desactualizada de web como autoridad ni fusionar ramas completas para recuperar información. No reabrir el experimento causal sintético cerrado ni modificar sus conclusiones.
-
-### 2.4 Datos y artefactos científicos
-
-- Acceso de solo lectura a los datos experimentales originales.
-- No modificar, eliminar ni reorganizar artefactos históricos.
-- No incorporar masivamente datos locales al repositorio Git.
-- No ejecutar nuevamente experimentos sin autorización.
-- No inventar resultados, hashes, referencias ni enlaces de descarga.
-- No publicar datos o artefactos sin verificar sus permisos.
-- Registrar las discrepancias entre manuscritos y resultados materiales.
-- Mantener separados los activos científicos y los activos divulgativos.
-
-Consultar registro de artefactos y mapa autorizado. No confundir autoridad científica con ubicación física. La disponibilidad de Actions depende de retención y preservación. Codex no decide licencias ni condiciones de contribución unilateralmente.
-
-### 2.5 Acceso local controlado
-
-| Ubicación relativa al perfil local | Destino | Acceso |
-|---|---|---|
-| TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
-| Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
-| TGCV/ | SP2, SP3 y SP4; repositorio histórico e investigación | Solo lectura |
-| RUST/dataset/ | SP3; datasets Rust | Solo lectura |
-| SWIM/ | SP3; simulación y código fuente | Solo lectura |
-| TGCV-CANVAS-EVAL/ | SP3 y SP4; evaluación candidata | Solo lectura |
-| TGCV-FullChain-demo-20261019/ | SP4; copia histórica Full Chain | Solo lectura |
-| TGCV-learning-preview-20261201/ | SP2; publicación didáctica | Solo lectura |
-| stratus-tgcv-trial/ | SP1 y PT0.5; prueba tecnológica Astro | Consulta opcional, solo lectura |
-
-Consultar activos concretos, no sincronizar indiscriminadamente repositorios. Resto del perfil fuera de alcance; rutas personales no versionadas. PT0.3 identifica ubicaciones y SP3 verifica materialmente. Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
-
-### 2.6 Diseño integrado SP4
-
-El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
-
-### 2.7 Integración editorial continua
+### 2.3 Procedimiento de integración editorial continua
 
 1. Identificar capítulos nuevos o actualizados en la rama editorial.
 2. Comprobar su estado de aprobación.
@@ -100,7 +37,7 @@ El demostrador TGCV será único e integrado desde el diseño. Full Chain propor
 6. Validar que no se ha alterado el contenido editorial aprobado.
 7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
 
-Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
+Evaluar la PoC existente antes de seleccionar el mecanismo de sincronización. Las reglas permanentes completas están en web/AGENTS.md, sección 8.
 
 ## 3. Ramas
 
@@ -211,6 +148,8 @@ When sources conflict:
 
 Do not merge entire scientific or historical branches merely to retrieve individual assets.
 
+For web scientific work, read the current Evidence-to-Claim Matrix through its canonical pointer on main: 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md and EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md, following EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md. Use Git references without switching the active development branch. Do not use the outdated web-branch matrix as authority. Preserve the closed bounded synthetic causal evidence and its approved conclusions. Consult current master decision locks rather than superseded historical material.
+
 ## 4. Local experimental assets
 
 Experimental datasets, results and artifacts may exist outside GitHub.
@@ -225,8 +164,19 @@ Use only explicitly authorized local locations.
 - Record provenance and integrity information when available.
 - Distinguish located artifacts from verified artifacts.
 - Report missing or inaccessible material without inventing substitutes.
+- Do not bulk-import local experimental data into Git.
+- Do not publish data or artifacts without verifying permissions and availability.
+- Never invent download links.
+- Record discrepancies between manuscripts and material results.
+- Keep scientific assets distinct from public explanatory assets.
+- Treat Actions artifacts as subject to retention and preservation; do not assume availability.
+- Do not decide licenses or contribution terms unilaterally.
 
 Local source configuration must remain outside version control.
+
+### Access control and least privilege
+
+Use only verified, explicitly authorized technical permission profiles. Instructions do not replace sandbox enforcement. Do not use danger-full-access, automatically expand permissions, or use --add-dir to grant write access to historical sources. Deny agent access to SSH credentials and GitHub CLI configuration. Keep personal directories outside authorized scope. Command network access must remain disabled in the web audit and development profiles; this does not disable Codex service connectivity. Do not use automatic approval of exceptional permissions. Require human authorization for exceptions and revalidate effective read, write and network restrictions after permission changes. Do not use unverified profiles for real work. Keep profile configuration outside Git with file mode 600. Remote Git operations requiring credentials must be performed separately under supervision.
 
 ## 5. Git and branch discipline
 
@@ -240,6 +190,9 @@ Local source configuration must remain outside version control.
 - Do not merge unrelated branches.
 - Keep commits focused, traceable and associated with the relevant work package.
 - Verify remote state after authorized pushes.
+- Obtain explicit authorization before committing, pushing or merging; development approval alone is insufficient.
+- Start each package from the latest consolidated integration state; synchronize safely without losing local changes.
+- Avoid long-lived divergent package branches and mixed-scope changes.
 
 ## 6. Work package discipline
 
@@ -266,7 +219,7 @@ Within an authorized work package, agents may:
 - Correct implementation defects.
 - Improve maintainability without changing approved behavior.
 
-New architectural commitments, significant dependencies, scientific changes and scope expansions require approval.
+New architectural commitments, significant dependencies, scientific changes, changes to approved design or editorial decisions, and scope expansions require approval. Reading authorized sources, analyzing code and documentation, implementing approved work, running applicable technical checks and correcting defects within scope are autonomous only within verified permissions. Scientific experiments and publication always require explicit authorization.
 
 ## 8. Documentation consistency
 
@@ -300,7 +253,7 @@ Before requesting closure:
 
 Do not claim successful validation when checks have not been executed.
 
-Commit and push only according to the authorized workflow.
+Commit and push only according to the authorized workflow. Obtain applicable technical, functional, visual, editorial and scientific acceptance before closure; compilation alone is insufficient. Verify the accepted code and documentation in GitHub after authorized consolidation.
 
 ## 10. Publication and external actions
 
@@ -354,7 +307,7 @@ Follow approved decision locks and current editorial authority.
 
 Historical documents are reference material, not automatic implementation instructions.
 
-Consult the development plan and authorized source map before starting each work package.
+Consult the development plan and authorized source map before starting each work package. Use the current canonical scientific matrix from main in read-only mode as specified in the repository instructions. Consult the current master decision locks. Do not automatically transfer historical page content: recover, select, propose editorial content, obtain approval, design and implement.
 
 ## 3. Architecture
 
@@ -370,6 +323,26 @@ Maintain one Astro project.
 
 Do not replace the existing project with a new template.
 
+### Authorized local sources
+
+The following is the target authorization matrix, not a grant of effective filesystem permissions. Use the local source configuration guide and authorized source map to locate specific assets; never synchronize entire historical repositories indiscriminately.
+
+| Relative location | Audit | Development | Purpose |
+|---|---|---|---|
+| TGCV-web/ | Read | Read/write | Active web project |
+| TGCV/ | Read | Read | Historical repository and research |
+| Downloads/ | Selective read | Selective read | SP3/SP4 datasets, artifacts and distributions |
+| RUST/dataset/ | Read | Read | SP3 Rust datasets |
+| SWIM/ | Read | Read | SP3 simulation and source code |
+| TGCV-CANVAS-EVAL/ | Read | Read | SP3/SP4 candidate evaluation |
+| TGCV-FullChain-demo-20261019/ | Read | Read | Historical Full Chain |
+| TGCV-learning-preview-20261201/ | Read | Read | SP2 learning preview |
+| stratus-tgcv-trial/ | Optional read | Optional read | SP1/PT0.5 technical reference |
+| SSH and GitHub credentials | Denied | Denied | Outside agent access |
+| Other personal directories | Denied | Denied | Out of scope |
+
+Initial profiles authorize only the web project, minimal system reads and NVM, not external sources. Add external sources selectively in read-only mode only after authorization and renewed isolation checks. Never write to historical repositories, datasets or canonical editorial sources. Stratus is an optional technical reference for Astro structure, Vitest, ESLint, validation, editorial configuration and documentation, not a normative source. Do not import its template, dependencies, design system, LICENSE or CONTRIBUTING.md automatically or treat them as TGCV governance.
+
 ## 4. Design system
 
 Preserve the approved TGCV identity and existing Home implementation.
@@ -381,7 +354,10 @@ Maintain:
 - TG identity color: #176B78.
 - CV identity color: #9C542F.
 - IBM Plex Sans typography.
-- Approved neutral surfaces and text colors.
+- Default background: #F7F7F4.
+- Neutral surface: #E9ECE9.
+- Primary text: #242B31.
+- Secondary text: #667078.
 - Consistent spacing and typography scales.
 - Responsive layouts and accessible interactions.
 
@@ -415,6 +391,7 @@ Support Spanish and English.
 
 - Use natural editorial language in each language.
 - Avoid literal translations and unnecessary anglicisms.
+- Write clearly and concisely, without unnecessarily academic language.
 - Maintain equivalent meaning and scientific scope.
 - Preserve terminology consistently.
 - Maintain equivalent navigation and page relationships.
@@ -471,7 +448,7 @@ The integration mechanism must:
 - Preserve source provenance and version traceability.
 - Integrate approved chapters, translations, figures, glossaries, references and educational resources.
 - Apply only necessary technical transformations.
-- Update Starlight navigation and cross-references.
+- Update Starlight navigation, indexes and cross-references.
 - Detect editorial changes and integration discrepancies.
 - Generate a validation and integration report.
 
@@ -514,7 +491,7 @@ Editorial synchronization must be unidirectional, from the canonical editorial s
 
 Do not merge entire editorial branches merely to retrieve approved content.
 
-Validate each integration before consolidation into the web integration branch.
+Validate each integration, generate a change report and request acceptance before consolidation into the web integration branch.
 
 Content integration does not constitute authorization for public publication.
 
@@ -600,6 +577,10 @@ Preserve deterministic behavior where required by demonstrator contracts.
 
 Keep implementation, configuration and content appropriately separated.
 
+### Codex security profiles
+
+Use tgcv-audit for read-only inspection and initial diagnosis; approval_policy is never. Use tgcv-dev only for authorized local implementation; approval_policy is on-request, with writes limited to the web project. Both profiles disable web_search and command network access, allow minimal system and NVM reads, and deny SSH and GitHub CLI configuration access. Maintain $HOME/.codex/tgcv-audit.config.toml and $HOME/.codex/tgcv-dev.config.toml outside Git with mode 600. Consult Technical Baseline section 7.3 for complete TOML and validation procedures. Verify effective restrictions, including real Codex sessions, before use. Do not expand permissions automatically. Launch from the project root using the verified profile: `codex --strict-config --profile tgcv-audit` for audit or `codex --strict-config --profile tgcv-dev` for development; these launch commands remain subject to real-session verification. Use supervised Git consolidation separately. Do not grant external source access until authorized and tested.
+
 ## 13. Development server
 
 When starting the development server, use background mode:
@@ -626,7 +607,7 @@ https://docs.astro.build
 
 ## 14. Validation
 
-Run the applicable checks defined in the technical baseline and work package.
+Run the applicable checks defined in the technical baseline and work package. Run `npm run build` from web/ before closing every implementation task. Check the full change set and resolve failures or report them for explicit decision. Compilation alone does not establish acceptance.
 
 Include build validation, automated tests, type checking, accessibility checks and browser review where applicable.
 
@@ -640,44 +621,14 @@ Do not silently remove or weaken failing tests.
 
 Use local development and authorized private previews.
 
-Do not deploy or publish the website without explicit authorization.
+Do not deploy or publish the website without explicit authorization. Local development, pushing to the public TGCV repository and deployment require separate authorization; a public branch is not a private preview.
 
 Do not expose restricted research artifacts or personal filesystem paths.
 
 ## 16. Work package closure
 
+The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the nine-step workflow: synchronize safely, specify and obtain authorization, create a clean working branch, implement within scope, validate technically, review desktop and mobile locally, iterate, consolidate only after acceptance and explicit authorization, and close by updating affected masters and verifying remote state. Do not modify main.
+
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
 Request review before closing a package when visual, editorial, scientific or strategic acceptance is required.
-
-## Seguridad operativa de Codex
-
-Dos perfiles técnicos y un procedimiento supervisado sustituyen los cuatro perfiles conceptuales iniciales:
-
-- tgcv-audit: lectura autorizada, sin modificaciones ni ampliación automática de permisos.
-- tgcv-dev: desarrollo local, escritura delimitada al proyecto y aprobación humana para operaciones excepcionales.
-- Consolidación supervisada: operaciones Git revisadas y autorizadas, sin acceso ilimitado del agente.
-
-AGENTS.md no sustituye controles técnicos. No utilizar acceso ilimitado. Comprobar lectura, escritura y red efectivas bajo WSL, incluidas rutas externas.
-
-| Ubicación | Auditoría | Desarrollo |
-|---|---|---|
-| TGCV-web/ | Lectura | Lectura y escritura |
-| TGCV/ | Lectura | Lectura |
-| Downloads/ | Lectura selectiva | Lectura selectiva |
-| RUST/dataset/ | Lectura | Lectura |
-| SWIM/ | Lectura | Lectura |
-| TGCV-CANVAS-EVAL/ | Lectura | Lectura |
-| Full Chain histórico | Lectura | Lectura |
-| Learning Preview histórico | Lectura | Lectura |
-| Stratus Trial | Lectura | Lectura |
-| Credenciales SSH y GitHub | Denegado | Denegado |
-| Resto de directorios personales | Denegado | Denegado |
-
-Matriz objetivo, no permisos ya comprobados. Las operaciones Git remotas con credenciales se realizan separadamente bajo supervisión. No modificar main, fuentes históricas, datasets ni fuentes editoriales desde el proyecto web. No autorizar despliegue público.
-
-Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
-
-### Configuración local de seguridad
-
-Los perfiles tgcv-audit y tgcv-dev se mantienen en $HOME/.codex/<perfil>.config.toml, fuera de Git y con permisos 600. Ambos deshabilitan web_search y red de comandos; auditoría usa approval_policy never y lectura del proyecto, desarrollo on-request y escritura del proyecto. Ambos permiten lectura mínima y NVM y deniegan SSH y configuración gh. Consultar los TOML completos y procedimiento de pruebas de Technical Baseline 7.3. No incorporar fuentes externas antes de autorización selectiva y comprobación de aislamiento. No utilizar perfiles para trabajo real hasta completar pruebas de sesiones reales.

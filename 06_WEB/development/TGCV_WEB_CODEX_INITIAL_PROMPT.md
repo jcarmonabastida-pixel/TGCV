@@ -5,13 +5,15 @@ Actúa como agente de ingeniería de software del programa TGCV.
 El objetivo de esta primera tarea es comprender el repositorio, su arquitectura, documentación, estado de implementación y activos reutilizables para preparar el desarrollo de cuatro subproyectos:
 
 1. Layout y páginas de navegación de la web.
-2. Contenidos detallados integrados en Starlight.
+2. Contenidos detallados, integración editorial y aprendizaje en Starlight.
 3. Evidencias científicas y artefactos de investigación.
 4. Playground y demostrador completo de TGCV.
 
 ## Restricciones
 
 Esta tarea es exclusivamente de análisis y diagnóstico.
+
+Antes de iniciar, el operador debe comprobar el aislamiento efectivo y lanzar Codex desde la raíz TGCV-web con `codex --strict-config --profile tgcv-audit`, una vez validado este comando en sesión real. Si no se ha completado la validación del perfil, informa del bloqueo y espera autorización. No cambies al perfil tgcv-dev ni amplíes permisos. El perfil de auditoría usa approval_policy never, lectura del proyecto, lectura mínima y NVM, red de comandos y web_search deshabilitados y acceso denegado a SSH y configuración gh. Los TOML locales permanecen fuera de Git con permisos 600; consulta Technical Baseline 7.3. Las fuentes externas no están habilitadas inicialmente: consulta únicamente ubicaciones efectivamente autorizadas en lectura; informa de las inaccesibles sin intentar eludir restricciones. No utilices danger-full-access, --add-dir para fuentes históricas ni aprobación automática. Las operaciones Git remotas se realizan separadamente bajo supervisión. Desarrollo local, subida al repositorio público y despliegue requieren autorizaciones independientes. Una rama pública no es una vista previa privada.
 
 - No modifiques archivos.
 - No instales dependencias.
@@ -42,13 +44,13 @@ Informa de cualquier contradicción o ausencia de documentación.
 
 Analiza el proyecto Astro existente, su configuración, dependencias, integración de Starlight, rutas, componentes, estilos, tokens, fuentes y estructura de la Home.
 
-Identifica los componentes reutilizables para las restantes páginas de navegación.
+Identifica los componentes reutilizables para las restantes páginas de navegación. Comprueba los tokens aprobados TG #176B78, CV #9C542F, fondo #F7F7F4, superficie #E9ECE9, texto #242B31 y texto secundario #667078, IBM Plex Sans, navegación, orden Home, dos CTA Hero y enlaces restantes. Evalúa claridad editorial, accesibilidad y responsive sin modificar nada. Stratus es solo referencia técnica opcional autorizada; no importar su plantilla, dependencias, diseño ni licencias.
 
 ### 4. Investigación y evidencias
 
 Localiza la matriz de evidencias, los expedientes científicos y sus artefactos. Consulta el registro de artefactos y la guía de fuentes locales; distingue GitHub, almacenamiento local y Actions. Accede solo a ubicaciones autorizadas, en lectura; no modifiques, elimines, reorganices ni subas masivamente datos originales. No repitas experimentos.
 
-Identifica sus ubicaciones, formatos y relaciones, sin modificar ni reinterpretar los resultados científicos.
+Identifica sus ubicaciones, formatos y relaciones, sin modificar ni reinterpretar los resultados científicos. Consulta el puntero canónico 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md y EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md en main mediante referencias Git de solo lectura, siguiendo EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md; no uses la matriz web desactualizada ni cambies de rama. Registra discrepancias entre manuscritos y resultados materiales, separa activos científicos y divulgativos, verifica disponibilidad y permisos antes de proponer enlaces, y no decidas licencias ni condiciones de contribución.
 
 ### 5. Experiencias interactivas
 
@@ -60,7 +62,7 @@ Distingue los hechos verificados de las hipótesis técnicas.
 
 ### 6. Desarrollo y validación
 
-Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas.
+Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas. Comprueba la rama de integración strategy/tgcv-web-master y el procedimiento de nueve pasos de Codex Workflow. La compilación npm run build desde web/ será obligatoria en futuras tareas de implementación; no equivale a aceptación. Identifica carencias sin ejecutar cambios.
 
 No ejecutes instalaciones ni tareas que modifiquen el repositorio.
 
@@ -187,9 +189,3 @@ La integración de contenidos no constituye una autorización de publicación p�
 Mantén la capacidad de integrar futuros capítulos y recursos aprobados con independencia del ciclo inicial de desarrollo web.
 
 Consulta la PoC existente y determina capacidades y carencias del mecanismo de sincronización sin implementar ni modificar contenidos durante la auditoría inicial.
-
-## Restricciones de seguridad operativa
-
-Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
-
-Utiliza exclusivamente el perfil de auditoría verificado para la inspección inicial. No amplíes permisos automáticamente. Si no se ha comprobado el aislamiento efectivo, informa del bloqueo y espera autorización. Consulta la matriz de permisos de Technical Baseline; no presupongas acceso a fuentes locales externas.
