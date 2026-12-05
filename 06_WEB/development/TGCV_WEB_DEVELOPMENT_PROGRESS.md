@@ -22,3 +22,6 @@ Corrección de alcance persistida después de B05, sin avance de cobertura PDF n
 
 ## B06 — Estado histórico PT0.3 (pp.25–29)
 6/8 75% al inicio: jerarquía, fuentes cuatro SP, modelo híbrido; raíces y autoridad individual pendientes. Responsable identifica Downloads y perfil; dos inspecciones locales solo lectura, raíces delimitadas; 7/8 87.5%. Identificación ubicaciones concluida, no más comandos búsqueda en fase; autoridad individual GitHub pendiente. No cierre PT0.3 ni nueva inspección local actual. Persistencia histórica diferida sustituida por CD1-PERSIST-001.
+
+## B07 — Estado histórico pp.30–34
+PT0.1 y PT0.2 100%; PT0.3 87.5% verificación parcial, cinco documentos de control consultados, cabeceras pendientes; PT0.4 40% diseño inicial p31, después borradores completos raíz 11 secciones y web 16 secciones pp31–34, ficha operativa comienza p34 y continúa p35. PT0.5/0.6/0.7 0% en ese punto histórico. Porcentajes hitos no esfuerzo. No cerrar PT0.3 ni PT0.4 por recuperación. Pendiente histórico caso Value Explorer eliminado por DEC-SP4-INTEGRATED-001.

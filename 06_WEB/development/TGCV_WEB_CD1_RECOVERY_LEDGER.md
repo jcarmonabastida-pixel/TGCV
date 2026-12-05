@@ -36,3 +36,6 @@ Corrección contemporánea posterior a B05, no extracción del PDF. Aplicar prev
 
 ## B06 — páginas 25–29
 Relectura textual completa (pp27–28 recuperadas separadamente por truncamiento inicial). Inventario local, clasificación, política acceso, Stratus, separación ubicación/material, estado PT0.3 y entregable guía recuperados. Nueva Local Sources Configuration Guide, ocho documentos ampliados. Rutas absolutas personales omitidas; alias y agrupación find propuestos explícitamente. Confirmación DEC-SP4-INTEGRATED-001 preservada. Cobertura textual 29/91; contraste visual pendiente. Continuar p30. No cierre documental ni nueva inspección local.
+
+## B07 — páginas 30–34
+Texto completo revisado. Cinco verificaciones históricas, referencias y error conector recuperados en Authorized Source Map; estado histórico en Progress; tres niveles, autonomía y texto completo de ambos borradores AGENTS en Workflow (11+16 secciones, normalización Markdown, original web 10 marcado superseded y reemplazo DEC-SP4-INTEGRATED-001); Initial Prompt y Work Packages ampliados. No activar AGENTS aún: reconciliar con posteriores decisiones aprendizaje, permisos, servidor y persistencia. Cobertura textual 34/91; contraste visual pendiente. Continuar p35 ficha operativa. No nueva auditoría científica ni cierre documental.
