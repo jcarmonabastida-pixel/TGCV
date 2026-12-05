@@ -72,3 +72,16 @@ Validación integrada en doce dimensiones de Acceptance Criteria; candidato priv
 
 ## B03 — Corrección del total original (p.11)
 La planificación preliminar original contabiliza 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11, F5 1. Los 40 anteriores corresponden solo a F0–F4. F5 es un paquete de validación integrada, sin identificador explícito en p.11; no asignar uno como aprobado. Distribución de alcance, no duración ni avance. Ficha por paquete: identificador, objetivo, fuentes, alcance autorizado, dependencias, criterios de aceptación, rama, commits, resultado de verificación. Registro único persistido GitHub, continuidad entre sesiones sin historial conversacional.
+
+## B05 — Secuencia revisada SP4 (p.21)
+Conservar PT4.1–PT4.11 originales como antecedente. La secuencia 4.1–4.7 es propuesta posterior a aclaración del responsable; siguiente «Siguiente» permite continuar preparación, no aprobación independiente de cada ID. Correspondencia editorial provisional para evitar pérdida de alcance (no renumeración normativa):
+| Secuencia posterior | Alcance | Correspondencia original |
+|---|---|---|
+| 4.1 | Auditoría Python, web, contratos, fixtures, pruebas | PT4.4; PT4.5 se transforma en auditoría documental del caso |
+| 4.2 | Migración JS/TS/Astro y equivalencia | PT4.7, parte migración |
+| 4.3 | Adaptación Full Chain, diseño, navegación, interacción, accesibilidad, guía | PT4.7–PT4.9, parte Full Chain |
+| 4.4 | Desarrollo nuevo Value Explorer | PT4.5/PT4.7, alcance corregido |
+| 4.5 | Integración experiencia completa | PT4.6/PT4.8/PT4.9/PT4.10 |
+| 4.6 | Playground Home | PT4.1–PT4.3 |
+| 4.7 | Validación integral y cierre guía | PT4.11 y pruebas transversales |
+No perder auditoría experimento, integración Experimenta ni guía Starlight. Migración equivalente antes de cambios funcionales; conservar Python; elección tecnología tras auditoría. PT2.5/2.6: definir y aprobar contribución/licencias antes publicación. PT0.2 cerrado estructuralmente, ruta caso y autoridad individual pendientes PT0.3.
