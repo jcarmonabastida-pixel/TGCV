@@ -69,3 +69,6 @@ Auditar antes de decidir arquitectura; evaluar escenarios precalculados, resulta
 
 ## F5
 Validación integrada en doce dimensiones de Acceptance Criteria; candidato privado, publicación requiere autorización. Fuente original no asigna IDs individuales F5 en estas páginas. Auditorías científicas y motores pueden adelantarse F1/F2 sin integración.
+
+## B03 — Corrección del total original (p.11)
+La planificación preliminar original contabiliza 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11, F5 1. Los 40 anteriores corresponden solo a F0–F4. F5 es un paquete de validación integrada, sin identificador explícito en p.11; no asignar uno como aprobado. Distribución de alcance, no duración ni avance. Ficha por paquete: identificador, objetivo, fuentes, alcance autorizado, dependencias, criterios de aceptación, rama, commits, resultado de verificación. Registro único persistido GitHub, continuidad entre sesiones sin historial conversacional.
