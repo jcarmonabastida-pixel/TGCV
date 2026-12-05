@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 94 |
+| Actividad | Estado al final de página 99 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -173,3 +173,7 @@ Las páginas 90–94 contienen principalmente una revisión histórica de materi
 | 87–91 | Calidad y consolidación exhaustiva |
 
 Clasificación histórica del PDF de 91 páginas, ampliada por los bloques restantes del PDF actual de 124 páginas. No representa una matriz final de trazabilidad.
+
+### Control de cobertura de páginas 95–99
+
+Recapitulación histórica: política de dependencias página 84, catálogo aprobado 85 y acta 86; advertencias Starlight, i18n y sitemap pendientes conocidos. Seguridad: perfiles audit/dev fuera del repositorio, consolidación supervisada no tercer perfil, pruebas limitadas a alcance observado, clon independiente con respaldo. Inventario: jerarquía A1–A8 por ámbito, almacenamiento híbrido, activos candidatos, diez campos del registro y doce documentos de desarrollo más AGENTS y maestros. Conservar identificadores originales de once paquetes SP4 y doce dimensiones de aceptación. Las siete entradas de calidad renderizadas como {cmd} en página 95 se sustentan en catálogo original página 84, no se interpretan como comandos nuevos. Los procedimientos completos se mantienen en sus documentos de destino, sin duplicar la recapitulación. La propuesta histórica de reconstrucción documento a documento queda sustituida por la instrucción vigente de construcción limpia incremental por bloques. Auditoría final y verificación individual de fuentes pendientes.

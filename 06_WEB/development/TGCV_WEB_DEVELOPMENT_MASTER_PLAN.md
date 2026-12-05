@@ -264,6 +264,8 @@ F0 precede a la implementación. La primera tarea Codex es exclusivamente de lec
 
 ## 9. Arquitectura documental
 
+El conjunto de desarrollo comprende los doce documentos enumerados en esta sección, los dos AGENTS.md y las actualizaciones de maestros afectados. Source Inventory identifica recursos existentes; Authorized Source Map determina autoridad y restricciones; Evidence Artifact Register verifica procedencia e integridad. Local Sources Configuration Guide conserva configuración, alias y autorización selectiva fuera del control de versiones para rutas personales. No confundir identificación de candidatos con verificación material.
+
 Organizar la documentación en tres niveles complementarios: estratégico (qué construir, por qué y arquitectura), operativo (procedimientos Codex, autonomía, autorizaciones y validación) y trazabilidad (decisiones, pruebas, resultados y pendientes). Development Decision Register registra cada decisión relevante, justificación, estado de aprobación, alcance y documentos afectados. Los documentos deben permitir continuar desde GitHub sin depender de la conversación.
 
 Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico fechado 04-12-2026. La capa de gestión de desarrollo reside en 06_WEB/development/ y referencia los maestros sin duplicarlos.

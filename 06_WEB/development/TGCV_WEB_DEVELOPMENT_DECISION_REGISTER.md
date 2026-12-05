@@ -87,3 +87,19 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 | CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
 
 Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
+
+## DEC-DEV-ISOLATION-001 — Perfiles de seguridad y clon independiente
+
+Estado: configuración adoptada y validada históricamente dentro del alcance ensayado (páginas 47–73; recapitulación 96–97). Identificador documental asignado. Justificación: el worktree vinculado depende de metadatos Git externos al sandbox y bloqueaba git status. Evitar ampliar permisos sobre TGCV original o desactivar restricciones. Adoptar clon independiente TGCV-web con .git propio y mismo remoto, preservar TGCV original y respaldo del worktree. Audit: lectura autorizada, escritura denegada, red deshabilitada, approval never. Dev: lectura autorizada, escritura dentro de raíz autorizada TGCV-web, red deshabilitada, approval on-request. Consolidación supervisada según operación y autorización, acceso GitHub cuando proceda, no tercer perfil permanente. Configuración local fuera del repositorio, sin credenciales ni rutas personales versionadas. Las pruebas acreditan comportamiento observado, no garantía absoluta de aislamiento.
+
+| Documento | Aplicación |
+|---|---|
+| Technical Baseline | Configuración completa, diagnóstico, pruebas y migración |
+| Codex Workflow | Selección de perfiles y procedimientos |
+| AGENTS.md | Restricciones generales de acceso y seguridad |
+| Authorized Source Map | Acceso selectivo a fuentes externas |
+| Initial Prompt | Restricciones de auditoría inicial |
+| Decision Register | Justificación y alcance de esta decisión |
+| Development Progress | Cierre y validaciones históricas |
+
+No habilitar nuevas fuentes externas sin autorización selectiva y comprobaciones correspondientes. Conservar respaldo hasta autorización expresa.
