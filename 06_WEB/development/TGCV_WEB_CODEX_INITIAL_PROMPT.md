@@ -187,3 +187,9 @@ La integración de contenidos no constituye una autorización de publicación p�
 Mantén la capacidad de integrar futuros capítulos y recursos aprobados con independencia del ciclo inicial de desarrollo web.
 
 Consulta la PoC existente y determina capacidades y carencias del mecanismo de sincronización sin implementar ni modificar contenidos durante la auditoría inicial.
+
+## Restricciones de seguridad operativa
+
+Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
+
+Utiliza exclusivamente el perfil de auditoría verificado para la inspección inicial. No amplíes permisos automáticamente. Si no se ha comprobado el aislamiento efectivo, informa del bloqueo y espera autorización. Consulta la matriz de permisos de Technical Baseline; no presupongas acceso a fuentes locales externas.

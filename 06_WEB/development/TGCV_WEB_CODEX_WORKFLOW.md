@@ -304,6 +304,8 @@ Commit and push only according to the authorized workflow.
 
 ## 10. Publication and external actions
 
+Development, pushing to GitHub and deployment require separate authorization. The TGCV repository was verified as public; pushing to any public branch exposes its contents even without website deployment. Keep SSH and GitHub credentials outside agent access. Perform remote Git operations under supervised authorization. Do not use unrestricted sandbox access or grant write access to historical sources through --add-dir.
+
 Development authorization does not imply publication authorization.
 
 Do not deploy publicly, publish releases, expose private artifacts, change repository visibility or initiate external services without explicit authorization.
@@ -647,3 +649,31 @@ Do not expose restricted research artifacts or personal filesystem paths.
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
 Request review before closing a package when visual, editorial, scientific or strategic acceptance is required.
+
+## Seguridad operativa de Codex
+
+Dos perfiles técnicos y un procedimiento supervisado sustituyen los cuatro perfiles conceptuales iniciales:
+
+- tgcv-audit: lectura autorizada, sin modificaciones ni ampliación automática de permisos.
+- tgcv-dev: desarrollo local, escritura delimitada al proyecto y aprobación humana para operaciones excepcionales.
+- Consolidación supervisada: operaciones Git revisadas y autorizadas, sin acceso ilimitado del agente.
+
+AGENTS.md no sustituye controles técnicos. No utilizar acceso ilimitado. Comprobar lectura, escritura y red efectivas bajo WSL, incluidas rutas externas.
+
+| Ubicación | Auditoría | Desarrollo |
+|---|---|---|
+| TGCV-web/ | Lectura | Lectura y escritura |
+| TGCV/ | Lectura | Lectura |
+| Downloads/ | Lectura selectiva | Lectura selectiva |
+| RUST/dataset/ | Lectura | Lectura |
+| SWIM/ | Lectura | Lectura |
+| TGCV-CANVAS-EVAL/ | Lectura | Lectura |
+| Full Chain histórico | Lectura | Lectura |
+| Learning Preview histórico | Lectura | Lectura |
+| Stratus Trial | Lectura | Lectura |
+| Credenciales SSH y GitHub | Denegado | Denegado |
+| Resto de directorios personales | Denegado | Denegado |
+
+Matriz objetivo, no permisos ya comprobados. Las operaciones Git remotas con credenciales se realizan separadamente bajo supervisión. No modificar main, fuentes históricas, datasets ni fuentes editoriales desde el proyecto web. No autorizar despliegue público.
+
+Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.

@@ -187,7 +187,7 @@ Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHu
 | Compilación Astro | Correcta |
 | Repositorio local | Sincronizado en última comprobación |
 | Codex CLI | 0.174.0 instalado y autenticado |
-| GitHub CLI | 2.45.0 instalado, autenticación pendiente |
+| GitHub CLI | 2.45.0 instalado y autenticado; acceso TGCV verificado |
 | Ripgrep | 14.1.0 operativo |
 | jq | 1.7 operativo |
 | Herramientas de pruebas | Pendientes de evaluar |
@@ -341,7 +341,7 @@ BROWSER=/bin/false gh auth login --hostname github.com --git-protocol ssh --web 
 gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
 ```
 
-Registro histórico de intentos, no procedimiento operativo validado: no ejecutarlos hasta reconciliar la continuación de la incidencia. No reinstalar herramientas ni modificar el repositorio para resolver la apertura del navegador.
+Registro histórico de intentos descartados: --skip-ssh-key no es compatible con gh 2.45.0. No ejecutarlos. No reinstalar herramientas ni modificar el repositorio para resolver la apertura del navegador.
 
 #### Verificación final de autenticaciones y acceso
 
@@ -359,4 +359,139 @@ printf '\n--- Estado Git ---\n'
 git status --short --branch
 ```
 
-Registrar únicamente resultados no sensibles. Al final de página 44: instalación y versiones verificadas, Codex autenticado, autenticación y acceso GitHub pendientes. No iniciar sesiones de desarrollo Codex antes de configurar y comprobar permisos efectivos (PT0.5.3), especialmente sobre repositorios históricos y artefactos locales.
+Registrar únicamente resultados no sensibles. Instalación, versiones, autenticaciones y acceso GitHub verificados según resolución siguiente. No iniciar sesiones de desarrollo Codex antes de configurar y comprobar permisos efectivos (PT0.5.3), especialmente sobre repositorios históricos y artefactos locales.
+
+#### Resolución de la autenticación GitHub CLI
+
+La versión gh 2.45.0 no admite --skip-ssh-key; los comandos que lo incluían eran incorrectos y quedan descartados. El comando estándar con --web volvió a abrir el navegador de texto con error gzip. Procedimiento comprobado:
+
+1. Salir del navegador de texto con q y cancelar con Ctrl+C si sigue activo.
+2. Ejecutar:
+
+```bash
+GH_BROWSER=/bin/true gh auth login --hostname github.com --git-protocol ssh --web
+```
+
+3. Seleccionar Skip si se ofrece subir clave pública; conservar SSH existente. Pulsar Enter si se solicita, mantener terminal abierta, abrir manualmente https://github.com/login/device en Chrome e introducir el nuevo código temporal.
+4. Verificar con gh auth status. No compartir códigos ni tokens.
+
+Resultado observado: cuenta jcarmonabastida-pixel activa, protocolo ssh, ámbitos gist, read:org, repo. No fue necesario actualizar gh, reinstalar herramientas ni modificar Windows. Verificación final desde raíz TGCV-web:
+
+```bash
+gh repo view jcarmonabastida-pixel/TGCV \
+  --json nameWithOwner,viewerPermission,visibility
+git status --short --branch
+```
+
+Resultado:
+
+```json
+{"nameWithOwner":"jcarmonabastida-pixel/TGCV","viewerPermission":"ADMIN","visibility":"PUBLIC"}
+```
+
+Git: strategy/tgcv-web-master...origin/strategy/tgcv-web-master, limpio. PT0.5.2 cerrado. Los permisos ADMIN exceden los necesarios para Codex. Toda subida a una rama pública es accesible aunque no se despliegue la web. Separar autorización de desarrollo, subida y despliegue.
+
+### 7.3 PT0.5.3 — Permisos y restricciones de acceso
+
+Principio de mínimo privilegio. Recursos autorizados y perfiles:
+
+| Ubicación | Auditoría | Desarrollo |
+|---|---|---|
+| TGCV-web/ | Lectura | Lectura y escritura |
+| TGCV/ | Lectura | Lectura |
+| Downloads/ | Lectura selectiva | Lectura selectiva |
+| RUST/dataset/ | Lectura | Lectura |
+| SWIM/ | Lectura | Lectura |
+| TGCV-CANVAS-EVAL/ | Lectura | Lectura |
+| Full Chain histórico | Lectura | Lectura |
+| Learning Preview histórico | Lectura | Lectura |
+| Stratus Trial | Lectura | Lectura |
+| Credenciales SSH y GitHub | Denegado | Denegado |
+| Resto de directorios personales | Denegado | Denegado |
+
+Matriz objetivo, no permisos ya comprobados. Las operaciones Git remotas con credenciales se realizan separadamente bajo supervisión. No modificar main, fuentes históricas, datasets ni fuentes editoriales desde el proyecto web. No autorizar despliegue público.
+
+Dos perfiles técnicos y un procedimiento supervisado sustituyen los cuatro perfiles conceptuales iniciales:
+
+- tgcv-audit: lectura autorizada, sin modificaciones ni ampliación automática de permisos.
+- tgcv-dev: desarrollo local, escritura delimitada al proyecto y aprobación humana para operaciones excepcionales.
+- Consolidación supervisada: operaciones Git revisadas y autorizadas, sin acceso ilimitado del agente.
+
+AGENTS.md no sustituye controles técnicos. No utilizar acceso ilimitado. Comprobar lectura, escritura y red efectivas bajo WSL, incluidas rutas externas.
+
+#### Inspección inicial de capacidades
+
+```bash
+codex --help
+codex exec --help
+printf '\n--- Configuracion existente ---\n'
+if [ -f "$HOME/.codex/config.toml" ]; then
+  printf 'Existe config.toml\n'
+else
+  printf 'No existe config.toml\n'
+fi
+```
+
+Resultado original: no existe config.toml. No consultar archivos de autenticación ni mostrar credenciales.
+
+| Opción | Función | Decisión |
+|---|---|---|
+| read-only | Aislamiento solo lectura | Auditorías |
+| workspace-write | Escritura en espacio de trabajo | Desarrollo |
+| danger-full-access | Acceso sin aislamiento | No utilizar |
+| on-request | Aprobación humana | Desarrollo interactivo |
+| never | Sin solicitudes de ampliación | Auditorías controladas |
+| --approve-for-me | Revisión automática de solicitudes | No utilizar inicialmente |
+| --add-dir | Directorios adicionales con escritura | No utilizar para fuentes históricas |
+| --profile | Configuraciones diferenciadas | Utilizar |
+| --strict-config | Detectar opciones desconocidas | Utilizar |
+
+read-only y workspace-write no garantizan por sí solos que la lectura se limite a directorios autorizados. Evaluar perfiles granulares de lectura, escritura y denegación. --add-dir concede escritura adicional, no solo lectura: no utilizar para Downloads ni históricos.
+
+#### Diagnóstico WSL y opciones comprobadas
+
+```bash
+codex doctor --help
+codex sandbox --help
+```
+
+Ayuda observada de doctor: Usage: codex doctor [OPTIONS]. Opciones -c/--config <key=value> (ruta de claves con puntos, valor TOML o cadena literal), --enable/--disable <FEATURE> repetibles, --json (informe estructurado redactado), --network-only (configuración, entorno de red, HTTP proveedor y Responses WebSocket), --summary (filas agrupadas y recuento), --all (expandir listas), --no-color, --ascii, -h/--help.
+
+Ayuda observada de sandbox: Usage: codex sandbox [OPTIONS] [COMMAND]... [COMMAND]. Subcomandos uninstall (eliminar cuentas y reglas de red del sandbox Windows heredado) y help. Argumentos COMMAND: comando completo a ejecutar bajo sandbox Linux. Opciones:
+
+| Opción | Función |
+|---|---|
+| -c, --config <key=value> | Sobrescribir configuración; TOML o cadena literal |
+| --transparent-tcp | Enrutar TCP saliente mediante proxy SOCKS gestionado |
+| --enable / --disable <FEATURE> | Activar/desactivar funciones, repetible |
+| --sandbox-state-json <JSON> | Aplicar estado opaco de codex/sandbox-state |
+| --sandbox-state-readable-root <SANDBOX_STATE_READABLE_ROOT> | Añadir raíz legible al estado suministrado, repetible |
+| --sandbox-state-disable-network | Deshabilitar red directa en estado suministrado |
+| -P, --permission-profile <NAME> | Perfil de permisos de configuración activa |
+| -p, --profile <CONFIG_PROFILE> | Superponer $CODEX_HOME/<name>.config.toml a configuración base |
+| -C, --cd <DIR> | Directorio para resolución de perfil y ejecución |
+| --include-managed-config | Incluir requisitos gestionados al resolver perfil explícito |
+| -h, --help | Ayuda |
+
+Ejemplos de configuración mostrados en ayuda: -c model="o3", -c 'sandbox_permissions=["disk-full-read-access"]', -c shell_environment_policy.inherit=all. Son ejemplos de sintaxis, no configuración autorizada TGCV.
+
+Incidencia: codex sandbox linux --help es incorrecto en 0.174.0; intenta ejecutar un programa linux inexistente y produce Failed to execvp linux: No such file or directory (os error 2), panic en linux-sandbox/src/linux_run_main.rs:1391:5. No demuestra fallo del aislamiento. No repetir.
+
+Capacidades confirmadas por ayuda: doctor, perfiles de configuración independientes, perfiles de permisos específicos, raíces adicionales de lectura en estado de aislamiento, restricción de red y ejecución dentro del sandbox. Funcionamiento efectivo WSL pendiente.
+
+Desde raíz TGCV-web ejecutar para diagnóstico:
+
+```bash
+codex doctor --summary --no-color
+printf '\n--- Bubblewrap ---\n'
+command -v bwrap || true
+printf '\n--- User namespaces ---\n'
+cat /proc/sys/user/max_user_namespaces
+printf '\n--- Sistema de archivos del proyecto ---\n'
+findmnt -T "$PWD" -o TARGET,FSTYPE,OPTIONS
+codex sandbox -- pwd
+```
+
+Diagnóstico sin sudo, sin cambios de configuración, sin sesión con el modelo. pwd solo comprueba ejecución aislada inicial. No instalar Bubblewrap ni crear configuración hasta evaluar resultados.
+
+Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 49: primeros tres completados (50 %); restantes pendientes. No afirmar aislamiento granular efectivo hasta pruebas controladas.
