@@ -23,6 +23,10 @@ Un único proyecto Astro en web/, con identidad, sistema de diseño, componentes
 
 Recuperar los contenidos históricos archivados el 4 de diciembre, seleccionar la información clave y redactar nuevas páginas de extensión y densidad similares a Home. No trasladar automáticamente páginas históricas. Elaborar cada página conforme a los maestros vigentes. Reutilizar sistema de diseño, cabecera, footer y componentes existentes; configurar rutas y enlaces a Starlight. Iterar contenidos y diseño mediante revisión local en escritorio y móvil. Comprobar rendimiento, SEO y accesibilidad antes de aceptar cada página.
 
+Antes de construir Explora, revisar la Home y extraer los elementos comunes sin alterar su apariencia aprobada: layout general, cabecera e identidad, navegación, footer y enlaces legales, componentes de composición editorial, sistema de diseño y tipografía, rutas bilingües, conexión con Starlight, metadatos y accesibilidad.
+
+Para cada página: recuperar el contenido histórico, seleccionar información clave, redactar una nueva propuesta editorial, obtener su aprobación, diseñar la composición e implementar con Codex. PT1.7 revisará las seis páginas principales en conjunto, incluyendo navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad.
+
 ### 3.2 Explora
 
 Construir una experiencia que permita comprender la propuesta TGCV y las ideas que la sustentan. Facilitar el acceso a contenidos de profundización sin convertir la página de navegación en un tratado.
@@ -35,7 +39,7 @@ Presentar la formulación TGCV, las preguntas abiertas, los métodos y la eviden
 
 - Fundamentos: presentar pensamiento sistémico, ingeniería de sistemas, inteligencia transformacional y construcción de valor; enlazar sus contenidos detallados en Starlight.
 - Cursos y guías: presentar el libro Transformational Value, ofrecer un extracto y enlazar su publicación completa en Starlight.
-- Lecturas: preparar una sección para futuras publicaciones del programa TGCV.
+- Lecturas: preparar una sección para el futuro blog y publicaciones del programa TGCV.
 
 ### 3.5 Experimenta
 
@@ -80,7 +84,7 @@ Definir y aprobar las licencias de investigación, contenidos didácticos y soft
 
 La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
 
-### Integración editorial continua
+### 4.5 Integración editorial continua
 
 El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio GitHub, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. No crear un quinto subproyecto web.
 
@@ -258,9 +262,11 @@ La experiencia debe facilitar la comprensión del contexto y del sistema, la con
 
 ## 7. Dirección y ejecución
 
-GitHub es autoridad documental y destino de consolidación. TGCV-web es el único entorno activo de desarrollo web, con escritura controlada. La arquitectura local objetivo utiliza un clon completo independiente de TGCV, con metadatos Git propios, en la ubicación TGCV-web existente. TGCV conserva investigación y libro; ambos comparten un único remoto GitHub, no metadatos locales. Esto evita interferencias entre ramas y permite aislamiento de Codex, gestión de ramas y sincronización editorial por referencias explícitas. La primera sesión audit reveló que el entorno actual es un worktree con metadatos externos inaccesibles. La sustitución estructural está completada y verificada: clon independiente TGCV-web/.git, mismo commit y archivos versionados, worktree anterior conservado como TGCV-web-worktree-backup. Astro restaurado y Home confirmada en primer plano; acceso Git real audit confirmado. Migración y PT0.5.3 cerrados tras validar ambos perfiles y limpieza; conservar respaldo original todavía. Fuentes históricas externas pendientes de habilitación selectiva cuando proceda. Incidencia background resuelta operativamente en PT0.5.4.1 mediante nohup, causa raíz desconocida; scripts npm pendientes de consolidación. Consultar Technical Baseline 7.3. Las demás fuentes locales se consultan en solo lectura para recuperar activos concretos, sin sincronizar indiscriminadamente repositorios. Codex CLI consulta, reconcilia, implementa y valida; los cambios revisados se consolidan en GitHub. PT0.3 identifica ubicaciones; SP3 verifica materialmente cada evidencia. Configurar rutas absolutas personales fuera del control de versiones según [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md).
+GitHub es autoridad documental y destino de consolidación. TGCV-web es el único entorno activo de desarrollo web, con escritura controlada. La arquitectura local objetivo utiliza un clon completo independiente de TGCV, con metadatos Git propios, en la ubicación TGCV-web existente. TGCV conserva investigación y libro; ambos comparten un único remoto GitHub, no metadatos locales. Esto evita interferencias entre ramas y permite aislamiento de Codex, gestión de ramas y sincronización editorial por referencias explícitas. La primera sesión audit reveló que el entorno anterior era un worktree con metadatos externos inaccesibles. La sustitución estructural está completada y verificada: clon independiente TGCV-web/.git, mismo commit y archivos versionados, worktree anterior conservado como TGCV-web-worktree-backup. Astro restaurado y Home confirmada en primer plano; acceso Git real audit confirmado. Migración y PT0.5.3 cerrados tras validar ambos perfiles y limpieza; conservar respaldo original todavía. Fuentes históricas externas pendientes de habilitación selectiva cuando proceda. Incidencia background resuelta operativamente en PT0.5.4.1 mediante nohup, causa raíz desconocida; scripts npm pendientes de consolidación. Consultar Technical Baseline 7.3 para aislamiento y migración y 7.4 para comandos de desarrollo. Las demás fuentes locales se consultan en solo lectura para recuperar activos concretos, sin sincronizar indiscriminadamente repositorios. Codex CLI consulta, reconcilia, implementa y valida; los cambios revisados se consolidan en GitHub. PT0.3 identifica ubicaciones; SP3 verifica materialmente cada evidencia. Configurar rutas absolutas personales fuera del control de versiones según [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md).
 
 La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
+
+La rama de integración es `strategy/tgcv-web-master`. No trabajar sobre `main` sin decisión expresa. Las ramas propuestas `web/sp1-navigation`, `web/sp2-starlight-content`, `web/sp3-scientific-evidence` y `web/sp4-interactive-experiences` representan líneas de trabajo, no ramas que deban crearse anticipadamente. Crear ramas limpias de alcance reducido desde el último estado consolidado cuando corresponda iniciar cada paquete; evitar divergencias prolongadas. Cada paquete sigue el ciclo de sincronización, especificación, rama de trabajo, implementación, validación técnica, validación visual en escritorio y móvil, iteración, consolidación autorizada y cierre documental con verificación remota.
 
 El procedimiento común de ejecución, ramas y consolidación se define en [TGCV_WEB_CODEX_WORKFLOW.md](TGCV_WEB_CODEX_WORKFLOW.md). La incorporación inicial de Codex se rige por [TGCV_WEB_CODEX_INITIAL_PROMPT.md](TGCV_WEB_CODEX_INITIAL_PROMPT.md).
 
@@ -296,7 +302,8 @@ Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico f
 | Evidence Artifact Register | Registro de artefactos científicos |
 | Source Inventory | Inventario de activos existentes |
 | Technical Baseline | Entorno y controles técnicos |
-| Development Progress | Seguimiento y decisiones |
+| Development Progress | Seguimiento de ejecución, validaciones y pendientes |
+| Development Decision Register | Decisiones, justificación, aprobación, alcance y documentos afectados |
 | Codex Initial Prompt | Incorporación inicial de solo lectura |
 
 AGENTS.md raíz establece principios generales; web/AGENTS.md establece reglas específicas de Astro. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.
