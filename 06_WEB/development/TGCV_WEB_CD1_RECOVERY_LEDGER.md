@@ -48,3 +48,6 @@ Relectura textual completa: comando auditoría, salida versiones/SO/Git/scripts/
 
 ## B08-CORR — Corrección de cobertura transversal
 Omisión del Initial Prompt detectada por responsable. Se amplía con requisitos de auditoría SP2 derivados de DEC-SP2-EDITORIAL-001, preservando texto histórico y solo lectura. Revisar impacto transversal de decisiones en prompt y demás documentos en cada bloque. Cobertura permanece 44/91; continuar B10 p45. No activar prompt ni AGENTS.
+
+## B08-CORR-2
+A petición del responsable, se incorpora también al Initial Prompt el texto íntegro inglés de la sección 8.1–8.6 de web/AGENTS.md, recuperado en B08 de p38. No sustituir por síntesis. Cobertura 44/91 sin cambio.

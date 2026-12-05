@@ -112,3 +112,61 @@ Una fuente editorial canónica por capítulo/recurso; representación web deriva
 Mapa de autoridad editorial y fuentes con referencias; inventario de capítulos y recursos con estado de aprobación verificable; evaluación de reutilización PoC; mapa de dependencias y brechas de los cinco paquetes SP2-IE; propuesta de contrato y controles de sincronización, fidelidad y actualización permanente; riesgos, discrepancias y decisiones pendientes. Distingue hechos verificados de propuestas. No ejecutar la propuesta. Finaliza en solo lectura y espera autorización.
 
 La redacción anterior es adaptación del prompt a la decisión aprobada en pp.35–39, no cita literal del PDF. Reconciliar en versión única definitiva antes de ejecutar el prompt.
+
+## Anexo normativo — texto íntegro de la sección 8 (PDF p.38)
+Incorporado expresamente a este documento a petición del responsable. Instrucciones permanentes de referencia para la auditoría; no autorizan implementación durante el arranque.
+
+## 8. Learning, Starlight and continuous editorial integration
+### 8.1. Independent editorial project
+TRANSFORMATIONAL VALUE remains an independent editorial project, coordinated with the TGCV web development project.
+The editorial project is responsible for:
+- Book architecture and conceptual development.
+- Chapter writing, translation and editorial review.
+- Scientific review and content approval.
+- Development of figures, references and educational resources.
+The web project is responsible for technical integration, presentation, navigation, accessibility and authorized publication.
+### 8.2. Single canonical editorial source
+The canonical source of the book is maintained in the strategy/transformational-value-learning branch.
+Each chapter and associated editorial resource must have a single canonical editorial source.
+Content integrated into the Astro website is a derived representation, not an independent editable editorial version.
+Do not modify canonical book content from the web development branch.
+If editorial corrections are required, report them to the editorial project and integrate the corrected version after approval.
+### 8.3. Continuous editorial integration
+SP2 includes the development and maintenance of a reproducible editorial integration mechanism.
+The integration mechanism must:
+- Identify new and updated editorial content.
+- Verify its approval status before integration.
+- Retrieve content from an explicit Git reference.
+- Preserve source provenance and version traceability.
+- Integrate approved chapters, translations, figures, glossaries, references and educational resources.
+- Apply only necessary technical transformations.
+- Update Starlight navigation and cross-references.
+- Detect editorial changes and integration discrepancies.
+- Generate a validation and integration report.
+Review and reuse the existing learning preview PoC and content preparation mechanisms where appropriate.
+Do not introduce a new synchronization architecture without evaluating existing capabilities.
+### 8.4. Editorial integrity
+Preserve reviewed and approved Transformational Value chapters.
+Adapt presentation, navigation, references and technical formatting without unnecessary editorial changes.
+Validate that technical transformations preserve the meaning, structure, scientific scope and integrity of the approved source material.
+Do not automatically integrate unapproved drafts or overwrite canonical editorial sources.
+### 8.5. Learning experience
+Support:
+- Progressive reading.
+- Hierarchical and contextual navigation.
+- Chapter indexes.
+- Search.
+- Glossary access.
+- Bibliographic references.
+- Cross-references.
+- Mathematical notation.
+- Diagrams and educational resources.
+- Equivalent Spanish and English learning experiences.
+Maintain the distinction between TGCV, Transformational Value, VALUE and the proposed software ecosystem.
+Do not create a second independent production website for learning content.
+### 8.6. Integration and publication controls
+Editorial synchronization must be unidirectional, from the canonical editorial source to the web representation.
+Do not merge entire editorial branches merely to retrieve approved content.
+Validate each integration before consolidation into the web integration branch.
+Content integration does not constitute authorization for public publication.
+Maintain the ability to integrate future approved chapters and resources independently of the initial website development cycle.
