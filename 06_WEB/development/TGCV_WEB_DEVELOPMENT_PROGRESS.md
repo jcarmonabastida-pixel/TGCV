@@ -28,3 +28,6 @@ PT0.1 y PT0.2 100%; PT0.3 87.5% verificación parcial, cinco documentos de contr
 
 ## B08 — Estado histórico pp.35–39
 PT0.1/0.2 100%, PT0.3 87.5%, PT0.4 90% redacción completa pendiente consolidación, PT0.5/0.6/0.7 0%. Media aritmética siete paquetes 53.9% sin ponderar esfuerzo (distinta de paquetes cerrados). Aprobada ampliación SP2 y actualizados borradores AGENTS, usuario «pasamos a PT0.5». PT0.5 estructurado ocho actividades, baseline inicial y cuatro perfiles conceptuales, aún sin ejecución nueva en p39. No cierre PT0.4. Propagación a Learning Master Architecture pendiente; persistencia histórica diferida sustituida por CD1-PERSIST-001.
+
+## B09 — Estado histórico pp.40–44
+PT0.5.1 cerrado 100% tras salida entorno p40–41. PT0.5 1/8 12.5%. PT0.5.2 instalación y verificación herramientas completadas p42, 50%, media PT0.5 18.75%; Codex autenticado p43, GitHub pendiente, PT0.5.2 75% p44 (tres de cuatro hitos: instalación, versiones, Codex; falta autenticación/acceso GitHub). Bloqueo apertura navegador WSL/Windows, Codex resuelto por dispositivo, gh no resuelto aún en bloque. No cierre PT0.5.2, no nueva ejecución actual, repo históricamente limpio. Siete extraneous pendientes PT0.5.4 y scripts calidad PT0.5.5.

@@ -118,3 +118,6 @@ Tercer nivel de instrucciones por paquete: objetivos, alcance autorizado, fuente
 No sustituir paquetes SP2 originales. IDs aprobados; desglose de alcance deriva de principios pp36–38, dependencias y aceptación detalladas pendientes reconciliación.
 ## PT0.5 — ocho actividades originales (p39)
 PT0.5.1 Verificación del entorno local; PT0.5.2 Instalación y configuración de Codex CLI; PT0.5.3 Permisos y restricciones de acceso; PT0.5.4 Dependencias y comandos de desarrollo; PT0.5.5 Pruebas automatizadas y calidad del código; PT0.5.6 Validación visual y accesibilidad; PT0.5.7 Controles de integración editorial; PT0.5.8 Flujo Git y consolidación. Orden secuencial, sin herramientas innecesarias ni modificar Astro antes determinar necesidades.
+
+## B09 — Detalle PT0.5.1 y PT0.5.2 (pp.40–44)
+PT0.5.1: inspección SO, herramientas, prefix npm, Git, scripts y dependencias sin modificaciones; aceptación entorno operativo y baseline registrado, cerrado históricamente. PT0.5.2: cuatro hitos instalación herramientas, verificación versiones, autenticación Codex, autenticación/acceso GitHub; primeros tres completos al corte p44. Codex imprescindible, gh/rg/jq prioridad alta. No cambiar dependencias proyecto ni iniciar desarrollo. PT0.5.4 analizar siete extraneous; PT0.5.5 pruebas/análisis estático/tipos. Ver comandos históricos Workflow, versiones Baseline.
