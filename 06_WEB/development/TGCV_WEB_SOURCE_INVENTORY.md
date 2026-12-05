@@ -71,6 +71,8 @@ Starlight integrado con configuración inicial mínima. AGENTS.md raíz ausente 
 | research/c10-s-accessibility-value-prototype | b0919caed | 3815 | Código experimental y activos científicos |
 | main | eb17f4049 | 3359 | Documentación científica consolidada y evidencias |
 
+Los recuentos corresponden a entradas de árboles Git (archivos y directorios), no solo archivos. Los cuatro árboles originales se recuperaron sin truncamiento según páginas 105–106; referencias históricas, no inspección nueva.
+
 Los cuatro árboles se recuperaron sin truncamiento. Las cifras incluyen archivos y directorios y elementos compartidos. Son referencias de la auditoría, no cabezas remotas actuales. Acceder a otras ramas mediante referencias Git, sin cambiar rama activa ni fusionarlas completas.
 
 ## 5. SP1 — Componentes reutilizables

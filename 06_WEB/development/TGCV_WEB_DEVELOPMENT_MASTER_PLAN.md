@@ -76,7 +76,7 @@ Los capítulos ya revisados no deben reescribirse innecesariamente. Adaptar al f
 
 Integrar la guía de uso del demostrador, la guía de contribución al programa y los contenidos legales y licencias de investigación abierta y software enlazados desde el footer. Incluir información legal y privacidad. La guía del demostrador puede prepararse estructuralmente, pero su cierre depende de la implementación y aceptación de SP4.
 
-Definir y aprobar las licencias de investigación, contenidos didácticos y software y elaborar la guía pública de contribución antes de publicación. Codex no decidirá unilateralmente estas condiciones.
+Definir y aprobar las licencias de investigación, contenidos didácticos y software y elaborar la guía pública de contribución antes de publicación. Su resolución no bloquea el desarrollo, pero sí la autorización de publicación. Codex no decidirá unilateralmente estas condiciones.
 
 La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
 

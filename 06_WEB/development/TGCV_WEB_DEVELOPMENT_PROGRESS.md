@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 104 |
+| Actividad | Estado al final de página 109 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -181,3 +181,7 @@ Recapitulación histórica: política de dependencias página 84, catálogo apro
 ### Control de cobertura páginas 100–104
 
 Decisión explícita CD1-PERSIST-001: persistir avances en cada conversación, no esperar a un punto de control futuro. Los commits históricos 5731ef30, 95730fbe, 68c55dbe y 22ec6801 son antecedentes descartados como base de redacción. No recuperar el ledger provisional. Recuento reconciliado: F0 7, F1 7, F2 8, F3 7, F4 11, F5 1 = 41 paquetes originales; el recuento 40 de página 102 excluía F5. La cobertura de páginas no equivale a aceptación documental. Control actual de quince unidades: doce documentos en elaboración, dos AGENTS operativos pendientes, maestros afectados pendientes; 0/15 aceptadas mediante auditoría integral. Prueba final de continuidad sin memoria ni PDF pendiente. Contraste visual de diagramas pendiente. No modificar main ni publicar sin autorización.
+
+### Control de cobertura páginas 105–109
+
+Recapitulación histórica de B04–B05, no nuevas ejecuciones. Contrastadas las cuatro referencias y recuentos de árboles en Source Inventory, la discrepancia v1.47/v1.51, el cierre PT0.1 (23,60 s, exit 0, 8/8) y PT0.2 (10/10; F0 2/7), y el alcance integrado en Master Plan y Work Packages. Los commits históricos 41ea71b6 y 2a6a456e no son base de redacción. La secuencia antigua basada en caso clínico queda sustituida por DEC-SP4-INTEGRATED-001, ya incorporada en B06 con páginas 110–112. Licencias y contribución pendientes antes de publicar, no bloqueantes para desarrollo; no inventar condiciones. Verificar individualmente fuentes y artefactos en paquetes correspondientes. Contraste visual y auditoría semántica final pendientes. No declarar nuevas validaciones técnicas o científicas.
