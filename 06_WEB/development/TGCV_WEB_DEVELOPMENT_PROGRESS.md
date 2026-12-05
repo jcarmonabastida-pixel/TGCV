@@ -205,3 +205,7 @@ Contrastadas páginas 1–8 del PDF con el Plan Maestro completo recuperado del 
 ### Auditoría del Plan Maestro — segunda comprobación
 
 Contrastadas páginas 9–14 con el Plan Maestro. Incorporadas las doce dimensiones completas de F5, los tres niveles de instrucciones, preservación de AGENTS existente, finalidad contrastable del diagnóstico y autonomía técnica delimitada. Reconciliada la regla de persistencia con CD1-PERSIST-001. Los resultados de sincronización y comandos históricos pertenecen a Technical Baseline; no duplicarlos en el Plan. Pendiente contrastar páginas 15–124 y comprobar correspondencia con Work Packages, incluida la distinción entre numeración PT4 original y etapas técnicas de 6.2.1. No aceptación definitiva.
+
+### Auditoría del Plan Maestro — tercera comprobación
+
+Contrastadas páginas 15–24. Integradas directamente jerarquía A1–A8, autoridad por ámbito, matriz canónica y cierre causal, circuito de seis pasos de evidencias, diez oportunidades de reutilización, alcance de auditoría Full Chain y PoC. No reincorporada la exigencia histórica del caso clínico, sustituida por decisión páginas 110–112. Los logs, rutas detalladas y recuentos de inventario corresponden a Technical Baseline y Source Inventory, pendientes de auditoría propia. Pendiente contraste páginas 25–124, visual y transversal. Sin aceptación definitiva.

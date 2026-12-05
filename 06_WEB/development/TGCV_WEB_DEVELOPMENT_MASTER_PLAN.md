@@ -147,7 +147,7 @@ SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la pri
 6. Validar que no se ha alterado el contenido editorial aprobado.
 7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
 
-Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
+Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. Evaluar la reutilización de configuración Astro, scripts de preparación y verificación en navegador, navegación por capítulos, representación matemática y configuración de colecciones dentro de web/, sin mantener dos plataformas independientes. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
 ## 5. SP3 — Evidencias científicas
 
@@ -171,9 +171,28 @@ Matriz de evidencias → expediente científico original en GitHub → verificac
 
 Codex puede automatizar inventario, comprobaciones y preparación de artefactos; la interpretación científica permanece bajo control de la dirección. Distinguir evidencia sintética, empírica, aceptación funcional de software y validación científica. Conservar identificadores internos para trazabilidad, no como denominación pública de experimentos.
 
+La matriz vigente, consultada mediante su puntero canónico en main, es el punto de entrada del catálogo científico, no la mera existencia de carpetas experimentales. En la línea base auditada, main contenía v1.51 y la rama web v1.47; comprobar vigencia antes de utilizarla. La evidencia causal sintética acotada se presentará conforme al protocolo, resultados, dictamen, registro de conservación y aceptación científica formal, junto con la ficha pública histórica reconciliada. No reabrir el experimento ni modificar sus conclusiones.
+
 ### 5.2 Almacenamiento y trazabilidad
 
 GitHub es autoridad para Core, gobernanza, manuscritos, decisiones, matriz, código y protocolos, pero no almacén obligatorio de todos los datos. Los experimentos anteriores a Actions conservan datos originales, resultados, registros, artefactos y paquetes de reproducción en almacenamiento local. Actions constituye una tercera modalidad, sujeta a retención y preservación. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad. Mantener registro de trazabilidad y manifiestos en GitHub sin subir masivamente datos originales. Aplicar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md).
+
+El circuito operativo comprende: identificar evidencia y alcance en la matriz vigente; recuperar manuscrito y protocolo; localizar artefactos en GitHub, almacenamiento local y Actions; verificar procedencia, identidad y correspondencia; seleccionar material autorizado para publicación; preparar el expediente Starlight con resultados, límites y trazabilidad. Si falta un artefacto, registrar la limitación y estudiar su recuperación antes de plantear otra actuación. No repetir experimentos cerrados.
+
+### 5.3 Autoridad de las fuentes
+
+| Nivel | Fuente | Ámbito de autoridad |
+|---|---|---|
+| A1 | Core científico canónico | Definiciones y fundamentos |
+| A2 | Gobernanza y decisiones aprobadas | Estado científico y restricciones |
+| A3 | Matriz de evidencias vigente | Afirmaciones y alcance de evidencia |
+| A4 | Protocolos, manuscritos y resultados | Sustento experimental |
+| A5 | Maestros web vigentes | Diseño y comunicación pública |
+| A6 | Libro y recursos didácticos aprobados | Contenido educativo |
+| A7 | Código, prototipos y pruebas | Comportamiento tecnológico |
+| A8 | Documentación histórica | Referencia complementaria |
+
+Cada fuente tiene autoridad dentro de su ámbito. Consultar [Authorized Source Map](TGCV_WEB_AUTHORIZED_SOURCE_MAP.md) para ramas, referencias Git, rutas y restricciones. Acceder a otras ramas mediante referencias explícitas, sin cambiar la rama activa ni fusionar ramas completas para recuperar activos.
 
 ## 6. SP4 — Playground y demostrador completo
 
@@ -246,7 +265,7 @@ Una misma propuesta con distintos niveles de profundidad. Integrar en Experiment
 | 4.6 | Playground de Home: experiencia ligera basada en evidencia sintética, componentes reutilizables cuando proceda |
 | 4.7 | Validación integral: pruebas funcionales, fidelidad científica, rendimiento y revisión visual |
 
-Astro integra JavaScript y TypeScript, no ejecuta directamente Python en navegador. Auditar cuánto del motor ya está implementado en JavaScript para evitar migración innecesaria. Separar migración tecnológica de evolución funcional: demostrar equivalencia antes de adaptar comportamiento. Preservar motor Python original como referencia. Elegir tecnologías de interacción tras auditoría; no introducir React, Vue u otro framework sin necesidad justificada. Value Explorer no tiene código implementado. Desarrollar la interacción conforme al diseño funcional conjunto definido en 6.2.
+Astro integra JavaScript y TypeScript, no ejecuta directamente Python en navegador. Auditar cuánto del motor ya está implementado en JavaScript para evitar migración innecesaria. La implementación web previa, las pruebas de interfaz, rendimiento y equivalencia entre entornos, fixtures y contratos son candidatos a reutilización, no activos funcionalmente verificados por el inventario. Separar migración tecnológica de evolución funcional: demostrar equivalencia antes de adaptar comportamiento. Preservar motor Python original como referencia. Elegir tecnologías de interacción tras auditoría; no introducir React, Vue u otro framework sin necesidad justificada. Value Explorer no tiene código implementado. Desarrollar la interacción conforme al diseño funcional conjunto definido en 6.2.
 
 ### 6.3 Estado y límites de Full Chain
 
@@ -259,6 +278,23 @@ Existe un registro de aceptación funcional basado en un recorrido manual local.
 ### 6.4 Marco VALUE y experiencia de usuario
 
 La experiencia debe facilitar la comprensión del contexto y del sistema, la conexión de conocimientos, la exploración de alternativas, la toma de decisiones, la acción y el aprendizaje. El componente de interacción VALUE no es el marco VALUE en sí mismo, no sustituye la sección Value Construction y no debe presentarse como herramienta operativa hasta verificar una implementación utilizable.
+
+### 6.5 Estrategia transversal de reutilización
+
+| Activo existente | Reutilización prevista |
+|---|---|
+| Home Astro | Referencia visual y funcional |
+| Componentes layout | Todas las páginas principales |
+| Sistema de diseño | Astro, Starlight y demostradores |
+| Documentación histórica web | Nuevos contenidos editoriales |
+| PoC de publicación Starlight | Libro y biblioteca detallada |
+| Libro y glosario bilingües | Publicación didáctica |
+| Matriz de evidencias vigente | Catálogo científico |
+| Código experimental sintético | Playground |
+| Full Chain web y Python | Demostrador completo |
+| Documentación metodológica VALUE | Experiencia integrada de construcción de valor |
+
+Priorizar integración y reutilización frente a reconstrucción. Consultar [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md) para localizadores y estado de los activos; el inventario estructural no acredita aceptación funcional ni verificación individual.
 
 ## 7. Dirección y ejecución
 
