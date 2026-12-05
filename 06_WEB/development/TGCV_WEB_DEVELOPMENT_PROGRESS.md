@@ -221,3 +221,7 @@ Contrastadas páginas 40–59. Incorporados directamente §7.2 seguridad y perfi
 ### Auditoría del Plan Maestro — sexta comprobación
 
 Contrastadas páginas 60–79. Integradas siete etapas de migración, protección del respaldo, controles de cierre PT0.5.3, límites de validación visual y de exec, Bubblewrap integrado, cinco actividades PT0.5.4 y resolución operativa Astro. Renumeradas responsabilidades a §7.4. No repetidas pruebas ni modificados scripts. Los comandos completos y registros se auditarán en Technical Baseline; los adjuntos de logs citados pero no reproducidos en PDF no se consideran inspeccionados. Pendientes páginas 80–124, contraste visual y transversal. Sin aceptación definitiva.
+
+### Auditoría del Plan Maestro — séptima comprobación
+
+Contrastadas páginas 80–99. Incorporadas directamente política aprobada de dependencias con once reglas y autonomía, siete paquetes opcionales verificados, catálogo operativo y distinción de comandos informativos, cierre histórico PT0.5.4 y avance PT0.5. Contrastados niveles documentales, doce documentos, ficha de paquetes y secuencia CD1; se mantiene la concepción integrada posterior de SP4 frente a la referencia histórica al caso de uso. Catálogo detallado y actas se auditarán en Technical Baseline; criterios y paquetes en sus documentos específicos. Pendientes páginas 100–124, contraste visual y transversal. Sin aceptación definitiva.

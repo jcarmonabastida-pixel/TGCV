@@ -473,6 +473,33 @@ Avanzar por orden, sin instalar herramientas innecesarias. PT0.5.1 y PT0.5.2 est
 
 El lanzador nativo background de Astro 7.4.14 falló repetidamente con timeout de 30 s, también mediante Node directo; no se demostró causa raíz. La alternativa con ASTRO_DEV_BACKGROUND=1 y nohup se validó en 22,693 s, con bloqueo/PID correcto, HTTP 200, localhost:4321, status, logs, stop y liberación del puerto. No modificar código instalado, dependencias ni timeout para resolverlo. Encapsular la alternativa en dev:bg y conservar dev, dev:status, dev:logs, dev:stop, build y preview conforme al catálogo de comandos; distinguir comandos existentes de scripts pendientes de implementación. Consultar Technical Baseline §7.4 para procedimiento reproducible y actas. Las advertencias de contenidos docs/i18n se tratarán en SP1/SP2 y site/sitemap en F5; no impiden la línea base. Las siete dependencias extraneous persistieron tras npm ci: no eliminarlas por esa etiqueta; aplicar la política de dependencias aprobada y el análisis del lockfile.
 
+#### Política de dependencias aprobada (PT0.5.4.3)
+
+| Aspecto | Política |
+|---|---|
+| Gestor | npm |
+| Instalación reproducible | npm ci |
+| Archivo de bloqueo | Versionado obligatorio |
+| Dependencias existentes | Conservar salvo justificación técnica |
+| Nuevas dependencias | Autorización previa |
+| Actualizaciones | Autorización previa |
+| Opcionales | Respetar resolución de npm |
+| Auditoría | npm audit |
+| Correcciones automáticas | Autorización previa |
+| Modificación manual de node_modules | Prohibida |
+| Dependencias globales | Limitadas a herramientas del entorno |
+| Node y npm | Mantener línea base validada |
+
+Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro de permisos autorizados y proponer mejoras. No ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalaciones nuevas ni cambios de versiones. La inspección del lockfile confirmó 7/7 paquetes opcionales y versiones coincidentes: @img/sharp-wasm32 0.35.6, @napi-rs/wasm-runtime 1.2.7, @emnapi/core 1.11.3, @emnapi/runtime 1.11.3, @emnapi/wasi-threads 1.2.3, @tybys/wasm-util 0.10.5 y tslib 2.9.1. Conservarlos; causa exacta de etiqueta extraneous no determinada. Technical Baseline contiene relaciones y pruebas completas.
+
+#### Catálogo operativo aprobado (PT0.5.4.4)
+
+El catálogo completo, con finalidad, comandos y estado, reside en Technical Baseline §7.4.4. Su aprobación no implica que los scripts estén implementados. Desarrollo general: npm ci, dev, build, preview, audit y ls; pendientes dev:bg, dev:status, dev:logs y dev:stop. Calidad: check, lint, test, test:e2e, test:a11y, check:links y validate pendientes. SP2: content:sync y content:check; SP3: evidence:check; SP4: test:playground, test:fullchain y test:value-explorer, nombres previstos, implementación en sus paquetes. La equivalencia Full Chain es validación técnica, no nueva validación científica. Mantener perfiles Codex y consolidación Git supervisada; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia.
+
+#### Cierre histórico PT0.5.4
+
+PASS: rama strategy/tgcv-web-master, HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 0/0 frente a upstream local, sin cambios pendientes antes de compilar, Node 22.23.5, npm 10.9.9, Codex CLI 0.174.0, servidor detenido, compilación 9,83 s, dos páginas y Pagefind correcto. PT0.5.4 cerrado; PT0.5 alcanzó 4/8 actividades cerradas (50 %). No implica implementación de scripts pendientes ni resolución de advertencias conocidas. Acta completa en Technical Baseline §7.4.5.
+
 ### PT0.5-CD1 — Consolidación documental intermedia
 
 Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
