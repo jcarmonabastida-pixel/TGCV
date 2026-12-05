@@ -1129,4 +1129,149 @@ Resultado observado: node_modules/astro/dist/cli/server.js, líneas 150–166. B
 nl -ba node_modules/astro/dist/cli/server.js | sed -n '1,180p'
 ```
 
-Inspeccionar creación de hijo, condición de disponibilidad, ubicación de logs y lock, timeout. La página 74 identifica proceso hijo independiente y espera máxima de 30 s hasta lock con PID correspondiente. El contenido completo del archivo pegado no está reproducido en estas páginas; continuar con explicación del siguiente bloque. No modificar código de Astro, ampliar artificialmente timeout ni actualizar dependencias. PT0.5.4.1 en curso.
+Inspeccionar creación de hijo, condición de disponibilidad, ubicación de logs y lock, timeout. La página 74 identifica proceso hijo independiente y espera máxima de 30 s hasta lock con PID correspondiente. El contenido completo del archivo pegado no está reproducido en estas páginas; continuar con explicación del siguiente bloque. No modificar código de Astro, ampliar artificialmente timeout ni actualizar dependencias. PT0.5.4.1 resuelto operativamente mediante las pruebas siguientes.
+
+##### Inspección de registros y bloqueo
+
+El lanzador establece ASTRO_DEV_BACKGROUND=1, redirige stdout y stderr a .astro/dev.log y espera el lock cada 200 ms hasta 30 s; si coincide PID confirma servidor, si vence timeout termina hijo y elimina lock. Consultar directamente archivos porque astro dev logs no permite acceder cuando no hay servidor activo.
+
+```bash
+cd "$BASE/TGCV-web/web"
+printf '\n--- Archivos de Astro ---\n'
+ls -lah .astro
+printf '\n--- Archivos de registro ---\n'
+find .astro -maxdepth 2 -type f -name '*.log' -print -exec tail -n 100 {} \;
+printf '\n--- Gestion de archivos de bloqueo ---\n'
+nl -ba node_modules/astro/dist/core/dev/lockfile.js | sed -n '1,240p'
+```
+
+Observado: .astro/dev.log existe, 0 bytes; .astro/dev.json ausente tras fallo. Inspección de lockfile.js sin anomalía evidente. El archivo pegado original no está íntegro en el PDF. Hipótesis iniciales: arranque >30 s, lock no generado, PID incorrecto, proceso desacoplado en WSL (posibles); puerto ocupado y fallo general Astro descartados en pruebas anteriores. No atribuir defecto a WSL ni Astro sin evidencia.
+
+##### Aislamiento del proceso hijo
+
+```bash
+ASTRO_DEV_BACKGROUND=1 node node_modules/astro/bin/astro.mjs dev
+```
+
+Mismo Node, entrada Astro y variable que lanzador, salida visible. Si arranca, investigar desacoplamiento/redirección; si no, variable; si excepción, analizarla; si >30 s, rendimiento. Resultado: ready 18322 ms, sincronización y HTTP PASS, Home disponible. Mantener terminal activa. Desde PowerShell, abrir otra pestaña Ubuntu (ruta histórica, adaptar a instalación):
+
+```powershell
+wt.exe new-tab wsl.exe -d Ubuntu-24.04 --cd /mnt/c/Users/pedri/TGCV-web/web
+```
+
+Desde segunda terminal WSL:
+
+```bash
+cd "$BASE/TGCV-web/web"
+printf '\n--- Archivo de bloqueo ---\n'
+cat .astro/dev.json
+printf '\n--- Estado del servidor ---\n'
+npm exec -- astro dev status
+printf '\n--- Puerto 4321 ---\n'
+ss -ltnp | grep ':4321'
+```
+
+Lock observado:
+```json
+{"pid":52384,"port":4321,"url":"http://localhost:4321","urls":{"local":["http://localhost:4321/"],"network":[],"networkInterfaceNames":[]},"background":true,"startedAt":"2026-12-05T16:13:58.572Z"}
+```
+Status: Dev server running at http://localhost:4321 (pid 52384, uptime 176s, background). Listener 127.0.0.1:4321, node PID 52384 fd26, backlog 511. PID coincide; Node, Astro, variable, lock, identificación, status y puerto PASS. Incidencia acotada al lanzamiento automático.
+
+```bash
+npm exec -- astro dev stop
+npm exec -- astro dev status
+node node_modules/astro/bin/astro.mjs dev --background
+node node_modules/astro/bin/astro.mjs dev status
+```
+
+Resultado: Dev server failed to start within 30s. npm exec no es causa necesaria. Investigar spawn detached y redirección, sin modificar dependencias.
+
+##### Alternativa validada con nohup
+
+Desde web/, verificar ausencia de servidor con npm exec -- astro dev status. Solo si no existe servidor activo, ejecutar el comando histórico ensayado (requiere .astro existente):
+
+```bash
+ASTRO_DEV_BACKGROUND=1 nohup \
+ node node_modules/astro/bin/astro.mjs dev \
+ > .astro/dev.log 2>&1 < /dev/null &
+echo "PID del proceso: $!"
+```
+
+Esperar unos 25 segundos y comprobar:
+```bash
+printf '\n--- Registros ---\n'
+tail -n 40 .astro/dev.log
+printf '\n--- Estado del servidor ---\n'
+npm exec -- astro dev status
+printf '\n--- Puerto 4321 ---\n'
+ss -ltnp | grep ':4321'
+```
+Resultado inicial: log vacío; status background PID52917 uptime11s; listener 127.0.0.1:4321 node PID52917 fd21. Log vacío no implica fallo. Confirmar Home en localhost y ejecutar:
+
+```bash
+npm exec -- astro dev logs
+npm exec -- astro dev stop
+npm exec -- astro dev status
+ss -ltnp | grep ':4321' || true
+```
+
+Logs observados: 17:22:02 types 6ms, Vite connected; 17:22:06 Vite connected, content syncing/synced, advertencia docs inexistente; Astro 7.4.14 ready 22693 ms, Local http://localhost:4321/, Network use --host to expose, watching for file changes; 17:22:57 advertencia i18n vacía/inexistente, HTTP 200 / 957ms; 17:23:01 HTTP 200 / 12ms. Stop PID52917, shell Exit143 (SIGTERM esperado), status No dev server is running, puerto libre.
+
+| Acta PT0.5.4.1 | Resultado |
+|---|---|
+| Arranque segundo plano | PASS |
+| Tiempo | 22,693 s |
+| Generación lock | PASS |
+| Identificación proceso | PASS |
+| Home | PASS |
+| HTTP 200 | PASS |
+| status | PASS |
+| logs | PASS |
+| stop | PASS |
+| Liberación puerto | PASS |
+
+RESUELTO OPERATIVAMENTE; causa raíz lanzador nativo desconocida. No profundizar innecesariamente ni modificar Astro, dependencias o timeout. Seguimiento 90 % tras nohup inicial, 100 % tras validación final; PT0.5.4 1/5 = 20 %.
+
+##### Comandos propuestos para consolidación
+
+| Comando | Función | Estado |
+|---|---|---|
+| npm run dev | Primer plano | Existente |
+| npm run dev:bg | Segundo plano WSL mediante nohup | Pendiente implementar |
+| npm run dev:status | Estado nativo Astro | Pendiente implementar |
+| npm run dev:logs | Registros nativos Astro | Pendiente implementar |
+| npm run dev:stop | Detención nativa Astro | Pendiente implementar |
+| npm run build | Compilar | Existente |
+| npm run preview | Visualizar compilación | Existente |
+
+Incorporar scripts a package.json y web/AGENTS.md durante consolidación autorizada; no afirmar disponibles antes de implementarlos. Mantener localhost y gestión nativa lock/status/logs/stop. No cambios versionados en prueba histórica.
+
+#### 7.4.2 Análisis de dependencias extraneous
+
+```bash
+cd "$BASE/TGCV-web/web"
+for pkg in \
+ @emnapi/core \
+ @emnapi/runtime \
+ @emnapi/wasi-threads \
+ @img/sharp-wasm32 \
+ @napi-rs/wasm-runtime \
+ @tybys/wasm-util \
+ tslib
+do
+ printf '\n--- %s ---\n' "$pkg"
+ npm explain "$pkg"
+done
+```
+
+Investigar transitivas, opcionales, procesamiento imágenes y compatibilidad multiplataforma. No eliminar paquetes antes de conocer función. Resultados visibles hasta página 79 (todos extraneous, ubicados en node_modules/<paquete>):
+
+| Paquete | Versión | Relaciones observadas |
+|---|---|---|
+| @emnapi/core | 1.11.3 | peer de @napi-rs/wasm-runtime@1.2.7: ^1.7.1 o 2.0.0-beta.2 o 2.0.0-beta.3 |
+| @emnapi/runtime | 1.11.3 | @img/sharp-wasm32@0.35.6 requiere ^1.11.3; peer de @napi-rs/wasm-runtime con mismo rango anterior |
+| @emnapi/wasi-threads | 1.2.3 | @emnapi/core@1.11.3 requiere 1.2.3; core es peer del runtime WASM |
+| @img/sharp-wasm32 | 0.35.6 | Sin relación adicional en salida visible |
+| @napi-rs/wasm-runtime | 1.2.7 | Salida continúa en página 80 |
+
+Pendientes resto de salida, lockfile y dictamen. No cerrar .2.

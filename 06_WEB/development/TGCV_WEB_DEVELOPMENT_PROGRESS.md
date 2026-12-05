@@ -98,12 +98,12 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 74 |
+| Actividad | Estado al final de página 79 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
 | PT0.5.3 | Cerrado, 100 % |
-| PT0.5.4 | En curso, actividad 1/5 iniciada | 
+| PT0.5.4 | En curso, 1/5 cerrada (20 %) | 
 | PT0.5.5–PT0.5.8 | Pendientes, 0 % |
 
 PT0.5.1: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node v22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2. Rama strategy/tgcv-web-master limpia, HEAD ff23f832e coincidente con referencia remota local. Siete extraneous pendientes de análisis; scripts de calidad pendientes de PT0.5.5.
@@ -134,4 +134,6 @@ Avance histórico: 65 % tras doctor y diagnóstico WSL al 90 %; 66,7 % tras pwd 
 
 ### PT0.5.4 — Dependencias y comandos
 
-Cinco actividades: resolver background, analizar extraneous, política dependencias, catálogo comandos, validar/cerrar. PT0.5.4.1 en diagnóstico: rg inicial sin resultados, rg --no-ignore localiza server.js 150–166, SIGTERM, eliminación lock y exit 1 tras timeout. Inspección líneas 1–180 solicitada; mecanismo hijo independiente y espera lock PID identificado, causa raíz pendiente. Consultar Technical Baseline 7.4.1. No modificar dependencias ni configuración.
+Cinco actividades: resolver background, analizar extraneous, política dependencias, catálogo comandos, validar/cerrar. PT0.5.4.1 resuelto operativamente: rg inicial sin resultados, rg --no-ignore localiza server.js 150–166, SIGTERM, eliminación lock y exit 1 tras timeout. Inspección líneas 1–180 solicitada; mecanismo hijo independiente y espera lock PID identificado, causa raíz pendiente. Consultar Technical Baseline 7.4.1. No modificar dependencias ni configuración.
+
+Pruebas .1: log vacío y lock ausente tras fallo; ejecución directa con ASTRO_DEV_BACKGROUND=1 ready 18,322 s, lock/status/PID52384 coinciden; lanzador Node directo también timeout. nohup PASS PID52917, ready 22,693 s, localhost, HTTP200, status/logs/stop PASS, puerto libre, Exit143 esperado. Causa raíz no demostrada. Scripts dev:bg/status/logs/stop pendientes de implementación. .2 iniciada mediante npm explain siete paquetes; salida parcial hasta página 79, sin dictamen todavía.

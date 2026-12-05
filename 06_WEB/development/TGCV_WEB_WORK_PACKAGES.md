@@ -199,4 +199,4 @@ Aplicar íntegramente Technical Baseline 7.3: diagnóstico doctor y WSL, creaci�
 | PT0.5.4.4 | Definir comandos habituales de desarrollo |
 | PT0.5.4.5 | Validar y cerrar entorno operativo |
 
-Iniciar .1 mediante inspección de solo lectura de implementación instalada, localizar timeout, proceso hijo, lock y logs según Technical Baseline 7.4.1; no modificar código de dependencias ni ampliar timeout artificialmente. Entregable: solución operativa estable y reproducible, causa y limitaciones documentadas. Estado: diagnóstico en curso.
+Iniciar .1 mediante inspección de solo lectura de implementación instalada, localizar timeout, proceso hijo, lock y logs según Technical Baseline 7.4.1; no modificar código de dependencias ni ampliar timeout artificialmente. Entregable: solución operativa estable y reproducible, causa y limitaciones documentadas. Estado: .1 resuelto operativamente, acta PASS en Technical Baseline 7.4.1; causa raíz no demostrada. Implementar posteriormente scripts dev:bg/status/logs/stop sin modificar Astro. .2 iniciada: npm explain de los siete paquetes, contrastar lockfile y relaciones antes de decidir; no eliminar paquetes. PT0.5.4 20 %.

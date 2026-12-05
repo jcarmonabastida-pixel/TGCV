@@ -2,7 +2,7 @@
 
 ## 1. Entorno y responsabilidades
 
-Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado y restauración Astro están verificadas; pruebas finales Codex y limpieza completadas. Background presenta timeout reproducible; usar provisionalmente primer plano en terminal independiente, diferir resolución a PT0.5.4. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
+Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado y restauración Astro están verificadas; pruebas finales Codex y limpieza completadas. Background nativo presenta timeout reproducible; alternativa nohup validada en PT0.5.4.1. Consultar Technical Baseline 7.4.1 para comandos ensayados; scripts npm propuestos pendientes de implementación. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
 
 La dirección del proyecto decide alcance, arquitectura, ciencia, contenidos, diseño y aceptación. ChatGPT prepara especificaciones, instrucciones y revisiones. Codex dispone de autonomía técnica dentro del paquete autorizado, pero no puede alterar por iniciativa propia decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. GitHub conserva el estado consolidado; GitHub Actions verifica automáticamente cuando corresponda.
 
@@ -583,27 +583,9 @@ Use tgcv-audit for read-only inspection and initial diagnosis; approval_policy i
 
 ## 13. Development server
 
-When starting the development server, use background mode:
+Use the existing Astro project and keep the development server bound to localhost. Use npm run dev for foreground development. The native Astro background launcher reproducibly times out in the tested WSL environment; do not modify Astro internals, dependencies or timeout to work around it. The validated alternative uses ASTRO_DEV_BACKGROUND=1 with nohup, the installed Astro entry point and .astro/dev.log redirection. Check that no server is active before launching; follow Technical Baseline 7.4.1 for the tested command and verify readiness, PID, localhost listener and HTTP response. Use native Astro dev status, logs and stop to manage the process; confirm port release after stopping. Do not expose the server to the network without authorization. Exit 143 after an intentional SIGTERM is expected. The root cause of the native launcher failure remains unproven.
 
-```bash
-astro dev --background
-```
-
-Manage the background server with:
-
-```bash
-astro dev status
-astro dev logs
-astro dev stop
-```
-
-Use the existing project environment and approved development commands.
-
-Avoid starting duplicate development servers.
-
-Consult official Astro documentation when needed:
-
-https://docs.astro.build
+During authorized consolidation, implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json to encapsulate this procedure. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Do not remove extraneous packages before inspecting their dependency relationships and lockfile.
 
 ## 14. Validation
 
