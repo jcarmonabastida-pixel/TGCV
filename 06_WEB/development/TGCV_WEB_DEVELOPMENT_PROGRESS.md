@@ -229,3 +229,7 @@ Contrastadas páginas 80–99. Incorporadas directamente política aprobada de d
 ### Auditoría del Plan Maestro — octava comprobación
 
 Contrastadas páginas 100–124: finalizado contraste textual secuencial 124/124. Verificada concepción integrada de §6.2 frente a pp110–112 y arquitectura editorial §4.5 frente a pp116–117; mantenidas decisiones prevalentes, sin recuperar caso clínico ni cuatro perfiles históricos como requisitos vigentes. Incorporadas versiones IBM Plex Sans y Markdown Remark, exigencia de procedimiento ejecutable en ficha y condición definitiva de aceptación CD1 con quince unidades. Pendientes contraste visual de diagramas, revisión de redundancias y coherencia transversal con documentos especializados. No se declara aceptación definitiva del Plan Maestro ni de CD1. No se reutilizan documentos eliminados.
+
+### Auditoría del Plan Maestro — reconciliación final parcial
+
+Contraste transversal de estructura de fases, 41 identificadores originales y cinco SP2-IE, secuencia SP4 y doce dimensiones F5 con Work Packages y Acceptance Criteria. Corregida denominación F2, explicitado total 46 y carácter provisional de secuencia SP4; trasladada propuesta TGCVLab a SP4. Inspeccionadas imágenes de diagramas pp108 y 116: incorporado diagrama híbrido de fuentes y confirmada arquitectura editorial. La consulta de p110 no devolvió imagen; su diagrama se contrastó textualmente, no visualmente. Pendiente completar contraste visual restante, depuración integral y prueba de continuidad. No se declara aceptación definitiva.

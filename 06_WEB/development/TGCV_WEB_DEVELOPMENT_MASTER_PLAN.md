@@ -82,8 +82,6 @@ Integrar la guía de uso del demostrador, la guía de contribución al programa 
 
 Definir y aprobar las licencias de investigación, contenidos didácticos y software y elaborar la guía pública de contribución antes de publicación. Su resolución no bloquea el desarrollo, pero sí la autorización de publicación. Codex no decidirá unilateralmente estas condiciones.
 
-La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
-
 ### 4.5 Integración editorial continua
 
 El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio GitHub, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. No crear un quinto subproyecto web.
@@ -175,6 +173,21 @@ La matriz vigente, consultada mediante su puntero canónico en main, es el punto
 
 ### 5.2 Almacenamiento y trazabilidad
 
+```text
+GitHub                    Local                    Actions
+Core y gobernanza         Datos originales         Artefactos
+Manuscritos               Resultados y logs        Ejecuciones
+Matriz y código           Artefactos históricos    Retención limitada
+      +------------------------+------------------------+
+                  Registro de fuentes y trazabilidad
+             Identidad · Procedencia · Integridad · Autorización
+                                |
+                    Codex CLI — acceso local controlado
+                     +-------------------------+
+              Starlight                       Astro
+              Expedientes científicos         Experiencias interactivas
+```
+
 GitHub es autoridad para Core, gobernanza, manuscritos, decisiones, matriz, código y protocolos, pero no almacén obligatorio de todos los datos. Los experimentos anteriores a Actions conservan datos originales, resultados, registros, artefactos y paquetes de reproducción en almacenamiento local. Actions constituye una tercera modalidad, sujeta a retención y preservación. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad. Mantener registro de trazabilidad y manifiestos en GitHub sin subir masivamente datos originales. Aplicar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md).
 
 El circuito operativo comprende: identificar evidencia y alcance en la matriz vigente; recuperar manuscrito y protocolo; localizar artefactos en GitHub, almacenamiento local y Actions; verificar procedencia, identidad y correspondencia; seleccionar material autorizado para publicación; preparar el expediente Starlight con resultados, límites y trazabilidad. Si falta un artefacto, registrar la limitación y estudiar su recuperación antes de plantear otra actuación. No repetir experimentos cerrados.
@@ -195,6 +208,8 @@ El circuito operativo comprende: identificar evidencia y alcance en la matriz vi
 Cada fuente tiene autoridad dentro de su ámbito. Consultar [Authorized Source Map](TGCV_WEB_AUTHORIZED_SOURCE_MAP.md) para ramas, referencias Git, rutas y restricciones. Acceder a otras ramas mediante referencias explícitas, sin cambiar la rama activa ni fusionar ramas completas para recuperar activos.
 
 ## 6. SP4 — Playground y demostrador completo
+
+La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
 
 ### 6.1 Playground de Home
 
@@ -254,6 +269,8 @@ Verificar equivalencia funcional del motor Full Chain antes de evolucionarlo. Di
 Una misma propuesta con distintos niveles de profundidad. Integrar en Experimenta y enlazar su guía Starlight. Auditar código, dependencias, licencias, entradas, salidas y posibilidades de reutilización antes de concretar arquitectura técnica, adaptadores, modelo de datos y contratos. No presuponer activos directamente integrables.
 
 ### 6.2.1 Secuencia técnica de evolución
+
+Las etapas siguientes son una secuencia técnica provisional, no identificadores PT4 ni una renumeración de Work Packages. El diseño funcional conjunto debe preceder a cualquier adaptación de interacción que cambie el comportamiento; la migración de equivalencia puede realizarse antes.
 
 | Etapa | Trabajo |
 |---|---|
@@ -364,7 +381,7 @@ La autonomía comprende lectura de fuentes autorizadas, análisis, implementaci�
 | --- | --- | --- |
 | F0 | Preparación del entorno y de Codex | Entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio |
 | F1 | Layout y páginas estáticas — SP1 | Web principal completa en estructura y contenidos estáticos, preparada para documentación y demostradores |
-| F2 | Contenidos detallados — SP2 | Biblioteca Starlight integrada |
+| F2 | Contenidos detallados, integración editorial y aprendizaje — SP2 | Biblioteca Starlight integrada y mecanismo permanente de sincronización editorial |
 | F3 | Evidencias científicas — SP3 | Expedientes y artefactos trazables |
 | F4 | Playground y demostrador completo — SP4 | Dos experiencias diferenciadas e integradas en la web |
 | F5 | Validación integrada y preparación para publicación | Versión candidata validada, sin publicación |
@@ -425,7 +442,7 @@ El mapa de fuentes permite recuperar documentación específica sin concentrar t
 
 ## 10. Control y seguimiento
 
-La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. Esta distribución representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con ficha operativa de diez campos: identificador (fase, subproyecto y paquete), objetivo (resultado esperado), alcance autorizado (qué puede hacer Codex), exclusiones (qué no debe modificar), fuentes (documentos, código y artefactos autorizados), dependencias (paquetes previos necesarios), entregables (resultados concretos), validación (pruebas y comprobaciones), aceptación (condiciones de cierre) y consolidación (rama, commits y documentación). Incluir el procedimiento ejecutable dentro de la ficha, con sus pasos, condiciones y restricciones; registrar resultado de verificación y estado. Permite continuar entre sesiones sin depender del historial de conversaciones.
+La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. A estos 41 paquetes originales se añaden los cinco SP2-IE aprobados (§4.5): 46 identificadores de primer nivel, sin contar desgloses internos de PT0.5 ni CD1. La distribución original representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con ficha operativa de diez campos: identificador (fase, subproyecto y paquete), objetivo (resultado esperado), alcance autorizado (qué puede hacer Codex), exclusiones (qué no debe modificar), fuentes (documentos, código y artefactos autorizados), dependencias (paquetes previos necesarios), entregables (resultados concretos), validación (pruebas y comprobaciones), aceptación (condiciones de cierre) y consolidación (rama, commits y documentación). Incluir el procedimiento ejecutable dentro de la ficha, con sus pasos, condiciones y restricciones; registrar resultado de verificación y estado. Permite continuar entre sesiones sin depender del historial de conversaciones.
 
 ## 11. Preparación para iniciar el desarrollo
 
