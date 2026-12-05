@@ -119,9 +119,13 @@ La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar regist
 | Full Chain Python | prototypes/collective_toy/ | Referencia funcional |
 | Full Chain web | prototypes/collective_toy/web/ | Auditoría y migración |
 | Pruebas y fixtures | prototypes/collective_toy/ | Equivalencia |
-| Value Explorer | Documentación existente, sin código | Desarrollo nuevo integrado; requisitos pendientes de reconciliación |
+| Value Explorer | Marco VALUE, sin código Value Explorer | Capacidades de interacción dentro del demostrador único |
 | Marco VALUE | 05_ASSETS/Business_Translation/ | Referencia metodológica |
 | Identidad visual | Maestros web | Aplicación transversal |
+
+### Arquitectura vigente SP4
+
+El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
 
 ## 7. Restricciones de acceso y uso
 
@@ -133,3 +137,19 @@ La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar regist
 - No publicar datos o artefactos sin verificar sus permisos.
 - Registrar las discrepancias entre manuscritos y resultados materiales.
 - Mantener separados los activos científicos y los activos divulgativos.
+
+## 8. Fuentes locales autorizadas por ámbito
+
+| Ubicación relativa al perfil local | Destino | Acceso |
+|---|---|---|
+| TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
+| Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
+| TGCV/ | SP2, SP3 y SP4; repositorio histórico e investigación | Solo lectura |
+| RUST/dataset/ | SP3; datasets Rust | Solo lectura |
+| SWIM/ | SP3; simulación y código fuente | Solo lectura |
+| TGCV-CANVAS-EVAL/ | SP3 y SP4; evaluación candidata | Solo lectura |
+| TGCV-FullChain-demo-20261019/ | SP4; copia histórica Full Chain | Solo lectura |
+| TGCV-learning-preview-20261201/ | SP2; publicación didáctica | Solo lectura |
+| stratus-tgcv-trial/ | SP1 y PT0.5; prueba tecnológica Astro | Consulta opcional, solo lectura |
+
+Resto del perfil personal fuera de alcance. Las rutas absolutas se mantienen en configuración local no versionada. La política no concede permisos efectivos. Consultar Local Sources Configuration Guide. Identificación de ubicaciones cerrada; verificación individual de fuentes canónicas pendiente. Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.

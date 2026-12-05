@@ -112,11 +112,58 @@ GitHub es autoridad para Core, gobernanza, manuscritos, decisiones, matriz, cód
 
 Implementar una experiencia guiada basada en el experimento sintético C10-S Direct ZT que permita observar cómo cambia el conjunto de transformaciones accesibles al modificar una condición del sistema. La experiencia introductoria debe distinguirse del demostrador completo: breve, intuitiva y orientada al descubrimiento, con comparación antes/después e intervención visible. Evaluar resultados reproducibles, escenarios precalculados o implementación ligera fiel al modelo antes de trasladar el protocolo experimental al navegador. No representar esquemas conceptuales como resultados experimentales reales.
 
-### 6.2 Demostrador integrado
+### 6.2 Demostrador integrado TGCV
 
-Construir una experiencia única de transformación y construcción de valor que aproveche el motor TGCV Full Chain existente y la lógica complementaria del marco VALUE. La correspondencia funcional entre las operaciones TGCV y las fases VALUE requiere diseño específico antes de implementar. No presentar Value Explorer como una segunda aplicación independiente ni basar los requisitos del demostrador en el caso didáctico de la clínica.
+Construir un único demostrador con un flujo integrado que realice la cadena completa de TGCV y, a su vez, siga las fases del marco VALUE. No integrar dos demostradores independientes. El desarrollo se fundamenta en TGCV y en el propio marco VALUE, no en el caso de uso de la clínica, que queda excluido como fuente de requisitos funcionales.
 
-El demostrador completo será guiado, explicativo y con mayor capacidad de exploración. Auditar código, estado funcional, dependencias, licencias, entradas, salidas y posibilidades de reutilización antes de decidir arquitectura concreta. Considerar adaptadores, estado compartido, modelo de datos y trazabilidad; integrar en Experimenta y enlazar su guía Starlight. No presuponer que los activos son directamente integrables.
+**TGCV Full Chain** proporciona el motor de transformación del sistema modelado: construcción del espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones de la cadena TGCV.
+
+**VALUE** proporciona el marco metodológico que estructura el recorrido del usuario y habilita las interacciones necesarias en cada fase: contexto y propósito, introducción de criterios de valor, evaluación de alternativas, apoyo a decisiones y demás interacciones metodológicas. Value Explorer designa capacidades de interacción dentro del demostrador, no un segundo motor independiente ni una aplicación separada.
+
+#### Arquitectura conceptual
+
+```text
+                  Demostrador integrado TGCV
+              Interfaz única y experiencia guiada
+               Recorrido por las fases de VALUE
+                             |
+          +------------------+------------------+
+          |                                     |
+     TGCV Full Chain                       Marco VALUE
+     Sistema modelado                      Contexto y propósito
+     Transformaciones accesibles           Criterios de valor
+     Exploración y selección               Evaluación de alternativas
+       de trayectorias                     Apoyo a decisiones
+     Cadena de transformación              Interacciones según fases
+          |                                     |
+          +------------------+------------------+
+                  Estado compartido y trazabilidad
+          Transformaciones · Alternativas · Decisiones · Valor
+```
+
+Arquitectura conceptual, no especificación técnica definitiva ni representación exacta de las fases VALUE. Las fases organizan el recorrido y las capacidades del motor TGCV están disponibles cuando corresponde utilizarlas. El usuario no debe percibir un tránsito entre Full Chain y Value Explorer: recorre una sola experiencia de transformación y construcción de valor.
+
+| Aspecto | Especificación vigente |
+|---|---|
+| Demostrador | Único e integrado desde su diseño |
+| Full Chain | Motor de transformación del sistema modelado |
+| Value Explorer | Capacidades de interacción dentro del demostrador |
+| Fuente metodológica | Marco VALUE |
+| Caso de la clínica | Excluido como fuente de requisitos |
+| Integración | Diseño conjunto desde el principio |
+| Estado de la experiencia | Compartido |
+| Playground Home | Experiencia introductoria diferenciada |
+
+Verificar equivalencia funcional del motor Full Chain antes de evolucionarlo. Diseñar conjuntamente la experiencia integrada antes de desarrollar las nuevas capacidades de interacción. La correspondencia exacta entre fases VALUE y operaciones TGCV, así como el reparto de responsabilidades de cálculo, requieren análisis de fuentes canónicas y diseño funcional específico posterior dentro de SP4; no se fijan aquí.
+
+#### Continuidad de la experiencia web
+
+- Home: descubrir cómo ampliar las posibilidades de transformación de un sistema abre nuevas oportunidades para construir valor.
+- Playground: experimentar de forma sencilla con ese principio.
+- Demostrador completo: recorrer la cadena TGCV mediante una experiencia estructurada por las fases VALUE.
+- Starlight: profundizar en fundamentos, metodología, evidencias científicas y guía de uso.
+
+Una misma propuesta con distintos niveles de profundidad. Integrar en Experimenta y enlazar su guía Starlight. Auditar código, dependencias, licencias, entradas, salidas y posibilidades de reutilización antes de concretar arquitectura técnica, adaptadores, modelo de datos y contratos. No presuponer activos directamente integrables.
 
 ### 6.2.1 Secuencia técnica de evolución
 
@@ -124,13 +171,13 @@ El demostrador completo será guiado, explicativo y con mayor capacidad de explo
 |---|---|
 | 4.1 | Auditoría del software existente: motor Python, implementación web, contratos, fixtures y pruebas |
 | 4.2 | Migración y equivalencia funcional: adaptación a TypeScript/JavaScript y Astro sin cambiar comportamiento |
-| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada |
-| 4.4 | Desarrollo nuevo de la interacción VALUE; especificación funcional integrada pendiente de reconciliación |
-| 4.5 | Integración de la experiencia completa: continuidad entre transformación, exploración de alternativas y construcción de valor |
+| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada; coordinar con diseño integrado |
+| 4.4 | Diseño funcional conjunto y desarrollo de capacidades de interacción según marco VALUE, dentro de la interfaz única; diseño aprobado antes de desarrollar |
+| 4.5 | Implementación y verificación del flujo integrado, estado compartido y trazabilidad entre transformaciones, alternativas, decisiones y valor |
 | 4.6 | Playground de Home: experiencia ligera basada en evidencia sintética, componentes reutilizables cuando proceda |
 | 4.7 | Validación integral: pruebas funcionales, fidelidad científica, rendimiento y revisión visual |
 
-Astro integra JavaScript y TypeScript, no ejecuta directamente Python en navegador. Auditar cuánto del motor ya está implementado en JavaScript para evitar migración innecesaria. Separar migración tecnológica de evolución funcional: demostrar equivalencia antes de adaptar comportamiento. Preservar motor Python original como referencia. Elegir tecnologías de interacción tras auditoría; no introducir React, Vue u otro framework sin necesidad justificada. Value Explorer no tiene código implementado. Desarrollar la interacción desde el principio como parte de una experiencia única; la especificación de su relación con VALUE se cerrará al reconciliar la arquitectura integrada.
+Astro integra JavaScript y TypeScript, no ejecuta directamente Python en navegador. Auditar cuánto del motor ya está implementado en JavaScript para evitar migración innecesaria. Separar migración tecnológica de evolución funcional: demostrar equivalencia antes de adaptar comportamiento. Preservar motor Python original como referencia. Elegir tecnologías de interacción tras auditoría; no introducir React, Vue u otro framework sin necesidad justificada. Value Explorer no tiene código implementado. Desarrollar la interacción conforme al diseño funcional conjunto definido en 6.2.
 
 ### 6.3 Estado y límites de Full Chain
 
@@ -145,6 +192,8 @@ Existe un registro de aceptación funcional basado en un recorrido manual local.
 La experiencia debe facilitar la comprensión del contexto y del sistema, la conexión de conocimientos, la exploración de alternativas, la toma de decisiones, la acción y el aprendizaje. El componente de interacción VALUE no es el marco VALUE en sí mismo, no sustituye la sección Value Construction y no debe presentarse como herramienta operativa hasta verificar una implementación utilizable.
 
 ## 7. Dirección y ejecución
+
+GitHub es autoridad documental y destino de consolidación. TGCV-web es el único entorno activo de desarrollo, con escritura controlada. Las demás fuentes locales se consultan en solo lectura para recuperar activos concretos, sin sincronizar indiscriminadamente repositorios. Codex CLI consulta, reconcilia, implementa y valida; los cambios revisados se consolidan en GitHub. PT0.3 identifica ubicaciones; SP3 verifica materialmente cada evidencia. Configurar rutas absolutas personales fuera del control de versiones según [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md).
 
 La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
 
@@ -174,6 +223,11 @@ Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico f
 | Authorized Source Map | Fuentes autorizadas por contenido y activo |
 | Work Packages | Tareas ejecutables y estado |
 | Acceptance Criteria | Condiciones técnicas, editoriales, visuales y científicas |
+| Local Sources Configuration Guide | Configuración y acceso controlado a fuentes locales |
+| Evidence Artifact Register | Registro de artefactos científicos |
+| Source Inventory | Inventario de activos existentes |
+| Technical Baseline | Entorno y controles técnicos |
+| Development Progress | Seguimiento y decisiones |
 | Codex Initial Prompt | Incorporación inicial de solo lectura |
 
 AGENTS.md raíz establece principios generales; web/AGENTS.md establece reglas específicas de Astro. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.

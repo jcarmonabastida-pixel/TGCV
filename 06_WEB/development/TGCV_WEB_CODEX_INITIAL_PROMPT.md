@@ -46,13 +46,13 @@ Identifica los componentes reutilizables para las restantes páginas de navegaci
 
 ### 4. Investigación y evidencias
 
-Localiza la matriz de evidencias, los expedientes científicos y sus artefactos.
+Localiza la matriz de evidencias, los expedientes científicos y sus artefactos. Consulta el registro de artefactos y la guía de fuentes locales; distingue GitHub, almacenamiento local y Actions. Accede solo a ubicaciones autorizadas, en lectura; no modifiques, elimines, reorganices ni subas masivamente datos originales. No repitas experimentos.
 
 Identifica sus ubicaciones, formatos y relaciones, sin modificar ni reinterpretar los resultados científicos.
 
 ### 5. Experiencias interactivas
 
-Localiza el experimento sintético de referencia para el Playground, el prototipo TGCV Full Chain y los activos de Value Explorer.
+Localiza el experimento sintético de referencia para el Playground, el prototipo TGCV Full Chain y las fuentes metodológicas VALUE. Value Explorer no tiene código implementado. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. Identifica fuentes canónicas y contratos necesarios para el diseño funcional posterior, sin inventar correspondencias ni iniciar implementación.
 
 Determina qué código existe realmente, sus dependencias, interfaces, estado funcional documentado y posibilidades iniciales de reutilización.
 

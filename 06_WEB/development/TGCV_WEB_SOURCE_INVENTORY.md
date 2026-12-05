@@ -258,11 +258,11 @@ Base 05_ASSETS/Business_Translation/:
 | VALUE_ARTIFACT_MASTER_SPECS_v0.1.md | Especificación de artefactos |
 | VALUE_DISCOVERY_SPRINT_v0.1.md | Exploración de oportunidades |
 | VALUE_STANDARD_USABILITY_TEST_PROTOCOL_v0.1.md | Protocolo de usabilidad |
-| VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md | Caso de aplicación documentado |
+| VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md | Antecedente histórico, excluido como fuente de requisitos |
 | TGCV_EXECUTIVE_BUSINESS_BRIDGE_001.md | Conexión empresarial |
 | TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md | Arquitectura e identidad |
 
-Confirmación de dirección: Value Explorer tiene caso de uso documentado, no código implementado. Marco VALUE existente; motor de software no implementado; interfaz pendiente de desarrollo; integración con Full Chain pendiente de diseño e implementación. No buscar una implementación inexistente. La ruta exacta del caso de uso específico no quedó acreditada en la auditoría. Su papel como fuente de requisitos se reconciliará con la arquitectura integrada antes de implementar.
+Confirmación de dirección: Value Explorer tiene caso de uso documentado, no código implementado. Marco VALUE existente; motor de software no implementado; interfaz pendiente de desarrollo; integración con Full Chain pendiente de diseño e implementación. No buscar una implementación inexistente. El caso clínico es únicamente antecedente histórico; no requiere localización adicional como condición del desarrollo. El marco VALUE es la fuente metodológica. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
 
 ## 9. Gobernanza, contribución y licencias
 
@@ -295,3 +295,62 @@ No se localizaron archivos específicos LICENSE ni CONTRIBUTING en el árbol ins
 | Documentación VALUE | Experiencia integrada de construcción de valor |
 
 Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado estructuralmente: SP1 fuentes principales localizadas; SP2 fuentes y PoC localizados, licencias y contribución pendientes; SP3 matriz y familias localizadas; SP4 Playground y Full Chain localizados, estado de Value Explorer determinado. No equivale a revisión exhaustiva de contenido, verificación individual de artefactos o aceptación funcional. Autoridad y vigencia individual pendientes de PT0.3.
+
+## 11. Inventario local de ubicaciones
+
+| Ubicación relativa al perfil local | Destino | Acceso |
+|---|---|---|
+| TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
+| Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
+| TGCV/ | SP2, SP3 y SP4; repositorio histórico e investigación | Solo lectura |
+| RUST/dataset/ | SP3; datasets Rust | Solo lectura |
+| SWIM/ | SP3; simulación y código fuente | Solo lectura |
+| TGCV-CANVAS-EVAL/ | SP3 y SP4; evaluación candidata | Solo lectura |
+| TGCV-FullChain-demo-20261019/ | SP4; copia histórica Full Chain | Solo lectura |
+| TGCV-learning-preview-20261201/ | SP2; publicación didáctica | Solo lectura |
+| stratus-tgcv-trial/ | SP1 y PT0.5; prueba tecnológica Astro | Consulta opcional, solo lectura |
+
+| Línea | Ruta relativa a Downloads/ | Hallazgo |
+|---|---|---|
+| C10C001 | TGCV_C10C001/ | Documentación de código |
+| C10C002 | openICPSR/C10C002_113705_V1/ | Carpeta experimental |
+| C10C002 | openICPSR/C10C002_113705_V1_PRE_B4_BACKUP_001/ | Copia de seguridad, resultados y cierre |
+| C10C003 | C10C003_India_v2/ | Carpeta experimental |
+| C10C004 | C10C004_Morocco_V1/ | Carpeta experimental |
+| MT4 | MT4-Energy public/ | Dataset comprimido y auditorías |
+| MT5 | TGCV_MT5_Paving_Streets_RESTAT_2/ | Manifiesto de congelación y documentación |
+| EXT-1.1 Rust | TGCV_Rust_Audit/ | Base de datos experimental |
+| EXT-1.1 Rust | rust_repos_2022_09_07.zip | Dataset candidato |
+| C10-S | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe de auditoría diagnóstica |
+
+| Activo tecnológico local | Referencia identificada |
+|---|---|
+| Full Chain | tgcv-full-chain-executable/ |
+| Full Chain | ZIP 405e635a… |
+| Full Chain | ZIP y carpeta 47e169cf… |
+| Full Chain | ZIP y carpeta 8476a2d8… |
+| Graph Evaluator | tgcv-graph-evaluator-contract-result.zip |
+| Raster Detector | tgcv-raster-detector-comparison-provisional.zip |
+
+Contrastar distribuciones con commits, contratos y pruebas; no seleccionar por nombre. Los prefijos no son hashes completos verificados. Manifiestos y copias de seguridad facilitan reconciliación con expedientes GitHub.
+
+| Activo bajo TGCV/ | Posible utilidad |
+|---|---|
+| TR131_FD_26_6/ | Experimentos TR131 |
+| TR131_RAINBOW_SRC/ | Código fuente experimental |
+| TR131_VISITALL_INST/ | Instancias experimentales |
+| TR131_VISITALL_SRC/ | Código fuente experimental |
+| tgcv-index-2018-09-26/ | Datos históricos candidatos |
+| tgcv-index-2021-05-05/ | Datos históricos candidatos |
+| .venv-ti001/ | Entorno histórico TI-001 |
+| libc-0.2.94.crate | Dependencia histórica Rust |
+| rand_hc-0.3.0.crate | Dependencia histórica Rust |
+| wasi-0.10.2+wasi-snapshot-preview1.crate | Dependencia histórica Rust |
+| 08_DATA_MANIFESTS/ | Trazabilidad |
+| 03_EXPERIMENTS/ | Expedientes y posibles resultados locales |
+
+Otras carpetas candidatas de prioridad media identificadas por nombre: tgcv_cargo_probe/, tgcv_cargo_probe_c2/, tgcv_cargo_probe_c3/ (pruebas Rust/Cargo), tgcv_test/ (sin clasificar). No conceder acceso automáticamente.
+
+Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
+
+PT0.3 identifica ubicaciones; SP3 realiza inventario material dirigido por matriz. No calcular masivamente hashes, descomprimir paquetes ni repetir experimentos en esta fase. Consultar guía local para comandos y política de acceso.

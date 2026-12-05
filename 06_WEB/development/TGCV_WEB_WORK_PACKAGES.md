@@ -59,9 +59,9 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 | PT4.2 | Diseño funcional del Playground |
 | PT4.3 | Implementación e integración en Home |
 | PT4.4 | Auditoría de TGCV Full Chain |
-| PT4.5 | Auditoría de Value Explorer: verificar activos y estado real, sin presuponer código existente |
-| PT4.6 | Arquitectura de integración: motor Full Chain y experiencia VALUE |
-| PT4.7 | Adaptación y pruebas de los motores y componentes aplicables |
+| PT4.5 | Auditoría de fuentes metodológicas VALUE y diseño de capacidades de interacción; no existe código Value Explorer |
+| PT4.6 | Arquitectura conjunta del demostrador único: motor Full Chain, recorrido VALUE, estado compartido y trazabilidad |
+| PT4.7 | Adaptación y pruebas del motor Full Chain y componentes de interacción |
 | PT4.8 | Diseño de la experiencia guiada completa |
 | PT4.9 | Implementación de la interfaz interactiva |
 | PT4.10 | Integración en Experimenta |
@@ -107,14 +107,14 @@ Localizar fuentes documentales, científicas y tecnológicas de los cuatro subpr
 |---|---|
 | 4.1 | Auditoría del software existente: motor Python, implementación web, contratos, fixtures y pruebas |
 | 4.2 | Migración y equivalencia funcional: adaptación a TypeScript/JavaScript y Astro sin cambiar comportamiento |
-| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada |
-| 4.4 | Desarrollo nuevo de la interacción VALUE; especificación funcional integrada pendiente de reconciliación |
-| 4.5 | Integración de la experiencia completa: continuidad entre transformación, exploración de alternativas y construcción de valor |
+| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada; coordinar con diseño integrado |
+| 4.4 | Diseño funcional conjunto y desarrollo de capacidades de interacción según marco VALUE, dentro de la interfaz única; diseño aprobado antes de desarrollar |
+| 4.5 | Implementación y verificación del flujo integrado, estado compartido y trazabilidad entre transformaciones, alternativas, decisiones y valor |
 | 4.6 | Playground de Home: experiencia ligera basada en evidencia sintética, componentes reutilizables cuando proceda |
 | 4.7 | Validación integral: pruebas funcionales, fidelidad científica, rendimiento y revisión visual |
 
-Esta secuencia de ejecución no renumera todavía los identificadores PT4 originales. Reconciliar alcance y dependencias antes de implementar. Preservar Python, verificar equivalencia antes de cambios funcionales, auditar JavaScript existente y justificar cualquier framework adicional.
+Esta secuencia de ejecución no renumera todavía los identificadores PT4 originales. Aplicar DEC-SP4-INTEGRATED-001 al alcance y dependencias antes de implementar. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. Preservar Python, verificar equivalencia antes de cambios funcionales, auditar JavaScript existente y justificar cualquier framework adicional.
 
 ### PT0.3 — Mapa de fuentes autorizadas
 
-Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarquía, tratamiento histórico y resolución de discrepancias. Distinguir Core de implementaciones experimentales, evidencia de demostradores divulgativos, históricos de maestros vigentes, VALUE de Value Explorer, capítulos aprobados de borradores y TGCVLab propuesto de identidad consolidada. Incluir almacenamiento local y Actions, procedencia, integridad y permisos. Entregables: Authorized Source Map y Evidence Artifact Register.
+Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarquía, tratamiento histórico y resolución de discrepancias. Distinguir Core de implementaciones experimentales, evidencia de demostradores divulgativos, históricos de maestros vigentes, VALUE de Value Explorer, capítulos aprobados de borradores y TGCVLab propuesto de identidad consolidada. Incluir almacenamiento local y Actions, procedencia, integridad y permisos. Entregables: Authorized Source Map, Evidence Artifact Register y Local Sources Configuration Guide. Identificar raíces locales sin inventario material exhaustivo; verificar cada artefacto durante SP3.

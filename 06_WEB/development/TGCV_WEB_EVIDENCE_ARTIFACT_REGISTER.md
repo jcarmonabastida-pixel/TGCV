@@ -24,7 +24,7 @@ Conectar cada expediente científico con sus artefactos originales independiente
 | Identificador | Afirmación científica | Manuscrito | Código | Artefacto | Almacenamiento | Localizador | Integridad | Verificación | Publicación |
 |---|---|---|---|---|---|---|---|---|---|
 
-Sin entradas verificadas individualmente en este punto. Incorporar registros durante localización y comprobación; no inventar hashes ni localizadores.
+Sin entradas verificadas individualmente en este punto. Incorporar registros durante localización y comprobación; no inventar hashes ni localizadores. Las ubicaciones candidatas se detallan en Source Inventory, sección 11, y Local Sources Configuration Guide. PT0.3 acredita ubicación, no identidad, integridad o correspondencia científica. SP3 vinculará cada artefacto con la matriz y expediente; no repetir experimentos ni calcular masivamente hashes en F0.
 
 ## 4. Circuito de preparación de cada evidencia
 

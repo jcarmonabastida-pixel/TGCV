@@ -70,6 +70,26 @@ Consultar las fuentes por rama, commit, ruta y vigencia conforme al mapa autoriz
 
 Consultar registro de artefactos y mapa autorizado. No confundir autoridad científica con ubicación física. La disponibilidad de Actions depende de retención y preservación. Codex no decide licencias ni condiciones de contribución unilateralmente.
 
+### 2.5 Acceso local controlado
+
+| Ubicación relativa al perfil local | Destino | Acceso |
+|---|---|---|
+| TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
+| Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
+| TGCV/ | SP2, SP3 y SP4; repositorio histórico e investigación | Solo lectura |
+| RUST/dataset/ | SP3; datasets Rust | Solo lectura |
+| SWIM/ | SP3; simulación y código fuente | Solo lectura |
+| TGCV-CANVAS-EVAL/ | SP3 y SP4; evaluación candidata | Solo lectura |
+| TGCV-FullChain-demo-20261019/ | SP4; copia histórica Full Chain | Solo lectura |
+| TGCV-learning-preview-20261201/ | SP2; publicación didáctica | Solo lectura |
+| stratus-tgcv-trial/ | SP1 y PT0.5; prueba tecnológica Astro | Consulta opcional, solo lectura |
+
+Consultar activos concretos, no sincronizar indiscriminadamente repositorios. Resto del perfil fuera de alcance; rutas personales no versionadas. PT0.3 identifica ubicaciones y SP3 verifica materialmente. Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
+
+### 2.6 Diseño integrado SP4
+
+El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
+
 ## 3. Ramas
 
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.

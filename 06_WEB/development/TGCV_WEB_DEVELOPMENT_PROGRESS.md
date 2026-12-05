@@ -44,10 +44,27 @@ F0: 2/7 paquetes cerrados (28,6 %).
 | Estado Value Explorer | Determinado: no código |
 | Fuentes y carencias legales | Identificadas |
 
-Avance inicial 8/10 (80 %), cierre 10/10 (100 %). Pendientes trasladados a paquetes correspondientes: licencias, contribución, autoridad y vigencia individual de fuentes; ruta exacta del caso de uso específico no acreditada, relevancia pendiente de reconciliación integrada. Inventario estructural no equivale a aceptación funcional ni verificación exhaustiva de artefactos.
+Avance inicial 8/10 (80 %), cierre 10/10 (100 %). Pendientes trasladados a paquetes correspondientes: licencias, contribución, autoridad y vigencia individual de fuentes; caso clínico excluido como requisito por DEC-SP4-INTEGRATED-001. Inventario estructural no equivale a aceptación funcional ni verificación exhaustiva de artefactos.
 
 ## PT0.3 — En curso
 
-Jerarquía A1–A8, fuentes por subproyecto, almacenamiento híbrido, registro de artefactos y restricciones de acceso definidos. Completar localizadores y comprobación individual de fuentes.
+| Hito PT0.3 | Estado |
+|---|---|
+| Jerarquía de autoridad | Definida |
+| Fuentes SP1 | Identificadas |
+| Fuentes SP2 | Identificadas |
+| Fuentes SP3 | Identificadas |
+| Fuentes SP4 | Identificadas |
+| Modelo híbrido | Definido |
+| Raíces locales | Identificadas |
+| Verificación individual de fuentes canónicas | Pendiente |
+
+7/8 (87,5 %), estado histórico al final de página 29. No solicitar más búsquedas locales en esta fase. Inventario material exhaustivo corresponde a SP3.
+
+## Alcance vigente SP4
+
+El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
+
+Decisión confirmada por dirección; no acredita implementación ni nuevas pruebas.
 
 No se ha iniciado F1 ni autorizado publicación.
