@@ -24,3 +24,6 @@ Aprobación expresa p37 «Sí, estoy de acuerdo, apruebo esta propuesta»: libro
 
 ## B09 — Decisiones técnicas históricas pp.40–44
 Conservar versiones base Node/npm/Astro/Starlight; instalar cuatro herramientas auxiliares fuera dependencias web (apt gh/rg/jq, npm global Codex sin sudo NVM); no eliminar extraneous antes comprobar lockfile/opcionales; diferir scripts calidad PT0.5.5. Autenticaciones independientes, ChatGPT para Codex, SSH existente GitHub; no nuevas claves, no compartir secretos, no reinstalar por fallo navegador. Autenticación Codex dispositivo verificada históricamente. Intentos gh con --skip-ssh-key no validados al corte p44, no adoptar como receta. Sin autorización desarrollo hasta permisos efectivos.
+
+## B08-CORR — Propagación omitida al prompt
+Detectada por el responsable tras B09. Se incorpora DEC-SP2-EDITORIAL-001 al Codex Initial Prompt con diagnóstico editorial, cinco paquetes, restricciones y entregables. No nueva decisión arquitectónica ni ejecución. En cada bloque revisar impacto transversal también en Initial Prompt, aunque no figure en lista histórica de destinos.

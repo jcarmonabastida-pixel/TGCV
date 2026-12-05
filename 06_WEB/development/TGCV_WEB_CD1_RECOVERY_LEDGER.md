@@ -45,3 +45,6 @@ Relectura textual completa. Ficha diez campos, roles, estado histórico, aprobac
 
 ## B09 — páginas 40–44
 Relectura textual completa: comando auditoría, salida versiones/SO/Git/scripts/dependencias, siete extraneous con versiones, instalación y verificación cuatro herramientas, autenticaciones independientes, fallo navegador, dispositivo Codex verificado, gh pendiente e intentos no validados. Seis documentos ampliados. Rutas personales y códigos/secretos excluidos; comandos históricos etiquetados no ejecutar; no dar por válido --skip-ssh-key. Capturas pp43–44 pendientes contraste visual, no reproducir códigos. Cobertura textual 44/91; continuar p45. No nueva instalación, autenticación ni prueba. No cierre PT0.5.2 por recuperación.
+
+## B08-CORR — Corrección de cobertura transversal
+Omisión del Initial Prompt detectada por responsable. Se amplía con requisitos de auditoría SP2 derivados de DEC-SP2-EDITORIAL-001, preservando texto histórico y solo lectura. Revisar impacto transversal de decisiones en prompt y demás documentos en cada bloque. Cobertura permanece 44/91; continuar B10 p45. No activar prompt ni AGENTS.

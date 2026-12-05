@@ -95,3 +95,20 @@ En diagnóstico SP4 identificar documentación normativa VALUE, operaciones y co
 
 ## B07 — Autoridad e instrucciones
 Leer AGENTS aplicables y ficha de paquete; distinguir decision locks de antecedentes, verificar punteros y versiones canónicas por referencia Git, no sustituir por copias locales. Diagnóstico de Full Chain y marco VALUE para demostrador único conforme DEC-SP4-INTEGRATED-001. No ejecutar implementación ni activar borradores AGENTS durante recuperación.
+
+## B08-CORR — Instrucciones vigentes SP2 (DEC-SP2-EDITORIAL-001)
+Este bloque modifica el alcance y las tareas 2, 3 y 6 y los entregables del borrador original; prevalece sobre su descripción abreviada de SP2. Mantener cuatro subproyectos. SP2: Contenidos detallados, integración editorial y aprendizaje. TRANSFORMATIONAL VALUE es proyecto editorial independiente, no quinto subproyecto web. Un repositorio, un Astro, dos líneas coordinadas.
+
+### Diagnóstico editorial obligatorio en la primera auditoría
+- Identifica la fuente canónica en strategy/transformational-value-learning, sus maestros editoriales, capítulos ES/EN, figuras, recursos, glosarios y referencias. Identifica versiones y estado de aprobación con rutas y referencias Git explícitas; distingue aprobados, borradores y estado desconocido. No presupongas acceso a ramas o fuentes locales: usa solo acceso autorizado y declara faltantes.
+- Analiza el PoC de learning preview y los mecanismos existentes de preparación de contenidos, configuración Astro/Starlight, navegación, índices, fórmulas, diagramas, búsqueda y referencias cruzadas. Identifica qué puede reutilizarse en el único Astro de producción y qué requiere adaptación; no adoptes una arquitectura nueva sin evaluar lo existente.
+- Evalúa brechas para SP2-IE.1 contrato editorial; SP2-IE.2 sincronización reproducible; SP2-IE.3 integración de capítulos y recursos aprobados; SP2-IE.4 fidelidad editorial y visual; SP2-IE.5 procedimiento permanente de actualización. Identifica dependencias con paquetes SP2 originales y controles PT0.5.7.
+- Identifica cómo verificar aprobación, procedencia, versión, transformación técnica, integridad editorial, equivalencia ES/EN, navegación, accesibilidad y discrepancias. Identifica comandos y pruebas existentes frente a los pendientes; no ejecutes tareas que escriban archivos.
+
+### Restricciones editoriales
+Una fuente editorial canónica por capítulo/recurso; representación web derivada, no segunda versión editable. Sincronización unidireccional, reproducible y versionada desde referencia Git explícita, solo material aprobado. Preservar significado, estructura, alcance científico e integridad; cambios técnicos únicamente. Correcciones editoriales upstream y posterior resincronización aprobada. No fusionar ramas completas para recuperar contenido. No editar capítulos, sincronizar contenidos, implementar mecanismos, instalar dependencias, crear otra web ni publicar durante la auditoría. No solicitar permisos adicionales. Integración técnica no implica publicación. Tecnología concreta pendiente de auditoría y aprobación.
+
+### Entregables adicionales del diagnóstico
+Mapa de autoridad editorial y fuentes con referencias; inventario de capítulos y recursos con estado de aprobación verificable; evaluación de reutilización PoC; mapa de dependencias y brechas de los cinco paquetes SP2-IE; propuesta de contrato y controles de sincronización, fidelidad y actualización permanente; riesgos, discrepancias y decisiones pendientes. Distingue hechos verificados de propuestas. No ejecutar la propuesta. Finaliza en solo lectura y espera autorización.
+
+La redacción anterior es adaptación del prompt a la decisión aprobada en pp.35–39, no cita literal del PDF. Reconciliar en versión única definitiva antes de ejecutar el prompt.
