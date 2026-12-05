@@ -69,7 +69,9 @@ Conservar las siete dependencias opcionales extraneous y package-lock.json confo
 
 Aprobado página 85. Catálogo completo en Technical Baseline 7.4.4; distinguir comandos de ejecución inmediata y referencia. Scripts pendientes de implementación.
 
-## DEC-DEV-CD1-001 — Persistencia incremental
+## CD1-PERSIST-001 — Persistencia incremental
+
+Identificador original de la decisión explícita de página 100 (anterior alias documental DEC-DEV-CD1-001). Cada conversación con avances debe completar el ciclo: analizar el bloque o trabajo, identificar decisiones y requisitos, actualizar directamente los documentos afectados, persistir en GitHub, verificar referencia remota y contenido recuperado, e informar resultados y pendientes. No esperar a un hito futuro ni a completar un documento. Mantener explícito su estado de elaboración. Si falla la escritura, comunicar el bloqueo y no declarar consolidado el avance. La persistencia parcial no equivale a completitud. Aplicar durante CD1 y los cuatro subproyectos.
 
 Justificación: evitar pérdida de conocimiento operativo y permitir continuidad independiente del chat. Alcance: todos los documentos de desarrollo, instrucciones permanentes y maestros afectados. La suficiencia se verifica mediante los seis criterios de Acceptance Criteria y la matriz de trazabilidad de CD1.5; no basta existencia de archivos. Estado: aprobada, aplicación en curso.
 

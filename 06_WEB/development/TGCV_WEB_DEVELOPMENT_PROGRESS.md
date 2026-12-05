@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 99 |
+| Actividad | Estado al final de página 104 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -177,3 +177,7 @@ Clasificación histórica del PDF de 91 páginas, ampliada por los bloques resta
 ### Control de cobertura de páginas 95–99
 
 Recapitulación histórica: política de dependencias página 84, catálogo aprobado 85 y acta 86; advertencias Starlight, i18n y sitemap pendientes conocidos. Seguridad: perfiles audit/dev fuera del repositorio, consolidación supervisada no tercer perfil, pruebas limitadas a alcance observado, clon independiente con respaldo. Inventario: jerarquía A1–A8 por ámbito, almacenamiento híbrido, activos candidatos, diez campos del registro y doce documentos de desarrollo más AGENTS y maestros. Conservar identificadores originales de once paquetes SP4 y doce dimensiones de aceptación. Las siete entradas de calidad renderizadas como {cmd} en página 95 se sustentan en catálogo original página 84, no se interpretan como comandos nuevos. Los procedimientos completos se mantienen en sus documentos de destino, sin duplicar la recapitulación. La propuesta histórica de reconstrucción documento a documento queda sustituida por la instrucción vigente de construcción limpia incremental por bloques. Auditoría final y verificación individual de fuentes pendientes.
+
+### Control de cobertura páginas 100–104
+
+Decisión explícita CD1-PERSIST-001: persistir avances en cada conversación, no esperar a un punto de control futuro. Los commits históricos 5731ef30, 95730fbe, 68c55dbe y 22ec6801 son antecedentes descartados como base de redacción. No recuperar el ledger provisional. Recuento reconciliado: F0 7, F1 7, F2 8, F3 7, F4 11, F5 1 = 41 paquetes originales; el recuento 40 de página 102 excluía F5. La cobertura de páginas no equivale a aceptación documental. Control actual de quince unidades: doce documentos en elaboración, dos AGENTS operativos pendientes, maestros afectados pendientes; 0/15 aceptadas mediante auditoría integral. Prueba final de continuidad sin memoria ni PDF pendiente. Contraste visual de diagramas pendiente. No modificar main ni publicar sin autorización.

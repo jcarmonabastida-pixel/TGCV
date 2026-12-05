@@ -110,3 +110,8 @@ PT0.5.4.4 aprobado página 85; catálogo completo Technical Baseline 7.4.4, scri
 | Continuidad | Es posible cerrar el chat y continuar desde GitHub sin depender de memoria conversacional. |
 
 Verificar contenido, no solo existencia de archivos. Identificar explícitamente información original no recuperable. No solicitar nuevamente aprobación de decisiones ya aprobadas. Mantener PT0.5.5 suspendido y no integrar la rama hasta superar la auditoría y obtener autorización.
+
+
+### Prueba definitiva de continuidad CD1
+
+Iniciar una conversación nueva sin acceso a la memoria de esta conversación ni al PDF y comprobar que puede continuar el desarrollo utilizando exclusivamente los documentos persistidos en GitHub y las fuentes que identifican. Verificar las quince unidades de aceptación (doce documentos, dos AGENTS y conjunto de maestros afectados), no solo el porcentaje de páginas procesadas. Cada unidad requiere comprobación de contenido completo, coherencia, operatividad y persistencia. No declarar superada esta prueba hasta realizarla. Contrastar visualmente los diagramas del PDF cuando aporten información no recogida en la extracción textual.
