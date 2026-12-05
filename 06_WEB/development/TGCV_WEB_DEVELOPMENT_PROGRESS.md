@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 89 |
+| Actividad | Estado al final de página 94 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -155,3 +155,21 @@ Histórico del PDF: CD1.1 PASS, referencia remota ff23f832e coincidente local; C
 | Evidence Artifact Register | Inventario individualizado de artefactos localizados |
 
 Estado actual de construcción limpia: CD1.3 en curso, no cerrado; CD1.4–6 pendientes. La identificación del caso clínico Value Explorer citada como pendiente histórica queda anulada por DEC-SP4-INTEGRATED-001. Verificación individual de artefactos, implementación de comandos y aprobación de herramientas siguen pendientes. No modificar main, rama maestra web, Core ni capítulos durante CD1.3. PT0.5.5 suspendido hasta consolidación.
+
+### Control de cobertura de páginas 90–94
+
+Las páginas 90–94 contienen principalmente una revisión histórica de material ya desarrollado en páginas 1–89, no nuevas especificaciones de implementación. CD1.3 permanece abierto. El avance histórico 2/7 correspondía a extracción y clasificación del PDF anterior, no al avance actual. La revisión histórica identificó los 41 paquetes originales, los seis bloques del Initial Prompt, once apartados raíz AGENTS y dieciséis web AGENTS, y nueve documentos afectados por integración editorial. Los identificadores de paquetes se conservan; la formulación antigua de Value Explorer basada en caso clínico queda sustituida por DEC-SP4-INTEGRATED-001. No volver a aprobar integración editorial (página 37) ni renombrar ValueLabOS sin aprobación. La matriz de trazabilidad y la auditoría final quedan pendientes; la coincidencia de contenido tras commit no acredita completitud semántica.
+
+| Páginas originales | Materia para auditoría |
+|---|---|
+| 1–11 | Plan, subproyectos, fases, paquetes, metodología y prompt |
+| 12–17 | Línea base y sincronización |
+| 18–22 | Inventario documental y código |
+| 23–31 | Fuentes autorizadas, evidencias, activos locales |
+| 32–39 | AGENTS e integración editorial |
+| 40–46 | Entorno, instalación, autenticación |
+| 47–73 | Seguridad, aislamiento, clon independiente |
+| 74–86 | Astro, dependencias, procedimientos y comandos |
+| 87–91 | Calidad y consolidación exhaustiva |
+
+Clasificación histórica del PDF de 91 páginas, ampliada por los bloques restantes del PDF actual de 124 páginas. No representa una matriz final de trazabilidad.

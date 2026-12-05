@@ -214,7 +214,21 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 | CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
 | CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
 
-Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
+Después retomar PT0.5.5.
+
+### Procedimiento de construcción y auditoría CD1.3/CD1.5
+
+La fuente primaria actual es el PDF completo de 124 páginas; el exportado histórico de 91 páginas y los commits descartados no constituyen bases de redacción. Construir en limpio por bloques, integrar directamente el contenido completo en los documentos correspondientes, sin sustituirlo por resúmenes ni repetir versiones anteriores. Mantener tres niveles complementarios: estratégico (qué, por qué, arquitectura), operativo (cómo, autonomía, autorización y validación) y trazabilidad (decisiones, pruebas, resultados y pendientes).
+
+1. Leer íntegramente la fuente primaria.
+2. Identificar decisiones, requisitos, restricciones y procedimientos con sus páginas.
+3. Reconciliar modificaciones posteriores aprobadas; aplicar la corrección del demostrador integrado de páginas 110–112.
+4. Integrar contenido completo en documentos autocontenidos, con procedimientos, tablas, comandos, justificaciones y criterios de aceptación.
+5. Elaborar matriz de trazabilidad entre decisiones y documentos, identificando ubicación concreta, estado y alcance.
+6. Verificar transversalmente completitud, coherencia, integridad y operatividad, incluyendo ambos AGENTS, Initial Prompt y maestros afectados.
+7. Persistir incrementalmente en GitHub y comprobar contenido recuperado tras cada commit; completar auditoría integral antes de declarar CD1.3/CD1.5 aceptados.
+
+No reutilizar los ocho documentos históricos insuficientes. Conservar historial Git. La matriz final es un entregable de auditoría, no sustituto de los documentos operativos. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
 
 ### PT0.5.5 — Herramientas de pruebas y calidad
 

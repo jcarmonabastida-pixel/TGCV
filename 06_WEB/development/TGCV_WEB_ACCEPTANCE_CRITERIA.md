@@ -96,3 +96,17 @@ PT0.5.4.1: acta PASS de arranque nohup, lock/PID, Home, HTTP200, localhost, stat
 PT0.5.4.2 cerrado: lockfile 7/7, versiones 7/7, optional:true 7/7, npm ci/build/Home PASS, auditoría anterior 0 vulnerabilidades notificadas. Conservar paquetes y lockfile; causa de clasificación no demostrada. PT0.5.4.3 cerrado: política completa aprobada en Technical Baseline 7.4.3, integrada en web/AGENTS.md sección 12. PT0.5.4.4: catálogo homogéneo de desarrollo, calidad, subproyectos, Codex y Git; distinguir comandos existentes y previstos, no ejecutar ni implementar por anticipado. Aprobación pendiente.
 
 PT0.5.4.4 aprobado página 85; catálogo completo Technical Baseline 7.4.4, scripts pendientes. PT0.5.4.5 PASS según acta 7.4.5: rama, commit, árbol limpio antes de build, upstream local 0/0, versiones, servidor detenido, build 9,83 s, dos páginas y Pagefind. PT0.5.4 cerrado. CD1: documentos completos y autocontenidos, no meros resúmenes; auditoría de cobertura de decisiones, condiciones, restricciones, procedimientos, entregables y criterios, según deficiencias históricas registradas en Development Progress. Verificar commits y no integrar sin autorización. PT0.5.5: compatibilidad y necesidad de herramientas demostradas antes de aprobación e instalación; pruebas vinculadas a requisitos reales, sin cobertura artificial.
+
+
+### Criterios de aceptación de CD1
+
+| Criterio | Condición verificable |
+|---|---|
+| Completitud | Ninguna decisión aprobada queda sin trasladar. |
+| Integridad | Preservar contenido operativo relevante, procedimientos, tablas, restricciones, justificaciones y criterios de aceptación al reorganizarlo. |
+| Coherencia | Prevalecen las últimas decisiones aprobadas; identificar expresamente las sustituidas. |
+| Trazabilidad | Cada decisión tiene ubicación documental identificable y documentos afectados. |
+| Operatividad | Codex dispone de instrucciones suficientes para ejecutar paquetes concretos sin reconstruir conversaciones. |
+| Continuidad | Es posible cerrar el chat y continuar desde GitHub sin depender de memoria conversacional. |
+
+Verificar contenido, no solo existencia de archivos. Identificar explícitamente información original no recuperable. No solicitar nuevamente aprobación de decisiones ya aprobadas. Mantener PT0.5.5 suspendido y no integrar la rama hasta superar la auditoría y obtener autorización.

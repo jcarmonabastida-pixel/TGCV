@@ -271,6 +271,8 @@ Do not transmit confidential information or local experimental data to unauthori
 
 ## 11. Continuity
 
+Maintain sufficient complete, self-contained documentation to allow a new Codex session to continue from GitHub without conversation memory. Record relevant decisions with rationale, approval status, scope and affected documents. Preserve full operational procedures, restrictions and acceptance criteria; do not replace them with summaries. Apply the latest approved decisions, identify superseded ones, and report any unavailable original information explicitly. Verify actual document content, not merely file existence.
+
 Maintain sufficient documentation for another agent or human contributor to resume work.
 
 At the end of each work package, report:

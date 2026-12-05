@@ -71,6 +71,8 @@ Aprobado página 85. Catálogo completo en Technical Baseline 7.4.4; distinguir 
 
 ## DEC-DEV-CD1-001 — Persistencia incremental
 
+Justificación: evitar pérdida de conocimiento operativo y permitir continuidad independiente del chat. Alcance: todos los documentos de desarrollo, instrucciones permanentes y maestros afectados. La suficiencia se verifica mediante los seis criterios de Acceptance Criteria y la matriz de trazabilidad de CD1.5; no basta existencia de archivos. Estado: aprobada, aplicación en curso.
+
 Aprobada página 88. ### PT0.5-CD1 — Consolidación documental intermedia
 
 Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
