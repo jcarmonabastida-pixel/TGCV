@@ -90,6 +90,18 @@ Consultar activos concretos, no sincronizar indiscriminadamente repositorios. Re
 
 El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
 
+### 2.7 Integración editorial continua
+
+1. Identificar capítulos nuevos o actualizados en la rama editorial.
+2. Comprobar su estado de aprobación.
+3. Recuperar los contenidos y recursos asociados a una referencia Git concreta.
+4. Adaptar automáticamente rutas, referencias, metadatos y formatos técnicos cuando sea necesario.
+5. Actualizar la navegación y los índices de Starlight.
+6. Validar que no se ha alterado el contenido editorial aprobado.
+7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
+
+Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
+
 ## 3. Ramas
 
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.
@@ -115,6 +127,30 @@ Cuando el alcance sea grande, crear ramas de paquete de menor duración; por eje
 9. **Cierre.** Actualizar los documentos maestros cuando se aprueben cambios que les afecten, registrar el estado real del paquete y verificar que GitHub contiene el código y documentación aceptados.
 
 Este ciclo es común a los cuatro subproyectos. No declarar un paquete cerrado por el mero hecho de que compile: requiere los criterios técnicos, funcionales, editoriales y visuales aplicables y la aceptación correspondiente.
+
+## Ficha operativa y responsabilidades
+
+| Campo | Función |
+|---|---|
+| Identificador | Fase, subproyecto y paquete |
+| Objetivo | Resultado esperado |
+| Alcance autorizado | Qué puede hacer Codex |
+| Exclusiones | Qué no debe modificar |
+| Fuentes | Documentos, código y artefactos autorizados |
+| Dependencias | Paquetes previos necesarios |
+| Entregables | Resultados concretos |
+| Validación | Pruebas y comprobaciones |
+| Aceptación | Condiciones de cierre |
+| Consolidación | Rama, commits y documentación |
+
+| Responsable | Función |
+|---|---|
+| Dirección | Decisiones estratégicas, científicas, editoriales y aceptación de resultados |
+| ChatGPT | Preparación de paquetes, análisis de decisiones, revisión de resultados y seguimiento del plan maestro |
+| Codex CLI | Inspección de fuentes, desarrollo local, pruebas, correcciones y consolidación autorizada |
+| GitHub | Documentación, código, decisiones, trazabilidad y continuidad del proyecto |
+
+Las sesiones de Codex deben poder ser independientes sin perder el contexto esencial.
 
 ## Arquitectura de instrucciones y autonomía
 
@@ -241,6 +277,16 @@ Do not unnecessarily rewrite previously reviewed or approved material.
 Maintain consistency between implementation, documentation, source references and acceptance criteria.
 
 Record decisions, unresolved issues and deviations from the approved plan.
+
+### Editorial source independence
+
+Independent editorial projects retain authority over their canonical content.
+
+Website integration must preserve approved editorial material and maintain explicit source provenance.
+
+Do not create competing editable versions of canonical documents.
+
+Editorial corrections must be made in the authoritative editorial source and subsequently integrated through the approved synchronization workflow.
 
 ## 9. Validation and consolidation
 
@@ -384,17 +430,93 @@ Preserve limitations and uncertainty.
 
 Do not imply external validation, standard adoption, universal applicability or causal prediction without supporting evidence.
 
-## 8. Learning and Starlight
+## 8. Learning, Starlight and continuous editorial integration
 
-Preserve reviewed Transformational Value chapters.
+### 8.1. Independent editorial project
+
+TRANSFORMATIONAL VALUE remains an independent editorial project, coordinated with the TGCV web development project.
+
+The editorial project is responsible for:
+
+- Book architecture and conceptual development.
+- Chapter writing, translation and editorial review.
+- Scientific review and content approval.
+- Development of figures, references and educational resources.
+
+The web project is responsible for technical integration, presentation, navigation, accessibility and authorized publication.
+
+### 8.2. Single canonical editorial source
+
+The canonical source of the book is maintained in the strategy/transformational-value-learning branch.
+
+Each chapter and associated editorial resource must have a single canonical editorial source.
+
+Content integrated into the Astro website is a derived representation, not an independent editable editorial version.
+
+Do not modify canonical book content from the web development branch.
+
+If editorial corrections are required, report them to the editorial project and integrate the corrected version after approval.
+
+### 8.3. Continuous editorial integration
+
+SP2 includes the development and maintenance of a reproducible editorial integration mechanism.
+
+The integration mechanism must:
+
+- Identify new and updated editorial content.
+- Verify its approval status before integration.
+- Retrieve content from an explicit Git reference.
+- Preserve source provenance and version traceability.
+- Integrate approved chapters, translations, figures, glossaries, references and educational resources.
+- Apply only necessary technical transformations.
+- Update Starlight navigation and cross-references.
+- Detect editorial changes and integration discrepancies.
+- Generate a validation and integration report.
+
+Review and reuse the existing learning preview PoC and content preparation mechanisms where appropriate.
+
+Do not introduce a new synchronization architecture without evaluating existing capabilities.
+
+### 8.4. Editorial integrity
+
+Preserve reviewed and approved Transformational Value chapters.
 
 Adapt presentation, navigation, references and technical formatting without unnecessary editorial changes.
 
-Support progressive reading, contextual navigation, search, glossary access and cross-references.
+Validate that technical transformations preserve the meaning, structure, scientific scope and integrity of the approved source material.
+
+Do not automatically integrate unapproved drafts or overwrite canonical editorial sources.
+
+### 8.5. Learning experience
+
+Support:
+
+- Progressive reading.
+- Hierarchical and contextual navigation.
+- Chapter indexes.
+- Search.
+- Glossary access.
+- Bibliographic references.
+- Cross-references.
+- Mathematical notation.
+- Diagrams and educational resources.
+- Equivalent Spanish and English learning experiences.
 
 Maintain the distinction between TGCV, Transformational Value, VALUE and the proposed software ecosystem.
 
 Do not create a second independent production website for learning content.
+
+### 8.6. Integration and publication controls
+
+Editorial synchronization must be unidirectional, from the canonical editorial source to the web representation.
+
+Do not merge entire editorial branches merely to retrieve approved content.
+
+Validate each integration before consolidation into the web integration branch.
+
+Content integration does not constitute authorization for public publication.
+
+Maintain the ability to integrate future approved chapters and resources independently of the initial website development cycle.
 
 ## 9. Scientific evidence dossiers
 

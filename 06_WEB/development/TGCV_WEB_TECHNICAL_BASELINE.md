@@ -147,3 +147,56 @@ Build estático en web/dist/, sincronización de contenidos y tipos completadas;
 Ninguna advertencia bloquea el desarrollo. No eliminar dependencias adicionales ni modificar configuración Astro antes de analizar procedencia y establecer reproducibilidad a partir de package-lock.json.
 
 Línea base documental: cinco maestros, 26 documentos históricos más README según el recuento declarado en la auditoría; los 31 archivos afectados por la sincronización pertenecen a documentación web, sin cambios en implementación Astro. PT0.1: 8/8, cerrado, referencia ff23f832e.
+
+## 6. Requisitos técnicos de integración editorial
+
+1. Identificar capítulos nuevos o actualizados en la rama editorial.
+2. Comprobar su estado de aprobación.
+3. Recuperar los contenidos y recursos asociados a una referencia Git concreta.
+4. Adaptar automáticamente rutas, referencias, metadatos y formatos técnicos cuando sea necesario.
+5. Actualizar la navegación y los índices de Starlight.
+6. Validar que no se ha alterado el contenido editorial aprobado.
+7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
+
+Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
+
+Validar preservación de significado, estructura, alcance científico y contenido aprobado; incluir capítulos, traducciones, figuras, glosarios, referencias y recursos didácticos. Mantener navegación contextual, índices, búsqueda, notación matemática y diagramas, experiencias ES/EN equivalentes.
+
+## 7. PT0.5 — Entorno de ejecución
+
+Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHub, Node.js y npm, Astro y Starlight, pruebas automatizadas y validación en navegador. TGCV-web/ es entorno activo; fuentes locales de lectura selectiva y GitHub como fuentes canónicas y consolidación. Mantener entorno existente; en este punto no se prevé trasladar repositorio ni reconstruir Astro.
+
+| Identificador | Actividad |
+|---|---|
+| PT0.5.1 | Verificación del entorno local |
+| PT0.5.2 | Instalación y configuración de Codex CLI |
+| PT0.5.3 | Permisos y restricciones de acceso |
+| PT0.5.4 | Dependencias y comandos de desarrollo |
+| PT0.5.5 | Pruebas automatizadas y calidad del código |
+| PT0.5.6 | Validación visual y accesibilidad |
+| PT0.5.7 | Controles de integración editorial |
+| PT0.5.8 | Flujo Git y consolidación |
+
+| Elemento | Estado de partida |
+|---|---|
+| WSL2 | Ubuntu 24.04 operativo |
+| Node.js | v22.23.5 |
+| npm | 10.9.9 |
+| Astro | 7.4.14 |
+| Starlight | 0.43.2 |
+| Compilación Astro | Correcta |
+| Repositorio local | Sincronizado en última comprobación |
+| Codex CLI | Pendiente de comprobar |
+| GitHub CLI | Pendiente de comprobar |
+| Herramientas de pruebas | Pendientes de evaluar |
+
+### Perfiles previstos
+
+| Perfil | Uso |
+|---|---|
+| Auditoría | Inspección de fuentes sin modificaciones |
+| Desarrollo | Escritura controlada en TGCV-web/ |
+| Recuperación de activos | Lectura selectiva de fuentes experimentales locales |
+| Consolidación | Operaciones Git expresamente autorizadas |
+
+No utilizar acceso ilimitado. Separar lectura, escritura y permisos de red; comprobar aislamiento y aprobación efectivos en la instalación. AGENTS.md establece comportamiento, no restricciones técnicas de acceso al sistema de archivos. Los perfiles son conceptuales hasta verificar configuración efectiva.

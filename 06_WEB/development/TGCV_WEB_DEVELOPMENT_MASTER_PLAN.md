@@ -13,7 +13,7 @@ Un único proyecto Astro en web/, con identidad, sistema de diseño, componentes
 | Subproyecto | Resultado | Tecnología |
 |---|---|---|
 | SP1 — Web | Home y páginas de navegación | Astro |
-| SP2 — Contenidos detallados | Investigación, fundamentos, libro, guías y legal | Starlight |
+| SP2 — Contenidos detallados, integración editorial y aprendizaje | Investigación, fundamentos, libro, guías y legal | Starlight |
 | SP3 — Evidencias científicas | Expedientes, resultados y artefactos trazables | Starlight y repositorio científico |
 | SP4 — Experiencias interactivas | Playground de Home y demostrador completo | Astro y motores de simulación |
 
@@ -45,7 +45,7 @@ Ofrecer acceso al demostrador completo como experiencia guiada e interactiva que
 
 Explicar el programa, su gobernanza y las formas de participar y contribuir. Enlazar la guía de contribución. Incorporar un mecanismo de contacto; queda pendiente definir si será un formulario estándar o interactivo de participación.
 
-## 4. SP2 — Contenidos detallados
+## 4. SP2 — Contenidos detallados, integración editorial y aprendizaje
 
 Construir la biblioteca Starlight integrada con la navegación principal y el sistema de diseño común.
 
@@ -79,6 +79,56 @@ Integrar la guía de uso del demostrador, la guía de contribución al programa 
 Definir y aprobar las licencias de investigación, contenidos didácticos y software y elaborar la guía pública de contribución antes de publicación. Codex no decidirá unilateralmente estas condiciones.
 
 La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
+
+### Integración editorial continua
+
+El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio GitHub, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. No crear un quinto subproyecto web.
+
+| Responsabilidad | Proyecto Libro | Proyecto Web |
+|---|---|---|
+| Arquitectura conceptual del libro | Sí | |
+| Redacción de capítulos | Sí | |
+| Revisión científica y editorial | Sí | |
+| Traducción de capítulos | Sí | |
+| Elaboración de figuras y recursos didácticos | Sí | |
+| Aprobación editorial | Sí | |
+| Integración en Starlight | | Sí |
+| Navegación entre capítulos | | Sí |
+| Representación de fórmulas y diagramas | | Sí |
+| Buscador, glosario y referencias | | Sí |
+| Accesibilidad y diseño responsive | | Sí |
+| Sincronización de nuevas versiones | | Sí |
+| Publicación web autorizada | | Sí |
+
+- Una única fuente editorial canónica para cada capítulo.
+- Un único proyecto Astro para toda la web.
+- Integración de contenidos reproducible y versionada.
+- Preservación íntegra del contenido editorial aprobado.
+- Evolución independiente del libro y de la web.
+- Sincronización de capítulos, traducciones, figuras, glosarios y referencias.
+- Separación entre integración técnica y autorización de publicación.
+
+| Identificador | Paquete | Objetivo |
+|---|---|---|
+| SP2-IE.1 | Contrato de integración editorial | Definir el contrato de integración editorial |
+| SP2-IE.2 | Mecanismo reproducible de sincronización | Construir el mecanismo de sincronización |
+| SP2-IE.3 | Integración de capítulos y recursos aprobados | Integrar los capítulos y recursos ya aprobados |
+| SP2-IE.4 | Validación de fidelidad editorial y visual | Validar la fidelidad editorial y visual |
+| SP2-IE.5 | Procedimiento permanente de actualización | Establecer el procedimiento de actualización continua |
+
+SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
+
+#### Procedimiento de sincronización
+
+1. Identificar capítulos nuevos o actualizados en la rama editorial.
+2. Comprobar su estado de aprobación.
+3. Recuperar los contenidos y recursos asociados a una referencia Git concreta.
+4. Adaptar automáticamente rutas, referencias, metadatos y formatos técnicos cuando sea necesario.
+5. Actualizar la navegación y los índices de Starlight.
+6. Validar que no se ha alterado el contenido editorial aprobado.
+7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
+
+Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
 ## 5. SP3 — Evidencias científicas
 

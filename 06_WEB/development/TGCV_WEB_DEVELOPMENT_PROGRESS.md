@@ -23,7 +23,7 @@ PT0.1 cerrado: 8/8 (100 %). Auditoría remota 6/8, sincronización 7/8, compilac
 | PT0.2 Inventario documental y código | Cerrado |
 | PT0.3 Mapa de fuentes autorizadas | En curso |
 | PT0.4 Instrucciones AGENTS.md | En curso |
-| PT0.5 Comandos y controles técnicos | Pendiente |
+| PT0.5 Comandos y controles técnicos | En curso |
 | PT0.6 Línea base visual Home | Pendiente |
 | PT0.7 Consolidación del plan maestro | Pendiente |
 
@@ -76,9 +76,24 @@ No se ha iniciado F1 ni autorizado publicación.
 | PT0.1 | 100 % | Cerrado |
 | PT0.2 | 100 % | Cerrado |
 | PT0.3 | 87,5 % | Verificación parcial |
-| PT0.4 | 40 % | Diseño inicial antes de redactar |
+| PT0.4 | 90 % | Redacción completa, pendiente de consolidación |
 | PT0.5 | 0 % | Pendiente |
 | PT0.6 | 0 % | Pendiente |
 | PT0.7 | 0 % | Pendiente |
 
-Porcentajes históricos de página 31, no esfuerzo consumido. Páginas 31–34: redactados íntegramente los dos borradores AGENTS.md en Codex Workflow; no activados todavía. Pendiente completar ficha operativa por paquete (continúa en página 35), reconciliar decisiones posteriores y verificar fuentes pendientes antes de consolidación.
+Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estimado F0: 53,9 %, media sin ponderación de siete paquetes. Páginas 31–34: redactados íntegramente los dos borradores AGENTS.md en Codex Workflow; no activados todavía. Ficha operativa completada; sección 8 web sustituida y principio de independencia editorial añadido a raíz. Pendiente consolidación operativa PT0.7 y verificación de fuentes. Inglés técnico y WCAG 2.2 AA fueron propuestas en la redacción original; controles técnicos efectivos pendientes de PT0.5.
+
+## PT0.5 — Inicio
+
+| Identificador | Actividad |
+|---|---|
+| PT0.5.1 | Verificación del entorno local |
+| PT0.5.2 | Instalación y configuración de Codex CLI |
+| PT0.5.3 | Permisos y restricciones de acceso |
+| PT0.5.4 | Dependencias y comandos de desarrollo |
+| PT0.5.5 | Pruebas automatizadas y calidad del código |
+| PT0.5.6 | Validación visual y accesibilidad |
+| PT0.5.7 | Controles de integración editorial |
+| PT0.5.8 | Flujo Git y consolidación |
+
+Sin instalaciones ni cambios técnicos en este punto. Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.

@@ -95,6 +95,18 @@ Preservar Home y actualizar maestros cuando se aprueben decisiones de diseño o 
 
 Preservar capítulos aprobados; adaptación principalmente técnica y de presentación.
 
+### Autoridad editorial de SP2
+
+- Una única fuente editorial canónica para cada capítulo.
+- Un único proyecto Astro para toda la web.
+- Integración de contenidos reproducible y versionada.
+- Preservación íntegra del contenido editorial aprobado.
+- Evolución independiente del libro y de la web.
+- Sincronización de capítulos, traducciones, figuras, glosarios y referencias.
+- Separación entre integración técnica y autorización de publicación.
+
+La rama strategy/transformational-value-learning conserva autoridad editorial exclusiva sobre capítulos y recursos asociados. La rama web contiene representaciones derivadas; registrar referencia Git explícita, versión, procedencia y aprobación. Corregir errores editoriales en origen y volver a sincronizar. No importar borradores ni fusionar ramas completas. La PoC es referencia técnica, no fuente editorial alternativa.
+
 ### SP3
 
 | Activo | Fuente autorizada |

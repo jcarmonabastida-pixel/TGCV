@@ -26,7 +26,7 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 | PT1.6 | Conecta: programa, gobernanza, participación, contribución y contacto; formulario pendiente de definición funcional. |
 | PT1.7 | Verificar las seis páginas principales, navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad. |
 
-## F2 — Contenidos detallados — SP2
+## F2 — Contenidos detallados, integración editorial y aprendizaje — SP2
 
 | Paquete | Alcance |
 | --- | --- |
@@ -38,6 +38,26 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 | PT2.6 | Información legal y licencias |
 | PT2.7 | Guía del demostrador: estructura anticipable; cierre dependiente de implementación y aceptación SP4 |
 | PT2.8 | Revisión editorial y técnica integrada |
+
+| Identificador | Paquete | Objetivo |
+|---|---|---|
+| SP2-IE.1 | Contrato de integración editorial | Definir el contrato de integración editorial |
+| SP2-IE.2 | Mecanismo reproducible de sincronización | Construir el mecanismo de sincronización |
+| SP2-IE.3 | Integración de capítulos y recursos aprobados | Integrar los capítulos y recursos ya aprobados |
+| SP2-IE.4 | Validación de fidelidad editorial y visual | Validar la fidelidad editorial y visual |
+| SP2-IE.5 | Procedimiento permanente de actualización | Establecer el procedimiento de actualización continua |
+
+SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
+
+1. Identificar capítulos nuevos o actualizados en la rama editorial.
+2. Comprobar su estado de aprobación.
+3. Recuperar los contenidos y recursos asociados a una referencia Git concreta.
+4. Adaptar automáticamente rutas, referencias, metadatos y formatos técnicos cuando sea necesario.
+5. Actualizar la navegación y los índices de Starlight.
+6. Validar que no se ha alterado el contenido editorial aprobado.
+7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
+
+Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
 ## F3 — Evidencias científicas — SP3
 
@@ -121,4 +141,34 @@ Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarqu�
 
 ## PT0.4 — Instrucciones permanentes y ficha operativa
 
-Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archivos permanentes en inglés técnico, preservar instrucciones válidas existentes, mantener planificación y seguimiento en español. Aplicar autonomía técnica dentro del alcance autorizado, según tabla y textos completos de Codex Workflow. La ficha identifica fase, subproyecto y paquete y define objetivo como resultado esperado; completar estructura con continuación del documento fuente. No activar borradores antes de reconciliar decisiones posteriores.
+Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archivos permanentes en inglés técnico, preservar instrucciones válidas existentes, mantener planificación y seguimiento en español. Aplicar autonomía técnica dentro del alcance autorizado, según tabla y textos completos de Codex Workflow. La ficha operativa completa es:
+
+| Campo | Función |
+|---|---|
+| Identificador | Fase, subproyecto y paquete |
+| Objetivo | Resultado esperado |
+| Alcance autorizado | Qué puede hacer Codex |
+| Exclusiones | Qué no debe modificar |
+| Fuentes | Documentos, código y artefactos autorizados |
+| Dependencias | Paquetes previos necesarios |
+| Entregables | Resultados concretos |
+| Validación | Pruebas y comprobaciones |
+| Aceptación | Condiciones de cierre |
+| Consolidación | Rama, commits y documentación |
+
+ No activar borradores antes de reconciliar decisiones posteriores.
+
+## PT0.5 — Entorno de ejecución, comandos y controles técnicos
+
+| Identificador | Actividad |
+|---|---|
+| PT0.5.1 | Verificación del entorno local |
+| PT0.5.2 | Instalación y configuración de Codex CLI |
+| PT0.5.3 | Permisos y restricciones de acceso |
+| PT0.5.4 | Dependencias y comandos de desarrollo |
+| PT0.5.5 | Pruebas automatizadas y calidad del código |
+| PT0.5.6 | Validación visual y accesibilidad |
+| PT0.5.7 | Controles de integración editorial |
+| PT0.5.8 | Flujo Git y consolidación |
+
+Avanzar por orden, sin instalar herramientas innecesarias ni modificar Astro antes de determinar necesidades.
