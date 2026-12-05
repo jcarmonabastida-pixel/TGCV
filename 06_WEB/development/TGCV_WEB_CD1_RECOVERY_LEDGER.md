@@ -22,3 +22,6 @@ Relectura textual secuencial realizada. Incorporados estructura documental, fase
 
 ## B03 — páginas 10–14
 Texto revisado secuencialmente. Prompt original íntegro (normalización Markdown) preservado en Initial Prompt, seis bloques, ocho restricciones, nueve entregables y cierre. Reglas AGENTS, colores y sincronización en Workflow; 41 paquetes originales y ficha en Work Packages; aprobación y diez hitos en Master Plan y Decision Register; inventario histórico, versiones, comandos, acta PT0.1 y fast-forward en Source Inventory, Technical Baseline, Progress. Rutas personales omitidas deliberadamente por repositorio público. P14 termina en listado parcial archivo histórico; continuar p15, build local y cierre PT0.1. Cobertura textual 14/91, contraste visual pendiente. No cierre documental.
+
+## B04 — páginas 15–19
+Relectura textual secuencial. Confirmado listado histórico 26 + README; baseline original y cierre PT0.1 en Technical Baseline/Progress; criterios en Acceptance Criteria; inventario transversal, SP1 componentes, SP2 ciencia/libro/PoC/guías, SP3 matriz/expedientes/C10-S y comienzo SP4 en Source Inventory; discrepancia matriz y autoridad en Authorized Source Map. No nueva auditoría de fuentes remotas científicas ni build. Cobertura textual 19/91; contraste visual pendiente. Continuar p20, módulos y activos SP4. No cierre documental.
