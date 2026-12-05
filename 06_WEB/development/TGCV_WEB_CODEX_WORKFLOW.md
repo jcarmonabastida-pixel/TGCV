@@ -223,7 +223,7 @@ Within an authorized work package, agents may:
 - Correct implementation defects.
 - Improve maintainability without changing approved behavior.
 
-New architectural commitments, significant dependencies, scientific changes, changes to approved design or editorial decisions, and scope expansions require approval. Reading authorized sources, analyzing code and documentation, implementing approved work, running applicable technical checks and correcting defects within scope are autonomous only within verified permissions. Scientific experiments and publication always require explicit authorization.
+New architectural commitments, any new dependency or dependency update, scientific changes, changes to approved design or editorial decisions, and scope expansions require approval. Reading authorized sources, analyzing code and documentation, implementing approved work, running applicable technical checks and correcting defects within scope are autonomous only within verified permissions. Scientific experiments and publication always require explicit authorization.
 
 ## 8. Documentation consistency
 

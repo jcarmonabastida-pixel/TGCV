@@ -84,6 +84,21 @@ La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pend
 
 El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio GitHub, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. No crear un quinto subproyecto web.
 
+```text
+TRANSFORMATIONAL VALUE — strategy/transformational-value-learning
+  Redacción, revisión, traducción y aprobación (fuente canónica)
+                          |
+             Capítulos y recursos aprobados
+                          |
+       Sincronización editorial reproducible
+       Referencia Git · Adaptación técnica · Validación
+                          |
+WEB TGCV — strategy/tgcv-web-master (un único Astro)
+  SP1 Web y páginas principales | SP2 Integración editorial
+  SP3 Evidencias científicas    | SP4 Demostrador integrado
+```
+
+
 | Responsabilidad | Proyecto Libro | Proyecto Web |
 |---|---|---|
 | Arquitectura conceptual del libro | Sí | |

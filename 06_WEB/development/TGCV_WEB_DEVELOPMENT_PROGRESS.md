@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 114 |
+| Actividad | Estado al final de página 119 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -189,3 +189,7 @@ Recapitulación histórica de B04–B05, no nuevas ejecuciones. Contrastadas las
 ### Control de cobertura páginas 110–114
 
 Páginas 110–112 ya incorporadas anticipadamente en B06 (adc420ee); no contabilizarlas dos veces. Contraste directo de Master Plan 6.2: arquitectura conceptual, tabla de ocho aspectos, motor Full Chain, recorrido VALUE, estado compartido, continuidad Home–Playground–Experimenta–Starlight y diseño funcional posterior presentes. Confirmación explícita de dirección página 111. Codex Workflow sección 10 e Initial Prompt contienen alcance integrado y exclusión clínica. Authorized Source Map contiene cinco referencias históricas y restricciones de autoridad; actualizar vigencia en PT0.7. Páginas 113–114 recapitulan tres niveles de instrucciones, 27 secciones AGENTS y autonomía técnica; no recuperar la regla histórica menos restrictiva de dependencias significativas, pues la política aprobada página 84 exige autorización de toda nueva dependencia y actualización. No se han activado AGENTS ni cambiado permisos. Los alias portables y agrupación find de B06 son adaptaciones propuestas, no permisos concedidos. PT0.3 histórico 7/8; verificación individual pendiente. Contraste visual y auditoría transversal completa pendientes.
+
+### Control de cobertura páginas 115–119
+
+Recapitulación histórica B07–B09. Contrastados en Master Plan los trece repartos de responsabilidad, siete principios, cinco paquetes SP2-IE y siete pasos de sincronización; incorporado diagrama textual de arquitectura editorial de página 116. Initial Prompt contiene independencia editorial y seis apartados en español. Codex Workflow mantiene independencia editorial en inglés; corregida regla residual raíz sección 7 sobre dependencias significativas para aplicar autorización de toda nueva dependencia o actualización (política posterior aprobada). Propagación a Learning Master Architecture pendiente en rama editorial; tecnología de sincronización pendiente de auditoría PoC. Los cuatro perfiles conceptuales de página 117 son históricos, sustituidos por dos perfiles técnicos y consolidación supervisada. Technical Baseline conserva versiones y procedimientos de autenticación; GitHub CLI pendiente en página 44, resuelto posteriormente. Siete extraneous preservados tras comprobación posterior. No repetir instalaciones ni autenticaciones. Los commits históricos 00aa4dca y 84cdeaf7 no son bases de redacción. Auditoría completa y contraste visual pendientes.
