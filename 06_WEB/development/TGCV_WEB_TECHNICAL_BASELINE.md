@@ -76,8 +76,74 @@ Resultado esperado: HEAD coincide con referencia remota, diferencias 0 0, árbol
 | Cambios incorporados | 31 archivos, 285 inserciones, 95 eliminaciones |
 | Estado final | Limpio, 0 / 0 |
 | Maestros y archivo | Verificados en listado local |
-| Compilación local | Pendiente |
+| Compilación local | PASS, salida 0, 23,60 s |
 
 Referencias actualizadas durante fetch: main eb17f4049; research/c10-s-accessibility-value-prototype b0919caed; strategy/transformational-value-learning fc7e6afbe; etiqueta c10s-direct-zt-confirmatory-evidence. Son referencias observadas en la auditoría inicial, no afirmaciones sobre su estado remoto actual.
 
-La auditoría remota no modificó GitHub. La sincronización no generó commit de fusión. La compilación local y la línea base visual deben verificarse antes de declarar cerrado PT0.1 y PT0.6 respectivamente.
+La auditoría remota no modificó GitHub. La sincronización no generó commit de fusión. PT0.1 cerrado tras la compilación local. PT0.6 requiere todavía verificar la línea base visual.
+
+## 5. Verificación de compilación de referencia
+
+Desde web/ en WSL, sin necesidad de detener el servidor de desarrollo ni reinstalar dependencias:
+
+```bash
+printf '\n--- Versión de Node.js ---\n'
+node --version
+printf '\n--- Versión de npm ---\n'
+npm --version
+printf '\n--- Dependencias instaladas ---\n'
+npm ls --depth=0
+printf '\n--- Compilación de referencia ---\n'
+npm run build
+BUILD_STATUS=$?
+printf '\n--- Código de salida de compilación ---\n'
+echo "$BUILD_STATUS"
+printf '\n--- Estado final del repositorio ---\n'
+git status -sb
+```
+
+Criterios: Node compatible, dependencias instaladas correctamente, compilación con código 0, ausencia de errores y repositorio limpio después de compilar. Registrar advertencias conocidas sin resolverlas prematuramente.
+
+| Comprobación | Resultado | Estado |
+|---|---|---|
+| Node.js | v22.23.5 | PASS |
+| npm | 10.9.9 | PASS |
+| Astro | 7.4.14 | PASS |
+| Starlight | 0.43.2 | PASS |
+| IBM Plex Sans | 5.3.0 | PASS |
+| Compilación | 23,60 segundos | PASS |
+| Código de salida | 0 | PASS |
+| Generación estática | /404.html y /index.html | PASS |
+| Pagefind | Índice generado, 2 HTML | PASS |
+| Git | Limpio y sincronizado | PASS |
+
+Dependencias observadas mediante npm ls --depth=0:
+
+```text
+@astrojs/markdown-remark@7.3.0
+@astrojs/starlight@0.43.2
+@emnapi/core@1.11.3 extraneous
+@emnapi/runtime@1.11.3 extraneous
+@emnapi/wasi-threads@1.2.3 extraneous
+@fontsource/ibm-plex-sans@5.3.0
+@img/sharp-wasm32@0.35.6 extraneous
+@napi-rs/wasm-runtime@1.2.7 extraneous
+@tybys/wasm-util@0.10.5 extraneous
+astro@7.4.14
+tslib@2.9.1 extraneous
+```
+
+Build estático en web/dist/, sincronización de contenidos y tipos completadas; 17,83 s de preparación, 5,16 s de construcción, índice Pagefind en 254 ms. Advertencias observadas:
+
+| Advertencia o pendiente | Tratamiento |
+|---|---|
+| starlight-docs-loader: no hay archivos Markdown/MDX en src/content/docs | F2 — Contenidos Starlight |
+| Colección docs vacía o inexistente | F2 |
+| Colección i18n vacía o inexistente | F1/F2 — Arquitectura bilingüe |
+| Sitemap omitido por ausencia de site en astro.config | F5 — SEO y preparación para publicación |
+| Siete dependencias extraneous | PT0.5 — Entorno y reproducibilidad |
+| Ausencia de scripts específicos de validación | PT0.5 — Controles técnicos |
+
+Ninguna advertencia bloquea el desarrollo. No eliminar dependencias adicionales ni modificar configuración Astro antes de analizar procedencia y establecer reproducibilidad a partir de package-lock.json.
+
+Línea base documental: cinco maestros, 26 documentos históricos más README según el recuento declarado en la auditoría; los 31 archivos afectados por la sincronización pertenecen a documentación web, sin cambios en implementación Astro. PT0.1: 8/8, cerrado, referencia ff23f832e.

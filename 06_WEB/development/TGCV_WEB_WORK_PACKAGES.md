@@ -95,4 +95,8 @@ Cada paquete tendrá una ficha única con los siguientes campos:
 | Commits | Referencias de consolidación |
 | Resultado de verificación | Evidencias y estado comprobado |
 
-Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: auditoría y sincronización completadas; compilación local pendiente en el punto de control de la línea base.
+Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: en curso, inventario transversal en Source Inventory.
+
+### PT0.2 — Inventario transversal
+
+Localizar fuentes documentales, científicas y tecnológicas de los cuatro subproyectos, identificando ubicación y vigencia. SP1: maestros, históricos, componentes y estilos Astro. SP2: Core, fundamentos, libro, guías, gobernanza y licencias. SP3: matriz, expedientes, resultados y artefactos. SP4: experimento sintético, Full Chain y Value Explorer. Inspeccionar árboles de ramas relevantes directamente en GitHub sin modificarlas; no requerir comandos locales adicionales. No asumir que toda la información actualizada reside en web ni fusionar ramas completas. Entregar inventario por dominio con rama, commit, ruta y estado de vigencia; distinguir fuentes pendientes de resolución.

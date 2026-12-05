@@ -32,3 +32,16 @@ Archivos históricos:
 - 06_WEB/archive/2026-12-04/ — documentación trasladada en la reconciliación del 4 de diciembre, fuente para nuevas propuestas de páginas estáticas.
 
 Ambas carpetas son históricas, no normativas. El inventario de archivos trasladados se mantiene en [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md).
+
+## 4. Autoridad transversal por dominio
+
+| Dominio | Rama de referencia auditada | Commit |
+|---|---|---|
+| Arquitectura, diseño, contenidos web y Astro | strategy/tgcv-web-master | ff23f832e |
+| Libro, glosario, diagramas y PoC Starlight | strategy/transformational-value-learning | fc7e6afbe |
+| Código experimental y activos científicos | research/c10-s-accessibility-value-prototype | b0919caed |
+| Documentación científica consolidada y evidencias | main | eb17f4049 |
+
+Usar rama + commit + ruta + estado de vigencia. Acceder mediante referencias Git sin cambiar rama activa ni fusionar ramas completas. Para matriz científica, consultar en main 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md y EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md, siguiendo EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md. Discrepancia auditada: main v1.51 (04-12-2026), web v1.47 (08-10-2026); v1.51 incorpora evidencia causal sintética acotada y reconciliaciones posteriores. main es fuente de lectura científica, no rama de desarrollo. No reabrir C10-S ni modificar conclusiones. Consultar inventario para rutas de expedientes y documentos de cierre.
+
+Para SP2, preservar capítulos ES/EN y evaluar PoC Starlight de la rama de aprendizaje para reutilización en web/. Para guía del demostrador usar prototypes/collective_toy/GUIA_DE_USO.md como punto de partida, no como contrato de interfaz final. Guía pública de contribución y licencias definitivas pendientes de identificación. La autoridad de documentos concretos de carpetas científicas se resolverá en PT0.3.

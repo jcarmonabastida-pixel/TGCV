@@ -48,3 +48,7 @@ Verificar artefactos, resultados, alcance y trazabilidad. Interpretación cient�
 ## 4. Cierre
 
 Registrar pruebas y resultados reales, discrepancias y limitaciones. Resolver incumplimientos o someterlos a decisión explícita antes de cerrar. La validación integrada prepara una versión candidata, no autoriza despliegue público.
+
+## 5. Aceptación PT0.1
+
+Verificar acceso GitHub, rama y commit remoto, cinco maestros, carpetas históricas, estructura y dependencias Astro, AGENTS.md existentes, sincronización local y compilación. Node compatible, dependencias instaladas correctamente, build salida 0 sin errores y árbol limpio. Registrar advertencias conocidas y asignar tratamiento a fase correspondiente sin resolver prematuramente. La línea base técnica no sustituye la aceptación visual PT0.6.

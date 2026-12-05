@@ -60,4 +60,162 @@ web/
     content.config.ts
 ```
 
-Starlight integrado con configuración inicial mínima. AGENTS.md raíz ausente en la base auditada; web/AGENTS.md existente. Inventario detallado de componentes, fuentes científicas, editoriales y motores pendiente de PT0.2.
+Starlight integrado con configuración inicial mínima. AGENTS.md raíz ausente en la base auditada; web/AGENTS.md existente. El inventario transversal se desarrolla en los apartados siguientes.
+
+## 4. Referencias de la auditoría transversal PT0.2
+
+| Rama | Commit auditado | Entradas del árbol Git | Dominio |
+|---|---|---:|---|
+| strategy/tgcv-web-master | ff23f832e | 3382 | Arquitectura, diseño, contenidos web y Astro |
+| strategy/transformational-value-learning | fc7e6afbe | 3470 | Libro, glosario, diagramas y PoC Starlight |
+| research/c10-s-accessibility-value-prototype | b0919caed | 3815 | Código experimental y activos científicos |
+| main | eb17f4049 | 3359 | Documentación científica consolidada y evidencias |
+
+Los cuatro árboles se recuperaron sin truncamiento. Las cifras incluyen archivos y directorios y elementos compartidos. Son referencias de la auditoría, no cabezas remotas actuales. Acceder a otras ramas mediante referencias Git, sin cambiar rama activa ni fusionarlas completas.
+
+## 5. SP1 — Componentes reutilizables
+
+| Ruta | Función |
+|---|---|
+| 06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md | Propósito, alcance y dirección general |
+| 06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md | Navegación, estructura y relaciones entre páginas |
+| 06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md | Arquitectura editorial y contenidos |
+| 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md | Diseño, composición y experiencia |
+| 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md | Textos aprobados de Home |
+
+Archivo del 4 de diciembre: fuente editorial complementaria para Explora, Investiga, Aprende, Experimenta y Conecta.
+
+```text
+web/src/
+  components/layout/
+    Container.astro
+    Footer.astro
+    Header.astro
+    Section.astro
+    SocialLinks.astro
+  components/home/
+    Hero.astro
+    WhyTGCV.astro
+    Concepts.astro
+    NewPossibilities.astro
+    OpportunityAreas.astro
+    DiscoverTGCV.astro
+  styles/
+    global.css
+    tokens.css
+  pages/
+    index.astro
+  content.config.ts
+```
+
+Cinco componentes layout, seis Home y dos hojas de estilos. Reutilizar, no reconstruir Home.
+
+## 6. SP2 — Contenidos detallados
+
+### 6.1 Investigación
+
+| Ubicación | Contenido |
+|---|---|
+| 01_CORE/ | Arquitectura del Core y pruebas |
+| 01_SCIENTIFIC_CORE/ | Ontología, modelo formal, metodología y arquitectura de referencia |
+| 02_EXTERNAL_SCIENCE/ | Ciencia externa |
+| 02_LITERATURE/ | Literatura y fundamentación científica |
+| 00_GOVERNANCE/ | Gobernanza, decisiones y estado de evidencias |
+| 04_IMPACT_TRANSFER/ | Impacto y transferencia |
+| 06_APPLICATIONS/ | Aplicaciones |
+| 05_ASSETS/Vision_Paper/ | Visión del programa |
+| 05_ASSETS/Research_Prospectus/ | Prospectiva de investigación |
+| 05_ASSETS/Research_Notes/ | Notas de investigación |
+| 05_ASSETS/Business_Translation/ | Traslación al ámbito aplicado |
+
+Identificar documentos canónicos concretos y versiones autorizadas en PT0.3. Las carpetas contienen históricos, propuestas, resultados intermedios y documentación consolidada; no autorizan uso indiscriminado.
+
+### 6.2 Transformational Value
+
+Rama strategy/transformational-value-learning, fc7e6afbe:
+
+```text
+05_ASSETS/TRANSFORMATIONAL_VALUE/
+  TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md
+  TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md
+  TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md
+  book/                Capítulos ES/EN y referencias
+  glossary/            Glosario bilingüe
+  assets/              Diagramas e imágenes
+  learning-resources/  Recursos complementarios
+  PoC/                 Prueba de concepto de publicación
+```
+
+Cuatro capítulos localizados en ambos idiomas: 1. Pensar en sistemas; 2. Transformación como capacidad del sistema; 3. Espacio de transformaciones accesibles; 4. Condiciones, relaciones y restricciones. Localizada también la nota de investigación sobre contribución causal de accesibilidad a construcción de valor. No inventar títulos ingleses ni rutas individuales no mostradas en este punto.
+
+### 6.3 PoC Starlight
+
+Base: 05_ASSETS/TRANSFORMATIONAL_VALUE/PoC/preview/
+
+| Activo identificado | Utilidad |
+|---|---|
+| astro.config.mjs | Configuración de publicación |
+| prepare-content.mjs | Preparación de contenidos |
+| verify-browser-preview.mjs | Verificación en navegador |
+| ChapterIndexSidebar.astro | Navegación por capítulos |
+| katex.css | Representación matemática |
+| content.config.ts | Configuración de colecciones |
+
+Evaluar componentes, scripts y decisiones reutilizables en web/. No mantener dos plataformas web independientes. Las rutas internas exactas de cada activo deberán verificarse antes de reutilizar.
+
+### 6.4 Guías, contribución y licencias
+
+prototypes/collective_toy/GUIA_DE_USO.md: fuente inicial de la futura guía Starlight, adaptar a interfaz integrada. Gobernanza localizada. Guía pública de contribución y textos definitivos de licencias de todos los activos aún no identificados inequívocamente. Resolver fuentes sin inventar condiciones de licencia o participación.
+
+## 7. SP3 — Evidencias científicas
+
+### 7.1 Matriz
+
+- 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md
+- 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md
+- 00_GOVERNANCE/EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md
+
+main: v1.51, 4 diciembre 2026; web: v1.47, 8 octubre 2026; rama investigación con versiones numeradas hasta v1.47. Consultar puntero canónico en main en lectura, no seleccionar por mera presencia en web.
+
+### 7.2 Expedientes
+
+| Familia | Ubicación o activo localizado |
+|---|---|
+| EMP-1.1 | 03_EXPERIMENTS/EMP-1.1/ |
+| EXT-1.0 CollegeMsg | 03_EXPERIMENTS/EXT-1.0_CollegeMsg/ |
+| EXT-1.1 Rust | 03_EXPERIMENTS/EXT-1.1_Rust/ |
+| C09 | Bundles operativos, auditorías y expedientes de cierre |
+| C10-S | 03_EXPERIMENTS/C10-S/ |
+| C10C002 | Reproducción independiente |
+| MT4 y MT5 | 03_EXPERIMENTS/MT4/ y 03_EXPERIMENTS/MT5/ |
+| VSL | 03_EXPERIMENTS/VSL/ |
+| VSL Synthetic | 03_EXPERIMENTS/VSL_SYNTHETIC_MIN_V001/ |
+| Otras líneas | IUT-A-01, TI-001, TR-131, TR-132-MOD-1, TR-181E y TSTC |
+
+Fuentes complementarias: 03_EMPIRICAL_VALIDATION/, 07_CODE/, 08_DATA_MANIFESTS/. Inventario de ubicaciones, no clasificación científica definitiva; contrastar cada expediente con matriz para determinar resultados publicables y alcance.
+
+### 7.3 Evidencia causal sintética acotada
+
+Documentos localizados en main:
+
+| Ruta | Función |
+|---|---|
+| 00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_PROTOCOL_DRAFT_001.md | Protocolo |
+| 00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md | Resultados |
+| 00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_SCIENTIFIC_OPINION_001.md | Dictamen científico |
+| 00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md | Registro de conservación |
+| 00_GOVERNANCE/decisions/C10_S_DIRECT_ZT_CONFIRMATORY_SCIENTIFIC_ACCEPTANCE.md | Aceptación científica formal |
+
+Junto con 06_WEB/archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md, constituyen la referencia de presentación de evidencia causal sintética acotada. No reabrir el experimento ni modificar conclusiones.
+
+## 8. SP4 — Playground y demostrador
+
+Código experimental localizado en 03_EXPERIMENTS/C10-S/harness/:
+
+| Módulo | Interés para Playground |
+|---|---|
+| c10s_direct_zt_experiment.py | Lógica experimental |
+| c10s_direct_zt_dgp_sources.py | Generación de sistemas sintéticos |
+| c10s_direct_zt_scenario_grid.py | Escenarios experimentales |
+
+Inventario de motores y módulos adicionales pendiente de completar.

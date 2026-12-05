@@ -53,6 +53,10 @@ Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio
 
 Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucciones válidas. Preparar ambos archivos en PT0.4. El diagnóstico inicial debe ser contrastable mediante rutas exactas y resultados comprobables; no basta con pedir a Codex que lea el repositorio.
 
+### 2.3 Lectura transversal de fuentes
+
+Consultar las fuentes por rama, commit, ruta y vigencia conforme al mapa autorizado. La matriz científica debe consultarse mediante su puntero canónico en main, en lectura, aunque el desarrollo se realice sobre una rama derivada de strategy/tgcv-web-master. No utilizar la matriz desactualizada de web como autoridad ni fusionar ramas completas para recuperar información. No reabrir el experimento causal sintético cerrado ni modificar sus conclusiones.
+
 ## 3. Ramas
 
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.
