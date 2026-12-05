@@ -78,3 +78,21 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 F0 prepara entorno, instrucciones y fuentes antes de modificar código. F1 reutiliza Home; para cada página recuperar contenido histórico, seleccionar información clave, redactar propuesta editorial, aprobar, diseñar e implementar con Codex. F2 comparte identidad con Astro y preserva capítulos revisados; PT2.7 depende de SP4 para cierre. F3 sigue matriz → expediente → verificación → ficha y artefactos → Starlight. F4 distingue playground introductorio y demostrador completo; la arquitectura se decide tras auditoría. F5 no autoriza publicación. Auditorías científicas y de motores pueden adelantarse durante F1/F2 sin integración.
 
 Los identificadores de F4 conservan la secuencia inicial; su alcance se reconciliará con la especificación integrada antes de autorizar implementación.
+
+## Ficha de ejecución y seguimiento
+
+Cada paquete tendrá una ficha única con los siguientes campos:
+
+| Campo | Contenido |
+|---|---|
+| Identificador | Código PT del catálogo |
+| Objetivo | Resultado que se pretende alcanzar |
+| Fuentes | Documentos y activos autorizados |
+| Alcance autorizado | Trabajo permitido |
+| Dependencias | Paquetes y condiciones previas |
+| Criterios de aceptación | Condiciones de cierre |
+| Rama | Rama de ejecución |
+| Commits | Referencias de consolidación |
+| Resultado de verificación | Evidencias y estado comprobado |
+
+Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: auditoría y sincronización completadas; compilación local pendiente en el punto de control de la línea base.

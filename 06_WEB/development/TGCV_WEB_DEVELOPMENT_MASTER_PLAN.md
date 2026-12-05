@@ -157,3 +157,26 @@ Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico f
 | Codex Initial Prompt | Incorporación inicial de solo lectura |
 
 AGENTS.md raíz establece principios generales; web/AGENTS.md establece reglas específicas de Astro. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.
+
+## 10. Control y seguimiento
+
+La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. Esta distribución representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con identificador, objetivo, fuentes, alcance autorizado, dependencias, criterios de aceptación, rama, commits y resultado de verificación. Permite continuar entre sesiones sin depender del historial de conversaciones.
+
+## 11. Preparación para iniciar el desarrollo
+
+1. Verificar el estado actual de GitHub y las ramas implicadas.
+2. Reconciliar la documentación vigente y el archivo histórico del 4 de diciembre.
+3. Localizar las fuentes y activos de los cuatro subproyectos.
+4. Cerrar el Plan Maestro de Desarrollo e Integración Web.
+5. Definir y versionar los paquetes de trabajo.
+6. Preparar los AGENTS.md y el flujo de trabajo.
+7. Sincronizar el repositorio local.
+8. Habilitar y verificar Codex CLI.
+9. Ejecutar el prompt inicial de diagnóstico.
+10. Revisar el diagnóstico y autorizar PT1.1.
+
+La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a paso, cerrando cada paquete antes del siguiente. PT0.1 es auditoría de solo lectura y establecimiento de línea base, mediante GitHub directamente, sin Tiny Fish.
+
+## 12. Base de desarrollo
+
+Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno local WSL y revisión http://localhost:4321. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.

@@ -17,3 +17,18 @@ GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utiliza
 SP1: maestros web, Home y archivo histórico. SP2: fuentes de fundamentos, investigación, libro, guías y legal, con referencia principal por concepto. SP3: matriz → expediente original → resultados y artefactos verificados. SP4: experimento sintético de referencia, motor Full Chain y marco VALUE; auditar disponibilidad y alcance de cada activo. No presuponer implementaciones verificadas.
 
 Las rutas, versiones, commits y autoridad específica se completarán en PT0.2 y PT0.3. No autorizar cambios fuera del alcance de cada paquete.
+
+## 3. Fuentes web identificadas en la línea base ff23f832e
+
+Maestros vigentes:
+- 06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md
+- 06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md
+- 06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md
+- 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md
+- 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md
+
+Archivos históricos:
+- 06_WEB/archive/2026-12-02_pre-five-menu-architecture/ — documentación anterior a la arquitectura de cinco opciones.
+- 06_WEB/archive/2026-12-04/ — documentación trasladada en la reconciliación del 4 de diciembre, fuente para nuevas propuestas de páginas estáticas.
+
+Ambas carpetas son históricas, no normativas. El inventario de archivos trasladados se mantiene en [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md).

@@ -19,6 +19,40 @@ No concentrar todo el conocimiento en un único prompt. Utilizar el mapa de fuen
 
 Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio. Codex debe leerlas junto con las instrucciones específicas de web/, los documentos maestros, el código existente y la especificación del paquete antes de actuar. El prompt inicial establece el contexto y solicita el análisis del repositorio. Las instrucciones particulares de cada paquete delimitan el trabajo autorizado.
 
+### 2.1 Requisitos de AGENTS.md raíz
+
+- GitHub es la fuente de la verdad.
+- No trabajar directamente sobre main.
+- Respetar la documentación científica y las decisiones aprobadas.
+- Identificar las fuentes vigentes antes de modificar contenidos.
+- No utilizar documentos históricos como especificaciones normativas.
+- No modificar archivos fuera del alcance autorizado.
+- No presentar como validadas funcionalidades o conclusiones no verificadas.
+- No realizar commits, push, fusiones ni publicaciones sin autorización.
+- Informar de discrepancias, bloqueos y decisiones pendientes.
+- Mantener la trazabilidad de los cambios.
+
+### 2.2 Requisitos de web/AGENTS.md
+
+| Área | Instrucción |
+|---|---|
+| Arquitectura | Un único proyecto Astro con Starlight |
+| Diseño | Reutilizar tokens, estilos y componentes |
+| Tipografía | IBM Plex Sans |
+| Identidad TG | #176B78 |
+| Identidad CV | #9C542F |
+| Fondo | #F7F7F4 |
+| Superficies | #E9ECE9 |
+| Texto | #242B31 |
+| Referencia visual | Home aprobada |
+| Idiomas | Español e inglés |
+| Redacción | Clara, breve y no innecesariamente académica |
+| Accesibilidad | Semántica, teclado, contraste y responsive |
+| Compilación | Obligatoria antes de cerrar tareas de implementación |
+| Documentación | Actualizar maestros cuando cambie una decisión aprobada |
+
+Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucciones válidas. Preparar ambos archivos en PT0.4. El diagnóstico inicial debe ser contrastable mediante rutas exactas y resultados comprobables; no basta con pedir a Codex que lea el repositorio.
+
 ## 3. Ramas
 
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.
