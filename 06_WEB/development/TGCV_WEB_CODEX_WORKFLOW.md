@@ -1,0 +1,37 @@
+# TGCV — Procedimiento de desarrollo con Codex
+
+## 1. Entorno y responsabilidades
+
+Trabajar con Codex CLI desde la copia local del repositorio GitHub TGCV en WSL. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
+
+La dirección del proyecto decide alcance, arquitectura, ciencia, contenidos, diseño y aceptación. ChatGPT prepara especificaciones, instrucciones y revisiones. Codex dispone de autonomía técnica dentro del paquete autorizado, pero no puede alterar por iniciativa propia decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. GitHub conserva el estado consolidado; GitHub Actions verifica automáticamente cuando corresponda.
+
+## 2. Instrucciones y fuentes
+
+Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio. Codex debe leerlas junto con las instrucciones específicas de web/, los documentos maestros, el código existente y la especificación del paquete antes de actuar. El prompt inicial establece el contexto y solicita el análisis del repositorio. Las instrucciones particulares de cada paquete delimitan el trabajo autorizado.
+
+## 3. Ramas
+
+La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.
+
+Líneas de trabajo propuestas:
+- web/sp1-navigation
+- web/sp2-starlight-content
+- web/sp3-scientific-evidence
+- web/sp4-interactive-experiences
+
+Cuando el alcance sea grande, crear ramas de paquete de menor duración; por ejemplo web/sp1-shared-layout, web/sp1-explora, web/sp1-investiga, web/sp1-aprende, web/sp1-experimenta y web/sp1-conecta. No crear todas anticipadamente. Cada rama debe partir del último estado consolidado al iniciar el paquete. Evitar ramas divergentes prolongadas y cambios masivos que mezclen trabajos independientes.
+
+## 4. Ciclo obligatorio de cada paquete
+
+1. **Sincronización.** Comprobar la rama y el estado local, recuperar el estado vigente de GitHub y actualizar la base sin perder cambios locales.
+2. **Especificación.** Definir objetivo, alcance, fuentes, entregables y criterios de aceptación. Resolver discrepancias y obtener autorización antes de implementar.
+3. **Rama de trabajo.** Crear una rama limpia desde la base consolidada.
+4. **Implementación.** Lanzar Codex dentro del repositorio local. Leer las instrucciones y fuentes aplicables; reutilizar el código y componentes existentes. Limitar los cambios al alcance autorizado.
+5. **Validación técnica.** Ejecutar desde web/ `npm run build` y las comprobaciones y pruebas aplicables. Examinar los cambios y resolver errores antes de cerrar.
+6. **Validación visual.** Ejecutar el servidor de desarrollo y revisar localhost:4321 en escritorio y móvil. Comprobar contenido, navegación, diseño, comportamiento y accesibilidad.
+7. **Iteración.** Corregir los resultados y repetir las validaciones afectadas hasta obtener aceptación.
+8. **Consolidación.** Tras aceptación y autorización, crear commits de alcance coherente, subir la rama a GitHub y revisar su integración en strategy/tgcv-web-master. No confundir consolidación con autorización de publicación.
+9. **Cierre.** Actualizar los documentos maestros cuando se aprueben cambios que les afecten, registrar el estado real del paquete y verificar que GitHub contiene el código y documentación aceptados.
+
+Este ciclo es común a los cuatro subproyectos. No declarar un paquete cerrado por el mero hecho de que compile: requiere los criterios técnicos, funcionales, editoriales y visuales aplicables y la aceptación correspondiente.
