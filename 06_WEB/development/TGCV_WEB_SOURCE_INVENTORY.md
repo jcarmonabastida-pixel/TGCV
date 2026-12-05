@@ -1,0 +1,12 @@
+# Inventario de fuentes
+Estado: inventario estructural, no certificación funcional. Referencias inspeccionadas: web ff23f832ee93d154a5acc9fd925df7aeb6e23ed7; learning fc7e6afbe7a336c300fabb434ca31c372b59a54e; research b0919caedabe22b420d308842a6b84abd8b47575; main eb17f40493f16f597774ae9dfbb0bdbc0b5a61e5. Revalidar heads antes de consumir.
+## SP1
+06_WEB: TGCV_WEB_{CONTENT_BLUEPRINT,HOME_COPY,HOME_EXPERIENCE,INFORMATION_ARCHITECTURE,MASTER_BRIEF}_v0.1.md. archive/2026-12-04 y archive/2026-12-02_pre-five-menu-architecture son históricos. web/src/components/{home,layout}, pages/index.astro, styles, content.config.ts.
+## SP2
+01_CORE, 01_SCIENTIFIC_CORE, 02_LITERATURE, 02_EXTERNAL_SCIENCE, 00_GOVERNANCE, 05_ASSETS (Vision_Paper, Research_Prospectus, Research_Notes, Business_Translation, ARM, MOI, RII, SIP, TCP). Learning: 05_ASSETS/TRANSFORMATIONAL_VALUE, master architecture, detailed TOC, editorial workflow, book/es y book/en (cuatro capítulos de parte 01), glosarios, referencias, diagramas, learning-resources y PoC/preview (preparación, navegador, sidebar, KaTeX). Guía prototypes/collective_toy/GUIA_DE_USO.md. Licencia y contribución pendientes de confirmación.
+## SP3
+00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md y matriz v1.51 en main; web v1.47 obsoleta. 00_GOVERNANCE/SIP y decisions; 03_EXPERIMENTS (EMP-1.1, EXT-1.0, EXT-1.1, C09, C10-S, C10C002, MT4, MT5, VSL, IUT, TI, TR, TSTC); 08_DATA_MANIFESTS.
+## SP4
+Research: 03_EXPERIMENTS/C10-S/harness/c10s_direct_zt_* y tests. Full Chain: prototypes/collective_toy/collective_toy_engine_001.py, tests, fixtures, examples, TGCV_FULL_CHAIN_DEMONSTRATOR_CONTRACT_001.md, GUIA_DE_USO.md, web/index.html, web/package.json y pruebas browser/cross-runtime/UI. VALUE: 05_ASSETS/Business_Translation, identidad, lifecycle, artifact specs, discovery sprint, usability protocol, fictional case clinic, executive bridge. Caso exacto Value Explorer pendiente de localizar; no confundir con clínica ficticia sin verificar.
+## Fuentes locales
+Inventario de candidatos en descargas y carpetas de investigación autorizadas: C10C001, openICPSR C10C002 y backup, C10C003 India, C10C004 Morocco, MT4 Energy, MT5 Paving Streets, Rust, TR131, SWIM, Full Chain paquetes históricos, Canvas Eval y Learning preview. Datos y artefactos previos a Actions pueden existir exclusivamente en local. Localizadores exactos en registro privado no versionado; no copiar datos masivamente. No verificados hashes ni contenido individual.

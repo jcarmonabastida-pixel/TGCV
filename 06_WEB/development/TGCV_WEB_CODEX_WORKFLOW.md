@@ -1,0 +1,7 @@
+# Flujo de trabajo Codex
+Estado: decisiones aprobadas y procedimiento de consolidación detallado pendiente PT0.5.8.
+Clon independiente local, un paquete por rama, GitHub fuente de verdad. Auditoría primero, alcance y fuentes explícitos, implementación local, pruebas, revisión de diff, commit enfocado y push supervisado; verificar remoto. No main, force push, operaciones destructivas, publicación ni ampliación de alcance sin autorización.
+Perfiles locales tgcv-audit (lectura, aprobación never) y tgcv-dev (escritura workspace, on-request); red deshabilitada y credenciales SSH/GH denegadas. No ampliar permisos permanentes para fuentes externas. AGENTS no sustituye sandbox. Consolidación GitHub separada. No Tiny Fish.
+Autonomía: leer, implementar, refactorizar preservando comportamiento, probar y corregir dentro de paquete aprobado. Solicitar aprobación para dependencias, arquitectura, ciencia, cambios editoriales canónicos o alcance. Preservar cambios ajenos.
+Libro: sincronización unidireccional reproducible desde ref editorial aprobada, registro de procedencia, fidelidad ES/EN, figuras, referencias, glosario, navegación y búsqueda; correcciones upstream; no publicar por sincronizar.
+Persistencia incremental: actualizar documentos tras decisiones relevantes y paquetes cerrados, registrar commit y verificar remoto. Informe de cierre: alcance, archivos, pruebas, limitaciones, decisiones, pendientes y estado Git.

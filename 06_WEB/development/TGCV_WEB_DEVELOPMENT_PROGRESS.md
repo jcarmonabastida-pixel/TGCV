@@ -1,0 +1,7 @@
+# Seguimiento F0
+Fecha 2026-12-05. PT0.1 cerrado; PT0.2 inventario estructural cerrado; PT0.3 provisional (refs vigentes y caso Value Explorer pendientes); PT0.4 borradores AGENTS pendientes de persistencia/reconciliación.
+PT0.5: 1 entorno cerrado; 2 CLI/auth cerrado; 3 permisos cerrado en alcance probado; 4 dependencias/comandos cerrado (catálogo aprobado, scripts pendientes); 5 pruebas/calidad pendiente; 6 visual/accesibilidad pendiente; 7 integración editorial pendiente; 8 consolidación pendiente. 4/8 cerrados.
+PT0.6 y PT0.7 pendientes.
+CD1 aprobado antes de PT0.5.5. Base ff23f832ee93d154a5acc9fd925df7aeb6e23ed7; rama web/f0-documentation-consolidation creada. Este commit conserva ocho documentos iniciales; verificación, AGENTS, reconciliación maestros, integración y sincronización local pendientes.
+Decisiones: persistencia incremental; libro editorial independiente con integración continua; Value Explorer sin código existente; Full Chain auditar antes de migrar; política npm aprobada; catálogo comandos aprobado; no main ni despliegue público. No reabrir C10-S. No afirmar que las herramientas propuestas están aprobadas o instaladas.
+Pendientes: caso exacto Value Explorer, refs actuales, detalle de paquetes/aceptación, registro privado de localizadores, licencia/contribución, scripts, herramientas calidad, revisión de maestros y rama editorial. No cambios científicos ni código en CD1 inicial.
