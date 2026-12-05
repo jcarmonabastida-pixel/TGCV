@@ -225,3 +225,7 @@ Contrastadas páginas 60–79. Integradas siete etapas de migración, protecció
 ### Auditoría del Plan Maestro — séptima comprobación
 
 Contrastadas páginas 80–99. Incorporadas directamente política aprobada de dependencias con once reglas y autonomía, siete paquetes opcionales verificados, catálogo operativo y distinción de comandos informativos, cierre histórico PT0.5.4 y avance PT0.5. Contrastados niveles documentales, doce documentos, ficha de paquetes y secuencia CD1; se mantiene la concepción integrada posterior de SP4 frente a la referencia histórica al caso de uso. Catálogo detallado y actas se auditarán en Technical Baseline; criterios y paquetes en sus documentos específicos. Pendientes páginas 100–124, contraste visual y transversal. Sin aceptación definitiva.
+
+### Auditoría del Plan Maestro — octava comprobación
+
+Contrastadas páginas 100–124: finalizado contraste textual secuencial 124/124. Verificada concepción integrada de §6.2 frente a pp110–112 y arquitectura editorial §4.5 frente a pp116–117; mantenidas decisiones prevalentes, sin recuperar caso clínico ni cuatro perfiles históricos como requisitos vigentes. Incorporadas versiones IBM Plex Sans y Markdown Remark, exigencia de procedimiento ejecutable en ficha y condición definitiva de aceptación CD1 con quince unidades. Pendientes contraste visual de diagramas, revisión de redundancias y coherencia transversal con documentos especializados. No se declara aceptación definitiva del Plan Maestro ni de CD1. No se reutilizan documentos eliminados.
