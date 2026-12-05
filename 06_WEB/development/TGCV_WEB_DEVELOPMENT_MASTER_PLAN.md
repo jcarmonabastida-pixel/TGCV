@@ -329,7 +329,26 @@ El repositorio remoto TGCV es público y la cuenta humana comprobada dispone de 
 
 Consolidación Git supervisada separadamente. No utilizar danger-full-access, aprobación automática ni --add-dir para fuentes históricas, pues añade escritura. Configuraciones locales fuera de Git, permisos 600 y comprobación estricta. Verificar lectura, escritura, visibilidad externa, red y ejecución real del agente antes de utilizar perfiles; repetir comprobaciones al ampliar fuentes. La conexión del propio agente a OpenAI es distinta de la red de comandos aislados. Las once comprobaciones directas del sandbox fueron satisfactorias, incluida la conexión concreta a GitHub bloqueada en ambos perfiles; no constituyen una prueba exhaustiva de aislamiento de red. La primera sesión audit reveló la dependencia Git externa del worktree, no un fallo de autenticación. La migración a clon completo independiente preserva historial y referencias remotas, evita ampliar permisos a metadatos compartidos y conserva la ubicación del proyecto. No intervenir en otros worktrees ni registros prunable. Consultar Technical Baseline §7.3 para configuración, pruebas y migración completas.
 
-### 7.3 Responsabilidades y autonomía
+### 7.3 Línea base operativa validada
+
+La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verificación de sincronización remota, clon completo provisional, comprobación de equivalencia, sustitución controlada, restauración de dependencias y validación Astro, y validación final de Codex. Los únicos directorios ignorados eran web/.astro, web/dist y web/node_modules, regenerables. Detener Astro antes de git worktree move. Ante Permission denied, detener la secuencia, liberar posibles procesos con el directorio abierto y verificar el estado antes de reintentar; no usar sudo, fuerza ni eliminación. Colocar el clon sin sobrescribir destinos. Conservar respaldo hasta autorización expresa de retirada.
+
+| Control de cierre PT0.5.3 | Resultado histórico |
+|---|---|
+| Clon independiente e integridad versionada | PASS; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| Restauración npm ci | 371 instalados, 372 auditados, 0 vulnerabilidades notificadas |
+| Compilación Astro | PASS; 14,98 s; dos páginas; Pagefind correcto |
+| Visualización Home | Confirmada por usuario; sin acta separada escritorio/móvil |
+| Lectura proyecto, estado y metadatos Git | PASS ambos perfiles mediante exec |
+| Escritura audit | Denegación comprobada directamente y archivo inexistente |
+| Escritura dev | PASS; creación y comprobación efectiva |
+| Aislamiento exterior y red | PASS dentro del alcance ensayado |
+| Limpieza final | PASS; Git limpio, 0/0 frente a upstream local |
+| Cambios remotos durante migración | Ninguno |
+
+PT0.5.3 cerrado. Codex utiliza Bubblewrap integrado; no instalar otro por la mera advertencia. En exec no interactivo se rechazan solicitudes de aprobación: revisar excepciones mediante sesión interactiva humana, sin alterar políticas ni activar revisión automática. No confundir validación exec con prueba independiente de todas las capacidades interactivas.
+
+### 7.4 Responsabilidades y autonomía
 
 Codex dispone de autonomía técnica dentro de cada paquete autorizado, pero no puede modificar unilateralmente decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
 
@@ -441,6 +460,18 @@ Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documenta
 | PT0.5.8 | Flujo Git y consolidación |
 
 Avanzar por orden, sin instalar herramientas innecesarias. PT0.5.1 y PT0.5.2 establecieron la línea base y autenticaciones independientes: Codex mediante cuenta ChatGPT sin necesidad de clave API, GitHub CLI mediante SSH conservando la clave existente. Versiones históricas verificadas: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node 22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2, Codex CLI 0.174.0, gh 2.45.0, rg 14.1.0 y jq 1.7. No son una orden de actualización o reinstalación. Los procedimientos de autenticación alternativos y los comandos fallidos descartados se documentan en Technical Baseline §7.1–7.3. Aplicar los dos perfiles técnicos verificados (auditoría y desarrollo) y consolidación supervisada, según las decisiones posteriores de PT0.5.3; no habilitar acceso ilimitado. Las fuentes externas requieren habilitación selectiva. Consultar Technical Baseline para configuración y pruebas efectivas, Work Packages para entregables y Development Progress para estado.
+
+### PT0.5.4 — Dependencias y comandos de desarrollo
+
+| Actividad | Objetivo |
+|---|---|
+| PT0.5.4.1 | Resolver operativamente el arranque Astro en segundo plano |
+| PT0.5.4.2 | Analizar las siete dependencias extraneous |
+| PT0.5.4.3 | Establecer política de gestión de dependencias |
+| PT0.5.4.4 | Definir comandos habituales de desarrollo |
+| PT0.5.4.5 | Validar y cerrar el entorno operativo |
+
+El lanzador nativo background de Astro 7.4.14 falló repetidamente con timeout de 30 s, también mediante Node directo; no se demostró causa raíz. La alternativa con ASTRO_DEV_BACKGROUND=1 y nohup se validó en 22,693 s, con bloqueo/PID correcto, HTTP 200, localhost:4321, status, logs, stop y liberación del puerto. No modificar código instalado, dependencias ni timeout para resolverlo. Encapsular la alternativa en dev:bg y conservar dev, dev:status, dev:logs, dev:stop, build y preview conforme al catálogo de comandos; distinguir comandos existentes de scripts pendientes de implementación. Consultar Technical Baseline §7.4 para procedimiento reproducible y actas. Las advertencias de contenidos docs/i18n se tratarán en SP1/SP2 y site/sitemap en F5; no impiden la línea base. Las siete dependencias extraneous persistieron tras npm ci: no eliminarlas por esa etiqueta; aplicar la política de dependencias aprobada y el análisis del lockfile.
 
 ### PT0.5-CD1 — Consolidación documental intermedia
 

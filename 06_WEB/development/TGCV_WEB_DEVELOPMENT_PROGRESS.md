@@ -217,3 +217,7 @@ Contrastadas páginas 25–39. Incorporados modelo de entorno Windows/WSL y acce
 ### Auditoría del Plan Maestro — quinta comprobación
 
 Contrastadas páginas 40–59. Incorporados directamente §7.2 seguridad y perfiles, distinción repositorio público/despliegue, mínimo privilegio, restricciones de red y credenciales, límites de las pruebas, razón de migración a clon completo y protección de otros worktrees; completada línea base de versiones y autenticaciones en PT0.5. Renumerada responsabilidades como §7.3. Los comandos, TOML y actas completas se contrastarán en Technical Baseline y las reglas permanentes en Codex Workflow/AGENTS. No se repitieron pruebas ni se modificó configuración local. Pendiente páginas 60–124, contraste visual y transversal. Sin aceptación definitiva.
+
+### Auditoría del Plan Maestro — sexta comprobación
+
+Contrastadas páginas 60–79. Integradas siete etapas de migración, protección del respaldo, controles de cierre PT0.5.3, límites de validación visual y de exec, Bubblewrap integrado, cinco actividades PT0.5.4 y resolución operativa Astro. Renumeradas responsabilidades a §7.4. No repetidas pruebas ni modificados scripts. Los comandos completos y registros se auditarán en Technical Baseline; los adjuntos de logs citados pero no reproducidos en PDF no se consideran inspeccionados. Pendientes páginas 80–124, contraste visual y transversal. Sin aceptación definitiva.
