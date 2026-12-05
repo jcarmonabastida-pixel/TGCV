@@ -98,11 +98,11 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 54 |
+| Actividad | Estado al final de página 59 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
-| PT0.5.3 | En curso, 91,7 % |
+| PT0.5.3 | En curso, 95 % |
 | PT0.5.4–PT0.5.8 | Pendientes, 0 % |
 
 PT0.5.1: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node v22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2. Rama strategy/tgcv-web-master limpia, HEAD ff23f832e coincidente con referencia remota local. Siete extraneous pendientes de análisis; scripts de calidad pendientes de PT0.5.5.
@@ -127,6 +127,6 @@ Seguimiento histórico: 0/8 al inicio; 1/8 (12,5 %) al cerrar PT0.5.1; avance pa
 | Matriz de permisos | Completado |
 | Diagnóstico WSL | Completado |
 | Configuración local | Completada y reconocida |
-| Pruebas efectivas | En curso, 50 % |
+| Pruebas efectivas | En curso, 70 % |
 
-Avance histórico: 65 % tras doctor y diagnóstico WSL al 90 %; 66,7 % tras pwd básico; 83,3 % tras creación y reconocimiento de perfiles; 91,7 % tras siete pruebas iniciales PASS. Doctor 20 ok, 1 idle, 0 warn, 0 fail. Confirmados archivo externo visible fuera del sandbox, escritura externa auditoría denegada y HTTP/2 200 fuera del sandbox. Pendientes resultados de red dentro de ambos perfiles, sesiones reales y limpieza. No se ha ampliado acceso a fuentes externas. Consultar Technical Baseline 7.3. No iniciar desarrollo.
+Avance histórico: 65 % tras doctor y diagnóstico WSL al 90 %; 66,7 % tras pwd básico; 83,3 % tras creación y reconocimiento de perfiles; 91,7 % tras siete pruebas iniciales PASS. Doctor 20 ok, 1 idle, 0 warn, 0 fail. Confirmados archivo externo visible fuera del sandbox, escritura externa auditoría denegada y HTTP/2 200 fuera del sandbox. Red: ambos perfiles devuelven curl (6) Could not resolve host; 11/11 controles directos, no prueba exhaustiva de red. Primera sesión real audit: OpenAI, perfil, aprobación never, sandbox read-only y lectura interna correctos; escritura denegada según informe del agente, falta traza directa; git status falla exit 128 por metadatos externos. Avance histórico 95 %. Bloqueo: TGCV-web es worktree vinculado a TGCV, actualmente en rama editorial. Migración a clon independiente propuesta y preparación ejecutada: limpieza interna y verificación previa PASS, local/remoto ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, origin SSH, metadatos 137M. Clon provisional solicitado, resultado pendiente. Restan equivalencia, sustitución controlada, restauración Astro, pruebas reales audit/dev, limpieza restante y eventual ampliación selectiva de fuentes. No se ha ampliado acceso a fuentes externas. Consultar Technical Baseline 7.3. No iniciar desarrollo.

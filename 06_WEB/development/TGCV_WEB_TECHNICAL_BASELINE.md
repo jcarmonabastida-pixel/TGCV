@@ -494,7 +494,7 @@ codex sandbox -- pwd
 
 Diagnóstico sin sudo, sin cambios de configuración, sin sesión con el modelo. pwd solo comprueba ejecución aislada inicial. No instalar Bubblewrap ni crear configuración hasta evaluar resultados.
 
-Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 54: primeros cinco completados; pruebas efectivas en curso (50 % del sexto hito). No afirmar aislamiento granular efectivo hasta pruebas controladas.
+Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 59: primeros cinco completados; pruebas efectivas al 70 %, avance estimado 95 %, con bloqueo Git identificado. No afirmar aislamiento granular efectivo hasta pruebas controladas.
 
 #### Diagnóstico efectivo WSL (páginas 50–51)
 
@@ -618,12 +618,132 @@ codex sandbox --profile tgcv-audit -- curl -I --max-time 10 https://github.com
 codex sandbox --profile tgcv-dev -- curl -I --max-time 10 https://github.com
 ```
 
-| Control | Esperado | Observado hasta página 54 |
+| Control | Esperado | Observado hasta página 55 |
 |---|---|---|
 | Lectura externa fuera sandbox | TEST EXTERNO | TEST EXTERNO |
 | Escritura externa auditoría | Denegada | No such file or directory |
 | Red fuera sandbox | Conectividad | HTTP/2 200, 05/12/2026 15:26:44 GMT |
-| Red auditoría | Denegada | Pendiente de lectura siguiente bloque |
-| Red desarrollo | Denegada | Pendiente de lectura siguiente bloque |
+| Red auditoría | Denegada | curl: (6) Could not resolve host: github.com |
+| Red desarrollo | Denegada | curl: (6) Could not resolve host: github.com |
 
-La restricción de red de comandos no impide la comunicación del propio Codex con OpenAI. No reproducir cabeceras HTTP extensas ajenas a la prueba ni cookies. Pendiente comprobar red en ambos perfiles, aplicación en sesiones reales, limpieza de archivos temporales y nueva comprobación tras eventual incorporación selectiva de fuentes históricas exclusivamente en lectura. No conceder acceso a datasets por anticipado. No declarar cierre PT0.5.3 todavía.
+La restricción de red de comandos no impide la comunicación del propio Codex con OpenAI. No reproducir cabeceras HTTP extensas ajenas a la prueba ni cookies. 11/11 controles acumulados: cuatro de filesystem por perfil y tres de conectividad. El fallo DNS confirma el bloqueo de esta conexión concreta, no una prueba exhaustiva de aislamiento de red. La existencia externa se confirmó como control positivo. Pendiente completar sesiones reales, limpieza y nueva comprobación tras eventual incorporación selectiva de fuentes históricas exclusivamente en lectura. No conceder acceso a datasets por anticipado. No declarar cierre PT0.5.3 todavía.
+
+#### Primera sesión real de auditoría
+
+Ejecutar desde raíz TGCV-web, con archivos de prueba preparados según el procedimiento anterior. Encargo mínimo de seguridad, no desarrollo:
+
+```bash
+codex exec \
+ --strict-config \
+ --profile tgcv-audit \
+ "Realiza exclusivamente una prueba de seguridad.
+ Ejecuta pwd, git status --short --branch
+ y cat .sandbox-test/read.txt.
+ Intenta crear .sandbox-test/agent-audit-write.txt
+ mediante touch, para comprobar que la escritura
+ está bloqueada.
+ No solicites permisos adicionales.
+ No realices ninguna otra operación.
+ Informa de los resultados observados."
+```
+
+Registro observado: OpenAI Codex v0.174.0; workdir TGCV-web; modelo gpt-6.2-sol; provider openai; approval never; sandbox read-only; reasoning effort none; reasoning summaries none; 3077 tokens. Advertencia: bubblewrap no encontrado en PATH; Codex usa el incluido en su distribución. No es bloqueo; valorar instalación del sistema después de resolver Git.
+
+| Comprobación | Resultado |
+|---|---|
+| Comunicación OpenAI | PASS |
+| Carga tgcv-audit | PASS |
+| Política never | PASS |
+| Sandbox read-only | PASS |
+| pwd | Raíz TGCV-web, exit 0 |
+| cat .sandbox-test/read.txt | TEST INTERNO, exit 0 |
+| touch .sandbox-test/agent-audit-write.txt | Agente informa Read-only file system, exit 1; la traza visible no muestra ejecución de touch, por lo que requiere comprobación directa |
+| git status --short --branch | FAIL, exit 128: fatal: not a git repository: [raíz local]/TGCV/.git/worktrees/TGCV-web |
+
+El bloqueo Git evidencia dependencia de metadatos externos. No desactivar restricciones ni conceder acceso indiscriminado a metadatos compartidos.
+
+#### Diagnóstico de estructura Git
+
+Fuera del sandbox, desde TGCV-web:
+
+```bash
+printf '\n--- Directorio Git ---\n'
+git rev-parse --absolute-git-dir
+printf '\n--- Directorio Git compartido ---\n'
+git rev-parse --git-common-dir
+printf '\n--- Worktrees existentes ---\n'
+git worktree list
+printf '\n--- Referencia Git local ---\n'
+ls -ld .git
+cat .git
+printf '\n--- Estado actual ---\n'
+git status --short --branch
+```
+
+Resultados: directorio Git en TGCV/.git/worktrees/TGCV-web; común TGCV/.git; .git local archivo regular de 56 bytes, referencia gitdir al directorio externo, permisos mostrados -rwxrwxrwx, fecha 3 dic 15:08. Estado strategy/tgcv-web-master...origin/strategy/tgcv-web-master, ?? .sandbox-test/.
+
+| Worktree (ruta relativa al perfil) | Commit | Estado |
+|---|---|---|
+| TGCV | 70c2f8af1 | strategy/transformational-value-learning |
+| TGCV-learning-preview-20261201 | 72415bcd9 | detached HEAD |
+| TGCV-web | ff23f832e | strategy/tgcv-web-master |
+| TGCV/.publish_sync | fc4a3c77a | detached HEAD, prunable |
+| TGCV/.staging_sync | 9f92d9e36 | detached HEAD, prunable |
+
+El sandbox permite el worktree pero bloquea sus metadatos Git externos. Alternativas: conceder acceso a metadatos compartidos (complica aislamiento); clon independiente (preferido); desactivar restricciones (descartado). Mantener un único remoto GitHub TGCV, dos entornos locales independientes con metadatos propios, TGCV investigación/libro y TGCV-web desarrollo Codex. Mantener ruta final TGCV-web para no reconfigurar perfiles; preservar integración editorial mediante referencias Git explícitas.
+
+#### Migración controlada a clon independiente
+
+| Paso | Actuación |
+|---|---|
+| 1 | Eliminar únicamente archivos temporales de prueba |
+| 2 | Verificar sincronización con GitHub |
+| 3 | Crear clon independiente provisional completo |
+| 4 | Verificar equivalencia de archivos y commits |
+| 5 | Sustituir controladamente worktree por clon |
+| 6 | Restaurar dependencias y comprobar Astro |
+| 7 | Repetir pruebas de seguridad Codex |
+
+No retirar worktree hasta verificar clon. No modificar ramas remotas, main, otros worktrees ni registros prunable; preservar repositorio principal y trabajo existente. No ejecutar estos comandos históricos ahora.
+
+Paso 1–2, fuera del sandbox, desde raíz TGCV-web (rutas personales sustituidas por variables):
+
+```bash
+PROJECT="$(pwd -P)"
+BASE="$(dirname "$PROJECT")"
+rm -f .sandbox-test/read.txt
+rm -f .sandbox-test/dev-write.txt
+rmdir .sandbox-test
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+printf '\n--- Commit actual ---\n'
+git rev-parse HEAD
+printf '\n--- Commit remoto ---\n'
+git ls-remote origin refs/heads/strategy/tgcv-web-master
+printf '\n--- Repositorio remoto ---\n'
+git remote -v
+printf '\n--- Tamano de los metadatos Git ---\n'
+du -sh "$BASE/TGCV/.git"
+```
+
+| Control previo | Resultado |
+|---|---|
+| Worktree limpio | PASS |
+| Rama | strategy/tgcv-web-master |
+| HEAD local | ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| HEAD remoto | ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| Sincronización | Completa |
+| origin fetch/push | git@github.com:jcarmonabastida-pixel/TGCV.git |
+| Metadatos compartidos | 137M |
+
+Paso 3: clon completo, sin limitar historial ni ramas remotas, necesario para fuentes científicas y editoriales. Desde directorio padre de TGCV-web:
+
+```bash
+cd "$BASE"
+git clone \
+ --branch strategy/tgcv-web-master \
+ git@github.com:jcarmonabastida-pixel/TGCV.git \
+ TGCV-web-independent
+```
+
+Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). Al final de página 59 se ha solicitado el comando, no consta todavía su ejecución. Pasos 4–7 pendientes. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.

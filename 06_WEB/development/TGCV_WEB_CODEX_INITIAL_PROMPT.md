@@ -28,7 +28,7 @@ Antes de iniciar, el operador debe comprobar el aislamiento efectivo y lanzar Co
 
 ### 1. Estado del repositorio
 
-Identifica la rama actual, el commit, el estado del árbol de trabajo y la estructura de carpetas relevante.
+Identifica la rama actual, el commit, el estado del árbol de trabajo y la estructura de carpetas relevante. Comprueba que TGCV-web es un clon independiente completo con metadatos Git propios mediante git rev-parse --absolute-git-dir y git rev-parse --git-common-dir. Si los metadatos están fuera del espacio autorizado o git status falla, informa del bloqueo y detente; no amplíes permisos ni migres el repositorio durante la auditoría. La migración supervisada y la validación de ambos perfiles son condiciones previas.
 
 Localiza las instrucciones AGENTS.md existentes y determina su ámbito de aplicación. Aplica la jerarquía de instrucciones: raíz, web y ficha del paquete autorizado. Consulta los textos completos preparados en Codex Workflow y distingue borradores de instrucciones activas. La autonomía técnica no autoriza decisiones estratégicas, científicas, editoriales o arquitectónicas, cambios de alcance, dependencias relevantes ni publicación. Identifica las referencias Git verificables y versiones de fuentes; prioriza decisiones vigentes del Master Brief frente a material histórico.
 
