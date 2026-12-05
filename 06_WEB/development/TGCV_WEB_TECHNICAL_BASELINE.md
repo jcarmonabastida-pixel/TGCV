@@ -179,15 +179,17 @@ Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHu
 
 | Elemento | Estado de partida |
 |---|---|
-| WSL2 | Ubuntu 24.04 operativo |
+| WSL2 | Ubuntu 24.04.5 LTS, kernel 6.18.33.2 |
 | Node.js | v22.23.5 |
 | npm | 10.9.9 |
 | Astro | 7.4.14 |
 | Starlight | 0.43.2 |
 | Compilación Astro | Correcta |
 | Repositorio local | Sincronizado en última comprobación |
-| Codex CLI | Pendiente de comprobar |
-| GitHub CLI | Pendiente de comprobar |
+| Codex CLI | 0.174.0 instalado y autenticado |
+| GitHub CLI | 2.45.0 instalado, autenticación pendiente |
+| Ripgrep | 14.1.0 operativo |
+| jq | 1.7 operativo |
 | Herramientas de pruebas | Pendientes de evaluar |
 
 ### Perfiles previstos
@@ -200,3 +202,161 @@ Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHu
 | Consolidación | Operaciones Git expresamente autorizadas |
 
 No utilizar acceso ilimitado. Separar lectura, escritura y permisos de red; comprobar aislamiento y aprobación efectivos en la instalación. AGENTS.md establece comportamiento, no restricciones técnicas de acceso al sistema de archivos. Los perfiles son conceptuales hasta verificar configuración efectiva.
+
+### 7.1 PT0.5.1 — Verificación del entorno local
+
+Desde una terminal WSL Ubuntu situada en la raíz TGCV-web (ruta personal configurada localmente según Local Sources Configuration Guide), sin necesidad de detener Astro:
+
+```bash
+printf '\n--- Sistema operativo ---\n'
+uname -r
+lsb_release -ds
+
+printf '\n--- Herramientas instaladas ---\n'
+for TOOL in git node npm codex gh python3 rg jq; do
+  if command -v "$TOOL" >/dev/null 2>&1; then
+    printf '\n%s: ' "$TOOL"
+    "$TOOL" --version 2>&1 | head -n 1
+  else
+    printf '%s: NO INSTALADO\n' "$TOOL"
+  fi
+done
+
+printf '\n--- Configuracion npm ---\n'
+npm config get prefix
+
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+git log -1 --oneline
+
+printf '\n--- Scripts disponibles en Astro ---\n'
+cd web
+npm pkg get scripts
+
+printf '\n--- Dependencias directas ---\n'
+npm ls --depth=0
+```
+
+Comprobación de solo lectura: no instala ni actualiza paquetes, no modifica archivos, no cambia de rama, no ejecuta experimentos ni muestra credenciales.
+
+| Control | Resultado observado |
+|---|---|
+| Kernel WSL2 | 6.18.33.2-microsoft-standard-WSL2 |
+| Distribución | Ubuntu 24.04.5 LTS |
+| lsb_release | No LSB modules are available (aviso) |
+| Git | 2.43.0 |
+| Node | v22.23.5 |
+| npm | 10.9.9 |
+| Python | 3.12.3 |
+| Prefijo npm | $HOME/.nvm/versions/node/v22.23.5 |
+| Rama | strategy/tgcv-web-master |
+| HEAD y referencia remota local | ff23f832e |
+| Árbol de trabajo | Limpio |
+| Scripts | dev: astro dev; build: astro build; preview: astro preview; astro: astro |
+| Dependencias | Las once entradas de la sección 5, mismas versiones y siete extraneous |
+
+No actualizar Node, npm, Astro ni Starlight. No eliminar los siete extraneous hasta comprobar dependencias opcionales y package-lock.json (PT0.5.4). Los scripts de pruebas, análisis estático y tipos se abordarán en PT0.5.5.
+
+### 7.2 PT0.5.2 — Instalación y autenticación de herramientas
+
+| Herramienta | Función | Prioridad | Estado inicial | Versión instalada |
+|---|---|---|---|---|
+| Codex CLI | Agente de desarrollo | Imprescindible | No instalado | 0.174.0 |
+| GitHub CLI (gh) | GitHub, ramas, PR y workflows | Alta | No instalado | 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3) |
+| Ripgrep (rg) | Búsqueda en código y documentación | Alta | No instalado | 14.1.0 |
+| jq | Procesamiento JSON y resultados estructurados | Alta | No instalado | 1.7 |
+
+#### Instalación y comprobación
+
+Comandos de referencia ejecutados durante la preparación original, no instrucciones para repetir ahora. Instalar herramientas auxiliares desde Ubuntu y Codex desde el paquete oficial npm, sin modificar dependencias del proyecto web.
+
+```bash
+sudo apt update
+sudo apt install -y gh ripgrep jq
+npm install -g @openai/codex@latest
+```
+
+Ubuntu puede solicitar contraseña sin mostrar caracteres al escribir. Con NVM, no usar sudo para la instalación global npm. latest fue el selector de instalación original, no una versión fijada para futuras reinstalaciones.
+
+Desde la raíz TGCV-web:
+
+```bash
+printf '\n--- Codex CLI ---\n'
+codex --version
+printf '\n--- GitHub CLI ---\n'
+gh --version
+printf '\n--- Ripgrep ---\n'
+rg --version | head -n 1
+printf '\n--- jq ---\n'
+jq --version
+printf '\n--- Estado del repositorio ---\n'
+git status --short --branch
+```
+
+Resultado: cuatro instalaciones correctas con las versiones de la tabla, rama strategy/tgcv-web-master limpia. Referencia de versión gh: https://github.com/cli/cli/releases/tag/v2.45.0.
+
+#### Autenticación Codex
+
+Codex y GitHub CLI requieren autenticaciones independientes. Utilizar la cuenta ChatGPT del usuario; no se necesita clave API para este flujo.
+
+```bash
+codex login
+codex login status
+```
+
+Incidencia observada: fallo de apertura automática del navegador Windows desde WSL; servidor local de autenticación iniciado en puerto 1455. Causa exacta no confirmada. No reinstalar Codex ni modificar Windows por esta incidencia.
+
+Procedimiento alternativo comprobado:
+
+1. Cerrar la ventana de error y cancelar el intento con Ctrl+C.
+2. Ejecutar:
+
+```bash
+codex login --device-auth
+```
+
+3. Abrir manualmente en Chrome la dirección indicada por Codex, identificarse con la cuenta ChatGPT, introducir el código temporal y completar autorización.
+4. Si el acceso mediante código de dispositivo está deshabilitado, abrir los ajustes de seguridad de ChatGPT desde el enlace del aviso, habilitar la opción de inicio de sesión mediante código de dispositivo para Codex, cancelar el proceso anterior si sigue activo y ejecutar nuevamente codex login --device-auth. Utilizar el nuevo código generado.
+5. Verificar:
+
+```bash
+codex login status
+```
+
+Resultado observado: Logged in using ChatGPT. Autenticación Codex completada. No compartir códigos temporales ni direcciones completas de autenticación.
+
+#### Autenticación GitHub CLI
+
+```bash
+gh auth status
+gh auth login --hostname github.com --git-protocol ssh --web
+```
+
+Ejecutar el segundo comando solo si falta autenticación. SSH es el protocolo ya utilizado para sincronizar TGCV. Conservar configuración SSH existente: no generar nuevas claves, seleccionar Skip si se ofrece subir una clave pública existente. Abrir manualmente https://github.com/login/device en Chrome cuando sea necesario e introducir el código temporal vigente. No compartir códigos, tokens ni claves privadas. Si un código se ha expuesto, cancelar el intento y generar otro.
+
+Incidencia observada: apertura de navegador de texto WSL con error gzip: stdin: not in gzip format. Salir con q o Ctrl+C. La causa exacta no está confirmada. En la página 44 se propusieron los siguientes comandos alternativos, cuya compatibilidad y resultado todavía no se han acreditado en este punto del documento fuente:
+
+```bash
+BROWSER=/bin/false gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
+gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
+```
+
+Registro histórico de intentos, no procedimiento operativo validado: no ejecutarlos hasta reconciliar la continuación de la incidencia. No reinstalar herramientas ni modificar el repositorio para resolver la apertura del navegador.
+
+#### Verificación final de autenticaciones y acceso
+
+Desde la raíz TGCV-web, una vez completadas ambas autenticaciones:
+
+```bash
+printf '\n--- Autenticacion Codex ---\n'
+codex login status
+printf '\n--- Autenticacion GitHub ---\n'
+gh auth status
+printf '\n--- Acceso al repositorio TGCV ---\n'
+gh repo view jcarmonabastida-pixel/TGCV \
+  --json nameWithOwner,viewerPermission,visibility
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+```
+
+Registrar únicamente resultados no sensibles. Al final de página 44: instalación y versiones verificadas, Codex autenticado, autenticación y acceso GitHub pendientes. No iniciar sesiones de desarrollo Codex antes de configurar y comprobar permisos efectivos (PT0.5.3), especialmente sobre repositorios históricos y artefactos locales.

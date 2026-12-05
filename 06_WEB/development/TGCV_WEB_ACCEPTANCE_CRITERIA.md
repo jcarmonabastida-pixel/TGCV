@@ -66,3 +66,9 @@ Auditar motor Python, web, contratos, fixtures y pruebas. Verificar equivalencia
 Consultar únicamente ubicaciones autorizadas en solo lectura. PT0.3 acredita localización, no integridad material; SP3 verifica cada artefacto. No seleccionar distribuciones Full Chain por nombre o prefijo de commit sin comprobar correspondencia.
 
 Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. Seleccionar material público conforme a permisos; registrar carencias sin inventar resultados ni repetir experimentos cerrados. Definir y aprobar licencias de investigación, contenidos y software, y guía pública de contribución antes de publicación.
+
+## PT0.5.1 y PT0.5.2 — Controles de preparación
+
+PT0.5.1: registrar distribución y kernel WSL, versiones de herramientas existentes, prefijo npm, rama y commit, scripts y dependencias; confirmar árbol limpio y distinguir carencias y advertencias no bloqueantes. No modificar entorno durante inspección.
+
+PT0.5.2: verificar instalación y versiones de Codex CLI, gh, rg y jq; confirmar autenticación Codex mediante codex login status; confirmar autenticación GitHub mediante gh auth status y acceso mediante gh repo view con nameWithOwner, viewerPermission y visibility; preservar configuración SSH existente y árbol Git limpio. No modificar dependencias web, divulgar credenciales ni iniciar desarrollo antes de comprobar permisos efectivos. No declarar cierre mientras falte acceso GitHub.

@@ -83,7 +83,7 @@ No se ha iniciado F1 ni autorizado publicación.
 
 Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estimado F0: 53,9 %, media sin ponderación de siete paquetes. Páginas 31–34: redactados íntegramente los dos borradores AGENTS.md en Codex Workflow; no activados todavía. Ficha operativa completada; sección 8 web sustituida y principio de independencia editorial añadido a raíz. Pendiente consolidación operativa PT0.7 y verificación de fuentes. Inglés técnico y WCAG 2.2 AA fueron propuestas en la redacción original; controles técnicos efectivos pendientes de PT0.5.
 
-## PT0.5 — Inicio
+## PT0.5 — Preparación técnica
 
 | Identificador | Actividad |
 |---|---|
@@ -96,4 +96,23 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 | PT0.5.7 | Controles de integración editorial |
 | PT0.5.8 | Flujo Git y consolidación |
 
-Sin instalaciones ni cambios técnicos en este punto. Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
+Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
+
+| Actividad | Estado al final de página 44 |
+|---|---|
+| PT0.5.1 | Cerrada, 100 % |
+| PT0.5.2 | En curso, 75 % |
+| PT0.5.3–PT0.5.8 | Pendientes, 0 % |
+
+PT0.5.1: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node v22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2. Rama strategy/tgcv-web-master limpia, HEAD ff23f832e coincidente con referencia remota local. Siete extraneous pendientes de análisis; scripts de calidad pendientes de PT0.5.5.
+
+PT0.5.2:
+
+| Hito | Resultado |
+|---|---|
+| Instalación de herramientas | Completada |
+| Verificación de versiones | Codex 0.174.0, gh 2.45.0, rg 14.1.0, jq 1.7 |
+| Autenticación Codex | Completada mediante código de dispositivo; Logged in using ChatGPT |
+| Autenticación y acceso GitHub | Pendiente; incidencia de apertura automática del navegador WSL |
+
+Seguimiento histórico: 0/8 al inicio; 1/8 (12,5 %) al cerrar PT0.5.1; avance parcial 18,75 % con PT0.5.2 al 50 %; al final del bloque PT0.5.2 al 75 %, equivalente a 21,875 % de avance parcial si se usa la misma media no ponderada. No confundir avance parcial con actividades cerradas. No se modificaron dependencias del proyecto ni archivos Git durante estas instalaciones. Procedimientos y resultados completos en Technical Baseline. Pendiente resolver autenticación GitHub y verificar acceso antes de PT0.5.3.

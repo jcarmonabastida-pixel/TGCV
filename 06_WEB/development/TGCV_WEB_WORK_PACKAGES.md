@@ -172,3 +172,11 @@ Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archi
 | PT0.5.8 | Flujo Git y consolidación |
 
 Avanzar por orden, sin instalar herramientas innecesarias ni modificar Astro antes de determinar necesidades.
+
+### PT0.5.1 — Verificación del entorno local
+
+Objetivo: determinar herramientas existentes y carencias sin modificar el entorno. Ejecutar el bloque completo de inspección de Technical Baseline 7.1; comprobar sistema operativo, ocho herramientas, prefijo npm, rama, commit, scripts y dependencias. Entregable: línea base de versiones y carencias, árbol limpio. No instalar, actualizar, cambiar de rama ni ejecutar experimentos. Resultado histórico: cerrado.
+
+### PT0.5.2 — Instalación y configuración
+
+Objetivo: disponer de Codex CLI, GitHub CLI, Ripgrep y jq operativos. Instalar herramientas auxiliares mediante apt y Codex mediante npm global bajo NVM; no modificar dependencias Astro. Verificar versiones y estado Git; autenticar Codex con ChatGPT y GitHub CLI por SSH conservando claves existentes; verificar acceso al repositorio. Aplicar procedimiento completo de Technical Baseline 7.2, incluidas alternativas de autenticación y tratamiento de incidencias. No compartir secretos ni iniciar desarrollo antes de PT0.5.3. Entregables: versiones instaladas, autenticaciones verificadas, acceso GitHub y repositorio limpio. Cierre condicionado a autenticación y acceso GitHub; al final de página 44, tres de cuatro hitos completados.
