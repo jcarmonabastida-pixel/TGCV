@@ -118,3 +118,7 @@ Esta secuencia de ejecución no renumera todavía los identificadores PT4 origin
 ### PT0.3 — Mapa de fuentes autorizadas
 
 Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarquía, tratamiento histórico y resolución de discrepancias. Distinguir Core de implementaciones experimentales, evidencia de demostradores divulgativos, históricos de maestros vigentes, VALUE de Value Explorer, capítulos aprobados de borradores y TGCVLab propuesto de identidad consolidada. Incluir almacenamiento local y Actions, procedencia, integridad y permisos. Entregables: Authorized Source Map, Evidence Artifact Register y Local Sources Configuration Guide. Identificar raíces locales sin inventario material exhaustivo; verificar cada artefacto durante SP3.
+
+## PT0.4 — Instrucciones permanentes y ficha operativa
+
+Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archivos permanentes en inglés técnico, preservar instrucciones válidas existentes, mantener planificación y seguimiento en español. Aplicar autonomía técnica dentro del alcance autorizado, según tabla y textos completos de Codex Workflow. La ficha identifica fase, subproyecto y paquete y define objetivo como resultado esperado; completar estructura con continuación del documento fuente. No activar borradores antes de reconciliar decisiones posteriores.

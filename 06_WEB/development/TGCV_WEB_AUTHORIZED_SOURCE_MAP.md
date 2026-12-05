@@ -153,3 +153,17 @@ El demostrador TGCV será único e integrado desde el diseño. Full Chain propor
 | stratus-tgcv-trial/ | SP1 y PT0.5; prueba tecnológica Astro | Consulta opcional, solo lectura |
 
 Resto del perfil personal fuera de alcance. Las rutas absolutas se mantienen en configuración local no versionada. La política no concede permisos efectivos. Consultar Local Sources Configuration Guide. Identificación de ubicaciones cerrada; verificación individual de fuentes canónicas pendiente. Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
+
+## Verificación de documentos de control
+
+| Documento | Versión comprobada | Estado |
+|---|---|---|
+| Web Master Brief | 5.24 — 04/12/2026 | Maestro estratégico vigente en referencia inspeccionada |
+| Evidence-to-Claim Matrix | 1.51 — 04/12/2026 | Puntero de control vigente |
+| Transformational Value Learning Master Architecture | 2.0 — 01/12/2026 | Arquitectura estratégica de trabajo |
+| Full Chain Demonstrator Contract | 001 | Contrato funcional de desarrollo |
+| VALUE Fictional Case Clinic | 1.1 | Caso ficticio consolidado, antecedente histórico excluido de requisitos por DEC-SP4-INTEGRATED-001 |
+
+Master Brief contiene material histórico y decisiones editoriales aprobadas: priorizar secciones de decisiones vigentes. Matriz v1.51 incorpora evidencia causal sintética acotada; no reabrir experimento. Preservar distinción TGCV, Transformational Value, Learning, VALUE y ValueLabOS establecida por arquitectura del libro. Full Chain es aproximación operativa sintética, no implementación validada de función científica canónica; separar accesibilidad, alcanzabilidad, trayectorias, ejecución, resultados y valoración. El caso clínico no es fuente de requisitos; utilizar marco VALUE canónico.
+
+Referencias históricas verificadas: web ff23f832e, ciencia y gobernanza main eb17f4049, aprendizaje fc7e6afbe, investigación b0919caed. La lectura directa de ramas con barras devolvió error del conector en la auditoría original; se utilizaron commits identificados. Antes de PT0.7 comprobar nuevamente cabeceras y documentos pendientes. No confundir localización con vigencia. PT0.3 permanece en verificación parcial (7/8).
