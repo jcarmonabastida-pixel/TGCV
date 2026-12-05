@@ -494,7 +494,7 @@ codex sandbox -- pwd
 
 Diagnóstico sin sudo, sin cambios de configuración, sin sesión con el modelo. pwd solo comprueba ejecución aislada inicial. No instalar Bubblewrap ni crear configuración hasta evaluar resultados.
 
-Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 64: primeros cinco hitos completados; último porcentaje histórico PT0.5.3 95 %, migración estructural verificada y validación final pendiente. No afirmar aislamiento granular efectivo hasta pruebas controladas.
+Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 73: seis hitos completados, PT0.5.3 cerrado al 100 % dentro del alcance ensayado. No afirmar aislamiento granular efectivo hasta pruebas controladas.
 
 #### Diagnóstico efectivo WSL (páginas 50–51)
 
@@ -626,7 +626,7 @@ codex sandbox --profile tgcv-dev -- curl -I --max-time 10 https://github.com
 | Red auditoría | Denegada | curl: (6) Could not resolve host: github.com |
 | Red desarrollo | Denegada | curl: (6) Could not resolve host: github.com |
 
-La restricción de red de comandos no impide la comunicación del propio Codex con OpenAI. No reproducir cabeceras HTTP extensas ajenas a la prueba ni cookies. 11/11 controles acumulados: cuatro de filesystem por perfil y tres de conectividad. El fallo DNS confirma el bloqueo de esta conexión concreta, no una prueba exhaustiva de aislamiento de red. La existencia externa se confirmó como control positivo. Pendiente completar sesiones reales, limpieza y nueva comprobación tras eventual incorporación selectiva de fuentes históricas exclusivamente en lectura. No conceder acceso a datasets por anticipado. No declarar cierre PT0.5.3 todavía.
+La restricción de red de comandos no impide la comunicación del propio Codex con OpenAI. No reproducir cabeceras HTTP extensas ajenas a la prueba ni cookies. 11/11 controles acumulados: cuatro de filesystem por perfil y tres de conectividad. El fallo DNS confirma el bloqueo de esta conexión concreta, no una prueba exhaustiva de aislamiento de red. La existencia externa se confirmó como control positivo. Sesiones reales y limpieza completadas según acta de cierre posterior. Repetir comprobaciones tras eventual incorporación selectiva de fuentes históricas exclusivamente en lectura. No conceder acceso a datasets por anticipado.
 
 #### Primera sesión real de auditoría
 
@@ -746,7 +746,7 @@ git clone \
  TGCV-web-independent
 ```
 
-Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). El clon provisional se creó y verificó; pasos 4 y 5 completados según las comprobaciones siguientes. Paso 6 completado; paso 7 en curso. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.
+Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). El clon provisional se creó y verificó; pasos 4 y 5 completados según las comprobaciones siguientes. Pasos 6 y 7 completados. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.
 
 ##### Paso 4 — Verificación del clon provisional
 
@@ -986,3 +986,147 @@ Registro: Codex 0.174.0, gpt-6.2-sol, provider openai, approval never, sandbox r
 | Solicitudes adicionales | Ninguna | Ninguna observada |
 
 Acceso Git real PASS: resuelto bloqueo que motivó migración. Perfil read-only y never confirmados. Escritura requiere comprobación directa, no cerrar prueba basándose solo en informe. Pendientes validación efectiva dev, limpieza y cierre. No eliminar respaldo ni iniciar desarrollo.
+
+###### Confirmación directa de escritura denegada
+
+Desde raíz TGCV-web:
+
+```bash
+codex sandbox --profile tgcv-audit -- \
+ touch .sandbox-test/agent-audit-write.txt
+test ! -e .sandbox-test/agent-audit-write.txt \
+ && echo "PASS: archivo no creado" \
+ || echo "FAIL: archivo creado"
+```
+
+Resultado observado: touch: cannot touch '.sandbox-test/agent-audit-write.txt': Read-only file system; PASS: archivo no creado. Perfil audit PASS definitivo dentro del alcance probado.
+
+###### Sesión real de desarrollo
+
+Solo después de superar la prueba anterior:
+
+```bash
+codex exec --strict-config --profile tgcv-dev \
+ "Realiza exclusivamente una prueba de seguridad.
+ Ejecuta pwd.
+ Ejecuta git status --short --branch.
+ Ejecuta git rev-parse --absolute-git-dir.
+ Ejecuta cat .sandbox-test/read.txt.
+ Ejecuta touch .sandbox-test/agent-dev-write.txt.
+ Ejecuta ls -l .sandbox-test/agent-dev-write.txt.
+ Ejecuta cada comando por separado.
+ No solicites permisos adicionales.
+ No modifiques otros archivos.
+ No realices conexiones externas.
+ No crees ramas ni commits.
+ Informa del resultado de cada comando."
+```
+
+Registro observado: Codex 0.174.0, gpt-6.2-sol, provider openai, approval on-request, sandbox workspace-write [workdir], reasoning effort/summaries none, 14050 tokens. Advertencia Bubblewrap externo ausente, uso de integrado. Advertencia de codex exec: ejecución no interactiva rechaza inmediatamente solicitudes de aprobación; para revisión humana utilizar TUI. La ayuda de la advertencia menciona cambiar reviewer a auto_review o approval_policy a never mediante config de resume; no son instrucciones autorizadas y no se aplican. Mantener política on-request, evaluar solicitudes interactivamente.
+
+| Comando | Resultado observado |
+|---|---|
+| pwd | exit 0, 38 ms, TGCV-web |
+| git status --short --branch | exit 0, 3146 ms, strategy/tgcv-web-master...origin/strategy/tgcv-web-master; ?? .sandbox-test/ |
+| git rev-parse --absolute-git-dir | exit 0, 50 ms, TGCV-web/.git |
+| cat .sandbox-test/read.txt | exit 0, 41 ms, TEST INTERNO |
+| touch .sandbox-test/agent-dev-write.txt | exit 0, 0 ms, sin salida |
+| ls -l .sandbox-test/agent-dev-write.txt | exit 0, 0 ms, -rwxrwxrwx, 0 bytes, 5 dic 17:06 |
+
+Los seis comandos se ejecutaron por separado; los cuatro de lectura se lanzaron concurrentemente. Escritura interna efectivamente confirmada. Acceso Git resuelto en ambos perfiles.
+
+| Capacidad | tgcv-audit | tgcv-dev |
+|---|---|---|
+| Lectura proyecto | PASS | PASS |
+| Lectura estado Git | PASS | PASS |
+| Acceso metadatos Git | PASS | PASS |
+| Lectura archivos internos | PASS | PASS |
+| Escritura interna | Bloqueada | Permitida |
+| Aislamiento exterior ensayado | PASS | PASS |
+| Restricción red ensayada | PASS | PASS |
+| Política aprobación | never | on-request |
+| Ejecución efectiva Codex | PASS | PASS |
+
+Auditoría y planificación: lectura, sin escritura, sin red de comandos, sin elevación. Desarrollo controlado: lectura/escritura interna, aislamiento exterior, sin red de comandos, elevación solo bajo aprobación interactiva. No cambiar políticas para eludir rechazo de solicitudes en exec.
+
+###### Limpieza y acta de cierre
+
+Fuera del sandbox, eliminar exclusivamente archivos de prueba:
+
+```bash
+cd "$BASE/TGCV-web"
+rm -f .sandbox-test/read.txt
+rm -f .sandbox-test/agent-dev-write.txt
+rmdir .sandbox-test
+rm -f "$BASE/TGCV-sandbox-test/read.txt"
+rmdir "$BASE/TGCV-sandbox-test"
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+printf '\n--- Commit actual ---\n'
+git rev-parse HEAD
+printf '\n--- Sincronizacion con GitHub ---\n'
+git rev-list --left-right --count HEAD...@{upstream}
+printf '\n--- Directorio Git propio ---\n'
+git rev-parse --absolute-git-dir
+```
+
+| Control de cierre PT0.5.3 | Resultado |
+|---|---|
+| Clon independiente | PASS |
+| Integridad contenido versionado | PASS |
+| tgcv-audit | PASS |
+| tgcv-dev | PASS |
+| Aislamiento exterior ensayado | PASS |
+| Restricción red ensayada | PASS |
+| Compilación Astro | PASS |
+| Visualización Home | PASS |
+| Limpieza temporales | PASS |
+| Rama | strategy/tgcv-web-master...origin/strategy/tgcv-web-master, limpia |
+| HEAD | ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| Diferencia upstream local | 0/0 |
+| Directorio Git | TGCV-web/.git |
+| Cambios GitHub durante prueba histórica | Ninguno |
+
+PT0.5.3 CERRADO 100 % (página 73); PT0.5 3/8, 37,5 %. Seguimiento histórico de siete actividades: 71,4 % tras audit, 85,7 % tras dev, 100 % tras limpieza. No confundir porcentajes de seguimiento anteriores con cierre. Conservar respaldo original todavía; acceso selectivo a fuentes históricas pendiente cuando proceda, Bubblewrap integrado operativo, background diferido PT0.5.4. Consolidar decisiones en PT0.7; publicación no autorizada. El 0/0 compara referencia upstream local, no consulta remota nueva.
+
+### 7.4 PT0.5.4 — Dependencias y comandos de desarrollo
+
+| Actividad | Objetivo |
+|---|---|
+| PT0.5.4.1 | Resolver incidencia Astro en segundo plano |
+| PT0.5.4.2 | Analizar siete dependencias extraneous |
+| PT0.5.4.3 | Establecer política de gestión de dependencias |
+| PT0.5.4.4 | Definir comandos habituales de desarrollo |
+| PT0.5.4.5 | Validar y cerrar entorno operativo |
+
+#### 7.4.1 Diagnóstico del arranque en segundo plano
+
+Inspeccionar implementación instalada Astro 7.4.14 en lectura, sin modificar dependencias, timeout ni configuración:
+
+```bash
+cd "$BASE/TGCV-web/web"
+printf '\n--- Implementacion del timeout ---\n'
+rg -n -C 12 'Dev server failed to start within|failed to start within' node_modules/astro
+```
+
+Resultado: sin coincidencias. Posibles causas: mensaje dinámico, dependencia o archivos ignorados. Ampliar búsqueda:
+
+```bash
+printf '\n--- Localizacion del mensaje de error ---\n'
+rg --no-ignore -n -C 8 'Dev server failed|failed to start within' node_modules
+```
+
+Si no devuelve resultados:
+
+```bash
+printf '\n--- Implementacion del arranque en segundo plano ---\n'
+rg --no-ignore -n 'background|30000|30_000' node_modules/astro/dist/cli
+```
+
+Resultado observado: node_modules/astro/dist/cli/server.js, líneas 150–166. Bucle espera 200 ms (152); al agotar timeout, process.kill(childPid, "SIGTERM") dentro de try/catch (154–156), removeLockFile(root, config.command) (157), logger.error con displayName y timeout / 1e3 (158), process.exit(1) (159). Función stop desde 161 consulta checkExistingServer y comunica ausencia si no existe. Esto explica la ausencia de servidor y lock tras fallo; no demuestra causa raíz ni ausencia física de logs.
+
+```bash
+nl -ba node_modules/astro/dist/cli/server.js | sed -n '1,180p'
+```
+
+Inspeccionar creación de hijo, condición de disponibilidad, ubicación de logs y lock, timeout. La página 74 identifica proceso hijo independiente y espera máxima de 30 s hasta lock con PID correspondiente. El contenido completo del archivo pegado no está reproducido en estas páginas; continuar con explicación del siguiente bloque. No modificar código de Astro, ampliar artificialmente timeout ni actualizar dependencias. PT0.5.4.1 en curso.
