@@ -201,3 +201,7 @@ Recapitulación histórica B07–B09. Contrastados en Master Plan los trece repa
 ### Auditoría del Plan Maestro — primera comprobación
 
 Contrastadas páginas 1–8 del PDF con el Plan Maestro completo recuperado del commit 30f01588. Corregidas directamente omisiones de infraestructura compartida, secuencia de aprobación editorial por página, revisión conjunta PT1.7, blog, estrategia de ramas y ciclo de trabajo; completada tabla de doce documentos con Decision Register, numerada integración editorial y corregida descripción temporal del worktree. No constituye aceptación del Plan Maestro: falta contraste del resto del PDF, diagramas y coherencia transversal. 0/15 unidades aceptadas. CD1.3 abierto.
+
+### Auditoría del Plan Maestro — segunda comprobación
+
+Contrastadas páginas 9–14 con el Plan Maestro. Incorporadas las doce dimensiones completas de F5, los tres niveles de instrucciones, preservación de AGENTS existente, finalidad contrastable del diagnóstico y autonomía técnica delimitada. Reconciliada la regla de persistencia con CD1-PERSIST-001. Los resultados de sincronización y comandos históricos pertenecen a Technical Baseline; no duplicarlos en el Plan. Pendiente contrastar páginas 15–124 y comprobar correspondencia con Work Packages, incluida la distinción entre numeración PT4 original y etapas técnicas de 6.2.1. No aceptación definitiva.

@@ -264,7 +264,7 @@ La experiencia debe facilitar la comprensión del contexto y del sistema, la con
 
 GitHub es autoridad documental y destino de consolidación. TGCV-web es el único entorno activo de desarrollo web, con escritura controlada. La arquitectura local objetivo utiliza un clon completo independiente de TGCV, con metadatos Git propios, en la ubicación TGCV-web existente. TGCV conserva investigación y libro; ambos comparten un único remoto GitHub, no metadatos locales. Esto evita interferencias entre ramas y permite aislamiento de Codex, gestión de ramas y sincronización editorial por referencias explícitas. La primera sesión audit reveló que el entorno anterior era un worktree con metadatos externos inaccesibles. La sustitución estructural está completada y verificada: clon independiente TGCV-web/.git, mismo commit y archivos versionados, worktree anterior conservado como TGCV-web-worktree-backup. Astro restaurado y Home confirmada en primer plano; acceso Git real audit confirmado. Migración y PT0.5.3 cerrados tras validar ambos perfiles y limpieza; conservar respaldo original todavía. Fuentes históricas externas pendientes de habilitación selectiva cuando proceda. Incidencia background resuelta operativamente en PT0.5.4.1 mediante nohup, causa raíz desconocida; scripts npm pendientes de consolidación. Consultar Technical Baseline 7.3 para aislamiento y migración y 7.4 para comandos de desarrollo. Las demás fuentes locales se consultan en solo lectura para recuperar activos concretos, sin sincronizar indiscriminadamente repositorios. Codex CLI consulta, reconcilia, implementa y valida; los cambios revisados se consolidan en GitHub. PT0.3 identifica ubicaciones; SP3 verifica materialmente cada evidencia. Configurar rutas absolutas personales fuera del control de versiones según [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md).
 
-La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
+Codex dispone de autonomía técnica dentro de cada paquete autorizado, pero no puede modificar unilateralmente decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
 
 La rama de integración es `strategy/tgcv-web-master`. No trabajar sobre `main` sin decisión expresa. Las ramas propuestas `web/sp1-navigation`, `web/sp2-starlight-content`, `web/sp3-scientific-evidence` y `web/sp4-interactive-experiences` representan líneas de trabajo, no ramas que deban crearse anticipadamente. Crear ramas limpias de alcance reducido desde el último estado consolidado cuando corresponda iniciar cada paquete; evitar divergencias prolongadas. Cada paquete sigue el ciclo de sincronización, especificación, rama de trabajo, implementación, validación técnica, validación visual en escritorio y móvil, iteración, consolidación autorizada y cierre documental con verificación remota.
 
@@ -282,6 +282,25 @@ El procedimiento común de ejecución, ramas y consolidación se define en [TGCV
 | F5 | Validación integrada y preparación para publicación | Versión candidata validada, sin publicación |
 
 F0 precede a la implementación. La primera tarea Codex es exclusivamente de lectura y diagnóstico. F1 establece infraestructura compartida; F2 y F3 integran contenidos y evidencias; F4 incorpora experiencias interactivas; F5 valida el conjunto. La auditoría de activos científicos y motores puede adelantarse durante F1 y F2 sin iniciar su integración. El detalle de paquetes se mantiene en [Work Packages](TGCV_WEB_WORK_PACKAGES.md) y las condiciones de cierre en [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Mantener revisión privada de la web hasta autorización expresa de publicación.
+
+### 8.1 Validación integrada F5
+
+La versión candidata se verificará en las siguientes dimensiones, sin que su aceptación autorice publicar:
+
+| Dimensión | Verificación |
+|---|---|
+| Técnica | Build, tipos, dependencias y errores de ejecución |
+| Visual | Coherencia entre Astro, Starlight y demostradores |
+| Responsive | Escritorio, tableta y móvil |
+| Accesibilidad | WCAG 2.2 AA como objetivo |
+| Rendimiento | Lighthouse y Core Web Vitals |
+| SEO | Metadatos, indexabilidad, sitemap y enlaces |
+| Editorial | Claridad, coherencia y ausencia de duplicidades |
+| Científica | Fidelidad al Core, alcance y trazabilidad |
+| Bilingüe | Correspondencia y redacción natural ES/EN |
+| Seguridad | Dependencias, formularios y exposición de datos |
+| Legal | Licencias, privacidad y atribuciones |
+| Funcional | Recorridos completos y experiencias interactivas |
 
 ## 9. Arquitectura documental
 
@@ -306,7 +325,15 @@ Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico f
 | Development Decision Register | Decisiones, justificación, aprobación, alcance y documentos afectados |
 | Codex Initial Prompt | Incorporación inicial de solo lectura |
 
-AGENTS.md raíz establece principios generales; web/AGENTS.md establece reglas específicas de Astro. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.
+Las instrucciones de Codex se organizan en tres niveles:
+
+| Nivel | Persistencia | Función |
+|---|---|---|
+| AGENTS.md raíz | Permanente | Principios generales TGCV y reglas del repositorio |
+| web/AGENTS.md | Permanente | Arquitectura web, diseño y desarrollo Astro |
+| Prompt de cada paquete | Temporal | Objetivo, alcance y criterios de aceptación de la tarea |
+
+El mapa de fuentes permite recuperar documentación específica sin concentrar todo el conocimiento en un único prompt. Revisar y preservar las instrucciones válidas del web/AGENTS.md existente antes de sustituirlo. El diagnóstico inicial debe aportar resultados contrastables y rutas exactas; pedir la lectura del repositorio no acredita por sí mismo la comprensión de Codex. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.
 
 ## 10. Control y seguimiento
 
@@ -344,7 +371,7 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 | CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
 | CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
 
-Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
+Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Aplicar CD1-PERSIST-001: en cada conversación con avances, analizar el trabajo, identificar decisiones y requisitos, actualizar directamente los documentos afectados, persistir en GitHub dentro de los límites autorizados, verificar referencia remota y contenido recuperado e informar resultados y pendientes. No esperar a un hito futuro ni a completar un documento. Mantener explícito su estado de elaboración. Si falla la escritura, comunicar el bloqueo sin declarar consolidación. La persistencia parcial no acredita completitud. GitHub es fuente de verdad; conversación no es repositorio documental.
 
 ### PT0.5.5 — Herramientas de pruebas y calidad
 
