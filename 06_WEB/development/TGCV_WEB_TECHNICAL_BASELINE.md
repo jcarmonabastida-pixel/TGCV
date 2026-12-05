@@ -494,7 +494,7 @@ codex sandbox -- pwd
 
 Diagnóstico sin sudo, sin cambios de configuración, sin sesión con el modelo. pwd solo comprueba ejecución aislada inicial. No instalar Bubblewrap ni crear configuración hasta evaluar resultados.
 
-Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 59: primeros cinco completados; pruebas efectivas al 70 %, avance estimado 95 %, con bloqueo Git identificado. No afirmar aislamiento granular efectivo hasta pruebas controladas.
+Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 64: primeros cinco hitos completados; último porcentaje histórico PT0.5.3 95 %, migración estructural verificada y validación final pendiente. No afirmar aislamiento granular efectivo hasta pruebas controladas.
 
 #### Diagnóstico efectivo WSL (páginas 50–51)
 
@@ -746,4 +746,131 @@ git clone \
  TGCV-web-independent
 ```
 
-Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). Al final de página 59 se ha solicitado el comando, no consta todavía su ejecución. Pasos 4–7 pendientes. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.
+Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). El clon provisional se creó y verificó; pasos 4 y 5 completados según las comprobaciones siguientes. Pasos 6–7 pendientes. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.
+
+##### Paso 4 — Verificación del clon provisional
+
+Desde el directorio padre de los repositorios (BASE definido en los pasos anteriores), ejecutar:
+
+```bash
+cd "$BASE/TGCV-web-independent"
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+printf '\n--- Commit actual ---\n'
+git rev-parse HEAD
+printf '\n--- Directorio Git propio ---\n'
+git rev-parse --absolute-git-dir
+printf '\n--- Directorio Git compartido ---\n'
+git rev-parse --git-common-dir
+printf '\n--- Metadatos Git ---\n'
+ls -ld .git
+printf '\n--- Comparacion con el worktree original ---\n'
+git diff --stat ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 HEAD
+printf '\n--- Proyecto Astro ---\n'
+ls -la web
+```
+
+| Control | Resultado observado |
+|---|---|
+| Rama y estado | strategy/tgcv-web-master...origin/strategy/tgcv-web-master, limpio |
+| HEAD | ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| Directorio Git | TGCV-web-independent/.git, propio |
+| Directorio común | .git |
+| Metadatos | Directorio drwxrwxrwx, 4096 bytes, 5 dic 16:41 |
+| Diferencias versionadas | Ninguna, salida diff vacía |
+| Proyecto Astro | Presente |
+
+Inventario observado de web/ en clon provisional: .gitignore (264 bytes), .vscode/, AGENTS.md (874), README.md (1604), astro.config.mjs (205), package-lock.json (244518), package.json (397), public/, src/, tsconfig.json (109). Total listado 248; archivos y directorios con fecha 5 dic 16:37. Dependencias aún no restauradas. Equivalencia Git PASS, no equivale a validación de Codex.
+
+Antes de sustituir el worktree, comprobar archivos ignorados y servidor original:
+
+```bash
+cd "$BASE/TGCV-web"
+printf '\n--- Archivos locales ignorados ---\n'
+git ls-files --others --ignored --exclude-standard --directory
+printf '\n--- Directorio web ---\n'
+ls -la web
+printf '\n--- Servidor Astro ---\n'
+cd web
+npm exec -- astro dev status
+```
+
+| Directorio ignorado observado | Contenido | Actuación |
+|---|---|---|
+| web/.astro/ | Generados Astro | Regenerar |
+| web/dist/ | Compilación | Regenerar |
+| web/node_modules/ | Dependencias | Restaurar mediante npm ci |
+
+El listado original contiene los mismos archivos versionados y tamaños que el clon, más los tres directorios ignorados. Fechas observadas: .astro 4 dic 03:24, dist 5 dic 13:51, node_modules 3 dic 16:58. No se identificaron configuraciones locales ni recursos visuales pendientes de conservar. Servidor original: http://localhost:4321, PID 44381, uptime 136972s. Conservar respaldo temporal hasta validar Astro y Codex.
+
+##### Paso 5 — Sustitución controlada
+
+Detener servidor original:
+
+```bash
+cd "$BASE/TGCV-web/web"
+npm exec -- astro dev stop
+npm exec -- astro dev status
+```
+
+Resultado: Stopped dev server (pid 44381). No dev server is running.
+
+Desde directorio padre, mover worktree mediante Git, no mediante mv, para preservar referencias internas. Comprobar que destino de respaldo no existe y origen está limpio:
+
+```bash
+cd "$BASE"
+git -C TGCV worktree move "$BASE/TGCV-web" "$BASE/TGCV-web-worktree-backup"
+```
+
+Primera ejecución: fatal: failed to move ... Permission denied. No continuar al movimiento del clon. Causa probable (no demostrada): proceso Windows/WSL mantiene directorio abierto. Cerrar otra terminal WSL utilizada para Astro, VS Code si tiene abierto proyecto y ventanas Explorador dentro de TGCV-web; mantener terminal actual fuera del proyecto. No usar sudo, movimientos forzados ni eliminación de directorios.
+
+```bash
+cd "$BASE"
+ls -ld TGCV-web*
+git -C TGCV worktree list
+git -C TGCV-web status --short --branch
+```
+
+Resultado: TGCV-web y TGCV-web-independent presentes, respaldo inexistente, cinco worktrees sin cambios respecto al diagnóstico anterior, árbol original limpio. Reintentar únicamente en estas condiciones:
+
+```bash
+git -C TGCV worktree move "$BASE/TGCV-web" "$BASE/TGCV-web-worktree-backup"
+```
+
+Si vuelve Permission denied, detenerse e identificar proceso bloqueante o alternativa; no insistir. Segundo intento sin error. Confirmar antes de continuar:
+
+```bash
+ls -ld TGCV-web*
+git -C TGCV worktree list
+```
+
+Resultado observado: TGCV-web-independent (5 dic 16:37) y TGCV-web-worktree-backup (5 dic 16:35); TGCV-web ausente. Registro Git:
+
+| Worktree | Commit | Estado |
+|---|---|---|
+| TGCV | 70c2f8af1 | strategy/transformational-value-learning |
+| TGCV-learning-preview-20261201 | 72415bcd9 | detached HEAD |
+| TGCV-web-worktree-backup | ff23f832e | strategy/tgcv-web-master |
+| TGCV/.publish_sync | fc4a3c77a | detached HEAD, prunable |
+| TGCV/.staging_sync | 9f92d9e36 | detached HEAD, prunable |
+
+Solo tras confirmar movimiento y ausencia del destino definitivo:
+
+```bash
+mv -T -n "$BASE/TGCV-web-independent" "$BASE/TGCV-web"
+cd "$BASE/TGCV-web"
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+printf '\n--- Commit actual ---\n'
+git rev-parse HEAD
+printf '\n--- Directorio Git propio ---\n'
+git rev-parse --absolute-git-dir
+printf '\n--- Worktrees del repositorio principal ---\n'
+git -C "$BASE/TGCV" worktree list
+printf '\n--- Directorios locales ---\n'
+ls -ld "$BASE"/TGCV-web*
+```
+
+Resultado final observado en página 64: rama strategy/tgcv-web-master...origin/strategy/tgcv-web-master limpia; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7; directorio Git TGCV-web/.git; TGCV-web y TGCV-web-worktree-backup presentes, provisional ya no listado. El registro del respaldo se verificó antes del movimiento final; la salida final aportada no repite worktree list. Sustitución PASS. No se modificaron ramas remotas, main, contenido versionado ni otros worktrees; se actualizaron los metadatos locales del worktree trasladado. Mantener respaldo, ruta definitiva y perfiles existentes.
+
+Seguimiento histórico de migración: 28,6 % tras solicitar clon; 57,1 % tras verificar equivalencia; bloqueo Permission denied durante paso 5; 64,3 % tras confirmar movimiento del respaldo; al final de página 64 sustitución verificada (5/7 pasos, 71,4 % calculado, no porcentaje citado en esa página). Pendientes paso 6 restauración npm ci, compilación y revisión visual Home, paso 7 pruebas reales Codex. PT0.5.3 sigue abierto. No eliminar respaldo ni iniciar desarrollo.
