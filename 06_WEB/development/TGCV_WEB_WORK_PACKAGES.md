@@ -1,0 +1,80 @@
+# TGCV — Paquetes de trabajo
+
+Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Cada paquete sigue el [procedimiento Codex](TGCV_WEB_CODEX_WORKFLOW.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Los estados se verificarán con evidencia de ejecución; este catálogo no acredita cierres.
+
+## F0 — Preparación del entorno y de Codex
+
+| Paquete | Alcance |
+| --- | --- |
+| PT0.1 | Sincronizar repositorio local y verificar rama |
+| PT0.2 | Inventariar documentación y código |
+| PT0.3 | Construir el mapa de fuentes autorizadas |
+| PT0.4 | Preparar AGENTS.md raíz y específico de web |
+| PT0.5 | Identificar comandos de desarrollo y validación |
+| PT0.6 | Establecer la línea base técnica y visual de la Home |
+| PT0.7 | Consolidar el plan maestro y las instrucciones |
+
+## F1 — Layout y páginas estáticas — SP1
+
+| Paquete | Alcance |
+| --- | --- |
+| PT1.1 | Infraestructura compartida: layout general, cabecera, identidad, navegación, footer, enlaces legales, componentes editoriales, sistema de diseño, tipografía, rutas bilingües, conexión Starlight, metadatos y accesibilidad. Extraer elementos comunes de Home sin alterar su apariencia aprobada. |
+| PT1.2 | Explora: comprender propuesta, propósito y conceptos TGCV; priorizar comprensión conceptual y descubrimiento. |
+| PT1.3 | Investiga: formulación, preguntas científicas, métodos y evidencia; conexión con investigación detallada y expedientes. |
+| PT1.4 | Aprende: fundamentos, cursos y guías, lecturas; entrada al libro Transformational Value y futura sección editorial; conexión principal con Starlight. |
+| PT1.5 | Experimenta: presentar experiencias interactivas y ámbitos de aplicación; preparar integración del demostrador completo. |
+| PT1.6 | Conecta: programa, gobernanza, participación, contribución y contacto; formulario pendiente de definición funcional. |
+| PT1.7 | Verificar las seis páginas principales, navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad. |
+
+## F2 — Contenidos detallados — SP2
+
+| Paquete | Alcance |
+| --- | --- |
+| PT2.1 | Arquitectura, identidad y navegación Starlight |
+| PT2.2 | Fundamentos de TGCV |
+| PT2.3 | Investigación TGCV |
+| PT2.4 | Libro Transformational Value |
+| PT2.5 | Guía de contribución |
+| PT2.6 | Información legal y licencias |
+| PT2.7 | Guía del demostrador: estructura anticipable; cierre dependiente de implementación y aceptación SP4 |
+| PT2.8 | Revisión editorial y técnica integrada |
+
+## F3 — Evidencias científicas — SP3
+
+| Paquete | Alcance |
+| --- | --- |
+| PT3.1 | Inventario completo de la matriz de evidencias |
+| PT3.2 | Localización y auditoría de expedientes |
+| PT3.3 | Diseño de plantilla pública de evidencia |
+| PT3.4 | Recopilación y verificación de artefactos |
+| PT3.5 | Elaboración de fichas públicas |
+| PT3.6 | Integración en Starlight |
+| PT3.7 | Revisión de coherencia científica y trazabilidad |
+
+## F4 — Playground y demostrador completo — SP4
+
+| Paquete | Alcance |
+| --- | --- |
+| PT4.1 | Auditoría del experimento de referencia |
+| PT4.2 | Diseño funcional del Playground |
+| PT4.3 | Implementación e integración en Home |
+| PT4.4 | Auditoría de TGCV Full Chain |
+| PT4.5 | Auditoría de Value Explorer: verificar activos y estado real, sin presuponer código existente |
+| PT4.6 | Arquitectura de integración: motor Full Chain y experiencia VALUE |
+| PT4.7 | Adaptación y pruebas de los motores y componentes aplicables |
+| PT4.8 | Diseño de la experiencia guiada completa |
+| PT4.9 | Implementación de la interfaz interactiva |
+| PT4.10 | Integración en Experimenta |
+| PT4.11 | Guía de uso y aceptación funcional |
+
+## F5 — Validación integrada y preparación para publicación
+
+| Paquete | Alcance |
+| --- | --- |
+| PT5.1 | Validación integrada de la versión candidata conforme a todos los criterios de aceptación; sin autorización implícita de publicación |
+
+## Dependencias y reglas de ejecución
+
+F0 prepara entorno, instrucciones y fuentes antes de modificar código. F1 reutiliza Home; para cada página recuperar contenido histórico, seleccionar información clave, redactar propuesta editorial, aprobar, diseñar e implementar con Codex. F2 comparte identidad con Astro y preserva capítulos revisados; PT2.7 depende de SP4 para cierre. F3 sigue matriz → expediente → verificación → ficha y artefactos → Starlight. F4 distingue playground introductorio y demostrador completo; la arquitectura se decide tras auditoría. F5 no autoriza publicación. Auditorías científicas y de motores pueden adelantarse durante F1/F2 sin integración.
+
+Los identificadores de F4 conservan la secuencia inicial; su alcance se reconciliará con la especificación integrada antes de autorizar implementación.

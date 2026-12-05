@@ -8,6 +8,15 @@ La dirección del proyecto decide alcance, arquitectura, ciencia, contenidos, di
 
 ## 2. Instrucciones y fuentes
 
+| Nivel | Persistencia | Función |
+| --- | --- | --- |
+| AGENTS.md raíz | Permanente | Principios generales TGCV y reglas del repositorio |
+| web/AGENTS.md | Permanente | Arquitectura web, diseño y desarrollo Astro |
+| Prompt de cada paquete | Temporal | Objetivo, alcance y criterios de aceptación |
+
+No concentrar todo el conocimiento en un único prompt. Utilizar el mapa de fuentes autorizadas para recuperar documentación necesaria por tarea. Las instrucciones generales deben exigir GitHub como fuente de verdad, prohibir trabajo directo sobre main, respetar documentación científica y decisiones aprobadas, identificar fuentes vigentes, no usar históricos como especificaciones normativas y no modificar archivos fuera del alcance autorizado.
+
+
 Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio. Codex debe leerlas junto con las instrucciones específicas de web/, los documentos maestros, el código existente y la especificación del paquete antes de actuar. El prompt inicial establece el contexto y solicita el análisis del repositorio. Las instrucciones particulares de cada paquete delimitan el trabajo autorizado.
 
 ## 3. Ramas

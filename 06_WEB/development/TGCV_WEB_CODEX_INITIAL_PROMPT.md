@@ -17,6 +17,8 @@ TGCV es un programa de investigación aplicada e innovación. Su plataforma web 
 7. Identifica los activos del playground y del demostrador completo, diferenciando documentación, código, artefactos, aceptación funcional y evidencia científica. El objetivo es una experiencia integrada de transformación y construcción de valor; no dos aplicaciones independientes.
 8. Identifica el procedimiento de compilación. El comando de compilación de referencia es `npm run build` desde web/. Debe ejecutarse antes de cerrar cualquier tarea de implementación, junto con las pruebas aplicables.
 
+Consulta el mapa de fuentes autorizadas y distingue fuentes normativas, históricas, científicas y activos de software. No atribuyas igual vigencia a todos los Markdown. La incorporación pertenece a F0 y no autoriza construir páginas.
+
 ## Restricciones
 
 No modifiques archivos, dependencias, ramas, documentación ni decisiones aprobadas durante esta incorporación. No rediseñes Home, no instales una plantilla completa ni inicies implementación. No hagas commits, push, merge ni publicación. No inventes fuentes, resultados o funcionalidades verificadas.

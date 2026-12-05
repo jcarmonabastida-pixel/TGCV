@@ -49,7 +49,11 @@ Explicar el programa, su gobernanza y las formas de participar y contribuir. Enl
 
 Construir la biblioteca Starlight integrada con la navegación principal y el sistema de diseño común.
 
-### 4.1 Investigación TGCV
+### 4.1 Fundamentos
+
+La biblioteca Starlight incluirá pensamiento sistémico, ingeniería de sistemas, inteligencia transformacional y construcción de valor. Compartirá identidad, colores, tipografía y conexiones de navegación con la web principal. Cada concepto tendrá una referencia principal desde la que enlazar; evitar duplicar definiciones entre fundamentos, investigación, libro y glosario.
+
+### 4.2 Investigación TGCV
 
 - Visión y posicionamiento.
 - Concepto y Core científico.
@@ -58,7 +62,7 @@ Construir la biblioteca Starlight integrada con la navegación principal y el si
 - Mapa de oportunidades.
 - Anexo: guía de investigación y evidencias, documentación y artefactos.
 
-### 4.2 Transformational Value
+### 4.3 Transformational Value
 
 Integrar el libro didáctico completo, respetando su organización editorial:
 - Parte I — Comprendiendo las Transformaciones.
@@ -66,25 +70,47 @@ Integrar el libro didáctico completo, respetando su organización editorial:
 - Parte III — Evolucionando el Valor.
 - Anexos: glosario, referencias, caso de uso, diagramas y otros recursos.
 
-### 4.3 Guías y contenidos institucionales
+Los capítulos ya revisados no deben reescribirse innecesariamente. Adaptar al formato web, navegación, referencias cruzadas, diagramas y legibilidad, preservando el contenido aprobado.
 
-Integrar la guía de uso del demostrador, la guía de contribución al programa y los contenidos legales y licencias de investigación abierta y software enlazados desde el footer.
+### 4.4 Guías y contenidos institucionales
 
-La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático.
+Integrar la guía de uso del demostrador, la guía de contribución al programa y los contenidos legales y licencias de investigación abierta y software enlazados desde el footer. Incluir información legal y privacidad. La guía del demostrador puede prepararse estructuralmente, pero su cierre depende de la implementación y aceptación de SP4.
+
+La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
 
 ## 5. SP3 — Evidencias científicas
 
 Identificar todos los expedientes recogidos en la matriz de evidencias. Localizar y analizar la documentación de investigación de cada expediente en GitHub. Recopilar sus artefactos y documentación detallada y preparar su integración en Starlight. Mantener la trazabilidad con las fuentes científicas y no presentar como verificados resultados o artefactos cuya correspondencia no se haya comprobado.
 
+### 5.1 Circuito de integración
+
+Matriz de evidencias → expediente científico original en GitHub → verificación de resultados, alcance y artefactos → ficha pública y artefactos verificables → integración en Starlight.
+
+| Campo | Contenido |
+| --- | --- |
+| Pregunta científica | Qué se investiga |
+| Hipótesis o proposición | Qué se pretende contrastar |
+| Método | Diseño experimental o analítico |
+| Resultados | Qué se ha observado |
+| Interpretación | Qué permiten concluir los resultados |
+| Limitaciones | Qué no permiten concluir |
+| Estado de evidencia | Nivel y alcance de validación |
+| Reproducibilidad | Código, datos y procedimientos disponibles |
+| Trazabilidad | Versiones, commits y artefactos de origen |
+
+Codex puede automatizar inventario, comprobaciones y preparación de artefactos; la interpretación científica permanece bajo control de la dirección. Distinguir evidencia sintética, empírica, aceptación funcional de software y validación científica. Conservar identificadores internos para trazabilidad, no como denominación pública de experimentos.
+
 ## 6. SP4 — Playground y demostrador completo
 
 ### 6.1 Playground de Home
 
-Implementar una experiencia guiada basada en el experimento sintético C10-S Direct ZT que permita observar cómo cambia el conjunto de transformaciones accesibles al modificar una condición del sistema. La experiencia introductoria debe distinguirse del demostrador completo.
+Implementar una experiencia guiada basada en el experimento sintético C10-S Direct ZT que permita observar cómo cambia el conjunto de transformaciones accesibles al modificar una condición del sistema. La experiencia introductoria debe distinguirse del demostrador completo: breve, intuitiva y orientada al descubrimiento, con comparación antes/después e intervención visible. Evaluar resultados reproducibles, escenarios precalculados o implementación ligera fiel al modelo antes de trasladar el protocolo experimental al navegador. No representar esquemas conceptuales como resultados experimentales reales.
 
 ### 6.2 Demostrador integrado
 
 Construir una experiencia única de transformación y construcción de valor que aproveche el motor TGCV Full Chain existente y la lógica complementaria del marco VALUE. La correspondencia funcional entre las operaciones TGCV y las fases VALUE requiere diseño específico antes de implementar. No presentar Value Explorer como una segunda aplicación independiente ni basar los requisitos del demostrador en el caso didáctico de la clínica.
+
+El demostrador completo será guiado, explicativo y con mayor capacidad de exploración. Auditar código, estado funcional, dependencias, licencias, entradas, salidas y posibilidades de reutilización antes de decidir arquitectura concreta. Considerar adaptadores, estado compartido, modelo de datos y trazabilidad; integrar en Experimenta y enlazar su guía Starlight. No presuponer que los activos son directamente integrables.
 
 ### 6.3 Estado y límites de Full Chain
 
@@ -103,3 +129,31 @@ La experiencia debe facilitar la comprensión del contexto y del sistema, la con
 La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
 
 El procedimiento común de ejecución, ramas y consolidación se define en [TGCV_WEB_CODEX_WORKFLOW.md](TGCV_WEB_CODEX_WORKFLOW.md). La incorporación inicial de Codex se rige por [TGCV_WEB_CODEX_INITIAL_PROMPT.md](TGCV_WEB_CODEX_INITIAL_PROMPT.md).
+
+## 8. Hoja de ruta y dependencias
+
+| Fase | Alcance | Resultado |
+| --- | --- | --- |
+| F0 | Preparación del entorno y de Codex | Entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio |
+| F1 | Layout y páginas estáticas — SP1 | Web principal completa en estructura y contenidos estáticos, preparada para documentación y demostradores |
+| F2 | Contenidos detallados — SP2 | Biblioteca Starlight integrada |
+| F3 | Evidencias científicas — SP3 | Expedientes y artefactos trazables |
+| F4 | Playground y demostrador completo — SP4 | Dos experiencias diferenciadas e integradas en la web |
+| F5 | Validación integrada y preparación para publicación | Versión candidata validada, sin publicación |
+
+F0 precede a la implementación. La primera tarea Codex es exclusivamente de lectura y diagnóstico. F1 establece infraestructura compartida; F2 y F3 integran contenidos y evidencias; F4 incorpora experiencias interactivas; F5 valida el conjunto. La auditoría de activos científicos y motores puede adelantarse durante F1 y F2 sin iniciar su integración. El detalle de paquetes se mantiene en [Work Packages](TGCV_WEB_WORK_PACKAGES.md) y las condiciones de cierre en [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Mantener revisión privada de la web hasta autorización expresa de publicación.
+
+## 9. Arquitectura documental
+
+Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico fechado 04-12-2026. La capa de gestión de desarrollo reside en 06_WEB/development/ y referencia los maestros sin duplicarlos.
+
+| Documento | Finalidad |
+| --- | --- |
+| Development Master Plan | Alcance, fases, dependencias y hoja de ruta |
+| Codex Workflow | Método de trabajo local y GitHub |
+| Authorized Source Map | Fuentes autorizadas por contenido y activo |
+| Work Packages | Tareas ejecutables y estado |
+| Acceptance Criteria | Condiciones técnicas, editoriales, visuales y científicas |
+| Codex Initial Prompt | Incorporación inicial de solo lectura |
+
+AGENTS.md raíz establece principios generales; web/AGENTS.md establece reglas específicas de Astro. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.

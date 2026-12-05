@@ -1,0 +1,50 @@
+# TGCV — Criterios de aceptación
+
+## 1. Aplicación
+
+Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
+
+## 2. Dimensiones de validación
+
+| Dimensión | Verificación |
+| --- | --- |
+| Técnica | Build, tipos, dependencias y errores de ejecución |
+| Visual | Coherencia entre Astro, Starlight y demostradores |
+| Responsive | Escritorio, tableta y móvil |
+| Accesibilidad | WCAG 2.2 AA como objetivo |
+| Rendimiento | Lighthouse y Core Web Vitals |
+| SEO | Metadatos, indexabilidad, sitemap y enlaces |
+| Editorial | Claridad, coherencia y ausencia de duplicidades |
+| Científica | Fidelidad al Core, alcance y trazabilidad |
+| Bilingüe | Correspondencia y redacción natural ES/EN |
+| Seguridad | Dependencias, formularios y exposición de datos |
+| Legal | Licencias, privacidad y atribuciones |
+| Funcional | Recorridos completos y experiencias interactivas |
+
+## 3. Criterios por subproyecto
+
+**SP1.** Seis páginas principales revisadas, navegación coherente, contenido histórico seleccionado y reescrito con aprobación editorial, calidad y densidad comparables a Home, reutilización de componentes, responsive, rendimiento, SEO y accesibilidad. Home no alterada sin aprobación.
+
+**SP2.** Starlight comparte identidad, colores, tipografía y navegación con Astro; fundamentos, investigación, libro, guías y legal accesibles. Capítulos revisados preservados; adaptación web, referencias cruzadas, diagramas y legibilidad comprobados. Definiciones no duplicadas; referencias principales enlazadas. Guía del demostrador aceptada tras SP4.
+
+**SP3.** Todos los expedientes identificados en matriz y vinculados a fuentes originales. Cada ficha contiene:
+
+| Campo | Contenido |
+| --- | --- |
+| Pregunta científica | Qué se investiga |
+| Hipótesis o proposición | Qué se pretende contrastar |
+| Método | Diseño experimental o analítico |
+| Resultados | Qué se ha observado |
+| Interpretación | Qué permiten concluir los resultados |
+| Limitaciones | Qué no permiten concluir |
+| Estado de evidencia | Nivel y alcance de validación |
+| Reproducibilidad | Código, datos y procedimientos disponibles |
+| Trazabilidad | Versiones, commits y artefactos de origen |
+
+Verificar artefactos, resultados, alcance y trazabilidad. Interpretación científica aprobada; distinguir evidencia sintética, empírica, aceptación funcional y validación científica. Identificadores internos para trazabilidad, no denominación pública.
+
+**SP4.** Playground breve y fiel al modelo, comparación antes/después e intervención comprensible; no confundir esquema con resultado real. Demostrador completo guiado, integrado en Experimenta, con guía Starlight y aceptación funcional. Auditar código, dependencias, licencias, entradas, salidas y reutilización antes de integrar. Verificar correspondencia de paquete e interfaz antes de afirmar disponibilidad pública. No confundir reglas sintéticas con función científica canónica o predicción causal.
+
+## 4. Cierre
+
+Registrar pruebas y resultados reales, discrepancias y limitaciones. Resolver incumplimientos o someterlos a decisión explícita antes de cerrar. La validación integrada prepara una versión candidata, no autoriza despliegue público.
