@@ -95,8 +95,26 @@ Cada paquete tendrá una ficha única con los siguientes campos:
 | Commits | Referencias de consolidación |
 | Resultado de verificación | Evidencias y estado comprobado |
 
-Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: en curso, inventario transversal en Source Inventory.
+Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: cerrado estructuralmente, 10/10; inventario transversal en Source Inventory. PT0.3 en curso.
 
 ### PT0.2 — Inventario transversal
 
 Localizar fuentes documentales, científicas y tecnológicas de los cuatro subproyectos, identificando ubicación y vigencia. SP1: maestros, históricos, componentes y estilos Astro. SP2: Core, fundamentos, libro, guías, gobernanza y licencias. SP3: matriz, expedientes, resultados y artefactos. SP4: experimento sintético, Full Chain y Value Explorer. Inspeccionar árboles de ramas relevantes directamente en GitHub sin modificarlas; no requerir comandos locales adicionales. No asumir que toda la información actualizada reside en web ni fusionar ramas completas. Entregar inventario por dominio con rama, commit, ruta y estado de vigencia; distinguir fuentes pendientes de resolución.
+
+### Secuencia técnica SP4
+
+| Etapa | Trabajo |
+|---|---|
+| 4.1 | Auditoría del software existente: motor Python, implementación web, contratos, fixtures y pruebas |
+| 4.2 | Migración y equivalencia funcional: adaptación a TypeScript/JavaScript y Astro sin cambiar comportamiento |
+| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada |
+| 4.4 | Desarrollo nuevo de la interacción VALUE; especificación funcional integrada pendiente de reconciliación |
+| 4.5 | Integración de la experiencia completa: continuidad entre transformación, exploración de alternativas y construcción de valor |
+| 4.6 | Playground de Home: experiencia ligera basada en evidencia sintética, componentes reutilizables cuando proceda |
+| 4.7 | Validación integral: pruebas funcionales, fidelidad científica, rendimiento y revisión visual |
+
+Esta secuencia de ejecución no renumera todavía los identificadores PT4 originales. Reconciliar alcance y dependencias antes de implementar. Preservar Python, verificar equivalencia antes de cambios funcionales, auditar JavaScript existente y justificar cualquier framework adicional.
+
+### PT0.3 — Mapa de fuentes autorizadas
+
+Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarquía, tratamiento histórico y resolución de discrepancias. Distinguir Core de implementaciones experimentales, evidencia de demostradores divulgativos, históricos de maestros vigentes, VALUE de Value Explorer, capítulos aprobados de borradores y TGCVLab propuesto de identidad consolidada. Incluir almacenamiento local y Actions, procedencia, integridad y permisos. Entregables: Authorized Source Map y Evidence Artifact Register.

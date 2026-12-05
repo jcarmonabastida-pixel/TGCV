@@ -52,3 +52,11 @@ Registrar pruebas y resultados reales, discrepancias y limitaciones. Resolver in
 ## 5. Aceptación PT0.1
 
 Verificar acceso GitHub, rama y commit remoto, cinco maestros, carpetas históricas, estructura y dependencias Astro, AGENTS.md existentes, sincronización local y compilación. Node compatible, dependencias instaladas correctamente, build salida 0 sin errores y árbol limpio. Registrar advertencias conocidas y asignar tratamiento a fase correspondiente sin resolver prematuramente. La línea base técnica no sustituye la aceptación visual PT0.6.
+
+## 6. Equivalencia y reutilización SP4
+
+Auditar motor Python, web, contratos, fixtures y pruebas. Verificar equivalencia funcional de la migración JS/TS/Astro antes de evolución funcional. Preservar Python como referencia; justificar tecnologías adicionales. Validar experiencia guiada, accesibilidad, fidelidad científica, rendimiento y revisión visual. No confundir presencia de archivos con funcionamiento o distribución verificados.
+
+## 7. Integridad de artefactos y publicación
+
+Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. Seleccionar material público conforme a permisos; registrar carencias sin inventar resultados ni repetir experimentos cerrados. Definir y aprobar licencias de investigación, contenidos y software, y guía pública de contribución antes de publicación.

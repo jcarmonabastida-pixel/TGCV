@@ -57,6 +57,19 @@ Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucci
 
 Consultar las fuentes por rama, commit, ruta y vigencia conforme al mapa autorizado. La matriz científica debe consultarse mediante su puntero canónico en main, en lectura, aunque el desarrollo se realice sobre una rama derivada de strategy/tgcv-web-master. No utilizar la matriz desactualizada de web como autoridad ni fusionar ramas completas para recuperar información. No reabrir el experimento causal sintético cerrado ni modificar sus conclusiones.
 
+### 2.4 Datos y artefactos científicos
+
+- Acceso de solo lectura a los datos experimentales originales.
+- No modificar, eliminar ni reorganizar artefactos históricos.
+- No incorporar masivamente datos locales al repositorio Git.
+- No ejecutar nuevamente experimentos sin autorización.
+- No inventar resultados, hashes, referencias ni enlaces de descarga.
+- No publicar datos o artefactos sin verificar sus permisos.
+- Registrar las discrepancias entre manuscritos y resultados materiales.
+- Mantener separados los activos científicos y los activos divulgativos.
+
+Consultar registro de artefactos y mapa autorizado. No confundir autoridad científica con ubicación física. La disponibilidad de Actions depende de retención y preservación. Codex no decide licencias ni condiciones de contribución unilateralmente.
+
 ## 3. Ramas
 
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.

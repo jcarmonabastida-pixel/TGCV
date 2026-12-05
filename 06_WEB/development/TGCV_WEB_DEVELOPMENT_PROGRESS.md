@@ -20,13 +20,34 @@ PT0.1 cerrado: 8/8 (100 %). Auditoría remota 6/8, sincronización 7/8, compilac
 | Paquete F0 | Estado |
 |---|---|
 | PT0.1 Línea base y sincronización | Cerrado |
-| PT0.2 Inventario documental y código | En curso |
-| PT0.3 Mapa de fuentes autorizadas | Pendiente |
+| PT0.2 Inventario documental y código | Cerrado |
+| PT0.3 Mapa de fuentes autorizadas | En curso |
 | PT0.4 Instrucciones AGENTS.md | Pendiente |
 | PT0.5 Comandos y controles técnicos | Pendiente |
 | PT0.6 Línea base visual Home | Pendiente |
 | PT0.7 Consolidación del plan maestro | Pendiente |
 
-F0: 1/7 paquetes cerrados (14,3 %). PT0.2: cuatro árboles Git completos inspeccionados; inventario SP1, SP2, SP3 y comienzo SP4 registrado en Source Inventory. No declarar PT0.2 cerrado hasta completar inventario.
+F0: 2/7 paquetes cerrados (28,6 %).
+
+## PT0.2 — Cierre estructural
+
+| Control | Estado |
+|---|---|
+| Auditoría transversal de cuatro ramas | Verificado |
+| Inventario documental web | Verificado |
+| Componentes Astro | Verificado |
+| Libro y PoC Starlight | Localizados |
+| Matriz vigente v1.51 | Identificada |
+| Familias experimentales | Localizadas |
+| Código Playground | Localizado |
+| Full Chain | Localizado |
+| Estado Value Explorer | Determinado: no código |
+| Fuentes y carencias legales | Identificadas |
+
+Avance inicial 8/10 (80 %), cierre 10/10 (100 %). Pendientes trasladados a paquetes correspondientes: licencias, contribución, autoridad y vigencia individual de fuentes; ruta exacta del caso de uso específico no acreditada, relevancia pendiente de reconciliación integrada. Inventario estructural no equivale a aceptación funcional ni verificación exhaustiva de artefactos.
+
+## PT0.3 — En curso
+
+Jerarquía A1–A8, fuentes por subproyecto, almacenamiento híbrido, registro de artefactos y restricciones de acceso definidos. Completar localizadores y comprobación individual de fuentes.
 
 No se ha iniciado F1 ni autorizado publicación.

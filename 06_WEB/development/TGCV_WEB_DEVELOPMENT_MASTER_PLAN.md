@@ -76,6 +76,8 @@ Los capítulos ya revisados no deben reescribirse innecesariamente. Adaptar al f
 
 Integrar la guía de uso del demostrador, la guía de contribución al programa y los contenidos legales y licencias de investigación abierta y software enlazados desde el footer. Incluir información legal y privacidad. La guía del demostrador puede prepararse estructuralmente, pero su cierre depende de la implementación y aceptación de SP4.
 
+Definir y aprobar las licencias de investigación, contenidos didácticos y software y elaborar la guía pública de contribución antes de publicación. Codex no decidirá unilateralmente estas condiciones.
+
 La sustitución de la denominación ValueLabOS por TGCVLab es una propuesta pendiente de aprobación de alcance; no ejecutar un renombrado automático. Determinar si TGCVLab denomina el conjunto de experiencias experimentales, el entorno de demostración o un activo concreto. La propuesta refuerza la identidad del programa y evita sugerir prematuramente un sistema operativo o producto independiente.
 
 ## 5. SP3 — Evidencias científicas
@@ -100,6 +102,10 @@ Matriz de evidencias → expediente científico original en GitHub → verificac
 
 Codex puede automatizar inventario, comprobaciones y preparación de artefactos; la interpretación científica permanece bajo control de la dirección. Distinguir evidencia sintética, empírica, aceptación funcional de software y validación científica. Conservar identificadores internos para trazabilidad, no como denominación pública de experimentos.
 
+### 5.2 Almacenamiento y trazabilidad
+
+GitHub es autoridad para Core, gobernanza, manuscritos, decisiones, matriz, código y protocolos, pero no almacén obligatorio de todos los datos. Los experimentos anteriores a Actions conservan datos originales, resultados, registros, artefactos y paquetes de reproducción en almacenamiento local. Actions constituye una tercera modalidad, sujeta a retención y preservación. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad. Mantener registro de trazabilidad y manifiestos en GitHub sin subir masivamente datos originales. Aplicar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md).
+
 ## 6. SP4 — Playground y demostrador completo
 
 ### 6.1 Playground de Home
@@ -111,6 +117,20 @@ Implementar una experiencia guiada basada en el experimento sintético C10-S Dir
 Construir una experiencia única de transformación y construcción de valor que aproveche el motor TGCV Full Chain existente y la lógica complementaria del marco VALUE. La correspondencia funcional entre las operaciones TGCV y las fases VALUE requiere diseño específico antes de implementar. No presentar Value Explorer como una segunda aplicación independiente ni basar los requisitos del demostrador en el caso didáctico de la clínica.
 
 El demostrador completo será guiado, explicativo y con mayor capacidad de exploración. Auditar código, estado funcional, dependencias, licencias, entradas, salidas y posibilidades de reutilización antes de decidir arquitectura concreta. Considerar adaptadores, estado compartido, modelo de datos y trazabilidad; integrar en Experimenta y enlazar su guía Starlight. No presuponer que los activos son directamente integrables.
+
+### 6.2.1 Secuencia técnica de evolución
+
+| Etapa | Trabajo |
+|---|---|
+| 4.1 | Auditoría del software existente: motor Python, implementación web, contratos, fixtures y pruebas |
+| 4.2 | Migración y equivalencia funcional: adaptación a TypeScript/JavaScript y Astro sin cambiar comportamiento |
+| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada |
+| 4.4 | Desarrollo nuevo de la interacción VALUE; especificación funcional integrada pendiente de reconciliación |
+| 4.5 | Integración de la experiencia completa: continuidad entre transformación, exploración de alternativas y construcción de valor |
+| 4.6 | Playground de Home: experiencia ligera basada en evidencia sintética, componentes reutilizables cuando proceda |
+| 4.7 | Validación integral: pruebas funcionales, fidelidad científica, rendimiento y revisión visual |
+
+Astro integra JavaScript y TypeScript, no ejecuta directamente Python en navegador. Auditar cuánto del motor ya está implementado en JavaScript para evitar migración innecesaria. Separar migración tecnológica de evolución funcional: demostrar equivalencia antes de adaptar comportamiento. Preservar motor Python original como referencia. Elegir tecnologías de interacción tras auditoría; no introducir React, Vue u otro framework sin necesidad justificada. Value Explorer no tiene código implementado. Desarrollar la interacción desde el principio como parte de una experiencia única; la especificación de su relación con VALUE se cerrará al reconciliar la arquitectura integrada.
 
 ### 6.3 Estado y límites de Full Chain
 

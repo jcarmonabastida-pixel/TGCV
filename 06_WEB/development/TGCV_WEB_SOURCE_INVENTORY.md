@@ -218,4 +218,80 @@ Código experimental localizado en 03_EXPERIMENTS/C10-S/harness/:
 | c10s_direct_zt_dgp_sources.py | Generación de sistemas sintéticos |
 | c10s_direct_zt_scenario_grid.py | Escenarios experimentales |
 
-Inventario de motores y módulos adicionales pendiente de completar.
+| c10s_direct_zt_pipeline.py | Encadenamiento de operaciones |
+| c10s_direct_zt_value_bridge.py | Conexión con construcción de valor |
+| c10s_direct_zt_confirmatory_world_adapter.py | Adaptación del mundo sintético |
+| test_c10s_direct_zt_end_to_end.py | Verificación integral |
+
+Verificar utilidad concreta leyendo la implementación. Separar código experimental original de adaptación divulgativa ligera y fiel; no trasladar íntegramente el motor experimental a Astro.
+
+### 8.1 Full Chain
+
+```text
+prototypes/collective_toy/
+  collective_toy_engine_001.py
+  test_collective_toy_engine_001.py
+  test_collective_toy_sequentiality_001.py
+  test_distribution_package.py
+  GUIA_DE_USO.md
+  TGCV_FULL_CHAIN_DEMONSTRATOR_CONTRACT_001.md
+  FULL_CHAIN_MANUAL_ACCEPTANCE_RECONCILIATION_001.md
+  examples/
+  fixtures/
+  web/
+    index.html
+    package.json
+    browser_performance_benchmark.cjs
+    cross_runtime_test.cjs
+    ui_contract_test.cjs
+```
+
+Motor Python, interfaz web, pruebas de interfaz y equivalencia entre entornos localizados. Estudiar relación entre Python e implementación web para reutilización Astro. La existencia de archivos no acredita funcionamiento ni correspondencia con paquete distribuido.
+
+### 8.2 Marco VALUE y Value Explorer
+
+Base 05_ASSETS/Business_Translation/:
+
+| Documento | Utilidad potencial |
+|---|---|
+| VALUE_METHODOLOGY_LIFECYCLE_001.md | Ciclo metodológico |
+| VALUE_ARTIFACT_MASTER_SPECS_v0.1.md | Especificación de artefactos |
+| VALUE_DISCOVERY_SPRINT_v0.1.md | Exploración de oportunidades |
+| VALUE_STANDARD_USABILITY_TEST_PROTOCOL_v0.1.md | Protocolo de usabilidad |
+| VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md | Caso de aplicación documentado |
+| TGCV_EXECUTIVE_BUSINESS_BRIDGE_001.md | Conexión empresarial |
+| TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md | Arquitectura e identidad |
+
+Confirmación de dirección: Value Explorer tiene caso de uso documentado, no código implementado. Marco VALUE existente; motor de software no implementado; interfaz pendiente de desarrollo; integración con Full Chain pendiente de diseño e implementación. No buscar una implementación inexistente. La ruta exacta del caso de uso específico no quedó acreditada en la auditoría. Su papel como fuente de requisitos se reconciliará con la arquitectura integrada antes de implementar.
+
+## 9. Gobernanza, contribución y licencias
+
+Fuentes localizadas en main:
+
+| Fuente | Utilidad |
+|---|---|
+| README.md | Presentación del programa |
+| STATUS.md | Estado del programa |
+| CITATION.cff | Información de citación |
+| 00_GOVERNANCE/README.md | Organización de gobernanza |
+| 00_GOVERNANCE/decisions/ | Decisiones formales |
+| CHANGELOG.md | Evolución del proyecto |
+
+No se localizaron archivos específicos LICENSE ni CONTRIBUTING en el árbol inspeccionado. Definir y aprobar licencias de investigación, contenidos didácticos y software, y elaborar guía pública de contribución antes de publicación. Codex no decide unilateralmente.
+
+## 10. Reutilización prevista
+
+| Activo | Reutilización |
+|---|---|
+| Home Astro | Referencia visual y funcional |
+| Componentes layout | Todas las páginas principales |
+| Sistema de diseño | Astro, Starlight y demostradores |
+| Documentación histórica web | Nuevos contenidos editoriales |
+| PoC Starlight | Libro y biblioteca detallada |
+| Libro y glosario bilingües | Publicación didáctica |
+| Matriz v1.51 | Catálogo científico |
+| Código experimental sintético | Playground |
+| Full Chain web y Python | Demostrador completo |
+| Documentación VALUE | Experiencia integrada de construcción de valor |
+
+Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado estructuralmente: SP1 fuentes principales localizadas; SP2 fuentes y PoC localizados, licencias y contribución pendientes; SP3 matriz y familias localizadas; SP4 Playground y Full Chain localizados, estado de Value Explorer determinado. No equivale a revisión exhaustiva de contenido, verificación individual de artefactos o aceptación funcional. Autoridad y vigencia individual pendientes de PT0.3.

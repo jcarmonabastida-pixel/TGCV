@@ -45,3 +45,91 @@ Ambas carpetas son históricas, no normativas. El inventario de archivos traslad
 Usar rama + commit + ruta + estado de vigencia. Acceder mediante referencias Git sin cambiar rama activa ni fusionar ramas completas. Para matriz científica, consultar en main 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md y EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md, siguiendo EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md. Discrepancia auditada: main v1.51 (04-12-2026), web v1.47 (08-10-2026); v1.51 incorpora evidencia causal sintética acotada y reconciliaciones posteriores. main es fuente de lectura científica, no rama de desarrollo. No reabrir C10-S ni modificar conclusiones. Consultar inventario para rutas de expedientes y documentos de cierre.
 
 Para SP2, preservar capítulos ES/EN y evaluar PoC Starlight de la rama de aprendizaje para reutilización en web/. Para guía del demostrador usar prototypes/collective_toy/GUIA_DE_USO.md como punto de partida, no como contrato de interfaz final. Guía pública de contribución y licencias definitivas pendientes de identificación. La autoridad de documentos concretos de carpetas científicas se resolverá en PT0.3.
+
+## 5. Arquitectura de almacenamiento y autoridad
+
+GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos versionados. Almacenamiento local: datos experimentales, resultados originales, registros de ejecución, artefactos históricos y paquetes de reproducción. GitHub Actions: artefactos de ejecución sujetos a retención y preservación. Registro común: identidad, ubicación, procedencia, integridad y autorización. Codex CLI accede de forma controlada desde entorno local; Starlight presenta expedientes y Astro experiencias interactivas. Los artefactos locales tienen igual valor probatorio si se acredita procedencia, identidad e integridad.
+
+| Nivel | Fuente | Autoridad |
+|---|---|---|
+| A1 | Core científico canónico | Definiciones y fundamentos |
+| A2 | Gobernanza y decisiones aprobadas | Estado científico y restricciones |
+| A3 | Matriz de evidencias vigente | Afirmaciones y alcance |
+| A4 | Protocolos, manuscritos y resultados | Sustento experimental |
+| A5 | Maestros web vigentes | Diseño y comunicación pública |
+| A6 | Libro y recursos didácticos aprobados | Contenido educativo |
+| A7 | Código, prototipos y pruebas | Comportamiento tecnológico |
+| A8 | Documentación histórica | Referencia complementaria |
+
+Autoridad limitada al dominio de cada fuente; el Core no determina diseño visual.
+
+## 6. Fuentes por subproyecto
+
+### SP1 — strategy/tgcv-web-master, ff23f832e
+
+| Fuente | Tratamiento |
+|---|---|
+| 06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md | Normativo |
+| 06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md | Normativo |
+| 06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md | Normativo |
+| 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md | Normativo |
+| 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md | Contenido aprobado |
+| web/src/ | Implementación de referencia |
+| 06_WEB/archive/2026-12-04/ | Recuperación editorial selectiva |
+| Archivos históricos anteriores | Consulta complementaria |
+
+Preservar Home y actualizar maestros cuando se aprueben decisiones de diseño o contenido.
+
+### SP2
+
+| Fuente | Rama autorizada |
+|---|---|
+| Core científico | main |
+| Activos científicos 05_ASSETS/ | main |
+| Literatura y referencias externas | main |
+| Libro Transformational Value | strategy/transformational-value-learning |
+| Glosario y recursos didácticos | strategy/transformational-value-learning |
+| PoC Starlight | strategy/transformational-value-learning |
+| Guía Full Chain | main, referencia inicial |
+| Gobernanza y citación | main |
+
+Preservar capítulos aprobados; adaptación principalmente técnica y de presentación.
+
+### SP3
+
+| Activo | Fuente autorizada |
+|---|---|
+| Matriz | main, v1.51 en auditoría |
+| Decisiones científicas | main |
+| Manuscritos y protocolos | GitHub, versión aprobada |
+| Código experimental | Rama y commit correspondientes |
+| Datos originales | GitHub o local |
+| Resultados | GitHub o local |
+| Artefactos de ejecución | Local, GitHub o Actions |
+| Manifiestos y hashes | Registros de procedencia |
+| Fichas públicas anteriores | Archivo web, previa reconciliación |
+
+La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar registro de artefactos.
+
+### SP4
+
+| Activo | Fuente | Tratamiento |
+|---|---|---|
+| Playground | Rama investigación y cierre científico main | Adaptación divulgativa |
+| Full Chain Python | prototypes/collective_toy/ | Referencia funcional |
+| Full Chain web | prototypes/collective_toy/web/ | Auditoría y migración |
+| Pruebas y fixtures | prototypes/collective_toy/ | Equivalencia |
+| Value Explorer | Documentación existente, sin código | Desarrollo nuevo integrado; requisitos pendientes de reconciliación |
+| Marco VALUE | 05_ASSETS/Business_Translation/ | Referencia metodológica |
+| Identidad visual | Maestros web | Aplicación transversal |
+
+## 7. Restricciones de acceso y uso
+
+- Acceso de solo lectura a los datos experimentales originales.
+- No modificar, eliminar ni reorganizar artefactos históricos.
+- No incorporar masivamente datos locales al repositorio Git.
+- No ejecutar nuevamente experimentos sin autorización.
+- No inventar resultados, hashes, referencias ni enlaces de descarga.
+- No publicar datos o artefactos sin verificar sus permisos.
+- Registrar las discrepancias entre manuscritos y resultados materiales.
+- Mantener separados los activos científicos y los activos divulgativos.
