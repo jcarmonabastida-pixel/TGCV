@@ -1,0 +1,23 @@
+# Criterios de aceptación TGCV web
+
+Estado: reconstrucción B02, criterios originales PDF pp.6–9; no certificación de cumplimiento ni umbrales adicionales aprobados.
+
+## F5 — Doce dimensiones
+| Dimensión | Verificación |
+|---|---|
+| Técnica | Build, tipos, dependencias y errores de ejecución |
+| Visual | Coherencia Astro, Starlight y demostradores |
+| Responsive | Escritorio, tableta y móvil |
+| Accesibilidad | WCAG 2.2 AA como objetivo |
+| Rendimiento | Lighthouse y Core Web Vitals |
+| SEO | Metadatos, indexabilidad, sitemap y enlaces |
+| Editorial | Claridad, coherencia, ausencia duplicidades |
+| Científica | Fidelidad Core, alcance y trazabilidad |
+| Bilingüe | Correspondencia y redacción natural ES/EN |
+| Seguridad | Dependencias, formularios y exposición datos |
+| Legal | Licencias, privacidad y atribuciones |
+| Funcional | Recorridos completos y experiencias interactivas |
+Revisión privada hasta autorización expresa de publicación. No inventar umbrales numéricos ni declarar conformidad WCAG sin pruebas.
+
+## Condiciones por fase recuperadas
+F0: entorno preparado, instrucciones persistentes, conocimiento verificable; auditoría inicial solo lectura. F1: preservar apariencia Home; seis páginas principales con claridad, densidad y calidad visual Home, navegación, responsive, rendimiento, SEO y accesibilidad; propuesta editorial aprobada antes de implementación. F2: identidad, colores, tipografía y navegación comunes; capítulos revisados preservados; formato, referencias, diagramas y legibilidad; no duplicar definiciones; cierre guía tras aceptación SP4. F3: cada ficha con pregunta científica (qué se investiga), hipótesis/proposición (qué se contrasta), método (diseño experimental/analítico), resultados (observaciones), interpretación (conclusiones permitidas), limitaciones (qué no concluye), estado evidencia (nivel/alcance), reproducibilidad (código, datos, procedimientos disponibles), trazabilidad (versiones, commits, artefactos origen). Distinguir evidencia sintética/empírica, aceptación funcional software/validación científica; IDs internos solo trazabilidad, no denominación pública. F4: Playground breve, intuitivo, comparación dos configuraciones e intervención sobre accesibilidad; esquema conceptual no resultados reales. Demostrador guiado explicativo, mayor exploración, integración Experimenta y guía Starlight; auditoría previa de código, estado funcional, dependencias, licencias, entradas/salidas y reutilización. No presumir integración directa. F5: candidato preparado, no publicación. Criterios operativos detallados por paquete pendientes de fuentes posteriores y aprobación cuando proceda.

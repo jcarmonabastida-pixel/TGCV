@@ -1,0 +1,71 @@
+# Paquetes de trabajo TGCV web
+
+Estado: reconstrucción incremental B02. Fuente original PDF pp.6–9. Identificadores originales preservados; ampliaciones y estados posteriores se reconciliarán al llegar a sus páginas. No constituye autorización de ejecución.
+
+## F0 — Preparación
+| ID | Trabajo |
+|---|---|
+| PT0.1 | Sincronizar repositorio local y verificar rama |
+| PT0.2 | Inventariar documentación y código |
+| PT0.3 | Construir mapa de fuentes autorizadas |
+| PT0.4 | Preparar AGENTS raíz y web |
+| PT0.5 | Identificar comandos de desarrollo y validación |
+| PT0.6 | Establecer línea base técnica y visual Home |
+| PT0.7 | Consolidar plan maestro e instrucciones |
+Entregable: entorno preparado, instrucciones persistentes y conocimiento verificable; primera tarea Codex solo lectura y diagnóstico. CD1 intermedio y persistencia por conversación se mantienen; estados detallados pendientes de reconciliación.
+
+## F1 — SP1
+| ID | Trabajo |
+|---|---|
+| PT1.1 | Infraestructura compartida: layout, cabecera, identidad, navegación, footer/enlaces legales, composición editorial, diseño/tipografía, rutas bilingües, conexión Starlight, metadatos y accesibilidad; preservar apariencia Home |
+| PT1.2 | Explora: comprensión conceptual y descubrimiento de propósito y propuesta |
+| PT1.3 | Investiga: formulación, preguntas, métodos, evidencia; conexión investigación y expedientes |
+| PT1.4 | Aprende: fundamentos, cursos y guías, lecturas; entrada libro y futura sección editorial; conexión Starlight |
+| PT1.5 | Experimenta: experiencias y ámbitos de aplicación; preparar integración demo |
+| PT1.6 | Conecta: programa, gobernanza, participación, contribución, contacto; formulario pendiente |
+| PT1.7 | Revisar seis páginas, navegación, coherencia visual, responsive, rendimiento, SEO, accesibilidad |
+Cada página: recuperar histórico, seleccionar información clave, nueva propuesta editorial, aprobación, composición, implementación. Entregable web estática completa preparada para contenidos y demos.
+
+## F2 — SP2
+| ID | Trabajo |
+|---|---|
+| PT2.1 | Arquitectura, identidad y navegación Starlight |
+| PT2.2 | Fundamentos TGCV |
+| PT2.3 | Investigación TGCV |
+| PT2.4 | Libro Transformational Value |
+| PT2.5 | Guía de contribución |
+| PT2.6 | Información legal y licencias |
+| PT2.7 | Guía del demostrador |
+| PT2.8 | Revisión editorial y técnica integrada |
+PT2.7 cierre depende de implementación y aceptación SP4. No reescribir capítulos revisados; adaptar formato, navegación, referencias, diagramas y legibilidad; referencia principal por concepto. Ampliación editorial continua posterior pendiente de reconciliación.
+
+## F3 — SP3
+| ID | Trabajo |
+|---|---|
+| PT3.1 | Inventario completo matriz de evidencias |
+| PT3.2 | Localización y auditoría expedientes |
+| PT3.3 | Diseño plantilla pública de evidencia |
+| PT3.4 | Recopilación y verificación artefactos |
+| PT3.5 | Elaboración fichas públicas |
+| PT3.6 | Integración Starlight |
+| PT3.7 | Revisión coherencia científica y trazabilidad |
+Flujo matriz, expediente, verificación, ficha y artefactos, integración. Interpretación científica supervisada; distinguir sintético, empírico, aceptación software y validación científica.
+
+## F4 — SP4 (numeración original)
+| ID | Trabajo |
+|---|---|
+| PT4.1 | Auditoría experimento de referencia |
+| PT4.2 | Diseño funcional Playground |
+| PT4.3 | Implementación e integración Home |
+| PT4.4 | Auditoría TGCV Full Chain |
+| PT4.5 | Auditoría Value Explorer |
+| PT4.6 | Arquitectura integración ambos activos |
+| PT4.7 | Adaptación y pruebas motores |
+| PT4.8 | Diseño experiencia guiada completa |
+| PT4.9 | Implementación interfaz interactiva |
+| PT4.10 | Integración Experimenta |
+| PT4.11 | Guía de uso y aceptación funcional |
+Auditar antes de decidir arquitectura; evaluar escenarios precalculados, resultados reproducibles o implementación ligera fiel para Playground. Secuencia posterior de migración Full Chain y desarrollo nuevo Value Explorer pendiente de correspondencia explícita, no sustituir IDs silenciosamente.
+
+## F5
+Validación integrada en doce dimensiones de Acceptance Criteria; candidato privado, publicación requiere autorización. Fuente original no asigna IDs individuales F5 en estas páginas. Auditorías científicas y motores pueden adelantarse F1/F2 sin integración.
