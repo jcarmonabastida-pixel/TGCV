@@ -41,3 +41,26 @@ SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la pri
 Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
 Propagar a Development Master Plan, Work Packages, Authorized Source Map, AGENTS.md raíz y web, Codex Workflow, Technical Baseline, criterios de aceptación editorial y Learning Master Architecture. Actualizar este último en la rama editorial correspondiente en PT0.7. Tecnología concreta pendiente de auditoría PoC.
+
+## DEC-DEV-DEPS-001 — Política de gestión de dependencias
+
+Estado: aprobada explícitamente por dirección, página 84. Identificador documental asignado.
+
+| Aspecto | Política aprobada |
+|---|---|
+| Gestor | npm |
+| Instalación reproducible | npm ci |
+| Lockfile | Versionado obligatorio |
+| Dependencias existentes | Conservar salvo justificación técnica |
+| Nuevas dependencias | Autorización previa |
+| Actualizaciones | Autorización previa |
+| Opcionales | Respetar resolución npm |
+| Auditoría | npm audit |
+| Correcciones automáticas | No ejecutar sin autorización |
+| node_modules | Prohibida modificación manual |
+| Globales | Limitadas a herramientas del entorno |
+| Node y npm | Mantener línea base validada |
+
+Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro del alcance autorizado y proponer mejoras. No puede ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalar nuevas dependencias ni cambiar versiones de Astro, Starlight u otras dependencias. La autorización de desarrollo no implica autorización de red ni de cambios tecnológicos.
+
+Conservar las siete dependencias opcionales extraneous y package-lock.json conforme al dictamen de PT0.5.4.2. Aplicar en Technical Baseline 7.4.3 y web/AGENTS.md sección 12; activación de instrucciones operativas en consolidación autorizada.

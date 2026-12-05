@@ -1274,4 +1274,143 @@ Investigar transitivas, opcionales, procesamiento imágenes y compatibilidad mul
 | @img/sharp-wasm32 | 0.35.6 | Sin relación adicional en salida visible |
 | @napi-rs/wasm-runtime | 1.2.7 | Salida continúa en página 80 |
 
-Pendientes resto de salida, lockfile y dictamen. No cerrar .2.
+Continuación de npm explain: @napi-rs/wasm-runtime@1.2.7 figura en node_modules/@napi-rs/wasm-runtime sin relación adicional mostrada; @tybys/wasm-util@0.10.5 es requerido por aquel con ^0.10.3; tslib@2.9.1 es requerido con ^2.4.0 por @emnapi/runtime, @emnapi/core, @emnapi/wasi-threads y @tybys/wasm-util. Todos figuran como extraneous.
+
+| Paquete | Función |
+|---|---|
+| @img/sharp-wasm32 | Procesamiento de imágenes WASM |
+| @napi-rs/wasm-runtime | Entorno de ejecución WASM |
+| @emnapi/core | Compatibilidad Node-API |
+| @emnapi/runtime | Soporte de ejecución |
+| @emnapi/wasi-threads | Hilos WASI |
+| @tybys/wasm-util | Utilidades WASM |
+| tslib | Funciones auxiliares TypeScript |
+
+Relaciones: sharp-wasm32 → runtime; wasm-runtime → core y runtime (peer), wasm-util; core → wasi-threads; core, runtime, wasi-threads y wasm-util → tslib. Dos componentes principales: sharp-wasm32 y wasm-runtime. No son siete incidencias independientes.
+
+##### Contraste con lockfile
+
+```bash
+cd "$BASE/TGCV-web/web"
+node --input-type=commonjs <<'NODE'
+const lock = require('./package-lock.json');
+for (const name of [
+ 'sharp', '@img/sharp-wasm32', '@napi-rs/wasm-runtime',
+ '@emnapi/core', '@emnapi/runtime', '@emnapi/wasi-threads',
+ '@tybys/wasm-util', 'tslib'
+]) {
+ const p = lock.packages['node_modules/' + name];
+ console.log('\n--- ' + name + ' ---');
+ console.log(p ? JSON.stringify({
+ version: p.version, optional: p.optional, peer: p.peer,
+ os: p.os, cpu: p.cpu, dependencies: p.dependencies,
+ optionalDependencies: p.optionalDependencies,
+ peerDependencies: p.peerDependencies
+ }, null, 2) : 'No consta en package-lock.json');
+}
+console.log('\n--- Plataforma ---');
+console.log(process.platform, process.arch);
+NODE
+```
+
+Resultados: plataforma linux x64; los ocho registros tienen optional:true, sin campos peer/os/cpu mostrados. sharp 0.35.6 requiere @img/colour ^1.1.0, detect-libc ^2.1.2, semver ^7.8.6. Sus optionalDependencies son:
+
+- Versión 0.35.6: @img/sharp-darwin-arm64, @img/sharp-darwin-x64, @img/sharp-freebsd-wasm32, @img/sharp-linux-arm, @img/sharp-linux-arm64, @img/sharp-linux-ppc64, @img/sharp-linux-riscv64, @img/sharp-linux-s390x, @img/sharp-linux-x64, @img/sharp-linuxmusl-arm64, @img/sharp-linuxmusl-x64, @img/sharp-webcontainers-wasm32, @img/sharp-win32-arm64, @img/sharp-win32-ia32, @img/sharp-win32-x64.
+- Versión 1.3.5: @img/sharp-libvips-darwin-arm64, @img/sharp-libvips-darwin-x64, @img/sharp-libvips-linux-arm, @img/sharp-libvips-linux-arm64, @img/sharp-libvips-linux-ppc64, @img/sharp-libvips-linux-riscv64, @img/sharp-libvips-linux-s390x, @img/sharp-libvips-linux-x64, @img/sharp-libvips-linuxmusl-arm64, @img/sharp-libvips-linuxmusl-x64.
+
+No consta sharp-wasm32 como dependencia opcional directa de sharp en esta salida.
+
+| Registro | Versión | dependencies | peerDependencies |
+|---|---|---|---|
+| @img/sharp-wasm32 | 0.35.6 | @emnapi/runtime ^1.11.3 | — |
+| @napi-rs/wasm-runtime | 1.2.7 | @tybys/wasm-util ^0.10.3 | @emnapi/core y @emnapi/runtime: ^1.7.1 o 2.0.0-beta.2 o 2.0.0-beta.3 |
+| @emnapi/core | 1.11.3 | @emnapi/wasi-threads 1.2.3; tslib ^2.4.0 | — |
+| @emnapi/runtime | 1.11.3 | tslib ^2.4.0 | — |
+| @emnapi/wasi-threads | 1.2.3 | tslib ^2.4.0 | — |
+| @tybys/wasm-util | 0.10.5 | tslib ^2.4.0 | — |
+| tslib | 2.9.1 | — | — |
+
+Acta .2: registros 7/7, versiones coincidentes 7/7, opcionales 7/7, npm ci PASS, build PASS, Home PASS, auditoría anterior 0 vulnerabilidades notificadas. Mantener siete paquetes y lockfile intactos; no prune ni eliminación manual. Clasificación extraneous no implica defecto; causa exacta no demostrada. PT0.5.4.2 cerrado; avance 40 %.
+
+#### 7.4.3 Política de dependencias
+
+Aprobada explícitamente en página 84; actividad cerrada al 100 %.
+
+| Aspecto | Política aprobada |
+|---|---|
+| Gestor | npm |
+| Instalación reproducible | npm ci |
+| Lockfile | Versionado obligatorio |
+| Dependencias existentes | Conservar salvo justificación técnica |
+| Nuevas dependencias | Autorización previa |
+| Actualizaciones | Autorización previa |
+| Opcionales | Respetar resolución npm |
+| Auditoría | npm audit |
+| Correcciones automáticas | No ejecutar sin autorización |
+| node_modules | Prohibida modificación manual |
+| Globales | Limitadas a herramientas del entorno |
+| Node y npm | Mantener línea base validada |
+
+Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro del alcance autorizado y proponer mejoras. No puede ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalar nuevas dependencias ni cambiar versiones de Astro, Starlight u otras dependencias. La autorización de desarrollo no implica autorización de red ni de cambios tecnológicos.
+
+#### 7.4.4 Catálogo de comandos habituales
+
+Interfaz homogénea para los cuatro subproyectos. Catálogo presentado, aprobación pendiente al final de página 84. Los comandos son referencia, no orden de ejecución inmediata.
+
+| Comando | Función | Estado |
+|---|---|---|
+| npm ci | Instalación reproducible | Validado |
+| npm run dev | Primer plano | Validado |
+| npm run dev:bg | Segundo plano | Pendiente |
+| npm run dev:status | Estado | Pendiente |
+| npm run dev:logs | Registros | Pendiente |
+| npm run dev:stop | Detener | Pendiente |
+| npm run build | Compilación completa | Validado |
+| npm run preview | Previsualización | Existente |
+| npm audit | Auditoría dependencias | Validado |
+| npm ls --depth=0 | Inventario | Validado |
+
+| Comando previsto | Finalidad |
+|---|---|
+| npm run check | Astro y TypeScript |
+| npm run lint | Calidad código |
+| npm run test | Unitarias |
+| npm run test:e2e | Funcionales navegador |
+| npm run test:a11y | Accesibilidad |
+| npm run check:links | Integridad enlaces |
+| npm run validate | Validación integrada |
+
+No implementados; seleccionar herramientas PT0.5.5 bajo política aprobada.
+
+| Subproyecto | Comandos previstos |
+|---|---|
+| SP1 | Desarrollo y validación general |
+| SP2 | content:sync, content:check |
+| SP3 | evidence:check |
+| SP4 | test:playground, test:fullchain, test:value-explorer |
+
+Nombres provisionales; implementar en paquetes correspondientes. Full Chain: verificar equivalencia funcional motor original y web, no nueva validación científica. Value Explorer: interacciones del demostrador integrado, no aplicación independiente.
+
+Desde raíz TGCV-web, referencias de lanzamiento:
+
+```bash
+codex --strict-config --profile tgcv-audit
+codex --strict-config --profile tgcv-dev
+codex exec --strict-config --profile tgcv-audit "Instrucciones del paquete de trabajo"
+```
+
+Consolidación GitHub diferenciada y supervisada, sin credenciales permanentes dentro de perfiles. Inicio interactivo aún no verificado separadamente en este punto.
+
+| Comando Git | Finalidad |
+|---|---|
+| git status --short --branch | Estado |
+| git branch --show-current | Rama |
+| git rev-parse HEAD | Versión exacta |
+| git diff --stat | Resumen cambios |
+| git diff | Revisión cambios |
+| git diff --check | Errores formato |
+| git log -5 --oneline | Historial reciente |
+| git fetch origin | Actualizar referencias |
+| git pull --ff-only | Sincronizar sin fusiones implícitas |
+
+Fetch y pull fuera del sandbox bajo supervisión; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. PT0.5.4.3 cerrado; tres de cinco actividades (60 % calculado); .4 en curso.

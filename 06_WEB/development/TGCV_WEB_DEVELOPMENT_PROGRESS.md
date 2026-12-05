@@ -98,12 +98,12 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 79 |
+| Actividad | Estado al final de página 84 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
 | PT0.5.3 | Cerrado, 100 % |
-| PT0.5.4 | En curso, 1/5 cerrada (20 %) | 
+| PT0.5.4 | En curso, 3/5 cerradas (60 % calculado) | 
 | PT0.5.5–PT0.5.8 | Pendientes, 0 % |
 
 PT0.5.1: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node v22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2. Rama strategy/tgcv-web-master limpia, HEAD ff23f832e coincidente con referencia remota local. Siete extraneous pendientes de análisis; scripts de calidad pendientes de PT0.5.5.
@@ -128,7 +128,7 @@ Seguimiento histórico: 0/8 al inicio; 1/8 (12,5 %) al cerrar PT0.5.1; avance pa
 | Matriz de permisos | Completado |
 | Diagnóstico WSL | Completado |
 | Configuración local | Completada y reconocida |
-| Pruebas efectivas | En curso, 70 % |
+| Pruebas efectivas | Completadas, 100 % |
 
 Avance histórico: 65 % tras doctor y diagnóstico WSL al 90 %; 66,7 % tras pwd básico; 83,3 % tras creación y reconocimiento de perfiles; 91,7 % tras siete pruebas iniciales PASS. Doctor 20 ok, 1 idle, 0 warn, 0 fail. Confirmados archivo externo visible fuera del sandbox, escritura externa auditoría denegada y HTTP/2 200 fuera del sandbox. Red: ambos perfiles devuelven curl (6) Could not resolve host; 11/11 controles directos, no prueba exhaustiva de red. Primera sesión real audit: OpenAI, perfil, aprobación never, sandbox read-only y lectura interna correctos; escritura denegada según informe del agente, falta traza directa; git status falla exit 128 por metadatos externos. Avance histórico 95 %. Bloqueo: TGCV-web es worktree vinculado a TGCV, actualmente en rama editorial. Migración a clon independiente propuesta y preparación ejecutada: limpieza interna y verificación previa PASS, local/remoto ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, origin SSH, metadatos 137M. Clon provisional creado, equivalencia verificada y sustitución controlada completada. Avance histórico migración 28,6 %, 57,1 %, 64,3 %; cinco de siete pasos completados al final de página 64 (71,4 % calculado). Ignorados únicamente .astro, dist, node_modules; servidor PID 44381 detenido. Primer worktree move Permission denied, resuelto tras liberar directorio y verificar estado; respaldo TGCV-web-worktree-backup registrado, preservado. Clon definitivo TGCV-web/.git, HEAD original ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, árbol limpio. Restauración npm ci (371 paquetes, 0 vulnerabilidades reportadas), build 14,98 s, dos páginas y Pagefind, Git limpio; Home confirmada en primer plano. Migración 6/7 (85,7 %), pasó por 78,6 %. Siete extraneous persisten, analizar PT0.5.4. Background timeout 30 s reproducido dos veces; status/logs sin servidor, puerto libre, ayuda sin opción timeout. Diferido PT0.5.4, primer plano provisional. Segunda sesión audit confirma acceso Git y metadatos propios, lectura y política never; comprobación directa posterior PASS (Read-only file system y archivo ausente). Sesión dev seis comandos exit 0, escritura interna confirmada, on-request y workspace-write. Limpieza final PASS, HEAD original, upstream local 0/0, .git propio. PT0.5.3 cerrado 100 % en página 73; PT0.5 3/8 = 37,5 %. No eliminar respaldo. No se ha ampliado acceso a fuentes externas. Consultar Technical Baseline 7.3. No iniciar desarrollo.
 
@@ -136,4 +136,4 @@ Avance histórico: 65 % tras doctor y diagnóstico WSL al 90 %; 66,7 % tras pwd 
 
 Cinco actividades: resolver background, analizar extraneous, política dependencias, catálogo comandos, validar/cerrar. PT0.5.4.1 resuelto operativamente: rg inicial sin resultados, rg --no-ignore localiza server.js 150–166, SIGTERM, eliminación lock y exit 1 tras timeout. Inspección líneas 1–180 solicitada; mecanismo hijo independiente y espera lock PID identificado, causa raíz pendiente. Consultar Technical Baseline 7.4.1. No modificar dependencias ni configuración.
 
-Pruebas .1: log vacío y lock ausente tras fallo; ejecución directa con ASTRO_DEV_BACKGROUND=1 ready 18,322 s, lock/status/PID52384 coinciden; lanzador Node directo también timeout. nohup PASS PID52917, ready 22,693 s, localhost, HTTP200, status/logs/stop PASS, puerto libre, Exit143 esperado. Causa raíz no demostrada. Scripts dev:bg/status/logs/stop pendientes de implementación. .2 iniciada mediante npm explain siete paquetes; salida parcial hasta página 79, sin dictamen todavía.
+Pruebas .1: log vacío y lock ausente tras fallo; ejecución directa con ASTRO_DEV_BACKGROUND=1 ready 18,322 s, lock/status/PID52384 coinciden; lanzador Node directo también timeout. nohup PASS PID52917, ready 22,693 s, localhost, HTTP200, status/logs/stop PASS, puerto libre, Exit143 esperado. Causa raíz no demostrada. Scripts dev:bg/status/logs/stop pendientes de implementación. .2 cerrada: npm explain completo y lockfile 7/7 opcionales, versiones coincidentes, linux x64; conservar paquetes y lockfile, causa extraneous desconocida. Avance 40 %. .3 política aprobada explícitamente página 84, cerrada 100 %. .4 catálogo presentado (desarrollo, calidad, SP, Codex y Git), aprobación pendiente; scripts no implementados y herramientas PT0.5.5 pendientes. Tres de cinco actividades cerradas, 60 % calculado.

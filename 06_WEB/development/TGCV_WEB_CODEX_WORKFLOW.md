@@ -571,7 +571,9 @@ Use existing dependencies and shared components where practical.
 
 Avoid introducing unnecessary frameworks or duplicated utilities.
 
-Justify significant new dependencies before adoption.
+Use npm as the package manager and npm ci for reproducible installations. Keep package-lock.json under version control. Preserve existing dependencies unless a technical justification supports a change. Obtain prior authorization for every new dependency and version update, including Astro and Starlight. Respect npm's optional dependency resolution. Use npm audit for security assessment; do not apply automatic fixes without authorization. Never manually modify node_modules. Limit global dependencies to environment tools. Maintain the validated Node and npm baseline.
+
+Codex may inspect dependencies, analyze incompatibilities, perform authorized reproducible installations and propose improvements. Do not independently run npm update, npm audit fix, npm audit fix --force, npm prune, install new dependencies or change dependency versions. Local development authorization does not grant network access. Retain the seven optional WASM-related packages documented in Technical Baseline 7.4.2; do not remove them solely because npm reports extraneous. Preserve the lockfile. The exact cause of the classification remains unproven.
 
 Preserve deterministic behavior where required by demonstrator contracts.
 
@@ -585,7 +587,7 @@ Use tgcv-audit for read-only inspection and initial diagnosis; approval_policy i
 
 Use the existing Astro project and keep the development server bound to localhost. Use npm run dev for foreground development. The native Astro background launcher reproducibly times out in the tested WSL environment; do not modify Astro internals, dependencies or timeout to work around it. The validated alternative uses ASTRO_DEV_BACKGROUND=1 with nohup, the installed Astro entry point and .astro/dev.log redirection. Check that no server is active before launching; follow Technical Baseline 7.4.1 for the tested command and verify readiness, PID, localhost listener and HTTP response. Use native Astro dev status, logs and stop to manage the process; confirm port release after stopping. Do not expose the server to the network without authorization. Exit 143 after an intentional SIGTERM is expected. The root cause of the native launcher failure remains unproven.
 
-During authorized consolidation, implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json to encapsulate this procedure. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Do not remove extraneous packages before inspecting their dependency relationships and lockfile.
+During authorized consolidation, implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json to encapsulate this procedure. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Apply the dependency policy in section 12.
 
 ## 14. Validation
 
