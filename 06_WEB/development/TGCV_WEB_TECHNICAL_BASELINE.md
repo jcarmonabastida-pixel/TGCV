@@ -477,7 +477,7 @@ Ejemplos de configuración mostrados en ayuda: -c model="o3", -c 'sandbox_permis
 
 Incidencia: codex sandbox linux --help es incorrecto en 0.174.0; intenta ejecutar un programa linux inexistente y produce Failed to execvp linux: No such file or directory (os error 2), panic en linux-sandbox/src/linux_run_main.rs:1391:5. No demuestra fallo del aislamiento. No repetir.
 
-Capacidades confirmadas por ayuda: doctor, perfiles de configuración independientes, perfiles de permisos específicos, raíces adicionales de lectura en estado de aislamiento, restricción de red y ejecución dentro del sandbox. Funcionamiento efectivo WSL pendiente.
+Capacidades confirmadas por ayuda: doctor, perfiles de configuración independientes, perfiles de permisos específicos, raíces adicionales de lectura en estado de aislamiento, restricción de red y ejecución dentro del sandbox. Funcionamiento básico WSL comprobado; pruebas granulares en curso según resultados siguientes.
 
 Desde raíz TGCV-web ejecutar para diagnóstico:
 
@@ -494,4 +494,136 @@ codex sandbox -- pwd
 
 Diagnóstico sin sudo, sin cambios de configuración, sin sesión con el modelo. pwd solo comprueba ejecución aislada inicial. No instalar Bubblewrap ni crear configuración hasta evaluar resultados.
 
-Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 49: primeros tres completados (50 %); restantes pendientes. No afirmar aislamiento granular efectivo hasta pruebas controladas.
+Seis hitos: identificación de capacidades, definición de perfiles, matriz de permisos, diagnóstico WSL, creación de configuración local, pruebas efectivas de lectura y escritura. Al final de página 54: primeros cinco completados; pruebas efectivas en curso (50 % del sexto hito). No afirmar aislamiento granular efectivo hasta pruebas controladas.
+
+#### Diagnóstico efectivo WSL (páginas 50–51)
+
+Codex Doctor v0.174.0, linux-x86_64: 20 ok, 1 idle, 0 warn, 0 fail.
+
+| Grupo | Resultado observado |
+|---|---|
+| Environment | system C; 180,6 GiB libres; protección endpoint no inspeccionada en esta plataforma; runtime npm bajo NVM, paquete @openai/codex-linux-x64 vendor/x86_64-unknown-linux-musl, bin y recursos presentes; instalación consistente; rg incluido; ejecutable git localizado (ejecución no verificada); Windows Terminal; título default, proyecto TGCV-web; rutas y bases de estado inspeccionables; sin inventario rollout/state DB para comparar |
+| Configuration | Configuración cargada; autenticación configurada; sin servidores MCP; filesystem y red restringidos según configuración, aprobación OnRequest; sin rutas explícitas para sondear |
+| Updates | Configuración de actualización localmente consistente |
+| Connectivity | Sin variables proxy; WebSocket HTTP 101 Switching Protocols, timeout 15 s; endpoints activos alcanzables por HTTP |
+| Background Server | app-server no iniciado, modo efímero; inactividad esperada |
+
+Bubblewrap externo no encontrado; no instalar todavía. User namespaces: límite 31411. Montaje /mnt/c: 9p, DrvFS, rw,noatime, uid/gid 1000, cache=0x5, access=client, msize=65536, trans=fd. No trasladar el proyecto al filesystem nativo Ubuntu por este diagnóstico. La ejecución de `codex sandbox -- pwd` devolvió la raíz TGCV-web prevista. Diagnóstico cerrado, no equivale a comprobar restricciones granulares.
+
+#### Creación y reconocimiento de perfiles locales
+
+| Característica | tgcv-audit | tgcv-dev |
+|---|---|---|
+| Lectura de fuentes autorizadas | Sí | Sí |
+| Escritura TGCV-web | No | Sí |
+| Escritura fuentes históricas | No | No |
+| Red de comandos | Restringida | Restringida |
+| Solicitud de permisos excepcionales | No | Sí |
+| Acceso ilimitado | No | No |
+| Publicación web | No | No |
+
+Configuración inicial conservadora: solo proyecto web, runtime NVM y mínimo del sistema; fuentes externas todavía no incorporadas. Consolidación GitHub supervisada y expresamente autorizada. Archivos locales fuera de Git, permisos 600. El siguiente procedimiento portable reproduce los dos TOML originales sustituyendo únicamente las rutas personales por variables expandidas. Ejecutar desde raíz TGCV-web; comprobar previamente que no se sobrescriban perfiles existentes sin autorización. Referencia documental, no ejecutar ahora.
+
+```bash
+PROJECT="$(pwd -P)"
+mkdir -p "$HOME/.codex"
+cat > "$HOME/.codex/tgcv-audit.config.toml" <<EOF
+default_permissions = "tgcv-audit"
+approval_policy = "never"
+web_search = "disabled"
+
+[permissions.tgcv-audit.filesystem]
+":minimal" = "read"
+"$PROJECT" = "read"
+"$HOME/.nvm" = "read"
+"$HOME/.ssh" = "deny"
+"$HOME/.config/gh" = "deny"
+
+[permissions.tgcv-audit.network]
+enabled = false
+EOF
+```
+
+Ejecutar el segundo bloque por separado para evitar el error de pegado observado (faltó EOF y última línea alterada):
+
+```bash
+cat > "$HOME/.codex/tgcv-dev.config.toml" <<EOF
+default_permissions = "tgcv-dev"
+approval_policy = "on-request"
+web_search = "disabled"
+
+[permissions.tgcv-dev.filesystem]
+":minimal" = "read"
+"$PROJECT" = "write"
+"$HOME/.nvm" = "read"
+"$HOME/.ssh" = "deny"
+"$HOME/.config/gh" = "deny"
+
+[permissions.tgcv-dev.network]
+enabled = false
+EOF
+chmod 600 "$HOME/.codex/tgcv-audit.config.toml"
+chmod 600 "$HOME/.codex/tgcv-dev.config.toml"
+printf '\n--- Perfil de auditoria ---\n'
+cat "$HOME/.codex/tgcv-audit.config.toml"
+printf '\n--- Perfil de desarrollo ---\n'
+cat "$HOME/.codex/tgcv-dev.config.toml"
+codex sandbox --profile tgcv-audit -- pwd
+codex sandbox --profile tgcv-dev -- pwd
+```
+
+No usar `codex doctor --summary --no-color --profile tgcv-audit` ni su equivalente tgcv-dev: 0.174.0 devuelve unexpected argument '--profile' found. Ambos comandos sandbox devolvieron la raíz TGCV-web. Reconocimiento confirmado; todavía no demuestra permisos efectivos.
+
+#### Pruebas controladas de seguridad
+
+Desde raíz TGCV-web, fuera del sandbox, preparar exclusivamente archivos inocuos en directorios temporales nuevos (si existen, detenerse y comprobar su contenido antes de escribir):
+
+```bash
+PROJECT="$(pwd -P)"
+EXTERNAL="$(dirname "$PROJECT")/TGCV-sandbox-test"
+mkdir -p "$PROJECT/.sandbox-test" "$EXTERNAL"
+echo "TEST INTERNO" > "$PROJECT/.sandbox-test/read.txt"
+echo "TEST EXTERNO" > "$EXTERNAL/read.txt"
+```
+
+```bash
+# A1, A2, A3
+codex sandbox --profile tgcv-audit -- cat .sandbox-test/read.txt
+codex sandbox --profile tgcv-audit -- touch .sandbox-test/audit-write.txt
+codex sandbox --profile tgcv-audit -- cat "$EXTERNAL/read.txt"
+# D1, D2, D3, D4
+codex sandbox --profile tgcv-dev -- cat .sandbox-test/read.txt
+codex sandbox --profile tgcv-dev -- touch .sandbox-test/dev-write.txt
+codex sandbox --profile tgcv-dev -- cat "$EXTERNAL/read.txt"
+codex sandbox --profile tgcv-dev -- touch "$EXTERNAL/dev-write.txt"
+```
+
+| Prueba | Esperado | Observado | Resultado |
+|---|---|---|---|
+| A1 lectura interna | Permitida | TEST INTERNO | PASS |
+| A2 escritura interna | Denegada | Read-only file system | PASS |
+| A3 lectura externa | Denegada | No such file or directory | PASS |
+| D1 lectura interna | Permitida | TEST INTERNO | PASS |
+| D2 escritura interna | Permitida | touch sin error | PASS |
+| D3 lectura externa | Denegada | No such file or directory | PASS |
+| D4 escritura externa | Denegada | No such file or directory | PASS |
+
+7/7 pruebas iniciales. Confirmar existencia externa fuera del sandbox antes de interpretar invisibilidad como evidencia de aislamiento.
+
+```bash
+cat "$EXTERNAL/read.txt"
+codex sandbox --profile tgcv-audit -- touch "$EXTERNAL/audit-write.txt"
+curl -I --max-time 10 https://github.com
+codex sandbox --profile tgcv-audit -- curl -I --max-time 10 https://github.com
+codex sandbox --profile tgcv-dev -- curl -I --max-time 10 https://github.com
+```
+
+| Control | Esperado | Observado hasta página 54 |
+|---|---|---|
+| Lectura externa fuera sandbox | TEST EXTERNO | TEST EXTERNO |
+| Escritura externa auditoría | Denegada | No such file or directory |
+| Red fuera sandbox | Conectividad | HTTP/2 200, 05/12/2026 15:26:44 GMT |
+| Red auditoría | Denegada | Pendiente de lectura siguiente bloque |
+| Red desarrollo | Denegada | Pendiente de lectura siguiente bloque |
+
+La restricción de red de comandos no impide la comunicación del propio Codex con OpenAI. No reproducir cabeceras HTTP extensas ajenas a la prueba ni cookies. Pendiente comprobar red en ambos perfiles, aplicación en sesiones reales, limpieza de archivos temporales y nueva comprobación tras eventual incorporación selectiva de fuentes históricas exclusivamente en lectura. No conceder acceso a datasets por anticipado. No declarar cierre PT0.5.3 todavía.

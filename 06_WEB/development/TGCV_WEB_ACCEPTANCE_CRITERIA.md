@@ -76,3 +76,15 @@ PT0.5.2: verificar instalación y versiones de Codex CLI, gh, rg y jq; confirmar
 ## PT0.5.3 — Aislamiento efectivo
 
 Comprobar capacidades de versión instalada, perfiles, matriz de ubicaciones, diagnóstico WSL, configuración local y pruebas controladas de lectura, escritura y red. Verificar denegación de directorios externos no autorizados y credenciales; no considerar ayuda CLI o instrucciones AGENTS.md como prueba de aislamiento. Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
+
+### Matriz de aceptación de perfiles
+
+| Operación | Auditoría | Desarrollo |
+|---|---|---|
+| Lectura interna | Permitida | Permitida |
+| Escritura interna | Denegada | Permitida |
+| Lectura externa no autorizada | Denegada | Denegada |
+| Escritura externa | Denegada | Denegada |
+| Red de comandos | Denegada | Denegada |
+
+Confirmar controles positivos fuera del sandbox: archivo externo existente y conectividad HTTP. Verificar reconocimiento de ambos TOML y aplicación en sesiones reales; limpiar temporales. No confundir diagnóstico doctor ni pwd con prueba de restricciones. Resultados y comandos completos en Technical Baseline 7.3.

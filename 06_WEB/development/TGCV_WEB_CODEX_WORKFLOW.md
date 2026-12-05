@@ -677,3 +677,7 @@ AGENTS.md no sustituye controles técnicos. No utilizar acceso ilimitado. Compro
 Matriz objetivo, no permisos ya comprobados. Las operaciones Git remotas con credenciales se realizan separadamente bajo supervisión. No modificar main, fuentes históricas, datasets ni fuentes editoriales desde el proyecto web. No autorizar despliegue público.
 
 Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
+
+### Configuración local de seguridad
+
+Los perfiles tgcv-audit y tgcv-dev se mantienen en $HOME/.codex/<perfil>.config.toml, fuera de Git y con permisos 600. Ambos deshabilitan web_search y red de comandos; auditoría usa approval_policy never y lectura del proyecto, desarrollo on-request y escritura del proyecto. Ambos permiten lectura mínima y NVM y deniegan SSH y configuración gh. Consultar los TOML completos y procedimiento de pruebas de Technical Baseline 7.3. No incorporar fuentes externas antes de autorización selectiva y comprobación de aislamiento. No utilizar perfiles para trabajo real hasta completar pruebas de sesiones reales.
