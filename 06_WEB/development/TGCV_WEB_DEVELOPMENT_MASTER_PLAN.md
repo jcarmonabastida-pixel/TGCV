@@ -287,12 +287,11 @@ La experiencia debe facilitar la comprensión del contexto y del sistema, la con
 | Componentes layout | Todas las páginas principales |
 | Sistema de diseño | Astro, Starlight y demostradores |
 | Documentación histórica web | Nuevos contenidos editoriales |
-| PoC de publicación Starlight | Libro y biblioteca detallada |
-| Libro y glosario bilingües | Publicación didáctica |
+| PoC tecnológica Starlight de TRANSFORMATIONAL VALUE | Evaluar reutilización de la infraestructura de publicación de los cuatro primeros capítulos revisados ES/EN en el único proyecto Astro, extensible a la biblioteca detallada |
+| Cuatro capítulos revisados ES/EN, glosario y recursos del libro | Integración editorial fiel, sin reescritura innecesaria |
 | Matriz de evidencias vigente | Catálogo científico |
 | Código experimental sintético | Playground |
-| Full Chain web y Python | Demostrador completo |
-| Documentación metodológica VALUE | Experiencia integrada de construcción de valor |
+| Full Chain web y Python + documentación metodológica VALUE | Un único demostrador integrado TGCV: Full Chain como base computacional y VALUE como estructura metodológica de la misma experiencia, con interfaz, flujo y estado compartidos. No desarrollar dos aplicaciones independientes. Diseño funcional conjunto previo a la evolución de las interacciones; correspondencia de fases y operaciones pendiente de definición conforme a §6.2. |
 
 Priorizar integración y reutilización frente a reconstrucción. Consultar [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md) para localizadores y estado de los activos; el inventario estructural no acredita aceptación funcional ni verificación individual.
 
