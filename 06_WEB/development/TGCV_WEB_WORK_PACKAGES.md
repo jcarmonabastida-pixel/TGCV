@@ -2,7 +2,11 @@
 
 Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Cada paquete sigue el [procedimiento Codex](TGCV_WEB_CODEX_WORKFLOW.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Los estados se verificarán con evidencia de ejecución; este catálogo no acredita cierres.
 
+El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5 y CD1 no se cuentan de nuevo. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar.
+
 ## F0 — Preparación del entorno y de Codex
+
+Objetivo: que Codex comprenda TGCV y su arquitectura antes de modificar código. Primera tarea exclusivamente de lectura y diagnóstico. Entregable de fase: entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio.
 
 | Paquete | Alcance |
 | --- | --- |
@@ -26,16 +30,18 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 | PT1.6 | Conecta: programa, gobernanza, participación, contribución y contacto; formulario pendiente de definición funcional. |
 | PT1.7 | Verificar las seis páginas principales, navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad. |
 
+Entregable F1: web principal completa en estructura y contenidos estáticos, preparada para recibir documentación y demostradores. Para PT1.2–PT1.6 aplicar el procedimiento común: recuperar históricos autorizados, seleccionar información clave, redactar propuesta de densidad y claridad comparables a Home, obtener aprobación editorial, diseñar composición, implementar con Codex y verificar conforme a Acceptance Criteria. No trasladar automáticamente textos históricos ni modificar Home aprobada.
+
 ## F2 — Contenidos detallados, integración editorial y aprendizaje — SP2
 
 | Paquete | Alcance |
 | --- | --- |
 | PT2.1 | Arquitectura, identidad y navegación Starlight |
-| PT2.2 | Fundamentos de TGCV |
-| PT2.3 | Investigación TGCV |
-| PT2.4 | Libro Transformational Value |
+| PT2.2 | Fundamentos: pensamiento sistémico, ingeniería de sistemas, inteligencia transformacional y construcción de valor; referencia principal por concepto, sin duplicar definiciones. |
+| PT2.3 | Investigación: visión y posicionamiento, concepto y Core, evidencias y preguntas abiertas, impacto y transferencia, mapa de oportunidades, guía de investigación y evidencias. |
+| PT2.4 | Libro Transformational Value: partes I Comprendiendo las transformaciones, II Diseñando el valor, III Evolucionando el valor, anexos, glosario y referencias; preservar capítulos revisados, adaptar navegación, referencias cruzadas, diagramas y legibilidad; aplicar SP2-IE. |
 | PT2.5 | Guía de contribución |
-| PT2.6 | Información legal y licencias |
+| PT2.6 | Información legal, privacidad, licencias de investigación abierta y software; enlazar desde footer y obtener aprobación de condiciones antes de publicación. |
 | PT2.7 | Guía del demostrador: estructura anticipable; cierre dependiente de implementación y aceptación SP4 |
 | PT2.8 | Revisión editorial y técnica integrada |
 
@@ -71,12 +77,14 @@ Revisar los mecanismos de preparación de contenidos de la PoC Starlight del lib
 | PT3.6 | Integración en Starlight |
 | PT3.7 | Revisión de coherencia científica y trazabilidad |
 
+Cada expediente debe contener pregunta científica, hipótesis o proposición, método, resultados, interpretación, limitaciones, estado de evidencia, reproducibilidad y trazabilidad, conforme a Acceptance Criteria §3. La interpretación científica requiere aprobación de la dirección; distinguir evidencia sintética, empírica, aceptación funcional y validación científica. Identificadores internos solo para trazabilidad, no denominación pública.
+
 ## F4 — Playground y demostrador completo — SP4
 
 | Paquete | Alcance |
 | --- | --- |
 | PT4.1 | Auditoría del experimento de referencia |
-| PT4.2 | Diseño funcional del Playground |
+| PT4.2 | Diseño funcional del Playground: comparación antes/después, intervención guiada sobre condición del sistema, observación de transformaciones accesibles; evaluar escenarios precalculados, resultados reproducibles o modelo ligero fiel antes de elegir implementación. No presentar esquemas como resultados reales. |
 | PT4.3 | Implementación e integración en Home |
 | PT4.4 | Auditoría de TGCV Full Chain |
 | PT4.5 | Auditoría de fuentes metodológicas VALUE y diseño de capacidades de interacción; no existe código Value Explorer |
@@ -101,19 +109,7 @@ Los identificadores de F4 conservan la secuencia inicial; su alcance se reconcil
 
 ## Ficha de ejecución y seguimiento
 
-Cada paquete tendrá una ficha única con los siguientes campos:
-
-| Campo | Contenido |
-|---|---|
-| Identificador | Código PT del catálogo |
-| Objetivo | Resultado que se pretende alcanzar |
-| Fuentes | Documentos y activos autorizados |
-| Alcance autorizado | Trabajo permitido |
-| Dependencias | Paquetes y condiciones previas |
-| Criterios de aceptación | Condiciones de cierre |
-| Rama | Rama de ejecución |
-| Commits | Referencias de consolidación |
-| Resultado de verificación | Evidencias y estado comprobado |
+Cada paquete tendrá una ficha única de diez campos, definida en PT0.4 de este documento. Incorporar el procedimiento ejecutable, sus pasos, condiciones y restricciones; registrar estado y resultado de verificación junto a la consolidación. No mantener una segunda plantilla incompatible.
 
 Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: cerrado estructuralmente, 10/10; inventario transversal en Source Inventory. PT0.3 en curso.
 

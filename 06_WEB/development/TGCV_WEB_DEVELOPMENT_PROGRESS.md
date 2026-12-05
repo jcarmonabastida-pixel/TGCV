@@ -237,3 +237,7 @@ Contraste transversal de estructura de fases, 41 identificadores originales y ci
 ### Auditoría del Plan Maestro — depuración y autonomía
 
 Depurada introducción §7 sin eliminar condiciones operativas: resultados y restricciones permanecen en §§7.1–7.4 y PT0.5. Explicitada PoC de cuatro capítulos revisados. Verificados destinos de todos los enlaces Markdown relativos a documentos de desarrollo. El Plan identifica alcance, arquitectura, fuentes, responsabilidades, fases, aceptación y siguiente actividad suspendida; apto como documento de dirección para continuar auditoría de documentos especializados. No equivale a prueba definitiva de continuidad CD1, que requiere el conjunto completo, ni a aceptación final. Contraste visual restante pendiente.
+
+### Auditoría 02 — Work Packages: primera comprobación
+
+Contrastadas páginas 5–9 del PDF y catálogo F0–F5. Conservados 41 identificadores originales y cinco SP2-IE; completados objetivo y entregable F0, procedimiento y entregable F1, alcance PT2.2–2.4 y PT2.6, nueve campos científicos y diseño Playground. Eliminada plantilla duplicada de nueve campos en favor de la ficha vigente de diez. No se declaran fichas individuales completas ni aceptación. Pendiente contraste de páginas 1–4 y 10–124, desgloses, dependencias y procedimientos individuales.
