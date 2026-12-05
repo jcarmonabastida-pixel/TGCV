@@ -2,7 +2,7 @@
 
 ## 1. Entorno y responsabilidades
 
-Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado está verificada; faltan restauración Astro y pruebas finales Codex. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
+Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado y restauración Astro están verificadas; faltan pruebas finales Codex. Background presenta timeout reproducible; usar provisionalmente primer plano en terminal independiente, diferir resolución a PT0.5.4. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
 
 La dirección del proyecto decide alcance, arquitectura, ciencia, contenidos, diseño y aceptación. ChatGPT prepara especificaciones, instrucciones y revisiones. Codex dispone de autonomía técnica dentro del paquete autorizado, pero no puede alterar por iniciativa propia decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. GitHub conserva el estado consolidado; GitHub Actions verifica automáticamente cuando corresponda.
 
@@ -25,7 +25,7 @@ Los textos completos en inglés incluidos en este documento son los borradores a
 
 ### 2.2 Procedimiento de seguridad y transición entre perfiles
 
-Antes de iniciar una sesión, comprobar que el perfil correspondiente ha superado las pruebas de aislamiento de Technical Baseline 7.3. Usar tgcv-audit para diagnóstico, tgcv-dev para implementación autorizada y consolidación Git supervisada separadamente. Los TOML completos, creación local, permisos 600 y pruebas de lectura, escritura y red están en Technical Baseline. La matriz objetivo de fuentes se encuentra en web/AGENTS.md y el mapa autorizado; los perfiles iniciales no habilitan fuentes externas. Registrar cualquier ampliación aprobada y repetir las pruebas antes de utilizarla. Al estado histórico de página 64, los 11 controles directos son satisfactorios y el bloqueo de metadatos externos se ha resuelto estructuralmente mediante clon independiente. Equivalencia y sustitución verificadas; restaurar Astro y repetir pruebas reales antes de iniciar desarrollo.
+Antes de iniciar una sesión, comprobar que el perfil correspondiente ha superado las pruebas de aislamiento de Technical Baseline 7.3. Usar tgcv-audit para diagnóstico, tgcv-dev para implementación autorizada y consolidación Git supervisada separadamente. Los TOML completos, creación local, permisos 600 y pruebas de lectura, escritura y red están en Technical Baseline. La matriz objetivo de fuentes se encuentra en web/AGENTS.md y el mapa autorizado; los perfiles iniciales no habilitan fuentes externas. Registrar cualquier ampliación aprobada y repetir las pruebas antes de utilizarla. Al estado histórico de página 69, los 11 controles directos son satisfactorios, equivalencia, sustitución y restauración Astro verificadas, acceso Git en sesión audit confirmado. Completar comprobación directa de escritura, sesión dev y limpieza antes de iniciar desarrollo.
 
 ### 2.3 Procedimiento de integración editorial continua
 

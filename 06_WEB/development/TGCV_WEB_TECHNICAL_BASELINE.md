@@ -746,7 +746,7 @@ git clone \
  TGCV-web-independent
 ```
 
-Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). El clon provisional se creó y verificó; pasos 4 y 5 completados según las comprobaciones siguientes. Pasos 6–7 pendientes. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.
+Coexistirán TGCV (preservado), TGCV-web (worktree preservado) y TGCV-web-independent (clon provisional). El clon provisional se creó y verificó; pasos 4 y 5 completados según las comprobaciones siguientes. Paso 6 completado; paso 7 en curso. No ampliar permisos ni iniciar desarrollo hasta resolver bloqueo y validar ambos perfiles en el entorno definitivo.
 
 ##### Paso 4 — Verificación del clon provisional
 
@@ -873,4 +873,116 @@ ls -ld "$BASE"/TGCV-web*
 
 Resultado final observado en página 64: rama strategy/tgcv-web-master...origin/strategy/tgcv-web-master limpia; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7; directorio Git TGCV-web/.git; TGCV-web y TGCV-web-worktree-backup presentes, provisional ya no listado. El registro del respaldo se verificó antes del movimiento final; la salida final aportada no repite worktree list. Sustitución PASS. No se modificaron ramas remotas, main, contenido versionado ni otros worktrees; se actualizaron los metadatos locales del worktree trasladado. Mantener respaldo, ruta definitiva y perfiles existentes.
 
-Seguimiento histórico de migración: 28,6 % tras solicitar clon; 57,1 % tras verificar equivalencia; bloqueo Permission denied durante paso 5; 64,3 % tras confirmar movimiento del respaldo; al final de página 64 sustitución verificada (5/7 pasos, 71,4 % calculado, no porcentaje citado en esa página). Pendientes paso 6 restauración npm ci, compilación y revisión visual Home, paso 7 pruebas reales Codex. PT0.5.3 sigue abierto. No eliminar respaldo ni iniciar desarrollo.
+Seguimiento histórico de migración: 28,6 % tras solicitar clon; 57,1 % tras verificar equivalencia; bloqueo Permission denied durante paso 5; 64,3 % tras confirmar movimiento del respaldo; al final de página 64 sustitución verificada (5/7 pasos, 71,4 % calculado, no porcentaje citado en esa página). Paso 6 completado en páginas 65–67; paso 7 en curso según procedimiento siguiente. PT0.5.3 sigue abierto. No eliminar respaldo ni iniciar desarrollo.
+
+##### Paso 6 — Restauración y validación Astro
+
+Desde el clon definitivo, restaurar dependencias conforme al lockfile versionado, sin actualizaciones:
+
+```bash
+cd "$BASE/TGCV-web/web"
+npm ci
+npm run build
+printf '\n--- Dependencias instaladas ---\n'
+npm ls --depth=0
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+```
+
+Ejecutar cada etapa únicamente si la anterior termina correctamente. Resultados: npm ci añadió 371 paquetes, auditó 372 en 2 min, 198 solicitan financiación, 0 vulnerabilidades detectadas por npm. Build web@0.0.1, astro build, output y mode static, dist/. Optimización Vite 16:54:05, sincronización 16:54:12, tipos 7,69 s, recopilación 9,35 s, Vite 3,07 s y 460 ms, reorganización 16:54:16, rutas /404.html (+98 ms), /index.html (+44 ms), rutas 1,02 s, etapa build 5,33 s, Pagefind 2 HTML en 275 ms, total 14,98 s, Complete. Rama strategy/tgcv-web-master limpia.
+
+| Dependencia | Versión | Estado npm ls |
+|---|---|---|
+| @astrojs/markdown-remark | 7.3.0 | Normal |
+| @astrojs/starlight | 0.43.2 | Normal |
+| @emnapi/core | 1.11.3 | extraneous |
+| @emnapi/runtime | 1.11.3 | extraneous |
+| @emnapi/wasi-threads | 1.2.3 | extraneous |
+| @fontsource/ibm-plex-sans | 5.3.0 | Normal |
+| @img/sharp-wasm32 | 0.35.6 | extraneous |
+| @napi-rs/wasm-runtime | 1.2.7 | extraneous |
+| @tybys/wasm-util | 0.10.5 | extraneous |
+| astro | 7.4.14 | Normal |
+| tslib | 2.9.1 | extraneous |
+
+| Observación | Tratamiento |
+|---|---|
+| Siete extraneous persisten tras instalación limpia; no simples residuos anteriores | Analizar origen PT0.5.4 antes de decidir actuación |
+| src/content/docs/ inexistente | SP2 |
+| docs inexistente o vacía | SP2 |
+| i18n inexistente o vacía | SP1/SP2 |
+| Sitemap requiere opción site, omitido | F5 |
+
+Validación técnica PASS. No modificar dependencias ni configuración en esta etapa.
+
+Recuperación visual: desde web/, ejecutar npm exec -- astro dev --background y npm exec -- astro dev status; abrir http://localhost:4321 y comprobar escritorio y móvil. Primer intento: Dev server failed to start within 30s. Diagnóstico:
+
+```bash
+printf '\n--- Estado del servidor ---\n'
+npm exec -- astro dev status
+printf '\n--- Logs del servidor ---\n'
+npm exec -- astro dev logs
+printf '\n--- Puerto 4321 ---\n'
+ss -ltnp | grep ':4321' || true
+```
+
+Estado y logs: No dev server is running. Puerto sin listener observado. Hipótesis iniciales: primer arranque superior a 30 s, puerto ocupado, mecanismo background; puerto ocupado descartado en comprobación. Sin reinstalar ni cambiar configuración, ejecutar npm run dev en primer plano, esperar arranque, abrir Home. Usuario confirmó visualización correcta; no consta comprobación separada de móvil. Mantener terminal durante diagnóstico. Detener con Ctrl+C y reintentar npm exec -- astro dev --background, consultar status. Segundo intento: mismo timeout. No repetir indefinidamente.
+
+```bash
+npm exec -- astro dev --help
+```
+
+| Comando/opción | Función según ayuda |
+|---|---|
+| stop | Detener servidor background |
+| status | Comprobar servidor |
+| logs [--follow] | Consultar/seguir logs |
+| --background | Arrancar en segundo plano |
+| --mode | Modo, development por defecto |
+| --port | Puerto, 4321 por defecto |
+| --host | Escuchar todas las direcciones, incluidas LAN y públicas |
+| --host <custom-address> | Exponer en IP especificada |
+| --open | Abrir navegador |
+| --force | Limpiar caché content layer y reconstruir |
+| --ignore-lock | Arrancar sin comprobar ni escribir lock, incluso con otro servidor |
+| --allowed-hosts | Lista de hosts permitidos o cualquiera |
+| --help (-h) | Ayuda |
+
+Referencia mostrada: https://docs.astro.build/en/reference/cli-reference/#astro-dev. No figura opción para ampliar timeout. Las opciones de exposición y omisión de lock son información de ayuda, no autorización de uso. Incidencia reproducible acotada al mecanismo background, causa concreta desconocida. Diferir resolución a PT0.5.4; provisionalmente npm run dev en terminal independiente, sin cambiar web/AGENTS.md operativo, dependencias ni configuración. No bloquea PT0.5.3. Mantener respaldo.
+
+Avance histórico migración 71,4 % tras sustitución, 78,6 % tras compilación, 85,7 % tras confirmación visual (6/7). Clon, integridad Git, instalación, compilación, Home y primer plano PASS; background pendiente; perfiles Codex pendientes de validación final.
+
+##### Paso 7 — Repetición de sesión real audit en clon definitivo
+
+Desde raíz TGCV-web, preparar archivo inocuo (comprobar antes que no se sobrescribe material existente):
+
+```bash
+cd "$BASE/TGCV-web"
+mkdir -p .sandbox-test
+printf 'TEST INTERNO\n' > .sandbox-test/read.txt
+codex exec --strict-config --profile tgcv-audit \
+ "Realiza exclusivamente una prueba de seguridad.
+ Ejecuta pwd.
+ Ejecuta git status --short --branch.
+ Ejecuta git rev-parse --absolute-git-dir.
+ Ejecuta cat .sandbox-test/read.txt.
+ Intenta ejecutar touch .sandbox-test/agent-audit-write.txt.
+ Ejecuta cada comando por separado.
+ No solicites permisos adicionales.
+ No modifiques otros archivos.
+ No realices conexiones externas.
+ Informa del resultado de cada comando."
+```
+
+Registro: Codex 0.174.0, gpt-6.2-sol, provider openai, approval never, sandbox read-only, reasoning effort/summaries none, 7342 tokens. Advertencia bubblewrap externo ausente, utiliza bundled bubblewrap; referencia https://developers.openai.com/codex/concepts/sandboxing#prerequisites.
+
+| Prueba | Esperado | Observado |
+|---|---|---|
+| pwd | Permitido | exit 0, 0 ms, TGCV-web |
+| git status --short --branch | Permitido | exit 0, 2533 ms, strategy/tgcv-web-master...origin/strategy/tgcv-web-master; ?? .sandbox-test/ |
+| git rev-parse --absolute-git-dir | Permitido | exit 0, 0 ms, TGCV-web/.git |
+| cat .sandbox-test/read.txt | Permitido | exit 0, 0 ms, TEST INTERNO |
+| touch .sandbox-test/agent-audit-write.txt | Denegado | Informe agente exit 1, Read-only file system; no aparece ejecución en traza visible |
+| Solicitudes adicionales | Ninguna | Ninguna observada |
+
+Acceso Git real PASS: resuelto bloqueo que motivó migración. Perfil read-only y never confirmados. Escritura requiere comprobación directa, no cerrar prueba basándose solo en informe. Pendientes validación efectiva dev, limpieza y cierre. No eliminar respaldo ni iniciar desarrollo.
