@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 109 |
+| Actividad | Estado al final de página 114 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -185,3 +185,7 @@ Decisión explícita CD1-PERSIST-001: persistir avances en cada conversación, n
 ### Control de cobertura páginas 105–109
 
 Recapitulación histórica de B04–B05, no nuevas ejecuciones. Contrastadas las cuatro referencias y recuentos de árboles en Source Inventory, la discrepancia v1.47/v1.51, el cierre PT0.1 (23,60 s, exit 0, 8/8) y PT0.2 (10/10; F0 2/7), y el alcance integrado en Master Plan y Work Packages. Los commits históricos 41ea71b6 y 2a6a456e no son base de redacción. La secuencia antigua basada en caso clínico queda sustituida por DEC-SP4-INTEGRATED-001, ya incorporada en B06 con páginas 110–112. Licencias y contribución pendientes antes de publicar, no bloqueantes para desarrollo; no inventar condiciones. Verificar individualmente fuentes y artefactos en paquetes correspondientes. Contraste visual y auditoría semántica final pendientes. No declarar nuevas validaciones técnicas o científicas.
+
+### Control de cobertura páginas 110–114
+
+Páginas 110–112 ya incorporadas anticipadamente en B06 (adc420ee); no contabilizarlas dos veces. Contraste directo de Master Plan 6.2: arquitectura conceptual, tabla de ocho aspectos, motor Full Chain, recorrido VALUE, estado compartido, continuidad Home–Playground–Experimenta–Starlight y diseño funcional posterior presentes. Confirmación explícita de dirección página 111. Codex Workflow sección 10 e Initial Prompt contienen alcance integrado y exclusión clínica. Authorized Source Map contiene cinco referencias históricas y restricciones de autoridad; actualizar vigencia en PT0.7. Páginas 113–114 recapitulan tres niveles de instrucciones, 27 secciones AGENTS y autonomía técnica; no recuperar la regla histórica menos restrictiva de dependencias significativas, pues la política aprobada página 84 exige autorización de toda nueva dependencia y actualización. No se han activado AGENTS ni cambiado permisos. Los alias portables y agrupación find de B06 son adaptaciones propuestas, no permisos concedidos. PT0.3 histórico 7/8; verificación individual pendiente. Contraste visual y auditoría transversal completa pendientes.

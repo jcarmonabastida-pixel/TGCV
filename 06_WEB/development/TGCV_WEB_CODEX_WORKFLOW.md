@@ -538,7 +538,7 @@ Do not present the prototype as a validated implementation of the canonical scie
 
 Build one integrated demonstrator, not two independent applications. Full Chain provides the transformation engine for the modeled system, construction of the accessible transformation space, exploration and selection of trajectories, and the remaining TGCV chain operations.
 
-Structure the single guided user journey according to the phases of the VALUE methodological framework. Provide the interactions required by those phases, including context and purpose, value criteria, evaluation of alternatives and decision support. Value Explorer denotes interaction capabilities within this demonstrator, not a second engine or application. Do not assume an existing implementation.
+Structure the single guided user journey according to the phases of the VALUE methodological framework. Make the TGCV engine capabilities available at the appropriate points in that journey; users must not experience a transition between separate Full Chain and Value Explorer applications. Provide the interactions required by those phases, including context and purpose, value criteria, evaluation of alternatives and decision support. Value Explorer denotes interaction capabilities within this demonstrator, not a second engine or application. Do not assume an existing implementation.
 
 Use canonical TGCV and VALUE sources. Exclude the fictional clinic case as a source of functional requirements.
 

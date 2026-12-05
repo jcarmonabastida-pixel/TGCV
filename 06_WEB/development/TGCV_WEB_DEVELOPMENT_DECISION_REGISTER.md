@@ -2,7 +2,7 @@
 
 ## DEC-SP4-INTEGRATED-001 — Demostrador integrado TGCV
 
-**Estado:** aprobada y confirmada por la dirección. **Fuente:** Plan maestro TGCV, páginas 110–112. Prevalece sobre cualquier formulación anterior que proponga dos aplicaciones o derive requisitos del caso clínico.
+**Estado:** aprobada y confirmada por la dirección. **Fuente:** Plan maestro TGCV, páginas 110–112. Confirmación explícita en página 111: la concepción es coherente con la Home; la correspondencia entre fases VALUE y operaciones TGCV se resolverá mediante diseño funcional específico posterior. La experiencia integrada de transformación y construcción de valor constituye el alcance aprobado, no una especificación técnica definitiva. Prevalece sobre cualquier formulación anterior que proponga dos aplicaciones o derive requisitos del caso clínico.
 
 El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
 
