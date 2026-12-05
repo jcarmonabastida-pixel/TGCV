@@ -199,4 +199,35 @@ Aplicar íntegramente Technical Baseline 7.3: diagnóstico doctor y WSL, creaci�
 | PT0.5.4.4 | Definir comandos habituales de desarrollo |
 | PT0.5.4.5 | Validar y cerrar entorno operativo |
 
-Iniciar .1 mediante inspección de solo lectura de implementación instalada, localizar timeout, proceso hijo, lock y logs según Technical Baseline 7.4.1; no modificar código de dependencias ni ampliar timeout artificialmente. Entregable: solución operativa estable y reproducible, causa y limitaciones documentadas. Estado: .1 resuelto operativamente, acta PASS en Technical Baseline 7.4.1; causa raíz no demostrada. Implementar posteriormente scripts dev:bg/status/logs/stop sin modificar Astro. .2 cerrada: aplicar npm explain y contraste lockfile de Technical Baseline 7.4.2; siete opcionales coincidentes, conservar paquetes y lockfile. .3 cerrada: política aprobada página 84, aplicar íntegramente Technical Baseline 7.4.3 y web/AGENTS.md sección 12. .4 en curso: catálogo completo Technical Baseline 7.4.4, aprobación pendiente; implementar scripts solo en paquetes autorizados, seleccionar herramientas PT0.5.5, preservar equivalencia Full Chain y distinguir validación científica. .5 pendiente. PT0.5.4 60 % calculado.
+Iniciar .1 mediante inspección de solo lectura de implementación instalada, localizar timeout, proceso hijo, lock y logs según Technical Baseline 7.4.1; no modificar código de dependencias ni ampliar timeout artificialmente. Entregable: solución operativa estable y reproducible, causa y limitaciones documentadas. Estado: .1 resuelto operativamente, acta PASS en Technical Baseline 7.4.1; causa raíz no demostrada. Implementar posteriormente scripts dev:bg/status/logs/stop sin modificar Astro. .2 cerrada: aplicar npm explain y contraste lockfile de Technical Baseline 7.4.2; siete opcionales coincidentes, conservar paquetes y lockfile. .3 cerrada: política aprobada página 84, aplicar íntegramente Technical Baseline 7.4.3 y web/AGENTS.md sección 12. .4 cerrado: catálogo aprobado página 85, implementar scripts solo en paquetes autorizados, seleccionar herramientas PT0.5.5, preservar equivalencia Full Chain y distinguir validación científica. .5 cerrado: ejecutar comprobaciones Technical Baseline 7.4.5 sin reinstalar ni iniciar Codex; acta PASS. PT0.5.4 100 %.
+
+### PT0.5-CD1 — Consolidación documental intermedia
+
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
+
+| Paso | Actividad | Entregable |
+|---|---|---|
+| CD1.1 | Verificar GitHub | Referencia remota y coincidencia local verificadas |
+| CD1.2 | Crear rama específica | web/f0-documentation-consolidation desde strategy/tgcv-web-master |
+| CD1.3 | Persistir plan y documentos | Documentos completos, autocontenidos, versionados |
+| CD1.4 | Incorporar AGENTS y reconciliar maestros | Instrucciones activas y maestros afectados; integración editorial en su rama independiente |
+| CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
+| CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
+
+Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
+
+### PT0.5.5 — Herramientas de pruebas y calidad
+
+Infraestructura compartida, ligera y compatible con Astro para páginas estáticas, integración editorial, dosieres científicos y componentes interactivos.
+
+| Herramienta | Finalidad | Incorporación propuesta |
+|---|---|---|
+| Astro Check | Validación componentes Astro | PT0.5.5 |
+| TypeScript | Comprobación tipos | PT0.5.5 |
+| ESLint | Calidad código | PT0.5.5 |
+| Prettier | Formato consistente | PT0.5.5 |
+| Vitest | Unitarias y lógica funcional | PT0.5.5 |
+| Playwright | Funcionales navegador | PT0.5.6 |
+| axe-core | Accesibilidad automatizada | PT0.5.6 |
+
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido por CD1.

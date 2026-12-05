@@ -64,3 +64,24 @@ Estado: aprobada explícitamente por dirección, página 84. Identificador docum
 Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro del alcance autorizado y proponer mejoras. No puede ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalar nuevas dependencias ni cambiar versiones de Astro, Starlight u otras dependencias. La autorización de desarrollo no implica autorización de red ni de cambios tecnológicos.
 
 Conservar las siete dependencias opcionales extraneous y package-lock.json conforme al dictamen de PT0.5.4.2. Aplicar en Technical Baseline 7.4.3 y web/AGENTS.md sección 12; activación de instrucciones operativas en consolidación autorizada.
+
+## DEC-DEV-COMMANDS-001 — Catálogo de comandos
+
+Aprobado página 85. Catálogo completo en Technical Baseline 7.4.4; distinguir comandos de ejecución inmediata y referencia. Scripts pendientes de implementación.
+
+## DEC-DEV-CD1-001 — Persistencia incremental
+
+Aprobada página 88. ### PT0.5-CD1 — Consolidación documental intermedia
+
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
+
+| Paso | Actividad | Entregable |
+|---|---|---|
+| CD1.1 | Verificar GitHub | Referencia remota y coincidencia local verificadas |
+| CD1.2 | Crear rama específica | web/f0-documentation-consolidation desde strategy/tgcv-web-master |
+| CD1.3 | Persistir plan y documentos | Documentos completos, autocontenidos, versionados |
+| CD1.4 | Incorporar AGENTS y reconciliar maestros | Instrucciones activas y maestros afectados; integración editorial en su rama independiente |
+| CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
+| CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
+
+Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.

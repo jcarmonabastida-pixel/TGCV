@@ -304,3 +304,34 @@ La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a
 ## 12. Base de desarrollo
 
 Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno local WSL y revisión http://localhost:4321. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
+
+### PT0.5-CD1 — Consolidación documental intermedia
+
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
+
+| Paso | Actividad | Entregable |
+|---|---|---|
+| CD1.1 | Verificar GitHub | Referencia remota y coincidencia local verificadas |
+| CD1.2 | Crear rama específica | web/f0-documentation-consolidation desde strategy/tgcv-web-master |
+| CD1.3 | Persistir plan y documentos | Documentos completos, autocontenidos, versionados |
+| CD1.4 | Incorporar AGENTS y reconciliar maestros | Instrucciones activas y maestros afectados; integración editorial en su rama independiente |
+| CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
+| CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
+
+Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
+
+### PT0.5.5 — Herramientas de pruebas y calidad
+
+Infraestructura compartida, ligera y compatible con Astro para páginas estáticas, integración editorial, dosieres científicos y componentes interactivos.
+
+| Herramienta | Finalidad | Incorporación propuesta |
+|---|---|---|
+| Astro Check | Validación componentes Astro | PT0.5.5 |
+| TypeScript | Comprobación tipos | PT0.5.5 |
+| ESLint | Calidad código | PT0.5.5 |
+| Prettier | Formato consistente | PT0.5.5 |
+| Vitest | Unitarias y lógica funcional | PT0.5.5 |
+| Playwright | Funcionales navegador | PT0.5.6 |
+| axe-core | Accesibilidad automatizada | PT0.5.6 |
+
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido por CD1.

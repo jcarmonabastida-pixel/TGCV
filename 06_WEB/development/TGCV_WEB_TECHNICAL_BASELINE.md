@@ -1355,7 +1355,7 @@ Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar ins
 
 #### 7.4.4 Catálogo de comandos habituales
 
-Interfaz homogénea para los cuatro subproyectos. Catálogo presentado, aprobación pendiente al final de página 84. Los comandos son referencia, no orden de ejecución inmediata.
+Interfaz homogénea para los cuatro subproyectos. Catálogo aprobado expresamente en página 85; PT0.5.4.4 cerrado. Los scripts previstos siguen sin implementar. Los comandos son referencia, no orden de ejecución inmediata.
 
 | Comando | Función | Estado |
 |---|---|---|
@@ -1399,7 +1399,7 @@ codex --strict-config --profile tgcv-dev
 codex exec --strict-config --profile tgcv-audit "Instrucciones del paquete de trabajo"
 ```
 
-Consolidación GitHub diferenciada y supervisada, sin credenciales permanentes dentro de perfiles. Inicio interactivo aún no verificado separadamente en este punto.
+Consolidación GitHub diferenciada y supervisada, sin credenciales permanentes dentro de perfiles. Inicio interactivo audit observado en página 85 al ejecutar accidentalmente el comando informativo; se abrió la interfaz, sin tarea. Salir con /exit o Ctrl+C dos veces. No equivale a una nueva prueba completa de permisos; inicio interactivo dev no observado. Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia.
 
 | Comando Git | Finalidad |
 |---|---|
@@ -1413,4 +1413,64 @@ Consolidación GitHub diferenciada y supervisada, sin credenciales permanentes d
 | git fetch origin | Actualizar referencias |
 | git pull --ff-only | Sincronizar sin fusiones implícitas |
 
-Fetch y pull fuera del sandbox bajo supervisión; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. PT0.5.4.3 cerrado; tres de cinco actividades (60 % calculado); .4 en curso.
+Fetch y pull fuera del sandbox bajo supervisión; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. PT0.5.4.4 cerrado; cuatro de cinco actividades (80 %).
+
+#### 7.4.5 Validación final
+
+Comando histórico para ejecutar en WSL (ruta parametrizada; no orden de ejecución actual):
+
+```bash
+cd "$BASE/TGCV-web"
+printf '\n--- Estado Git ---\n'
+git status --short --branch
+printf '\n--- Commit actual ---\n'
+git rev-parse HEAD
+printf '\n--- Sincronización con referencia remota ---\n'
+git rev-list --left-right --count HEAD...@{upstream}
+printf '\n--- Cambios pendientes ---\n'
+git diff --stat
+git diff --cached --stat
+printf '\n--- Versiones del entorno ---\n'
+node --version
+npm --version
+codex --version
+cd web
+printf '\n--- Estado de Astro ---\n'
+npm exec -- astro dev status
+printf '\n--- Compilación final ---\n'
+npm run build
+```
+
+No reinstalar dependencias ni iniciar Codex para esta comprobación.
+
+| Criterio | Esperado | Observado | Estado |
+|---|---|---|---|
+| Rama | strategy/tgcv-web-master | strategy/tgcv-web-master...origin/strategy/tgcv-web-master | PASS |
+| Commit | ff23f832e | ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 | PASS |
+| Árbol antes de compilar | Limpio | Sin cambios staged ni unstaged | PASS |
+| Divergencia upstream local | 0/0 | 0/0 | PASS |
+| Node | 22.23.5 | v22.23.5 | PASS |
+| npm | 10.9.9 | 10.9.9 | PASS |
+| Codex | 0.174.0 | codex-cli 0.174.0 | PASS |
+| Astro | Detenido | No dev server is running | PASS |
+| Build | Correcto | 9,83 s, Complete | PASS |
+| Páginas | Generadas | /404.html y /index.html | PASS |
+| Pagefind | Correcto | 2 HTML, 238 ms | PASS |
+
+Registro build web@0.0.1: sincronización 17:36:59–17:37:00; tipos 3,58 s; output/mode static, web/dist/; recopilación 4,88 s; Vite 2,52 s y 337 ms; reorganización; rutas 404 +102 ms, index +50 ms, rutas 790 ms; etapa build 4,36 s; Pagefind 238 ms; total 9,83 s. Advertencias: base src/content/docs inexistente y colección docs vacía/inexistente (SP2), i18n vacía/inexistente (bilingüismo SP1/SP2), sitemap omitido por falta de site (F5). Ninguna bloqueante. No se verificó estado Git posterior al build en la salida mostrada. PT0.5.4 cerrado 100 %, PT0.5 4/8 = 50 %. Pendientes scripts aprobados, AGENTS operativo y consolidación; causa raíz background desconocida, alternativa validada.
+
+### PT0.5.5 — Herramientas de pruebas y calidad
+
+Infraestructura compartida, ligera y compatible con Astro para páginas estáticas, integración editorial, dosieres científicos y componentes interactivos.
+
+| Herramienta | Finalidad | Incorporación propuesta |
+|---|---|---|
+| Astro Check | Validación componentes Astro | PT0.5.5 |
+| TypeScript | Comprobación tipos | PT0.5.5 |
+| ESLint | Calidad código | PT0.5.5 |
+| Prettier | Formato consistente | PT0.5.5 |
+| Vitest | Unitarias y lógica funcional | PT0.5.5 |
+| Playwright | Funcionales navegador | PT0.5.6 |
+| axe-core | Accesibilidad automatizada | PT0.5.6 |
+
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido por CD1.

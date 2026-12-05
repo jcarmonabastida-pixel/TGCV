@@ -98,13 +98,14 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 84 |
+| Actividad | Estado al final de página 89 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
 | PT0.5.3 | Cerrado, 100 % |
-| PT0.5.4 | En curso, 3/5 cerradas (60 % calculado) | 
-| PT0.5.5–PT0.5.8 | Pendientes, 0 % |
+| PT0.5.4 | Cerrado, 100 % | 
+| PT0.5.5 | Propuesta inicial, suspendida por CD1 |
+| PT0.5.6–PT0.5.8 | Pendientes |
 
 PT0.5.1: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node v22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2. Rama strategy/tgcv-web-master limpia, HEAD ff23f832e coincidente con referencia remota local. Siete extraneous pendientes de análisis; scripts de calidad pendientes de PT0.5.5.
 
@@ -136,4 +137,21 @@ Avance histórico: 65 % tras doctor y diagnóstico WSL al 90 %; 66,7 % tras pwd 
 
 Cinco actividades: resolver background, analizar extraneous, política dependencias, catálogo comandos, validar/cerrar. PT0.5.4.1 resuelto operativamente: rg inicial sin resultados, rg --no-ignore localiza server.js 150–166, SIGTERM, eliminación lock y exit 1 tras timeout. Inspección líneas 1–180 solicitada; mecanismo hijo independiente y espera lock PID identificado, causa raíz pendiente. Consultar Technical Baseline 7.4.1. No modificar dependencias ni configuración.
 
-Pruebas .1: log vacío y lock ausente tras fallo; ejecución directa con ASTRO_DEV_BACKGROUND=1 ready 18,322 s, lock/status/PID52384 coinciden; lanzador Node directo también timeout. nohup PASS PID52917, ready 22,693 s, localhost, HTTP200, status/logs/stop PASS, puerto libre, Exit143 esperado. Causa raíz no demostrada. Scripts dev:bg/status/logs/stop pendientes de implementación. .2 cerrada: npm explain completo y lockfile 7/7 opcionales, versiones coincidentes, linux x64; conservar paquetes y lockfile, causa extraneous desconocida. Avance 40 %. .3 política aprobada explícitamente página 84, cerrada 100 %. .4 catálogo presentado (desarrollo, calidad, SP, Codex y Git), aprobación pendiente; scripts no implementados y herramientas PT0.5.5 pendientes. Tres de cinco actividades cerradas, 60 % calculado.
+Pruebas .1: log vacío y lock ausente tras fallo; ejecución directa con ASTRO_DEV_BACKGROUND=1 ready 18,322 s, lock/status/PID52384 coinciden; lanzador Node directo también timeout. nohup PASS PID52917, ready 22,693 s, localhost, HTTP200, status/logs/stop PASS, puerto libre, Exit143 esperado. Causa raíz no demostrada. Scripts dev:bg/status/logs/stop pendientes de implementación. .2 cerrada: npm explain completo y lockfile 7/7 opcionales, versiones coincidentes, linux x64; conservar paquetes y lockfile, causa extraneous desconocida. Avance 40 %. .3 política aprobada explícitamente página 84, cerrada 100 %. .4 catálogo aprobado página 85; apertura accidental de TUI audit por comando informativo, sin tarea; distinguir comandos de ejecución y referencia. .5 validación final PASS, build 9,83 s, 2 páginas, Pagefind 238 ms, versiones y Git coincidentes, servidor detenido. PT0.5.4 cerrado 100 %, PT0.5 4/8 = 50 %. Avances históricos estimados página 85: PT0.5.4 60 %, PT0.5 45 %, F0 65 %, no equivalentes a paquetes cerrados. Scripts pendientes.
+
+### PT0.5-CD1 — Seguimiento
+
+Histórico del PDF: CD1.1 PASS, referencia remota ff23f832e coincidente local; CD1.2 PASS, rama específica creada desde esa referencia, 2/6 (33 %); CD1.3 primer intento commit 5fd445794, ocho documentos, 0 archivos implementación, existencia verificada, 3/6 (50 %) declarado inicialmente. Página 89 identifica insuficiencia sustancial y reabre de hecho CD1.3: Initial Prompt 757 bytes y siete documentos demasiado resumidos. No considerar ese intento aceptado ni reutilizarlo como base de construcción actual.
+
+| Documento | Deficiencia histórica que debe cubrir la auditoría final |
+|---|---|
+| Master Plan | Paquetes, secuencia, dependencias, entregables, aceptación |
+| Source Inventory | Rutas concretas, activos, fuentes verificadas y candidatas |
+| Authorized Source Map | Jerarquía, discrepancias, utilización por SP |
+| Codex Workflow | Ciclo completo, autonomía, autorizaciones, ramas y consolidación |
+| Technical Baseline | Procedimientos reproducibles, pruebas, seguridad |
+| Initial Prompt | Contexto, misión, arquitectura, restricciones, fuentes, entregables y criterios |
+| Development Progress | Paquetes, decisiones, incidencias y resoluciones |
+| Evidence Artifact Register | Inventario individualizado de artefactos localizados |
+
+Estado actual de construcción limpia: CD1.3 en curso, no cerrado; CD1.4–6 pendientes. La identificación del caso clínico Value Explorer citada como pendiente histórica queda anulada por DEC-SP4-INTEGRATED-001. Verificación individual de artefactos, implementación de comandos y aprobación de herramientas siguen pendientes. No modificar main, rama maestra web, Core ni capítulos durante CD1.3. PT0.5.5 suspendido hasta consolidación.
