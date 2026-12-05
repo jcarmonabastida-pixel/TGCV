@@ -13,3 +13,6 @@ Lanzador nativo background falla a 30s con npm y Node directo; ejecución direct
 
 ## Pendientes
 Contrastar íntegramente páginas restantes, reconstruir los doce documentos de desarrollo, ambos AGENTS y maestros afectados. Este registro conserva avances parciales; no acredita cierre CD1. PT0.5.5 suspendido.
+
+## Reinicio secuencial de cobertura — decisión del responsable
+Revisar PDF desde página 1 en orden, sin acreditar cobertura por extracciones anteriores. Persistir cada bloque en la misma conversación. B01 páginas 1–4: texto recuperado y requisitos incorporados a Development Master Plan, Codex Workflow e Initial Prompt; incluyen cuatro subproyectos, alcance de páginas y contenidos, cautelas exactas Full Chain/Value Explorer, arquitectura única, responsabilidades, ramas propuestas y ciclo de nueve pasos. Reconciliación posterior pendiente. Página 4 termina iniciando estructura documental; continuar página 5. Cobertura secuencial 4/91 páginas; no equivale a completitud de documentos. Revisar elementos gráficos y contraste final antes de certificar integridad.
