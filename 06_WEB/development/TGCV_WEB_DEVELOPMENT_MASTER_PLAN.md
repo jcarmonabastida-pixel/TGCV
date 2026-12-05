@@ -311,7 +311,25 @@ Windows — navegador y revisión visual
 
 PT0.3 delimita ubicaciones y autoridad; SP3 realiza el inventario material dirigido por la matriz, sin calcular hashes masivamente ni descomprimir paquetes indiscriminadamente durante preparación. No conceder acceso al perfil personal completo. Las copias históricas y distribuciones locales no sustituyen fuentes canónicas: contrastar referencias Git, contratos, pruebas, procedencia e integridad antes de reutilizar. Stratus es una referencia técnica opcional para herramientas de calidad, no una plantilla sustitutiva ni fuente de diseño, licencias o contribución de TGCV. No importar automáticamente sus dependencias. Consultar Local Sources Configuration Guide para ubicaciones y política de acceso; su identificación no concede permisos efectivos. AGENTS.md establece reglas de comportamiento, no aislamiento técnico: verificar permisos reales conforme a Technical Baseline antes de autorizar acceso.
 
-### 7.2 Responsabilidades y autonomía
+### 7.2 Seguridad y perfiles de ejecución
+
+El repositorio remoto TGCV es público y la cuenta humana comprobada dispone de permisos ADMIN. Separar autorización de desarrollo, autorización de escritura remota y autorización de despliegue: subir contenido a una rama pública puede hacerlo accesible aun sin desplegar la web. No trasladar credenciales administrativas al agente.
+
+| Control | tgcv-audit | tgcv-dev |
+|---|---|---|
+| Lectura del proyecto | Permitida | Permitida |
+| Escritura del proyecto | Denegada | Controlada |
+| Fuentes históricas | Inicialmente fuera del aislamiento autorizado; habilitación selectiva de lectura posterior | Igual |
+| Escritura histórica | Denegada | Denegada |
+| Red de comandos | Deshabilitada | Deshabilitada |
+| Búsqueda web | Deshabilitada | Deshabilitada |
+| Política de aprobación | never | on-request (interactiva; no asumir ampliaciones en exec) |
+| Credenciales SSH y gh | Denegadas | Denegadas |
+| Acceso ilimitado y publicación | No autorizados | No autorizados |
+
+Consolidación Git supervisada separadamente. No utilizar danger-full-access, aprobación automática ni --add-dir para fuentes históricas, pues añade escritura. Configuraciones locales fuera de Git, permisos 600 y comprobación estricta. Verificar lectura, escritura, visibilidad externa, red y ejecución real del agente antes de utilizar perfiles; repetir comprobaciones al ampliar fuentes. La conexión del propio agente a OpenAI es distinta de la red de comandos aislados. Las once comprobaciones directas del sandbox fueron satisfactorias, incluida la conexión concreta a GitHub bloqueada en ambos perfiles; no constituyen una prueba exhaustiva de aislamiento de red. La primera sesión audit reveló la dependencia Git externa del worktree, no un fallo de autenticación. La migración a clon completo independiente preserva historial y referencias remotas, evita ampliar permisos a metadatos compartidos y conserva la ubicación del proyecto. No intervenir en otros worktrees ni registros prunable. Consultar Technical Baseline §7.3 para configuración, pruebas y migración completas.
+
+### 7.3 Responsabilidades y autonomía
 
 Codex dispone de autonomía técnica dentro de cada paquete autorizado, pero no puede modificar unilateralmente decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
 
@@ -422,7 +440,7 @@ Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documenta
 | PT0.5.7 | Controles de integración editorial |
 | PT0.5.8 | Flujo Git y consolidación |
 
-Avanzar por orden, sin instalar herramientas innecesarias. Aplicar los dos perfiles técnicos verificados (auditoría y desarrollo) y consolidación supervisada, según las decisiones posteriores de PT0.5.3; no habilitar acceso ilimitado. Las fuentes externas requieren habilitación selectiva. Consultar Technical Baseline para configuración y pruebas efectivas, Work Packages para entregables y Development Progress para estado.
+Avanzar por orden, sin instalar herramientas innecesarias. PT0.5.1 y PT0.5.2 establecieron la línea base y autenticaciones independientes: Codex mediante cuenta ChatGPT sin necesidad de clave API, GitHub CLI mediante SSH conservando la clave existente. Versiones históricas verificadas: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node 22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2, Codex CLI 0.174.0, gh 2.45.0, rg 14.1.0 y jq 1.7. No son una orden de actualización o reinstalación. Los procedimientos de autenticación alternativos y los comandos fallidos descartados se documentan en Technical Baseline §7.1–7.3. Aplicar los dos perfiles técnicos verificados (auditoría y desarrollo) y consolidación supervisada, según las decisiones posteriores de PT0.5.3; no habilitar acceso ilimitado. Las fuentes externas requieren habilitación selectiva. Consultar Technical Baseline para configuración y pruebas efectivas, Work Packages para entregables y Development Progress para estado.
 
 ### PT0.5-CD1 — Consolidación documental intermedia
 
