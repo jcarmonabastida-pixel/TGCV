@@ -98,7 +98,7 @@ Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estim
 
 Integración editorial aprobada; Learning Master Architecture pendiente de actualización en su rama editorial en PT0.7.
 
-| Actividad | Estado al final de página 119 |
+| Actividad | Estado al final de página 124 |
 |---|---|
 | PT0.5.1 | Cerrada, 100 % |
 | PT0.5.2 | Cerrada, 100 % |
@@ -193,3 +193,7 @@ Páginas 110–112 ya incorporadas anticipadamente en B06 (adc420ee); no contabi
 ### Control de cobertura páginas 115–119
 
 Recapitulación histórica B07–B09. Contrastados en Master Plan los trece repartos de responsabilidad, siete principios, cinco paquetes SP2-IE y siete pasos de sincronización; incorporado diagrama textual de arquitectura editorial de página 116. Initial Prompt contiene independencia editorial y seis apartados en español. Codex Workflow mantiene independencia editorial en inglés; corregida regla residual raíz sección 7 sobre dependencias significativas para aplicar autorización de toda nueva dependencia o actualización (política posterior aprobada). Propagación a Learning Master Architecture pendiente en rama editorial; tecnología de sincronización pendiente de auditoría PoC. Los cuatro perfiles conceptuales de página 117 son históricos, sustituidos por dos perfiles técnicos y consolidación supervisada. Technical Baseline conserva versiones y procedimientos de autenticación; GitHub CLI pendiente en página 44, resuelto posteriormente. Siete extraneous preservados tras comprobación posterior. No repetir instalaciones ni autenticaciones. Los commits históricos 00aa4dca y 84cdeaf7 no son bases de redacción. Auditoría completa y contraste visual pendientes.
+
+### Fin de lectura secuencial — páginas 120–124
+
+124/124 páginas leídas textualmente; 25 bloques, sin doble cómputo de 110–112. Las últimas páginas documentan las omisiones del intento descartado, la exigencia de incorporar íntegramente sección 8 al Initial Prompt, seis entregables adicionales de auditoría editorial, revisión transversal y reinicio en limpio. Se ha comprobado el texto del Prompt actual: seis apartados completos en español e independencia editorial presentes; añadidos directamente los seis entregables explícitos de página 121 y corregida la regla residual de dependencias. Los commits históricos d3e9e9c0, 76579e77, dd2920f5, e076bfdd, b1f697ea y 6fa52be6 no se reutilizan como base. No ejecutar nuevamente las eliminaciones históricas. La instrucción vigente es construir documentos completos, autocontenidos y directamente utilizables, sin resúmenes ni anexos repetitivos. Lectura textual concluida, no aceptación documental. CD1.3 sigue abierto hasta auditoría y correcciones; CD1.4–6 pendientes. Doce documentos en elaboración, 0/15 unidades aceptadas por auditoría integral. Pendientes contraste visual de fuentes, cobertura semántica documento a documento, reconciliación de contradicciones, verificación transversal, AGENTS activos, maestros afectados y prueba de continuidad independiente. No iniciar PT0.5.5 ni integrar o publicar sin autorización.
