@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint vigente: PT0.5.6.4 cerrado y sincronizado localmente en a8b900376, árbol limpio, divergencia 0/0. PT0.5.6.5 autorizado, paso 1/7; siguiente configuración Playwright. PT0.5.6 4/8; PT0.5 5/8.
+- Checkpoint vigente: PT0.5.6.5 2/7 (28,6 %), configuración Playwright local revisada estáticamente; siguiente paso 3 separación de ámbitos. PT0.5.6 4/8; PT0.5 5/8. Commit técnico pendiente.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -912,3 +912,8 @@ Dirección aprueba arquitectura y secuencia PT0.5.6.5: tests/e2e y tests/a11y se
 ### PT0.5.6.5 — Comprobación previa a configuración (2026-12-06)
 
 Salida local: seis commits documentales sincronizados mediante fast-forward, HEAD 99c9b51f4, árbol limpio, divergencia 0/0. Astro con Starlight, TypeScript strict, Playwright 1.65.2, sin configuración Playwright previa. Puertos 4321 y 4322 sin escucha en la comprobación. Propuesta de implementación: servidor preview de build de producción en loopback 127.0.0.1:4322, sin reutilizar servidores existentes; pendiente creación y validación. Paso 1/7 cerrado; paso 2 en curso. Sin cambios técnicos todavía.
+
+
+### PT0.5.6.5 — Paso 2: configuración local (2026-12-06)
+
+Salida local confirma creación de playwright.config.ts, matriz 9 proyectos, parámetros aprobados y preview de producción loopback 4322, timeout 30/120 s, forbidOnly; ESLint y Prettier PASS. Solo archivo nuevo sin seguimiento. Paso 2 de configuración estática cerrado, 2/7 (28,6 %); siguiente separación Vitest/Playwright. Arranque efectivo, descubrimiento y regresión pendientes paso 6; sin commit técnico. Maestros actualizados y verificados: TECHNICAL_BASELINE 4291f08c3a9542c08b1b5efb1b1c4ba58a4c6cb4; WORK_PACKAGES 91da23907bc387138b7b12900b18088616c33fff; CODEX_WORKFLOW 47dfd34b90e350d91ffdf7c413aa130da54fb87f
