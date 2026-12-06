@@ -308,3 +308,8 @@ Reabierto PDF Plan maestro TGCV(2), pp. 23–31. Contrastados Source Inventory �
 ### Auditoría 02 — Contraste PT0.4 (parcial)
 
 PDF pp. 31–35 recuperado en sesión anterior; inspeccionados Work Packages PT0.4, Initial Prompt, AGENTS activos y borradores completos en Codex Workflow. Estructura 11/16 y ficha de diez campos presentes. AGENTS raíz no localizado (404); web/AGENTS conserva instrucciones iniciales Astro. Corregida tabla de autonomía para exigir aprobación previa de cualquier dependencia nueva o actualización, coherente con PT0.5.4.3; commit beb2cb32b366b65864f73498a829adfe75639de8 verificado. Pendiente contraste literal completo de secciones y ampliaciones posteriores contra PDF, preservación de enlaces de documentación Astro existentes, reconciliación de Prompt y AGENTS, y activación autorizada CD1.4. No se declara aceptación ni se modifican AGENTS activos. Estado histórico PT0.4 90 %.
+
+
+### Auditoría 02 — PT0.4: borrador AGENTS raíz
+
+Reabierto PDF pp. 31–32 y 37–38; recuperado íntegramente el bloque raíz de Codex Workflow. Contraste de las once secciones originales favorable: instrucciones originales conservadas, con sustitución de la condición de dependencias significativas por aprobación de cualquier nueva dependencia o actualización. Los cuatro párrafos de Editorial source independence de p. 38 se conservan literalmente. No se modifica el borrador. La procedencia de todas las ampliaciones posteriores de seguridad, Git y continuidad queda pendiente de contraste específico con sus decisiones fuente; no se declara aceptación integral. Siguiente: borrador web y preservación de instrucciones Astro existentes, reconciliación con Initial Prompt. AGENTS activos sin cambios.
