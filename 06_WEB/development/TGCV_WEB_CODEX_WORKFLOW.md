@@ -402,6 +402,7 @@ Support Spanish and English.
 - Preserve terminology consistently.
 - Maintain equivalent navigation and page relationships.
 - Set appropriate language metadata.
+- Complete and obtain acceptance of PT1.1.1 shared bilingual infrastructure, PT1.1.2 English Home and PT1.1.3 integrated ES/EN validation before starting PT1.2. Preserve the approved Spanish Home, reuse components and styles, reconcile English copy with current Home Experience, and verify both language routes, language switching, responsive layout, accessibility and absence of regressions. Implement and obtain acceptance of each subsequent page in both languages before starting the next. Do not invent unavailable destinations or treat local acceptance as publication authorization.
 
 Do not expose internal research identifiers unnecessarily in public-facing content.
 
