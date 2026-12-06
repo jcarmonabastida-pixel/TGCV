@@ -707,3 +707,8 @@ No versionar playwright-report/ ni test-results/. Ambos excluidos de Git, ESLint
 ### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
 
 Scripts locales configurados: npm run test:e2e (playwright test tests/e2e/) y npm run test:a11y (playwright test tests/a11y/). Mantener validate existente. No usar pass-with-no-tests ni pruebas artificiales para declarar PASS. Ejecución real pendiente.
+
+
+### PT0.5.6.5 — Control 6.3 y cierre de verificación (2026-12-06)
+
+Control 6.3: salida local Astro Preview 7.4.14 listo en 84 ms, loopback 4322, HTTP 200; Chromium 159.0.8154.6, Firefox 159.0 y WebKit 27.2 conectividad HTTP 200 3/3 PASS. Cierre y liberación de puerto PASS, diff --check PASS, cuatro archivos técnicos previstos. Paso 6 cerrado: regresión integrada 5/5, reconocimiento proyectos 9/9, conectividad 3/3. PT0.5.6.5 6/7 (85,7 %); siguiente consolidación técnica y documental previa autorización de commit/push. No acredita gestión automática del servidor por Playwright, ejecución de matriz, aislamiento efectivo con pruebas reales, aceptación funcional, visual ni accesibilidad. Estos controles quedan pendientes en actividades correspondientes.
