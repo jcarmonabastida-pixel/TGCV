@@ -19,6 +19,8 @@ Conectar cada expediente científico con sus artefactos originales independiente
 | Verificación | Localizado, verificado o pendiente |
 | Publicación | Autorizado, restringido o pendiente |
 
+Interpretar los estados sin confundir localización con verificación: localizado acredita una ubicación candidata; verificado exige comprobar procedencia, identidad, integridad y correspondencia con el expediente; pendiente identifica comprobaciones o carencias no resueltas. Si SHA-256 no está disponible, registrar explícitamente la carencia y las comprobaciones realizadas, sin inventar valores ni dar por acreditada la integridad. La autorización de publicación del artefacto no sustituye la autorización general de publicación de la web.
+
 ## 3. Registro operativo
 
 | Identificador | Afirmación científica | Manuscrito | Código | Artefacto | Almacenamiento | Localizador | Integridad | Verificación | Publicación |
@@ -35,7 +37,7 @@ Sin entradas verificadas individualmente en este punto. Incorporar registros dur
 5. Selección pública: determinar qué resultados y archivos pueden publicarse.
 6. Expediente Starlight: presentar resultados, límites y trazabilidad.
 
-No repetir experimentos cerrados. Si falta un artefacto, registrar limitación y estudiar recuperación antes de otra actuación. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad.
+No repetir experimentos cerrados. Si falta un artefacto, registrar limitación y estudiar recuperación antes de otra actuación. Comprobar disponibilidad y retención de artefactos Actions antes de afirmar que son recuperables. Consultar únicamente fuentes habilitadas conforme a Authorized Source Map y Local Sources Configuration Guide; la localización histórica no concede permisos efectivos. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad.
 
 ## 5. Reglas permanentes
 
