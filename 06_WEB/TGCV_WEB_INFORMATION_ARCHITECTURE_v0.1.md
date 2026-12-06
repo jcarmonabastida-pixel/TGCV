@@ -1,7 +1,7 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.4  
-**Date:** 2026-12-04  
+**Version:** 8.5  
+**Date:** 2026-12-06  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
 **Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.1  
 **Branch:** `strategy/tgcv-web-master`  
@@ -1527,3 +1527,10 @@ Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Exp
 ### Scientific evidence reconciliation — 2026-12-04
 
 The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+
+## Development sequencing — 2026-12-06
+
+DEC-SP1-BILINGUAL-001: complete shared bilingual infrastructure, English Home and integrated ES/EN acceptance (PT1.1.1–PT1.1.3) before PT1.2 Explore. Accept each subsequent page in both languages before starting the next. Preserve approved routes, navigation, identity and Hero CTA; do not invent unavailable destinations. Learning and evidence use Starlight within the single Astro project. Experiment presents the integrated Full Chain/VALUE demonstrator, not two independent applications; detailed functional design remains pending. Local acceptance does not authorize publication.
+
+### v8.5 — 2026-12-06
+- Records approved development decisions without rewriting historical sections or authorizing implementation.
