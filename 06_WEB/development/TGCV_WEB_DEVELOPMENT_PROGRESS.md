@@ -833,3 +833,8 @@ Metadatos npm aportados por dirección: @playwright/test 1.65.2 (Node >=20), pla
 ### PT0.5.6.3 — Resolución conjunta temporal (2026-12-06)
 
 PASS según salida aportada por dirección: npm package-lock-only, ignore-scripts, engine-strict y strict-peer-deps en copia temporal. Cinco registros añadidos: @playwright/test, playwright y playwright-core 1.65.2; @axe-core/playwright y axe-core 4.14.1. Cero registros eliminados y cero versiones existentes modificadas por ruta; árbol Git original limpio. Candidatas directas exactas @playwright/test 1.65.2 y @axe-core/playwright 4.14.1; requisitos de sistema y aprobación definitiva pendientes. No se han instalado paquetes ni navegadores. PT0.5.6 2/8 (25 %).
+
+
+### PT0.5.6.3 — Inventario preliminar de bibliotecas (2026-12-06)
+
+Salida aportada por dirección: 21/24 paquetes consultados detectados; no detectados libgtk-4-1, libgstreamer-plugins-base1.0-0 y fonts-noto-color-emoji. DISPLAY=:0 y WAYLAND_DISPLAY=wayland-0 definidos; funcionamiento headed no probado. Inventario orientativo, no exhaustivo ni prueba de requisitos efectivos. Propuesta definitiva pendiente de aprobación: @playwright/test 1.65.2 y @axe-core/playwright 4.14.1 exactos; Chromium, Firefox y WebKit, headless habitual y headed cuando proceda. No instalar individualmente paquetes ausentes; determinar requisitos exactos mediante Playwright y solicitar autorización separada para cambios de sistema. Sin instalación ni cambios técnicos. PT0.5.6 2/8 (25 %), .3 pendiente de aprobación.
