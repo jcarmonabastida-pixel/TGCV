@@ -681,3 +681,8 @@ Revisión estática de index.astro y ocho componentes principales, más SocialLi
 ### PT0.5.6.6 — Cierre del paso 1: inventario funcional (2026-12-06)
 
 Contraste final de Acceptance Criteria (blob e4289d576aca698f30201d15937d7357bd82e5f0), Technical Baseline (efdadf7ee100b12656f977484041edcc87c637c5) y web/src/lib/social-links.ts (728cace9715f1bd8926e9f894d8bfbfd93cd0dde). Inventario cubre carga HTTP, estructura, navegación implementada, menús, teclado/foco, responsive, desbordamiento y reproducibilidad; axe y aceptación visual separados. Infraestructura aprobada sin cambios. Helper social filtra patrón HTTPS sin verificar titularidad/disponibilidad; sin canales activos, preview DEV de tres iconos y producción sin iconos. No inventar destinos. Inventario estático cerrado, no ejecución ni aceptación funcional. PT0.5.6.6 1/7 (14,3 %); PT0.5.6 5/8; PT0.5 5/8. Siguiente paso 2: especificación de pruebas y criterios; límites adicionales 640/641 y 1024/1025 siguen propuestos, no aprobados. Implementación pendiente de autorización.
+
+
+### PT0.5.6.6 — Aprobación de especificación y cierre pasos 2–3 (2026-12-06)
+
+Dirección aprueba 41 controles F01–F41, siete ámbitos, cinco archivos E2E, siete anchuras complementarias y criterios de superación; especificación íntegra en TGCV_WEB_ACCEPTANCE_CRITERIA.md y organización técnica en TGCV_WEB_TECHNICAL_BASELINE.md. Pasos 1–3 cerrados 3/7 (42,9 %) tras persistencia; PT0.5.6 5/8, PT0.5 5/8. Siguiente paso 4: sincronización documental y preparación de implementación, respetando autorización técnica y de commit/push. No se han ejecutado pruebas ni modificado código.
