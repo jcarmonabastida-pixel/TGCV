@@ -513,7 +513,7 @@ Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar ins
 
 #### Catálogo operativo aprobado (PT0.5.4.4)
 
-El catálogo completo, con finalidad, comandos y estado, reside en Technical Baseline §7.4.4. Su aprobación no implica que los scripts estén implementados. Desarrollo general: npm ci, dev, build, preview, audit y ls; pendientes dev:bg, dev:status, dev:logs y dev:stop. Calidad: check, lint, test, test:e2e, test:a11y, check:links y validate pendientes. SP2: content:sync y content:check; SP3: evidence:check; SP4: test:playground, test:fullchain y test:value-explorer, nombres previstos, implementación en sus paquetes. La equivalencia Full Chain es validación técnica, no nueva validación científica. Mantener perfiles Codex y consolidación Git supervisada; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia.
+El catálogo completo, con finalidad, comandos y estado, reside en Technical Baseline §7.4.4. Su aprobación no implica que los scripts estén implementados. Desarrollo general: npm ci, dev, build, preview, audit y ls; pendientes dev:bg, dev:status, dev:logs y dev:stop. Calidad: check, lint, format:check, test y validate implementados y validados; format y test:watch disponibles. Pendientes test:e2e, test:a11y y check:links. SP2: content:sync y content:check; SP3: evidence:check; SP4: test:playground, test:fullchain y test:value-explorer, nombres previstos, implementación en sus paquetes. La equivalencia Full Chain es validación técnica, no nueva validación científica. Mantener perfiles Codex y consolidación Git supervisada; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia.
 
 #### Cierre histórico PT0.5.4
 
@@ -550,10 +550,15 @@ Infraestructura compartida, ligera y compatible con Astro para páginas estátic
 | Playwright | Funcionales navegador | PT0.5.6 |
 | axe-core | Accesibilidad automatizada | PT0.5.6 |
 
-Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 ### Actualización operativa PT0.5.5 — 2026-12-06
 
-Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 Consultar Technical Baseline y Development Progress para selección aprobada, instalación local y configuración pendiente; no asumir scripts disponibles ni iniciar Codex por este avance.
+
+
+## Estado de consolidación PT0.5.5 — 2026-12-06
+
+PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
