@@ -868,3 +868,8 @@ Dirección autoriza expresamente la instalación de los 118 paquetes nuevos y ac
 ### PT0.5.6.4 — Paso 5 cerrado: dependencias de sistema (2026-12-06)
 
 Evidencia local aportada por dirección tras instalación autorizada: dpkg --audit sin salida; Playwright install-deps --dry-run confirma `All system dependencies are installed.`; Git en strategy/tgcv-web-master con solo package.json y package-lock.json modificados. PASS de controles posteriores; no se aportó registro completo de transacción APT, por lo que las cantidades efectivas no se verifican independientemente (plan autorizado: 118 altas, 12 actualizaciones, 0 bajas). Paso 5 cerrado, 5/8 (62,5 %) de PT0.5.6.4; siguiente paso 6: descargar Chromium, Firefox y WebKit mediante Playwright 1.65.2 sin sudo ni --with-deps. PT0.5.6 3/8; PT0.5 5/8. No se declara operacionalización completa.
+
+
+### PT0.5.6.4 — Paso 6: descarga de navegadores y discrepancia Git (2026-12-06)
+
+Salida local: Playwright 1.65.2, Chromium y Headless Shell rev1255, Firefox rev1572, WebKit rev2388, FFmpeg rev1013, caché /home/pedri/.cache/ms-playwright de 1,3 GB. Descarga confirmada; arranque pendiente. Estado Git ahora solo muestra package-lock.json modificado, a diferencia del checkpoint anterior que mostraba también package.json. Causa no determinada; verificar manifiesto, hashes, HEAD e índice sin modificar archivos antes de cerrar paso 6. Se mantienen 5/8 pasos cerrados; no avanzar a prueba de motores hasta reconciliar discrepancia.
