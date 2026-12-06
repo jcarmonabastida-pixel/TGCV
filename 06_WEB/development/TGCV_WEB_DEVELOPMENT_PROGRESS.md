@@ -769,3 +769,7 @@ Usuario aprueba proteger documentación normativa/editorial del formato automát
 ### PT0.5.5.7 — Revisión previa de formato (2026-12-06)
 
 Protección documental y scripts técnicos confirmados; ESLint config coincide con candidata. Diff previo de 13 fuentes revisado: cambios principalmente espacios, saltos, comillas, hexadecimal equivalente y puntuación sintáctica. Riesgo de espacio entre TG y CV en Header/Footer al separar spans contiguos; preservar marcado mediante excepción localizada de Prettier y verificar salida y visualmente antes de aceptar. No aplicar formato global aún. 6/8 actividades; fuentes sin cambios según estado local. Pendiente normalización y regresión, Vitest y consolidación.
+
+### PT0.5.5.7 — Protección localizada del wordmark PASS (2026-12-06)
+
+Salida local confirma una directiva prettier-ignore por wordmark en Header y Footer; previsualización conserva spans TG/CV contiguos y diff únicamente añade los dos comentarios. No acredita todavía equivalencia visual en navegador. Autorizada normalización de los 13 archivos fuente previamente revisados, sin formato global ni cambios documentales locales. Comparar build antes/después, revisar diff, comprobar check/lint/formato y regresión visual desktop/tablet/móvil. Pendientes Vitest, quality y consolidación; 6/8 actividades. No sincronizar mientras cambios locales pendientes.
