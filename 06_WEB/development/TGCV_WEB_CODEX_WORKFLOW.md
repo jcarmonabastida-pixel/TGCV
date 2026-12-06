@@ -274,6 +274,8 @@ Do not transmit confidential information or local experimental data to unauthori
 
 Maintain sufficient complete, self-contained documentation to allow a new Codex session to continue from GitHub without conversation memory. Record relevant decisions with rationale, approval status, scope and affected documents. Preserve full operational procedures, restrictions and acceptance criteria; do not replace them with summaries. Apply the latest approved decisions, identify superseded ones, and report any unavailable original information explicitly. Verify actual document content, not merely file existence.
 
+Apply CD1-PERSIST-001 to web-related work: in each conversation that produces progress, identify decisions and requirements, update affected documents, persist changes in GitHub through the authorized supervised workflow, retrieve and verify remote content and references, and report results and outstanding issues. Do not defer persistence until package closure. If authorization is missing or persistence fails, report the blocker and do not claim consolidation. Partial persistence does not establish completeness. Maintain the current progress checkpoint together with the chronological record. This rule does not authorize commits, pushes or merges without explicit approval.
+
 Maintain sufficient documentation for another agent or human contributor to resume work.
 
 At the end of each work package, report:
