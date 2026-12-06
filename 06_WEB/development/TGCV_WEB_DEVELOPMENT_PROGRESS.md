@@ -458,3 +458,8 @@ Renderizadas e inspeccionadas pp.13–30 en tres mosaicos de seis páginas. Iden
 ### Auditoría 02 — Inspección visual del PDF, pp.31–48
 
 Renderizadas e inspeccionadas panorámicamente pp.31–48 en tres mosaicos de seis páginas. Identificados borradores AGENTS, ficha operativa, responsabilidades, arquitectura editorial, entorno de trabajo, instalación, autenticación y controles de permisos. Los contrastes textuales individuales previos sustentan la recuperación de estos contenidos; no se repite aquí la auditoría de documentos vigentes. Las pequeñas capturas de autenticación pp.43–46 no son legibles a escala de mosaico: pendiente ampliación selectiva para comprobar información técnica relevante, sin reproducir códigos temporales ni credenciales. No se detectan pérdidas gráficas sustantivas en elementos legibles. Cobertura panorámica 48/124; siguiente pp.49–66. Sin cambios técnicos ni aceptación formal.
+
+
+### Auditoría 02 — Inspección visual del PDF, pp.49–66
+
+Renderizadas e inspeccionadas pp.49–66 en tres mosaicos de seis páginas. Identificados diagnóstico, perfiles, controles 7/7 y 11/11, primera sesión Codex, diagramas pp.57–58 del bloqueo de metadatos Git y arquitectura de dos clones independientes con único remoto, migración y restauración técnica. Contrastados directamente Technical Baseline y Master Plan: bloqueo de metadatos externos, alternativas, clon independiente, respaldo, resultados de pruebas y build 14,98 s conservados. No confundir pruebas de permisos con garantía exhaustiva de aislamiento. Inspección panorámica favorable; etiquetas pequeñas y logs no leídos individualmente a escala completa, complementados por contrastes textuales anteriores. Cobertura acumulada 66/124; siguiente pp.67–84. Sin cambios técnicos ni aceptación formal.
