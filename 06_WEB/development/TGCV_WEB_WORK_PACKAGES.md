@@ -388,7 +388,101 @@ Inicio de PT0.5.4.1: desde web, buscar mensaje con rg -n -C 12 'Dev server faile
 | PT0.5.4.4 | Definir comandos habituales de desarrollo |
 | PT0.5.4.5 | Validar y cerrar entorno operativo |
 
-Iniciar .1 mediante inspección de solo lectura de implementación instalada, localizar timeout, proceso hijo, lock y logs según Technical Baseline 7.4.1; no modificar código de dependencias ni ampliar timeout artificialmente. Entregable: solución operativa estable y reproducible, causa y limitaciones documentadas. Estado: .1 resuelto operativamente, acta PASS en Technical Baseline 7.4.1; causa raíz no demostrada. Implementar posteriormente scripts dev:bg/status/logs/stop sin modificar Astro. .2 cerrada: aplicar npm explain y contraste lockfile de Technical Baseline 7.4.2; siete opcionales coincidentes, conservar paquetes y lockfile. .3 cerrada: política aprobada página 84, aplicar íntegramente Technical Baseline 7.4.3 y web/AGENTS.md sección 12. .4 cerrado: catálogo aprobado página 85, implementar scripts solo en paquetes autorizados, seleccionar herramientas PT0.5.5, preservar equivalencia Full Chain y distinguir validación científica. .5 cerrado: ejecutar comprobaciones Technical Baseline 7.4.5 sin reinstalar ni iniciar Codex; acta PASS. PT0.5.4 100 %.
+#### PT0.5.4.1 — Arranque en segundo plano
+
+Continuar el diagnóstico inicial con ls -lah .astro, find .astro -maxdepth 2 -type f -name '*.log' -print -exec tail -n 100 {} \; y nl -ba node_modules/astro/dist/core/dev/lockfile.js | sed -n '1,240p'. Se observó dev.log vacío y ausencia de dev.json tras el fallo. No concluir que un log vacío implica fallo. Hipótesis: duración, ausencia de lock, PID incorrecto o lanzamiento desacoplado; puerto ocupado y fallo general descartados solo en las pruebas realizadas.
+
+Desde web, ejecutar como prueba histórica ASTRO_DEV_BACKGROUND=1 node node_modules/astro/bin/astro.mjs dev. Mantener terminal activa; desde otra comprobar cat .astro/dev.json, npm exec -- astro dev status y ss -ltnp | grep ':4321'. Resultado: 18,322 s, PID 52384 coincidente, background true, localhost. Detener con astro dev stop y comprobar status; probar node node_modules/astro/bin/astro.mjs dev --background y status. Timeout reproducido sin npm exec. No atribuir causa raíz a WSL ni a Astro sin prueba.
+
+Alternativa validada (referencia histórica, no ejecutar ahora; .astro debe existir y no debe haber servidor activo):
+
+```bash
+ASTRO_DEV_BACKGROUND=1 nohup node node_modules/astro/bin/astro.mjs dev > .astro/dev.log 2>&1 < /dev/null &
+echo "PID del proceso: $!"
+```
+
+Esperar unos 25 s, consultar tail -n 40 .astro/dev.log, npm exec -- astro dev status y ss -ltnp | grep ':4321'. Verificar Home en localhost:4321, npm exec -- astro dev logs, npm exec -- astro dev stop, status y ss -ltnp | grep ':4321' || true. Acta: PID 52917, 22,693 s, lock y PID correctos, Home y HTTP 200, status/logs/stop PASS, puerto liberado; exit 143 coherente con SIGTERM. Cierre operativo, causa raíz desconocida. No modificar código instalado, timeout ni dependencias. Encapsular posteriormente en dev:bg, dev:status, dev:logs y dev:stop, sujetos a implementación autorizada.
+
+#### PT0.5.4.2 — Dependencias opcionales
+
+Ejecutar npm explain individualmente para @emnapi/core, @emnapi/runtime, @emnapi/wasi-threads, @img/sharp-wasm32, @napi-rs/wasm-runtime, @tybys/wasm-util y tslib. Contrastar registros, versiones, optional, peer, os, cpu, dependencies, optionalDependencies y peerDependencies de estos siete y sharp en package-lock.json mediante el bloque reproducible de [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) §7.4.2; registrar process.platform y process.arch.
+
+| Paquete | Versión | Función |
+|---|---|---|
+| @img/sharp-wasm32 | 0.35.6 | Procesamiento de imágenes WASM |
+| @napi-rs/wasm-runtime | 1.2.7 | Runtime WASM |
+| @emnapi/core | 1.11.3 | Compatibilidad Node-API |
+| @emnapi/runtime | 1.11.3 | Soporte de ejecución |
+| @emnapi/wasi-threads | 1.2.3 | Hilos WASI |
+| @tybys/wasm-util | 0.10.5 | Utilidades WASM |
+| tslib | 2.9.1 | Auxiliares TypeScript |
+
+Relaciones: sharp-wasm32 requiere runtime; wasm-runtime requiere wasm-util y peers core/runtime; core requiere wasi-threads; core, runtime, wasi-threads y wasm-util requieren tslib. Acta: Linux x64, 7/7 registros, versiones y optional:true; npm ci, build y Home PASS; cero vulnerabilidades notificadas en auditoría anterior. Conservar siete paquetes y lockfile; causa de clasificación extraneous no demostrada. Cerrado.
+
+#### PT0.5.4.3 — Política aprobada
+
+| Aspecto | Regla |
+|---|---|
+| Gestor | npm |
+| Instalación | npm ci |
+| Lockfile | Versionado obligatorio |
+| Existentes | Conservar salvo justificación técnica |
+| Nuevas dependencias | Autorización previa |
+| Actualizaciones | Autorización previa |
+| Opcionales | Respetar resolución npm |
+| Seguridad | npm audit |
+| Correcciones automáticas | Autorización previa |
+| node_modules | Prohibida modificación manual |
+| Globales | Solo herramientas del entorno |
+| Node/npm | Mantener línea base validada |
+
+Codex puede inspeccionar, analizar incompatibilidades, realizar instalaciones reproducibles autorizadas y proponer mejoras. No ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, nuevas instalaciones ni cambios de versiones. Autorización de desarrollo no implica autorización de red. Aprobada p84, cerrada; incorporar en AGENTS web §12 y Technical Baseline §7.4.3.
+
+#### PT0.5.4.4 — Catálogo aprobado
+
+| Comando | Finalidad | Estado histórico |
+|---|---|---|
+| npm ci | Instalación reproducible | Validado |
+| npm run dev | Primer plano | Validado |
+| npm run dev:bg | Segundo plano WSL | Pendiente |
+| npm run dev:status | Estado | Pendiente |
+| npm run dev:logs | Registros | Pendiente |
+| npm run dev:stop | Detener | Pendiente |
+| npm run build | Compilar | Validado |
+| npm run preview | Previsualizar | Existente |
+| npm audit | Auditoría | Validado |
+| npm ls --depth=0 | Inventario | Validado |
+| npm run check | Astro y TypeScript | Previsto |
+| npm run lint | Calidad | Previsto |
+| npm run test | Unitarias | Previsto |
+| npm run test:e2e | Navegador | Previsto |
+| npm run test:a11y | Accesibilidad | Previsto |
+| npm run check:links | Enlaces | Previsto |
+| npm run validate | Validación integrada | Previsto |
+
+SP1: comandos generales; SP2: content:sync y content:check; SP3: evidence:check; SP4: test:playground, test:fullchain y test:value-explorer. Nombres específicos provisionales; implementar en paquetes correspondientes. Full Chain: equivalencia funcional, no nueva validación científica; Value Explorer: interacciones integradas.
+
+Referencias de Codex desde raíz TGCV-web: codex --strict-config --profile tgcv-audit; codex --strict-config --profile tgcv-dev; codex exec --strict-config --profile tgcv-audit "Instrucciones del paquete de trabajo". Inicio interactivo audit observado accidentalmente, sin tarea; salir /exit o Ctrl+C dos veces. Inicio interactivo dev no observado. Distinguir siempre comandos para ejecutar ahora de comandos informativos. Git: git status --short --branch, git branch --show-current, git rev-parse HEAD, git diff --stat, git diff, git diff --check, git log -5 --oneline, git fetch origin, git pull --ff-only. Operaciones remotas supervisadas; ramas, commits, pushes e integraciones sujetos a PT0.5.8. Catálogo aprobado p85, cerrado; no implica scripts implementados.
+
+#### PT0.5.4.5 — Validación y cierre
+
+Referencia histórica, desde raíz del clon:
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+git rev-list --left-right --count HEAD...@{upstream}
+git diff --stat
+git diff --cached --stat
+node --version
+npm --version
+codex --version
+cd web
+npm exec -- astro dev status
+npm run build
+```
+
+No reinstalar ni iniciar Codex. Acta p86: rama strategy/tgcv-web-master, SHA ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 0/0 frente a upstream local, limpio antes de build, Node 22.23.5, npm 10.9.9, Codex 0.174.0, servidor detenido, build 9,83 s, dos páginas, Pagefind correcto. Once criterios PASS; no consta comprobación Git posterior al build. Advertencias docs/i18n/site ya asignadas. PT0.5.4 cerrado 100 %; PT0.5 4/8 = 50 %. Pendientes scripts y AGENTS operativos.
 
 ### PT0.5-CD1 — Consolidación documental intermedia
 
@@ -403,7 +497,7 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 | CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
 | CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
 
-Después retomar PT0.5.5.
+CD1.1 y CD1.2 cerrados históricamente: referencia ff23f832e y rama específica creada desde ese commit. CD1.3 reabierto por insuficiencia del primer commit 5fd445794; sus ocho documentos no son base de la construcción actual. No declarar cierre por mera existencia de archivos. CD1.4–6 pendientes. Después retomar PT0.5.5.
 
 ### Procedimiento de construcción y auditoría CD1.3/CD1.5
 

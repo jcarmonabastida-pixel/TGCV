@@ -257,3 +257,7 @@ Contrastadas páginas 40–59. Normalizadas fichas PT0.5.1–3 (subactividades, 
 ### Auditoría 02 — Work Packages: quinta comprobación
 
 Contrastadas páginas 60–74. Integrados pasos 4–7 de migración, controles y resultados, tratamiento de Permission denied, restauración Astro, pruebas reales audit/dev y cierre histórico PT0.5.3. Normalizada ficha PT0.5.4 e incorporado diagnóstico inicial de timeout. Los encargos completos y comandos extensos permanecen en Technical Baseline, pendiente de auditoría propia. No repetidas pruebas ni modificados AGENTS operativos. Pendientes páginas 75–124 y normalización de PT0.5 principal. Sin aceptación definitiva.
+
+### Auditoría 02 — Work Packages: sexta comprobación
+
+Contrastadas páginas 75–89. Sustituida descripción condensada PT0.5.4 por cinco procedimientos, actas, política completa y catálogo aprobado; preservadas limitaciones de diagnóstico y estado de scripts. CD1.1–2 históricos y reapertura CD1.3 explícitos; PT0.5.5 suspendido. No repetidas pruebas ni implementados scripts. Pendientes páginas 90–124, normalización principal PT0.5 y fichas restantes. Sin aceptación definitiva.
