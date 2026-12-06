@@ -245,3 +245,7 @@ Contrastadas páginas 5–9 del PDF y catálogo F0–F5. Conservados 41 identifi
 ### Auditoría 02 — Work Packages: segunda comprobación
 
 Contrastadas páginas 1–4 y 10–24. Incorporada ficha PT0.1 con diez campos y procedimiento reproducible, diez controles PT0.2 y cierre estructural, procedimiento PT0.3 y circuito científico de seis pasos. Conservados cierres históricos sin repetir pruebas. Las fichas PT0.2/PT0.3 todavía requieren normalización formal de campos y contraste de desgloses posteriores. Pendiente páginas 25–124. Sin aceptación definitiva.
+
+### Auditoría 02 — Work Packages: tercera comprobación
+
+Contrastadas páginas 25–39. Normalizadas fichas PT0.2 y PT0.3 a diez campos; ocho controles y referencias históricas, acceso local y Stratus; incorporada ficha PT0.4 y procedimiento de reconciliación de AGENTS; ampliadas cinco fichas SP2-IE con condiciones comunes, entregables, validación y dependencias operativas propuestas. PT0.5 conserva ocho actividades; detalle posterior pendiente. No activados AGENTS ni ejecutadas pruebas. Pendientes páginas 40–124 y normalización individual SP2-IE. Sin aceptación definitiva.

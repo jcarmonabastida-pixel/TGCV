@@ -55,6 +55,18 @@ Entregable F1: web principal completa en estructura y contenidos estáticos, pre
 
 SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
 
+Condiciones comunes de las cinco fichas: F2/SP2; fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC de los cuatro capítulos, maestros web y reglas completas de Codex Workflow §8 del borrador web AGENTS. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La tecnología se decide tras auditar PoC, no se presupone.
+
+| Identificador | Dependencias y procedimiento | Entregable, validación y aceptación |
+|---|---|---|
+| SP2-IE.1 | Auditar PoC, delimitar fuente única, responsabilidades, recursos, metadatos, rutas, referencias, aprobación y trazabilidad | Contrato editorial revisado y aprobado; preservar contenido y sincronización unidireccional |
+| SP2-IE.2 | Tras contrato aprobado, evaluar prepare-content y mecanismos existentes; implementar recuperación por referencia explícita, detección de novedades, aprobación y transformaciones técnicas reproducibles | Mecanismo reproducible con informe y pruebas de integridad; sin nueva arquitectura injustificada |
+| SP2-IE.3 | Tras mecanismo validado, seleccionar cuatro capítulos revisados ES/EN y recursos aprobados, recuperar referencias, preparar representación derivada, actualizar índices y navegación | Capítulos y recursos integrados; trazabilidad y correspondencia con fuente aprobada |
+| SP2-IE.4 | Contrastar fuente y representación; revisar significado, estructura, alcance científico, fórmulas, diagramas, referencias, glosario, búsqueda, navegación, escritorio/móvil y equivalencia ES/EN | Informe de fidelidad editorial y visual; resolver discrepancias en fuente editorial cuando proceda; aceptación antes de consolidar |
+| SP2-IE.5 | Tras validar integración, documentar detección de novedades, aprobación, recuperación, adaptación, índices, validación e informe; mantener capacidad independiente del ciclo inicial web | Procedimiento permanente reproducible y verificable; futuras integraciones sin reescritura editorial ni publicación implícita |
+
+Las dependencias secuenciales de esta tabla son una especificación operativa derivada de los objetivos aprobados, no una nueva autorización de ejecución. Las fichas individuales deberán completar referencias y criterios concretos antes de su autorización.
+
 1. Identificar capítulos nuevos o actualizados en la rama editorial.
 2. Comprobar su estado de aprobación.
 3. Recuperar los contenidos y recursos asociados a una referencia Git concreta.
@@ -145,7 +157,20 @@ Resultado histórico: 8/8, sincronización 0/0, build 23,60 s, dos páginas, Pag
 
 Localizar fuentes documentales, científicas y tecnológicas de los cuatro subproyectos, identificando ubicación y vigencia. SP1: maestros, históricos, componentes y estilos Astro. SP2: Core, fundamentos, libro, guías, gobernanza y licencias. SP3: matriz, expedientes, resultados y artefactos. SP4: experimento sintético, Full Chain y Value Explorer. Inspeccionar árboles de ramas relevantes directamente en GitHub sin modificarlas; no requerir comandos locales adicionales. No asumir que toda la información actualizada reside en web ni fusionar ramas completas. Entregar inventario por dominio con rama, commit, ruta y estado de vigencia; distinguir fuentes pendientes de resolución.
 
-Ficha: F0/PT0.2; depende de PT0.1; fuentes: cuatro ramas identificadas en Source Inventory; alcance exclusivamente estructural y de lectura; excluir aceptación funcional, reinterpretación científica, fusiones y comandos locales innecesarios. Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.2 |
+| Objetivo | Inventario estructural de los cuatro subproyectos |
+| Alcance autorizado | Inspección remota de árboles y fuentes |
+| Exclusiones | Aceptación funcional, reinterpretación científica, fusiones y comandos locales innecesarios |
+| Fuentes | Cuatro ramas y referencias de Source Inventory |
+| Dependencias | PT0.1 |
+| Entregables | Source Inventory con rutas, referencias y carencias |
+| Validación | Diez controles siguientes |
+| Aceptación | Diez controles resueltos; carencias explícitamente asignadas |
+| Consolidación | Source Inventory y Development Progress; cierre histórico 10/10 |
+
+ Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
 
 ### Secuencia técnica SP4
 
@@ -165,7 +190,22 @@ Esta secuencia de ejecución no renumera todavía los identificadores PT4 origin
 
 Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarquía, tratamiento histórico y resolución de discrepancias. Distinguir Core de implementaciones experimentales, evidencia de demostradores divulgativos, históricos de maestros vigentes, VALUE de Value Explorer, capítulos aprobados de borradores y TGCVLab propuesto de identidad consolidada. Incluir almacenamiento local y Actions, procedencia, integridad y permisos. Entregables: Authorized Source Map, Evidence Artifact Register y Local Sources Configuration Guide. Identificar raíces locales sin inventario material exhaustivo; verificar cada artefacto durante SP3.
 
-Ficha: F0/PT0.3; depende de PT0.2; fuentes: Source Inventory, Core, gobernanza, puntero de matriz, maestros, rama editorial y activos tecnológicos. Aplicar jerarquía A1–A8 por ámbito, fijar referencias Git y tratamiento por SP, distinguir autoridad de ubicación física, registrar almacenamiento GitHub/local/Actions y retención, definir acceso selectivo de solo lectura y resolver discrepancias sin fusionar ramas. Validar que cada fuente tenga autoridad, ubicación y referencia verificable o carencia explícita. No conceder permisos por el mero inventario ni subir datos originales masivamente. Consolidar los tres entregables citados y trasladar carencias a sus paquetes; cierre sujeto a controles restantes documentados en Development Progress.
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.3 |
+| Objetivo | Establecer autoridad y acceso verificable por dominio |
+| Alcance autorizado | Consulta Git y local selectiva de solo lectura |
+| Exclusiones | Inventario material masivo, permisos indiscriminados, fusiones, modificación de originales |
+| Fuentes | Source Inventory, Core, gobernanza, puntero de matriz, maestros, rama editorial y activos tecnológicos |
+| Dependencias | PT0.2 |
+| Entregables | Authorized Source Map, Evidence Artifact Register, Local Sources Configuration Guide |
+| Validación | Ocho controles indicados abajo |
+| Aceptación | Ocho controles resueltos, referencias exactas y carencias explícitas |
+| Consolidación | Tres entregables y Development Progress; verificación final pendiente |
+
+Controles: jerarquía documental, fuentes SP1, SP2, SP3 y SP4, modelo híbrido, raíces locales, verificación individual de fuentes canónicas. Los siete primeros quedaron resueltos (87,5 %). La última inspección local confirmó ubicaciones, no integridad material. Aplicar los comandos de búsqueda y clasificación de Local Sources Configuration Guide como referencia histórica; no repetirlos ahora. Stratus es referencia técnica opcional para Vitest, ESLint y controles de calidad, nunca fuente normativa ni licencia TGCV. Contrastar Master Brief 5.24, matriz 1.51, Learning Master Architecture 2.0 y Full Chain Contract 001 con referencias ff23f832e, eb17f4049, fc7e6afbe y b0919caed respectivamente; el caso clínico 1.1 queda excluido de requisitos. La consulta histórica por SHA resolvió el error de ramas con barras, pero no sustituye refrescar cabeceras y verificar fuentes pendientes antes de cierre. No confundir localización con vigencia.
+
+ Aplicar jerarquía A1–A8 por ámbito, fijar referencias Git y tratamiento por SP, distinguir autoridad de ubicación física, registrar almacenamiento GitHub/local/Actions y retención, definir acceso selectivo de solo lectura y resolver discrepancias sin fusionar ramas. Validar que cada fuente tenga autoridad, ubicación y referencia verificable o carencia explícita. No conceder permisos por el mero inventario ni subir datos originales masivamente. Consolidar los tres entregables citados y trasladar carencias a sus paquetes; cierre sujeto a controles restantes documentados en Development Progress.
 
 Procedimiento común PT3.1–PT3.7: partir de matriz vigente y alcance; recuperar manuscrito y protocolo; localizar artefactos en GitHub, local y Actions; comprobar procedencia, identidad e integridad; seleccionar material público autorizado; construir expediente Starlight con resultados, límites y trazabilidad. Registrar los diez campos de Evidence Artifact Register. No repetir experimentos cerrados; ante ausencia registrar limitación y estudiar recuperación, sin inventar hashes, resultados o descargas. Preservar originales y separar activos científicos de divulgativos.
 
@@ -186,7 +226,22 @@ Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archi
 | Aceptación | Condiciones de cierre |
 | Consolidación | Rama, commits y documentación |
 
- No activar borradores antes de reconciliar decisiones posteriores.
+No activar borradores antes de reconciliar decisiones posteriores.
+
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.4 |
+| Objetivo | Instrucciones permanentes completas y ficha única |
+| Alcance autorizado | Redacción y reconciliación documental |
+| Exclusiones | Activación prematura, cambios de permisos efectivos, modificación científica o editorial |
+| Fuentes | Codex Workflow, Authorized Source Map, web/AGENTS.md existente, decisiones aprobadas |
+| Dependencias | PT0.3 suficientemente definido para redactar; cierre tras resolver fuentes pendientes |
+| Entregables | AGENTS raíz y web en inglés, ficha de diez campos, Initial Prompt en español |
+| Validación | Contrastar once secciones raíz y dieciséis web, reglas vigentes, instrucciones existentes y coherencia transversal |
+| Aceptación | Textos completos, sin contradicciones, revisados y consolidados con autorización |
+| Consolidación | Borradores en Codex Workflow; activación CD1.4 y verificación posterior |
+
+Procedimiento: revisar AGENTS existente; redactar los dos textos completos según ámbitos; contrastar autonomía, fuentes, ciencia, Git, diseño, idiomas, accesibilidad, pruebas y publicación; integrar íntegramente sección 8.1–8.6 de independencia editorial y principio raíz; propagar reglas al Initial Prompt; reconciliar decisiones posteriores de seguridad y dependencias; verificar que ninguna regla permanente quede únicamente en explicaciones del Workflow; solicitar aceptación antes de activar. AGENTS no sustituye controles técnicos de PT0.5. Estado histórico de redacción 90 %, no cierre.
 
 ## PT0.5 — Entorno de ejecución, comandos y controles técnicos
 
