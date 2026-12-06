@@ -1,9 +1,9 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.5  
+**Version:** 8.6  
 **Date:** 2026-12-06  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.1  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.25  
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
@@ -994,7 +994,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.29. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.60. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
 
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
@@ -1534,3 +1534,7 @@ DEC-SP1-BILINGUAL-001: complete shared bilingual infrastructure, English Home an
 
 ### v8.5 — 2026-12-06
 - Records approved development decisions without rewriting historical sections or authorizing implementation.
+
+### CD1.5 — Current reference reconciliation (2026-12-06)
+
+Current authority references: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
