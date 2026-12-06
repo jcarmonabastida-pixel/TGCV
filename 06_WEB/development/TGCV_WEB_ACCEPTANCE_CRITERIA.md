@@ -25,6 +25,8 @@ Validar cada paquete conforme a su alcance y realizar en F5 una revisión integr
 
 **SP1.** Seis páginas principales revisadas, navegación coherente, contenido histórico seleccionado y reescrito con aprobación editorial, calidad y densidad comparables a Home, reutilización de componentes, responsive, rendimiento, SEO y accesibilidad. Home no alterada sin aprobación.
 
+**Puerta PT1.1 → PT1.2.** Home ES y EN implementadas y aceptadas localmente; correspondencia editorial natural, componentes y estilos compartidos, rutas equivalentes y selector funcional en ambos sentidos, idioma del documento y metadatos correctos, navegación y enlaces disponibles verificados, destinos futuros identificados sin simular funcionalidad, compilación satisfactoria, revisión escritorio/tableta/móvil y accesibilidad, ausencia de regresiones visuales o funcionales en Home ES. Registrar evidencias y limitaciones, sin exigir implementación anticipada de demostradores o páginas futuras. Cada página PT1.2–PT1.6 debe superar aceptación ES/EN antes de iniciar la siguiente. Aceptación local no equivale a autorización de publicación.
+
 **SP2.** Starlight comparte identidad, colores, tipografía y navegación con Astro; fundamentos, investigación, libro, guías y legal accesibles. Capítulos revisados preservados; adaptación web, referencias cruzadas, diagramas y legibilidad comprobados. Definiciones no duplicadas; referencias principales enlazadas. Guía del demostrador aceptada tras SP4.
 
 **SP3.** Todos los expedientes identificados en matriz y vinculados a fuentes originales. Cada ficha contiene:
