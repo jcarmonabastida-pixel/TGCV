@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.0  
-**Date:** 2026-12-01  
+**Version:** 2.1  
+**Date:** 2026-12-06  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
 **Canonical location:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`
@@ -930,3 +930,24 @@ The ten structural questions are now resolved (10/10). This closes the question-
 ### Version history
 
 - **v2.0 — 2026-12-01:** Records owner decision SR-10, defines Learning as a broader evolving environment beyond the reference book, and closes the ten-question structural review subject to dependency and content-gap verification.
+
+## 34. Continuous editorial integration contract — DEC-SP2-EDITORIAL-001
+
+This approved development decision complements SR-10 and supersedes the open production framework choice in §9.3: Learning uses Starlight within the single TGCV Astro website, not a second production website. The specific synchronization mechanism remains subject to audit of the existing PoC and subsequent authorized technical design.
+
+The editorial project retains canonical authority over each chapter and associated resources, including writing, translation, scientific and editorial review, figures, references and approval. The web project is responsible for technical integration, navigation, search, accessibility and presentation. Website content is a derived representation, not a competing editable source. Corrections belong in the canonical editorial branch and are integrated only after approval.
+
+SP2-IE.5 establishes a permanent update capability:
+1. Identify new or updated chapters and resources in the editorial branch.
+2. Check approval status.
+3. Retrieve approved chapters, translations, figures, glossaries, references and resources from an explicit Git reference.
+4. Apply only necessary technical adaptations to paths, references, metadata and formats.
+5. Update Starlight navigation and indexes.
+6. Validate fidelity to the approved editorial source and preserve provenance.
+7. Generate a change report and request acceptance before consolidation.
+
+Synchronization is unidirectional, reproducible and versioned. Do not merge entire editorial branches to retrieve content. Preserve independent evolution of book and web. Integration and publication are separately authorized. This contract does not authorize implementation, chapter changes or publication and does not change scientific conclusions or the scope of the fictional teaching case.
+
+### Version history
+
+- **v2.1 — 2026-12-06:** Records the approved continuous editorial integration contract and production platform, preserving SR-10 and the historical PoC decisions.
