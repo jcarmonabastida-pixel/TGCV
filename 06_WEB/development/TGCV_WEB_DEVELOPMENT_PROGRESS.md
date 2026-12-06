@@ -283,3 +283,8 @@ Criterio vigente, confirmado por el usuario: construir en limpio documentos auto
 ### Auditoría 02 — Revisión retrospectiva F0–F2 (primer contraste)
 
 Contraste directo del PDF adjunto pp. 6–7, bloque original de ampliación SP2 y pp. 116–117 con Work Packages. Detectada tabla de procedimientos, dependencias y aceptación individuales SP2-IE expresamente derivados en auditorías previas, no desarrollados así en la fuente. Retirada selectivamente; conservados cinco identificadores, objetivos, condiciones editoriales y procedimiento común de siete pasos. Commit b309671efdae6222116acda82c4f79f48a7fa151 verificado por igualdad íntegra. Revisión retrospectiva no cerrada: falta contraste individual F0, F3–F5 y reconciliación de requisitos únicos del antiguo bloque de integridad pp. 90–109, sin restaurar anexos redundantes. No se acepta todavía ninguna unidad por este contraste parcial. PT0.5.5 suspendido.
+
+
+### Auditoría 02 — Contraste retrospectivo F3–F5 y PT0.5.4 (parcial)
+
+Se registra el contraste anterior F3–F5: catálogo, arquitectura integrada SP4 y doce dimensiones de Acceptance Criteria presentes; sin aceptación definitiva. En esta sesión se reabrió el PDF adjunto y se contrastó directamente el bloque PT0.5.4.3–4 con Technical Baseline §7.4.4: diez comandos de desarrollo, siete de calidad, seis específicos de subproyectos, tres de Codex y nueve Git; estados y carácter provisional preservados. La selección de herramientas sigue pendiente. No se repitieron pruebas ni se desarrollaron fichas futuras. Pendiente contraste individual de PT0.1–PT0.5.3, política completa §7.4.3, actas y comandos §7.4.1–2 y §7.4.5, y requisitos únicos del antiguo bloque CD1. No se declara aceptación de unidad. Siguiente: completar contraste F0 por bloques.
