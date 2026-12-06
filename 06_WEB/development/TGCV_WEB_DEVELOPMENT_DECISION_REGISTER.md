@@ -40,7 +40,7 @@ SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la pri
 
 Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
-Propagar a Development Master Plan, Work Packages, Authorized Source Map, AGENTS.md raíz y web, Codex Workflow, Technical Baseline, criterios de aceptación editorial y Learning Master Architecture. Actualizar este último en la rama editorial correspondiente en PT0.7. Tecnología concreta pendiente de auditoría PoC.
+Propagar a Development Master Plan, Work Packages, Authorized Source Map, AGENTS.md raíz y web, Codex Workflow, Technical Baseline, criterios de aceptación editorial y Learning Master Architecture. La referencia histórica a PT0.7 queda reconciliada: actualizar este último en la rama editorial correspondiente durante CD1.4, previa aceptación. La plataforma Astro + Starlight está establecida; el mecanismo concreto de sincronización queda pendiente de auditoría PoC.
 
 ## DEC-DEV-DEPS-001 — Política de gestión de dependencias
 
@@ -75,9 +75,9 @@ Identificador original de la decisión explícita de página 100 (anterior alias
 
 Justificación: evitar pérdida de conocimiento operativo y permitir continuidad independiente del chat. Alcance: todos los documentos de desarrollo, instrucciones permanentes y maestros afectados. La suficiencia se verifica mediante los seis criterios de Acceptance Criteria y la matriz de trazabilidad de CD1.5; no basta existencia de archivos. Estado: aprobada, aplicación en curso.
 
-Aprobada página 88. ### PT0.5-CD1 — Consolidación documental intermedia
+## PT0.5-CD1 — Consolidación documental intermedia
 
-Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Mantener suspendida la selección e instalación de herramientas; el cierre CD1 no autoriza su reanudación.
 
 | Paso | Actividad | Entregable |
 |---|---|---|
@@ -88,7 +88,7 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 | CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
 | CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
 
-Después retomar PT0.5.5. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
+La rectificación posterior de dirección registrada en Development Progress prevalece: el cierre CD1 no autoriza retomar PT0.5.5 ni ningún otro paquete; se requiere decisión posterior expresa. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
 
 ## DEC-DEV-ISOLATION-001 — Perfiles de seguridad y clon independiente
 
@@ -108,8 +108,8 @@ No habilitar nuevas fuentes externas sin autorización selectiva y comprobacione
 
 ## DEC-SP1-BILINGUAL-001 — Home bilingüe y secuencia de páginas
 
-Aprobada por dirección el 2026-12-06. Completar PT1.1.1 infraestructura compartida y bilingüe, PT1.1.2 Home EN y PT1.1.3 validación integral ES/EN antes de PT1.2 Explora. Preservar Home ES aprobada, reutilizar componentes y estilos, reconciliar copy inglés con decisiones vigentes y aceptar cada página posterior en ambos idiomas antes de iniciar la siguiente. No crear un paquete principal adicional ni autorizar implementación o publicación en CD1. Identificador asignado para trazabilidad.
+Aprobada por dirección el 2026-12-06. Completar PT1.1.1 infraestructura compartida y bilingüe, PT1.1.2 Home EN y PT1.1.3 validación integral ES/EN antes de PT1.2 Explora. Preservar Home ES aprobada, reutilizar componentes y estilos, reconciliar copy inglés con decisiones vigentes y aceptar cada página posterior en ambos idiomas antes de iniciar la siguiente. No crear un paquete principal adicional ni autorizar implementación o publicación en CD1. Identificador asignado para trazabilidad. Aplicación en Master Plan, Work Packages, Acceptance Criteria, Source Inventory, Authorized Source Map, Technical Baseline, Codex Workflow e Initial Prompt; reconciliación de maestros afectados pendiente en CD1.4.
 
 ## DEC-SP3-ARTIFACT-PUBLICATION-001 — Disponibilidad pública de artefactos científicos
 
-Aprobada por dirección el 2026-12-06. Separar almacenamiento original de disponibilidad pública: enlazar versiones verificadas existentes en GitHub o repositorios científicos; para artefactos solo locales, subir únicamente copias seleccionadas, verificadas y expresamente autorizadas a GitHub o repositorio científico adecuado, preferido para datasets voluminosos y grandes paquetes. Si no publicable, presentar resultados autorizados y limitaciones de acceso. Preservar originales, registrar correspondencia, integridad, permisos y enlaces, no exponer rutas locales. La subida a repositorio público requiere autorización independiente del despliegue web. Aplicación en Evidence Artifact Register, Authorized Source Map, Work Packages PT3.4–PT3.7 y Acceptance Criteria SP3. Identificador asignado para trazabilidad; no autoriza subidas ni ejecución ahora.
+Aprobada por dirección el 2026-12-06. Separar almacenamiento original de disponibilidad pública: enlazar versiones verificadas existentes en GitHub o repositorios científicos; para artefactos solo locales, subir únicamente copias seleccionadas, verificadas y expresamente autorizadas a GitHub o repositorio científico adecuado, preferido para datasets voluminosos y grandes paquetes. Si no publicable, presentar resultados autorizados y limitaciones de acceso. Preservar originales, registrar correspondencia, integridad, permisos y enlaces, no exponer rutas locales. La subida a repositorio público requiere autorización independiente del despliegue web. Aplicación en Evidence Artifact Register, Authorized Source Map, Work Packages PT3.4–PT3.7 y Acceptance Criteria SP3. Aplicación adicional en Local Sources Configuration Guide, Codex Workflow e Initial Prompt; reconciliación de maestros afectados pendiente en CD1.4. Identificador asignado para trazabilidad; no autoriza subidas ni ejecución ahora.
