@@ -1571,3 +1571,8 @@ Dirección aprueba arquitectura y secuencia PT0.5.6.5: tests/e2e y tests/a11y se
 ### PT0.5.6.5 — Paso 2: configuración local (2026-12-06)
 
 Configuración local creada y revisada estáticamente: playwright.config.ts, testDir ./tests, testMatch e2e/**/*.spec.ts y a11y/**/*.spec.ts, nueve proyectos por motor y viewport, workers 1, fullyParallel false, retries 0, timeout 30000, forbidOnly true, reportes list/html open never, outputDir test-results, headless, screenshot only-on-failure, trace retain-on-failure. Servidor npm run build && npm run preview -- --host 127.0.0.1 --port 4322, URL loopback, reuseExistingServer false, timeout 120000. ESLint y Prettier PASS según salida local. Pendiente validación integrada y commit.
+
+
+### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
+
+Vitest local actualizado: import configDefaults desde vitest/config y exclude [...configDefaults.exclude, 'tests/e2e/**', 'tests/a11y/**']; ámbitos include y entorno node preservados. ESLint, Prettier y Vitest 8/8 (1,53 s) PASS según salida local. Aislamiento efectivo con pruebas reales pendiente.
