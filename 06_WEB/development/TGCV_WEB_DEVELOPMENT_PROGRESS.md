@@ -328,3 +328,8 @@ Reabierto PDF pp. 121–124 y contrastado Initial Prompt con sección 8.1–8.6 
 ### Auditoría 02 — PT0.4: contraste del Initial Prompt original
 
 Reabierto PDF pp. 10–11 (redacción original) y 35–36 (contexto operativo y editorial); recuperado Initial Prompt vigente. Contraste favorable de rol, objetivo, cuatro SP, ocho restricciones, seis bloques diagnósticos, nueve entregables originales, rutas exactas y finalización sin modificaciones y espera de autorización. Conservados seis entregables adicionales SP2 contrastados previamente con p. 121. Las modificaciones SP2 y SP4 sustituyen formulaciones anteriores. No se modifica el Prompt en esta sesión. Pendiente verificar ampliaciones técnicas contra sus decisiones fuente, incluyendo perfiles, y aceptación transversal y activación de AGENTS. PT0.4 histórico 90 %, no cierre operativo. Siguiente PT0.5.1.
+
+
+### Auditoría 02 — Contraste individual PT0.5.1
+
+Reabierto PDF pp. 40–41; contrastados Work Packages PT0.5.1 y Technical Baseline §§5, 7.1 y tabla de herramientas iniciales de 7.2. Conservados bloque de inspección completo (ruta personal sustituida por precondición de directorio de trabajo), ocho herramientas consultadas, versiones, prefijo NVM, rama y HEAD ff23f832e, estado limpio, cuatro scripts, once entradas de dependencias con siete extraneous, cuatro herramientas inicialmente ausentes y sus prioridades, restricciones y decisiones de no actualizar ni eliminar paquetes. Contraste textual favorable; no se repite inspección local ni se instalan herramientas. PT0.5.1 históricamente cerrado; aceptación transversal CD1 pendiente. Siguiente PT0.5.2.
