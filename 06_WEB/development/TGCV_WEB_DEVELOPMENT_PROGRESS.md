@@ -987,3 +987,8 @@ Dirección aprueba 41 controles F01–F41, siete ámbitos, cinco archivos E2E, s
 ### PT0.5.6.6 — Inicio autorizado de implementación (2026-12-06)
 
 Sincronización local comunicada: 94c06bf27, cinco documentos, 69 inserciones/1 eliminación, fast-forward, limpio, divergencia 0/0. Dirección autoriza implementación limitada a cinco archivos E2E y controles estáticos/descubrimiento, sin cambios de Home, dependencias o configuración ni commit/push técnico. Secuencia 4.1 home, 4.2 navigation, 4.3 responsive, 4.4 keyboard, 4.5 production, 4.6 verificación conjunta. Paso 4 en curso, 0/6 controles cerrados; matriz real reservada paso 5.
+
+
+### PT0.5.6.6 — Control 4.1: home.spec.ts (2026-12-06)
+
+Salida local aportada por dirección: web/tests/e2e/home.spec.ts creado, ESLint y Prettier PASS, descubrimiento F01–F06 en nueve proyectos, 54 instancias en un archivo, git diff --check PASS, rama correcta y tests/ sin seguimiento; sin modificaciones versionadas. Implementación local y descubrimiento verificados, ejecución funcional pendiente. F06 limitado a carga y recorrido inicial; comprobar selectores y aserciones en ejecución real. Control 4.1 cerrado en alcance estático; paso 4 1/6 (16,7 %), PT0.5.6.6 3/7. Siguiente 4.2 navigation.spec.ts. Sin commit/push técnico.
