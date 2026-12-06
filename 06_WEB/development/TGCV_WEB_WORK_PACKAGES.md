@@ -457,8 +457,8 @@ Codex puede inspeccionar, analizar incompatibilidades, realizar instalaciones re
 | npm run check | Astro y TypeScript | Validado |
 | npm run lint | Calidad | Validado |
 | npm run test | Unitarias | Validado |
-| npm run test:e2e | Navegador | Previsto |
-| npm run test:a11y | Accesibilidad | Previsto |
+| npm run test:e2e | Navegador | Implementado; ejecución real pendiente |
+| npm run test:a11y | Accesibilidad | Implementado; ejecución real pendiente |
 | npm run check:links | Enlaces | Previsto |
 | npm run validate | Validación integrada | Validado |
 
@@ -656,3 +656,8 @@ Salida local Playwright 1.65.2: carga de configuración y reconocimiento de nuev
 ### PT0.5.6.5 — Control 6.3 y cierre de verificación (2026-12-06)
 
 Control 6.3: salida local Astro Preview 7.4.14 listo en 84 ms, loopback 4322, HTTP 200; Chromium 159.0.8154.6, Firefox 159.0 y WebKit 27.2 conectividad HTTP 200 3/3 PASS. Cierre y liberación de puerto PASS, diff --check PASS, cuatro archivos técnicos previstos. Paso 6 cerrado: regresión integrada 5/5, reconocimiento proyectos 9/9, conectividad 3/3. PT0.5.6.5 6/7 (85,7 %); siguiente consolidación técnica y documental previa autorización de commit/push. No acredita gestión automática del servidor por Playwright, ejecución de matriz, aislamiento efectivo con pruebas reales, aceptación funcional, visual ni accesibilidad. Estos controles quedan pendientes en actividades correspondientes.
+
+
+### PT0.5.6.5 — Consolidación técnica (2026-12-06)
+
+Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3, verificado directamente en GitHub: cuatro archivos previstos, scripts separados, validate intacto, matriz de nueve proyectos y exclusiones. Salida local: 55 inserciones/1 eliminación, lockfile intacto, hashes 4/4, rebase sin conflictos, push y divergencia 0/0. Configuración y conectividad verificadas; ejecución real de pruebas, aislamiento efectivo y gestión automática del servidor pendientes de PT0.5.6.6/.7. No acredita aceptación visual ni WCAG. Siguiente sincronización documental antes de iniciar PT0.5.6.6.
