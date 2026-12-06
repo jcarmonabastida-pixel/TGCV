@@ -1576,3 +1576,8 @@ Configuración local creada y revisada estáticamente: playwright.config.ts, tes
 ### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
 
 Vitest local actualizado: import configDefaults desde vitest/config y exclude [...configDefaults.exclude, 'tests/e2e/**', 'tests/a11y/**']; ámbitos include y entorno node preservados. ESLint, Prettier y Vitest 8/8 (1,53 s) PASS según salida local. Aislamiento efectivo con pruebas reales pendiente.
+
+
+### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
+
+Paso 4: .gitignore local incorpora playwright-report/ y test-results/. Prettier y ESLint ya contienen ambas exclusiones, sin modificación. git check-ignore confirma HTML, JSON, ZIP y PNG; git diff --check PASS. Fuentes y configuraciones de pruebas permanecen versionables.
