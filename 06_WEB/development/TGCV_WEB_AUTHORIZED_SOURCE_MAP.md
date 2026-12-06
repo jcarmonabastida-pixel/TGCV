@@ -2,7 +2,7 @@
 
 ## 1. Regla de autoridad
 
-GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. Este mapa se completará mediante inventario y verificación de fuentes en F0.
+GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. El mapa recoge el inventario y la verificación parcial realizados en F0; la verificación individual completa permanece pendiente.
 
 | Clase | Uso autorizado |
 | --- | --- |
@@ -16,7 +16,7 @@ GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utiliza
 
 SP1: maestros web, Home y archivo histórico. SP2: fuentes de fundamentos, investigación, libro, guías y legal, con referencia principal por concepto. SP3: matriz → expediente original → resultados y artefactos verificados. SP4: experimento sintético de referencia, motor Full Chain y marco VALUE; auditar disponibilidad y alcance de cada activo. No presuponer implementaciones verificadas.
 
-Las rutas, versiones, commits y autoridad específica se completarán en PT0.2 y PT0.3. No autorizar cambios fuera del alcance de cada paquete.
+Las referencias recuperadas de PT0.2 y PT0.3 figuran en los apartados siguientes; no equivalen a verificación individual completa. No autorizar cambios fuera del alcance de cada paquete.
 
 ## 3. Fuentes web identificadas en la línea base ff23f832e
 
@@ -44,7 +44,7 @@ Ambas carpetas son históricas, no normativas. El inventario de archivos traslad
 
 Usar rama + commit + ruta + estado de vigencia. Acceder mediante referencias Git sin cambiar rama activa ni fusionar ramas completas. Para matriz científica, consultar en main 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md y EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md, siguiendo EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md. Discrepancia auditada: main v1.51 (04-12-2026), web v1.47 (08-10-2026); v1.51 incorpora evidencia causal sintética acotada y reconciliaciones posteriores. main es fuente de lectura científica, no rama de desarrollo. No reabrir C10-S ni modificar conclusiones. Consultar inventario para rutas de expedientes y documentos de cierre.
 
-Para SP2, preservar capítulos ES/EN y evaluar PoC Starlight de la rama de aprendizaje para reutilización en web/. Para guía del demostrador usar prototypes/collective_toy/GUIA_DE_USO.md como punto de partida, no como contrato de interfaz final. Guía pública de contribución y licencias definitivas pendientes de identificación. La autoridad de documentos concretos de carpetas científicas se resolverá en PT0.3.
+Para SP2, preservar capítulos ES/EN y evaluar PoC Starlight de la rama de aprendizaje para reutilización en web/. Para guía del demostrador usar prototypes/collective_toy/GUIA_DE_USO.md como punto de partida, no como contrato de interfaz final. Guía pública de contribución y licencias definitivas pendientes de identificación. La verificación individual de autoridad y vigencia de los documentos concretos de carpetas científicas sigue pendiente en PT0.3.
 
 ## 5. Arquitectura de almacenamiento y autoridad
 
