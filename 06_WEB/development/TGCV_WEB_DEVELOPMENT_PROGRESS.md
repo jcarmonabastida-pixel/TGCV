@@ -1,5 +1,17 @@
 # TGCV — Seguimiento de desarrollo
 
+## Punto de control vigente — 2026-12-06
+
+Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
+
+- Rama de trabajo documental: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
+- F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
+- CD1.3: contraste textual y visual panorámico 124/124, ampliaciones selectivas realizadas con límites de recorte original; auditorías retrospectivas y transversales registradas. Evaluación individual favorable 11/15 tras la revisión de esta unidad; 0/15 definitivas. Siguiente unidad 12 Development Decision Register, después 13–14 borradores AGENTS y 15 maestros afectados según secuencia de Work Packages. CD1.4 incorporación y reconciliación, CD1.5 verificación y prueba independiente de continuidad, cierre conforme a Work Packages. No confundir aceptación de borradores con archivos activos.
+- Decisiones prevalentes: DEC-SP2-EDITORIAL-001 (propagación editorial pendiente CD1.4), DEC-SP4-INTEGRATED-001, DEC-SP1-BILINGUAL-001 (Home EN y aceptación ES/EN antes de Explora), DEC-SP3-ARTIFACT-PUBLICATION-001 (destinos públicos verificados y autorización de subida independiente). D01 resuelta operativamente; D02–D04 reclasificadas sin reabrir Home; D05 propagación pendiente. Consultar Decision Register y maestros para autoridad y alcance.
+- Pendientes técnicos: fuentes externas selectivas y verificación individual canónica, validación interactiva, scripts Astro y controles de calidad, validación visual completa. Preservar clon independiente y respaldo, siete opcionales y lockfile. No ejecutar Initial Prompt hasta cierre CD1, validación del perfil y autorización expresa.
+- Suspensión vigente anterior a PT0.5.5. El cierre CD1 no autoriza reanudar ningún paquete. No modificar código, instalar herramientas, ejecutar experimentos, publicar artefactos o desplegar web. No trabajar en main. No activar AGENTS antes de aceptación y CD1.4.
+- Las entradas siguientes son cronológicas: sus porcentajes, pendientes y próximos pasos describen el momento de registro; prevalecen las rectificaciones posteriores y este punto de control, subordinado a decisiones aprobadas.
+
 ## Estado de preparación F0
 
 Registro de resultados de ejecución, no estimación de duración. Plan aprobado para avanzar paso a paso. Primera auditoría exclusivamente de lectura.
@@ -578,3 +590,7 @@ Lectura remota íntegra en tres bloques (73342 caracteres), blob inicial 2c5e8fe
 ### Aceptación documental — Unidad 10/15 Codex Initial Prompt
 
 Lectura remota íntegra, blob inicial cf8f707af14b07ffd387a288d56c1fff29e77c65. Preservados seis bloques diagnósticos, cuatro SP, entregables generales y específicos SP2, restricciones y perfiles. Precisados DEC-SP3-ARTIFACT-PUBLICATION-001, condiciones de ejecución tras CD1 y autorización expresa, evaluación de AGENTS activos sin sustituir reglas aprobadas y revisión estática responsive escritorio/tableta/móvil diferenciada de pruebas de navegador. Commit fcb796e7910a1cb8835abb2fa2cede48c92dcd21 y corrección gramatical 88346b74bee0b61ebc52c216c3a53d26f25308f6, blob final c0053cd66ede24dc665c9c5636f8db9d55eeda3f, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 10/15 revisiones individuales favorables, 0/15 definitivas. No ejecutar prompt, activar AGENTS ni iniciar desarrollo. Siguiente unidad 11 Development Progress.
+
+### Aceptación documental — Unidad 11/15 Development Progress
+
+Lectura remota íntegra en cuatro bloques (98205 caracteres), blob inicial ce7dff352739a40768a0ea389368e77b72dc351f. Contrastados estados históricos con actas y unidades previamente revisadas, rectificaciones de alcance, cobertura textual y visual registrada, decisiones recientes y diez dictámenes individuales. Incorporado punto de control vigente al comienzo, preservando íntegramente registro cronológico; media parcial F0 calculada (100+100+87,5+90+50+0+0)/7 = 61,1 %, no esfuerzo. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 11/15 revisiones individuales favorables, 0/15 definitivas. No se repite auditoría PDF ni se verifican de nuevo todos los commits históricos o pruebas técnicas. Siguiente unidad 12 Development Decision Register. Actualizar punto de control con cada avance posterior.
