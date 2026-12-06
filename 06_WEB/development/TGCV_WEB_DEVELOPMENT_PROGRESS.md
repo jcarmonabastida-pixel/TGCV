@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint vigente: PT0.5.6.5 cerrado y sincronizado localmente en b9cecb7e1; PT0.5.6.6 paso 1 en curso, 0/7, secuencia aprobada. PT0.5.6 5/8; PT0.5 5/8. Implementación pendiente de autorización.
+- Checkpoint vigente: PT0.5.6.6 paso 1 cerrado, 1/7 (14,3 %); siguiente paso 2 especificación de pruebas. PT0.5.6 5/8; PT0.5 5/8. Implementación pendiente de autorización.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -972,3 +972,8 @@ Dirección aprueba siete pasos: 1) inventario funcional de Home existente; 2) es
 ### PT0.5.6.6 — Inventario y contraste documental (2026-12-06)
 
 Revisión estática de index.astro y ocho componentes principales, más SocialLinks. Referencias de blobs: Header 7da96752, Footer b31e07fb, Hero fb60715b, WhyTGCV 2a7a7605, Concepts f292bbcf, NewPossibilities 5872658f, OpportunityAreas 12d44c08, DiscoverTGCV 17342c6d. Maestros recuperados: Home Experience v3.60 (508043bc), Home Copy v2.17 (caf098be), Information Architecture v8.6 (2945d45d), Master Brief v5.25 (452a6156), Content Blueprint v9.5 (4bda112a). Contraste estructural: identidad en cabecera, pregunta y dos CTA, cinco entradas y tres subopciones, cuatro conceptos, cinco ámbitos e invitaciones, footer cuatro áreas. Header: toggle, aria-expanded, Escape y foco, cierre exterior de details y reset al cruzar 64rem. Destinos provisionales /, navegación sin href, EN pendiente; maqueta solo DEV y canales sociales sin destinos definitivos. Home Experience 27.38–27.41: transición 40rem y antecedentes visuales/manuales/Lighthouse, no nuevas pruebas. Propuesta pendiente de aprobación: controles adicionales 640/641 y 1024/1025 px dentro de proyectos existentes. Inventario estático, no acredita ejecución ni conformidad. Pendiente completar contraste específico con criterios técnicos y comportamiento social helper antes de cierre del paso 1.
+
+
+### PT0.5.6.6 — Cierre del paso 1: inventario funcional (2026-12-06)
+
+Contraste final de Acceptance Criteria (blob e4289d576aca698f30201d15937d7357bd82e5f0), Technical Baseline (efdadf7ee100b12656f977484041edcc87c637c5) y web/src/lib/social-links.ts (728cace9715f1bd8926e9f894d8bfbfd93cd0dde). Inventario cubre carga HTTP, estructura, navegación implementada, menús, teclado/foco, responsive, desbordamiento y reproducibilidad; axe y aceptación visual separados. Infraestructura aprobada sin cambios. Helper social filtra patrón HTTPS sin verificar titularidad/disponibilidad; sin canales activos, preview DEV de tres iconos y producción sin iconos. No inventar destinos. Inventario estático cerrado, no ejecución ni aceptación funcional. PT0.5.6.6 1/7 (14,3 %); PT0.5.6 5/8; PT0.5 5/8. Siguiente paso 2: especificación de pruebas y criterios; límites adicionales 640/641 y 1024/1025 siguen propuestos, no aprobados. Implementación pendiente de autorización.
