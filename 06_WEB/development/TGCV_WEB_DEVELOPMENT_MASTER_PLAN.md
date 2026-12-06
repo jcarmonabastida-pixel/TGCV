@@ -521,7 +521,9 @@ PASS: rama strategy/tgcv-web-master, HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23e
 
 ### PT0.5-CD1 — Consolidación documental intermedia
 
-Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Mantener suspendida la selección e instalación de herramientas durante CD1 y después de su cierre hasta autorización expresa de continuación.
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7.
+
+CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar. Mantener suspendida la selección e instalación de herramientas durante CD1 y después de su cierre hasta autorización expresa de continuación.
 
 | Paso | Actividad | Entregable |
 |---|---|---|
