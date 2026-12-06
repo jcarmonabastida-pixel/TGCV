@@ -40,7 +40,7 @@ SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la pri
 
 Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
-Propagar a Development Master Plan, Work Packages, Authorized Source Map, AGENTS.md raíz y web, Codex Workflow, Technical Baseline, criterios de aceptación editorial y Learning Master Architecture. La referencia histórica a PT0.7 queda reconciliada: actualizar este último en la rama editorial correspondiente durante CD1.4, previa aceptación. La plataforma Astro + Starlight está establecida; el mecanismo concreto de sincronización queda pendiente de auditoría PoC.
+Propagar a Development Master Plan, Work Packages, Authorized Source Map, AGENTS.md raíz y web, Codex Workflow, Technical Baseline, criterios de aceptación editorial y Learning Master Architecture. La referencia histórica a PT0.7 queda reconciliada: actualización realizada durante CD1.4 en la rama editorial correspondiente: Learning Master Architecture v2.1, commit f601b4e102e36e5c0591768b276ddd8dc8194d5d. La plataforma Astro + Starlight está establecida; el mecanismo concreto de sincronización queda pendiente de auditoría PoC.
 
 ## DEC-DEV-DEPS-001 — Política de gestión de dependencias
 
@@ -63,7 +63,7 @@ Estado: aprobada explícitamente por dirección, página 84. Identificador docum
 
 Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro del alcance autorizado y proponer mejoras. No puede ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalar nuevas dependencias ni cambiar versiones de Astro, Starlight u otras dependencias. La autorización de desarrollo no implica autorización de red ni de cambios tecnológicos.
 
-Conservar las siete dependencias opcionales extraneous y package-lock.json conforme al dictamen de PT0.5.4.2. Aplicar en Technical Baseline 7.4.3 y web/AGENTS.md sección 12; activación de instrucciones operativas en consolidación autorizada.
+Conservar las siete dependencias opcionales extraneous y package-lock.json conforme al dictamen de PT0.5.4.2. Aplicar en Technical Baseline 7.4.3 y web/AGENTS.md sección 12; instrucciones incorporadas en web/AGENTS.md durante CD1.4, commit fa71a99b19d7340725410605da0e2fa1d1a1f269; verificación integral pendiente.
 
 ## DEC-DEV-COMMANDS-001 — Catálogo de comandos
 
