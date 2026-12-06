@@ -363,7 +363,7 @@ Maintain:
 - Default background: #F7F7F4.
 - Neutral surface: #E9ECE9.
 - Primary text: #242B31.
-- Secondary text: #667078.
+- Secondary text: #59636B.
 - Consistent spacing and typography scales.
 - Responsive layouts and accessible interactions.
 
