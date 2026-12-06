@@ -982,3 +982,8 @@ Contraste final de Acceptance Criteria (blob e4289d576aca698f30201d15937d7357bd8
 ### PT0.5.6.6 — Aprobación de especificación y cierre pasos 2–3 (2026-12-06)
 
 Dirección aprueba 41 controles F01–F41, siete ámbitos, cinco archivos E2E, siete anchuras complementarias y criterios de superación; especificación íntegra en TGCV_WEB_ACCEPTANCE_CRITERIA.md y organización técnica en TGCV_WEB_TECHNICAL_BASELINE.md. Pasos 1–3 cerrados 3/7 (42,9 %) tras persistencia; PT0.5.6 5/8, PT0.5 5/8. Siguiente paso 4: sincronización documental y preparación de implementación, respetando autorización técnica y de commit/push. No se han ejecutado pruebas ni modificado código.
+
+
+### PT0.5.6.6 — Inicio autorizado de implementación (2026-12-06)
+
+Sincronización local comunicada: 94c06bf27, cinco documentos, 69 inserciones/1 eliminación, fast-forward, limpio, divergencia 0/0. Dirección autoriza implementación limitada a cinco archivos E2E y controles estáticos/descubrimiento, sin cambios de Home, dependencias o configuración ni commit/push técnico. Secuencia 4.1 home, 4.2 navigation, 4.3 responsive, 4.4 keyboard, 4.5 production, 4.6 verificación conjunta. Paso 4 en curso, 0/6 controles cerrados; matriz real reservada paso 5.
