@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint PT0.5.6.4: 8/8 pasos técnicos verificados (100 % técnico); pendiente autorización y consolidación de manifest/lock, sincronización local y cierre documental. PT0.5.6 3/8; PT0.5 5/8. No iniciar PT0.5.6.5 todavía.
+- Checkpoint vigente: PT0.5.6.4 cerrado, 8/8; PT0.5.6 4/8 (50 %), PT0.5 5/8 (62,5 %). Commit técnico e710bbc7ef531e45f2dfb67fae8af93d1249311b. Pendiente sincronización local de cierre documental; siguiente PT0.5.6.5 configuración de herramientas y scripts.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -897,3 +897,8 @@ Actualizados y releídos exactamente: AGENTS.md 77139dd25f826ba39db20f34bbf3fc8d
 ### PT0.5.6.4 — Paso 8 verificado (2026-12-06)
 
 npm run validate 5/5 PASS; Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,68 s), build 9,67 s, dos páginas y Pagefind. Avisos docs/i18n/site conocidos. SHA256 2/2 PASS; git diff --check PASS; dos archivos, 75 inserciones. Maestros reconciliados y releídos: TECHNICAL_BASELINE 60eb2a3695dd730cfe233405783682a7784aae94; WORK_PACKAGES c0f2cce8e1601d9dae9d9e5c80412cf6330c5258; ACCEPTANCE_CRITERIA 42866983e7eb8dd165bd32ba4ad99398fc9a020a; CODEX_WORKFLOW abefdeb81a8d4cb72867a5f2574e7e8245a0adea. 8/8 pasos técnicos; cierre formal pendiente de consolidación técnica autorizada y sincronización. No pruebas Home ni axe ejecutadas.
+
+
+### PT0.5.6.4 — Consolidación y cierre (2026-12-06)
+
+Dirección autorizó expresamente commit/push y sincronización. Commit técnico e710bbc7ef531e45f2dfb67fae8af93d1249311b verificado directamente en GitHub: únicamente web/package.json y web/package-lock.json, 75 inserciones según salida local y diff remoto, dos devDependencies exactas y cinco registros nuevos; sin cambios de scripts ni versiones previas. Rebase sin conflictos, hashes 2/2, árbol limpio y divergencia 0/0 en el checkpoint técnico aportado. PT0.5.6.4 cerrado técnicamente; PT0.5.6 4/8 (50 %), PT0.5 5/8 (62,5 %). Siguiente .5 configuración, previa sincronización de estos cierres documentales. No se acredita aún prueba Home, axe ni operacionalización integral. Maestros verificados: TECHNICAL_BASELINE ceecf49b3d629329fdbe7fd7138e5422177fdd40; WORK_PACKAGES b4094e6141fb9c50d38c11c00a0a3934a44fb900; ACCEPTANCE_CRITERIA bda6be3ffc7c65d92229ae3be4bd7eb7c84fa6ca; CODEX_WORKFLOW 787541029c94cd4285cc4a5b6e4eb17de0181d76; DEVELOPMENT_DECISION_REGISTER 873d4c8b3ac88ac699792ae072c9e09b964a658d
