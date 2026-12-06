@@ -67,7 +67,7 @@ Conservar las siete dependencias opcionales extraneous y package-lock.json confo
 
 ## DEC-DEV-COMMANDS-001 — Catálogo de comandos
 
-Aprobado página 85. Catálogo completo en Technical Baseline 7.4.4; distinguir comandos de ejecución inmediata y referencia. Scripts pendientes de implementación.
+Aprobado página 85. Catálogo completo en Technical Baseline 7.4.4; distinguir comandos de ejecución inmediata y referencia. Scripts de calidad consolidados en PT0.5.5; otros scripts pendientes según Technical Baseline.
 
 ## CD1-PERSIST-001 — Persistencia incremental
 
@@ -120,7 +120,7 @@ CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin
 
 ### Actualización operativa PT0.5.5 — 2026-12-06
 
-Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 Decisión aprobada por usuario: reanudación limitada a revisión y posterior autorización expresa de instalación de las nueve versiones exactas enumeradas en Technical Baseline. Preservar infraestructura y opcionales; sin force, legacy-peer-deps ni fixes automáticos. No autoriza nuevas dependencias, publicación ni otros paquetes.
 
@@ -131,3 +131,8 @@ Usuario aprueba proteger documentación normativa/editorial del formato automát
 ### PT0.5.5.7 — Extracción funcional y pruebas unitarias autorizadas (2026-12-06)
 
 Usuario aprueba extracción mínima de selección de canales de SocialLinks.astro a src/lib/social-links.ts y ocho pruebas en src/lib/social-links.test.ts: ausencia en producción, placeholders en desarrollo, HTTPS, vacío, HTTP, espacios, mezcla y canales activos en desarrollo. Preservar regex y comportamiento existente, tipos, orden, marcado, estilos y condiciones de publicación; sin dependencias adicionales. Validar ocho pruebas, check/lint/formato/build y equivalencia con referencia de artefactos anterior. No constituye validación completa de URL ni de interacción DOM. Pendiente ejecución local y aceptación; PT0.5.5 6/8. Sin autorización de commit técnico ni publicación.
+
+
+## Estado de consolidación PT0.5.5 — 2026-12-06
+
+PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
