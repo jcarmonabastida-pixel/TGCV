@@ -55,17 +55,7 @@ Entregable F1: web principal completa en estructura y contenidos estáticos, pre
 
 SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
 
-Condiciones comunes de las cinco fichas: F2/SP2; fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC de los cuatro capítulos, maestros web y reglas completas de Codex Workflow §8 del borrador web AGENTS. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La tecnología se decide tras auditar PoC, no se presupone.
-
-| Identificador | Dependencias y procedimiento | Entregable, validación y aceptación |
-|---|---|---|
-| SP2-IE.1 | Auditar PoC, delimitar fuente única, responsabilidades, recursos, metadatos, rutas, referencias, aprobación y trazabilidad | Contrato editorial revisado y aprobado; preservar contenido y sincronización unidireccional |
-| SP2-IE.2 | Tras contrato aprobado, evaluar prepare-content y mecanismos existentes; implementar recuperación por referencia explícita, detección de novedades, aprobación y transformaciones técnicas reproducibles | Mecanismo reproducible con informe y pruebas de integridad; sin nueva arquitectura injustificada |
-| SP2-IE.3 | Tras mecanismo validado, seleccionar cuatro capítulos revisados ES/EN y recursos aprobados, recuperar referencias, preparar representación derivada, actualizar índices y navegación | Capítulos y recursos integrados; trazabilidad y correspondencia con fuente aprobada |
-| SP2-IE.4 | Contrastar fuente y representación; revisar significado, estructura, alcance científico, fórmulas, diagramas, referencias, glosario, búsqueda, navegación, escritorio/móvil y equivalencia ES/EN | Informe de fidelidad editorial y visual; resolver discrepancias en fuente editorial cuando proceda; aceptación antes de consolidar |
-| SP2-IE.5 | Tras validar integración, documentar detección de novedades, aprobación, recuperación, adaptación, índices, validación e informe; mantener capacidad independiente del ciclo inicial web | Procedimiento permanente reproducible y verificable; futuras integraciones sin reescritura editorial ni publicación implícita |
-
-Las dependencias secuenciales de esta tabla son una especificación operativa derivada de los objetivos aprobados, no una nueva autorización de ejecución. Las fichas individuales deberán completar referencias y criterios concretos antes de su autorización.
+Condiciones comunes de integración editorial F2/SP2: fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC de los cuatro capítulos, maestros web y reglas completas de Codex Workflow §8 del borrador web AGENTS. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La tecnología se decide tras auditar PoC, no se presupone.
 
 1. Identificar capítulos nuevos o actualizados en la rama editorial.
 2. Comprobar su estado de aprobación.
