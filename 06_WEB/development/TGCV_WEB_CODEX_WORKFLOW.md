@@ -645,3 +645,9 @@ The web integration branch is strategy/tgcv-web-master. Use approved subproject 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
 Request review before closing a package when visual, editorial, scientific or strategic acceptance is required.
+
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+Consultar Technical Baseline y Development Progress para selección aprobada, instalación local y configuración pendiente; no asumir scripts disponibles ni iniciar Codex por este avance.
