@@ -105,3 +105,7 @@ Estado: configuración adoptada y validada históricamente dentro del alcance en
 | Development Progress | Cierre y validaciones históricas |
 
 No habilitar nuevas fuentes externas sin autorización selectiva y comprobaciones correspondientes. Conservar respaldo hasta autorización expresa.
+
+## DEC-SP1-BILINGUAL-001 — Home bilingüe y secuencia de páginas
+
+Aprobada por dirección el 2026-12-06. Completar PT1.1.1 infraestructura compartida y bilingüe, PT1.1.2 Home EN y PT1.1.3 validación integral ES/EN antes de PT1.2 Explora. Preservar Home ES aprobada, reutilizar componentes y estilos, reconciliar copy inglés con decisiones vigentes y aceptar cada página posterior en ambos idiomas antes de iniciar la siguiente. No crear un paquete principal adicional ni autorizar implementación o publicación en CD1. Identificador asignado para trazabilidad.
