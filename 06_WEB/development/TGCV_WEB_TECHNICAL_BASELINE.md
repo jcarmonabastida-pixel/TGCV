@@ -1509,3 +1509,7 @@ Protección documental y scripts técnicos confirmados; ESLint config coincide c
 ### PT0.5.5.7 — Protección localizada del wordmark PASS (2026-12-06)
 
 Salida local confirma una directiva prettier-ignore por wordmark en Header y Footer; previsualización conserva spans TG/CV contiguos y diff únicamente añade los dos comentarios. No acredita todavía equivalencia visual en navegador. Autorizada normalización de los 13 archivos fuente previamente revisados, sin formato global ni cambios documentales locales. Comparar build antes/después, revisar diff, comprobar check/lint/formato y regresión visual desktop/tablet/móvil. Pendientes Vitest, quality y consolidación; 6/8 actividades. No sincronizar mientras cambios locales pendientes.
+
+### PT0.5.5.7 — Normalización controlada PASS (2026-12-06)
+
+Usuario confirma formato de 13 fuentes revisadas, Astro Check 17 archivos sin errores/warnings/hints, ESLint y Prettier PASS, builds 10.53 y 10.48 s, dos páginas y Pagefind, advertencias conocidas. diff -qr entre referencia /tmp/tgcv-format-baseline.adwF5n/dist y dist sin diferencias reportadas; evidencia de equivalencia de artefactos, no prueba visual ejecutada ni benchmark. git diff --check sin incidencias en archivos seguidos; 15 modificados y 4 nuevos previstos, documentación local intacta. Conservar referencia hasta cierre. Pendiente comprobación visual breve, identificación de requisito unitario real, Vitest, aggregate y reglas operativas/consolidación. 6/8 actividades, sin autorización de commit técnico ni publicación.
