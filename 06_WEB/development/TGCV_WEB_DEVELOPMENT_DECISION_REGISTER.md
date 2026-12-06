@@ -123,3 +123,7 @@ CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin
 Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 Decisión aprobada por usuario: reanudación limitada a revisión y posterior autorización expresa de instalación de las nueve versiones exactas enumeradas en Technical Baseline. Preservar infraestructura y opcionales; sin force, legacy-peer-deps ni fixes automáticos. No autoriza nuevas dependencias, publicación ni otros paquetes.
+
+### PT0.5.5.7 — Resolución autorizada (2026-12-06)
+
+Usuario aprueba proteger documentación normativa/editorial del formato automático, limitar scripts a archivos técnicos, normalizar controladamente los 13 archivos fuente señalados por Prettier, preservar contenido/diseño/comportamiento Home, identificar requisitos unitarios reales sin pruebas artificiales ni refactorización innecesaria, mantener exigencia quality y no instalar dependencias adicionales. Primero previsualizar diff de formato sin escribir fuentes y comprobar configuración ESLint; después aplicar únicamente cambios revisados y validar regresión. Vitest sin pruebas no es PASS; si no hay requisito adecuado mantener pendiente explícito. PT0.5.5 6/8; configuración en curso, sin consolidación técnica autorizada. Actualizar AGENTS y texto normativo Workflow conjuntamente tras verificar reglas efectivas.
