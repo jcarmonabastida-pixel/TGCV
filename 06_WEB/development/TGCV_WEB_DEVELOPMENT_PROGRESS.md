@@ -6,7 +6,7 @@ Este bloque orienta la continuidad; no sustituye las actas históricas ni los do
 
 - Rama de trabajo documental: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
-- CD1.3: contraste textual y visual panorámico 124/124, ampliaciones selectivas realizadas con límites de recorte original; auditorías retrospectivas y transversales registradas. Evaluación individual favorable 15/15 (ambos AGENTS incorporados y maestros reconciliados; aceptación definitiva pendiente); 0/15 definitivas. Doce documentos de desarrollo y ambos borradores revisados. CD1.4: AGENTS incorporados y unidad 15 maestros afectados reconciliada; referencias de estado reconciliadas; CD1.5 en curso: controles 1–5 realizados (inventario, cobertura de decisiones, coherencia, trazabilidad y operatividad documental y seguridad); siguiente matriz final y prueba independiente. CD1.4 incorporación y reconciliación, CD1.5 verificación y prueba independiente de continuidad, cierre conforme a Work Packages. No confundir aceptación de borradores con archivos activos.
+- CD1.3: contraste textual y visual panorámico 124/124, ampliaciones selectivas realizadas con límites de recorte original; auditorías retrospectivas y transversales registradas. Evaluación individual favorable 15/15 (ambos AGENTS incorporados y maestros reconciliados; aceptación definitiva pendiente); 0/15 definitivas. Doce documentos de desarrollo y ambos borradores revisados. CD1.4: AGENTS incorporados y unidad 15 maestros afectados reconciliada; referencias de estado reconciliadas; CD1.5 en curso: controles 1–6 realizados (incluida matriz provisional 75/90 celdas favorables); siguiente prueba independiente de continuidad sin memoria ni PDF, 0/15 aceptaciones definitivas. CD1.4 incorporación y reconciliación, CD1.5 verificación y prueba independiente de continuidad, cierre conforme a Work Packages. No confundir aceptación de borradores con archivos activos.
 - Decisiones prevalentes: DEC-SP2-EDITORIAL-001 (propagación editorial realizada CD1.4), DEC-SP4-INTEGRATED-001, DEC-SP1-BILINGUAL-001 (Home EN y aceptación ES/EN antes de Explora), DEC-SP3-ARTIFACT-PUBLICATION-001 (destinos públicos verificados y autorización de subida independiente). D01 resuelta operativamente; D02–D04 reclasificadas sin reabrir Home; D05 propagada en Learning Master Architecture v2.1. Consultar Decision Register y maestros para autoridad y alcance.
 - Pendientes técnicos: fuentes externas selectivas y verificación individual canónica, validación interactiva, scripts Astro y controles de calidad, validación visual completa. Preservar clon independiente y respaldo, siete opcionales y lockfile. No ejecutar Initial Prompt hasta cierre CD1, validación del perfil y autorización expresa.
 - Suspensión vigente anterior a PT0.5.5. El cierre CD1 no autoriza reanudar ningún paquete. No modificar código, instalar herramientas, ejecutar experimentos, publicar artefactos o desplegar web. No trabajar en main. AGENTS incorporados en rama CD1 tras aceptación de borradores; no ejecutar Initial Prompt ni sincronizar sin autorización correspondiente.
@@ -638,3 +638,32 @@ Recuperados Source Inventory, Authorized Source Map, Evidence Artifact Register 
 ### CD1.5 — Control 5/7 operatividad documental, seguridad y restricciones
 
 Reconsultados ambos AGENTS efectivos, Codex Workflow, Technical Baseline §7.3 (incluidos TOML y actas), Initial Prompt y Local Sources Configuration Guide. Concordancia dirigida: audit never/read, dev on-request/write interno, ambos sin red de comandos ni web_search, mínimo/NVM, denegación SSH/gh, configuración fuera de Git modo 600, fuentes externas excluidas hasta autorización y nueva prueba, consolidación supervisada separada, clon independiente y respaldo preservado, nohup histórico y scripts pendientes, dependencias y lockfile preservados, diagnóstico condicionado al cierre CD1 y autorización expresa. Actas históricas 11/11 controles acumulados y sesiones exec; fallo DNS no prueba aislamiento exhaustivo; inicio interactivo audit observado sin tarea, dev interactivo y ejecución interactiva efectiva pendientes. No se han ejecutado comandos locales ni comprobado permisos actuales; las instrucciones no sustituyen aislamiento efectivo. Sin discrepancias detectadas en alcance dirigido ni cambios normativos. Dictamen favorable documental, no aceptación técnica. Controles 5/7, 15/15 individuales, 0/15 definitivas. Siguiente matriz final y prueba independiente. Suspensión PT0.5.5 vigente.
+
+### CD1.5 — Control 6/7 matriz final de aceptación (provisional hasta continuidad)
+
+Base: Work Packages, procedimiento CD1.3/CD1.5, Acceptance Criteria y actas de revisiones individuales y controles 1–5 de este registro. C1 completitud respecto al trabajo realizado; C2 integridad; C3 coherencia; C4 trazabilidad; C5 operatividad documental; C6 continuidad independiente. F = favorable en alcance documental examinado; P = pendiente, no fallo. No constituye nueva auditoría exhaustiva ni aceptación técnica.
+
+| Unidad | C1 | C2 | C3 | C4 | C5 | C6 | Aceptación definitiva |
+|---|---|---|---|---|---|---|---|
+| 1. Development Master Plan | F | F | F | F | F | P | Pendiente |
+| 2. Work Packages | F | F | F | F | F | P | Pendiente |
+| 3. Acceptance Criteria | F | F | F | F | F | P | Pendiente |
+| 4. Source Inventory | F | F | F | F | F | P | Pendiente |
+| 5. Authorized Source Map | F | F | F | F | F | P | Pendiente |
+| 6. Evidence Artifact Register | F | F | F | F | F | P | Pendiente |
+| 7. Local Sources Configuration Guide | F | F | F | F | F | P | Pendiente |
+| 8. Codex Workflow | F | F | F | F | F | P | Pendiente |
+| 9. Technical Baseline | F | F | F | F | F | P | Pendiente |
+| 10. Codex Initial Prompt | F | F | F | F | F | P | Pendiente |
+| 11. Development Progress | F | F | F | F | F | P | Pendiente |
+| 12. Development Decision Register | F | F | F | F | F | P | Pendiente |
+| 13. AGENTS.md raíz | F | F | F | F | F | P | Pendiente |
+| 14. web/AGENTS.md | F | F | F | F | F | P | Pendiente |
+| 15. Maestros afectados | F | F | F | F | F | P | Pendiente |
+| Total favorable | 15 | 15 | 15 | 15 | 15 | 0 | 0/15 |
+
+75/90 celdas favorables (83,3 % por conteo, no esfuerzo); 15 pendientes de continuidad. Unidad 15 agrupa cinco maestros web y Learning Master Architecture. Evidencia: actas individuales 1–14, reconciliación unidad 15 y controles CD1.5 1–5 precedentes; preservar sus límites y referencias Git. La matriz sintetiza dictámenes previos, no acredita permisos efectivos, artefactos individuales, enlaces exhaustivos, implementación pendiente ni validación científica nueva. PT0.3 7/8 y suspensión anterior a PT0.5.5 se mantienen.
+
+Control 7: en conversación nueva sin memoria de esta conversación ni PDF, consultar exclusivamente GitHub y fuentes identificadas. Recuperar checkpoint, planificación, decisiones, paquetes, criterios, fuentes, procedimientos, ambos AGENTS y maestros pertinentes; reconstruir estado, restricciones, dependencias, próximos pasos y condiciones de autorización, identificar contradicciones o carencias con rutas y referencias verificables. No ejecutar diagnóstico Codex, modificar código, fuentes científicas, permisos ni publicar. Registrar resultado real y resolver carencias antes de aceptación definitiva; no simular prueba aquí. CD1.6 requiere aceptación y autorización separada; no reanudar F0 automáticamente.
+
+Controles 6/7, evaluaciones individuales 15/15, aceptaciones definitivas 0/15.
