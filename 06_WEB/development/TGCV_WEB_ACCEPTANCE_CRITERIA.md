@@ -183,3 +183,8 @@ Dirección aprueba criterios específicos y dimensiones: escritorio 1440×900, t
 ### PT0.5.6.4 — Resultado técnico verificado, consolidación pendiente (2026-12-06)
 
 PT0.5.6.4: criterios de instalación satisfechos según evidencia local: versiones exactas, resolución sin cambios de versiones previas, npm ci, requisitos efectivos satisfechos, descarga y arranque headless 3/3 con HTML/JS, regresión check/lint/formato/test/build 5/5, Vitest 8/8, hashes 2/2 y diff limpio limitado a manifest y lock (75 inserciones). Avisos conocidos docs/i18n/site no bloqueantes para este alcance. No constituye prueba funcional Home, auditoría axe, conformidad WCAG ni aceptación visual. Consolidación Git pendiente.
+
+
+### PT0.5.6.4 — Consolidación y cierre (2026-12-06)
+
+Dirección autorizó expresamente commit/push y sincronización. Commit técnico e710bbc7ef531e45f2dfb67fae8af93d1249311b verificado directamente en GitHub: únicamente web/package.json y web/package-lock.json, 75 inserciones según salida local y diff remoto, dos devDependencies exactas y cinco registros nuevos; sin cambios de scripts ni versiones previas. Rebase sin conflictos, hashes 2/2, árbol limpio y divergencia 0/0 en el checkpoint técnico aportado. PT0.5.6.4 cerrado técnicamente; PT0.5.6 4/8 (50 %), PT0.5 5/8 (62,5 %). Siguiente .5 configuración, previa sincronización de estos cierres documentales. No se acredita aún prueba Home, axe ni operacionalización integral.
