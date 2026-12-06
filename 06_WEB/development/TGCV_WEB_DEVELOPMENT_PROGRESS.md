@@ -697,3 +697,7 @@ Reconsultados cinco maestros web y comparadas las cuatro revisiones corregidas c
 ### CD1.6 — Preparación de integración (2026-12-06)
 
 Comparación GitHub strategy/tgcv-web-master...web/f0-documentation-consolidation: base y ancestro común ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 227 commits por delante, 0 por detrás, 19 archivos (12 documentos nuevos, cinco maestros modificados, AGENTS raíz nuevo y web/AGENTS modificado). Sin cambios netos de código Astro, dependencias ni investigación en la comparación. Fast-forward viable según estado consultado; repetir comparación inmediatamente antes de integrar, pues este registro añade un commit. Propuesta: conservar historial, verificar árbol y contenido de los 19 archivos tras integración, mantener rama CD1, comprobar estado local limpio antes de sincronizar mediante fast-forward supervisado, no sobrescribir cambios locales. Learning Master 2.1 permanece en rama editorial. No se ha comprobado estado local ni protección de rama; no se ha integrado. Autorización expresa pendiente para integración y sincronización; no main, no reanudación PT0.5.5, no publicación.
+
+### CD1.6 — Autorización expresa (2026-12-06)
+
+Usuario aprueba integración fast-forward en strategy/tgcv-web-master, preservación de historial y rama CD1, verificación remota, sincronización local supervisada previa comprobación y cierre tras verificaciones. Excluye main, publicación, instalaciones, experimentos y reanudación PT0.5.5. Integración aún pendiente en este registro.
