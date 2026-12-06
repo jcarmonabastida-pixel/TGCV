@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint PT0.5.6.4: 7/8 pasos técnicos verificados (87,5 %); pendiente npm run validate y reconciliación transversal de maestros antes del cierre, commit técnico sujeto a autorización. PT0.5.6 3/8; PT0.5 5/8. Refuerzo CD1-PERSIST-001 aprobado y aplicado; no iniciar PT0.5.6.5 todavía.
+- Checkpoint PT0.5.6.4: 8/8 pasos técnicos verificados (100 % técnico); pendiente autorización y consolidación de manifest/lock, sincronización local y cierre documental. PT0.5.6 3/8; PT0.5 5/8. No iniciar PT0.5.6.5 todavía.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -892,3 +892,8 @@ Evidencia local aportada: SHA256 de package.json y package-lock.json coinciden c
 Al finalizar cada actividad o paso operativo, identificar todos los maestros e instrucciones afectados y actualizar sus secciones correspondientes con decisiones aprobadas, requisitos, procedimientos y resultados verificados. Development Progress es registro cronológico y punto de continuidad, no sustituto de los maestros. Distinguir estados propuestos, aprobados, implementados, verificados y pendientes. Persistir y verificar en GitHub los documentos afectados antes de declarar cerrada la actividad; informar de bloqueos de autorización o escritura. Mantener los documentos progresivamente, sin aplazar actualizaciones necesarias al cierre del paquete. La consolidación final verifica coherencia, no sustituye mantenimiento continuo. Evitar duplicaciones y preservar la función de cada documento. Mantener los límites de autorización vigentes.
 
 Actualizados y releídos exactamente: AGENTS.md 77139dd25f826ba39db20f34bbf3fc8d7355469c; web/AGENTS.md 2564f8fb17566d8e8f978303d09841921d8e69f0; 06_WEB/development/TGCV_WEB_CODEX_WORKFLOW.md 98680fe222161b3be4dfd9405e4cf7eea0dfe13e; 06_WEB/development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md 2013212e748394ae9e9d5c219de1afbf82a8d0aa. Referencias AGENTS completas sincronizadas en Workflow. Pendiente reconciliar maestros técnicos de PT0.5.6.4; no se declara cierre. Sin cambios de código ni publicación.
+
+
+### PT0.5.6.4 — Paso 8 verificado (2026-12-06)
+
+npm run validate 5/5 PASS; Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,68 s), build 9,67 s, dos páginas y Pagefind. Avisos docs/i18n/site conocidos. SHA256 2/2 PASS; git diff --check PASS; dos archivos, 75 inserciones. Maestros reconciliados y releídos: TECHNICAL_BASELINE 60eb2a3695dd730cfe233405783682a7784aae94; WORK_PACKAGES c0f2cce8e1601d9dae9d9e5c80412cf6330c5258; ACCEPTANCE_CRITERIA 42866983e7eb8dd165bd32ba4ad99398fc9a020a; CODEX_WORKFLOW abefdeb81a8d4cb72867a5f2574e7e8245a0adea. 8/8 pasos técnicos; cierre formal pendiente de consolidación técnica autorizada y sincronización. No pruebas Home ni axe ejecutadas.
