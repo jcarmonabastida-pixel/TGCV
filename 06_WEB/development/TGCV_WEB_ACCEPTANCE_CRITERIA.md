@@ -129,3 +129,9 @@ CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin
 ### Resultado CD1.5 — 2026-12-06
 
 Aceptación documental 15/15, matriz 90/90, controles 7/7. Consultar actas y límites en Development Progress. No constituye aceptación técnica de F0 ni autorización de CD1.6 o reanudación.
+
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+Aceptación parcial PT0.5.5.1–6: inventario, compatibilidad declarada, resolución, autorización, instalación reproducible, versiones protegidas, build y auditoría favorables según Development Progress. Pendientes configuración, ejecución efectiva, revisión de cambios y consolidación autorizada; no confundir instalación con aceptación integral.
