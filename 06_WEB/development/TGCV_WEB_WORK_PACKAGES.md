@@ -231,7 +231,7 @@ No activar borradores antes de reconciliar decisiones posteriores. Contrastar í
 | Aceptación | Textos completos, sin contradicciones, revisados y consolidados con autorización |
 | Consolidación | Borradores en Codex Workflow; activación CD1.4 y verificación posterior |
 
-Procedimiento: revisar AGENTS existente; redactar los dos textos completos según ámbitos; contrastar autonomía, fuentes, ciencia, Git, diseño, idiomas, accesibilidad, pruebas y publicación; integrar íntegramente sección 8.1–8.6 de independencia editorial y principio raíz; propagar reglas al Initial Prompt; reconciliar decisiones posteriores de seguridad y dependencias; verificar que ninguna regla permanente quede únicamente en explicaciones del Workflow; solicitar aceptación antes de activar. AGENTS no sustituye controles técnicos de PT0.5. Estado histórico de redacción 90 %, no cierre.
+Procedimiento: revisar AGENTS existente; redactar los dos textos completos según ámbitos; contrastar autonomía, fuentes, ciencia, Git, diseño, idiomas, accesibilidad, pruebas y publicación; integrar íntegramente sección 8.1–8.6 de independencia editorial y principio raíz; integrar las tareas diagnósticas correspondientes en el Initial Prompt, manteniendo las reglas permanentes completas en AGENTS; reconciliar decisiones posteriores de seguridad y dependencias; verificar que ninguna regla permanente quede únicamente en explicaciones del Workflow; solicitar aceptación antes de activar. AGENTS no sustituye controles técnicos de PT0.5. Estado histórico de redacción 90 %, no cierre.
 
 ## PT0.5 — Entorno de ejecución, comandos y controles técnicos
 
