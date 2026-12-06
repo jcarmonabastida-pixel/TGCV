@@ -578,3 +578,7 @@ Usuario aprueba extracción mínima de selección de canales de SocialLinks.astr
 ### PT0.5.5.7 — Vitest y control conjunto PASS (2026-12-06)
 
 Salida local: ocho pruebas superadas en ejecución independiente (2.02 s) y conjunta (1.51 s); Astro Check 19 archivos 0/0/0; ESLint, Prettier, quality y build PASS (9.58 s, dos páginas, Pagefind, advertencias conocidas). diff -qr frente a /tmp/tgcv-format-baseline.adwF5n/dist sin diferencias reportadas; git diff --check limpio en archivos seguidos. Pendiente revisar nuevos archivos, reconciliar nombre del agregado con catálogo normativo, reglas operativas y AGENTS, checkpoint y consolidación supervisada. PT0.5.5 6/8 hasta cierre de configuración. No autorización de commit técnico ni publicación.
+
+### PT0.5.5.7 — Reconciliación de comandos (2026-12-06)
+
+Catálogo 7.4.4 revisado directamente: validate es nombre aprobado. Se indica renombrar quality sin alterar cadena estricta check/lint/format:check/test/build y repetir validación y comparación exacta de dist; recuperar configuraciones y pruebas locales para revisión. Ejecución pendiente de salida del usuario. No commit técnico, sincronización ni publicación autorizados.
