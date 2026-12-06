@@ -932,3 +932,8 @@ Paso 4 cerrado, 4/7 (57,1 %). Salida local confirma .gitignore con dos exclusion
 ### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
 
 Paso 5 cerrado, 5/7 (71,4 %). Salida local confirma catálogo 13 scripts, dos adiciones exactas, Prettier y SHA256 lockfile PASS, diff --check PASS. Cuatro archivos técnicos locales: .gitignore, package.json, vitest.config.ts y playwright.config.ts nuevo. Siguiente paso 6 verificación y regresión. Sin commit técnico. Maestros verificados: TECHNICAL_BASELINE 08cb2241982ced5d0ca54ac38355e1024fb9e4ed; WORK_PACKAGES 7219af67f0fd6a2af030927056f14ade76c25b79; CODEX_WORKFLOW e7075b56f869bdab60199df5da4460ee340fe00c
+
+
+### PT0.5.6.5 — Control 6.1: regresión integrada (2026-12-06)
+
+Salida local npm run validate 5/5 PASS: Astro Check 20 archivos, 0 errores/advertencias/hints; ESLint y Prettier PASS; Vitest 8/8 en 1,56 s; build 2 páginas en 9,89 s; Pagefind 2 HTML. Avisos conocidos docs/i18n/site no bloqueantes para este alcance. Control 6.1 cerrado; 6.2 configuración y descubrimiento y 6.3 servidor Preview pendientes. PT0.5.6.5 permanece 5/7 (71,4 %). No acredita pruebas funcionales ni accesibilidad.
