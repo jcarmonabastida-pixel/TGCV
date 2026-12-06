@@ -878,3 +878,8 @@ Salida local: Playwright 1.65.2, Chromium y Headless Shell rev1255, Firefox rev1
 ### PT0.5.6.4 — Paso 6 cerrado: navegadores descargados (2026-12-06)
 
 Dirección aporta salida corregida: Playwright 1.65.2, Chromium y Headless Shell 1255, Firefox 1572, WebKit 2388, FFmpeg 1013; caché 1,3 GB. Git muestra ambos archivos esperados package.json y package-lock.json modificados; discrepancia anterior de salida desaparece, causa no determinada. Descarga PASS; integridad SHA256 y arranque real pendientes del paso 7. Paso 6 cerrado, 6/8 (75 %); PT0.5.6 3/8 y PT0.5 5/8. Sin operacionalización completa.
+
+
+### PT0.5.6.4 — Paso 7 cerrado: verificación efectiva de motores (2026-12-06)
+
+Evidencia local aportada: SHA256 de package.json y package-lock.json coinciden con checkpoint npm ci; @playwright/test 1.65.2 y @axe-core/playwright 4.14.1 instalados. Arranque headless, contenido HTML y JavaScript PASS 3/3: Chromium 159.0.8154.6 (587 ms), Firefox 159.0 (3014 ms), WebKit 27.2 (953 ms). Tiempos informativos, no benchmark. git diff --check PASS; solo manifest y lock modificados. Integridad confirmada; causa de salida Git incompleta anterior no determinada. Paso 7 cerrado, 7/8 (87,5 %); siguiente paso 8 npm run validate para regresión. PT0.5.6 3/8 y PT0.5 5/8. No se han ejecutado pruebas funcionales Home ni auditoría axe; no se declara operacionalización completa.
