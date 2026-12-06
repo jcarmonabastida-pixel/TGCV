@@ -873,3 +873,8 @@ Evidencia local aportada por dirección tras instalación autorizada: dpkg --aud
 ### PT0.5.6.4 — Paso 6: descarga de navegadores y discrepancia Git (2026-12-06)
 
 Salida local: Playwright 1.65.2, Chromium y Headless Shell rev1255, Firefox rev1572, WebKit rev2388, FFmpeg rev1013, caché /home/pedri/.cache/ms-playwright de 1,3 GB. Descarga confirmada; arranque pendiente. Estado Git ahora solo muestra package-lock.json modificado, a diferencia del checkpoint anterior que mostraba también package.json. Causa no determinada; verificar manifiesto, hashes, HEAD e índice sin modificar archivos antes de cerrar paso 6. Se mantienen 5/8 pasos cerrados; no avanzar a prueba de motores hasta reconciliar discrepancia.
+
+
+### PT0.5.6.4 — Paso 6 cerrado: navegadores descargados (2026-12-06)
+
+Dirección aporta salida corregida: Playwright 1.65.2, Chromium y Headless Shell 1255, Firefox 1572, WebKit 2388, FFmpeg 1013; caché 1,3 GB. Git muestra ambos archivos esperados package.json y package-lock.json modificados; discrepancia anterior de salida desaparece, causa no determinada. Descarga PASS; integridad SHA256 y arranque real pendientes del paso 7. Paso 6 cerrado, 6/8 (75 %); PT0.5.6 3/8 y PT0.5 5/8. Sin operacionalización completa.
