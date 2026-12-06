@@ -21,7 +21,7 @@ Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio
 
 ### 2.1 Aplicación de las instrucciones permanentes
 
-Los textos completos en inglés incluidos en este documento son los borradores autocontenidos de AGENTS.md raíz y web/AGENTS.md. Constituyen la referencia de instrucciones permanentes para su instalación posterior en PT0.4/PT0.7; no son todavía archivos activos. El mapa de fuentes autorizadas, el registro de artefactos, la guía de fuentes locales y Technical Baseline conservan los inventarios y procedimientos detallados. Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucciones válidas.
+Los textos completos en inglés incluidos en este documento son los borradores autocontenidos de AGENTS.md raíz y web/AGENTS.md. Constituyen la referencia de instrucciones permanentes para su incorporación en CD1.4 previa aceptación de los borradores y verificación posterior en CD1.5; no son todavía archivos activos. PT0.7 conserva el cierre definitivo de F0. El mapa de fuentes autorizadas, el registro de artefactos, la guía de fuentes locales y Technical Baseline conservan los inventarios y procedimientos detallados. Revisar el web/AGENTS.md existente antes de sustituirlo e integrar sus instrucciones válidas.
 
 ### 2.2 Procedimiento de seguridad y transición entre perfiles
 
@@ -62,7 +62,7 @@ Cada conversación con avances debe completar el ciclo: analizar el bloque o tra
 3. **Rama de trabajo.** Crear una rama limpia desde la base consolidada.
 4. **Implementación.** Lanzar Codex dentro del repositorio local. Leer las instrucciones y fuentes aplicables; reutilizar el código y componentes existentes. Limitar los cambios al alcance autorizado.
 5. **Validación técnica.** Ejecutar desde web/ `npm run build` y las comprobaciones y pruebas aplicables. Examinar los cambios y resolver errores antes de cerrar.
-6. **Validación visual.** Ejecutar el servidor de desarrollo y revisar localhost:4321 en escritorio y móvil. Comprobar contenido, navegación, diseño, comportamiento y accesibilidad.
+6. **Validación visual.** Ejecutar el servidor de desarrollo y revisar localhost:4321 en escritorio, tableta y móvil. Comprobar contenido, navegación, diseño, comportamiento y accesibilidad.
 7. **Iteración.** Corregir los resultados y repetir las validaciones afectadas hasta obtener aceptación.
 8. **Consolidación.** Tras aceptación y autorización, crear commits de alcance coherente, subir la rama a GitHub y revisar su integración en strategy/tgcv-web-master. No confundir consolidación con autorización de publicación.
 9. **Cierre.** Actualizar los documentos maestros cuando se aprueben cambios que les afecten, registrar el estado real del paquete y verificar que GitHub contiene el código y documentación aceptados.
@@ -171,6 +171,7 @@ Use only explicitly authorized local locations.
 - Do not bulk-import local experimental data into Git.
 - Do not publish data or artifacts without verifying permissions and availability.
 - Never invent download links.
+- Separate original artifact storage from public availability. Reuse verified versioned public links or publish only selected verified copies with explicit authorization; prefer suitable scientific repositories for large datasets and reproduction packages. Preserve originals, record provenance, integrity, correspondence and permissions, and disclose access limitations for restricted artifacts. Never expose local paths. Authorization to upload public artifacts is separate from website deployment authorization.
 - Record discrepancies between manuscripts and material results.
 - Keep scientific assets distinct from public explanatory assets.
 - Treat Actions artifacts as subject to retention and preservation; do not assume availability.
@@ -519,6 +520,8 @@ For each dossier:
 
 Do not publish original datasets or provide download links without verified availability and authorization.
 
+Apply DEC-SP3-ARTIFACT-PUBLICATION-001 and the Evidence Artifact Register: verify existing public links and versions, propose a public destination for selected local-only artifacts, preserve originals, and obtain explicit authorization before any public upload. Prefer scientific repositories for large datasets and packages. Record correspondence, integrity, permissions and link verification; disclose access limitations for restricted material. Do not expose local paths or assume Actions links are permanently public.
+
 Do not rerun closed experiments to populate website content.
 
 ## 10. Interactive demonstrators
@@ -594,7 +597,7 @@ Use tgcv-audit for read-only inspection and initial diagnosis; approval_policy i
 
 Use the existing Astro project and keep the development server bound to localhost. Use npm run dev for foreground development. The native Astro background launcher reproducibly times out in the tested WSL environment; do not modify Astro internals, dependencies or timeout to work around it. The validated alternative uses ASTRO_DEV_BACKGROUND=1 with nohup, the installed Astro entry point and .astro/dev.log redirection. Check that no server is active before launching; follow Technical Baseline 7.4.1 for the tested command and verify readiness, PID, localhost listener and HTTP response. Use native Astro dev status, logs and stop to manage the process; confirm port release after stopping. Do not expose the server to the network without authorization. Exit 143 after an intentional SIGTERM is expected. The root cause of the native launcher failure remains unproven.
 
-During authorized consolidation, implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json to encapsulate this procedure. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Apply the dependency policy in section 12.
+Implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json only within a subsequently authorized technical work package to encapsulate this procedure. CD1 documentary consolidation does not authorize script implementation. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Apply the dependency policy in section 12.
 
 ### Official Astro documentation
 
@@ -615,7 +618,7 @@ Run the applicable checks defined in the technical baseline and work package. Ru
 
 Include build validation, automated tests, type checking, accessibility checks and browser review where applicable.
 
-Review desktop and mobile layouts.
+Review desktop, tablet and mobile layouts.
 
 Do not report unexecuted checks as passed.
 
@@ -635,7 +638,7 @@ Explicitly distinguish commands to execute now from informational or reference c
 
 Use an independent full local clone with its own Git metadata for TGCV-web, sharing the existing TGCV remote but not the historical repository's local Git metadata. Do not bypass sandbox restrictions to access linked worktree metadata. If Git fails due to external metadata, report the blocker and request supervised migration using Technical Baseline 7.3. Preserve the original worktree as a registered backup until Astro and both Codex profiles have been fully validated. Before moving a worktree, inspect ignored and untracked local assets, preserve non-regenerable resources, stop the development server and use git worktree move rather than a filesystem rename. If a move fails, stop, verify both directories and Git state, and resolve the blocker without sudo, forced moves or directory deletion. Move the verified independent clone to the final path only after confirming the backup is registered and the destination is absent. Do not alter unrelated worktrees, remote branches or historical prunable records. Verify Git operations and both security profiles in the final environment before development.
 
-The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the nine-step workflow: synchronize safely, specify and obtain authorization, create a clean working branch, implement within scope, validate technically, review desktop and mobile locally, iterate, consolidate only after acceptance and explicit authorization, and close by updating affected masters and verifying remote state. Do not modify main.
+The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the nine-step workflow: synchronize safely, specify and obtain authorization, create a clean working branch, implement within scope, validate technically, review desktop, tablet and mobile locally, iterate, consolidate only after acceptance and explicit authorization, and close by updating affected masters and verifying remote state. Do not modify main.
 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
