@@ -44,7 +44,7 @@ printf '\n--- Diferencias local/remoto ---\n'
 git rev-list --left-right --count HEAD...origin/strategy/tgcv-web-master
 ```
 
-Fetch actualiza referencias, no modifica archivos de trabajo ni fusiona. Comprobar rama correcta, árbol limpio, ausencia de commits locales pendientes y ausencia de divergencia antes de sincronizar. Si no se cumplen, detener y resolver.
+Estos comandos corresponden a sincronización supervisada fuera de los perfiles sin red; no son instrucciones para ejecutar durante CD1. Fetch actualiza referencias, no modifica archivos de trabajo ni fusiona. Comprobar rama correcta, árbol limpio, ausencia de commits locales pendientes y ausencia de divergencia antes de sincronizar. Si no se cumplen, detener y resolver.
 
 ```bash
 git pull --ff-only origin strategy/tgcv-web-master
@@ -80,7 +80,7 @@ Resultado esperado: HEAD coincide con referencia remota, diferencias 0 0, árbol
 
 Referencias actualizadas durante fetch: main eb17f4049; research/c10-s-accessibility-value-prototype b0919caed; strategy/transformational-value-learning fc7e6afbe; etiqueta c10s-direct-zt-confirmatory-evidence. Son referencias observadas en la auditoría inicial, no afirmaciones sobre su estado remoto actual.
 
-La auditoría remota no modificó GitHub. La sincronización no generó commit de fusión. PT0.1 cerrado tras la compilación local. PT0.6 requiere todavía verificar la línea base visual.
+La auditoría remota no modificó GitHub. La sincronización no generó commit de fusión. PT0.1 cerrado tras la compilación local. PT0.6 requiere todavía verificar la línea base visual. Home ES fue probada históricamente; Home EN no está acreditada como implementada ni aceptada. Aplicar DEC-SP1-BILINGUAL-001 y PT1.1.1–PT1.1.3 antes de Explora, con revisión escritorio, tableta y móvil.
 
 ## 5. Verificación de compilación de referencia
 
@@ -144,7 +144,7 @@ Build estático en web/dist/, sincronización de contenidos y tipos completadas;
 | Siete dependencias extraneous | PT0.5 — Entorno y reproducibilidad |
 | Ausencia de scripts específicos de validación | PT0.5 — Controles técnicos |
 
-Ninguna advertencia bloquea el desarrollo. No eliminar dependencias adicionales ni modificar configuración Astro antes de analizar procedencia y establecer reproducibilidad a partir de package-lock.json.
+Ninguna advertencia fue bloqueante para la compilación histórica; ello no autoriza iniciar desarrollo ni acredita aceptación de paquetes posteriores. No eliminar dependencias adicionales ni modificar configuración Astro antes de analizar procedencia y establecer reproducibilidad a partir de package-lock.json.
 
 Línea base documental: cinco maestros, 26 documentos históricos más README según el recuento declarado en la auditoría; los 31 archivos afectados por la sincronización pertenecen a documentación web, sin cambios en implementación Astro. PT0.1: 8/8, cerrado, referencia ff23f832e.
 
@@ -192,7 +192,7 @@ Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHu
 | jq | 1.7 operativo |
 | Herramientas de pruebas | Pendientes de evaluar |
 
-### Perfiles previstos
+### Perfiles conceptuales iniciales (referencia histórica, sustituidos por §7.3)
 
 | Perfil | Uso |
 |---|---|
@@ -201,7 +201,7 @@ Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHu
 | Recuperación de activos | Lectura selectiva de fuentes experimentales locales |
 | Consolidación | Operaciones Git expresamente autorizadas |
 
-No utilizar acceso ilimitado. Separar lectura, escritura y permisos de red; comprobar aislamiento y aprobación efectivos en la instalación. AGENTS.md establece comportamiento, no restricciones técnicas de acceso al sistema de archivos. Los perfiles son conceptuales hasta verificar configuración efectiva.
+No utilizar acceso ilimitado. Separar lectura, escritura y permisos de red; comprobar aislamiento y aprobación efectivos en la instalación. AGENTS.md establece comportamiento, no restricciones técnicas de acceso al sistema de archivos. Esta tabla conserva la propuesta inicial, no la configuración vigente: §7.3 establece dos perfiles técnicos y consolidación supervisada; recuperación de activos es una actividad de lectura selectiva, no un perfil adicional.
 
 ### 7.1 PT0.5.1 — Verificación del entorno local
 
@@ -1247,7 +1247,7 @@ RESUELTO OPERATIVAMENTE; causa raíz lanzador nativo desconocida. No profundizar
 | npm run build | Compilar | Existente |
 | npm run preview | Visualizar compilación | Existente |
 
-Incorporar scripts a package.json y web/AGENTS.md durante consolidación autorizada; no afirmar disponibles antes de implementarlos. Mantener localhost y gestión nativa lock/status/logs/stop. No cambios versionados en prueba histórica.
+Incorporar las reglas de uso a web/AGENTS.md en CD1.4 previa aceptación; implementar scripts en package.json únicamente en un paquete técnico posteriormente autorizado, no durante CD1. No afirmar disponibles antes de implementarlos. Mantener localhost y gestión nativa lock/status/logs/stop. No cambios versionados en prueba histórica.
 
 #### 7.4.2 Análisis de dependencias extraneous
 
