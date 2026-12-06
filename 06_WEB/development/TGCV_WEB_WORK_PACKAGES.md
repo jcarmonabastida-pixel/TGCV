@@ -499,7 +499,7 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 | CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
 | CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
 
-CD1.1 y CD1.2 cerrados históricamente: referencia ff23f832e y rama específica creada desde ese commit. CD1.3 reabierto por insuficiencia del primer commit 5fd445794; sus ocho documentos no son base de la construcción actual. No declarar cierre por mera existencia de archivos. CD1.4–6 pendientes. PT0.5.5 queda como punto histórico de suspensión, no como siguiente ejecución autorizada.
+CD1.1 y CD1.2 cerrados históricamente: referencia ff23f832e y rama específica creada desde ese commit. CD1.3 reabierto por insuficiencia del primer commit 5fd445794; sus ocho documentos no son base de la construcción actual. No declarar cierre por mera existencia de archivos. CD1.3 y CD1.4 completados en alcance documental; CD1.5 en curso y CD1.6 pendiente de aceptación y autorización. Consultar el punto de control vigente de Development Progress para el estado actualizado. PT0.5.5 queda como punto histórico de suspensión, no como siguiente ejecución autorizada.
 
 ### Procedimiento de construcción y auditoría CD1.3/CD1.5
 
