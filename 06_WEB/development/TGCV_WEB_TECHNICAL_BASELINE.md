@@ -1636,3 +1636,16 @@ Salida local aportada por dirección: ESLint y Prettier PASS; F35–F38 descubie
 ### PT0.5.6.6 — Control 4.5: production.spec.ts (2026-12-06)
 
 Salida local aportada por dirección: ESLint y Prettier PASS; F39–F41 descubiertos en nueve proyectos, 27 instancias nuevas, 369 acumuladas en cinco archivos; 330 aplicables previstas y 39 exclusiones justificadas pendientes de ejecución. F39/F41 comprueban ausencia DOM, F40 introducción visible y texto íntegro. F41 ausencia total de canales responde a configuración actual y deberá adaptarse al incorporar canales definitivos autorizados. Contraste previo con NewPossibilities, SocialLinks, social-links.ts, index.astro y configuración Playwright. Git diff --check PASS sobre archivos versionados; rama correcta, tests/ sin seguimiento. Control 4.5 cerrado en alcance estático; paso 4 5/6 (83,3 %), controles definidos 41/41, PT0.5.6.6 3/7. Siguiente 4.6 verificación conjunta. Sin ejecución funcional ni commit/push técnico.
+
+
+### PT0.5.6.6 — Control 4.6 y cierre del paso 4 (2026-12-06)
+
+Salida local aportada por dirección: inventario exacto 5 archivos, F01–F41 únicos y asignados correctamente, patrones prohibidos comprobados sin coincidencias, dos condiciones skip coherentes con especificación; Astro check 25 archivos, 0 errores/warnings/hints (aviso de loader Starlight por directorio docs ausente, no bloqueante); ESLint y Prettier PASS. Descubrimiento JSON 9/9 proyectos, 41 instancias por proyecto, 369 total, 330 aplicables previstas, 39 exclusiones previstas (32/39/39 aplicables por motor). Git diff --check PASS, ningún archivo versionado modificado, exactamente cinco archivos nuevos sin seguimiento. Huellas SHA-256 locales antes de ejecución:
+
+- home.spec.ts: e761a5071d1d1d6a0096735c017b1d135dc200749ea7375e8d2b7fc89e5db406
+- keyboard.spec.ts: 09ba52a8c9f8c038cb3fb93e475e8e59c8a667b22d778d65063c35fe0320f50b
+- navigation.spec.ts: fbdf355bdbb9597b10eaf043a02cef34bc1bb1392d56a097f8c6785c0e1aca1e
+- production.spec.ts: 3fd085b5882d2a953fcc54342bda0a4fdcb8522d850017ef36cdb336a3fcbea0
+- responsive.spec.ts: 83787d86dfdaf13d5ab6a891f7cc641f3f3c18dae3adbeb8df758d7b547f6913
+
+Control 4.6 cerrado en alcance estático; paso 4 6/6 (100 %), PT0.5.6.6 4/7 (57,1 %). Siguiente paso 5: ejecución funcional, gestión automática servidor, aislamiento efectivo Vitest y validate 5/5. El descubrimiento y los patrones estáticos no acreditan corrección semántica ni PASS funcional; exclusiones reales pendientes. Sin commit/push técnico ni aceptación visual o WCAG.
