@@ -117,3 +117,9 @@ Aprobada por dirección el 2026-12-06. Separar almacenamiento original de dispon
 ### Precisión aprobada — continuidad CD1.5 y PT0.7 (2026-12-06)
 
 CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar.
+
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+Decisión aprobada por usuario: reanudación limitada a revisión y posterior autorización expresa de instalación de las nueve versiones exactas enumeradas en Technical Baseline. Preservar infraestructura y opcionales; sin force, legacy-peer-deps ni fixes automáticos. No autoriza nuevas dependencias, publicación ni otros paquetes.
