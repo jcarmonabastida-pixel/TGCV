@@ -828,3 +828,8 @@ PASS según salida de diagnóstico aportada por dirección: Ubuntu 24.04.5 LTS x
 ### PT0.5.6.3 — Compatibilidad declarada (2026-12-06)
 
 Metadatos npm aportados por dirección: @playwright/test 1.65.2 (Node >=20), playwright y playwright-core 1.65.2 (Node >=20), @axe-core/playwright 4.14.1 (Node >=22.12.0, dependencia axe-core ~4.14.1, peer playwright-core >=1.0.0), axe-core 4.14.1 (Node >=4). Compatibilidad declarada PASS con Node 22.23.5. Candidatas directas exactas @playwright/test 1.65.2 y @axe-core/playwright 4.14.1; selección definitiva pendiente de resolución conjunta temporal, requisitos de sistema y aprobación. Sin instalación; árbol local limpio según salida. PT0.5.6 permanece 2/8 (25 %).
+
+
+### PT0.5.6.3 — Resolución conjunta temporal (2026-12-06)
+
+PASS según salida aportada por dirección: npm package-lock-only, ignore-scripts, engine-strict y strict-peer-deps en copia temporal. Cinco registros añadidos: @playwright/test, playwright y playwright-core 1.65.2; @axe-core/playwright y axe-core 4.14.1. Cero registros eliminados y cero versiones existentes modificadas por ruta; árbol Git original limpio. Candidatas directas exactas @playwright/test 1.65.2 y @axe-core/playwright 4.14.1; requisitos de sistema y aprobación definitiva pendientes. No se han instalado paquetes ni navegadores. PT0.5.6 2/8 (25 %).
