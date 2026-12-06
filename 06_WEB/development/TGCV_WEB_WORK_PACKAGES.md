@@ -2,7 +2,7 @@
 
 Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Cada paquete sigue el [procedimiento Codex](TGCV_WEB_CODEX_WORKFLOW.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Los estados se verificarán con evidencia de ejecución; este catálogo no acredita cierres.
 
-El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5 y CD1 no se cuentan de nuevo. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar.
+El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5 y CD1 no se cuentan de nuevo. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta la suspensión de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. Tras cerrar CD1, retomar PT0.5.5 y actualizar los documentos conforme avance el trabajo.
 
 ## F0 — Preparación del entorno y de Codex
 
@@ -244,19 +244,6 @@ No activar borradores antes de reconciliar decisiones posteriores. Contrastar í
 Procedimiento: revisar AGENTS existente; redactar los dos textos completos según ámbitos; contrastar autonomía, fuentes, ciencia, Git, diseño, idiomas, accesibilidad, pruebas y publicación; integrar íntegramente sección 8.1–8.6 de independencia editorial y principio raíz; propagar reglas al Initial Prompt; reconciliar decisiones posteriores de seguridad y dependencias; verificar que ninguna regla permanente quede únicamente en explicaciones del Workflow; solicitar aceptación antes de activar. AGENTS no sustituye controles técnicos de PT0.5. Estado histórico de redacción 90 %, no cierre.
 
 ## PT0.5 — Entorno de ejecución, comandos y controles técnicos
-
-| Campo | Especificación |
-|---|---|
-| Identificador | F0 / PT0.5 |
-| Objetivo | Preparar entorno, comandos y controles de los cuatro subproyectos |
-| Alcance autorizado | Consolidación documental; ejecución únicamente de subactividades expresamente autorizadas |
-| Exclusiones | No reabrir cierres históricos, instalar herramientas pendientes, modificar main ni publicar |
-| Fuentes | PDF pp. 75–89 y 116–122; Technical Baseline, Codex Workflow, Acceptance Criteria |
-| Dependencias | PT0.1–PT0.4; CD1 antes de reanudar PT0.5.5 |
-| Entregables | Ocho subactividades, catálogo de comandos, controles y actas |
-| Validación | Verificar cada ficha y sus evidencias; distinguir scripts previstos de existentes |
-| Aceptación | Ocho subactividades aceptadas y restricciones verificadas; CD1 resuelto |
-| Consolidación | Technical Baseline, AGENTS, Development Progress y commits verificables; ejecución histórica 4/8 |
 
 | Identificador | Actividad |
 |---|---|
@@ -528,19 +515,6 @@ No reutilizar ninguno de los trece documentos eliminados ni el documento separad
 
 ### PT0.5.5 — Herramientas de pruebas y calidad
 
-| Campo | Especificación |
-|---|---|
-| Identificador | F0 / PT0.5.5 |
-| Objetivo | Definir infraestructura compartida de pruebas y calidad |
-| Alcance autorizado | Solo documentación durante CD1; selección e instalación requieren aprobación |
-| Exclusiones | Herramientas redundantes, cobertura artificial, cambios no autorizados |
-| Fuentes | PDF p. 87; Technical Baseline; PT0.5.4.3–4 |
-| Dependencias | CD1 cerrado; PT0.5.4 cerrado |
-| Entregables | Selección justificada, compatibilidad y dependencias mínimas; scripts y pruebas tras autorización |
-| Validación | Revisar versiones y requisitos; comprobar scripts y pruebas autorizados |
-| Aceptación | Selección aprobada y controles reproducibles sin regresiones |
-| Consolidación | Registrar decisión, dependencias, scripts y resultados; suspendido |
-
 Infraestructura compartida, ligera y compatible con Astro para páginas estáticas, integración editorial, dosieres científicos y componentes interactivos.
 
 | Herramienta | Finalidad | Incorporación propuesta |
@@ -554,50 +528,3 @@ Infraestructura compartida, ligera y compatible con Astro para páginas estátic
 | axe-core | Accesibilidad automatizada | PT0.5.6 |
 
 Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido por CD1.
-
-Los criterios operativos de las fichas PT0.5.5–8 son especificaciones derivadas para revisión, no decisiones técnicas nuevas ni autorizaciones de ejecución. El PDF no desarrolla procedimientos completos de PT0.5.6–8; completarlos y aprobarlos antes de ejecutar.
-
-### PT0.5.6 — Validación visual y accesibilidad
-
-| Campo | Especificación |
-|---|---|
-| Identificador | F0 / PT0.5.6 |
-| Objetivo | Preparar controles visuales y de accesibilidad |
-| Alcance autorizado | Diseño documental; ejecución posterior autorizada |
-| Exclusiones | No instalar Playwright o axe-core sin aprobación ni alterar Home |
-| Fuentes | PDF p. 87; Acceptance Criteria; maestros Home |
-| Dependencias | CD1 y PT0.5.5 |
-| Entregables | Propuesta de controles de navegador, responsive y accesibilidad |
-| Validación | Contrastar criterios vigentes y compatibilidad; ejecutar controles aprobados |
-| Aceptación | Evidencias reproducibles y discrepancias registradas; criterios concretos pendientes de aprobación |
-| Consolidación | Technical Baseline y Development Progress; pendiente |
-
-### PT0.5.7 — Controles de integración editorial
-
-| Campo | Especificación |
-|---|---|
-| Identificador | F0 / PT0.5.7 |
-| Objetivo | Preparar controles de fidelidad editorial y sincronización |
-| Alcance autorizado | Diseño documental; no sincronizar todavía |
-| Exclusiones | No editar capítulos aprobados desde web ni fusionar rama editorial |
-| Fuentes | DEC-SP2-EDITORIAL-001; procedimiento SP2-IE; PDF pp. 116–118 |
-| Dependencias | CD1 y controles previos; coordinar SP2-IE |
-| Entregables | Propuesta de controles de procedencia, aprobación, integridad y referencias |
-| Validación | Contrastar fuente Git y representación derivada; revisar procedimiento de siete pasos |
-| Aceptación | Controles aprobados y reproducibles; implementación específica en SP2-IE |
-| Consolidación | Codex Workflow y Development Progress; pendiente |
-
-### PT0.5.8 — Flujo Git y consolidación
-
-| Campo | Especificación |
-|---|---|
-| Identificador | F0 / PT0.5.8 |
-| Objetivo | Definir procedimiento de consolidación supervisada |
-| Alcance autorizado | Diseño documental; operaciones remotas sujetas a autorización |
-| Exclusiones | No main, publicación, fusiones completas ni push autónomo |
-| Fuentes | CD1-PERSIST-001; Codex Workflow; PT0.5.3–4 |
-| Dependencias | CD1 y subactividades anteriores |
-| Entregables | Procedimiento de rama, revisión, commit, integración y verificación |
-| Validación | Comprobar rama, estado, diff, pruebas, SHA remoto y sincronización cuando autorizada |
-| Aceptación | Procedimiento aprobado y trazabilidad verificable; sin publicación implícita |
-| Consolidación | Codex Workflow, AGENTS y Development Progress; pendiente |
