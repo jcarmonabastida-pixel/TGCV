@@ -69,6 +69,10 @@ Consultar únicamente ubicaciones autorizadas en solo lectura. PT0.3 acredita lo
 
 Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. Seleccionar material público conforme a permisos; registrar carencias sin inventar resultados ni repetir experimentos cerrados. Definir y aprobar licencias de investigación, contenidos y software, y guía pública de contribución antes de publicación.
 
+## PT0.3 y PT0.4 — Fuentes e instrucciones permanentes
+
+Aplicar los criterios y procedimientos completos de [Work Packages](TGCV_WEB_WORK_PACKAGES.md), apartados PT0.3 y PT0.4. PT0.3 exige ocho controles resueltos, autoridad por ámbito, referencias exactas y carencias explícitas; siete controles históricos resueltos de ocho, sin acreditar integridad material ni permisos efectivos. PT0.4 exige textos completos raíz y web, ficha de diez campos e Initial Prompt, reconciliación de decisiones posteriores, preservación de instrucciones válidas y aceptación antes de activar. Estado histórico de redacción 90 %, no cierre. La incorporación efectiva y verificación de AGENTS se realizan conforme a CD1.4 y CD1.5; no anticipar ejecución del diagnóstico ni ampliar permisos.
+
 ## PT0.5.1 y PT0.5.2 — Controles de preparación
 
 PT0.5.1: registrar distribución y kernel WSL, versiones de herramientas existentes, prefijo npm, rama y commit, scripts y dependencias; confirmar árbol limpio y distinguir carencias y advertencias no bloqueantes. No modificar entorno durante inspección.
@@ -93,7 +97,7 @@ Confirmar controles positivos fuera del sandbox: archivo externo existente y con
 
 Acta PT0.5.3: PASS de ambos perfiles dentro del alcance ensayado, confirmación directa de ausencia de archivo audit, creación efectiva dev, limpieza, HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, upstream local 0/0, .git propio. Mantener respaldo y política de aprobación; acceso externo selectivo requiere nueva validación. PT0.5.4.1: solución reproducible de arranque, diagnóstico de proceso hijo, lock, logs y timeout, sin modificar dependencias instaladas ni ampliar artificialmente timeout; documentar causa si demostrada y limitaciones.
 
-PT0.5.4.1: acta PASS de arranque nohup, lock/PID, Home, HTTP200, localhost, status/logs/stop y puerto libre. Tiempo 22,693 s; Exit143 esperado tras SIGTERM. Causa raíz no demostrada; scripts propuestos no implementados. PT0.5.4.2: explicar siete paquetes y contrastar lockfile antes de decidir cambios; no eliminar por etiqueta extraneous.
+PT0.5.4.1: acta PASS de arranque nohup, lock/PID, Home, HTTP200, localhost, status/logs/stop y puerto libre. Tiempo 22,693 s; Exit143 esperado tras SIGTERM. Causa raíz no demostrada; scripts propuestos no implementados. PT0.5.4.2: caracterizar los siete paquetes, contrastar lockfile y justificar su conservación antes de decidir cambios; no eliminar por etiqueta extraneous ni exigir una causa raíz de esa clasificación que no quedó demostrada.
 
 PT0.5.4.2 cerrado: lockfile 7/7, versiones 7/7, optional:true 7/7, npm ci/build/Home PASS, auditoría anterior 0 vulnerabilidades notificadas. Conservar paquetes y lockfile; causa de clasificación no demostrada. PT0.5.4.3 cerrado: política completa aprobada en Technical Baseline 7.4.3, integrada en el borrador de web/AGENTS.md sección 12 de Codex Workflow; incorporación al archivo efectivo pendiente de CD1.4. PT0.5.4.4: catálogo homogéneo de desarrollo, calidad, subproyectos, Codex y Git; distinguir comandos existentes y previstos, no ejecutar ni implementar por anticipado. Catálogo aprobado; implementación de scripts pendientes.
 
