@@ -570,3 +570,7 @@ Usuario confirma formato de 13 fuentes revisadas, Astro Check 17 archivos sin er
 ### PT0.5.5.7 — Confirmación visual y cierre de formato (2026-12-06)
 
 Usuario confirma que Home se ve bien en escritorio 1440×900, tableta 768×1024 y móvil 390×844. Evidencia declarada por usuario, sin capturas ni comprobación independiente de interacción del menú. Junto con diff de builds sin diferencias, se acepta normalización y Prettier. Pendiente Vitest: evaluar requisito real de selección de enlaces sociales, sin dependencias ni pruebas artificiales; después control conjunto y reglas operativas. PT0.5.5 6/8, no consolidación técnica autorizada.
+
+### PT0.5.5.7 — Extracción funcional y pruebas unitarias autorizadas (2026-12-06)
+
+Usuario aprueba extracción mínima de selección de canales de SocialLinks.astro a src/lib/social-links.ts y ocho pruebas en src/lib/social-links.test.ts: ausencia en producción, placeholders en desarrollo, HTTPS, vacío, HTTP, espacios, mezcla y canales activos en desarrollo. Preservar regex y comportamiento existente, tipos, orden, marcado, estilos y condiciones de publicación; sin dependencias adicionales. Validar ocho pruebas, check/lint/formato/build y equivalencia con referencia de artefactos anterior. No constituye validación completa de URL ni de interacción DOM. Pendiente ejecución local y aceptación; PT0.5.5 6/8. Sin autorización de commit técnico ni publicación.
