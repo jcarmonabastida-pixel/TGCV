@@ -313,3 +313,8 @@ PDF pp. 31–35 recuperado en sesión anterior; inspeccionados Work Packages PT0
 ### Auditoría 02 — PT0.4: borrador AGENTS raíz
 
 Reabierto PDF pp. 31–32 y 37–38; recuperado íntegramente el bloque raíz de Codex Workflow. Contraste de las once secciones originales favorable: instrucciones originales conservadas, con sustitución de la condición de dependencias significativas por aprobación de cualquier nueva dependencia o actualización. Los cuatro párrafos de Editorial source independence de p. 38 se conservan literalmente. No se modifica el borrador. La procedencia de todas las ampliaciones posteriores de seguridad, Git y continuidad queda pendiente de contraste específico con sus decisiones fuente; no se declara aceptación integral. Siguiente: borrador web y preservación de instrucciones Astro existentes, reconciliación con Initial Prompt. AGENTS activos sin cambios.
+
+
+### Auditoría 02 — PT0.4: borrador web/AGENTS
+
+Reabierto PDF pp. 33–34 y 38, recuperado bloque web completo de Codex Workflow y web/AGENTS.md activo. Contraste de las dieciséis secciones y seis subsecciones editoriales favorable respecto al contenido original, salvo instrucciones de dependencias, servidor y Value Explorer sustituidas por decisiones posteriores cuya procedencia completa se contrastará separadamente. Detectada omisión de la instrucción de consulta y seis enlaces Astro originales; restaurados literalmente dentro de sección 13 del borrador, commit 81ba8830f7c52dadbe05831e7a72922996fc30c1 verificado. No se activa AGENTS ni se ejecutan comandos. Pendiente contraste de ampliaciones posteriores y reconciliación Initial Prompt; PT0.4 no aceptado integralmente.
