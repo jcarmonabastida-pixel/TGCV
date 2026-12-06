@@ -39,6 +39,17 @@ Sin entradas verificadas individualmente en este punto. Incorporar registros dur
 
 No repetir experimentos cerrados. Si falta un artefacto, registrar limitación y estudiar recuperación antes de otra actuación. Comprobar disponibilidad y retención de artefactos Actions antes de afirmar que son recuperables. Consultar únicamente fuentes habilitadas conforme a Authorized Source Map y Local Sources Configuration Guide; la localización histórica no concede permisos efectivos. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad.
 
+### Disponibilidad pública de artefactos — DEC-SP3-ARTIFACT-PUBLICATION-001
+
+| Situación | Tratamiento en la web |
+|---|---|
+| GitHub público | Enlace a versión identificada y verificada |
+| Repositorio científico público | Enlace persistente al recurso original, preferentemente DOI o versión fija |
+| Solo local, autorizado para publicación | Copia verificada en GitHub o repositorio científico adecuado; enlace público |
+| Local restringido o sin autorización | Resultados autorizados y limitación de acceso explícita; sin enlace local |
+
+Preservar originales. Seleccionar informes, código, tablas, figuras y resultados pertinentes; preferir repositorios científicos especializados para datasets voluminosos y paquetes grandes. Registrar destino público, versión, correspondencia con original, integridad, permisos y comprobación del enlace en el registro asociado. No duplicar indiscriminadamente ni exponer rutas personales. GitHub es público: autorización expresa antes de subir cada material seleccionado, independiente de autorización de despliegue web. No asumir que Actions ofrece enlaces públicos permanentes. Aplicar durante SP3, no en CD1.
+
 ## 5. Reglas permanentes
 
 - Acceso de solo lectura a los datos experimentales originales.
