@@ -288,3 +288,8 @@ Contraste directo del PDF adjunto pp. 6–7, bloque original de ampliación SP2 
 ### Auditoría 02 — Contraste retrospectivo F3–F5 y PT0.5.4 (parcial)
 
 Se registra el contraste anterior F3–F5: catálogo, arquitectura integrada SP4 y doce dimensiones de Acceptance Criteria presentes; sin aceptación definitiva. En esta sesión se reabrió el PDF adjunto y se contrastó directamente el bloque PT0.5.4.3–4 con Technical Baseline §7.4.4: diez comandos de desarrollo, siete de calidad, seis específicos de subproyectos, tres de Codex y nueve Git; estados y carácter provisional preservados. La selección de herramientas sigue pendiente. No se repitieron pruebas ni se desarrollaron fichas futuras. Pendiente contraste individual de PT0.1–PT0.5.3, política completa §7.4.3, actas y comandos §7.4.1–2 y §7.4.5, y requisitos únicos del antiguo bloque CD1. No se declara aceptación de unidad. Siguiente: completar contraste F0 por bloques.
+
+
+### Auditoría 02 — Contraste individual PT0.1
+
+Registrado el contraste estructural previo PT0.1–4 (sin aceptación definitiva). Reabierto PDF Plan maestro TGCV(2), pp. 12–17, y contrastado con Work Packages PT0.1 y Technical Baseline §§1–5: ocho controles, cinco criterios de compilación, sincronización 34461caed→ff23f832e (0/8 antes, 0/0 después), comandos, versiones, siete extraneous, build 23,60 s, salida 0, dos páginas, Pagefind y árbol limpio. No se detectan criterios nuevos en la ficha PT0.1 respecto al procedimiento histórico; se conserva cierre 8/8. Contraste textual favorable, pendiente aceptación transversal y contraste visual pertinente. No se repiten comandos históricos. Próximo contraste individual PT0.2–4 y documentos asociados; PT0.5.5 suspendido.
