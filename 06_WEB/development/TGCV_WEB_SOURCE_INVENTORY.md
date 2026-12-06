@@ -71,9 +71,7 @@ Starlight integrado con configuración inicial mínima. AGENTS.md raíz ausente 
 | research/c10-s-accessibility-value-prototype | b0919caed | 3815 | Código experimental y activos científicos |
 | main | eb17f4049 | 3359 | Documentación científica consolidada y evidencias |
 
-Los recuentos corresponden a entradas de árboles Git (archivos y directorios), no solo archivos. Los cuatro árboles originales se recuperaron sin truncamiento según páginas 105–106; referencias históricas, no inspección nueva.
-
-Los cuatro árboles se recuperaron sin truncamiento. Las cifras incluyen archivos y directorios y elementos compartidos. Son referencias de la auditoría, no cabezas remotas actuales. Acceder a otras ramas mediante referencias Git, sin cambiar rama activa ni fusionarlas completas.
+Los cuatro árboles originales se recuperaron sin truncamiento (PDF, p. 17). Los recuentos incluyen archivos, directorios y elementos compartidos entre ramas. Son referencias históricas de la auditoría, no cabezas remotas actuales. Acceder a otras ramas mediante referencias Git, sin cambiar rama activa ni fusionarlas completas.
 
 ## 5. SP1 — Componentes reutilizables
 
@@ -219,7 +217,6 @@ Código experimental localizado en 03_EXPERIMENTS/C10-S/harness/:
 | c10s_direct_zt_experiment.py | Lógica experimental |
 | c10s_direct_zt_dgp_sources.py | Generación de sistemas sintéticos |
 | c10s_direct_zt_scenario_grid.py | Escenarios experimentales |
-
 | c10s_direct_zt_pipeline.py | Encadenamiento de operaciones |
 | c10s_direct_zt_value_bridge.py | Conexión con construcción de valor |
 | c10s_direct_zt_confirmatory_world_adapter.py | Adaptación del mundo sintético |
@@ -296,7 +293,7 @@ No se localizaron archivos específicos LICENSE ni CONTRIBUTING en el árbol ins
 | Full Chain web y Python | Demostrador completo |
 | Documentación VALUE | Experiencia integrada de construcción de valor |
 
-Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado estructuralmente: SP1 fuentes principales localizadas; SP2 fuentes y PoC localizados, licencias y contribución pendientes; SP3 matriz y familias localizadas; SP4 Playground y Full Chain localizados, estado de Value Explorer determinado. No equivale a revisión exhaustiva de contenido, verificación individual de artefactos o aceptación funcional. Autoridad y vigencia individual pendientes de PT0.3.
+Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado estructuralmente: SP1 fuentes principales localizadas; SP2 fuentes y PoC localizados, licencias y contribución pendientes; SP3 matriz y familias localizadas; SP4 Playground y Full Chain localizados, estado de Value Explorer determinado. No equivale a revisión exhaustiva de contenido, verificación individual de artefactos o aceptación funcional. Autoridad y vigencia individual pendientes de PT0.3. En el cierre histórico de PT0.2 (PDF, p. 22) también quedó pendiente localizar la ruta exacta del caso de uso de Value Explorer; esta búsqueda dejó de ser requisito de desarrollo tras DEC-SP4-INTEGRATED-001, que excluye el caso clínico como fuente de requisitos. Las licencias y la guía de contribución no bloquean el desarrollo, pero deben resolverse antes de publicación.
 
 ## 11. Inventario local de ubicaciones
 
