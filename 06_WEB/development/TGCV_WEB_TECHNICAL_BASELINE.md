@@ -1566,3 +1566,8 @@ Dirección autorizó expresamente commit/push y sincronización. Commit técnico
 ### PT0.5.6.5 — Configuración aprobada (2026-12-06)
 
 Dirección aprueba arquitectura y secuencia PT0.5.6.5: tests/e2e y tests/a11y separados de Vitest; configuración compartida playwright.config.ts; matriz Chromium, Firefox y WebKit × escritorio 1440×900, tableta 768×1024, móvil 390×844 CSS px (9 combinaciones). Servidor gestionado por Playwright independiente del habitual; headless, ejecución serial inicial, cero reintentos, capturas y trazas en fallo, informes terminal y HTML local, artefactos excluidos de Git. Objetivo WCAG 2.2 AA sin certificación integral. Mantener npm run validate sin cambios; añadir test:e2e y test:a11y; evitar descubrimiento cruzado Vitest/Playwright. Sin referencias visuales permanentes hasta PT0.6. Secuencia: aprobación, configuración Playwright, separación de ámbitos, exclusiones, scripts, verificación y consolidación autorizada. Estado aprobado, no implementado.
+
+
+### PT0.5.6.5 — Paso 2: configuración local (2026-12-06)
+
+Configuración local creada y revisada estáticamente: playwright.config.ts, testDir ./tests, testMatch e2e/**/*.spec.ts y a11y/**/*.spec.ts, nueve proyectos por motor y viewport, workers 1, fullyParallel false, retries 0, timeout 30000, forbidOnly true, reportes list/html open never, outputDir test-results, headless, screenshot only-on-failure, trace retain-on-failure. Servidor npm run build && npm run preview -- --host 127.0.0.1 --port 4322, URL loopback, reuseExistingServer false, timeout 120000. ESLint y Prettier PASS según salida local. Pendiente validación integrada y commit.
