@@ -271,3 +271,8 @@ Contrastadas textualmente páginas 90–109 del PDF de 124 páginas. Incorporada
 ### Auditoría 02 — Work Packages: octava comprobación
 
 Contrastadas textualmente páginas 110–124; cobertura acumulada 124/124. Integradas directamente en F2, secuencia SP4, PT0.3, PT0.4 y procedimiento CD1.3/CD1.5 las precisiones sobre continuidad Home–Playground–Experimenta–Starlight, responsabilidades editoriales, autonomía, entregables diagnósticos, exclusión de documentos eliminados y aceptación. Eliminada sección redundante añadida en séptima comprobación; sus requisitos operativos se mantienen en apartados correspondientes. No se reutilizan commits descartados. Pendientes normalización PT0.5 principal y restantes fichas, auditoría transversal y visual, verificación individual de fuentes y aceptación. Cobertura textual no equivale a completitud; 0/46 fichas principales aceptadas. No se modificaron código, AGENTS activos ni otras ramas; PT0.5.5 suspendido.
+
+
+### Auditoría 02 — Normalización PT0.5
+
+Ficha principal PT0.5 y cuatro fichas PT0.5.5–8 incorporadas con diez campos; commit Work Packages `b7e10eb50256407204a4ff913f2053255f0fdae0`, recuperado y verificado por igualdad íntegra. 5/46 fichas principales y 8/8 subactividades PT0.5 con estructura normalizada; 0/46 aceptación definitiva. Ejecución histórica PT0.5 4/8, PT0.5.5 suspendido por CD1. Fuente adjunta Plan maestro TGCV(2).pdf confirma propuesta de herramientas; procedimientos PT0.5.6–8 no desarrollados íntegramente en fuente, criterios derivados pendientes de aprobación. No se instalaron herramientas ni se modificaron AGENTS, código o main. Inspección visual final y auditoría transversal pendientes. Siguiente: PT0.6 y PT0.7.
