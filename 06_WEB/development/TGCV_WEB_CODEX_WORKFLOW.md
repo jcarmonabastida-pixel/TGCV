@@ -672,3 +672,8 @@ The web integration branch is strategy/tgcv-web-master. Use approved subproject 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
 Request review before closing a package when visual, editorial, scientific or strategic acceptance is required.
+
+
+### PT0.5.6.4 — Resultado técnico verificado, consolidación pendiente (2026-12-06)
+
+PT0.5.6.4: infraestructura Playwright/axe instalada localmente y verificada; consultar Technical Baseline y Work Packages para procedimiento y restricciones. No ejecutar sudo sin autorización específica ni descargar navegadores con --with-deps sin autorización. Mantener npm run validate estricto; scripts test:e2e y test:a11y aún pendientes. Arranque headless 3/3 y regresión 5/5 acreditados por salida local; no sustituye pruebas funcionales ni accesibilidad. Consolidación técnica pendiente de autorización.
