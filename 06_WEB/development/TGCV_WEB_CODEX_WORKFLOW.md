@@ -105,7 +105,7 @@ Nivel 1: AGENTS.md raíz, gobernanza, integridad científica, Git, permisos, fue
 | Ejecutar pruebas técnicas | Autónoma |
 | Corregir errores dentro del alcance | Autónoma |
 | Cambiar decisiones de diseño aprobadas | Requiere autorización |
-| Introducir dependencias relevantes | Requiere justificación y aprobación |
+| Introducir cualquier dependencia o actualizar su versión | Requiere justificación y aprobación previa, conforme a PT0.5.4.3 |
 | Modificar alcance | Requiere autorización |
 | Ejecutar experimentos científicos | Requiere autorización |
 | Publicar web | Requiere autorización |
