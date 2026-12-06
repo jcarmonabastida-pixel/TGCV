@@ -1606,3 +1606,8 @@ Control 6.3: salida local Astro Preview 7.4.14 listo en 84 ms, loopback 4322, HT
 ### PT0.5.6.5 — Consolidación técnica (2026-12-06)
 
 Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3, verificado directamente en GitHub: cuatro archivos previstos, scripts separados, validate intacto, matriz de nueve proyectos y exclusiones. Salida local: 55 inserciones/1 eliminación, lockfile intacto, hashes 4/4, rebase sin conflictos, push y divergencia 0/0. Configuración y conectividad verificadas; ejecución real de pruebas, aislamiento efectivo y gestión automática del servidor pendientes de PT0.5.6.6/.7. No acredita aceptación visual ni WCAG. Siguiente sincronización documental antes de iniciar PT0.5.6.6.
+
+
+### PT0.5.6.6 — Organización de pruebas aprobada (2026-12-06)
+
+Cinco archivos web/tests/e2e/: home.spec.ts, navigation.spec.ts, responsive.spec.ts, keyboard.spec.ts, production.spec.ts. Catálogo F01–F41 en Acceptance Criteria. Matriz existente nueve proyectos sin cambios; controles compactos seis proyectos; anchuras adicionales 320/640/641/768/769/1024/1025 mediante viewport dinámico. Selectores semánticos, esperas automáticas, independencia; sin nuevas dependencias, cambios de configuración ni referencias visuales permanentes. Implementación y ejecución pendientes.
