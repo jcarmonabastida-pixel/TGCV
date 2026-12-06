@@ -2,9 +2,14 @@
 
 ## 1. Entorno y responsabilidades
 
-Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado y restauración Astro están verificadas; pruebas finales Codex y limpieza completadas. Background nativo presenta timeout reproducible; alternativa nohup validada en PT0.5.4.1. Consultar Technical Baseline 7.4.1 para comandos ensayados; scripts npm propuestos pendientes de implementación. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
+Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado y restauración Astro están verificadas; pruebas finales Codex y limpieza completadas. Background nativo presenta timeout reproducible; alternativa nohup validada en PT0.5.4.1. Consultar Technical Baseline 7.4.1 para comandos ensayados; scripts npm de servidor en segundo plano pendientes; scripts de calidad consolidados en PT0.5.5. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
 
 La dirección del proyecto decide alcance, arquitectura, ciencia, contenidos, diseño y aceptación. ChatGPT prepara especificaciones, instrucciones y revisiones. Codex dispone de autonomía técnica dentro del paquete autorizado, pero no puede alterar por iniciativa propia decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. GitHub conserva el estado consolidado; GitHub Actions verifica automáticamente cuando corresponda.
+
+
+## Estado de consolidación PT0.5.5 — 2026-12-06
+
+PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
 
 ## 2. Instrucciones y fuentes
 
@@ -21,7 +26,7 @@ Versionar las instrucciones permanentes en AGENTS.md en la raíz del repositorio
 
 ### 2.1 Aplicación de las instrucciones permanentes
 
-Los textos completos en inglés incluidos en este documento son las referencias autocontenidas aceptadas de AGENTS.md raíz y web/AGENTS.md, incorporadas en sus rutas efectivas en la rama CD1 durante CD1.4. La verificación integral CD1.5 y sincronización local permanecen pendientes. PT0.7 conserva el cierre definitivo de F0. El mapa de fuentes autorizadas, el registro de artefactos, la guía de fuentes locales y Technical Baseline conservan los inventarios y procedimientos detallados. El web/AGENTS.md anterior fue revisado y sus instrucciones válidas integradas antes de sustituirlo.
+Los textos completos en inglés incluidos en este documento son las referencias autocontenidas aceptadas de AGENTS.md raíz y web/AGENTS.md, incorporadas en sus rutas efectivas en la rama CD1 durante CD1.4. CD1.5 y CD1.6 cerrados; integración y sincronización verificadas según Development Progress. PT0.7 conserva el cierre definitivo de F0. El mapa de fuentes autorizadas, el registro de artefactos, la guía de fuentes locales y Technical Baseline conservan los inventarios y procedimientos detallados. El web/AGENTS.md anterior fue revisado y sus instrucciones válidas integradas antes de sustituirlo.
 
 ### 2.2 Procedimiento de seguridad y transición entre perfiles
 
