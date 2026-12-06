@@ -141,3 +141,8 @@ PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd51
 ### PT0.5.6.3 — Selección aprobada y cierre (2026-12-06)
 
 Dirección aprueba @playwright/test 1.65.2 y @axe-core/playwright 4.14.1 como devDependencies exactas; Chromium, Firefox y WebKit; headless habitual, headed cuando proceda. Resolución temporal estricta PASS: cinco registros añadidos, cero eliminados y cero versiones existentes modificadas. Inventario preliminar 21/24 presentes; requisitos efectivos y arranque pendientes. PT0.5.6.3 cerrado; PT0.5.6 3/8 (37,5 %). PT0.5.6.4 autorizado: sincronizar documentación, preparar y verificar manifest y lockfile, npm ci, consultar requisitos efectivos, solicitar autorización separada para paquetes Ubuntu, instalar navegadores, verificar arranque de tres motores y ejecutar npm run validate. No sudo ni cambios de sistema sin autorización específica; preservar versiones existentes, diseño y comportamiento Home. No se ha instalado nada todavía.
+
+
+### PT0.5.6.4 — Autorización específica de dependencias Ubuntu (2026-12-06)
+
+Dirección autoriza expresamente la instalación de los 118 paquetes nuevos y actualización de los 12 existentes (4 GLib, 8 Mesa) evaluados en la simulación APT, sin eliminaciones, sin actualización general ni recomendados adicionales. Repetir simulación inmediatamente antes de ejecutar; detener si cambia el conjunto previsto. sudo exclusivamente para esta operación APT directa; verificar después mediante dpkg y Playwright. Autorización no equivale a ejecución; paso 5 en curso, 4/8 completados. Rama strategy/tgcv-web-master; sin cambios adicionales de código autorizados.
