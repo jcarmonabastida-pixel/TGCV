@@ -203,3 +203,16 @@ Control 6.3: salida local Astro Preview 7.4.14 listo en 84 ms, loopback 4322, HT
 ### PT0.5.6.5 — Consolidación técnica (2026-12-06)
 
 Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3, verificado directamente en GitHub: cuatro archivos previstos, scripts separados, validate intacto, matriz de nueve proyectos y exclusiones. Salida local: 55 inserciones/1 eliminación, lockfile intacto, hashes 4/4, rebase sin conflictos, push y divergencia 0/0. Configuración y conectividad verificadas; ejecución real de pruebas, aislamiento efectivo y gestión automática del servidor pendientes de PT0.5.6.6/.7. No acredita aceptación visual ni WCAG. Siguiente sincronización documental antes de iniciar PT0.5.6.6.
+
+
+### PT0.5.6.6 — Especificación funcional aprobada (2026-12-06)
+
+Dirección aprueba catálogo de 41 controles, siete ámbitos, cinco archivos y criterios de superación. Catálogo trazable:
+- F01 HTTP 200; F02 cabecera/main/footer; F03 orden secciones; F04 identidad completa sin duplicación Hero; F05 carga ilustración/iconos; F06 ausencia de excepciones JS no controladas.
+- F07 enlace identidad a Home; F08 cinco opciones ordenadas; F09 dos CTA Hero; F10 enlace Conceptos; F11 cinco invitaciones y enlaces; F12 ES activo y EN no operativo. Validar destinos actuales sin exigir rutas futuras.
+- F13 apertura Aprende clic; F14 cierre clic; F15 cierre exterior; F16 Enter; F17 Escape y recuperación foco.
+- F18 menú compacto inicialmente cerrado; F19 apertura; F20 cierre; F21 aria-expanded coherente; F22 Aprende operativo dentro; F23 cierre conjunto; F24 teclado apertura/cierre; F25 Escape y foco; F26 Escape consecutivo primero Aprende después menú.
+- F27 ausencia desbordamiento horizontal; F28 cabecera adaptada; F29 distribución Conceptos; F30 Ámbitos; F31 Descubre; F32 Footer; F33 reset al cambiar anchura; F34 límites responsive.
+- F35 recorrido Tab; F36 foco visible; F37 ocultos no enfocables; F38 activación enlaces por teclado.
+- F39 maqueta no renderizada en producción; F40 introducción visible; F41 iconos sociales provisionales ausentes en producción.
+Archivos bajo web/tests/e2e/: home.spec.ts, navigation.spec.ts, responsive.spec.ts, keyboard.spec.ts, production.spec.ts. Los controles pueden agruparse sin perder trazabilidad. Comunes en nueve proyectos, menú compacto en seis; cambios dinámicos asignados explícitamente sin redundancia. Anchuras complementarias aprobadas 320, 640, 641, 768, 769, 1024, 1025 CSS px, sin nuevos proyectos. 320 reflujo; 640/641 transición columnas; 768/769 Hero y secciones; 1024/1025 cabecera. Preservar diseño, contenido y comportamiento. Selectores semánticos preferidos, esperas automáticas, independencia, sin pausas arbitrarias, enlaces ficticios, supresiones ni baselines visuales permanentes. Superación: 9/9 proyectos, 100 % aplicables, cero fallos/omisiones injustificadas/reintentos, gestión automática servidor arranque/cierre, aislamiento Vitest con E2E reales, validate 5/5, preservación y consolidación Git verificada. Axe reservado .7 y línea base visual PT0.6. Aprobación de especificación; no autorización de commit/push técnico ni cambios de Home. Sin ejecución todavía.
