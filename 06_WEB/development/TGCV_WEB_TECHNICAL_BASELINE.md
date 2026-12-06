@@ -177,7 +177,7 @@ Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHu
 | PT0.5.7 | Controles de integración editorial |
 | PT0.5.8 | Flujo Git y consolidación |
 
-| Elemento | Estado de partida |
+| Elemento | Estado histórico acumulado tras PT0.5.2 |
 |---|---|
 | WSL2 | Ubuntu 24.04.5 LTS, kernel 6.18.33.2 |
 | Node.js | v22.23.5 |
