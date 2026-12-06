@@ -2,7 +2,7 @@
 
 Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Cada paquete sigue el [procedimiento Codex](TGCV_WEB_CODEX_WORKFLOW.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Los estados se verificarán con evidencia de ejecución; este catálogo no acredita cierres.
 
-El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5 y CD1 no se cuentan de nuevo. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta la suspensión de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
+El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5 y CD1 no se cuentan de nuevo. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta el punto de suspensión anterior a la ejecución de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
 
 ## F0 — Preparación del entorno y de Codex
 
@@ -476,7 +476,7 @@ No reinstalar ni iniciar Codex. Acta p86: rama strategy/tgcv-web-master, SHA ff2
 
 ### PT0.5-CD1 — Consolidación documental intermedia
 
-Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Suspender selección e instalación de herramientas hasta completar CD1.
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Mantener suspendida la selección e instalación de herramientas durante CD1 y después de su cierre hasta autorización expresa de continuación.
 
 | Paso | Actividad | Entregable |
 |---|---|---|
@@ -517,4 +517,4 @@ Infraestructura compartida, ligera y compatible con Astro para páginas estátic
 | Playwright | Funcionales navegador | PT0.5.6 |
 | axe-core | Accesibilidad automatizada | PT0.5.6 |
 
-Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido por CD1.
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido; su eventual reanudación requiere autorización expresa del usuario.
