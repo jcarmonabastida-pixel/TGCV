@@ -1476,4 +1476,12 @@ Infraestructura compartida, ligera y compatible con Astro para páginas estátic
 | Playwright | Funcionales navegador | PT0.5.6 |
 | axe-core | Accesibilidad automatizada | PT0.5.6 |
 
-Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido por CD1.
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+Dependencias de desarrollo aprobadas, exactas: @astrojs/check 0.9.12, typescript 6.0.3, eslint 10.16.0, @eslint/js 10.0.1, eslint-plugin-astro 3.2.3, typescript-eslint 8.74.0, prettier 3.10.2, prettier-plugin-astro 1.1.2, vitest 5.1.2. TS 7 excluido por peers; Vite 8.4.1 conservado sin declaración directa. Resolución temporal PASS; lockfile local +186 registros, cero eliminaciones y cero cambios de versión por ruta; 12/12 versiones protegidas. npm ci engine-strict: 557 paquetes, nueve versiones exactas, siete opcionales físicos conservados, dos extraneous directos; build 14,42 s, dos páginas y Pagefind PASS, npm audit cero vulnerabilidades notificadas. Advertencias docs/i18n/site conocidas. Solo package.json y package-lock.json modificados localmente; no consolidados. No se acredita todavía ejecución completa de analizadores ni pruebas. Playwright y axe-core reservados PT0.5.6.
+
+Configuración propuesta (no implementada): ESLint flat config JS/TS/Astro, Prettier plugin Astro, Vitest Node, scripts check/lint/format:check/format/test/test:watch/quality; verificar interfaces reales y diagnóstico inicial antes de fijar configuración.
