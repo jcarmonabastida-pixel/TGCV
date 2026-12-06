@@ -75,6 +75,9 @@ Identificador original de la decisión explícita de página 100 (anterior alias
 
 Justificación: evitar pérdida de conocimiento operativo y permitir continuidad independiente del chat. Alcance: todos los documentos de desarrollo, instrucciones permanentes y maestros afectados. La suficiencia se verifica mediante los seis criterios de Acceptance Criteria y la matriz de trazabilidad de CD1.5; no basta existencia de archivos. Estado: aprobada, aplicación en curso.
 
+
+**Refuerzo aprobado por dirección (2026-12-06).** Al finalizar cada actividad o paso operativo, identificar todos los maestros e instrucciones afectados y actualizar sus secciones correspondientes con decisiones aprobadas, requisitos, procedimientos y resultados verificados. Development Progress es registro cronológico y punto de continuidad, no sustituto de los maestros. Distinguir estados propuestos, aprobados, implementados, verificados y pendientes. Persistir y verificar en GitHub los documentos afectados antes de declarar cerrada la actividad; informar de bloqueos de autorización o escritura. Mantener los documentos progresivamente, sin aplazar actualizaciones necesarias al cierre del paquete. La consolidación final verifica coherencia, no sustituye mantenimiento continuo. Evitar duplicaciones y preservar la función de cada documento. Mantener los límites de autorización vigentes.
+
 ## PT0.5-CD1 — Consolidación documental intermedia
 
 Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7. Mantener suspendida la selección e instalación de herramientas; el cierre CD1 no autoriza su reanudación.
