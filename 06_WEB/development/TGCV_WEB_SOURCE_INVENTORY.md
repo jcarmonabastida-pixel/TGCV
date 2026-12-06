@@ -81,7 +81,7 @@ Los cuatro árboles originales se recuperaron sin truncamiento (PDF, p. 17). Los
 | 06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md | Navegación, estructura y relaciones entre páginas |
 | 06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md | Arquitectura editorial y contenidos |
 | 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md | Diseño, composición y experiencia |
-| 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md | Textos aprobados de Home |
+| 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md | Base editorial bilingüe de Home; reconciliar con decisiones vigentes de Home Experience |
 
 Archivo del 4 de diciembre: fuente editorial complementaria para Explora, Investiga, Aprende, Experimenta y Conecta.
 
@@ -108,7 +108,7 @@ web/src/
   content.config.ts
 ```
 
-Cinco componentes layout, seis Home y dos hojas de estilos. Reutilizar, no reconstruir Home.
+Cinco componentes layout, seis Home y dos hojas de estilos. Reutilizar, no reconstruir Home. Home ES implementada y probada históricamente en local; Home EN dispone de base editorial, pero su implementación y aceptación quedan pendientes de PT1.1.1–PT1.1.3 conforme a DEC-SP1-BILINGUAL-001. No equiparar disponibilidad de textos con aceptación bilingüe o autorización de publicación.
 
 ## 6. SP2 — Contenidos detallados
 
@@ -288,7 +288,7 @@ No se localizaron archivos específicos LICENSE ni CONTRIBUTING en el árbol ins
 | Documentación histórica web | Nuevos contenidos editoriales |
 | PoC Starlight | Libro y biblioteca detallada |
 | Libro y glosario bilingües | Publicación didáctica |
-| Matriz v1.51 | Catálogo científico |
+| Matriz v1.51 (referencia histórica auditada; consultar puntero canónico vigente antes de uso) | Catálogo científico |
 | Código experimental sintético | Playground |
 | Full Chain web y Python | Demostrador completo |
 | Documentación VALUE | Experiencia integrada de construcción de valor |
@@ -297,7 +297,9 @@ Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado 
 
 ## 11. Inventario local de ubicaciones
 
-| Ubicación relativa al perfil local | Destino | Acceso |
+Las nueve ubicaciones siguientes son un inventario histórico y describen el régimen de acceso previsto, no permisos técnicos concedidos. Las fuentes externas al clon web permanecen excluidas de los perfiles iniciales hasta autorización selectiva y nueva validación de restricciones conforme a PT0.5.3 y Local Sources Configuration Guide.
+
+| Ubicación relativa al perfil local | Destino | Régimen de acceso previsto |
 |---|---|---|
 | TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
 | Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
