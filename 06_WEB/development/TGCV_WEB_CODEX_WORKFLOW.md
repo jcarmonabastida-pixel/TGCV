@@ -595,6 +595,19 @@ Use the existing Astro project and keep the development server bound to localhos
 
 During authorized consolidation, implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json to encapsulate this procedure. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Apply the dependency policy in section 12.
 
+### Official Astro documentation
+
+Full documentation: https://docs.astro.build
+
+Consult these guides before working on related tasks:
+
+- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
+- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
+- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
+- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
 ## 14. Validation
 
 Run the applicable checks defined in the technical baseline and work package. Run `npm run build` from web/ before closing every implementation task. Check the full change set and resolve failures or report them for explicit decision. Compilation alone does not establish acceptance.
