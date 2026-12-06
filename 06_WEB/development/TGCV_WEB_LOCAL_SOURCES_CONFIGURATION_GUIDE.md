@@ -22,7 +22,7 @@ Mantener rutas absolutas específicas del equipo fuera del control de versiones.
 
 ## 3. Localización preliminar de activos
 
-Comandos de referencia para WSL, ya ejecutados en la auditoría original; no es necesario repetirlos ahora. Configurar BASE localmente antes de usarlos.
+Comandos de referencia para WSL, basados en las búsquedas ejecutadas en la auditoría original; no es necesario repetirlas ahora. El primer bloque presenta una variante portable y corregida, no una transcripción literal de la ejecución histórica. Configurar BASE localmente antes de usarlos.
 
 ```bash
 : "${BASE:?Configura BASE con la raíz local autorizada}"
@@ -42,7 +42,7 @@ find "$BASE/Downloads" -maxdepth 5 \( \
 find "$BASE" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort
 ```
 
-La agrupación de predicados find es una corrección técnica de la sintaxis original para aplicar el límite de profundidad a todas las alternativas. Búsqueda preliminar por nombres, puede omitir denominaciones genéricas. No verifica integridad.
+En el comando histórico (PDF, p. 25), las alternativas `-iname` estaban unidas mediante `-o` sin paréntesis y se utilizaba la ruta absoluta local. La variante anterior agrupa los predicados para aplicar el límite de profundidad a todas las alternativas y usa BASE para no versionar rutas personales. No se ha ejecutado ni validado esta variante durante CD1. Búsqueda preliminar por nombres, puede omitir denominaciones genéricas. No verifica integridad.
 
 ```bash
 for DIR in TGCV RUST SWIM TGCV-CANVAS-EVAL \
