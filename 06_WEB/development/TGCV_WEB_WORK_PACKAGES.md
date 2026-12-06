@@ -30,6 +30,16 @@ Objetivo: que Codex comprenda TGCV y su arquitectura antes de modificar código.
 | PT1.6 | Conecta: programa, gobernanza, participación, contribución y contacto; formulario pendiente de definición funcional. |
 | PT1.7 | Verificar las seis páginas principales, navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad. |
 
+### Desglose de PT1.1 — Infraestructura compartida y Home bilingüe
+
+| Actividad | Alcance y entregable |
+| --- | --- |
+| PT1.1.1 | Infraestructura compartida completa del paquete padre; rutas y gestión de idioma, selector ES/EN funcional entre páginas equivalentes disponibles, navegación, cabecera, footer, metadatos y componentes reutilizables. |
+| PT1.1.2 | Home EN implementada con los mismos componentes, estilos, ilustraciones e iconos que Home ES; parametrizar textos y destinos por idioma, reconciliar copy inglés con decisiones vigentes de Home Experience y obtener aceptación editorial. |
+| PT1.1.3 | Validación integral local de Home ES/EN: escritorio, tableta, móvil, accesibilidad, navegación, cambio de idioma, metadatos, compilación y ausencia de regresiones en Home ES. Registrar destinos futuros pendientes sin simular funcionalidad ni anticipar SP4. |
+
+Cerrar y aceptar PT1.1 antes de iniciar PT1.2. Para PT1.2–PT1.6 implementar y validar cada página en ambos idiomas antes de iniciar la siguiente. No alterar diseño aprobado ni autorizar publicación.
+
 Entregable F1: web principal completa en estructura y contenidos estáticos, preparada para recibir documentación y demostradores. Para PT1.2–PT1.6 aplicar el procedimiento común: recuperar históricos autorizados, seleccionar información clave, redactar propuesta de densidad y claridad comparables a Home, obtener aprobación editorial, diseñar composición, implementar con Codex y verificar conforme a Acceptance Criteria. No trasladar automáticamente textos históricos ni modificar Home aprobada.
 
 ## F2 — Contenidos detallados, integración editorial y aprendizaje — SP2
