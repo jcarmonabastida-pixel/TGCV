@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+
+# Normative and editorial documents
+**/*.md
+**/*.mdx
+**/*.mdown
+**/*.mkdn
+**/*.mkd
+**/*.mdwn
+**/*.markdown

@@ -9,12 +9,30 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format:check": "prettier --check \"**/*.{astro,js,mjs,cjs,ts,tsx,jsx,css,scss,json}\"",
+    "format": "prettier --write \"**/*.{astro,js,mjs,cjs,ts,tsx,jsx,css,scss,json}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate": "npm run check && npm run lint && npm run format:check && npm run test && npm run build"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.0",
     "@astrojs/starlight": "0.43.2",
     "@fontsource/ibm-plex-sans": "5.3.0",
     "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
   }
 }

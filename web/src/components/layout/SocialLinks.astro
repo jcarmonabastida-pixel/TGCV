@@ -1,10 +1,5 @@
 ---
-type Platform = 'linkedin' | 'github' | 'youtube';
-
-interface SocialChannel {
-  platform: Platform;
-  href: string;
-}
+import { selectSocialChannels, type SocialChannel } from '../../lib/social-links';
 
 interface Props {
   channels?: SocialChannel[];
@@ -27,17 +22,7 @@ const icons = {
   },
 };
 
-const activeChannels = channels.filter(
-  (channel) => /^https:\/\/[^\s]+$/.test(channel.href)
-);
-
-const preview = import.meta.env.DEV && activeChannels.length === 0;
-
-const items = preview
-  ? (['linkedin', 'github', 'youtube'] as Platform[]).map(
-      (platform) => ({ platform, href: '' })
-    )
-  : activeChannels;
+const { preview, items } = selectSocialChannels(channels, import.meta.env.DEV);
 ---
 
 {items.length > 0 && (
@@ -55,11 +40,7 @@ const items = preview
             </svg>
           </span>
         ) : (
-          <a
-            class="social-links__item"
-            href={href}
-            aria-label={icons[platform].label}
-          >
+          <a class="social-links__item" href={href} aria-label={icons[platform].label}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={icons[platform].path} fill-rule="evenodd" />
             </svg>

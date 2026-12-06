@@ -2,18 +2,15 @@
 const areas = [
   {
     title: 'Transformación organizativa',
-    description:
-      'Nuevas formas de organizar capacidades, estructuras, relaciones y recursos.',
+    description: 'Nuevas formas de organizar capacidades, estructuras, relaciones y recursos.',
   },
   {
     title: 'Innovación de productos y servicios',
-    description:
-      'Nuevas funcionalidades, prestaciones y formas de ofrecer soluciones.',
+    description: 'Nuevas funcionalidades, prestaciones y formas de ofrecer soluciones.',
   },
   {
     title: 'Operaciones y procesos',
-    description:
-      'Nuevas formas de ejecutar, coordinar y mejorar actividades.',
+    description: 'Nuevas formas de ejecutar, coordinar y mejorar actividades.',
   },
   {
     title: 'IA y sistemas tecnológicos',
@@ -30,34 +27,26 @@ const areas = [
 
 <div class="opportunities">
   <div class="opportunities__intro">
-    <h2 class="opportunities__heading">
-      Ámbitos para descubrir oportunidades
-    </h2>
+    <h2 class="opportunities__heading">Ámbitos para descubrir oportunidades</h2>
 
     <p class="opportunities__lead">
-      TGCV abre preguntas sobre cómo ampliar las
-      posibilidades de transformación de los sistemas
-      en distintos ámbitos:
+      TGCV abre preguntas sobre cómo ampliar las posibilidades de transformación de los sistemas en
+      distintos ámbitos:
     </p>
   </div>
 
   <div class="opportunities__grid">
     {areas.map((area) => (
       <div class="opportunities__item">
-        <h3 class="opportunities__title">
-          {area.title}
-        </h3>
+        <h3 class="opportunities__title">{area.title}</h3>
 
-        <p class="opportunities__description">
-          {area.description}
-        </p>
+        <p class="opportunities__description">{area.description}</p>
       </div>
     ))}
   </div>
 
   <p class="opportunities__note">
-    Estos ámbitos son orientativos y no excluyentes.
-    Las oportunidades de transformación pueden
+    Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden
     conectar varios de ellos.
   </p>
 </div>
@@ -99,12 +88,7 @@ const areas = [
     grid-column: span 2;
     min-width: 0;
     padding-top: var(--space-6);
-    border-top: 1px solid
-      color-mix(
-        in srgb,
-        var(--color-text-secondary) 35%,
-        transparent
-      );
+    border-top: 1px solid color-mix(in srgb, var(--color-text-secondary) 35%, transparent);
   }
 
   .opportunities__item:nth-child(4) {
@@ -211,10 +195,8 @@ const areas = [
     }
   }
 
-
   .opportunities__intro,
   .opportunities__note {
     max-width: 52rem;
   }
-
 </style>

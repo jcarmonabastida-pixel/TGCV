@@ -55,21 +55,18 @@ const year = new Date().getFullYear();
   <Container>
     <div class="footer__content">
       <div class="footer__grid">
-
         <div class="footer__identity">
+          <!-- prettier-ignore -->
           <div class="footer__wordmark">
             <span class="footer__tg">TG</span><span class="footer__cv">CV</span>
           </div>
 
-          <p class="footer__name">
-            Transformaciones Generativas y Construcción de Valor
-          </p>
+          <p class="footer__name">Transformaciones Generativas y Construcción de Valor</p>
 
           <p class="footer__description">
-            Un programa de investigación aplicada e innovación
-            que explora cómo ampliar las posibilidades de
-            transformación de los sistemas puede contribuir
-            a la construcción de valor.
+            Un programa de investigación aplicada e innovación que explora cómo ampliar las
+            posibilidades de transformación de los sistemas puede contribuir a la construcción de
+            valor.
           </p>
 
           <SocialLinks />
@@ -77,26 +74,17 @@ const year = new Date().getFullYear();
 
         {groups.map((group) => (
           <div class="footer__group">
-            <h2 class="footer__heading">
-              {group.title}
-            </h2>
+            <h2 class="footer__heading">{group.title}</h2>
 
             <ul class="footer__links">
               {group.links.map((link) => (
                 <li>
-                  {link.href ? (
-                    <a href={link.href}>
-                      {link.label}
-                    </a>
-                  ) : (
-                    <span>{link.label}</span>
-                  )}
+                  {link.href ? <a href={link.href}>{link.label}</a> : <span>{link.label}</span>}
                 </li>
               ))}
             </ul>
           </div>
         ))}
-
       </div>
 
       <div class="footer__bottom">
@@ -195,12 +183,7 @@ const year = new Date().getFullYear();
   .footer__bottom {
     margin-top: var(--space-12);
     padding-top: var(--space-6);
-    border-top: 1px solid
-      color-mix(
-        in srgb,
-        var(--color-text-secondary) 30%,
-        transparent
-      );
+    border-top: 1px solid color-mix(in srgb, var(--color-text-secondary) 30%, transparent);
   }
 
   .footer__bottom p {
@@ -259,5 +242,4 @@ const year = new Date().getFullYear();
       gap: var(--space-6);
     }
   }
-
 </style>

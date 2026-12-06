@@ -5,17 +5,10 @@ interface Props {
   background?: 'default' | 'surface';
 }
 
-const {
-  class: className,
-  id,
-  background = 'default',
-} = Astro.props;
+const { class: className, id, background = 'default' } = Astro.props;
 ---
 
-<section
-  id={id}
-  class:list={['section', `section--${background}`, className]}
->
+<section id={id} class:list={['section', `section--${background}`, className]}>
   <slot />
 </section>
 
