@@ -1,8 +1,8 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.15  
-**Date:** 2026-12-03  
+**Version:** 2.16  
+**Date:** 2026-12-06  
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
 **Parent:** 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md — v2.14  
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
@@ -278,3 +278,10 @@ A programme of applied research and innovation exploring how expanding the trans
 - Removes the introductory sentence beneath **Cuatro conceptos que se complementan / Four complementary concepts** in both language versions.
 - Places the four concept groupings directly after the section heading; preserves all four names, descriptions, category distinctions and the existing Learn CTA unchanged.
 - This is a deliberate copy-density reduction before the synthetic experiment preview; it does not change the concepts or their approved visual treatment.
+
+## Editorial precedence note — 2026-12-06 (not visitor-facing)
+
+Preserve the bilingual working copy verbatim. For implementation, apply later approved Home Experience and Information Architecture decisions on single header identity, Hero supporting text and two CTA; reconcile English wording before acceptance under PT1.1.2–PT1.1.3. Note 4 does not waive general publication authorization or authorization to upload public artifacts. Note 8 preserves proper names, not separate application requirements: Value Explorer denotes interaction capabilities within the integrated demonstrator. Neither language is approved for publication.
+
+### v2.16 — 2026-12-06
+- Records approved development decisions without rewriting historical sections or authorizing implementation.
