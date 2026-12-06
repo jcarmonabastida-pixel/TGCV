@@ -692,3 +692,8 @@ Dirección aprueba arquitectura y secuencia PT0.5.6.5: tests/e2e y tests/a11y se
 ### PT0.5.6.5 — Paso 2: configuración local (2026-12-06)
 
 Configuración local Playwright creada: servidor preview de producción independiente en loopback 4322, build previo, sin reutilización, timeout servidor 120 s y prueba 30 s, forbidOnly. No iniciar servidor habitual para estas pruebas. ESLint/Prettier PASS; ejecución efectiva y consolidación pendientes. Consultar Technical Baseline.
+
+
+### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
+
+Mantener exclusiones predeterminadas Vitest mediante configDefaults.exclude y excluir tests/e2e/** y tests/a11y/**; Playwright reservado a ambos directorios. Configuración local verificada estáticamente y regresión unitaria 8/8; no afirmar aislamiento efectivo hasta pruebas reales.
