@@ -636,3 +636,8 @@ Paso 3 PT0.5.6.5 cerrado: separación de ámbitos configurada preservando exclus
 ### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
 
 PT0.5.6.5 paso 4 cerrado: exclusiones de artefactos Playwright configuradas en Git y comprobadas en ESLint/Prettier; cuatro rutas verificadas mediante git check-ignore. Siguiente paso 5 scripts npm separados, preservar validate.
+
+
+### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
+
+PT0.5.6.5 paso 5 cerrado: dos scripts npm incorporados localmente, catálogo 13/13, sin cambios de dependencias ni validate. Siguiente paso 6 verificación de configuración y regresión integrada; pruebas reales pendientes PT0.5.6.6/.7.
