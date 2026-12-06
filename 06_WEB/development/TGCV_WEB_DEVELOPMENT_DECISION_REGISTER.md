@@ -169,3 +169,8 @@ Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3,
 ### PT0.5.6.6 — Secuencia aprobada (2026-12-06)
 
 Dirección aprueba siete pasos: 1) inventario funcional de Home existente; 2) especificación de pruebas y criterios de aceptación; 3) autorización y persistencia documental; 4) implementación Playwright; 5) ejecución matriz nueve proyectos; 6) evaluación, resolución de incidencias y regresión; 7) consolidación técnica y documental. Preservar diseño y comportamiento aprobados; no exigir destinos aún no implementados ni introducir funcionalidades artificiales. Distinguir desarrollo y producción. Aprobación de planificación, no de implementación. Paso 1 en curso; 0/7 cerrados.
+
+
+### PT0.5.6.6 — Aprobación de especificación y cierre pasos 2–3 (2026-12-06)
+
+Dirección aprueba 41 controles F01–F41, siete ámbitos, cinco archivos E2E, siete anchuras complementarias y criterios de superación; especificación íntegra en TGCV_WEB_ACCEPTANCE_CRITERIA.md y organización técnica en TGCV_WEB_TECHNICAL_BASELINE.md. Pasos 1–3 cerrados 3/7 (42,9 %) tras persistencia; PT0.5.6 5/8, PT0.5 5/8. Siguiente paso 4: sincronización documental y preparación de implementación, respetando autorización técnica y de commit/push. No se han ejecutado pruebas ni modificado código.
