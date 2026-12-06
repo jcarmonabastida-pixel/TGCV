@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint vigente: PT0.5.6.5 consolidación técnica verificada; sincronización documental local pendiente. PT0.5.6 4/8 hasta cierre formal; PT0.5 5/8. No iniciar PT0.5.6.6 antes de sincronizar.
+- Checkpoint vigente: PT0.5.6.5 cerrado 7/7 (100 %); PT0.5.6 5/8 (62,5 %); PT0.5 5/8 (62,5 %). Siguiente PT0.5.6.6: especificar pruebas funcionales y responsive, previa sincronización del cierre y autorización de implementación.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -957,3 +957,8 @@ Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3,
 ### PT0.5.6.5 — Consolidación técnica (2026-12-06)
 
 Commit autorizado e2c4b68b2745c6893740cb6082d2aa964fbba0f3 verificado directamente: cuatro archivos previstos, 55 inserciones/1 eliminación según salida local, lockfile intacto, hashes 4/4, rebase sin conflictos, divergencia 0/0. AGENTS web y copia Workflow sincronizados; maestros reconciliados: AGENTS 23c037c6, Workflow c941b545, Baseline 0c1ad380, Work Packages 16fedc8e, Acceptance e572a6f1, Decision Register 67ed542f. Pendiente sincronización local y cierre formal. Pruebas reales, aislamiento efectivo y gestión automática servidor pendientes .6/.7; no acredita aceptación visual ni WCAG.
+
+
+### PT0.5.6.5 — Cierre formal (2026-12-06)
+
+Sincronización local acreditada por salida aportada: fast-forward e2c4b68b2..f3f5328cf, siete documentos/instrucciones, árbol limpio, divergencia 0/0. Commit técnico e2c4b68b2745c6893740cb6082d2aa964fbba0f3 y reconciliación documental verificados. PT0.5.6.5 CERRADO 7/7 (100 %); PT0.5.6 5/8 (62,5 %); PT0.5 5/8 (62,5 %). Siguiente PT0.5.6.6 pruebas funcionales y responsive: especificación y autorización antes de implementación. Sincronizar este registro de cierre. Pendientes ejecución real de matriz, aislamiento efectivo, gestión automática servidor, accesibilidad y aceptación visual; no se acredita operacionalización integral.
