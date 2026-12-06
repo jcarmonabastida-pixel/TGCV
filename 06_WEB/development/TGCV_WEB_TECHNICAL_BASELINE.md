@@ -334,7 +334,7 @@ gh auth login --hostname github.com --git-protocol ssh --web
 
 Ejecutar el segundo comando solo si falta autenticación. SSH es el protocolo ya utilizado para sincronizar TGCV. Conservar configuración SSH existente: no generar nuevas claves, seleccionar Skip si se ofrece subir una clave pública existente. Abrir manualmente https://github.com/login/device en Chrome cuando sea necesario e introducir el código temporal vigente. No compartir códigos, tokens ni claves privadas. Si un código se ha expuesto, cancelar el intento y generar otro.
 
-Incidencia observada: apertura de navegador de texto WSL con error gzip: stdin: not in gzip format. Salir con q o Ctrl+C. La causa exacta no está confirmada. En la página 44 se propusieron los siguientes comandos alternativos, cuya compatibilidad y resultado todavía no se han acreditado en este punto del documento fuente:
+Incidencia observada: apertura de navegador de texto WSL con error gzip: stdin: not in gzip format. Salir con q o Ctrl+C. La causa exacta no está confirmada. En la página 44 se propusieron los siguientes comandos alternativos, posteriormente descartados por incompatibilidad con la versión instalada (p. 45):
 
 ```bash
 BROWSER=/bin/false gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
@@ -342,6 +342,22 @@ gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key
 ```
 
 Registro histórico de intentos descartados: --skip-ssh-key no es compatible con gh 2.45.0. No ejecutarlos. No reinstalar herramientas ni modificar el repositorio para resolver la apertura del navegador.
+
+#### Resolución de la autenticación GitHub CLI
+
+La versión gh 2.45.0 no admite --skip-ssh-key; los comandos que lo incluían eran incorrectos y quedan descartados. El comando estándar con --web volvió a abrir el navegador de texto con error gzip. Procedimiento comprobado:
+
+1. Salir del navegador de texto con q y cancelar con Ctrl+C si sigue activo.
+2. Ejecutar:
+
+```bash
+GH_BROWSER=/bin/true gh auth login --hostname github.com --git-protocol ssh --web
+```
+
+3. Seleccionar Skip si se ofrece subir clave pública; conservar SSH existente. Pulsar Enter si se solicita, mantener terminal abierta, abrir manualmente https://github.com/login/device en Chrome e introducir el nuevo código temporal.
+4. Verificar con gh auth status. No compartir códigos ni tokens.
+
+Resultado observado: cuenta jcarmonabastida-pixel activa, protocolo ssh, ámbitos gist, read:org, repo. No fue necesario actualizar gh, reinstalar herramientas ni modificar Windows.
 
 #### Verificación final de autenticaciones y acceso
 
@@ -359,23 +375,9 @@ printf '\n--- Estado Git ---\n'
 git status --short --branch
 ```
 
-Registrar únicamente resultados no sensibles. Instalación, versiones, autenticaciones y acceso GitHub verificados según resolución siguiente. No iniciar sesiones de desarrollo Codex antes de configurar y comprobar permisos efectivos (PT0.5.3), especialmente sobre repositorios históricos y artefactos locales.
+Registrar únicamente resultados no sensibles. Instalación, versiones, autenticaciones y acceso GitHub verificados según los procedimientos anteriores. No iniciar sesiones de desarrollo Codex antes de configurar y comprobar permisos efectivos (PT0.5.3), especialmente sobre repositorios históricos y artefactos locales.
 
-#### Resolución de la autenticación GitHub CLI
-
-La versión gh 2.45.0 no admite --skip-ssh-key; los comandos que lo incluían eran incorrectos y quedan descartados. El comando estándar con --web volvió a abrir el navegador de texto con error gzip. Procedimiento comprobado:
-
-1. Salir del navegador de texto con q y cancelar con Ctrl+C si sigue activo.
-2. Ejecutar:
-
-```bash
-GH_BROWSER=/bin/true gh auth login --hostname github.com --git-protocol ssh --web
-```
-
-3. Seleccionar Skip si se ofrece subir clave pública; conservar SSH existente. Pulsar Enter si se solicita, mantener terminal abierta, abrir manualmente https://github.com/login/device en Chrome e introducir el nuevo código temporal.
-4. Verificar con gh auth status. No compartir códigos ni tokens.
-
-Resultado observado: cuenta jcarmonabastida-pixel activa, protocolo ssh, ámbitos gist, read:org, repo. No fue necesario actualizar gh, reinstalar herramientas ni modificar Windows. Verificación final desde raíz TGCV-web:
+Verificación final desde raíz TGCV-web:
 
 ```bash
 gh repo view jcarmonabastida-pixel/TGCV \
