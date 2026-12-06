@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint vigente: PT0.5.6.4 cerrado, 8/8; PT0.5.6 4/8 (50 %), PT0.5 5/8 (62,5 %). Commit técnico e710bbc7ef531e45f2dfb67fae8af93d1249311b. Pendiente sincronización local de cierre documental; siguiente PT0.5.6.5 configuración de herramientas y scripts.
+- Checkpoint vigente: PT0.5.6.4 cerrado y sincronizado localmente en a8b900376, árbol limpio, divergencia 0/0. PT0.5.6.5 autorizado, paso 1/7; siguiente configuración Playwright. PT0.5.6 4/8; PT0.5 5/8.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -902,3 +902,8 @@ npm run validate 5/5 PASS; Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS
 ### PT0.5.6.4 — Consolidación y cierre (2026-12-06)
 
 Dirección autorizó expresamente commit/push y sincronización. Commit técnico e710bbc7ef531e45f2dfb67fae8af93d1249311b verificado directamente en GitHub: únicamente web/package.json y web/package-lock.json, 75 inserciones según salida local y diff remoto, dos devDependencies exactas y cinco registros nuevos; sin cambios de scripts ni versiones previas. Rebase sin conflictos, hashes 2/2, árbol limpio y divergencia 0/0 en el checkpoint técnico aportado. PT0.5.6.4 cerrado técnicamente; PT0.5.6 4/8 (50 %), PT0.5 5/8 (62,5 %). Siguiente .5 configuración, previa sincronización de estos cierres documentales. No se acredita aún prueba Home, axe ni operacionalización integral. Maestros verificados: TECHNICAL_BASELINE ceecf49b3d629329fdbe7fd7138e5422177fdd40; WORK_PACKAGES b4094e6141fb9c50d38c11c00a0a3934a44fb900; ACCEPTANCE_CRITERIA bda6be3ffc7c65d92229ae3be4bd7eb7c84fa6ca; CODEX_WORKFLOW 787541029c94cd4285cc4a5b6e4eb17de0181d76; DEVELOPMENT_DECISION_REGISTER 873d4c8b3ac88ac699792ae072c9e09b964a658d
+
+
+### PT0.5.6.5 — Configuración aprobada (2026-12-06)
+
+Dirección aprueba arquitectura y secuencia PT0.5.6.5: tests/e2e y tests/a11y separados de Vitest; configuración compartida playwright.config.ts; matriz Chromium, Firefox y WebKit × escritorio 1440×900, tableta 768×1024, móvil 390×844 CSS px (9 combinaciones). Servidor gestionado por Playwright independiente del habitual; headless, ejecución serial inicial, cero reintentos, capturas y trazas en fallo, informes terminal y HTML local, artefactos excluidos de Git. Objetivo WCAG 2.2 AA sin certificación integral. Mantener npm run validate sin cambios; añadir test:e2e y test:a11y; evitar descubrimiento cruzado Vitest/Playwright. Sin referencias visuales permanentes hasta PT0.6. Secuencia: aprobación, configuración Playwright, separación de ámbitos, exclusiones, scripts, verificación y consolidación autorizada. Estado aprobado, no implementado. Sincronización local anterior verificada por salida aportada: a8b900376, seis commits documentales, 0/0. Referencias de aprobación: TECHNICAL_BASELINE 8981a5750eb9d82800f08977ec5f477276d4bf62; WORK_PACKAGES 3626cb3be12e88b916c26946539724b27b45dc39; ACCEPTANCE_CRITERIA 280cb773212f28b185e8dd59f5e32dde036b4742; CODEX_WORKFLOW 89fabe13bf30572722d038782199e034f953d8dd; DEVELOPMENT_DECISION_REGISTER 66a589f5f7ed3dcf5ec869ce001ee290b7fabb60
