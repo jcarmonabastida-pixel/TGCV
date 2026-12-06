@@ -16,6 +16,8 @@
     "format": "prettier --write \"**/*.{astro,js,mjs,cjs,ts,tsx,jsx,css,scss,json}\"",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test tests/e2e/",
+    "test:a11y": "playwright test tests/a11y/",
     "validate": "npm run check && npm run lint && npm run format:check && npm run test && npm run build"
   },
   "dependencies": {
