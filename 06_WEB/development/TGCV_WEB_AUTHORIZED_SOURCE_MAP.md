@@ -121,7 +121,7 @@ La rama strategy/transformational-value-learning conserva autoridad editorial ex
 | Manifiestos y hashes | Registros de procedencia |
 | Fichas públicas anteriores | Archivo web, previa reconciliación |
 
-La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar registro de artefactos.
+La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar registro de artefactos. Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, distinguir ubicación original y destino público: reutilizar enlaces públicos verificados y versionados de GitHub o repositorios científicos; para originales exclusivamente locales, publicar solo copias seleccionadas, verificadas y expresamente autorizadas en GitHub o repositorio científico adecuado. Preferir este último para datasets voluminosos. Si el material es restringido, explicar limitación y presentar únicamente resultados autorizados. No exponer rutas locales ni conceder permisos adicionales; toda subida pública requiere autorización previa.
 
 ### SP4
 
