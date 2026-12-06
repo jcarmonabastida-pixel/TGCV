@@ -1596,3 +1596,8 @@ Salida local npm run validate 5/5 PASS: Astro Check 20 archivos, 0 errores/adver
 ### PT0.5.6.5 — Control 6.2: configuración y descubrimiento (2026-12-06)
 
 Salida local Playwright 1.65.2: carga de configuración y reconocimiento de nueve proyectos PASS; ambos ámbitos tests/e2e/ y tests/a11y/ con --list devuelven 0 pruebas y código 1 No tests found, esperado sin pruebas implementadas. No se acredita ejecución de proyectos ni aislamiento efectivo con pruebas reales. Git diff --check PASS; cuatro archivos técnicos previstos. Control 6.2 cerrado; siguiente 6.3 comprobación independiente del servidor Preview, gestión automática Playwright pendiente de pruebas reales. PT0.5.6.5 5/7 (71,4 %).
+
+
+### PT0.5.6.5 — Control 6.3 y cierre de verificación (2026-12-06)
+
+Control 6.3: salida local Astro Preview 7.4.14 listo en 84 ms, loopback 4322, HTTP 200; Chromium 159.0.8154.6, Firefox 159.0 y WebKit 27.2 conectividad HTTP 200 3/3 PASS. Cierre y liberación de puerto PASS, diff --check PASS, cuatro archivos técnicos previstos. Paso 6 cerrado: regresión integrada 5/5, reconocimiento proyectos 9/9, conectividad 3/3. PT0.5.6.5 6/7 (85,7 %); siguiente consolidación técnica y documental previa autorización de commit/push. No acredita gestión automática del servidor por Playwright, ejecución de matriz, aislamiento efectivo con pruebas reales, aceptación funcional, visual ni accesibilidad. Estos controles quedan pendientes en actividades correspondientes.
