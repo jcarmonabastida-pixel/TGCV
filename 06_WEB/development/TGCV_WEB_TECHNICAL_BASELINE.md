@@ -1611,3 +1611,8 @@ Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3,
 ### PT0.5.6.6 — Organización de pruebas aprobada (2026-12-06)
 
 Cinco archivos web/tests/e2e/: home.spec.ts, navigation.spec.ts, responsive.spec.ts, keyboard.spec.ts, production.spec.ts. Catálogo F01–F41 en Acceptance Criteria. Matriz existente nueve proyectos sin cambios; controles compactos seis proyectos; anchuras adicionales 320/640/641/768/769/1024/1025 mediante viewport dinámico. Selectores semánticos, esperas automáticas, independencia; sin nuevas dependencias, cambios de configuración ni referencias visuales permanentes. Implementación y ejecución pendientes.
+
+
+### PT0.5.6.6 — Control 4.1: home.spec.ts (2026-12-06)
+
+Salida local aportada por dirección: web/tests/e2e/home.spec.ts creado, ESLint y Prettier PASS, descubrimiento F01–F06 en nueve proyectos, 54 instancias en un archivo, git diff --check PASS, rama correcta y tests/ sin seguimiento; sin modificaciones versionadas. Implementación local y descubrimiento verificados, ejecución funcional pendiente. F06 limitado a carga y recorrido inicial; comprobar selectores y aserciones en ejecución real. Control 4.1 cerrado en alcance estático; paso 4 1/6 (16,7 %), PT0.5.6.6 3/7. Siguiente 4.2 navigation.spec.ts. Sin commit/push técnico.
