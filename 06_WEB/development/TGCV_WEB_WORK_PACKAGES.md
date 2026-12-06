@@ -538,3 +538,7 @@ Vitest especialmente relevante para equivalencia del motor Full Chain e interacc
 Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 Desglose vigente: 1 recuperación/autorización, 2 inventario, 3 compatibilidad, 4 selección, 5 autorización instalación, 6 instalación controlada (cerrados); 7 configuración/scripts y 8 validación/consolidación pendientes. Consultar Technical Baseline para versiones y acta.
+
+### PT0.5.5.7 — Inspección inicial y configuración candidata (2026-12-06)
+
+Astro Check inicial: 15 archivos, 0 errores, 0 warnings, 0 hints; advertencia de colección docs conocida. Exports locales confirman JS recommended, TS recommended, Astro flat/recommended y plugin Prettier Astro. Inventario 15 archivos fuente; tsconfig strict conservado; solo manifiesto y lockfile modificados. Configuración candidata: ESLint flat recommended JS/TS/Astro, Prettier plugin Astro dos espacios/comillas simples, Vitest Node, scripts check/lint/format:check/format/test/test:watch/quality; quality incluye build y no oculta ausencia de pruebas. No reformatear automáticamente ni crear pruebas artificiales. Validar configuración y diagnóstico antes de aceptación; 6/8 actividades, configuración en curso. Sin nuevas dependencias ni consolidación técnica.
