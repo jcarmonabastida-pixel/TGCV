@@ -132,7 +132,7 @@ Aceptación documental 15/15, matriz 90/90, controles 7/7. Consultar actas y lí
 
 ### Actualización operativa PT0.5.5 — 2026-12-06
 
-Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 Aceptación parcial PT0.5.5.1–6: inventario, compatibilidad declarada, resolución, autorización, instalación reproducible, versiones protegidas, build y auditoría favorables según Development Progress. Pendientes configuración, ejecución efectiva, revisión de cambios y consolidación autorizada; no confundir instalación con aceptación integral.
 
@@ -163,3 +163,8 @@ Salida local: ocho pruebas superadas en ejecución independiente (2.02 s) y conj
 ### PT0.5.5.7 — Validate y revisión de configuraciones PASS (2026-12-06)
 
 Usuario aporta scripts y contenido completo de ESLint, Prettier, exclusiones, Vitest, módulo y ocho pruebas; revisión favorable. validate sustituye quality, cadena estricta 5/5 PASS; Astro Check 19 archivos 0/0/0, Vitest 8/8 en 1.59 s, build 9.37 s dos páginas y Pagefind, advertencias conocidas; diff -qr estricto sin diferencias frente a referencia; git diff --check limpio en seguidos. Pendiente comprobar watch, revisar inventario de nuevos archivos y reglas permanentes AGENTS/Workflow, consolidación supervisada. No commit técnico autorizado. PT0.5.5 6/8.
+
+
+## Estado de consolidación PT0.5.5 — 2026-12-06
+
+PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
