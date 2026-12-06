@@ -178,3 +178,8 @@ Dirección aprueba el desglose y planteamiento general, autorizando iniciar PT0.
 ### PT0.5.6.1 — Alcance y criterios específicos aprobados (2026-12-06)
 
 Dirección aprueba criterios específicos y dimensiones: escritorio 1440×900, tableta 768×1024, móvil 390×844 CSS px. Controles: carga Home y respuesta HTTP satisfactoria; navegación y enlaces implementados (no exigir destinos todavía pendientes); apertura/cierre de desplegables; ausencia de desbordamiento horizontal; navegación, activación y foco por teclado; evaluación automatizada con objetivo WCAG 2.2 AA sin afirmar conformidad integral; preservación de diseño y comportamiento aprobados; reproducibilidad mediante scripts npm. Mantener separación Vitest, Playwright, axe-core y revisión manual. No establecer capturas permanentes de regresión visual hasta PT0.6. PT0.5.6.1 cerrado, 1/8 (12,5 %). Siguiente actividad prevista: PT0.5.6.2 inventario de navegadores y entorno, exclusivamente diagnóstico sin instalación ni modificación técnica. No se autoriza selección definitiva de versiones ni instalación.
+
+
+### PT0.5.6.4 — Resultado técnico verificado, consolidación pendiente (2026-12-06)
+
+PT0.5.6.4: criterios de instalación satisfechos según evidencia local: versiones exactas, resolución sin cambios de versiones previas, npm ci, requisitos efectivos satisfechos, descarga y arranque headless 3/3 con HTML/JS, regresión check/lint/formato/test/build 5/5, Vitest 8/8, hashes 2/2 y diff limpio limitado a manifest y lock (75 inserciones). Avisos conocidos docs/i18n/site no bloqueantes para este alcance. No constituye prueba funcional Home, auditoría axe, conformidad WCAG ni aceptación visual. Consolidación Git pendiente.
