@@ -1,7 +1,7 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.24  
-**Fecha:** 2026-12-04  
+**Versión:** 5.25  
+**Fecha:** 2026-12-06  
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
@@ -1903,3 +1903,10 @@ Cierre de la fase inicial de implementación, revisión visual responsive y prim
 ### Scientific evidence reconciliation — 2026-12-04
 
 The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+
+## Development reconciliation — 2026-12-06
+
+The approved development plan governs implementation sequencing: one Astro project with Starlight for structured Learning and evidence dossiers; independent canonical editorial sources and reproducible integration (DEC-SP2-EDITORIAL-001); one integrated TGCV demonstrator with Full Chain engine and VALUE-guided interaction, not a separate Value Explorer application (DEC-SP4-INTEGRATED-001). Exact functional mapping remains subject to later approved design. Complete Home ES/EN under PT1.1.1–PT1.1.3 before Explore, and accept each subsequent page in both languages before the next (DEC-SP1-BILINGUAL-001). Apply DEC-SP3-ARTIFACT-PUBLICATION-001: verified versioned public links or selected authorized copies, scientific repositories preferred for large datasets, restricted-access limitations disclosed, originals preserved. Public upload and website deployment require separate authorization. The current secondary text token is #59636B (§27.46). These rules do not change approved Home design, scientific conclusions or publication status.
+
+### v5.25 — 2026-12-06
+- Records approved development decisions without rewriting historical sections or authorizing implementation.
