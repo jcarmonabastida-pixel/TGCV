@@ -322,15 +322,25 @@ Consult these guides before working on related tasks:
 
 ## 14. Validation
 
-Run the applicable checks defined in the technical baseline and work package. Run `npm run build` from web/ before closing every implementation task. Check the full change set and resolve failures or report them for explicit decision. Compilation alone does not establish acceptance.
+Run the applicable checks defined in the Technical Baseline and the approved work package.
 
-Include build validation, automated tests, type checking, accessibility checks and browser review where applicable.
+Run `npm run validate` from `web/` before requesting closure of an implementation task. The integrated validation command must execute type checking, linting, formatting verification, unit tests and production build in sequence.
 
-Review desktop, tablet and mobile layouts.
+Maintain strict validation. Do not suppress failures, bypass checks or silently remove or weaken failing tests.
+
+Protect canonical documentation, editorial content and excluded artifacts from automated formatting. Respect the approved formatting scope and ignore configuration.
+
+Introduce unit tests for actual functional requirements and relevant regression risks. Do not introduce artificial functionality solely to demonstrate testing capabilities.
+
+Preserve approved behavior, content and design during refactoring. Verify regression equivalence where applicable.
+
+Review the complete change set and resolve failures or report them for explicit decision.
+
+Unit tests and successful compilation do not replace browser-based functional validation, accessibility checks or visual acceptance.
+
+Review desktop, tablet and mobile layouts where applicable.
 
 Do not report unexecuted checks as passed.
-
-Do not silently remove or weaken failing tests.
 
 ## 15. Publication
 
