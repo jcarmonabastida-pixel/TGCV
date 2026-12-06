@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint vigente: PT0.5.6.5 3/7 (42,9 %), separación Vitest/Playwright configurada localmente; siguiente paso 4 exclusiones de artefactos. PT0.5.6 4/8; PT0.5 5/8. Commit técnico pendiente.
+- Checkpoint vigente: PT0.5.6.5 4/7 (57,1 %), exclusiones de artefactos verificadas; siguiente paso 5 scripts npm. PT0.5.6 4/8; PT0.5 5/8. Commit técnico pendiente.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -922,3 +922,8 @@ Salida local confirma creación de playwright.config.ts, matriz 9 proyectos, par
 ### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
 
 Paso 3 cerrado, 3/7 (42,9 %). Diff Vitest confirma import configDefaults y dos exclusiones, sin otros cambios. ESLint/Prettier PASS, Vitest 8/8 en 1,53 s, git diff --check PASS. Solo vitest.config.ts modificado y playwright.config.ts nuevo. Siguiente paso 4 exclusiones de artefactos. Sin commit técnico. Maestros verificados: TECHNICAL_BASELINE a3d993fc6ce83c8941a7882d218270bec7aeef69; WORK_PACKAGES 658c8571787a471761d4781a6567a3dafbe84983; CODEX_WORKFLOW 61e4a7349c0053a269e9de4cbfc28a306eaaf290
+
+
+### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
+
+Paso 4 cerrado, 4/7 (57,1 %). Salida local confirma .gitignore con dos exclusiones nuevas; Prettier y ESLint ya conformes. git check-ignore 4/4 y diff --check PASS. Cambios locales exclusivamente .gitignore, vitest.config.ts y playwright.config.ts nuevo. Siguiente paso 5 scripts npm; sin commit técnico. Maestros verificados: TECHNICAL_BASELINE 24fe6229711ba7813fbc4b0c586ded7d5401bc6f; WORK_PACKAGES c7f8519d7898b940e1ad1abac817b72b540ea919; CODEX_WORKFLOW 1d88cce6feefb57e1aeca65e2ed8b2e03ab360cc
