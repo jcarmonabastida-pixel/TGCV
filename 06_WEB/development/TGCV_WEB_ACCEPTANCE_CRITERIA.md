@@ -125,3 +125,7 @@ Iniciar una conversación nueva sin acceso a la memoria de esta conversación ni
 ### Aceptación diferenciada de continuidad CD1.5 y PT0.7
 
 CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar.
+
+### Resultado CD1.5 — 2026-12-06
+
+Aceptación documental 15/15, matriz 90/90, controles 7/7. Consultar actas y límites en Development Progress. No constituye aceptación técnica de F0 ni autorización de CD1.6 o reanudación.
