@@ -1621,3 +1621,8 @@ Salida local aportada por dirección: web/tests/e2e/home.spec.ts creado, ESLint 
 ### PT0.5.6.6 — Control 4.2: navigation.spec.ts (2026-12-06)
 
 Salida local aportada por dirección: navigation.spec.ts creado, ESLint y Prettier PASS, descubrimiento F01–F26 en nueve proyectos, 234 instancias en dos archivos (54 Home, 180 navegación); 207 aplicables previstas y 27 exclusiones justificadas de menú compacto en escritorio, pendientes de verificación real. Git diff --check PASS, rama correcta, tests/ sin seguimiento. Control 4.2 cerrado en alcance estático; paso 4 2/6 (33,3 %), controles definidos 26/41, PT0.5.6.6 3/7. Siguiente 4.3 responsive.spec.ts. Sin ejecución funcional ni commit/push técnico.
+
+
+### PT0.5.6.6 — Control 4.3: responsive.spec.ts (2026-12-06)
+
+Salida local aportada por dirección: ESLint y Prettier PASS; F27–F34 descubiertos en nueve proyectos, 72 instancias nuevas, 306 acumuladas en tres archivos; 267 aplicables previstas y 39 exclusiones justificadas pendientes de ejecución. F33–F34 una vez por motor en escritorio; F34 recorre 320/640/641/768/769/1024/1025 CSS px, timeout 90 s; tolerancias geométricas 2 px por fila y 1 px de overflow. Contraste previo con Home Experience §27.38 y CSS de seis componentes. No sustituye aceptación visual. Git diff --check PASS, rama correcta, tests/ sin seguimiento. Control 4.3 cerrado en alcance estático; paso 4 3/6 (50 %), controles definidos 34/41, PT0.5.6.6 3/7. Siguiente 4.4 keyboard.spec.ts. Sin ejecución funcional ni commit/push técnico.
