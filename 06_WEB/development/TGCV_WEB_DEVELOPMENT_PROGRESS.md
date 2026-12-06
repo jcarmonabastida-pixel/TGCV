@@ -253,3 +253,7 @@ Contrastadas páginas 25–39. Normalizadas fichas PT0.2 y PT0.3 a diez campos; 
 ### Auditoría 02 — Work Packages: cuarta comprobación
 
 Contrastadas páginas 40–59. Normalizadas fichas PT0.5.1–3 (subactividades, no paquetes principales), versiones y carencias, autenticación corregida, dos perfiles y consolidación supervisada, once controles directos, limitación de primera sesión audit y diagnóstico/migración Git. Procedimientos detallados referenciados a Technical Baseline §§7.1–7.3, cuya auditoría individual sigue pendiente. No repetidas pruebas ni instalaciones. Pendiente contraste páginas 60–124 y normalización de PT0.5 principal. Sin aceptación definitiva.
+
+### Auditoría 02 — Work Packages: quinta comprobación
+
+Contrastadas páginas 60–74. Integrados pasos 4–7 de migración, controles y resultados, tratamiento de Permission denied, restauración Astro, pruebas reales audit/dev y cierre histórico PT0.5.3. Normalizada ficha PT0.5.4 e incorporado diagnóstico inicial de timeout. Los encargos completos y comandos extensos permanecen en Technical Baseline, pendiente de auditoría propia. No repetidas pruebas ni modificados AGENTS operativos. Pendientes páginas 75–124 y normalización de PT0.5 principal. Sin aceptación definitiva.

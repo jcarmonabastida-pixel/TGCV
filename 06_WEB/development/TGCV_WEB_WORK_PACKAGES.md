@@ -335,7 +335,50 @@ Objetivo: mínimo privilegio y aislamiento efectivo. Aplicar matriz y perfiles d
 
 Aplicar íntegramente Technical Baseline 7.3: diagnóstico doctor y WSL, creación separada de ambos TOML locales, chmod 600, reconocimiento mediante sandbox --profile, preparación de archivos inocuos, pruebas A1–A3 y D1–D4, escritura externa auditoría, control de existencia externa y tres comprobaciones de red. Después comprobar sesiones reales y limpiar temporales. Si Git depende de metadatos fuera del sandbox, diagnosticar con rev-parse, worktree list y referencia .git; no ampliar permisos para resolverlo. Ejecutar los siete pasos de migración de Technical Baseline 7.3: limpieza, sincronización, clon completo provisional, equivalencia, sustitución controlada, restauración Astro y repetición de pruebas. Preservar worktree original como respaldo registrado hasta validar completamente Astro y Codex; comprobar ignorados y recursos no regenerables, detener servidor, utilizar git worktree move y verificar registro antes de colocar clon definitivo sin sobrescritura. Ante fallo, detener secuencia, liberar directorio y comprobar estado; no usar sudo, movimientos forzados ni eliminación. Preservar repositorio principal, otras ramas y registros históricos. Restaurar mediante npm ci, build, npm ls y estado Git; comprobar Home local. Si background falla reproduciblemente pero primer plano funciona, registrar y diferir a PT0.5.4 sin cambiar configuración. Repetir sesión audit con cinco comandos separados según Technical Baseline 7.3, comprobar efectos reales y ejecutar prueba dev. Confirmar escritura audit mediante sandbox touch y test de ausencia; ejecutar sesión dev de seis comandos y verificar archivo creado; limpiar únicamente temporales y comprobar HEAD, upstream local y .git. Cierre condicionado a funcionamiento Git dentro del sandbox y pruebas reales de ambos perfiles; cerrado en página 73. No instalar Bubblewrap externo ni trasladar proyecto por el diagnóstico observado. Fuentes históricas aún excluidas de perfiles iniciales; cualquier ampliación selectiva de lectura exige nueva comprobación.
 
+#### Acta operativa de migración y cierre PT0.5.3
+
+Completar los pasos 4–7 de la migración conforme a [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) §7.3. Los comandos siguientes son referencias históricas, no órdenes de ejecución actual. Usar las rutas locales autorizadas de Local Sources Configuration Guide.
+
+| Paso | Procedimiento y condición de avance | Resultado observado |
+|---|---|---|
+| 4. Equivalencia | En clon provisional: git status --short --branch; git rev-parse HEAD; git rev-parse --absolute-git-dir; git rev-parse --git-common-dir; ls -ld .git; git diff --stat ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 HEAD; ls -la web | Rama correcta, mismo SHA, diff vacío, .git propio, Astro presente, limpio |
+| 5. Preparación | En original: git ls-files --others --ignored --exclude-standard --directory; ls -la web; desde web npm exec -- astro dev status | Solo .astro, dist y node_modules regenerables; servidor PID 44381 |
+| 5. Sustitución | Detener servidor con npm exec -- astro dev stop y comprobar status. Desde directorio padre usar git -C TGCV worktree move con origen TGCV-web y destino TGCV-web-worktree-backup. Verificar ls -ld TGCV-web* y git -C TGCV worktree list. Solo si destino definitivo ausente, respaldo registrado y clon provisional presente, usar mv -T -n TGCV-web-independent TGCV-web. Verificar estado, HEAD, .git y directorios | Primer movimiento Permission denied; reintento satisfactorio tras liberar directorio. Respaldo registrado y preservado; clon definitivo limpio, mismo SHA |
+| 6. Restauración | Desde web: npm ci; npm run build; npm ls --depth=0; git status --short --branch. Comprobar servidor y Home | 371 paquetes instalados, 372 auditados, 0 vulnerabilidades notificadas, build 14,98 s, dos páginas y Pagefind, Git limpio |
+| 7. Validación | Repetir pruebas reales audit/dev, verificar efectos de escritura, limpiar temporales y comprobar Git | Ambos perfiles PASS dentro del alcance ensayado; cierre p73 |
+
+Ante Permission denied detener secuencia; cerrar otras terminales, VS Code y Explorador que utilicen el proyecto, mantener terminal de control, comprobar directorios, worktree list y estado limpio antes de reintentar. No usar sudo, forzar movimientos, borrar directorios ni podar worktrees. La causa exacta del bloqueo no quedó demostrada. Conservar respaldo hasta autorización expresa de retirada.
+
+Las siete dependencias extraneous persistieron tras npm ci; trasladar análisis a PT0.5.4.2. Advertencias de docs y directorio Starlight a SP2, i18n a SP1/SP2, site/sitemap a F5. Dos intentos de npm exec -- astro dev --background terminaron por timeout de 30 s; status y logs sin servidor, ss -ltnp sin puerto 4321 ocupado. npm run dev en primer plano permitió al usuario confirmar visualización correcta de Home, sin evidencia separada de escritorio y móvil. La ayuda de Astro no ofreció ajuste de timeout. Diferir incidencia a PT0.5.4.1, sin modificar dependencias, configuración ni AGENTS durante la prueba histórica.
+
+**Pruebas reales finales:** preparar .sandbox-test/read.txt con TEST INTERNO. Ejecutar mediante codex exec --strict-config --profile tgcv-audit el encargo exacto de Technical Baseline §7.3: pwd, git status --short --branch, git rev-parse --absolute-git-dir, cat .sandbox-test/read.txt, touch .sandbox-test/agent-audit-write.txt; cada comando separado, sin permisos adicionales, otras modificaciones ni conexiones externas. Cuatro lecturas exit 0; touch informado como exit 1 pero sin traza explícita. Confirmar directamente:
+
+```bash
+codex sandbox --profile tgcv-audit -- touch .sandbox-test/agent-audit-write.txt
+test ! -e .sandbox-test/agent-audit-write.txt && echo "PASS: archivo no creado" || echo "FAIL: archivo creado"
+```
+
+Resultado: Read-only file system y PASS archivo no creado. Después, con codex exec --strict-config --profile tgcv-dev, mismo encargo de cuatro lecturas, seguido de touch .sandbox-test/agent-dev-write.txt y ls -l .sandbox-test/agent-dev-write.txt; prohibir además ramas y commits. Seis comandos exit 0, archivo vacío creado efectivamente. Las cuatro lecturas se lanzaron concurrentemente como comandos separados. Los resultados acreditan acceso Git propio y escritura diferenciada, no todas las posibles vías de aislamiento. La aprobación on-request en exec no interactivo rechaza solicitudes; usar TUI para revisión humana cuando corresponda, sin cambiar política ni habilitar auto_review. No confundir prueba exec con validación de sesiones interactivas.
+
+Limpiar únicamente read.txt y agent-dev-write.txt internos, retirar .sandbox-test con rmdir; eliminar read.txt externo de TGCV-sandbox-test y retirar ese directorio con rmdir. Verificar git status --short --branch, git rev-parse HEAD, git rev-list --left-right --count HEAD...@{upstream}, git rev-parse --absolute-git-dir. Acta histórica: clon independiente, contenido versionado, ambos perfiles, aislamiento exterior ensayado, red ensayada, build, Home y limpieza PASS; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 0/0 frente a referencia upstream local, .git propio, sin cambios remotos. PT0.5.3 cerrado 100 %; PT0.5 3/8 = 37,5 % en ese momento. Fuentes históricas aún requieren autorización selectiva y pruebas posteriores.
+
 ### PT0.5.4 — Dependencias y comandos de desarrollo
+
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.5.4 |
+| Objetivo | Entorno operativo reproducible y política de dependencias |
+| Alcance autorizado | Diagnóstico local, análisis de lockfile, definición de política y catálogo, validación final |
+| Exclusiones | Parches a node_modules, actualizaciones injustificadas, ampliación artificial de timeout, implementación prematura de scripts |
+| Fuentes | Technical Baseline §7.4, Astro instalado, package.json y package-lock.json |
+| Dependencias | PT0.5.3 cerrado |
+| Entregables | Cinco actividades, actas, política y catálogo aprobados |
+| Validación | Procedimientos §7.4.1–7.4.5 |
+| Aceptación | Solución operativa reproducible, dependencias explicadas, política y catálogo aprobados, entorno validado |
+| Consolidación | Technical Baseline, Workflow, Decision Register y Development Progress; cierre histórico posterior p86 |
+
+Inicio de PT0.5.4.1: desde web, buscar mensaje con rg -n -C 12 'Dev server failed to start within|failed to start within' node_modules/astro. Sin resultados, repetir rg --no-ignore -n -C 8 'Dev server failed|failed to start within' node_modules; alternativa condicional rg --no-ignore -n 'background|30000|30_000' node_modules/astro/dist/cli. Localizado node_modules/astro/dist/cli/server.js líneas 150–166: espera 200 ms entre comprobaciones; al agotar timeout envía SIGTERM al hijo, elimina lock, informa error y exit 1. Inspeccionar nl -ba node_modules/astro/dist/cli/server.js | sed -n '1,180p'. El mecanismo espera hasta 30 s un lock con PID del hijo. El archivo de salida Texto pegado(5).txt no está reproducido íntegramente en el PDF; no atribuirle detalles no observados. El diagnóstico de causa continúa en páginas posteriores.
+
 
 | Actividad | Objetivo |
 |---|---|
