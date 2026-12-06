@@ -697,3 +697,8 @@ Configuración local Playwright creada: servidor preview de producción independ
 ### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
 
 Mantener exclusiones predeterminadas Vitest mediante configDefaults.exclude y excluir tests/e2e/** y tests/a11y/**; Playwright reservado a ambos directorios. Configuración local verificada estáticamente y regresión unitaria 8/8; no afirmar aislamiento efectivo hasta pruebas reales.
+
+
+### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
+
+No versionar playwright-report/ ni test-results/. Ambos excluidos de Git, ESLint y Prettier; configuración local verificada, pendiente commit. Mantener fuentes de pruebas versionadas.
