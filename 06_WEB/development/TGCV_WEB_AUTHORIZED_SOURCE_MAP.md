@@ -73,12 +73,12 @@ Autoridad limitada al dominio de cada fuente; el Core no determina diseño visua
 | 06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md | Normativo |
 | 06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md | Normativo |
 | 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md | Normativo |
-| 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md | Contenido aprobado |
+| 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md | Base editorial bilingüe; reconciliar con decisiones vigentes de Home Experience |
 | web/src/ | Implementación de referencia |
 | 06_WEB/archive/2026-12-04/ | Recuperación editorial selectiva |
 | Archivos históricos anteriores | Consulta complementaria |
 
-Preservar Home y actualizar maestros cuando se aprueben decisiones de diseño o contenido.
+Preservar Home ES aprobada como referencia visual y funcional y actualizar maestros cuando se aprueben decisiones de diseño o contenido. Home EN dispone de base editorial; implementación y aceptación pendientes de PT1.1.1–PT1.1.3 conforme a DEC-SP1-BILINGUAL-001. No equiparar disponibilidad de textos con aprobación de publicación.
 
 ### SP2
 
@@ -152,7 +152,9 @@ El demostrador TGCV será único e integrado desde el diseño. Full Chain propor
 
 ## 8. Fuentes locales autorizadas por ámbito
 
-| Ubicación relativa al perfil local | Destino | Acceso |
+El ámbito documental autorizado no concede permisos técnicos efectivos. Las fuentes externas al clon web permanecen excluidas de los perfiles iniciales hasta autorización selectiva y nueva validación de aislamiento.
+
+| Ubicación relativa al perfil local | Destino | Régimen de acceso previsto |
 |---|---|---|
 | TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
 | Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
@@ -167,6 +169,8 @@ El demostrador TGCV será único e integrado desde el diseño. Full Chain propor
 Resto del perfil personal fuera de alcance. Las rutas absolutas se mantienen en configuración local no versionada. La política no concede permisos efectivos. Consultar Local Sources Configuration Guide. Identificación de ubicaciones cerrada; verificación individual de fuentes canónicas pendiente. Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
 
 ## Verificación de documentos de control
+
+Las versiones siguientes corresponden a referencias históricas inspeccionadas; comprobar vigencia y autoridad antes de su uso, sin sustituir el puntero científico canónico por una versión histórica fija.
 
 | Documento | Versión comprobada | Estado |
 |---|---|---|
