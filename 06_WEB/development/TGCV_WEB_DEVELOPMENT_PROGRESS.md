@@ -388,3 +388,8 @@ Reabierto PDF pp. 79–83 y contrastados Technical Baseline §7.4.2 y Work Packa
 ### Auditoría 02 — PT0.5.4.3: política de dependencias
 
 Reabierto PDF pp. 83–84, incluida aprobación explícita del usuario en p. 84. Contrastados Technical Baseline §7.4.3, Work Packages PT0.5.4.3 y Codex Workflow (matriz de autonomía, borrador AGENTS raíz y §12 del borrador web). Conservadas 12/12 reglas, cuatro capacidades autónomas dentro del alcance autorizado y seis categorías de acciones sujetas a autorización, separación de permiso de red, conservación de siete opcionales y lockfile. Política aprobada y actividad históricamente cerrada al 100 %, no confundir borradores con AGENTS activados. Contraste favorable sin modificaciones técnicas ni nuevas decisiones. Siguiente PT0.5.4.4: catálogo de comandos, pp. 84–86, comprobar estados y alcance. Aceptación CD1 pendiente.
+
+
+### Auditoría 02 — PT0.5.4.4: catálogo aprobado y resolución de salvedad PT0.5.3
+
+Reabierto PDF pp. 84–86 y contrastados Technical Baseline §7.4.4 y Work Packages PT0.5.4.4. Conservados 35/35 comandos (10 generales, 7 calidad, 6 específicos, 3 Codex, 9 Git), funciones, estados, aprobación explícita p. 85, nombres provisionales, equivalencia funcional Full Chain y concepción integrada posterior, supervisión Git, distinción ejecución inmediata/referencia y cierre histórico 80 %. Localizada en p. 85 evidencia del arranque interactivo audit comunicado por usuario, sin ejecución de tarea acreditada; resuelta salvedad de procedencia PT0.5.3. Workflow actualizado para distinguir apertura observada de validación interactiva pendiente, commit 6f5a92cb7e2adbb462402dcc47cabf8e56f4c762 verificado. No se repiten pruebas ni se implementan scripts. Siguiente PT0.5.4.5, pp. 85–89. Aceptación CD1 pendiente.
