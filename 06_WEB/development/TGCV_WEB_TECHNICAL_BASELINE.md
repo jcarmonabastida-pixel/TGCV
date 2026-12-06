@@ -1581,3 +1581,8 @@ Vitest local actualizado: import configDefaults desde vitest/config y exclude [.
 ### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
 
 Paso 4: .gitignore local incorpora playwright-report/ y test-results/. Prettier y ESLint ya contienen ambas exclusiones, sin modificación. git check-ignore confirma HTML, JSON, ZIP y PNG; git diff --check PASS. Fuentes y configuraciones de pruebas permanecen versionables.
+
+
+### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
+
+Paso 5: package.json local incorpora test:e2e = playwright test tests/e2e/ y test:a11y = playwright test tests/a11y/. Catálogo 13 scripts, 11 anteriores preservados, validate inalterado. Prettier, SHA256 lockfile y diff --check PASS. Scripts configurados, ejecución real pendiente.
