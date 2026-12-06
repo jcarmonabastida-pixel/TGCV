@@ -858,3 +858,8 @@ Evidencia local aportada por dirección: Playwright 1.65.2 install-deps --dry-ru
 ### PT0.5.6.4 — Evaluación APT previa a autorización (2026-12-06)
 
 Simulación directa APT de los 130 paquetes recuperados de la interfaz pública Playwright install-deps --dry-run, con --no-install-recommends --no-remove: 118 nuevas instalaciones, 12 actualizaciones (4 GLib y 8 Mesa), 0 eliminaciones, 29 no actualizados; sin conflictos reportados. Git solo manifest/lock modificados. Diagnósticos previos DEBUG sin detalle adicional y ruta interna nativeDeps.js inexistente, corregidos sin cambios de sistema. Simulación no equivale a ejecución ni garantiza estado futuro; propuesta de instalación limitada a la lista evaluada, sin actualización general ni eliminaciones, con nueva simulación previa y autorización expresa de dirección pendiente. PT0.5.6.4 4/8 pasos (50 %), PT0.5.6 3/8 (37,5 %). No sudo ejecutado ni navegadores instalados.
+
+
+### PT0.5.6.4 — Autorización específica de dependencias Ubuntu (2026-12-06)
+
+Dirección autoriza expresamente la instalación de los 118 paquetes nuevos y actualización de los 12 existentes (4 GLib, 8 Mesa) evaluados en la simulación APT, sin eliminaciones, sin actualización general ni recomendados adicionales. Repetir simulación inmediatamente antes de ejecutar; detener si cambia el conjunto previsto. sudo exclusivamente para esta operación APT directa; verificar después mediante dpkg y Playwright. Autorización no equivale a ejecución; paso 5 en curso, 4/8 completados. Rama strategy/tgcv-web-master; sin cambios adicionales de código autorizados.
