@@ -338,6 +338,8 @@ Review the complete change set and resolve failures or report them for explicit 
 
 Unit tests and successful compilation do not replace browser-based functional validation, accessibility checks or visual acceptance.
 
+Use `npm run test:e2e` for functional browser tests in `tests/e2e/` and `npm run test:a11y` for accessibility tests in `tests/a11y/`. Keep these separate from Vitest and the integrated validate command. Use the shared Playwright configuration: Chromium, Firefox and WebKit across desktop 1440×900, tablet 768×1024 and mobile 390×844 CSS pixels; headless, one worker, zero retries, independent production preview on loopback port 4322, no server reuse. Keep generated reports and failure artifacts out of Git. Do not bypass missing tests or failures. WCAG 2.2 AA is the accessibility objective; automated checks do not certify conformance. Defer permanent visual baselines to PT0.6.
+
 Review desktop, tablet and mobile layouts where applicable.
 
 Do not report unexecuted checks as passed.
