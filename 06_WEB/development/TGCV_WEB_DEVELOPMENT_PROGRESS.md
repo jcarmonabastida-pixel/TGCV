@@ -4,7 +4,7 @@
 
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
-- Checkpoint vigente: PT0.5.6.6 paso 1 cerrado, 1/7 (14,3 %); siguiente paso 2 especificación de pruebas. PT0.5.6 5/8; PT0.5 5/8. Implementación pendiente de autorización.
+- Checkpoint vigente: PT0.5.6.6 pasos 1–3 cerrados, 3/7 (42,9 %), especificación aprobada y persistida; siguiente paso 4 preparación de implementación previa sincronización y autorización técnica. PT0.5.6 5/8; PT0.5 5/8.
 
 - Rama vigente: strategy/tgcv-web-master; rama histórica CD1: web/f0-documentation-consolidation. Base histórica de desarrollo: strategy/tgcv-web-master, ff23f832e. GitHub es fuente de verdad.
 - F0 histórico: PT0.1 y PT0.2 cerrados; PT0.3 7/8 (87,5 %); PT0.4 90 %; PT0.5 4/8 (50 %); PT0.6–7 pendientes. Dos de siete paquetes cerrados; media parcial no ponderada 61,1 %, no esfuerzo ni avance CD1.
@@ -977,3 +977,8 @@ Revisión estática de index.astro y ocho componentes principales, más SocialLi
 ### PT0.5.6.6 — Cierre del paso 1: inventario funcional (2026-12-06)
 
 Contraste final de Acceptance Criteria (blob e4289d576aca698f30201d15937d7357bd82e5f0), Technical Baseline (efdadf7ee100b12656f977484041edcc87c637c5) y web/src/lib/social-links.ts (728cace9715f1bd8926e9f894d8bfbfd93cd0dde). Inventario cubre carga HTTP, estructura, navegación implementada, menús, teclado/foco, responsive, desbordamiento y reproducibilidad; axe y aceptación visual separados. Infraestructura aprobada sin cambios. Helper social filtra patrón HTTPS sin verificar titularidad/disponibilidad; sin canales activos, preview DEV de tres iconos y producción sin iconos. No inventar destinos. Inventario estático cerrado, no ejecución ni aceptación funcional. PT0.5.6.6 1/7 (14,3 %); PT0.5.6 5/8; PT0.5 5/8. Siguiente paso 2: especificación de pruebas y criterios; límites adicionales 640/641 y 1024/1025 siguen propuestos, no aprobados. Implementación pendiente de autorización.
+
+
+### PT0.5.6.6 — Aprobación de especificación y cierre pasos 2–3 (2026-12-06)
+
+Dirección aprueba 41 controles F01–F41, siete ámbitos, cinco archivos E2E, siete anchuras complementarias y criterios de superación; especificación íntegra en TGCV_WEB_ACCEPTANCE_CRITERIA.md y organización técnica en TGCV_WEB_TECHNICAL_BASELINE.md. Pasos 1–3 cerrados 3/7 (42,9 %) tras persistencia; PT0.5.6 5/8, PT0.5 5/8. Siguiente paso 4: sincronización documental y preparación de implementación, respetando autorización técnica y de commit/push. No se han ejecutado pruebas ni modificado código.
