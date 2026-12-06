@@ -863,3 +863,8 @@ Simulación directa APT de los 130 paquetes recuperados de la interfaz pública 
 ### PT0.5.6.4 — Autorización específica de dependencias Ubuntu (2026-12-06)
 
 Dirección autoriza expresamente la instalación de los 118 paquetes nuevos y actualización de los 12 existentes (4 GLib, 8 Mesa) evaluados en la simulación APT, sin eliminaciones, sin actualización general ni recomendados adicionales. Repetir simulación inmediatamente antes de ejecutar; detener si cambia el conjunto previsto. sudo exclusivamente para esta operación APT directa; verificar después mediante dpkg y Playwright. Autorización no equivale a ejecución; paso 5 en curso, 4/8 completados. Rama strategy/tgcv-web-master; sin cambios adicionales de código autorizados.
+
+
+### PT0.5.6.4 — Paso 5 cerrado: dependencias de sistema (2026-12-06)
+
+Evidencia local aportada por dirección tras instalación autorizada: dpkg --audit sin salida; Playwright install-deps --dry-run confirma `All system dependencies are installed.`; Git en strategy/tgcv-web-master con solo package.json y package-lock.json modificados. PASS de controles posteriores; no se aportó registro completo de transacción APT, por lo que las cantidades efectivas no se verifican independientemente (plan autorizado: 118 altas, 12 actualizaciones, 0 bajas). Paso 5 cerrado, 5/8 (62,5 %) de PT0.5.6.4; siguiente paso 6: descargar Chromium, Firefox y WebKit mediante Playwright 1.65.2 sin sudo ni --with-deps. PT0.5.6 3/8; PT0.5 5/8. No se declara operacionalización completa.
