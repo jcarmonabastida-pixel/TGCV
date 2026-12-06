@@ -1247,7 +1247,7 @@ RESUELTO OPERATIVAMENTE; causa raíz lanzador nativo desconocida. No profundizar
 | npm run build | Compilar | Existente |
 | npm run preview | Visualizar compilación | Existente |
 
-Incorporar las reglas de uso a web/AGENTS.md en CD1.4 previa aceptación; implementar scripts en package.json únicamente en un paquete técnico posteriormente autorizado, no durante CD1. No afirmar disponibles antes de implementarlos. Mantener localhost y gestión nativa lock/status/logs/stop. No cambios versionados en prueba histórica.
+Reglas de uso incorporadas a web/AGENTS.md en CD1.4 tras aceptación documental; implementar scripts en package.json únicamente en un paquete técnico posteriormente autorizado, no durante CD1. No afirmar disponibles antes de implementarlos. Mantener localhost y gestión nativa lock/status/logs/stop. No cambios versionados en prueba histórica.
 
 #### 7.4.2 Análisis de dependencias extraneous
 
