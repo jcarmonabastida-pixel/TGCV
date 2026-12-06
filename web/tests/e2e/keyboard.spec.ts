@@ -1,0 +1,208 @@
+import { expect, test, type Page, type Locator } from '@playwright/test';
+
+function keyboardControls(page: Page) {
+  const header = page.getByRole('banner');
+
+  return {
+    identity: header.locator('.header__identity'),
+    toggle: header.locator('.header__toggle'),
+    navigation: header.locator('#primary-navigation'),
+    summary: header.locator('.header__dropdown summary'),
+    submenu: header.locator('.header__submenu'),
+    heroExplore: page.getByRole('link', {
+      name: 'Explorar el programa',
+      exact: true,
+    }),
+    heroDemo: page.getByRole('link', {
+      name: 'Ver el demostrador',
+      exact: true,
+    }),
+    concepts: page.getByRole('link', {
+      name: 'Conoce los fundamentos en Aprende.',
+      exact: true,
+    }),
+    discover: page.locator('.discover').getByRole('link'),
+  };
+}
+
+async function expectedTabOrder(page: Page): Promise<Locator[]> {
+  const controls = keyboardControls(page);
+
+  const order = [controls.identity];
+
+  if (await controls.toggle.isVisible()) {
+    order.push(controls.toggle);
+  } else {
+    order.push(controls.summary);
+  }
+
+  order.push(
+    controls.heroExplore,
+    controls.heroDemo,
+    controls.concepts,
+    ...(await controls.discover.all()),
+  );
+
+  return order;
+}
+
+async function expectVisibleFocus(locator: Locator) {
+  await expect(locator).toBeFocused();
+
+  await expect
+    .poll(() => locator.evaluate((element) => element.matches(':focus-visible')))
+    .toBe(true);
+
+  await expect(locator).toHaveCSS('outline-style', 'solid');
+  await expect(locator).toHaveCSS('outline-width', '3px');
+  await expect(locator).toHaveCSS('outline-color', 'rgb(23, 107, 120)');
+  await expect(locator).toHaveCSS('outline-offset', '3px');
+}
+
+test.describe('Home — interacción mediante teclado', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('F35 — recorrido secuencial mediante Tab', async ({ page }) => {
+    const order = await expectedTabOrder(page);
+
+    await expect(keyboardControls(page).discover).toHaveCount(5);
+
+    expect(order).toHaveLength(10);
+
+    for (const target of order) {
+      await page.keyboard.press('Tab');
+      await expect(target).toBeVisible();
+      await expect(target).toBeFocused();
+    }
+
+    for (const target of order.slice(0, -1).reverse()) {
+      await page.keyboard.press('Shift+Tab');
+      await expect(target).toBeFocused();
+    }
+  });
+
+  test('F36 — indicador de foco visible', async ({ page }) => {
+    const order = await expectedTabOrder(page);
+
+    for (const target of order) {
+      await page.keyboard.press('Tab');
+      await expectVisibleFocus(target);
+    }
+
+    const { toggle, summary } = keyboardControls(page);
+
+    if (await toggle.isVisible()) {
+      await page.goto('/');
+
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
+
+      await expect(toggle).toBeFocused();
+      await page.keyboard.press('Enter');
+
+      await page.keyboard.press('Tab');
+      await expectVisibleFocus(summary);
+    }
+  });
+
+  test('F37 — elementos ocultos fuera del recorrido de foco', async ({ page }) => {
+    const controls = keyboardControls(page);
+    const compact = await controls.toggle.isVisible();
+
+    await expect(controls.submenu).toBeHidden();
+
+    if (compact) {
+      await expect(controls.navigation).toBeHidden();
+    }
+
+    const order = await expectedTabOrder(page);
+
+    for (const target of order) {
+      await page.keyboard.press('Tab');
+      await expect(target).toBeFocused();
+
+      const focusInHiddenContent = await page.evaluate(() => {
+        const active = document.activeElement;
+
+        if (!active) {
+          return false;
+        }
+
+        const navigation = document.querySelector('#primary-navigation');
+        const submenu = document.querySelector('.header__submenu');
+
+        return (
+          Boolean(submenu?.contains(active)) ||
+          Boolean(navigation?.contains(active) && getComputedStyle(navigation).display === 'none')
+        );
+      });
+
+      expect(focusInHiddenContent).toBe(false);
+    }
+
+    if (compact) {
+      await page.goto('/');
+
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
+      await expect(controls.toggle).toBeFocused();
+
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      await expect(controls.summary).toBeFocused();
+
+      await expect(controls.submenu).toBeHidden();
+
+      await page.keyboard.press('Tab');
+      await expect(controls.heroExplore).toBeFocused();
+    }
+  });
+
+  test('F38 — activación de enlaces mediante teclado', async ({ page }) => {
+    test.setTimeout(90_000);
+
+    const initialOrder = await expectedTabOrder(page);
+
+    for (let index = 0; index < initialOrder.length; index += 1) {
+      if (index === 1) {
+        continue;
+      }
+
+      await page.goto('/');
+
+      const order = await expectedTabOrder(page);
+      const target = order[index];
+
+      for (let step = 0; step <= index; step += 1) {
+        await page.keyboard.press('Tab');
+      }
+
+      await expect(target).toBeFocused();
+      await expect(target).toHaveAttribute('href', '/');
+
+      const responsePromise = page.waitForResponse(
+        (response) =>
+          response.request().isNavigationRequest() &&
+          response.request().frame() === page.mainFrame() &&
+          new URL(response.url()).pathname === '/',
+      );
+
+      const navigationPromise = page.waitForEvent(
+        'framenavigated',
+        (frame) => frame === page.mainFrame(),
+      );
+
+      await page.keyboard.press('Enter');
+
+      const [response] = await Promise.all([responsePromise, navigationPromise]);
+
+      expect([200, 304]).toContain(response.status());
+
+      await page.waitForLoadState('load');
+      await expect(page).toHaveURL('/');
+      await expect(page.getByRole('main')).toBeVisible();
+    }
+  });
+});
