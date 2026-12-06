@@ -677,3 +677,8 @@ Request review before closing a package when visual, editorial, scientific or st
 ### PT0.5.6.4 — Resultado técnico verificado, consolidación pendiente (2026-12-06)
 
 PT0.5.6.4: infraestructura Playwright/axe instalada localmente y verificada; consultar Technical Baseline y Work Packages para procedimiento y restricciones. No ejecutar sudo sin autorización específica ni descargar navegadores con --with-deps sin autorización. Mantener npm run validate estricto; scripts test:e2e y test:a11y aún pendientes. Arranque headless 3/3 y regresión 5/5 acreditados por salida local; no sustituye pruebas funcionales ni accesibilidad. Consolidación técnica pendiente de autorización.
+
+
+### PT0.5.6.4 — Consolidación y cierre (2026-12-06)
+
+Dirección autorizó expresamente commit/push y sincronización. Commit técnico e710bbc7ef531e45f2dfb67fae8af93d1249311b verificado directamente en GitHub: únicamente web/package.json y web/package-lock.json, 75 inserciones según salida local y diff remoto, dos devDependencies exactas y cinco registros nuevos; sin cambios de scripts ni versiones previas. Rebase sin conflictos, hashes 2/2, árbol limpio y divergencia 0/0 en el checkpoint técnico aportado. PT0.5.6.4 cerrado técnicamente; PT0.5.6 4/8 (50 %), PT0.5 5/8 (62,5 %). Siguiente .5 configuración, previa sincronización de estos cierres documentales. No se acredita aún prueba Home, axe ni operacionalización integral.
