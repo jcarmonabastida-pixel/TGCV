@@ -666,3 +666,8 @@ Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3,
 ### PT0.5.6.5 — Cierre formal (2026-12-06)
 
 Sincronización local acreditada por salida aportada: fast-forward e2c4b68b2..f3f5328cf, siete documentos/instrucciones, árbol limpio, divergencia 0/0. Commit técnico e2c4b68b2745c6893740cb6082d2aa964fbba0f3 y reconciliación documental verificados. PT0.5.6.5 CERRADO 7/7 (100 %); PT0.5.6 5/8 (62,5 %); PT0.5 5/8 (62,5 %). Siguiente PT0.5.6.6 pruebas funcionales y responsive: especificación y autorización antes de implementación. Sincronizar este registro de cierre. Pendientes ejecución real de matriz, aislamiento efectivo, gestión automática servidor, accesibilidad y aceptación visual; no se acredita operacionalización integral.
+
+
+### PT0.5.6.6 — Secuencia aprobada (2026-12-06)
+
+Dirección aprueba siete pasos: 1) inventario funcional de Home existente; 2) especificación de pruebas y criterios de aceptación; 3) autorización y persistencia documental; 4) implementación Playwright; 5) ejecución matriz nueve proyectos; 6) evaluación, resolución de incidencias y regresión; 7) consolidación técnica y documental. Preservar diseño y comportamiento aprobados; no exigir destinos aún no implementados ni introducir funcionalidades artificiales. Distinguir desarrollo y producción. Aprobación de planificación, no de implementación. Paso 1 en curso; 0/7 cerrados.
