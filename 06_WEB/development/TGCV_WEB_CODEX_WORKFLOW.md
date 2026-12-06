@@ -702,3 +702,8 @@ Mantener exclusiones predeterminadas Vitest mediante configDefaults.exclude y ex
 ### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
 
 No versionar playwright-report/ ni test-results/. Ambos excluidos de Git, ESLint y Prettier; configuración local verificada, pendiente commit. Mantener fuentes de pruebas versionadas.
+
+
+### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
+
+Scripts locales configurados: npm run test:e2e (playwright test tests/e2e/) y npm run test:a11y (playwright test tests/a11y/). Mantener validate existente. No usar pass-with-no-tests ni pruebas artificiales para declarar PASS. Ejecución real pendiente.
