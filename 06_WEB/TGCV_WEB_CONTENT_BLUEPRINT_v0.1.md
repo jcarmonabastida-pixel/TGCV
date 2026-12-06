@@ -1,11 +1,11 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.4
+**Version:** 9.5
 **Date:** 2026-12-06  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v5.1; Information Architecture v8.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v5.25; Information Architecture v8.6. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 **Purpose:** Define the minimum coherent content set for the first publishable TGCV germinal website, identify reusable source assets, specify new editorial work, and protect scientific/evidence boundaries.
 
@@ -987,7 +987,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
 
-**Authority:** current visitor-facing page system is defined by Information Architecture v7.5, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+**Authority:** current visitor-facing page system is defined by Information Architecture v8.6, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
 
 ### 20.1 Current page inventory
 
@@ -1007,7 +1007,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.28; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.15.
+**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.60; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.17.
 
 
 The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contact is an action integrated within Conecta, not a separate footer destination. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
@@ -1412,3 +1412,7 @@ Apply DEC-SP2-EDITORIAL-001: integrate only approved canonical chapters and reso
 
 ### v9.4 — 2026-12-06
 - Records approved development decisions without rewriting historical sections or authorizing implementation.
+
+### CD1.5 — Current reference reconciliation (2026-12-06)
+
+Current authority references: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
