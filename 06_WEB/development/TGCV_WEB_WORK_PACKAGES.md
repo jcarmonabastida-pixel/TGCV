@@ -531,4 +531,10 @@ Infraestructura compartida, ligera y compatible con Astro para páginas estátic
 | Playwright | Funcionales navegador | PT0.5.6 |
 | axe-core | Accesibilidad automatizada | PT0.5.6 |
 
-Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Selección propuesta, no aprobada; revisar compatibilidad con versiones instaladas y determinar dependencias estrictamente necesarias antes de instalar. No ejecutar comandos todavía. Suspendido; su eventual reanudación requiere autorización expresa del usuario.
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+Desglose vigente: 1 recuperación/autorización, 2 inventario, 3 compatibilidad, 4 selección, 5 autorización instalación, 6 instalación controlada (cerrados); 7 configuración/scripts y 8 validación/consolidación pendientes. Consultar Technical Baseline para versiones y acta.
