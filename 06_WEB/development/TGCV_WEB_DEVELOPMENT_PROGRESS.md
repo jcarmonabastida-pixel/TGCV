@@ -952,3 +952,8 @@ Control 6.3: salida local Astro Preview 7.4.14 listo en 84 ms, loopback 4322, HT
 ### PT0.5.6.5 — Consolidación técnica (2026-12-06)
 
 Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3, verificado directamente en GitHub: cuatro archivos previstos, scripts separados, validate intacto, matriz de nueve proyectos y exclusiones. Salida local: 55 inserciones/1 eliminación, lockfile intacto, hashes 4/4, rebase sin conflictos, push y divergencia 0/0. Configuración y conectividad verificadas; ejecución real de pruebas, aislamiento efectivo y gestión automática del servidor pendientes de PT0.5.6.6/.7. No acredita aceptación visual ni WCAG. Siguiente sincronización documental antes de iniciar PT0.5.6.6.
+
+
+### PT0.5.6.5 — Consolidación técnica (2026-12-06)
+
+Commit autorizado e2c4b68b2745c6893740cb6082d2aa964fbba0f3 verificado directamente: cuatro archivos previstos, 55 inserciones/1 eliminación según salida local, lockfile intacto, hashes 4/4, rebase sin conflictos, divergencia 0/0. AGENTS web y copia Workflow sincronizados; maestros reconciliados: AGENTS 23c037c6, Workflow c941b545, Baseline 0c1ad380, Work Packages 16fedc8e, Acceptance e572a6f1, Decision Register 67ed542f. Pendiente sincronización local y cierre formal. Pruebas reales, aislamiento efectivo y gestión automática servidor pendientes .6/.7; no acredita aceptación visual ni WCAG.
