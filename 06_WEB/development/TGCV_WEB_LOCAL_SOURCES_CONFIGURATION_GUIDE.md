@@ -6,7 +6,9 @@ GitHub conserva autoridad documental, decisiones, versiones, código y trazabili
 
 ## 2. Configuración de ubicaciones
 
-| Ubicación relativa al perfil local | Destino | Acceso |
+Las ubicaciones describen el régimen previsto, no permisos efectivos. Audit: lectura autorizada, sin escritura; Dev: escritura limitada al clon TGCV-web. Ambos perfiles mantienen red de comandos deshabilitada. Las fuentes externas permanecen excluidas hasta autorización selectiva y nueva validación de aislamiento conforme a Technical Baseline §7.3 y Codex Workflow. Consolidación supervisada, no tercer perfil permanente.
+
+| Ubicación relativa al perfil local | Destino | Régimen de acceso previsto |
 |---|---|---|
 | TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
 | Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
@@ -55,7 +57,7 @@ do
 done
 ```
 
-Ambos bloques son de solo lectura y no ejecutan experimentos.
+Ambos bloques son de solo lectura y no ejecutan experimentos. Son referencias para operaciones supervisadas por el usuario, no instrucciones de ejecución automática por Codex. En particular, el listado de la raíz BASE y la inspección de RUST/ (frente a RUST/dataset/) reproducen el alcance de localización histórica y no autorizan acceso al perfil personal ni a raíces más amplias. Para ejecución futura limitar cada consulta a la ubicación específicamente habilitada; no repetir estos bloques completos ni interpretar BASE como permiso de acceso. La variante portable no ha sido validada durante CD1.
 
 ## 4. Activos identificados
 
@@ -115,4 +117,6 @@ Stratus contiene estructura Astro completa, pruebas, herramientas de validación
 ## 6. Inventario y acceso durante ejecución
 
 PT0.3 identifica raíces y ubicaciones. SP3 realiza inventario material dirigido desde matriz vigente: vincular expediente, datos, resultados, artefactos, procedencia, identidad, integridad y permisos en Evidence Artifact Register. No calcular miles de hashes, descomprimir paquetes ni revisar todos los datasets durante F0. No repetir experimentos cerrados para recuperar información existente. No modificar, eliminar, reorganizar ni subir masivamente artefactos históricos. Verificar distribuciones Full Chain contra commits, contratos y pruebas antes de seleccionar referencia funcional. Identificación de ubicaciones concluida; verificación individual canónica pendiente.
+
+Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, conservar originales locales en solo lectura. Si un artefacto seleccionado carece de destino público, preparar una copia verificada únicamente dentro del espacio autorizado, registrar correspondencia, integridad, permisos y destino conforme a Evidence Artifact Register, y solicitar autorización expresa antes de subirla a GitHub público o repositorio científico adecuado. Preferir repositorios científicos para grandes datasets y paquetes; reutilizar enlaces públicos versionados existentes. Para material restringido presentar resultados autorizados y limitaciones, nunca rutas locales. No ejecutar copias ni subidas durante CD1; la autorización de acceso local no implica autorización de publicación.
 
