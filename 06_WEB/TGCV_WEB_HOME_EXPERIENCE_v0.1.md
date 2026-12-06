@@ -1,8 +1,8 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.58  
-**Date:** 2026-12-04  
+**Version:** 3.59  
+**Date:** 2026-12-06  
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v7.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.0)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
@@ -841,3 +841,10 @@ Cierre de la fase inicial de implementación, revisión visual responsive y prim
 ### Scientific evidence reconciliation — 2026-12-04
 
 The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+
+## Bilingual implementation gate — 2026-12-06
+
+DEC-SP1-BILINGUAL-001: preserve the consolidated Spanish Home and its approved design, including single header identity, two Hero buttons and secondary text #59636B. English Home has an editorial basis but is not yet implemented and accepted. Complete PT1.1.1 shared bilingual infrastructure, PT1.1.2 English Home using existing components and styles, and PT1.1.3 integrated validation of both languages, routes, language switching, desktop/tablet/mobile, accessibility and no Spanish regression before Explore. Reconcile English copy with current approved experience decisions; do not invent translations or destinations. Historical Spanish tests retain their limited scope; no new tests or publication are authorized.
+
+### v3.59 — 2026-12-06
+- Records approved development decisions without rewriting historical sections or authorizing implementation.
