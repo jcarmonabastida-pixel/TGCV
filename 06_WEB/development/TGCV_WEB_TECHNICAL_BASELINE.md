@@ -1155,10 +1155,11 @@ Observado: .astro/dev.log existe, 0 bytes; .astro/dev.json ausente tras fallo. I
 ASTRO_DEV_BACKGROUND=1 node node_modules/astro/bin/astro.mjs dev
 ```
 
-Mismo Node, entrada Astro y variable que lanzador, salida visible. Si arranca, investigar desacoplamiento/redirección; si no, variable; si excepción, analizarla; si >30 s, rendimiento. Resultado: ready 18322 ms, sincronización y HTTP PASS, Home disponible. Mantener terminal activa. Desde PowerShell, abrir otra pestaña Ubuntu (ruta histórica, adaptar a instalación):
+Mismo Node, entrada Astro y variable que lanzador, salida visible. Si arranca, investigar desacoplamiento/redirección; si no, variable; si excepción, analizarla; si >30 s, rendimiento. Resultado: ready 18322 ms, sincronización y HTTP PASS, Home disponible. Mantener terminal activa. Desde PowerShell, abrir otra pestaña Ubuntu (comando histórico con ruta personal sustituida por una variable; asignar la ruta WSL autorizada del directorio web antes de ejecutar):
 
 ```powershell
-wt.exe new-tab wsl.exe -d Ubuntu-24.04 --cd /mnt/c/Users/pedri/TGCV-web/web
+$WebDir = '<ruta WSL autorizada de TGCV-web/web>'
+wt.exe new-tab wsl.exe -d Ubuntu-24.04 --cd $WebDir
 ```
 
 Desde segunda terminal WSL:
