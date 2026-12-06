@@ -641,3 +641,8 @@ PT0.5.6.5 paso 4 cerrado: exclusiones de artefactos Playwright configuradas en G
 ### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
 
 PT0.5.6.5 paso 5 cerrado: dos scripts npm incorporados localmente, catálogo 13/13, sin cambios de dependencias ni validate. Siguiente paso 6 verificación de configuración y regresión integrada; pruebas reales pendientes PT0.5.6.6/.7.
+
+
+### PT0.5.6.5 — Control 6.1: regresión integrada (2026-12-06)
+
+Salida local npm run validate 5/5 PASS: Astro Check 20 archivos, 0 errores/advertencias/hints; ESLint y Prettier PASS; Vitest 8/8 en 1,56 s; build 2 páginas en 9,89 s; Pagefind 2 HTML. Avisos conocidos docs/i18n/site no bloqueantes para este alcance. Control 6.1 cerrado; 6.2 configuración y descubrimiento y 6.3 servidor Preview pendientes. PT0.5.6.5 permanece 5/7 (71,4 %). No acredita pruebas funcionales ni accesibilidad.
