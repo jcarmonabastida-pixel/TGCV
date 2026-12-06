@@ -260,13 +260,74 @@ Avanzar por orden, sin instalar herramientas innecesarias ni modificar Astro ant
 
 ### PT0.5.1 — Verificación del entorno local
 
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.5.1 |
+| Objetivo | Determinar herramientas existentes y carencias |
+| Alcance autorizado | Inspección local de solo lectura |
+| Exclusiones | Instalaciones, actualizaciones, cambios Git y experimentos |
+| Fuentes | WSL, entorno NVM, repositorio web, scripts y dependencias |
+| Dependencias | PT0.1 y entorno local disponible |
+| Entregables | Inventario de versiones, scripts y carencias |
+| Validación | Bloque completo de [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) §7.1 |
+| Aceptación | Versiones y compatibilidad identificadas, carencias registradas y árbol limpio |
+| Consolidación | Technical Baseline §7.1 y Development Progress; cerrado históricamente |
+
+Resultado: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node 22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2. Prefijo NVM; rama strategy/tgcv-web-master, ff23f832e. Faltaban codex, gh, rg y jq. No detener Astro para esta inspección. No eliminar los siete extraneous ni añadir scripts de calidad en esta actividad.
+
 Objetivo: determinar herramientas existentes y carencias sin modificar el entorno. Ejecutar el bloque completo de inspección de Technical Baseline 7.1; comprobar sistema operativo, ocho herramientas, prefijo npm, rama, commit, scripts y dependencias. Entregable: línea base de versiones y carencias, árbol limpio. No instalar, actualizar, cambiar de rama ni ejecutar experimentos. Resultado histórico: cerrado.
 
 ### PT0.5.2 — Instalación y configuración
 
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.5.2 |
+| Objetivo | Instalar y autenticar herramientas auxiliares |
+| Alcance autorizado | apt para gh, ripgrep y jq; npm global bajo NVM para Codex; autenticaciones supervisadas |
+| Exclusiones | Cambios en dependencias web, nuevas claves SSH innecesarias, exposición de secretos, sesiones de desarrollo |
+| Fuentes | Resultado PT0.5.1 y Technical Baseline §7.2 |
+| Dependencias | PT0.5.1 cerrado |
+| Entregables | Cuatro herramientas verificadas y acceso autenticado |
+| Validación | Cuatro hitos: instalación, versiones, autenticación Codex, autenticación y acceso GitHub |
+| Aceptación | Acceso al repositorio correcto, SSH conservado, herramientas operativas y Git limpio |
+| Consolidación | Technical Baseline §7.2 y Development Progress; cerrado históricamente |
+
+Secuencia histórica reproducible, no orden actual: ejecutar sudo apt update y sudo apt install -y gh ripgrep jq; npm install -g @openai/codex@latest sin sudo bajo NVM. Verificar codex --version, gh --version, rg --version y jq --version. Versiones observadas: 0.174.0, 2.45.0, 14.1.0 y 1.7. La instalación histórica con latest no fija una versión futura ni autoriza actualizarla. Autenticar con codex login; si falla apertura de navegador, cancelar y usar codex login --device-auth, habilitando la opción de seguridad de cuenta si se solicita; comprobar codex login status. Para gh, comprobar gh auth status y usar GH_BROWSER=/bin/true gh auth login --hostname github.com --git-protocol ssh --web si falla el navegador; seleccionar Skip si se ofrece subir clave existente y completar manualmente en https://github.com/login/device. No usar --skip-ssh-key (no admitido por 2.45.0). Verificar gh repo view jcarmonabastida-pixel/TGCV --json nameWithOwner,viewerPermission,visibility y git status --short --branch. Resultado ADMIN, PUBLIC, SSH y árbol limpio. No registrar códigos temporales, tokens ni claves.
+
 Objetivo: disponer de Codex CLI, GitHub CLI, Ripgrep y jq operativos. Instalar herramientas auxiliares mediante apt y Codex mediante npm global bajo NVM; no modificar dependencias Astro. Verificar versiones y estado Git; autenticar Codex con ChatGPT y GitHub CLI por SSH conservando claves existentes; verificar acceso al repositorio. Aplicar procedimiento completo de Technical Baseline 7.2, incluidas alternativas de autenticación y tratamiento de incidencias. No compartir secretos ni iniciar desarrollo antes de PT0.5.3. Entregables: versiones instaladas, autenticaciones verificadas, acceso GitHub y repositorio limpio. Cierre condicionado a autenticación y acceso GitHub; cerrado tras verificar autenticación y acceso GitHub en páginas 45–46.
 
 ### PT0.5.3 — Permisos y restricciones
+
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.5.3 |
+| Objetivo | Aislamiento efectivo y mínimo privilegio |
+| Alcance autorizado | Diagnóstico, perfiles locales, pruebas inocuas, migración controlada a clon independiente |
+| Exclusiones | Acceso ilimitado, credenciales al agente, modificación de fuentes históricas, main, publicación, ampliación indiscriminada |
+| Fuentes | Technical Baseline §7.3, ayuda CLI 0.174.0, matriz de permisos, decisiones de aislamiento |
+| Dependencias | PT0.5.2 cerrado |
+| Entregables | Dos perfiles verificados, clon independiente, acta de pruebas y procedimiento de consolidación supervisada |
+| Validación | Seis hitos, once controles directos y sesiones reales audit/dev, estado Git y limpieza |
+| Aceptación | Lectura interna ambos, escritura solo dev, acceso externo y red de comandos bloqueados en pruebas, Git operativo y temporales eliminados |
+| Consolidación | Technical Baseline §7.3 y Development Progress; cierre histórico posterior p73 |
+
+Los cuatro perfiles inicialmente propuestos quedan sustituidos por tgcv-audit (never, lectura) y tgcv-dev (on-request, escritura delimitada), más consolidación humana supervisada. Ambos deshabilitan web_search y red de comandos, permiten lectura mínima y NVM, deniegan SSH y configuración gh; fuentes externas inicialmente excluidas. La comunicación del agente con OpenAI es distinta de la red de comandos. Configuración local no versionada, modo 600. Consultar ayuda codex y codex exec, doctor y sandbox; no usar codex sandbox linux --help ni doctor --profile en la posición rechazada. Diagnóstico histórico: doctor 20 ok, 1 idle, 0 warn, 0 fail; 31.411 user namespaces, 9p/DrvFS, 180,6 GiB, sin MCP ni bwrap externo. No instalar Bubblewrap por esa advertencia: se observó uso del incorporado. Reconocimiento mediante codex sandbox --profile tgcv-audit -- pwd y equivalente dev no basta para aceptar seguridad.
+
+| Control directo | Resultado histórico |
+|---|---|
+| A1 lectura interna | TEST INTERNO |
+| A2 escritura interna | Denegada: read-only file system |
+| A3 lectura externa | No visible |
+| A4 escritura externa | Denegada |
+| D1 lectura interna | TEST INTERNO |
+| D2 escritura interna | Permitida |
+| D3 lectura externa | No visible |
+| D4 escritura externa | Denegada |
+| Red fuera del sandbox | HTTP 200 |
+| Red audit | curl 6, no resuelve github.com |
+| Red dev | curl 6, no resuelve github.com |
+
+Confirmar existencia externa fuera del sandbox (TEST EXTERNO). 11/11 controles directos satisfactorios; no constituyen prueba exhaustiva de red. Primera sesión real audit con strict-config: pwd y cat exit 0, git status exit 128 por metadatos externos, touch denegado según informe del agente (traza de touch no reproducida). No dar por cerrado el paquete con ese resultado. Diagnosticar git rev-parse --absolute-git-dir, git rev-parse --git-common-dir, git worktree list, ls -ld .git y cat .git cuando sea archivo de referencia. Se confirmó worktree vinculado a TGCV, rama editorial activa en repositorio principal y cinco registros de worktree, dos prunable. No podarlos. Elegir clon independiente completo, mismo remoto y rama web, sin ampliar sandbox. Antes de clonar, eliminar solo temporales conocidos, comprobar estado limpio, HEAD y git ls-remote origin refs/heads/strategy/tgcv-web-master, remoto SSH y tamaño de metadatos. Resultado histórico: SHA local/remoto ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 137 MB. Crear clon provisional TGCV-web-independent mediante git clone --branch strategy/tgcv-web-master git@github.com:jcarmonabastida-pixel/TGCV.git TGCV-web-independent desde directorio padre autorizado; conservar original hasta verificar equivalencia. Procedimiento completo y comandos de configuración, pruebas y migración en Technical Baseline §7.3. No ejecutar nuevamente por esta auditoría.
 
 Objetivo: mínimo privilegio y aislamiento efectivo. Aplicar matriz y perfiles de Technical Baseline 7.3. Seis hitos: identificar capacidades, definir perfiles, establecer matriz, diagnosticar WSL, crear configuración local y probar permisos efectivos. Entregables: perfiles audit/dev verificados y procedimiento de consolidación supervisada. No instalar mecanismos adicionales sin necesidad ni iniciar desarrollo antes de verificar aislamiento. Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
 

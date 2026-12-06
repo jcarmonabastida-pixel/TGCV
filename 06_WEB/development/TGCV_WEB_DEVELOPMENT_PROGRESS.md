@@ -249,3 +249,7 @@ Contrastadas páginas 1–4 y 10–24. Incorporada ficha PT0.1 con diez campos y
 ### Auditoría 02 — Work Packages: tercera comprobación
 
 Contrastadas páginas 25–39. Normalizadas fichas PT0.2 y PT0.3 a diez campos; ocho controles y referencias históricas, acceso local y Stratus; incorporada ficha PT0.4 y procedimiento de reconciliación de AGENTS; ampliadas cinco fichas SP2-IE con condiciones comunes, entregables, validación y dependencias operativas propuestas. PT0.5 conserva ocho actividades; detalle posterior pendiente. No activados AGENTS ni ejecutadas pruebas. Pendientes páginas 40–124 y normalización individual SP2-IE. Sin aceptación definitiva.
+
+### Auditoría 02 — Work Packages: cuarta comprobación
+
+Contrastadas páginas 40–59. Normalizadas fichas PT0.5.1–3 (subactividades, no paquetes principales), versiones y carencias, autenticación corregida, dos perfiles y consolidación supervisada, once controles directos, limitación de primera sesión audit y diagnóstico/migración Git. Procedimientos detallados referenciados a Technical Baseline §§7.1–7.3, cuya auditoría individual sigue pendiente. No repetidas pruebas ni instalaciones. Pendiente contraste páginas 60–124 y normalización de PT0.5 principal. Sin aceptación definitiva.
