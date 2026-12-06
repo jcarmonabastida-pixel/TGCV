@@ -1,8 +1,8 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.3
-**Date:** 2026-12-04  
+**Version:** 9.4
+**Date:** 2026-12-06  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
 **Parent documents:** Web Master Brief v5.1; Information Architecture v8.1. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
@@ -1405,3 +1405,10 @@ Su función es reforzar jerarquía y lectura, no decorar ni convertir los concep
 ### Scientific evidence reconciliation — 2026-12-04
 
 The bilingual [evidence brief](archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md) and evidence portfolio v0.3 record the bounded synthetic causal contribution to a specific value indicator, conditional on explicit identification assumptions. Empirical identification, predictive evaluation and generalisation remain open. Historical design decisions and their original chronology are preserved; the completed scientific experiment does not itself approve a visitor-facing demonstrator, implementation change or publication. This reconciliation supersedes earlier statements of wholly open causal status only, not approved design or copy.
+
+## Editorial and evidence integration — 2026-12-06
+
+Apply DEC-SP2-EDITORIAL-001: integrate only approved canonical chapters and resources from explicit editorial Git references, preserve content and provenance, adapt only technical presentation, validate fidelity and request acceptance. The synchronization mechanism remains pending PoC audit. Apply DEC-SP3-ARTIFACT-PUBLICATION-001: distinguish original storage from public availability; use verified versioned public links or selected verified copies with explicit upload authorization, prefer scientific repositories for large datasets, preserve originals, disclose restricted access and never expose local paths. Record correspondence, integrity, permissions and link verification. Apply DEC-SP1-BILINGUAL-001: reconcile English Home with current Home Experience and accept both languages before Explore and each subsequent page before the next. No new visitor-facing copy, scientific claim or publication authorization.
+
+### v9.4 — 2026-12-06
+- Records approved development decisions without rewriting historical sections or authorizing implementation.
