@@ -1586,3 +1586,8 @@ Paso 4: .gitignore local incorpora playwright-report/ y test-results/. Prettier 
 ### PT0.5.6.5 — Paso 5: scripts npm (2026-12-06)
 
 Paso 5: package.json local incorpora test:e2e = playwright test tests/e2e/ y test:a11y = playwright test tests/a11y/. Catálogo 13 scripts, 11 anteriores preservados, validate inalterado. Prettier, SHA256 lockfile y diff --check PASS. Scripts configurados, ejecución real pendiente.
+
+
+### PT0.5.6.5 — Control 6.1: regresión integrada (2026-12-06)
+
+Salida local npm run validate 5/5 PASS: Astro Check 20 archivos, 0 errores/advertencias/hints; ESLint y Prettier PASS; Vitest 8/8 en 1,56 s; build 2 páginas en 9,89 s; Pagefind 2 HTML. Avisos conocidos docs/i18n/site no bloqueantes para este alcance. Control 6.1 cerrado; 6.2 configuración y descubrimiento y 6.3 servidor Preview pendientes. PT0.5.6.5 permanece 5/7 (71,4 %). No acredita pruebas funcionales ni accesibilidad.
