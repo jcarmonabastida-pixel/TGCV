@@ -1649,3 +1649,8 @@ Salida local aportada por dirección: inventario exacto 5 archivos, F01–F41 ú
 - responsive.spec.ts: 83787d86dfdaf13d5ab6a891f7cc641f3f3c18dae3adbeb8df758d7b547f6913
 
 Control 4.6 cerrado en alcance estático; paso 4 6/6 (100 %), PT0.5.6.6 4/7 (57,1 %). Siguiente paso 5: ejecución funcional, gestión automática servidor, aislamiento efectivo Vitest y validate 5/5. El descubrimiento y los patrones estáticos no acreditan corrección semántica ni PASS funcional; exclusiones reales pendientes. Sin commit/push técnico ni aceptación visual o WCAG.
+
+
+### PT0.5.6.6 — Control 5.1: preflight (2026-12-06)
+
+Salida local aportada por dirección: P01–P07 PASS, cinco SHA-256 coincidentes con 4.6, rama correcta, archivos versionados intactos; Node 22.23.5, npm 10.9.9, Astro 7.4.14, Playwright 1.65.2, axe 4.14.1, Vitest 5.1.2, TypeScript 6.0.3. Arranque/cierre headless Chromium 159.0.8154.6, Firefox 159.0 y WebKit 27.2 PASS. Puerto loopback 4322 libre, tres blobs de configuración coincidentes con GitHub y artefactos ignorados. P08 evaluado PASS: WSL2 Linux 6.18.33.2, 8 CPU, 7.7 GiB RAM total/7.0 disponibles, swap 2 GiB libre, almacenamiento Windows 174 GB y Linux 946 GB disponibles; recursos razonablemente suficientes para un trabajador, sin garantía de consumo durante ejecución. Preflight 8/8; control 5.1 cerrado, paso 5 1/5 (20 %), PT0.5.6.6 4/7. Siguiente 5.2 ejecución completa Playwright con configuración aprobada, 369 descubiertas/330 aplicables/39 exclusiones previstas, cero reintentos. Ciclo automático servidor, aislamiento efectivo Vitest y validate pendientes. Sin ejecución funcional ni commit/push técnico.
