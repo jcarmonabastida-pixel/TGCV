@@ -27,6 +27,8 @@ Antes de construir Explora, revisar la Home y extraer los elementos comunes sin 
 
 Para cada página: recuperar el contenido histórico, seleccionar información clave, redactar una nueva propuesta editorial, obtener su aprobación, diseñar la composición e implementar con Codex. PT1.7 revisará las seis páginas principales en conjunto, incluyendo navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad.
 
+PT1.1 debe cerrar la Home bilingüe antes de PT1.2: PT1.1.1 infraestructura compartida y gestión de idioma, PT1.1.2 implementación de Home EN reutilizando componentes, estilos y recursos de Home ES y reconciliando el copy inglés con Home Experience, PT1.1.3 validación integral ES/EN sin regresiones en Home ES. Mantener el alcance completo de infraestructura compartida ya definido. Cada página posterior debe implementarse y aceptarse en ambos idiomas antes de iniciar la siguiente. No duplicar componentes ni inventar destinos; los destinos aún pendientes se identificarán como tales. La aceptación local no autoriza publicación.
+
 ### 3.2 Explora
 
 Construir una experiencia que permita comprender la propuesta TGCV y las ideas que la sustentan. Facilitar el acceso a contenidos de profundización sin convertir la página de navegación en un tratado.
