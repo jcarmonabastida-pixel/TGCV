@@ -112,6 +112,10 @@ Nivel 1: AGENTS.md raíz, gobernanza, integridad científica, Git, permisos, fue
 
 Autonomía técnica dentro del alcance, no autonomía estratégica, científica o editorial. Las instrucciones completas siguientes son los textos de referencia aceptados e incorporados en CD1.4; se preservaron las instrucciones válidas del web/AGENTS.md anterior.
 
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado vigente: validación integrada `npm run validate` 5/5, ocho pruebas unitarias, modo interactivo confirmado por el usuario, regresión de artefactos sin diferencias y revisión de configuraciones e inventario favorables. Reglas permanentes de validación actualizadas en web/AGENTS.md (commit 75772318). Pendiente consolidación técnica supervisada; no autoriza otros paquetes ni ejecución del Initial Prompt. Consultar Technical Baseline y Development Progress para los controles y restricciones vigentes.
+
 ## Texto completo para AGENTS.md raíz
 
 # TGCV — Repository Agent Instructions
@@ -616,15 +620,25 @@ Consult these guides before working on related tasks:
 
 ## 14. Validation
 
-Run the applicable checks defined in the technical baseline and work package. Run `npm run build` from web/ before closing every implementation task. Check the full change set and resolve failures or report them for explicit decision. Compilation alone does not establish acceptance.
+Run the applicable checks defined in the Technical Baseline and the approved work package.
 
-Include build validation, automated tests, type checking, accessibility checks and browser review where applicable.
+Run `npm run validate` from `web/` before requesting closure of an implementation task. The integrated validation command must execute type checking, linting, formatting verification, unit tests and production build in sequence.
 
-Review desktop, tablet and mobile layouts.
+Maintain strict validation. Do not suppress failures, bypass checks or silently remove or weaken failing tests.
+
+Protect canonical documentation, editorial content and excluded artifacts from automated formatting. Respect the approved formatting scope and ignore configuration.
+
+Introduce unit tests for actual functional requirements and relevant regression risks. Do not introduce artificial functionality solely to demonstrate testing capabilities.
+
+Preserve approved behavior, content and design during refactoring. Verify regression equivalence where applicable.
+
+Review the complete change set and resolve failures or report them for explicit decision.
+
+Unit tests and successful compilation do not replace browser-based functional validation, accessibility checks or visual acceptance.
+
+Review desktop, tablet and mobile layouts where applicable.
 
 Do not report unexecuted checks as passed.
-
-Do not silently remove or weaken failing tests.
 
 ## 15. Publication
 
@@ -645,9 +659,3 @@ The web integration branch is strategy/tgcv-web-master. Use approved subproject 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
 Request review before closing a package when visual, editorial, scientific or strategic acceptance is required.
-
-### Actualización operativa PT0.5.5 — 2026-12-06
-
-Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
-
-Consultar Technical Baseline y Development Progress para selección aprobada, instalación local y configuración pendiente; no asumir scripts disponibles ni iniciar Codex por este avance.
