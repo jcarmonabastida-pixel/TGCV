@@ -1479,11 +1479,11 @@ Infraestructura compartida, ligera y compatible con Astro para páginas estátic
 | Playwright | Funcionales navegador | PT0.5.6 |
 | axe-core | Accesibilidad automatizada | PT0.5.6 |
 
-Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 ### Actualización operativa PT0.5.5 — 2026-12-06
 
-Estado vigente (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
 
 Dependencias de desarrollo aprobadas, exactas: @astrojs/check 0.9.12, typescript 6.0.3, eslint 10.16.0, @eslint/js 10.0.1, eslint-plugin-astro 3.2.3, typescript-eslint 8.74.0, prettier 3.10.2, prettier-plugin-astro 1.1.2, vitest 5.1.2. TS 7 excluido por peers; Vite 8.4.1 conservado sin declaración directa. Resolución temporal PASS; lockfile local +186 registros, cero eliminaciones y cero cambios de versión por ruta; 12/12 versiones protegidas. npm ci engine-strict: 557 paquetes, nueve versiones exactas, siete opcionales físicos conservados, dos extraneous directos; build 14,42 s, dos páginas y Pagefind PASS, npm audit cero vulnerabilidades notificadas. Advertencias docs/i18n/site conocidas. Solo package.json y package-lock.json modificados localmente; no consolidados. No se acredita todavía ejecución completa de analizadores ni pruebas. Playwright y axe-core reservados PT0.5.6.
 
@@ -1536,3 +1536,8 @@ Catálogo 7.4.4 revisado directamente: validate es nombre aprobado. Se indica re
 ### PT0.5.5.7 — Validate y revisión de configuraciones PASS (2026-12-06)
 
 Usuario aporta scripts y contenido completo de ESLint, Prettier, exclusiones, Vitest, módulo y ocho pruebas; revisión favorable. validate sustituye quality, cadena estricta 5/5 PASS; Astro Check 19 archivos 0/0/0, Vitest 8/8 en 1.59 s, build 9.37 s dos páginas y Pagefind, advertencias conocidas; diff -qr estricto sin diferencias frente a referencia; git diff --check limpio en seguidos. Pendiente comprobar watch, revisar inventario de nuevos archivos y reglas permanentes AGENTS/Workflow, consolidación supervisada. No commit técnico autorizado. PT0.5.5 6/8.
+
+
+## Estado de consolidación PT0.5.5 — 2026-12-06
+
+PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
