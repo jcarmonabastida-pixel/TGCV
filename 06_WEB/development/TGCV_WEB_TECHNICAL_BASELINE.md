@@ -1384,7 +1384,7 @@ Interfaz homogénea para los cuatro subproyectos. Catálogo aprobado expresament
 | npm run test:e2e | Funcionales navegador | Pendiente |
 | npm run test:a11y | Accesibilidad | Pendiente |
 | npm run check:links | Integridad enlaces | Pendiente |
-| npm run validate | Validación integrada | Cadena PASS como quality; renombrado pendiente |
+| npm run validate | Validación integrada | PASS local como validate |
 
 No anticipar herramientas pendientes ni confundir validación local con consolidación remota.
 
@@ -1532,3 +1532,7 @@ Salida local: ocho pruebas superadas en ejecución independiente (2.02 s) y conj
 ### PT0.5.5.7 — Reconciliación de comandos (2026-12-06)
 
 Catálogo 7.4.4 revisado directamente: validate es nombre aprobado. Se indica renombrar quality sin alterar cadena estricta check/lint/format:check/test/build y repetir validación y comparación exacta de dist; recuperar configuraciones y pruebas locales para revisión. Ejecución pendiente de salida del usuario. No commit técnico, sincronización ni publicación autorizados.
+
+### PT0.5.5.7 — Validate y revisión de configuraciones PASS (2026-12-06)
+
+Usuario aporta scripts y contenido completo de ESLint, Prettier, exclusiones, Vitest, módulo y ocho pruebas; revisión favorable. validate sustituye quality, cadena estricta 5/5 PASS; Astro Check 19 archivos 0/0/0, Vitest 8/8 en 1.59 s, build 9.37 s dos páginas y Pagefind, advertencias conocidas; diff -qr estricto sin diferencias frente a referencia; git diff --check limpio en seguidos. Pendiente comprobar watch, revisar inventario de nuevos archivos y reglas permanentes AGENTS/Workflow, consolidación supervisada. No commit técnico autorizado. PT0.5.5 6/8.
