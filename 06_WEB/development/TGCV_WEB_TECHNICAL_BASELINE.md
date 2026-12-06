@@ -1616,3 +1616,8 @@ Cinco archivos web/tests/e2e/: home.spec.ts, navigation.spec.ts, responsive.spec
 ### PT0.5.6.6 — Control 4.1: home.spec.ts (2026-12-06)
 
 Salida local aportada por dirección: web/tests/e2e/home.spec.ts creado, ESLint y Prettier PASS, descubrimiento F01–F06 en nueve proyectos, 54 instancias en un archivo, git diff --check PASS, rama correcta y tests/ sin seguimiento; sin modificaciones versionadas. Implementación local y descubrimiento verificados, ejecución funcional pendiente. F06 limitado a carga y recorrido inicial; comprobar selectores y aserciones en ejecución real. Control 4.1 cerrado en alcance estático; paso 4 1/6 (16,7 %), PT0.5.6.6 3/7. Siguiente 4.2 navigation.spec.ts. Sin commit/push técnico.
+
+
+### PT0.5.6.6 — Control 4.2: navigation.spec.ts (2026-12-06)
+
+Salida local aportada por dirección: navigation.spec.ts creado, ESLint y Prettier PASS, descubrimiento F01–F26 en nueve proyectos, 234 instancias en dos archivos (54 Home, 180 navegación); 207 aplicables previstas y 27 exclusiones justificadas de menú compacto en escritorio, pendientes de verificación real. Git diff --check PASS, rama correcta, tests/ sin seguimiento. Control 4.2 cerrado en alcance estático; paso 4 2/6 (33,3 %), controles definidos 26/41, PT0.5.6.6 3/7. Siguiente 4.3 responsive.spec.ts. Sin ejecución funcional ni commit/push técnico.
