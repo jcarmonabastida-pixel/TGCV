@@ -60,3 +60,8 @@ Preservar originales. Seleccionar informes, código, tablas, figuras y resultado
 - No publicar datos o artefactos sin verificar sus permisos.
 - Registrar las discrepancias entre manuscritos y resultados materiales.
 - Mantener separados los activos científicos y los activos divulgativos.
+
+
+### PT0.5.6.6 — 5.3.6: matriz funcional completa PASS (2026-12-06)
+
+Salida local aportada por dirección: segunda matriz 369 instancias, 330 passed, 39 skipped previstas, 0 fallos, exit 0, runner 9.4 min, total 571 s; frente a primera matriz 327 passed, 3 failed, 39 skipped, 678 s. F38 corregido sin regresiones detectadas. Puerto 4322 liberado, seis huellas técnicas intactas, diff check PASS, rama strategy/tgcv-web-master, único archivo versionado modificado web/tsconfig.json y cinco pruebas nuevas. Evidencias externas ~/TGCV-evidence/PT0.5.6.6/run-02-20261206-204111 (908 KB), manifiesto SHA256SUMS PASS, .last-run.json passed y failedTests vacío. Referencias históricas: run-01-20261206 (10 MB, 327/330), F38-20261206-203535 (564 KB, 9/9), ambas verificadas en preflight según procedimiento ejecutado. Resultados locales comunicados, no inspección directa de archivos externos; distribución 9/9 y exclusiones justificadas inferidas de matriz aprobada y totales, pendiente contraste detallado en 5.3.7. 5.3.6 cerrado, control 5.3 6/7; siguiente 5.3.7 persistencia y cierre de incidencias. Pendientes 5.4 ciclo servidor y aislamiento Vitest, 5.5 validate y cierre; no commit/push técnico autorizado ni aceptación de accesibilidad/visual.
