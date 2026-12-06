@@ -174,3 +174,8 @@ Dirección aprueba siete pasos: 1) inventario funcional de Home existente; 2) es
 ### PT0.5.6.6 — Aprobación de especificación y cierre pasos 2–3 (2026-12-06)
 
 Dirección aprueba 41 controles F01–F41, siete ámbitos, cinco archivos E2E, siete anchuras complementarias y criterios de superación; especificación íntegra en TGCV_WEB_ACCEPTANCE_CRITERIA.md y organización técnica en TGCV_WEB_TECHNICAL_BASELINE.md. Pasos 1–3 cerrados 3/7 (42,9 %) tras persistencia; PT0.5.6 5/8, PT0.5 5/8. Siguiente paso 4: sincronización documental y preparación de implementación, respetando autorización técnica y de commit/push. No se han ejecutado pruebas ni modificado código.
+
+
+### PT0.5.6.6 — 5.3.2: corrección F38 aprobada (2026-12-06)
+
+Dirección autoriza explícitamente la corrección exclusiva de F38 en web/tests/e2e/keyboard.spec.ts: registrar espera framenavigated del marco principal antes de Enter, esperar conjuntamente respuesta de navegación y evento, admitir explícitamente HTTP 200/304, esperar load y mantener URL raíz y main visible. Preservar recorrido Tab, foco, href, nueve enlaces y nueve proyectos. Sin excepciones por motor, desactivación caché, cambios Home, otros controles, configuración o dependencias. Acceptance Criteria blob fab095f9322e8160bae9deab07705c11fed7a93d contrastado; requisito F38 no cambia, F01 mantiene 200. Validación estática, F38 9/9 y matriz completa 330 PASS/39 skip/0 FAIL pendientes. 5.3.2 cerrado, 2/7 del control 5.3; siguiente 5.3.3 implementación local controlada. Sin autorización de commit/push técnico.
