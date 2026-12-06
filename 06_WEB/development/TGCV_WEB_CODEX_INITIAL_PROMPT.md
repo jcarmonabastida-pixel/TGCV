@@ -46,7 +46,7 @@ Para SP2, examina la independencia del proyecto editorial TRANSFORMATIONAL VALUE
 
 Analiza el proyecto Astro existente, su configuración, dependencias, integración de Starlight, rutas, componentes, estilos, tokens, fuentes y estructura de la Home.
 
-Identifica los componentes reutilizables para las restantes páginas de navegación. Comprueba los tokens aprobados TG #176B78, CV #9C542F, fondo #F7F7F4, superficie #E9ECE9, texto #242B31 y texto secundario #667078, IBM Plex Sans, navegación, orden Home, dos CTA Hero y enlaces restantes. Examina también superficies, espaciado, cabecera, footer, navegación bilingüe y conexiones entre descubrimiento y profundización. La Home aprobada es la referencia visual y funcional; no la rediseñes. Evalúa claridad editorial, accesibilidad y responsive sin modificar nada. Stratus es solo referencia técnica opcional autorizada; no importar su plantilla, dependencias, diseño ni licencias.
+Identifica los componentes reutilizables para las restantes páginas de navegación. Comprueba los tokens aprobados TG #176B78, CV #9C542F, fondo #F7F7F4, superficie #E9ECE9, texto #242B31 y texto secundario #59636B, IBM Plex Sans, navegación, orden Home, dos CTA Hero y enlaces restantes. Examina también superficies, espaciado, cabecera, footer, navegación bilingüe y conexiones entre descubrimiento y profundización. La Home aprobada es la referencia visual y funcional; no la rediseñes. Evalúa claridad editorial, accesibilidad y responsive sin modificar nada. Stratus es solo referencia técnica opcional autorizada; no importar su plantilla, dependencias, diseño ni licencias.
 
 ### 4. Investigación y evidencias
 
