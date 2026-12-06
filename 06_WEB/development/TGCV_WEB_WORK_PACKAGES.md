@@ -65,7 +65,7 @@ Entregable F1: web principal completa en estructura y contenidos estáticos, pre
 
 SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
 
-Condiciones comunes de integración editorial F2/SP2: fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC de los cuatro capítulos, maestros web y reglas completas de Codex Workflow §8 del borrador web AGENTS. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La plataforma es Astro + Starlight; el mecanismo técnico de sincronización editorial se decide tras auditar la PoC, no se presupone.
+Condiciones comunes de integración editorial F2/SP2: fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC de los cuatro capítulos, maestros web y reglas completas de web/AGENTS.md §8, incorporadas en CD1.4 y conservadas como referencia en Codex Workflow. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La plataforma es Astro + Starlight; el mecanismo técnico de sincronización editorial se decide tras auditar la PoC, no se presupone.
 
 1. Identificar capítulos nuevos o actualizados en la rama editorial.
 2. Comprobar su estado de aprobación.
