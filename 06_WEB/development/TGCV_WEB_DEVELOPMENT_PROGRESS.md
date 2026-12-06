@@ -823,3 +823,8 @@ Dirección aprueba criterios específicos y dimensiones: escritorio 1440×900, t
 ### PT0.5.6.2 — Inventario local (2026-12-06)
 
 PASS según salida de diagnóstico aportada por dirección: Ubuntu 24.04.5 LTS x86_64, Node 22.23.5, npm 10.9.9, 8 CPU, RAM 7,7 GiB (7,1 disponibles), swap 2 GiB, espacio libre /mnt/c 181 GB y raíz WSL 947 GB. No se detectan navegadores en PATH WSL, dependencias Playwright/axe-core en npm ls ni caché Playwright en ruta consultada; no implica ausencia de navegadores Windows. Git local limpio en df83cabd2, upstream local coincidente; commits documentales posteriores pendientes de fetch y sincronización. Recursos suficientes para selección, compatibilidad específica y bibliotecas de sistema pendientes de comprobación. Sin instalaciones ni cambios técnicos. PT0.5.6.2 cerrado, 2/8 (25 %); siguiente PT0.5.6.3 compatibilidad y selección, sin instalación hasta autorización expresa.
+
+
+### PT0.5.6.3 — Compatibilidad declarada (2026-12-06)
+
+Metadatos npm aportados por dirección: @playwright/test 1.65.2 (Node >=20), playwright y playwright-core 1.65.2 (Node >=20), @axe-core/playwright 4.14.1 (Node >=22.12.0, dependencia axe-core ~4.14.1, peer playwright-core >=1.0.0), axe-core 4.14.1 (Node >=4). Compatibilidad declarada PASS con Node 22.23.5. Candidatas directas exactas @playwright/test 1.65.2 y @axe-core/playwright 4.14.1; selección definitiva pendiente de resolución conjunta temporal, requisitos de sistema y aprobación. Sin instalación; árbol local limpio según salida. PT0.5.6 permanece 2/8 (25 %).
