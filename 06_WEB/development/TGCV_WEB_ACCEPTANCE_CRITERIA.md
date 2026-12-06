@@ -121,3 +121,7 @@ Verificar contenido, no solo existencia de archivos. Identificar explícitamente
 ### Prueba definitiva de continuidad CD1
 
 Iniciar una conversación nueva sin acceso a la memoria de esta conversación ni al PDF y comprobar que puede continuar el desarrollo utilizando exclusivamente los documentos persistidos en GitHub y las fuentes que identifican. Verificar las quince unidades de aceptación (doce documentos, dos AGENTS y conjunto de maestros afectados), no solo el porcentaje de páginas procesadas. Cada unidad requiere comprobación de contenido completo, coherencia, operatividad y persistencia. No declarar superada esta prueba hasta realizarla. Contrastar visualmente los diagramas del PDF cuando aporten información no recogida en la extracción textual.
+
+### Aceptación diferenciada de continuidad CD1.5 y PT0.7
+
+CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar.
