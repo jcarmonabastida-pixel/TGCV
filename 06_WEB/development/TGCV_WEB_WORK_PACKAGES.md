@@ -113,9 +113,39 @@ Cada paquete tendrá una ficha única de diez campos, definida en PT0.4 de este 
 
 Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: cerrado estructuralmente, 10/10; inventario transversal en Source Inventory. PT0.3 en curso.
 
+### PT0.1 — Línea base y sincronización
+
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0.1 |
+| Objetivo | Establecer una línea base documental y técnica sincronizada |
+| Alcance autorizado | Inspección remota y local, fetch, sincronización fast-forward supervisada y compilación |
+| Exclusiones | No modificar main, código, dependencias ni resolver advertencias prematuramente |
+| Fuentes | strategy/tgcv-web-master, cinco maestros de 06_WEB, archivos históricos, web/AGENTS.md, package.json y lockfile |
+| Dependencias | Acceso GitHub y entorno WSL existente |
+| Entregables | Acta de ocho controles, referencia Git, inventario de advertencias y resultado build |
+| Validación | Procedimiento siguiente y Technical Baseline |
+| Aceptación | Ocho controles superados, Node compatible, dependencias disponibles, build exit 0 sin errores y árbol limpio |
+| Consolidación | Referencia histórica ff23f832e; acta en Technical Baseline y estado en Development Progress |
+
+Procedimiento reproducible (referencia, no orden de ejecución actual):
+
+1. Verificar acceso GitHub, rama y commit remoto.
+2. Comprobar los cinco maestros vigentes y los archivos históricos de 2 y 4 de diciembre.
+3. Inspeccionar estructura Astro, dependencias, scripts y AGENTS existentes.
+4. Desde la raíz local comprobar git status -sb, git branch --show-current y git log -1 --oneline; ejecutar git fetch origin bajo supervisión y comprobar git rev-list --left-right --count HEAD...origin/strategy/tgcv-web-master.
+5. Solo con árbol limpio, rama correcta y ausencia de divergencia, ejecutar git pull --ff-only origin strategy/tgcv-web-master. Repetir estado, commit y recuento; inspeccionar 06_WEB y archive/2026-12-04.
+6. Desde web/ comprobar node --version, npm --version, npm ls --depth=0, npm run build, capturar inmediatamente código de salida y comprobar git status -sb.
+7. Registrar advertencias docs (F2), i18n (F1/F2), site/sitemap (F5), siete extraneous y ausencia de scripts de validación (PT0.5). No reinstalar ni eliminar dependencias para cerrar este paquete.
+8. Registrar aceptación y referencia comprobada.
+
+Resultado histórico: 8/8, sincronización 0/0, build 23,60 s, dos páginas, Pagefind, exit 0 y Git limpio. Cerrado. No repetir por la mera auditoría documental.
+
 ### PT0.2 — Inventario transversal
 
 Localizar fuentes documentales, científicas y tecnológicas de los cuatro subproyectos, identificando ubicación y vigencia. SP1: maestros, históricos, componentes y estilos Astro. SP2: Core, fundamentos, libro, guías, gobernanza y licencias. SP3: matriz, expedientes, resultados y artefactos. SP4: experimento sintético, Full Chain y Value Explorer. Inspeccionar árboles de ramas relevantes directamente en GitHub sin modificarlas; no requerir comandos locales adicionales. No asumir que toda la información actualizada reside en web ni fusionar ramas completas. Entregar inventario por dominio con rama, commit, ruta y estado de vigencia; distinguir fuentes pendientes de resolución.
+
+Ficha: F0/PT0.2; depende de PT0.1; fuentes: cuatro ramas identificadas en Source Inventory; alcance exclusivamente estructural y de lectura; excluir aceptación funcional, reinterpretación científica, fusiones y comandos locales innecesarios. Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
 
 ### Secuencia técnica SP4
 
@@ -134,6 +164,10 @@ Esta secuencia de ejecución no renumera todavía los identificadores PT4 origin
 ### PT0.3 — Mapa de fuentes autorizadas
 
 Determinar fuentes canónicas por subproyecto, referencias Git exactas, jerarquía, tratamiento histórico y resolución de discrepancias. Distinguir Core de implementaciones experimentales, evidencia de demostradores divulgativos, históricos de maestros vigentes, VALUE de Value Explorer, capítulos aprobados de borradores y TGCVLab propuesto de identidad consolidada. Incluir almacenamiento local y Actions, procedencia, integridad y permisos. Entregables: Authorized Source Map, Evidence Artifact Register y Local Sources Configuration Guide. Identificar raíces locales sin inventario material exhaustivo; verificar cada artefacto durante SP3.
+
+Ficha: F0/PT0.3; depende de PT0.2; fuentes: Source Inventory, Core, gobernanza, puntero de matriz, maestros, rama editorial y activos tecnológicos. Aplicar jerarquía A1–A8 por ámbito, fijar referencias Git y tratamiento por SP, distinguir autoridad de ubicación física, registrar almacenamiento GitHub/local/Actions y retención, definir acceso selectivo de solo lectura y resolver discrepancias sin fusionar ramas. Validar que cada fuente tenga autoridad, ubicación y referencia verificable o carencia explícita. No conceder permisos por el mero inventario ni subir datos originales masivamente. Consolidar los tres entregables citados y trasladar carencias a sus paquetes; cierre sujeto a controles restantes documentados en Development Progress.
+
+Procedimiento común PT3.1–PT3.7: partir de matriz vigente y alcance; recuperar manuscrito y protocolo; localizar artefactos en GitHub, local y Actions; comprobar procedencia, identidad e integridad; seleccionar material público autorizado; construir expediente Starlight con resultados, límites y trazabilidad. Registrar los diez campos de Evidence Artifact Register. No repetir experimentos cerrados; ante ausencia registrar limitación y estudiar recuperación, sin inventar hashes, resultados o descargas. Preservar originales y separar activos científicos de divulgativos.
 
 ## PT0.4 — Instrucciones permanentes y ficha operativa
 

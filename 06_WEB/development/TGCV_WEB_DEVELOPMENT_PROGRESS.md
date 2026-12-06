@@ -241,3 +241,7 @@ Depurada introducción §7 sin eliminar condiciones operativas: resultados y res
 ### Auditoría 02 — Work Packages: primera comprobación
 
 Contrastadas páginas 5–9 del PDF y catálogo F0–F5. Conservados 41 identificadores originales y cinco SP2-IE; completados objetivo y entregable F0, procedimiento y entregable F1, alcance PT2.2–2.4 y PT2.6, nueve campos científicos y diseño Playground. Eliminada plantilla duplicada de nueve campos en favor de la ficha vigente de diez. No se declaran fichas individuales completas ni aceptación. Pendiente contraste de páginas 1–4 y 10–124, desgloses, dependencias y procedimientos individuales.
+
+### Auditoría 02 — Work Packages: segunda comprobación
+
+Contrastadas páginas 1–4 y 10–24. Incorporada ficha PT0.1 con diez campos y procedimiento reproducible, diez controles PT0.2 y cierre estructural, procedimiento PT0.3 y circuito científico de seis pasos. Conservados cierres históricos sin repetir pruebas. Las fichas PT0.2/PT0.3 todavía requieren normalización formal de campos y contraste de desgloses posteriores. Pendiente páginas 25–124. Sin aceptación definitiva.
