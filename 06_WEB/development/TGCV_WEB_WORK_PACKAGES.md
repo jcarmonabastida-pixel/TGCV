@@ -631,3 +631,8 @@ PT0.5.6.5 paso 2: configuración Playwright creada localmente conforme a matriz 
 ### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
 
 Paso 3 PT0.5.6.5 cerrado: separación de ámbitos configurada preservando exclusiones predeterminadas Vitest y ámbitos existentes; regresión 8/8 PASS. Siguiente paso 4 exclusiones de artefactos generados. Validación de descubrimiento con pruebas reales pendiente.
+
+
+### PT0.5.6.5 — Paso 4: exclusiones de artefactos (2026-12-06)
+
+PT0.5.6.5 paso 4 cerrado: exclusiones de artefactos Playwright configuradas en Git y comprobadas en ESLint/Prettier; cuatro rutas verificadas mediante git check-ignore. Siguiente paso 5 scripts npm separados, preservar validate.
