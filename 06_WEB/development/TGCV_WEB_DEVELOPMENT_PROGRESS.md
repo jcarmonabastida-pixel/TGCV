@@ -1002,3 +1002,8 @@ Salida local aportada por dirección: navigation.spec.ts creado, ESLint y Pretti
 ### PT0.5.6.6 — Control 4.3: responsive.spec.ts (2026-12-06)
 
 Salida local aportada por dirección: ESLint y Prettier PASS; F27–F34 descubiertos en nueve proyectos, 72 instancias nuevas, 306 acumuladas en tres archivos; 267 aplicables previstas y 39 exclusiones justificadas pendientes de ejecución. F33–F34 una vez por motor en escritorio; F34 recorre 320/640/641/768/769/1024/1025 CSS px, timeout 90 s; tolerancias geométricas 2 px por fila y 1 px de overflow. Contraste previo con Home Experience §27.38 y CSS de seis componentes. No sustituye aceptación visual. Git diff --check PASS, rama correcta, tests/ sin seguimiento. Control 4.3 cerrado en alcance estático; paso 4 3/6 (50 %), controles definidos 34/41, PT0.5.6.6 3/7. Siguiente 4.4 keyboard.spec.ts. Sin ejecución funcional ni commit/push técnico.
+
+
+### PT0.5.6.6 — Control 4.4: keyboard.spec.ts (2026-12-06)
+
+Salida local aportada por dirección: ESLint y Prettier PASS; F35–F38 descubiertos en nueve proyectos, 36 instancias nuevas, 342 acumuladas en cuatro archivos; 303 aplicables previstas y 39 exclusiones justificadas pendientes de ejecución. Tab/Shift+Tab, foco visible (contorno sólido 3 px #176B78 y offset 3 px), exclusión de contenido oculto y activación Enter de nueve enlaces; F38 timeout específico 90 s. Contraste previo con estilos globales, tokens y Acceptance Criteria. CSS de foco no certifica percepción, contraste ni ausencia de ocultación. Git diff --check PASS, rama correcta, tests/ sin seguimiento. Control 4.4 cerrado en alcance estático; paso 4 4/6 (66,7 %), controles definidos 38/41, PT0.5.6.6 3/7. Siguiente 4.5 production.spec.ts. Sin ejecución funcional ni commit/push técnico.
