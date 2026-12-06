@@ -626,3 +626,8 @@ Dirección aprueba arquitectura y secuencia PT0.5.6.5: tests/e2e y tests/a11y se
 ### PT0.5.6.5 — Paso 2: configuración local (2026-12-06)
 
 PT0.5.6.5 paso 2: configuración Playwright creada localmente conforme a matriz aprobada, revisión estática ESLint/Prettier PASS. Parámetros de implementación: preview de producción en 127.0.0.1:4322, sin reutilización, timeout servidor 120 s, prueba 30 s, forbidOnly. Único archivo nuevo playwright.config.ts. Siguiente paso 3: excluir tests/e2e y tests/a11y del descubrimiento Vitest preservando exclusiones predeterminadas. Validación efectiva pendiente paso 6.
+
+
+### PT0.5.6.5 — Paso 3: separación de ámbitos (2026-12-06)
+
+Paso 3 PT0.5.6.5 cerrado: separación de ámbitos configurada preservando exclusiones predeterminadas Vitest y ámbitos existentes; regresión 8/8 PASS. Siguiente paso 4 exclusiones de artefactos generados. Validación de descubrimiento con pruebas reales pendiente.
