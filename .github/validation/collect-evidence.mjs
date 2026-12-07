@@ -101,7 +101,7 @@ if(out==='baseline'){
   const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-001'?'PT0-WEB-CI-001':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,controls,counts,integrity_details:details,diagnostics:[...new Set(diagnostics)],timings:{started_at_utc:startedAt,setup_seconds:setupSeconds,browser_install_seconds:browserSeconds},step_outcomes:{admission,baseline:step(process.env.BASELINE),runner_info:runnerInfo,node_setup:nodeSetup,setup:setupStatus,install_browsers:browserInstall,browser:browserStatus},custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
   fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(resolve(out,'summary.json'),JSON.stringify(report,null,2));
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## TGCV Web preflight\n\n'+
+  if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## TGCV Web preflight\n\n'+
     'PASS: '+counts.PASS+' | FAIL: '+counts.FAIL+' | BLOCKED: '+counts.BLOCKED+'\n\n'+
     '| Control | Status | Reason |\n|---|---|---|\n'+Object.entries(controls).map(([k,v])=>'| '+k+' | '+v.status+' | '+v.reason+' |').join('\n')+'\n\n'+
     'External review of G01 and G10 is required. Synthetic captures are not uploaded.\n');
