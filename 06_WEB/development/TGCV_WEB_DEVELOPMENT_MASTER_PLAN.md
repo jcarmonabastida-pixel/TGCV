@@ -1,53 +1,5 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
-
-## Modelo operativo y ámbito de aplicación
-
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
-
-### Modelo operativo integrado — el paquete autorizado como unidad de trabajo
-
-La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de Codex ni el dispositivo desde el que se accede. Cada paquete dispone de la ficha operativa de diez campos definida en §10, con referencia Git de partida, alcance, exclusiones, fuentes, entregables, validación, aceptación y consolidación. La ficha y sus resultados se conservan en GitHub para garantizar continuidad entre sesiones y agentes.
-
-```mermaid
-flowchart TD
-    D["Dirección del proyecto<br/>Decisiones y autorizaciones"]
-    C["ChatGPT<br/>Planificación y supervisión"]
-    G["GitHub · Fuente única de verdad<br/>Maestros · paquetes · ramas · código"]
-    X["Codex Cloud<br/>Implementación · pruebas y correcciones"]
-    A["GitHub Actions<br/>Automatización · validación independiente"]
-    R["Revisión y aceptación<br/>Evidencias · preview privada"]
-    K["Consolidación en GitHub<br/>Integración autorizada y cierre"]
-    D --> C --> G
-    G --> X
-    G --> A
-    X --> R
-    A --> R
-    R --> K
-```
-
-Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El esquema representa responsabilidades y coordinación; el orden operativo y las autorizaciones se rigen por los siete pasos siguientes.
-
-| Paso | Responsable | Actividades y resultado |
-|---|---|---|
-| 1. Preparación del paquete | ChatGPT | Definir objetivos, fuentes autorizadas con referencias Git, alcance, exclusiones, restricciones, dependencias, entregables y criterios de aceptación. Preparar la ficha y el procedimiento ejecutable. |
-| 2. Autorización | Dirección | Revisar y aprobar expresamente el paquete completo y sus límites antes de ejecutar. Resolver las decisiones pendientes que condicionen su ejecución. |
-| 3. Base de trabajo | GitHub | Identificar la referencia consolidada y la rama específica autorizada; comprobar estado, fuentes y punto de partida. Nunca trabajar en main. |
-| 4. Ejecución autónoma | Codex Cloud | Implementar, ejecutar pruebas, corregir defectos y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
-| 5. Validación independiente | GitHub Actions | Ejecutar controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
-| 6. Revisión | ChatGPT y dirección | Contrastar resultados técnicos, funcionales, visuales, editoriales y científicos según el paquete; revisar evidencias y preview privada cuando corresponda. Resolver defectos y obtener aceptación expresa antes del cierre. |
-| 7. Consolidación autorizada | GitHub | Integrar los cambios aceptados bajo autorización, verificar la referencia y el contenido remoto, actualizar maestros, registrar evidencias y cerrar el paquete. |
-
-La dirección interviene en decisiones, autorizaciones y aceptación de resultados, no en la ejecución de comandos intermedios. Supervisar por hitos, no por comandos. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Las correcciones permanecen dentro del paquete autorizado; cualquier ampliación requiere nueva autorización. Las autorizaciones de implementación, commit/push/integración y publicación son independientes. La aceptación de un paquete no autoriza automáticamente el siguiente ni la publicación.
-
-Este ciclo es normativo como arquitectura objetivo bajo DEC-PT0-CLOUD-001; su operatividad efectiva sigue pendiente de validación en PT0. No constituye autorización de Fase 1.
-
-Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
-
-Los cuatro subproyectos deben poder ejecutarse con el equipo local apagado; WSL/CLI quedan como respaldo y recurso auxiliar.
-
-
 ## 1. Propósito y alcance
 
 Completar la plataforma web del programa de investigación aplicada e innovación TGCV a partir de la Home ya implementada en Astro. Integrar navegación, aprendizaje, investigación, evidencias y experiencias interactivas en una plataforma coherente, bilingüe (ES/EN), accesible y mantenible.
@@ -66,45 +18,17 @@ Un único proyecto Astro en web/, con identidad, sistema de diseño, componentes
 | SP4 — Experiencias interactivas | Playground de Home y demostrador completo | Astro y motores de simulación |
 
 
-### Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
-
-Aprobada por dirección el 2026-12-07; viabilidad e implantación pendientes. GitHub es fuente única de verdad. Dirección opera desde navegador sin dependencia del equipo local. ChatGPT dirige, diseña, planifica y supervisa; Codex web implementa y valida remotamente desde Fase 1. GitHub coordina mediante documentación, código, ramas, pull requests y evidencias; no se presupone contexto conversacional compartido.
-
-```mermaid
-flowchart TD
-    U["Dirección · navegador · cualquier dispositivo"]
-    C["ChatGPT · dirección técnica, diseño y supervisión"]
-    X["Codex web · desarrollo remoto desde Fase 1"]
-    G["GitHub · fuente única de verdad · ramas, PR, maestros y evidencias"]
-    R["Entornos remotos · Astro, Starlight, TypeScript, Vitest, Playwright"]
-    A["GitHub Actions · automatización y validación"]
-    P["Preview privada y resultados · sin publicación no autorizada"]
-    L["Equipo local · backup y recurso auxiliar · WSL / Codex CLI"]
-    U <--> C
-    U <--> X
-    C <--> G
-    X <--> G
-    G --> R
-    G --> A
-    R --> P
-    A --> P
-    G -. respaldo .-> L
-    P --> U
-```
-
-Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. No activar Codex ni Prompt Inicial hasta Fase 1 autorizada. No publicar ni ampliar EXEC-004. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; reconciliación operativa detallada pendiente tras backup. Aplicar DEC-PT0-EFFICIENCY-001.
-
 ## 3. SP1 — Layout y páginas estáticas
 
 ### 3.1 Requisitos comunes
 
-Recuperar los contenidos históricos archivados el 4 de diciembre, seleccionar la información clave y redactar nuevas páginas de extensión y densidad similares a Home. No trasladar automáticamente páginas históricas. Elaborar cada página conforme a los maestros vigentes. Reutilizar sistema de diseño, cabecera, footer y componentes existentes; configurar rutas y enlaces a Starlight. Iterar contenidos y diseño mediante revisión local en escritorio y móvil. Comprobar rendimiento, SEO y accesibilidad antes de aceptar cada página.
+Recuperar los contenidos históricos archivados el 4 de diciembre, seleccionar la información clave y redactar nuevas páginas de extensión y densidad similares a Home. No trasladar automáticamente páginas históricas. Elaborar cada página conforme a los maestros vigentes. Reutilizar sistema de diseño, cabecera, footer y componentes existentes; configurar rutas y enlaces a Starlight. Iterar contenidos y diseño mediante preview privada verificada en escritorio y móvil. Comprobar rendimiento, SEO y accesibilidad antes de aceptar cada página.
 
 Antes de construir Explora, revisar la Home y extraer los elementos comunes sin alterar su apariencia aprobada: layout general, cabecera e identidad, navegación, footer y enlaces legales, componentes de composición editorial, sistema de diseño y tipografía, rutas bilingües, conexión con Starlight, metadatos y accesibilidad.
 
 Para cada página: recuperar el contenido histórico, seleccionar información clave, redactar una nueva propuesta editorial, obtener su aprobación, diseñar la composición e implementar con Codex. PT1.7 revisará las seis páginas principales en conjunto, incluyendo navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad.
 
-PT1.1 debe cerrar la Home bilingüe antes de PT1.2: PT1.1.1 infraestructura compartida y gestión de idioma, PT1.1.2 implementación de Home EN reutilizando componentes, estilos y recursos de Home ES y reconciliando el copy inglés con Home Experience, PT1.1.3 validación integral ES/EN sin regresiones en Home ES. Mantener el alcance completo de infraestructura compartida ya definido. Cada página posterior debe implementarse y aceptarse en ambos idiomas antes de iniciar la siguiente. No duplicar componentes ni inventar destinos; los destinos aún pendientes se identificarán como tales. La aceptación local no autoriza publicación.
+PT1.1 debe cerrar la Home bilingüe antes de PT1.2: PT1.1.1 infraestructura compartida y gestión de idioma, PT1.1.2 implementación de Home EN reutilizando componentes, estilos y recursos de Home ES y reconciliando el copy inglés con Home Experience, PT1.1.3 validación integral ES/EN sin regresiones en Home ES. Mantener el alcance completo de infraestructura compartida ya definido. Cada página posterior debe implementarse y aceptarse en ambos idiomas antes de iniciar la siguiente. No duplicar componentes ni inventar destinos; los destinos aún pendientes se identificarán como tales. La aceptación del paquete no autoriza publicación.
 
 ### 3.2 Explora
 
@@ -391,7 +315,7 @@ La experiencia debe facilitar la comprensión del contexto y del sistema, la con
 
 Priorizar integración y reutilización frente a reconstrucción. Consultar [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md) para localizadores y estado de los activos; el inventario estructural no acredita aceptación funcional ni verificación individual.
 
-## 7. Dirección y ejecución
+## 7. Modelo operativo, dirección y ejecución
 
 ### 7.1 Entorno y fuentes
 
@@ -401,35 +325,78 @@ Codex Cloud ejecuta en el checkout autorizado de GitHub, proyecto web/. El equip
 
 Auditoría de solo lectura y desarrollo limitado al paquete, con aislamiento efectivo, mínimo privilegio, red restringida, visibilidad Solo yo, SSH deshabilitado y credenciales gestionadas sin exposición. No equiparar instrucciones AGENTS con aislamiento efectivo. El repositorio es público: escritura remota y publicación requieren autorizaciones independientes. Technical Baseline define las comprobaciones; Acceptance Criteria define la aceptación.
 
-### 7.3 Evidencia histórica de preparación local (respaldo auxiliar)
+### Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
 
-La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verificación de sincronización remota, clon completo provisional, comprobación de equivalencia, sustitución controlada, restauración de dependencias y validación Astro, y validación final de Codex. Los únicos directorios ignorados eran web/.astro, web/dist y web/node_modules, regenerables. Detener Astro antes de git worktree move. Ante Permission denied, detener la secuencia, liberar posibles procesos con el directorio abierto y verificar el estado antes de reintentar; no usar sudo, fuerza ni eliminación. Colocar el clon sin sobrescribir destinos. Conservar respaldo hasta autorización expresa de retirada.
+Aprobada por dirección el 2026-12-07; viabilidad e implantación pendientes. GitHub es fuente única de verdad. Dirección opera desde navegador sin dependencia del equipo local. ChatGPT dirige, diseña, planifica y supervisa; Codex Cloud prepara y acredita el entorno durante PT0 y desarrolla desde Fase 1 autorizada. GitHub coordina mediante documentación, código, ramas, pull requests y evidencias; no se presupone contexto conversacional compartido.
 
-| Control de cierre PT0.5.3 | Resultado histórico |
-|---|---|
-| Clon independiente e integridad versionada | PASS; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
-| Restauración npm ci | 371 instalados, 372 auditados, 0 vulnerabilidades notificadas |
-| Compilación Astro | PASS; 14,98 s; dos páginas; Pagefind correcto |
-| Visualización Home | Confirmada por usuario; sin acta separada escritorio/móvil |
-| Lectura proyecto, estado y metadatos Git | PASS ambos perfiles mediante exec |
-| Escritura audit | Denegación comprobada directamente y archivo inexistente |
-| Escritura dev | PASS; creación y comprobación efectiva |
-| Aislamiento exterior y red | PASS dentro del alcance ensayado |
-| Limpieza final | PASS; Git limpio, 0/0 frente a upstream local |
-| Cambios remotos durante migración | Ninguno |
+```mermaid
+flowchart TD
+    U["Dirección · navegador · cualquier dispositivo"]
+    C["ChatGPT · dirección técnica, diseño y supervisión"]
+    X["Codex Cloud · preparación PT0 y desarrollo autorizado"]
+    G["GitHub · fuente única de verdad · ramas, PR, maestros y evidencias"]
+    R["Entornos remotos · Astro, Starlight, TypeScript, Vitest, Playwright"]
+    A["GitHub Actions · automatización y validación"]
+    P["Preview privada y resultados · sin publicación no autorizada"]
+    L["Equipo local · backup y recurso auxiliar · WSL / Codex CLI"]
+    U <--> C
+    U <--> X
+    C <--> G
+    X <--> G
+    G --> R
+    G --> A
+    R --> P
+    A --> P
+    G -. respaldo .-> L
+    P --> U
+```
 
-PT0.5.3 cerrado. Codex utiliza Bubblewrap integrado; no instalar otro por la mera advertencia. En exec no interactivo se rechazan solicitudes de aprobación: revisar excepciones mediante sesión interactiva humana, sin alterar políticas ni activar revisión automática. No confundir validación exec con prueba independiente de todas las capacidades interactivas.
+Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. Durante PT0 solo ejecutar preparación expresamente autorizada; reservar el Prompt Inicial y el desarrollo para Fase 1 autorizada. No publicar ni ampliar EXEC-004. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; su uso exige necesidad estricta y autorización expresa. Aplicar DEC-PT0-EFFICIENCY-001.
 
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
-### 7.4 Responsabilidades y autonomía
+### Modelo operativo integrado — el paquete autorizado como unidad de trabajo
 
-1. ChatGPT prepara la ficha del paquete, fuentes Git, dependencias, alcance, exclusiones, entregables y controles.
-2. Dirección autoriza expresamente el paquete y sus límites.
-3. GitHub fija la base consolidada y la rama autorizada; comprobar checkout y preservar cambios, nunca trabajar en main.
-4. Codex Cloud ejecuta, prueba y corrige dentro del alcance; detiene cualquier ampliación no autorizada.
-5. GitHub Actions valida independientemente la referencia candidata cuando esté autorizado; conserva evidencias reproducibles.
-6. ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos aplicables, con preview privada verificada cuando proceda; dirección acepta expresamente.
-7. Consolidar en GitHub bajo autorización independiente, verificar contenido y referencia remotos, actualizar maestros y cerrar el paquete. Publicación requiere autorización separada.
+La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de Codex ni el dispositivo desde el que se accede. Cada paquete dispone de la ficha operativa de diez campos definida en §10, con referencia Git de partida, alcance, exclusiones, fuentes, entregables, validación, aceptación y consolidación. La ficha y sus resultados se conservan en GitHub para garantizar continuidad entre sesiones y agentes.
+
+```mermaid
+flowchart TD
+    D["Dirección del proyecto<br/>Decisiones y autorizaciones"]
+    C["ChatGPT<br/>Planificación y supervisión"]
+    G["GitHub · Fuente única de verdad<br/>Maestros · paquetes · ramas · código"]
+    X["Codex Cloud<br/>Implementación · pruebas y correcciones"]
+    A["GitHub Actions<br/>Automatización · validación independiente"]
+    R["Revisión y aceptación<br/>Evidencias · preview privada"]
+    K["Consolidación en GitHub<br/>Integración autorizada y cierre"]
+    D --> C --> G
+    G --> X
+    G --> A
+    X --> R
+    A --> R
+    R --> K
+```
+
+Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El esquema representa responsabilidades y coordinación; el orden operativo y las autorizaciones se rigen por los siete pasos siguientes.
+
+| Paso | Responsable | Actividades y resultado |
+|---|---|---|
+| 1. Preparación del paquete | ChatGPT | Definir objetivos, fuentes autorizadas con referencias Git, alcance, exclusiones, restricciones, dependencias, entregables y criterios de aceptación. Preparar la ficha y el procedimiento ejecutable. |
+| 2. Autorización | Dirección | Revisar y aprobar expresamente el paquete completo y sus límites antes de ejecutar. Resolver las decisiones pendientes que condicionen su ejecución. |
+| 3. Base de trabajo | GitHub | Identificar la referencia consolidada y la rama específica autorizada; comprobar estado, fuentes y punto de partida. Nunca trabajar en main. |
+| 4. Ejecución autónoma | Codex Cloud | Implementar, ejecutar pruebas, corregir defectos y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
+| 5. Validación independiente | GitHub Actions | Ejecutar controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
+| 6. Revisión | ChatGPT y dirección | Contrastar resultados técnicos, funcionales, visuales, editoriales y científicos según el paquete; revisar evidencias y preview privada cuando corresponda. Resolver defectos y obtener aceptación expresa antes del cierre. |
+| 7. Consolidación autorizada | GitHub | Integrar los cambios aceptados bajo autorización, verificar la referencia y el contenido remoto, actualizar maestros, registrar evidencias y cerrar el paquete. |
+
+La dirección interviene en decisiones, autorizaciones y aceptación de resultados, no en la ejecución de comandos intermedios. Supervisar por hitos, no por comandos. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Las correcciones permanecen dentro del paquete autorizado; cualquier ampliación requiere nueva autorización. Las autorizaciones de implementación, commit/push/integración y publicación son independientes. La aceptación de un paquete no autoriza automáticamente el siguiente ni la publicación.
+
+Este ciclo es normativo como arquitectura objetivo bajo DEC-PT0-CLOUD-001; su operatividad efectiva sigue pendiente de validación en PT0. No constituye autorización de Fase 1.
+
+Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
+
+Los cuatro subproyectos deben poder ejecutarse con el equipo local apagado; WSL/CLI quedan como respaldo y recurso auxiliar.
+
+### 7.3 Límites de autonomía
 
 La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependencias o alcance sin autorización. Consultar Codex Workflow para el procedimiento y Work Packages para las dependencias y fichas. La rama de integración es strategy/tgcv-web-master; crear ramas de alcance reducido únicamente cuando estén autorizadas.
 
@@ -476,7 +443,7 @@ Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico f
 | Documento | Finalidad |
 | --- | --- |
 | Development Master Plan | Alcance, fases, dependencias y hoja de ruta |
-| Codex Workflow | Método de trabajo local y GitHub |
+| Codex Workflow | Ciclo de siete pasos, Codex Cloud y GitHub Actions |
 | Authorized Source Map | Fuentes autorizadas por contenido y activo |
 | Work Packages | Tareas ejecutables y estado |
 | Acceptance Criteria | Condiciones técnicas, editoriales, visuales y científicas |
@@ -510,7 +477,7 @@ La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquete
 4. Cerrar el Plan Maestro de Desarrollo e Integración Web.
 5. Definir y versionar los paquetes de trabajo.
 6. Preparar los AGENTS.md y el flujo de trabajo.
-7. Sincronizar el repositorio local.
+7. Verificar checkout Cloud, referencia Git autorizada y preservación de cambios pendientes.
 8. Acreditar capacidades de auditoría y desarrollo limitado en Codex Cloud.
 9. Ejecutar el prompt inicial de diagnóstico.
 10. Revisar el diagnóstico y autorizar PT1.1.
@@ -519,7 +486,30 @@ La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a
 
 ## 12. Base de desarrollo
 
-Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno Codex Cloud y revisión mediante preview privada verificada. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
+Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno objetivo Codex Cloud y revisión mediante preview privada pendiente de acreditación. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
+
+## Anexo A. Antecedentes de preparación técnica y documental
+
+Los registros siguientes conservan resultados y decisiones de preparación histórica; los procedimientos vigentes se rigen por §7 y Technical Baseline. No constituyen instrucciones de ejecución local ordinaria.
+
+### Antecedente PT0.5.3 — Evidencia histórica de preparación local (respaldo auxiliar)
+
+La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verificación de sincronización remota, clon completo provisional, comprobación de equivalencia, sustitución controlada, restauración de dependencias y validación Astro, y validación final de Codex. Los únicos directorios ignorados eran web/.astro, web/dist y web/node_modules, regenerables. Detener Astro antes de git worktree move. Ante Permission denied, detener la secuencia, liberar posibles procesos con el directorio abierto y verificar el estado antes de reintentar; no usar sudo, fuerza ni eliminación. Colocar el clon sin sobrescribir destinos. Conservar respaldo hasta autorización expresa de retirada.
+
+| Control de cierre PT0.5.3 | Resultado histórico |
+|---|---|
+| Clon independiente e integridad versionada | PASS; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| Restauración npm ci | 371 instalados, 372 auditados, 0 vulnerabilidades notificadas |
+| Compilación Astro | PASS; 14,98 s; dos páginas; Pagefind correcto |
+| Visualización Home | Confirmada por usuario; sin acta separada escritorio/móvil |
+| Lectura proyecto, estado y metadatos Git | PASS ambos perfiles mediante exec |
+| Escritura audit | Denegación comprobada directamente y archivo inexistente |
+| Escritura dev | PASS; creación y comprobación efectiva |
+| Aislamiento exterior y red | PASS dentro del alcance ensayado |
+| Limpieza final | PASS; Git limpio, 0/0 frente a upstream local |
+| Cambios remotos durante migración | Ninguno |
+
+PT0.5.3 cerrado. Codex utiliza Bubblewrap integrado; no instalar otro por la mera advertencia. En exec no interactivo se rechazan solicitudes de aprobación: revisar excepciones mediante sesión interactiva humana, sin alterar políticas ni activar revisión automática. No confundir validación exec con prueba independiente de todas las capacidades interactivas.
 
 ### PT0.5 — Entorno de ejecución, comandos y controles técnicos
 
@@ -615,6 +605,6 @@ Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expres
 Consultar Technical Baseline y Development Progress para selección aprobada, instalación local y configuración pendiente; no asumir scripts disponibles ni iniciar Codex por este avance.
 
 
-## Estado de consolidación PT0.5.5 — 2026-12-06
+### Estado histórico de consolidación PT0.5.5 — 2026-12-06
 
 PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
