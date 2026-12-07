@@ -1,5 +1,19 @@
 # TGCV — Inventario de fuentes y activos
 
+## Índice
+
+- [1. Base web auditada](#1-base-web-auditada)
+- [2. Archivo histórico](#2-archivo-histórico)
+- [3. Proyecto Astro](#3-proyecto-astro)
+- [4. Referencias de la auditoría transversal PT0.2](#4-referencias-de-la-auditoría-transversal-pt02)
+- [5. SP1 — Componentes reutilizables](#5-sp1--componentes-reutilizables)
+- [6. SP2 — Contenidos detallados](#6-sp2--contenidos-detallados)
+- [7. SP3 — Evidencias científicas](#7-sp3--evidencias-científicas)
+- [8. SP4 — Playground y demostrador](#8-sp4--playground-y-demostrador)
+- [9. Gobernanza, contribución y licencias](#9-gobernanza-contribución-y-licencias)
+- [10. Reutilización prevista](#10-reutilización-prevista)
+- [11. Inventario auxiliar de ubicaciones locales](#11-inventario-auxiliar-de-ubicaciones-locales)
+
 Identificar los activos existentes, sus referencias y posibilidades de reutilización, sin confundir inventario con autorización.
 
 ## 1. Base web auditada
@@ -11,7 +25,9 @@ Repositorio jcarmonabastida-pixel/TGCV, rama strategy/tgcv-web-master, commit ff
 - 06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md
 - 06_WEB/TGCV_WEB_HOME_COPY_v0.1.md
 
-### Aplicación al modelo operativo
+### 1.1 Aplicación al modelo operativo
+
+<a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
