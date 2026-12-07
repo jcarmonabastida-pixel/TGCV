@@ -1,5 +1,12 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## Reconciliación operativa cloud-first — 2026-12-07
+
+DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+
+GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
+
+
 ## 1. Regla de autoridad
 
 GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. El mapa recoge el inventario y la verificación parcial realizados en F0; la verificación individual completa permanece pendiente.
