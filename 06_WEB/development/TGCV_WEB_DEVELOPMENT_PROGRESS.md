@@ -1,13 +1,6 @@
 # TGCV — Seguimiento de desarrollo
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
-
-## Estado documental registrado el 2026-12-07
-
-DEC-PT0-CLOUD-001: dirección autoriza reconciliar maestros y persistir modelo integrado. Trece documentos previos actualizados y recuperados íntegramente; referencias: Decision Register 8f9cf836, Master Plan eccd8f28, Workflow 53f54579 (incluye reglas AGENTS de referencia), Initial Prompt 6186a4a9, Technical Baseline 8aba181a, Authorized Source Map a6e540c82, Local Sources Guide e5e5e2a9, Source Inventory 7745fb7b, Work Packages d5118e1c, Acceptance Criteria 21450c03, Evidence Register 23ccd6ea, AGENTS raíz ab0fd9b8, web/AGENTS 327c8328. Este registro completa la unidad de 14 documentos tras verificación remota. El registro conserva los hechos históricos de preparación local; no acredita equivalencia técnica remota.
-
-Modelo: paquete autorizado como unidad; ChatGPT especifica, dirección autoriza, GitHub fija base y rama, Codex Cloud ejecuta dentro del alcance, Actions valida independientemente cuando autorizado, ChatGPT/dirección revisan, consolidación Git autorizada y maestros verificados cierran. WSL/CLI auxiliares. GitHub público verificado; no modificar visibilidad ni crear destinos sin aprobación. Entorno TGCV guardado según dirección, habilidad de inicio configurada, script instalación pendiente; main aún mostrado y rama efectiva no verificada. PT0 permite preparación Cloud específicamente autorizada, no Initial Prompt ni F1. Siguiente hito: comprobar rama, permisos efectivos, versiones y viabilidad remota; autorización agrupada de instalación/validación y traslado seguro de suite a11y/evidencias. I01–I03 suspendidos hasta traslado; I04 preservado, aceptación empírica pendiente. No ampliar EXEC-004, no commits técnicos ni publicación. No se ejecutaron pruebas, instalaciones ni traslados en esta reconciliación.
-
+Seguimiento del estado vigente, siguiente hito autorizado y registro cronológico de ejecución.
 
 ## Punto de control vigente — 2026-12-07
 
@@ -26,6 +19,17 @@ Este bloque orienta la continuidad; no sustituye las actas históricas ni los do
 - Pendientes técnicos: fuentes externas selectivas y verificación individual canónica, validación interactiva, scripts Astro de segundo plano, validación visual y accesibilidad completas. Preservar clon independiente y respaldo, siete opcionales y lockfile. No ejecutar Initial Prompt hasta cierre CD1, validación del perfil y autorización expresa.
 - PT0.5.5 cerrado 8/8 (100 %), consolidación técnica 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900 y reconciliación documental verificadas. PT0.5 alcanza 5/8 (62,5 %). PT0.5.6 — Validación visual y accesibilidad: desglose y planteamiento aprobados, PT0.5.6.1 a .6 cerrados (6/8, 75 %); siguiente PT0.5.6.7 pendiente de autorización. No iniciar otros paquetes, ejecutar Initial Prompt, publicar ni trabajar en main. Sincronización local del cierre PT0.5.5 verificada en df83cabd2; nuevas actualizaciones documentales requieren sincronización posterior.
 - Las entradas siguientes son cronológicas: sus porcentajes, pendientes y próximos pasos describen el momento de registro; prevalecen las rectificaciones posteriores y este punto de control, subordinado a decisiones aprobadas.
+
+
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
+## Antecedente de consolidación documental registrado el 2026-12-07
+
+DEC-PT0-CLOUD-001: dirección autoriza reconciliar maestros y persistir modelo integrado. Trece documentos previos actualizados y recuperados íntegramente; referencias: Decision Register 8f9cf836, Master Plan eccd8f28, Workflow 53f54579 (incluye reglas AGENTS de referencia), Initial Prompt 6186a4a9, Technical Baseline 8aba181a, Authorized Source Map a6e540c82, Local Sources Guide e5e5e2a9, Source Inventory 7745fb7b, Work Packages d5118e1c, Acceptance Criteria 21450c03, Evidence Register 23ccd6ea, AGENTS raíz ab0fd9b8, web/AGENTS 327c8328. Este registro completa la unidad de 14 documentos tras verificación remota. El registro conserva los hechos históricos de preparación local; no acredita equivalencia técnica remota.
+
+Modelo: paquete autorizado como unidad; ChatGPT especifica, dirección autoriza, GitHub fija base y rama, Codex Cloud ejecuta dentro del alcance, Actions valida independientemente cuando autorizado, ChatGPT/dirección revisan, consolidación Git autorizada y maestros verificados cierran. WSL/CLI auxiliares. GitHub público verificado; no modificar visibilidad ni crear destinos sin aprobación. Entorno TGCV guardado según dirección, habilidad de inicio configurada, script instalación pendiente; main aún mostrado y rama efectiva no verificada. PT0 permite preparación Cloud específicamente autorizada, no Initial Prompt ni F1. Siguiente hito: comprobar rama, permisos efectivos, versiones y viabilidad remota; autorización agrupada de instalación/validación y traslado seguro de suite a11y/evidencias. I01–I03 suspendidos hasta traslado; I04 preservado, aceptación empírica pendiente. No ampliar EXEC-004, no commits técnicos ni publicación. No se ejecutaron pruebas, instalaciones ni traslados en esta reconciliación.
+
+
 
 ## Estado histórico de preparación F0
 
