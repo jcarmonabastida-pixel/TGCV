@@ -8,15 +8,15 @@ The website combines public-facing research communication, structured learning c
 
 Repository-level AGENTS.md instructions also apply.
 
-### Web operating model — DEC-PT0-CLOUD-001
+### Web operating model
 
-For TGCV Web, use the authorized Cloud-first operating model. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
+For TGCV Web, use the authorized Cloud-first operating model. WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. Check the current Work Packages and Development Progress before starting. Respect the active authorization and all prerequisite gates. Never exceed the authorized scope; obtain explicit project-owner approval for any expansion.
 
 Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud implements and validates within scope; GitHub Actions provides authorized independent validation; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
 
 Verify effective remote isolation, read-only audit versus scoped development, least privilege and restricted network before real work. Instructions alone are not enforcement. Use private environment visibility, managed credentials without exposure, and verified private previews only. No automatic permission expansion, public previews or deployments. The repository is public; every push may expose content. Restricted material requires separately authorized remote storage. Local source paths are auxiliary inventory, not cloud access grants. Transfer only selected authorized verified copies; preserve originals and provenance. Do not create repositories or change visibility without approval.
 
-For web work use the authorized checkout and integration reference strategy/tgcv-web-master; verify branch, status and upstream before operating, preserve unrelated changes and use a dedicated package branch for development. Do not create worktrees unless explicitly requested. Use Node 22.23.5 and npm 10.9.9, the existing lockfile and approved validation commands. Verify compatible browsers, server lifecycle, evidence recovery and private preview before acceptance. Missing accessibility tests are not a pass. Do not install or update project dependencies without authorization. No active processes at PT0 completion. See Technical Baseline and Codex Workflow for current gates.
+For web work use the authorized checkout and integration reference strategy/tgcv-web-master; verify branch, status and upstream before operating, preserve unrelated changes and use a dedicated package branch for development. Do not create worktrees unless explicitly requested. Use the Node and npm versions approved in Technical Baseline, the existing lockfile and approved validation commands. Verify compatible browsers, server lifecycle, evidence recovery and private preview before acceptance. Missing accessibility tests are not a pass. Do not install or update project dependencies without authorization. Stop temporary processes when the authorized activity ends. See Technical Baseline and Codex Workflow for current gates.
 
 ## 2. Authoritative web documentation
 
@@ -48,25 +48,9 @@ Maintain one Astro project.
 
 Do not replace the existing project with a new template.
 
-### Exceptional auxiliary sources
+### Source access
 
-The following is an auxiliary recovery inventory, not a Cloud access grant or ordinary execution prerequisite. Use the local source configuration guide and authorized source map to locate specific assets; never synchronize entire historical repositories indiscriminately.
-
-| Relative location | Audit | Development | Purpose |
-|---|---|---|---|
-| TGCV-web/ | Read | Read/write | Active web project |
-| TGCV/ | Read | Read | Historical repository and research |
-| Downloads/ | Selective read | Selective read | SP3/SP4 datasets, artifacts and distributions |
-| RUST/dataset/ | Read | Read | SP3 Rust datasets |
-| SWIM/ | Read | Read | SP3 simulation and source code |
-| TGCV-CANVAS-EVAL/ | Read | Read | SP3/SP4 candidate evaluation |
-| TGCV-FullChain-demo-20261019/ | Read | Read | Historical Full Chain |
-| TGCV-learning-preview-20261201/ | Read | Read | SP2 learning preview |
-| stratus-tgcv-trial/ | Optional read | Optional read | SP1/PT0.5 technical reference |
-| SSH and GitHub credentials | Denied | Denied | Outside agent access |
-| Other personal directories | Denied | Denied | Out of scope |
-
-Initial profiles authorize only the web project, minimal system reads and NVM, not external sources. Add external sources selectively in read-only mode only after authorization and renewed isolation checks. Never write to historical repositories, datasets or canonical editorial sources. Stratus is an optional technical reference for Astro structure, Vitest, ESLint, validation, editorial configuration and documentation, not a normative source. Do not import its template, dependencies, design system, LICENSE or CONTRIBUTING.md automatically or treat them as TGCV governance.
+Use the Authorized Source Map and Source Inventory for remote sources. Consult the Local Sources Configuration Guide only for strictly necessary, explicitly authorized recovery. Transfer selected verified copies; do not mount personal directories or credentials, grant broad filesystem access, or modify historical repositories, datasets or canonical editorial sources. Evaluate optional technical references without importing their templates, dependencies, licenses or governance automatically.
 
 ## 4. Design system
 
@@ -121,7 +105,7 @@ Support Spanish and English.
 - Preserve terminology consistently.
 - Maintain equivalent navigation and page relationships.
 - Set appropriate language metadata.
-- Complete and obtain acceptance of PT1.1.1 shared bilingual infrastructure, PT1.1.2 English Home and PT1.1.3 integrated ES/EN validation before starting PT1.2. Preserve the approved Spanish Home, reuse components and styles, reconcile English copy with current Home Experience, and verify both language routes, language switching, responsive layout, accessibility and absence of regressions. Implement and obtain acceptance of each subsequent page in both languages before starting the next. Do not invent unavailable destinations or treat local acceptance as publication authorization.
+- Follow the approved bilingual sequencing in Work Packages. Preserve approved pages, reuse components and styles, and verify both language routes, language switching, responsive layout, accessibility and regression equivalence before acceptance. Do not invent unavailable destinations. Acceptance does not authorize publication.
 
 Do not expose internal research identifiers unnecessarily in public-facing content.
 
@@ -301,13 +285,13 @@ Avoid introducing unnecessary frameworks or duplicated utilities.
 
 Use npm as the package manager and npm ci for reproducible installations. Keep package-lock.json under version control. Preserve existing dependencies unless a technical justification supports a change. Obtain prior authorization for every new dependency and version update, including Astro and Starlight. Respect npm's optional dependency resolution. Use npm audit for security assessment; do not apply automatic fixes without authorization. Never manually modify node_modules. Limit global dependencies to environment tools. Maintain the validated Node and npm baseline.
 
-Codex may inspect dependencies, analyze incompatibilities, perform authorized reproducible installations and propose improvements. Do not independently run npm update, npm audit fix, npm audit fix --force, npm prune, install new dependencies or change dependency versions. Package authorization does not grant additional network access. Retain the seven optional WASM-related packages documented in Technical Baseline 7.4.2; do not remove them solely because npm reports extraneous. Preserve the lockfile. The exact cause of the classification remains unproven.
+Codex may inspect dependencies, analyze incompatibilities, perform authorized reproducible installations and propose improvements. Do not independently run npm update, npm audit fix, npm audit fix --force, npm prune, install new dependencies or change dependency versions. Package authorization does not grant additional network access. Follow the approved optional-dependency policy in Technical Baseline; do not remove packages solely because npm reports them as extraneous. Preserve the lockfile.
 
 Preserve deterministic behavior where required by demonstrator contracts.
 
 Keep implementation, configuration and content appropriately separated.
 
-### Codex security profiles
+### Execution permissions
 
 Use verified Cloud read-only audit and package-scoped development capabilities. Verify effective restrictions before execution; do not expand permissions automatically. Local CLI profiles and TOML are historical recovery references only, usable solely when strictly necessary and explicitly authorized. Preserve registered backups and supervise Git consolidation separately.
 
@@ -315,7 +299,7 @@ Use verified Cloud read-only audit and package-scoped development capabilities. 
 
 Use the existing Astro project in Codex Cloud. Verify server readiness, HTTP response, lifecycle and port release; use only verified private previews and never expose public ports. Stop processes at PT0 completion. Historical WSL background-server commands are exceptional recovery references, not ordinary instructions.
 
-Implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json only within a subsequently authorized technical work package to encapsulate this procedure. CD1 documentary consolidation does not authorize script implementation. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Apply the dependency policy in section 12.
+Use only server-management scripts present in the authorized checkout and approved in Technical Baseline. Adding or changing scripts requires an authorized work package. Preserve the approved development, build and preview commands.
 
 ### Official Astro documentation
 
@@ -348,7 +332,7 @@ Review the complete change set and resolve failures or report them for explicit 
 
 Unit tests and successful compilation do not replace browser-based functional validation, accessibility checks or visual acceptance.
 
-Use `npm run test:e2e` for functional browser tests in `tests/e2e/` and `npm run test:a11y` for accessibility tests in `tests/a11y/`. Keep these separate from Vitest and the integrated validate command. Use the shared Playwright configuration: Chromium, Firefox and WebKit across desktop 1440×900, tablet 768×1024 and mobile 390×844 CSS pixels; headless, one worker, zero retries, independent production preview on loopback port 4322, no server reuse. Keep generated reports and failure artifacts out of Git. Do not bypass missing tests or failures. WCAG 2.2 AA is the accessibility objective; automated checks do not certify conformance. Defer permanent visual baselines to PT0.6.
+Use `npm run test:e2e` for functional browser tests in `tests/e2e/` and `npm run test:a11y` for accessibility tests in `tests/a11y/`. Keep these separate from Vitest and the integrated validate command. Use the shared Playwright configuration: Chromium, Firefox and WebKit across desktop 1440×900, tablet 768×1024 and mobile 390×844 CSS pixels; headless, one worker, zero retries, independent production preview on loopback port 4322, no server reuse. Keep generated reports and failure artifacts out of Git. Do not bypass missing tests or failures. WCAG 2.2 AA is the accessibility objective; automated checks do not certify conformance. Use approved visual baselines and their acceptance criteria when available; do not invent or silently regenerate them.
 
 Review desktop, tablet and mobile layouts where applicable.
 
@@ -374,4 +358,4 @@ The web integration branch is strategy/tgcv-web-master. Use approved subproject 
 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
-Request review before closing a package when visual, editorial, scientific or strategic acceptance is required.
+Obtain explicit project-owner acceptance before closing every package, including applicable technical, visual, editorial, scientific and strategic review.
