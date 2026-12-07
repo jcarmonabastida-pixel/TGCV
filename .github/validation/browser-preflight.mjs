@@ -10,7 +10,17 @@ fs.mkdirSync(out, { recursive: true });
 const results = {};
 const installed = new Set(fs.readFileSync(process.argv[4], 'utf8').split('\n').filter(line=>/^(chromium|firefox|webkit)\tPASS$/.test(line)).map(line=>line.split('\t')[0]));
 let serverFailure = null;
-const html = '<!doctype html><html lang="en"><head><title>Synthetic</title></head><body><main><h1>Test</h1><button></button></main></body></html>';
+const classifyLaunch = error => {
+  const message = String(error?.message ?? '');
+  if (/apparmor/i.test(message)) return 'chromium_apparmor';
+  if (/no usable sandbox|sandbox.*(?:failed|denied)|namespace.*(?:failed|denied|not permitted)/i.test(message)) return 'chromium_sandbox_restriction';
+  if (/permission denied|operation not permitted/i.test(message)) return 'chromium_permission_denied';
+  if (/executable.*(?:missing|exist)|ENOENT/i.test(message)) return 'chromium_executable_missing';
+  if (/shared librar|error while loading/i.test(message)) return 'chromium_library_missing';
+  if (/timeout/i.test(message)) return 'chromium_launch_timeout';
+  return 'chromium_launch_unknown';
+};
+const html = '<!doctype html><html lang="en"><head><title>Synthetic</title></head><body><main><h1>Test</h1><button type="button" style="width:80px;height:32px"></button></main></body></html>';
 const server = createServer((req,res)=>{
   res.writeHead(req.url==='/'?200:404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
   res.end(req.url==='/'?html:'Not found');
@@ -60,11 +70,18 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         result.capture='PASS';
       } catch { result.capture='FAIL'; }
       try {
-        const audit=await new AxeBuilder({page}).analyze();
-        result.axe=audit.violations.some(v=>v.id==='button-name')?'PASS':'FAIL';
-      } catch { result.axe='FAIL'; }
+        const button=page.locator('button');
+        if(await button.count()!==1 || !await button.isVisible() ||
+          !await button.evaluate(el=>el.tagName==='BUTTON' && !el.textContent.trim() && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby') && !el.hasAttribute('title'))) {
+          result.axe='FAIL'; result.reason='axe_fixture_invalid';
+        } else {
+          const audit=await new AxeBuilder({page}).analyze();
+          result.axe=audit.violations.some(v=>v.id==='button-name' && v.nodes.some(n=>n.target.includes('button')))?'PASS':'FAIL';
+          if(result.axe==='FAIL') result.reason='axe_violation_missing';
+        }
+      } catch { result.axe='FAIL'; result.reason='axe_execution_failed'; }
     }
-  } catch { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason='launch_failed';} else {result.reason='session_failed';if(result.dom==='BLOCKED')result.dom='FAIL';} }
+  } catch (error) { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason=name==='chromium'?classifyLaunch(error):'launch_failed';} else {result.reason='session_failed';if(result.dom==='BLOCKED')result.dom='FAIL';} }
   finally {
     if(browser) {
       try { await browser.close(); result.close='PASS'; }
