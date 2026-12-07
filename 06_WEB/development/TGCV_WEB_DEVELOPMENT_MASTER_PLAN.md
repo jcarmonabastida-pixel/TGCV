@@ -343,8 +343,8 @@ flowchart TD
     C["ChatGPT · dirección técnica, diseño y supervisión"]
     X["Codex Cloud · preparación PT0 y desarrollo autorizado"]
     G["GitHub · fuente única de verdad · ramas, PR, maestros y evidencias"]
-    R["Entornos remotos · Astro, Starlight, TypeScript, Vitest, Playwright"]
-    A["GitHub Actions · automatización y validación"]
+    R["Entorno Codex · Astro, Starlight, TypeScript, Vitest"]
+    A["GitHub Actions · Playwright, axe-core y validación independiente"]
     P["Preview privada y resultados · sin publicación no autorizada"]
     L["Equipo local · backup y recurso auxiliar · WSL / Codex CLI"]
     U <--> C
@@ -379,26 +379,24 @@ La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de 
 
 ```mermaid
 flowchart TD
-    D["Dirección + ChatGPT<br/>Diseño · planificación · autorización"]
-    G["GitHub · Fuente única de verdad<br/>Paquete · fuentes · rama · SHA"]
-    subgraph X["Codex Cloud · ejecución autónoma"]
-        I["Inicio explícito y verificación del entorno"]
-        M["Implementar"]
-        T["Ejecutar pruebas"]
-        N["Diagnosticar"]
-        F["Corregir dentro del alcance"]
-        E["Resultados y evidencias"]
-        I --> M --> T --> N --> F --> T
-        T -->|Controles satisfechos| E
-    end
-    A["GitHub Actions<br/>Validación independiente cuando proceda"]
-    R["Dirección + ChatGPT<br/>Revisión y aceptación"]
-    K["GitHub<br/>Consolidación autorizada y cierre"]
-    D --> G --> I
-    E --> A --> R
-    E --> R
+    D["Dirección + ChatGPT · diseño y autorización"]
+    G["GitHub · paquete, fuentes, rama y SHA"]
+    X["Codex Cloud · implementación, calidad técnica y pruebas unitarias"]
+    A["GitHub Actions · E2E, responsive, accesibilidad y pruebas visuales"]
+    E["Evidencias · diagnóstico y corrección"]
+    R["Dirección + ChatGPT · revisión y aceptación"]
+    K["GitHub · consolidación autorizada"]
+    D --> G
+    G --> X
+    X -->|Candidato autorizado| A
+    X --> E
+    A --> E
+    E -->|Defectos dentro del alcance| X
+    E -->|Controles satisfechos| R
     R --> K
 ```
+
+La distribución aprobada prioriza Codex Cloud para implementación, calidad técnica, pruebas unitarias, diagnóstico y corrección; GitHub Actions para ejecución reproducible de navegadores, E2E, responsive, accesibilidad y capturas. Los resultados de Actions alimentan el ciclo de corrección de Codex mediante evidencias y referencias autorizadas; no se presupone acceso automático a ellas ni autorización automática de nuevas ejecuciones. La matriz objetivo conserva tres motores por tres dimensiones. El piloto Chromium Cloud del 2026-12-07 se cerró como diagnóstico no satisfactorio (2 PASS, 2 FAIL, 2 BLOCKED); no se relaja el sandbox. Un entorno de navegador compatible con Codex queda como alternativa complementaria por estudiar. Actions tiene viabilidad documental favorable, pendiente de acreditación empírica. Véase [resultado del piloto](cloud/PT0_CLOUD_BROWSER_PILOT_RESULT_2026-12-07.md). La custodia de evidencias debe considerar que el repositorio es público.
 
 Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El esquema representa responsabilidades y coordinación; el orden operativo y las autorizaciones se rigen por los siete pasos siguientes.
 
@@ -407,8 +405,8 @@ Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El es
 | 1. Preparación del paquete | ChatGPT | Definir objetivos, fuentes autorizadas con referencias Git, alcance, exclusiones, restricciones, dependencias, entregables y criterios de aceptación. Preparar la ficha y el procedimiento ejecutable. |
 | 2. Autorización | Dirección | Revisar y aprobar expresamente el paquete completo y sus límites antes de ejecutar. Resolver las decisiones pendientes que condicionen su ejecución. |
 | 3. Base de trabajo | GitHub | Identificar la referencia consolidada y la rama específica autorizada; comprobar estado, fuentes y punto de partida. Nunca trabajar en main. |
-| 4. Ejecución autónoma | Codex Cloud | Iniciar explícitamente con la ficha, verificar el entorno, implementar, ejecutar pruebas, diagnosticar y corregir defectos iterativamente y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
-| 5. Validación independiente | GitHub Actions | Ejecutar controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
+| 4. Ejecución autónoma | Codex Cloud | Iniciar explícitamente con la ficha, verificar el entorno, implementar, ejecutar controles técnicos y unitarios, analizar evidencias de navegador y corregir defectos iterativamente y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
+| 5. Validación independiente | GitHub Actions | Ejecutar pruebas de navegador y otros controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
 | 6. Revisión | ChatGPT y dirección | Contrastar resultados técnicos, funcionales, visuales, editoriales y científicos según el paquete; revisar evidencias y preview privada cuando corresponda. Resolver defectos y obtener aceptación expresa antes del cierre. |
 | 7. Consolidación autorizada | GitHub | Integrar los cambios aceptados bajo autorización, verificar la referencia y el contenido remoto, actualizar maestros, registrar evidencias y cerrar el paquete. |
 
@@ -419,9 +417,9 @@ Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El es
 | Web y componentes Astro | Implementación, integración y corrección de código. |
 | Playground | Desarrollo de componentes interactivos, lógica y experimentación. |
 | Demostrador completo | Implementación de la cadena integrada, cálculos, visualizaciones y pruebas. |
-| Pruebas funcionales | Automatizar navegación, enlaces, menús e interacciones. |
-| Accesibilidad | Ejecutar Playwright y axe-core, diagnosticar, corregir y repetir pruebas; reducir la transferencia manual de capturas y resultados. |
-| Pruebas visuales | Capturas automatizadas, detección de desbordamientos y comprobaciones responsive. |
+| Pruebas funcionales | Diseñar y corregir pruebas de navegación, enlaces, menús e interacciones; ejecución de navegador prioritaria en Actions. |
+| Accesibilidad | Preparar Playwright y axe-core, analizar evidencias de Actions, diagnosticar y corregir; reducir la transferencia manual de capturas y resultados. |
+| Pruebas visuales | Capturas automatizadas en Actions, diagnóstico de desbordamientos y comprobaciones responsive. |
 | Calidad técnica | Tipado, lint, formato, pruebas unitarias, compilación y regresión. |
 | Evidencias | Generar informes reproducibles para revisión y aceptación. |
 
