@@ -2,6 +2,8 @@
 
 ## Punto de control vigente — 2026-12-07
 
+**Directriz operativa vigente desde 2026-12-07:** [DEC-PT0-EFFICIENCY-001](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#dec-pt0-efficiency-001--eficiencia-operativa-de-la-fase-preparatoria-2026-12-07), commit be8557908ffa2fac3102beed72a3340dfaa17221. Reservar Codex para Fase 1; ejecución directa GitHub preferente, WSL solo imprescindible, automatización y agrupación por bloques, supervisión por hitos, sin microgestión ni ampliación de autorizaciones. Aplicar inmediatamente: consolidación documental I04 y agrupación I01–I03/validaciones EXEC-004. No iniciar nuevos paquetes de preparación por esta directriz.
+
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
 - Checkpoint vigente: PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
