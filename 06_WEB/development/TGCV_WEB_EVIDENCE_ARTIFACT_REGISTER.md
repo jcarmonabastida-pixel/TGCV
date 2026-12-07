@@ -2,7 +2,7 @@
 
 ## Estado vigente de validación funcional — 2026-12-07
 
-PT0.5.6.7 — Paso 4 CERRADO (2026-12-07): implementación autorizada, validación estática y descubrimiento PASS, 4.7 cerrado 4/4; paso 4 7/7; PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Consolidación 4.7.3 verificada 6/6; comparación directa GitHub 1a75c578ce798894cd099b0b872e40782d7f5e5e..f63c17c4eef7d5976624074441a765efc2dc6458: seis commits, seis maestros exclusivamente, 52 inserciones/4 eliminaciones. Dos altas a11y locales sin commit; 467 casos descubiertos, siete manifiestos/38 entradas según auditoría local comunicada. Siguiente paso 5, pendiente autorización expresa: sincronización segura de documentación preservando altas y huellas, preflight PF01–PF10, piloto A01 Chromium escritorio y evaluación antes de matriz completa. No ejecución de pruebas de accesibilidad todavía, instalación, commit/push técnico, merge a main, publicación, conformidad WCAG ni aceptación visual. La sincronización local del acta de cierre queda pendiente del preflight siguiente.
+PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); cierre documental de 5.4 e INC-T-PT0.5.6.7-001 sujeto a verificación de los seis maestros. Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
 
 Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
 
@@ -138,3 +138,23 @@ Auditoría U04 verificó conjuntamente seis anclajes y 34 entradas; U08 añadió
 ### PT0.5.6.7 — Acta de cierre del paso 4 (4.7.4)
 
 PT0.5.6.7 — Paso 4 CERRADO (2026-12-07): implementación autorizada, validación estática y descubrimiento PASS, 4.7 cerrado 4/4; paso 4 7/7; PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Consolidación 4.7.3 verificada 6/6; comparación directa GitHub 1a75c578ce798894cd099b0b872e40782d7f5e5e..f63c17c4eef7d5976624074441a765efc2dc6458: seis commits, seis maestros exclusivamente, 52 inserciones/4 eliminaciones. Dos altas a11y locales sin commit; 467 casos descubiertos, siete manifiestos/38 entradas según auditoría local comunicada. Siguiente paso 5, pendiente autorización expresa: sincronización segura de documentación preservando altas y huellas, preflight PF01–PF10, piloto A01 Chromium escritorio y evaluación antes de matriz completa. No ejecución de pruebas de accesibilidad todavía, instalación, commit/push técnico, merge a main, publicación, conformidad WCAG ni aceptación visual. La sincronización local del acta de cierre queda pendiente del preflight siguiente.
+
+### PT0.5.6.7 — Evaluación del piloto y resolución técnica (2026-12-07)
+
+PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); cierre documental de 5.4 e INC-T-PT0.5.6.7-001 sujeto a verificación de los seis maestros. Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
+
+Piloto A01 chromium-desktop intento 2 PASS, arranque integrado 142,4 s, HTTP 200, caso 3,578 s, total 156 s, exit 0, cero retries, dos análisis axe 4.14.1. Timeout 120 s insuficiente, 300 s validado; causa subyacente no demostrada. E01–E08 PASS tras corregir aserción de unicidad y verificar independientemente E07 (6/6). 64 reglas normativas únicas/65 entradas (22 passes, 0 violations, 1 incomplete, 42 inapplicable), 27 buenas prácticas (14/0/0/13); 91/91 habilitadas, cero solapamiento o inesperadas; nueve ausentes deshabilitadas por defecto (seis normativas, tres buenas prácticas). aria-prohibited-attr aparece en dos categorías; conservar categorías y contar IDs únicos. HA01 .header__languages y HA02 span[lang="en"] INC-P, revisión normativa pendiente paso 6; no modificar Home antes de autorización. Evidencia local comunicada por dirección, no acceso directo a bytes. 14 manifiestos/95 entradas acumuladas, no auditoría conjunta final.
+
+Raíz /home/pedri/TGCV-evidence/PT0.5.6.7. Nuevos manifiestos (ruta | entradas | SHA256):
+
+| Ruta | Entradas | SHA256 |
+| --- | ---: | --- |
+| preflight/execution-DmUfoP2y | 4 | 06ae47ec222bbdb1fee2dc0143b80042d8cae032c7c269ed208475d6caa8b37d |
+| pilot/A01-chromium-desktop-YmfupJW0 | 11 | 50f8cd5d41f7a14c27b0d1c8a0a3a548dca3f263ebd359a6a4de03b18cc69986 |
+| incidents/webserver-timeout-cyPoP5YD | 6 | 587dbe188a5ea46a136d2d7dbcdbe3be408fa3be926d299ff78c701317d98c8a |
+| incidents/preview-latency-5UWz6LBX | 6 | ffe6650187b662ff1ca22f31acc734416dc8b285fff4daed9386a52117e71b77 |
+| incidents/timeout-correction-Jf3Uv4x4 | 8 | 3ab411beb77478613dc64da5316a478b198086f26c2e6ed082415a3ddb8f695b |
+| pilot/A01-chromium-desktop-02-ko0xYkjQ | 14 | 5cf2cec43960faaf5e2dddfcddc5e93b3493a641cc2012608d4b8a265ac048b4 |
+| pilot/evaluation-IAeZxi0U | 8 | bba908f70a1156286cd65aae4965397f6e8cdc9b2ef54d9798edb7418d7236b9 |
+
+Acta evaluation-summary.json 02:27:22 +01:00, logs de evaluación original interrumpida y recuperación, inventario, contraste, incompletos y huellas. Preservar piloto fallido y diagnóstico.
