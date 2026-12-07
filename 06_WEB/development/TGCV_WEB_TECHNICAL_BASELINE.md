@@ -19,6 +19,8 @@ Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home impl
 
 ### 1.1 Configuración y controles del entorno objetivo
 
+La configuración guardada por dirección en Codex Cloud se conserva en [setup.sh](cloud/setup.sh) (script provisional de diagnóstico sin instalación) y [startup-skill.md](cloud/startup-skill.md) (habilidad de inicio parametrizada por paquete). Mantener las copias Git sincronizadas con la configuración efectiva; su acreditación conjunta y el orden de ejecución permanecen pendientes.
+
 <a id="configuración-y-controles-del-entorno-objetivo"></a>
 
 Control previo obligatorio: acreditar en Cloud la selección automática de la rama y referencia autorizadas, la preservación del árbol de trabajo y el bloqueo de instalación o ejecución ante discrepancias, conforme al [Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama). Verificar el orden efectivo del script de instalación y la habilidad de inicio; pendiente de acreditación.
