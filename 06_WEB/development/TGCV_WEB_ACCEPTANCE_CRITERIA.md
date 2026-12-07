@@ -19,6 +19,8 @@ Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejec
 
 ### 1.1 Aplicación al modelo operativo
 
+La acreditación inicial de Actions exige G01–G10 según Master Plan §7.7.9: distinguir PASS, FAIL y BLOCKED, verificar externamente activación y custodia, preservar fallos y no aceptar controles sin evidencia. La revisión estática no acredita ejecución. Las modalidades preflight, technical, browser y full se seleccionan por ficha; la aceptación final exige todos los controles aplicables y revisión humana, editorial y científica cuando corresponda. El cierre documental de cada avance requiere relectura remota de los documentos afectados.
+
 <a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
