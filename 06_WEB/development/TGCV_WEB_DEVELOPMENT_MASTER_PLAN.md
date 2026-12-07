@@ -1,5 +1,21 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
+## Índice
+
+- [1. Propósito y alcance](#1-propósito-y-alcance)
+- [2. Arquitectura de plataforma](#2-arquitectura-de-plataforma)
+- [3. SP1 — Layout y páginas estáticas](#3-sp1--layout-y-páginas-estáticas)
+- [4. SP2 — Contenidos detallados, integración editorial y aprendizaje](#4-sp2--contenidos-detallados-integración-editorial-y-aprendizaje)
+- [5. SP3 — Evidencias científicas](#5-sp3--evidencias-científicas)
+- [6. SP4 — Playground y demostrador completo](#6-sp4--playground-y-demostrador-completo)
+- [7. Modelo operativo, dirección y ejecución](#7-modelo-operativo-dirección-y-ejecución)
+- [8. Hoja de ruta y dependencias](#8-hoja-de-ruta-y-dependencias)
+- [9. Arquitectura documental](#9-arquitectura-documental)
+- [10. Control y seguimiento](#10-control-y-seguimiento)
+- [11. Preparación para iniciar el desarrollo](#11-preparación-para-iniciar-el-desarrollo)
+- [12. Base de desarrollo](#12-base-de-desarrollo)
+- [Anexo A. Antecedentes de preparación técnica y documental](#anexo-a-antecedentes-de-preparación-técnica-y-documental)
+
 ## 1. Propósito y alcance
 
 Completar la plataforma web del programa de investigación aplicada e innovación TGCV a partir de la Home ya implementada en Astro. Integrar navegación, aprendizaje, investigación, evidencias y experiencias interactivas en una plataforma coherente, bilingüe (ES/EN), accesible y mantenible.
@@ -271,7 +287,7 @@ Verificar equivalencia funcional del motor Full Chain antes de evolucionarlo. Di
 
 Una misma propuesta con distintos niveles de profundidad. Integrar en Experimenta y enlazar su guía Starlight. Auditar código, dependencias, licencias, entradas, salidas y posibilidades de reutilización antes de concretar arquitectura técnica, adaptadores, modelo de datos y contratos. No presuponer activos directamente integrables.
 
-### 6.2.1 Secuencia técnica de evolución
+#### 6.2.1 Secuencia técnica de evolución
 
 Las etapas siguientes son una secuencia técnica provisional, no identificadores PT4 ni una renumeración de Work Packages. El diseño funcional conjunto debe preceder a cualquier adaptación de interacción que cambie el comportamiento; la migración de equivalencia puede realizarse antes.
 
@@ -317,15 +333,7 @@ Priorizar integración y reutilización frente a reconstrucción. Consultar [Sou
 
 ## 7. Modelo operativo, dirección y ejecución
 
-### 7.1 Entorno y fuentes
-
-Codex Cloud ejecuta en el checkout autorizado de GitHub, proyecto web/. El equipo local es auxiliar y respaldo; no constituye dependencia de los cuatro subproyectos. Seleccionar fuentes por paquete conforme a Authorized Source Map, Source Inventory y Local Sources Configuration Guide. Verificar identidad, permisos, integridad y destino antes de transferir copias. No montar directorios personales ni credenciales.
-
-### 7.2 Seguridad y capacidades
-
-Auditoría de solo lectura y desarrollo limitado al paquete, con aislamiento efectivo, mínimo privilegio, red restringida, visibilidad Solo yo, SSH deshabilitado y credenciales gestionadas sin exposición. No equiparar instrucciones AGENTS con aislamiento efectivo. El repositorio es público: escritura remota y publicación requieren autorizaciones independientes. Technical Baseline define las comprobaciones; Acceptance Criteria define la aceptación.
-
-### Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
+### 7.1 Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
 
 Aprobada por dirección el 2026-12-07; viabilidad e implantación pendientes. GitHub es fuente única de verdad. Dirección opera desde navegador sin dependencia del equipo local. ChatGPT dirige, diseña, planifica y supervisa; Codex Cloud prepara y acredita el entorno durante PT0 y desarrolla desde Fase 1 autorizada. GitHub coordina mediante documentación, código, ramas, pull requests y evidencias; no se presupone contexto conversacional compartido.
 
@@ -351,11 +359,21 @@ flowchart TD
     P --> U
 ```
 
-Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. Durante PT0 solo ejecutar preparación expresamente autorizada; reservar el Prompt Inicial y el desarrollo para Fase 1 autorizada. No publicar ni ampliar EXEC-004. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; su uso exige necesidad estricta y autorización expresa. Aplicar DEC-PT0-EFFICIENCY-001.
+Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. Durante PT0 solo ejecutar preparación expresamente autorizada; reservar el Prompt Inicial y el desarrollo para Fase 1 autorizada. No publicar ni ampliar el alcance autorizado. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; su uso exige necesidad estricta y autorización expresa. Aplicar DEC-PT0-EFFICIENCY-001.
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. La definición del modelo no autoriza ampliar el alcance de ningún paquete, publicar ni realizar escritura técnica.
 
-### Modelo operativo integrado — el paquete autorizado como unidad de trabajo
+### 7.2 Entorno y fuentes
+
+Codex Cloud ejecuta en el checkout autorizado de GitHub, proyecto web/. El equipo local es auxiliar y respaldo; no constituye dependencia de los cuatro subproyectos. Seleccionar fuentes por paquete conforme a Authorized Source Map, Source Inventory y Local Sources Configuration Guide. Verificar identidad, permisos, integridad y destino antes de transferir copias. No montar directorios personales ni credenciales.
+
+### 7.3 Seguridad y capacidades
+
+Auditoría de solo lectura y desarrollo limitado al paquete, con aislamiento efectivo, mínimo privilegio, red restringida, visibilidad Solo yo, SSH deshabilitado y credenciales gestionadas sin exposición. No equiparar instrucciones AGENTS con aislamiento efectivo. El repositorio es público: escritura remota y publicación requieren autorizaciones independientes. Technical Baseline define las comprobaciones; Acceptance Criteria define la aceptación.
+
+### 7.4 Modelo operativo integrado — el paquete autorizado como unidad de trabajo
+
+<a id="modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo"></a>
 
 La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de Codex ni el dispositivo desde el que se accede. Cada paquete dispone de la ficha operativa de diez campos definida en §10, con referencia Git de partida, alcance, exclusiones, fuentes, entregables, validación, aceptación y consolidación. La ficha y sus resultados se conservan en GitHub para garantizar continuidad entre sesiones y agentes.
 
@@ -396,7 +414,9 @@ Repositorio público verificado mediante metadatos GitHub: cualquier push puede 
 
 Los cuatro subproyectos deben poder ejecutarse con el equipo local apagado; WSL/CLI quedan como respaldo y recurso auxiliar.
 
-### 7.3 Procedimiento de inicio y selección efectiva de rama
+### 7.5 Procedimiento de inicio y selección efectiva de rama
+
+<a id="73-procedimiento-de-inicio-y-selección-efectiva-de-rama"></a>
 
 La selección de rama forma parte del paso 3 del modelo operativo y es un control previo obligatorio al paso 4. La configuración del entorno Codex Cloud no ofrece actualmente un selector de rama; el checkout inicial observado apunta a main. El procedimiento de inicio debe resolver esta situación automáticamente, sin depender de una selección manual en la interfaz.
 
@@ -409,7 +429,7 @@ La selección de rama forma parte del paso 3 del modelo operativo y es un contro
 
 **Orden de inicialización:** acreditar en PT0 el orden efectivo entre el script de instalación del entorno y la habilidad de inicio. Si el script se ejecuta primero, deberá realizar por sí mismo el control de rama y referencia antes de instalar dependencias, o aplazar la instalación hasta que el procedimiento de inicio lo haya superado. Si la ficha autorizada no está disponible en esa etapa, detener o aplazar la instalación; nunca asumir main ni una rama fija. No considerar acreditado el procedimiento hasta verificar su comportamiento efectivo en Cloud. Codex Workflow desarrolla el procedimiento operativo y Technical Baseline recoge sus controles técnicos.
 
-### 7.4 Límites de autonomía
+### 7.6 Límites de autonomía
 
 La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependencias o alcance sin autorización. Consultar Codex Workflow para el procedimiento y Work Packages para las dependencias y fichas. La rama de integración es strategy/tgcv-web-master; crear ramas de alcance reducido únicamente cuando estén autorizadas.
 
@@ -494,8 +514,8 @@ PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y l
 6. Preparar los AGENTS.md y el flujo de trabajo.
 7. Verificar checkout Cloud, referencia Git autorizada y preservación de cambios pendientes.
 8. Acreditar capacidades de auditoría y desarrollo limitado en Codex Cloud.
-9. Ejecutar el prompt inicial de diagnóstico.
-10. Revisar el diagnóstico y autorizar PT1.1.
+9. Completar los controles de PT0, incluida la auditoría exhaustiva de PT0.7, y obtener aceptación expresa de dirección.
+10. Tras cerrar PT0 y obtener autorización de F1, ejecutar el prompt inicial de diagnóstico de solo lectura, revisar sus resultados y obtener autorización de PT1.1.
 
 La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a paso, cerrando cada paquete antes del siguiente. PT0.1 es auditoría de solo lectura y establecimiento de línea base, mediante GitHub directamente, sin Tiny Fish.
 
