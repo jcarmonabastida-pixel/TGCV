@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-const requestPath = '.github/validation/tgcv-web-request-002.json';
+const requestPath = '.github/validation/tgcv-web-request-003.json';
 let phase = 'G01';
 try {
 const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
@@ -24,7 +24,7 @@ phase = 'G02';
 const request = JSON.parse(fs.readFileSync(requestPath, 'utf8'));
 const { request_id, candidate_branch, candidate_sha, mode } = request;
 if (!request || typeof request !== 'object' || Array.isArray(request) || Object.keys(request).sort().join(',') !== 'candidate_branch,candidate_sha,mode,request_id' ||
-    typeof request_id !== 'string' || request_id !== 'PT0-WEB-CI-002' ||
+    typeof request_id !== 'string' || request_id !== 'PT0-WEB-CI-003' ||
     candidate_branch !== 'strategy/tgcv-web-master' ||
     typeof candidate_sha !== 'string' || !/^[a-f0-9]{40}$/.test(candidate_sha) ||
     mode !== 'preflight') {
