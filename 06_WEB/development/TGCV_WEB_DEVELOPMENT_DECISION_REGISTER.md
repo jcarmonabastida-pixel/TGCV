@@ -2,6 +2,8 @@
 
 ## Índice
 
+- [DEC-PT0-CLOUD-002 — Inicio explícito y valor operativo de Codex (2026-12-07)](#dec-pt0-cloud-002--inicio-explícito-y-valor-operativo-de-codex-2026-12-07)
+
 - [DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)](#dec-pt0-cloud-001--arquitectura-operativa-prioritaria-en-la-nube-2026-12-07)
 - [DEC-PT0-EFFICIENCY-001 — Eficiencia operativa de la fase preparatoria (2026-12-07)](#dec-pt0-efficiency-001--eficiencia-operativa-de-la-fase-preparatoria-2026-12-07)
 - [DEC-SP4-INTEGRATED-001 — Demostrador integrado TGCV](#dec-sp4-integrated-001--demostrador-integrado-tgcv)
@@ -16,6 +18,10 @@
 - [Registro cronológico de decisiones y autorizaciones de PT0](#registro-cronológico-de-decisiones-y-autorizaciones-de-pt0)
 
 Registro de decisiones aprobadas, su alcance, justificación y antecedentes; el Plan Maestro define el procedimiento vigente.
+
+## DEC-PT0-CLOUD-002 — Inicio explícito y valor operativo de Codex (2026-12-07)
+
+**Aprobada por dirección.** El inicio explícito mediante la ficha autorizada es suficiente; la activación automática de la habilidad y la observación del orden de arranque no son requisitos de aceptación. Antes de instalar o ejecutar, Codex debe verificar repositorio, rama, SHA, integridad, fuentes y alcance; si no puede hacerlo, detenerse. El script provisional no instala dependencias. La autonomía exigida comienza con la recepción del paquete: implementar, probar, diagnosticar, corregir dentro de alcance y entregar evidencias sin supervisión comando a comando. Priorizar código del Playground y demostrador integrado, pruebas funcionales, responsive, visuales, accesibilidad (Playwright/axe-core) y calidad técnica. La aceptación humana y científica y las autorizaciones de consolidación y publicación siguen separadas. Preservar los resultados originales de ambas acreditaciones; no reclasificarlos retroactivamente. No se autoriza tercera acreditación completa, instalación, F1 ni publicación. Completar controles pendientes con alcance y autorización específicos. Evaluar valor neto por autonomía y reducción de intervención manual, no por automatización del arranque. Complementa DEC-PT0-CLOUD-001 y DEC-PT0-EFFICIENCY-001.
 
 ## DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)
 
