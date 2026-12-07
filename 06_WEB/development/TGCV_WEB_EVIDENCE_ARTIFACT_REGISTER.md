@@ -1,25 +1,22 @@
 # TGCV — Registro de artefactos científicos
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
-
-## Modelo operativo y ámbito de aplicación
-
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
-
-En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
-
-Conservar manifiestos y hashes históricos; registrar por unidad origen, referencia Git, hash, clasificación de acceso, destino autorizado, retención y prueba de recuperación. Actions artifacts son temporales; no asumir conservación permanente ni privacidad en repositorio público. Preservación local registrada no equivale a traslado remoto. No transferir en esta intervención.
-
-
-## Estado vigente de validación funcional — 2026-12-07
-
-PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
-
-Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
+Registrar la procedencia, integridad, disponibilidad y condiciones de uso de las evidencias científicas y técnicas.
 
 ## 1. Propósito y alcance
 
 Conectar cada expediente científico con sus artefactos originales independientemente de almacenamiento. GitHub conserva gobernanza, manuscritos, decisiones, matriz y trazabilidad; los datos históricos pueden permanecer en local y los artefactos Actions sujetos a retención. No subir todos los datos originales: conservar registro y manifiestos en GitHub.
+
+### Aplicación al modelo operativo
+
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
+
+
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+
+En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
+
+Conservar manifiestos y hashes históricos; registrar por unidad origen, referencia Git, hash, clasificación de acceso, destino autorizado, retención y prueba de recuperación. Actions artifacts son temporales; no asumir conservación permanente ni privacidad en repositorio público. Preservación local registrada no equivale a traslado remoto. No transferir en esta intervención.
 
 ## 2. Esquema obligatorio de cada registro
 
@@ -249,3 +246,9 @@ Backup espejo local reportado PASS por dirección: C:\Users\pedri\TGCV-backups\T
 ### DEC-PT0-CLOUD-001 — Preservación local (2026-12-07)
 
 PASS según salida de terminal aportada por dirección: TGCV-20261207-040919/local-preservation-20261207-041142, 151 MB; bundle 219 referencias, historial completo según git bundle verify; HEAD dcccb49f7f6eded3ad53c9e00e77cc6f198cb351; estado M web/playwright.config.ts y ?? web/tests/a11y/. Worktree y evidencias archivados y comparados sin errores reportados; evidencias 113 MB; SHA256SUMS 7/7 OK, ancla 5969d1e8d7822cb54bd12f765c675324311289ada28903080224c805d41e78a1. Respaldo remoto y local completados; no restauración de prueba ni inspección directa del disco, no imagen WSL ni archivos ignorados del worktree. No implica traslado remoto del código/evidencias ni aceptación empírica I04. Siguiente hito: viabilidad remota, sin activar Codex antes de Fase 1 ni ampliar EXEC-004; reconciliación selectiva posterior.
+
+## Estado vigente de validación funcional — 2026-12-07
+
+PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
+
+Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
