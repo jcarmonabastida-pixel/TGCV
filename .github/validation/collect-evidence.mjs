@@ -34,8 +34,8 @@ if(out==='baseline'){
     const newActive=added.filter(p=>!p.state.startsWith('Z'));
     const recheck=snapshot();
     const persistent=newActive.filter(p=>recheck.processes.some(q=>q.pid===p.pid&&q.name===p.name&&!q.state.startsWith('Z')));
-    const zombies=final.processes.filter(p=>p.state.startsWith('Z')&&!initial.processes.some(q=>q.pid===p.pid&&q.name===p.name&&q.state.startsWith('Z')));
-    const portsChanged=JSON.stringify(initial.ports)!==JSON.stringify(final.ports);
+    const zombies=[...new Map([...final.processes,...recheck.processes].filter(p=>p.state.startsWith('Z')).map(p=>[p.pid+':'+p.name,p])).values()].filter(p=>p.state.startsWith('Z')&&!initial.processes.some(q=>q.pid===p.pid&&q.name===p.name&&q.state.startsWith('Z')));
+    const portsChanged=JSON.stringify(initial.ports)!==JSON.stringify(final.ports)||JSON.stringify(initial.ports)!==JSON.stringify(recheck.ports);
     const gitClean=initial.head===expected&&final.head===expected&&!initial.status&&!final.status&&JSON.stringify(initial.hashes)===JSON.stringify(final.hashes);
     details={gitClean,newRelevantProcesses:added.length,persistentRelevantProcesses:persistent.length,newZombies:zombies.length,portsChanged};
     integrity=gitClean&&!persistent.length&&!zombies.length&&!portsChanged?'PASS':'FAIL';
@@ -82,11 +82,11 @@ if(out==='baseline'){
   if(browserInstall!=='PASS') diagnostics.push('browser_installation_incomplete');
   if(browserStatus!=='PASS') diagnostics.push('browser_preflight_incomplete');
   const controls={
-    G01:{status:admission==='PASS'&&initialG01==='PASS'?'BLOCKED':combine([admission,initialG01]),reason:'External activation and interference verification required'},
+    G01:{status:initialG01==='PASS'?'BLOCKED':initialG01,reason:'External activation and interference verification required'},
     G02:{status:combine([admission,initialG02,step(process.env.BASELINE)]),reason:'Request and candidate baseline; human authorization checked separately'},
     G03:{status:combine([runnerInfo,nodeSetup,setupStatus]),reason:'Strict installation and version checks'},
     G04:{status:combine([browserInstall,...Object.values(installations)]),reason:'Per-engine installation'},
-    G05:{status:combine([browsers.chromium.launch,browsers.chromium.sandbox]),reason:'Chromium launch and sandbox diagnostic'},
+    G05:{status:combine([browsers.chromium.launch,browsers.chromium.sandbox,browsers.chromium.close]),reason:'Chromium launch and sandbox diagnostic'},
     G06:{status:combine(['firefox','webkit'].flatMap(n=>[browsers[n].launch,browsers[n].close])),reason:'Firefox and WebKit launch and close'},
     G07:{status:combine([syntheticServerStatus,...engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])]),reason:'Synthetic HTTP, DOM, JavaScript and capture'},
     G08:{status:combine(engines.map(n=>browsers[n].axe)),reason:'Deliberate accessibility violation'},
@@ -96,7 +96,7 @@ if(out==='baseline'){
   const counts=Object.fromEntries(['PASS','FAIL','BLOCKED'].map(s=>[s,Object.values(controls).filter(c=>c.status===s).length]));
   const safeSha=v=>/^[a-f0-9]{40}$/.test(v??'')?v:null;
   const safeNumber=v=>/^\d+$/.test(v??'')?v:null;
-  const safeDuration=v=>{const n=Number(v);return Number.isSafeInteger(n)&&n>=0&&n<=7200?n:null;};
+  const safeDuration=v=>{const n=Number(v);return /^\d+$/.test(v)&&Number.isSafeInteger(n)&&n>=0&&n<=7200?n:null;};
   const setupSeconds=(()=>{try{return safeDuration(fs.readFileSync(resolve(temp,'tgcv-setup-seconds.txt'),'utf8').trim());}catch{return null;}})();
   const browserSeconds={};
   try { for(const line of fs.readFileSync(resolve(temp,'tgcv-browser-seconds.tsv'),'utf8').trim().split('\n')){const [name,n]=line.split('\t');if(engines.includes(name))browserSeconds[name]=safeDuration(n);} }catch{}
