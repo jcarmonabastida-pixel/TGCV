@@ -5,9 +5,9 @@ title: "Condiciones, relaciones y restricciones"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-07
 authors: []
 reviewers: []
 summary: "Analiza cómo las condiciones, los recursos, la información, las relaciones y las restricciones afectan a la accesibilidad de transformaciones candidatas, y cómo los cambios de configuración pueden reconfigurar las posibilidades disponibles."
@@ -56,7 +56,7 @@ Al finalizar este capítulo, el lector debería ser capaz de:
 3. **Reconocer** el papel de la información y el conocimiento, diferenciando la información necesaria, la disponible y la que puede interpretarse y utilizarse adecuadamente.
 4. **Examinar** cómo los actores, las responsabilidades, las relaciones organizativas y las condiciones institucionales pueden habilitar o restringir transformaciones.
 5. **Diferenciar** interfaces, coordinación e interdependencias, identificando cómo pueden afectar a la interacción entre elementos de un sistema.
-6. **Identificar**  [restricciones](../../../glossary/es/restriccion.md), [cuellos de botella](../../../glossary/es/cuello-de-botella.md) y [requisitos](../../../glossary/es/requisito.md) en competencia, distinguiendo las limitaciones efectivas de las [preferencias](../../../glossary/es/preferencia.md), los supuestos y las situaciones de incertidumbre.
+6. **Identificar** [restricciones](../../../glossary/es/restriccion.md), [cuellos de botella](../../../glossary/es/cuello-de-botella.md) y [requisitos](../../../glossary/es/requisito.md) en competencia, distinguiendo las limitaciones efectivas de las [preferencias](../../../glossary/es/preferencia.md), los supuestos y las situaciones de incertidumbre.
 7. **Analizar** cómo distintas capacidades pueden combinarse, complementarse, sustituirse o entrar en conflicto, sin asumir que su mera combinación garantiza la accesibilidad.
 8. **Explicar** cómo los cambios en las condiciones pueden reconfigurar las [transformaciones accesibles](../../../glossary/es/transformacion-accesible.md), distinguiendo esa reconfiguración de la realización de transformaciones, las trayectorias y la construcción de valor.
 
@@ -446,7 +446,7 @@ La tabla organiza el análisis del caso hipotético; no es una taxonomía exhaus
 
 ### Utilizar modelos formales sin confundirlos con el sistema real
 
-Un modelo formal de acciones puede ayudar a representar que una acción solo es aplicable cuando se cumplen determinadas precondiciones en un estado simbólico declarado. El *Planning Domain Description Language* (PDDL, lenguaje de descripción de dominios de planificación) permite representar dominios de planificación y acciones parametrizadas. En PDDL2.1, la extensión de PDDL descrita por Fox y Long (2003), los esquemas de acción incluyen parámetros, precondiciones y efectos, y su aplicabilidad se evalúa respecto del estado representado [Fox y Long (2003)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016). Esta estructura permite ilustrar de manera acotada cómo una condición puede delimitar la aplicabilidad de una acción.
+Un modelo formal de acciones puede ayudar a representar que una acción solo es aplicable cuando se cumplen determinadas precondiciones en un estado simbólico declarado. El *Planning Domain Description Language* (PDDL, lenguaje de descripción de dominios de planificación) permite representar dominios de planificación y acciones parametrizadas. En PDDL2.1, la extensión de PDDL descrita en la referencia citada, los esquemas de acción incluyen parámetros, precondiciones y efectos, y su aplicabilidad se evalúa respecto del estado representado [Fox y Long (2003)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016). Esta estructura permite ilustrar de manera acotada cómo una condición puede delimitar la aplicabilidad de una acción.
 
 Sin embargo, la representación depende de los objetos, predicados, reglas y supuestos incluidos en el modelo. No recoge automáticamente todas las restricciones materiales, institucionales, temporales o informativas de un sistema real. Una auditoría metodológica interna examinó PDDL como candidato formal, pero concluyó que no se había identificado un puente válido hacia un dominio empírico longitudinal independiente y listo para ejecución. Por tanto, este ejemplo debe entenderse como analogía formal y no como evidencia empírica, implementación universal de TGCV ni validación de la accesibilidad en sistemas reales.
 
