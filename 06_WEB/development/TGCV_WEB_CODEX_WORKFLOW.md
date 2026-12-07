@@ -1,5 +1,7 @@
 # TGCV — Procedimiento de desarrollo con Codex
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
@@ -10,7 +12,7 @@ Repositorio público verificado mediante metadatos GitHub: cualquier push puede 
 
 Entorno TGCV guardado según confirmación de dirección; configuración reportada por Codex, no validada independientemente: checkout /workspace/TGCV/web, referencia inspeccionada f895fb96157bc099631be00e564d44fd72e9baef; selector aún mostraba main, habilidad de inicio configurada, script de instalación pendiente. Seleccionar strategy/tgcv-web-master antes de operar, verificar estado/upstream/divergencia, preservar cambios; no resetear ni crear worktree salvo petición expresa. Node 22.23.5, npm 10.9.9, lockfile vigente, npm ci --engine-strict --strict-peer-deps --include=optional y npm run validate tras autorización; comprobar Chromium, Firefox, WebKit y bibliotecas compatibles, E2E puerto 4322, preview privada a verificar. No instalar nuevas dependencias ni cambiar versiones del proyecto. Suite web/tests/a11y ausente en revisión inspeccionada: trasladar de forma segura antes de acreditar accesibilidad. No dejar procesos activos en PT0.
 
-Los procedimientos CLI, perfiles TOML y localhost descritos posteriormente son históricos o auxiliares, no prerrequisitos ordinarios de Cloud. Las referencias completas de AGENTS se mantienen sincronizadas con los archivos activos mediante la sección normativa cloud-first.
+Los procedimientos CLI, perfiles TOML y localhost descritos posteriormente son exclusivamente referencias históricas o de recuperación excepcional. El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación. Las referencias completas de AGENTS se mantienen sincronizadas con los archivos activos mediante la sección normativa cloud-first.
 
 
 ## 1. Entorno y responsabilidades
@@ -635,7 +637,7 @@ Keep implementation, configuration and content appropriately separated.
 
 ### Codex security profiles
 
-Use tgcv-audit for read-only inspection and initial diagnosis; approval_policy is never. Use tgcv-dev only for authorized local implementation; approval_policy is on-request, with writes limited to the web project. Both profiles disable web_search and command network access, allow minimal system and NVM reads, and deny SSH and GitHub CLI configuration access. Maintain $HOME/.codex/tgcv-audit.config.toml and $HOME/.codex/tgcv-dev.config.toml outside Git with mode 600. Consult Technical Baseline section 7.3 for complete TOML and validation procedures. Verify effective restrictions, including real Codex sessions, before use. Do not expand permissions automatically. Launch from the project root using the verified profile: `codex --strict-config --profile tgcv-audit` for audit or `codex --strict-config --profile tgcv-dev` for development; both profiles have passed non-interactive real-session tests; interactive audit interface launch was reported by the user (source p. 85), without task execution evidenced; interactive development launch and effective interactive task execution remain to be verified separately before operational use. Non-interactive codex exec rejects approval requests. Use interactive TUI for human review of exceptional requests; do not switch to automatic review or change approval_policy to bypass rejection. Preserve the registered backup until explicitly authorized to remove it. Use supervised Git consolidation separately. Do not grant external source access until authorized and tested.
+Use verified read-only Cloud capabilities for audit and package-limited Cloud capabilities for authorized development. Local profiles are historical recovery references only; use them solely when strictly necessary and explicitly authorized. Never expand permissions automatically.
 
 ## 13. Development server
 
