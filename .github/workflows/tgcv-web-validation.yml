@@ -94,9 +94,10 @@ jobs:
           done
           exit "$failed"
       - name: Browser preflight
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && (steps.install_browsers.outcome == 'success' || steps.install_browsers.outcome == 'failure') }}
         id: browser
         run: |
-          node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic" > "$RUNNER_TEMP/browser-preflight.log" 2>&1
+          node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic" "$RUNNER_TEMP/tgcv-browser-install.tsv" > "$RUNNER_TEMP/browser-preflight.log" 2>&1
       - name: Integrity and summary
         if: always() && steps.request.outcome != 'skipped'
         env:
