@@ -1,5 +1,7 @@
 # TGCV — Línea base técnica y visual
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
@@ -23,7 +25,7 @@ Consultar esquema Mermaid canónico en [Development Master Plan](TGCV_WEB_DEVELO
 
 ## 1. Referencia de desarrollo
 
-Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home implementada en ec78d8089; base remota auditada ff23f832e (docs(web): record post-relocation link verification and current hashes). Proyecto web/, WSL Ubuntu, revisión http://localhost:4321. Utilizar la raíz local del repositorio como directorio de trabajo.
+Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home implementada en ec78d8089; base remota auditada ff23f832e (docs(web): record post-relocation link verification and current hashes). Proyecto web/, ejecución Cloud y preview privada verificada. Utilizar la raíz local del repositorio como directorio de trabajo.
 
 ## 2. Arquitectura y versiones verificadas en la base
 
@@ -48,40 +50,7 @@ No existen scripts específicos de pruebas, linting o comprobación de tipos en 
 
 ## 3. Procedimiento de sincronización segura
 
-Desde la raíz local TGCV-web en WSL:
-
-```bash
-printf '\n--- Estado local ---\n'
-git status -sb
-printf '\n--- Rama actual ---\n'
-git branch --show-current
-printf '\n--- Último commit local ---\n'
-git log -1 --oneline
-printf '\n--- Actualizar referencias remotas ---\n'
-git fetch origin
-printf '\n--- Último commit remoto web ---\n'
-git log -1 --oneline origin/strategy/tgcv-web-master
-printf '\n--- Diferencias local/remoto ---\n'
-git rev-list --left-right --count HEAD...origin/strategy/tgcv-web-master
-```
-
-Estos comandos corresponden a sincronización supervisada fuera de los perfiles sin red; no son instrucciones para ejecutar durante CD1. Fetch actualiza referencias, no modifica archivos de trabajo ni fusiona. Comprobar rama correcta, árbol limpio, ausencia de commits locales pendientes y ausencia de divergencia antes de sincronizar. Si no se cumplen, detener y resolver.
-
-```bash
-git pull --ff-only origin strategy/tgcv-web-master
-printf '\n--- Estado tras sincronización ---\n'
-git status -sb
-printf '\n--- Último commit local ---\n'
-git log -1 --oneline
-printf '\n--- Diferencias local/remoto ---\n'
-git rev-list --left-right --count HEAD...origin/strategy/tgcv-web-master
-printf '\n--- Documentación web vigente ---\n'
-ls -la 06_WEB/
-printf '\n--- Archivo del 4 de diciembre ---\n'
-ls -la 06_WEB/archive/2026-12-04/
-```
-
-Resultado esperado: HEAD coincide con referencia remota, diferencias 0 0, árbol limpio, cinco maestros y archivo histórico correctamente ubicado en la base original. No crear ramas nuevas ni modificar main para esta sincronización.
+En el paso 3 del paquete, comprobar repositorio, referencia Git autorizada, rama y estado del checkout Cloud. Preservar cambios existentes; no resetear, fusionar ni crear worktree sin autorización. Si hay divergencia o cambios pendientes, detenerse y resolver con dirección. Verificar la referencia remota tras consolidar. El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 ## 4. Resultado de PT0.1 en el punto de control
 
@@ -185,7 +154,9 @@ Validar preservación de significado, estructura, alcance científico y contenid
 
 ## 7. PT0.5 — Entorno de ejecución y evidencias históricas de preparación local
 
-Windows: navegador y revisión visual. WSL2 Ubuntu 24.04: Codex CLI, Git y GitHub, Node.js y npm, Astro y Starlight, pruebas automatizadas y validación en navegador. TGCV-web/ es entorno activo; fuentes locales de lectura selectiva y GitHub como fuentes canónicas y consolidación. Mantener entorno existente; en este punto no se prevé trasladar repositorio ni reconstruir Astro.
+Los procedimientos WSL, CLI, perfiles TOML, clon y localhost de esta sección documentan la preparación ya realizada y se conservan únicamente como evidencia o referencia de recuperación excepcional. No son instrucciones para continuar PT0. Para controles pendientes, aplicar sus objetivos y criterios equivalentes en Cloud, sin repetir cierres históricos. El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
+Antecedente histórico de preparación local: Windows, WSL2 Ubuntu 24.04, Codex CLI y clon TGCV-web. No constituye infraestructura requerida por el modelo vigente.
 
 | Identificador | Actividad |
 |---|---|
