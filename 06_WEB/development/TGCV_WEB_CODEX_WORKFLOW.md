@@ -1,8 +1,8 @@
 # TGCV — Procedimiento de desarrollo con Codex
 
-## Reconciliación operativa cloud-first — 2026-12-07
+## Modelo operativo y ámbito de aplicación
 
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 El paquete autorizado es la unidad de trabajo, independiente de dispositivo y sesión. Ciclo: (1) ChatGPT prepara objetivo, alcance, exclusiones, fuentes con referencias Git, dependencias, entregables y criterios; (2) dirección autoriza el paquete; (3) GitHub proporciona base consolidada y rama específica, nunca main; (4) Codex Cloud implementa, prueba y corrige autónomamente dentro del alcance; (5) GitHub Actions realiza validación independiente reproducible cuando esté autorizada; (6) ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos; (7) consolidación Git autorizada, verificación remota, actualización de maestros y cierre. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Autorizaciones de implementación, commit/push/integración y publicación son independientes. Supervisar por hitos, no por comandos.
 
@@ -15,10 +15,7 @@ Los procedimientos CLI, perfiles TOML y localhost descritos posteriormente son h
 
 ## 1. Entorno y responsabilidades
 
-Trabajar con Codex CLI desde un clon completo independiente del repositorio GitHub TGCV en WSL, con metadatos Git propios en TGCV-web. La sustitución desde el worktree vinculado y restauración Astro están verificadas; pruebas finales Codex y limpieza completadas. Background nativo presenta timeout reproducible; alternativa nohup validada en PT0.5.4.1. Consultar Technical Baseline 7.4.1 para comandos ensayados; scripts npm de servidor en segundo plano pendientes; scripts de calidad consolidados en PT0.5.5. Consultar los siete pasos y controles de Technical Baseline 7.3 antes de utilizar el entorno definitivo. El proyecto Astro reside en web/ y la revisión local se realiza en http://localhost:4321.
-
-La dirección del proyecto decide alcance, arquitectura, ciencia, contenidos, diseño y aceptación. ChatGPT prepara especificaciones, instrucciones y revisiones. Codex dispone de autonomía técnica dentro del paquete autorizado, pero no puede alterar por iniciativa propia decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. GitHub conserva el estado consolidado; GitHub Actions verifica automáticamente cuando corresponda.
-
+Codex Cloud es el entorno principal de ejecución. Reutilizar el checkout autorizado del repositorio, proyecto web/, sin worktree adicional salvo petición expresa. Technical Baseline define los controles de entorno, versiones, instalación y aislamiento. La dirección autoriza y acepta; ChatGPT especifica y supervisa; Codex Cloud ejecuta; GitHub conserva el estado; Actions valida independientemente. El equipo local se reserva para respaldo y tareas auxiliares expresamente autorizadas.
 
 ## Estado de consolidación PT0.5.5 — 2026-12-06
 
@@ -75,21 +72,15 @@ Cuando el alcance sea grande, crear ramas de paquete de menor duración; por eje
 
 ## 4. Ciclo obligatorio de cada paquete
 
-Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia. No solicitar ejecución de ejemplos de catálogo. Si se abre Codex audit accidentalmente sin tarea, salir con /exit o Ctrl+C dos veces.
+1. ChatGPT prepara la ficha del paquete, fuentes Git, dependencias, alcance, exclusiones, entregables y controles.
+2. Dirección autoriza expresamente el paquete y sus límites.
+3. GitHub fija la base consolidada y la rama autorizada; comprobar checkout y preservar cambios, nunca trabajar en main.
+4. Codex Cloud ejecuta, prueba y corrige dentro del alcance; detiene cualquier ampliación no autorizada.
+5. GitHub Actions valida independientemente la referencia candidata cuando esté autorizado; conserva evidencias reproducibles.
+6. ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos aplicables, con preview privada verificada cuando proceda; dirección acepta expresamente.
+7. Consolidar en GitHub bajo autorización independiente, verificar contenido y referencia remotos, actualizar maestros y cerrar el paquete. Publicación requiere autorización separada.
 
-Cada conversación con avances debe completar el ciclo: analizar el bloque o trabajo, identificar decisiones y requisitos, actualizar directamente los documentos afectados, persistir en GitHub, verificar referencia remota y contenido recuperado, e informar resultados y pendientes. No esperar a un hito futuro ni a completar un documento. Mantener explícito su estado de elaboración. Si falla la escritura, comunicar el bloqueo y no declarar consolidado el avance. La persistencia parcial no equivale a completitud. Aplicar durante CD1 y los cuatro subproyectos. Aplicar CD1 según Work Packages exclusivamente para recuperar y verificar el trabajo realizado. Su cierre no autoriza reanudar PT0.5.5 ni otro paquete; la continuación requiere decisión posterior del usuario. PT0.7 sigue siendo cierre definitivo de F0.
-
-1. **Sincronización.** Comprobar la rama y el estado local, recuperar el estado vigente de GitHub y actualizar la base sin perder cambios locales.
-2. **Especificación.** Definir objetivo, alcance, fuentes, entregables y criterios de aceptación. Resolver discrepancias y obtener autorización antes de implementar.
-3. **Rama de trabajo.** Crear una rama limpia desde la base consolidada.
-4. **Implementación.** Lanzar Codex dentro del repositorio local. Leer las instrucciones y fuentes aplicables; reutilizar el código y componentes existentes. Limitar los cambios al alcance autorizado.
-5. **Validación técnica.** Ejecutar desde web/ `npm run build` y las comprobaciones y pruebas aplicables. Examinar los cambios y resolver errores antes de cerrar.
-6. **Validación visual.** Ejecutar el servidor de desarrollo y revisar localhost:4321 en escritorio, tableta y móvil. Comprobar contenido, navegación, diseño, comportamiento y accesibilidad.
-7. **Iteración.** Corregir los resultados y repetir las validaciones afectadas hasta obtener aceptación.
-8. **Consolidación.** Tras aceptación y autorización, crear commits de alcance coherente, subir la rama a GitHub y revisar su integración en strategy/tgcv-web-master. No confundir consolidación con autorización de publicación.
-9. **Cierre.** Actualizar los documentos maestros cuando se aprueben cambios que les afecten, registrar el estado real del paquete y verificar que GitHub contiene el código y documentación aceptados.
-
-Este ciclo es común a los cuatro subproyectos. No declarar un paquete cerrado por el mero hecho de que compile: requiere los criterios técnicos, funcionales, editoriales y visuales aplicables y la aceptación correspondiente.
+Persistir incrementalmente las decisiones y resultados, comprobar la escritura remota y no declarar cierre si falta evidencia o aceptación. Las correcciones dentro del alcance regresan a los pasos 4–6. El cierre de un paquete no autoriza el siguiente.
 
 ## Ficha operativa y responsabilidades
 
@@ -110,7 +101,8 @@ Este ciclo es común a los cuatro subproyectos. No declarar un paquete cerrado p
 |---|---|
 | Dirección | Decisiones estratégicas, científicas, editoriales y aceptación de resultados |
 | ChatGPT | Preparación de paquetes, análisis de decisiones, revisión de resultados y seguimiento del plan maestro |
-| Codex CLI | Inspección de fuentes, desarrollo local, pruebas, correcciones y consolidación autorizada |
+| Codex Cloud | Inspección, implementación, pruebas y correcciones dentro del paquete autorizado |
+| GitHub Actions | Validación independiente reproducible de la referencia candidata |
 | GitHub | Documentación, código, decisiones, trazabilidad y continuidad del proyecto |
 
 Las sesiones de Codex deben poder ser independientes sin perder el contexto esencial.
