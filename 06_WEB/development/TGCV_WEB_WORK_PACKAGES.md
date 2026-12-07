@@ -4,6 +4,8 @@ Organizar el alcance de desarrollo en fases, paquetes, dependencias, entregables
 
 ## F0 — Preparación del entorno y de Codex
 
+PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
+
 Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instrucciones antes de F1. El diagnóstico inicial de Codex es un paquete de solo lectura reservado a F1 tras cierre PT0 y autorización expresa. Entregable de fase: entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio.
 
 | Paquete | Alcance |
