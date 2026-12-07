@@ -9,6 +9,8 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
+**Inicio explícito Cloud: ACEPTADO por dirección (2026-12-07).** Cierre limitado del bloque de acreditación conforme a DEC-PT0-CLOUD-002 y [ficha de acreditación](cloud/PT0_STARTUP_ACCREDITATION.md). C03–C07 evidencia favorable, C08–C10 PASS; C01–C02 no exigibles. Siguiente: preparar instalación reproducible y validaciones técnicas efectivas en Cloud, con autorización separada. PT0 global abierto; no instalación, pruebas, F1 ni publicación autorizadas por esta aceptación. Los registros siguientes son antecedentes.
+
 **Resultado nuevo — controles residuales Cloud:** [C08–C10 completados 3 PASS / 0 FAIL / 0 BLOCKED](cloud/PT0_STARTUP_CHECKS_C08_C10_RESULT_2026-12-07.md), informe aportado por dirección y persistido; partida `96019d0549c9c501e484668d0fad51eaccb8d030`, checkout final limpio, 15/15 directas coherentes en manifiesto/lockfile y versiones Cloud declaradas compatibles. Excepción opcional Windows ia32 no aplicable a Linux x64. La aceptación formal del procedimiento de inicio explícito queda pendiente de dirección. **PT0 global NO cerrado**: instalación reproducible, validación empírica y otros paquetes PT0 pendientes; PT0.7 auditoría de 14 documentos. No autorización de instalación, pruebas, commits técnicos, F1 ni publicación. Los párrafos siguientes son checkpoints anteriores.
 
 Dirección autoriza paquete residual C08–C10 según [ficha de acreditación](cloud/PT0_STARTUP_ACCREDITATION.md). Solo comprobaciones de lectura y selección segura de rama; sin instalación ni pruebas. Pendiente ejecución, informe y aceptación. Fijar SHA remoto tras persistir autorización.
