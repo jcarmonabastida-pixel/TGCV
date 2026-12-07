@@ -160,3 +160,20 @@ Raíz /home/pedri/TGCV-evidence/PT0.5.6.7. Nuevos manifiestos (ruta | entradas |
 Acta evaluation-summary.json 02:27:22 +01:00, logs de evaluación original interrumpida y recuperación, inventario, contraste, incompletos y huellas. Preservar piloto fallido y diagnóstico.
 
 Cierre formal 5.4 e INC-T-PT0.5.6.7-001: seis maestros escritos y releídos exactamente 6/6, referencia a7cbf4493d63364f2147d695a1ec56da39999675. Siguiente 5.5 pendiente autorización expresa. HA01/HA02 INC-P y aceptación final pendientes.
+
+### PT0.5.6.7 — Matriz completa y auditoría (2026-12-07)
+
+EXEC-003 ejecutada. 5.5 y 5.6 cerrados localmente: 90/90 casos reconciliados, 72 aplicables, 18 exclusiones justificadas, 52 PASS, 20 FAIL, 48/48 análisis axe preservados (24 normativos y 24 buenas prácticas), cero violations, 24 incomplete normativos de aria-prohibited-attr (HA01/HA02), cero retries/flaky/errores globales. A05 9 FAIL, A07 9 FAIL, A08 2 FAIL (Firefox y WebKit móvil). I01 foco/obstrucción 6, I02 recorrido Firefox 3, I03 posible recorte 10, I04 decodificación imagen Firefox 1; causas pendientes, no equivalen a infracciones confirmadas. HA01/HA02 INC-P. A08 Firefox móvil sin JSON específico por fallo previo; 20/20 capturas, trazas y contextos. Auditoría local comunicada por dirección: 20 manifiestos/313 entradas (19/308 auditados conjuntamente y cinco nuevas verificadas), 12/12 huellas antes/después, puerto 4322 libre. Base local 95489d44021dad1d6b7212dd45bcc78705e8aed1, rama strategy/tgcv-web-master, configuración autorizada modificada y dos altas a11y sin seguimiento. 5.7 pendiente de verificación documental 6/6; paso 5 6/7 hasta entonces. Paso 6: diagnóstico, clasificación, revisión manual, autorización expresa de correcciones y regresión; aceptación técnica y accesibilidad pendientes. Sin autorización de cambios técnicos, instalaciones, commit/push técnico, main ni publicación. No conformidad WCAG declarada. Evidencias locales no accesibles directamente desde GitHub.
+
+Raíz /home/pedri/TGCV-evidence/PT0.5.6.7. Nuevos manifiestos (ruta | entradas | SHA256):
+
+| Ruta | Entradas | SHA256 |
+| --- | ---: | --- |
+| preflight/matrix-sync-YWv61rJG | 4 | e5a3956422a38aa94f915f1f6db746f0265b711e637aefc2ef757f80d0e2ff6b |
+| preflight/matrix-execution-jqwgPTBJ | 4 | f9886fae6a227426ae32f120f2e1ad9928854e3da713ed38f0d11da8fd1c0050 |
+| discovery/matrix-ZMkPWZpm | 7 | 0a1a228b74b4f2b1e123eb67bcc68ada680c21745e8d2d6f63aa5d3a434d907d |
+| run-01/matrix-USYHuyea | 148 | 5009aa2cfd7830fb469f5dc1f519285e562363c2043ab3cbe2a5c0a088837343 |
+| final-audit/axe-preservation-Fq5hqGSU | 50 | b8c86c97171c9cdd53bdb579f67b029905777e0db60845aeac26d9c8fa793b8e |
+| final-audit/matrix-consolidation-zishh3nd | 5 | 4e558c434544935fec533c4e6730c2a32ff28adcc3a01b046754bdbdd3911da5 |
+
+Acta matrix-consolidation-summary.json, matrix-reconciliation.json, failed-cases.json, attachment-inventory.json, manifest-inventory.json. Informe original SHA256 608f6fd26761bd251135d6e0c06ceb145152f0d7a2c7d1961bd042081c2da804. Normativo 540/0/24/996 y buenas prácticas 336/0/0/312 (passes/violations/incomplete/inapplicable). Preservación binaria 48/48.
