@@ -1,5 +1,17 @@
 # TGCV Web — Development Agent Instructions
 
+## Current cloud-first operating rules for TGCV Web — DEC-PT0-CLOUD-001
+
+These rules supersede earlier mandatory local execution, CLI profile and local network prescriptions for web work only. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are optional auxiliary resources. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
+
+Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud implements and validates within scope; GitHub Actions provides authorized independent validation; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
+
+Verify effective remote isolation, read-only audit versus scoped development, least privilege and restricted network before real work. Instructions alone are not enforcement. Use private environment visibility, managed credentials without exposure, and verified private previews only. No automatic permission expansion, public previews or deployments. The repository is public; every push may expose content. Restricted material requires separately authorized remote storage. Local source paths are auxiliary inventory, not cloud access grants. Transfer only selected authorized verified copies; preserve originals and provenance. Do not create repositories or change visibility without approval.
+
+For web work use the authorized checkout and integration reference strategy/tgcv-web-master; verify branch, status and upstream before operating, preserve unrelated changes and use a dedicated package branch for development. Do not create worktrees unless explicitly requested. Use Node 22.23.5 and npm 10.9.9, the existing lockfile and approved validation commands. Verify compatible browsers, server lifecycle, evidence recovery and private preview before acceptance. Missing accessibility tests are not a pass. Do not install or update project dependencies without authorization. No active processes at PT0 completion. See Technical Baseline and Codex Workflow for current gates.
+
+
+
 ## 1. Project scope
 
 Develop the TGCV website as a single Astro project with a shared design system.
