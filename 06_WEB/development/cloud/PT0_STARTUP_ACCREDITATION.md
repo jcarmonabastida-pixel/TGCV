@@ -39,3 +39,7 @@ Aplicar [setup.sh](setup.sh), [startup-skill.md](startup-skill.md) y el [Plan Ma
 ## Entregable y cierre
 
 Informe único con resultado PASS, FAIL o BLOCKED por control, evidencia concreta, rama y SHA iniciales y efectivos, incidencias y estado final. Si no se dispone de logs o evidencia del orden real, declarar BLOCKED el control correspondiente. Si la rama inicial ya es la autorizada, no simular un cambio: registrar que la transición desde main no ha sido acreditada. No declarar aceptación ni iniciar otro paquete. ChatGPT y dirección revisarán el informe y consolidarán los resultados en GitHub.
+
+## Segunda acreditación — autorización de dirección, 2026-12-07
+
+Autorizada expresamente. Repetir C01–C10 en una tarea nueva y aislada, sin reutilizar el checkout fallido. Aplicar setup.sh v2 y startup-skill.md corregido, confirmados como guardados en Cloud por dirección. Mantener las exclusiones originales. Fijar HEAD remoto tras persistir esta autorización y el seguimiento. Registrar evidencia real de arranque y activación; no confundir lectura explícita con activación automática. Comprobar rama, SHA, índice y árbol limpio; ausencia de upstream no impide la comparación explícita con la referencia remota recuperada. No instalar ni modificar archivos del proyecto. Evaluar fiabilidad, autonomía, continuidad, seguridad y eficiencia antes de decidir continuidad de Codex. Estado: segunda ejecución autorizada, pendiente de resultado y aceptación.
