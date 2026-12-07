@@ -149,7 +149,7 @@ jobs:
           keys(r.counts,statuses)&&statuses.every(s=>uint(r.counts[s])&&r.counts[s]===controlsExpected.filter(k=>r.controls[k].status===s).length)&&
           obj(r.integrity_details)&&Object.keys(r.integrity_details).every(k=>['gitClean','newRelevantProcesses','persistentRelevantProcesses','newZombies','portsChanged'].includes(k))&&
           (['gitClean','portsChanged'].every(k=>!Object.hasOwn(r.integrity_details,k)||typeof r.integrity_details[k]==='boolean'))&&
-          (['newRelevantProcesses','persistentRelevantProcesses','newZombies'].every(k=>!Object.hasOwn(r.integrity_details,k)||uint(r.integrity_details[k]))&&
+          (['newRelevantProcesses','persistentRelevantProcesses','newZombies'].every(k=>!Object.hasOwn(r.integrity_details,k)||uint(r.integrity_details[k])))&&
           Array.isArray(r.diagnostics)&&r.diagnostics.length<=100&&r.diagnostics.every(v=>string(v)&&safe(v))&&
           keys(r.timings,['started_at_utc','setup_seconds','browser_install_seconds'])&&nullable(r.timings.started_at_utc,v=>string(v)&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v))&&nullable(r.timings.setup_seconds,duration)&&
           obj(r.timings.browser_install_seconds)&&Object.keys(r.timings.browser_install_seconds).every(k=>browsersExpected.includes(k)&&nullable(r.timings.browser_install_seconds[k],duration))&&
