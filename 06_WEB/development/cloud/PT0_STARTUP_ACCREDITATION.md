@@ -1,0 +1,41 @@
+# PT0 — Acreditación del procedimiento de inicio en Codex Cloud
+
+Autorizado expresamente por dirección el 2026-12-07. Estado: autorizado, pendiente de ejecución y aceptación.
+
+## Ficha operativa
+
+| Campo | Especificación |
+|---|---|
+| Identificador | PT0 — Acreditación de inicio Cloud |
+| Objetivo | Verificar la inicialización automática del entorno |
+| Alcance | Inspección, selección de rama y comprobaciones no destructivas |
+| Exclusiones | Instalación, modificación de código o documentación desde Codex, pruebas del proyecto, ampliación de permisos, commits, push, PR, publicación y despliegues |
+| Fuentes | setup.sh, startup-skill.md y documentación vigente en GitHub |
+| Dependencias | Entorno TGCV configurado |
+| Entregables | Informe único con evidencias de C01–C10 |
+| Validación | Controles indicados abajo |
+| Aceptación | Todos los controles PASS y aceptación expresa de dirección |
+| Consolidación | Persistencia de resultados en GitHub tras revisión y autorización |
+
+Repositorio: jcarmonabastida-pixel/TGCV. Rama autorizada: strategy/tgcv-web-master. Referencia de partida: HEAD remoto fijado por ChatGPT después de persistir esta ficha y antes de iniciar la tarea; comunicar el SHA completo en el mensaje de ejecución. No sustituirlo unilateralmente.
+
+## Procedimiento
+
+Aplicar [setup.sh](setup.sh), [startup-skill.md](startup-skill.md) y el [Plan Maestro](../TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Ejecutar autónomamente dentro del alcance autorizado; preservar el checkout, detenerse ante discrepancias y no instalar dependencias. Registrar evidencias observables, distinguiendo lo observado de lo inferido. No atribuir ejecución automática a la habilidad si solo se ejecutó por instrucciones de la tarea.
+
+| Control | Comprobación |
+|---|---|
+| C01 | Ejecución del script provisional de diagnóstico |
+| C02 | Orden efectivo entre script y habilidad de inicio |
+| C03 | Identidad del repositorio y checkout inicial |
+| C04 | Selección automática de la rama autorizada |
+| C05 | Correspondencia de HEAD con referencia autorizada |
+| C06 | Integridad del árbol de trabajo |
+| C07 | Recuperación de AGENTS.md y documentación vigente |
+| C08 | Versiones disponibles de Node, npm y Git |
+| C09 | Disponibilidad del manifiesto y lockfile |
+| C10 | Cumplimiento de restricciones y ausencia de modificaciones |
+
+## Entregable y cierre
+
+Informe único con resultado PASS, FAIL o BLOCKED por control, evidencia concreta, rama y SHA iniciales y efectivos, incidencias y estado final. Si no se dispone de logs o evidencia del orden real, declarar BLOCKED el control correspondiente. Si la rama inicial ya es la autorizada, no simular un cambio: registrar que la transición desde main no ha sido acreditada. No declarar aceptación ni iniciar otro paquete. ChatGPT y dirección revisarán el informe y consolidarán los resultados en GitHub.
