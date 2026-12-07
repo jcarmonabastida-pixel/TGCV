@@ -50,6 +50,10 @@ if(out==='baseline'){
   const combine=values=>values.includes('FAIL')?'FAIL':values.every(v=>v==='PASS')?'PASS':'BLOCKED';
   const engines=['chromium','firefox','webkit'];
   const raw=read('tgcv-synthetic/browser.json',{});
+  for(const [key,prefix] of [['userns','runner_userns_'],['apparmorUserns','runner_apparmor_userns_']]){
+    const value=raw._runnerRestrictions?.[key];
+    if(['enabled','disabled','unknown'].includes(value)) diagnostics.push(prefix+value);
+  }
   const syntheticServerStatus=status(raw._server?.status);
   if(raw._server?.reason==='server_start_or_runtime_failed'||raw._server?.reason==='server_cleanup_failed') diagnostics.push(raw._server.reason);
   else if(syntheticServerStatus==='BLOCKED') diagnostics.push('synthetic_server_report_unavailable');
