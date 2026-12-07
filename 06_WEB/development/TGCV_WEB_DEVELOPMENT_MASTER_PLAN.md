@@ -379,18 +379,24 @@ La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de 
 
 ```mermaid
 flowchart TD
-    D["Dirección del proyecto<br/>Decisiones y autorizaciones"]
-    C["ChatGPT<br/>Planificación y supervisión"]
-    G["GitHub · Fuente única de verdad<br/>Maestros · paquetes · ramas · código"]
-    X["Codex Cloud<br/>Implementación · pruebas y correcciones"]
-    A["GitHub Actions<br/>Automatización · validación independiente"]
-    R["Revisión y aceptación<br/>Evidencias · preview privada"]
-    K["Consolidación en GitHub<br/>Integración autorizada y cierre"]
-    D --> C --> G
-    G --> X
-    G --> A
-    X --> R
-    A --> R
+    D["Dirección + ChatGPT<br/>Diseño · planificación · autorización"]
+    G["GitHub · Fuente única de verdad<br/>Paquete · fuentes · rama · SHA"]
+    subgraph X["Codex Cloud · ejecución autónoma"]
+        I["Inicio explícito y verificación del entorno"]
+        M["Implementar"]
+        T["Ejecutar pruebas"]
+        N["Diagnosticar"]
+        F["Corregir dentro del alcance"]
+        E["Resultados y evidencias"]
+        I --> M --> T --> N --> F --> T
+        T -->|Controles satisfechos| E
+    end
+    A["GitHub Actions<br/>Validación independiente cuando proceda"]
+    R["Dirección + ChatGPT<br/>Revisión y aceptación"]
+    K["GitHub<br/>Consolidación autorizada y cierre"]
+    D --> G --> I
+    E --> A --> R
+    E --> R
     R --> K
 ```
 
@@ -401,10 +407,25 @@ Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El es
 | 1. Preparación del paquete | ChatGPT | Definir objetivos, fuentes autorizadas con referencias Git, alcance, exclusiones, restricciones, dependencias, entregables y criterios de aceptación. Preparar la ficha y el procedimiento ejecutable. |
 | 2. Autorización | Dirección | Revisar y aprobar expresamente el paquete completo y sus límites antes de ejecutar. Resolver las decisiones pendientes que condicionen su ejecución. |
 | 3. Base de trabajo | GitHub | Identificar la referencia consolidada y la rama específica autorizada; comprobar estado, fuentes y punto de partida. Nunca trabajar en main. |
-| 4. Ejecución autónoma | Codex Cloud | Implementar, ejecutar pruebas, corregir defectos y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
+| 4. Ejecución autónoma | Codex Cloud | Iniciar explícitamente con la ficha, verificar el entorno, implementar, ejecutar pruebas, diagnosticar y corregir defectos iterativamente y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
 | 5. Validación independiente | GitHub Actions | Ejecutar controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
 | 6. Revisión | ChatGPT y dirección | Contrastar resultados técnicos, funcionales, visuales, editoriales y científicos según el paquete; revisar evidencias y preview privada cuando corresponda. Resolver defectos y obtener aceptación expresa antes del cierre. |
 | 7. Consolidación autorizada | GitHub | Integrar los cambios aceptados bajo autorización, verificar la referencia y el contenido remoto, actualizar maestros, registrar evidencias y cerrar el paquete. |
+
+**Áreas de aplicación y valor esperado de Codex — DEC-PT0-CLOUD-002**
+
+| Área | Valor esperado |
+|---|---|
+| Web y componentes Astro | Implementación, integración y corrección de código. |
+| Playground | Desarrollo de componentes interactivos, lógica y experimentación. |
+| Demostrador completo | Implementación de la cadena integrada, cálculos, visualizaciones y pruebas. |
+| Pruebas funcionales | Automatizar navegación, enlaces, menús e interacciones. |
+| Accesibilidad | Ejecutar Playwright y axe-core, diagnosticar, corregir y repetir pruebas; reducir la transferencia manual de capturas y resultados. |
+| Pruebas visuales | Capturas automatizadas, detección de desbordamientos y comprobaciones responsive. |
+| Calidad técnica | Tipado, lint, formato, pruebas unitarias, compilación y regresión. |
+| Evidencias | Generar informes reproducibles para revisión y aceptación. |
+
+Priorizar Playground, demostrador integrado y pruebas web automatizables. Medir el valor por la reducción de intervención manual, la autonomía dentro del paquete y la calidad de las evidencias, no por la sofisticación del arranque. Las pruebas automatizadas no sustituyen la revisión visual humana ni la aceptación científica, funcional y editorial. No se presupone que estas capacidades estén ya acreditadas.
 
 La dirección interviene en decisiones, autorizaciones y aceptación de resultados, no en la ejecución de comandos intermedios. Supervisar por hitos, no por comandos. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Las correcciones permanecen dentro del paquete autorizado; cualquier ampliación requiere nueva autorización. Las autorizaciones de implementación, commit/push/integración y publicación son independientes. La aceptación de un paquete no autoriza automáticamente el siguiente ni la publicación.
 
@@ -418,7 +439,7 @@ Los cuatro subproyectos deben poder ejecutarse con el equipo local apagado; WSL/
 
 <a id="73-procedimiento-de-inicio-y-selección-efectiva-de-rama"></a>
 
-La selección de rama forma parte del paso 3 del modelo operativo y es un control previo obligatorio al paso 4. La configuración del entorno Codex Cloud no ofrece actualmente un selector de rama; el checkout inicial observado apunta a main. El procedimiento de inicio debe resolver esta situación automáticamente, sin depender de una selección manual en la interfaz.
+La selección de rama forma parte del paso 3 del modelo operativo y es un control previo obligatorio al paso 4. La configuración del entorno Codex Cloud no ofrece actualmente un selector de rama; el checkout inicial observado apunta a main. Al recibir explícitamente el paquete autorizado, Codex debe resolver esta situación sin depender de una selección manual en la interfaz ni de la activación automática de la habilidad.
 
 1. Recuperar de la ficha autorizada el repositorio, la rama de trabajo y la referencia Git de partida. No fijar una rama permanente en la habilidad de inicio: durante PT0 se utiliza strategy/tgcv-web-master; posteriormente se aplica la rama autorizada de cada paquete.
 2. Inspeccionar el checkout existente, su identidad, rama, HEAD, estado del árbol y referencias remotas disponibles. No modificar archivos ni perder cambios existentes.
