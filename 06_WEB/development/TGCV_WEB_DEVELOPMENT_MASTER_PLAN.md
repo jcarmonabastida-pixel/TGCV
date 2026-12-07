@@ -615,20 +615,45 @@ La primera ejecución será exclusivamente preflight, con contenido sintético p
 
 #### 7.7.9 Protocolo de acreditación inicial
 
-| ID | Control |
-|---|---|
-| G01 | Activación controlada del workflow |
-| G02 | Verificación de autorización, rama y SHA |
-| G03 | Entorno e instalación reproducible |
-| G04 | Instalación de los tres navegadores |
-| G05 | Lanzamiento seguro de Chromium |
-| G06 | Lanzamiento de Firefox y WebKit |
-| G07 | Navegación, DOM, JavaScript y capturas sintéticas |
-| G08 | axe-core y detección de infracción deliberada |
-| G09 | Limpieza e integridad final |
-| G10 | Informe, trazabilidad y custodia de evidencias |
+| ID | Control | Evidencia y criterio de aceptación |
+|---|---|---|
+| G01 | Activación controlada | Evento push, rama y cambio de solicitud autorizados; ausencia de interferencias comprobada mediante inventario de runs. |
+| G02 | Autorización y referencia | Ficha aprobada vinculada a request_id, rama, SHA exacto y modalidad; comprobar checkout efectivo antes de instalar. La solicitud no sustituye la autorización de dirección. |
+| G03 | Entorno reproducible | Registrar versiones efectivas de runner, Node, npm, Astro, Playwright y axe-core; instalación estricta y coherencia de manifiesto/lockfile. |
+| G04 | Instalación de navegadores | Resultado individual de Chromium, Firefox y WebKit, con versiones efectivas y diagnóstico no restringido. |
+| G05 | Chromium seguro | Lanzamiento con chromiumSandbox:true, ausencia de argumentos de desactivación y evidencia de protección efectiva; si no puede acreditarse, no declarar PASS. |
+| G06 | Firefox y WebKit | Lanzamiento y cierre comprobados por motor, con resultados independientes. |
+| G07 | DOM, JavaScript y capturas | Navegación sintética, comprobaciones DOM/JS y captura trazable por motor; no equivale a regresión visual. |
+| G08 | Accesibilidad | axe-core detecta infracción deliberada en contenido sintético; resultado independiente por motor. |
+| G09 | Integridad y limpieza | SHA y estado Git, manifiesto y lockfile intactos; comparar procesos, zombis y puertos antes/después, sin intervenir PID 1. |
+| G10 | Evidencias y trazabilidad | Informe individualizado, clasificación previa, referencias Git, Run ID, versiones y custodia efectiva de artefactos autorizados. |
 
 Registrar PASS, FAIL o BLOCKED por control con evidencias y causa. No declarar acreditación completa ante fallos o bloqueos. Secuencia: implementar bajo autorización separada, acreditar G01–G10, consolidar suites pendientes bajo autorización, validar matriz completa y aceptar el ciclo operativo Codex–Actions.
+
+**Contrato del informe de acreditación.** El resumen consultable en GitHub Actions y el informe estructurado summary.json identificarán solicitud, modalidad, rama y SHA candidato, referencia y SHA del workflow, Run ID e intento, runner, versiones efectivas, tiempos y recuentos PASS/FAIL/BLOCKED. Cada G01–G10 tendrá estado, causa y referencia a evidencia; G04, G06, G07 y G08 incluirán resultados por motor cuando proceda. Los controles no ejecutados por fallo previo se identificarán como BLOCKED, no PASS; las omisiones legítimas por modalidad se distinguirán en futuras modalidades. La evaluación final de G01 y G10 incluirá la comprobación externa del run y de la disponibilidad/custodia de los artefactos, sin anticipar éxito de la propia subida.
+
+Prototipo funcional del resumen (sin resultados reales):
+
+```text
+TGCV Web Validation
+Solicitud: PT0-WEB-CI-001 | Modalidad: preflight
+Runner: Ubuntu 24.04 | Referencias: workflow / candidato / Run ID
+PASS: — | FAIL: — | BLOCKED: —
+G01 Activación controlada           Sin ejecutar
+G02 Autorización y referencia       Sin ejecutar
+G03 Entorno reproducible            Sin ejecutar
+G04 Instalación de navegadores      Sin ejecutar
+G05 Chromium seguro                 Sin ejecutar
+G06 Firefox y WebKit                Sin ejecutar
+G07 DOM, JavaScript y capturas      Sin ejecutar
+G08 Accesibilidad axe-core          Sin ejecutar
+G09 Integridad y limpieza           Sin ejecutar
+G10 Evidencias y trazabilidad       Sin ejecutar
+Evidencias previstas: summary.json, chromium.png, firefox.png, webkit.png
+Retención pública autorizada: 30 días
+```
+
+Las capturas previstas son exclusivamente sintéticas y se podrán transferir como nivel 1 solo si su exposición se autoriza expresamente en la ficha de ejecución. No subir capturas de TGCV, trazas, HTML detallado ni logs brutos internos. Aplicar §7.7.6–7 antes de emitir información. El resumen debe facilitar la revisión de dirección y el diagnóstico de Codex sin sustituir la aceptación formal.
 
 #### 7.7.10 Componentes técnicos y control de implantación
 
@@ -652,7 +677,7 @@ Referencias y action.yml recuperados de los repositorios oficiales; runtime inte
 
 Los controles se recuperan de la referencia del workflow, separada del candidato. Implementación inicial persistida en web/pt0-validation, commit `fe7c41ded6e1d84b464683983f245b207517440a`, cuatro archivos releídos íntegramente. La implementación actual es un candidato parcial de preflight: bloquea las otras modalidades y no implementa aún todos los controles G01–G10, incluyendo desglose por control, acreditación efectiva del sandbox, inventario de procesos y versiones, y custodia de capturas sintéticas. La revisión estática automatizada y las correcciones necesarias quedan pendientes antes de solicitar autorización de ejecución. No confundir esta etapa con implementación completa del workflow modular ni con acreditación. No crear solicitud, lanzar CI ni integrar en main.
 
-**Estado de implantación:** diseño aprobado; candidato inicial preflight persistido, revisión y terminación pendientes. Mantener el contrato de cuatro modalidades y la activación manual desde Fase 1 como objetivo aprobado.
+**Estado de implantación:** diseño aprobado; candidato inicial preflight persistido y revisión manual de los cuatro archivos realizada. Las mejoras identificadas se integran como criterios de §7.7.9 y contrato del informe; su implementación y revisión estática automatizada siguen pendientes. Mantener el contrato de cuatro modalidades y la activación manual desde Fase 1 como objetivo aprobado.
 
 ## 8. Hoja de ruta y dependencias
 
