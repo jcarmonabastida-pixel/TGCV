@@ -1,5 +1,12 @@
 # TGCV — Inicialización del contexto de desarrollo
 
+## Reconciliación operativa cloud-first — 2026-12-07
+
+DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+
+No ejecutar durante PT0. Tras cierre PT0 y autorización F1, iniciar en Codex Cloud sobre referencia consolidada autorizada, verificar identidad de rama, checkout, instrucciones y permisos efectivos de auditoría antes de analizar. No exigir lanzamiento CLI, TOML, NVM local ni clon WSL; sus controles históricos se sustituyen por equivalentes remotos demostrados. Mantener diagnóstico exclusivamente de lectura, sin instalación, escritura, ramas, commits, push, experimentos o publicación. Si no puede garantizarse aislamiento, detenerse. Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
+
+
 Actúa como agente de ingeniería de software del programa TGCV.
 
 El objetivo de esta primera tarea es comprender el repositorio, su arquitectura, documentación, estado de implementación y activos reutilizables para preparar el desarrollo de cuatro subproyectos:
