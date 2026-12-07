@@ -4,13 +4,13 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 const [candidate,out,expected,setup,browser]=process.argv.slice(2);
 const temp=process.env.RUNNER_TEMP;
-const exec=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8'}).trim();
+const exec=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
 const git=(...args)=>exec('git',['-C',candidate,...args]);
 const snapshot=()=>{
   const processes=exec('ps',['-eo','pid=,ppid=,stat=,comm=']).split('\n').map(line=>{
     const [pid,ppid,state,...name]=line.trim().split(/\s+/);
     return {pid,ppid,state,name:name.join(' ')};
-  }).filter(p=>p.state.startsWith('Z')||/chrome|chromium|firefox|webkit|playwright|pagefind|astro|node/i.test(p.name));
+  }).filter(p=>p.pid!==String(process.pid) && (p.state.startsWith('Z')||/chrome|chromium|firefox|webkit|playwright|pagefind|astro|node/i.test(p.name)));
   const ports=exec('ss',['-H','-lntu']).split('\n').filter(Boolean).map(line=>{
     const fields=line.trim().split(/\s+/);
     return fields[0]+' '+fields[4];
@@ -25,17 +25,25 @@ if(out==='baseline'){
   fs.writeFileSync(baseline,JSON.stringify(initial));
 } else {
   let integrity='BLOCKED',details={};
+  const diagnostics=[];
   try {
     const initial=JSON.parse(fs.readFileSync(baseline,'utf8'));
     const final=snapshot();
     const previous=new Set(initial.processes.map(p=>p.pid+':'+p.name));
     const added=final.processes.filter(p=>!previous.has(p.pid+':'+p.name));
+    const newActive=added.filter(p=>!p.state.startsWith('Z'));
+    const recheck=snapshot();
+    const persistent=newActive.filter(p=>recheck.processes.some(q=>q.pid===p.pid&&q.name===p.name&&!q.state.startsWith('Z')));
     const zombies=final.processes.filter(p=>p.state.startsWith('Z')&&!initial.processes.some(q=>q.pid===p.pid&&q.name===p.name&&q.state.startsWith('Z')));
     const portsChanged=JSON.stringify(initial.ports)!==JSON.stringify(final.ports);
     const gitClean=initial.head===expected&&final.head===expected&&!initial.status&&!final.status&&JSON.stringify(initial.hashes)===JSON.stringify(final.hashes);
-    details={gitClean,newRelevantProcesses:added.length,newZombies:zombies.length,portsChanged};
-    integrity=gitClean&&!added.length&&!zombies.length&&!portsChanged?'PASS':'FAIL';
-  }catch{}
+    details={gitClean,newRelevantProcesses:added.length,persistentRelevantProcesses:persistent.length,newZombies:zombies.length,portsChanged};
+    integrity=gitClean&&!persistent.length&&!zombies.length&&!portsChanged?'PASS':'FAIL';
+    if(!gitClean) diagnostics.push('candidate_integrity_changed');
+    if(persistent.length) diagnostics.push('persistent_processes');
+    if(zombies.length) diagnostics.push('new_zombies');
+    if(portsChanged) diagnostics.push('ports_changed');
+  }catch{diagnostics.push('integrity_snapshot_unavailable');}
   const read=(name,fallback)=>{try{return JSON.parse(fs.readFileSync(resolve(temp,name),'utf8'));}catch{return fallback;}};
   const status=v=>['PASS','FAIL','BLOCKED'].includes(v)?v:'BLOCKED';
   const step=v=>v==='success'?'PASS':v==='failure'?'FAIL':'BLOCKED';
@@ -44,7 +52,7 @@ if(out==='baseline'){
   const raw=read('tgcv-synthetic/browser.json',{});
   const browsers=Object.fromEntries(engines.map(name=>{
     const v=raw[name]??{};
-    return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE'}];
+    return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE',reason:['launch_failed','session_failed'].includes(v.reason)?v.reason:null}];
   }));
   const installations=Object.fromEntries(engines.map(n=>[n,'BLOCKED']));
   try {
@@ -56,11 +64,25 @@ if(out==='baseline'){
   const rawVersions=read('tgcv-versions.json',{});
   const versions=Object.fromEntries(['node','npm','platform','arch','astro','@playwright/test','playwright','axe-core','@axe-core/playwright'].filter(k=>typeof rawVersions[k]==='string'&&/^[a-zA-Z0-9.]{1,40}$/.test(rawVersions[k])).map(k=>[k,rawVersions[k]]));
   const admission=step(process.env.ADMISSION);
+  const initialG01=status(process.env.G01);
+  const initialG02=status(process.env.G02);
+  const runnerInfo=step(process.env.RUNNER_INFO);
+  const nodeSetup=step(process.env.NODE_SETUP);
+  const browserInstall=step(process.env.INSTALL_BROWSERS);
+  const setupStatus=step(setup);
+  const browserStatus=step(browser);
+  if(initialG01!=='PASS') diagnostics.push('g01_admission_unconfirmed');
+  if(initialG02!=='PASS') diagnostics.push('g02_request_unconfirmed');
+  if(runnerInfo!=='PASS') diagnostics.push('runner_validation_failed');
+  if(nodeSetup!=='PASS') diagnostics.push('node_setup_failed');
+  if(setupStatus!=='PASS') diagnostics.push('candidate_setup_failed');
+  if(browserInstall!=='PASS') diagnostics.push('browser_installation_incomplete');
+  if(browserStatus!=='PASS') diagnostics.push('browser_preflight_incomplete');
   const controls={
-    G01:{status:admission==='PASS'?'BLOCKED':admission,reason:'External activation and interference verification required'},
-    G02:{status:combine([admission,step(process.env.BASELINE)]),reason:'Request and candidate baseline; human authorization checked separately'},
-    G03:{status:step(setup),reason:'Strict installation and version checks'},
-    G04:{status:combine(Object.values(installations)),reason:'Per-engine installation'},
+    G01:{status:admission==='PASS'&&initialG01==='PASS'?'BLOCKED':combine([admission,initialG01]),reason:'External activation and interference verification required'},
+    G02:{status:combine([admission,initialG02,step(process.env.BASELINE)]),reason:'Request and candidate baseline; human authorization checked separately'},
+    G03:{status:combine([runnerInfo,nodeSetup,setupStatus]),reason:'Strict installation and version checks'},
+    G04:{status:combine([browserInstall,...Object.values(installations)]),reason:'Per-engine installation'},
     G05:{status:combine([browsers.chromium.launch,browsers.chromium.sandbox]),reason:'Chromium launch and sandbox diagnostic'},
     G06:{status:combine(['firefox','webkit'].flatMap(n=>[browsers[n].launch,browsers[n].close])),reason:'Firefox and WebKit launch and close'},
     G07:{status:combine(engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])),reason:'Synthetic DOM, JavaScript and capture'},
@@ -71,7 +93,12 @@ if(out==='baseline'){
   const counts=Object.fromEntries(['PASS','FAIL','BLOCKED'].map(s=>[s,Object.values(controls).filter(c=>c.status===s).length]));
   const safeSha=v=>/^[a-f0-9]{40}$/.test(v??'')?v:null;
   const safeNumber=v=>/^\d+$/.test(v??'')?v:null;
-  const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-001'?'PT0-WEB-CI-001':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,controls,counts,integrity_details:details,custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
+  const safeDuration=v=>{const n=Number(v);return Number.isSafeInteger(n)&&n>=0&&n<=7200?n:null;};
+  const setupSeconds=(()=>{try{return safeDuration(fs.readFileSync(resolve(temp,'tgcv-setup-seconds.txt'),'utf8').trim());}catch{return null;}})();
+  const browserSeconds={};
+  try { for(const line of fs.readFileSync(resolve(temp,'tgcv-browser-seconds.tsv'),'utf8').trim().split('\n')){const [name,n]=line.split('\t');if(engines.includes(name))browserSeconds[name]=safeDuration(n);} }catch{}
+  const startedAt=(()=>{try{const v=fs.readFileSync(resolve(temp,'tgcv-start.txt'),'utf8').trim();return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)?v:null;}catch{return null;}})();
+  const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-001'?'PT0-WEB-CI-001':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,controls,counts,integrity_details:details,diagnostics:[...new Set(diagnostics)],timings:{started_at_utc:startedAt,setup_seconds:setupSeconds,browser_install_seconds:browserSeconds},step_outcomes:{admission,baseline:step(process.env.BASELINE),runner_info:runnerInfo,node_setup:nodeSetup,setup:setupStatus,install_browsers:browserInstall,browser:browserStatus},custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
   fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(resolve(out,'summary.json'),JSON.stringify(report,null,2));
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## TGCV Web preflight\n\n'+
