@@ -1,0 +1,34 @@
+# Chapter 5 — Section-Level Source and Claim Map
+
+**Record ID:** TV-CH-05-SOURCE-MAP-001
+**Version:** 0.1
+**Date:** 2026-12-07
+**Status:** PREPARATORY MAP — TARGETED SOURCE VERIFICATION AND EDITORIAL REVIEW PENDING
+**Branch:** strategy/transformational-value-learning
+
+## Governing sources
+Detailed TOC blob fefda1222ac74b86dfd8a3c8942cf8c22455164f; Chapter 4–6 readiness v0.4 blob 8b8f5b1541fd9b0da0724455e72920bd3da53a5f; Core main blob cf3f88110928b1fc41191bdab2248c4eeded80ad; current evidence matrix v1.51 as recorded in readiness §4.5. Approved glossary definitions TV-TERM-025 and 026. No new Core primitives. Distinguish conceptual definitions (C), formal constructions (F), evidence (E), hypotheses (H), open questions (O). Public manuscript must not use internal research acronyms.
+
+## Section map
+| Section | Claim and classification | Source and locator | Boundary |
+|---|---|---|---|
+| 5.1 Possibilities, choices and actual transitions | C: accessibility, selection, attempt, execution and transition differ | Core §§2,4; Chapters 2–4; terms 018,020–024 | Neither choice nor observation establishes accessibility retrospectively |
+| 5.2 Transformation sequences and trajectories | C/F: reachability requires admissible sequences; changed accessible set need not change reachable set | Core §4; reachability gate §§2–5,8–10; LaValle 2006 §2.1.1 candidate locator; terms 025–026 | Declare initial state, semantics, horizon; distinguish one-step potential reach from runtime reachability |
+| 5.3 Branching, convergence, path dependence and reversibility | F: same reachable state can have distinct paths; C: history may constrain later evolution through mechanisms | Reachability gate; Arthur 1989 pp.116,128 and bounded returns discussion p.126; Pierson 2000 pp.251–267 candidate; Sterman ch.10 index | No universal lock-in; reversal relative to represented variables; chronology alone insufficient |
+| 5.4 Timing, delay, sequencing and windows of opportunity | C/F: duration, order and temporal conditions may change admissibility | Fox & Long 2003 TV-REF-016; Sterman ch.11 index; Pierson candidate | Formal planning semantics not universal; precise passages pending |
+| 5.5 Disruption, substitution and loss of possibilities | C/F: loss of an option need not remove a reachable state if an admissible alternative remains | Chapter 4 §§4.2,4.6,4.8; reachability gate counterexamples | No automatic substitution or continuity; re-evaluate conditions |
+| 5.6 Feedback, adaptation and trajectory change | C/E/H: successor accessibility can be reconstructed descriptively; feedback mechanism requires evidence | Chapter 1 term 009; TR131 dynamics analysis §§1–10; formal spec §§3–10,16; Meadows 2008 and Sterman ch.10–11 | 36 records support bounded reconstruction only; feedback hypothesis not universal causal finding |
+| 5.7 Intended trajectories versus observed trajectories | C/E: plans and observations differ; tested equal representations can coexist with different realised trajectories | TR131 scientific disposition; reachability gate; LaValle candidate | No general irreducibility or predictive superiority; observation may be partial |
+| 5.8 Uncertainty and limits of trajectory inference | F/E/O: observed paths do not identify counterfactual sets; rural financial access intervention has bounded causal support | Reachability gate; current matrix C09; rural banking bridge and closure; Chapter 3 research notes | No universal causal relation, independent service effects or causal value attribution; general sufficiency and prediction open |
+| 5.9 Chapter synthesis and reflection questions | C: integrate distinctions and bridge to Chapter 6 | All above; Core §§4,6 | No new evidence or universal procedure |
+
+## External source verification
+Arthur (1989), Economic Journal 99(394), 116–131: checked original text pp.116,126,128 via https://www.unife.it/economia/lm.economia/insegnamenti/economia-applicata-avanzata/mat-did/frattini/ff4-arthur1989.pdf and https://www.rochelleterman.com/ir/sites/default/files/arthur%201989.pdf. Mechanism-specific claims only.
+Sterman (2000), Business Dynamics: author-hosted detailed contents https://mitmgmtfaculty.mit.edu/jsterman/business-dynamics/ confirms §§10.1–10.8 and 11.1–11.2; full text not verified.
+LaValle, Fox & Long, Pierson locators from earlier preparation require direct recheck before drafting; Meadows specific passage pending. Do not assign new bibliography IDs until registry reconciliation and source verification. Existing references remain unchanged.
+
+## Didactic assets
+Candidate SVGs: 5.2 directed state graph distinguishing immediate transformations and reachable states; 5.3 branching/convergence with explicit direction and state equivalence; 5.6 before/after accessible-set composition, not itself proof of feedback; 5.7 intended/observed/admissible paths. Bilingual labels, captions and alt text. Declare assumptions; avoid causal interpretation of arrows. No final assets approved. Water-network inspection continuity remains proposed.
+
+## Next gate
+Verify English predecessor chapters and glossary links, external passages and bibliography metadata; review section designs and exercise before drafting approval. No manuscript, publication, scientific execution or Core change authorised.
