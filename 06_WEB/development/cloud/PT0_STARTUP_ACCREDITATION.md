@@ -1,6 +1,6 @@
 # PT0 — Acreditación del procedimiento de inicio en Codex Cloud
 
-Autorizado expresamente por dirección el 2026-12-07. Estado: autorizado, pendiente de ejecución y aceptación.
+Autorizado expresamente por dirección el 2026-12-07. Estado: primera ejecución informada, **NO ACREDITADO** (4 PASS, 4 FAIL, 2 BLOCKED); sin aceptación. Véase [informe de resultados de 2026-12-07](PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md).
 
 ## Ficha operativa
 
