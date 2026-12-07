@@ -74,6 +74,8 @@ Evaluar la PoC existente antes de seleccionar el mecanismo de sincronización. L
 
 ### 3.1 Control de inicio
 
+La configuración de inicio se conserva en [startup-skill.md](cloud/startup-skill.md) y el script provisional de diagnóstico en [setup.sh](cloud/setup.sh). Son copias versionadas de la configuración guardada por dirección, no evidencia de ejecución.
+
 Aplicar el [procedimiento de inicio del Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): obtener rama y referencia de la ficha autorizada, inspeccionar el checkout, cambiar de rama sin pérdida de cambios, verificar HEAD y relación remota y bloquear instalación o ejecución ante discrepancias. Si el script de instalación precede a la habilidad de inicio, debe superar el mismo control o aplazar la instalación. Acreditar el orden efectivo en PT0; no asumir una rama fija ni main.
 
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.
