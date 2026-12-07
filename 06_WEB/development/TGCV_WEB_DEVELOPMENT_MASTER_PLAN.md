@@ -1,5 +1,7 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
@@ -259,7 +261,7 @@ Matriz y código           Artefactos históricos    Retención limitada
                   Registro de fuentes y trazabilidad
              Identidad · Procedencia · Integridad · Autorización
                                 |
-                    Codex CLI — acceso local controlado
+                    Codex Cloud — acceso controlado por paquete
                      +-------------------------+
               Starlight                       Astro
               Expedientes científicos         Experiencias interactivas
@@ -509,7 +511,7 @@ La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquete
 5. Definir y versionar los paquetes de trabajo.
 6. Preparar los AGENTS.md y el flujo de trabajo.
 7. Sincronizar el repositorio local.
-8. Habilitar y verificar Codex CLI.
+8. Acreditar capacidades de auditoría y desarrollo limitado en Codex Cloud.
 9. Ejecutar el prompt inicial de diagnóstico.
 10. Revisar el diagnóstico y autorizar PT1.1.
 
@@ -517,7 +519,7 @@ La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a
 
 ## 12. Base de desarrollo
 
-Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno local WSL y revisión http://localhost:4321. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
+Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno Codex Cloud y revisión mediante preview privada verificada. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
 
 ### PT0.5 — Entorno de ejecución, comandos y controles técnicos
 
