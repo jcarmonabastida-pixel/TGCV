@@ -27,6 +27,8 @@ Repositorio jcarmonabastida-pixel/TGCV, rama strategy/tgcv-web-master, commit ff
 
 ### 1.1 Aplicación al modelo operativo
 
+Inventario adicional de infraestructura CI (2026-12-07): rama `web/pt0-validation`, referencia `1af6d9bb395d9931e5315640b3a0b2ff119969db`; `.github/workflows/tgcv-web-validation.yml`, `.github/validation/validate-request.mjs`, `.github/validation/browser-preflight.mjs` y `.github/validation/collect-evidence.mjs`. Candidato inicial no acreditado; consultar Development Progress para referencia vigente. No confundir existencia de código con autorización de ejecución.
+
 <a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
