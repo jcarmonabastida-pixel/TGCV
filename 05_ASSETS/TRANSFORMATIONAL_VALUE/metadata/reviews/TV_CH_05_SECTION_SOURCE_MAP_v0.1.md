@@ -1,7 +1,7 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.2
+**Version:** 0.3
 **Date:** 2026-12-07
 **Status:** PREPARATORY MAP — TARGETED SOURCE VERIFICATION AND EDITORIAL REVIEW PENDING
 **Branch:** strategy/transformational-value-learning
@@ -32,3 +32,9 @@ Candidate SVGs: 5.2 directed state graph distinguishing immediate transformation
 
 ## Next gate
 Verify English predecessor chapters and glossary links, external passages and bibliography metadata; review section designs and exercise before drafting approval. No manuscript, publication, scientific execution or Core change authorised.
+
+## Bilingual predecessor check — 2026-12-07
+
+English canonical manuscripts retrieved: Chapter 1 blob 83aed22d20a06e22816454f708ac55e2d69272b4; Chapter 2 1005f7fbee27e81fee2677d6fdc304a8a014a8b3; Chapter 3 `book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md` blob db10a6bb501b015347ef4849dbaf5ef0e93ce40c; Chapter 4 d8c56ae7446a812938b396fe2c142d3155445fa7. Targeted passages consistent with proposed Chapter 5 distinctions: temporal observations and feedback causal loops (1), transition versus mechanism (2), potential one-step reach versus runtime reachability (3), accessibility reconfiguration versus realised trajectories (4). Master architecture retrieved blob 342fb2cd38909156c64bd50fb69de080e447c169. No predecessor edits required on this targeted check.
+
+Previously reported external locators: LaValle §2.1.1; Pierson pp.251–252; Meadows pp.39,152. These were reported in prior preparation but underlying passages were not independently retrieved in this operation; retain as candidate locators, not verified quotations. Sterman remains complementary reading pending full-text access. Fox & Long temporal semantics require targeted locator before use. Section design can proceed provisionally using established internal sources; external claim verification remains a drafting gate. No publication or manuscript drafting authorised.
