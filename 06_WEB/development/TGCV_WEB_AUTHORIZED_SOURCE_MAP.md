@@ -1,5 +1,17 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## Índice
+
+- [1. Regla de autoridad](#1-regla-de-autoridad)
+- [2. Aplicación por subproyecto](#2-aplicación-por-subproyecto)
+- [3. Fuentes web identificadas en la línea base ff23f832e](#3-fuentes-web-identificadas-en-la-línea-base-ff23f832e)
+- [4. Autoridad transversal por dominio](#4-autoridad-transversal-por-dominio)
+- [5. Arquitectura de almacenamiento y autoridad](#5-arquitectura-de-almacenamiento-y-autoridad)
+- [6. Fuentes por subproyecto](#6-fuentes-por-subproyecto)
+- [7. Restricciones de acceso y uso](#7-restricciones-de-acceso-y-uso)
+- [8. Inventario auxiliar de fuentes locales por ámbito](#8-inventario-auxiliar-de-fuentes-locales-por-ámbito)
+- [9. Verificación de documentos de control](#9-verificación-de-documentos-de-control)
+
 Determinar la autoridad, disponibilidad y restricciones de las fuentes utilizadas por cada paquete.
 
 ## 1. Regla de autoridad
@@ -14,7 +26,9 @@ GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utiliza
 | Activos de software | Home Astro, componentes, estilos, configuración Starlight, prototipo Full Chain y activos de interacción disponibles: reutilización previa auditoría funcional, dependencias y licencias |
 | Fuentes editoriales | Libro Transformational Value y guías: preservar capítulos aprobados y verificar fuentes vigentes antes de integrar |
 
-### Aplicación al modelo operativo
+### 1.1 Aplicación al modelo operativo
+
+<a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
@@ -182,7 +196,9 @@ El ámbito documental autorizado no concede permisos técnicos efectivos. Las fu
 
 Resto del perfil personal fuera de alcance. Las rutas absolutas se mantienen en configuración local no versionada. La política no concede permisos efectivos. Consultar Local Sources Configuration Guide. Identificación de ubicaciones cerrada; verificación individual de fuentes canónicas pendiente. Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
 
-## Verificación de documentos de control
+## 9. Verificación de documentos de control
+
+<a id="verificación-de-documentos-de-control"></a>
 
 Las versiones siguientes corresponden a referencias históricas inspeccionadas; comprobar vigencia y autoridad antes de su uso, sin sustituir el puntero científico canónico por una versión histórica fija.
 
