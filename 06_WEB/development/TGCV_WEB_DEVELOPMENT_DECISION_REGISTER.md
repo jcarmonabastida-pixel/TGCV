@@ -6,6 +6,35 @@
 
 Antes de adaptar infraestructura y maestros: realizar respaldo local espejo de todas las referencias Git remotas anunciadas (main, ramas, etiquetas e historial), verificar integridad y cobertura; preservar separadamente cambios locales no publicados y evidencias. Distinguir respaldo Git de metadatos de plataforma y LFS si aplica. Después contrastar acceso privado, configuración reproducible, permisos/perfiles, ramas, CI, evidencias, preview privada y límites; adaptar únicamente documentos y procedimientos afectados. No iniciar Codex ni publicar, ni ampliar EXEC-004 o autorizar commits técnicos por esta decisión. Mantener DEC-PT0-EFFICIENCY-001 y evitar duplicación de preparación. La arquitectura objetivo prevalece sobre la obligatoriedad del entorno local; implementación y aceptación aún pendientes.
 
+
+### Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
+
+Aprobada por dirección el 2026-12-07; viabilidad e implantación pendientes. GitHub es fuente única de verdad. Dirección opera desde navegador sin dependencia del equipo local. ChatGPT dirige, diseña, planifica y supervisa; Codex web implementa y valida remotamente desde Fase 1. GitHub coordina mediante documentación, código, ramas, pull requests y evidencias; no se presupone contexto conversacional compartido.
+
+```mermaid
+flowchart TD
+    U["Dirección · navegador · cualquier dispositivo"]
+    C["ChatGPT · dirección técnica, diseño y supervisión"]
+    X["Codex web · desarrollo remoto desde Fase 1"]
+    G["GitHub · fuente única de verdad · ramas, PR, maestros y evidencias"]
+    R["Entornos remotos · Astro, Starlight, TypeScript, Vitest, Playwright"]
+    A["GitHub Actions · automatización y validación"]
+    P["Preview privada y resultados · sin publicación no autorizada"]
+    L["Equipo local · backup y recurso auxiliar · WSL / Codex CLI"]
+    U <--> C
+    U <--> X
+    C <--> G
+    X <--> G
+    G --> R
+    G --> A
+    R --> P
+    A --> P
+    G -. respaldo .-> L
+    P --> U
+```
+
+Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. No activar Codex ni Prompt Inicial hasta Fase 1 autorizada. No publicar ni ampliar EXEC-004. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; reconciliación operativa detallada pendiente tras backup. Aplicar DEC-PT0-EFFICIENCY-001.
+
 ## DEC-PT0-EFFICIENCY-001 — Eficiencia operativa de la fase preparatoria (2026-12-07)
 
 **Estado:** aprobada por dirección; aplicación inmediata hasta el cierre de PT0. Codex y su Prompt Inicial se reservan para la Fase 1 y sus cuatro subproyectos. No anticipar su activación.
