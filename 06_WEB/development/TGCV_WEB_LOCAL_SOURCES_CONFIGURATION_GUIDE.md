@@ -1,8 +1,10 @@
 # TGCV — Guía de recuperación excepcional de fuentes auxiliares
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+Procedimiento de recuperación selectiva de activos que no estén disponibles en fuentes remotas autorizadas.
 
 ## 1. Modelo de trabajo
+
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 GitHub conserva autoridad documental, decisiones, versiones, código y trazabilidad. Codex Cloud utiliza referencias Git y copias remotas seleccionadas y autorizadas por paquete. El equipo local conserva originales y respaldos auxiliares en solo lectura; no es requisito de ejecución. No montar directorios personales ni credenciales. Registrar procedencia, SHA256 cuando aplique, licencia, confidencialidad, destino y recuperación verificada antes de utilizar copias. Consultar Authorized Source Map, Source Inventory y Evidence Artifact Register.
 
