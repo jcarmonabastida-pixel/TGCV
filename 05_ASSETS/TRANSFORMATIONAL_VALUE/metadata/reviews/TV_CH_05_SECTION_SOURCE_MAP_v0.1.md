@@ -1,7 +1,7 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.1
+**Version:** 0.2
 **Date:** 2026-12-07
 **Status:** PREPARATORY MAP — TARGETED SOURCE VERIFICATION AND EDITORIAL REVIEW PENDING
 **Branch:** strategy/transformational-value-learning
@@ -25,7 +25,7 @@ Detailed TOC blob fefda1222ac74b86dfd8a3c8942cf8c22455164f; Chapter 4–6 readin
 ## External source verification
 Arthur (1989), Economic Journal 99(394), 116–131: checked original text pp.116,126,128 via https://www.unife.it/economia/lm.economia/insegnamenti/economia-applicata-avanzata/mat-did/frattini/ff4-arthur1989.pdf and https://www.rochelleterman.com/ir/sites/default/files/arthur%201989.pdf. Mechanism-specific claims only.
 Sterman (2000), Business Dynamics: author-hosted detailed contents https://mitmgmtfaculty.mit.edu/jsterman/business-dynamics/ confirms §§10.1–10.8 and 11.1–11.2; full text not verified.
-LaValle, Fox & Long, Pierson locators from earlier preparation require direct recheck before drafting; Meadows specific passage pending. Do not assign new bibliography IDs until registry reconciliation and source verification. Existing references remain unchanged.
+LaValle, Fox & Long, Pierson locators from earlier preparation require direct recheck before drafting; Meadows specific passage pending. Bibliographic identities registered: TV-REF-017 LaValle, 018 Arthur, 019 Pierson, 020 Sterman. Existing TV-REF-007 Meadows and 016 Fox & Long retained. Registration does not approve claims or citation. Both back-matter bibliographies remain unchanged under their rule to include sources actually cited in manuscripts. Full-text verification and bilingual predecessor checks remain pending.
 
 ## Didactic assets
 Candidate SVGs: 5.2 directed state graph distinguishing immediate transformations and reachable states; 5.3 branching/convergence with explicit direction and state equivalence; 5.6 before/after accessible-set composition, not itself proof of feedback; 5.7 intended/observed/admissible paths. Bilingual labels, captions and alt text. Declare assumptions; avoid causal interpretation of arrows. No final assets approved. Water-network inspection continuity remains proposed.
