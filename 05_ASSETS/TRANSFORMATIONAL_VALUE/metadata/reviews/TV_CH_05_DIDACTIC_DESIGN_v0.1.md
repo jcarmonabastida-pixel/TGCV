@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.2
+**Version:** 0.3
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTION 5.1 DESIGN OWNER-APPROVED
+**Status:** IN PREPARATION — SECTION 5.1 DESIGN OWNER-APPROVED; 5.2 PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -16,3 +16,15 @@ Proposed structure:
 Proposed fictional continuity example: remote pipe inspection; two accessible inspection alternatives under specified conditions, one selected, communications interruption before execution, reassessment of local storage or alternative procedure. Distinguish automatic response to pressure loss as a separate possible transition; no assumption that inspection itself changes pipe condition. Observation of successor state does not identify prior accessible set or causal mechanism.
 
 Sources: Core §§2,4; Chapters 1–4, especially Chapters 2–3 and §4.8; approved glossary terms 018,020–024,026 where relevant. No new glossary entry or empirical claim required. Link existing definitions; no repeated research summaries. No dedicated illustration proposed for 5.1; reserve directed graph for 5.2. Maintain paired ES/EN scope. No manuscript drafting or publication authorised. Owner approved the section 5.1 didactic design, continuity example and decision to reserve the first illustration for 5.2 on 2026-12-07. This approval concerns design, not manuscript approval.
+
+## 5.2 Transformation sequences and trajectories / Secuencias de transformaciones y trayectorias
+
+Purpose: distinguish immediate accessibility, admissible sequences, reachability and trajectories. Use approved terms TV-TERM-025 and 026, link existing definitions. Admissibility must be assessed at each successive state under specified conditions, transition semantics and horizon, not solely at the initial state. Distinguish intended, admissible and realised paths; no guarantee of execution.
+
+Proposed teaching sequence: (1) from individual transformations to sequences; (2) reachability relative to initial state and declared semantics; (3) trajectories as temporal sequences of states and transitions; (4) non-equivalence of accessible-set changes and reachable-state changes. Use redundant alternative transition as bounded formal counterexample, not empirical evidence.
+
+Proposed illustration: directed graph S0→S1→S3→S5 and S0→S2→S4→S5; distinguish initial accessible transformations from later transitions by colour and labels; reachable states shown under a declared finite horizon of three transitions, fixed deterministic illustrative semantics and specified conditions. Exclude initial state from shaded region explicitly as depiction of nonzero-length reach, not a universal definition. Arrows are admissible transitions, not realised paths or causal proof. Final SVG, paired labels/captions/alt text and asset registration pending approval.
+
+Proposed fictional pipe inspection example: prepare equipment, collect images, assess condition; alternative local or remote data handling only if each stage meets specified requirements. Distinguish information state from physical pipe condition; no assumption that inspection repairs pipe. A new alternative data-transfer method may reach an already reachable information state, without expanding reachable-state set under the specified model.
+
+Sources: Core §4; reachability gate §§2–5,8–10; LaValle TV-REF-017 §2.1.1 candidate locator pending direct verification; Chapter 3 one-step potential reach distinction. No new glossary entry, empirical claim or manuscript drafting authorised. Owner review pending.
