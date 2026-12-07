@@ -32,15 +32,16 @@ Inspecciona el checkout existente desde `/workspace/TGCV` y comprueba la identid
 
 Si la rama actual no coincide con la autorizada:
 
-1. Comprueba que el cambio de rama no pueda provocar pérdida de trabajo.
-2. Recupera la referencia remota autorizada cuando sea necesario.
-3. Si la rama local existe, selecciónala mediante `git switch`.
-4. Si no existe, establece su seguimiento de la rama remota autorizada mediante `git switch --track`.
-5. Verifica la rama efectiva, HEAD, upstream, divergencia y correspondencia con la referencia Git de partida autorizada.
+1. Exige árbol e índice limpios; registra HEAD, rama, remoto y refspec de fetch. No reutilices un checkout con una transición fallida.
+2. Recupera la rama autorizada mediante un refspec explícito, sin modificar la configuración de fetch. Comprueba que la referencia recuperada coincide exactamente con el SHA autorizado.
+3. Si la rama local existe, comprueba antes del cambio que apunta al SHA autorizado; si no coincide, detente. Selecciónala con `git switch --no-guess`.
+4. Si no existe, crea únicamente la rama local autorizada desde el SHA verificado mediante `git switch --no-track -c "$branch" "$sha"`. No uses `--track` ni presupongas que el refspec de Cloud permite configurar upstream.
+5. Comprueba rama, HEAD, índice y árbol limpios y coincidencia con la referencia remota autorizada. Registra upstream si existe; si no existe, registra la limitación y usa comparaciones explícitas con la referencia recuperada. No autorices push por este procedimiento.
+6. Si cualquier operación falla, inspecciona el estado sin nuevas escrituras, registra la incidencia y detente. No reset, clean, stash ni cambio forzado.
 
 No utilices operaciones destructivas ni resuelvas divergencias unilateralmente. No crees ramas de desarrollo adicionales sin autorización.
 
-Nunca instales dependencias, desarrolles o ejecutes validaciones del proyecto sobre `main`.
+Nunca instales dependencias, desarrolles o ejecutes validaciones del proyecto sobre `main` ni sobre una rama de trabajo cuyo HEAD no coincida con la referencia autorizada.
 
 Si no puedes garantizar la integridad del checkout o la correspondencia con la referencia autorizada, detente e informa.
 
