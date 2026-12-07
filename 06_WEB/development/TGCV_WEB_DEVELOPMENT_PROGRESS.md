@@ -9,6 +9,8 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
+Dirección autorizó el [paquete de acreditación de inicio Cloud](cloud/PT0_STARTUP_ACCREDITATION.md) el 2026-12-07: C01–C10, sin instalación ni modificación desde Codex. Pendiente de ejecución y aceptación. Fijar HEAD remoto tras persistir la ficha y este seguimiento, antes de iniciar la tarea.
+
 Configuración Codex Cloud guardada por dirección para reutilización entre chats: [script provisional de diagnóstico](cloud/setup.sh) y [habilidad de inicio](cloud/startup-skill.md), persistidos y verificados en GitHub. Siguiente control: acreditar conjuntamente orden de ejecución, selección de rama y referencia autorizadas y preparación técnica bajo autorización específica. No se ha ejecutado ni acreditado la instalación.
 
 Dirección autoriza retomar PT0 tras la reorganización documental y reserva la auditoría exhaustiva para PT0.7. PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
