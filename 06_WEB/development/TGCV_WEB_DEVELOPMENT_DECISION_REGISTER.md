@@ -1,5 +1,11 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)
+
+**Estado:** dirección selecciona arquitectura objetivo cloud-first durante PT0; respaldo previo a la transición y verificación de viabilidad pendientes. ChatGPT y Codex web + GitHub serán el modelo principal; Astro, Starlight, TypeScript, Vitest y Playwright se ejecutarán en entornos remotos, con GitHub Actions para automatización cuando proceda. Los cuatro subproyectos no dependerán del equipo local. WSL y Codex CLI instalados se conservan como auxiliares, no infraestructura obligatoria. Codex y Prompt Inicial reservados para Fase 1.
+
+Antes de adaptar infraestructura y maestros: realizar respaldo local espejo de todas las referencias Git remotas anunciadas (main, ramas, etiquetas e historial), verificar integridad y cobertura; preservar separadamente cambios locales no publicados y evidencias. Distinguir respaldo Git de metadatos de plataforma y LFS si aplica. Después contrastar acceso privado, configuración reproducible, permisos/perfiles, ramas, CI, evidencias, preview privada y límites; adaptar únicamente documentos y procedimientos afectados. No iniciar Codex ni publicar, ni ampliar EXEC-004 o autorizar commits técnicos por esta decisión. Mantener DEC-PT0-EFFICIENCY-001 y evitar duplicación de preparación. La arquitectura objetivo prevalece sobre la obligatoriedad del entorno local; implementación y aceptación aún pendientes.
+
 ## DEC-PT0-EFFICIENCY-001 — Eficiencia operativa de la fase preparatoria (2026-12-07)
 
 **Estado:** aprobada por dirección; aplicación inmediata hasta el cierre de PT0. Codex y su Prompt Inicial se reservan para la Fase 1 y sus cuatro subproyectos. No anticipar su activación.
