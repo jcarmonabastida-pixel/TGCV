@@ -19,6 +19,8 @@ Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home impl
 
 ### 1.1 Configuración y controles del entorno objetivo
 
+**Validación independiente en Actions.** Configuración inicial persistida en `web/pt0-validation`, referencia `1af6d9bb395d9931e5315640b3a0b2ff119969db`. Runner objetivo Ubuntu 24.04, Node 22.23.5, npm 10.9.9, Astro 7.4.14, Playwright 1.65.2 y axe 4.14.1; instalación estricta desde lockfile y por motor, Chromium con sandbox solicitado y diagnóstico efectivo pendiente de acreditar, pruebas sintéticas y comparación de integridad. Son requisitos del candidato CI, no resultados empíricos ni restricciones nuevas para Codex. Véase Master Plan §7.7.8–10. Revisión estática y acreditación pendientes; no ejecutar sin autorización.
+
 La configuración guardada por dirección en Codex Cloud se conserva en [setup.sh](cloud/setup.sh) (script provisional de diagnóstico sin instalación) y [startup-skill.md](cloud/startup-skill.md) (habilidad de inicio parametrizada por paquete). Mantener las copias Git sincronizadas con la configuración efectiva; su activación automática y orden no se han acreditado y no constituyen requisitos de aceptación conforme a DEC-PT0-CLOUD-002.
 
 <a id="configuración-y-controles-del-entorno-objetivo"></a>
