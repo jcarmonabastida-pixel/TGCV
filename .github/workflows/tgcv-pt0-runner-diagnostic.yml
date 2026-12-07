@@ -1,0 +1,61 @@
+name: TGCV PT0 runner diagnostic
+on:
+  push:
+    branches: [web/pt0-runner-diagnostic]
+    paths: [.github/workflows/tgcv-pt0-runner-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read-only package inventory and synthetic supervisor probe
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ctypes, json, os, signal, subprocess, sys, time
+          groups = json.loads('{"tools":["xvfb","fonts-noto-color-emoji","fonts-unifont","libfontconfig1","libfreetype6","xfonts-cyrillic","xfonts-scalable","fonts-liberation","fonts-ipafont-gothic","fonts-wqy-zenhei","fonts-tlwg-loma-otf","fonts-freefont-ttf"],"chromium":["libasound2t64","libatk-bridge2.0-0t64","libatk1.0-0t64","libatspi2.0-0t64","libcairo2","libcups2t64","libdbus-1-3","libdrm2","libgbm1","libglib2.0-0t64","libnspr4","libnss3","libpango-1.0-0","libx11-6","libxcb1","libxcomposite1","libxdamage1","libxext6","libxfixes3","libxkbcommon0","libxrandr2"],"firefox":["libasound2t64","libatk1.0-0t64","libavcodec60","libcairo-gobject2","libcairo2","libdbus-1-3","libfontconfig1","libfreetype6","libgdk-pixbuf-2.0-0","libglib2.0-0t64","libgtk-3-0t64","libpango-1.0-0","libpangocairo-1.0-0","libx11-6","libx11-xcb1","libxcb-shm0","libxcb1","libxcomposite1","libxcursor1","libxdamage1","libxext6","libxfixes3","libxi6","libxrandr2","libxrender1"],"webkit":["gstreamer1.0-libav","gstreamer1.0-plugins-bad","gstreamer1.0-plugins-base","gstreamer1.0-plugins-good","libicu74","libatomic1","libatk-bridge2.0-0t64","libatk1.0-0t64","libcairo-gobject2","libcairo2","libdbus-1-3","libdrm2","libenchant-2-2","libepoxy0","libevent-2.1-7t64","libflite1","libfontconfig1","libfreetype6","libgbm1","libgdk-pixbuf-2.0-0","libgles2","libglib2.0-0t64","libgstreamer-gl1.0-0","libgstreamer-plugins-bad1.0-0","libgstreamer-plugins-base1.0-0","libgstreamer1.0-0","libgtk-4-1","libharfbuzz-icu0","libharfbuzz0b","libhyphen0","libjpeg-turbo8","liblcms2-2","libmanette-0.2-0","libopus0","libpango-1.0-0","libpangocairo-1.0-0","libpng16-16t64","libsecret-1-0","libvpx9","libwayland-client0","libwayland-egl1","libwayland-server0","libwebp7","libwebpdemux2","libwoff1","libx11-6","libxkbcommon0","libxml2","libxslt1.1","libx264-164","libavif16"]}')
+          packages = sorted(set(sum(groups.values(), [])))
+          inventory = {}
+          for package in packages:
+              result = subprocess.run(['dpkg-query', '-W', '-f=${db:Status-Status}\t${Version}', package], capture_output=True, text=True, timeout=2)
+              fields = result.stdout.split('\t', 1)
+              inventory[package] = {'installed': result.returncode == 0 and fields[0] == 'installed', 'version': fields[1] if len(fields) == 2 and fields[0] == 'installed' else None}
+          report = {'id': 'PT0-DIAG-001', 'image': os.environ.get('ImageVersion', 'unknown'), 'os': os.environ.get('ImageOS', 'unknown'), 'python': sys.version.split()[0], 'uid': os.geteuid(), 'packages': inventory, 'missing_by_group': {k: [p for p in v if not inventory[p]['installed']] for k,v in groups.items()}, 'subreaper': 'FAIL', 'pidfd': 'FAIL', 'adoption': 'FAIL'}
+          try:
+              libc = ctypes.CDLL(None, use_errno=True)
+              enabled = ctypes.c_int()
+              if libc.prctl(36, 1, 0, 0, 0) != 0 or libc.prctl(37, ctypes.byref(enabled), 0, 0, 0) != 0 or enabled.value != 1:
+                  raise OSError('subreaper unavailable')
+              report['subreaper'] = 'PASS'
+              fd = os.pidfd_open(os.getpid())
+              try:
+                  signal.pidfd_send_signal(fd, 0)
+              finally:
+                  os.close(fd)
+              report['pidfd'] = 'PASS'
+              # Finite-lived synthetic child; no elevated privileges or external signals.
+              leader = os.fork()
+              if leader == 0:
+                  child = os.fork()
+                  if child == 0:
+                      os.setsid()
+                      time.sleep(0.2)
+                      os._exit(17)
+                  os._exit(0)
+              os.waitpid(leader, 0)
+              adopted, status = os.waitpid(-1, 0)
+              if adopted != leader and os.waitstatus_to_exitcode(status) == 17:
+                  try:
+                      os.waitpid(-1, os.WNOHANG)
+                  except ChildProcessError:
+                      report['adoption'] = 'PASS'
+          except (OSError, AttributeError) as exc:
+              report['diagnostic_error'] = type(exc).__name__
+          print(json.dumps(report, indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## PT0-DIAG-001\n\n```json\n' + json.dumps(report, indent=2) + '\n```\n')
+          if any(report[k] != 'PASS' for k in ('subreaper','pidfd','adoption')):
+              sys.exit(1)
+          PY
