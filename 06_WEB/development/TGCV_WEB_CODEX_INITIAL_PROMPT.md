@@ -1,5 +1,7 @@
 # TGCV — Inicialización del contexto de desarrollo
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Activación y alcance
 
 Este diagnóstico inicial se ejecuta en Codex Cloud únicamente después del cierre de PT0 y de la autorización expresa de F1, como paquete de auditoría de solo lectura. El Plan Maestro define el ciclo de siete pasos; Codex Workflow establece su procedimiento y Acceptance Criteria sus controles. La configuración de Cloud durante PT0 no autoriza este diagnóstico.
