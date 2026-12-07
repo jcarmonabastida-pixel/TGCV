@@ -1,15 +1,15 @@
 # TGCV — Criterios de aceptación
 
-## Reconciliación operativa cloud-first — 2026-12-07
+## Modelo operativo y ámbito de aplicación
 
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; Initial Prompt y desarrollo F1 reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 Antes de aceptar operatividad remota, acreditar rama correcta, versiones y lockfile, aislamiento efectivo lectura/escritura/red, ausencia de exposición de credenciales, instalación reproducible, validate, descubrimiento y pruebas aplicables, ciclo servidor, preview privada, recuperación íntegra de evidencias y continuidad independiente sin equipo local. Mantener todos los criterios existentes y distinguir evidencia histórica de nueva; ningún control no ejecutado es PASS. No declarar PT0 cerrado ni F1 iniciado.
 
 
 ## 1. Aplicación
 
-Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
+Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, validación independiente mediante GitHub Actions cuando esté autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
 
 ## 2. Dimensiones de validación
 
