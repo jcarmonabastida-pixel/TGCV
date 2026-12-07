@@ -1,5 +1,7 @@
 # TGCV — Inventario de fuentes y activos
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
@@ -304,7 +306,9 @@ No se localizaron archivos específicos LICENSE ni CONTRIBUTING en el árbol ins
 
 Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado estructuralmente: SP1 fuentes principales localizadas; SP2 fuentes y PoC localizados, licencias y contribución pendientes; SP3 matriz y familias localizadas; SP4 Playground y Full Chain localizados, estado de Value Explorer determinado. No equivale a revisión exhaustiva de contenido, verificación individual de artefactos o aceptación funcional. PT0.3 verificó parcialmente autoridad y vigencia (7/8 controles); la comprobación individual completa permanece pendiente, según Authorized Source Map. En el cierre histórico de PT0.2 (PDF, p. 22) también quedó pendiente localizar la ruta exacta del caso de uso de Value Explorer; esta búsqueda dejó de ser requisito de desarrollo tras DEC-SP4-INTEGRATED-001, que excluye el caso clínico como fuente de requisitos. Las licencias y la guía de contribución no bloquean el desarrollo, pero deben resolverse antes de publicación.
 
-## 11. Inventario local de ubicaciones
+## 11. Inventario auxiliar de ubicaciones locales
+
+Referencias de recuperación excepcional; no constituyen dependencias operativas ni permisos de acceso.
 
 Las nueve ubicaciones siguientes son un inventario histórico y describen el régimen de acceso previsto, no permisos técnicos concedidos. Las fuentes externas al clon web permanecen excluidas de los perfiles iniciales hasta autorización selectiva y nueva validación de restricciones conforme a PT0.5.3 y Local Sources Configuration Guide.
 
