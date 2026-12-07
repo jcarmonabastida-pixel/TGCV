@@ -17,13 +17,15 @@ jobs:
         with:
           persist-credentials: false
           path: control
+          fetch-depth: 2
+      - name: Validate request
+        id: request
+        working-directory: control
+        run: node .github/validation/validate-request.mjs
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22.23.5'
           package-manager-cache: false
-      - name: Validate request
-        id: request
-        run: node control/.github/validation/validate-request.mjs control/.github/validation/tgcv-web-request.json
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ steps.request.outputs.sha }}
@@ -33,10 +35,12 @@ jobs:
         id: setup
         working-directory: candidate/web
         env:
+          EXPECTED: ${{ steps.request.outputs.sha }}
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
           ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
           npm install --global npm@10.9.9 > "$RUNNER_TEMP/npm-setup.log" 2>&1
           test "$(node --version)" = v22.23.5
           test "$(npm --version)" = 10.9.9
