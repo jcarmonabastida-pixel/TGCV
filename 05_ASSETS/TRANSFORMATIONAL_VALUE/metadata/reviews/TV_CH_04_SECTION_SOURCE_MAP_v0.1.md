@@ -1,11 +1,13 @@
 # Chapter 4 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-04-SOURCE-MAP-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-01  
 **Branch:** `strategy/transformational-value-learning`  
-**Status:** WORKING SOURCE MAP — SECTION-LEVEL SOURCE CHECK COMPLETED FOR 4.1–4.4; OWNER REVIEW REQUIRED  
+**Status:** SECTIONS 4.1–4.9 AND EXERCISE DESIGNED AND IMPLEMENTED — FINAL TECHNICAL CONSISTENCY CHECK PENDING  
 **Baseline:** Detailed TOC v1.3; Learning Master Architecture v2.0; Content Model / Editorial Workflow v0.1; Chapter 4–6 Source Readiness v0.1; current TGCV Core and architecture on `main`.
+
+**Updated:** 2026-12-07. Earlier readiness and drafting dispositions below are historical; the current status is stated above. This record does not authorise publication.
 
 ## 1. Purpose and governing rules
 
@@ -666,7 +668,7 @@ The relevance and effect of each factor must be assessed relative to the candida
 | Technical requirements and their management are established concerns in systems engineering. | External disciplinary foundation | NASA Systems Engineering Handbook §4.2, printed pp. 63–72, and §6.2, pp. 150–155. These support requirements engineering practice, not a TGCV-specific definition or universal conflict-resolution method. |
 | A bottleneck is meaningful relative to an objective, flow or transformation. | Conceptual definition / glossary support | Existing draft glossary entry TV-TERM-013 may be reused after status review. Do not treat the draft glossary as independent empirical evidence or a universal theory. |
 | Requirements may compete and require explicit consideration of trade-offs. | Applied systems-engineering framing | NASA §§4.2 and 6.2 provide the relevant requirements context. Attribute only claims directly supported by the verified passages; do not infer a particular method unless the source passage establishes it. |
-| An action-precondition representation can illustrate conditional applicability. | Formal analogy | D-OPS-20 and its PDDL examples represent action applicability through preconditions and effects against a symbolic state. This is a bounded analogy, not a universal model of real systems or empirical validation of TGCV. |
+| An action-precondition representation can illustrate conditional applicability. | Formal analogy | Fox and Long (2003), TV-REF-016, provide the public disciplinary reference for PDDL2.1 action schemas, preconditions and effects; D-OPS-20 remains internal background. This is a bounded analogy, not a universal model of real systems or empirical validation of TGCV. |
 | A local bottleneck does not necessarily explain system-wide behaviour. | Interpretive limitation | Present as a caution about scope of inference; do not claim that identifying a bottleneck alone establishes a global causal explanation. |
 
 INCOSE TV-REF-008 may be used as disciplinary context, but detailed recommendations must not be attributed to it until the relevant full-text passages are consulted. TR-131 is not evidence for a general theory of constraints or bottlenecks.
@@ -695,7 +697,7 @@ Ask the reader to distinguish the time constraint, the possible resource bottlen
 
 ### Source readiness
 
-Reuse current Core §2, NASA TV-REF-009 §§4.2 and 6.2, D-OPS-20 for its explicitly bounded PDDL analogy, and existing glossary draft entries TV-TERM-012 (constraint), TV-TERM-013 (bottleneck), TV-TERM-014 (requirement), TV-TERM-015 (performance objective) and TV-TERM-016 (preference), subject to their existing draft status. No new reference or diagram is required for this bounded instructional treatment. The precise claim made from each NASA passage must remain within what the verified text supports.
+Reuse current Core §2, NASA TV-REF-009 §§4.2 and 6.2, D-OPS-20 for its explicitly bounded PDDL analogy, and existing glossary draft entries TV-TERM-012 (constraint), TV-TERM-013 (bottleneck), TV-TERM-014 (requirement), TV-TERM-015 (performance objective) and TV-TERM-016 (preference), subject to their existing draft status. TV-REF-016 is included in both manuscripts and consolidated bibliographies for the bounded PDDL2.1 analogy. No new diagram is required. The precise claim made from each NASA passage must remain within what the verified text supports.
 
 **Section 4.6 status:** instructional purpose and claim boundaries approved; source coverage adequate for a limited introductory treatment. This approval does not authorise drafting of Chapter 4.
 
@@ -985,4 +987,4 @@ The case is fictional and must not be presented as industrial evidence. The exer
 
 The exercise satisfies the chapter-end application-exercise requirement when implemented in both language versions. The English and Spanish versions must preserve equivalent task scope, assessment categories and epistemic qualifications, and use the same terminology IDs.
 
-**Exercise status:** design approved by author. Implementation in the chapter manuscripts remains pending and is not authorised by this decision alone.
+**Exercise status:** design approved by author and implemented in both manuscripts; final technical consistency check pending.
