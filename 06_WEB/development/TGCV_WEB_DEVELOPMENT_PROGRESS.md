@@ -9,6 +9,8 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
+**Resultado de acreditación Cloud PT0 (2026-12-07): NO ACREDITADO, 4 PASS / 4 FAIL / 2 BLOCKED.** Informe y análisis: [PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md](cloud/PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md). Checkout Cloud reportado en rama `work` (HEAD inicial `eb17f404…`) con 193 cambios preparados tras un `git switch --track` fallido; el remoto autorizado `08974c6b…` fue recuperado, pero HEAD no cambió. C01/C02 sin prueba de ejecución automática. Sin instalación ni F1; requiere recuperación y nueva acreditación bajo autorización independiente.
+
 Dirección autorizó el [paquete de acreditación de inicio Cloud](cloud/PT0_STARTUP_ACCREDITATION.md) el 2026-12-07: C01–C10, sin instalación ni modificación desde Codex. Pendiente de ejecución y aceptación. Fijar HEAD remoto tras persistir la ficha y este seguimiento, antes de iniciar la tarea.
 
 Configuración Codex Cloud guardada por dirección para reutilización entre chats: [script provisional de diagnóstico](cloud/setup.sh) y [habilidad de inicio](cloud/startup-skill.md), persistidos y verificados en GitHub. Siguiente control: acreditar conjuntamente orden de ejecución, selección de rama y referencia autorizadas y preparación técnica bajo autorización específica. No se ha ejecutado ni acreditado la instalación.
