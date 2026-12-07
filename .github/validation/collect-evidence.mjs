@@ -88,7 +88,7 @@ if(out==='baseline'){
     G04:{status:combine([browserInstall,...Object.values(installations)]),reason:'Per-engine installation'},
     G05:{status:combine([browsers.chromium.launch,browsers.chromium.sandbox]),reason:'Chromium launch and sandbox diagnostic'},
     G06:{status:combine(['firefox','webkit'].flatMap(n=>[browsers[n].launch,browsers[n].close])),reason:'Firefox and WebKit launch and close'},
-    G07:{status:combine([syntheticServerStatus==='BLOCKED'?'BLOCKED':syntheticServerStatus,...engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])]),reason:'Synthetic HTTP, DOM, JavaScript and capture'},
+    G07:{status:combine([syntheticServerStatus,...engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])]),reason:'Synthetic HTTP, DOM, JavaScript and capture'},
     G08:{status:combine(engines.map(n=>browsers[n].axe)),reason:'Deliberate accessibility violation'},
     G09:{status:integrity,reason:'Candidate integrity and runner hygiene'},
     G10:{status:'BLOCKED',reason:'Artifact upload and custody require external verification'}
