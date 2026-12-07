@@ -1,8 +1,8 @@
 # PT0 — Acreditación del procedimiento de inicio en Codex Cloud
 
-Autorizado expresamente por dirección el 2026-12-07. Estado: primera ejecución informada, **NO ACREDITADO** (4 PASS, 4 FAIL, 2 BLOCKED); sin aceptación. Véase [informe de resultados de 2026-12-07](PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md).
+Estado vigente: dos ejecuciones históricas NO ACREDITADAS bajo el criterio original; dirección aprueba DEC-PT0-CLOUD-002, inicio explícito verificable. Sin aceptación de PT0. Primera ejecución: 4 PASS, 4 FAIL, 2 BLOCKED. Véase [informe de resultados de 2026-12-07](PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md).
 
-## Ficha operativa
+## Ficha operativa histórica (criterio original)
 
 | Campo | Especificación |
 |---|---|
@@ -47,3 +47,7 @@ Autorizada expresamente. Repetir C01–C10 en una tarea nueva y aislada, sin reu
 ## Segunda acreditación — resultado recibido el 2026-12-07
 
 **NO ACREDITADO (4 PASS, 1 FAIL, 5 BLOCKED, clasificación original de Codex).** Informe completo y reconciliación documental: [segunda acreditación](PT0_STARTUP_ACCREDITATION_RESULT_2_2026-12-07.md). La transición de `work` a la rama autorizada y el estado limpio se comprobaron en la tarea de Cloud tras aplicar explícitamente la habilidad; no existe evidencia de activación automática de la habilidad ni ejecución de `setup.sh` v2. Node 24.22.3 cumple el requisito `>=22.23.4` de Technical Baseline; la divergencia respecto al runtime histórico no demuestra incompatibilidad, aunque se conserva C08=FAIL tal como fue informado. C09 y C10 no completados. No autorizar tercera acreditación completa ni cambios de versiones por esta discrepancia. Resolver si el inicio automático constituye requisito estricto antes de modificar los criterios, y separar cualquier nueva autorización. PT0 sin aceptación; F1 sin autorización.
+
+## Criterio vigente — DEC-PT0-CLOUD-002
+
+Dirección aprueba inicio explícito por paquete; C01/C02 no son condiciones obligatorias de aceptación futura, sin alterar los resultados históricos. C04 exige selección efectiva verificable, no activación automática; la segunda ejecución aporta evidencia favorable junto con C03/C05/C06/C07. C08 requiere comprobar requisitos reales de runtime y dependencias, no igualdad con versiones históricas; C09/C10 deben completarse. No se declara acreditación ni aceptación por esta decisión. Próximo paquete acotado: verificar manifiesto/lockfile, requisitos efectivos, restricciones y cierre del checkout; autorización separada. Instalación y pruebas de proyecto requieren autorización específica posterior. No repetir acreditación completa ni desarrollar infraestructura adicional de arranque.
