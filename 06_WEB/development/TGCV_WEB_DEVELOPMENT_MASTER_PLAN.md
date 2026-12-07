@@ -9,6 +9,7 @@
 - [5. SP3 — Evidencias científicas](#5-sp3--evidencias-científicas)
 - [6. SP4 — Playground y demostrador completo](#6-sp4--playground-y-demostrador-completo)
 - [7. Modelo operativo, dirección y ejecución](#7-modelo-operativo-dirección-y-ejecución)
+  - [7.7 Workflow principal de validación transversal](#77-workflow-principal-de-validación-transversal)
 - [8. Hoja de ruta y dependencias](#8-hoja-de-ruta-y-dependencias)
 - [9. Arquitectura documental](#9-arquitectura-documental)
 - [10. Control y seguimiento](#10-control-y-seguimiento)
@@ -451,6 +452,58 @@ La selección de rama forma parte del paso 3 del modelo operativo y es un contro
 ### 7.6 Límites de autonomía
 
 La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependencias o alcance sin autorización. Consultar Codex Workflow para el procedimiento y Work Packages para las dependencias y fichas. La rama de integración es strategy/tgcv-web-master; crear ramas de alcance reducido únicamente cuando estén autorizadas.
+
+### 7.7 Workflow principal de validación transversal
+
+El workflow principal `.github/workflows/tgcv-web-validation.yml` constituye la infraestructura común, modular y reutilizable de validación de los cuatro subproyectos SP1–SP4. Se utilizará durante la preparación del entorno (PT0), el desarrollo iterativo y la aceptación final de los paquetes de trabajo. No crear un workflow independiente por tipo de prueba cuando los módulos comunes sean suficientes. La modalidad y los controles exigibles se fijan en la ficha autorizada de cada paquete; la aceptación final exige todos los controles aplicables, sin sustituir la revisión humana, editorial o científica.
+
+#### 7.7.1 Arquitectura modular
+
+```mermaid
+flowchart TD
+    I["Inicio autorizado · rama, SHA y modalidad"]
+    P["Preparación · entorno, npm ci, lockfile e integridad"]
+    Q["Calidad técnica · check, lint, formato, Vitest y build"]
+    B["Preparación de navegadores · Playwright y dependencias"]
+    S["Preflight · lanzamiento seguro y prueba sintética"]
+    T["Pruebas E2E, responsive y accesibilidad"]
+    C["Chromium · escritorio, tablet y móvil"]
+    F["Firefox · escritorio, tablet y móvil"]
+    W["WebKit · escritorio, tablet y móvil"]
+    E["Resultados, evidencias autorizadas e integridad final"]
+    I --> P
+    P -->|technical o full| Q
+    P -->|preflight o browser| B
+    Q -->|full| B
+    Q -->|technical| E
+    B -->|preflight| S --> E
+    B -->|browser o full| T
+    T --> C
+    T --> F
+    T --> W
+    C --> E
+    F --> E
+    W --> E
+```
+
+La matriz objetivo conserva los nueve proyectos de `web/playwright.config.ts`: Chromium, Firefox y WebKit, cada uno en escritorio (1440 × 900), tablet (768 × 1024) y móvil (390 × 844). Las pruebas de navegador incluyen las suites E2E y de accesibilidad aplicables y evidencias visuales autorizadas. El esquema expresa módulos lógicos, no ejecución paralela obligatoria; inicialmente se conserva la configuración serial vigente. Reutilizar la configuración y scripts del proyecto Astro, evitando duplicar reglas de validación en YAML. El módulo browser incluye la compilación necesaria para servir el sitio localmente, aunque no ejecuta por sí solo todos los controles de calidad técnica.
+
+#### 7.7.2 Modalidades y alcance de ejecución
+
+| Modalidad | Alcance | Aplicación |
+|---|---|---|
+| `preflight` | Verificar entorno, instalación reproducible, integridad, disponibilidad y lanzamiento seguro de navegadores; comprobación sintética de navegación y axe-core. No equivale a superar las suites TGCV. | Preparación PT0 y comprobación de cambios de infraestructura. |
+| `technical` | Validación integrada mediante `npm run validate`: check, lint, formato, Vitest y build. | Desarrollo iterativo, cambios de código y regresión técnica. |
+| `browser` | Preparar navegadores y ejecutar pruebas E2E, responsive y accesibilidad aplicables, con evidencias visuales autorizadas. | Desarrollo iterativo de interfaz, navegación e interacciones. |
+| `full` | Combinar validación técnica y de navegador, incluyendo la matriz completa de nueve proyectos y las suites aplicables. | Validación integral y aceptación final de paquetes cuando corresponda. |
+
+La modalidad no amplía por sí sola el alcance autorizado. Registrar controles ejecutados, omitidos, fallidos o bloqueados y no presentar una ejecución parcial como validación integral. La modalidad full no implica aceptación automática ni publicación.
+
+#### 7.7.3 Integración con el ciclo de trabajo
+
+Codex Cloud prepara y corrige código y pruebas, ejecuta controles técnicos y unitarios disponibles y analiza los resultados de Actions; GitHub Actions ejecuta los controles reproducibles sobre la referencia candidata autorizada. Los informes deben identificar rama, SHA, Run ID, versiones, modalidad, resultados y evidencias, con custodia compatible con el carácter público del repositorio. La transferencia de resultados a Codex se realizará mediante referencias y destinos autorizados, sin presuponer acceso automático. La ejecución, consolidación y publicación mantienen autorizaciones separadas.
+
+**Estado de implantación:** diseño funcional del workflow y modalidades aprobado por dirección el 2026-12-07; implementación y acreditación empírica pendientes. Resolver mecanismo de activación controlada sin trabajar en main, privacidad y retención de evidencias, configuración exacta del runner, versiones y límites de ejecución antes de autorizar el YAML y su primera ejecución. No relajar controles de seguridad del navegador. La suite de accesibilidad pendiente de transferencia debe consolidarse bajo autorización antes de acreditar la cobertura completa. Esta definición no autoriza crear el workflow, lanzar CI ni iniciar Fase 1.
 
 ## 8. Hoja de ruta y dependencias
 
