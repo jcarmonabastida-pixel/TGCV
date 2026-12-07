@@ -17,6 +17,35 @@ Un único proyecto Astro en web/, con identidad, sistema de diseño, componentes
 | SP3 — Evidencias científicas | Expedientes, resultados y artefactos trazables | Starlight y repositorio científico |
 | SP4 — Experiencias interactivas | Playground de Home y demostrador completo | Astro y motores de simulación |
 
+
+### Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
+
+Aprobada por dirección el 2026-12-07; viabilidad e implantación pendientes. GitHub es fuente única de verdad. Dirección opera desde navegador sin dependencia del equipo local. ChatGPT dirige, diseña, planifica y supervisa; Codex web implementa y valida remotamente desde Fase 1. GitHub coordina mediante documentación, código, ramas, pull requests y evidencias; no se presupone contexto conversacional compartido.
+
+```mermaid
+flowchart TD
+    U["Dirección · navegador · cualquier dispositivo"]
+    C["ChatGPT · dirección técnica, diseño y supervisión"]
+    X["Codex web · desarrollo remoto desde Fase 1"]
+    G["GitHub · fuente única de verdad · ramas, PR, maestros y evidencias"]
+    R["Entornos remotos · Astro, Starlight, TypeScript, Vitest, Playwright"]
+    A["GitHub Actions · automatización y validación"]
+    P["Preview privada y resultados · sin publicación no autorizada"]
+    L["Equipo local · backup y recurso auxiliar · WSL / Codex CLI"]
+    U <--> C
+    U <--> X
+    C <--> G
+    X <--> G
+    G --> R
+    G --> A
+    R --> P
+    A --> P
+    G -. respaldo .-> L
+    P --> U
+```
+
+Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. No activar Codex ni Prompt Inicial hasta Fase 1 autorizada. No publicar ni ampliar EXEC-004. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; reconciliación operativa detallada pendiente tras backup. Aplicar DEC-PT0-EFFICIENCY-001.
+
 ## 3. SP1 — Layout y páginas estáticas
 
 ### 3.1 Requisitos comunes
