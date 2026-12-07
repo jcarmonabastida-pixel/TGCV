@@ -86,14 +86,17 @@ jobs:
         run: |
           node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic"
       - name: Integrity and summary
-        if: always() && steps.request.outcome == 'success'
+        if: always() && steps.request.outcome != 'skipped'
         env:
           EXPECTED: ${{ steps.request.outputs.sha }}
+          ADMISSION: ${{ steps.request.outcome }}
+          BASELINE: ${{ steps.baseline.outcome }}
+          REQUEST_ID: ${{ steps.request.outputs.request_id }}
           SETUP: ${{ steps.setup.outcome }}
           BROWSER: ${{ steps.browser.outcome }}
         run: node control/.github/validation/collect-evidence.mjs candidate "$RUNNER_TEMP/tgcv-public" "$EXPECTED" "$SETUP" "$BROWSER"
       - name: Upload aggregate evidence
-        if: always() && steps.request.outcome == 'success'
+        if: always() && steps.request.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tgcv-preflight-${{ github.run_id }}-${{ github.run_attempt }}
