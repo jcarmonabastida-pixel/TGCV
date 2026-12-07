@@ -20,6 +20,16 @@ const classifyLaunch = error => {
   if (/timeout/i.test(message)) return 'chromium_launch_timeout';
   return 'chromium_launch_unknown';
 };
+const runnerRestrictions = () => {
+  const readFlag = path => {
+    try { const v=fs.readFileSync(path,'utf8').trim(); return v==='0'?'disabled':v==='1'?'enabled':'unknown'; }
+    catch { return 'unknown'; }
+  };
+  return {
+    userns:readFlag('/proc/sys/kernel/unprivileged_userns_clone'),
+    apparmorUserns:readFlag('/proc/sys/kernel/apparmor_restrict_unprivileged_userns')
+  };
+};
 const html = '<!doctype html><html lang="en"><head><title>Synthetic</title></head><body><main><h1>Test</h1><button type="button" style="width:80px;height:32px"></button></main></body></html>';
 const server = createServer((req,res)=>{
   res.writeHead(req.url==='/'?200:404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
@@ -81,7 +91,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         }
       } catch { result.axe='FAIL'; result.reason='axe_execution_failed'; }
     }
-  } catch (error) { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason=name==='chromium'?classifyLaunch(error):'launch_failed';} else {result.reason='session_failed';if(result.dom==='BLOCKED')result.dom='FAIL';} }
+  } catch (error) { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason=name==='chromium'?classifyLaunch(error):'launch_failed'; if(name==='chromium') results._runnerRestrictions=runnerRestrictions();} else {result.reason='session_failed';if(result.dom==='BLOCKED')result.dom='FAIL';} }
   finally {
     if(browser) {
       try { await browser.close(); result.close='PASS'; }
@@ -99,4 +109,4 @@ finally {
   results._server=serverFailure?{status:'FAIL',reason:serverFailure}:{status:'PASS',reason:null};
   fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
 }
-if(serverFailure || Object.entries(results).filter(([name])=>name!=='_server').length!==3 || Object.entries(results).filter(([name])=>name!=='_server').some(([,r])=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
+if(serverFailure || Object.entries(results).filter(([name])=>!name.startsWith('_')).length!==3 || Object.entries(results).filter(([name])=>!name.startsWith('_')).some(([,r])=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
