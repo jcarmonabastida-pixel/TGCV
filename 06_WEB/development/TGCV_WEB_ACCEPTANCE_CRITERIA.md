@@ -65,6 +65,12 @@ Comprobar fuente canónica única, aprobación previa, referencia Git explícita
 
 ## 4. Cierre
 
+### Aceptación de PT0.7
+
+PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
+
+
+
 Registrar pruebas y resultados reales, discrepancias y limitaciones. Resolver incumplimientos o someterlos a decisión explícita antes de cerrar. La validación integrada prepara una versión candidata, no autoriza despliegue público.
 
 ## 5. Aceptación PT0.1
