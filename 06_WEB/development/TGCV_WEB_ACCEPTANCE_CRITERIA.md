@@ -1,5 +1,7 @@
 # TGCV — Criterios de aceptación
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
@@ -80,13 +82,17 @@ Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. 
 
 Aplicar los criterios y procedimientos completos de [Work Packages](TGCV_WEB_WORK_PACKAGES.md), apartados PT0.3 y PT0.4. PT0.3 exige ocho controles resueltos, autoridad por ámbito, referencias exactas y carencias explícitas; siete controles históricos resueltos de ocho, sin acreditar integridad material ni permisos efectivos. PT0.4 exige textos completos raíz y web, ficha de diez campos e Initial Prompt, reconciliación de decisiones posteriores, preservación de instrucciones válidas y aceptación antes de activar. Estado histórico de redacción 90 %, no cierre. La incorporación efectiva y verificación de AGENTS se realizan conforme a CD1.4 y CD1.5; no anticipar ejecución del diagnóstico ni ampliar permisos.
 
-## PT0.5.1 y PT0.5.2 — Controles de preparación
+## PT0.5.1 y PT0.5.2 — Controles históricos de preparación local
+
+Los resultados de estos controles se conservan como evidencia histórica. Para la aceptación remota se comprueban capacidades equivalentes en Cloud, sin exigir instalación local.
 
 PT0.5.1: registrar distribución y kernel WSL, versiones de herramientas existentes, prefijo npm, rama y commit, scripts y dependencias; confirmar árbol limpio y distinguir carencias y advertencias no bloqueantes. No modificar entorno durante inspección.
 
 PT0.5.2: verificar instalación y versiones de Codex CLI, gh, rg y jq; confirmar autenticación Codex mediante codex login status; confirmar autenticación GitHub mediante gh auth status y acceso mediante gh repo view con nameWithOwner, viewerPermission y visibility; preservar configuración SSH existente y árbol Git limpio. No modificar dependencias web, divulgar credenciales ni iniciar desarrollo antes de comprobar permisos efectivos. No declarar cierre mientras falte acceso GitHub.
 
-## PT0.5.3 — Aislamiento efectivo
+## PT0.5.3 — Aislamiento efectivo: evidencia histórica local y equivalencia remota
+
+La matriz de perfiles locales registra controles históricos; la aceptación vigente exige demostrar aislamiento efectivo de auditoría y desarrollo limitado en Cloud.
 
 Comprobar capacidades de versión instalada, perfiles, matriz de ubicaciones, diagnóstico WSL, configuración local y pruebas controladas de lectura, escritura y red. Verificar denegación de directorios externos no autorizados y credenciales; no considerar ayuda CLI o instrucciones AGENTS.md como prueba de aislamiento. Separar autorización de desarrollo local, subida a GitHub y despliegue público. El repositorio TGCV fue verificado como PUBLIC con permisos ADMIN del usuario; cualquier subida a una rama pública expone su contenido. No proporcionar credenciales SSH o GitHub al agente; consolidar mediante operaciones supervisadas. No utilizar danger-full-access ni --add-dir para fuentes históricas. Las restricciones de AGENTS.md deben complementarse con permisos técnicos comprobados.
 
