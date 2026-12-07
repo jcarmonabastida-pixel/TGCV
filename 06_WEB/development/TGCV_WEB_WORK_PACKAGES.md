@@ -1,27 +1,6 @@
 # TGCV — Paquetes de trabajo
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
-
-## Modelo operativo y ámbito de aplicación
-
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
-
-Integrar la transición dentro de PT0 existente, sin crear nuevos paquetes. Respaldo Git y preservación local registrados; reconciliación documental, viabilidad y configuración remota, traslado seguro del trabajo pendiente, continuación EXEC-004 I01–I03 e integración y gates existentes, PT0.5.7–.8, PT0.6 y PT0.7. No reabrir controles locales cerrados; verificar equivalencia remota cuando aplique. Aplicar el ciclo integrado de siete etapas del Codex Workflow, con autorización por paquete y consolidación independiente.
-
-
-## Estado vigente de validación funcional — 2026-12-07
-
-PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
-
-Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo.
-
-Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Cada paquete sigue el [procedimiento Codex](TGCV_WEB_CODEX_WORKFLOW.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Los estados se verificarán con evidencia de ejecución; este catálogo no acredita cierres.
-
-El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5, CD1 y PT1.1.1–PT1.1.3 no se cuentan de nuevo; estos últimos son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta el punto de suspensión anterior a la ejecución de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
-
-## Transición operativa de PT0 — DEC-PT0-CLOUD-001
-
-Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
+Organizar el alcance de desarrollo en fases, paquetes, dependencias, entregables y condiciones de cierre.
 
 ## F0 — Preparación del entorno y de Codex
 
@@ -36,6 +15,31 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 | PT0.5 | Identificar comandos de desarrollo y validación |
 | PT0.6 | Establecer la línea base técnica y visual de la Home |
 | PT0.7 | Consolidar el plan maestro y las instrucciones |
+
+
+### Modelo de ejecución de F0
+
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
+
+Integrar la transición dentro de PT0 existente, sin crear nuevos paquetes. Respaldo Git y preservación local registrados; reconciliación documental, viabilidad y configuración remota, traslado seguro del trabajo pendiente, continuación EXEC-004 I01–I03 e integración y gates existentes, PT0.5.7–.8, PT0.6 y PT0.7. No reabrir controles locales cerrados; verificar equivalencia remota cuando aplique. Aplicar el ciclo integrado de siete etapas del Codex Workflow, con autorización por paquete y consolidación independiente.
+
+
+### Estado de validación funcional registrado — 2026-12-07
+
+PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
+
+Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo.
+
+Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Cada paquete sigue el [procedimiento Codex](TGCV_WEB_CODEX_WORKFLOW.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Los estados se verificarán con evidencia de ejecución; este catálogo no acredita cierres.
+
+El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5, CD1 y PT1.1.1–PT1.1.3 no se cuentan de nuevo; estos últimos son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta el punto de suspensión anterior a la ejecución de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
+
+### Acreditación del entorno de PT0 — DEC-PT0-CLOUD-001
+
+Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
+
+
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 ## F1 — Layout y páginas estáticas — SP1
 
