@@ -53,7 +53,7 @@ El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (
 
 ### Acreditación del entorno de PT0 — DEC-PT0-CLOUD-001
 
-Incluir la acreditación del [procedimiento de inicio del Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): rama y referencia autorizadas, preservación de cambios, bloqueo ante discrepancias y orden efectivo de instalación e inicio. No implica autorización de ejecución ni cierre del control.
+Incluir la acreditación del [procedimiento de inicio del Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): rama y referencia autorizadas, preservación de cambios y bloqueo ante discrepancias antes de instalar o ejecutar. Se admite inicio explícito conforme a DEC-PT0-CLOUD-002; no se exige automatización del arranque. No implica autorización de ejecución ni cierre del control.
 
 Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
 
