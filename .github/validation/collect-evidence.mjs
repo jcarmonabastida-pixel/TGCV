@@ -50,6 +50,9 @@ if(out==='baseline'){
   const combine=values=>values.includes('FAIL')?'FAIL':values.every(v=>v==='PASS')?'PASS':'BLOCKED';
   const engines=['chromium','firefox','webkit'];
   const raw=read('tgcv-synthetic/browser.json',{});
+  const syntheticServerStatus=status(raw._server?.status);
+  if(raw._server?.reason==='server_start_or_runtime_failed'||raw._server?.reason==='server_cleanup_failed') diagnostics.push(raw._server.reason);
+  else if(syntheticServerStatus==='BLOCKED') diagnostics.push('synthetic_server_report_unavailable');
   const browsers=Object.fromEntries(engines.map(name=>{
     const v=raw[name]??{};
     return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE',reason:['launch_failed','session_failed'].includes(v.reason)?v.reason:null}];
@@ -85,7 +88,7 @@ if(out==='baseline'){
     G04:{status:combine([browserInstall,...Object.values(installations)]),reason:'Per-engine installation'},
     G05:{status:combine([browsers.chromium.launch,browsers.chromium.sandbox]),reason:'Chromium launch and sandbox diagnostic'},
     G06:{status:combine(['firefox','webkit'].flatMap(n=>[browsers[n].launch,browsers[n].close])),reason:'Firefox and WebKit launch and close'},
-    G07:{status:combine(engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])),reason:'Synthetic DOM, JavaScript and capture'},
+    G07:{status:combine([syntheticServerStatus==='BLOCKED'?'BLOCKED':syntheticServerStatus,...engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])]),reason:'Synthetic HTTP, DOM, JavaScript and capture'},
     G08:{status:combine(engines.map(n=>browsers[n].axe)),reason:'Deliberate accessibility violation'},
     G09:{status:integrity,reason:'Candidate integrity and runner hygiene'},
     G10:{status:'BLOCKED',reason:'Artifact upload and custody require external verification'}
@@ -98,7 +101,7 @@ if(out==='baseline'){
   const browserSeconds={};
   try { for(const line of fs.readFileSync(resolve(temp,'tgcv-browser-seconds.tsv'),'utf8').trim().split('\n')){const [name,n]=line.split('\t');if(engines.includes(name))browserSeconds[name]=safeDuration(n);} }catch{}
   const startedAt=(()=>{try{const v=fs.readFileSync(resolve(temp,'tgcv-start.txt'),'utf8').trim();return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)?v:null;}catch{return null;}})();
-  const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-001'?'PT0-WEB-CI-001':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,controls,counts,integrity_details:details,diagnostics:[...new Set(diagnostics)],timings:{started_at_utc:startedAt,setup_seconds:setupSeconds,browser_install_seconds:browserSeconds},step_outcomes:{admission,baseline:step(process.env.BASELINE),runner_info:runnerInfo,node_setup:nodeSetup,setup:setupStatus,install_browsers:browserInstall,browser:browserStatus},custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
+  const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-001'?'PT0-WEB-CI-001':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,synthetic_server:{status:syntheticServerStatus,reason:['server_start_or_runtime_failed','server_cleanup_failed'].includes(raw._server?.reason)?raw._server.reason:null},controls,counts,integrity_details:details,diagnostics:[...new Set(diagnostics)],timings:{started_at_utc:startedAt,setup_seconds:setupSeconds,browser_install_seconds:browserSeconds},step_outcomes:{admission,baseline:step(process.env.BASELINE),runner_info:runnerInfo,node_setup:nodeSetup,setup:setupStatus,install_browsers:browserInstall,browser:browserStatus},custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
   fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(resolve(out,'summary.json'),JSON.stringify(report,null,2));
   if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## TGCV Web preflight\n\n'+
