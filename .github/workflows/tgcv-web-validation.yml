@@ -102,6 +102,8 @@ jobs:
         env:
           EXPECTED: ${{ steps.request.outputs.sha }}
           ADMISSION: ${{ steps.request.outcome }}
+          G01: ${{ steps.request.outputs.g01 }}
+          G02: ${{ steps.request.outputs.g02 }}
           BASELINE: ${{ steps.baseline.outcome }}
           REQUEST_ID: ${{ steps.request.outputs.request_id }}
           RUNNER_INFO: ${{ steps.runner_info.outcome }}
