@@ -77,7 +77,7 @@ finally {
     try { server.closeAllConnections(); await new Promise((ok,fail)=>server.close(err=>err?fail(err):ok())); }
     catch { serverFailure='server_cleanup_failed'; process.exitCode=1; }
   }
-  if(serverFailure) results._server={status:'FAIL',reason:serverFailure};
+  results._server=serverFailure?{status:'FAIL',reason:serverFailure}:{status:'PASS',reason:null};
   fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
 }
 if(serverFailure || Object.entries(results).filter(([name])=>name!=='_server').length!==3 || Object.entries(results).filter(([name])=>name!=='_server').some(([,r])=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
