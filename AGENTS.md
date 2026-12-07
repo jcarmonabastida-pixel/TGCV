@@ -10,9 +10,9 @@ Consult the authorized source map and the current work package before making cha
 
 Historical documents, local repositories and experimental artifacts are complementary sources. They must not silently override canonical sources.
 
-### Web operating model — DEC-PT0-CLOUD-001
+### Web operating model
 
-For TGCV Web, use the authorized Cloud-first operating model. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
+For TGCV Web, use the authorized Cloud-first operating model. WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. Check the current Work Packages and Development Progress before starting. Respect the active authorization and all prerequisite gates. Never exceed the authorized scope; obtain explicit project-owner approval for any expansion.
 
 Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud implements and validates within scope; GitHub Actions provides authorized independent validation; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
 
@@ -46,7 +46,7 @@ Do not merge entire scientific or historical branches merely to retrieve individ
 
 For web scientific work, read the current Evidence-to-Claim Matrix through its canonical pointer on main: 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md and EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md, following EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md. Use Git references without switching the active development branch. Do not use the outdated web-branch matrix as authority. Preserve the closed bounded synthetic causal evidence and its approved conclusions. Consult current master decision locks rather than superseded historical material.
 
-## 4. Local experimental assets
+## 4. Experimental assets and access control
 
 Experimental datasets, results and artifacts may exist outside GitHub.
 
@@ -88,7 +88,7 @@ For web work use verified Cloud capabilities: read-only audit and package-scoped
 - Keep commits focused, traceable and associated with the relevant work package.
 - Verify remote state after authorized pushes.
 - Obtain explicit authorization before committing, pushing or merging; development approval alone is insufficient.
-- Start each package from the latest consolidated integration state; synchronize safely without losing local changes.
+- Start each package from the latest consolidated integration state; synchronize safely without losing existing changes.
 - Avoid long-lived divergent package branches and mixed-scope changes.
 
 ## 6. Work package discipline
@@ -154,7 +154,7 @@ Commit and push only according to the authorized workflow. Obtain applicable tec
 
 ## 10. Publication and external actions
 
-Development, pushing to GitHub and deployment require separate authorization. The TGCV repository was verified as public; pushing to any public branch exposes its contents even without website deployment. Keep SSH and GitHub credentials outside agent access. Perform remote Git operations under supervised authorization. Do not use unrestricted sandbox access or grant access to historical sources through --add-dir.
+Development, pushing to GitHub and deployment require separate authorization. The TGCV repository was verified as public; pushing to any public branch exposes its contents even without website deployment. Keep SSH and GitHub credentials outside agent access. Perform remote Git operations under supervised authorization. Do not use unrestricted sandbox access or bypass verified source-access restrictions.
 
 Development authorization does not imply publication authorization.
 
@@ -166,7 +166,7 @@ Do not transmit confidential information or local experimental data to unauthori
 
 Maintain sufficient complete, self-contained documentation to allow a new Codex session to continue from GitHub without conversation memory. Record relevant decisions with rationale, approval status, scope and affected documents. Preserve full operational procedures, restrictions and acceptance criteria; do not replace them with summaries. Apply the latest approved decisions, identify superseded ones, and report any unavailable original information explicitly. Verify actual document content, not merely file existence.
 
-Apply CD1-PERSIST-001 to web-related work: in each conversation that produces progress, identify decisions and requirements, update affected documents, persist changes in GitHub through the authorized supervised workflow, retrieve and verify remote content and references, and report results and outstanding issues. Do not defer persistence until package closure. If authorization is missing or persistence fails, report the blocker and do not claim consolidation. Partial persistence does not establish completeness. Maintain the current progress checkpoint together with the chronological record. This rule does not authorize commits, pushes or merges without explicit approval.
+For web-related work, in each conversation that produces progress, identify decisions and requirements, update affected documents, persist changes in GitHub through the authorized supervised workflow, retrieve and verify remote content and references, and report results and outstanding issues. Do not defer persistence until package closure. If authorization is missing or persistence fails, report the blocker and do not claim consolidation. Partial persistence does not establish completeness. Maintain the current progress checkpoint together with the chronological record. This rule does not authorize commits, pushes or merges without explicit approval.
 
 At the end of each activity or operational step, identify all affected master documents and operational instructions and update their relevant sections with approved decisions, requirements, procedures and verified results. Development Progress is the chronological record and continuity checkpoint, not a substitute for maintaining authoritative documents. Distinguish proposed, approved, implemented, verified and pending states. Persist and verify the affected documents in GitHub before declaring the activity closed; report any missing authorization or failed persistence as a blocker. Maintain documents progressively rather than deferring necessary updates to package closure. Final consolidation verifies coherence; it does not replace continuous maintenance. Avoid unnecessary duplication and preserve each document's purpose. Existing authorization boundaries remain in force.
 
