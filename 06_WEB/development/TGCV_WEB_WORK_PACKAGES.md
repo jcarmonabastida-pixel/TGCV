@@ -1,5 +1,20 @@
 # TGCV — Paquetes de trabajo
 
+## Índice
+
+- [F0 — Preparación del entorno y de Codex](#f0--preparación-del-entorno-y-de-codex)
+- [F1 — Layout y páginas estáticas — SP1](#f1--layout-y-páginas-estáticas--sp1)
+- [F2 — Contenidos detallados, integración editorial y aprendizaje — SP2](#f2--contenidos-detallados-integración-editorial-y-aprendizaje--sp2)
+- [F3 — Evidencias científicas — SP3](#f3--evidencias-científicas--sp3)
+- [F4 — Playground y demostrador completo — SP4](#f4--playground-y-demostrador-completo--sp4)
+- [F5 — Validación integrada y preparación para publicación](#f5--validación-integrada-y-preparación-para-publicación)
+- [Dependencias y reglas de ejecución](#dependencias-y-reglas-de-ejecución)
+- [Ficha de ejecución y seguimiento](#ficha-de-ejecución-y-seguimiento)
+- [Desglose operativo de paquetes preparatorios](#desglose-operativo-de-paquetes-preparatorios)
+- [PT0.4 — Instrucciones permanentes y ficha operativa](#pt04--instrucciones-permanentes-y-ficha-operativa)
+- [PT0.5 — Entorno de ejecución, comandos y controles técnicos](#pt05--entorno-de-ejecución-comandos-y-controles-técnicos)
+- [PT0.5.6 — Inicio autorizado y definición de alcance (2026-12-06)](#pt056--inicio-autorizado-y-definición-de-alcance-2026-12-06)
+
 Organizar el alcance de desarrollo en fases, paquetes, dependencias, entregables y condiciones de cierre.
 
 ## F0 — Preparación del entorno y de Codex
@@ -37,6 +52,8 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5, CD1 y PT1.1.1–PT1.1.3 no se cuentan de nuevo; estos últimos son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta el punto de suspensión anterior a la ejecución de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
 
 ### Acreditación del entorno de PT0 — DEC-PT0-CLOUD-001
+
+Incluir la acreditación del [procedimiento de inicio del Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): rama y referencia autorizadas, preservación de cambios, bloqueo ante discrepancias y orden efectivo de instalación e inicio. No implica autorización de ejecución ni cierre del control.
 
 Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
 
@@ -149,6 +166,8 @@ Los identificadores de F4 conservan la secuencia inicial; su alcance se reconcil
 Cada paquete tendrá una ficha única de diez campos, definida en PT0.4 de este documento. Incorporar el procedimiento ejecutable, sus pasos, condiciones y restricciones; registrar estado y resultado de verificación junto a la consolidación. No mantener una segunda plantilla incompatible.
 
 Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: cerrado estructuralmente, 10/10; inventario transversal en Source Inventory. PT0.3 en curso.
+
+## Desglose operativo de paquetes preparatorios
 
 ### PT0.1 — Línea base y sincronización
 
@@ -615,7 +634,7 @@ Catálogo 7.4.4 revisado directamente: validate es nombre aprobado. Se indica re
 Usuario aporta scripts y contenido completo de ESLint, Prettier, exclusiones, Vitest, módulo y ocho pruebas; revisión favorable. validate sustituye quality, cadena estricta 5/5 PASS; Astro Check 19 archivos 0/0/0, Vitest 8/8 en 1.59 s, build 9.37 s dos páginas y Pagefind, advertencias conocidas; diff -qr estricto sin diferencias frente a referencia; git diff --check limpio en seguidos. Pendiente comprobar watch, revisar inventario de nuevos archivos y reglas permanentes AGENTS/Workflow, consolidación supervisada. No commit técnico autorizado. PT0.5.5 6/8.
 
 
-## Estado de consolidación PT0.5.5 — 2026-12-06
+### Estado de consolidación PT0.5.5 — 2026-12-06
 
 PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
 
