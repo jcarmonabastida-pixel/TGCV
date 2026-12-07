@@ -1,12 +1,26 @@
 # TGCV — Procedimiento de desarrollo con Codex
 
+## Índice
+
+- [1. Entorno y responsabilidades](#1-entorno-y-responsabilidades)
+- [2. Instrucciones y fuentes](#2-instrucciones-y-fuentes)
+- [3. Ramas](#3-ramas)
+- [4. Ciclo obligatorio de cada paquete](#4-ciclo-obligatorio-de-cada-paquete)
+- [5. Ficha operativa y responsabilidades](#5-ficha-operativa-y-responsabilidades)
+- [6. Arquitectura de instrucciones y autonomía](#6-arquitectura-de-instrucciones-y-autonomía)
+- [7. Instrucciones permanentes de los agentes](#7-instrucciones-permanentes-de-los-agentes)
+- [Anexo A. Antecedentes técnicos de preparación](#anexo-a-antecedentes-técnicos-de-preparación)
+- [Anexo B. Antecedente de consolidación PT0.5.5](#anexo-b-antecedente-de-consolidación-pt055)
+
 Definir el procedimiento ejecutable de cada paquete autorizado, desde su preparación hasta su cierre, conforme al Plan Maestro.
 
 ## 1. Entorno y responsabilidades
 
 Codex Cloud es el entorno principal de ejecución. Reutilizar el checkout autorizado del repositorio, proyecto web/, sin worktree adicional salvo petición expresa. Technical Baseline define los controles de entorno, versiones, instalación y aislamiento. La dirección autoriza y acepta; ChatGPT especifica y supervisa; Codex Cloud ejecuta; GitHub conserva el estado; Actions valida independientemente. El equipo local se reserva para respaldo y tareas auxiliares expresamente autorizadas.
 
-### Aplicación al modelo operativo
+### 1.1 Aplicación al modelo operativo
+
+<a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
@@ -58,6 +72,10 @@ Evaluar la PoC existente antes de seleccionar el mecanismo de sincronización. L
 
 ## 3. Ramas
 
+### 3.1 Control de inicio
+
+Aplicar el [procedimiento de inicio del Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): obtener rama y referencia de la ficha autorizada, inspeccionar el checkout, cambiar de rama sin pérdida de cambios, verificar HEAD y relación remota y bloquear instalación o ejecución ante discrepancias. Si el script de instalación precede a la habilidad de inicio, debe superar el mismo control o aplazar la instalación. Acreditar el orden efectivo en PT0; no asumir una rama fija ni main.
+
 La rama de integración web es strategy/tgcv-web-master. No trabajar sobre main ni integrarla sin decisión expresa.
 
 Líneas de trabajo propuestas:
@@ -80,7 +98,9 @@ Cuando el alcance sea grande, crear ramas de paquete de menor duración; por eje
 
 Persistir incrementalmente las decisiones y resultados, comprobar la escritura remota y no declarar cierre si falta evidencia o aceptación. Las correcciones dentro del alcance regresan a los pasos 4–6. El cierre de un paquete no autoriza el siguiente.
 
-## Ficha operativa y responsabilidades
+## 5. Ficha operativa y responsabilidades
+
+<a id="ficha-operativa-y-responsabilidades"></a>
 
 | Campo | Función |
 |---|---|
@@ -105,7 +125,9 @@ Persistir incrementalmente las decisiones y resultados, comprobar la escritura r
 
 Las sesiones de Codex deben poder ser independientes sin perder el contexto esencial.
 
-## Arquitectura de instrucciones y autonomía
+## 6. Arquitectura de instrucciones y autonomía
+
+<a id="arquitectura-de-instrucciones-y-autonomía"></a>
 
 Nivel 1: AGENTS.md raíz, gobernanza, integridad científica, Git, permisos, fuentes y restricciones generales. Nivel 2: web/AGENTS.md, Astro, Starlight, diseño, idiomas, accesibilidad y validación. Nivel 3: ficha operativa por paquete, objetivos, alcance, fuentes concretas, entregables y aceptación. Mantener instrucciones permanentes relativamente compactas y estables; no introducir todo el plan maestro en AGENTS.md. Inglés técnico para ambos archivos, español para planificación y seguimiento.
 
@@ -128,11 +150,15 @@ Autonomía técnica dentro del alcance, no autonomía estratégica, científica 
 
 Estado vigente: validación integrada `npm run validate` 5/5, ocho pruebas unitarias, modo interactivo confirmado por el usuario, regresión de artefactos sin diferencias y revisión de configuraciones e inventario favorables. Reglas permanentes de validación actualizadas en web/AGENTS.md (commit 75772318). Pendiente consolidación técnica supervisada; no autoriza otros paquetes ni ejecución del Initial Prompt. Consultar Technical Baseline y Development Progress para los controles y restricciones vigentes.
 
-## Instrucciones permanentes de los agentes
+## 7. Instrucciones permanentes de los agentes
+
+<a id="instrucciones-permanentes-de-los-agentes"></a>
 
 Las únicas instrucciones normativas son [AGENTS.md raíz](../../AGENTS.md) y [web/AGENTS.md](../../web/AGENTS.md), en la referencia Git autorizada. Leer ambos antes de trabajar. No mantener copias paralelas: las reglas permanentes se modifican en sus archivos canónicos; las autorizaciones temporales, versiones de entorno y estados se consultan en Work Packages, Technical Baseline y Development Progress. Las versiones anteriores permanecen recuperables mediante el historial Git.
 
-## Anexo — Antecedentes técnicos de preparación
+## Anexo A. Antecedentes técnicos de preparación
+
+<a id="anexo--antecedentes-técnicos-de-preparación"></a>
 
 ### PT0.5.6.4 — Resultado técnico verificado, consolidación pendiente (2026-12-06)
 
@@ -183,7 +209,9 @@ Configuración técnica consolidada en e2c4b68b2745c6893740cb6082d2aa964fbba0f3,
 
 Resultados locales aportados por dirección: V01–V08 PASS tras resolución de incidencias. Los 183 hints procedían de cuatro JS generados en playwright-report (91+66+14+12). tsconfig.json excluye dist, playwright-report y test-results, preservando strict e include; diff único autorizado, blob local abreviado e055b492a. Astro Check con artefactos presentes: 25 archivos, 0 errores/warnings/hints. ESLint/Prettier PASS, cinco huellas intactas, F38 descubierto 9/9 y matriz 369 (330 aplicables previstas, 39 exclusiones). Descubrimiento --list con reporter HTML configurado regeneró informe temporal (27 archivos ausentes y una huella distinta); copia histórica externa verificada íntegra mediante SHA256SUMS, 6.1 MB informe, 3.9 MB resultados, 40 KB pruebas, tres trazas Firefox. Git diff --check PASS, único archivo versionado modificado web/tsconfig.json y cinco pruebas nuevas. Procedimiento preventivo: para descubrimiento usar --list --reporter=json explícito, guardar salida fuera del repositorio; preservar informes/resultados antes de nuevas ejecuciones y verificar manifiestos. No restaurar informe temporal innecesariamente. 5.3.4 cerrado, 4/7 del control 5.3; siguiente 5.3.5 ejecución específica F38 9/9. Eficacia funcional pendiente, sin commit/push técnico autorizado.
 
-## Anexo — Antecedente de consolidación PT0.5.5
+## Anexo B. Antecedente de consolidación PT0.5.5
+
+<a id="anexo--antecedente-de-consolidación-pt055"></a>
 
 
 PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
