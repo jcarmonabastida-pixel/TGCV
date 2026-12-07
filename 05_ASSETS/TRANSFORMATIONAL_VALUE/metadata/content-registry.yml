@@ -107,7 +107,6 @@ content:
       - TV-TERM-023
       - TV-TERM-024
     references:
-      - TV-REF-008
       - TV-REF-009
       - TV-REF-010
       - TV-REF-011
@@ -115,6 +114,7 @@ content:
       - TV-REF-013
       - TV-REF-014
       - TV-REF-015
+      - TV-REF-016
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -387,9 +387,11 @@ content:
       - TV-REF-009
       - TV-REF-010
       - TV-REF-011
+      - TV-REF-012
       - TV-REF-013
       - TV-REF-014
       - TV-REF-015
+      - TV-REF-016
 
   - content_id: TV-TERM-017
     content_type: glossary_entry
