@@ -1,8 +1,13 @@
 # TGCV — Línea base técnica y visual
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+Definir la referencia técnica, configuración reproducible y controles de acreditación del entorno Cloud, conservando las evidencias históricas.
 
-## Modelo operativo y ámbito de aplicación
+## 1. Referencia de desarrollo
+
+Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home implementada en ec78d8089; base remota auditada ff23f832e (docs(web): record post-relocation link verification and current hashes). Proyecto web/, ejecución Cloud y preview privada verificada. Utilizar la raíz local del repositorio como directorio de trabajo.
+
+
+### Configuración y controles del entorno objetivo
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
@@ -13,19 +18,18 @@ Repositorio público verificado mediante metadatos GitHub: cualquier push puede 
 Los resultados locales anteriores son evidencia histórica válida, no acreditan equivalencia remota. Verificar instalación, descubrimiento, ejecución, aislamiento, servidor, evidencias y preview antes de aceptación.
 
 
-## Estado vigente de validación funcional — 2026-12-07
+### Estado de validación funcional registrado — 2026-12-07
 
 PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
 
 Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo.
 
-## Arquitectura técnica Cloud-first
+### Arquitectura técnica Cloud-first
 
 Consultar esquema Mermaid canónico en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo). Astro, Starlight, TypeScript, Vitest y Playwright en entornos remotos; GitHub Actions para automatización, preview privada y evidencias persistidas. Entorno local y perfiles CLI históricos/auxiliares, no requisitos de Fase 1. Validar equivalencia de versiones, permisos, aislamiento, comandos, navegadores, evidencias y acceso privado tras backup; no declarar validación remota realizada. Preservar cambios locales y evidencias antes de migrar.
 
-## 1. Referencia de desarrollo
 
-Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home implementada en ec78d8089; base remota auditada ff23f832e (docs(web): record post-relocation link verification and current hashes). Proyecto web/, ejecución Cloud y preview privada verificada. Utilizar la raíz local del repositorio como directorio de trabajo.
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 ## 2. Arquitectura y versiones verificadas en la base
 
