@@ -119,7 +119,7 @@ jobs:
       - name: Fallback aggregate evidence
         if: always() && !cancelled()
         run: |
-          if ! node --input-type=module -e 'import fs from "node:fs"; const p=process.argv[1]; const r=JSON.parse(fs.readFileSync(p,"utf8")); if(!r || typeof r!=="object" || Array.isArray(r) || !r.controls || Object.keys(r.controls).length!==10 || !Array.isArray(r.diagnostics) || !r.custody || JSON.stringify(r.custody.public_files)!==JSON.stringify(["summary.json"]))process.exit(1)' "$RUNNER_TEMP/tgcv-public/summary.json" >/dev/null 2>&1; then
+          if ! node --input-type=module -e 'import fs from "node:fs"; const p=process.argv[1]; const r=JSON.parse(fs.readFileSync(p,"utf8")); const controls=r?.controls; const keys=controls&&typeof controls==="object"&&!Array.isArray(controls)?Object.keys(controls):[]; const expected=Array.from({length:10},(_,i)=>"G"+String(i+1).padStart(2,"0")); const valid=r&&typeof r==="object"&&!Array.isArray(r)&&keys.length===10&&expected.every(k=>keys.includes(k)&&["PASS","FAIL","BLOCKED"].includes(controls[k]?.status))&&Array.isArray(r.diagnostics)&&r.custody?.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(["summary.json"])&&r.counts?.PASS+r.counts?.FAIL+r.counts?.BLOCKED===10; if(!valid)process.exit(1)' "$RUNNER_TEMP/tgcv-public/summary.json" >/dev/null 2>&1; then
             mkdir -p "$RUNNER_TEMP/tgcv-public"
             node --input-type=module <<'NODE'
           import fs from 'node:fs';
