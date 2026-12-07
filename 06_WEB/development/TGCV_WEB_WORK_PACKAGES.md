@@ -10,6 +10,10 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 
 El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5, CD1 y PT1.1.1–PT1.1.3 no se cuentan de nuevo; estos últimos son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta el punto de suspensión anterior a la ejecución de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
 
+## Transición operativa de PT0 — DEC-PT0-CLOUD-001
+
+Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#arquitectura-operativa-objetivo--dec-pt0-cloud-001), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
+
 ## F0 — Preparación del entorno y de Codex
 
 Objetivo: que Codex comprenda TGCV y su arquitectura antes de modificar código. Primera tarea exclusivamente de lectura y diagnóstico. Entregable de fase: entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio.
