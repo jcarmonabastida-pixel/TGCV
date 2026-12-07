@@ -10,6 +10,10 @@
 - [6. SP4 — Playground y demostrador completo](#6-sp4--playground-y-demostrador-completo)
 - [7. Modelo operativo, dirección y ejecución](#7-modelo-operativo-dirección-y-ejecución)
   - [7.7 Workflow principal de validación transversal](#77-workflow-principal-de-validación-transversal)
+    - [7.7.4 Activación controlada por fase](#774-activación-controlada-por-fase)
+    - [7.7.5 Formulario de lanzamiento manual](#775-formulario-de-lanzamiento-manual--tgcv-web-validation)
+    - [7.7.6 Clasificación y custodia de evidencias](#776-clasificación-y-custodia-de-evidencias)
+    - [7.7.7 Política de conservación](#777-política-de-conservación)
 - [8. Hoja de ruta y dependencias](#8-hoja-de-ruta-y-dependencias)
 - [9. Arquitectura documental](#9-arquitectura-documental)
 - [10. Control y seguimiento](#10-control-y-seguimiento)
@@ -503,7 +507,81 @@ La modalidad no amplía por sí sola el alcance autorizado. Registrar controles 
 
 Codex Cloud prepara y corrige código y pruebas, ejecuta controles técnicos y unitarios disponibles y analiza los resultados de Actions; GitHub Actions ejecuta los controles reproducibles sobre la referencia candidata autorizada. Los informes deben identificar rama, SHA, Run ID, versiones, modalidad, resultados y evidencias, con custodia compatible con el carácter público del repositorio. La transferencia de resultados a Codex se realizará mediante referencias y destinos autorizados, sin presuponer acceso automático. La ejecución, consolidación y publicación mantienen autorizaciones separadas.
 
-**Estado de implantación:** diseño funcional del workflow y modalidades aprobado por dirección el 2026-12-07; implementación y acreditación empírica pendientes. Resolver mecanismo de activación controlada sin trabajar en main, privacidad y retención de evidencias, configuración exacta del runner, versiones y límites de ejecución antes de autorizar el YAML y su primera ejecución. No relajar controles de seguridad del navegador. La suite de accesibilidad pendiente de transferencia debe consolidarse bajo autorización antes de acreditar la cobertura completa. Esta definición no autoriza crear el workflow, lanzar CI ni iniciar Fase 1.
+#### 7.7.4 Activación controlada por fase
+
+Aprobado por dirección el 2026-12-07. El mismo workflow principal se utilizará en ambas fases; cambia el mecanismo de activación, no el contrato de validación.
+
+| Etapa | Activación | Condiciones |
+|---|---|---|
+| PT0 — Preparación y acreditación | Evento `push` limitado a una rama específica de validación expresamente autorizada. | Configuración de ejecución versionada y aprobada con rama candidata, SHA exacto y modalidad; no trabajar en main ni activar workflows de investigación ajenos. El push desencadenante requiere autorización previa de ejecución. |
+| Fase 1 en adelante | Lanzamiento manual bajo demanda mediante **Run workflow** (`workflow_dispatch`). | Integración del workflow expresamente autorizada en la rama predeterminada para habilitar el lanzamiento manual; seleccionar y verificar la referencia candidata autorizada, nunca ejecutar el desarrollo o la validación sobre main. No implica autorización anticipada de dicha integración. |
+
+No activar pruebas indiscriminadamente ante cambios ordinarios. Durante PT0, delimitar el filtro de rama y el mecanismo de disparo para evitar ejecuciones accidentales; comprobar la identidad de la referencia candidata antes de instalar o ejecutar. La referencia que contiene el workflow y la referencia candidata pueden diferir: registrar ambas y comprobar la correspondencia del SHA candidato con la autorización y la rama declarada. Detenerse ante discrepancias. La rama concreta de validación, los filtros y el procedimiento de disparo se concretarán en la especificación técnica.
+
+```mermaid
+flowchart TD
+    D["Dirección · paquete y ejecución autorizados"]
+    P["PT0 · push controlado a rama específica"]
+    M["Fase 1 en adelante · Run workflow"]
+    C["Configuración versionada · rama, SHA, modalidad"]
+    F["Formulario manual · rama, SHA, modalidad"]
+    V["TGCV Web Validation · verificar autorización y referencia"]
+    T["Ejecutar módulos de la modalidad seleccionada"]
+    E["Resultados y custodia según clasificación"]
+    D --> P --> C --> V
+    D --> M --> F --> V
+    V --> T --> E
+```
+
+#### 7.7.5 Formulario de lanzamiento manual — TGCV Web Validation
+
+Contrato funcional aprobado para la interfaz objetivo de GitHub Actions a partir de Fase 1. La implementación utilizará los controles nativos de GitHub disponibles, sin exigir una interfaz externa.
+
+| Campo | Tipo | Valor inicial o regla |
+|---|---|---|
+| Rama candidata | Texto o selector nativo aplicable | strategy/tgcv-web-master como referencia inicial del proyecto; utilizar la rama autorizada de cada paquete. |
+| SHA autorizado | Texto obligatorio | Commit Git exacto de la referencia candidata; sin valor implícito. |
+| Modalidad de validación | Selección única | preflight (inicial), technical, browser o full, según §7.7.2. |
+
+Prototipo funcional:
+
+```text
+TGCV Web Validation
+Rama candidata:          strategy/tgcv-web-master
+SHA autorizado:          [referencia Git exacta]
+Modalidad de validación: [preflight | technical | browser | full]
+
+Controles comunes: identidad, referencia, instalación reproducible,
+                   integridad final e informe.
+Controles específicos: según modalidad seleccionada.
+
+                         [Run workflow]
+```
+
+El formulario debe permitir seleccionar la modalidad autorizada. Los controles comunes y específicos se describen en §7.7.1–2 y se reflejarán en el resumen de ejecución; la presentación dinámica de controles del prototipo es una referencia funcional, no una capacidad nativa de GitHub ya acreditada. El lanzamiento manual no sustituye la autorización de dirección ni habilita automáticamente la publicación.
+
+#### 7.7.6 Clasificación y custodia de evidencias
+
+| Nivel | Clasificación y ejemplos | Destino autorizado |
+|---|---|---|
+| 1 | Públicas autorizadas: resultados agregados, versiones, SHA, tiempos, recuentos y diagnósticos sin contenido restringido. | GitHub Actions y registros de evidencias TGCV, previa autorización de exposición. |
+| 2 | Revisión interna: capturas de páginas no aprobadas, informes HTML detallados, trazas y resultados que puedan revelar contenido en desarrollo. | Almacenamiento privado expresamente autorizado. No subir al repositorio público ni a sus artefactos o logs públicos. |
+| 3 | Restringidas: credenciales, datos personales, fuentes científicas restringidas y secretos. | No incorporar a artefactos ni registros de CI. |
+
+El repositorio TGCV es público. La ausencia de despliegue no garantiza privacidad de logs, informes o artefactos. Clasificar y revisar evidencias antes de su emisión o transferencia; no volcar contenido interno en logs ni publicar artefactos por defecto. Si no existe destino privado acreditado, no transferir evidencias de nivel 2 y registrar la limitación; no declarar completa una aceptación que requiera dichas evidencias. No introducir información de nivel 3 en la ejecución cuando pueda quedar expuesta.
+
+#### 7.7.7 Política de conservación
+
+| Evidencia | Retención aprobada |
+|---|---|
+| Informes agregados y artefactos públicos autorizados | 30 días en GitHub Actions. |
+| Evidencias de aceptación | Registro permanente en GitHub si son publicables, con referencias Git y Run ID. |
+| Capturas, informes y trazas internas | Destino privado autorizado; plazo específico pendiente de definir para ese destino. |
+| Artefactos temporales del runner | Solo durante la ejecución, salvo transferencia autorizada. |
+
+Conservar la trazabilidad de resultados y aceptación más allá de la expiración de artefactos temporales mediante el registro permanente autorizado. No equiparar la retención de 30 días de artefactos con una garantía de borrado de logs o copias externas. La transferencia automatizada de evidencias internas a Codex y su destino privado requieren acreditación específica.
+
+**Estado de implantación:** diseño funcional, modalidades, activación por fase, formulario objetivo, clasificación y conservación aprobados por dirección el 2026-12-07. Implementación y acreditación empírica pendientes. Concretar rama y filtros de activación PT0, configuración exacta del runner, versiones, límites de ejecución y controles efectivos de custodia antes de autorizar el YAML y su primera ejecución. No relajar controles de seguridad del navegador. La suite de accesibilidad pendiente de transferencia debe consolidarse bajo autorización antes de acreditar la cobertura completa. Esta definición no autoriza crear el workflow, lanzar CI, integrar en main ni iniciar Fase 1.
 
 ## 8. Hoja de ruta y dependencias
 
