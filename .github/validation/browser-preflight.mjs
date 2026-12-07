@@ -17,7 +17,7 @@ const classifyLaunch = error => {
   if (/permission denied|operation not permitted/i.test(message)) return 'chromium_permission_denied';
   if (/executable.*(?:missing|exist)|ENOENT/i.test(message)) return 'chromium_executable_missing';
   if (/shared librar|error while loading/i.test(message)) return 'chromium_library_missing';
-  if (/timeout/i.test(message)) return 'chromium_launch_timeout';
+  if (/timeout|timed\s*out/i.test(message)) return 'chromium_launch_timeout';
   return 'chromium_launch_unknown';
 };
 const runnerRestrictions = () => {
@@ -86,7 +86,13 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
           result.axe='FAIL'; result.reason='axe_fixture_invalid';
         } else {
           const audit=await new AxeBuilder({page}).analyze();
-          result.axe=audit.violations.some(v=>v.id==='button-name' && v.nodes.some(n=>n.target.includes('button')))?'PASS':'FAIL';
+          const targets=audit.violations.filter(v=>v.id==='button-name').flatMap(v=>v.nodes.map(n=>n.target));
+        const matched=await button.evaluate((element, groups)=>groups.some(group=>Array.isArray(group)&&group.some(selector=>{
+          if(typeof selector!=='string') return false;
+          try { return Array.from(element.ownerDocument.querySelectorAll(selector)).includes(element); }
+          catch { return false; }
+        })),targets);
+        result.axe=matched?'PASS':'FAIL';
           if(result.axe==='FAIL') result.reason='axe_violation_missing';
         }
       } catch { result.axe='FAIL'; result.reason='axe_execution_failed'; }
