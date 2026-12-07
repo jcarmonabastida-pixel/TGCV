@@ -96,7 +96,7 @@ jobs:
       - name: Browser preflight
         id: browser
         run: |
-          node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic"
+          node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic" > "$RUNNER_TEMP/browser-preflight.log" 2>&1
       - name: Integrity and summary
         if: always() && steps.request.outcome != 'skipped'
         env:
