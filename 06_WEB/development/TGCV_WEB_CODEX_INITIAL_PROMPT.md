@@ -1,11 +1,8 @@
 # TGCV — Inicialización del contexto de desarrollo
 
-## Reconciliación operativa cloud-first — 2026-12-07
+## Activación y alcance
 
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
-
-No ejecutar durante PT0. Tras cierre PT0 y autorización F1, iniciar en Codex Cloud sobre referencia consolidada autorizada, verificar identidad de rama, checkout, instrucciones y permisos efectivos de auditoría antes de analizar. No exigir lanzamiento CLI, TOML, NVM local ni clon WSL; sus controles históricos se sustituyen por equivalentes remotos demostrados. Mantener diagnóstico exclusivamente de lectura, sin instalación, escritura, ramas, commits, push, experimentos o publicación. Si no puede garantizarse aislamiento, detenerse. Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
-
+Este diagnóstico inicial se ejecuta en Codex Cloud únicamente después del cierre de PT0 y de la autorización expresa de F1, como paquete de auditoría de solo lectura. El Plan Maestro define el ciclo de siete pasos; Codex Workflow establece su procedimiento y Acceptance Criteria sus controles. La configuración de Cloud durante PT0 no autoriza este diagnóstico.
 
 Actúa como agente de ingeniería de software del programa TGCV.
 
@@ -18,9 +15,7 @@ El objetivo de esta primera tarea es comprender el repositorio, su arquitectura,
 
 ## Restricciones
 
-Esta tarea pertenece a F0 y es exclusivamente de análisis y diagnóstico. No autoriza construir páginas. Aplica las instrucciones permanentes completas de AGENTS.md raíz y web/AGENTS.md una vez reconciliadas y activadas; no ejecutes este prompt antes de dicha activación en CD1.4 y verificación en CD1.5, del cierre documental de CD1 y de la autorización expresa de ejecución. La activación no constituye autorización de ejecución. No inventes fuentes, resultados ni funcionalidades verificadas.
-
-Antes de iniciar, el operador debe comprobar el aislamiento efectivo y lanzar Codex desde la raíz TGCV-web con `codex --strict-config --profile tgcv-audit`, tras verificar el inicio interactivo; ambos perfiles ya han superado pruebas reales no interactivas mediante codex exec. No cambiar política de aprobación ni activar revisión automática para eludir restricciones. Si no se ha completado la validación del perfil, informa del bloqueo y espera autorización. No cambies al perfil tgcv-dev ni amplíes permisos. El perfil de auditoría usa approval_policy never, lectura del proyecto, lectura mínima y NVM, red de comandos y web_search deshabilitados y acceso denegado a SSH y configuración gh. Los TOML locales permanecen fuera de Git con permisos 600; consulta Technical Baseline 7.3. Las fuentes externas no están habilitadas inicialmente: consulta únicamente ubicaciones efectivamente autorizadas en lectura; informa de las inaccesibles sin intentar eludir restricciones. No utilices danger-full-access, --add-dir para fuentes históricas ni aprobación automática. Las operaciones Git remotas se realizan separadamente bajo supervisión. Desarrollo local, subida al repositorio público y despliegue requieren autorizaciones independientes. Una rama pública no es una vista previa privada.
+Aplica las instrucciones permanentes de AGENTS.md raíz y web/AGENTS.md y la ficha autorizada. Verifica su disponibilidad y coherencia antes de iniciar. Comprueba el aislamiento efectivo de auditoría, la referencia Git autorizada, el checkout de Cloud, la visibilidad Solo yo, la red restringida y la ausencia de exposición de credenciales. No amplíes permisos ni cambies a capacidades de desarrollo. Si no puedes acreditar los controles, detente e informa. El repositorio es público: una rama pública no constituye preview privada. No accedas a fuentes externas no autorizadas ni a directorios personales. Las operaciones Git de escritura, integración y publicación requieren autorizaciones independientes.
 
 - No modifiques archivos.
 - No instales dependencias.
@@ -35,9 +30,9 @@ Antes de iniciar, el operador debe comprobar el aislamiento efectivo y lanzar Co
 
 ### 1. Estado del repositorio
 
-Identifica la rama actual, el commit, el estado del árbol de trabajo y la estructura de carpetas relevante. Comprueba que TGCV-web es un clon independiente completo con metadatos Git propios mediante git rev-parse --absolute-git-dir y git rev-parse --git-common-dir. Si los metadatos están fuera del espacio autorizado o git status falla, informa del bloqueo y detente; no amplíes permisos ni migres el repositorio durante la auditoría. La migración supervisada y la validación de ambos perfiles son condiciones previas.
+Identifica la rama actual, el commit, el estado del árbol de trabajo y la estructura de carpetas relevante. Comprueba que el checkout de la tarea Cloud corresponde al repositorio y referencia autorizados, con metadatos Git accesibles dentro del entorno aislado. Reutiliza el checkout existente; no crees worktrees salvo petición expresa. Si falla la comprobación, detente sin ampliar permisos.
 
-Localiza las instrucciones AGENTS.md existentes y determina su ámbito de aplicación. Aplica la jerarquía de instrucciones: raíz, web y ficha del paquete autorizado. Consulta los textos completos de AGENTS.md raíz y web/AGENTS.md incorporados en CD1.4 y contrástalos con sus referencias en Codex Workflow; verifica su disponibilidad efectiva en el clon autorizado. La autonomía técnica no autoriza decisiones estratégicas, científicas, editoriales o arquitectónicas, cambios de alcance, ninguna nueva dependencia ni actualización de dependencias, ni publicación. Identifica las referencias Git verificables y versiones de fuentes; prioriza decisiones vigentes del Master Brief frente a material histórico.
+Localiza las instrucciones AGENTS.md existentes y determina su ámbito de aplicación. Aplica la jerarquía de instrucciones: raíz, web y ficha del paquete autorizado. Consulta los textos completos de AGENTS.md raíz y web/AGENTS.md incorporados en CD1.4 y contrástalos con sus referencias en Codex Workflow; verifica su disponibilidad efectiva en el checkout autorizado. La autonomía técnica no autoriza decisiones estratégicas, científicas, editoriales o arquitectónicas, cambios de alcance, ninguna nueva dependencia ni actualización de dependencias, ni publicación. Identifica las referencias Git verificables y versiones de fuentes; prioriza decisiones vigentes del Master Brief frente a material histórico.
 
 ### 2. Documentación
 
@@ -57,7 +52,7 @@ Identifica los componentes reutilizables para las restantes páginas de navegaci
 
 ### 4. Investigación y evidencias
 
-Localiza la matriz de evidencias, los expedientes científicos y sus artefactos. Consulta el registro de artefactos y la guía de fuentes locales; distingue GitHub, almacenamiento local y Actions. Accede solo a ubicaciones autorizadas, en lectura; no modifiques, elimines, reorganices ni subas masivamente datos originales. No repitas experimentos.
+Localiza la matriz de evidencias, los expedientes científicos y sus artefactos. Consulta el registro de artefactos y la guía de configuración de fuentes; distingue GitHub, almacenamiento auxiliar y Actions. Accede solo a referencias remotas autorizadas, en lectura; registra las fuentes auxiliares no disponibles; no modifiques, elimines, reorganices ni subas masivamente datos originales. No repitas experimentos.
 
 Identifica sus ubicaciones, formatos y relaciones, sin modificar ni reinterpretar los resultados científicos. Consulta el puntero canónico 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md y EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md en main mediante referencias Git de solo lectura, siguiendo EVIDENCE_MATRIX_UPDATE_PROCEDURE_GL-07.md; no uses la matriz web desactualizada ni cambies de rama. Registra discrepancias entre manuscritos y resultados materiales, separa activos científicos y divulgativos, verifica disponibilidad y permisos antes de proponer enlaces, aplica DEC-SP3-ARTIFACT-PUBLICATION-001 distinguiendo almacenamiento original y destino público: identifica enlaces públicos versionados existentes, propone destinos para copias seleccionadas de artefactos exclusivamente locales (repositorios científicos preferidos para grandes datasets y paquetes), identifica comprobaciones de correspondencia, integridad y permisos pendientes y limitaciones de acceso. No copies ni subas artefactos, no expongas rutas locales en contenido público ni presupongas permanencia de enlaces Actions; la subida pública requiere autorización independiente del despliegue. No decidas licencias ni condiciones de contribución.
 
@@ -71,7 +66,7 @@ Distingue los hechos verificados de las hipótesis técnicas.
 
 ### 6. Desarrollo y validación
 
-Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas. Comprueba la rama de integración strategy/tgcv-web-master y el procedimiento de nueve pasos de Codex Workflow. La compilación npm run build desde web/ será obligatoria en futuras tareas de implementación; no equivale a aceptación. Identifica carencias sin ejecutar cambios.
+Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas. Comprueba la rama de integración strategy/tgcv-web-master y el procedimiento de siete pasos de Codex Workflow. La compilación npm run build desde web/ será obligatoria en futuras tareas de implementación; no equivale a aceptación. Identifica carencias sin ejecutar cambios.
 
 No ejecutes instalaciones ni tareas que modifiquen el repositorio.
 
