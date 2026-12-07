@@ -1,35 +1,17 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -u
 
-echo "=== TGCV | Environment preflight ==="
-
-echo "--- Working directory ---"
-pwd
-
-echo "--- Repository ---"
-cd /workspace/TGCV
-git rev-parse --show-toplevel
-
-echo "--- Initial branch ---"
-git branch --show-current
-
-echo "--- Initial commit ---"
-git rev-parse HEAD
-
-echo "--- Working tree ---"
-git status --short --branch
-
-echo "--- Runtime versions ---"
-node --version
-npm --version
-git --version
-
-echo "--- Project directory ---"
-cd /workspace/TGCV/web
-
-test -f package.json
-test -f package-lock.json
-
-echo "=== Preflight completed ==="
+echo "=== TGCV CLOUD PREFLIGHT v2 START ==="
+if cd /workspace/TGCV && git rev-parse --show-toplevel; then
+  git branch --show-current
+  git rev-parse HEAD
+  git status --short --branch
+  git config --get-all remote.origin.fetch || true
+else
+  echo "Repository unavailable at setup time."
+fi
+node --version || true
+npm --version || true
+git --version || true
 echo "Dependency installation deferred."
-echo "Authorized branch verification required."
+echo "=== TGCV CLOUD PREFLIGHT v2 END ==="
