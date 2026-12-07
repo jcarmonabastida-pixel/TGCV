@@ -4,7 +4,7 @@ language_pair_id: TV-CH-04
 title: "Condiciones, relaciones y restricciones"
 language: es
 content_type: chapter
-status: draft
+status: approved
 version: 0.3
 created: 2026-12-01
 updated: 2026-12-07
