@@ -26,3 +26,7 @@
 7. V07: informe consolidado PASS/FAIL/BLOCKED por control, evidencias y límites; distinguir diagnóstico de disponibilidad de acreditación empírica de navegadores/accesibilidad.
 
 Mantener visibilidad privada, política de red y permisos existentes. No iniciar servidores públicos. Ante bloqueo de seguridad o integridad, detenerse. Los artefactos normales de npm ci y build en el entorno aislado están autorizados; no publicar ni subir evidencias. No declarar PT0 cerrado.
+
+## Resultado recibido — 2026-12-07
+
+[Informe de validación Cloud](PT0_CLOUD_TECHNICAL_VALIDATION_RESULT_2026-12-07.md): **6 PASS, 1 FAIL (V06), 0 BLOCKED**, según informe de Codex aportado por dirección. V02 instalación estricta PASS (560 paquetes); V03 validación integrada PASS tras activar temporalmente ASTRO_TELEMETRY_DISABLED=1, 25 archivos sin diagnóstico, Vitest 8/8 y build. V04 y V05 PASS como inventarios, no ejecución E2E/a11y; faltan navegadores Playwright y suite a11y. V06 conserva **FAIL** por entrada zombi pagefind_extend PID 1503 adoptada por PID 1; índice, árbol, SHA y puertos correctos. La auditoría npm de vulnerabilidades estuvo deshabilitada. Informe persistido sin logs de /tmp y sin examen independiente de la sesión. La aceptación global del paquete permanece pendiente; PT0 abierto, F1 sin iniciar.
