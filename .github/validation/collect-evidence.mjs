@@ -75,6 +75,8 @@ if(out==='baseline'){
   const initialG02=status(process.env.G02);
   const runnerInfo=step(process.env.RUNNER_INFO);
   const nodeSetup=step(process.env.NODE_SETUP);
+  const dependencyInventory=step(process.env.DEPENDENCY_INVENTORY);
+  const dependencyProvision=step(process.env.DEPENDENCY_PROVISION);
   const browserInstall=step(process.env.INSTALL_BROWSERS);
   const setupStatus=step(setup);
   const browserStatus=step(browser);
@@ -83,6 +85,8 @@ if(out==='baseline'){
   if(runnerInfo!=='PASS') diagnostics.push('runner_validation_failed');
   if(nodeSetup!=='PASS') diagnostics.push('node_setup_failed');
   if(setupStatus!=='PASS') diagnostics.push('candidate_setup_failed');
+  if(dependencyInventory!=='PASS') diagnostics.push('dependency_inventory_incomplete');
+  if(dependencyProvision!=='PASS') diagnostics.push('dependency_provision_incomplete');
   if(browserInstall!=='PASS') diagnostics.push('browser_installation_incomplete');
   if(browserStatus!=='PASS') diagnostics.push('browser_preflight_incomplete');
   const controls={
@@ -105,7 +109,7 @@ if(out==='baseline'){
   const browserSeconds={};
   try { for(const line of fs.readFileSync(resolve(temp,'tgcv-browser-seconds.tsv'),'utf8').trim().split('\n')){const [name,n]=line.split('\t');if(engines.includes(name))browserSeconds[name]=safeDuration(n);} }catch{}
   const startedAt=(()=>{try{const v=fs.readFileSync(resolve(temp,'tgcv-start.txt'),'utf8').trim();return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v)?v:null;}catch{return null;}})();
-  const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-003'?'PT0-WEB-CI-003':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,synthetic_server:{status:syntheticServerStatus,reason:['server_start_or_runtime_failed','server_cleanup_failed'].includes(raw._server?.reason)?raw._server.reason:null},controls,counts,integrity_details:details,diagnostics:[...new Set(diagnostics)],timings:{started_at_utc:startedAt,setup_seconds:setupSeconds,browser_install_seconds:browserSeconds},step_outcomes:{admission,baseline:step(process.env.BASELINE),runner_info:runnerInfo,node_setup:nodeSetup,setup:setupStatus,install_browsers:browserInstall,browser:browserStatus},custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
+  const report={workflow_sha:safeSha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:safeNumber(process.env.GITHUB_RUN_ID),run_attempt:safeNumber(process.env.GITHUB_RUN_ATTEMPT),request_id:process.env.REQUEST_ID==='PT0-WEB-CI-003'?'PT0-WEB-CI-003':null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:safeSha(expected),mode:'preflight',runner:'ubuntu-24.04',versions,installations,browsers,synthetic_server:{status:syntheticServerStatus,reason:['server_start_or_runtime_failed','server_cleanup_failed'].includes(raw._server?.reason)?raw._server.reason:null},controls,counts,integrity_details:details,diagnostics:[...new Set(diagnostics)],timings:{started_at_utc:startedAt,setup_seconds:setupSeconds,browser_install_seconds:browserSeconds},step_outcomes:{admission,baseline:step(process.env.BASELINE),runner_info:runnerInfo,node_setup:nodeSetup,setup:setupStatus,dependency_inventory:dependencyInventory,dependency_provision:dependencyProvision,install_browsers:browserInstall,browser:browserStatus},custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
   fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(resolve(out,'summary.json'),JSON.stringify(report,null,2));
   if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## TGCV Web preflight\n\n'+
