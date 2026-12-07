@@ -36,6 +36,8 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 
 ### Modelo de ejecución de F0
 
+Dentro de PT0.5, completar revisión estática del candidato CI, corregir deficiencias, reconciliar documentos, obtener autorización específica y acreditar G01–G10 conforme al Master Plan §7.7.9–10. La implementación inicial está persistida, no acreditada. Después continuar los controles pendientes y traslado seguro de suites; no sustituir la aceptación funcional ni PT0.7. En SP1–SP4 reutilizar el workflow según modalidad y alcance de cada ficha, con autorización independiente de ejecución. Cada avance requiere persistencia y relectura de maestros afectados antes de continuar.
+
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
 Integrar la transición dentro de PT0 existente, sin crear nuevos paquetes. Respaldo Git y preservación local registrados; reconciliación documental, viabilidad y configuración remota, traslado seguro del trabajo pendiente, continuación EXEC-004 I01–I03 e integración y gates existentes, PT0.5.7–.8, PT0.6 y PT0.7. No reabrir controles locales cerrados; verificar equivalencia remota cuando aplique. Aplicar el ciclo integrado de siete etapas del Codex Workflow, con autorización por paquete y consolidación independiente.
