@@ -99,6 +99,7 @@ jobs:
         working-directory: candidate/web
         env:
           PROVISION: ${{ steps.dependency_provision.outcome }}
+          INVENTORY: ${{ steps.dependency_inventory.outcome }}
         run: |
           set -eu
           result="$RUNNER_TEMP/tgcv-browser-install.tsv"
@@ -107,7 +108,8 @@ jobs:
           : > "$timings"
           failed=0
           status="$RUNNER_TEMP/tgcv-dependency-status.tsv"
-          if [ "$PROVISION" != success ] || ! python3 "$GITHUB_WORKSPACE/control/.github/validation/browser-dependencies.py" status > "$status"; then
+          printf 'Dependency inventory: %s; provision: %s\n' "$INVENTORY" "$PROVISION"
+          if [ "$INVENTORY" != success ] || [ "$PROVISION" != success ] || ! python3 "$GITHUB_WORKSPACE/control/.github/validation/browser-dependencies.py" status > "$status"; then
             for engine in chromium firefox webkit; do
               printf '%s\tBLOCKED\n' "$engine" >> "$result"
             done
