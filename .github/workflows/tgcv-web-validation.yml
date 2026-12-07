@@ -1,0 +1,66 @@
+name: TGCV Web Validation
+on:
+  push:
+    branches: [web/pt0-validation]
+    paths: ['.github/validation/tgcv-web-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: tgcv-web-validation
+  cancel-in-progress: false
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: control
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Validate request
+        id: request
+        run: node control/.github/validation/validate-request.mjs control/.github/validation/tgcv-web-request.json
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.request.outputs.sha }}
+          persist-credentials: false
+          path: candidate
+      - name: Setup candidate
+        id: setup
+        working-directory: candidate/web
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          set -eu
+          npm install --global npm@10.9.9 > "$RUNNER_TEMP/npm-setup.log" 2>&1
+          test "$(node --version)" = v22.23.5
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional > "$RUNNER_TEMP/npm-ci.log" 2>&1
+      - name: Browser preflight
+        id: browser
+        run: |
+          set -eu
+          cd candidate/web
+          npx --no-install playwright install --with-deps chromium firefox webkit > "$RUNNER_TEMP/browser-install.log" 2>&1
+          cd ../..
+          node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic"
+      - name: Integrity and summary
+        if: always() && steps.request.outcome == 'success'
+        env:
+          EXPECTED: ${{ steps.request.outputs.sha }}
+          SETUP: ${{ steps.setup.outcome }}
+          BROWSER: ${{ steps.browser.outcome }}
+        run: node control/.github/validation/collect-evidence.mjs candidate "$RUNNER_TEMP/tgcv-public" "$EXPECTED" "$SETUP" "$BROWSER"
+      - name: Upload aggregate evidence
+        if: always() && steps.request.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tgcv-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-public/summary.json
+          retention-days: 30
+          if-no-files-found: error
