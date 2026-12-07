@@ -9,9 +9,9 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
-**Implementación inicial CI:** rama web/pt0-validation creada desde 24dc5c88; cuatro archivos técnicos persistidos y releídos, HEAD de implementación fe7c41de. Candidato parcial preflight, otras modalidades bloqueadas; revisión estática automatizada y completar controles G01–G10 pendientes. No se creó solicitud ni se autorizó ejecución. Véase Master Plan §7.7.10.
+**Implementación inicial CI:** candidato G01–G10 persistido en `web/pt0-validation` hasta `1af6d9bb395d9931e5315640b3a0b2ff119969db`. 10/10 controles con implementación inicial, 0/10 acreditados. Siguiente: revisión estática integral y corrección de deficiencias conforme a Master Plan §7.7.9–10; reconciliar documentos en cada avance y verificar relectura remota. No solicitud desencadenante ni ejecución autorizadas. PT0 abierto; F1 no autorizada.
 
-**Workflow TGCV Web Validation:** diseño y especificación aprobados (Master Plan §7.7.1–10). PT0: push controlado mediante solicitud versionada; F1: Run workflow tras integración autorizada. Creación de rama y cuatro archivos autorizada y realizada; próxima etapa: completar controles y revisión estática del candidato preflight. Primera ejecución G01–G10 requiere autorización separada. PT0 abierto. Los registros siguientes son antecedentes históricos.
+**Workflow TGCV Web Validation:** diseño y especificación aprobados (Master Plan §7.7.1–10). PT0: push controlado mediante solicitud versionada; F1: Run workflow tras integración autorizada. Creación de rama y cuatro archivos autorizada y realizada; próxima etapa: revisión estática integral y corrección del candidato preflight. Primera ejecución G01–G10 requiere autorización separada. PT0 abierto. Los registros siguientes son antecedentes históricos.
 
 **Cierre del piloto Chromium aprobado por dirección:** diagnóstico no satisfactorio, 2 PASS/2 FAIL/2 BLOCKED conservados. Estudiar en lectura GitHub Actions como vía prioritaria de pruebas de navegador y entorno gestionado compatible con Codex como alternativa complementaria. Matriz de nueve proyectos y seguridad intactas. Sin autorización de cambios técnicos, instalaciones, CI ni F1; B05/V06 pendientes de tratamiento, PT0 abierto. Véase [ficha del piloto](cloud/PT0_CLOUD_BROWSER_PILOT.md).
 
