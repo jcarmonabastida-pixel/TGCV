@@ -5,9 +5,9 @@ title: "Conditions, Relations and Constraints"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-07
 authors: []
 reviewers: []
 summary: "Examines how conditions, resources, information, relationships and constraints affect the accessibility of candidate transformations, and how changes in system configuration may reconfigure available possibilities."
@@ -446,7 +446,7 @@ The table organises the analysis of this hypothetical case; it is not an exhaust
 
 ### Using formal models without confusing them with the real system
 
-A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. The Planning Domain Description Language (PDDL) is a formal language for representing planning domains and parameterised actions. In PDDL2.1, the extension of PDDL described by Fox and Long (2003), action schemas include parameters, preconditions and effects, and applicability is assessed relative to the represented state [Fox & Long (2003)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016). This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
+A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. The Planning Domain Description Language (PDDL) is a formal language for representing planning domains and parameterised actions. In PDDL2.1, the extension of PDDL described in the cited reference, action schemas include parameters, preconditions and effects, and applicability is assessed relative to the represented state [Fox & Long (2003)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016). This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
 
 However, the representation depends on the objects, predicates, rules and assumptions included in the model. It does not automatically capture every material, institutional, temporal or informational constraint in a real system. An internal methodological audit examined PDDL as a formal candidate but concluded that no valid bridge to an independent, execution-ready longitudinal empirical domain had been identified. This example should therefore be understood as a formal analogy, not as empirical evidence, a universal TGCV implementation or validation of accessibility in real systems.
 
