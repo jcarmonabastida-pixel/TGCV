@@ -1,12 +1,25 @@
 # TGCV — Criterios de aceptación
 
+## Índice
+
+- [1. Aplicación](#1-aplicación)
+- [2. Dimensiones de validación](#2-dimensiones-de-validación)
+- [3. Criterios por subproyecto](#3-criterios-por-subproyecto)
+- [4. Cierre](#4-cierre)
+- [5. Aceptación PT0.1](#5-aceptación-pt01)
+- [6. Equivalencia y reutilización SP4](#6-equivalencia-y-reutilización-sp4)
+- [7. Integridad de artefactos y publicación](#7-integridad-de-artefactos-y-publicación)
+- [Anexo A. Controles específicos y antecedentes de PT0](#anexo-a-controles-específicos-y-antecedentes-de-pt0)
+
 Establecer las condiciones verificables de aceptación de paquetes, subproyectos y versión integrada.
 
 ## 1. Aplicación
 
 Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, validación independiente mediante GitHub Actions cuando esté autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
 
-### Aplicación al modelo operativo
+### 1.1 Aplicación al modelo operativo
+
+<a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
@@ -59,13 +72,17 @@ Verificar artefactos, resultados, alcance y trazabilidad. Interpretación cient�
 
 **SP4.** Playground breve y fiel al modelo, comparación antes/después e intervención comprensible; no confundir esquema con resultado real. Demostrador completo guiado, integrado en Experimenta, con guía Starlight y aceptación funcional. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. Comprobar recorrido único sin tránsito perceptible entre aplicaciones, continuidad de estado y trazabilidad de transformaciones, alternativas, decisiones y valor. Verificar que la especificación funcional aprobada relaciona fases VALUE y operaciones TGCV antes de desarrollar nuevas interacciones. Auditar código, dependencias, licencias, entradas, salidas y reutilización antes de integrar. Verificar correspondencia de paquete e interfaz antes de afirmar disponibilidad pública. No confundir reglas sintéticas con función científica canónica o predicción causal.
 
-### Aceptación de integración editorial SP2
+### 3.1 Aceptación de integración editorial SP2
+
+<a id="aceptación-de-integración-editorial-sp2"></a>
 
 Comprobar fuente canónica única, aprobación previa, referencia Git explícita, procedencia y trazabilidad de versión. Validar que las transformaciones técnicas preservan significado, estructura, alcance científico e integridad del contenido aprobado. Comprobar capítulos, traducciones, figuras, glosarios, referencias y recursos; navegación e índices Starlight, referencias cruzadas, notación matemática, diagramas, accesibilidad, diseño responsive y equivalencia ES/EN. Detectar discrepancias y generar informe de integración y validación antes de solicitar aceptación. No integrar borradores no aprobados, modificar fuente canónica desde web ni crear versiones editoriales competidoras. Verificar capacidad permanente de incorporar futuras versiones. La integración no autoriza publicación.
 
 ## 4. Cierre
 
-### Aceptación de PT0.7
+### 4.1 Aceptación de PT0.7
+
+<a id="aceptación-de-pt07"></a>
 
 PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
 
@@ -87,11 +104,13 @@ Consultar únicamente ubicaciones autorizadas en solo lectura. PT0.3 acredita lo
 
 Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. Seleccionar material público conforme a permisos; registrar carencias sin inventar resultados ni repetir experimentos cerrados. Definir y aprobar licencias de investigación, contenidos y software, y guía pública de contribución antes de publicación.
 
-## PT0.3 y PT0.4 — Fuentes e instrucciones permanentes
+## Anexo A. Controles específicos y antecedentes de PT0
+
+### PT0.3 y PT0.4 — Fuentes e instrucciones permanentes
 
 Aplicar los criterios y procedimientos completos de [Work Packages](TGCV_WEB_WORK_PACKAGES.md), apartados PT0.3 y PT0.4. PT0.3 exige ocho controles resueltos, autoridad por ámbito, referencias exactas y carencias explícitas; siete controles históricos resueltos de ocho, sin acreditar integridad material ni permisos efectivos. PT0.4 exige textos completos raíz y web, ficha de diez campos e Initial Prompt, reconciliación de decisiones posteriores, preservación de instrucciones válidas y aceptación antes de activar. Estado histórico de redacción 90 %, no cierre. La incorporación efectiva y verificación de AGENTS se realizan conforme a CD1.4 y CD1.5; no anticipar ejecución del diagnóstico ni ampliar permisos.
 
-## PT0.5.1 y PT0.5.2 — Controles históricos de preparación local
+### PT0.5.1 y PT0.5.2 — Controles históricos de preparación local
 
 Los resultados de estos controles se conservan como evidencia histórica. Para la aceptación remota se comprueban capacidades equivalentes en Cloud, sin exigir instalación local.
 
@@ -99,7 +118,7 @@ PT0.5.1: registrar distribución y kernel WSL, versiones de herramientas existen
 
 PT0.5.2: verificar instalación y versiones de Codex CLI, gh, rg y jq; confirmar autenticación Codex mediante codex login status; confirmar autenticación GitHub mediante gh auth status y acceso mediante gh repo view con nameWithOwner, viewerPermission y visibility; preservar configuración SSH existente y árbol Git limpio. No modificar dependencias web, divulgar credenciales ni iniciar desarrollo antes de comprobar permisos efectivos. No declarar cierre mientras falte acceso GitHub.
 
-## PT0.5.3 — Aislamiento efectivo: evidencia histórica local y equivalencia remota
+### PT0.5.3 — Aislamiento efectivo: evidencia histórica local y equivalencia remota
 
 La matriz de perfiles locales registra controles históricos; la aceptación vigente exige demostrar aislamiento efectivo de auditoría y desarrollo limitado en Cloud.
 
@@ -187,12 +206,12 @@ Salida local: ocho pruebas superadas en ejecución independiente (2.02 s) y conj
 Usuario aporta scripts y contenido completo de ESLint, Prettier, exclusiones, Vitest, módulo y ocho pruebas; revisión favorable. validate sustituye quality, cadena estricta 5/5 PASS; Astro Check 19 archivos 0/0/0, Vitest 8/8 en 1.59 s, build 9.37 s dos páginas y Pagefind, advertencias conocidas; diff -qr estricto sin diferencias frente a referencia; git diff --check limpio en seguidos. Pendiente comprobar watch, revisar inventario de nuevos archivos y reglas permanentes AGENTS/Workflow, consolidación supervisada. No commit técnico autorizado. PT0.5.5 6/8.
 
 
-## Estado de consolidación PT0.5.5 — 2026-12-06
+### Estado de consolidación PT0.5.5 — 2026-12-06
 
 PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
 
 
-## PT0.5.6 — Inicio autorizado y definición de alcance (2026-12-06)
+### PT0.5.6 — Inicio autorizado y definición de alcance (2026-12-06)
 
 Dirección aprueba el desglose y planteamiento general, autorizando iniciar PT0.5.6.1. Base sincronizada localmente según salida del usuario: df83cabd2, siete commits exclusivamente documentales, fast-forward, árbol limpio, divergencia 0/0. Objetivo: capacidad reutilizable de validación funcional, visual y accesibilidad mediante Playwright y axe-core, preservando Vitest y controles existentes. Desglose aprobado: .1 alcance y criterios; .2 inventario de navegadores y entorno; .3 compatibilidad y selección; .4 autorización e instalación controlada; .5 configuración y comandos; .6 pruebas funcionales y responsive; .7 accesibilidad y evaluación; .8 consolidación técnica y documental. Criterios generales aprobados: escritorio/tableta/móvil, navegación y menús, teclado y foco, objetivo WCAG 2.2 AA, desbordamientos horizontales, reproducibilidad y requisitos reales, sin supresión injustificada de errores. Automatización no acredita conformidad WCAG completa. Home existente como referencia, sin rediseño; PT0.6 conserva aceptación y línea base visual. No instalar herramientas ni seleccionar versiones todavía. PT0.5.6.1 en curso; criterios específicos y procedimiento pendientes de definición.
 
