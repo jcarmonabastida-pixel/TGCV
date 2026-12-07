@@ -77,9 +77,28 @@ jobs:
           }
           fs.writeFileSync(process.env.RUNNER_TEMP+'/tgcv-versions.json',JSON.stringify(versions,null,2));
           NODE
+      - name: Inventory browser dependencies
+        id: dependency_inventory
+        timeout-minutes: 1
+        run: |
+          set -eu
+          python3 control/.github/validation/browser-dependencies.py missing > "$RUNNER_TEMP/tgcv-missing-packages.txt"
+      - name: Provision missing browser dependencies
+        id: dependency_provision
+        timeout-minutes: 5
+        run: |
+          set -eu
+          mapfile -t missing < "$RUNNER_TEMP/tgcv-missing-packages.txt"
+          if (( ${#missing[@]} )); then
+            sudo -n apt-get update > "$RUNNER_TEMP/apt-update.log" 2>&1
+            sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends -- "${missing[@]}" > "$RUNNER_TEMP/apt-install.log" 2>&1
+          fi
       - name: Install browsers individually
         id: install_browsers
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         working-directory: candidate/web
+        env:
+          PROVISION: ${{ steps.dependency_provision.outcome }}
         run: |
           set -eu
           result="$RUNNER_TEMP/tgcv-browser-install.tsv"
@@ -87,19 +106,19 @@ jobs:
           : > "$result"
           : > "$timings"
           failed=0
-          printf '%s\n' 'Shared browser dependencies: START (limit 240s)'
-          started=$(date +%s)
-          if python3 "$GITHUB_WORKSPACE/control/.github/validation/install-bounded.py" 240 "$RUNNER_TEMP/install-deps.log" -- ./node_modules/.bin/playwright install-deps chromium firefox webkit; then
-            printf 'Shared browser dependencies: PASS (%ss)\n' "$(( $(date +%s) - started ))"
-          else
-            rc=$?
-            printf 'Shared browser dependencies: FAIL (exit %s, %ss)\n' "$rc" "$(( $(date +%s) - started ))"
+          status="$RUNNER_TEMP/tgcv-dependency-status.tsv"
+          if [ "$PROVISION" != success ] || ! python3 "$GITHUB_WORKSPACE/control/.github/validation/browser-dependencies.py" status > "$status"; then
             for engine in chromium firefox webkit; do
               printf '%s\tBLOCKED\n' "$engine" >> "$result"
             done
             exit 1
           fi
           for engine in chromium firefox webkit; do
+            if ! grep -Fxq "$(printf '%s\tPASS' "$engine")" "$status"; then
+              printf '%s\tBLOCKED\n' "$engine" >> "$result"
+              failed=1
+              continue
+            fi
             printf '%s: START (limit 120s)\n' "$engine"
             started=$(date +%s)
             if python3 "$GITHUB_WORKSPACE/control/.github/validation/install-bounded.py" 120 "$RUNNER_TEMP/install-$engine.log" -- ./node_modules/.bin/playwright install "$engine"; then
