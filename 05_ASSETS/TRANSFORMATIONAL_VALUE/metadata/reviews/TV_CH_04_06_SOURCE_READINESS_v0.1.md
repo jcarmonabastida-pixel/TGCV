@@ -1,7 +1,7 @@
 # Chapters 4–6 — TGCV Source Readiness and Claim-Boundary Map
 
 **Record ID:** TV-CH-04-06-SOURCE-READINESS-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-01  
 **Editorial branch:** `strategy/transformational-value-learning`  
 **Scientific source of truth:** GitHub `main`  
@@ -142,6 +142,27 @@ This chapter has the strongest source base of the three. It can eventually combi
 - descriptive TSDA evidence;
 - bounded real-world causal C09/KGFS evidence;
 - open questions about generality, predictive value and value linkage.
+
+
+### 4.5 Updated Chapter 5 foundation and approved preparation plan — 2026-12-07
+
+The owner approved the preparation plan and inclusion of explanatory illustrations where pedagogically useful. Chapter 4 is internally closed. Chapter 5 remains in preparation; no manuscript drafting or publication is authorised by this record.
+
+Current scientific authority: main, Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad; canonical state blob e6c205ac7531223564d447456c2695626b48744a; Evidence-to-Claim Matrix current v1.51 blob a81b1486378f55b83731665808d87ea9aef7b465. The earlier v1.47 source snapshot is historical. C09 remains bounded empirical causal support in rural financial access; C08 and general trajectory sufficiency remain open. C10 now has bounded synthetic causal support for the stipulated continuous value endpoint only; empirical value causality and predictive validity remain open. This is principally a Chapter 6 boundary, not a consequence of C09.
+
+Rechecked sources: reachability gate f51c3f1aeaa22b20550756301cbefd34e6242091 (formal counterexamples); TR-131 disposition 658dddd48d804af8a23e7ad605c5e99fec07e950 (tested representation insufficiency only); descriptive dynamics layer 6e44453788dcffd0d5fca9166864f8c0779d40f7 (36 records, zero invalid records and descriptor mismatches); rural banking bridge 1823034e1a768fb76101267a1e7282cd25f8c68d (historical provisional status superseded by current matrix). No scientific execution or Core change.
+
+External reference candidates checked at bibliographic/abstract or contents level, pending precise section-level claim locators and bibliography integration:
+- LaValle (2006), Planning Algorithms, ch. 2, https://msl.cs.uiuc.edu/~lavalle/planning/book.html — discrete state-space planning.
+- Fox and Long (2003), PDDL2.1, existing TV-REF-016, https://doi.org/10.1613/jair.1129 — temporal planning under declared semantics.
+- Arthur (1989), Economic Journal 99(394), 116–131, https://ideas.repec.org/a/ecj/econjl/v99y1989i394p116-31.html — increasing returns and technology lock-in under specified mechanisms.
+- Pierson (2000), APSR 94(2), 251–267, https://doi.org/10.2307/2586011 — institutional path dependence under increasing returns.
+- Sterman (2000), Business Dynamics, chapters 8, 10, 11, https://www.mheducation.com/highered/product/business-dynamics-sterman.html — feedback, path dependence and delays.
+- Meadows (2008), existing TV-REF-007, and Field/Pande, existing TV-REF-001, retained for targeted verification. Distinguish original study findings from TGCV secondary reconstruction.
+
+Illustration design candidates (not yet approved assets): 5.2 accessibility vs reachability; 5.3 branching and convergence; 5.6 changing accessible sets along a trajectory; 5.7 observed path vs admissible alternatives. Prefer reusable SVG, bilingual labels/captions/alt text, explicit model assumptions and no causal implication from arrows alone. Register and review assets before use. Water-network inspection example is proposed for continuity, not yet a fixed scenario.
+
+Preparation sequence: source update; terminology/glossary review; section-level source map; nine section designs; application exercise; cross-check and drafting approval; paired ES/EN drafting; integral review and closure. Next: terminology and glossary review, followed by precise source-to-section mapping. External full-text locators remain pending.
 
 ## 5. Chapter 6 — Transformation and Value: The Necessary Distinctions
 
