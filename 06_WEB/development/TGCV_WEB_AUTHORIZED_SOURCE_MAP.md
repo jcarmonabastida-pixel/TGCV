@@ -16,6 +16,8 @@ Determinar la autoridad, disponibilidad y restricciones de las fuentes utilizada
 
 ## 1. Regla de autoridad
 
+Para validación web independiente, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro §7.7 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, modalidad y procedencia.
+
 GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. El mapa recoge el inventario y la verificación parcial realizados en F0; la verificación individual completa permanece pendiente.
 
 | Clase | Uso autorizado |
