@@ -1,6 +1,6 @@
 # TGCV — Inicialización del contexto de desarrollo
 
-El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+Instrucción ejecutable de diagnóstico inicial de solo lectura, una vez autorizado el inicio de F1.
 
 ## Activación y alcance
 
@@ -16,6 +16,8 @@ El objetivo de esta primera tarea es comprender el repositorio, su arquitectura,
 4. Playground y demostrador completo de TGCV.
 
 ## Restricciones
+
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 Aplica las instrucciones permanentes de AGENTS.md raíz y web/AGENTS.md y la ficha autorizada. Verifica su disponibilidad y coherencia antes de iniciar. Comprueba el aislamiento efectivo de auditoría, la referencia Git autorizada, el checkout de Cloud, la visibilidad Solo yo, la red restringida y la ausencia de exposición de credenciales. No amplíes permisos ni cambies a capacidades de desarrollo. Si no puedes acreditar los controles, detente e informa. El repositorio es público: una rama pública no constituye preview privada. No accedas a fuentes externas no autorizadas ni a directorios personales. Las operaciones Git de escritura, integración y publicación requieren autorizaciones independientes.
 
