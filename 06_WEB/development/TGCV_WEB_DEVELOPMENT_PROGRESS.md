@@ -1,5 +1,12 @@
 # TGCV — Seguimiento de desarrollo
 
+## Reconciliación operativa cloud-first — 2026-12-07
+
+DEC-PT0-CLOUD-001: dirección autoriza reconciliar maestros y persistir modelo integrado. Trece documentos previos actualizados y recuperados íntegramente; referencias: Decision Register 8f9cf836, Master Plan eccd8f28, Workflow 53f54579 (incluye reglas AGENTS de referencia), Initial Prompt 6186a4a9, Technical Baseline 8aba181a, Authorized Source Map a6e540c82, Local Sources Guide e5e5e2a9, Source Inventory 7745fb7b, Work Packages d5118e1c, Acceptance Criteria 21450c03, Evidence Register 23ccd6ea, AGENTS raíz ab0fd9b8, web/AGENTS 327c8328. Este registro completa la unidad de 14 documentos tras verificación remota. Se conservan procedimientos históricos subordinados a las nuevas secciones prevalentes; no se acredita equivalencia técnica.
+
+Modelo: paquete autorizado como unidad; ChatGPT especifica, dirección autoriza, GitHub fija base y rama, Codex Cloud ejecuta dentro del alcance, Actions valida independientemente cuando autorizado, ChatGPT/dirección revisan, consolidación Git autorizada y maestros verificados cierran. WSL/CLI auxiliares. GitHub público verificado; no modificar visibilidad ni crear destinos sin aprobación. Entorno TGCV guardado según dirección, habilidad de inicio configurada, script instalación pendiente; main aún mostrado y rama efectiva no verificada. PT0 permite preparación Cloud específicamente autorizada, no Initial Prompt ni F1. Siguiente hito: comprobar rama, permisos efectivos, versiones y viabilidad remota; autorización agrupada de instalación/validación y traslado seguro de suite a11y/evidencias. I01–I03 suspendidos hasta traslado; I04 preservado, aceptación empírica pendiente. No ampliar EXEC-004, no commits técnicos ni publicación. No se ejecutaron pruebas, instalaciones ni traslados en esta reconciliación.
+
+
 ## Punto de control vigente — 2026-12-07
 
 **Directriz operativa vigente desde 2026-12-07:** [DEC-PT0-EFFICIENCY-001](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#dec-pt0-efficiency-001--eficiencia-operativa-de-la-fase-preparatoria-2026-12-07), commit be8557908ffa2fac3102beed72a3340dfaa17221. Reservar Codex para Fase 1; ejecución directa GitHub preferente, WSL solo imprescindible, automatización y agrupación por bloques, supervisión por hitos, sin microgestión ni ampliación de autorizaciones. Aplicar inmediatamente: consolidación documental I04 y agrupación I01–I03/validaciones EXEC-004. No iniciar nuevos paquetes de preparación por esta directriz.
