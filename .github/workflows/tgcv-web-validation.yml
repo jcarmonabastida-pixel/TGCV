@@ -22,7 +22,15 @@ jobs:
         id: request
         working-directory: control
         run: node .github/validation/validate-request.mjs
+      - name: Record runner and start time
+        id: runner_info
+        run: |
+          date -u +%FT%TZ > "$RUNNER_TEMP/tgcv-start.txt"
+          . /etc/os-release
+          test "$ID" = ubuntu && test "$VERSION_ID" = 24.04
+          printf '%s\n' "$ID $VERSION_ID" > "$RUNNER_TEMP/tgcv-runner.txt"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        id: node_setup
         with:
           node-version: '22.23.5'
           package-manager-cache: false
@@ -45,6 +53,8 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           set -eu
+          started=$(date +%s)
+          trap 'printf "%s\n" "$(( $(date +%s) - started ))" > "$RUNNER_TEMP/tgcv-setup-seconds.txt"' EXIT
           test "$(git rev-parse HEAD)" = "$EXPECTED"
           sha256sum package.json package-lock.json > "$RUNNER_TEMP/tgcv-manifest.sha256"
           npm install --global npm@10.9.9 > "$RUNNER_TEMP/npm-setup.log" 2>&1
@@ -73,12 +83,14 @@ jobs:
           : > "$result"
           failed=0
           for engine in chromium firefox webkit; do
+            started=$(date +%s)
             if ./node_modules/.bin/playwright install --with-deps "$engine" > "$RUNNER_TEMP/install-$engine.log" 2>&1; then
               printf '%s\tPASS\n' "$engine" >> "$result"
             else
               printf '%s\tFAIL\n' "$engine" >> "$result"
               failed=1
             fi
+            printf '%s\t%s\n' "$engine" "$(( $(date +%s) - started ))" >> "$RUNNER_TEMP/tgcv-browser-seconds.tsv"
           done
           exit "$failed"
       - name: Browser preflight
@@ -92,6 +104,9 @@ jobs:
           ADMISSION: ${{ steps.request.outcome }}
           BASELINE: ${{ steps.baseline.outcome }}
           REQUEST_ID: ${{ steps.request.outputs.request_id }}
+          RUNNER_INFO: ${{ steps.runner_info.outcome }}
+          NODE_SETUP: ${{ steps.node_setup.outcome }}
+          INSTALL_BROWSERS: ${{ steps.install_browsers.outcome }}
           SETUP: ${{ steps.setup.outcome }}
           BROWSER: ${{ steps.browser.outcome }}
         run: node control/.github/validation/collect-evidence.mjs candidate "$RUNNER_TEMP/tgcv-public" "$EXPECTED" "$SETUP" "$BROWSER"
