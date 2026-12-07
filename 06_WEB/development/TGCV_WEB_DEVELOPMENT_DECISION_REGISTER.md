@@ -1,5 +1,7 @@
 # TGCV — Registro de decisiones de desarrollo
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
@@ -149,7 +151,9 @@ Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustit
 
 La rectificación posterior de dirección registrada en Development Progress prevalece: el cierre CD1 no autoriza retomar PT0.5.5 ni ningún otro paquete; se requiere decisión posterior expresa. No intervenir en main. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Cada decisión relevante aprobada actualiza el documento correspondiente, cada paquete cerrado actualiza seguimiento y cada consolidación tiene commit verificable. GitHub es fuente de verdad; conversación no es repositorio documental.
 
-## DEC-DEV-ISOLATION-001 — Perfiles de seguridad y clon independiente
+## DEC-DEV-ISOLATION-001 — Perfiles de seguridad y clon independiente (decisión histórica de preparación local)
+
+Se conservan los objetivos de aislamiento y mínimo privilegio; su implementación local no es requisito vigente. La ejecución ordinaria utiliza capacidades Cloud verificadas conforme a DEC-PT0-CLOUD-001.
 
 Estado: configuración adoptada y validada históricamente dentro del alcance ensayado (páginas 47–73; recapitulación 96–97). Identificador documental asignado. Justificación: el worktree vinculado depende de metadatos Git externos al sandbox y bloqueaba git status. Evitar ampliar permisos sobre TGCV original o desactivar restricciones. Adoptar clon independiente TGCV-web con .git propio y mismo remoto, preservar TGCV original y respaldo del worktree. Audit: lectura autorizada, escritura denegada, red deshabilitada, approval never. Dev: lectura autorizada, escritura dentro de raíz autorizada TGCV-web, red deshabilitada, approval on-request. Consolidación supervisada según operación y autorización, acceso GitHub cuando proceda, no tercer perfil permanente. Configuración local fuera del repositorio, sin credenciales ni rutas personales versionadas. Las pruebas acreditan comportamiento observado, no garantía absoluta de aislamiento.
 
