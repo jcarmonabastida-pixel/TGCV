@@ -1,5 +1,7 @@
 # TGCV — Seguimiento de desarrollo
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Estado documental registrado el 2026-12-07
 
 DEC-PT0-CLOUD-001: dirección autoriza reconciliar maestros y persistir modelo integrado. Trece documentos previos actualizados y recuperados íntegramente; referencias: Decision Register 8f9cf836, Master Plan eccd8f28, Workflow 53f54579 (incluye reglas AGENTS de referencia), Initial Prompt 6186a4a9, Technical Baseline 8aba181a, Authorized Source Map a6e540c82, Local Sources Guide e5e5e2a9, Source Inventory 7745fb7b, Work Packages d5118e1c, Acceptance Criteria 21450c03, Evidence Register 23ccd6ea, AGENTS raíz ab0fd9b8, web/AGENTS 327c8328. Este registro completa la unidad de 14 documentos tras verificación remota. El registro conserva los hechos históricos de preparación local; no acredita equivalencia técnica remota.
@@ -25,7 +27,9 @@ Este bloque orienta la continuidad; no sustituye las actas históricas ni los do
 - PT0.5.5 cerrado 8/8 (100 %), consolidación técnica 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900 y reconciliación documental verificadas. PT0.5 alcanza 5/8 (62,5 %). PT0.5.6 — Validación visual y accesibilidad: desglose y planteamiento aprobados, PT0.5.6.1 a .6 cerrados (6/8, 75 %); siguiente PT0.5.6.7 pendiente de autorización. No iniciar otros paquetes, ejecutar Initial Prompt, publicar ni trabajar en main. Sincronización local del cierre PT0.5.5 verificada en df83cabd2; nuevas actualizaciones documentales requieren sincronización posterior.
 - Las entradas siguientes son cronológicas: sus porcentajes, pendientes y próximos pasos describen el momento de registro; prevalecen las rectificaciones posteriores y este punto de control, subordinado a decisiones aprobadas.
 
-## Estado de preparación F0
+## Estado histórico de preparación F0
+
+Los estados y siguientes pasos registrados a continuación corresponden a sus fechas originales; no constituyen autorización actual ni instrucciones de ejecución local. El punto de control vigente y Work Packages determinan la continuidad.
 
 Registro de resultados de ejecución, no estimación de duración. Plan aprobado para avanzar paso a paso. Primera auditoría exclusivamente de lectura.
 
