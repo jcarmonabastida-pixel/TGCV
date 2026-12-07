@@ -489,6 +489,30 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-025
+    content_type: glossary_entry
+    term:
+      es: "alcanzabilidad"
+      en: "reachability"
+    paths:
+      es: glossary/es/alcanzabilidad.md
+      en: glossary/en/reachability.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-026
+    content_type: glossary_entry
+    term:
+      es: "trayectoria"
+      en: "trajectory"
+    paths:
+      es: glossary/es/trayectoria.md
+      en: glossary/en/trajectory.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
