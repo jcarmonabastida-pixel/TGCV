@@ -21,6 +21,8 @@ Registro de decisiones aprobadas, su alcance, justificación y antecedentes; el 
 
 ## DEC-PT0-CLOUD-002 — Inicio explícito y valor operativo de Codex (2026-12-07)
 
+**Complemento aprobado sobre CI:** workflow transversal SP1–SP4, cuatro modalidades, PT0 push restringido en `web/pt0-validation` con solicitud separadamente autorizada, F1 lanzamiento manual tras integración expresamente autorizada, custodia por niveles y retención pública de 30 días, sin relajación de sandbox. Especificación canónica Master Plan §7.7.1–10. Implementación inicial persistida; acreditación y autorización de ejecución pendientes. No implica autorización de main, F1 ni publicación.
+
 **Aprobada por dirección.** El inicio explícito mediante la ficha autorizada es suficiente; la activación automática de la habilidad y la observación del orden de arranque no son requisitos de aceptación. Antes de instalar o ejecutar, Codex debe verificar repositorio, rama, SHA, integridad, fuentes y alcance; si no puede hacerlo, detenerse. El script provisional no instala dependencias. La autonomía exigida comienza con la recepción del paquete: implementar, probar, diagnosticar, corregir dentro de alcance y entregar evidencias sin supervisión comando a comando. Priorizar código del Playground y demostrador integrado, pruebas funcionales, responsive, visuales, accesibilidad (Playwright/axe-core) y calidad técnica. La aceptación humana y científica y las autorizaciones de consolidación y publicación siguen separadas. Preservar los resultados originales de ambas acreditaciones; no reclasificarlos retroactivamente. No se autoriza tercera acreditación completa, instalación, F1 ni publicación. Completar controles pendientes con alcance y autorización específicos. Evaluar valor neto por autonomía y reducción de intervención manual, no por automatización del arranque. Complementa DEC-PT0-CLOUD-001 y DEC-PT0-EFFICIENCY-001.
 
 ## DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)
@@ -153,6 +155,8 @@ Conservar las siete dependencias opcionales extraneous y package-lock.json confo
 Aprobado página 85. Catálogo completo en Technical Baseline 7.4.4; distinguir comandos de ejecución inmediata y referencia. Scripts de calidad consolidados en PT0.5.5; otros scripts pendientes según Technical Baseline.
 
 ## CD1-PERSIST-001 — Persistencia incremental
+
+**Ratificación de dirección (2026-12-07):** cada avance debe integrar decisiones, implementación, resultados, limitaciones y siguiente paso en los maestros afectados, persistir y verificar relectura remota antes de continuar. No aplazar hasta PT0.7 ni depender de memoria conversacional.
 
 Identificador original de la decisión explícita de página 100 (anterior alias documental DEC-DEV-CD1-001). Cada conversación con avances debe completar el ciclo: analizar el bloque o trabajo, identificar decisiones y requisitos, actualizar directamente los documentos afectados, persistir en GitHub, verificar referencia remota y contenido recuperado, e informar resultados y pendientes. No esperar a un hito futuro ni a completar un documento. Mantener explícito su estado de elaboración. Si falla la escritura, comunicar el bloqueo y no declarar consolidado el avance. La persistencia parcial no equivale a completitud. Aplicar durante CD1 y los cuatro subproyectos.
 
