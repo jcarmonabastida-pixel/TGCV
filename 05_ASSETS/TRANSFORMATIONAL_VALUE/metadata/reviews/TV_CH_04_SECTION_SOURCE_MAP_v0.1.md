@@ -1,10 +1,10 @@
 # Chapter 4 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-04-SOURCE-MAP-001  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 2026-12-01  
 **Branch:** `strategy/transformational-value-learning`  
-**Status:** SECTIONS 4.1–4.9 AND EXERCISE DESIGNED AND IMPLEMENTED — FINAL TECHNICAL CONSISTENCY CHECK PENDING  
+**Status:** EDITORIAL AND TECHNICAL CLOSURE — BOTH LANGUAGE MANUSCRIPTS APPROVED; PUBLICATION NOT AUTHORISED
 **Baseline:** Detailed TOC v1.3; Learning Master Architecture v2.0; Content Model / Editorial Workflow v0.1; Chapter 4–6 Source Readiness v0.1; current TGCV Core and architecture on `main`.
 
 **Updated:** 2026-12-07. Earlier readiness and drafting dispositions below are historical; the current status is stated above. This record does not authorise publication.
@@ -987,4 +987,8 @@ The case is fictional and must not be presented as industrial evidence. The exer
 
 The exercise satisfies the chapter-end application-exercise requirement when implemented in both language versions. The English and Spanish versions must preserve equivalent task scope, assessment categories and epistemic qualifications, and use the same terminology IDs.
 
-**Exercise status:** design approved by author and implemented in both manuscripts; final technical consistency check pending.
+**Exercise status:** design approved by author and implemented in both manuscripts; technical consistency verified.
+
+## Editorial and technical closure — 2026-12-07
+
+Owner authorised closure of Chapter 4. Both v0.3 manuscripts are approved; Sections 4.1–4.9 and the application exercise have been reviewed in both languages. Final checks resolved all 19 distinct link destinations per language, including nine glossary entries and eight bibliography anchors (TV-REF-009–016). Reference registry and content registry reconciled; duplicate PDDL citation removed and verified. Manuscript approval commits: ES `2148c41d8d2edf4a42c6ef8a03458ddcfd6b2fc2`, EN `bbbf4e04c81de8ec1c31db7d5da7ad7d1bf9524e`. Earlier pending dispositions are superseded. Source limitations and separate glossary/asset publication gates remain in force. No scientific validation, publication or Chapter 5 drafting is authorised.
