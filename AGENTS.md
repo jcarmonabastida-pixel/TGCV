@@ -2,7 +2,7 @@
 
 ## Current cloud-first operating rules for TGCV Web — DEC-PT0-CLOUD-001
 
-These rules supersede earlier mandatory local execution, CLI profile and local network prescriptions for web work only. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are optional auxiliary resources. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
+These rules supersede earlier mandatory local execution, CLI profile and local network prescriptions for web work only. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
 
 Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud implements and validates within scope; GitHub Actions provides authorized independent validation; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
 
@@ -52,7 +52,7 @@ For web scientific work, read the current Evidence-to-Claim Matrix through its c
 
 Experimental datasets, results and artifacts may exist outside GitHub.
 
-Use only explicitly authorized local locations.
+Prefer authorized remote sources. Recover local assets only when strictly necessary and explicitly authorized; preserve originals and verify selected copies.
 
 - Treat historical repositories, datasets and experimental artifacts as read-only.
 - Do not modify, relocate, delete or overwrite original experimental assets.
@@ -75,7 +75,7 @@ Local source configuration must remain outside version control.
 
 ### Access control and least privilege
 
-Use only verified, explicitly authorized technical permission profiles. Instructions do not replace sandbox enforcement. Do not use danger-full-access, automatically expand permissions, or use --add-dir to grant access to historical sources. Deny agent access to SSH credentials and GitHub CLI configuration. Keep personal directories outside authorized scope. Command network access must remain disabled in the web audit and development profiles; this does not disable Codex service connectivity. Do not use automatic approval of exceptional permissions. Require human authorization for exceptions and revalidate effective read, write and network restrictions after permission changes. Do not use unverified profiles for real work. Keep profile configuration outside Git with file mode 600. Remote Git operations requiring credentials must be performed separately under supervision.
+For web work use verified Cloud capabilities: read-only audit and package-scoped development, restricted network, managed credentials and least privilege. Never automatically expand permissions. Local profiles are exceptional recovery references only. Revalidate effective restrictions after authorized changes. Supervise remote Git writes separately.
 
 ## 5. Git and branch discipline
 
