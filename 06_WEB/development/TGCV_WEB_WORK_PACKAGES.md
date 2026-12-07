@@ -1,8 +1,8 @@
 # TGCV — Paquetes de trabajo
 
-## Reconciliación operativa cloud-first — 2026-12-07
+## Modelo operativo y ámbito de aplicación
 
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; Initial Prompt y desarrollo F1 reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
 Integrar la transición dentro de PT0 existente, sin crear nuevos paquetes. Respaldo Git y preservación local registrados; reconciliación documental, viabilidad y configuración remota, traslado seguro del trabajo pendiente, continuación EXEC-004 I01–I03 e integración y gates existentes, PT0.5.7–.8, PT0.6 y PT0.7. No reabrir controles locales cerrados; verificar equivalencia remota cuando aplique. Aplicar el ciclo integrado de siete etapas del Codex Workflow, con autorización por paquete y consolidación independiente.
 
@@ -19,11 +19,11 @@ El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (
 
 ## Transición operativa de PT0 — DEC-PT0-CLOUD-001
 
-Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#arquitectura-operativa-objetivo--dec-pt0-cloud-001), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
+Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
 
 ## F0 — Preparación del entorno y de Codex
 
-Objetivo: que Codex comprenda TGCV y su arquitectura antes de modificar código. Primera tarea exclusivamente de lectura y diagnóstico. Entregable de fase: entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio.
+Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instrucciones antes de F1. El diagnóstico inicial de Codex es un paquete de solo lectura reservado a F1 tras cierre PT0 y autorización expresa. Entregable de fase: entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio.
 
 | Paquete | Alcance |
 | --- | --- |
