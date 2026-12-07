@@ -1,5 +1,20 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## Índice
+
+- [DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)](#dec-pt0-cloud-001--arquitectura-operativa-prioritaria-en-la-nube-2026-12-07)
+- [DEC-PT0-EFFICIENCY-001 — Eficiencia operativa de la fase preparatoria (2026-12-07)](#dec-pt0-efficiency-001--eficiencia-operativa-de-la-fase-preparatoria-2026-12-07)
+- [DEC-SP4-INTEGRATED-001 — Demostrador integrado TGCV](#dec-sp4-integrated-001--demostrador-integrado-tgcv)
+- [DEC-SP2-EDITORIAL-001 — Independencia editorial e integración continua](#dec-sp2-editorial-001--independencia-editorial-e-integración-continua)
+- [DEC-DEV-DEPS-001 — Política de gestión de dependencias](#dec-dev-deps-001--política-de-gestión-de-dependencias)
+- [DEC-DEV-COMMANDS-001 — Catálogo de comandos](#dec-dev-commands-001--catálogo-de-comandos)
+- [CD1-PERSIST-001 — Persistencia incremental](#cd1-persist-001--persistencia-incremental)
+- [PT0.5-CD1 — Consolidación documental intermedia](#pt05-cd1--consolidación-documental-intermedia)
+- [DEC-DEV-ISOLATION-001 — Perfiles de seguridad y clon independiente (decisión histórica de preparación local)](#dec-dev-isolation-001--perfiles-de-seguridad-y-clon-independiente-decisión-histórica-de-preparación-local)
+- [DEC-SP1-BILINGUAL-001 — Home bilingüe y secuencia de páginas](#dec-sp1-bilingual-001--home-bilingüe-y-secuencia-de-páginas)
+- [DEC-SP3-ARTIFACT-PUBLICATION-001 — Disponibilidad pública de artefactos científicos](#dec-sp3-artifact-publication-001--disponibilidad-pública-de-artefactos-científicos)
+- [Registro cronológico de decisiones y autorizaciones de PT0](#registro-cronológico-de-decisiones-y-autorizaciones-de-pt0)
+
 Registro de decisiones aprobadas, su alcance, justificación y antecedentes; el Plan Maestro define el procedimiento vigente.
 
 ## DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)
@@ -181,6 +196,8 @@ Aprobada por dirección el 2026-12-06. Completar PT1.1.1 infraestructura compart
 
 Aprobada por dirección el 2026-12-06. Separar almacenamiento original de disponibilidad pública: enlazar versiones verificadas existentes en GitHub o repositorios científicos; para artefactos solo locales, subir únicamente copias seleccionadas, verificadas y expresamente autorizadas a GitHub o repositorio científico adecuado, preferido para datasets voluminosos y grandes paquetes. Si no publicable, presentar resultados autorizados y limitaciones de acceso. Preservar originales, registrar correspondencia, integridad, permisos y enlaces, no exponer rutas locales. La subida a repositorio público requiere autorización independiente del despliegue web. Aplicación en Evidence Artifact Register, Authorized Source Map, Work Packages PT3.4–PT3.7 y Acceptance Criteria SP3. Aplicación adicional en Local Sources Configuration Guide, Codex Workflow e Initial Prompt; reconciliación de maestros afectados realizada en CD1.4; referencias y commits registrados en Development Progress. Identificador asignado para trazabilidad; no autoriza subidas ni ejecución ahora.
 
+## Registro cronológico de decisiones y autorizaciones de PT0
+
 ### Precisión aprobada — continuidad CD1.5 y PT0.7 (2026-12-06)
 
 CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar.
@@ -200,7 +217,7 @@ Usuario aprueba proteger documentación normativa/editorial del formato automát
 Usuario aprueba extracción mínima de selección de canales de SocialLinks.astro a src/lib/social-links.ts y ocho pruebas en src/lib/social-links.test.ts: ausencia en producción, placeholders en desarrollo, HTTPS, vacío, HTTP, espacios, mezcla y canales activos en desarrollo. Preservar regex y comportamiento existente, tipos, orden, marcado, estilos y condiciones de publicación; sin dependencias adicionales. Validar ocho pruebas, check/lint/formato/build y equivalencia con referencia de artefactos anterior. No constituye validación completa de URL ni de interacción DOM. Pendiente ejecución local y aceptación; PT0.5.5 6/8. Sin autorización de commit técnico ni publicación.
 
 
-## Estado de consolidación PT0.5.5 — 2026-12-06
+### Estado de consolidación PT0.5.5 — 2026-12-06
 
 PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
 
