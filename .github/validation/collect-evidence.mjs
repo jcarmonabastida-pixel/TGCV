@@ -55,7 +55,7 @@ if(out==='baseline'){
   else if(syntheticServerStatus==='BLOCKED') diagnostics.push('synthetic_server_report_unavailable');
   const browsers=Object.fromEntries(engines.map(name=>{
     const v=raw[name]??{};
-    return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE',reason:['launch_failed','session_failed'].includes(v.reason)?v.reason:null}];
+    return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE',reason:['launch_failed','session_failed','installation_unconfirmed'].includes(v.reason)?v.reason:null}];
   }));
   const installations=Object.fromEntries(engines.map(n=>[n,'BLOCKED']));
   try {
