@@ -9,6 +9,8 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
+Configuración Codex Cloud guardada por dirección para reutilización entre chats: [script provisional de diagnóstico](cloud/setup.sh) y [habilidad de inicio](cloud/startup-skill.md), persistidos y verificados en GitHub. Siguiente control: acreditar conjuntamente orden de ejecución, selección de rama y referencia autorizadas y preparación técnica bajo autorización específica. No se ha ejecutado ni acreditado la instalación.
+
 Dirección autoriza retomar PT0 tras la reorganización documental y reserva la auditoría exhaustiva para PT0.7. PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
 
 Siguiente hito: acreditar viabilidad y configuración remota, rama efectiva y permisos, y preparar traslado seguro de cambios y evidencias pendientes antes de continuar I01–I03. No se autoriza por esta decisión instalación, ejecución técnica, commit técnico ni F1. Referencia de cierre de la revisión AGENTS: 34d6cc91a8bafbd67495052b491c39492fba6731.
