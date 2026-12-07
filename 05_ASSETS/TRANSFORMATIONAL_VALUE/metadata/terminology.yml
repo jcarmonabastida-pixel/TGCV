@@ -756,3 +756,51 @@ terms:
     related_terms: [TV-TERM-001, TV-TERM-020, TV-TERM-023]
     status: draft
     notes: "Author-approved bilingual analytical definition; glossary wording aligned with the central terminology record. Content status remains draft; synonym review remains pending."
+
+  - term_id: TV-TERM-025
+    concept: reachability
+    preferred:
+      es: "alcanzabilidad"
+      en: "reachability"
+    definition:
+      es: "Propiedad de un estado o configuración de poder alcanzarse desde un estado inicial mediante una secuencia admisible de transformaciones, bajo las condiciones, reglas de transición y horizonte de análisis especificados."
+      en: "The property of a state or configuration of being reachable from an initial state through an admissible sequence of transformations, under specified conditions, transition rules and analytical horizon."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "La alcanzabilidad no garantiza la realización."
+      en:
+        - "Reachability does not guarantee realisation."
+    source_and_review:
+      source: "Chapter 5 terminology preparation; owner approval 2026-12-07"
+      review_status: author_approved
+    related_terms: [TV-TERM-001, TV-TERM-021, TV-TERM-024]
+    status: draft
+    notes: "Author-approved bilingual definition; publication remains pending."
+
+  - term_id: TV-TERM-026
+    concept: trajectory
+    preferred:
+      es: "trayectoria"
+      en: "trajectory"
+    definition:
+      es: "Sucesión temporal de estados del sistema y de las transiciones que los conectan, dentro de un alcance de análisis determinado."
+      en: "A temporal sequence of system states and the transitions connecting them, within a specified analytical scope."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "Distinguir trayectorias admisibles, previstas y realizadas. La sucesión temporal no demuestra causalidad."
+      en:
+        - "Distinguish admissible, intended and realised trajectories. Temporal order does not establish causality."
+    source_and_review:
+      source: "Chapter 5 terminology preparation; owner approval 2026-12-07"
+      review_status: author_approved
+    related_terms: [TV-TERM-021, TV-TERM-022, TV-TERM-025]
+    status: draft
+    notes: "Author-approved bilingual definition; publication remains pending."
