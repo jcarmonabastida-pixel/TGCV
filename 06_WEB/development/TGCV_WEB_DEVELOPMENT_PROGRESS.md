@@ -1,5 +1,10 @@
 # TGCV — Seguimiento de desarrollo
 
+## Índice
+
+- [Punto de control vigente — 2026-12-07](#punto-de-control-vigente--2026-12-07)
+- [Anexo A. Registro cronológico y antecedentes de ejecución](#anexo-a-registro-cronológico-y-antecedentes-de-ejecución)
+
 Seguimiento del estado vigente, siguiente hito autorizado y registro cronológico de ejecución.
 
 ## Punto de control vigente — 2026-12-07
@@ -28,7 +33,9 @@ Este bloque orienta la continuidad; no sustituye las actas históricas ni los do
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
-## Antecedente de consolidación documental registrado el 2026-12-07
+## Anexo A. Registro cronológico y antecedentes de ejecución
+
+### Antecedente de consolidación documental registrado el 2026-12-07
 
 DEC-PT0-CLOUD-001: dirección autoriza reconciliar maestros y persistir modelo integrado. Trece documentos previos actualizados y recuperados íntegramente; referencias: Decision Register 8f9cf836, Master Plan eccd8f28, Workflow 53f54579 (incluye reglas AGENTS de referencia), Initial Prompt 6186a4a9, Technical Baseline 8aba181a, Authorized Source Map a6e540c82, Local Sources Guide e5e5e2a9, Source Inventory 7745fb7b, Work Packages d5118e1c, Acceptance Criteria 21450c03, Evidence Register 23ccd6ea, AGENTS raíz ab0fd9b8, web/AGENTS 327c8328. Este registro completa la unidad de 14 documentos tras verificación remota. El registro conserva los hechos históricos de preparación local; no acredita equivalencia técnica remota.
 
@@ -36,7 +43,7 @@ Modelo: paquete autorizado como unidad; ChatGPT especifica, dirección autoriza,
 
 
 
-## Estado histórico de preparación F0
+### Estado histórico de preparación F0
 
 Los estados y siguientes pasos registrados a continuación corresponden a sus fechas originales; no constituyen autorización actual ni instrucciones de ejecución local. El punto de control vigente y Work Packages determinan la continuidad.
 
@@ -67,7 +74,7 @@ PT0.1 cerrado: 8/8 (100 %). Auditoría remota 6/8, sincronización 7/8, compilac
 
 F0: 2/7 paquetes cerrados (28,6 %).
 
-## PT0.2 — Cierre estructural
+### PT0.2 — Cierre estructural
 
 | Control | Estado |
 |---|---|
@@ -84,7 +91,7 @@ F0: 2/7 paquetes cerrados (28,6 %).
 
 Avance inicial 8/10 (80 %), cierre 10/10 (100 %). Pendientes trasladados a paquetes correspondientes: licencias, contribución, autoridad y vigencia individual de fuentes; caso clínico excluido como requisito por DEC-SP4-INTEGRATED-001. Inventario estructural no equivale a aceptación funcional ni verificación exhaustiva de artefactos.
 
-## PT0.3 — En curso
+### PT0.3 — En curso
 
 | Hito PT0.3 | Estado |
 |---|---|
@@ -99,7 +106,7 @@ Avance inicial 8/10 (80 %), cierre 10/10 (100 %). Pendientes trasladados a paque
 
 7/8 (87,5 %), estado histórico al final de página 29. No solicitar más búsquedas locales en esta fase. Inventario material exhaustivo corresponde a SP3.
 
-## Alcance vigente SP4
+### Alcance vigente SP4
 
 El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
 
@@ -107,7 +114,7 @@ Decisión confirmada por dirección; no acredita implementación ni nuevas prueb
 
 No se ha iniciado F1 ni autorizado publicación.
 
-## Punto de control PT0.4
+### Punto de control PT0.4
 
 | Paquete | Hitos de preparación | Estado |
 |---|---:|---|
@@ -121,7 +128,7 @@ No se ha iniciado F1 ni autorizado publicación.
 
 Porcentajes históricos de páginas 35–37, no esfuerzo consumido. Avance estimado F0: 53,9 %, media sin ponderación de siete paquetes. Páginas 31–34: redactados íntegramente los dos borradores AGENTS.md en Codex Workflow; no activados todavía. Ficha operativa completada; sección 8 web sustituida y principio de independencia editorial añadido a raíz. Pendiente consolidación operativa PT0.7 y verificación de fuentes. Inglés técnico y WCAG 2.2 AA fueron propuestas en la redacción original; controles técnicos efectivos pendientes de PT0.5.
 
-## PT0.5 — Preparación técnica
+### PT0.5 — Preparación técnica
 
 | Identificador | Actividad |
 |---|---|
@@ -194,7 +201,7 @@ Histórico del PDF: CD1.1 PASS, referencia remota ff23f832e coincidente local; C
 
 Estado actual de construcción limpia: CD1.3 en curso, no cerrado; CD1.4–6 pendientes. La identificación del caso clínico Value Explorer citada como pendiente histórica queda anulada por DEC-SP4-INTEGRATED-001. Verificación individual de artefactos, implementación de comandos y aprobación de herramientas siguen pendientes. No modificar main, rama maestra web, Core ni capítulos durante CD1.3. PT0.5.5 suspendido hasta consolidación.
 
-### Control de cobertura de páginas 90–94
+#### Control de cobertura de páginas 90–94
 
 Las páginas 90–94 contienen principalmente una revisión histórica de material ya desarrollado en páginas 1–89, no nuevas especificaciones de implementación. CD1.3 permanece abierto. El avance histórico 2/7 correspondía a extracción y clasificación del PDF anterior, no al avance actual. La revisión histórica identificó los 41 paquetes originales, los seis bloques del Initial Prompt, once apartados raíz AGENTS y dieciséis web AGENTS, y nueve documentos afectados por integración editorial. Los identificadores de paquetes se conservan; la formulación antigua de Value Explorer basada en caso clínico queda sustituida por DEC-SP4-INTEGRATED-001. No volver a aprobar integración editorial (página 37) ni renombrar ValueLabOS sin aprobación. La matriz de trazabilidad y la auditoría final quedan pendientes; la coincidencia de contenido tras commit no acredita completitud semántica.
 
@@ -212,23 +219,23 @@ Las páginas 90–94 contienen principalmente una revisión histórica de materi
 
 Clasificación histórica del PDF de 91 páginas, ampliada por los bloques restantes del PDF actual de 124 páginas. No representa una matriz final de trazabilidad.
 
-### Control de cobertura de páginas 95–99
+#### Control de cobertura de páginas 95–99
 
 Recapitulación histórica: política de dependencias página 84, catálogo aprobado 85 y acta 86; advertencias Starlight, i18n y sitemap pendientes conocidos. Seguridad: perfiles audit/dev fuera del repositorio, consolidación supervisada no tercer perfil, pruebas limitadas a alcance observado, clon independiente con respaldo. Inventario: jerarquía A1–A8 por ámbito, almacenamiento híbrido, activos candidatos, diez campos del registro y doce documentos de desarrollo más AGENTS y maestros. Conservar identificadores originales de once paquetes SP4 y doce dimensiones de aceptación. Las siete entradas de calidad renderizadas como {cmd} en página 95 se sustentan en catálogo original página 84, no se interpretan como comandos nuevos. Los procedimientos completos se mantienen en sus documentos de destino, sin duplicar la recapitulación. La propuesta histórica de reconstrucción documento a documento queda sustituida por la instrucción vigente de construcción limpia incremental por bloques. Auditoría final y verificación individual de fuentes pendientes.
 
-### Control de cobertura páginas 100–104
+#### Control de cobertura páginas 100–104
 
 Decisión explícita CD1-PERSIST-001: persistir avances en cada conversación, no esperar a un punto de control futuro. Los commits históricos 5731ef30, 95730fbe, 68c55dbe y 22ec6801 son antecedentes descartados como base de redacción. No recuperar el ledger provisional. Recuento reconciliado: F0 7, F1 7, F2 8, F3 7, F4 11, F5 1 = 41 paquetes originales; el recuento 40 de página 102 excluía F5. La cobertura de páginas no equivale a aceptación documental. Control actual de quince unidades: doce documentos en elaboración, dos AGENTS operativos pendientes, maestros afectados pendientes; 0/15 aceptadas mediante auditoría integral. Prueba final de continuidad sin memoria ni PDF pendiente. Contraste visual de diagramas pendiente. No modificar main ni publicar sin autorización.
 
-### Control de cobertura páginas 105–109
+#### Control de cobertura páginas 105–109
 
 Recapitulación histórica de B04–B05, no nuevas ejecuciones. Contrastadas las cuatro referencias y recuentos de árboles en Source Inventory, la discrepancia v1.47/v1.51, el cierre PT0.1 (23,60 s, exit 0, 8/8) y PT0.2 (10/10; F0 2/7), y el alcance integrado en Master Plan y Work Packages. Los commits históricos 41ea71b6 y 2a6a456e no son base de redacción. La secuencia antigua basada en caso clínico queda sustituida por DEC-SP4-INTEGRATED-001, ya incorporada en B06 con páginas 110–112. Licencias y contribución pendientes antes de publicar, no bloqueantes para desarrollo; no inventar condiciones. Verificar individualmente fuentes y artefactos en paquetes correspondientes. Contraste visual y auditoría semántica final pendientes. No declarar nuevas validaciones técnicas o científicas.
 
-### Control de cobertura páginas 110–114
+#### Control de cobertura páginas 110–114
 
 Páginas 110–112 ya incorporadas anticipadamente en B06 (adc420ee); no contabilizarlas dos veces. Contraste directo de Master Plan 6.2: arquitectura conceptual, tabla de ocho aspectos, motor Full Chain, recorrido VALUE, estado compartido, continuidad Home–Playground–Experimenta–Starlight y diseño funcional posterior presentes. Confirmación explícita de dirección página 111. Codex Workflow sección 10 e Initial Prompt contienen alcance integrado y exclusión clínica. Authorized Source Map contiene cinco referencias históricas y restricciones de autoridad; actualizar vigencia en PT0.7. Páginas 113–114 recapitulan tres niveles de instrucciones, 27 secciones AGENTS y autonomía técnica; no recuperar la regla histórica menos restrictiva de dependencias significativas, pues la política aprobada página 84 exige autorización de toda nueva dependencia y actualización. No se han activado AGENTS ni cambiado permisos. Los alias portables y agrupación find de B06 son adaptaciones propuestas, no permisos concedidos. PT0.3 histórico 7/8; verificación individual pendiente. Contraste visual y auditoría transversal completa pendientes.
 
-### Control de cobertura páginas 115–119
+#### Control de cobertura páginas 115–119
 
 Recapitulación histórica B07–B09. Contrastados en Master Plan los trece repartos de responsabilidad, siete principios, cinco paquetes SP2-IE y siete pasos de sincronización; incorporado diagrama textual de arquitectura editorial de página 116. Initial Prompt contiene independencia editorial y seis apartados en español. Codex Workflow mantiene independencia editorial en inglés; corregida regla residual raíz sección 7 sobre dependencias significativas para aplicar autorización de toda nueva dependencia o actualización (política posterior aprobada). Propagación a Learning Master Architecture pendiente en rama editorial; tecnología de sincronización pendiente de auditoría PoC. Los cuatro perfiles conceptuales de página 117 son históricos, sustituidos por dos perfiles técnicos y consolidación supervisada. Technical Baseline conserva versiones y procedimientos de autenticación; GitHub CLI pendiente en página 44, resuelto posteriormente. Siete extraneous preservados tras comprobación posterior. No repetir instalaciones ni autenticaciones. Los commits históricos 00aa4dca y 84cdeaf7 no son bases de redacción. Auditoría completa y contraste visual pendientes.
 
@@ -236,204 +243,204 @@ Recapitulación histórica B07–B09. Contrastados en Master Plan los trece repa
 
 124/124 páginas leídas textualmente; 25 bloques, sin doble cómputo de 110–112. Las últimas páginas documentan las omisiones del intento descartado, la exigencia de incorporar íntegramente sección 8 al Initial Prompt, seis entregables adicionales de auditoría editorial, revisión transversal y reinicio en limpio. Se ha comprobado el texto del Prompt actual: seis apartados completos en español e independencia editorial presentes; añadidos directamente los seis entregables explícitos de página 121 y corregida la regla residual de dependencias. Los commits históricos d3e9e9c0, 76579e77, dd2920f5, e076bfdd, b1f697ea y 6fa52be6 no se reutilizan como base. No ejecutar nuevamente las eliminaciones históricas. La instrucción vigente es construir documentos completos, autocontenidos y directamente utilizables, sin resúmenes ni anexos repetitivos. Lectura textual concluida, no aceptación documental. CD1.3 sigue abierto hasta auditoría y correcciones; CD1.4–6 pendientes. Doce documentos en elaboración, 0/15 unidades aceptadas por auditoría integral. Pendientes contraste visual de fuentes, cobertura semántica documento a documento, reconciliación de contradicciones, verificación transversal, AGENTS activos, maestros afectados y prueba de continuidad independiente. No iniciar PT0.5.5 ni integrar o publicar sin autorización.
 
-### Auditoría del Plan Maestro — primera comprobación
+#### Auditoría del Plan Maestro — primera comprobación
 
 Contrastadas páginas 1–8 del PDF con el Plan Maestro completo recuperado del commit 30f01588. Corregidas directamente omisiones de infraestructura compartida, secuencia de aprobación editorial por página, revisión conjunta PT1.7, blog, estrategia de ramas y ciclo de trabajo; completada tabla de doce documentos con Decision Register, numerada integración editorial y corregida descripción temporal del worktree. No constituye aceptación del Plan Maestro: falta contraste del resto del PDF, diagramas y coherencia transversal. 0/15 unidades aceptadas. CD1.3 abierto.
 
-### Auditoría del Plan Maestro — segunda comprobación
+#### Auditoría del Plan Maestro — segunda comprobación
 
 Contrastadas páginas 9–14 con el Plan Maestro. Incorporadas las doce dimensiones completas de F5, los tres niveles de instrucciones, preservación de AGENTS existente, finalidad contrastable del diagnóstico y autonomía técnica delimitada. Reconciliada la regla de persistencia con CD1-PERSIST-001. Los resultados de sincronización y comandos históricos pertenecen a Technical Baseline; no duplicarlos en el Plan. Pendiente contrastar páginas 15–124 y comprobar correspondencia con Work Packages, incluida la distinción entre numeración PT4 original y etapas técnicas de 6.2.1. No aceptación definitiva.
 
-### Auditoría del Plan Maestro — tercera comprobación
+#### Auditoría del Plan Maestro — tercera comprobación
 
 Contrastadas páginas 15–24. Integradas directamente jerarquía A1–A8, autoridad por ámbito, matriz canónica y cierre causal, circuito de seis pasos de evidencias, diez oportunidades de reutilización, alcance de auditoría Full Chain y PoC. No reincorporada la exigencia histórica del caso clínico, sustituida por decisión páginas 110–112. Los logs, rutas detalladas y recuentos de inventario corresponden a Technical Baseline y Source Inventory, pendientes de auditoría propia. Pendiente contraste páginas 25–124, visual y transversal. Sin aceptación definitiva.
 
-### Auditoría del Plan Maestro — cuarta comprobación
+#### Auditoría del Plan Maestro — cuarta comprobación
 
 Contrastadas páginas 25–39. Incorporados modelo de entorno Windows/WSL y acceso selectivo, distinción reglas AGENTS/aislamiento efectivo, Stratus opcional, inventario dirigido por matriz, autonomía completa, ficha de diez campos, ocho actividades PT0.5 y propagación editorial. Contrastadas trece responsabilidades, siete principios, cinco paquetes y siete pasos de SP2 ya presentes. Conservada aclaración 3e62486 sobre demostrador único y PoC de cuatro capítulos. Cuatro perfiles conceptuales históricos sustituidos por dos técnicos y consolidación supervisada; caso clínico excluido por decisión posterior. Textos íntegros AGENTS y procedimientos locales se auditarán en sus documentos específicos. Pendientes páginas 40–124, contraste visual completo y coherencia transversal. Sin aceptación definitiva.
 
-### Auditoría del Plan Maestro — quinta comprobación
+#### Auditoría del Plan Maestro — quinta comprobación
 
 Contrastadas páginas 40–59. Incorporados directamente §7.2 seguridad y perfiles, distinción repositorio público/despliegue, mínimo privilegio, restricciones de red y credenciales, límites de las pruebas, razón de migración a clon completo y protección de otros worktrees; completada línea base de versiones y autenticaciones en PT0.5. Renumerada responsabilidades como §7.3. Los comandos, TOML y actas completas se contrastarán en Technical Baseline y las reglas permanentes en Codex Workflow/AGENTS. No se repitieron pruebas ni se modificó configuración local. Pendiente páginas 60–124, contraste visual y transversal. Sin aceptación definitiva.
 
-### Auditoría del Plan Maestro — sexta comprobación
+#### Auditoría del Plan Maestro — sexta comprobación
 
 Contrastadas páginas 60–79. Integradas siete etapas de migración, protección del respaldo, controles de cierre PT0.5.3, límites de validación visual y de exec, Bubblewrap integrado, cinco actividades PT0.5.4 y resolución operativa Astro. Renumeradas responsabilidades a §7.4. No repetidas pruebas ni modificados scripts. Los comandos completos y registros se auditarán en Technical Baseline; los adjuntos de logs citados pero no reproducidos en PDF no se consideran inspeccionados. Pendientes páginas 80–124, contraste visual y transversal. Sin aceptación definitiva.
 
-### Auditoría del Plan Maestro — séptima comprobación
+#### Auditoría del Plan Maestro — séptima comprobación
 
 Contrastadas páginas 80–99. Incorporadas directamente política aprobada de dependencias con once reglas y autonomía, siete paquetes opcionales verificados, catálogo operativo y distinción de comandos informativos, cierre histórico PT0.5.4 y avance PT0.5. Contrastados niveles documentales, doce documentos, ficha de paquetes y secuencia CD1; se mantiene la concepción integrada posterior de SP4 frente a la referencia histórica al caso de uso. Catálogo detallado y actas se auditarán en Technical Baseline; criterios y paquetes en sus documentos específicos. Pendientes páginas 100–124, contraste visual y transversal. Sin aceptación definitiva.
 
-### Auditoría del Plan Maestro — octava comprobación
+#### Auditoría del Plan Maestro — octava comprobación
 
 Contrastadas páginas 100–124: finalizado contraste textual secuencial 124/124. Verificada concepción integrada de §6.2 frente a pp110–112 y arquitectura editorial §4.5 frente a pp116–117; mantenidas decisiones prevalentes, sin recuperar caso clínico ni cuatro perfiles históricos como requisitos vigentes. Incorporadas versiones IBM Plex Sans y Markdown Remark, exigencia de procedimiento ejecutable en ficha y condición definitiva de aceptación CD1 con quince unidades. Pendientes contraste visual de diagramas, revisión de redundancias y coherencia transversal con documentos especializados. No se declara aceptación definitiva del Plan Maestro ni de CD1. No se reutilizan documentos eliminados.
 
-### Auditoría del Plan Maestro — reconciliación final parcial
+#### Auditoría del Plan Maestro — reconciliación final parcial
 
 Contraste transversal de estructura de fases, 41 identificadores originales y cinco SP2-IE, secuencia SP4 y doce dimensiones F5 con Work Packages y Acceptance Criteria. Corregida denominación F2, explicitado total 46 y carácter provisional de secuencia SP4; trasladada propuesta TGCVLab a SP4. Inspeccionadas imágenes de diagramas pp108 y 116: incorporado diagrama híbrido de fuentes y confirmada arquitectura editorial. La consulta de p110 no devolvió imagen; su diagrama se contrastó textualmente, no visualmente. Pendiente completar contraste visual restante, depuración integral y prueba de continuidad. No se declara aceptación definitiva.
 
-### Auditoría del Plan Maestro — depuración y autonomía
+#### Auditoría del Plan Maestro — depuración y autonomía
 
 Depurada introducción §7 sin eliminar condiciones operativas: resultados y restricciones permanecen en §§7.1–7.4 y PT0.5. Explicitada PoC de cuatro capítulos revisados. Verificados destinos de todos los enlaces Markdown relativos a documentos de desarrollo. El Plan identifica alcance, arquitectura, fuentes, responsabilidades, fases, aceptación y siguiente actividad suspendida; apto como documento de dirección para continuar auditoría de documentos especializados. No equivale a prueba definitiva de continuidad CD1, que requiere el conjunto completo, ni a aceptación final. Contraste visual restante pendiente.
 
-### Auditoría 02 — Work Packages: primera comprobación
+#### Auditoría 02 — Work Packages: primera comprobación
 
 Contrastadas páginas 5–9 del PDF y catálogo F0–F5. Conservados 41 identificadores originales y cinco SP2-IE; completados objetivo y entregable F0, procedimiento y entregable F1, alcance PT2.2–2.4 y PT2.6, nueve campos científicos y diseño Playground. Eliminada plantilla duplicada de nueve campos en favor de la ficha vigente de diez. No se declaran fichas individuales completas ni aceptación. Pendiente contraste de páginas 1–4 y 10–124, desgloses, dependencias y procedimientos individuales.
 
-### Auditoría 02 — Work Packages: segunda comprobación
+#### Auditoría 02 — Work Packages: segunda comprobación
 
 Contrastadas páginas 1–4 y 10–24. Incorporada ficha PT0.1 con diez campos y procedimiento reproducible, diez controles PT0.2 y cierre estructural, procedimiento PT0.3 y circuito científico de seis pasos. Conservados cierres históricos sin repetir pruebas. Las fichas PT0.2/PT0.3 todavía requieren normalización formal de campos y contraste de desgloses posteriores. Pendiente páginas 25–124. Sin aceptación definitiva.
 
-### Auditoría 02 — Work Packages: tercera comprobación
+#### Auditoría 02 — Work Packages: tercera comprobación
 
 Contrastadas páginas 25–39. Normalizadas fichas PT0.2 y PT0.3 a diez campos; ocho controles y referencias históricas, acceso local y Stratus; incorporada ficha PT0.4 y procedimiento de reconciliación de AGENTS; ampliadas cinco fichas SP2-IE con condiciones comunes, entregables, validación y dependencias operativas propuestas. PT0.5 conserva ocho actividades; detalle posterior pendiente. No activados AGENTS ni ejecutadas pruebas. Pendientes páginas 40–124 y normalización individual SP2-IE. Sin aceptación definitiva.
 
-### Auditoría 02 — Work Packages: cuarta comprobación
+#### Auditoría 02 — Work Packages: cuarta comprobación
 
 Contrastadas páginas 40–59. Normalizadas fichas PT0.5.1–3 (subactividades, no paquetes principales), versiones y carencias, autenticación corregida, dos perfiles y consolidación supervisada, once controles directos, limitación de primera sesión audit y diagnóstico/migración Git. Procedimientos detallados referenciados a Technical Baseline §§7.1–7.3, cuya auditoría individual sigue pendiente. No repetidas pruebas ni instalaciones. Pendiente contraste páginas 60–124 y normalización de PT0.5 principal. Sin aceptación definitiva.
 
-### Auditoría 02 — Work Packages: quinta comprobación
+#### Auditoría 02 — Work Packages: quinta comprobación
 
 Contrastadas páginas 60–74. Integrados pasos 4–7 de migración, controles y resultados, tratamiento de Permission denied, restauración Astro, pruebas reales audit/dev y cierre histórico PT0.5.3. Normalizada ficha PT0.5.4 e incorporado diagnóstico inicial de timeout. Los encargos completos y comandos extensos permanecen en Technical Baseline, pendiente de auditoría propia. No repetidas pruebas ni modificados AGENTS operativos. Pendientes páginas 75–124 y normalización de PT0.5 principal. Sin aceptación definitiva.
 
-### Auditoría 02 — Work Packages: sexta comprobación
+#### Auditoría 02 — Work Packages: sexta comprobación
 
 Contrastadas páginas 75–89. Sustituida descripción condensada PT0.5.4 por cinco procedimientos, actas, política completa y catálogo aprobado; preservadas limitaciones de diagnóstico y estado de scripts. CD1.1–2 históricos y reapertura CD1.3 explícitos; PT0.5.5 suspendido. No repetidas pruebas ni implementados scripts. Pendientes páginas 90–124, normalización principal PT0.5 y fichas restantes. Sin aceptación definitiva.
 
 
-### Auditoría 02 — Work Packages: séptima comprobación
+#### Auditoría 02 — Work Packages: séptima comprobación
 
 Contrastadas textualmente páginas 90–109 del PDF de 124 páginas. Incorporadas en Work Packages las tres capas estratégicas/operativas/de trazabilidad, las siete etapas de persistencia incremental CD1-PERSIST-001, el inventario de quince unidades, seis condiciones de aceptación y la prueba final de continuidad independiente; reconciliados recuento de 41 paquetes y cinco SP2-IE, autoridad A1–A8, historia de seguridad y distinción de propuesta frente a aprobación. Los commits B01–B05 y las reconstrucciones de 91 páginas se retienen como antecedentes, no se reusan como base. Diagramas y contenido visual no contrastados en esta comprobación. Pendientes páginas 110–124, normalización principal PT0.5 y restantes fichas, trazabilidad integral y aceptación; 0/15 aceptadas. No se modificaron código, scripts ni AGENTS ni se reanudó PT0.5.5.
 
 
-### Auditoría 02 — Work Packages: octava comprobación
+#### Auditoría 02 — Work Packages: octava comprobación
 
 Contrastadas textualmente páginas 110–124; cobertura acumulada 124/124. Integradas directamente en F2, secuencia SP4, PT0.3, PT0.4 y procedimiento CD1.3/CD1.5 las precisiones sobre continuidad Home–Playground–Experimenta–Starlight, responsabilidades editoriales, autonomía, entregables diagnósticos, exclusión de documentos eliminados y aceptación. Eliminada sección redundante añadida en séptima comprobación; sus requisitos operativos se mantienen en apartados correspondientes. No se reutilizan commits descartados. Pendientes normalización PT0.5 principal y restantes fichas, auditoría transversal y visual, verificación individual de fuentes y aceptación. Cobertura textual no equivale a completitud; 0/46 fichas principales aceptadas. No se modificaron código, AGENTS activos ni otras ramas; PT0.5.5 suspendido.
 
 
-### Auditoría 02 — Rectificación del alcance CD1
+#### Auditoría 02 — Rectificación del alcance CD1
 
 Se retiran las fichas anticipadas de PT0.5 y PT0.5.5–8 introducidas en b7e10eb, restaurando el contenido anterior y explicitando el criterio de recuperación en Work Packages (commit 29786778d80d70fbaa4eeb2de027c13e72bb01b1, verificado íntegramente). Se conserva la propuesta original PT0.5.5, pendiente de aprobación, y las definiciones originales de PT0.5.6–8. No se reabren los cuatro cierres históricos.
 
 Criterio vigente, confirmado por el usuario: construir en limpio documentos autocontenidos y directamente utilizables, recuperando íntegramente lo efectivamente trabajado en el PDF adjunto de 124 páginas, sin anticipar desarrollo posterior. Los indicadores históricos de fichas normalizadas y 46 fichas definitivamente aceptadas no constituyen criterio de cierre CD1; los 46 identificadores son inventario del plan, no obligación de desarrollar sus procedimientos ahora. Cobertura textual 124/124 no equivale a validación de integridad. Mantener auditoría de las quince unidades, reconciliación transversal, inspección visual pertinente y prueba de continuidad desde GitHub. Revisar primero posibles anticipaciones en auditorías previas y contrastar el contenido recuperado con la fuente. Después continuar auditorías restantes. Reanudar PT0.5.5 únicamente tras cierre CD1; persistir decisiones y resultados a medida que se desarrollen. Sin cambios de código, AGENTS ni main en esta rectificación.
 
 
-### Auditoría 02 — Revisión retrospectiva F0–F2 (primer contraste)
+#### Auditoría 02 — Revisión retrospectiva F0–F2 (primer contraste)
 
 Contraste directo del PDF adjunto pp. 6–7, bloque original de ampliación SP2 y pp. 116–117 con Work Packages. Detectada tabla de procedimientos, dependencias y aceptación individuales SP2-IE expresamente derivados en auditorías previas, no desarrollados así en la fuente. Retirada selectivamente; conservados cinco identificadores, objetivos, condiciones editoriales y procedimiento común de siete pasos. Commit b309671efdae6222116acda82c4f79f48a7fa151 verificado por igualdad íntegra. Revisión retrospectiva no cerrada: falta contraste individual F0, F3–F5 y reconciliación de requisitos únicos del antiguo bloque de integridad pp. 90–109, sin restaurar anexos redundantes. No se acepta todavía ninguna unidad por este contraste parcial. PT0.5.5 suspendido.
 
 
-### Auditoría 02 — Contraste retrospectivo F3–F5 y PT0.5.4 (parcial)
+#### Auditoría 02 — Contraste retrospectivo F3–F5 y PT0.5.4 (parcial)
 
 Se registra el contraste anterior F3–F5: catálogo, arquitectura integrada SP4 y doce dimensiones de Acceptance Criteria presentes; sin aceptación definitiva. En esta sesión se reabrió el PDF adjunto y se contrastó directamente el bloque PT0.5.4.3–4 con Technical Baseline §7.4.4: diez comandos de desarrollo, siete de calidad, seis específicos de subproyectos, tres de Codex y nueve Git; estados y carácter provisional preservados. La selección de herramientas sigue pendiente. No se repitieron pruebas ni se desarrollaron fichas futuras. Pendiente contraste individual de PT0.1–PT0.5.3, política completa §7.4.3, actas y comandos §7.4.1–2 y §7.4.5, y requisitos únicos del antiguo bloque CD1. No se declara aceptación de unidad. Siguiente: completar contraste F0 por bloques.
 
 
-### Auditoría 02 — Contraste individual PT0.1
+#### Auditoría 02 — Contraste individual PT0.1
 
 Registrado el contraste estructural previo PT0.1–4 (sin aceptación definitiva). Reabierto PDF Plan maestro TGCV(2), pp. 12–17, y contrastado con Work Packages PT0.1 y Technical Baseline §§1–5: ocho controles, cinco criterios de compilación, sincronización 34461caed→ff23f832e (0/8 antes, 0/0 después), comandos, versiones, siete extraneous, build 23,60 s, salida 0, dos páginas, Pagefind y árbol limpio. No se detectan criterios nuevos en la ficha PT0.1 respecto al procedimiento histórico; se conserva cierre 8/8. Contraste textual favorable, pendiente aceptación transversal y contraste visual pertinente. No se repiten comandos históricos. Próximo contraste individual PT0.2–4 y documentos asociados; PT0.5.5 suspendido.
 
 
-### Auditoría 02 — Contraste individual PT0.2
+#### Auditoría 02 — Contraste individual PT0.2
 
 Reabierto PDF Plan maestro TGCV(2), pp. 17–22. Contrastados Work Packages PT0.2 y Source Inventory §§4–10: cuatro ramas y recuentos, cinco maestros, 5/6/2 componentes y estilos, fuentes científicas, cuatro capítulos bilingües, seis activos PoC, matriz v1.51 frente a v1.47, familias experimentales, cinco documentos confirmatorios, siete módulos Playground, Full Chain, VALUE, gobernanza, diez oportunidades de reutilización y diez controles históricos. Cierre estructural 10/10 preservado, sin aceptación científica o funcional. Source Inventory corregido: duplicación de árboles, discontinuidad de tabla de módulos, recuperación del pendiente histórico de ruta del caso de uso y condición legal de publicación, reconciliados con decisión integrada vigente. Commit 6ef8a0bc853367e74876a444c9bc9c021e0c7bfa verificado íntegramente. Contraste textual favorable del bloque PT0.2, no aceptación de toda la unidad Source Inventory (inventario local PT0.3 pendiente de contraste). No nuevas inspecciones de árboles ni ejecuciones. Siguiente PT0.3.
 
 
-### Auditoría 02 — Contraste individual PT0.3
+#### Auditoría 02 — Contraste individual PT0.3
 
 Reabierto PDF Plan maestro TGCV(2), pp. 23–31. Contrastados Source Inventory §11, Authorized Source Map, Evidence Artifact Register y Local Sources Configuration Guide: A1–A8, tres modalidades de almacenamiento, cuatro SP, diez campos, seis pasos, ocho restricciones, nueve ubicaciones clasificadas, activos candidatos y estructuras observadas, cinco documentos de control y cuatro referencias Git históricas. Se conserva PT0.3 7/8 (87,5 %), verificación individual pendiente, error histórico del conector y lectura por commits. Corregidas expresiones temporales obsoletas del mapa (7510d20a03e55853b446a495485f6d618710ffb1) y aclarada procedencia del comando find portable corregido, no ejecutado en CD1 (97e150c0c595fd4a4108bad0690ada04fa324385). Ambos contenidos verificados por lectura de commit. Contraste textual favorable del bloque; aceptación transversal de unidades pendiente. No se verificaron nuevamente fuentes canónicas ni se concedieron permisos. Siguiente PT0.4.
 
 
-### Auditoría 02 — Contraste PT0.4 (parcial)
+#### Auditoría 02 — Contraste PT0.4 (parcial)
 
 PDF pp. 31–35 recuperado en sesión anterior; inspeccionados Work Packages PT0.4, Initial Prompt, AGENTS activos y borradores completos en Codex Workflow. Estructura 11/16 y ficha de diez campos presentes. AGENTS raíz no localizado (404); web/AGENTS conserva instrucciones iniciales Astro. Corregida tabla de autonomía para exigir aprobación previa de cualquier dependencia nueva o actualización, coherente con PT0.5.4.3; commit beb2cb32b366b65864f73498a829adfe75639de8 verificado. Pendiente contraste literal completo de secciones y ampliaciones posteriores contra PDF, preservación de enlaces de documentación Astro existentes, reconciliación de Prompt y AGENTS, y activación autorizada CD1.4. No se declara aceptación ni se modifican AGENTS activos. Estado histórico PT0.4 90 %.
 
 
-### Auditoría 02 — PT0.4: borrador AGENTS raíz
+#### Auditoría 02 — PT0.4: borrador AGENTS raíz
 
 Reabierto PDF pp. 31–32 y 37–38; recuperado íntegramente el bloque raíz de Codex Workflow. Contraste de las once secciones originales favorable: instrucciones originales conservadas, con sustitución de la condición de dependencias significativas por aprobación de cualquier nueva dependencia o actualización. Los cuatro párrafos de Editorial source independence de p. 38 se conservan literalmente. No se modifica el borrador. La procedencia de todas las ampliaciones posteriores de seguridad, Git y continuidad queda pendiente de contraste específico con sus decisiones fuente; no se declara aceptación integral. Siguiente: borrador web y preservación de instrucciones Astro existentes, reconciliación con Initial Prompt. AGENTS activos sin cambios.
 
 
-### Auditoría 02 — PT0.4: borrador web/AGENTS
+#### Auditoría 02 — PT0.4: borrador web/AGENTS
 
 Reabierto PDF pp. 33–34 y 38, recuperado bloque web completo de Codex Workflow y web/AGENTS.md activo. Contraste de las dieciséis secciones y seis subsecciones editoriales favorable respecto al contenido original, salvo instrucciones de dependencias, servidor y Value Explorer sustituidas por decisiones posteriores cuya procedencia completa se contrastará separadamente. Detectada omisión de la instrucción de consulta y seis enlaces Astro originales; restaurados literalmente dentro de sección 13 del borrador, commit 81ba8830f7c52dadbe05831e7a72922996fc30c1 verificado. No se activa AGENTS ni se ejecutan comandos. Pendiente contraste de ampliaciones posteriores y reconciliación Initial Prompt; PT0.4 no aceptado integralmente.
 
 
-### Auditoría 02 — PT0.4: reconciliación Initial Prompt
+#### Auditoría 02 — PT0.4: reconciliación Initial Prompt
 
 Reabierto PDF pp. 121–124 y contrastado Initial Prompt con sección 8.1–8.6 del borrador web y principio raíz ya contrastados. Eliminada duplicación normativa traducida del Prompt, preservando textos ingleses completos en Codex Workflow; integradas tareas específicas de diagnóstico editorial en apartado 2, contexto visual en apartado 3 y condiciones de inicialización en Restricciones. Conservados seis entregables adicionales SP2 y entregables generales. No ejecutar antes de activación de AGENTS. Commit Prompt acceeb55cdf3764f33fa03731dc4a1628436242c y Work Packages 2c59951556d1c29610f5a7abb16dbc5c50fe7e03 verificados por igualdad de contenido. Reorganización documental, no implementación. Pendiente contraste del prompt original y ampliaciones técnicas contra sus páginas fuente y aceptación transversal; PT0.4 histórico 90 %. Siguiente PT0.5.1 tras completar contraste del prompt original.
 
 
-### Auditoría 02 — PT0.4: contraste del Initial Prompt original
+#### Auditoría 02 — PT0.4: contraste del Initial Prompt original
 
 Reabierto PDF pp. 10–11 (redacción original) y 35–36 (contexto operativo y editorial); recuperado Initial Prompt vigente. Contraste favorable de rol, objetivo, cuatro SP, ocho restricciones, seis bloques diagnósticos, nueve entregables originales, rutas exactas y finalización sin modificaciones y espera de autorización. Conservados seis entregables adicionales SP2 contrastados previamente con p. 121. Las modificaciones SP2 y SP4 sustituyen formulaciones anteriores. No se modifica el Prompt en esta sesión. Pendiente verificar ampliaciones técnicas contra sus decisiones fuente, incluyendo perfiles, y aceptación transversal y activación de AGENTS. PT0.4 histórico 90 %, no cierre operativo. Siguiente PT0.5.1.
 
 
-### Auditoría 02 — Contraste individual PT0.5.1
+#### Auditoría 02 — Contraste individual PT0.5.1
 
 Reabierto PDF pp. 40–41; contrastados Work Packages PT0.5.1 y Technical Baseline §§5, 7.1 y tabla de herramientas iniciales de 7.2. Conservados bloque de inspección completo (ruta personal sustituida por precondición de directorio de trabajo), ocho herramientas consultadas, versiones, prefijo NVM, rama y HEAD ff23f832e, estado limpio, cuatro scripts, once entradas de dependencias con siete extraneous, cuatro herramientas inicialmente ausentes y sus prioridades, restricciones y decisiones de no actualizar ni eliminar paquetes. Contraste textual favorable; no se repite inspección local ni se instalan herramientas. PT0.5.1 históricamente cerrado; aceptación transversal CD1 pendiente. Siguiente PT0.5.2.
 
 
-### Auditoría 02 — Contraste individual PT0.5.2
+#### Auditoría 02 — Contraste individual PT0.5.2
 
 Reabierto PDF pp. 42–46 y contrastado con procedimiento de p. 41 recuperado en sesión anterior, Work Packages PT0.5.2 y Technical Baseline §7.2. Conservadas cuatro versiones, comandos de instalación y verificación, autenticaciones independientes, incidencias y alternativas, intentos descartados --skip-ssh-key, resolución GH_BROWSER, conservación SSH, resultado ADMIN/PUBLIC y árbol limpio, separación de autorizaciones. Reordenada resolución de autenticación antes de verificación final y eliminada formulación provisional sobre compatibilidad ya resuelta, sin eliminar comandos históricos; commit f550e7c04d41cfe4330327ef113e10328b8b8247 verificado. Causas exactas de incidencias de navegador no confirmadas. PT0.5.2 históricamente cerrado; contraste textual favorable tras corrección, aceptación transversal pendiente. No se repiten instalaciones ni autenticaciones. Siguiente PT0.5.3.
 
 
-### Auditoría 02 — PT0.5.3: principios, capacidades y diagnóstico inicial
+#### Auditoría 02 — PT0.5.3: principios, capacidades y diagnóstico inicial
 
 Reabierto PDF pp. 46–49 y recuperada sección 7.3 completa de Technical Baseline. Contraste favorable de matriz objetivo de permisos, mínimo privilegio, separación de AGENTS y controles efectivos, evolución de cuatro modalidades conceptuales a dos perfiles técnicos y consolidación supervisada, opciones CLI, comandos de diagnóstico y error histórico codex sandbox linux --help con sintaxis corregida. Se distingue capacidad disponible de aislamiento efectivamente probado. No se modifica Technical Baseline ni se ejecutan pruebas. Pendiente contraste de pp. 50–73: diagnóstico efectivo, TOML, pruebas, migración y cierre, además de propagación a AGENTS y Prompt. PT0.5.3 históricamente cerrado, auditoría documental parcial. Siguiente pp. 50–55.
 
 
-### Auditoría 02 — PT0.5.3: diagnóstico efectivo, TOML y pruebas directas
+#### Auditoría 02 — PT0.5.3: diagnóstico efectivo, TOML y pruebas directas
 
 Reabierto PDF pp. 50–55 y contrastados Technical Baseline §7.3 (diagnóstico, creación y reconocimiento, pruebas controladas) y Work Packages PT0.5.3. Conservados diagnóstico 20/1/0/0, 31411 namespaces, 9p/DrvFS, 180,6 GiB, ambos TOML completos con rutas parametrizadas, chmod 600, exclusión inicial de fuentes externas, incidencia de pegado EOF, rechazo doctor --profile y reconocimiento sandbox. Conservados siete controles iniciales, escritura externa audit, control positivo de existencia externa y tres pruebas de red (11/11 controles contabilizados históricamente, más control positivo de existencia). HTTP 200 fuera y fallo DNS dentro; no prueba exhaustiva de red. Sin reproducir cookies ni cabeceras innecesarias. Contraste favorable, sin modificaciones operativas. No se repiten pruebas ni se cambian permisos. Siguiente pp. 56–60: primera sesión real, bloqueo Git y preparación de migración.
 
 
-### Auditoría 02 — PT0.5.3: primera sesión real y clon provisional
+#### Auditoría 02 — PT0.5.3: primera sesión real y clon provisional
 
 Reabierto PDF pp. 56–60 y contrastados los apartados Primera sesión real de auditoría, Diagnóstico de estructura Git y Migración controlada a clon independiente de Technical Baseline §7.3 hasta paso 4. Conservados encargo exacto, configuración observada, 3077 tokens, advertencia Bubblewrap incorporado, pwd y cat exit 0, git status exit 128, touch informado exit 1 sin traza visible; no atribuir ejecución comprobada a touch. Conservados comandos diagnósticos, cinco registros worktree con commits y estados, tres alternativas, arquitectura de único remoto y dos entornos locales, siete pasos, limpieza inicial, verificación remota directa, SHA completo ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 137M, clon completo y comandos de equivalencia, inventario Astro y resultados. Contraste favorable; equivalencia del clon no equivale a validación de Codex. Rutas personales parametrizadas previamente. Sin cambios operativos ni repetición de pruebas. Siguiente pp. 61–64: preparación y sustitución controlada del worktree.
 
 
-### Auditoría 02 — PT0.5.3: sustitución controlada del worktree
+#### Auditoría 02 — PT0.5.3: sustitución controlada del worktree
 
 Reabierto PDF pp. 61–64 y recuperado Technical Baseline §7.3 desde comprobación previa al traslado hasta final del paso 5. Contraste favorable de comandos, tres directorios ignorados regenerables, inventario, PID 44381 y detención, git worktree move, incidencia Permission denied y causa hipotética no demostrada, comprobaciones antes de reintentar, cinco registros de worktree, respaldo registrado, mv -T -n condicionado a ausencia de destino, SHA completo y .git propio, árbol limpio y directorios finales. Se conserva la distinción entre comandos propuestos y salida final aportada (no repite worktree list), porcentajes históricos 57,1 y 64,3 y cálculo posterior 5/7. No se repiten operaciones ni se modifica Technical Baseline. Siguiente pp. 65–67: restauración de dependencias, build, Home e incidencia background. Aceptación transversal pendiente.
 
 
-### Auditoría 02 — PT0.5.3: restauración y validación Astro
+#### Auditoría 02 — PT0.5.3: restauración y validación Astro
 
 Reabierto PDF pp. 65–67 y contrastado Technical Baseline §7.3 paso 6 hasta propuesta de segundo intento background. Conservados npm ci, build, npm ls y estado Git; 371 instalados, 372 auditados, 198 financiación, cero vulnerabilidades notificadas por npm, tiempos de build, dos páginas y Pagefind, once dependencias con siete extraneous persistentes, cinco observaciones y routing, diagnóstico de timeout 30 s, status/logs sin servidor, puerto sin listener, hipótesis, arranque en primer plano y confirmación visual del usuario sin prueba diferenciada móvil/escritorio. Conservados porcentajes históricos 71,4/78,6/85,7. Contraste favorable; no se modifica Technical Baseline ni se repiten operaciones. Segundo timeout y ayuda CLI se contrastarán con p. 68, no se consideran verificados por pp. 65–67. Siguiente pp. 68–73: incidencia restante, sesiones finales, limpieza y cierre. Aceptación transversal pendiente.
 
 
-### Auditoría 02 — PT0.5.3: validación definitiva y cierre histórico
+#### Auditoría 02 — PT0.5.3: validación definitiva y cierre histórico
 
 Reabierto PDF pp. 68–73 y contrastado Technical Baseline §7.3 desde segundo timeout hasta cierre. Conservados ayuda Astro (13 entradas), diferimiento PT0.5.4, encargos audit/dev completos, resultados y tiempos, 7342/14050 tokens, comprobación directa de touch denegado y ausencia de archivo, seis comandos dev exit 0 con escritura confirmada, advertencia exec no interactivo y distinción TUI, matriz final de nueve capacidades, comandos de limpieza, acta de cierre, SHA completo, upstream local 0/0, respaldo y fuentes selectivas pendientes, porcentajes históricos 71,4/85,7/100 y PT0.5 37,5. Contraste favorable; no se modifica Technical Baseline ni se repiten pruebas. Aislamiento limitado al alcance ensayado, sesión interactiva no acreditada. Siguiente contraste transversal de PT0.5.3 con Work Packages, Codex Workflow y Initial Prompt antes de PT0.5.4. Aceptación CD1 pendiente.
 
 
-### Auditoría 02 — PT0.5.3: coherencia transversal
+#### Auditoría 02 — PT0.5.3: coherencia transversal
 
 Recuperados Work Packages PT0.5.3, Codex Workflow (reglas de seguridad) e Initial Prompt; contrastados con Technical Baseline §7.3 y resultados fuente pp. 68–73 recuperados en sesión anterior. Reabiertas pp. 86–89 y 119–120 para comprobar contexto posterior. Coherencia favorable de perfiles, políticas, TOML, restricciones, fuentes selectivas, clon independiente y consolidación supervisada. Workflow corregido para prohibir --add-dir para fuentes históricas de forma consistente con Prompt y WP y exigir verificación interactiva separada. La afirmación previa de arranque interactivo audit sin tarea no está acreditada por las páginas contrastadas; queda pendiente localizar su fuente, no se niega que ocurriera. Commit 55880f552bbe7cc70c5e02b6eda94ba7ce02b63c verificado. Contraste de 12 bloques realizado, con salvedad de procedencia indicada; no equivale a aceptación CD1 ni activación AGENTS. Siguiente PT0.5.4. No se repiten pruebas.
 
 
-### Auditoría 02 — PT0.5.4.1: arranque Astro en segundo plano
+#### Auditoría 02 — PT0.5.4.1: arranque Astro en segundo plano
 
 Reabierto PDF pp. 74–79 y contrastados Technical Baseline §7.4.1 y Work Packages PT0.5.4.1. Conservados comandos de diagnóstico rg, server.js líneas 150–166, lockfile.js, timeout 30 s y sondeo 200 ms, logs vacíos, hipótesis, prueba directa 18,322 s, lock JSON y PID 52384, timeout sin npm exec, alternativa nohup con precondiciones, PID 52917, 22,693 s, HTTP 200, status/logs/stop y puerto libre, exit 143 esperado, acta de diez entradas y siete comandos con cuatro scripts pendientes de implementación. Archivos pegados 5 y 6 no reproducidos íntegramente en PDF; no reconstruir código ausente. Causa raíz no demostrada. Corregida ruta personal absoluta del comando PowerShell mediante variable configurable, commit 09d603c091e39730a98c8a033ef349f0a6c9e9f5 verificado; no se elimina información operativa. Contraste favorable con limitación de fuente indicada. No se ejecutan comandos ni se implementan scripts. Siguiente PT0.5.4.2, pp. 79–82. Aceptación CD1 pendiente.
 
 
-### Auditoría 02 — PT0.5.4.2: dependencias extraneous
+#### Auditoría 02 — PT0.5.4.2: dependencias extraneous
 
 Reabierto PDF pp. 79–83 y contrastados Technical Baseline §7.4.2 y Work Packages PT0.5.4.2. Conservados bucle npm explain, siete versiones y funciones, relaciones y rangos exactos, distinción peerDependencies, bloque Node de inspección de ocho registros del lockfile, 25 optionalDependencies de sharp (15 versión 0.35.6 y 10 versión 1.3.5), ausencia de relación directa sharp → @img/sharp-wasm32 en salida, optional:true, plataforma linux x64, acta 7/7 registros/versiones/opcionales, npm ci/build/Home PASS y cero vulnerabilidades notificadas en auditoría anterior. Conservación de paquetes y lockfile, no prune ni eliminación manual, causa exacta extraneous no demostrada. Contraste favorable sin modificar documentos técnicos ni repetir comandos. Siguiente PT0.5.4.3, pp. 83–84, verificar aprobación y propagación a Workflow. Aceptación CD1 pendiente.
 
 
-### Auditoría 02 — PT0.5.4.3: política de dependencias
+#### Auditoría 02 — PT0.5.4.3: política de dependencias
 
 Reabierto PDF pp. 83–84, incluida aprobación explícita del usuario en p. 84. Contrastados Technical Baseline §7.4.3, Work Packages PT0.5.4.3 y Codex Workflow (matriz de autonomía, borrador AGENTS raíz y §12 del borrador web). Conservadas 12/12 reglas, cuatro capacidades autónomas dentro del alcance autorizado y seis categorías de acciones sujetas a autorización, separación de permiso de red, conservación de siete opcionales y lockfile. Política aprobada y actividad históricamente cerrada al 100 %, no confundir borradores con AGENTS activados. Contraste favorable sin modificaciones técnicas ni nuevas decisiones. Siguiente PT0.5.4.4: catálogo de comandos, pp. 84–86, comprobar estados y alcance. Aceptación CD1 pendiente.
 
 
-### Auditoría 02 — PT0.5.4.4: catálogo aprobado y resolución de salvedad PT0.5.3
+#### Auditoría 02 — PT0.5.4.4: catálogo aprobado y resolución de salvedad PT0.5.3
 
 Reabierto PDF pp. 84–86 y contrastados Technical Baseline §7.4.4 y Work Packages PT0.5.4.4. Conservados 35/35 comandos (10 generales, 7 calidad, 6 específicos, 3 Codex, 9 Git), funciones, estados, aprobación explícita p. 85, nombres provisionales, equivalencia funcional Full Chain y concepción integrada posterior, supervisión Git, distinción ejecución inmediata/referencia y cierre histórico 80 %. Localizada en p. 85 evidencia del arranque interactivo audit comunicado por usuario, sin ejecución de tarea acreditada; resuelta salvedad de procedencia PT0.5.3. Workflow actualizado para distinguir apertura observada de validación interactiva pendiente, commit 6f5a92cb7e2adbb462402dcc47cabf8e56f4c762 verificado. No se repiten pruebas ni se implementan scripts. Siguiente PT0.5.4.5, pp. 85–89. Aceptación CD1 pendiente.
 
 
-### Auditoría 02 — PT0.5.4.5: validación y cierre histórico
+#### Auditoría 02 — PT0.5.4.5: validación y cierre histórico
 
 Reabierto PDF pp. 85–89 y contrastados Technical Baseline §7.4.5 y Work Packages PT0.5.4.5. Conservados bloque de comandos, once criterios PASS, SHA ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, rama, upstream local 0/0, limpieza previa al build, versiones, servidor detenido, tiempos detallados build 9,83 s, dos rutas, Pagefind 238 ms y advertencias docs/i18n/site. No consta consulta nueva al remoto ni estado Git posterior al build. Cierre histórico PT0.5.4 100 %, PT0.5 4/8 = 50 %. Contrastada transición p.87: siete herramientas propuestas, cinco PT0.5.5 y dos PT0.5.6, no aprobadas; principios de calidad y suspensión por CD1. Pp.88–89: aprobación CD1, rama específica, persistencia incremental y reapertura por insuficiencia del primer commit; procedimiento actual de WP conserva estos elementos. Contraste favorable de las cinco actividades PT0.5.4; no se repiten pruebas ni se desarrollan paquetes futuros. Siguiente: reconciliar contenido único de pp.90–109 y apéndice retirado con documentos actuales, y completar contraste del catálogo F3–F5 antes de aceptación transversal. Aceptación CD1 pendiente.
 
@@ -443,125 +450,125 @@ Reabierto PDF pp. 85–89 y contrastados Technical Baseline §7.4.5 y Work Packa
 El usuario aclara que CD1 surgió para resolver la acumulación de decisiones en memoria antes de PT0.7. GitHub es fuente de verdad y cada avance se persiste y verifica en la misma conversación. La misión actual es exclusivamente auditar y recuperar en limpio todos los documentos hasta el punto de suspensión, desde el PDF completo de 124 páginas. El cierre CD1 no autoriza iniciar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Esta precisión prevalece sobre referencias anteriores a retomar PT0.5.5. Corregidos Work Packages (ec411b4050359c6df65cd7ae9acce88cb872be03), Master Plan (f007f7be38a8ddd06de0cc5004142a76ee370250) y Codex Workflow (be09188ba8bce0bb79a4b5d6e84a586cc7aa079c), verificados por lectura exacta. Mantener auditoría de doce documentos, dos AGENTS y maestros afectados, sin anticipar desarrollo. No se modifica código ni se activa AGENTS en esta rectificación.
 
 
-### Auditoría 02 — Reconciliación retrospectiva pp. 90–93
+#### Auditoría 02 — Reconciliación retrospectiva pp. 90–93
 
 Reabierto PDF completo pp. 90–93. Contrastados apartados pertinentes de Master Plan, Work Packages y Decision Register: tres niveles documentales, registro de decisiones y justificación, procedimiento de siete etapas, seis criterios de aceptación, continuidad independiente, arquitectura Astro única, independencia editorial, partes del libro, guías y legal, equivalencia Full Chain, activos locales, seguridad, Git y publicación, TGCVLab pendiente. Conservados 41 identificadores originales y cinco SP2-IE; ficha original de nueve campos reconciliada con ficha operativa de diez campos y procedimiento/estado, sin desarrollar paquetes futuros. Value Explorer independiente es referencia histórica sustituida por decisión integrada posterior. Contraste focal favorable; no constituye revisión completa de catálogos F3–F5 ni de textos AGENTS en este bloque. No se modifican documentos técnicos. Siguiente pp. 94–97 y reconciliación de requisitos únicos del apartado retirado; mantener alcance exclusivo de auditoría, sin reanudación automática del desarrollo. Aceptación CD1 pendiente.
 
 
-### Auditoría 02 — Reconciliación retrospectiva pp. 94–97
+#### Auditoría 02 — Reconciliación retrospectiva pp. 94–97
 
 Reabierto PDF pp. 94–97. Contrastados apartados pertinentes de Decision Register, Technical Baseline, Codex Workflow, Acceptance Criteria y Authorized Source Map. Conservada arquitectura editorial unidireccional, rama editorial y web, relación de nueve documentos afectados (actualización efectiva de maestros y AGENTS pendiente de contraste transversal), diagnóstico Astro y alternativa nohup, incertidumbre causal, siete opcionales, política y catálogo ya contrastados individualmente, acta y advertencias. Los siete marcadores npm run {cmd} de p.95 son una representación incompleta del catálogo original pp.84–85; prevalecen los nombres concretos recuperados, sin introducir scripts. Conservados dos perfiles, consolidación supervisada, plantillas parametrizadas y justificación del clon independiente con respaldo; resultados limitados al alcance ensayado. Contraste textual focal favorable, no aceptación de unidades ni comprobación visual independiente de diagramas. No se modifican documentos técnicos, código o AGENTS. Siguiente pp.98–101. Mantener alcance exclusivo de auditoría.
 
 
-### Auditoría 02 — Reconciliación retrospectiva pp. 98–101
+#### Auditoría 02 — Reconciliación retrospectiva pp. 98–101
 
 Reabierto PDF pp.98–101; contrastados Authorized Source Map, Evidence Artifact Register, Local Sources Configuration Guide, Source Inventory §11 y Acceptance Criteria. Conservados A1–A8 por dominio, modelo híbrido, igualdad probatoria condicionada, nueve ubicaciones, activos candidatos, diez campos del registro, restricciones y doce dimensiones F5. Corregidas dos inconsistencias de estado en Acceptance Criteria: política de dependencias en borrador AGENTS (no activo) y catálogo aprobado con scripts pendientes, commit d0b4df4095574fb7a2fa827b04f1237acffe8a88 verificado. Pp.99–101 ratifican doce documentos, quince unidades, prueba de continuidad y CD1-PERSIST-001, ya incorporados en Master Plan, Work Packages, Workflow y Decision Register. Registro provisional y commits históricos B01 no son base de redacción. No se verifican artefactos materiales ni se desarrollan paquetes. Contraste focal, no aceptación de unidades. Siguiente pp.102–105 y reconciliación del contenido único retirado.
 
 
-### Auditoría 02 — Reconciliación retrospectiva pp. 102–105
+#### Auditoría 02 — Reconciliación retrospectiva pp. 102–105
 
 Reabierto PDF pp.102–105. Contraste focal de Work Packages, Initial Prompt, Codex Workflow, Technical Baseline y Source Inventory: recuento histórico 40 F0–F4 corregido a 41 con PT5.1, más cinco SP2-IE; auditorías anticipables sin integración, dependencia guía/SP4 y alternativas precalculadas Playground; cinco colores e IBM Plex Sans, Prompt y borradores ya contrastados en bloques anteriores; PT0.1 commits, fast-forward, build 23,60 s, exit 0 y 8/8; cuatro árboles 3382/3470/3815/3359 y discrepancia matriz v1.47/v1.51. No se reutilizan documentos descartados ni se interpretan los porcentajes históricos sobre 91 páginas como aceptación actual. Contraste focal favorable sin cambios técnicos. Pendiente contraste completo de catálogos F3–F5, diez hitos originales de preparación, reconciliación de contenido único del apartado retirado y verificación visual independiente. Siguiente pp.106–109. No se desarrollan paquetes ni se reanuda automáticamente el desarrollo.
 
 
-### Auditoría 02 — Reconciliación retrospectiva pp. 106–109
+#### Auditoría 02 — Reconciliación retrospectiva pp. 106–109
 
 Reabierto PDF pp.106–109 y contrastados Source Inventory, Work Packages (secuencia SP4), Evidence Artifact Register y Authorized Source Map. Conservados inventario por SP, discrepancia matriz y puntero main, prohibición de reabrir C10-S, principios de migración/equivalencia, arquitectura integrada posterior, modelo híbrido, A1–A8, diez campos, seis etapas y ocho restricciones. Corregida ambigüedad de Source Inventory §8.2: ruta exacta del caso de uso original pendiente, identidad con caso clínico no confirmada, exclusión clínica posterior y sustitución del desarrollo independiente; commit 2549bca4a5389ab03cc4e5a644c0e5fe8a7f94bb verificado. PT0.2 histórico 10/10; pendientes de verificación individual y legal antes de publicación. Bloque pp.90–109 contrastado focalmente; no equivale a aceptación de unidades. Pendiente cotejo íntegro del contenido único del apartado retirado, catálogos F3–F5, diez hitos y revisión visual/transversal. Sin nuevas decisiones técnicas ni desarrollo. Siguiente: cotejo del apartado retirado con documentos vigentes y PDF original.
 
 
-### Auditoría 02 — Integridad del apartado retirado de Work Packages
+#### Auditoría 02 — Integridad del apartado retirado de Work Packages
 
 Recuperado para contraste, no como base de redacción, el apartado «Auditoría de integridad CD1 — reglas operativas de páginas 90–109» del commit f55c0f9deb84dc46b9f5bb8153eac05ad9cb1470. Comparado íntegramente con Work Packages y Master Plan vigentes y con los contrastes de fuente primaria pp.90–109 registrados anteriormente. Tres niveles, ficha operativa, persistencia incremental, inventario de quince unidades, criterios de cierre y continuidad permanecen en apartados operativos. Autoridad, perfiles, catálogo, SP4, dependencias, licencias y comandos se conservan según contrastes focales anteriores; no se repiten aquí sus auditorías individuales. No restaurar la normalización anticipada de fichas ni el desarrollo de procedimientos futuros, ni reanudación automática. No se detectan pérdidas sustantivas en el apartado retirado dentro del alcance contrastado. Aceptación formal de unidades: 0/15; no confundir con cobertura textual ni verificación de commits. Pendiente contraste íntegro F3–F5, diez hitos contra fuente original, verificación visual y transversal y prueba de continuidad. Sin cambios técnicos ni nuevas decisiones.
 
 
-### Auditoría 02 — Contraste íntegro del catálogo F3–F5
+#### Auditoría 02 — Contraste íntegro del catálogo F3–F5
 
 Reabierto PDF pp.8–9 y 110–111. Contrastados directamente Work Packages F3–F5, Development Master Plan §§5–6 y Acceptance Criteria §§1–3 y 6. F3: siete identificadores y nueve campos completos, interpretación bajo dirección, distinciones científicas e identificadores internos. F4: once identificadores conservados, PT4.5–7 reconciliados conforme a DEC-SP4-INTEGRATED-001, alternativas Playground, auditoría de código/estado/dependencias/licencias/entradas/salidas/reutilización, equivalencia antes de evolución, ocho especificaciones de arquitectura integrada, estado compartido, diseño conjunto, continuidad Home–Playground–Experimenta–Starlight y nomenclatura TGCVLab pendiente. Correspondencia fases y reparto de cálculos diferidos. F5: PT5.1 y doce dimensiones completas en Acceptance Criteria, revisión privada y autorización separada de publicación. Contraste textual favorable de 19/19 identificadores; no implica fichas desarrolladas ni aceptación de unidades. No se modifican documentos técnicos ni código. Se completa el contraste de catálogo pendiente de Auditoría 02. Siguiente: diez hitos originales de preparación y verificación transversal/visual; aceptación y prueba de continuidad pendientes.
 
 
-### Auditoría 02 — Diez hitos originales de preparación
+#### Auditoría 02 — Diez hitos originales de preparación
 
 Reabierto PDF pp.10–12 y contrastados Master Plan §§10–12 y Development Progress. Los diez hitos de p.11 coinciden íntegramente y en orden con §11; 10/10 recuperados, no ejecutados. Conservados registro único, continuidad, independencia del complemento Codex, consolidación y consulta directa GitHub sin Tiny Fish. Base histórica ec78d8089 y referencia auditada ff23f832e diferenciadas; ubicación local parametrizada. Estados históricos PT0.1–2 cerrados, PT0.3 87,5 %, PT0.4 90 %, PT0.5 50 %, PT0.6–7 pendientes; no equivalen a esfuerzo ni aceptación CD1. CD1-PERSIST-001 prevalece sobre aplazamiento de persistencia. Sin omisiones en secuencia original ni cambios técnicos. Pendientes revisión visual independiente, auditoría transversal y prueba de continuidad. No autorizar desarrollo por cierre de auditoría.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp. 1–12
+#### Auditoría 02 — Inspección visual del PDF, pp. 1–12
 
 PDF original de 124 páginas abierto y renderizadas pp.1–12; inspección visual de dos mosaicos de seis páginas. Identificados diagramas de arquitectura, roles, ramas, estructura documental, fases, circuito científico, Playground, demostrador inicial, paleta y seguimiento. Contrastados directamente los apartados de Master Plan y Workflow relativos a ramas, ciclo y Playground, complementando contrastes textuales anteriores. P.8 muestra esquema conceptual con seis opciones periféricas, dos accesibles antes y cinco después; no es resultado experimental ni requisito cuantitativo. Preservar comparación antes/después e intervención visible. P.9 representa arquitectura inicial superada por decisión integrada. Inspección visual panorámica, no lectura de cada etiqueta pequeña a resolución completa; quedan pendientes pp.13–124 y contraste ampliado de elementos gráficos que lo requieran. Sin cambios técnicos ni aceptación formal de unidades.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp.13–30
+#### Auditoría 02 — Inspección visual del PDF, pp.13–30
 
 Renderizadas e inspeccionadas pp.13–30 en tres mosaicos de seis páginas. Identificados controles PT0.1, inventario transversal y discrepancia de matrices, secuencia SP4 histórica, controles PT0.2, arquitectura de fuentes y circuito de evidencias, ubicaciones locales, modelo de trabajo p.29 y niveles AGENTS p.30. Contrastados directamente Master Plan y Local Sources Configuration Guide respecto a autoridad, separación de entornos, acceso selectivo y consolidación; los demás elementos se apoyan en contrastes textuales individuales previos. No se detectan pérdidas gráficas sustantivas en inspección panorámica; etiquetas pequeñas no verificadas individualmente a resolución completa. Estados históricos 8/8, 10/10 y 7/8 no son aceptación CD1. Cobertura visual acumulada 30/124; siguiente pp.31–48. Sin cambios técnicos ni aceptación formal.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp.31–48
+#### Auditoría 02 — Inspección visual del PDF, pp.31–48
 
 Renderizadas e inspeccionadas panorámicamente pp.31–48 en tres mosaicos de seis páginas. Identificados borradores AGENTS, ficha operativa, responsabilidades, arquitectura editorial, entorno de trabajo, instalación, autenticación y controles de permisos. Los contrastes textuales individuales previos sustentan la recuperación de estos contenidos; no se repite aquí la auditoría de documentos vigentes. Las pequeñas capturas de autenticación pp.43–46 no son legibles a escala de mosaico: pendiente ampliación selectiva para comprobar información técnica relevante, sin reproducir códigos temporales ni credenciales. No se detectan pérdidas gráficas sustantivas en elementos legibles. Cobertura panorámica 48/124; siguiente pp.49–66. Sin cambios técnicos ni aceptación formal.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp.49–66
+#### Auditoría 02 — Inspección visual del PDF, pp.49–66
 
 Renderizadas e inspeccionadas pp.49–66 en tres mosaicos de seis páginas. Identificados diagnóstico, perfiles, controles 7/7 y 11/11, primera sesión Codex, diagramas pp.57–58 del bloqueo de metadatos Git y arquitectura de dos clones independientes con único remoto, migración y restauración técnica. Contrastados directamente Technical Baseline y Master Plan: bloqueo de metadatos externos, alternativas, clon independiente, respaldo, resultados de pruebas y build 14,98 s conservados. No confundir pruebas de permisos con garantía exhaustiva de aislamiento. Inspección panorámica favorable; etiquetas pequeñas y logs no leídos individualmente a escala completa, complementados por contrastes textuales anteriores. Cobertura acumulada 66/124; siguiente pp.67–84. Sin cambios técnicos ni aceptación formal.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp.67–84
+#### Auditoría 02 — Inspección visual del PDF, pp.67–84
 
 Renderizadas e inspeccionadas panorámicamente pp.67–84 en tres mosaicos de seis páginas. Identificados matrices de perfiles, acta PT0.5.3, flujo de arranque y timeout Astro pp.74–75, diagnóstico y alternativa operativa, grafo de siete dependencias p.81, política y catálogo. Contrastado directamente Technical Baseline §7.4.2–4: relaciones exactas de npm explain y lockfile conservadas, prevalecen sobre esquemas simplificados; no inferir dependencia core→wasm-util, pues wasm-runtime requiere wasm-util. Causa exacta de extraneous no demostrada. Los demás resultados se apoyan en contrastes textuales anteriores. Captura pequeña p.76 y etiquetas/logs no leídos individualmente a resolución completa; ampliar selectivamente si necesario. Cobertura panorámica 84/124; siguiente pp.85–102. Sin cambios técnicos ni aceptación formal.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp.85–102
+#### Auditoría 02 — Inspección visual del PDF, pp.85–102
 
 Renderizadas e inspeccionadas panorámicamente pp.85–102 en tres mosaicos de seis páginas. Identificados cierre PT0.5.4, propuesta de calidad, establecimiento CD1, indicadores históricos, catálogo, integración editorial, aislamiento (diagrama p.97), autoridad de fuentes, inventario de quince unidades, criterios de cierre y persistencia incremental. Contrastados directamente Work Packages y Master Plan: fuente actual 124 páginas frente a exportación histórica 91, recuperación íntegra en limpio, CD1-PERSIST-001, quince unidades y prueba de continuidad sin PDF ni memoria, sin reanudación automática. Los demás contenidos se apoyan en contrastes textuales anteriores. No se detectan pérdidas sustantivas en elementos legibles; etiquetas pequeñas no verificadas individualmente. Cobertura panorámica 102/124; siguiente pp.103–124. Sin cambios técnicos ni aceptación formal.
 
 
-### Auditoría 02 — Inspección visual del PDF, pp.103–124
+#### Auditoría 02 — Inspección visual del PDF, pp.103–124
 
 Renderizadas e inspeccionadas pp.103–124 en cuatro mosaicos. Diagramas pp.108, 110 y 116: arquitectura GitHub/local/Actions y registro de trazabilidad, demostrador único Full Chain/VALUE con estado compartido, independencia editorial y sincronización reproducible. Contrastados directamente Master Plan, Work Packages y Workflow; contenidos principales conservados. Pp.123–124 reiteran reconstrucción íntegra en limpio, no resúmenes. Cobertura panorámica acumulada 124/124; no equivale a aceptación. Pendiente ampliación selectiva de capturas pp.43–46 y 76 y comprobación de etiquetas pequeñas relevantes no recuperadas textualmente, antes de cerrar revisión visual. Pendientes auditoría transversal, AGENTS, maestros y prueba de continuidad. Sin cambios técnicos ni nuevas decisiones.
 
 
-### Auditoría 02 — Resolución de salvedades visuales
+#### Auditoría 02 — Resolución de salvedades visuales
 
 Reabierto PDF original de 124 páginas. Inspeccionadas imágenes incrustadas pp.43–45 y 76 y página 8 a escala ampliada; p.46 no contiene imágenes raster incrustadas. Capturas de autenticación confirman incidencias de navegador, habilitación de device-auth y errores de apertura; Technical Baseline conserva procedimiento y solución GH_BROWSER, sin reproducir códigos temporales. Algunas capturas originales están recortadas y no permiten recuperar texto fuera de sus límites. P.76: captura parcial de terminal, complementada por texto de la página y acta de PID 52384, puerto 4321, uptime 176s y lockfile conservados en Technical Baseline. P.8: seis opciones periféricas, dos accesibles antes y cinco después, expresamente esquema conceptual, no resultados experimentales ni requisito cuantitativo; Master Plan conserva comparación e intervención y prohibición de presentar esquema como resultado real. Salvedades de escala resueltas para información relevante recuperable; limitación de recorte original registrada. Cierre del contraste visual, no aceptación de unidades. Siguiente auditoría transversal de documentos, AGENTS y maestros. Sin cambios técnicos ni nuevas decisiones.
 
 
-### Auditoría transversal — Master Plan y Work Packages (primer contraste)
+#### Auditoría transversal — Master Plan y Work Packages (primer contraste)
 
 Recuperadas versiones vigentes de ambos documentos. Contrastados estructura, catálogo 41+5, ocho actividades PT0.5, cinco subactividades PT0.5.4, seis pasos CD1, siete herramientas propuestas y reglas de suspensión. Detectada ambigüedad temporal en «hasta completar CD1» y «Suspendido por CD1» pese a prohibición expresa de reanudación automática. Corregida directamente en ambos documentos; Work Packages precisa suspensión anterior a ejecución PT0.5.5. Commits 0fd5d869a90646b83e678be70c91d1f1164765d0 y 6876bc6872e033050d0c85ff461088c1fadbbc79, contenido remoto exacto verificado. No nuevas decisiones ni ejecución. Contraste parcial, no aceptación de unidades; siguiente contraste de dependencias, alcance y criterios entre Master Plan, Work Packages y Acceptance Criteria.
 
 
-### Auditoría transversal — Planificación, paquetes y aceptación
+#### Auditoría transversal — Planificación, paquetes y aceptación
 
 Recuperados Master Plan, Work Packages y Acceptance Criteria vigentes. Contraste de hoja de ruta F0–F5, entregables, dependencias (incluida PT2.7/SP4), límites de auditorías adelantadas, autorización de publicación, criterios SP1–SP4 y secuencia técnica SP4 provisional frente a identificadores PT4. Comparación automática de las doce filas de dimensiones Master Plan §8.1 y Acceptance Criteria §2: 12/12 coincidencia literal. Confirmadas correcciones anteriores de Acceptance Criteria sobre borrador AGENTS y catálogo aprobado/scripts pendientes. No se detectan contradicciones materiales en el alcance contrastado; no añadir fichas ni umbrales pendientes. No se declara aceptación individual todavía; falta contraste transversal de fuentes, seguridad, instrucciones y maestros. Siguiente: Source Inventory, Authorized Source Map y Evidence Artifact Register.
 
 
-### Auditoría transversal — Inventario, autoridad y artefactos
+#### Auditoría transversal — Inventario, autoridad y artefactos
 
 Leídos íntegramente Source Inventory, Authorized Source Map y Evidence Artifact Register. Contrastados cuatro commits históricos, cinco maestros, discrepancia matriz v1.47/v1.51, autoridad A1–A8 por dominio, arquitectura híbrida, nueve ubicaciones locales (filas idénticas), ocho restricciones permanentes (idénticas), diez campos del registro y seis pasos del circuito de evidencias. Registro sin entradas verificadas individualmente, coherente con alcance histórico F0 y verificación material SP3. Corregida frase temporal de Source Inventory §10 para reconocer PT0.3 parcial 7/8, commit 28db5ace8412ea4c4a878e5bd6832fc789532c71 verificado exacto. No se verificaron nuevamente activos materiales ni cabeceras científicas; no anticipar PT0.3 pendiente ni SP3. Contraste favorable en ámbito examinado, sin aceptación formal. Siguiente: Local Sources Configuration Guide, Technical Baseline y Codex Workflow, acceso y aislamiento.
 
-### Auditoría transversal — Acceso y aislamiento
+#### Auditoría transversal — Acceso y aislamiento
 
 Recuperados Local Sources Configuration Guide, Technical Baseline y Codex Workflow; contrastados los apartados de acceso, perfiles y aislamiento, incluidos los TOML completos. Coherencia de perfiles audit (never, lectura) y dev (on-request, escritura TGCV-web), red de comandos y web_search deshabilitados, lectura mínima y NVM, denegación SSH y configuración gh, permisos 600 fuera de Git y consolidación supervisada. Las nueve ubicaciones inventariadas no constituyen permisos efectivos: fuentes externas pendientes de autorización selectiva y nuevas pruebas. Conservados límites de 11/11 controles históricos, fallo DNS no exhaustivo, sesiones exec y salvedades de validación interactiva, clon independiente y respaldo. No se han ejecutado pruebas ni modificado permisos durante este contraste. Sin contradicciones materiales detectadas en los apartados examinados; no aceptación formal de unidades. Siguiente: contraste de instrucciones AGENTS, Initial Prompt y reglas operativas, antes de maestros y prueba de continuidad.
 
-### Auditoría transversal — Instrucciones Codex y AGENTS
+#### Auditoría transversal — Instrucciones Codex y AGENTS
 
 Consultados remotamente Initial Prompt, Codex Workflow y web/AGENTS.md existente; consulta de AGENTS.md raíz devuelve 404 en rama CD1. Contrastados borradores raíz (11 secciones) y web (16), tres niveles, autonomía y autorizaciones, seis bloques diagnósticos y entregables SP2, independencia editorial 8.1–8.6, perfiles, fuentes, ciencia, Git, dependencia y publicación. El AGENTS web activo conserva instrucción astro dev --background incompatible con timeout histórico; borrador incorpora alternativa nohup y conserva los seis enlaces oficiales Astro. No activar ni sustituir todavía: Work Packages exige aceptación previa y CD1.4 para incorporación. El Initial Prompt está condicionado a activación y validación del perfil; no ejecutarlo. No se detectan contradicciones materiales adicionales en el alcance examinado. Pendiente reconciliar maestros, aceptación de borradores y activación autorizada, incluida resolución de discrepancia del AGENTS activo. Sin cambios técnicos ni aceptación formal. Siguiente: auditoría transversal de maestros afectados y propagación editorial pendiente, sin anticipar implementación.
 
-### Auditoría transversal — Maestros web y editorial
+#### Auditoría transversal — Maestros web y editorial
 
 Consultados cinco maestros remotos: Master Brief 5.24, IA 8.4, Blueprint 9.3, Home Experience 3.58 y Home Copy 2.15; contraste dirigido de autoridad vigente, últimas decisiones y reconciliación científica. Hallazgos: Master Brief 27.46 y Home Experience 27.40 aprueban #59636B como texto secundario, mientras Initial Prompt y borrador web AGENTS conservan #667078; corregir referencias operativas. Home Copy conserva identidad Hero y CTA único frente a IA 29.8/29.13 (dos CTA e identidad única en cabecera), y nota 4 requiere aclarar autorización de publicación conforme a gobernanza posterior. Nota 8 conserva Value Explorer como nombre; reconciliar con decisión de experiencia integrada, no aplicación independiente. Cuatro maestros incluyen reconciliación científica acotada; preservar copy y cronología. Learning Master Architecture 2.0 leído en strategy/transformational-value-learning, 05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md: SR-10 y principios finales preservan independencia canónica, pero falta comprobar e incorporar explícitamente contrato continuo DEC-SP2-EDITORIAL-001 y selección Astro/Starlight frente a opciones históricas. No se modifican maestros ni rama editorial en este paso; contraste dirigido, no lectura exhaustiva de todos los maestros ni aceptación formal. Siguiente: reconciliar hallazgos operativos y preparar cambios mínimos de maestros y aceptación previa a CD1.4.
 
-### Verificación específica D02 — Home Copy frente a implementación
+#### Verificación específica D02 — Home Copy frente a implementación
 
 Leídos Home Copy v2.15, decisiones posteriores de Home Experience y código remoto index.astro, home/Hero.astro, WhyTGCV, Concepts, OpportunityAreas y DiscoverTGCV. Coinciden literalmente los tres párrafos de Why, cuatro descripciones de conceptos, cinco ámbitos y cinco invitaciones; categorías, nota de no exclusividad y etiquetas de enlaces complementadas por Experience. Hero conserva pregunta y titular, usa descripción distinta de Copy y dos CTA aprobados; identidad trasladada a cabecera por decisión explícitamente sin modificación de copy. Se reclasifica D02: no defecto de Home ni necesidad de reabrir diseño; únicamente aclarar precedencia de especificaciones y sincronizar etiquetas/texto de apoyo si se confirma su autoridad editorial, sin alterar código ni traducir por inferencia. Verificación estática parcial, no nueva prueba de navegador ni validación EN. Mantener Home aprobada. Pendiente resto de reconciliación CD1.
 
-### Reconciliación D01 — Token secundario
+#### Reconciliación D01 — Token secundario
 
 Confirmado Master Brief 27.46 y tokens.css remoto: #59636B sustituye #667078. Corregida exactamente una aparición en Initial Prompt (28bedfc9e529ea479680eaaf3400db12b5bb6ad9) y una en Codex Workflow, borrador web AGENTS (ef56ed5048e426b07439f8ebf89c4c7151dbe3fb). Relectura remota íntegra de ambos archivos idéntica a la sustitución prevista. Sin cambios Astro ni activación AGENTS; preservar cronología histórica de maestros y aclarar valor vigente en CD1.4 si procede. D01 operativa resuelta; siguiente D03/D04, contrastar notas de Home Copy y gobernanza, sin reabrir Home ni publicación.
 
-### Reconciliación D03/D04 — Notas editoriales y gobernanza
+#### Reconciliación D03/D04 — Notas editoriales y gobernanza
 
 Releídos Home Copy v2.15 notas 4 y 8 y estado de revisión, Development Decision Register y Work Packages. D03: nota 4 excluye autorización separada por naturaleza sintética, no la autorización general de publicación; el propio Copy declara ambas versiones no aprobadas para publicación. Sin contradicción material; aclaración de precedencia opcional en CD1.4, sin modificar decisión original. D04: nota 8 preserva nombres propios, no prescribe aplicaciones independientes; DEC-SP4-INTEGRATED-001 y Work Packages establecen demostrador único, Full Chain motor y VALUE recorrido e interacciones, Value Explorer sin código ni aplicación independiente. No eliminar denominaciones históricas ni modificar Home Copy por este motivo. D03/D04 verificados y reclasificados sin cambio necesario en Copy; no autorizar publicación, desarrollo ni diseño funcional. Siguiente D05: contrastar Learning Master Architecture y contrato editorial, preparar reconciliación CD1.4 sin modificar todavía rama editorial.
 
-### Reconciliación D05 — Learning Master Architecture
+#### Reconciliación D05 — Learning Master Architecture
 
 Releído Learning Master Architecture v2.0 (rama strategy/transformational-value-learning, blob 35d73686f1b96a98b2f6e20005100708a43c56fc), §9.2–9.3, §10, SR-10 §33 y PoC, frente a DEC-SP2-EDITORIAL-001 y Work Packages. SR-10 ya protege autoridad editorial y recursos complementarios; §9.3 conserva selección histórica de framework abierta. Preparar en CD1.4 una adición normativa en inglés que preserve SR-10 y cronología: un único proyecto Astro con Starlight para Learning, sin segunda web de producción; fuente canónica por capítulo en rama editorial; responsabilidades separadas (edición, traducción, revisión y aprobación en origen; integración, navegación, búsqueda, accesibilidad y presentación en web); sincronización unidireccional reproducible y versionada de capítulos y recursos aprobados con referencia Git, adaptación exclusivamente técnica, validación de fidelidad, informe y aceptación antes de consolidar; no fusionar ramas completas ni equiparar integración con publicación. Incorporar capacidad permanente SP2-IE.5 y sus siete pasos; conservar elección del mecanismo concreto pendiente de auditoría de PoC, no autorizar implementación. Decision Register conserva referencia histórica PT0.7; Work Packages asigna propagación a CD1.4. No modificar rama editorial antes de aceptación y CD1.4. D05 contrastada, propagación pendiente; cinco hallazgos examinados, no equivalen a aceptación formal ni cierre CD1. Siguiente: preparar aceptación documental y prueba de continuidad conforme a Work Packages.
 
@@ -573,27 +580,27 @@ Dirección aprueba 2026-12-06 completar Home ES/EN antes de Explora y cada pági
 
 Releídos Work Packages, Acceptance Criteria y Master Plan; quince unidades y seis criterios, prueba definitiva en conversación nueva sin memoria ni PDF, no simulable en esta sesión. Propagada DEC-SP1-BILINGUAL-001 a regla permanente inglesa §6 del borrador web AGENTS en Codex Workflow (f5535e32fcea156ce09272d89acf3a1f94b4b6f4) y diagnóstico español §3 de Initial Prompt (e6f7a414809f0459ee401aefa0707f59f0dd491c); relecturas íntegras exactas. No activar AGENTS. Aceptación formal sigue 0/15: comenzar evaluación individual de los doce documentos, luego aceptación de borradores previa a CD1.4, reconciliar maestros y verificar instrucciones efectivas en CD1.5; prueba definitiva independiente antes de cierre. No confundir aceptación previa de borradores con aceptación final de archivos activos. Pendiente propagación a maestros afectados en CD1.4. No desarrollo, pruebas técnicas ni publicación.
 
-### Aceptación documental — Unidad 1/15 Development Master Plan
+#### Aceptación documental — Unidad 1/15 Development Master Plan
 
 Lectura remota íntegra de las doce secciones y ampliaciones PT0.5/CD1, blob inicial 43919d88ba4036b283b09291b16a61c1ac8ac763, apoyada en contrastes previos de PDF y auditorías transversales registrados. Cobertura de cuatro SP, seis fases, integración editorial, ciencia, demostrador integrado, perfiles, ramas, dependencias, diez hitos, arquitectura documental y suspensión favorable. Corregida §10 para excluir explícitamente PT1.1.1–3 del total de 46 identificadores principales; commit d2f1bf82135a49bd2c4ff1e8478fcd99c5ba232e, blob b7ffd75bac14c2104f2124083e985490656fea87, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental dentro del alcance; continuidad independiente pendiente, al igual que verificación transversal final CD1.5. Unidad 1 aceptada en revisión individual previa, no aceptación definitiva CD1 (0/15 definitivas hasta prueba de continuidad). No se repite auditoría PDF ni pruebas técnicas. Siguiente unidad 2 Work Packages.
 
-### Aceptación documental — Unidad 2/15 Work Packages
+#### Aceptación documental — Unidad 2/15 Work Packages
 
 Lectura remota íntegra del catálogo y procedimientos, blob inicial 5c7e3ec8540379e78111718cbae0c0bece5a6a56, contrastada con Master Plan y auditorías históricas registradas. 41 identificadores originales (7/7/8/7/11/1) y cinco SP2-IE; preservados desgloses PT0.5/CD1/PT1.1, ficha diez campos, procedimientos y actas hasta suspensión anterior a PT0.5.5, estados históricos y restricciones. Tres precisiones: excluir PT1.1.1–3 del cómputo principal, distinguir plataforma Astro/Starlight de mecanismo de sincronización pendiente, caracterizar dependencias y justificar conservación sin exigir causa raíz extraneous no demostrada. Commit f365525e0deb615c5975c4ea699d6e5385e89531, blob 42d7d064ef534e4abc1b1695c3b8b9d313dc5d48, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 2/15 revisiones individuales favorables, 0/15 definitivas. No repetir pruebas técnicas ni desarrollar fichas futuras. Siguiente unidad 3 Acceptance Criteria.
 
-### Aceptación documental — Unidad 3/15 Acceptance Criteria
+#### Aceptación documental — Unidad 3/15 Acceptance Criteria
 
 Lectura remota íntegra, blob inicial 811acc24ff5bf25a920036a9843a74637e3792d4, contrastada con Master Plan, Work Packages y auditorías anteriores. Cobertura de doce dimensiones, cuatro SP, puerta bilingüe PT1.1, fidelidad editorial, trazabilidad científica, equivalencia funcional, controles históricos y seis criterios CD1. Incorporadas referencias y condiciones de PT0.3/PT0.4 ya establecidas en Work Packages, y precisión PT0.5.4.2 sobre caracterización y conservación de siete opcionales sin causa raíz extraneous demostrada. Commit a351fac5e555c396a62eba8eb9f8cf6a0bedf563, blob 3262028c812356ca9867fe7092bf2bd041040fe3, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 3/15 revisiones individuales favorables, 0/15 definitivas. Sin nuevos umbrales, pruebas técnicas ni autorización de ejecución. Siguiente unidad 4 Source Inventory.
 
-### Aceptación documental — Unidad 4/15 Source Inventory
+#### Aceptación documental — Unidad 4/15 Source Inventory
 
 Lectura remota íntegra de once secciones, blob inicial de5309398a6d0a45dbf13e7fd447dd3aab17433f, contrastada con auditorías previas y paquetes aceptados. Preservados cuatro árboles históricos (3382/3470/3815/3359 entradas), cinco maestros, históricos, componentes Astro, fuentes SP2–4, nueve ubicaciones locales, carencias y distinción PT0.2 cerrado/PT0.3 7/8. Precisiones: Home Copy como base editorial bilingüe reconciliable y Home EN pendiente conforme a DEC-SP1-BILINGUAL-001; matriz v1.51 histórica y consulta del puntero vigente antes de uso; régimen de acceso previsto no permiso efectivo, fuentes externas excluidas hasta autorización selectiva y nueva validación. Commit 52b6af086e97af835970b2c8255a74dcf53c1238, blob 77fc5f42414c8c7743a1f1a095d7042277d397bb, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 4/15 revisiones individuales favorables, 0/15 definitivas. No nueva inspección de árboles, archivos locales o artefactos, ni cierre PT0.3. Siguiente unidad 5 Authorized Source Map.
 
-### Aceptación documental — Unidad 5/15 Authorized Source Map
+#### Aceptación documental — Unidad 5/15 Authorized Source Map
 
 Lectura remota íntegra, blob inicial 1afef2ed9fcf9adc33fd012e83f296a9eb1945fa, contrastada con Source Inventory, auditorías previas y decisiones registradas. Preservados ocho niveles de autoridad por dominio, cuatro ramas de referencia, independencia editorial, matriz canónica, demostrador integrado y nueve ubicaciones locales. Precisiones de Home Copy y puerta bilingüe, régimen previsto frente a permisos efectivos y carácter histórico de versiones de control. Commit 3f6aadb489fd2a95b2555f3b818e1e84b1be0880, blob 179de0027933fab22d37f56c7fcf176420b03fb3, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 5/15 revisiones individuales favorables, 0/15 definitivas. No nueva verificación individual de fuentes canónicas ni acceso local; PT0.3 sigue 7/8, sin ampliar permisos. Siguiente unidad 6 Evidence Artifact Register.
 
-### Aceptación documental — Unidad 6/15 Evidence Artifact Register
+#### Aceptación documental — Unidad 6/15 Evidence Artifact Register
 
 Lectura remota íntegra de cinco secciones, blob inicial 2e8f00cb7dc11abae2b8c788cc6ff72f1b47d2c6, contrastada con circuito SP3, Source Inventory y Authorized Source Map previamente revisados. Diez campos obligatorios y seis pasos preservados; registro operativo sin entradas verificadas, cumplimentación material prevista en SP3. Precisados estados localizado/verificado/pendiente, carencia de SHA-256, disponibilidad y retención Actions, acceso selectivo y separación de autorización de artefacto y publicación web. Commit 1b114b18359d4bd01a072e002b207f60fc6082b2, blob bd933b1455690fa09b95a6686d92b2187f1e9221, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 6/15 revisiones individuales favorables, 0/15 definitivas. No verificar materialmente artefactos, calcular hashes, recuperar Actions ni repetir experimentos; no cerrar PT0.3. Siguiente unidad 7 Local Sources Configuration Guide.
 
@@ -601,35 +608,35 @@ Lectura remota íntegra de cinco secciones, blob inicial 2e8f00cb7dc11abae2b8c78
 
 Dirección aprueba 2026-12-06 distinguir originales y destino público: enlaces versionados existentes, copias locales seleccionadas verificadas y autorizadas, repositorios científicos preferidos para grandes datasets, limitaciones explícitas para material restringido. No exponer rutas locales ni duplicar indiscriminadamente; autorización de subida pública independiente de despliegue. Actualizados y releídos íntegramente Evidence Artifact Register 2076d47bfdad5c21c9ef575726eda03824577ea3, Authorized Source Map 12227cd22df8d421466cca3f5e9d8013aa87e749, Work Packages 85fbd08542e3e9c9d9f21eb9a6f6aff1187d057d, Decision Register 015f66cc36475e6c03b22eadde61c1a6cf9b488f y Acceptance Criteria ac8ce6c9d8698cca79f384bbad6eaf192d99ae3a. Propagar a instrucciones permanentes y maestros afectados durante revisión/CD1.4. No nuevo paquete, subida de artefactos ni ejecución SP3. Se mantiene 6/15 revisiones individuales favorables con reconciliación puntual, 0/15 definitivas. Siguiente unidad 7 Local Sources Configuration Guide.
 
-### Aceptación documental — Unidad 7/15 Local Sources Configuration Guide
+#### Aceptación documental — Unidad 7/15 Local Sources Configuration Guide
 
 Lectura remota íntegra de seis secciones, blob inicial 0050a240a4d863b86af984ea44f7eb02900431f0, contrastada con Source Inventory, Authorized Source Map y auditoría de aislamiento registrada. Preservadas nueve ubicaciones, comandos históricos y variante portable no validada, activos y estructuras observadas. Precisados perfiles audit/dev, habilitación selectiva y comprobación de aislamiento, carácter supervisado de comandos históricos (BASE y RUST/ no autorizan raíces amplias), y DEC-SP3-ARTIFACT-PUBLICATION-001 para copias verificadas autorizadas sin alterar originales. Commit 48fe500ee8a1a7493d126c2f61540cf10d0f08ce, blob 6c653d9b28d8f83016504d7614445168a0e37cb9, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 7/15 revisiones individuales favorables, 0/15 definitivas. Sin ejecutar comandos locales, habilitar fuentes, copiar artefactos ni modificar configuración. Siguiente unidad 8 Codex Workflow.
 
-### Aceptación documental — Unidad 8/15 Codex Workflow
+#### Aceptación documental — Unidad 8/15 Codex Workflow
 
 Lectura remota íntegra en dos bloques, blob inicial 8fcc4c899fcc1462161311852f4abfb5e37c0b8b, contrastada con auditorías previas, Work Packages y Acceptance Criteria. Preservados tres niveles, nueve pasos, ficha diez campos, borradores ingleses raíz 11 y web 16 secciones, perfiles, independencia editorial, puerta bilingüe, demostrador integrado, dependencias y seis enlaces Astro. Reconciliadas activación CD1.4 previa aceptación y verificación CD1.5, DEC-SP3-ARTIFACT-PUBLICATION-001 en ambos borradores, revisión tableta y scripts de servidor pendientes de autorización técnica fuera de CD1. Commit d3e8ed8d6ef368b9e20d3934fecaed7a74487738, blob e7e6332b89d2f7f65bdddd587a531290daf21dc6, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 8/15 revisiones individuales favorables, 0/15 definitivas. No activar AGENTS ni ejecutar scripts o pruebas; validación interactiva efectiva pendiente según baseline. Siguiente unidad 9 Technical Baseline.
 
-### Aceptación documental — Unidad 9/15 Technical Baseline
+#### Aceptación documental — Unidad 9/15 Technical Baseline
 
 Lectura remota íntegra en tres bloques (73342 caracteres), blob inicial 2c5e8fe2059193a10d28818f66008bbf051e1d1b, contrastada con auditorías previas, Work Packages y Codex Workflow. Preservadas versiones, comandos, TOML, pruebas 11/11 con límites DNS, migración y respaldo, tres builds históricos, siete opcionales, nohup y suspensión antes de PT0.5.5. Precisiones: cuatro perfiles conceptuales históricos sustituidos por dos técnicos y consolidación supervisada; scripts solo en paquete técnico autorizado fuera de CD1; puerta bilingüe y revisión tableta; sincronización supervisada y advertencias históricas no autorizan desarrollo. Commit 192bb2bc361de285e86a7d1d6e07a221a11a787a, blob fa566e7549592d52091a6263b792cfa9aa9ee49b, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 9/15 revisiones individuales favorables, 0/15 definitivas. Sin ejecutar comandos, pruebas, instalaciones ni cambios técnicos; permanecen límites de validación interactiva, visual y fuentes externas. Siguiente unidad 10 Codex Initial Prompt.
 
-### Aceptación documental — Unidad 10/15 Codex Initial Prompt
+#### Aceptación documental — Unidad 10/15 Codex Initial Prompt
 
 Lectura remota íntegra, blob inicial cf8f707af14b07ffd387a288d56c1fff29e77c65. Preservados seis bloques diagnósticos, cuatro SP, entregables generales y específicos SP2, restricciones y perfiles. Precisados DEC-SP3-ARTIFACT-PUBLICATION-001, condiciones de ejecución tras CD1 y autorización expresa, evaluación de AGENTS activos sin sustituir reglas aprobadas y revisión estática responsive escritorio/tableta/móvil diferenciada de pruebas de navegador. Commit fcb796e7910a1cb8835abb2fa2cede48c92dcd21 y corrección gramatical 88346b74bee0b61ebc52c216c3a53d26f25308f6, blob final c0053cd66ede24dc665c9c5636f8db9d55eeda3f, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 10/15 revisiones individuales favorables, 0/15 definitivas. No ejecutar prompt, activar AGENTS ni iniciar desarrollo. Siguiente unidad 11 Development Progress.
 
-### Aceptación documental — Unidad 11/15 Development Progress
+#### Aceptación documental — Unidad 11/15 Development Progress
 
 Lectura remota íntegra en cuatro bloques (98205 caracteres), blob inicial ce7dff352739a40768a0ea389368e77b72dc351f. Contrastados estados históricos con actas y unidades previamente revisadas, rectificaciones de alcance, cobertura textual y visual registrada, decisiones recientes y diez dictámenes individuales. Incorporado punto de control vigente al comienzo, preservando íntegramente registro cronológico; media parcial F0 calculada (100+100+87,5+90+50+0+0)/7 = 61,1 %, no esfuerzo. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 11/15 revisiones individuales favorables, 0/15 definitivas. No se repite auditoría PDF ni se verifican de nuevo todos los commits históricos o pruebas técnicas. Siguiente unidad 12 Development Decision Register. Actualizar punto de control con cada avance posterior.
 
-### Aceptación documental — Unidad 12/15 Development Decision Register
+#### Aceptación documental — Unidad 12/15 Development Decision Register
 
 Lectura remota íntegra, blob inicial 73b6fd879d1eec7a7506826505490e753bbe0938. Nueve entradas preservadas; contrastadas con rectificaciones y auditorías registradas. Reconciliadas propagación editorial CD1.4 frente a PT0.7 histórico, prohibición de reanudación automática, encabezado CD1 y referencias de aplicación de decisiones bilingüe y artefactos. Commit 40510f56774f685537c9d49432bc52be79540028, blob 177488fbb31da141c473d534d444eee6894341cc, relectura exacta. Dictamen individual favorable en completitud, integridad, coherencia, trazabilidad y operatividad documental; continuidad independiente y CD1.5 pendientes. 12/15 revisiones individuales favorables, 0/15 definitivas. Actualizado punto de control vigente. No nuevas decisiones sustantivas, activación AGENTS ni ejecución técnica. Siguiente unidad 13 borrador AGENTS raíz, previa a incorporación CD1.4.
 
-### Aceptación documental — Unidad 13/15 borrador AGENTS raíz
+#### Aceptación documental — Unidad 13/15 borrador AGENTS raíz
 
 Lectura íntegra de las once secciones inglesas en Codex Workflow, blob inicial e7e6332b89d2f7f65bdddd587a531290daf21dc6; contraste con procedimiento de persistencia y Work Packages CD1.4–5. Preservadas reglas de autoridad, ciencia, fuentes, permisos, Git, autonomía, independencia editorial, validación y publicación. Completada sección 11 con ciclo CD1-PERSIST-001, actualización del punto de control y tratamiento de falta de autorización o fallo de persistencia, sin conferir autorización Git. Commit 2c48332359904bd346a8d8f6b367ffe5934c4af7, blob b70ac47aad4c5413a39b263493ed34e2ff88e024, relectura exacta. Dictamen individual favorable del borrador en cinco criterios documentales; continuidad independiente y verificación del archivo efectivo CD1.5 pendientes. 13/15 revisiones individuales favorables, 0/15 definitivas. No crear ni activar AGENTS raíz todavía. Siguiente unidad 14 borrador web AGENTS.
 
-### Aceptación documental — Unidad 14/15 borrador web AGENTS
+#### Aceptación documental — Unidad 14/15 borrador web AGENTS
 
 Lectura íntegra de dieciséis secciones inglesas y seis subsecciones editoriales en Codex Workflow, blob inicial b70ac47aad4c5413a39b263493ed34e2ff88e024, y archivo web/AGENTS.md existente, blob c5ff42975b0bbadf8cbc90015a788ec1b767b929. Conservados seis enlaces oficiales Astro y comandos de gestión; lanzador nativo sustituido en borrador por procedimiento nohup validado históricamente. Revisadas arquitectura única, seis colores, bilingüismo, integración editorial, artefactos, demostrador, perfiles, dependencias, accesibilidad y validación. Precisada sección 16: actualizar punto de control y registro cronológico, declarar bloqueo si falta autorización, preservar respaldo hasta validación y autorización expresa de retirada. Commit a8fad1bd15e8a6e8bd7cc86e8e71a91e295d7b4e, blob 7fb0ba7d1dded35f9e2c91773730b7a4975cc27a, relectura exacta. Dictamen individual favorable del borrador en cinco criterios documentales; continuidad independiente y verificación efectiva CD1.5 pendientes. 14/15 revisiones individuales favorables, 0/15 definitivas. No activar ni sustituir archivos AGENTS en este paso, no ejecutar pruebas. Siguiente CD1.4 incorporación de ambos AGENTS y reconciliación de maestros afectados (unidad 15), conforme a Work Packages.
 
@@ -836,7 +843,7 @@ Usuario autoriza actualización documental en strategy/tgcv-web-master. web/AGEN
 Usuario autoriza commit y push técnico y posterior reconciliación documental. Fast-forward local de 58 commits documentales sin solapamiento; validación final local 5/5, Astro Check 19 archivos 0/0/0, Vitest 8/8, build 9,78 s, Pagefind PASS; advertencias docs/i18n/site conocidas. Inventario definitivo 15 modificados y 6 nuevos (rectifica recuento previo), 2913 inserciones y 269 eliminaciones. Identidad Git configurada localmente tras primer intento fallido; commit y push satisfactorios, árbol limpio y 0/0 según salida del usuario. GitHub confirma cabecera técnica 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, 21 rutas y catálogo package.json coherente con AGENTS. No se repitieron pruebas remotamente. Reconciliación y relectura exacta: Technical Baseline 29be9947, Work Packages 69db1d7f, Acceptance Criteria 1787393b, Master Plan b8026e6e, Decision Register 263e0b74, Workflow 617336af. web/AGENTS.md §13 preservado: scripts de servidor pendientes; §14 ya vigente. PT0.5.5 cerrado 8/8; PT0.5 5/8. Instalación limpia final no repetida, dos extraneous residuales preservados, validación integral navegador/accesibilidad y Codex pendientes. Sincronización local de documentación de cierre pendiente. PT0.5.6 no autorizado todavía.
 
 
-## PT0.5.6 — Inicio autorizado y definición de alcance (2026-12-06)
+### PT0.5.6 — Inicio autorizado y definición de alcance (2026-12-06)
 
 Dirección aprueba el desglose y planteamiento general, autorizando iniciar PT0.5.6.1. Base sincronizada localmente según salida del usuario: df83cabd2, siete commits exclusivamente documentales, fast-forward, árbol limpio, divergencia 0/0. Objetivo: capacidad reutilizable de validación funcional, visual y accesibilidad mediante Playwright y axe-core, preservando Vitest y controles existentes. Desglose aprobado: .1 alcance y criterios; .2 inventario de navegadores y entorno; .3 compatibilidad y selección; .4 autorización e instalación controlada; .5 configuración y comandos; .6 pruebas funcionales y responsive; .7 accesibilidad y evaluación; .8 consolidación técnica y documental. Criterios generales aprobados: escritorio/tableta/móvil, navegación y menús, teclado y foco, objetivo WCAG 2.2 AA, desbordamientos horizontales, reproducibilidad y requisitos reales, sin supresión injustificada de errores. Automatización no acredita conformidad WCAG completa. Home existente como referencia, sin rediseño; PT0.6 conserva aceptación y línea base visual. No instalar herramientas ni seleccionar versiones todavía. PT0.5.6.1 en curso; criterios específicos y procedimiento pendientes de definición.
 
