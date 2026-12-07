@@ -1,5 +1,15 @@
 # TGCV — Línea base técnica y visual
 
+## Índice
+
+- [1. Referencia de desarrollo](#1-referencia-de-desarrollo)
+- [2. Arquitectura y versiones verificadas en la base](#2-arquitectura-y-versiones-verificadas-en-la-base)
+- [3. Procedimiento de sincronización segura](#3-procedimiento-de-sincronización-segura)
+- [4. Resultado de PT0.1 en el punto de control](#4-resultado-de-pt01-en-el-punto-de-control)
+- [5. Verificación de compilación de referencia](#5-verificación-de-compilación-de-referencia)
+- [6. Requisitos técnicos de integración editorial](#6-requisitos-técnicos-de-integración-editorial)
+- [7. PT0.5 — Entorno de ejecución y evidencias históricas de preparación local](#7-pt05--entorno-de-ejecución-y-evidencias-históricas-de-preparación-local)
+
 Definir la referencia técnica, configuración reproducible y controles de acreditación del entorno Cloud, conservando las evidencias históricas.
 
 ## 1. Referencia de desarrollo
@@ -7,7 +17,11 @@ Definir la referencia técnica, configuración reproducible y controles de acred
 Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home implementada en ec78d8089; base remota auditada ff23f832e (docs(web): record post-relocation link verification and current hashes). Proyecto web/, ejecución Cloud y preview privada verificada. Utilizar la raíz local del repositorio como directorio de trabajo.
 
 
-### Configuración y controles del entorno objetivo
+### 1.1 Configuración y controles del entorno objetivo
+
+<a id="configuración-y-controles-del-entorno-objetivo"></a>
+
+Control previo obligatorio: acreditar en Cloud la selección automática de la rama y referencia autorizadas, la preservación del árbol de trabajo y el bloqueo de instalación o ejecución ante discrepancias, conforme al [Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama). Verificar el orden efectivo del script de instalación y la habilidad de inicio; pendiente de acreditación.
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
@@ -18,13 +32,13 @@ Repositorio público verificado mediante metadatos GitHub: cualquier push puede 
 Los resultados locales anteriores son evidencia histórica válida, no acreditan equivalencia remota. Verificar instalación, descubrimiento, ejecución, aislamiento, servidor, evidencias y preview antes de aceptación.
 
 
-### Estado de validación funcional registrado — 2026-12-07
+### 1.2 Estado de validación funcional registrado — 2026-12-07
 
 PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
 
 Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo.
 
-### Arquitectura técnica Cloud-first
+### 1.3 Arquitectura técnica Cloud-first
 
 Consultar esquema Mermaid canónico en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo). Astro, Starlight, TypeScript, Vitest y Playwright en entornos remotos; GitHub Actions para automatización, preview privada y evidencias persistidas. Entorno local y perfiles CLI históricos/auxiliares, no requisitos de Fase 1. Validar equivalencia de versiones, permisos, aislamiento, comandos, navegadores, evidencias y acceso privado tras backup; no declarar validación remota realizada. Preservar cambios locales y evidencias antes de migrar.
 
@@ -1534,7 +1548,7 @@ Catálogo 7.4.4 revisado directamente: validate es nombre aprobado. Se indica re
 Usuario aporta scripts y contenido completo de ESLint, Prettier, exclusiones, Vitest, módulo y ocho pruebas; revisión favorable. validate sustituye quality, cadena estricta 5/5 PASS; Astro Check 19 archivos 0/0/0, Vitest 8/8 en 1.59 s, build 9.37 s dos páginas y Pagefind, advertencias conocidas; diff -qr estricto sin diferencias frente a referencia; git diff --check limpio en seguidos. Pendiente comprobar watch, revisar inventario de nuevos archivos y reglas permanentes AGENTS/Workflow, consolidación supervisada. No commit técnico autorizado. PT0.5.5 6/8.
 
 
-## Estado de consolidación PT0.5.5 — 2026-12-06
+### Estado de consolidación PT0.5.5 — 2026-12-06
 
 PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
 
