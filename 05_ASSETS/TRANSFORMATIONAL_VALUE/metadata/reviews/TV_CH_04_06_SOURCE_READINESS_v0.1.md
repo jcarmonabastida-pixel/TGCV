@@ -1,7 +1,7 @@
 # Chapters 4–6 — TGCV Source Readiness and Claim-Boundary Map
 
 **Record ID:** TV-CH-04-06-SOURCE-READINESS-001  
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 2026-12-01  
 **Editorial branch:** `strategy/transformational-value-learning`  
 **Scientific source of truth:** GitHub `main`  
@@ -169,11 +169,11 @@ Preparation sequence: source update; terminology/glossary review; section-level 
 
 Registry inspected: metadata/terminology.yml, blob bf925e8c5fdd5556bd59a5cd2dfae997f390c691, 24 existing terms. Reuse existing terms 001, 008–010, 012, 017–018, 020–024 as applicable; link first substantive use rather than duplicate definitions. Preserve Spanish “bucle de realimentación” (009). Chapter 3 already explains bounded one-step potential reach and observed trajectory distinctions; Chapter 4 prepares the transition to reachability and trajectories. Do not equate bounded potential reach with runtime reachability.
 
-Proposed new glossary entries, pending owner review (no IDs allocated or registry changes yet):
+Owner-approved glossary definitions (2026-12-07), registered as TV-TERM-025 and TV-TERM-026 respectively:
 - Alcanzabilidad / Reachability. ES: Propiedad de un estado o configuración de poder alcanzarse desde un estado inicial mediante una secuencia admisible de transformaciones, bajo las condiciones, reglas de transición y horizonte de análisis especificados. EN: The property of a state or configuration of being reachable from an initial state through an admissible sequence of transformations, under specified conditions, transition rules and analytical horizon. Distinguish reachable-state set from immediate accessible transformations; no guarantee of realisation.
 - Trayectoria / Trajectory. ES: Sucesión temporal de estados del sistema y de las transiciones que los conectan, dentro de un alcance de análisis determinado. EN: A temporal sequence of system states and the transitions connecting them, within a specified analytical scope. Distinguish admissible, intended and realised trajectories; observation may be partial; do not infer causal mechanisms from temporal order.
 
-Chapter-level explanations proposed for branching, convergence, path dependence, reversibility, timing/delay, opportunity windows, disruption, substitution and adaptation. Explain path dependence as more than chronological order, reversibility relative to declared state variables and conditions, and feedback as a causal loop rather than any successor-state change. Reassess need for further glossary entries during section design; no new Core primitives. Terminology review is preparatory, not glossary approval. Verify bilingual glossary file paths and earlier English treatment before manuscript integration.
+Chapter-level explanations proposed for branching, convergence, path dependence, reversibility, timing/delay, opportunity windows, disruption, substitution and adaptation. Explain path dependence as more than chronological order, reversibility relative to declared state variables and conditions, and feedback as a causal loop rather than any successor-state change. Reassess need for further glossary entries during section design; no new Core primitives. Both definitions are author-approved; glossary publication remains pending. Verify bilingual glossary file paths and earlier English treatment before manuscript integration.
 
 ## 5. Chapter 6 — Transformation and Value: The Necessary Distinctions
 
