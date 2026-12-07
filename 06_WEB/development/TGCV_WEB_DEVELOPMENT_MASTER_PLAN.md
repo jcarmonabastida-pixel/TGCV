@@ -471,6 +471,8 @@ La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquete
 
 ## 11. Preparación para iniciar el desarrollo
 
+PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
+
 1. Verificar el estado actual de GitHub y las ramas implicadas.
 2. Reconciliar la documentación vigente y el archivo histórico del 4 de diciembre.
 3. Localizar las fuentes y activos de los cuatro subproyectos.
