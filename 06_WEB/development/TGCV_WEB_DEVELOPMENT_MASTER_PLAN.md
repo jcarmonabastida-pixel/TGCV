@@ -396,7 +396,20 @@ Repositorio público verificado mediante metadatos GitHub: cualquier push puede 
 
 Los cuatro subproyectos deben poder ejecutarse con el equipo local apagado; WSL/CLI quedan como respaldo y recurso auxiliar.
 
-### 7.3 Límites de autonomía
+### 7.3 Procedimiento de inicio y selección efectiva de rama
+
+La selección de rama forma parte del paso 3 del modelo operativo y es un control previo obligatorio al paso 4. La configuración del entorno Codex Cloud no ofrece actualmente un selector de rama; el checkout inicial observado apunta a main. El procedimiento de inicio debe resolver esta situación automáticamente, sin depender de una selección manual en la interfaz.
+
+1. Recuperar de la ficha autorizada el repositorio, la rama de trabajo y la referencia Git de partida. No fijar una rama permanente en la habilidad de inicio: durante PT0 se utiliza strategy/tgcv-web-master; posteriormente se aplica la rama autorizada de cada paquete.
+2. Inspeccionar el checkout existente, su identidad, rama, HEAD, estado del árbol y referencias remotas disponibles. No modificar archivos ni perder cambios existentes.
+3. Si la rama inicial no coincide con la autorizada, establecer la rama correcta mediante una operación Git no destructiva, utilizando las referencias autorizadas. No crear ramas o worktrees sin autorización, ni utilizar reset destructivo, force push o fusiones para resolver discrepancias.
+4. Verificar la rama efectiva, HEAD y correspondencia con la referencia de partida autorizada, así como el estado del árbol y la relación con la referencia remota. Detenerse ante divergencia no resuelta, cambios en riesgo, referencias inaccesibles o permisos insuficientes. Nunca instalar, desarrollar o validar sobre main.
+5. Habilitar la instalación y las actuaciones del paquete únicamente tras superar el control de inicio y dentro de su autorización expresa. Registrar rama, commit, resultado del control y cualquier incidencia en la evidencia del paquete.
+6. Si el control falla, detener la ejecución e informar a dirección; no ampliar permisos ni sustituir unilateralmente la referencia autorizada.
+
+**Orden de inicialización:** acreditar en PT0 el orden efectivo entre el script de instalación del entorno y la habilidad de inicio. Si el script se ejecuta primero, deberá realizar por sí mismo el control de rama y referencia antes de instalar dependencias, o aplazar la instalación hasta que el procedimiento de inicio lo haya superado. Si la ficha autorizada no está disponible en esa etapa, detener o aplazar la instalación; nunca asumir main ni una rama fija. No considerar acreditado el procedimiento hasta verificar su comportamiento efectivo en Cloud. Codex Workflow desarrolla el procedimiento operativo y Technical Baseline recoge sus controles técnicos.
+
+### 7.4 Límites de autonomía
 
 La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependencias o alcance sin autorización. Consultar Codex Workflow para el procedimiento y Work Packages para las dependencias y fichas. La rama de integración es strategy/tgcv-web-master; crear ramas de alcance reducido únicamente cuando estén autorizadas.
 
