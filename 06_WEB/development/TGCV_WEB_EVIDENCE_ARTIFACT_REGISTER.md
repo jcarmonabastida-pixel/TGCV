@@ -177,3 +177,7 @@ Raíz /home/pedri/TGCV-evidence/PT0.5.6.7. Nuevos manifiestos (ruta | entradas |
 | final-audit/matrix-consolidation-zishh3nd | 5 | 4e558c434544935fec533c4e6730c2a32ff28adcc3a01b046754bdbdd3911da5 |
 
 Acta matrix-consolidation-summary.json, matrix-reconciliation.json, failed-cases.json, attachment-inventory.json, manifest-inventory.json. Informe original SHA256 608f6fd26761bd251135d6e0c06ceb145152f0d7a2c7d1961bd042081c2da804. Normativo 540/0/24/996 y buenas prácticas 336/0/0/312 (passes/violations/incomplete/inapplicable). Preservación binaria 48/48.
+
+### PT0.5.6.7 — Cierre formal del paso 5 (5.7)
+
+Paso 5 CERRADO (2026-12-07), ejecución y preservación, no aceptación: seis maestros escritos y releídos exactamente 6/6; comparación GitHub 95489d44021dad1d6b7212dd45bcc78705e8aed1..d105b0b8322760ad57e8cc33473373301e849161, seis commits, exclusivamente seis maestros, 47 inserciones/0 eliminaciones. Paso 5 7/7; PT0.5.6.7 5/7 (71,4 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente paso 6: diagnóstico y clasificación de I01–I04 y HA01–HA12, revisión manual, propuesta y autorización expresa antes de correcciones o nuevas ejecuciones, regresión y evaluación; sincronización documental segura pendiente. Aceptación técnica y accesibilidad pendientes. No commit/push técnico, main ni publicación.
