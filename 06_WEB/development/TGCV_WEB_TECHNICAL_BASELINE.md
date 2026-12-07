@@ -19,11 +19,11 @@ Repositorio jcarmonabastida-pixel/TGCV. Rama strategy/tgcv-web-master. Home impl
 
 ### 1.1 Configuración y controles del entorno objetivo
 
-La configuración guardada por dirección en Codex Cloud se conserva en [setup.sh](cloud/setup.sh) (script provisional de diagnóstico sin instalación) y [startup-skill.md](cloud/startup-skill.md) (habilidad de inicio parametrizada por paquete). Mantener las copias Git sincronizadas con la configuración efectiva; su acreditación conjunta y el orden de ejecución permanecen pendientes.
+La configuración guardada por dirección en Codex Cloud se conserva en [setup.sh](cloud/setup.sh) (script provisional de diagnóstico sin instalación) y [startup-skill.md](cloud/startup-skill.md) (habilidad de inicio parametrizada por paquete). Mantener las copias Git sincronizadas con la configuración efectiva; su activación automática y orden no se han acreditado y no constituyen requisitos de aceptación conforme a DEC-PT0-CLOUD-002.
 
 <a id="configuración-y-controles-del-entorno-objetivo"></a>
 
-Control previo obligatorio: acreditar en Cloud la selección automática de la rama y referencia autorizadas, la preservación del árbol de trabajo y el bloqueo de instalación o ejecución ante discrepancias, conforme al [Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama). Verificar el orden efectivo del script de instalación y la habilidad de inicio; pendiente de acreditación.
+Control previo obligatorio (DEC-PT0-CLOUD-002): verificar selección efectiva de rama y SHA autorizados, preservación del árbol y bloqueo de instalación o ejecución ante discrepancias, conforme al [Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama). Se admite inicio explícito; no exigir evidencia de activación automática ni orden de arranque. Node >=22.23.4 es el mínimo de §2; Node 22.23.5/npm 10.9.9 son referencias históricas, no prueba de incompatibilidad de otras versiones. La instalación reproducible y pruebas efectivas siguen pendientes.
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
