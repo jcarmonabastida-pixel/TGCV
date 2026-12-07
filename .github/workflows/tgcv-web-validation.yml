@@ -87,9 +87,9 @@ jobs:
           : > "$result"
           : > "$timings"
           failed=0
-          printf '%s\n' 'Shared browser dependencies: START (limit 300s)'
+          printf '%s\n' 'Shared browser dependencies: START (limit 240s)'
           started=$(date +%s)
-          if timeout --kill-after=15s 300s ./node_modules/.bin/playwright install-deps chromium firefox webkit > "$RUNNER_TEMP/install-deps.log" 2>&1; then
+          if python3 "$GITHUB_WORKSPACE/control/.github/validation/install-bounded.py" 240 "$RUNNER_TEMP/install-deps.log" -- ./node_modules/.bin/playwright install-deps chromium firefox webkit; then
             printf 'Shared browser dependencies: PASS (%ss)\n' "$(( $(date +%s) - started ))"
           else
             rc=$?
@@ -100,9 +100,9 @@ jobs:
             exit 1
           fi
           for engine in chromium firefox webkit; do
-            printf '%s: START (limit 240s)\n' "$engine"
+            printf '%s: START (limit 120s)\n' "$engine"
             started=$(date +%s)
-            if timeout --kill-after=15s 240s ./node_modules/.bin/playwright install "$engine" > "$RUNNER_TEMP/install-$engine.log" 2>&1; then
+            if python3 "$GITHUB_WORKSPACE/control/.github/validation/install-bounded.py" 120 "$RUNNER_TEMP/install-$engine.log" -- ./node_modules/.bin/playwright install "$engine"; then
               outcome=PASS
               rc=0
             else
