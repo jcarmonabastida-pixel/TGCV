@@ -1,5 +1,15 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-PT0-EFFICIENCY-001 — Eficiencia operativa de la fase preparatoria (2026-12-07)
+
+**Estado:** aprobada por dirección; aplicación inmediata hasta el cierre de PT0. Codex y su Prompt Inicial se reservan para la Fase 1 y sus cuatro subproyectos. No anticipar su activación.
+
+- ChatGPT ejecutará directamente las operaciones disponibles en GitHub; evaluar GitHub Actions para validaciones automatizables, dentro de las autorizaciones vigentes. WSL únicamente cuando sea necesario el entorno local; agrupar comandos en bloques significativos, preferir herramientas reutilizables y evitar scripts desechables, sustituciones frágiles y microgestión.
+- Separar granularidad de planificación y evidencia de granularidad de intervención humana. Agrupar implementación, comprobaciones y validaciones con paradas automáticas; supervisar por hitos y decisiones relevantes. Aplicar rigor proporcional al riesgo sin reducir criterios de aceptación, integridad, trazabilidad ni gates autorizados.
+- Consolidar documentación por hitos significativos; no crear nuevos paquetes o auditorías de preparación salvo necesidad justificada. Minimizar intervenciones de dirección, no meramente longitud de comandos. Resolver errores técnicos directamente cuando sea posible.
+- Aplicar desde PT0.5.6.7/6.3.2: consolidar I04, agrupar I01–I03 e integración, agrupar validaciones estáticas, sintéticas, piloto y matriz respetando gates; después evaluación, resolución autorizada y cierre. Revisar brevemente actividades restantes de PT0 para eliminar redundancias.
+- No amplía EXEC-004 ni autoriza commit/push técnico, cambios de producto, dependencias, main o publicación. Si automatizar exige ampliar alcance, solicitar autorización agrupada y explícita. No altera arquitectura ni criterios de cierre de PT0/Fase 1.
+
 ## DEC-SP4-INTEGRATED-001 — Demostrador integrado TGCV
 
 **Estado:** aprobada y confirmada por la dirección. **Fuente:** Plan maestro TGCV, páginas 110–112. Confirmación explícita en página 111: la concepción es coherente con la Home; la correspondencia entre fases VALUE y operaciones TGCV se resolverá mediante diseño funcional específico posterior. La experiencia integrada de transformación y construcción de valor constituye el alcance aprobado, no una especificación técnica definitiva. Prevalece sobre cualquier formulación anterior que proponga dos aplicaciones o derive requisitos del caso clínico.
