@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import fs from 'node:fs';
+import { createServer } from 'node:http';
 const require = createRequire(resolve(process.argv[2], 'package.json'));
 const { chromium, firefox, webkit } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
@@ -8,11 +9,17 @@ const out = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
 const results = {};
 const html = '<!doctype html><html lang="en"><head><title>Synthetic</title></head><body><main><h1>Test</h1><button></button></main></body></html>';
+const server = createServer((req,res)=>{
+  res.writeHead(req.url==='/'?200:404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+  res.end(req.url==='/'?html:'Not found');
+});
+try {
+await new Promise((ok,fail)=>{server.once('error',fail);server.listen(4322,'127.0.0.1',ok);});
 for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
-  const result = results[name] = { launch:'BLOCKED', sandbox:name==='chromium'?'BLOCKED':'NOT_APPLICABLE', dom:'BLOCKED', capture:'BLOCKED', axe:'BLOCKED', close:'BLOCKED', version:null };
+  const result = results[name] = { launch:'BLOCKED', sandbox:name==='chromium'?'BLOCKED':'NOT_APPLICABLE', dom:'BLOCKED', capture:'BLOCKED', axe:'BLOCKED', close:'BLOCKED', version:null, reason:null };
   let browser;
   try {
-    browser = await engine.launch({ headless:true, ...(name==='chromium'?{chromiumSandbox:true}:{}) });
+    browser = await engine.launch({ headless:true, ...(name==='chromium'?{chromiumSandbox:true,channel:'chromium'}:{}) });
     result.launch = 'PASS';
     result.version = browser.version();
     if (name==='chromium') {
@@ -39,7 +46,8 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     }
     const page = await browser.newPage({viewport:{width:1440,height:900}});
     try {
-      await page.goto('data:text/html;charset=utf-8,'+encodeURIComponent(html));
+      const response=await page.goto('http://127.0.0.1:4322/',{waitUntil:'domcontentloaded'});
+      if(response?.status()!==200 || page.url()!=='http://127.0.0.1:4322/') throw Error('HTTP navigation');
       if(await page.locator('h1').textContent()!=='Test' || await page.evaluate(()=>2+2)!==4) throw Error('DOM/JS');
       result.dom='PASS';
     } catch { result.dom='FAIL'; }
@@ -53,7 +61,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         result.axe=audit.violations.some(v=>v.id==='button-name')?'PASS':'FAIL';
       } catch { result.axe='FAIL'; }
     }
-  } catch { if(result.launch==='BLOCKED') result.launch='FAIL'; }
+  } catch { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason='launch_failed';} else {result.reason='session_failed';if(result.dom==='BLOCKED')result.dom='FAIL';} }
   finally {
     if(browser) {
       try { await browser.close(); result.close='PASS'; }
@@ -62,4 +70,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
   }
 }
-if(Object.values(results).some(r=>Object.entries(r).some(([k,v])=>k!=='version' && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
+ } finally {
+  if(server.listening) await new Promise((ok,fail)=>{server.close(err=>err?fail(err):ok());server.closeAllConnections();});
+}
+if(Object.values(results).some(r=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
