@@ -1,4 +1,6 @@
-# TGCV — Guía de configuración de fuentes locales
+# TGCV — Guía de recuperación excepcional de fuentes auxiliares
+
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 ## 1. Modelo de trabajo
 
