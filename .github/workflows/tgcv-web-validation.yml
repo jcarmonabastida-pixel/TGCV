@@ -119,7 +119,44 @@ jobs:
       - name: Fallback aggregate evidence
         if: always() && !cancelled()
         run: |
-          if ! node --input-type=module -e 'import fs from "node:fs"; const p=process.argv[1]; const r=JSON.parse(fs.readFileSync(p,"utf8")); const controls=r?.controls; const keys=controls&&typeof controls==="object"&&!Array.isArray(controls)?Object.keys(controls):[]; const expected=Array.from({length:10},(_,i)=>"G"+String(i+1).padStart(2,"0")); const valid=r&&typeof r==="object"&&!Array.isArray(r)&&keys.length===10&&expected.every(k=>keys.includes(k)&&["PASS","FAIL","BLOCKED"].includes(controls[k]?.status))&&Array.isArray(r.diagnostics)&&r.custody?.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(["summary.json"])&&r.counts?.PASS+r.counts?.FAIL+r.counts?.BLOCKED===10; if(!valid)process.exit(1)' "$RUNNER_TEMP/tgcv-public/summary.json" >/dev/null 2>&1; then
+          if ! node --input-type=module - "$RUNNER_TEMP/tgcv-public/summary.json" <<'VALIDATE_AGGREGATE' >/dev/null 2>&1; then
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+          const keys=(v,expected)=>obj(v)&&Object.keys(v).length===expected.length&&expected.every(k=>Object.hasOwn(v,k));
+          const status=v=>['PASS','FAIL','BLOCKED'].includes(v);
+          const nullable=(v,test)=>v===null||test(v);
+          const string=v=>typeof v==='string';
+          const safe=v=>string(v)&&/^[a-zA-Z0-9._-]{1,100}$/.test(v);
+          const sha=v=>string(v)&&/^[a-f0-9]{40}$/.test(v);
+          const uint=v=>Number.isSafeInteger(v)&&v>=0;
+          const duration=v=>uint(v)&&v<=7200;
+          const controlsExpected=Array.from({length:10},(_,i)=>'G'+String(i+1).padStart(2,'0'));
+          const browsersExpected=['chromium','firefox','webkit'];
+          const statuses=['PASS','FAIL','BLOCKED'];
+          const stepExpected=['admission','baseline','runner_info','node_setup','setup','install_browsers','browser'];
+          const versionsExpected=['node','npm','platform','arch','astro','@playwright/test','playwright','axe-core','@axe-core/playwright'];
+          const browserFields=['version','launch','dom','capture','axe','close','sandbox','reason'];
+          const schema=['workflow_sha','workflow_ref','run_id','run_attempt','request_id','candidate_branch','candidate_sha','mode','runner','versions','installations','browsers','synthetic_server','controls','counts','integrity_details','diagnostics','timings','step_outcomes','custody'];
+          const record=r=>keys(r,schema)&&
+          nullable(r.workflow_sha,sha)&&r.workflow_ref==='web/pt0-validation'&&nullable(r.run_id,v=>string(v)&&/^\\d+$/.test(v))&&nullable(r.run_attempt,v=>string(v)&&/^\\d+$/.test(v))&&
+          nullable(r.request_id,v=>v==='PT0-WEB-CI-001')&&r.candidate_branch==='strategy/tgcv-web-master'&&nullable(r.candidate_sha,sha)&&r.mode==='preflight'&&r.runner==='ubuntu-24.04'&&
+          obj(r.versions)&&Object.keys(r.versions).every(k=>versionsExpected.includes(k)&&safe(r.versions[k]))&&
+          keys(r.installations,browsersExpected)&&browsersExpected.every(k=>status(r.installations[k]))&&
+          keys(r.browsers,browsersExpected)&&browsersExpected.every(k=>{const b=r.browsers[k];return keys(b,browserFields)&&nullable(b.version,v=>string(v)&&/^[0-9.]{1,40}$/.test(v))&&['launch','dom','capture','axe','close'].every(n=>status(b[n]))&&b.sandbox===(k==='chromium'?b.sandbox:'NOT_APPLICABLE')&&(k!=='chromium'||status(b.sandbox))&&nullable(b.reason,v=>['launch_failed','session_failed','installation_unconfirmed'].includes(v));})&&
+          keys(r.synthetic_server,['status','reason'])&&status(r.synthetic_server.status)&&nullable(r.synthetic_server.reason,v=>['server_start_or_runtime_failed','server_cleanup_failed'].includes(v))&&
+          keys(r.controls,controlsExpected)&&controlsExpected.every(k=>keys(r.controls[k],['status','reason'])&&status(r.controls[k].status)&&string(r.controls[k].reason)&&r.controls[k].reason.length<=200)&&
+          keys(r.counts,statuses)&&statuses.every(s=>uint(r.counts[s])&&r.counts[s]===controlsExpected.filter(k=>r.controls[k].status===s).length)&&
+          obj(r.integrity_details)&&Object.keys(r.integrity_details).every(k=>['gitClean','newRelevantProcesses','persistentRelevantProcesses','newZombies','portsChanged'].includes(k))&&
+          (['gitClean','portsChanged'].every(k=>!Object.hasOwn(r.integrity_details,k)||typeof r.integrity_details[k]==='boolean'))&&
+          (['newRelevantProcesses','persistentRelevantProcesses','newZombies'].every(k=>!Object.hasOwn(r.integrity_details,k)||uint(r.integrity_details[k]))&&
+          Array.isArray(r.diagnostics)&&r.diagnostics.length<=100&&r.diagnostics.every(v=>string(v)&&safe(v))&&
+          keys(r.timings,['started_at_utc','setup_seconds','browser_install_seconds'])&&nullable(r.timings.started_at_utc,v=>string(v)&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(v))&&nullable(r.timings.setup_seconds,duration)&&
+          obj(r.timings.browser_install_seconds)&&Object.keys(r.timings.browser_install_seconds).every(k=>browsersExpected.includes(k)&&nullable(r.timings.browser_install_seconds[k],duration))&&
+          keys(r.step_outcomes,stepExpected)&&stepExpected.every(k=>status(r.step_outcomes[k]))&&
+          keys(r.custody,['retention_days','public_files','synthetic_captures'])&&r.custody.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(['summary.json'])&&r.custody.synthetic_captures==='not transferred pending explicit authorization';
+          if(!record(r))process.exit(1);
+          VALIDATE_AGGREGATE
             mkdir -p "$RUNNER_TEMP/tgcv-public"
             node --input-type=module <<'NODE'
           import fs from 'node:fs';
