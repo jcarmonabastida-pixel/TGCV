@@ -228,3 +228,7 @@ Unidades nuevas bajo incidents/ (5 entradas cada una; anclas SHA256SUMS):
 - instrument-correction-I04-consolidated-CX1pcHSO: 96310a3449511411e2cd113490cc646b616923c31e3e00e6efd7913d2ff31f23
 
 Acumulado registrado 25 manifiestos/338 entradas (no reverificación integral nueva). 6.3.2.1 implementación 3/3; 6.3.2 1/5; 6.3 1/7; paso 6 2/7; PT0.5.6.7 5/7; PT0.5.6 6/8; PT0.5 5/8. Siguiente: agrupar I01–I03 e integración conforme EXEC-004 y DEC-PT0-EFFICIENCY-001; validaciones posteriores con gates automáticos. No cierre técnico ni conformidad WCAG. Base local reportada dcccb49f7f6eded3ad53c9e00e77cc6f198cb351; sincronización documental segura pendiente antes de siguiente ejecución local.
+
+### DEC-PT0-CLOUD-001 — Respaldo Git remoto (2026-12-07)
+
+Backup espejo local reportado PASS por dirección: C:\Users\pedri\TGCV-backups\TGCV-20261207-040919\TGCV.git; 210 ramas, 6 etiquetas, 17142 commits alcanzables, 91617 objetos, 30 MB. git fsck --full completado sin errores reportados; diff de referencias heads/tags sin diferencias. Evidencia: salida de terminal aportada por dirección, no inspección directa del disco. Cobertura Git remoto en el instante del respaldo, anterior a esta acta; no acredita metadatos GitHub, artefactos Actions, objetos LFS externos ni cambios locales. Siguiente: preservar separadamente trabajo local no publicado y evidencias antes de transición. Codex reservado Fase 1; sin migración ni ampliación EXEC-004.
