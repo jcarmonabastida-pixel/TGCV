@@ -121,7 +121,13 @@ jobs:
             node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const controls=Object.fromEntries(Array.from({length:10},(_,i)=>['G'+String(i+1).padStart(2,'0'),{status:'BLOCKED',reason:'Primary evidence unavailable'}]));
-          fs.writeFileSync(process.env.RUNNER_TEMP+'/tgcv-public/summary.json',JSON.stringify({controls,counts:{PASS:0,FAIL:0,BLOCKED:10},diagnostics:['primary_evidence_unavailable'],run_id:process.env.GITHUB_RUN_ID,workflow_sha:process.env.GITHUB_SHA},null,2));
+          const sha=v=>/^[a-f0-9]{40}$/.test(v??'')?v:null;
+          const number=v=>/^\d+$/.test(v??'')?v:null;
+          const engines=['chromium','firefox','webkit'];
+          const blocked=Object.fromEntries(engines.map(n=>[n,'BLOCKED']));
+          const browsers=Object.fromEntries(engines.map(n=>[n,{version:null,launch:'BLOCKED',dom:'BLOCKED',capture:'BLOCKED',axe:'BLOCKED',close:'BLOCKED',sandbox:n==='chromium'?'BLOCKED':'NOT_APPLICABLE',reason:null}]));
+          const report={workflow_sha:sha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:number(process.env.GITHUB_RUN_ID),run_attempt:number(process.env.GITHUB_RUN_ATTEMPT),request_id:null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:null,mode:'preflight',runner:'ubuntu-24.04',versions:{},installations:blocked,browsers,synthetic_server:{status:'BLOCKED',reason:null},controls,counts:{PASS:0,FAIL:0,BLOCKED:10},integrity_details:{},diagnostics:['primary_evidence_unavailable'],timings:{started_at_utc:null,setup_seconds:null,browser_install_seconds:{}},step_outcomes:Object.fromEntries(['admission','baseline','runner_info','node_setup','setup','install_browsers','browser'].map(k=>[k,'BLOCKED'])),custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/tgcv-public/summary.json',JSON.stringify(report,null,2));
           NODE
             exit 1
           fi
