@@ -83,17 +83,37 @@ jobs:
         run: |
           set -eu
           result="$RUNNER_TEMP/tgcv-browser-install.tsv"
+          timings="$RUNNER_TEMP/tgcv-browser-seconds.tsv"
           : > "$result"
+          : > "$timings"
           failed=0
+          printf '%s\n' 'Shared browser dependencies: START (limit 300s)'
+          started=$(date +%s)
+          if timeout --kill-after=15s 300s ./node_modules/.bin/playwright install-deps chromium firefox webkit > "$RUNNER_TEMP/install-deps.log" 2>&1; then
+            printf 'Shared browser dependencies: PASS (%ss)\n' "$(( $(date +%s) - started ))"
+          else
+            rc=$?
+            printf 'Shared browser dependencies: FAIL (exit %s, %ss)\n' "$rc" "$(( $(date +%s) - started ))"
+            for engine in chromium firefox webkit; do
+              printf '%s\tBLOCKED\n' "$engine" >> "$result"
+            done
+            exit 1
+          fi
           for engine in chromium firefox webkit; do
+            printf '%s: START (limit 240s)\n' "$engine"
             started=$(date +%s)
-            if ./node_modules/.bin/playwright install --with-deps "$engine" > "$RUNNER_TEMP/install-$engine.log" 2>&1; then
-              printf '%s\tPASS\n' "$engine" >> "$result"
+            if timeout --kill-after=15s 240s ./node_modules/.bin/playwright install "$engine" > "$RUNNER_TEMP/install-$engine.log" 2>&1; then
+              outcome=PASS
+              rc=0
             else
-              printf '%s\tFAIL\n' "$engine" >> "$result"
+              rc=$?
+              outcome=FAIL
               failed=1
             fi
-            printf '%s\t%s\n' "$engine" "$(( $(date +%s) - started ))" >> "$RUNNER_TEMP/tgcv-browser-seconds.tsv"
+            elapsed=$(( $(date +%s) - started ))
+            printf '%s\t%s\n' "$engine" "$outcome" >> "$result"
+            printf '%s\t%s\n' "$engine" "$elapsed" >> "$timings"
+            printf '%s: %s (exit %s, %ss)\n' "$engine" "$outcome" "$rc" "$elapsed"
           done
           exit "$failed"
       - name: Browser preflight
