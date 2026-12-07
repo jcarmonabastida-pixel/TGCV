@@ -153,6 +153,8 @@ jobs:
           REQUEST_ID: ${{ steps.request.outputs.request_id }}
           RUNNER_INFO: ${{ steps.runner_info.outcome }}
           NODE_SETUP: ${{ steps.node_setup.outcome }}
+          DEPENDENCY_INVENTORY: ${{ steps.dependency_inventory.outcome }}
+          DEPENDENCY_PROVISION: ${{ steps.dependency_provision.outcome }}
           INSTALL_BROWSERS: ${{ steps.install_browsers.outcome }}
           SETUP: ${{ steps.setup.outcome }}
           BROWSER: ${{ steps.browser.outcome }}
@@ -178,12 +180,12 @@ jobs:
           const controlsExpected=Array.from({length:10},(_,i)=>'G'+String(i+1).padStart(2,'0'));
           const browsersExpected=['chromium','firefox','webkit'];
           const statuses=['PASS','FAIL','BLOCKED'];
-          const stepExpected=['admission','baseline','runner_info','node_setup','setup','install_browsers','browser'];
+          const stepExpected=['admission','baseline','runner_info','node_setup','setup','dependency_inventory','dependency_provision','install_browsers','browser'];
           const versionsExpected=['node','npm','platform','arch','astro','@playwright/test','playwright','axe-core','@axe-core/playwright'];
           const browserFields=['version','launch','dom','capture','axe','close','sandbox','reason'];
           const schema=['workflow_sha','workflow_ref','run_id','run_attempt','request_id','candidate_branch','candidate_sha','mode','runner','versions','installations','browsers','synthetic_server','controls','counts','integrity_details','diagnostics','timings','step_outcomes','custody'];
           const reasons={"G01":"External activation and interference verification required","G02":"Request and candidate baseline; human authorization checked separately","G03":"Strict installation and version checks","G04":"Per-engine installation","G05":"Chromium launch and sandbox diagnostic","G06":"Firefox and WebKit launch and close","G07":"Synthetic HTTP, DOM, JavaScript and capture","G08":"Deliberate accessibility violation","G09":"Candidate integrity and runner hygiene","G10":"Artifact upload and custody require external verification"};
-          const allowedDiagnostics=["candidate_integrity_changed","persistent_processes","new_zombies","ports_changed","integrity_snapshot_unavailable","synthetic_server_report_unavailable","g01_admission_unconfirmed","g02_request_unconfirmed","runner_validation_failed","node_setup_failed","candidate_setup_failed","browser_installation_incomplete","browser_preflight_incomplete","server_start_or_runtime_failed","server_cleanup_failed","primary_evidence_unavailable","runner_userns_enabled","runner_userns_disabled","runner_userns_unknown","runner_apparmor_userns_enabled","runner_apparmor_userns_disabled","runner_apparmor_userns_unknown"];
+          const allowedDiagnostics=["candidate_integrity_changed","persistent_processes","new_zombies","ports_changed","integrity_snapshot_unavailable","synthetic_server_report_unavailable","g01_admission_unconfirmed","g02_request_unconfirmed","runner_validation_failed","node_setup_failed","candidate_setup_failed","dependency_inventory_incomplete","dependency_provision_incomplete","browser_installation_incomplete","browser_preflight_incomplete","server_start_or_runtime_failed","server_cleanup_failed","primary_evidence_unavailable","runner_userns_enabled","runner_userns_disabled","runner_userns_unknown","runner_apparmor_userns_enabled","runner_apparmor_userns_disabled","runner_apparmor_userns_unknown"];
           const record=r=>keys(r,schema)&&
           nullable(r.workflow_sha,sha)&&r.workflow_ref==='web/pt0-validation'&&nullable(r.run_id,v=>string(v)&&/^\d+$/.test(v))&&nullable(r.run_attempt,v=>string(v)&&/^\d+$/.test(v))&&
           nullable(r.request_id,v=>v==='PT0-WEB-CI-003')&&r.candidate_branch==='strategy/tgcv-web-master'&&nullable(r.candidate_sha,sha)&&r.mode==='preflight'&&r.runner==='ubuntu-24.04'&&
@@ -221,7 +223,7 @@ jobs:
           const engines=['chromium','firefox','webkit'];
           const blocked=Object.fromEntries(engines.map(n=>[n,'BLOCKED']));
           const browsers=Object.fromEntries(engines.map(n=>[n,{version:null,launch:'BLOCKED',dom:'BLOCKED',capture:'BLOCKED',axe:'BLOCKED',close:'BLOCKED',sandbox:n==='chromium'?'BLOCKED':'NOT_APPLICABLE',reason:null}]));
-          const report={workflow_sha:sha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:number(process.env.GITHUB_RUN_ID),run_attempt:number(process.env.GITHUB_RUN_ATTEMPT),request_id:null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:null,mode:'preflight',runner:'ubuntu-24.04',versions:{},installations:blocked,browsers,synthetic_server:{status:'BLOCKED',reason:null},controls,counts:{PASS:0,FAIL:0,BLOCKED:10},integrity_details:{},diagnostics:['primary_evidence_unavailable'],timings:{started_at_utc:null,setup_seconds:null,browser_install_seconds:{}},step_outcomes:Object.fromEntries(['admission','baseline','runner_info','node_setup','setup','install_browsers','browser'].map(k=>[k,'BLOCKED'])),custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
+          const report={workflow_sha:sha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:number(process.env.GITHUB_RUN_ID),run_attempt:number(process.env.GITHUB_RUN_ATTEMPT),request_id:null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:null,mode:'preflight',runner:'ubuntu-24.04',versions:{},installations:blocked,browsers,synthetic_server:{status:'BLOCKED',reason:null},controls,counts:{PASS:0,FAIL:0,BLOCKED:10},integrity_details:{},diagnostics:['primary_evidence_unavailable'],timings:{started_at_utc:null,setup_seconds:null,browser_install_seconds:{}},step_outcomes:Object.fromEntries(['admission','baseline','runner_info','node_setup','setup','dependency_inventory','dependency_provision','install_browsers','browser'].map(k=>[k,'BLOCKED'])),custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
           fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2));
           NODE
           if validate_aggregate "$staging"; then
