@@ -14,6 +14,8 @@
     - [7.7.5 Formulario de lanzamiento manual](#775-formulario-de-lanzamiento-manual--tgcv-web-validation)
     - [7.7.6 Clasificación y custodia de evidencias](#776-clasificación-y-custodia-de-evidencias)
     - [7.7.7 Política de conservación](#777-política-de-conservación)
+    - [7.7.8 Especificación técnica aprobada](#778-especificación-técnica-aprobada)
+    - [7.7.9 Protocolo de acreditación inicial](#779-protocolo-de-acreditación-inicial)
 - [8. Hoja de ruta y dependencias](#8-hoja-de-ruta-y-dependencias)
 - [9. Arquitectura documental](#9-arquitectura-documental)
 - [10. Control y seguimiento](#10-control-y-seguimiento)
@@ -581,7 +583,50 @@ El repositorio TGCV es público. La ausencia de despliegue no garantiza privacid
 
 Conservar la trazabilidad de resultados y aceptación más allá de la expiración de artefactos temporales mediante el registro permanente autorizado. No equiparar la retención de 30 días de artefactos con una garantía de borrado de logs o copias externas. La transferencia automatizada de evidencias internas a Codex y su destino privado requieren acreditación específica.
 
-**Estado de implantación:** diseño funcional, modalidades, activación por fase, formulario objetivo, clasificación y conservación aprobados por dirección el 2026-12-07. Implementación y acreditación empírica pendientes. Concretar rama y filtros de activación PT0, configuración exacta del runner, versiones, límites de ejecución y controles efectivos de custodia antes de autorizar el YAML y su primera ejecución. No relajar controles de seguridad del navegador. La suite de accesibilidad pendiente de transferencia debe consolidarse bajo autorización antes de acreditar la cobertura completa. Esta definición no autoriza crear el workflow, lanzar CI, integrar en main ni iniciar Fase 1.
+#### 7.7.8 Especificación técnica aprobada
+
+Aprobada por dirección el 2026-12-07. Rama de validación PT0: `web/pt0-validation`. Workflow: `.github/workflows/tgcv-web-validation.yml`. Solicitud versionada: `.github/validation/tgcv-web-request.json`, con campos request_id, candidate_branch, candidate_sha (SHA exacto) y mode (una de las cuatro modalidades). El evento push se restringe a la rama de validación y a cambios en el archivo de solicitud; implementar el YAML sin solicitud desencadenante y autorizar separadamente el push de la solicitud. Verificar previamente los filtros de otros workflows para evitar interferencias. No trabajar en main.
+
+| Parámetro | Configuración |
+|---|---|
+| Runner | ubuntu-24.04 |
+| Node / npm | 22.23.5 / 10.9.9, disponibilidad pendiente de acreditación |
+| Astro / Playwright / axe-core | 7.4.14 / 1.65.2 / 4.14.1, desde lockfile |
+| Instalación | npm ci --engine-strict --strict-peer-deps --include=optional |
+| Navegadores | npx playwright install --with-deps chromium firefox webkit |
+| Límites | 30 minutos por job, un worker, cero reintentos, una ejecución simultánea |
+| Permisos | contents: read; no persistir credenciales de checkout |
+| Servidor | 127.0.0.1:4322; sin despliegue |
+
+Módulos: Authorize (solicitud, ficha aprobada, rama y SHA); Setup (checkout, entorno e instalación); Technical (npm run validate); Browser (instalación, viabilidad sintética y suites según modalidad); Integrity (integridad y limpieza); Evidence (clasificación y conservación); Summary (dictamen). Fijar acciones externas por SHA inmutable verificado. No modificar manifiesto ni lockfile, no desactivar controles de seguridad de navegador. Comprobar explícitamente el sandbox de Chromium: el valor predeterminado de Playwright no constituye acreditación. No ampliar permisos para resolver fallos. Registrar referencia del workflow y del candidato por separado. Los controles de diagnóstico y resumen se ejecutan también ante fallos, sin ocultar el estado global.
+
+| Control | preflight | technical | browser | full |
+|---|---|---|---|---|
+| Autorización, entorno, integridad, evidencias | Sí | Sí | Sí | Sí |
+| Calidad técnica integrada | No | Sí | No | Sí |
+| Instalación y viabilidad sintética de navegadores | Sí | No | Sí | Sí |
+| Build para servidor E2E y suites E2E, responsive y a11y | No | No | Sí | Sí |
+
+La primera ejecución será exclusivamente preflight, con contenido sintético publicable y sin suites completas TGCV. Los controles de privacidad se aplican antes de emitir logs y artefactos; no subir informes brutos internos. La implementación debe preservar los resultados FAIL/BLOCKED y distinguir omisiones por modalidad.
+
+#### 7.7.9 Protocolo de acreditación inicial
+
+| ID | Control |
+|---|---|
+| G01 | Activación controlada del workflow |
+| G02 | Verificación de autorización, rama y SHA |
+| G03 | Entorno e instalación reproducible |
+| G04 | Instalación de los tres navegadores |
+| G05 | Lanzamiento seguro de Chromium |
+| G06 | Lanzamiento de Firefox y WebKit |
+| G07 | Navegación, DOM, JavaScript y capturas sintéticas |
+| G08 | axe-core y detección de infracción deliberada |
+| G09 | Limpieza e integridad final |
+| G10 | Informe, trazabilidad y custodia de evidencias |
+
+Registrar PASS, FAIL o BLOCKED por control con evidencias y causa. No declarar acreditación completa ante fallos o bloqueos. Secuencia: implementar bajo autorización separada, acreditar G01–G10, consolidar suites pendientes bajo autorización, validar matriz completa y aceptar el ciclo operativo Codex–Actions.
+
+**Estado de implantación:** diseño funcional y especificación técnica aprobados por dirección el 2026-12-07; implementación y acreditación pendientes. Verificar filtros de otros workflows, disponibilidad de versiones, referencias inmutables de acciones y sandbox efectivo. Destino privado y transferencia de evidencias internas pendientes de acreditación. La suite a11y pendiente de transferencia debe consolidarse antes de acreditar cobertura completa. La aprobación del diseño no autoriza crear ramas, YAML, lanzar CI, integrar en main ni iniciar Fase 1.
 
 ## 8. Hoja de ruta y dependencias
 
