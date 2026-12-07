@@ -137,11 +137,23 @@ def main():
     missing = set()
     for package in PACKAGES:
         result = subprocess.run(
-            ["dpkg-query", "-W", "-f=${db:Status-Status}", package],
+            ["dpkg-query", "-W", "-f=${Status}", package],
             capture_output=True, text=True, timeout=2,
         )
-        if result.returncode != 0 or result.stdout != "installed":
+        # dpkg-query exit 1 denotes an unknown (not installed) package.
+        # Other failures are fatal: never turn database errors into apt requests.
+        if result.returncode == 1 and not result.stdout.strip():
             missing.add(package)
+        elif result.returncode != 0:
+            return 125
+        else:
+            fields = result.stdout.strip().split()
+            # Status has three fields: selection, error flag, current state.
+            # "install reinstreq installed" is not healthy.
+            if len(fields) != 3:
+                return 125
+            if fields[1] != "ok" or fields[2] != "installed":
+                missing.add(package)
     if sys.argv[1] == "missing":
         for package in sorted(missing):
             print(package)
