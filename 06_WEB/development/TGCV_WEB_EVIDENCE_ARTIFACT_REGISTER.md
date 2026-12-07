@@ -1,5 +1,7 @@
 # TGCV — Registro de artefactos científicos
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
@@ -44,6 +46,8 @@ Interpretar los estados sin confundir localización con verificación: localizad
 Sin entradas verificadas individualmente en este punto. Incorporar registros durante localización y comprobación; no inventar hashes ni localizadores. Las ubicaciones candidatas se detallan en Source Inventory, sección 11, y Local Sources Configuration Guide. PT0.3 acredita ubicación, no identidad, integridad o correspondencia científica. SP3 vinculará cada artefacto con la matriz y expediente; no repetir experimentos ni calcular masivamente hashes en F0.
 
 ## 4. Circuito de preparación de cada evidencia
+
+Priorizar recuperación desde referencias remotas autorizadas. Solo si no existe una fuente remota adecuada, solicitar recuperación auxiliar selectiva y registrar procedencia, integridad, destino y autorización.
 
 1. Matriz vigente: identificar evidencia y alcance científico.
 2. Manuscrito y protocolo: recuperar descripción y condiciones experimentales.
