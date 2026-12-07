@@ -1,34 +1,16 @@
 # TGCV — Guía de configuración de fuentes locales
 
-## Reconciliación operativa cloud-first — 2026-12-07
-
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; Initial Prompt y desarrollo F1 reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
-
-GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
-
-La configuración local se conserva fuera de Git como respaldo auxiliar. No montar directorios personales ni credenciales en Cloud. El traslado selectivo requiere autorización y destino adecuado.
-
-
-## Reconciliación operativa cloud-first — 2026-12-07
-
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
-
-GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
-
-La configuración local se conserva fuera de Git como respaldo auxiliar. No montar directorios personales ni credenciales en Cloud. El traslado selectivo requiere autorización y destino adecuado.
-
-
 ## 1. Modelo de trabajo
 
-GitHub conserva autoridad documental, decisiones, versiones, código y trazabilidad. TGCV-web es el único entorno activo de desarrollo web, con escritura controlada. Datasets, artefactos, repositorios históricos y prototipos locales se consultan en solo lectura. Codex CLI consulta, reconcilia, implementa y valida; GitHub recibe cambios revisados, documentación actualizada y commits verificables. No sincronizar indiscriminadamente los repositorios ni duplicar datos dentro de TGCV-web.
+GitHub conserva autoridad documental, decisiones, versiones, código y trazabilidad. Codex Cloud utiliza referencias Git y copias remotas seleccionadas y autorizadas por paquete. El equipo local conserva originales y respaldos auxiliares en solo lectura; no es requisito de ejecución. No montar directorios personales ni credenciales. Registrar procedencia, SHA256 cuando aplique, licencia, confidencialidad, destino y recuperación verificada antes de utilizar copias. Consultar Authorized Source Map, Source Inventory y Evidence Artifact Register.
 
 ## 2. Configuración de ubicaciones
 
-Las ubicaciones describen el régimen previsto, no permisos efectivos. Audit: lectura autorizada, sin escritura; Dev: escritura limitada al clon TGCV-web. Ambos perfiles mantienen red de comandos deshabilitada. Las fuentes externas permanecen excluidas hasta autorización selectiva y nueva validación de aislamiento conforme a Technical Baseline §7.3 y Codex Workflow. Consolidación supervisada, no tercer perfil permanente.
+Las ubicaciones siguientes son inventario auxiliar histórico, no rutas accesibles desde Cloud ni permisos efectivos. Auditoría remota de solo lectura y desarrollo limitado al paquete. Toda transferencia requiere autorización y comprobación de recuperación.
 
 | Ubicación relativa al perfil local | Destino | Régimen de acceso previsto |
 |---|---|---|
-| TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
+| TGCV-web/ | Respaldo auxiliar del proyecto web | Solo uso auxiliar autorizado |
 | Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
 | TGCV/ | SP2, SP3 y SP4; repositorio histórico e investigación | Solo lectura |
 | RUST/dataset/ | SP3; datasets Rust | Solo lectura |
