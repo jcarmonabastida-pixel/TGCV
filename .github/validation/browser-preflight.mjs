@@ -8,6 +8,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const out = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
 const results = {};
+let serverFailure = null;
 const html = '<!doctype html><html lang="en"><head><title>Synthetic</title></head><body><main><h1>Test</h1><button></button></main></body></html>';
 const server = createServer((req,res)=>{
   res.writeHead(req.url==='/'?200:404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
@@ -70,7 +71,13 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
   }
 }
- } finally {
-  if(server.listening) await new Promise((ok,fail)=>{server.close(err=>err?fail(err):ok());server.closeAllConnections();});
+ } catch { serverFailure='server_start_or_runtime_failed'; process.exitCode=1; }
+finally {
+  if(server.listening) {
+    try { server.closeAllConnections(); await new Promise((ok,fail)=>server.close(err=>err?fail(err):ok())); }
+    catch { serverFailure='server_cleanup_failed'; process.exitCode=1; }
+  }
+  if(serverFailure) results._server={status:'FAIL',reason:serverFailure};
+  fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
 }
-if(Object.values(results).some(r=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
+if(serverFailure || Object.entries(results).filter(([name])=>name!=='_server').length!==3 || Object.entries(results).filter(([name])=>name!=='_server').some(([,r])=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
