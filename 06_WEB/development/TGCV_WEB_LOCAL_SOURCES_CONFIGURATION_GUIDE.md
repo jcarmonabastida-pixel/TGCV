@@ -1,5 +1,14 @@
 # TGCV — Guía de recuperación excepcional de fuentes auxiliares
 
+## Índice
+
+- [1. Modelo de trabajo](#1-modelo-de-trabajo)
+- [2. Configuración de ubicaciones](#2-configuración-de-ubicaciones)
+- [3. Localización preliminar de activos](#3-localización-preliminar-de-activos)
+- [4. Activos identificados](#4-activos-identificados)
+- [5. Estructuras observadas](#5-estructuras-observadas)
+- [6. Inventario y acceso durante ejecución](#6-inventario-y-acceso-durante-ejecución)
+
 Procedimiento de recuperación selectiva de activos que no estén disponibles en fuentes remotas autorizadas.
 
 ## 1. Modelo de trabajo
