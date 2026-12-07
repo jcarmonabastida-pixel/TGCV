@@ -1,5 +1,7 @@
 # TGCV — Mapa de fuentes autorizadas
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
@@ -157,7 +159,9 @@ El demostrador TGCV será único e integrado desde el diseño. Full Chain propor
 - Registrar las discrepancias entre manuscritos y resultados materiales.
 - Mantener separados los activos científicos y los activos divulgativos.
 
-## 8. Fuentes locales autorizadas por ámbito
+## 8. Inventario auxiliar de fuentes locales por ámbito
+
+Estas ubicaciones no son fuentes accesibles automáticamente desde Cloud. Solo recuperar copias seleccionadas cuando no exista fuente remota adecuada y previa autorización.
 
 El ámbito documental autorizado no concede permisos técnicos efectivos. Las fuentes externas al clon web permanecen excluidas de los perfiles iniciales hasta autorización selectiva y nueva validación de aislamiento.
 
