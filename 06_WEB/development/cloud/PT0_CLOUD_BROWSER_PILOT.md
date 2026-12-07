@@ -25,3 +25,7 @@
 6. B06: informe consolidado, resultados por control, versiones, evidencias, restricciones y recomendación. Si falla lanzamiento, marcar controles dependientes BLOCKED, conservar diagnóstico e integridad final.
 
 Usar únicamente artefactos temporales en entorno aislado. No subir capturas ni logs. Mantener política de red y visibilidad existentes. La matriz objetivo de nueve proyectos permanece intacta; este piloto no sustituye pruebas E2E/a11y ni preview privada.
+
+## Resultado recibido — 2026-12-07
+
+[Informe persistido](PT0_CLOUD_BROWSER_PILOT_RESULT_2026-12-07.md): **2 PASS (B01, B06), 2 FAIL (B02, B05), 2 BLOCKED (B03, B04)**. Chromium 156 de sistema abortó con SIGABRT bajo `chromiumSandbox: true`; auxiliar SUID de sandbox propiedad `nobody:nogroup` y sesión con `NoNewPrivs: 1` y `Seccomp: 2`. No se evaluaron navegación, capturas ni axe-core. Git íntegro, pero dos nuevos zombis adoptados por PID 1; V06 histórico de Pagefind sigue abierto. Resultado aportado por dirección, sin inspección independiente de logs de Cloud. No repetir idéntico piloto ni relajar seguridad. Alternativas a estudiar bajo autorización futura: imagen/entorno gestionado con sandbox o ejecución reproducible de navegadores en GitHub Actions. Ninguna alternativa se ejecutó ni se autorizó por este registro. Aceptación formal del piloto y PT0 global pendientes.
