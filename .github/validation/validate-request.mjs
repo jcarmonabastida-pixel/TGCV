@@ -1,14 +1,37 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-const request = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const requestPath = '.github/validation/tgcv-web-request.json';
+const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+if (process.env.GITHUB_EVENT_NAME !== 'push' ||
+    process.env.GITHUB_REF !== 'refs/heads/web/pt0-validation' ||
+    event.created || event.deleted || event.forced ||
+    event.after !== process.env.GITHUB_SHA ||
+    process.env.GITHUB_RUN_ATTEMPT !== '1' ||
+    !/^[a-f0-9]{40}$/.test(event.before ?? '')) {
+  throw Error('G01: invalid activation');
+}
+if (git('rev-parse', 'HEAD') !== event.after ||
+    git('rev-parse', 'HEAD^') !== event.before ||
+    git('diff', '--name-status', event.before, event.after) !== 'A\t' + requestPath) {
+  throw Error('G01: expected one commit adding only the request');
+}
+const request = JSON.parse(fs.readFileSync(requestPath, 'utf8'));
 const { request_id, candidate_branch, candidate_sha, mode } = request;
 if (Object.keys(request).sort().join(',') !== 'candidate_branch,candidate_sha,mode,request_id' ||
-    !/^PT0-WEB-CI-[0-9]+$/.test(request_id) ||
+    typeof request_id !== 'string' || request_id !== 'PT0-WEB-CI-001' ||
     candidate_branch !== 'strategy/tgcv-web-master' ||
-    !/^[a-f0-9]{40}$/.test(candidate_sha) ||
-    !['preflight','technical','browser','full'].includes(mode)) throw Error('Invalid request');
-if (process.env.GITHUB_EVENT_NAME !== 'push' || process.env.GITHUB_REF !== 'refs/heads/web/pt0-validation') throw Error('Invalid trigger');
-const remote = execFileSync('git',['ls-remote','--exit-code','https://github.com/jcarmonabastida-pixel/TGCV.git','refs/heads/'+candidate_branch],{encoding:'utf8'}).trim().split(/\s+/)[0];
-if (remote !== candidate_sha) throw Error('Candidate ref mismatch');
-if (mode !== 'preflight') throw Error('PT0 execution gate: only preflight authorized');
-fs.appendFileSync(process.env.GITHUB_OUTPUT, 'sha='+candidate_sha+'\nmode='+mode+'\nrequest_id='+request_id+'\n');
+    typeof candidate_sha !== 'string' || !/^[a-f0-9]{40}$/.test(candidate_sha) ||
+    mode !== 'preflight') {
+  throw Error('G02: invalid request or scope');
+}
+const remote = git('ls-remote', '--exit-code',
+  'https://github.com/jcarmonabastida-pixel/TGCV.git', 'refs/heads/' + candidate_branch);
+if (remote !== candidate_sha + '\trefs/heads/' + candidate_branch) {
+  throw Error('G02: candidate ref mismatch');
+}
+// The versioned request is not proof of human authorization.
+// The approved execution record must be verified before the triggering commit.
+fs.appendFileSync(process.env.GITHUB_OUTPUT,
+  'sha=' + candidate_sha + '\nmode=' + mode + '\nrequest_id=' + request_id + '\n');
