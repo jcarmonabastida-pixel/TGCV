@@ -626,7 +626,29 @@ La primera ejecución será exclusivamente preflight, con contenido sintético p
 
 Registrar PASS, FAIL o BLOCKED por control con evidencias y causa. No declarar acreditación completa ante fallos o bloqueos. Secuencia: implementar bajo autorización separada, acreditar G01–G10, consolidar suites pendientes bajo autorización, validar matriz completa y aceptar el ciclo operativo Codex–Actions.
 
-**Estado de implantación:** diseño funcional y especificación técnica aprobados por dirección el 2026-12-07; implementación y acreditación pendientes. Verificar filtros de otros workflows, disponibilidad de versiones, referencias inmutables de acciones y sandbox efectivo. Destino privado y transferencia de evidencias internas pendientes de acreditación. La suite a11y pendiente de transferencia debe consolidarse antes de acreditar cobertura completa. La aprobación del diseño no autoriza crear ramas, YAML, lanzar CI, integrar en main ni iniciar Fase 1.
+#### 7.7.10 Componentes técnicos y control de implantación
+
+Dirección autorizó el 2026-12-07 la creación de la rama y los cuatro archivos técnicos, sin solicitud desencadenante ni ejecución. Base: `24dc5c884e3a694ea657cbbd5664855b9ca6e847`; revisión documental de filtros de activación 50/50 sin coincidencias identificadas para la rama y ruta propuestas.
+
+| Acción externa | Versión | SHA inmutable |
+|---|---|---|
+| actions/checkout | v7.0.1 | 3d3c42e5aac5ba805825da76410c181273ba90b1 |
+| actions/setup-node | v7.2.0 | 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce |
+| actions/upload-artifact | v7.0.2 | cf430e030ddbb5b0abf93d22962f4752f3646cd9 |
+
+Referencias y action.yml recuperados de los repositorios oficiales; runtime interno Node 24, independiente del Node del proyecto. Compatibilidad efectiva pendiente.
+
+| Ruta | Responsabilidad |
+|---|---|
+| .github/workflows/tgcv-web-validation.yml | Orquestación |
+| .github/validation/validate-request.mjs | Admisión de solicitud y referencia |
+| .github/validation/browser-preflight.mjs | Pruebas sintéticas |
+| .github/validation/collect-evidence.mjs | Integridad y resumen |
+| .github/validation/tgcv-web-request.json | Solicitud autorizada; no crear hasta autorización de ejecución |
+
+Los controles se recuperan de la referencia del workflow, separada del candidato. Implementación inicial persistida en web/pt0-validation, commit `fe7c41ded6e1d84b464683983f245b207517440a`, cuatro archivos releídos íntegramente. La implementación actual es un candidato parcial de preflight: bloquea las otras modalidades y no implementa aún todos los controles G01–G10, incluyendo desglose por control, acreditación efectiva del sandbox, inventario de procesos y versiones, y custodia de capturas sintéticas. La revisión estática automatizada y las correcciones necesarias quedan pendientes antes de solicitar autorización de ejecución. No confundir esta etapa con implementación completa del workflow modular ni con acreditación. No crear solicitud, lanzar CI ni integrar en main.
+
+**Estado de implantación:** diseño aprobado; candidato inicial preflight persistido, revisión y terminación pendientes. Mantener el contrato de cuatro modalidades y la activación manual desde Fase 1 como objetivo aprobado.
 
 ## 8. Hoja de ruta y dependencias
 
