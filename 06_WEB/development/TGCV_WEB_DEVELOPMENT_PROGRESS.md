@@ -9,7 +9,7 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
-**Reconciliación documental CI (2026-12-07):** 14 documentos examinados respecto a implicaciones del workflow; 13 actualizados y releídos, guía de fuentes auxiliares sin cambios necesarios para este alcance. Siguiente: verificación transversal de coherencia y revisión estática integral; no sustituye auditoría PT0.7. Sin autorización de ejecución.
+**Reconciliación documental CI (2026-12-07):** 14 documentos examinados respecto a implicaciones del workflow; 13 actualizados y releídos, guía de fuentes auxiliares sin cambios necesarios para este alcance. Contraste focal posterior de ocho maestros: reconciliadas referencias históricas de implementación CI y estado Cloud/preview en Master Plan y Technical Baseline. Siguiente: revisión estática integral del candidato; no sustituye auditoría PT0.7 ni acredita controles. Sin autorización de ejecución.
 
 **Implementación inicial CI:** candidato G01–G10 persistido en `web/pt0-validation` hasta `1af6d9bb395d9931e5315640b3a0b2ff119969db`. 10/10 controles con implementación inicial, 0/10 acreditados. Siguiente: revisión estática integral y corrección de deficiencias conforme a Master Plan §7.7.9–10; reconciliar documentos en cada avance y verificar relectura remota. No solicitud desencadenante ni ejecución autorizadas. PT0 abierto; F1 no autorizada.
 
