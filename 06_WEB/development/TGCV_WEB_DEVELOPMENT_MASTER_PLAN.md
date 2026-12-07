@@ -1,8 +1,8 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
-## Reconciliación operativa cloud-first — 2026-12-07
+## Modelo operativo y ámbito de aplicación
 
-DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 ### Modelo operativo integrado — el paquete autorizado como unidad de trabajo
 
@@ -391,39 +391,15 @@ Priorizar integración y reutilización frente a reconstrucción. Consultar [Sou
 
 ## 7. Dirección y ejecución
 
-GitHub es autoridad documental y destino de consolidación. TGCV-web es el único entorno activo de desarrollo web, con escritura controlada y metadatos Git propios. TGCV conserva investigación y libro; ambos comparten un único remoto GitHub, no metadatos locales. La migración desde el worktree está completada (§7.3); conservar el respaldo TGCV-web-worktree-backup hasta autorización expresa de retirada. La habilitación selectiva de fuentes externas sigue pendiente. Los procedimientos técnicos reproducibles están en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md); configurar rutas personales fuera del control de versiones según [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md).
+### 7.1 Entorno y fuentes
 
-### 7.1 Entorno y fuentes locales
+Codex Cloud ejecuta en el checkout autorizado de GitHub, proyecto web/. El equipo local es auxiliar y respaldo; no constituye dependencia de los cuatro subproyectos. Seleccionar fuentes por paquete conforme a Authorized Source Map, Source Inventory y Local Sources Configuration Guide. Verificar identidad, permisos, integridad y destino antes de transferir copias. No montar directorios personales ni credenciales.
 
-```text
-Windows — navegador y revisión visual
-  WSL2 Ubuntu 24.04 — Codex CLI, Git, Node/npm, Astro/Starlight y pruebas
-    TGCV-web — único entorno activo, escritura controlada
-    Fuentes locales autorizadas — consulta selectiva, solo lectura
-    GitHub — autoridad documental y consolidación verificada
-```
+### 7.2 Seguridad y capacidades
 
-PT0.3 delimita ubicaciones y autoridad; SP3 realiza el inventario material dirigido por la matriz, sin calcular hashes masivamente ni descomprimir paquetes indiscriminadamente durante preparación. No conceder acceso al perfil personal completo. Las copias históricas y distribuciones locales no sustituyen fuentes canónicas: contrastar referencias Git, contratos, pruebas, procedencia e integridad antes de reutilizar. Stratus es una referencia técnica opcional para herramientas de calidad, no una plantilla sustitutiva ni fuente de diseño, licencias o contribución de TGCV. No importar automáticamente sus dependencias. Consultar Local Sources Configuration Guide para ubicaciones y política de acceso; su identificación no concede permisos efectivos. AGENTS.md establece reglas de comportamiento, no aislamiento técnico: verificar permisos reales conforme a Technical Baseline antes de autorizar acceso.
+Auditoría de solo lectura y desarrollo limitado al paquete, con aislamiento efectivo, mínimo privilegio, red restringida, visibilidad Solo yo, SSH deshabilitado y credenciales gestionadas sin exposición. No equiparar instrucciones AGENTS con aislamiento efectivo. El repositorio es público: escritura remota y publicación requieren autorizaciones independientes. Technical Baseline define las comprobaciones; Acceptance Criteria define la aceptación.
 
-### 7.2 Seguridad y perfiles de ejecución
-
-El repositorio remoto TGCV es público y la cuenta humana comprobada dispone de permisos ADMIN. Separar autorización de desarrollo, autorización de escritura remota y autorización de despliegue: subir contenido a una rama pública puede hacerlo accesible aun sin desplegar la web. No trasladar credenciales administrativas al agente.
-
-| Control | tgcv-audit | tgcv-dev |
-|---|---|---|
-| Lectura del proyecto | Permitida | Permitida |
-| Escritura del proyecto | Denegada | Controlada |
-| Fuentes históricas | Inicialmente fuera del aislamiento autorizado; habilitación selectiva de lectura posterior | Igual |
-| Escritura histórica | Denegada | Denegada |
-| Red de comandos | Deshabilitada | Deshabilitada |
-| Búsqueda web | Deshabilitada | Deshabilitada |
-| Política de aprobación | never | on-request (interactiva; no asumir ampliaciones en exec) |
-| Credenciales SSH y gh | Denegadas | Denegadas |
-| Acceso ilimitado y publicación | No autorizados | No autorizados |
-
-Consolidación Git supervisada separadamente. No utilizar danger-full-access, aprobación automática ni --add-dir para fuentes históricas, pues añade escritura. Configuraciones locales fuera de Git, permisos 600 y comprobación estricta. Verificar lectura, escritura, visibilidad externa, red y ejecución real del agente antes de utilizar perfiles; repetir comprobaciones al ampliar fuentes. La conexión del propio agente a OpenAI es distinta de la red de comandos aislados. Las once comprobaciones directas del sandbox fueron satisfactorias, incluida la conexión concreta a GitHub bloqueada en ambos perfiles; no constituyen una prueba exhaustiva de aislamiento de red. La primera sesión audit reveló la dependencia Git externa del worktree, no un fallo de autenticación. La migración a clon completo independiente preserva historial y referencias remotas, evita ampliar permisos a metadatos compartidos y conserva la ubicación del proyecto. No intervenir en otros worktrees ni registros prunable. Consultar Technical Baseline §7.3 para configuración, pruebas y migración completas.
-
-### 7.3 Línea base operativa validada
+### 7.3 Evidencia histórica de preparación local (respaldo auxiliar)
 
 La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verificación de sincronización remota, clon completo provisional, comprobación de equivalencia, sustitución controlada, restauración de dependencias y validación Astro, y validación final de Codex. Los únicos directorios ignorados eran web/.astro, web/dist y web/node_modules, regenerables. Detener Astro antes de git worktree move. Ante Permission denied, detener la secuencia, liberar posibles procesos con el directorio abierto y verificar el estado antes de reintentar; no usar sudo, fuerza ni eliminación. Colocar el clon sin sobrescribir destinos. Conservar respaldo hasta autorización expresa de retirada.
 
@@ -442,15 +418,18 @@ La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verif
 
 PT0.5.3 cerrado. Codex utiliza Bubblewrap integrado; no instalar otro por la mera advertencia. En exec no interactivo se rechazan solicitudes de aprobación: revisar excepciones mediante sesión interactiva humana, sin alterar políticas ni activar revisión automática. No confundir validación exec con prueba independiente de todas las capacidades interactivas.
 
+
 ### 7.4 Responsabilidades y autonomía
 
-Codex dispone de autonomía técnica dentro de cada paquete autorizado, pero no puede modificar unilateralmente decisiones conceptuales, científicas, editoriales o arquitectónicas aprobadas. La dirección del proyecto aprueba decisiones y acepta resultados. ChatGPT prepara arquitectura, planificación, contenidos, instrucciones, revisión y coordinación. Codex analiza el repositorio, implementa, refactoriza y ejecuta pruebas técnicas dentro de paquetes autorizados. WSL proporciona el entorno local de desarrollo, compilación y revisión visual. GitHub es la fuente de verdad para documentación, código y trazabilidad; GitHub Actions proporciona verificación automatizada e integración continua.
+1. ChatGPT prepara la ficha del paquete, fuentes Git, dependencias, alcance, exclusiones, entregables y controles.
+2. Dirección autoriza expresamente el paquete y sus límites.
+3. GitHub fija la base consolidada y la rama autorizada; comprobar checkout y preservar cambios, nunca trabajar en main.
+4. Codex Cloud ejecuta, prueba y corrige dentro del alcance; detiene cualquier ampliación no autorizada.
+5. GitHub Actions valida independientemente la referencia candidata cuando esté autorizado; conserva evidencias reproducibles.
+6. ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos aplicables, con preview privada verificada cuando proceda; dirección acepta expresamente.
+7. Consolidar en GitHub bajo autorización independiente, verificar contenido y referencia remotos, actualizar maestros y cerrar el paquete. Publicación requiere autorización separada.
 
-La rama de integración es `strategy/tgcv-web-master`. No trabajar sobre `main` sin decisión expresa. Las ramas propuestas `web/sp1-navigation`, `web/sp2-starlight-content`, `web/sp3-scientific-evidence` y `web/sp4-interactive-experiences` representan líneas de trabajo, no ramas que deban crearse anticipadamente. Crear ramas limpias de alcance reducido desde el último estado consolidado cuando corresponda iniciar cada paquete; evitar divergencias prolongadas. Cada paquete sigue el ciclo de sincronización, especificación, rama de trabajo, implementación, validación técnica, validación visual en escritorio y móvil, iteración, consolidación autorizada y cierre documental con verificación remota.
-
-El procedimiento común de ejecución, ramas y consolidación se define en [TGCV_WEB_CODEX_WORKFLOW.md](TGCV_WEB_CODEX_WORKFLOW.md). La incorporación inicial de Codex se rige por [TGCV_WEB_CODEX_INITIAL_PROMPT.md](TGCV_WEB_CODEX_INITIAL_PROMPT.md).
-
-La autonomía comprende lectura de fuentes autorizadas, análisis, implementación, refactorización que preserve comportamiento, pruebas técnicas y corrección de defectos dentro del alcance. Requieren autorización los cambios de diseño aprobado, cualquier nueva dependencia o actualización, ampliación de alcance, cambios científicos, ejecución de experimentos y publicación. La autorización de un paquete no equivale a autorización de commit, push, fusión o publicación. Aplicar los controles efectivos de perfiles y consolidación del Codex Workflow.
+La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependencias o alcance sin autorización. Consultar Codex Workflow para el procedimiento y Work Packages para las dependencias y fichas. La rama de integración es strategy/tgcv-web-master; crear ramas de alcance reducido únicamente cuando estén autorizadas.
 
 ## 8. Hoja de ruta y dependencias
 
