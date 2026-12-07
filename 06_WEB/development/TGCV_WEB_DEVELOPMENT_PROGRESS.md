@@ -9,6 +9,8 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
+**Implementación inicial CI:** rama web/pt0-validation creada desde 24dc5c88; cuatro archivos técnicos persistidos y releídos, HEAD de implementación fe7c41de. Candidato parcial preflight, otras modalidades bloqueadas; revisión estática automatizada y completar controles G01–G10 pendientes. No se creó solicitud ni se autorizó ejecución. Véase Master Plan §7.7.10.
+
 **Workflow TGCV Web Validation:** diseño y especificación técnica aprobados (Master Plan §7.7.1–9). PT0: push controlado en web/pt0-validation mediante solicitud versionada; F1: Run workflow tras integración autorizada. Próximo paso: preparar implementación y verificar filtros, referencias de acciones y controles de seguridad; primera ejecución preflight G01–G10 bajo autorización separada. No se autoriza aún crear rama/YAML ni ejecutar CI. PT0 sigue abierto.
 
 **Cierre del piloto Chromium aprobado por dirección:** diagnóstico no satisfactorio, 2 PASS/2 FAIL/2 BLOCKED conservados. Estudiar en lectura GitHub Actions como vía prioritaria de pruebas de navegador y entorno gestionado compatible con Codex como alternativa complementaria. Matriz de nueve proyectos y seguridad intactas. Sin autorización de cambios técnicos, instalaciones, CI ni F1; B05/V06 pendientes de tratamiento, PT0 abierto. Véase [ficha del piloto](cloud/PT0_CLOUD_BROWSER_PILOT.md).
