@@ -8,6 +8,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const out = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
 const results = {};
+const installed = new Set(fs.readFileSync(process.argv[4], 'utf8').split('\n').filter(line=>/^(chromium|firefox|webkit)\tPASS$/.test(line)).map(line=>line.split('\t')[0]));
 let serverFailure = null;
 const html = '<!doctype html><html lang="en"><head><title>Synthetic</title></head><body><main><h1>Test</h1><button></button></main></body></html>';
 const server = createServer((req,res)=>{
@@ -18,6 +19,7 @@ try {
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(4322,'127.0.0.1',ok);});
 for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   const result = results[name] = { launch:'BLOCKED', sandbox:name==='chromium'?'BLOCKED':'NOT_APPLICABLE', dom:'BLOCKED', capture:'BLOCKED', axe:'BLOCKED', close:'BLOCKED', version:null, reason:null };
+  if(!installed.has(name)) { result.reason='installation_unconfirmed'; continue; }
   let browser;
   try {
     browser = await engine.launch({ headless:true, ...(name==='chromium'?{chromiumSandbox:true,channel:'chromium'}:{}) });
