@@ -1,5 +1,7 @@
 # TGCV — Paquetes de trabajo
 
+El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 ## Modelo operativo y ámbito de aplicación
 
 El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
@@ -264,6 +266,8 @@ Procedimiento: revisar AGENTS existente; redactar los dos textos completos segú
 
 ## PT0.5 — Entorno de ejecución, comandos y controles técnicos
 
+PT0.5.1–PT0.5.4 describen la preparación histórica ya ejecutada en local. Sus fichas y comandos se conservan como actas y referencia excepcional, no como tareas pendientes ni prerrequisitos locales. Los controles pendientes se ejecutan en Cloud previa autorización, manteniendo criterios y evidencias. El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
+
 | Identificador | Actividad |
 |---|---|
 | PT0.5.1 | Verificación del entorno local |
@@ -286,7 +290,7 @@ Avanzar por orden, sin instalar herramientas innecesarias ni modificar Astro ant
 | Alcance autorizado | Inspección local de solo lectura |
 | Exclusiones | Instalaciones, actualizaciones, cambios Git y experimentos |
 | Fuentes | WSL, entorno NVM, repositorio web, scripts y dependencias |
-| Dependencias | PT0.1 y entorno local disponible |
+| Dependencias históricas | PT0.1 y entorno local disponible durante la preparación original; no requisito vigente |
 | Entregables | Inventario de versiones, scripts y carencias |
 | Validación | Bloque completo de [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) §7.1 |
 | Aceptación | Versiones y compatibilidad identificadas, carencias registradas y árbol limpio |
