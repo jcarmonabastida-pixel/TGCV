@@ -2,7 +2,7 @@
 
 ## Estado vigente de validación funcional — 2026-12-07
 
-PT0.5.6.7 — Paso 3 CERRADO documentalmente (2026-12-07): aprobación expresa, seis maestros escritos y releídos íntegramente 6/6; pasos 1–3 cerrados, PT0.5.6.7 3/7 (42,9 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Referencia de consolidación 5fa791e27e6e4e894a5960f5150ac5327875228d. Siguiente paso 4, pendiente autorización técnica y preflight/sincronización local. No implementación, ejecución, instalación, commit técnico, merge a main ni publicación; no conformidad WCAG ni aceptación visual.
+PT0.5.6.7 — Paso 4: implementación autorizada y auditada (2026-12-07), 4.7.2 cerrado, 4.7.3 consolidación documental en curso; pendiente 4.7.4 verificación y cierre. Paso 4 6/7; 4.7 2/4; PT0.5.6.7 3/7 (42,9 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Base local y remota comprobada antes de consolidar: 1a75c578ce798894cd099b0b872e40782d7f5e5e. Dos suites nuevas sin commit, validación estática PASS, descubrimiento 467/467, siete manifiestos 38/38 según salidas locales de dirección. Paso 5 requiere autorización expresa y preflight/sincronización preservando las dos altas. Sin ejecución de pruebas de accesibilidad, instalación, commit técnico, merge a main, publicación, conformidad WCAG ni aceptación visual.
 
 Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
 
@@ -116,3 +116,21 @@ Procedimiento E01 preflight, E02 catálogo efectivo, E03 aislamiento/descubrimie
 ### PT0.5.6.7 — Cierre de persistencia documental
 
 PT0.5.6.7 — Paso 3 CERRADO documentalmente (2026-12-07): aprobación expresa, seis maestros escritos y releídos íntegramente 6/6; pasos 1–3 cerrados, PT0.5.6.7 3/7 (42,9 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Referencia de consolidación 5fa791e27e6e4e894a5960f5150ac5327875228d. Siguiente paso 4, pendiente autorización técnica y preflight/sincronización local. No implementación, ejecución, instalación, commit técnico, merge a main ni publicación; no conformidad WCAG ni aceptación visual.
+
+### PT0.5.6.7 — Implementación auditada y consolidación 4.7.3 (2026-12-07)
+
+PT0.5.6.7 — Paso 4: implementación autorizada y auditada (2026-12-07), 4.7.2 cerrado, 4.7.3 consolidación documental en curso; pendiente 4.7.4 verificación y cierre. Paso 4 6/7; 4.7 2/4; PT0.5.6.7 3/7 (42,9 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Base local y remota comprobada antes de consolidar: 1a75c578ce798894cd099b0b872e40782d7f5e5e. Dos suites nuevas sin commit, validación estática PASS, descubrimiento 467/467, siete manifiestos 38/38 según salidas locales de dirección. Paso 5 requiere autorización expresa y preflight/sincronización preservando las dos altas. Sin ejecución de pruebas de accesibilidad, instalación, commit técnico, merge a main, publicación, conformidad WCAG ni aceptación visual.
+
+Raíz externa /home/pedri/TGCV-evidence/PT0.5.6.7. Evidencias técnicas locales comunicadas por dirección, no acceso directo a bytes. Manifiestos SHA256SUMS (ruta relativa | entradas | SHA256):
+
+| Ruta | Entradas | SHA256 |
+| --- | ---: | --- |
+| rule-catalog/catalog-uhOyggAG | 6 | 03e19ab7aaf71f8d8298ec8cc66499672fb68724b4ebc216a77b679a74dee684 |
+| discovery/discovery-GUjTvRWe | 3 | d53659f2fd531933fcc2ae5153f6437bdc41b1f3d2765bf0d871ecd8061cc001 |
+| discovery/isolation-j3WilWlV | 7 | 2923bd6b79d4b96baafcf0c8b87e2daaaa237ae74b2dc31aadd48f980efe635c |
+| final-audit/implementation-gWDiuprC | 3 | 280bffd2aaeb6388eeb84483f95df2e360ebc7c904f39cdc2f9c2abac0ea1a11 |
+| incidents/methodological-review-rDUxfheq | 6 | 5ea33cb4eb00cca5c8471a8d1652ba2ab4d0f7eaa6756618bb6c4adb40ee77e3 |
+| discovery/revalidation-fJ3REsUx | 9 | 1f229876591a5123f6881016635035e775c31753b93d0213d0fc85819b850570 |
+| final-audit/revised-implementation-2rZHY6Mo | 4 | 78702dbad571146d82e9049d30a2e46fa67e0923dd3b8f6111e6772b5b42b8bf |
+
+Auditoría U04 verificó conjuntamente seis anclajes y 34 entradas; U08 añadió cuatro entradas verificadas. Acta vigente revised-implementation-audit.json, log, source-SHA256SUMS y manifest-audit.json. Total 7 manifiestos/38 entradas. Auditoría original histórica, no sobrescribir. No evidencia de ejecución de matriz.
