@@ -87,12 +87,18 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         } else {
           const audit=await new AxeBuilder({page}).analyze();
           const targets=audit.violations.filter(v=>v.id==='button-name').flatMap(v=>v.nodes.map(n=>n.target));
-        const matched=await button.evaluate((element, groups)=>groups.some(group=>Array.isArray(group)&&group.some(selector=>{
-          if(typeof selector!=='string') return false;
-          try { return Array.from(element.ownerDocument.querySelectorAll(selector)).includes(element); }
-          catch { return false; }
-        })),targets);
-        result.axe=matched?'PASS':'FAIL';
+          const matched=await button.evaluate((element, groups)=>groups.some(group=>{
+            // A plain, single CSS selector is the only supported target form for this fixture.
+            // Multi-segment paths may refer to other frames/shadow roots and are not equivalent.
+            if(!Array.isArray(group)||group.length!==1||typeof group[0]!=='string') return false;
+            const selector=group[0].trim();
+            if(!selector) return false;
+            try {
+              const matches=element.ownerDocument.querySelectorAll(selector);
+              return matches.length===1 && matches[0]===element;
+            } catch { return false; }
+          }),targets);
+          result.axe=matched?'PASS':'FAIL';
           if(result.axe==='FAIL') result.reason='axe_violation_missing';
         }
       } catch { result.axe='FAIL'; result.reason='axe_execution_failed'; }
