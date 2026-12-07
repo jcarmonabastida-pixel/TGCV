@@ -1,5 +1,16 @@
 # TGCV — Línea base técnica y visual
 
+## Reconciliación operativa cloud-first — 2026-12-07
+
+DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
+
+Entorno TGCV guardado según confirmación de dirección; configuración reportada por Codex, no validada independientemente: checkout /workspace/TGCV/web, referencia inspeccionada f895fb96157bc099631be00e564d44fd72e9baef; selector aún mostraba main, habilidad de inicio configurada, script de instalación pendiente. Seleccionar strategy/tgcv-web-master antes de operar, verificar estado/upstream/divergencia, preservar cambios; no resetear ni crear worktree salvo petición expresa. Node 22.23.5, npm 10.9.9, lockfile vigente, npm ci --engine-strict --strict-peer-deps --include=optional y npm run validate tras autorización; comprobar Chromium, Firefox, WebKit y bibliotecas compatibles, E2E puerto 4322, preview privada a verificar. No instalar nuevas dependencias ni cambiar versiones del proyecto. Suite web/tests/a11y ausente en revisión inspeccionada: trasladar de forma segura antes de acreditar accesibilidad. No dejar procesos activos en PT0.
+
+Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
+
+Los resultados locales anteriores son evidencia histórica válida, no acreditan equivalencia remota. Verificar instalación, descubrimiento, ejecución, aislamiento, servidor, evidencias y preview antes de aceptación.
+
+
 ## Estado vigente de validación funcional — 2026-12-07
 
 PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
