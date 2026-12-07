@@ -2,7 +2,7 @@
 
 ## Current cloud-first operating rules for TGCV Web — DEC-PT0-CLOUD-001
 
-These rules supersede earlier mandatory local execution, CLI profile and local network prescriptions for web work only. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are optional auxiliary resources. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
+These rules supersede earlier mandatory local execution, CLI profile and local network prescriptions for web work only. Historical controls remain evidence, not proof of cloud equivalence. WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. During PT0 only explicitly authorized environment preparation is permitted; the Initial Prompt and Phase 1 development remain gated. Never expand EXEC-004.
 
 Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud implements and validates within scope; GitHub Actions provides authorized independent validation; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
 
@@ -50,9 +50,9 @@ Maintain one Astro project.
 
 Do not replace the existing project with a new template.
 
-### Authorized local sources
+### Exceptional auxiliary sources
 
-The following is the target authorization matrix, not a grant of effective filesystem permissions. Use the local source configuration guide and authorized source map to locate specific assets; never synchronize entire historical repositories indiscriminately.
+The following is an auxiliary recovery inventory, not a Cloud access grant or ordinary execution prerequisite. Use the local source configuration guide and authorized source map to locate specific assets; never synchronize entire historical repositories indiscriminately.
 
 | Relative location | Audit | Development | Purpose |
 |---|---|---|---|
@@ -303,7 +303,7 @@ Avoid introducing unnecessary frameworks or duplicated utilities.
 
 Use npm as the package manager and npm ci for reproducible installations. Keep package-lock.json under version control. Preserve existing dependencies unless a technical justification supports a change. Obtain prior authorization for every new dependency and version update, including Astro and Starlight. Respect npm's optional dependency resolution. Use npm audit for security assessment; do not apply automatic fixes without authorization. Never manually modify node_modules. Limit global dependencies to environment tools. Maintain the validated Node and npm baseline.
 
-Codex may inspect dependencies, analyze incompatibilities, perform authorized reproducible installations and propose improvements. Do not independently run npm update, npm audit fix, npm audit fix --force, npm prune, install new dependencies or change dependency versions. Local development authorization does not grant network access. Retain the seven optional WASM-related packages documented in Technical Baseline 7.4.2; do not remove them solely because npm reports extraneous. Preserve the lockfile. The exact cause of the classification remains unproven.
+Codex may inspect dependencies, analyze incompatibilities, perform authorized reproducible installations and propose improvements. Do not independently run npm update, npm audit fix, npm audit fix --force, npm prune, install new dependencies or change dependency versions. Package authorization does not grant additional network access. Retain the seven optional WASM-related packages documented in Technical Baseline 7.4.2; do not remove them solely because npm reports extraneous. Preserve the lockfile. The exact cause of the classification remains unproven.
 
 Preserve deterministic behavior where required by demonstrator contracts.
 
@@ -311,11 +311,11 @@ Keep implementation, configuration and content appropriately separated.
 
 ### Codex security profiles
 
-Use tgcv-audit for read-only inspection and initial diagnosis; approval_policy is never. Use tgcv-dev only for authorized local implementation; approval_policy is on-request, with writes limited to the web project. Both profiles disable web_search and command network access, allow minimal system and NVM reads, and deny SSH and GitHub CLI configuration access. Maintain $HOME/.codex/tgcv-audit.config.toml and $HOME/.codex/tgcv-dev.config.toml outside Git with mode 600. Consult Technical Baseline section 7.3 for complete TOML and validation procedures. Verify effective restrictions, including real Codex sessions, before use. Do not expand permissions automatically. Launch from the project root using the verified profile: `codex --strict-config --profile tgcv-audit` for audit or `codex --strict-config --profile tgcv-dev` for development; both profiles have passed non-interactive real-session tests; interactive audit interface launch was reported by the user (source p. 85), without task execution evidenced; interactive development launch and effective interactive task execution remain to be verified separately before operational use. Non-interactive codex exec rejects approval requests. Use interactive TUI for human review of exceptional requests; do not switch to automatic review or change approval_policy to bypass rejection. Preserve the registered backup until explicitly authorized to remove it. Use supervised Git consolidation separately. Do not grant external source access until authorized and tested.
+Use verified Cloud read-only audit and package-scoped development capabilities. Verify effective restrictions before execution; do not expand permissions automatically. Local CLI profiles and TOML are historical recovery references only, usable solely when strictly necessary and explicitly authorized. Preserve registered backups and supervise Git consolidation separately.
 
 ## 13. Development server
 
-Use the existing Astro project and keep the development server bound to localhost. Use npm run dev for foreground development. The native Astro background launcher reproducibly times out in the tested WSL environment; do not modify Astro internals, dependencies or timeout to work around it. The validated alternative uses ASTRO_DEV_BACKGROUND=1 with nohup, the installed Astro entry point and .astro/dev.log redirection. Check that no server is active before launching; follow Technical Baseline 7.4.1 for the tested command and verify readiness, PID, localhost listener and HTTP response. Use native Astro dev status, logs and stop to manage the process; confirm port release after stopping. Do not expose the server to the network without authorization. Exit 143 after an intentional SIGTERM is expected. The root cause of the native launcher failure remains unproven.
+Use the existing Astro project in Codex Cloud. Verify server readiness, HTTP response, lifecycle and port release; use only verified private previews and never expose public ports. Stop processes at PT0 completion. Historical WSL background-server commands are exceptional recovery references, not ordinary instructions.
 
 Implement npm run dev:bg, dev:status, dev:logs and dev:stop in package.json only within a subsequently authorized technical work package to encapsulate this procedure. CD1 documentary consolidation does not authorize script implementation. Do not assume these scripts exist until implemented and validated. Preserve npm run dev, build and preview. Apply the dependency policy in section 12.
 
@@ -358,9 +358,9 @@ Do not report unexecuted checks as passed.
 
 ## 15. Publication
 
-Use local development and authorized private previews.
+Use Codex Cloud and verified authorized private previews.
 
-Do not deploy or publish the website without explicit authorization. Local development, pushing to the public TGCV repository and deployment require separate authorization; a public branch is not a private preview.
+Do not deploy or publish the website without explicit authorization. Implementation, pushing to the public TGCV repository and deployment require separate authorization; a public branch is not a private preview.
 
 Do not expose restricted research artifacts or personal filesystem paths.
 
@@ -370,9 +370,9 @@ Explicitly distinguish commands to execute now from informational or reference c
 
 At the end of each activity or operational step, identify all affected master documents and operational instructions and update their relevant sections with approved decisions, requirements, procedures and verified results. Development Progress is the chronological record and continuity checkpoint, not a substitute for maintaining authoritative documents. Distinguish proposed, approved, implemented, verified and pending states. Persist and verify the affected documents in GitHub before declaring the activity closed; report any missing authorization or failed persistence as a blocker. Maintain documents progressively rather than deferring necessary updates to package closure. Final consolidation verifies coherence; it does not replace continuous maintenance. Avoid unnecessary duplication and preserve each document's purpose. Existing authorization boundaries remain in force.
 
-Use an independent full local clone with its own Git metadata for TGCV-web, sharing the existing TGCV remote but not the historical repository's local Git metadata. Do not bypass sandbox restrictions to access linked worktree metadata. If Git fails due to external metadata, report the blocker and request supervised migration using Technical Baseline 7.3. Preserve the original worktree as a registered backup until Astro and both Codex profiles have been fully validated and explicit authorization to remove the backup has been obtained. Before moving a worktree, inspect ignored and untracked local assets, preserve non-regenerable resources, stop the development server and use git worktree move rather than a filesystem rename. If a move fails, stop, verify both directories and Git state, and resolve the blocker without sudo, forced moves or directory deletion. Move the verified independent clone to the final path only after confirming the backup is registered and the destination is absent. Do not alter unrelated worktrees, remote branches or historical prunable records. Verify Git operations and both security profiles in the final environment before development.
+Reuse the authorized Cloud checkout and verify Git metadata, branch, status and base reference. Preserve unrelated changes; stop on divergence or inaccessible metadata. Do not create worktrees unless explicitly requested. Preserve local backups for exceptional authorized recovery only.
 
-The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the nine-step workflow: synchronize safely, specify and obtain authorization, create a clean working branch, implement within scope, validate technically, review desktop, tablet and mobile locally, iterate, consolidate only after acceptance and explicit authorization, and close by updating affected masters and verifying remote state. Do not modify main.
+The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the seven-step workflow: ChatGPT specifies; direction authorizes; GitHub fixes base and branch; Codex Cloud implements and tests; authorized Actions independently validates; ChatGPT and direction review and accept; authorized Git consolidation, remote verification and master updates close the package. Do not modify main.
 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 
