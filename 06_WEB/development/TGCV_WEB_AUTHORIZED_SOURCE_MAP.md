@@ -167,7 +167,7 @@ El ámbito documental autorizado no concede permisos técnicos efectivos. Las fu
 
 | Ubicación relativa al perfil local | Destino | Régimen de acceso previsto |
 |---|---|---|
-| TGCV-web/ | Todos los SP; único entorno activo web | Escritura controlada |
+| TGCV-web/ | Respaldo auxiliar del proyecto web | Uso excepcional autorizado |
 | Downloads/ | SP3 y SP4; datasets, artefactos, distribuciones | Búsqueda selectiva, solo lectura |
 | TGCV/ | SP2, SP3 y SP4; repositorio histórico e investigación | Solo lectura |
 | RUST/dataset/ | SP3; datasets Rust | Solo lectura |
