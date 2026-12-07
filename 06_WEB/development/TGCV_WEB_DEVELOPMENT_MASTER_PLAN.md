@@ -4,7 +4,42 @@
 
 DEC-PT0-CLOUD-001 — reconciliación operativa aprobada por dirección el 2026-12-07. Esta sección prevalece sobre prescripciones anteriores de ejecución local obligatoria; los resultados históricos y criterios de aceptación permanecen intactos. Cloud-first es arquitectura objetivo, no aceptación técnica. PT0 permite únicamente preparación del entorno Codex Cloud bajo autorización específica; la ejecución del Initial Prompt y desarrollo F1 siguen reservados a Fase 1 autorizada. No amplía EXEC-004 ni autoriza publicación, cambios de producto o commits técnicos.
 
-El paquete autorizado es la unidad de trabajo, independiente de dispositivo y sesión. Ciclo: (1) ChatGPT prepara objetivo, alcance, exclusiones, fuentes con referencias Git, dependencias, entregables y criterios; (2) dirección autoriza el paquete; (3) GitHub proporciona base consolidada y rama específica, nunca main; (4) Codex Cloud implementa, prueba y corrige autónomamente dentro del alcance; (5) GitHub Actions realiza validación independiente reproducible cuando esté autorizada; (6) ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos; (7) consolidación Git autorizada, verificación remota, actualización de maestros y cierre. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Autorizaciones de implementación, commit/push/integración y publicación son independientes. Supervisar por hitos, no por comandos.
+### Modelo operativo integrado — el paquete autorizado como unidad de trabajo
+
+La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de Codex ni el dispositivo desde el que se accede. Cada paquete dispone de la ficha operativa de diez campos definida en §10, con referencia Git de partida, alcance, exclusiones, fuentes, entregables, validación, aceptación y consolidación. La ficha y sus resultados se conservan en GitHub para garantizar continuidad entre sesiones y agentes.
+
+```mermaid
+flowchart TD
+    D["Dirección del proyecto<br/>Decisiones y autorizaciones"]
+    C["ChatGPT<br/>Planificación y supervisión"]
+    G["GitHub · Fuente única de verdad<br/>Maestros · paquetes · ramas · código"]
+    X["Codex Cloud<br/>Implementación · pruebas y correcciones"]
+    A["GitHub Actions<br/>Automatización · validación independiente"]
+    R["Revisión y aceptación<br/>Evidencias · preview privada"]
+    K["Consolidación en GitHub<br/>Integración autorizada y cierre"]
+    D --> C --> G
+    G --> X
+    G --> A
+    X --> R
+    A --> R
+    R --> K
+```
+
+Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El esquema representa responsabilidades y coordinación; el orden operativo y las autorizaciones se rigen por los siete pasos siguientes.
+
+| Paso | Responsable | Actividades y resultado |
+|---|---|---|
+| 1. Preparación del paquete | ChatGPT | Definir objetivos, fuentes autorizadas con referencias Git, alcance, exclusiones, restricciones, dependencias, entregables y criterios de aceptación. Preparar la ficha y el procedimiento ejecutable. |
+| 2. Autorización | Dirección | Revisar y aprobar expresamente el paquete completo y sus límites antes de ejecutar. Resolver las decisiones pendientes que condicionen su ejecución. |
+| 3. Base de trabajo | GitHub | Identificar la referencia consolidada y la rama específica autorizada; comprobar estado, fuentes y punto de partida. Nunca trabajar en main. |
+| 4. Ejecución autónoma | Codex Cloud | Implementar, ejecutar pruebas, corregir defectos y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
+| 5. Validación independiente | GitHub Actions | Ejecutar controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
+| 6. Revisión | ChatGPT y dirección | Contrastar resultados técnicos, funcionales, visuales, editoriales y científicos según el paquete; revisar evidencias y preview privada cuando corresponda. Resolver defectos y obtener aceptación expresa antes del cierre. |
+| 7. Consolidación autorizada | GitHub | Integrar los cambios aceptados bajo autorización, verificar la referencia y el contenido remoto, actualizar maestros, registrar evidencias y cerrar el paquete. |
+
+La dirección interviene en decisiones, autorizaciones y aceptación de resultados, no en la ejecución de comandos intermedios. Supervisar por hitos, no por comandos. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Las correcciones permanecen dentro del paquete autorizado; cualquier ampliación requiere nueva autorización. Las autorizaciones de implementación, commit/push/integración y publicación son independientes. La aceptación de un paquete no autoriza automáticamente el siguiente ni la publicación.
+
+Este ciclo es normativo como arquitectura objetivo bajo DEC-PT0-CLOUD-001; su operatividad efectiva sigue pendiente de validación en PT0. No constituye autorización de Fase 1.
 
 Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
 
