@@ -121,7 +121,7 @@ jobs:
         run: |
           if ! node --input-type=module - "$RUNNER_TEMP/tgcv-public/summary.json" <<'VALIDATE_AGGREGATE' >/dev/null 2>&1; then
           import fs from 'node:fs';
-          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const r=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
           const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
           const keys=(v,expected)=>obj(v)&&Object.keys(v).length===expected.length&&expected.every(k=>Object.hasOwn(v,k));
           const status=v=>['PASS','FAIL','BLOCKED'].includes(v);
@@ -139,7 +139,7 @@ jobs:
           const browserFields=['version','launch','dom','capture','axe','close','sandbox','reason'];
           const schema=['workflow_sha','workflow_ref','run_id','run_attempt','request_id','candidate_branch','candidate_sha','mode','runner','versions','installations','browsers','synthetic_server','controls','counts','integrity_details','diagnostics','timings','step_outcomes','custody'];
           const record=r=>keys(r,schema)&&
-          nullable(r.workflow_sha,sha)&&r.workflow_ref==='web/pt0-validation'&&nullable(r.run_id,v=>string(v)&&/^\\d+$/.test(v))&&nullable(r.run_attempt,v=>string(v)&&/^\\d+$/.test(v))&&
+          nullable(r.workflow_sha,sha)&&r.workflow_ref==='web/pt0-validation'&&nullable(r.run_id,v=>string(v)&&/^\d+$/.test(v))&&nullable(r.run_attempt,v=>string(v)&&/^\d+$/.test(v))&&
           nullable(r.request_id,v=>v==='PT0-WEB-CI-001')&&r.candidate_branch==='strategy/tgcv-web-master'&&nullable(r.candidate_sha,sha)&&r.mode==='preflight'&&r.runner==='ubuntu-24.04'&&
           obj(r.versions)&&Object.keys(r.versions).every(k=>versionsExpected.includes(k)&&safe(r.versions[k]))&&
           keys(r.installations,browsersExpected)&&browsersExpected.every(k=>status(r.installations[k]))&&
@@ -151,7 +151,7 @@ jobs:
           (['gitClean','portsChanged'].every(k=>!Object.hasOwn(r.integrity_details,k)||typeof r.integrity_details[k]==='boolean'))&&
           (['newRelevantProcesses','persistentRelevantProcesses','newZombies'].every(k=>!Object.hasOwn(r.integrity_details,k)||uint(r.integrity_details[k]))&&
           Array.isArray(r.diagnostics)&&r.diagnostics.length<=100&&r.diagnostics.every(v=>string(v)&&safe(v))&&
-          keys(r.timings,['started_at_utc','setup_seconds','browser_install_seconds'])&&nullable(r.timings.started_at_utc,v=>string(v)&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(v))&&nullable(r.timings.setup_seconds,duration)&&
+          keys(r.timings,['started_at_utc','setup_seconds','browser_install_seconds'])&&nullable(r.timings.started_at_utc,v=>string(v)&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v))&&nullable(r.timings.setup_seconds,duration)&&
           obj(r.timings.browser_install_seconds)&&Object.keys(r.timings.browser_install_seconds).every(k=>browsersExpected.includes(k)&&nullable(r.timings.browser_install_seconds[k],duration))&&
           keys(r.step_outcomes,stepExpected)&&stepExpected.every(k=>status(r.step_outcomes[k]))&&
           keys(r.custody,['retention_days','public_files','synthetic_captures'])&&r.custody.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(['summary.json'])&&r.custody.synthetic_captures==='not transferred pending explicit authorization';
