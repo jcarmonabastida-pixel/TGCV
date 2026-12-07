@@ -9,6 +9,8 @@ Seguimiento del estado vigente, siguiente hito autorizado y registro cronológic
 
 ## Punto de control vigente — 2026-12-07
 
+Dirección autoriza expresamente la segunda [acreditación Cloud C01–C10](cloud/PT0_STARTUP_ACCREDITATION.md#segunda-acreditación--autorización-de-dirección-2026-12-07), en tarea nueva, sin reutilizar checkout fallido, instalación ni F1. Pendiente de ejecución y aceptación; fijar HEAD remoto antes de iniciar.
+
 **Resolución de incidencia Cloud:** dirección confirma que las versiones corregidas de [setup.sh](cloud/setup.sh) (commit `00193b8e5f67ccb0e41d5eb47b6d36180eccc843`) y [startup-skill.md](cloud/startup-skill.md) (commit `5a18e8e8fcd99914c96397eed2f58623cfb6973a`) están guardadas en Codex Cloud. Copias Git verificadas de nuevo. No reutilizar checkout fallido; conservar evidencia. Segunda acreditación C01–C10 pendiente de autorización independiente, con referencia Git fijada antes de ejecución. Evaluar fiabilidad, autonomía, continuidad, seguridad y eficiencia de Codex sin ampliar innecesariamente la configuración. No se acredita ejecución ni instalación por esta confirmación.
 
 **Resultado de acreditación Cloud PT0 (2026-12-07): NO ACREDITADO, 4 PASS / 4 FAIL / 2 BLOCKED.** Informe y análisis: [PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md](cloud/PT0_STARTUP_ACCREDITATION_RESULT_2026-12-07.md). Checkout Cloud reportado en rama `work` (HEAD inicial `eb17f404…`) con 193 cambios preparados tras un `git switch --track` fallido; el remoto autorizado `08974c6b…` fue recuperado, pero HEAD no cambió. C01/C02 sin prueba de ejecución automática. Sin instalación ni F1; requiere recuperación y nueva acreditación bajo autorización independiente.
