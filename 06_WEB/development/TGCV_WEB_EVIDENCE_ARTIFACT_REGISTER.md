@@ -1,12 +1,30 @@
 # TGCV — Registro de artefactos científicos
 
+## Índice
+
+- [Estado vigente de validación funcional — 2026-12-07](#estado-vigente-de-validación-funcional--2026-12-07)
+- [1. Propósito y alcance](#1-propósito-y-alcance)
+- [2. Esquema obligatorio de cada registro](#2-esquema-obligatorio-de-cada-registro)
+- [3. Registro operativo](#3-registro-operativo)
+- [4. Circuito de preparación de cada evidencia](#4-circuito-de-preparación-de-cada-evidencia)
+- [5. Reglas permanentes](#5-reglas-permanentes)
+- [6. Registro de evidencias técnicas de preparación](#6-registro-de-evidencias-técnicas-de-preparación)
+
 Registrar la procedencia, integridad, disponibilidad y condiciones de uso de las evidencias científicas y técnicas.
+
+## Estado vigente de validación funcional — 2026-12-07
+
+PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
+
+Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
 
 ## 1. Propósito y alcance
 
 Conectar cada expediente científico con sus artefactos originales independientemente de almacenamiento. GitHub conserva gobernanza, manuscritos, decisiones, matriz y trazabilidad; los datos históricos pueden permanecer en local y los artefactos Actions sujetos a retención. No subir todos los datos originales: conservar registro y manifiestos en GitHub.
 
-### Aplicación al modelo operativo
+### 1.1 Aplicación al modelo operativo
+
+<a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
@@ -77,6 +95,8 @@ Preservar originales. Seleccionar informes, código, tablas, figuras y resultado
 - Registrar las discrepancias entre manuscritos y resultados materiales.
 - Mantener separados los activos científicos y los activos divulgativos.
 
+
+## 6. Registro de evidencias técnicas de preparación
 
 ### PT0.5.6.6 — 5.3.6: matriz funcional completa PASS (2026-12-06)
 
@@ -246,9 +266,3 @@ Backup espejo local reportado PASS por dirección: C:\Users\pedri\TGCV-backups\T
 ### DEC-PT0-CLOUD-001 — Preservación local (2026-12-07)
 
 PASS según salida de terminal aportada por dirección: TGCV-20261207-040919/local-preservation-20261207-041142, 151 MB; bundle 219 referencias, historial completo según git bundle verify; HEAD dcccb49f7f6eded3ad53c9e00e77cc6f198cb351; estado M web/playwright.config.ts y ?? web/tests/a11y/. Worktree y evidencias archivados y comparados sin errores reportados; evidencias 113 MB; SHA256SUMS 7/7 OK, ancla 5969d1e8d7822cb54bd12f765c675324311289ada28903080224c805d41e78a1. Respaldo remoto y local completados; no restauración de prueba ni inspección directa del disco, no imagen WSL ni archivos ignorados del worktree. No implica traslado remoto del código/evidencias ni aceptación empírica I04. Siguiente hito: viabilidad remota, sin activar Codex antes de Fase 1 ni ampliar EXEC-004; reconciliación selectiva posterior.
-
-## Estado vigente de validación funcional — 2026-12-07
-
-PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
-
-Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
