@@ -4,6 +4,8 @@
 
 **Directriz operativa vigente desde 2026-12-07:** [DEC-PT0-EFFICIENCY-001](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#dec-pt0-efficiency-001--eficiencia-operativa-de-la-fase-preparatoria-2026-12-07), commit be8557908ffa2fac3102beed72a3340dfaa17221. Reservar Codex para Fase 1; ejecución directa GitHub preferente, WSL solo imprescindible, automatización y agrupación por bloques, supervisión por hitos, sin microgestión ni ampliación de autorizaciones. Aplicar inmediatamente: consolidación documental I04 y agrupación I01–I03/validaciones EXEC-004. No iniciar nuevos paquetes de preparación por esta directriz.
 
+**Arquitectura objetivo vigente:** DEC-PT0-CLOUD-001, [esquema y arquitectura en Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#arquitectura-operativa-objetivo--dec-pt0-cloud-001). ChatGPT + Codex web (desde Fase 1) + GitHub + ejecución remota/Actions + preview privada. Equipo local auxiliar. Siguiente hito: backup espejo Git verificado y preservación separada de trabajo local/evidencias; después viabilidad y reconciliación selectiva. I04 consolidado; I01–I03 suspendidos hasta traslado seguro. No activación Codex ni publicación.
+
 Este bloque orienta la continuidad; no sustituye las actas históricas ni los documentos normativos. Actualizarlo en cada avance posterior junto con el registro cronológico, conforme a CD1-PERSIST-001.
 
 - Checkpoint vigente: PT0.5.6.7 — 6.3.2.1 I04 implementación local completada, aceptación empírica pendiente. 6.3.2 1/5 (20 %); 6.3 1/7; paso 6 2/7; PT0.5.6.7 5/7; PT0.5.6 6/8; PT0.5 5/8. Siguiente bloque I01–I03 e integración conforme EXEC-004 y DEC-PT0-EFFICIENCY-001. Sin commit técnico, main ni publicación.
