@@ -50,7 +50,9 @@ PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 
 
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
-Estado: ficha preparada, pendiente de autorización expresa. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
+Estado: autorizado, pendiente de lanzamiento en Codex Cloud.
+
+Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Ejecución Codex pendiente de lanzamiento por dirección. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
 
 | Campo | Especificación |
 |---|---|
@@ -63,7 +65,7 @@ Estado: ficha preparada, pendiente de autorización expresa. Actividad interna d
 | Entregables | Workflow, configuración y pruebas, informe, commits y documentación |
 | Validación | npm ci, npm run validate, descubrimiento E2E y a11y, revisión estática YAML y seguridad; distinguir no ejecutado |
 | Aceptación | Candidato listo para revisión y acreditación separada en paso 4 |
-| Consolidación | Rama propuesta web/pt0-browser-auxiliary desde SHA exacto que se fijará al autorizar; commits y push solo si autorizados; no integrar todavía |
+| Consolidación | Rama web/pt0-browser-auxiliary desde SHA 061fb6f4c87e3b1ff68c74772f815d3b3a05127e; commits y push condicionados a no activar workflows; no integrar todavía |
 
 Procedimiento: (1) verificar repositorio, rama, SHA, instrucciones y autorización; (2) revisar código y pruebas existentes; (3) npm ci y controles de referencia; (4) implementar workflow conforme al contrato §7.7; (5) ajustar servidor Astro–Playwright, sandbox explícito Chromium y conservar nueve proyectos; (6) implementar A01–A08 conforme al Plan Maestro; (7) ejecutar validate, descubrimiento de suites, revisión estática y corregir dentro del alcance; (8) documentar resultados, limitaciones, limpieza y candidato, consolidar solo según autorización. No relajar protecciones, no instalar navegadores en Cloud como requisito, no activar Actions ni afirmar acreditación real. Detenerse ante necesidad fuera de alcance. La ejecución manual y cualquier integración en main requieren decisión separada.
 
