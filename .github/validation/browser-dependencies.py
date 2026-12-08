@@ -3,6 +3,7 @@
 Source: nativeDeps.ts blob e02d6478c70b6344f700f014a57b1a0d538df931.
 """
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -139,6 +140,7 @@ def main():
         result = subprocess.run(
             ["dpkg-query", "-W", "-f=${Status}", package],
             capture_output=True, text=True, timeout=2,
+            env={**os.environ, "LC_ALL": "C"},
         )
         # Only the canonical dpkg-query "not found" diagnostic permits
         # classification as missing. All ambiguous database errors fail closed.
