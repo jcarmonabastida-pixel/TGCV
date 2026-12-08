@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -23,6 +23,7 @@ concepts:
 prerequisites:
   - TV-CH-04
 related:
+  - TV-TERM-009
   - TV-CH-06
   - TV-TERM-025
   - TV-TERM-026
@@ -272,6 +273,46 @@ Restoring a service or introducing a resource may recover a lost possibility or 
 Recovering a possibility does not in itself demonstrate an improved outcome or the construction of value.
 
 The next section examines how realised transformations themselves may alter the conditions on which subsequent possibilities depend.
+
+## 5.6 Feedback, adaptation and trajectory change
+
+### Reconfiguration of accessible possibilities
+
+So far, we have examined how changing conditions may alter the admissibility of a sequence. Realised transformations themselves may also modify the states and conditions relevant to assessing subsequent possibilities.
+
+Acquiring knowledge, using resources or establishing new relationships may enable some transformations while leaving others outside the accessible space. Its membership may change without an increase or decrease in the total number of possibilities.
+
+![Two states with their conditions and accessible sets of four elements, before and after realising τ₁; τ₃ disappears and τ₅ is added.](../../../assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.en.svg)
+
+*Figure 5.7. Reconfiguration of the accessible transformation space.* Two assessments are compared under the stipulated conditions for each state. After realising τ₁, the set changes from {τ₁, τ₂, τ₃, τ₄} to {τ₁, τ₂, τ₄, τ₅}. We assume that τ₁ is repeatable and remains accessible. Vertical lines associate each assessment with its state and conditions; the horizontal arrow represents a realised transformation, not proof that it caused all observed differences.
+
+The comparison identifies which possibilities remain, which are lost and which emerge. Explaining why these changes occurred requires examining the mechanisms and other changes in conditions that may have contributed.
+
+### Feedback
+
+As discussed in Chapter 1, a [feedback loop](../../../glossary/en/feedback-loop.md) involves a chain of influences returning to a system variable. Not every change in conditions following a transformation constitutes a feedback loop.
+
+Consider the pipe inspection again. Suppose image analysis provides information indicating a possible defect. Under a procedure requiring such indications to be investigated, targeted inspection of a particular area may become admissible while routine inspection is suspended.
+
+If the decision about what to inspect determines the information obtained, and that information in turn informs subsequent inspection decisions, a feedback mechanism exists. Identifying it requires specifying that chain of influences rather than merely observing a sequence of changes.
+
+An indication of a possible defect is not equivalent to confirming its existence or physically modifying the pipe.
+
+### System adaptation
+
+A system may adjust its operation, capabilities or relationships in response to internal or environmental changes. Here, adaptation describes such adjustments without assuming that they are deliberate, effective or beneficial.
+
+In the example, changing the inspection procedure in response to new information may constitute adaptation. However, the new procedure may require additional resources, restrict other operations or introduce new dependencies. Adaptation therefore does not necessarily expand the accessible space or improve outcomes.
+
+### Possibilities for evolution and trajectories
+
+When the accessible transformation space changes, admissible sequences from the current state and states reachable within the analytical horizon need to be reassessed.
+
+A new possibility may enable a previously inadmissible path, but it may also provide an alternative way of reaching a state that was already reachable. Losing a possibility may eliminate a path without preventing its target state from being reached by other means.
+
+These changes do not in themselves determine the trajectory that will be realised. Available possibilities must be distinguished from transformations that actually occur and the outcomes they produce.
+
+The next section examines this distinction by comparing admissible, intended, realised and observed trajectories.
 
 ## References
 
