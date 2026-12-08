@@ -36,14 +36,19 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 
 ### Modelo de ejecución de F0
 
-Dentro de PT0.5, completar revisión estática del candidato CI, corregir deficiencias, reconciliar documentos, obtener autorización específica y acreditar G01–G10 conforme al Master Plan §7.7.9–10. La implementación inicial está persistida, no acreditada. Después continuar los controles pendientes y traslado seguro de suites; no sustituir la aceptación funcional ni PT0.7. En SP1–SP4 reutilizar el workflow según modalidad y alcance de cada ficha, con autorización independiente de ejecución. Cada avance requiere persistencia y relectura de maestros afectados antes de continuar.
+PT0 se completa mediante los cinco pasos aprobados en DEC-PT0-CLOUD-003 y Plan Maestro §7.7.1, sin crear otra fase ni repetir evidencias válidas.
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
+| Paso | Entregable | Estado |
+|---|---|---|
+| 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | En curso |
+| 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Pendiente |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Pendiente |
+| 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
+| 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
-Integrar la transición dentro de PT0 existente, sin crear nuevos paquetes. Respaldo Git y preservación local registrados; reconciliación documental, viabilidad y configuración remota, traslado seguro del trabajo pendiente, continuación EXEC-004 I01–I03 e integración y gates existentes, PT0.5.7–.8, PT0.6 y PT0.7. No reabrir controles locales cerrados; verificar equivalencia remota cuando aplique. Aplicar el ciclo integrado de siete etapas del Codex Workflow, con autorización por paquete y consolidación independiente.
+PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
 
-
-### Estado de validación funcional registrado — 2026-12-07
+### Antecedente histórico de validación funcional — 2026-12-07
 
 PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
 
@@ -57,7 +62,7 @@ El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (
 
 Incluir la acreditación del [procedimiento de inicio del Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): rama y referencia autorizadas, preservación de cambios y bloqueo ante discrepancias antes de instalar o ejecutar. Se admite inicio explícito conforme a DEC-PT0-CLOUD-002; no se exige automatización del arranque. No implica autorización de ejecución ni cierre del control.
 
-Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Suspender nuevas correcciones locales I01–I03 hasta preservar y resolver traslado seguro. Mantener criterios y gates, no ampliar EXEC-004. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
+Arquitectura aprobada en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo), incluido esquema. Integrar en paquetes existentes, sin crear otra fase: primero backup espejo remoto verificado y preservación local; después viabilidad remota, adaptación selectiva de maestros y procedimientos, finalización de PT0 con ejecución remota preferente, y Fase 1 con Codex web tras aceptación y autorización. Preservar trabajo previo; las actividades I01–I03 se consideran antecedentes y solo se recuperan si son necesarias para el alcance aprobado. Mantener criterios de producto y autorizaciones. PT0.5 y PT0.7 deben verificar independencia operativa del equipo local; no repetir evidencias válidas.
 
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
@@ -939,3 +944,16 @@ Unidades nuevas bajo incidents/ (5 entradas cada una; anclas SHA256SUMS):
 - instrument-correction-I04-consolidated-CX1pcHSO: 96310a3449511411e2cd113490cc646b616923c31e3e00e6efd7913d2ff31f23
 
 Acumulado registrado 25 manifiestos/338 entradas (no reverificación integral nueva). 6.3.2.1 implementación 3/3; 6.3.2 1/5; 6.3 1/7; paso 6 2/7; PT0.5.6.7 5/7; PT0.5.6 6/8; PT0.5 5/8. Siguiente: agrupar I01–I03 e integración conforme EXEC-004 y DEC-PT0-EFFICIENCY-001; validaciones posteriores con gates automáticos. No cierre técnico ni conformidad WCAG. Base local reportada dcccb49f7f6eded3ad53c9e00e77cc6f198cb351; sincronización documental segura pendiente antes de siguiente ejecución local.
+
+
+## Anexo histórico — Prescripciones sustituidas por DEC-PT0-CLOUD-003
+
+No normativo. Conservado para trazabilidad, no ejecutar.
+
+Dentro de PT0.5, completar revisión estática del candidato CI, corregir deficiencias, reconciliar documentos, obtener autorización específica y acreditar G01–G10 conforme al Master Plan §7.7.9–10. La implementación inicial está persistida, no acreditada. Después continuar los controles pendientes y traslado seguro de suites; no sustituir la aceptación funcional ni PT0.7. En SP1–SP4 reutilizar el workflow según modalidad y alcance de cada ficha, con autorización independiente de ejecución. Cada avance requiere persistencia y relectura de maestros afectados antes de continuar.
+
+El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
+
+Integrar la transición dentro de PT0 existente, sin crear nuevos paquetes. Respaldo Git y preservación local registrados; reconciliación documental, viabilidad y configuración remota, traslado seguro del trabajo pendiente, continuación EXEC-004 I01–I03 e integración y gates existentes, PT0.5.7–.8, PT0.6 y PT0.7. No reabrir controles locales cerrados; verificar equivalencia remota cuando aplique. Aplicar el ciclo integrado de siete etapas del Codex Workflow, con autorización por paquete y consolidación independiente.
+
+
