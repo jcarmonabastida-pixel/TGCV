@@ -1,5 +1,5 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.26
+**Version:** 0.27
 **Date:** 2026-12-07
 **Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
 
@@ -146,3 +146,7 @@ The seven approved paired learning objectives were compared directly: equivalent
 ## Drafting authorisation — 2026-12-08
 
 Owner explicitly authorised closure of preparation and start of paired drafting. Begin with opening, approved objectives, introduction and 5.1, which requires no new external citation. The source map v0.7 reports direct retrieval, but independently inspectable retrieval evidence is not available in the current record; confirm before using affected external passages in 5.2–5.6. This limitation does not affect the Core-based 5.1. Review both manuscripts before proceeding to 5.2. No publication authorised.
+
+## Paired manuscript review — 2026-12-08
+
+Owner explicitly approved the chapter opening, seven learning objectives, introduction and section 5.1 in both languages (ES commit 77582440745b623ddb1813d64959bd6b0d8ffe49; EN commit e23db610522c9f4d50d075b23328fbcc2503f959). Proceed to 5.2, preserving approved text. Confirm external passage provenance before citation; construct and review paired diagrams TV-DIA-003 and TV-DIA-004. No chapter closure or publication authorised.
