@@ -310,10 +310,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.es.svg
       en: assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: application exercise; owner-approved concept, files not yet created.
+    # Planned placement: application exercise; paired SVG sources created; visual review pending.
 
   - content_id: TV-LR-001
     content_type: learning_resource
