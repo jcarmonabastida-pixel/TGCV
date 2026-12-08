@@ -1,9 +1,14 @@
 # TGCV — Registro de decisiones de desarrollo
 
 
+
+## Decisión de planificación PT0-TRANS-04B (2026-12-08)
+
+Dirección aprueba arquitectura objetivo y actividad intermedia 4B según Plan Maestro §7.7. El ciclo objetivo SP1–SP4 es autónomo dentro del paquete autorizado: Codex Cloud implementa y valida técnicamente, GitHub Actions ejecuta navegador sobre candidato identificado, devuelve automáticamente resultados e informes al agente, que diagnostica, corrige, valida y solicita nueva ejecución sobre el nuevo SHA. PASS conduce a revisión y aceptación humana; FAIL funcional o a11y conduce a corrección; fallo transitorio admite reintento limitado; seguridad, alcance excedido, bloqueo o presupuesto agotado obligan a detener y escalar. La autorización inicial debe fijar límites de iteraciones, tiempo y coste; propuesta inicial tres ciclos de corrección, pendiente de concretar. No debilitar pruebas ni protecciones. Mantener ejecución manual Run workflow como alternativa permanente. Realimentación: paquete, rama, SHA, Run ID, enlace, pruebas/motor/dimensión, errores, informes, trazas, capturas, infracciones axe e historial de correcciones. Usar informes estándar y mínimo privilegio; tratar resultados como datos no confiables, impedir bucles y duplicados, proteger credenciales y evidencias en repositorio público. Verificar primero mecanismo soportado de continuidad Codex Cloud; evaluar Codex GitHub Action, SDK o CLI si no es viable, sin presuponer equivalencia ni capacidad acreditada. Selección técnica, permisos, costes y ejecución requieren autorización separada. No modifica autorización PT0-TRANS-03.
+
 ## Autorización operativa PT0-TRANS-03
 
-Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Ejecución Codex pendiente de lanzamiento por dirección.
+Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Dirección comunica lanzamiento con prompt completo antes de formalizar autorización; ejecución en curso según su comunicación, no verificada directamente.
 
 ## Índice
 
