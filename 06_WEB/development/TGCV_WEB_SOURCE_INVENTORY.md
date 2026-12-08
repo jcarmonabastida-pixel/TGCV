@@ -27,7 +27,7 @@ Repositorio jcarmonabastida-pixel/TGCV, rama strategy/tgcv-web-master, commit ff
 
 ### 1.1 Aplicación al modelo operativo
 
-Inventario adicional de infraestructura CI (2026-12-07): rama `web/pt0-validation`, referencia `1af6d9bb395d9931e5315640b3a0b2ff119969db`; `.github/workflows/tgcv-web-validation.yml`, `.github/validation/validate-request.mjs`, `.github/validation/browser-preflight.mjs` y `.github/validation/collect-evidence.mjs`. Candidato inicial no acreditado; consultar Development Progress para referencia vigente. No confundir existencia de código con autorización de ejecución.
+Inventario histórico de infraestructura CI (2026-12-07; sustituida por DEC-PT0-CLOUD-003): rama `web/pt0-validation`, referencia `1af6d9bb395d9931e5315640b3a0b2ff119969db`; `.github/workflows/tgcv-web-validation.yml`, `.github/validation/validate-request.mjs`, `.github/validation/browser-preflight.mjs` y `.github/validation/collect-evidence.mjs`. Candidato inicial no acreditado; rama preservada como antecedente, sin integrar ni ejecutar CI-004. El workflow auxiliar estándar está pendiente de implementación; consultar Development Progress. No confundir existencia de código con autorización de ejecución.
 
 <a id="aplicación-al-modelo-operativo"></a>
 
@@ -35,7 +35,7 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
+El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
