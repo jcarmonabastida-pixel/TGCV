@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.10
+**Version:** 0.11
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.5 DESIGN OWNER-APPROVED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.5 DESIGN OWNER-APPROVED; 5.6 PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -62,3 +62,13 @@ Teaching blocks: interruptions during a trajectory; substitution and alternative
 Proposed illustration: three versions of diamond A→B/C→D, horizon two transitions, fixed deterministic illustrative semantics. Initial both branches available; second A→B unavailable, D remains reachable via C; third both outgoing transitions unavailable, D no longer reachable from A in this model. Later edges remain admissible conditional on their source states, not accessible from A. Grey nodes indicate not reachable from A; crossed dashed edges indicate lost accessibility. Use bilingual labels, captions and alt text; final SVG and registration pending. Complement section 5.2 expansion example without implying general monotonicity under changing semantics.
 
 Sources: Core §§2,4; Chapter 4 §§4.5–4.8; reachability gate and Chapter 3 bounded formal distinctions. No new glossary entry or external empirical claim proposed. No manuscript drafting or publication authorised. Owner approved section 5.5 didactic design, continuity example and three-configuration comparative illustration on 2026-12-08. No additional glossary entries required. Final bilingual SVG, captions, alt text and registration remain pending. No manuscript or publication approval.
+
+## 5.6 Feedback, adaptation and trajectory change / Realimentación, adaptación y cambio de trayectoria
+
+Purpose: explain that realised transformations may change relevant states and conditions, and thereby subsequent accessibility, without assuming causal attribution from temporal comparison. Reuse Chapter 1 feedback loop definition TV-TERM-009; a closed causal mechanism must be identified, not merely a subsequent change. Adaptation is a local analytical explanation, not necessarily improvement, expansion, intentional action or a new Core primitive. Distinguish changed admissible continuations from actual subsequent trajectory.
+
+Teaching blocks: evolving conditions along a trajectory; feedback and future possibilities; adaptation and reconfiguration; trajectory change. Fictional pipe inspection: image analysis identifies a suspected defect, changing the organisation's information state. Under stipulated rules, additional targeted inspection becomes admissible while routine continuation may be suspended. A subsequent inspection updates information and can revise the next inspection decision; describe a feedback mechanism only where the causal loop is explicitly stipulated. No inference of physical repair, confirmed defect or improved value from inspection alone.
+
+Proposed bilingual SVG: two snapshots (S0,C0) and (S1,C1) connected by realised transformation tau1; accessible sets {tau1,tau2,tau3,tau4} and {tau1,tau2,tau4,tau5}. Explicitly stipulate repeatability of tau1 where relevant; retained, lost and added members labelled, equal cardinality four. Vertical associations denote accessibility assessment at each snapshot, not causal arrows. Horizontal arrow denotes realised transition, not proof that it caused all differences. This is not itself a feedback-loop diagram. Final assets, captions, alt text and registration pending approval.
+
+Sources: Core §§2,4; Chapters 1,3,4; Meadows TV-REF-007 feedback and delays (direct passage verification pending); Sterman TV-REF-020 complementary reading pending full text; TGCV transformation-space dynamics analysis as bounded descriptive support, not causal evidence or general law. No new glossary entry proposed. No manuscript drafting or publication authorised. Owner review pending.
