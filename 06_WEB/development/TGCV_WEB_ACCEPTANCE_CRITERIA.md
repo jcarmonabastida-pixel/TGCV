@@ -33,6 +33,9 @@ Antes de aceptar operatividad remota, acreditar rama correcta, versiones y lockf
 
 Para PT0-TRANS-03 aplicar Plan Maestro §7.7 (contrato técnico, modalidades y suite A01–A08). Paso 3: npm ci, validate, descubrimiento de E2E y a11y, revisión estática del workflow y seguridad, candidato documentado. Paso 4: ejecución real segura en nueve combinaciones, DOM, captura, axe y control positivo/restauración, resultados funcionales y exclusiones justificadas. Distinguir defecto de producto, infraestructura y cobertura; no declarar conformidad WCAG integral. Informes estándar con retención inicial siete días, sin publicación.
 
+PT0-TRANS-04B: acreditar realimentación automática vinculada a paquete, rama, SHA y Run ID, diagnóstico, corrección autorizada, nuevo candidato y revalidación hasta PASS sin intervención intermedia; comprobar parada por límites, seguridad o alcance, ausencia de duplicados y protección de credenciales. Mantener Run workflow manual. No aceptar PT0 sin evidencia del ciclo y revisión humana; mecanismo y límites concretos pendientes de autorización.
+
+
 ## 2. Dimensiones de validación
 
 | Dimensión | Verificación |
