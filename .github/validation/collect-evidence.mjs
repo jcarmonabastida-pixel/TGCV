@@ -80,6 +80,10 @@ if(out==='baseline'){
   const browserInstall=step(process.env.INSTALL_BROWSERS);
   const setupStatus=step(setup);
   const browserStatus=step(browser);
+  const marker=name=>{try{return fs.readFileSync(resolve(temp,'tgcv-apparmor',name),'utf8')==='PASS\n'?'PASS':'FAIL';}catch{return 'BLOCKED';}};
+  const apparmorPrepare=combine([step(process.env.APPARMOR_PREPARE),marker('prepare')]);
+  const apparmorCleanup=combine([step(process.env.APPARMOR_CLEANUP),marker('cleanup')]);
+  diagnostics.push('apparmor_prepare_'+apparmorPrepare.toLowerCase(),'apparmor_cleanup_'+apparmorCleanup.toLowerCase());
   if(initialG01!=='PASS') diagnostics.push('g01_admission_unconfirmed');
   if(initialG02!=='PASS') diagnostics.push('g02_request_unconfirmed');
   if(runnerInfo!=='PASS') diagnostics.push('runner_validation_failed');
@@ -94,11 +98,11 @@ if(out==='baseline'){
     G02:{status:combine([admission,initialG02,step(process.env.BASELINE)]),reason:'Request and candidate baseline; human authorization checked separately'},
     G03:{status:combine([runnerInfo,nodeSetup,setupStatus]),reason:'Strict installation and version checks'},
     G04:{status:combine([browserInstall,...Object.values(installations)]),reason:'Per-engine installation'},
-    G05:{status:combine([browsers.chromium.launch,browsers.chromium.sandbox,browsers.chromium.close]),reason:'Chromium launch and sandbox diagnostic'},
+    G05:{status:combine([apparmorPrepare,browsers.chromium.launch,browsers.chromium.sandbox,browsers.chromium.close]),reason:'Chromium launch and sandbox diagnostic'},
     G06:{status:combine(['firefox','webkit'].flatMap(n=>[browsers[n].launch,browsers[n].close])),reason:'Firefox and WebKit launch and close'},
     G07:{status:combine([syntheticServerStatus,...engines.flatMap(n=>[browsers[n].dom,browsers[n].capture])]),reason:'Synthetic HTTP, DOM, JavaScript and capture'},
     G08:{status:combine(engines.map(n=>browsers[n].axe)),reason:'Deliberate accessibility violation'},
-    G09:{status:integrity,reason:'Candidate integrity and runner hygiene'},
+    G09:{status:combine([integrity,apparmorCleanup]),reason:'Candidate integrity and runner hygiene'},
     G10:{status:'BLOCKED',reason:'Artifact upload and custody require external verification'}
   };
   const counts=Object.fromEntries(['PASS','FAIL','BLOCKED'].map(s=>[s,Object.values(controls).filter(c=>c.status===s).length]));
