@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.17
+**Version:** 0.18
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.8 DESIGN OWNER-APPROVED; 5.9 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.9 DESIGN OWNER-APPROVED; LEARNING OBJECTIVES PENDING
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -95,7 +95,7 @@ Fictional pipe inspection: records show image acquisition, local retrieval and a
 
 Purpose: integrate sections 5.1–5.8 in narrative synthesis without new concepts or claims. Reconfiguration of accessible possibilities may change possible evolution but does not determine realised trajectory or value. Cover accessibility versus selection and realisation; reachability via admissible sequences; branching, convergence and history-conditioned possibilities; timing and horizon; disruption and substitution; evolving conditions and feedback; admissible/intended/realised/observed perspectives; inference limits. Reachability and admissible trajectories are complementary views of admissible sequences, not successive causal stages. A conceptual integration sketch is a planning aid only, not an additional approved publication asset. No new glossary entries or references proposed.
 
-Reflection questions grouped into four blocks: (1) can accessible cardinality increase without reachable-set expansion? (2) can an accessible transformation be lost while a target remains reachable? (3) why may trajectories reaching the same represented state have different consequences? (4) how can delays and opportunity windows affect admissibility? (5) how may realised transformations modify future possibilities? (6) why need adaptation not expand accessibility? (7) what additional evidence identifies unrealised alternatives? (8) why is accessibility insufficient to predict realised trajectory? (9) what evidence would support causal attribution of trajectory change to changed accessibility conditions? Questions should elicit reasoning rather than recall. Bridge to Chapter 6: reaching a state or following a trajectory does not by itself establish favourable outcomes or value; distinguish outcome and valuation context without preempting Chapter 6. Owner review pending.
+Reflection questions grouped into four blocks: (1) can accessible cardinality increase without reachable-set expansion? (2) can an accessible transformation be lost while a target remains reachable? (3) why may trajectories reaching the same represented state have different consequences? (4) how can delays and opportunity windows affect admissibility? (5) how may realised transformations modify future possibilities? (6) why need adaptation not expand accessibility? (7) what additional evidence identifies unrealised alternatives? (8) why is accessibility insufficient to predict realised trajectory? (9) what evidence would support causal attribution of trajectory change to changed accessibility conditions? Questions should elicit reasoning rather than recall. Bridge to Chapter 6: reaching a state or following a trajectory does not by itself establish favourable outcomes or value; distinguish outcome and valuation context without preempting Chapter 6. Owner approved section 5.9 synthesis, nine reflection questions, Chapter 6 bridge and use of the integration sketch as a planning aid only on 2026-12-08. All nine numbered section designs are approved; learning objectives and application exercise remain pending. No manuscript or publication approval.
 
 ## Remaining preparation sequence — owner correction 2026-12-08
 
