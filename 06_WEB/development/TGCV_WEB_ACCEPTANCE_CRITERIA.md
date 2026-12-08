@@ -39,6 +39,8 @@ PT0-TRANS-04B: acreditar realimentación automática vinculada a paquete, rama, 
 
 Para acreditar C01 con una segunda ejecución autorizada, comprobar el lanzamiento de Chromium con sandbox efectivo y navegación en los tres tamaños, y revisar A04 en las seis combinaciones de tableta y móvil con ambos estados accesibles y axe ejecutado sobre el menú visible. Verificar los resultados e informes independientes. Los controles estáticos de C01 acreditan el candidato técnico para revisión parcial.
 
+C02.4 requiere comprobar en el runner autorizado la versión, revisión, SHA-256, propiedad y permisos efectivos de la ruta, transición al perfil específico, sandbox Chromium efectivo y navegación como usuario no root. Verificar también ausencia del perfil y staging al terminar, preservación de Firefox, WebKit y A04, y las nueve combinaciones e informes aplicables. La simulación local de fallos de C02.3 documenta la lógica y no acredita la aplicación de la política en el kernel.
+
 ## 2. Dimensiones de validación
 
 | Dimensión | Verificación |

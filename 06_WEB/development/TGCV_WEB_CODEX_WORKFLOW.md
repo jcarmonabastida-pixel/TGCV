@@ -42,6 +42,8 @@ Los procedimientos CLI, perfiles TOML y localhost descritos posteriormente son e
 
 PT0-TRANS-04-C01 conserva el contrato de despacho validado por el run 48090472291. Para usar la corrección A04 basta seleccionar la nueva rama y punta candidata en el despacho existente de main. Si la solución a Chromium requiere un cambio en el workflow, hará falta incorporar selectivamente esa versión a main bajo autorización separada y volver a revisar los disparadores de investigación antes de cualquier escritura. Hasta resolver el bloqueo de Chromium, la segunda ejecución full sigue pendiente.
 
+Para C02.4, la versión permanente actualmente en main no incluye las etapas de preparación y retirada del perfil. Hace falta una actualización selectiva del YAML con autorización separada y revisión de disparadores. El workflow obtiene el auxiliar de la ruta `.github/scripts/tgcv-chromium-sandbox.sh` en el checkout candidato verificado. Mantener el workflow diagnóstico de C02.1 fuera de la actualización. Registrar la identidad del ejecutable, la carga y retirada, los resultados y ambos SHA de workflow y candidato.
+
 ## 2. Instrucciones y fuentes
 
 | Nivel | Persistencia | Función |

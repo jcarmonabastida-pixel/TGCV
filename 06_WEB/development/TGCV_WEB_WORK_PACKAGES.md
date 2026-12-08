@@ -75,6 +75,10 @@ Integración selectiva autorizada por dirección (2026-12-08): workflow permanen
 
 Resultado C01. A04 corregida y controles técnicos PASS. Compatibilidad real de Chromium BLOCKED hasta confirmar la política del runner y acordar una vía segura. El candidato queda disponible para revisión técnica parcial. La segunda ejecución full, los cambios de seguridad y cualquier actualización selectiva de main quedan sujetos a sus autorizaciones.
 
+### PT0-TRANS-04-C02 — Compatibilidad del sandbox Chromium
+
+C02.1 identificó la causa mediante el run 48125888015 y las auditorías 129–130. C02.2 implementa el perfil temporal de ruta exacta y la instalación protegida del browser fijado. C02.3 verifica estática, integridad, errores, señales gestionadas e idempotencia con pruebas controladas. Referencias y resultados en Development Progress. C02.4 queda pendiente de autorización expresa y de fijar workflow y SHA candidatos. Mantener sin cambios el disparador del diagnóstico C02.1, main, 4B y F1 durante C02.2–C02.3.
+
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
 Estado: implementado y publicado en rama candidata; revisión estática APTO para preparar paso 4, no acreditación real.

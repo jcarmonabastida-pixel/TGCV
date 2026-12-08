@@ -534,6 +534,8 @@ Integración selectiva autorizada por dirección (2026-12-08): workflow permanen
 
 El primer despacho se ejecutó desde el workflow de main y falló en navegador. Véase [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md) para el resultado de PT0-TRANS-04-C01 y [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) para el diagnóstico y la propuesta de compatibilidad. C01 corrige el instrumento A04. La segunda ejecución full requiere resolver el bloqueo del sandbox y autorización expresa.
 
+C02 propone para el runner efímero de Ubuntu 24.04 un perfil AppArmor temporal asociado solo al Chrome Headless Shell fijado. Conserva el sandbox de Chromium y la ejecución ordinaria. La protección de ruta, la preparación fail-closed y la retirada verificable se especifican en Technical Baseline. Su incorporación en la rama candidata acredita diseño e implementación. C02.4 requiere evidencia real y autorización separada.
+
 #### 7.7.1 Transición PT0
 
 1. Consolidar maestros e instrucciones permanentes, con verificación remota.
