@@ -4,7 +4,7 @@
 
 Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
 
-Siguiente: PC01 investigar compatibilidad Chromium/AppArmor preservando sandbox; PC02 aislar fallo axe; PC03 granularidad diagnóstica agregada. Propuestas pendientes de validación técnica; regresión independiente y autorización específica antes de nueva activación. No relajar controles ni publicar logs brutos.
+PC01 autorizado e implementado parcialmente en web/pt0-validation, referencia técnica 5a5e7ba68a9d965359a59312c2c1a067b81be9af: perfil AppArmor temporal asociado a Chromium, sandbox conservado, preparación y limpieza integradas en G05/G09 y diagnósticos agregados. Comprobaciones estructurales 8/8 y lógica aislada de estados 9/9; pendiente regresión ejecutable de módulos y validación del perfil en runner autorizado. PC01 abierto; PC02 y PC03 pendientes. CI-004 requiere autorización separada. No relajar controles ni publicar logs brutos.
 
 
 ## Índice
