@@ -38,9 +38,9 @@ const server = createServer((req,res)=>{
 try {
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(4322,'127.0.0.1',ok);});
 for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
-  const result = results[name] = { launch:'BLOCKED', sandbox:name==='chromium'?'BLOCKED':'NOT_APPLICABLE', dom:'BLOCKED', capture:'BLOCKED', axe:'BLOCKED', close:'BLOCKED', version:null, reason:null };
-  if(!installed.has(name)) { result.reason='installation_unconfirmed'; continue; }
-  if(name==='chromium' && process.env.TGCV_APPARMOR_PREPARE!=='success') { result.reason='chromium_apparmor'; continue; }
+  const result = results[name] = { launch:'BLOCKED', sandbox:name==='chromium'?'BLOCKED':'NOT_APPLICABLE', dom:'BLOCKED', capture:'BLOCKED', axe:'BLOCKED', close:'BLOCKED', version:null, reason:null, stageReasons:{} };
+  if(!installed.has(name)) { result.reason='installation_unconfirmed'; result.stageReasons.launch=result.reason; continue; }
+  if(name==='chromium' && process.env.TGCV_APPARMOR_PREPARE!=='success') { result.reason='chromium_apparmor'; result.stageReasons.launch=result.reason; continue; }
   let browser;
   try {
     browser = await engine.launch({ headless:true, ...(name==='chromium'?{chromiumSandbox:true,channel:'chromium'}:{}) });
@@ -66,7 +66,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         }
         await session.detach();
       } catch { result.sandbox='BLOCKED'; }
-      if(result.sandbox!=='PASS') continue;
+      if(result.sandbox!=='PASS') { result.stageReasons.sandbox=result.sandbox==='FAIL'?'sandbox_disabled':'sandbox_unconfirmed'; continue; }
     }
     const page = await browser.newPage({viewport:{width:1440,height:900}});
     try {
@@ -74,12 +74,12 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       if(response?.status()!==200 || page.url()!=='http://127.0.0.1:4322/') throw Error('HTTP navigation');
       if(await page.locator('h1').textContent()!=='Test' || await page.evaluate(()=>2+2)!==4) throw Error('DOM/JS');
       result.dom='PASS';
-    } catch { result.dom='FAIL'; }
+    } catch { result.dom='FAIL'; result.stageReasons.dom='dom_failed'; }
     if(result.dom==='PASS') {
       try {
         await page.screenshot({path:resolve(out,name+'.png')});
         result.capture='PASS';
-      } catch { result.capture='FAIL'; }
+      } catch { result.capture='FAIL'; result.stageReasons.capture='capture_failed'; }
       try {
         const button=page.locator('button');
         if(await button.count()!==1 || !await button.isVisible() ||
@@ -115,12 +115,13 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         }
       } catch { result.axe='FAIL'; result.reason='axe_execution_failed'; }
     }
-  } catch (error) { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason=name==='chromium'?classifyLaunch(error):'launch_failed'; if(name==='chromium') results._runnerRestrictions=runnerRestrictions();} else {result.reason='session_failed';if(result.dom==='BLOCKED')result.dom='FAIL';} }
+  } catch (error) { if(result.launch==='BLOCKED') {result.launch='FAIL';result.reason=name==='chromium'?classifyLaunch(error):'launch_failed'; result.stageReasons.launch=result.reason; if(name==='chromium') results._runnerRestrictions=runnerRestrictions();} else {result.reason='session_failed';if(result.dom==='BLOCKED'){result.dom='FAIL';result.stageReasons.dom='session_failed';}} }
   finally {
     if(browser) {
       try { await browser.close(); result.close='PASS'; }
-      catch { result.close='FAIL'; }
+      catch { result.close='FAIL'; result.stageReasons.close='close_failed'; }
     }
+    if(result.axe==='FAIL') result.stageReasons.axe=result.reason;
     fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
   }
 }
@@ -133,4 +134,4 @@ finally {
   results._server=serverFailure?{status:'FAIL',reason:serverFailure}:{status:'PASS',reason:null};
   fs.writeFileSync(resolve(out,'browser.json'),JSON.stringify(results,null,2));
 }
-if(serverFailure || Object.entries(results).filter(([name])=>!name.startsWith('_')).length!==3 || Object.entries(results).filter(([name])=>!name.startsWith('_')).some(([,r])=>Object.entries(r).some(([k,v])=>!['version','reason'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
+if(serverFailure || Object.entries(results).filter(([name])=>!name.startsWith('_')).length!==3 || Object.entries(results).filter(([name])=>!name.startsWith('_')).some(([,r])=>Object.entries(r).some(([k,v])=>!['version','reason','stageReasons'].includes(k) && !['PASS','NOT_APPLICABLE'].includes(v)))) process.exitCode=1;
