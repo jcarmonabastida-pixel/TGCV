@@ -44,7 +44,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Pendiente de diseño y autorización operativa |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Diseño aprobado; 4B.3a pendiente de autorización |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
@@ -57,7 +57,7 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 
 ### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
 
-Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: evaluación de mecanismos soportados, ficha ejecutable con límites y permisos, implementación mínima, prueba controlada FAIL→diagnóstico→corrección→nuevo SHA→revalidación→PASS, prueba de parada y escalado, documentación y referencias verificables. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
+Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: 4B.1 evaluación y 4B.2 diseño aprobados; 4B.3a coordinador y simulación sin API; 4B.3b aislamiento/permisos; 4B.4 ciclo real; 4B.5 parada y seguridad P02–P08; 4B.6 consolidación y aceptación. Contrato y límites en Plan Maestro §7.7. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
 
 ### Revisión del candidato PT0-TRANS-03
 
