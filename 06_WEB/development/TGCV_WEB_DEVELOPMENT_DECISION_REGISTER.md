@@ -1,13 +1,8 @@
 # TGCV — Registro de decisiones de desarrollo
 
-## PT0 · Estado CI-003 — 2026-12-08
-
-Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
-
-La autorización de 003 queda consumida por su ejecución. No constituye autorización de 004. PC01 — CERRADO en alcance de implementación y regresión simulada. Candidato de código 6d86d49eb39918f7acda9898ec8a306e2bd2408c; evidencia reproducible en web/pt0-validation, commit 3dd7098574b9a613c871ed4304d506284ce42407, archivos .github/validation/pc01-regression.py y pc01-regression-results.md. Identidad Git del módulo verificada, sintaxis Bash PASS, regresión Bash 9/9 (18 invocaciones), colector y validador 9/9 con interfaces simuladas, lógica aislada 27/27. Perfil temporal Chromium/AppArmor, sandbox conservado por diseño, preparación y limpieza integradas en G05/G09. Validación real del perfil y sandbox pendiente en runner autorizado; no constituye aceptación de PT0. PC02 — implementación y regresión simulada completadas: doble control button-name (detección deliberada y ausencia tras reparación), diagnóstico axe_control_false_positive integrado en colector y validador. Evidencia en web/pt0-validation, e67cbf99bac8d94fb317dd152e15351c001537ac, .github/validation/pc02-regression-results.md y dos bancos reproducibles. 5/5 instrumento y 27/27 agregación/esquema ejecutados con interfaces simuladas; ejecución independiente Node, comprobación DOM real y axe en tres motores pendientes. PC02 — CERRADO en alcance de implementación y regresión simulada. Comprobación final V8 de cuatro cuerpos JavaScript 4/4 PASS; reejecución de ambos bancos persistidos con interfaces simuladas 5/5 y 27/27 PASS. Evidencia final: ca605f52cc8594b84d65428f77a3bba4ff4429ab. No equivale a aceptación de PT0 ni a ejecución nativa Node. PC03 — CERRADO en alcance de implementación y regresión simulada. Diagnósticos por navegador y etapa mediante stageReasons, conservación de causas simultáneas y filtrado/validación por lista permitida y estado FAIL/BLOCKED. Código 60a04dbbe4306b646f9d3fed53f37c2524a9f8f5; banco 019f8182bc4ded627329b43bd721d8562d104edc; evidencia final 05d95ba18fea435c408d7f243f07f2e602573ec1 en web/pt0-validation. Regresiones simuladas 53/53 (PC01 agregación 9, PC02 32, PC03 12); banco PC03 recuperado y repetido 12/12. Node nativo, Bash PC01 y validación real de navegadores/AppArmor pendientes de comprobación; no constituye aceptación de PT0. Siguiente paso: revisión integral del candidato y preparación de solicitud CI-004. CI-004 requiere autorización separada. No relajar controles ni publicar logs brutos.
-
-
 ## Índice
+
+- [DEC-PT0-CLOUD-003 — Arquitectura híbrida Cloud-first](#dec-pt0-cloud-003--arquitectura-híbrida-cloud-first-2026-12-08)
 
 - [DEC-PT0-CLOUD-002 — Inicio explícito y valor operativo de Codex (2026-12-07)](#dec-pt0-cloud-002--inicio-explícito-y-valor-operativo-de-codex-2026-12-07)
 
@@ -25,6 +20,16 @@ La autorización de 003 queda consumida por su ejecución. No constituye autoriz
 - [Registro cronológico de decisiones y autorizaciones de PT0](#registro-cronológico-de-decisiones-y-autorizaciones-de-pt0)
 
 Registro de decisiones aprobadas, su alcance, justificación y antecedentes; el Plan Maestro define el procedimiento vigente.
+
+## DEC-PT0-CLOUD-003 — Arquitectura híbrida Cloud-first (2026-12-08)
+
+**Estado: aprobada por dirección; implantación pendiente.** Codex Cloud asume el ciclo de ingeniería de SP1–SP4: análisis, implementación, calidad, pruebas unitarias, build, diseño de pruebas de navegador, diagnóstico, corrección y documentación. GitHub Actions se limita a ejecutar Playwright y axe-core cuando sean aplicables, con herramientas e informes estándar. GitHub conserva la fuente única de verdad. Dirección y ChatGPT autorizan y aceptan paquetes.
+
+Justificación: informes Cloud comunicados por dirección acreditan descarga de los tres motores pero no navegación segura en ninguno; Chromium sin sandbox utilizable, Firefox con uid_map de solo lectura y WebKit sin seis bibliotecas. Ejecución automática de setup v4–v6 no acreditada. No se afirma incompatibilidad permanente. No continuar investigación del entorno actual.
+
+PC01–PC03 quedan como antecedentes; PC04 cancelado; CI-004 descartado; infraestructura compleja no se integra. PT0 abierto. Transición aprobada: consolidación documental y esquema operativo, simplificación Cloud, implementación auxiliar por Codex, prueba real de tres motores, aceptación PT0 y preparación F1. Plan Maestro §§7.1, 7.4 y 7.7 son normativos. No autoriza main, publicación ni ejecución CI-004.
+
+Las decisiones anteriores se conservan como antecedentes en cuanto contradigan esta distribución.
 
 ## DEC-PT0-CLOUD-002 — Inicio explícito y valor operativo de Codex (2026-12-07)
 
@@ -381,3 +386,16 @@ Unidades nuevas bajo incidents/ (5 entradas cada una; anclas SHA256SUMS):
 - instrument-correction-I04-consolidated-CX1pcHSO: 96310a3449511411e2cd113490cc646b616923c31e3e00e6efd7913d2ff31f23
 
 Acumulado registrado 25 manifiestos/338 entradas (no reverificación integral nueva). 6.3.2.1 implementación 3/3; 6.3.2 1/5; 6.3 1/7; paso 6 2/7; PT0.5.6.7 5/7; PT0.5.6 6/8; PT0.5 5/8. Siguiente: agrupar I01–I03 e integración conforme EXEC-004 y DEC-PT0-EFFICIENCY-001; validaciones posteriores con gates automáticos. No cierre técnico ni conformidad WCAG. Base local reportada dcccb49f7f6eded3ad53c9e00e77cc6f198cb351; sincronización documental segura pendiente antes de siguiente ejecución local.
+
+
+## Anexo histórico — CI-003 y correcciones anteriores
+
+No normativo; sustituido por DEC-PT0-CLOUD-003.
+
+## PT0 · Estado CI-003 — 2026-12-08
+
+Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+
+La autorización de 003 queda consumida por su ejecución. No constituye autorización de 004. PC01 — CERRADO en alcance de implementación y regresión simulada. Candidato de código 6d86d49eb39918f7acda9898ec8a306e2bd2408c; evidencia reproducible en web/pt0-validation, commit 3dd7098574b9a613c871ed4304d506284ce42407, archivos .github/validation/pc01-regression.py y pc01-regression-results.md. Identidad Git del módulo verificada, sintaxis Bash PASS, regresión Bash 9/9 (18 invocaciones), colector y validador 9/9 con interfaces simuladas, lógica aislada 27/27. Perfil temporal Chromium/AppArmor, sandbox conservado por diseño, preparación y limpieza integradas en G05/G09. Validación real del perfil y sandbox pendiente en runner autorizado; no constituye aceptación de PT0. PC02 — implementación y regresión simulada completadas: doble control button-name (detección deliberada y ausencia tras reparación), diagnóstico axe_control_false_positive integrado en colector y validador. Evidencia en web/pt0-validation, e67cbf99bac8d94fb317dd152e15351c001537ac, .github/validation/pc02-regression-results.md y dos bancos reproducibles. 5/5 instrumento y 27/27 agregación/esquema ejecutados con interfaces simuladas; ejecución independiente Node, comprobación DOM real y axe en tres motores pendientes. PC02 — CERRADO en alcance de implementación y regresión simulada. Comprobación final V8 de cuatro cuerpos JavaScript 4/4 PASS; reejecución de ambos bancos persistidos con interfaces simuladas 5/5 y 27/27 PASS. Evidencia final: ca605f52cc8594b84d65428f77a3bba4ff4429ab. No equivale a aceptación de PT0 ni a ejecución nativa Node. PC03 — CERRADO en alcance de implementación y regresión simulada. Diagnósticos por navegador y etapa mediante stageReasons, conservación de causas simultáneas y filtrado/validación por lista permitida y estado FAIL/BLOCKED. Código 60a04dbbe4306b646f9d3fed53f37c2524a9f8f5; banco 019f8182bc4ded627329b43bd721d8562d104edc; evidencia final 05d95ba18fea435c408d7f243f07f2e602573ec1 en web/pt0-validation. Regresiones simuladas 53/53 (PC01 agregación 9, PC02 32, PC03 12); banco PC03 recuperado y repetido 12/12. Node nativo, Bash PC01 y validación real de navegadores/AppArmor pendientes de comprobación; no constituye aceptación de PT0. Siguiente paso: revisión integral del candidato y preparación de solicitud CI-004. CI-004 requiere autorización separada. No relajar controles ni publicar logs brutos.
+
+
