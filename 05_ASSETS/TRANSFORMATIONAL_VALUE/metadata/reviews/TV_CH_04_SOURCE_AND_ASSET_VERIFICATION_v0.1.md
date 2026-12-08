@@ -1,14 +1,14 @@
 # Chapter 4 — Source, Glossary and Diagram Verification
 
 **Record ID:** TV-CH-04-ASSET-VERIFICATION-001  
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 2026-12-01  
 **Branch:** `strategy/transformational-value-learning`  
 **Status:** EDITORIAL AND TECHNICAL CLOSURE — BOTH LANGUAGE MANUSCRIPTS APPROVED; PUBLICATION NOT AUTHORISED
 **Related records:** `TV_CH_04_SECTION_SOURCE_MAP_v0.1.md`; `TV_CH_04_SOURCE_GAP_RESEARCH_v0.1.md`  
 **Authority:** Detailed TOC, Learning Master Architecture and Content Model v0.1 on the editorial branch; external sources are disciplinary references only.
 
-**Updated:** 2026-12-07. Sections 1–11 record the historical preparation and drafting authorisation; the current disposition is in Section 12.
+**Updated:** 2026-12-08. Sections 1–11 record the historical preparation and drafting authorisation; the current disposition is in Section 12.
 
 ## 1. Executive decision
 
@@ -296,3 +296,7 @@ The historical drafting authorisation and source limitations remain applicable; 
 ## Editorial and technical closure — 2026-12-07
 
 Owner authorised closure of Chapter 4. Both v0.3 manuscripts are approved; Sections 4.1–4.9 and the application exercise have been reviewed in both languages. Final checks resolved all 19 distinct link destinations per language, including nine glossary entries and eight bibliography anchors (TV-REF-009–016). Reference registry and content registry reconciled; duplicate PDDL citation removed and verified. Manuscript approval commits: ES `2148c41d8d2edf4a42c6ef8a03458ddcfd6b2fc2`, EN `bbbf4e04c81de8ec1c31db7d5da7ad7d1bf9524e`. Earlier pending dispositions are superseded. Source limitations and separate glossary/asset publication gates remain in force. No scientific validation, publication or Chapter 5 drafting is authorised.
+
+## Focused scientific consistency recheck — 2026-12-08
+
+Both approved v0.3 manuscripts were retrieved from the editorial branch (ES blob `b020b45d6fdf638869944bcd72788149823e2c88`; EN blob `d8c56ae7446a812938b396fe2c142d3155445fa7`) and checked against the current Evidence-to-Claim Matrix v1.51 on main (`00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md`, blob `a81b1486378f55b83731665808d87ea9aef7b465`). The focused review of accessibility, causal attribution, trajectories and value, including §§4.6–4.9 and the exercise, found no obsolete claim requiring manuscript changes. Statements that accessibility or temporal comparison alone do not establish causal value contribution remain consistent with bounded empirical trajectory support and bounded synthetic causal value support; neither general nor empirical value causality or predictive validity is established. The PDDL example remains a bounded formal analogy. No new evidence insertion is necessary for the chapter's conceptual scope. Both manuscripts remain unchanged and closed; publication remains unauthorised. This is a focused consistency check, not a new full editorial review or scientific validation.
