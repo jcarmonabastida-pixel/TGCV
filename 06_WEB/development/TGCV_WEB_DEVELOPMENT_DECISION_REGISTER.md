@@ -1,5 +1,10 @@
 # TGCV — Registro de decisiones de desarrollo
 
+
+## Autorización operativa PT0-TRANS-03
+
+Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Ejecución Codex pendiente de lanzamiento por dirección.
+
 ## Índice
 
 - [DEC-PT0-CLOUD-003 — Arquitectura híbrida Cloud-first](#dec-pt0-cloud-003--arquitectura-híbrida-cloud-first-2026-12-08)
