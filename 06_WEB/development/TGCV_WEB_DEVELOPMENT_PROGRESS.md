@@ -49,6 +49,9 @@ Validación PASS en Cloud con Node 24.22.3 y npm 11.19.1. `npm ci` estricto con 
 
 Chromium sigue BLOCKED para una segunda ejecución full. El fallo previo confirma que el arranque no encontró una vía de sandbox utilizable. AppArmor es una hipótesis fundada en Ubuntu Noble, pendiente de verificar junto con otras restricciones de namespaces y disponibilidad del mecanismo SUID. Se recuperaron los metadatos del run, job e informes publicados. La red restringida denegó el acceso a la descarga de logs y ZIP en esta sesión. El perfil específico propuesto en Technical Baseline requiere confirmar la causa y revisar el permiso de administración del runner. Esta corrección no aplica cambios de seguridad. PT0 sigue abierto y 4B queda pendiente.
 
+
+**Autorización expresa PT0-TRANS-04-C02 (2026-12-08).** Dirección autoriza C02.1–C02.3 y consolidación documental en web/pt0-browser-auxiliary, base 2abf7ce5370a78da4851b5364e4853261b7c0f1a: diagnóstico real en Ubuntu 24.04 mediante máximo una ejecución diagnóstica de 10 minutos, sin modificar políticas de seguridad; corrección mínima condicionada a evidencia, Codex Cloud y controles técnicos, sandbox Chromium activo, versiones y nueve combinaciones preservadas. Sin main, full, 4B, F1 ni publicación. Si no puede lanzarse diagnóstico desde rama candidata sin modificar main, detener y solicitar decisión específica. Autorización no acredita ejecución. Estado: autorizado, pendiente de diagnóstico.
+
 ## Punto de control histórico — 2026-12-07
 
 Registro no normativo: estados y siguientes pasos de entonces, sustituidos por el punto de control vigente.
