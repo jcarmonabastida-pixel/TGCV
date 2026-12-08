@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -445,6 +445,52 @@ Finalmente, distinguir las trayectorias admisibles, previstas, realizadas y obse
 Hasta aquí hemos estudiado qué transformaciones son accesibles, qué estados pueden alcanzarse y cómo pueden evolucionar los sistemas mediante distintas trayectorias. Sin embargo, alcanzar un estado o realizar una trayectoria no implica necesariamente obtener un resultado favorable ni construir valor.
 
 El siguiente capítulo abordará la relación entre las transformaciones, sus resultados y la construcción de valor, distinguiendo las posibilidades de evolución de las consecuencias que resultan relevantes para su evaluación.
+
+## Ejercicio integrador — Secuencias alternativas de inspección
+
+### Situación de partida
+
+Retomemos el caso de la inspección de la tubería del capítulo 4. El objetivo es alcanzar un estado en el que se dispone de información diagnóstica que satisface los requisitos estipulados. No se pretende demostrar una reparación, una mejora de la seguridad ni la construcción de valor.
+
+En este modelo didáctico se consideran exclusivamente dos secuencias de operaciones: una mediante una plataforma remota y otra mediante almacenamiento y recuperación locales. Las operaciones son secuenciales, sin solapamientos ni esperas adicionales. El horizonte se mide desde el inicio de la preparación. Las imágenes permanecen disponibles en el punto de bifurcación y, salvo las modificaciones indicadas en cada escenario, se satisfacen los demás requisitos de ambas secuencias. Las duraciones son ficticias, no estimaciones de una inspección real.
+
+![Preparación y adquisición de imágenes seguidas de dos secuencias alternativas, remota y local, que terminan en el análisis.](../../../assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.es.svg)
+
+*Figura 5.10. Secuencias alternativas de inspección.* El esquema representa operaciones y su orden, no un grafo de estados. Las duraciones corresponden a las condiciones iniciales del ejercicio.
+
+| Operación | Duración | Condición relevante estipulada |
+|---|---:|---|
+| Preparación | 1 h | Recursos y equipos disponibles |
+| Adquisición de imágenes | 2 h | Preparación completada y acceso a la zona |
+| Transferencia remota | 1 h | Imágenes disponibles y comunicaciones operativas |
+| Recepción en plataforma | 0,5 h | Transferencia completada y plataforma disponible |
+| Almacenamiento local | 0,5 h | Imágenes disponibles y almacenamiento compatible |
+| Recuperación local | 2 h | Almacenamiento completado y medios de recuperación compatibles |
+| Análisis de imágenes | 1 h | Imágenes recibidas o recuperadas, medios de análisis disponibles |
+
+Se estipula que completar cualquiera de las dos secuencias dentro del horizonte, cumpliendo sus condiciones, proporciona información diagnóstica que satisface los mismos requisitos.
+
+### Escenarios
+
+| Escenario | Condiciones |
+|---|---|
+| A | Ambas secuencias disponibles. Horizonte de 7 h. |
+| B | Las comunicaciones dejan de estar disponibles al terminar la adquisición y permanecen interrumpidas durante el horizonte de 7 h. La secuencia local sigue disponible. |
+| C | Las condiciones de B, con un horizonte de 6 h. |
+| D | Las condiciones de B, pero se dispone, desde el punto de bifurcación, de un medio alternativo compatible de recuperación local que requiere 1 h en lugar de 2 h. Se satisfacen sus requisitos. Evaluar con horizontes de 7 y 6 h. |
+| E | Caso de observación independiente: los registros disponibles solo recogen la adquisición de imágenes, la recuperación local y el análisis. No se presupone que corresponda a ninguno de los escenarios anteriores. |
+
+### Actividades
+
+1. **Posibilidades, selección y realización.** En A, identificar las operaciones candidatas en el punto de bifurcación y distinguir las accesibles de las que se seleccionan y realizan. Explicar qué información sería necesaria para afirmar que una operación se ha realizado.
+2. **Secuencias y alcanzabilidad.** Calcular las duraciones de las secuencias remota y local. Para A, B, C y D, determinar qué secuencias son admisibles y si el estado objetivo es alcanzable dentro del horizonte correspondiente. Justificar cada respuesta con las condiciones y duraciones estipuladas.
+3. **Ramificación, convergencia y dependencia de la trayectoria.** Identificar la bifurcación y la convergencia de las secuencias en el esquema. Explicar por qué obtener información diagnóstica equivalente no implica que todos los estados y condiciones sean iguales. Considerar, como hipótesis adicionales, que una secuencia deja una pérdida persistente de capacidad remota o que la otra permite conservar conocimientos de recuperación local. ¿Cómo podrían afectar estos efectos a las posibilidades posteriores? ¿Retornar al mismo estado de información restablecería necesariamente las condiciones anteriores?
+4. **Tiempo, interrupción y sustitución.** Comparar B, C y D. Distinguir la pérdida de accesibilidad de una operación de la pérdida de alcanzabilidad del estado objetivo. Explicar el papel del horizonte y del medio alternativo de recuperación.
+5. **Realimentación y adaptación.** Identificar qué posibilidades se pierden o incorporan al cambiar las condiciones de B a D, distinguiendo las que ya se habían perdido respecto de A. Supongamos además que la información diagnóstica influye en la elección de una nueva inspección y que esta actualiza dicha información. Describir el mecanismo de realimentación bajo este supuesto y explicar por qué la adaptación no garantiza una mejora.
+6. **Trayectorias previstas, realizadas y observadas.** Supongamos que en B se había previsto la secuencia remota y que se realizó la local. Comparar ambas con las secuencias admisibles de B. Por separado, describir qué parte de una trayectoria puede reconstruirse a partir de los registros de E y qué aspectos quedan sin establecer.
+7. **Límites de la inferencia.** Para E, identificar qué información adicional sería necesaria para evaluar la accesibilidad de la alternativa remota, anticipar futuras trayectorias y sostener una explicación causal de la elección de la recuperación local. Distinguir estas tres tareas.
+
+Justificar las respuestas mediante las condiciones, reglas y horizontes del modelo. Cuando se introduzcan hipótesis adicionales, declararlas expresamente. No extrapolar las conclusiones a una inspección real ni interpretar la alcanzabilidad del objetivo como demostración de valor.
 
 ## Referencias
 
