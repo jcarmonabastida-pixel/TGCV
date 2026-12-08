@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -106,7 +106,9 @@ Discrete planning provides a useful formal representation of this distinction. [
 
 ### Reachability of states
 
-[Reachability](../../../glossary/en/reachability.md) is the property of a state or configuration of being reachable from an initial state through an admissible sequence of transformations, under specified conditions, transition rules and analytical horizon.
+> **[Reachability](../../../glossary/en/reachability.md)**
+>
+> The property of a state or configuration of being reachable from an initial state through an admissible sequence of transformations, under specified conditions, transition rules and analytical horizon.
 
 Accessibility concerns a transformation assessed in a particular situation, whereas reachability concerns a state that can be reached. A state may be reachable even if no single transformation leads directly to it from the initial state.
 
@@ -118,7 +120,9 @@ S₅ cannot be reached in a single step from S₀, but it is reachable through e
 
 ### System trajectories
 
-A [trajectory](../../../glossary/en/trajectory.md) is a temporal sequence of system states and the transitions connecting them, within a specified analytical scope.
+> **[Trajectory](../../../glossary/en/trajectory.md)**
+>
+> A temporal sequence of system states and the transitions connecting them, within a specified analytical scope.
 
 In the preceding figure, S₀ → S₁ → S₃ → S₅ and S₀ → S₂ → S₄ → S₅ represent two admissible trajectories. Both reach the same represented state, but pass through different intermediate states. Reachability addresses whether an admissible sequence to a state exists; trajectory analysis examines how states and transitions follow one another.
 
