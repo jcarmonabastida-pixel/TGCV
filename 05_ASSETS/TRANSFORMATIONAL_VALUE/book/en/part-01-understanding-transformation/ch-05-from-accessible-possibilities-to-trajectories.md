@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -313,6 +313,45 @@ A new possibility may enable a previously inadmissible path, but it may also pro
 These changes do not in themselves determine the trajectory that will be realised. Available possibilities must be distinguished from transformations that actually occur and the outcomes they produce.
 
 The next section examines this distinction by comparing admissible, intended, realised and observed trajectories.
+
+## 5.7 Intended trajectories versus observed trajectories
+
+### Four perspectives on trajectories
+
+When analysing system evolution, it is useful to distinguish four perspectives on trajectories:
+
+- **Admissible:** those that can be followed through sequences of transformations satisfying the conditions and transition rules within the specified horizon.
+- **Intended:** those that are meant to be followed according to a plan or decision.
+- **Realised:** those that the system has actually followed.
+- **Observed:** representations of realised trajectories that can be constructed from available observations and records.
+
+These perspectives are not four stages that must necessarily occur in succession. An intended trajectory may be inadmissible, a realised trajectory may not have been intended, and an observation may be incomplete or inaccurate.
+
+### From possibilities to the realised trajectory
+
+Knowing the accessible transformations and admissible sequences helps delimit possibilities for evolution, but does not in itself determine which will be realised. Decisions, selection rules and changes in conditions during execution may influence the actual path.
+
+![Three graphs show two admissible paths from A to F, the upper intended path and the lower observed path.](../../../assets/diagrams/TV-DIA-010/source/trajectory-perspectives.en.svg)
+
+*Figure 5.8. Perspectives on trajectories.* Under the stipulated deterministic transition rules and conditions, with a three-transition horizon, both paths are admissible. A → B → D → F is intended, but A → C → E → F is observed. For this illustration alone, records are assumed complete and accurate, so the observed trajectory coincides with the realised trajectory. Grey paths are model alternatives, not possibilities inferred from observation.
+
+### Departures from the intended path
+
+Consider the pipe inspection again. Suppose the intended procedure comprises image acquisition, transfer to a remote platform, receipt and analysis. However, after acquisition, the communications service is disrupted.
+
+If the conditions necessary for storing the images locally, retrieving them and analysing them within the time limit are satisfied, the system may follow that alternative path. Suppose it does so and obtains diagnostic information equivalent to that intended.
+
+Departing from the original procedure does not necessarily constitute failure. Likewise, following an intended procedure exactly does not guarantee a favourable outcome. Equivalent diagnostic information does not establish that the two paths have identical costs, timings, risks or consequences for the physical state of the pipe, or that they construct the same value.
+
+### The observed trajectory and the limits of records
+
+Inspection records might document image acquisition, local retrieval and analysis, but omit intermediate storage or the time at which communications were disrupted.
+
+In that case, the observed representation would be partial. Absence of an operation from the records does not demonstrate that it did not occur. Nor do the records alone identify all alternatives that were available or explain why one path was followed rather than another.
+
+Comparing intended and realised trajectories requires examining the coverage and reliability of records and distinguishing observed facts from reconstructions requiring additional assumptions.
+
+The next section examines the limits of inference about trajectories and unrealised possibilities in greater depth.
 
 ## References
 
