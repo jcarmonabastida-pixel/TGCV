@@ -1,5 +1,5 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.32
+**Version:** 0.33
 **Date:** 2026-12-07
 **Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
 
@@ -170,3 +170,7 @@ Owner accepted section 5.4 following presentation of the paired manuscripts and 
 ## Section 5.5 paired drafting — 2026-12-08
 
 ES 82f30f8e1b62b503ce3377719243e79c4d028312; EN 04bf49afebd4e3f26f94536b06fb4002bead1c6b. Figure 5.6 paired SVGs created and reread. No new glossary entries or external citations. Sections 5.1–5.4 preserved. Owner review of 5.5 and final visual verification pending. No publication authorised.
+
+## Section 5.5 editorial approval — 2026-12-08
+
+Owner accepted the paired section 5.5 drafts and figure 5.6. ES 82f30f8e1b62b503ce3377719243e79c4d028312; EN 04bf49afebd4e3f26f94536b06fb4002bead1c6b. Preserve approved prose. Final SVG rendering and outstanding external-source provenance checks remain pending. Next: section 5.6 under approved design. No publication authorised.
