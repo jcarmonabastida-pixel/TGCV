@@ -513,6 +513,18 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-027
+    content_type: glossary_entry
+    term:
+      es: "dependencia de la trayectoria"
+      en: "path dependence"
+    paths:
+      es: glossary/es/dependencia-de-la-trayectoria.md
+      en: glossary/en/path-dependence.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
