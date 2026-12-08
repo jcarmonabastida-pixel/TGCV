@@ -25,7 +25,7 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 
 | Paquete | Alcance |
 | --- | --- |
-| PT0.1 | Sincronizar repositorio local y verificar rama |
+| PT0.1 | Verificar repositorio, rama y referencia autorizada (respaldo local histórico) |
 | PT0.2 | Inventariar documentación y código |
 | PT0.3 | Construir el mapa de fuentes autorizadas |
 | PT0.4 | Preparar AGENTS.md raíz y específico de web |
@@ -58,7 +58,7 @@ Catálogo de ejecución del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 
 El catálogo contiene 41 identificadores originales y cinco SP2-IE adicionales (46 paquetes principales). Los desgloses PT0.5, CD1 y PT1.1.1–PT1.1.3 no se cuentan de nuevo; estos últimos son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. Los procedimientos y fichas se completan antes de autorizar cada ejecución; la presencia de un identificador no autoriza ejecutar. Durante CD1 se recupera íntegramente el trabajo efectivamente desarrollado hasta el punto de suspensión anterior a la ejecución de PT0.5.5, conservando el grado de definición de cada paquete. No se anticipan fichas, procedimientos, requisitos ni decisiones de actividades pendientes. La aceptación documental exige fidelidad, completitud respecto al trabajo realizado, coherencia, autocontención y operatividad; no exige desarrollar los 46 paquetes. El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; cualquier continuación requiere decisión posterior del usuario. Mantener persistencia incremental en todo avance.
 
-### Acreditación del entorno de PT0 — DEC-PT0-CLOUD-001
+### Acreditación del entorno de PT0 — DEC-PT0-CLOUD-003
 
 Incluir la acreditación del [procedimiento de inicio del Plan Maestro §7.5](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#75-procedimiento-de-inicio-y-selección-efectiva-de-rama): rama y referencia autorizadas, preservación de cambios y bloqueo ante discrepancias antes de instalar o ejecutar. Se admite inicio explícito conforme a DEC-PT0-CLOUD-002; no se exige automatización del arranque. No implica autorización de ejecución ni cierre del control.
 
@@ -175,6 +175,8 @@ Cada paquete tendrá una ficha única de diez campos, definida en PT0.4 de este 
 Mantener las fichas y estados en GitHub. No confundir distribución de alcance con estimación de duración o avance. PT0.1: cerrado, ocho controles superados; consultar Technical Baseline. PT0.2: cerrado estructuralmente, 10/10; inventario transversal en Source Inventory. PT0.3 en curso.
 
 ## Desglose operativo de paquetes preparatorios
+
+Los estados, autorizaciones y siguientes pasos fechados anteriores a DEC-PT0-CLOUD-003 son antecedentes; la continuación de PT0 se rige por los cinco pasos de F0. Recuperar procedimientos compatibles solo cuando sean necesarios y estén autorizados.
 
 ### PT0.1 — Línea base y sincronización
 
