@@ -55,7 +55,7 @@ Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditad
 
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
-Estado: autorizado, pendiente de lanzamiento en Codex Cloud.
+Estado: autorizado y lanzado en Codex Cloud según dirección; informe pendiente.
 
 Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Dirección comunica lanzamiento con prompt completo antes de formalizar autorización; ejecución en curso según su comunicación, no verificada directamente. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
 
