@@ -36,21 +36,50 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 
 ### Modelo de ejecución de F0
 
-PT0 se completa mediante los cinco pasos aprobados en DEC-PT0-CLOUD-003 y Plan Maestro §7.7.1, sin crear otra fase ni repetir evidencias válidas.
+PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados en DEC-PT0-CLOUD-003 y Plan Maestro §7.7.1, sin crear otra fase ni repetir evidencias válidas.
 
 | Paso | Entregable | Estado |
 |---|---|---|
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y verificado en Cloud. Pendiente de revisión |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado estáticamente; pendiente acreditación de navegador |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Pendiente de diseño y autorización operativa |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
 
+### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
+
+Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: evaluación de mecanismos soportados, ficha ejecutable con límites y permisos, implementación mínima, prueba controlada FAIL→diagnóstico→corrección→nuevo SHA→revalidación→PASS, prueba de parada y escalado, documentación y referencias verificables. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
+
+### Revisión del candidato PT0-TRANS-03
+
+Revisión independiente de candidato PT0-TRANS-03 (2026-12-08): GitHub confirma base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e; implementación ee7e0bc3473c3ef2405cb0e484b0762cd85c1f46; punta 8a61100e015a61f27fe0d53390c95846ef269825; 2 commits, 13 archivos afectados, cero ejecuciones push asociadas al SHA final. Revisados directamente workflow, Playwright, Astro y suite axe; el contrato de matriz 3×3, sandbox Chromium, modalidades, custodia 7 días y control positivo se encuentran implementados. Los PASS de npm ci, validate, 369 E2E y 54 a11y descubiertos, actionlint, servidor y limpieza proceden del informe de Codex, no de nueva ejecución independiente. La ejecución real de navegadores permanece pendiente. El workflow no figura en Actions de main (404); la rama candidata diverge de strategy/tgcv-web-master (2 ahead, 9 behind), por lo que su documentación no debe fusionarse sin reconciliar las decisiones posteriores, en especial PT0-TRANS-04B. Dictamen: candidato apto para preparar paso 4, condicionado a integración selectiva del workflow en main y autorización expresa, verificación de referencia, seguridad y ejecución. Sin tocar main, ejecutar Actions, publicar o cerrar PT0.
+
+Integración selectiva autorizada por dirección (2026-12-08): workflow permanente .github/workflows/tgcv-web-browser-validation.yml incorporado exclusivamente a main en 763240b64915e39c7153e4767bd66a62956d06e0, blob 8c14b52d85af0e0d58868297ec224f9fa1b0032f idéntico al candidato 8a61100e015a61f27fe0d53390c95846ef269825. API Actions confirma workflow activo ID 445678261. Incidencia no prevista: push a main activó workflows de investigación preexistentes runs 48089812169 y 48089812191, en progreso al consultar; no cancelados ni modificados. No se lanzó el workflow web. Paso 4 requiere autorización separada; seleccionar main como referencia del workflow, rama web/pt0-browser-auxiliary, SHA candidato completo y modalidad full. No se integra código web ni se publica. 4B permanece pendiente.
+
+### PT0-TRANS-04-C01 — Corrección focalizada de primera validación
+
+- Fase: PT0, paso 4, SP1–SP4. Estado: autorizado expresamente por dirección el 2026-12-08 conforme a ficha, prompt, SHA, rama, alcance y restricciones; pendiente de lanzamiento en Codex Cloud.
+- Base y rama: 8a61100e015a61f27fe0d53390c95846ef269825, web/pt0-browser-auxiliary; punta remota verificada idéntica.
+- Objetivo: resolver bloqueo de sandbox Chromium y defecto de localizador A04 del run 48090472291, job 147562429806.
+- Fuentes: AGENTS, Plan Maestro §7.7 vigente en strategy/tgcv-web-master, Development Progress, Acceptance Criteria, logs y artefactos E2E 16180924888 y a11y 16181683163 (caducidad 2026-12-15).
+- Alcance: diagnóstico de causa concreta de sandbox Ubuntu 24.04; solución mínima específica del ejecutable/entorno, preservando protecciones; corrección A04 con comprobación explícita de nombre accesible antes/después, aria-expanded, navegación visible y auditoría axe; conservar matriz y cobertura.
+- Exclusiones: no sandbox desactivado, relajación global AppArmor, infraestructura histórica, rediseño Home, cambios main, ejecución Actions, publicación, F1 o 4B. Si requiere privilegios específicos, justificar y someter a revisión antes de ejecución real.
+- Procedimiento: verificar identidad y autorización; recuperar evidencia; diagnosticar; implementar correcciones mínimas; npm ci, validate, descubrimiento E2E/a11y, revisión estática workflow y seguridad; comprobar no disparadores push; publicar candidato en misma rama y verificar SHA remoto; informe y actualización documental sin sobrescribir maestros posteriores.
+- Entregables: diff, referencias, diagnóstico y justificación de seguridad, resultados PASS/FAIL/BLOCKED, limitaciones, candidato limpio.
+- Aceptación: revisión técnica del candidato; ejecución real y eventual actualización selectiva de main requieren autorización separada. No declarar sandbox ni A04 acreditados por estática.
+- Custodia: preservar enlaces y resultados estándar; no publicar datos restringidos. No cerrar PT0.
+
+
+Resultado C01. A04 corregida y controles técnicos PASS. Compatibilidad real de Chromium BLOCKED hasta confirmar la política del runner y acordar una vía segura. El candidato queda disponible para revisión técnica parcial. La segunda ejecución full, los cambios de seguridad y cualquier actualización selectiva de main quedan sujetos a sus autorizaciones.
+
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
-Implementación autorizada y controles del paso 3 verificados en Codex Cloud. Actividad interna de PT0 y transversal a SP1–SP4. La revisión del candidato y la acreditación del paso 4 siguen pendientes.
+Estado: implementado y publicado en rama candidata; revisión estática APTO para preparar paso 4, no acreditación real.
+
+Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Dirección comunica lanzamiento con prompt completo antes de formalizar autorización; ejecución en curso según su comunicación, no verificada directamente. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
 
 | Campo | Especificación |
 |---|---|
@@ -63,7 +92,7 @@ Implementación autorizada y controles del paso 3 verificados en Codex Cloud. Ac
 | Entregables | Workflow, configuración y pruebas, informe, commits y documentación |
 | Validación | npm ci, npm run validate, descubrimiento E2E y a11y, revisión estática YAML y seguridad; distinguir no ejecutado |
 | Aceptación | Candidato listo para revisión y acreditación separada en paso 4 |
-| Consolidación | Rama autorizada `web/pt0-browser-auxiliary` desde `strategy/tgcv-web-master` en `061fb6f4c87e3b1ff68c74772f815d3b3a05127e`. Push limitado a la rama candidata tras verificar disparadores. Integración sujeta a otra autorización. |
+| Consolidación | Rama web/pt0-browser-auxiliary desde SHA 061fb6f4c87e3b1ff68c74772f815d3b3a05127e; commits y push condicionados a no activar workflows; no integrar todavía |
 
 Procedimiento: (1) verificar repositorio, rama, SHA, instrucciones y autorización; (2) revisar código y pruebas existentes; (3) npm ci y controles de referencia; (4) implementar workflow conforme al contrato §7.7; (5) ajustar servidor Astro–Playwright, sandbox explícito Chromium y conservar nueve proyectos; (6) implementar A01–A08 conforme al Plan Maestro; (7) ejecutar validate, descubrimiento de suites, revisión estática y corregir dentro del alcance; (8) documentar resultados, limitaciones, limpieza y candidato, consolidar solo según autorización. No relajar protecciones, no instalar navegadores en Cloud como requisito, no activar Actions ni afirmar acreditación real. Detenerse ante necesidad fuera de alcance. La ejecución manual y cualquier integración en main requieren decisión separada.
 

@@ -33,7 +33,11 @@ Antes de aceptar operatividad remota, acreditar rama correcta, versiones y lockf
 
 Para PT0-TRANS-03 aplicar Plan Maestro §7.7 (contrato técnico, modalidades y suite A01–A08). Paso 3: npm ci, validate, descubrimiento de E2E y a11y, revisión estática del workflow y seguridad, candidato documentado. Paso 4: ejecución real segura en nueve combinaciones, DOM, captura, axe y control positivo/restauración, resultados funcionales y exclusiones justificadas. Distinguir defecto de producto, infraestructura y cobertura; no declarar conformidad WCAG integral. Informes estándar con retención inicial siete días, sin publicación.
 
-Para la revisión del candidato del paso 3, comprobar el descubrimiento en los nueve proyectos y el aislamiento de Vitest. La prueba HTTP del ciclo de Astro Preview acredita el arranque y cierre del servidor. En el paso 4 debe revisarse además la evidencia de A04 en tableta y móvil, la detección de `button-name` en el control positivo seguida de restauración y repetición, y la recuperación de las capturas e informes autorizados.
+PT0-TRANS-04B: acreditar realimentación automática vinculada a paquete, rama, SHA y Run ID, diagnóstico, corrección autorizada, nuevo candidato y revalidación hasta PASS sin intervención intermedia; comprobar parada por límites, seguridad o alcance, ausencia de duplicados y protección de credenciales. Mantener Run workflow manual. No aceptar PT0 sin evidencia del ciclo y revisión humana; mecanismo y límites concretos pendientes de autorización.
+
+
+
+Para acreditar C01 con una segunda ejecución autorizada, comprobar el lanzamiento de Chromium con sandbox efectivo y navegación en los tres tamaños, y revisar A04 en las seis combinaciones de tableta y móvil con ambos estados accesibles y axe ejecutado sobre el menú visible. Verificar los resultados e informes independientes. Los controles estáticos de C01 acreditan el candidato técnico para revisión parcial.
 
 ## 2. Dimensiones de validación
 

@@ -39,6 +39,9 @@ Antecedente del onboarding. Entorno TGCV guardado según confirmación de direcc
 Los procedimientos CLI, perfiles TOML y localhost descritos posteriormente son exclusivamente referencias históricas o de recuperación excepcional. El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación. Las referencias completas de AGENTS se mantienen sincronizadas con los archivos activos mediante la sección normativa cloud-first.
 
 
+
+PT0-TRANS-04-C01 conserva el contrato de despacho validado por el run 48090472291. Para usar la corrección A04 basta seleccionar la nueva rama y punta candidata en el despacho existente de main. Si la solución a Chromium requiere un cambio en el workflow, hará falta incorporar selectivamente esa versión a main bajo autorización separada y volver a revisar los disparadores de investigación antes de cualquier escritura. Hasta resolver el bloqueo de Chromium, la segunda ejecución full sigue pendiente.
+
 ## 2. Instrucciones y fuentes
 
 | Nivel | Persistencia | Función |
