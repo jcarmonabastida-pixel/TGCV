@@ -10,12 +10,51 @@ profiles=/sys/kernel/security/apparmor/profiles
 
 fail() { printf '%s\n' "$*" >&2; return 1; }
 
+parents=(/opt /usr/local/lib /var/lib)
+
 protected() {
-  local details mode
+  local details uid mode
   [[ ! -L "$1" ]] || return 1
   details=$(stat -c '%u %a' -- "$1") || return 1
-  mode=${details#* }
-  [[ ${details%% *} == 0 ]] && (( (8#$mode & 06022) == 0 ))
+  read -r uid mode <<< "$details"
+  [[ "$uid" == 0 && "$mode" =~ ^[0-7]{3,4}$ ]] &&
+    (( (8#$mode & 06022) == 0 ))
+}
+
+protected_chain() {
+  local path=$1 component status=0
+  local -a components
+  IFS=/ read -ra components <<< "${path#/}"
+  path=/
+  for component in "" "${components[@]}"; do
+    if [[ -n "$component" ]]; then path=${path%/}/$component; fi
+    stat -c 'path=%n type=%F uid=%u gid=%g mode=%a' -- "$path" >&2 || status=1
+    if [[ -L "$path" ]]; then
+      printf 'symlink target: %s\n' "$(readlink -- "$path")" >&2
+    fi
+    if command -v getfacl >/dev/null && [[ -d "$path" && ! -L "$path" ]]; then
+      getfacl -c -n -p -P -- "$path" >&2 || status=1
+    fi
+    if [[ ! -d "$path" ]] || ! protected "$path"; then
+      printf 'Rejected component: %s\n' "$path" >&2
+      # Never traverse an unsafe ancestor.
+      return 1
+    fi
+  done
+  return "$status"
+}
+
+select_parent() {
+  local candidate selected=''
+  for candidate in "${parents[@]}"; do
+    printf 'Evaluating Chromium staging parent %s\n' "$candidate" >&2
+    namei -l -- "$candidate" >&2 || true
+    if protected_chain "$candidate" && [[ -z "$selected" ]]; then
+      selected=$candidate
+    fi
+  done
+  [[ -n "$selected" ]] || { fail 'No protected Chromium installation parent'; return 1; }
+  printf '%s\n' "$selected"
 }
 
 profile_entries() {
@@ -27,13 +66,14 @@ verify_digest() {
 }
 
 cleanup() {
-  local directory=$1 name policy entries
-  [[ "$directory" =~ ^/opt/tgcv-chromium-1255\.[a-zA-Z0-9]{10}$ ]] || {
-    fail 'Invalid Chromium staging directory'; return 1;
-  }
+  local directory=$1 parent=${1%/*} name policy entries
+  if [[ ! " ${parents[*]} " == *" $parent "* ||
+        ! "${directory##*/}" =~ ^tgcv-chromium-1255\.[a-zA-Z0-9]{10}$ ]]; then
+    fail 'Invalid Chromium staging directory'; return 1
+  fi
+  protected_chain "$parent" || return 1
   name=${directory##*/}
   policy=$directory/profile
-  protected / && protected /opt || return 1
   entries=$(profile_entries "$name") || return 1
   if [[ -n "$entries" ]]; then
     protected "$directory" && protected "$policy" &&
@@ -55,7 +95,8 @@ prepare() (
   [[ $(cat /sys/module/apparmor/parameters/enabled) == Y ]] || fail 'AppArmor must be active'
   [[ $(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns) == 1 ]] ||
     fail 'Expected AppArmor user namespace restriction'
-  protected / && protected /opt || fail 'Unprotected Chromium installation parent'
+  parent=$(select_parent)
+  printf 'Selected Chromium staging parent: %s\n' "$parent"
   node --input-type=module - "$revision" "$version" <<'NODE'
 import { readFileSync } from 'node:fs';
 const [revision, browserVersion] = process.argv.slice(2);
@@ -72,24 +113,28 @@ NODE
   archive=$(mktemp)
   curl --fail --silent --show-error --location --proto "=https" --proto-redir "=https" --max-time 120 \
     "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/$bundle.zip" --output "$archive"
-  directory=$(sudo -n /usr/bin/mktemp -d /opt/tgcv-chromium-1255.XXXXXXXXXX)
+  directory=$(sudo -n /usr/bin/mktemp -d "$parent/tgcv-chromium-$revision.XXXXXXXXXX")
   printf 'directory=%s\n' "$directory" >> "$GITHUB_OUTPUT"
   name=${directory##*/}
   binary=$directory/$bundle/chrome-headless-shell
-  sudo -n /usr/bin/chmod 0755 "$directory"
   protected "$directory" || fail 'Unprotected staging directory'
+  sudo -n /usr/bin/install -m 0644 /dev/null "$directory/browser.zip"
   sudo -n /usr/bin/tee "$directory/browser.zip" < "$archive" >/dev/null
-  verify_digest "$archive_sha" "$directory/browser.zip" || fail 'Unexpected Chromium archive digest'
+  printf '%s  %s\n' "$archive_sha" "$directory/browser.zip" |
+    sudo -n /usr/bin/sha256sum --check --status || fail 'Unexpected Chromium archive digest'
   sudo -n /usr/bin/unzip -q "$directory/browser.zip" -d "$directory"
   sudo -n /usr/bin/rm -- "$directory/browser.zip"
-  unsafe=$(find "$directory/$bundle" \( ! -type d ! -type f -o ! -uid 0 -o -perm /6022 \) -print -quit)
-  [[ -z "$unsafe" && -x "$binary" ]] || fail 'Unprotected Chromium bundle'
+  unsafe=$(sudo -n /usr/bin/find "$directory/$bundle" \( ! -type d ! -type f -o ! -uid 0 -o -perm /6022 \) -print -quit)
+  [[ -z "$unsafe" ]] || fail "Unprotected Chromium bundle entry: $unsafe"
+  sudo -n /usr/bin/chmod 0755 "$directory"
+  [[ -f "$binary" && -x "$binary" ]] || fail 'Chromium executable unavailable'
   verify_digest "$binary_sha" "$binary" || fail 'Unexpected Chromium executable digest'
   installed_version=$(setpriv --no-new-privs "$binary" --version)
   [[ "$installed_version" == *" $version" ]] || fail 'Unexpected Chromium executable version'
 
   entries=$(profile_entries "$name")
   [[ -z "$entries" ]] || fail 'AppArmor profile name is already in use'
+  sudo -n /usr/bin/install -m 0644 /dev/null "$directory/profile"
   sudo -n /usr/bin/tee "$directory/profile" >/dev/null <<PROFILE
 abi <abi/4.0>,
 profile "$name" "$binary" flags=(unconfined) {
@@ -121,7 +166,8 @@ release_on_exit() {
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   case "${1:-}" in
     prepare) prepare ;;
+    diagnose) select_parent ;;
     cleanup) cleanup "${2:?Missing staging directory}" ;;
-    *) fail 'Expected prepare or cleanup' ;;
+    *) fail 'Expected diagnose, prepare or cleanup' ;;
   esac
 fi
