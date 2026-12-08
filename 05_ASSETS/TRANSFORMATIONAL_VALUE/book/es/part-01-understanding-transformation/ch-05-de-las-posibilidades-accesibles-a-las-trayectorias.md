@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -26,8 +26,11 @@ related:
   - TV-CH-06
   - TV-TERM-025
   - TV-TERM-026
+  - TV-TERM-027
 references:
   - TV-REF-017
+  - TV-REF-018
+  - TV-REF-019
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_05_DIDACTIC_DESIGN_v0.1.md
@@ -142,6 +145,58 @@ En la inspección, un canal adicional de transferencia podría permitir obtener 
 
 El siguiente apartado examina cómo las trayectorias pueden ramificarse, converger y condicionar las posibilidades posteriores.
 
+## 5.3 Ramificación, convergencia, dependencia de la trayectoria y reversibilidad
+
+### Ramificación y convergencia
+
+Desde un mismo estado pueden existir varias continuaciones admisibles. La realización de una u otra transformación puede conducir a estados intermedios diferentes y modificar las posibilidades disponibles en los pasos siguientes. Esta ramificación permite examinar alternativas de evolución, sin suponer que todas se realizarán ni asignarles probabilidades que no conocemos.
+
+También puede ocurrir que secuencias diferentes conduzcan a un mismo estado representado. Hablamos entonces de convergencia respecto a las variables y al nivel de detalle elegidos para describir ese estado.
+
+![Desde A se puede pasar a B o C; ambas ramas conducen a D.](../../../assets/diagrams/TV-DIA-005/source/branching-convergence.es.svg)
+
+*Figura 5.3. Ramificación y convergencia.* Bajo condiciones y reglas deterministas estipuladas, las dos secuencias A → B → D y A → C → D son admisibles en un horizonte de dos transiciones. D representa el mismo estado según las variables seleccionadas. Las flechas no demuestran que las secuencias hayan ocurrido.
+
+La convergencia no implica que ambas secuencias hayan requerido los mismos recursos, consumido el mismo tiempo o producido las mismas consecuencias. Si alguna de esas diferencias es relevante para la pregunta de análisis, deberá incorporarse a la descripción del sistema.
+
+### Dependencia de la trayectoria
+
+La historia de un sistema puede ser relevante para comprender sus posibilidades actuales. No basta, sin embargo, con observar que dos acontecimientos se han sucedido o que dos sistemas han seguido recorridos distintos. Es necesario examinar qué efectos de esos recorridos persisten y cómo condicionan las posibilidades posteriores.
+
+> **[Dependencia de la trayectoria](../../../glossary/es/dependencia-de-la-trayectoria.md)**
+>
+> Propiedad por la cual acontecimientos o secuencias anteriores condicionan las posibilidades posteriores mediante efectos persistentes sobre los estados o las condiciones relevantes del sistema.
+
+En el estudio de la adopción tecnológica, [Arthur (1989)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-018) analiza mecanismos de rendimientos crecientes mediante los cuales la experiencia acumulada puede reforzar determinadas alternativas. [Pierson (2000)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-019) examina estos mecanismos en el análisis político y distingue concepciones más amplias y más restringidas de dependencia de la trayectoria.
+
+Estos trabajos ilustran mecanismos particulares. La definición utilizada aquí no exige rendimientos crecientes ni que el sistema quede bloqueado permanentemente en una configuración.
+
+Retomemos la inspección de la tubería. Supongamos que dos procedimientos producen información diagnóstica equivalente. En uno de ellos, el equipo desarrolla y conserva la capacidad de procesar imágenes localmente. En el otro, se establece una relación de servicio con una plataforma remota, sin adquirir esa capacidad local. Supongamos además que las capacidades y los compromisos adquiridos persisten hasta la siguiente inspección y que, en ese momento, cada procedimiento solo dispone de su correspondiente modalidad de procesamiento.
+
+![A se ramifica en B y C, que conducen respectivamente a D₁ con capacidad local y D₂ con servicio remoto; las alternativas posteriores de procesamiento difieren.](../../../assets/diagrams/TV-DIA-006/source/path-dependence.es.svg)
+
+*Figura 5.4. Dependencia de la trayectoria mediante condiciones persistentes.* En un modelo ilustrativo con dos transiciones admisibles por recorrido, D₁ y D₂ contienen información diagnóstica equivalente, pero difieren en las condiciones de procesamiento que se conservan. Se estipula que τL, procesamiento local, es accesible en D₁ y no en D₂, y que τR, procesamiento remoto, es accesible en D₂ y no en D₁. Las demás condiciones necesarias se consideran satisfechas. Las flechas no constituyen evidencia causal.
+
+La diferencia en las posibilidades posteriores se explica, dentro del ejemplo, por la persistencia de capacidades y relaciones adquiridas en los recorridos anteriores. No se deduce únicamente de que los recorridos sean diferentes. En un sistema real habría que comprobar esas condiciones, su persistencia y las alternativas disponibles bajo recorridos distintos.
+
+### Reversibilidad
+
+Una transformación puede ser reversible respecto a determinadas propiedades del sistema si existe una secuencia admisible que permite recuperar sus valores anteriores dentro del horizonte considerado. Esta posibilidad debe evaluarse desde el estado resultante, no suponerse a partir de la accesibilidad de la transformación inicial.
+
+Recuperar una configuración observable tampoco garantiza recuperar todas las condiciones anteriores. Por ejemplo, volver a utilizar una plataforma remota después de haber adoptado un procedimiento local podría requerir restablecer el servicio, recuperar conocimientos o renovar autorizaciones. Si estas condiciones no se cumplen, el retorno previsto puede no ser admisible en el horizonte considerado.
+
+La dependencia de la trayectoria y la reversibilidad son cuestiones distintas. Los efectos persistentes de una decisión pueden condicionar las posibilidades posteriores sin impedir que se recupere una configuración anterior. Asimismo, la imposibilidad de recuperar una propiedad dentro de un horizonte no demuestra que exista un bloqueo permanente.
+
+### Integración del ejemplo
+
+Los procedimientos de inspección permiten distinguir tres preguntas: si distintas secuencias pueden producir información diagnóstica equivalente; si las capacidades y relaciones adquiridas condicionan las inspecciones futuras; y si es posible recuperar un procedimiento anterior bajo las condiciones actuales.
+
+Responder a una de ellas no resuelve automáticamente las otras. En particular, la equivalencia de la información obtenida no demuestra equivalencia de las posibilidades futuras, ni permite concluir cuál de los procedimientos construye más valor.
+
+En el siguiente apartado incorporaremos el tiempo, las demoras y las ventanas de oportunidad al análisis de las secuencias.
+
 ## Referencias
 
 - [LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-017)
+- [Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-018)
+- [Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-019)
