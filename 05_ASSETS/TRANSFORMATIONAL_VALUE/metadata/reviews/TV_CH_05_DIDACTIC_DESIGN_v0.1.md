@@ -1,5 +1,5 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.39
+**Version:** 0.40
 **Date:** 2026-12-07
 **Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
 
@@ -198,3 +198,7 @@ ES 071a32d23ce034682069e68c3c806ad8510b0bca; EN 75be660bdca94c0700bcf6960016e150
 ## Section 5.8 editorial approval — 2026-12-08
 
 Owner accepted paired section 5.8 and figure 5.9. ES 071a32d23ce034682069e68c3c806ad8510b0bca; EN 75be660bdca94c0700bcf6960016e150bce32acd. Preserve approved prose and diagrams. Final rendering and outstanding external-source provenance checks remain pending. Next: section 5.9 under approved design, followed by integrative exercise and chapter closure checks. No publication authorised.
+
+## Section 5.9 paired drafting — 2026-12-08
+
+ES a03e4ab22644917b5b8bac2bffeeadf611748b3b; EN 88196ff700e0edcec64e3d29886256b7849adb63. Narrative synthesis, nine reflection questions in four blocks and bridge to Chapter 6. No new terms, references or diagrams. Sections 5.1–5.8 preserved. Owner review pending; integrative exercise and final technical and source-provenance checks remain outstanding. No publication authorised.
