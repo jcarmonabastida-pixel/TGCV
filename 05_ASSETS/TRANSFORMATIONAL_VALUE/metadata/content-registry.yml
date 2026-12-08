@@ -193,10 +193,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.es.svg
       en: assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.2; owner-approved concept, files not yet created.
+    # Planned placement: 5.2; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-004
     content_type: diagram
@@ -206,10 +206,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.es.svg
       en: assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.2; owner-approved concept, files not yet created.
+    # Planned placement: 5.2; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-005
     content_type: diagram
