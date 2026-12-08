@@ -1,0 +1,91 @@
+name: TGCV C03.4 Chromium sandbox
+
+on:
+  push:
+    branches: [web/pt0-browser-auxiliary]
+    paths: [.github/workflows/tgcv-web-chromium-c03.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  focused:
+    if: github.repository == 'jcarmonabastida-pixel/TGCV' && github.event.created == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      EXPECTED_PARENT: '48361e63b87f05466939f09508898cfd42eebb23'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verificar identidad y entorno
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tgcv-c03-evidence"
+          {
+            test "$GITHUB_REF" = refs/heads/web/pt0-browser-auxiliary
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(git rev-parse HEAD^)" = "$EXPECTED_PARENT"
+            test "$BEFORE" = "$EXPECTED_PARENT"
+            test "$(git diff --name-status HEAD^ HEAD)" = $'A\t.github/workflows/tgcv-web-chromium-c03.yml'
+            . /etc/os-release
+            test "$ID:$VERSION_ID" = ubuntu:24.04
+            test "$(id -u)" -ne 0
+            printf 'SHA=%s parent=%s run=%s image=%s\n' "$GITHUB_SHA" "$BEFORE" "$GITHUB_RUN_ID" "${ImageVersion:-unknown}"
+            id
+            uname -srmo
+            namei -l -- /opt /usr/local/lib /var/lib || true
+          } 2>&1 | tee "$RUNNER_TEMP/tgcv-c03-evidence/identity.log"
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+
+      - name: Instalar dependencias fijadas de Chromium
+        timeout-minutes: 4
+        working-directory: web
+        run: |
+          {
+            test "$(npm --version)" = 10.9.9
+            npm ci --engine-strict --strict-peer-deps --include=optional
+            npm exec -- playwright install-deps chromium
+            command -v getfacl || sudo -n apt-get install -y --no-install-recommends acl
+          } 2>&1 | tee "$RUNNER_TEMP/tgcv-c03-evidence/dependencies.log"
+
+      - name: Verificar rutas, binario y perfil AppArmor
+        id: sandbox
+        timeout-minutes: 3
+        working-directory: web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare 2>&1 | tee "$RUNNER_TEMP/tgcv-c03-evidence/prepare.log"
+
+      - name: Acreditar navegación y sandbox efectivo
+        timeout-minutes: 1
+        env:
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs node .github/scripts/tgcv-chromium-probe.mjs 2>&1 | tee "$RUNNER_TEMP/tgcv-c03-evidence/probe.log"
+
+      - name: Retirar perfil y directorio temporal
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 1
+        env:
+          DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash .github/scripts/tgcv-chromium-sandbox.sh cleanup "$DIRECTORY" 2>&1 | tee "$RUNNER_TEMP/tgcv-c03-evidence/cleanup.log"
+
+      - name: Conservar evidencias focalizadas
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-chromium-c03-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-c03-evidence/
+          retention-days: 7
+          if-no-files-found: warn
