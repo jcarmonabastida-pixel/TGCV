@@ -41,8 +41,8 @@ PT0 se completa mediante los cinco pasos aprobados en DEC-PT0-CLOUD-003 y Plan M
 | Paso | Entregable | Estado |
 |---|---|---|
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
-| 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Siguiente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Pendiente |
+| 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Siguiente: preparar y autorizar |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
