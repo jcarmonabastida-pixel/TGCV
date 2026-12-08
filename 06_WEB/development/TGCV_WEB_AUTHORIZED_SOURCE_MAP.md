@@ -16,7 +16,7 @@ Determinar la autoridad, disponibilidad y restricciones de las fuentes utilizada
 
 ## 1. Regla de autoridad
 
-Para validación web independiente, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro §7.7 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, modalidad y procedencia.
+Para pruebas auxiliares de navegador en Actions, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro §7.7 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, alcance de pruebas y procedencia. Los controles técnicos y sus informes se generan ordinariamente en Codex Cloud.
 
 GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. El mapa recoge el inventario y la verificación parcial realizados en F0; la verificación individual completa permanece pendiente.
 
@@ -36,7 +36,7 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
@@ -76,7 +76,7 @@ Para SP2, preservar capítulos ES/EN y evaluar PoC Starlight de la rama de apren
 
 ## 5. Arquitectura de almacenamiento y autoridad
 
-GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos versionados. Almacenamiento local: datos experimentales, resultados originales, registros de ejecución, artefactos históricos y paquetes de reproducción. GitHub Actions: artefactos de ejecución sujetos a retención y preservación. Registro común: identidad, ubicación, procedencia, integridad y autorización. Codex CLI accede de forma controlada desde entorno local; Starlight presenta expedientes y Astro experiencias interactivas. Los artefactos locales tienen igual valor probatorio si se acredita procedencia, identidad e integridad.
+GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos versionados. Almacenamiento local: datos experimentales, resultados originales, registros de ejecución, artefactos históricos y paquetes de reproducción. GitHub Actions: artefactos de ejecución sujetos a retención y preservación. Registro común: identidad, ubicación, procedencia, integridad y autorización. Codex Cloud accede a fuentes remotas autorizadas; Codex CLI local es recurso auxiliar excepcional; Starlight presenta expedientes y Astro experiencias interactivas. Los artefactos locales tienen igual valor probatorio si se acredita procedencia, identidad e integridad.
 
 | Nivel | Fuente | Autoridad |
 |---|---|---|
