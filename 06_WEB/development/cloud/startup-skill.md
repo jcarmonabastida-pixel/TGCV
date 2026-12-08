@@ -1,103 +1,107 @@
-# TGCV Web — Procedimiento de inicio del entorno Codex Cloud
+# TGCV Web — Procedimiento de inicio de Codex Cloud
 
-## 1. Identificación del proyecto
+## 1. Proyecto y arquitectura operativa
 
-Repositorio: `jcarmonabastida-pixel/TGCV`.
+Repositorio: jcarmonabastida-pixel/TGCV.
+Directorio del repositorio: /workspace/TGCV.
+Proyecto web: /workspace/TGCV/web.
+Rama de integración: strategy/tgcv-web-master.
 
-Directorio del repositorio: `/workspace/TGCV`.
+GitHub es la fuente de verdad. Reutiliza el checkout existente. No crees worktrees adicionales sin autorización expresa.
 
-Directorio del proyecto web: `/workspace/TGCV/web`.
+Aplica el modelo híbrido Cloud-first (DEC-PT0-CLOUD-003) durante los cuatro subproyectos. Codex Cloud es el entorno principal de ingeniería. GitHub Actions es el recurso auxiliar para ejecutar pruebas de navegador Playwright y axe-core cuando sean aplicables y estén autorizadas.
 
-Rama de integración: `strategy/tgcv-web-master`.
+## 2. Paquete autorizado
 
-GitHub es la fuente única de verdad. Cada tarea de Cloud dispone de su propio entorno de trabajo. Reutiliza el checkout existente; no crees worktrees adicionales sin autorización expresa.
+Identifica la fase, paquete, autorización, alcance, exclusiones, rama, SHA de partida, fuentes, entregables y criterios de aceptación.
 
-## 2. Identificación del paquete autorizado
+No presupongas contexto compartido ni autorizaciones. Si falta información imprescindible, detente y solicítala.
 
-Antes de realizar actuaciones operativas, identifica:
+## 3. Selección segura de rama y referencia
 
-- Fase y paquete de trabajo.
-- Autorización expresa y alcance.
-- Rama de trabajo autorizada.
-- Referencia Git de partida autorizada.
-- Restricciones, entregables y criterios de aceptación.
+Inspecciona la identidad del repositorio, remoto, rama, HEAD, índice y árbol de trabajo.
 
-No presupongas autorizaciones ni contexto compartido con otros chats. Si falta información imprescindible, detente y solicítala.
+Si la rama no coincide con la autorizada:
 
-## 3. Selección automática de rama y referencia
+1. Exige árbol e índice limpios.
+2. Recupera la rama autorizada mediante un refspec explícito, sin modificar la configuración de fetch.
+3. Comprueba que la referencia recuperada coincide con el SHA autorizado.
+4. Si existe la rama local, verifica su SHA y selecciónala mediante git switch --no-guess.
+5. Si no existe, créala desde el SHA verificado mediante git switch --no-track -c "$branch" "$sha".
+6. Verifica rama, HEAD, integridad y correspondencia con la referencia remota. Registra upstream si existe; en caso contrario, utiliza comparaciones explícitas.
+7. Si falla algún control, detente e informa.
 
-No dependas de la disponibilidad de un selector de rama en la interfaz de Codex.
+No utilices reset, clean, stash ni cambios forzados para resolver discrepancias. No desarrolles, instales dependencias ni valides el proyecto sobre main.
 
-Inspecciona el checkout existente desde `/workspace/TGCV` y comprueba la identidad del repositorio, el remoto, la rama actual, HEAD y el estado del árbol de trabajo.
+## 4. Contexto normativo
 
-Si la rama actual no coincide con la autorizada:
+Consulta desde la referencia autorizada:
 
-1. Exige árbol e índice limpios; registra HEAD, rama, remoto y refspec de fetch. No reutilices un checkout con una transición fallida.
-2. Recupera la rama autorizada mediante un refspec explícito, sin modificar la configuración de fetch. Comprueba que la referencia recuperada coincide exactamente con el SHA autorizado.
-3. Si la rama local existe, comprueba antes del cambio que apunta al SHA autorizado; si no coincide, detente. Selecciónala con `git switch --no-guess`.
-4. Si no existe, crea únicamente la rama local autorizada desde el SHA verificado mediante `git switch --no-track -c "$branch" "$sha"`. No uses `--track` ni presupongas que el refspec de Cloud permite configurar upstream.
-5. Comprueba rama, HEAD, índice y árbol limpios y coincidencia con la referencia remota autorizada. Registra upstream si existe; si no existe, registra la limitación y usa comparaciones explícitas con la referencia recuperada. No autorices push por este procedimiento.
-6. Si cualquier operación falla, inspecciona el estado sin nuevas escrituras, registra la incidencia y detente. No reset, clean, stash ni cambio forzado.
+- AGENTS.md.
+- web/AGENTS.md.
+- 06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md.
+- 06_WEB/development/TGCV_WEB_CODEX_WORKFLOW.md.
+- 06_WEB/development/TGCV_WEB_TECHNICAL_BASELINE.md.
+- 06_WEB/development/TGCV_WEB_WORK_PACKAGES.md.
+- 06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md.
+- Los documentos adicionales exigidos por el paquete.
 
-No utilices operaciones destructivas ni resuelvas divergencias unilateralmente. No crees ramas de desarrollo adicionales sin autorización.
-
-Nunca instales dependencias, desarrolles o ejecutes validaciones del proyecto sobre `main` ni sobre una rama de trabajo cuyo HEAD no coincida con la referencia autorizada.
-
-Si no puedes garantizar la integridad del checkout o la correspondencia con la referencia autorizada, detente e informa.
-
-## 4. Recuperación del contexto normativo
-
-Una vez seleccionada y verificada la rama autorizada, consulta:
-
-- `AGENTS.md`.
-- `web/AGENTS.md`.
-- `06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md`.
-- `06_WEB/development/TGCV_WEB_CODEX_WORKFLOW.md`.
-- `06_WEB/development/TGCV_WEB_TECHNICAL_BASELINE.md`.
-- `06_WEB/development/TGCV_WEB_WORK_PACKAGES.md`.
-- `06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md`.
-
-Recupera los documentos adicionales y las fuentes que requiera el paquete autorizado.
-
-Aplica las instrucciones vigentes, distinguiéndolas de los antecedentes históricos.
+Distingue instrucciones vigentes, antecedentes históricos, propuestas y pendientes.
 
 ## 5. Preparación técnica
 
-Comprueba las versiones de las herramientas y los requisitos técnicos definidos en Technical Baseline.
+El script de instalación del entorno es mínimo y aplaza la preparación del proyecto hasta la tarea autorizada.
 
-Utiliza el manifiesto y el lockfile de la referencia Git autorizada.
+No exijas acreditación automática del setup ni investigues su ejecución como requisito ordinario.
 
-Si el script de instalación se ejecuta antes de esta habilidad, deberá haber realizado el control de rama y referencia o haber aplazado la instalación.
+Verifica las versiones de Node y npm conforme a Technical Baseline. Utiliza el manifiesto y lockfile autorizados. Ejecuta npm ci cuando esté autorizado y resulte aplicable.
 
-No instales dependencias hasta superar los controles de inicio y disponer de autorización.
+No actualices dependencias ni amplíes permisos unilateralmente.
 
-No actualices versiones, modifiques dependencias ni amplíes permisos unilateralmente.
+## 6. Ejecución del paquete
 
-Comprueba las herramientas, navegadores y bibliotecas de sistema que requiera el paquete. No declares acreditadas pruebas que no se hayan ejecutado satisfactoriamente.
+Codex Cloud realiza análisis, implementación, refactorización, calidad técnica, pruebas unitarias, compilación, diseño de pruebas de navegador, diagnóstico, corrección y documentación.
 
-## 6. Seguridad y límites operativos
+Utiliza npm run validate para los controles técnicos integrados cuando corresponda.
 
-Mantén la visibilidad privada del entorno, la política de red restringida y los permisos autorizados.
+GitHub Actions ejecuta las pruebas Playwright y axe-core aplicables sobre el candidato autorizado, mediante el workflow auxiliar estándar.
 
-No habilites accesos adicionales, expongas credenciales ni abras servicios públicos sin autorización.
+No dupliques ordinariamente los controles técnicos en Actions. No reinstaures supervisores, inventarios, colectores personalizados ni controles G01–G10.
 
-Las autorizaciones de implementación, consolidación en GitHub y publicación son independientes.
+Analiza los resultados de navegador y corrige defectos dentro del alcance autorizado. No declares PASS de pruebas ausentes, bloqueadas o no ejecutadas.
 
-Durante PT0, realiza exclusivamente las actuaciones de preparación y acreditación expresamente autorizadas. No inicies Fase 1 ni ejecutes el Prompt Inicial de diagnóstico antes de su autorización.
+## 7. Seguridad y restricciones
 
-## 7. Resultado del procedimiento de inicio
+Mantén la visibilidad privada, red restringida y mínimo privilegio. No amplíes accesos, expongas credenciales ni abras servicios públicos.
 
-Registra:
+No desactives el sandbox de los navegadores ni debilites protecciones globales.
 
-- Repositorio y paquete autorizado.
-- Rama y commit iniciales.
-- Rama y commit efectivos.
-- Estado del árbol de trabajo.
-- Correspondencia con la referencia autorizada.
-- Versiones y disponibilidad de herramientas.
-- Resultado de los controles de inicio.
-- Incidencias, restricciones y bloqueos.
+Utiliza servicios locales de loopback y previews privadas verificadas cuando corresponda. Detén los procesos temporales al finalizar.
 
-Continúa con la ejecución autónoma del paquete únicamente cuando se hayan satisfecho sus condiciones de inicio y exista autorización expresa.
+Las autorizaciones de implementación, ejecución externa, consolidación Git y publicación son independientes.
 
-Si algún control falla, detente e informa sin ampliar el alcance autorizado.
+Durante PT0, sigue exclusivamente el plan de transición vigente. No reactives PC04 ni CI-004. No inicies Fase 1 sin autorización expresa.
+
+## 8. Documentación y consolidación
+
+Actualiza los documentos maestros afectados de forma integrada y coherente. Registra decisiones, resultados, limitaciones y referencias de evidencias.
+
+Utiliza informes estándar y conserva únicamente evidencias autorizadas.
+
+Realiza commits, push e integración solo bajo autorización aplicable. Verifica el contenido remoto después de consolidar. No modifiques main ni publiques la web.
+
+## 9. Resultado y aceptación
+
+Entrega un informe con:
+
+- Paquete, alcance y autorización.
+- Rama y SHA inicial y final.
+- Entorno y versiones.
+- Cambios realizados.
+- Pruebas ejecutadas y resultados PASS, FAIL o BLOCKED.
+- Evidencias y referencias Git.
+- Incidencias, limitaciones y limpieza.
+- Documentos actualizados.
+- Criterios de aceptación satisfechos y pendientes.
+
+La aceptación corresponde a dirección. No amplíes el alcance ni inicies automáticamente el siguiente paquete.
