@@ -48,6 +48,25 @@ PT0 se completa mediante los cinco pasos aprobados en DEC-PT0-CLOUD-003 y Plan M
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
 
+### PT0-TRANS-03 — Implementación auxiliar de navegador
+
+Estado: ficha preparada, pendiente de autorización expresa. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
+
+| Campo | Especificación |
+|---|---|
+| Identificador | F0 / PT0-TRANS-03 |
+| Objetivo | Candidato de infraestructura auxiliar estándar |
+| Alcance | Workflow, integración Astro–Playwright, suite axe, controles técnicos y documentación |
+| Exclusiones | Rediseño Home, funcionalidades nuevas, infraestructura CI-004, main, publicación, F1 y ejecución real Actions |
+| Fuentes | AGENTS raíz y web, Plan Maestro §7.7, Technical Baseline, Codex Workflow, Acceptance Criteria, código y lockfile de base autorizada |
+| Dependencias | Transición pasos 1 y 2 cerrados |
+| Entregables | Workflow, configuración y pruebas, informe, commits y documentación |
+| Validación | npm ci, npm run validate, descubrimiento E2E y a11y, revisión estática YAML y seguridad; distinguir no ejecutado |
+| Aceptación | Candidato listo para revisión y acreditación separada en paso 4 |
+| Consolidación | Rama propuesta web/pt0-browser-auxiliary desde SHA exacto que se fijará al autorizar; commits y push solo si autorizados; no integrar todavía |
+
+Procedimiento: (1) verificar repositorio, rama, SHA, instrucciones y autorización; (2) revisar código y pruebas existentes; (3) npm ci y controles de referencia; (4) implementar workflow conforme al contrato §7.7; (5) ajustar servidor Astro–Playwright, sandbox explícito Chromium y conservar nueve proyectos; (6) implementar A01–A08 conforme al Plan Maestro; (7) ejecutar validate, descubrimiento de suites, revisión estática y corregir dentro del alcance; (8) documentar resultados, limitaciones, limpieza y candidato, consolidar solo según autorización. No relajar protecciones, no instalar navegadores en Cloud como requisito, no activar Actions ni afirmar acreditación real. Detenerse ante necesidad fuera de alcance. La ejecución manual y cualquier integración en main requieren decisión separada.
+
 ### Antecedente histórico de validación funcional — 2026-12-07
 
 PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
