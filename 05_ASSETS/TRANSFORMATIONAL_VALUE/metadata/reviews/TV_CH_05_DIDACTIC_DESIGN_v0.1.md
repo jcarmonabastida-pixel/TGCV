@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.14
+**Version:** 0.15
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.7 DESIGN OWNER-APPROVED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.7 DESIGN OWNER-APPROVED; 5.8 PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -82,3 +82,11 @@ Teaching blocks: possibilities to planning; planning to realisation; realisation
 Proposed bilingual illustration: three panels of the same stipulated deterministic graph, A→B→D→F and A→C→E→F, fixed conditions and three-transition horizon. First both admissible paths; second upper intended path dashed and highlighted; third lower observed path highlighted, explicitly assuming complete accurate records in this illustration only. Muted edges are model alternatives, not inferred from observation. Same represented target F does not imply equivalent trajectories. Final SVG, captions, alt text and registration pending approval.
 
 Sources: Core §4; reachability/trajectory sufficiency gate; bounded TGCV selection-policy comparison with equal represented S,C,Tacc but different realised trajectories, not general predictive or causal support. Reuse trajectory and reachability glossary entries. No new glossary entry or external source proposed; public manuscript must avoid internal experiment acronyms. No manuscript drafting or publication authorised. Owner approved section 5.7 didactic design, continuity example and comparative illustration on 2026-12-08. No additional glossary entry required. Final bilingual SVG, captions, alt text and registration remain pending. No manuscript or publication approval.
+
+## 5.8 Uncertainty and limits of trajectory inference / Incertidumbre y límites de la inferencia sobre trayectorias
+
+Purpose: distinguish observation, inference, anticipation and causal demonstration; incomplete knowledge does not imply absence of possibilities. Five local analytical dimensions: state and conditions, accessibility, transition effects, selection, observation. No universal taxonomy or new Core primitives. Teaching blocks: uncertainty about possibilities; inference from observed trajectories; unrealised alternatives; anticipation of future trajectories; explanation and causal attribution. Distinguish model-relative admissibility from prediction and temporal association from causal identification. Explicit assumptions, scope and horizon; no probabilities without justified model or evidence.
+
+Proposed bilingual illustration: two hypothetical deterministic models sharing observed A→B→C, with two-transition horizon and complete accurate records stipulated for the observed path only. Model 1 adds A→D; model 2 adds A→D, B→E, D→E. Solid teal observed edges, dashed copper model-postulated alternatives; alternatives are not established by observation. Same observation alone does not distinguish models. Complement 5.7 without duplicating its planning comparison. Final SVG, captions, alt text and registration pending approval.
+
+Fictional pipe inspection: records show image acquisition, local retrieval and analysis. These records alone do not establish whether remote transfer or another channel was accessible, why local retrieval was selected, or what would have happened under another procedure. Check equipment, communications logs, storage, applicable requirements and timing; distinguish absence of evidence from evidence of absence. Causal attribution requires a suitable design and assumptions, not merely chronological reconstruction. No general causal or predictive validity claim. Distinguish bounded formal counterexamples and experimental findings from open general identification questions; no internal research acronyms in public manuscript. Sources: Core §§4,6; reachability/trajectory sufficiency gate; current evidence-to-claim matrix; Chapters 1–4 and sections 5.1–5.7. No new glossary entry or external source proposed; detailed causal methods outside scope. No manuscript drafting or publication authorised. Owner review pending.
