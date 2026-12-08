@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -236,6 +236,42 @@ This does not mean inspection is permanently impossible. A new window or an alte
 Completing inspection does not in itself establish that diagnostic information meeting the requirements has been obtained, nor that value has been constructed.
 
 The next section examines how disruptions and substitute alternatives may change the possibilities for continuing a sequence.
+
+## 5.5 Disruption, substitution and loss of possibilities
+
+### Disruption of a sequence
+
+An admissible sequence may cease to be admissible if the conditions necessary for one of its transformations change. Loss of a resource, unavailability of a service or a new constraint may prevent continuation along the intended path.
+
+Disruption does not necessarily mean that transformations already realised must be repeated. To examine how to continue, we need to start from the system's current state and check which conditions still hold and which have changed.
+
+### Substitution and continuity
+
+A substitute alternative allows progress towards a target state through a different transformation or sequence. Identifying an operation with a similar function is not sufficient: we must establish that it is accessible from the current state and that its results allow subsequent operations to meet their requirements.
+
+Consider the pipe inspection again. Suppose that, after images have been acquired, the communications service needed to transfer them to a remote platform is disrupted. If the images remain available, compatible local storage exists, and the images can be retrieved and analysed within the specified time limit, an alternative sequence may allow the required diagnostic information to be obtained.
+
+Substitution does not require the two procedures to be equivalent in duration, cost or resources used. Their admissibility and consequences must be assessed separately.
+
+### Loss of accessibility and loss of reachability
+
+Losing an accessible transformation reduces the alternatives available in the state considered if all other possibilities remain unchanged. However, a target state may remain reachable through another admissible sequence.
+
+![Three graphs compare two paths from A to D, the loss of one path and the loss of both.](../../../assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.en.svg)
+
+*Figure 5.6. Disruption, substitution and reachability.* The three graphs represent alternative assessments from A, with stipulated deterministic transition rules and a two-transition horizon. Initially, D is reachable through A → B → D and A → C → D. If the transformation from A to B ceases to be accessible, D remains reachable through C. If the transformation from A to C also ceases to be accessible, D is no longer reachable from A in this model. Crossed lines indicate transformations that have lost accessibility; grey states are not reachable from A. Subsequent transitions shown in grey retain their admissibility conditional on being in their source state. No realised trajectories are depicted.
+
+In the pipe example, disruption of communications does not necessarily prevent the diagnostic information from being obtained. If no admissible local alternative exists either, and there are no other paths within the specified model and horizon, the target state is no longer reachable under those conditions.
+
+Not having identified an alternative is not equivalent to demonstrating that none exists. This distinction matters when the system description or knowledge of its conditions is incomplete.
+
+### Recovering possibilities
+
+Restoring a service or introducing a resource may recover a lost possibility or enable a different alternative. To determine whether this allows the target state to be reached, the conditions, current state and remaining time must be reassessed. Restoring communications, for example, does not guarantee that the images remain available or that their analysis can be completed within the time limit.
+
+Recovering a possibility does not in itself demonstrate an improved outcome or the construction of value.
+
+The next section examines how realised transformations themselves may alter the conditions on which subsequent possibilities depend.
 
 ## References
 
