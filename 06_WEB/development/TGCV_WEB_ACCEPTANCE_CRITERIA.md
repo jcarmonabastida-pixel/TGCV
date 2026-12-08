@@ -31,6 +31,8 @@ El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El 
 
 Antes de aceptar operatividad remota, acreditar rama correcta, versiones y lockfile, aislamiento efectivo lectura/escritura/red, ausencia de exposición de credenciales, instalación reproducible, validate, descubrimiento y pruebas aplicables, ciclo servidor, preview privada, recuperación íntegra de evidencias y continuidad independiente sin equipo local. Mantener todos los criterios existentes y distinguir evidencia histórica de nueva; ningún control no ejecutado es PASS. No declarar PT0 cerrado ni F1 iniciado.
 
+Para PT0-TRANS-03 aplicar Plan Maestro §7.7 (contrato técnico, modalidades y suite A01–A08). Paso 3: npm ci, validate, descubrimiento de E2E y a11y, revisión estática del workflow y seguridad, candidato documentado. Paso 4: ejecución real segura en nueve combinaciones, DOM, captura, axe y control positivo/restauración, resultados funcionales y exclusiones justificadas. Distinguir defecto de producto, infraestructura y cobertura; no declarar conformidad WCAG integral. Informes estándar con retención inicial siete días, sin publicación.
+
 ## 2. Dimensiones de validación
 
 | Dimensión | Verificación |
