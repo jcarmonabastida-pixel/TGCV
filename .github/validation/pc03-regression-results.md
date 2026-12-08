@@ -10,4 +10,4 @@ Executed using retrieved GitHub source bodies in V8 with mocked interfaces:
 - PC01 collector/validator compatibility: 9/9 combinations of AppArmor preparation and cleanup PASS/FAIL/BLOCKED, with mocked clean integrity snapshot; G05 and G09 matched expected statuses.
 - JavaScript preflight and collector bodies parsed in V8.
 
-Total functional scenarios: 53/53. This is not native Node, Bash, actual AppArmor, browser or axe validation. The PC01 Bash harness was not rerun here. PC03 standalone regression harness and final documentation consolidation remain pending. No CI-004 activation.
+Total functional scenarios: 53/53. This is not native Node, Bash, actual AppArmor, browser or axe validation. The PC01 Bash harness was not rerun here. PC03 regression harness persisted at 019f8182bc4ded627329b43bd721d8562d104edc (.github/validation/pc03-regression.mjs). Retrieved and reran its body in V8 with mocked imports: 12/12 PASS (repeat, not additional unique scenarios). Native Node execution remains pending. Reproduce with node .github/validation/pc03-regression.mjs. Final documentation consolidation remains pending. No CI-004 activation.
