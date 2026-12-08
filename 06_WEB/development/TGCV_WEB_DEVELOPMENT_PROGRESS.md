@@ -52,6 +52,9 @@ Chromium sigue BLOCKED para una segunda ejecución full. El fallo previo confirm
 
 **Autorización expresa PT0-TRANS-04-C02 (2026-12-08).** Dirección autoriza C02.1–C02.3 y consolidación documental en web/pt0-browser-auxiliary, base 2abf7ce5370a78da4851b5364e4853261b7c0f1a: diagnóstico real en Ubuntu 24.04 mediante máximo una ejecución diagnóstica de 10 minutos, sin modificar políticas de seguridad; corrección mínima condicionada a evidencia, Codex Cloud y controles técnicos, sandbox Chromium activo, versiones y nueve combinaciones preservadas. Sin main, full, 4B, F1 ni publicación. Si no puede lanzarse diagnóstico desde rama candidata sin modificar main, detener y solicitar decisión específica. Autorización no acredita ejecución. Estado: autorizado, pendiente de diagnóstico.
 
+
+**Autorización adicional C02.1 (2026-12-08):** dirección autoriza activación excepcional por push restringido a web/pt0-browser-auxiliary y al archivo diagnóstico temporal, una sola ejecución de diez minutos, sin main ni cambios de políticas de seguridad. Mantener workflow permanente manual.
+
 ## Punto de control histórico — 2026-12-07
 
 Registro no normativo: estados y siguientes pasos de entonces, sustituidos por el punto de control vigente.
