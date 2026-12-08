@@ -35,9 +35,12 @@ jobs:
           done
           cat /proc/self/attr/current || true
           sudo aa-status --enabled || true
-          unshare --user --map-root-user true; echo "unshare status=$?"
+          unshare_status=0
+          unshare --user --map-root-user true || unshare_status=$?
+          echo "unshare status=$unshare_status"
           start=$(date '+%Y-%m-%d %H:%M:%S')
-          DEBUG=pw:browser node --input-type=module <<'NODE'
+          result=0
+          DEBUG=pw:browser node --input-type=module <<'NODE' || result=$?
           import { chromium } from 'playwright';
           console.log('Executable reference:', chromium.executablePath());
           let browser;
@@ -53,6 +56,6 @@ jobs:
             await browser?.close();
           }
           NODE
-          result=$?
+          echo "browser status=$result"
           sudo journalctl -k --since "$start" --no-pager | grep -Ei 'apparmor.*(denied|userns)|audit.*(chrome|chromium)' | tail -60 || true
           exit "$result"
