@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.25
+**Version:** 0.26
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.9 DESIGN OWNER-APPROVED; LEARNING OBJECTIVES OWNER-APPROVED; APPLICATION EXERCISE OWNER-APPROVED; PRE-DRAFTING CROSS-CHECK PENDING
+**Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -142,3 +142,7 @@ Owner approval — 2026-12-08: all ten figures (nine conceptual and one exercise
 ## Bilingual design gate — 2026-12-08
 
 The seven approved paired learning objectives were compared directly: equivalent concepts, modal strength, analytical scope and learning expectations. No wording changes required. The shared exercise specification governs both languages, including all durations, horizons, enabling assumptions and separate partial-observation scenario E. This is design-level coordination, not verification of as-yet unwritten bilingual exercise prose or SVGs. Ten figures registered as planned TV-DIA-003–012; final assets, captions and alt text pending. Terminology and content registry reconciled; shared source readiness updated. External passage provenance remains unresolved: previous reported retrievals cannot substitute for independently inspectable source evidence. Do not mark the bibliography gate closed or begin drafting on this record alone. No manuscript or publication authorisation.
+
+## Drafting authorisation — 2026-12-08
+
+Owner explicitly authorised closure of preparation and start of paired drafting. Begin with opening, approved objectives, introduction and 5.1, which requires no new external citation. The source map v0.7 reports direct retrieval, but independently inspectable retrieval evidence is not available in the current record; confirm before using affected external passages in 5.2–5.6. This limitation does not affect the Core-based 5.1. Review both manuscripts before proceeding to 5.2. No publication authorised.
