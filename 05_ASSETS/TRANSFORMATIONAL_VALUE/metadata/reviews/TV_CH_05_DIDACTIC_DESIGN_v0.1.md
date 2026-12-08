@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.19
+**Version:** 0.20
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.9 DESIGN OWNER-APPROVED; LEARNING OBJECTIVES PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.9 DESIGN OWNER-APPROVED; LEARNING OBJECTIVES OWNER-APPROVED; APPLICATION EXERCISE PENDING
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -101,7 +101,7 @@ Reflection questions grouped into four blocks: (1) can accessible cardinality in
 
 After section 5.9 approval, explicitly design and obtain owner approval of Chapter 5 learning objectives, before designing the application exercise. Objectives will appear at the beginning of both language manuscripts, with coordinated conceptual scope and observable learning outcomes. Cross-check objective coverage against sections, reflection questions and application exercise during the pre-drafting gate, alongside sources, terminology, content registry and illustrations. Then obtain drafting authorisation, draft and review paired language sections, and complete integrated editorial and technical closure. This adds an explicit preparation deliverable, not a tenth numbered chapter section. No drafting or publication authorised.
 
-## Chapter 5 learning objectives — proposed bilingual pair
+## Chapter 5 learning objectives — approved bilingual pair
 
 Al finalizar el capítulo, el lector debería ser capaz de:
 
@@ -123,4 +123,4 @@ By the end of this chapter, the reader should be able to:
 6. Distinguish between admissible, intended, realised and observed trajectories, and interpret the differences between them.
 7. Recognise the limitations of available information and of explanatory, predictive and causal inferences about a system's possibilities and trajectories.
 
-Editorial traceability only: OA1→5.1; OA2→5.2; OA3→5.3; OA4→5.4–5.5; OA5→5.6; OA6→5.7; OA7→5.8; 5.9 integrates all objectives. OA identifiers not reader-facing. Place objectives at chapter opening in both manuscripts. Exercise design and cross-check must assess coverage of all seven objectives; no claim of validated assessment or predictive competence. No new glossary entries, sources or illustrations required. Owner review pending. No drafting or publication authorised.
+Editorial traceability only: OA1→5.1; OA2→5.2; OA3→5.3; OA4→5.4–5.5; OA5→5.6; OA6→5.7; OA7→5.8; 5.9 integrates all objectives. OA identifiers not reader-facing. Place objectives at chapter opening in both manuscripts. Exercise design and cross-check must assess coverage of all seven objectives; no claim of validated assessment or predictive competence. No new glossary entries, sources or illustrations required. Owner approved all seven learning objectives and their Spanish and English formulations on 2026-12-08. Next: design and approve the application exercise, then cross-check coverage and sources before drafting authorisation. No drafting or publication authorised.
