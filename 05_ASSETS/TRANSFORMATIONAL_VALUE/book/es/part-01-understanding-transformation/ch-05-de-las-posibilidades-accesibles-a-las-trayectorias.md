@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -313,6 +313,45 @@ Una nueva posibilidad puede habilitar un recorrido antes inadmisible, pero tambi
 Estas modificaciones tampoco determinan por sí solas la trayectoria que se realizará. Es necesario distinguir las posibilidades disponibles de las transformaciones que efectivamente ocurren y de los resultados que producen.
 
 En el siguiente apartado examinaremos esta distinción comparando las trayectorias admisibles, previstas, realizadas y observadas.
+
+## 5.7 Trayectorias previstas frente a trayectorias observadas
+
+### Cuatro perspectivas sobre las trayectorias
+
+Para analizar la evolución de un sistema conviene distinguir cuatro perspectivas sobre sus trayectorias:
+
+- **Admisibles:** las que pueden seguirse mediante secuencias de transformaciones que satisfacen las condiciones y reglas de transición dentro del horizonte considerado.
+- **Previstas:** las que se pretende seguir, de acuerdo con un plan o una decisión.
+- **Realizadas:** las que el sistema ha seguido efectivamente.
+- **Observadas:** las representaciones de las trayectorias realizadas que podemos construir a partir de las observaciones y registros disponibles.
+
+Estas perspectivas no constituyen cuatro etapas que deban sucederse necesariamente. Una trayectoria prevista puede no ser admisible, una trayectoria realizada puede no haber sido prevista y una observación puede ser incompleta o inexacta.
+
+### De las posibilidades a la trayectoria realizada
+
+Conocer las transformaciones accesibles y las secuencias admisibles permite delimitar posibilidades de evolución, pero no determina por sí solo cuál de ellas se realizará. Las decisiones, las reglas de selección y los cambios de condiciones durante la ejecución pueden influir en el recorrido efectivo.
+
+![Tres grafos muestran dos recorridos admisibles desde A hasta F, el recorrido superior previsto y el inferior observado.](../../../assets/diagrams/TV-DIA-010/source/trajectory-perspectives.es.svg)
+
+*Figura 5.8. Perspectivas sobre las trayectorias.* Bajo las reglas de transición deterministas y las condiciones estipuladas, con un horizonte de tres transiciones, ambos recorridos son admisibles. Se prevé A → B → D → F, pero se observa A → C → E → F. Solo para esta ilustración se supone que los registros son completos y exactos, por lo que la trayectoria observada coincide con la realizada. Los recorridos grises son alternativas del modelo, no posibilidades deducidas de la observación.
+
+### Desviaciones respecto a lo previsto
+
+Retomemos la inspección de la tubería. Supongamos que el procedimiento previsto comprende la adquisición de imágenes, su transferencia a una plataforma remota, su recepción y su análisis. Sin embargo, después de adquirirlas se interrumpe el servicio de comunicaciones.
+
+Si se satisfacen las condiciones necesarias para almacenar las imágenes localmente, recuperarlas y analizarlas dentro del plazo, el sistema puede seguir ese recorrido alternativo. Supongamos que lo realiza y obtiene información diagnóstica equivalente a la prevista.
+
+La desviación respecto al procedimiento inicial no constituye necesariamente un fracaso. Del mismo modo, seguir exactamente un procedimiento previsto no garantiza un resultado favorable. La equivalencia de la información diagnóstica tampoco implica que ambos recorridos tengan los mismos costes, tiempos, riesgos o consecuencias para el estado físico de la tubería, ni que construyan el mismo valor.
+
+### La trayectoria observada y los límites del registro
+
+Los registros de la inspección podrían recoger la adquisición de imágenes, su recuperación local y su análisis, pero omitir el almacenamiento intermedio o el momento en que se interrumpieron las comunicaciones.
+
+En ese caso, la representación observada sería parcial. La ausencia de una operación en el registro no demuestra que no haya ocurrido. Tampoco permite identificar por sí sola todas las alternativas que estaban disponibles ni explicar por qué se siguió un recorrido en lugar de otro.
+
+Para contrastar lo previsto con lo realizado es necesario examinar la cobertura y fiabilidad de los registros y distinguir los hechos observados de las reconstrucciones que requieren supuestos adicionales.
+
+En el siguiente apartado profundizaremos en los límites de la inferencia sobre trayectorias y posibilidades no realizadas.
 
 ## Referencias
 
