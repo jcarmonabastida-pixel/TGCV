@@ -1,5 +1,5 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.27
+**Version:** 0.28
 **Date:** 2026-12-07
 **Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
 
@@ -150,3 +150,7 @@ Owner explicitly authorised closure of preparation and start of paired drafting.
 ## Paired manuscript review — 2026-12-08
 
 Owner explicitly approved the chapter opening, seven learning objectives, introduction and section 5.1 in both languages (ES commit 77582440745b623ddb1813d64959bd6b0d8ffe49; EN commit e23db610522c9f4d50d075b23328fbcc2503f959). Proceed to 5.2, preserving approved text. Confirm external passage provenance before citation; construct and review paired diagrams TV-DIA-003 and TV-DIA-004. No chapter closure or publication authorised.
+
+## Section 5.2 paired editorial approval — 2026-12-08
+
+Owner approved both v0.3 manuscripts (ES 0573c6f5de844201a010a228fd63c39f0c63fef7; EN bbb2d62c64757a6117e30a04888d3badd211370a), including the canonical definition formatting and the two illustrations. Use the Chapter 2 blockquote convention (bold linked term, blank quoted line, canonical definition) for new canonical definitions in subsequent sections and chapters. Preserve approved prose. Final SVG rendering and external passage provenance remain technical verification tasks: prior claims of direct LaValle retrieval cannot be independently substantiated from the available retrieval record. Before drafting externally supported path-dependence claims in 5.3, verify Arthur and Pierson passages or explicitly agree a Core-only scope. No publication authorised.
