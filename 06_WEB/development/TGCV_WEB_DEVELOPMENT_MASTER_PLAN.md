@@ -2,7 +2,7 @@
 
 ## Estado vigente de PT0
 
-Arquitectura híbrida aprobada el 2026-12-08; pasos 1–3 completados y paso 4 acreditado técnicamente; siguiente 4B, sujeto a aceptación y autorización. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
+Arquitectura híbrida aprobada el 2026-12-08; pasos 1–3 completados y paso 4 cerrado y aceptado; siguiente 4B, sujeto a autorización operativa. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
 
 ## Índice
 
@@ -544,7 +544,7 @@ Integración selectiva autorizada por dirección (2026-12-08): workflow permanen
 1. Consolidar maestros e instrucciones permanentes, con verificación remota.
 2. Simplificar configuración Cloud y habilidad de inicio; conservar red restringida y procedimiento explícito de rama/SHA. No exigir acreditación automática del setup.
 3. Encargar a Codex un paquete acotado: workflow auxiliar, integración Astro–Playwright y suite básica de accesibilidad.
-4. Acreditar ejecución real segura de los tres motores, página/DOM, captura y axe; registrar resultados y corregir defectos dentro del alcance. **Acreditado técnicamente (C03.5 PASS); pendiente aceptación formal.**
+4. Acreditar ejecución real segura de los tres motores, página/DOM, captura y axe; registrar resultados y corregir defectos dentro del alcance. **Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS).**
 4B. PT0-TRANS-04B: diseñar, implementar y acreditar el ciclo autónomo de realimentación, diagnóstico, corrección y revalidación bajo autorización separada, después del paso 4 y antes del cierre.
 5. Revisar coherencia documental y evidencia mínima, incluida acreditación 4B, aceptar PT0 expresamente y preparar diagnóstico inicial F1 bajo autorización separada.
 
