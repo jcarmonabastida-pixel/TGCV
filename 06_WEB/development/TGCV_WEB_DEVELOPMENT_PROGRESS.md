@@ -61,6 +61,9 @@ Chromium sigue BLOCKED para una segunda ejecución full. El fallo previo confirm
 
 **Autorización de repetición C02.1 (2026-12-08):** dirección autoriza corregir el tratamiento de errores del instrumento y verificarlo previamente, con una única ejecución adicional de diez minutos, mismas restricciones, sin main ni cambios de seguridad.
 
+
+**Dictamen C02.1-R01 (2026-12-08): diagnóstico concluyente, navegador FAIL.** Run 48125888015, job 147688633241, SHA 04cc2961fe0a0c7ac998e9ce9c36dd413d8c823d. Ubuntu24 imagen 20261129.29.1, kernel 7.0.0-1020-azure, UID 1001. Instalación PASS. Chromium Headless Shell 159.0.8154.6 revisión 1255, ejecutable /home/runner/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell. Sandbox activo; unshare status=1, browser status=1. Auditoría 129: AppArmor userns_create, pid 2952, transición unconfined a unprivileged_userns; auditoría 130: DENIED capable sys_admin, pid 2954, comm chrome-headless. Correlación con fatal No usable sandbox. C02.1 evidencia suficiente para diseñar C02.2, sin acreditar corrección. Cupo adicional consumido; no más runs sin autorización. Sin main ni cambios de seguridad. Pendiente implementación y revisión técnica en Codex Cloud conforme a baseline; no full ni F1.
+
 ## Punto de control histórico — 2026-12-07
 
 Registro no normativo: estados y siguientes pasos de entonces, sustituidos por el punto de control vigente.
