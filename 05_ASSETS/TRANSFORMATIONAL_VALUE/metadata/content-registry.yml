@@ -245,10 +245,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-007/source/sequences-time-windows.es.svg
       en: assets/diagrams/TV-DIA-007/source/sequences-time-windows.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.4; owner-approved concept, files not yet created.
+    # Planned placement: 5.4; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-008
     content_type: diagram
