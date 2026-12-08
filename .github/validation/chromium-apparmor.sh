@@ -43,6 +43,7 @@ cleanup)
   sudo -n cat "$profiles" > "$state/profiles.after"
   ! grep -Eq "^$profile " "$state/profiles.after"
   cmp -s "$flag" "$state/global.before"
+  cmp -s <(sort "$state/profiles.before") <(sort "$state/profiles.after")
   printf 'PASS\n' > "$state/cleanup"
   ;;
 *) exit 125 ;;
