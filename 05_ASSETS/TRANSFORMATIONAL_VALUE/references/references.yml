@@ -79,7 +79,7 @@ references:
     isbn: "978-1-60358-055-7"
     url: "https://www.chelseagreen.com/product/thinking-in-systems/"
     language: en
-    note: "Introductory systems-thinking reference, particularly relevant to relationships, feedback and system behaviour. Recommended as complementary background reading for Chapters 1 and 2, particularly for relationships, feedback, system behaviour and interaction patterns; it is not the authority for every working definition adopted in either chapter."
+    note: "Introductory systems-thinking reference, particularly relevant to relationships, feedback and system behaviour. Recommended as complementary background reading for Chapters 1 and 2, particularly for relationships, feedback, system behaviour and interaction patterns; it is not the authority for every working definition adopted in either chapter. Chapter 5 planned use: pp.36–39, directly retrieved 2026-12-08 from https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf (printed p.39, PDF page 5), feedback affects subsequent behaviour and response delays; pp.151–152 and 189 not independently confirmed in this check."
   - id: TV-REF-008
     type: technical_handbook
     authors:
@@ -206,7 +206,7 @@ references:
     doi: "10.1613/jair.1129"
     url: "https://doi.org/10.1613/jair.1129"
     language: en
-    note: "Defines the PDDL2.1 extension to the Planning Domain Description Language and describes parameterised action schemas, preconditions and effects. Cited in Chapter 4.6 only for this bounded formal illustration; it is not a TGCV model or empirical evidence about real systems."
+    note: "Defines the PDDL2.1 extension to the Planning Domain Description Language and describes parameterised action schemas, preconditions and effects. Cited in Chapter 4.6 for this bounded formal illustration; it is not a TGCV model or empirical evidence about real systems. Chapter 5.4 planned use: section 5.1, directly retrieved 2026-12-08 from https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html, endpoint conditions and invariant conditions; bounded planning analogy."
 
   - id: TV-REF-017
     type: book
@@ -217,7 +217,7 @@ references:
     publication: "Cambridge University Press"
     url: "https://msl.cs.uiuc.edu/~lavalle/planning/book.html"
     language: en
-    note: "Chapter 2, especially section 2.1.1, provides discrete state-space planning background. Candidate for Chapter 5; precise claim locators require confirmation before manuscript citation."
+    note: "Chapter 2, especially section 2.1.1, provides discrete state-space planning background. Candidate for Chapter 5; precise claim locators require confirmation before manuscript citation. Selected for Chapter 5.2; section 2.1.1 Formulation 2.1 recorded in source map v0.6; independent retrieval provenance not established in this operation."
 
   - id: TV-REF-018
     type: journal_article
@@ -229,7 +229,7 @@ references:
     doi: "10.2307/2234208"
     url: "https://doi.org/10.2307/2234208"
     language: en
-    note: "Mechanism-specific account of increasing returns and technology lock-in; pp. 116, 126, 128 identified in Chapter 5 source map. Not a universal claim of irreversibility."
+    note: "Mechanism-specific account of increasing returns and technology lock-in; pp. 116, 126, 128 identified in Chapter 5 source map. Not a universal claim of irreversibility. Selected for Chapter 5.3; pp.116–117 recorded in source map v0.6; independent retrieval provenance not established in this operation."
 
   - id: TV-REF-019
     type: journal_article
@@ -241,7 +241,7 @@ references:
     doi: "10.2307/2586011"
     url: "https://doi.org/10.2307/2586011"
     language: en
-    note: "Candidate disciplinary background for institutional path dependence and sequencing; precise claim locators pending."
+    note: "Candidate disciplinary background for institutional path dependence and sequencing; precise claim locators pending. Selected for Chapter 5.3; pp.251–252 recorded in source map v0.6; independent retrieval provenance not established in this operation."
 
   - id: TV-REF-020
     type: book
@@ -252,4 +252,4 @@ references:
     publication: "Irwin/McGraw-Hill"
     url: "https://mitmgmtfaculty.mit.edu/jsterman/business-dynamics/"
     language: en
-    note: "Candidate background for path dependence and delays, chapters 10–11. Detailed contents verified in preparation; full-text claim locators pending."
+    note: "Candidate background for path dependence and delays, chapters 10–11. Detailed contents verified in preparation; full-text claim locators pending. Deferred from Chapter 5; retained as candidate for later use."
