@@ -19,7 +19,7 @@ Evidencia comunicada por dirección: npm ci y validate PASS en Cloud, descarga d
 |---|---|
 | 1. Consolidación documental | Cerrado documentalmente |
 | 2. Configuración Cloud simplificada | Cerrado documentalmente |
-| 3. Implementación auxiliar por Codex | Autorizado y lanzado según dirección |
+| 3. Implementación auxiliar por Codex | Implementado; revisión estática apta para preparar paso 4 |
 | 4. Acreditación real de tres navegadores | Pendiente |
 | 4B. Automatización del ciclo autónomo | Pendiente de diseño y autorización operativa |
 | 5. Aceptación PT0 y preparación F1 | Pendiente |
@@ -33,6 +33,8 @@ Paso 3: ficha PT0-TRANS-03 preparada y autorizada. Arquitectura técnica objetiv
 Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Dirección comunica lanzamiento con prompt completo antes de formalizar autorización; ejecución en curso según su comunicación, no verificada directamente.
 
 Dirección aprueba incorporar al plan la actividad PT0-TRANS-04B entre pasos 4 y 5. Arquitectura objetivo autónoma, mecanismo y límites pendientes de evaluación; no amplía autorización actual. Antes del paso 4, integración selectiva del workflow permanente en main bajo autorización separada. PT0 permanece abierto.
+
+Revisión independiente de candidato PT0-TRANS-03 (2026-12-08): GitHub confirma base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e; implementación ee7e0bc3473c3ef2405cb0e484b0762cd85c1f46; punta 8a61100e015a61f27fe0d53390c95846ef269825; 2 commits, 13 archivos afectados, cero ejecuciones push asociadas al SHA final. Revisados directamente workflow, Playwright, Astro y suite axe; el contrato de matriz 3×3, sandbox Chromium, modalidades, custodia 7 días y control positivo se encuentran implementados. Los PASS de npm ci, validate, 369 E2E y 54 a11y descubiertos, actionlint, servidor y limpieza proceden del informe de Codex, no de nueva ejecución independiente. La ejecución real de navegadores permanece pendiente. El workflow no figura en Actions de main (404); la rama candidata diverge de strategy/tgcv-web-master (2 ahead, 9 behind), por lo que su documentación no debe fusionarse sin reconciliar las decisiones posteriores, en especial PT0-TRANS-04B. Dictamen: candidato apto para preparar paso 4, condicionado a integración selectiva del workflow en main y autorización expresa, verificación de referencia, seguridad y ejecución. Sin tocar main, ejecutar Actions, publicar o cerrar PT0.
 
 ## Punto de control histórico — 2026-12-07
 
