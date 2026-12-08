@@ -43,7 +43,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
-| 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Acreditado técnicamente C03.5; aceptación formal pendiente |
+| 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
 | 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Pendiente de diseño y autorización operativa |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
