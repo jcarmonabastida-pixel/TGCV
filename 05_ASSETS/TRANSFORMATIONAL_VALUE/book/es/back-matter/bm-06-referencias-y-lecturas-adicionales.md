@@ -117,6 +117,11 @@ Este apéndice reúne las referencias citadas o recomendadas en los capítulos d
 
   Describe la extensión PDDL2.1 del lenguaje de descripción de dominios de planificación y sus esquemas de acciones parametrizadas, precondiciones y efectos. Se cita en el capítulo 4.6 únicamente como ilustración formal acotada; no es un modelo TGCV ni evidencia empírica sobre sistemas reales.
 
+<a id="tv-ref-017"></a>
+- LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press. https://lavalle.pl/planning/node37.html
+
+  La sección 2.1.1 presenta un modelo discreto de planificación con acciones aplicables según el estado y reglas de transición. Se utiliza como fundamento formal acotado en el capítulo 5.2, no como validación de TGCV.
+
 ## Conjuntos de datos
 
 <a id="tv-ref-006"></a>
