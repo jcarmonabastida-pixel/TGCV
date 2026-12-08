@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -352,6 +352,54 @@ In that case, the observed representation would be partial. Absence of an operat
 Comparing intended and realised trajectories requires examining the coverage and reliability of records and distinguishing observed facts from reconstructions requiring additional assumptions.
 
 The next section examines the limits of inference about trajectories and unrealised possibilities in greater depth.
+
+## 5.8 Uncertainty and limits of trajectory inference
+
+### Uncertainty about accessible possibilities
+
+When studying a system, we do not always know its state, the conditions affecting its transformations or their consequences with sufficient precision. Uncertainty may affect different aspects of the analysis:
+
+- The system state and relevant conditions.
+- The accessibility of candidate transformations.
+- The effects of transitions on the state.
+- The selection of transformations from available possibilities.
+- The coverage and reliability of observations.
+
+A transformation whose accessibility has not been established should be distinguished from one whose inaccessibility has been established under specified conditions. Lack of information does not make these situations equivalent.
+
+### Inference from observed trajectories
+
+An observed trajectory provides information about system evolution. If records are reliable and identify realised transformations, they can help us examine the conditions under which those transformations occurred. Knowing those transformations, however, is insufficient to reconstruct all the possibilities that existed at each state.
+
+![Two models share the observed trajectory A → B → C but contain different postulated alternatives.](../../../assets/diagrams/TV-DIA-011/source/observational-inference-limits.en.svg)
+
+*Figure 5.9. The same observed trajectory, different spaces of possibilities.* Two models with stipulated deterministic transition rules and a two-transition horizon are compared. The record of A → B → C is assumed complete and accurate. Dashed lines represent alternatives postulated in each model, not transformations whose accessibility has been established by that record. Observation of the shared trajectory alone cannot distinguish between the two models.
+
+### Unrealised alternatives
+
+Consider the pipe inspection again. If records show image acquisition, local retrieval and analysis, we know which operations have been recorded. Those data alone do not establish that remote transfer was inaccessible or that local retrieval was selected because of a communications failure.
+
+Assessing these possibilities requires additional information: equipment availability and compatibility, communications service records, storage conditions, procedural requirements and the time limits applicable at that moment.
+
+Reconstructing an unrealised alternative requires examining whether its accessibility conditions and those of subsequent transformations would have been satisfied. Describing an imaginable path or establishing that its first operation was accessible is insufficient.
+
+### Anticipating future trajectories
+
+Analysing admissible sequences allows us to explore how a system might evolve under specified assumptions. This requires specifying the initial state, conditions, transition rules and analytical horizon.
+
+A trajectory that is admissible according to that model is not in itself a prediction. Anticipating which path will be realised also requires considering how transformations are selected, how conditions may change and what uncertainty affects transition effects.
+
+When information is insufficient to estimate the probabilities of alternatives, it is preferable to describe the possibilities and assumptions under which they are considered admissible rather than assign unsupported probabilities.
+
+### Limits of causal attribution
+
+Observing that a change in conditions precedes a change in trajectory allows us to propose an explanation, but does not demonstrate that the former caused the latter.
+
+In the inspection example, a communications disruption might explain abandonment of the remote path. Supporting that explanation would require examining, among other things, whether the disruption affected the conditions required for transfer, whether it occurred at the relevant time and whether other plausible explanations have been examined. Temporal coincidence alone is insufficient.
+
+TGCV thus distinguishes characterising accessible possibilities, analysing trajectories permitted by the conditions, observing realised trajectories and establishing causal relationships between their changes. Results obtained under specific research conditions do not warrant automatically generalising those relationships to other systems.
+
+These distinctions allow us to explore possibilities for evolution without confusing them with predictions, and to formulate explanations without presenting them as causal demonstrations before sufficient evidence is available.
 
 ## References
 
