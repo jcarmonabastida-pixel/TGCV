@@ -1,11 +1,8 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
-## PT0 · Estado CI-003 — 2026-12-08
+## Estado vigente de PT0
 
-Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
-
-PC01 — CERRADO en alcance de implementación y regresión simulada. Candidato de código 6d86d49eb39918f7acda9898ec8a306e2bd2408c; evidencia reproducible en web/pt0-validation, commit 3dd7098574b9a613c871ed4304d506284ce42407, archivos .github/validation/pc01-regression.py y pc01-regression-results.md. Identidad Git del módulo verificada, sintaxis Bash PASS, regresión Bash 9/9 (18 invocaciones), colector y validador 9/9 con interfaces simuladas, lógica aislada 27/27. Perfil temporal Chromium/AppArmor, sandbox conservado por diseño, preparación y limpieza integradas en G05/G09. Validación real del perfil y sandbox pendiente en runner autorizado; no constituye aceptación de PT0. PC02 — implementación y regresión simulada completadas: doble control button-name (detección deliberada y ausencia tras reparación), diagnóstico axe_control_false_positive integrado en colector y validador. Evidencia en web/pt0-validation, e67cbf99bac8d94fb317dd152e15351c001537ac, .github/validation/pc02-regression-results.md y dos bancos reproducibles. 5/5 instrumento y 27/27 agregación/esquema ejecutados con interfaces simuladas; ejecución independiente Node, comprobación DOM real y axe en tres motores pendientes. PC02 — CERRADO en alcance de implementación y regresión simulada. Comprobación final V8 de cuatro cuerpos JavaScript 4/4 PASS; reejecución de ambos bancos persistidos con interfaces simuladas 5/5 y 27/27 PASS. Evidencia final: ca605f52cc8594b84d65428f77a3bba4ff4429ab. No equivale a aceptación de PT0 ni a ejecución nativa Node. PC03 — CERRADO en alcance de implementación y regresión simulada. Diagnósticos por navegador y etapa mediante stageReasons, conservación de causas simultáneas y filtrado/validación por lista permitida y estado FAIL/BLOCKED. Código 60a04dbbe4306b646f9d3fed53f37c2524a9f8f5; banco 019f8182bc4ded627329b43bd721d8562d104edc; evidencia final 05d95ba18fea435c408d7f243f07f2e602573ec1 en web/pt0-validation. Regresiones simuladas 53/53 (PC01 agregación 9, PC02 32, PC03 12); banco PC03 recuperado y repetido 12/12. Node nativo, Bash PC01 y validación real de navegadores/AppArmor pendientes de comprobación; no constituye aceptación de PT0. Siguiente paso: revisión integral del candidato y preparación de solicitud CI-004. CI-004 requiere autorización separada. No relajar controles ni publicar logs brutos.
-
+Arquitectura híbrida aprobada el 2026-12-08; transición §7.7.1 pendiente de completar. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
 
 ## Índice
 
@@ -351,35 +348,28 @@ Priorizar integración y reutilización frente a reconstrucción. Consultar [Sou
 
 ## 7. Modelo operativo, dirección y ejecución
 
-### 7.1 Arquitectura operativa objetivo — DEC-PT0-CLOUD-001
+### 7.1 Arquitectura operativa híbrida Cloud-first
 
-Aprobada por dirección el 2026-12-07; viabilidad e implantación pendientes. GitHub es fuente única de verdad. Dirección opera desde navegador sin dependencia del equipo local. ChatGPT dirige, diseña, planifica y supervisa; Codex Cloud prepara y acredita el entorno durante PT0 y desarrolla desde Fase 1 autorizada. GitHub coordina mediante documentación, código, ramas, pull requests y evidencias; no se presupone contexto conversacional compartido.
+Aprobada por dirección el 2026-12-08 (DEC-PT0-CLOUD-003). Aplicable a SP1–SP4. GitHub es fuente única de verdad. Codex Cloud es el entorno principal de ingeniería; GitHub Actions es exclusivamente el ejecutor auxiliar de pruebas de navegador cuando sean necesarias. Dirección y ChatGPT definen, autorizan y aceptan los paquetes. El equipo local queda como respaldo auxiliar autorizado.
 
 ```mermaid
 flowchart TD
-    U["Dirección · navegador · cualquier dispositivo"]
-    C["ChatGPT · dirección técnica, diseño y supervisión"]
-    X["Codex Cloud · preparación PT0 y desarrollo autorizado"]
-    G["GitHub · fuente única de verdad · ramas, PR, maestros y evidencias"]
-    R["Entorno Codex · Astro, Starlight, TypeScript, Vitest"]
-    A["GitHub Actions · Playwright, axe-core y validación independiente"]
-    P["Preview privada y resultados · sin publicación no autorizada"]
-    L["Equipo local · backup y recurso auxiliar · WSL / Codex CLI"]
-    U <--> C
-    U <--> X
-    C <--> G
-    X <--> G
-    G --> R
-    G --> A
-    R --> P
-    A --> P
-    G -. respaldo .-> L
-    P --> U
+    D["Dirección + ChatGPT · diseño y autorización"]
+    X["Codex Cloud · análisis, implementación, calidad, Vitest, build, diseño de pruebas y documentación"]
+    G["GitHub · candidato autorizado · fuente única de verdad"]
+    A["GitHub Actions · Playwright, axe-core, capturas e informes estándar"]
+    E["Codex Cloud · diagnóstico y corrección"]
+    R["Dirección + ChatGPT · aceptación"]
+    K["GitHub · consolidación y cierre"]
+    D --> X --> G
+    G -->|Si requiere navegador| A --> E
+    E -->|Corrección dentro del paquete| X
+    E -->|Resultados satisfactorios| R
+    G -->|Sin pruebas de navegador aplicables| R
+    R --> K
 ```
 
-Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. WSL y Codex CLI quedan como recursos auxiliares, no requisitos ordinarios. Mantener un único proyecto Astro, Starlight y tecnologías aprobadas; no rediseñar Home ni cambiar alcance editorial o científico. Antes de transición: respaldo espejo Git verificado y preservación separada del trabajo local y evidencias; después comprobar acceso privado, configuración reproducible, permisos equivalentes a perfiles, CI, almacenamiento de evidencias, preview privada y límites. Durante PT0 solo ejecutar preparación expresamente autorizada; reservar el Prompt Inicial y el desarrollo para Fase 1 autorizada. No publicar ni ampliar el alcance autorizado. Las prescripciones locales anteriores se conservan como antecedentes o procedimientos auxiliares, no como arquitectura objetivo obligatoria; su uso exige necesidad estricta y autorización expresa. Aplicar DEC-PT0-EFFICIENCY-001.
-
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. La definición del modelo no autoriza ampliar el alcance de ningún paquete, publicar ni realizar escritura técnica.
+La decisión no cambia Astro, Starlight, el alcance editorial o científico ni los criterios de producto. No se presupone contexto compartido entre agentes. No se exige equipo local encendido. PT0 sigue abierto; F1 y publicación requieren autorización separada.
 
 ### 7.2 Entorno y fuentes
 
@@ -414,7 +404,7 @@ flowchart TD
     R --> K
 ```
 
-La distribución aprobada prioriza Codex Cloud para implementación, calidad técnica, pruebas unitarias, diagnóstico y corrección; GitHub Actions para ejecución reproducible de navegadores, E2E, responsive, accesibilidad y capturas. Los resultados de Actions alimentan el ciclo de corrección de Codex mediante evidencias y referencias autorizadas; no se presupone acceso automático a ellas ni autorización automática de nuevas ejecuciones. La matriz objetivo conserva tres motores por tres dimensiones. El piloto Chromium Cloud del 2026-12-07 se cerró como diagnóstico no satisfactorio (2 PASS, 2 FAIL, 2 BLOCKED); no se relaja el sandbox. Un entorno de navegador compatible con Codex queda como alternativa complementaria por estudiar. Actions tiene viabilidad documental favorable, pendiente de acreditación empírica. Véase [resultado del piloto](cloud/PT0_CLOUD_BROWSER_PILOT_RESULT_2026-12-07.md). La custodia de evidencias debe considerar que el repositorio es público.
+La distribución aprobada prioriza Codex Cloud para implementación, calidad técnica, pruebas unitarias, diagnóstico y corrección; GitHub Actions para ejecución reproducible de navegadores, E2E, responsive, accesibilidad y capturas. Los resultados de Actions alimentan el ciclo de corrección de Codex mediante evidencias y referencias autorizadas; no se presupone acceso automático a ellas ni autorización automática de nuevas ejecuciones. La matriz objetivo conserva tres motores por tres dimensiones. El piloto Chromium Cloud del 2026-12-07 se cerró como diagnóstico no satisfactorio (2 PASS, 2 FAIL, 2 BLOCKED); no se relaja el sandbox. La investigación del entorno Cloud actual ha terminado; la ejecución auxiliar en Actions queda pendiente de acreditación empírica. Véase [resultado del piloto](cloud/PT0_CLOUD_BROWSER_PILOT_RESULT_2026-12-07.md). La custodia de evidencias debe considerar que el repositorio es público.
 
 Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El esquema representa responsabilidades y coordinación; el orden operativo y las autorizaciones se rigen por los siete pasos siguientes.
 
@@ -424,7 +414,7 @@ Arquitectura objetivo: equipo local exclusivamente auxiliar y de respaldo. El es
 | 2. Autorización | Dirección | Revisar y aprobar expresamente el paquete completo y sus límites antes de ejecutar. Resolver las decisiones pendientes que condicionen su ejecución. |
 | 3. Base de trabajo | GitHub | Identificar la referencia consolidada y la rama específica autorizada; comprobar estado, fuentes y punto de partida. Nunca trabajar en main. |
 | 4. Ejecución autónoma | Codex Cloud | Iniciar explícitamente con la ficha, verificar el entorno, implementar, ejecutar controles técnicos y unitarios, analizar evidencias de navegador y corregir defectos iterativamente y elaborar documentación técnica dentro del alcance autorizado. Registrar resultados y detenerse ante bloqueos o necesidades fuera de alcance. |
-| 5. Validación independiente | GitHub Actions | Ejecutar pruebas de navegador y otros controles reproducibles autorizados sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
+| 5. Validación auxiliar cuando aplique | GitHub Actions | Ejecutar pruebas de navegador autorizadas sobre la referencia candidata, registrar resultados y conservar evidencias conforme a las reglas de retención y almacenamiento autorizado. |
 | 6. Revisión | ChatGPT y dirección | Contrastar resultados técnicos, funcionales, visuales, editoriales y científicos según el paquete; revisar evidencias y preview privada cuando corresponda. Resolver defectos y obtener aceptación expresa antes del cierre. |
 | 7. Consolidación autorizada | GitHub | Integrar los cambios aceptados bajo autorización, verificar la referencia y el contenido remoto, actualizar maestros, registrar evidencias y cerrar el paquete. |
 
@@ -469,6 +459,249 @@ La selección de rama forma parte del paso 3 del modelo operativo y es un contro
 ### 7.6 Límites de autonomía
 
 La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependencias o alcance sin autorización. Consultar Codex Workflow para el procedimiento y Work Packages para las dependencias y fichas. La rama de integración es strategy/tgcv-web-master; crear ramas de alcance reducido únicamente cuando estén autorizadas.
+
+### 7.7 Workflow auxiliar de pruebas de navegador
+
+Un único workflow estándar reutilizable para SP1–SP4. Codex Cloud ejecuta npm ci y npm run validate, diseña las pruebas, interpreta resultados y corrige defectos. Actions no duplica ordinariamente los controles técnicos ni gobierna el ciclo de desarrollo. Ejecutar únicamente cuando el paquete requiera navegador y sobre SHA autorizado.
+
+Secuencia mínima: checkout del candidato, configuración Node/npm conforme a la línea base, npm ci, instalación oficial Playwright con dependencias, ejecución de npm run test:e2e y npm run test:a11y según alcance, conservación de informes estándar. Mantener sandbox de Chromium explícitamente habilitado y protecciones de los demás motores; no eludir restricciones globales. La matriz objetivo conserva tres motores y tres dimensiones. No declarar PASS de suites ausentes, no ejecutadas o bloqueadas. Registrar rama, SHA, Run ID, resultados y enlaces a evidencias; proteger información restringida y aplicar retención mínima compatible con la revisión. El lanzamiento manual es el objetivo operativo; si requiere integración en main, solicitar autorización separada. No activar CI-004.
+
+No se requieren inventarios, supervisores, colectores personalizados, esquemas JSON ni controles G01–G10. PC01–PC03 se conservan como antecedentes, PC04 queda cancelado y CI-004 descartado. La rama web/pt0-validation se conserva como histórico sin integrar su infraestructura compleja.
+
+#### 7.7.1 Transición PT0
+
+1. Consolidar maestros e instrucciones permanentes, con verificación remota.
+2. Simplificar configuración Cloud y habilidad de inicio; conservar red restringida y procedimiento explícito de rama/SHA. No exigir acreditación automática del setup.
+3. Encargar a Codex un paquete acotado: workflow auxiliar, integración Astro–Playwright y suite básica de accesibilidad.
+4. Acreditar ejecución real segura de los tres motores, página/DOM, captura y axe; registrar resultados y corregir defectos dentro del alcance.
+5. Revisar coherencia documental y evidencia mínima, aceptar PT0 expresamente y preparar diagnóstico inicial F1 bajo autorización separada.
+
+La prueba Cloud comunicada por dirección el 2026-12-08 acredita descarga 3/3, npm ci y controles técnicos previos, pero ningún motor completó navegación segura: Chromium sin sandbox utilizable, Firefox falla al crear página por uid_map de solo lectura y WebKit carece de seis bibliotecas. Setup v4–v6 no acreditado. No se declara imposibilidad permanente de la plataforma. Se termina la investigación del entorno actual y se mantiene abierta la posibilidad futura de ejecutar navegadores en Cloud.
+
+## 8. Hoja de ruta y dependencias
+
+| Fase | Alcance | Resultado |
+| --- | --- | --- |
+| F0 | Preparación del entorno y de Codex | Entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio |
+| F1 | Layout y páginas estáticas — SP1 | Web principal completa en estructura y contenidos estáticos, preparada para documentación y demostradores |
+| F2 | Contenidos detallados, integración editorial y aprendizaje — SP2 | Biblioteca Starlight integrada y mecanismo permanente de sincronización editorial |
+| F3 | Evidencias científicas — SP3 | Expedientes y artefactos trazables |
+| F4 | Playground y demostrador completo — SP4 | Dos experiencias diferenciadas e integradas en la web |
+| F5 | Validación integrada y preparación para publicación | Versión candidata validada, sin publicación |
+
+F0 precede a la implementación. La primera tarea Codex es exclusivamente de lectura y diagnóstico. F1 establece infraestructura compartida; F2 y F3 integran contenidos y evidencias; F4 incorpora experiencias interactivas; F5 valida el conjunto. La auditoría de activos científicos y motores puede adelantarse durante F1 y F2 sin iniciar su integración. El detalle de paquetes se mantiene en [Work Packages](TGCV_WEB_WORK_PACKAGES.md) y las condiciones de cierre en [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Mantener revisión privada de la web hasta autorización expresa de publicación.
+
+### 8.1 Validación integrada F5
+
+La versión candidata se verificará en las siguientes dimensiones, sin que su aceptación autorice publicar:
+
+| Dimensión | Verificación |
+|---|---|
+| Técnica | Build, tipos, dependencias y errores de ejecución |
+| Visual | Coherencia entre Astro, Starlight y demostradores |
+| Responsive | Escritorio, tableta y móvil |
+| Accesibilidad | WCAG 2.2 AA como objetivo |
+| Rendimiento | Lighthouse y Core Web Vitals |
+| SEO | Metadatos, indexabilidad, sitemap y enlaces |
+| Editorial | Claridad, coherencia y ausencia de duplicidades |
+| Científica | Fidelidad al Core, alcance y trazabilidad |
+| Bilingüe | Correspondencia y redacción natural ES/EN |
+| Seguridad | Dependencias, formularios y exposición de datos |
+| Legal | Licencias, privacidad y atribuciones |
+| Funcional | Recorridos completos y experiencias interactivas |
+
+## 9. Arquitectura documental
+
+El conjunto de desarrollo comprende los doce documentos enumerados en esta sección, los dos AGENTS.md y las actualizaciones de maestros afectados. Source Inventory identifica recursos existentes; Authorized Source Map determina autoridad y restricciones; Evidence Artifact Register verifica procedencia e integridad. Local Sources Configuration Guide conserva configuración, alias y autorización selectiva fuera del control de versiones para rutas personales. No confundir identificación de candidatos con verificación material.
+
+Organizar la documentación en tres niveles complementarios: estratégico (qué construir, por qué y arquitectura), operativo (procedimientos Codex, autonomía, autorizaciones y validación) y trazabilidad (decisiones, pruebas, resultados y pendientes). Development Decision Register registra cada decisión relevante, justificación, estado de aprobación, alcance y documentos afectados. Los documentos deben permitir continuar desde GitHub sin depender de la conversación.
+
+Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico fechado 04-12-2026. La capa de gestión de desarrollo reside en 06_WEB/development/ y referencia los maestros sin duplicarlos.
+
+| Documento | Finalidad |
+| --- | --- |
+| Development Master Plan | Alcance, fases, dependencias y hoja de ruta |
+| Codex Workflow | Ciclo de siete pasos, Codex Cloud y GitHub Actions |
+| Authorized Source Map | Fuentes autorizadas por contenido y activo |
+| Work Packages | Tareas ejecutables y estado |
+| Acceptance Criteria | Condiciones técnicas, editoriales, visuales y científicas |
+| Local Sources Configuration Guide | Configuración y acceso controlado a fuentes locales |
+| Evidence Artifact Register | Registro de artefactos científicos |
+| Source Inventory | Inventario de activos existentes |
+| Technical Baseline | Entorno y controles técnicos |
+| Development Progress | Seguimiento de ejecución, validaciones y pendientes |
+| Development Decision Register | Decisiones, justificación, aprobación, alcance y documentos afectados |
+| Codex Initial Prompt | Incorporación inicial de solo lectura |
+
+Las instrucciones de Codex se organizan en tres niveles:
+
+| Nivel | Persistencia | Función |
+|---|---|---|
+| AGENTS.md raíz | Permanente | Principios generales TGCV y reglas del repositorio |
+| web/AGENTS.md | Permanente | Arquitectura web, diseño y desarrollo Astro |
+| Prompt de cada paquete | Temporal | Objetivo, alcance y criterios de aceptación de la tarea |
+
+El mapa de fuentes permite recuperar documentación específica sin concentrar todo el conocimiento en un único prompt. Revisar y preservar las instrucciones válidas del web/AGENTS.md existente antes de sustituirlo. El diagnóstico inicial debe aportar resultados contrastables y rutas exactas; pedir la lectura del repositorio no acredita por sí mismo la comprensión de Codex. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.
+
+## 10. Control y seguimiento
+
+**Cierre documental de cada avance.** Recuperar fuentes vigentes de GitHub, ejecutar el bloque autorizado, integrar decisiones, implementación, resultados y limitaciones en los documentos afectados, persistir y verificar por relectura remota, registrar siguiente paso y solo entonces continuar. GitHub es fuente de verdad; la memoria de conversación no sustituye documentación operativa. La auditoría PT0.7 no aplaza este requisito.
+
+La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. A estos 41 paquetes originales se añaden los cinco SP2-IE aprobados (§4.5): 46 identificadores de primer nivel, sin contar desgloses internos de PT0.5, CD1 ni PT1.1.1–PT1.1.3, que son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. La distribución original representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con ficha operativa de diez campos: identificador (fase, subproyecto y paquete), objetivo (resultado esperado), alcance autorizado (qué puede hacer Codex), exclusiones (qué no debe modificar), fuentes (documentos, código y artefactos autorizados), dependencias (paquetes previos necesarios), entregables (resultados concretos), validación (pruebas y comprobaciones), aceptación (condiciones de cierre) y consolidación (rama, commits y documentación). Incluir el procedimiento ejecutable dentro de la ficha, con sus pasos, condiciones y restricciones; registrar resultado de verificación y estado. Permite continuar entre sesiones sin depender del historial de conversaciones.
+
+## 11. Preparación para iniciar el desarrollo
+
+PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
+
+1. Verificar el estado actual de GitHub y las ramas implicadas.
+2. Reconciliar la documentación vigente y el archivo histórico del 4 de diciembre.
+3. Localizar las fuentes y activos de los cuatro subproyectos.
+4. Cerrar el Plan Maestro de Desarrollo e Integración Web.
+5. Definir y versionar los paquetes de trabajo.
+6. Preparar los AGENTS.md y el flujo de trabajo.
+7. Verificar checkout Cloud, referencia Git autorizada y preservación de cambios pendientes.
+8. Acreditar capacidades de auditoría y desarrollo limitado en Codex Cloud.
+9. Completar los controles de PT0, incluida la auditoría exhaustiva de PT0.7, y obtener aceptación expresa de dirección.
+10. Tras cerrar PT0 y obtener autorización de F1, ejecutar el prompt inicial de diagnóstico de solo lectura, revisar sus resultados y obtener autorización de PT1.1.
+
+La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a paso, cerrando cada paquete antes del siguiente. PT0.1 es auditoría de solo lectura y establecimiento de línea base, mediante GitHub directamente, sin Tiny Fish.
+
+## 12. Base de desarrollo
+
+Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno objetivo Codex Cloud y revisión mediante preview privada pendiente de acreditación. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
+
+## Anexo A. Antecedentes de preparación técnica y documental
+
+Los registros siguientes conservan resultados y decisiones de preparación histórica; los procedimientos vigentes se rigen por §7 y Technical Baseline. No constituyen instrucciones de ejecución local ordinaria.
+
+### Antecedente PT0.5.3 — Evidencia histórica de preparación local (respaldo auxiliar)
+
+La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verificación de sincronización remota, clon completo provisional, comprobación de equivalencia, sustitución controlada, restauración de dependencias y validación Astro, y validación final de Codex. Los únicos directorios ignorados eran web/.astro, web/dist y web/node_modules, regenerables. Detener Astro antes de git worktree move. Ante Permission denied, detener la secuencia, liberar posibles procesos con el directorio abierto y verificar el estado antes de reintentar; no usar sudo, fuerza ni eliminación. Colocar el clon sin sobrescribir destinos. Conservar respaldo hasta autorización expresa de retirada.
+
+| Control de cierre PT0.5.3 | Resultado histórico |
+|---|---|
+| Clon independiente e integridad versionada | PASS; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
+| Restauración npm ci | 371 instalados, 372 auditados, 0 vulnerabilidades notificadas |
+| Compilación Astro | PASS; 14,98 s; dos páginas; Pagefind correcto |
+| Visualización Home | Confirmada por usuario; sin acta separada escritorio/móvil |
+| Lectura proyecto, estado y metadatos Git | PASS ambos perfiles mediante exec |
+| Escritura audit | Denegación comprobada directamente y archivo inexistente |
+| Escritura dev | PASS; creación y comprobación efectiva |
+| Aislamiento exterior y red | PASS dentro del alcance ensayado |
+| Limpieza final | PASS; Git limpio, 0/0 frente a upstream local |
+| Cambios remotos durante migración | Ninguno |
+
+PT0.5.3 cerrado. Codex utiliza Bubblewrap integrado; no instalar otro por la mera advertencia. En exec no interactivo se rechazan solicitudes de aprobación: revisar excepciones mediante sesión interactiva humana, sin alterar políticas ni activar revisión automática. No confundir validación exec con prueba independiente de todas las capacidades interactivas.
+
+### PT0.5 — Entorno de ejecución, comandos y controles técnicos
+
+| Identificador | Actividad |
+|---|---|
+| PT0.5.1 | Verificación del entorno local |
+| PT0.5.2 | Instalación y configuración de Codex CLI |
+| PT0.5.3 | Permisos y restricciones de acceso |
+| PT0.5.4 | Dependencias y comandos de desarrollo |
+| PT0.5.5 | Pruebas automatizadas y calidad del código |
+| PT0.5.6 | Validación visual y accesibilidad |
+| PT0.5.7 | Controles de integración editorial |
+| PT0.5.8 | Flujo Git y consolidación |
+
+Avanzar por orden, sin instalar herramientas innecesarias. PT0.5.1 y PT0.5.2 establecieron la línea base y autenticaciones independientes: Codex mediante cuenta ChatGPT sin necesidad de clave API, GitHub CLI mediante SSH conservando la clave existente. Versiones históricas verificadas: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node 22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2, IBM Plex Sans 5.3.0, Markdown Remark 7.3.0, Codex CLI 0.174.0, gh 2.45.0, rg 14.1.0 y jq 1.7. No son una orden de actualización o reinstalación. Los procedimientos de autenticación alternativos y los comandos fallidos descartados se documentan en Technical Baseline §7.1–7.3. Aplicar los dos perfiles técnicos verificados (auditoría y desarrollo) y consolidación supervisada, según las decisiones posteriores de PT0.5.3; no habilitar acceso ilimitado. Las fuentes externas requieren habilitación selectiva. Consultar Technical Baseline para configuración y pruebas efectivas, Work Packages para entregables y Development Progress para estado.
+
+### PT0.5.4 — Dependencias y comandos de desarrollo
+
+| Actividad | Objetivo |
+|---|---|
+| PT0.5.4.1 | Resolver operativamente el arranque Astro en segundo plano |
+| PT0.5.4.2 | Analizar las siete dependencias extraneous |
+| PT0.5.4.3 | Establecer política de gestión de dependencias |
+| PT0.5.4.4 | Definir comandos habituales de desarrollo |
+| PT0.5.4.5 | Validar y cerrar el entorno operativo |
+
+El lanzador nativo background de Astro 7.4.14 falló repetidamente con timeout de 30 s, también mediante Node directo; no se demostró causa raíz. La alternativa con ASTRO_DEV_BACKGROUND=1 y nohup se validó en 22,693 s, con bloqueo/PID correcto, HTTP 200, localhost:4321, status, logs, stop y liberación del puerto. No modificar código instalado, dependencias ni timeout para resolverlo. Encapsular la alternativa en dev:bg y conservar dev, dev:status, dev:logs, dev:stop, build y preview conforme al catálogo de comandos; distinguir comandos existentes de scripts pendientes de implementación. Consultar Technical Baseline §7.4 para procedimiento reproducible y actas. Las advertencias de contenidos docs/i18n se tratarán en SP1/SP2 y site/sitemap en F5; no impiden la línea base. Las siete dependencias extraneous persistieron tras npm ci: no eliminarlas por esa etiqueta; aplicar la política de dependencias aprobada y el análisis del lockfile.
+
+#### Política de dependencias aprobada (PT0.5.4.3)
+
+| Aspecto | Política |
+|---|---|
+| Gestor | npm |
+| Instalación reproducible | npm ci |
+| Archivo de bloqueo | Versionado obligatorio |
+| Dependencias existentes | Conservar salvo justificación técnica |
+| Nuevas dependencias | Autorización previa |
+| Actualizaciones | Autorización previa |
+| Opcionales | Respetar resolución de npm |
+| Auditoría | npm audit |
+| Correcciones automáticas | Autorización previa |
+| Modificación manual de node_modules | Prohibida |
+| Dependencias globales | Limitadas a herramientas del entorno |
+| Node y npm | Mantener línea base validada |
+
+Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro de permisos autorizados y proponer mejoras. No ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalaciones nuevas ni cambios de versiones. La inspección del lockfile confirmó 7/7 paquetes opcionales y versiones coincidentes: @img/sharp-wasm32 0.35.6, @napi-rs/wasm-runtime 1.2.7, @emnapi/core 1.11.3, @emnapi/runtime 1.11.3, @emnapi/wasi-threads 1.2.3, @tybys/wasm-util 0.10.5 y tslib 2.9.1. Conservarlos; causa exacta de etiqueta extraneous no determinada. Technical Baseline contiene relaciones y pruebas completas.
+
+#### Catálogo operativo aprobado (PT0.5.4.4)
+
+El catálogo completo, con finalidad, comandos y estado, reside en Technical Baseline §7.4.4. Su aprobación no implica que los scripts estén implementados. Desarrollo general: npm ci, dev, build, preview, audit y ls; pendientes dev:bg, dev:status, dev:logs y dev:stop. Calidad: check, lint, format:check, test y validate implementados y validados; format y test:watch disponibles. Pendientes test:e2e, test:a11y y check:links. SP2: content:sync y content:check; SP3: evidence:check; SP4: test:playground, test:fullchain y test:value-explorer, nombres previstos, implementación en sus paquetes. La equivalencia Full Chain es validación técnica, no nueva validación científica. Mantener perfiles Codex y consolidación Git supervisada; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia.
+
+#### Cierre histórico PT0.5.4
+
+PASS: rama strategy/tgcv-web-master, HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 0/0 frente a upstream local, sin cambios pendientes antes de compilar, Node 22.23.5, npm 10.9.9, Codex CLI 0.174.0, servidor detenido, compilación 9,83 s, dos páginas y Pagefind correcto. PT0.5.4 cerrado; PT0.5 alcanzó 4/8 actividades cerradas (50 %). No implica implementación de scripts pendientes ni resolución de advertencias conocidas. Acta completa en Technical Baseline §7.4.5.
+
+### PT0.5-CD1 — Consolidación documental intermedia
+
+Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7.
+
+CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar. Mantener suspendida la selección e instalación de herramientas durante CD1 y después de su cierre hasta autorización expresa de continuación.
+
+| Paso | Actividad | Entregable |
+|---|---|---|
+| CD1.1 | Verificar GitHub | Referencia remota y coincidencia local verificadas |
+| CD1.2 | Crear rama específica | web/f0-documentation-consolidation desde strategy/tgcv-web-master |
+| CD1.3 | Persistir plan y documentos | Documentos completos, autocontenidos, versionados |
+| CD1.4 | Incorporar AGENTS y reconciliar maestros | Instrucciones activas y maestros afectados; integración editorial en su rama independiente |
+| CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
+| CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
+
+El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; el punto histórico de suspensión queda documentado y la continuación requiere decisión posterior del usuario. No intervenir en main. La aceptación de CD1 exige completitud, integridad, coherencia, trazabilidad, operatividad y continuidad: poder iniciar una conversación nueva, sin memoria de esta conversación ni acceso al PDF, y continuar el desarrollo exclusivamente desde los documentos persistidos en GitHub y las fuentes que identifican. Auditar las quince unidades (doce documentos, dos AGENTS y maestros afectados), contrastar requisitos y textos completos, integrar modificaciones en sus apartados, eliminar contradicciones y redundancias internas, y verificar cobertura transversal y contenido recuperado. No reutilizar como base los documentos eliminados en el reinicio. No confundir número de páginas revisadas ni igualdad de archivos con aceptación documental. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Aplicar CD1-PERSIST-001: en cada conversación con avances, analizar el trabajo, identificar decisiones y requisitos, actualizar directamente los documentos afectados, persistir en GitHub dentro de los límites autorizados, verificar referencia remota y contenido recuperado e informar resultados y pendientes. No esperar a un hito futuro ni a completar un documento. Mantener explícito su estado de elaboración. Si falla la escritura, comunicar el bloqueo sin declarar consolidación. La persistencia parcial no acredita completitud. GitHub es fuente de verdad; conversación no es repositorio documental.
+
+### PT0.5.5 — Herramientas de pruebas y calidad
+
+Infraestructura compartida, ligera y compatible con Astro para páginas estáticas, integración editorial, dosieres científicos y componentes interactivos.
+
+| Herramienta | Finalidad | Incorporación propuesta |
+|---|---|---|
+| Astro Check | Validación componentes Astro | PT0.5.5 |
+| TypeScript | Comprobación tipos | PT0.5.5 |
+| ESLint | Calidad código | PT0.5.5 |
+| Prettier | Formato consistente | PT0.5.5 |
+| Vitest | Unitarias y lógica funcional | PT0.5.5 |
+| Playwright | Funcionales navegador | PT0.5.6 |
+| axe-core | Accesibilidad automatizada | PT0.5.6 |
+
+Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+### Actualización operativa PT0.5.5 — 2026-12-06
+
+Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
+
+Consultar Technical Baseline y Development Progress para selección aprobada, instalación local y configuración pendiente; no asumir scripts disponibles ni iniciar Codex por este avance.
+
+
+### Estado histórico de consolidación PT0.5.5 — 2026-12-06
+
+PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
+
+
+## Anexo histórico — CI-003 y contrato de validación sustituido
+
+Material no normativo, conservado para trazabilidad. No ejecutar las instrucciones de este anexo.
+
+## PT0 · Estado CI-003 — 2026-12-08
+
+Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+
+PC01 — CERRADO en alcance de implementación y regresión simulada. Candidato de código 6d86d49eb39918f7acda9898ec8a306e2bd2408c; evidencia reproducible en web/pt0-validation, commit 3dd7098574b9a613c871ed4304d506284ce42407, archivos .github/validation/pc01-regression.py y pc01-regression-results.md. Identidad Git del módulo verificada, sintaxis Bash PASS, regresión Bash 9/9 (18 invocaciones), colector y validador 9/9 con interfaces simuladas, lógica aislada 27/27. Perfil temporal Chromium/AppArmor, sandbox conservado por diseño, preparación y limpieza integradas en G05/G09. Validación real del perfil y sandbox pendiente en runner autorizado; no constituye aceptación de PT0. PC02 — implementación y regresión simulada completadas: doble control button-name (detección deliberada y ausencia tras reparación), diagnóstico axe_control_false_positive integrado en colector y validador. Evidencia en web/pt0-validation, e67cbf99bac8d94fb317dd152e15351c001537ac, .github/validation/pc02-regression-results.md y dos bancos reproducibles. 5/5 instrumento y 27/27 agregación/esquema ejecutados con interfaces simuladas; ejecución independiente Node, comprobación DOM real y axe en tres motores pendientes. PC02 — CERRADO en alcance de implementación y regresión simulada. Comprobación final V8 de cuatro cuerpos JavaScript 4/4 PASS; reejecución de ambos bancos persistidos con interfaces simuladas 5/5 y 27/27 PASS. Evidencia final: ca605f52cc8594b84d65428f77a3bba4ff4429ab. No equivale a aceptación de PT0 ni a ejecución nativa Node. PC03 — CERRADO en alcance de implementación y regresión simulada. Diagnósticos por navegador y etapa mediante stageReasons, conservación de causas simultáneas y filtrado/validación por lista permitida y estado FAIL/BLOCKED. Código 60a04dbbe4306b646f9d3fed53f37c2524a9f8f5; banco 019f8182bc4ded627329b43bd721d8562d104edc; evidencia final 05d95ba18fea435c408d7f243f07f2e602573ec1 en web/pt0-validation. Regresiones simuladas 53/53 (PC01 agregación 9, PC02 32, PC03 12); banco PC03 recuperado y repetido 12/12. Node nativo, Bash PC01 y validación real de navegadores/AppArmor pendientes de comprobación; no constituye aceptación de PT0. Siguiente paso: revisión integral del candidato y preparación de solicitud CI-004. CI-004 requiere autorización separada. No relajar controles ni publicar logs brutos.
+
 
 ### 7.7 Workflow principal de validación transversal
 
@@ -771,215 +1004,3 @@ Los controles se recuperan de la referencia del workflow, separada del candidato
 **Resultado de revisión estática manual (2026-12-07).** Revisión estática manual de los cuatro archivos del candidato `1af6d9bb395d9931e5315640b3a0b2ff119969db`: dictamen no apto para ejecución. G01 excluir commits merge y sanear errores; G02 contrastar ficha humana antes del push y separar resultados de admisión; G03 distinguir fallo setup-node de bloqueo y verificar runner efectivo; G04 registrar tiempos y resultados por motor; G05 verificar disponibilidad de diagnóstico chrome://sandbox en headless sin relajar seguridad; G06 identificar errores posteriores al lanzamiento; G07 sustituir data: por HTTP loopback 127.0.0.1:4322 con cierre garantizado; G08 mantener infracción deliberada button-name; G09 excluir PID propio del inventario y distinguir procesos transitorios, preservar zombis y comprobar integridad; G10 tiempos, causas, fallos tempranos, saneamiento y contraste externo de custodia. Revisar además separación de checkout de control/candidato y exposición de logs. No se ha realizado análisis sintáctico automatizado ni ejecución; no se autoriza solicitud, CI, main o F1. Siguiente: corregir los cuatro archivos, verificar estáticamente y reconciliar maestros antes de solicitar autorización.
 
 
-## 8. Hoja de ruta y dependencias
-
-| Fase | Alcance | Resultado |
-| --- | --- | --- |
-| F0 | Preparación del entorno y de Codex | Entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio |
-| F1 | Layout y páginas estáticas — SP1 | Web principal completa en estructura y contenidos estáticos, preparada para documentación y demostradores |
-| F2 | Contenidos detallados, integración editorial y aprendizaje — SP2 | Biblioteca Starlight integrada y mecanismo permanente de sincronización editorial |
-| F3 | Evidencias científicas — SP3 | Expedientes y artefactos trazables |
-| F4 | Playground y demostrador completo — SP4 | Dos experiencias diferenciadas e integradas en la web |
-| F5 | Validación integrada y preparación para publicación | Versión candidata validada, sin publicación |
-
-F0 precede a la implementación. La primera tarea Codex es exclusivamente de lectura y diagnóstico. F1 establece infraestructura compartida; F2 y F3 integran contenidos y evidencias; F4 incorpora experiencias interactivas; F5 valida el conjunto. La auditoría de activos científicos y motores puede adelantarse durante F1 y F2 sin iniciar su integración. El detalle de paquetes se mantiene en [Work Packages](TGCV_WEB_WORK_PACKAGES.md) y las condiciones de cierre en [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). Mantener revisión privada de la web hasta autorización expresa de publicación.
-
-### 8.1 Validación integrada F5
-
-La versión candidata se verificará en las siguientes dimensiones, sin que su aceptación autorice publicar:
-
-| Dimensión | Verificación |
-|---|---|
-| Técnica | Build, tipos, dependencias y errores de ejecución |
-| Visual | Coherencia entre Astro, Starlight y demostradores |
-| Responsive | Escritorio, tableta y móvil |
-| Accesibilidad | WCAG 2.2 AA como objetivo |
-| Rendimiento | Lighthouse y Core Web Vitals |
-| SEO | Metadatos, indexabilidad, sitemap y enlaces |
-| Editorial | Claridad, coherencia y ausencia de duplicidades |
-| Científica | Fidelidad al Core, alcance y trazabilidad |
-| Bilingüe | Correspondencia y redacción natural ES/EN |
-| Seguridad | Dependencias, formularios y exposición de datos |
-| Legal | Licencias, privacidad y atribuciones |
-| Funcional | Recorridos completos y experiencias interactivas |
-
-## 9. Arquitectura documental
-
-El conjunto de desarrollo comprende los doce documentos enumerados en esta sección, los dos AGENTS.md y las actualizaciones de maestros afectados. Source Inventory identifica recursos existentes; Authorized Source Map determina autoridad y restricciones; Evidence Artifact Register verifica procedencia e integridad. Local Sources Configuration Guide conserva configuración, alias y autorización selectiva fuera del control de versiones para rutas personales. No confundir identificación de candidatos con verificación material.
-
-Organizar la documentación en tres niveles complementarios: estratégico (qué construir, por qué y arquitectura), operativo (procedimientos Codex, autonomía, autorizaciones y validación) y trazabilidad (decisiones, pruebas, resultados y pendientes). Development Decision Register registra cada decisión relevante, justificación, estado de aprobación, alcance y documentos afectados. Los documentos deben permitir continuar desde GitHub sin depender de la conversación.
-
-Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico fechado 04-12-2026. La capa de gestión de desarrollo reside en 06_WEB/development/ y referencia los maestros sin duplicarlos.
-
-| Documento | Finalidad |
-| --- | --- |
-| Development Master Plan | Alcance, fases, dependencias y hoja de ruta |
-| Codex Workflow | Ciclo de siete pasos, Codex Cloud y GitHub Actions |
-| Authorized Source Map | Fuentes autorizadas por contenido y activo |
-| Work Packages | Tareas ejecutables y estado |
-| Acceptance Criteria | Condiciones técnicas, editoriales, visuales y científicas |
-| Local Sources Configuration Guide | Configuración y acceso controlado a fuentes locales |
-| Evidence Artifact Register | Registro de artefactos científicos |
-| Source Inventory | Inventario de activos existentes |
-| Technical Baseline | Entorno y controles técnicos |
-| Development Progress | Seguimiento de ejecución, validaciones y pendientes |
-| Development Decision Register | Decisiones, justificación, aprobación, alcance y documentos afectados |
-| Codex Initial Prompt | Incorporación inicial de solo lectura |
-
-Las instrucciones de Codex se organizan en tres niveles:
-
-| Nivel | Persistencia | Función |
-|---|---|---|
-| AGENTS.md raíz | Permanente | Principios generales TGCV y reglas del repositorio |
-| web/AGENTS.md | Permanente | Arquitectura web, diseño y desarrollo Astro |
-| Prompt de cada paquete | Temporal | Objetivo, alcance y criterios de aceptación de la tarea |
-
-El mapa de fuentes permite recuperar documentación específica sin concentrar todo el conocimiento en un único prompt. Revisar y preservar las instrucciones válidas del web/AGENTS.md existente antes de sustituirlo. El diagnóstico inicial debe aportar resultados contrastables y rutas exactas; pedir la lectura del repositorio no acredita por sí mismo la comprensión de Codex. Los nombres de documentos de gestión respetarán las convenciones del repositorio. El mapa de fuentes distinguirá documentos normativos, históricos, científicos y activos de software reutilizables; no todos los Markdown tienen igual autoridad.
-
-## 10. Control y seguimiento
-
-**Cierre documental de cada avance.** Recuperar fuentes vigentes de GitHub, ejecutar el bloque autorizado, integrar decisiones, implementación, resultados y limitaciones en los documentos afectados, persistir y verificar por relectura remota, registrar siguiente paso y solo entonces continuar. GitHub es fuente de verdad; la memoria de conversación no sustituye documentación operativa. La auditoría PT0.7 no aplaza este requisito.
-
-La planificación inicial comprende cuatro subproyectos, seis fases y 41 paquetes: F0 7, F1 7, F2 8, F3 7, F4 11 y F5 1. A estos 41 paquetes originales se añaden los cinco SP2-IE aprobados (§4.5): 46 identificadores de primer nivel, sin contar desgloses internos de PT0.5, CD1 ni PT1.1.1–PT1.1.3, que son actividades internas de PT1.1 conforme a DEC-SP1-BILINGUAL-001. La distribución original representa alcance, no duración ni porcentaje de avance. Mantener un registro único de paquetes en GitHub con ficha operativa de diez campos: identificador (fase, subproyecto y paquete), objetivo (resultado esperado), alcance autorizado (qué puede hacer Codex), exclusiones (qué no debe modificar), fuentes (documentos, código y artefactos autorizados), dependencias (paquetes previos necesarios), entregables (resultados concretos), validación (pruebas y comprobaciones), aceptación (condiciones de cierre) y consolidación (rama, commits y documentación). Incluir el procedimiento ejecutable dentro de la ficha, con sus pasos, condiciones y restricciones; registrar resultado de verificación y estado. Permite continuar entre sesiones sin depender del historial de conversaciones.
-
-## 11. Preparación para iniciar el desarrollo
-
-PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
-
-1. Verificar el estado actual de GitHub y las ramas implicadas.
-2. Reconciliar la documentación vigente y el archivo histórico del 4 de diciembre.
-3. Localizar las fuentes y activos de los cuatro subproyectos.
-4. Cerrar el Plan Maestro de Desarrollo e Integración Web.
-5. Definir y versionar los paquetes de trabajo.
-6. Preparar los AGENTS.md y el flujo de trabajo.
-7. Verificar checkout Cloud, referencia Git autorizada y preservación de cambios pendientes.
-8. Acreditar capacidades de auditoría y desarrollo limitado en Codex Cloud.
-9. Completar los controles de PT0, incluida la auditoría exhaustiva de PT0.7, y obtener aceptación expresa de dirección.
-10. Tras cerrar PT0 y obtener autorización de F1, ejecutar el prompt inicial de diagnóstico de solo lectura, revisar sus resultados y obtener autorización de PT1.1.
-
-La preparación no depende de habilitar un complemento de Codex. Ejecutar paso a paso, cerrando cada paquete antes del siguiente. PT0.1 es auditoría de solo lectura y establecimiento de línea base, mediante GitHub directamente, sin Tiny Fish.
-
-## 12. Base de desarrollo
-
-Repositorio jcarmonabastida-pixel/TGCV; rama strategy/tgcv-web-master; documentación 06_WEB/; proyecto web/; entorno objetivo Codex Cloud y revisión mediante preview privada pendiente de acreditación. Commit de implementación Home ec78d8089. La línea base auditada y los procedimientos de sincronización se mantienen en [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No considerar cerradas la denominación TGCVLab, el formulario de participación ni la implementación técnica de los motores interactivos sin sus decisiones específicas.
-
-## Anexo A. Antecedentes de preparación técnica y documental
-
-Los registros siguientes conservan resultados y decisiones de preparación histórica; los procedimientos vigentes se rigen por §7 y Technical Baseline. No constituyen instrucciones de ejecución local ordinaria.
-
-### Antecedente PT0.5.3 — Evidencia histórica de preparación local (respaldo auxiliar)
-
-La migración se ejecutó en siete etapas: limpieza de pruebas temporales, verificación de sincronización remota, clon completo provisional, comprobación de equivalencia, sustitución controlada, restauración de dependencias y validación Astro, y validación final de Codex. Los únicos directorios ignorados eran web/.astro, web/dist y web/node_modules, regenerables. Detener Astro antes de git worktree move. Ante Permission denied, detener la secuencia, liberar posibles procesos con el directorio abierto y verificar el estado antes de reintentar; no usar sudo, fuerza ni eliminación. Colocar el clon sin sobrescribir destinos. Conservar respaldo hasta autorización expresa de retirada.
-
-| Control de cierre PT0.5.3 | Resultado histórico |
-|---|---|
-| Clon independiente e integridad versionada | PASS; HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7 |
-| Restauración npm ci | 371 instalados, 372 auditados, 0 vulnerabilidades notificadas |
-| Compilación Astro | PASS; 14,98 s; dos páginas; Pagefind correcto |
-| Visualización Home | Confirmada por usuario; sin acta separada escritorio/móvil |
-| Lectura proyecto, estado y metadatos Git | PASS ambos perfiles mediante exec |
-| Escritura audit | Denegación comprobada directamente y archivo inexistente |
-| Escritura dev | PASS; creación y comprobación efectiva |
-| Aislamiento exterior y red | PASS dentro del alcance ensayado |
-| Limpieza final | PASS; Git limpio, 0/0 frente a upstream local |
-| Cambios remotos durante migración | Ninguno |
-
-PT0.5.3 cerrado. Codex utiliza Bubblewrap integrado; no instalar otro por la mera advertencia. En exec no interactivo se rechazan solicitudes de aprobación: revisar excepciones mediante sesión interactiva humana, sin alterar políticas ni activar revisión automática. No confundir validación exec con prueba independiente de todas las capacidades interactivas.
-
-### PT0.5 — Entorno de ejecución, comandos y controles técnicos
-
-| Identificador | Actividad |
-|---|---|
-| PT0.5.1 | Verificación del entorno local |
-| PT0.5.2 | Instalación y configuración de Codex CLI |
-| PT0.5.3 | Permisos y restricciones de acceso |
-| PT0.5.4 | Dependencias y comandos de desarrollo |
-| PT0.5.5 | Pruebas automatizadas y calidad del código |
-| PT0.5.6 | Validación visual y accesibilidad |
-| PT0.5.7 | Controles de integración editorial |
-| PT0.5.8 | Flujo Git y consolidación |
-
-Avanzar por orden, sin instalar herramientas innecesarias. PT0.5.1 y PT0.5.2 establecieron la línea base y autenticaciones independientes: Codex mediante cuenta ChatGPT sin necesidad de clave API, GitHub CLI mediante SSH conservando la clave existente. Versiones históricas verificadas: Ubuntu 24.04.5 LTS, WSL2 6.18.33.2, Git 2.43.0, Node 22.23.5, npm 10.9.9, Python 3.12.3, Astro 7.4.14, Starlight 0.43.2, IBM Plex Sans 5.3.0, Markdown Remark 7.3.0, Codex CLI 0.174.0, gh 2.45.0, rg 14.1.0 y jq 1.7. No son una orden de actualización o reinstalación. Los procedimientos de autenticación alternativos y los comandos fallidos descartados se documentan en Technical Baseline §7.1–7.3. Aplicar los dos perfiles técnicos verificados (auditoría y desarrollo) y consolidación supervisada, según las decisiones posteriores de PT0.5.3; no habilitar acceso ilimitado. Las fuentes externas requieren habilitación selectiva. Consultar Technical Baseline para configuración y pruebas efectivas, Work Packages para entregables y Development Progress para estado.
-
-### PT0.5.4 — Dependencias y comandos de desarrollo
-
-| Actividad | Objetivo |
-|---|---|
-| PT0.5.4.1 | Resolver operativamente el arranque Astro en segundo plano |
-| PT0.5.4.2 | Analizar las siete dependencias extraneous |
-| PT0.5.4.3 | Establecer política de gestión de dependencias |
-| PT0.5.4.4 | Definir comandos habituales de desarrollo |
-| PT0.5.4.5 | Validar y cerrar el entorno operativo |
-
-El lanzador nativo background de Astro 7.4.14 falló repetidamente con timeout de 30 s, también mediante Node directo; no se demostró causa raíz. La alternativa con ASTRO_DEV_BACKGROUND=1 y nohup se validó en 22,693 s, con bloqueo/PID correcto, HTTP 200, localhost:4321, status, logs, stop y liberación del puerto. No modificar código instalado, dependencias ni timeout para resolverlo. Encapsular la alternativa en dev:bg y conservar dev, dev:status, dev:logs, dev:stop, build y preview conforme al catálogo de comandos; distinguir comandos existentes de scripts pendientes de implementación. Consultar Technical Baseline §7.4 para procedimiento reproducible y actas. Las advertencias de contenidos docs/i18n se tratarán en SP1/SP2 y site/sitemap en F5; no impiden la línea base. Las siete dependencias extraneous persistieron tras npm ci: no eliminarlas por esa etiqueta; aplicar la política de dependencias aprobada y el análisis del lockfile.
-
-#### Política de dependencias aprobada (PT0.5.4.3)
-
-| Aspecto | Política |
-|---|---|
-| Gestor | npm |
-| Instalación reproducible | npm ci |
-| Archivo de bloqueo | Versionado obligatorio |
-| Dependencias existentes | Conservar salvo justificación técnica |
-| Nuevas dependencias | Autorización previa |
-| Actualizaciones | Autorización previa |
-| Opcionales | Respetar resolución de npm |
-| Auditoría | npm audit |
-| Correcciones automáticas | Autorización previa |
-| Modificación manual de node_modules | Prohibida |
-| Dependencias globales | Limitadas a herramientas del entorno |
-| Node y npm | Mantener línea base validada |
-
-Codex puede inspeccionar dependencias, analizar incompatibilidades, ejecutar instalaciones reproducibles dentro de permisos autorizados y proponer mejoras. No ejecutar por iniciativa propia npm update, npm audit fix, npm audit fix --force, npm prune, instalaciones nuevas ni cambios de versiones. La inspección del lockfile confirmó 7/7 paquetes opcionales y versiones coincidentes: @img/sharp-wasm32 0.35.6, @napi-rs/wasm-runtime 1.2.7, @emnapi/core 1.11.3, @emnapi/runtime 1.11.3, @emnapi/wasi-threads 1.2.3, @tybys/wasm-util 0.10.5 y tslib 2.9.1. Conservarlos; causa exacta de etiqueta extraneous no determinada. Technical Baseline contiene relaciones y pruebas completas.
-
-#### Catálogo operativo aprobado (PT0.5.4.4)
-
-El catálogo completo, con finalidad, comandos y estado, reside en Technical Baseline §7.4.4. Su aprobación no implica que los scripts estén implementados. Desarrollo general: npm ci, dev, build, preview, audit y ls; pendientes dev:bg, dev:status, dev:logs y dev:stop. Calidad: check, lint, format:check, test y validate implementados y validados; format y test:watch disponibles. Pendientes test:e2e, test:a11y y check:links. SP2: content:sync y content:check; SP3: evidence:check; SP4: test:playground, test:fullchain y test:value-explorer, nombres previstos, implementación en sus paquetes. La equivalencia Full Chain es validación técnica, no nueva validación científica. Mantener perfiles Codex y consolidación Git supervisada; creación de ramas, commits, pushes e integraciones sujetos a PT0.5.8. Distinguir explícitamente comandos para ejecutar ahora de comandos informativos o de referencia.
-
-#### Cierre histórico PT0.5.4
-
-PASS: rama strategy/tgcv-web-master, HEAD ff23f832ee93d154a5acc9fd925df7aeb6e23ed7, 0/0 frente a upstream local, sin cambios pendientes antes de compilar, Node 22.23.5, npm 10.9.9, Codex CLI 0.174.0, servidor detenido, compilación 9,83 s, dos páginas y Pagefind correcto. PT0.5.4 cerrado; PT0.5 alcanzó 4/8 actividades cerradas (50 %). No implica implementación de scripts pendientes ni resolución de advertencias conocidas. Acta completa en Technical Baseline §7.4.5.
-
-### PT0.5-CD1 — Consolidación documental intermedia
-
-Actividad aprobada en página 88, intercalada entre PT0.5.4 y PT0.5.5; no sustituye PT0.7.
-
-CD1.5 exige una prueba independiente de continuidad documental desde GitHub, sin memoria de conversaciones anteriores ni PDF: recuperar decisiones, procedimientos, estado de suspensión y pendientes, sin exigir la operacionalización todavía pendiente. PT0.7 exige una segunda prueba independiente de continuidad y operatividad integral tras completar y aceptar PT0.5.5–PT0.5.8 y PT0.6: comprobar la línea base técnica, visual y funcional, herramientas y controles de calidad, perfiles y procedimientos efectivos, y preparación para iniciar F1. Reutilizar evidencias vigentes de CD1 sin duplicar comprobaciones innecesarias; verificar cambios y carencias posteriores. Ninguna prueba autoriza por sí misma reanudar F0, iniciar F1 o publicar. Mantener suspendida la selección e instalación de herramientas durante CD1 y después de su cierre hasta autorización expresa de continuación.
-
-| Paso | Actividad | Entregable |
-|---|---|---|
-| CD1.1 | Verificar GitHub | Referencia remota y coincidencia local verificadas |
-| CD1.2 | Crear rama específica | web/f0-documentation-consolidation desde strategy/tgcv-web-master |
-| CD1.3 | Persistir plan y documentos | Documentos completos, autocontenidos, versionados |
-| CD1.4 | Incorporar AGENTS y reconciliar maestros | Instrucciones activas y maestros afectados; integración editorial en su rama independiente |
-| CD1.5 | Verificar integridad y coherencia | Auditoría de cobertura, decisiones, procedimientos, restricciones y contradicciones |
-| CD1.6 | Consolidar y sincronizar | Integración autorizada en strategy/tgcv-web-master y sincronización local |
-
-El cierre de CD1 no autoriza reanudar PT0.5.5 ni otro paquete; el punto histórico de suspensión queda documentado y la continuación requiere decisión posterior del usuario. No intervenir en main. La aceptación de CD1 exige completitud, integridad, coherencia, trazabilidad, operatividad y continuidad: poder iniciar una conversación nueva, sin memoria de esta conversación ni acceso al PDF, y continuar el desarrollo exclusivamente desde los documentos persistidos en GitHub y las fuentes que identifican. Auditar las quince unidades (doce documentos, dos AGENTS y maestros afectados), contrastar requisitos y textos completos, integrar modificaciones en sus apartados, eliminar contradicciones y redundancias internas, y verificar cobertura transversal y contenido recuperado. No reutilizar como base los documentos eliminados en el reinicio. No confundir número de páginas revisadas ni igualdad de archivos con aceptación documental. Distinguir decisiones aprobadas, propuestas y validaciones pendientes. No declarar implementado lo diseñado. Excluir credenciales, configuraciones sensibles y rutas personales absolutas de documentos públicos; utilizar guía local. Aplicar CD1-PERSIST-001: en cada conversación con avances, analizar el trabajo, identificar decisiones y requisitos, actualizar directamente los documentos afectados, persistir en GitHub dentro de los límites autorizados, verificar referencia remota y contenido recuperado e informar resultados y pendientes. No esperar a un hito futuro ni a completar un documento. Mantener explícito su estado de elaboración. Si falla la escritura, comunicar el bloqueo sin declarar consolidación. La persistencia parcial no acredita completitud. GitHub es fuente de verdad; conversación no es repositorio documental.
-
-### PT0.5.5 — Herramientas de pruebas y calidad
-
-Infraestructura compartida, ligera y compatible con Astro para páginas estáticas, integración editorial, dosieres científicos y componentes interactivos.
-
-| Herramienta | Finalidad | Incorporación propuesta |
-|---|---|---|
-| Astro Check | Validación componentes Astro | PT0.5.5 |
-| TypeScript | Comprobación tipos | PT0.5.5 |
-| ESLint | Calidad código | PT0.5.5 |
-| Prettier | Formato consistente | PT0.5.5 |
-| Vitest | Unitarias y lógica funcional | PT0.5.5 |
-| Playwright | Funcionales navegador | PT0.5.6 |
-| axe-core | Accesibilidad automatizada | PT0.5.6 |
-
-Vitest especialmente relevante para equivalencia del motor Full Chain e interacciones Value Explorer del demostrador integrado. No herramientas redundantes, framework adicional innecesario ni pruebas artificiales para porcentajes de cobertura. Pruebas vinculadas a requisitos funcionales y criterios de aceptación reales. Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
-
-### Actualización operativa PT0.5.5 — 2026-12-06
-
-Estado histórico previo a consolidación (2026-12-06): PT0.5.5 reanudado expresamente tras CD1; 6/8 actividades completadas. Selección aprobada e instalación local verificada; configuración, validación efectiva y consolidación pendientes. No autoriza otros paquetes.
-
-Consultar Technical Baseline y Development Progress para selección aprobada, instalación local y configuración pendiente; no asumir scripts disponibles ni iniciar Codex por este avance.
-
-
-### Estado histórico de consolidación PT0.5.5 — 2026-12-06
-
-PT0.5.5: consolidación técnica verificada en GitHub, commit 2c704ccb7d7da6cd5127b9bd38d9261f2aa55900, rama strategy/tgcv-web-master. 21 archivos (15 modificados, 6 nuevos), 2913 inserciones y 269 eliminaciones. Validación local final aportada por usuario: Astro Check 19 archivos 0/0/0, ESLint y Prettier PASS, Vitest 8/8 (1,51 s), build 9,78 s, dos páginas y Pagefind; advertencias docs/i18n/site conocidas. Push y árbol limpio, divergencia 0/0 según salida local; cabecera, inventario y package.json recuperados directamente de GitHub. Nueve devDependencies exactas, validate secuencial estricto; test:watch confirmado por usuario. Instalación limpia final no repetida; dos extraneous residuales no se eliminan manualmente. No equivale a validación integral de navegador, accesibilidad o Codex. PT0.5.5.8 técnicamente completado; cierre formal en Development Progress tras reconciliación. PT0.5.6 requiere autorización expresa.
