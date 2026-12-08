@@ -56,8 +56,13 @@ test.describe('Home — accesibilidad básica', () => {
       testInfo.project.name.endsWith('-desktop'),
       'El menú compacto aplica a tableta y móvil',
     );
-    const toggle = page.getByRole('button', { name: 'Abrir menú de navegación' });
+    const toggle = page.locator('button[aria-controls="primary-navigation"]');
+    await expect(toggle).toHaveAccessibleName('Abrir menú de navegación');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
     await toggle.click();
+
+    await expect(toggle).toHaveAccessibleName('Cerrar menú de navegación');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible();
     expect((await auditHome(page, testInfo, 'menu-abierto')).violations).toEqual([]);
