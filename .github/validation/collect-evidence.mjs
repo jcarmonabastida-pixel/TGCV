@@ -33,10 +33,10 @@ if(out==='baseline'){
     const added=final.processes.filter(p=>!previous.has(p.pid+':'+p.name));
     const newActive=added.filter(p=>!p.state.startsWith('Z'));
     const recheck=snapshot();
-    const persistent=newActive.filter(p=>recheck.processes.some(q=>q.pid===p.pid&&q.name===p.name&&!q.state.startsWith('Z')));
+    const persistent=recheck.processes.filter(p=>!previous.has(p.pid+':'+p.name)&&!p.state.startsWith('Z'));
     const zombies=[...new Map([...final.processes,...recheck.processes].filter(p=>p.state.startsWith('Z')).map(p=>[p.pid+':'+p.name,p])).values()].filter(p=>p.state.startsWith('Z')&&!initial.processes.some(q=>q.pid===p.pid&&q.name===p.name&&q.state.startsWith('Z')));
     const portsChanged=JSON.stringify(initial.ports)!==JSON.stringify(final.ports)||JSON.stringify(initial.ports)!==JSON.stringify(recheck.ports);
-    const gitClean=initial.head===expected&&final.head===expected&&!initial.status&&!final.status&&JSON.stringify(initial.hashes)===JSON.stringify(final.hashes);
+    const gitClean=[initial,final,recheck].every(s=>s.head===expected&&!s.status&&JSON.stringify(s.hashes)===JSON.stringify(initial.hashes));
     details={gitClean,newRelevantProcesses:added.length,persistentRelevantProcesses:persistent.length,newZombies:zombies.length,portsChanged};
     integrity=gitClean&&!persistent.length&&!zombies.length&&!portsChanged?'PASS':'FAIL';
     if(!gitClean) diagnostics.push('candidate_integrity_changed');
