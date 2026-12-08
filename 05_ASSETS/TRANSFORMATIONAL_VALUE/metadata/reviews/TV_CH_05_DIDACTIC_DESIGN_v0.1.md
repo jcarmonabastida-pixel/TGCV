@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.11
+**Version:** 0.12
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.5 DESIGN OWNER-APPROVED; 5.6 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.6 DESIGN OWNER-APPROVED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -71,4 +71,4 @@ Teaching blocks: evolving conditions along a trajectory; feedback and future pos
 
 Proposed bilingual SVG: two snapshots (S0,C0) and (S1,C1) connected by realised transformation tau1; accessible sets {tau1,tau2,tau3,tau4} and {tau1,tau2,tau4,tau5}. Explicitly stipulate repeatability of tau1 where relevant; retained, lost and added members labelled, equal cardinality four. Vertical associations denote accessibility assessment at each snapshot, not causal arrows. Horizontal arrow denotes realised transition, not proof that it caused all differences. This is not itself a feedback-loop diagram. Final assets, captions, alt text and registration pending approval.
 
-Sources: Core §§2,4; Chapters 1,3,4; Meadows TV-REF-007 feedback and delays (direct passage verification pending); Sterman TV-REF-020 complementary reading pending full text; TGCV transformation-space dynamics analysis as bounded descriptive support, not causal evidence or general law. No new glossary entry proposed. No manuscript drafting or publication authorised. Owner review pending.
+Sources: Core §§2,4; Chapters 1,3,4; Meadows TV-REF-007 feedback and delays (direct passage verification pending); Sterman TV-REF-020 complementary reading pending full text; TGCV transformation-space dynamics analysis as bounded descriptive support, not causal evidence or general law. No new glossary entry proposed. No manuscript drafting or publication authorised. Owner approved section 5.6 didactic design, continuity example and dynamic accessibility illustration on 2026-12-08. No additional glossary entry required. Final bilingual SVG, captions, alt text and registration remain pending, as do direct bibliographic passage checks before drafting. No manuscript or publication approval.
