@@ -284,10 +284,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-010/source/trajectory-perspectives.es.svg
       en: assets/diagrams/TV-DIA-010/source/trajectory-perspectives.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.7; owner-approved concept, files not yet created.
+    # Planned placement: 5.7; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-011
     content_type: diagram
