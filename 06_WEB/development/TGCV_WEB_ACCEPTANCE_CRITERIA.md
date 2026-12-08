@@ -15,11 +15,11 @@ Establecer las condiciones verificables de aceptación de paquetes, subproyectos
 
 ## 1. Aplicación
 
-Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, validación independiente mediante GitHub Actions cuando esté autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
+Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, ejecución auxiliar de pruebas de navegador mediante GitHub Actions cuando sea aplicable y autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
 
 ### 1.1 Aplicación al modelo operativo
 
-La acreditación inicial de Actions exige G01–G10 según Master Plan §7.7.9: distinguir PASS, FAIL y BLOCKED, verificar externamente activación y custodia, preservar fallos y no aceptar controles sin evidencia. La revisión estática no acredita ejecución. Las modalidades preflight, technical, browser y full se seleccionan por ficha; la aceptación final exige todos los controles aplicables y revisión humana, editorial y científica cuando corresponda. El cierre documental de cada avance requiere relectura remota de los documentos afectados.
+La aceptación sigue DEC-PT0-CLOUD-003 y Plan Maestro §7.7. Codex Cloud ejecuta npm ci, validate y controles técnicos aplicables; Actions ejecuta Playwright y axe-core únicamente cuando el paquete requiera navegador. Para PT0 acreditar instalación y lanzamiento seguro de Chromium, Firefox y WebKit, página/DOM, captura y análisis axe efectivo, con referencia candidata y Run ID, informes estándar y limpieza. Una suite ausente o no ejecutada no es PASS. Distinguir PASS, FAIL y BLOCKED. No exigir G01–G10 del contrato histórico ni equiparar revisión estática con ejecución real. La aceptación exige revisión humana, editorial y científica cuando corresponda y relectura remota de maestros.
 
 <a id="aplicación-al-modelo-operativo"></a>
 
@@ -27,7 +27,7 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 Antes de aceptar operatividad remota, acreditar rama correcta, versiones y lockfile, aislamiento efectivo lectura/escritura/red, ausencia de exposición de credenciales, instalación reproducible, validate, descubrimiento y pruebas aplicables, ciclo servidor, preview privada, recuperación íntegra de evidencias y continuidad independiente sin equipo local. Mantener todos los criterios existentes y distinguir evidencia histórica de nueva; ningún control no ejecutado es PASS. No declarar PT0 cerrado ni F1 iniciado.
 
@@ -342,3 +342,11 @@ Unidades nuevas bajo incidents/ (5 entradas cada una; anclas SHA256SUMS):
 - instrument-correction-I04-consolidated-CX1pcHSO: 96310a3449511411e2cd113490cc646b616923c31e3e00e6efd7913d2ff31f23
 
 Acumulado registrado 25 manifiestos/338 entradas (no reverificación integral nueva). 6.3.2.1 implementación 3/3; 6.3.2 1/5; 6.3 1/7; paso 6 2/7; PT0.5.6.7 5/7; PT0.5.6 6/8; PT0.5 5/8. Siguiente: agrupar I01–I03 e integración conforme EXEC-004 y DEC-PT0-EFFICIENCY-001; validaciones posteriores con gates automáticos. No cierre técnico ni conformidad WCAG. Base local reportada dcccb49f7f6eded3ad53c9e00e77cc6f198cb351; sincronización documental segura pendiente antes de siguiente ejecución local.
+
+
+## Anexo histórico — Prescripciones sustituidas por DEC-PT0-CLOUD-003
+
+No normativo. Conservado para trazabilidad, no ejecutar.
+
+La acreditación inicial de Actions exige G01–G10 según Master Plan §7.7.9: distinguir PASS, FAIL y BLOCKED, verificar externamente activación y custodia, preservar fallos y no aceptar controles sin evidencia. La revisión estática no acredita ejecución. Las modalidades preflight, technical, browser y full se seleccionan por ficha; la aceptación final exige todos los controles aplicables y revisión humana, editorial y científica cuando corresponda. El cierre documental de cada avance requiere relectura remota de los documentos afectados.
+
