@@ -39,6 +39,8 @@ Las decisiones anteriores se conservan como antecedentes en cuanto contradigan e
 
 ## DEC-PT0-CLOUD-001 — Arquitectura operativa prioritaria en la nube (2026-12-07)
 
+**Antecedente:** la distribución de responsabilidades y el workflow quedan sustituidos por DEC-PT0-CLOUD-003; se mantienen las reglas compatibles de aislamiento, respaldo y autorización.
+
 **Estado:** dirección selecciona arquitectura objetivo cloud-first durante PT0; respaldo registrado; verificación de viabilidad remota pendiente. ChatGPT y Codex web + GitHub serán el modelo principal; Astro, Starlight, TypeScript, Vitest y Playwright se ejecutarán en entornos remotos, con GitHub Actions para automatización cuando proceda. Los cuatro subproyectos no dependerán del equipo local. WSL y Codex CLI instalados se conservan como auxiliares, no infraestructura obligatoria. Codex y Prompt Inicial reservados para Fase 1.
 
 Antes de adaptar infraestructura y maestros: realizar respaldo local espejo de todas las referencias Git remotas anunciadas (main, ramas, etiquetas e historial), verificar integridad y cobertura; preservar separadamente cambios locales no publicados y evidencias. Distinguir respaldo Git de metadatos de plataforma y LFS si aplica. Después contrastar acceso privado, configuración reproducible, permisos/perfiles, ramas, CI, evidencias, preview privada y límites; adaptar únicamente documentos y procedimientos afectados. No iniciar Codex ni publicar, ni ampliar EXEC-004 o autorizar commits técnicos por esta decisión. Mantener DEC-PT0-EFFICIENCY-001 y evitar duplicación de preparación. El entorno local es auxiliar; implementación y aceptación remotas aún pendientes.
@@ -75,7 +77,7 @@ Los cuatro subproyectos deben poder desarrollarse con el equipo local apagado. W
 
 ### Alcance y aplicación de la decisión
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo vigente es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 El paquete autorizado es la unidad de trabajo, independiente de dispositivo y sesión. Ciclo: (1) ChatGPT prepara objetivo, alcance, exclusiones, fuentes con referencias Git, dependencias, entregables y criterios; (2) dirección autoriza el paquete; (3) GitHub proporciona base consolidada y rama específica, nunca main; (4) Codex Cloud implementa, prueba y corrige autónomamente dentro del alcance; (5) GitHub Actions realiza validación independiente reproducible cuando esté autorizada; (6) ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos; (7) consolidación Git autorizada, verificación remota, actualización de maestros y cierre. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Autorizaciones de implementación, commit/push/integración y publicación son independientes. Supervisar por hitos, no por comandos.
 
