@@ -116,6 +116,44 @@ content:
       - TV-REF-015
       - TV-REF-016
 
+  - content_id: TV-CH-05
+    content_type: chapter
+    title:
+      es: "De las posibilidades accesibles a las trayectorias"
+      en: "From Accessible Possibilities to Trajectories"
+    paths:
+      es: book/es/part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md
+      en: book/en/part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md
+    status:
+      es: planned
+      en: planned
+    source_readiness: pre_drafting_review_pending
+    prerequisites:
+      - TV-CH-04
+    glossary_terms:
+      - TV-TERM-001
+      - TV-TERM-008
+      - TV-TERM-009
+      - TV-TERM-010
+      - TV-TERM-012
+      - TV-TERM-018
+      - TV-TERM-020
+      - TV-TERM-021
+      - TV-TERM-022
+      - TV-TERM-023
+      - TV-TERM-024
+      - TV-TERM-025
+      - TV-TERM-026
+      - TV-TERM-027
+    references:
+      - TV-REF-007
+      - TV-REF-016
+      - TV-REF-017
+      - TV-REF-018
+      - TV-REF-019
+    # Planned paths and candidate citation/link sets; reconcile against actual manuscripts.
+    # Owner-approved design; drafting not authorised. Ten bilingual figures pending registration.
+
   - content_id: TV-TERM-001
     content_type: glossary_entry
     term:
