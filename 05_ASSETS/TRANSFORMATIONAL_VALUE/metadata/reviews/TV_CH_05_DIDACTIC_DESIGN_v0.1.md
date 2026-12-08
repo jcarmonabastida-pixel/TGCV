@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.12
+**Version:** 0.13
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.6 DESIGN OWNER-APPROVED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.6 DESIGN OWNER-APPROVED; 5.7 PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -72,3 +72,13 @@ Teaching blocks: evolving conditions along a trajectory; feedback and future pos
 Proposed bilingual SVG: two snapshots (S0,C0) and (S1,C1) connected by realised transformation tau1; accessible sets {tau1,tau2,tau3,tau4} and {tau1,tau2,tau4,tau5}. Explicitly stipulate repeatability of tau1 where relevant; retained, lost and added members labelled, equal cardinality four. Vertical associations denote accessibility assessment at each snapshot, not causal arrows. Horizontal arrow denotes realised transition, not proof that it caused all differences. This is not itself a feedback-loop diagram. Final assets, captions, alt text and registration pending approval.
 
 Sources: Core §§2,4; Chapters 1,3,4; Meadows TV-REF-007 feedback and delays (direct passage verification pending); Sterman TV-REF-020 complementary reading pending full text; TGCV transformation-space dynamics analysis as bounded descriptive support, not causal evidence or general law. No new glossary entry proposed. No manuscript drafting or publication authorised. Owner approved section 5.6 didactic design, continuity example and dynamic accessibility illustration on 2026-12-08. No additional glossary entry required. Final bilingual SVG, captions, alt text and registration remain pending, as do direct bibliographic passage checks before drafting. No manuscript or publication approval.
+
+## 5.7 Intended trajectories versus observed trajectories / Trayectorias previstas frente a trayectorias observadas
+
+Purpose: distinguish admissible, intended, realised and observed trajectories as analytical perspectives, not new Core primitives. Intended sequences express plans, not guarantees of admissibility or execution; observations may incompletely or inaccurately represent realised history. Same accessible transformations need not determine selection or realised trajectory. Deviations are not necessarily failures; conformity is not proof of favourable outcome or value.
+
+Teaching blocks: possibilities to planning; planning to realisation; realisation to observation; interpreting differences. Fictional pipe inspection: planned acquisition, remote transfer and analysis; interruption prompts local storage and later retrieval and analysis, conditional on admissibility. Both routes may reach the same specified diagnostic information state, without implying identical physical pipe state, cost, duration, risk or value. Logs and reports may establish some transitions but omit intermediate actions; absence of records is not proof of absence. Do not infer the original accessible set or causal explanation from observed history. Detailed uncertainty treatment reserved for 5.8.
+
+Proposed bilingual illustration: three panels of the same stipulated deterministic graph, A→B→D→F and A→C→E→F, fixed conditions and three-transition horizon. First both admissible paths; second upper intended path dashed and highlighted; third lower observed path highlighted, explicitly assuming complete accurate records in this illustration only. Muted edges are model alternatives, not inferred from observation. Same represented target F does not imply equivalent trajectories. Final SVG, captions, alt text and registration pending approval.
+
+Sources: Core §4; reachability/trajectory sufficiency gate; bounded TGCV selection-policy comparison with equal represented S,C,Tacc but different realised trajectories, not general predictive or causal support. Reuse trajectory and reachability glossary entries. No new glossary entry or external source proposed; public manuscript must avoid internal experiment acronyms. No manuscript drafting or publication authorised. Owner review pending.
