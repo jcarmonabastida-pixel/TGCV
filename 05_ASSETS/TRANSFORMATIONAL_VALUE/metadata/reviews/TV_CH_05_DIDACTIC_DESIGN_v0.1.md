@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.20
+**Version:** 0.21
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.9 DESIGN OWNER-APPROVED; LEARNING OBJECTIVES OWNER-APPROVED; APPLICATION EXERCISE PENDING
+**Status:** IN PREPARATION — SECTIONS 5.1–5.9 DESIGN OWNER-APPROVED; LEARNING OBJECTIVES OWNER-APPROVED; APPLICATION EXERCISE PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -124,3 +124,9 @@ By the end of this chapter, the reader should be able to:
 7. Recognise the limitations of available information and of explanatory, predictive and causal inferences about a system's possibilities and trajectories.
 
 Editorial traceability only: OA1→5.1; OA2→5.2; OA3→5.3; OA4→5.4–5.5; OA5→5.6; OA6→5.7; OA7→5.8; 5.9 integrates all objectives. OA identifiers not reader-facing. Place objectives at chapter opening in both manuscripts. Exercise design and cross-check must assess coverage of all seven objectives; no claim of validated assessment or predictive competence. No new glossary entries, sources or illustrations required. Owner approved all seven learning objectives and their Spanish and English formulations on 2026-12-08. Next: design and approve the application exercise, then cross-check coverage and sources before drafting authorisation. No drafting or publication authorised.
+
+## Chapter 5 application exercise — proposed design
+
+Continue fictional Chapter 4 remote pipe inspection. Target: diagnostic information satisfying stipulated requirements, not repair, safety improvement or value. Two candidate sequences: preparation 1h, image acquisition 2h, then remote transfer 1h and platform receipt 0.5h OR local storage 0.5h and retrieval 2h, followed by analysis 1h. Totals 5.5h and 6.5h. Initial horizon 7h from start, sequential operations, no additional waits or overlap; all other requirements stipulated satisfied. Images remain available at branch point. A: both routes admissible. B: communications unavailable after acquisition, local route remains admissible. C: B with 6h horizon, neither route reaches target within horizon, assuming no other routes in declared model. D: B with compatible alternative retrieval taking 1h instead of 2h, total 5.5h; assess also under 6h horizon to demonstrate restored reachability. Explicitly stipulate enabling conditions and availability at branch point; no real-world timing claims. E: partial records of acquisition, local retrieval and analysis, insufficient to identify original possibilities or causal explanation. Distinguish E as separate observation task, not evidence that A–D occurred.
+
+Tasks and objective coverage: OA1 distinguish accessible, selected and realised operations; OA2 calculate durations and admissible sequences and reachable target in A–D; OA3 compare branching and convergence, discuss hypothetical persistent loss of remote capability or retained local skills only if stipulated, and whether returning to represented information state restores prior conditions; OA4 compare B/C/D timing, disruption and substitution; OA5 identify lost/added possibilities and propose a conditional feedback mechanism whereby diagnostic information influences next inspection and new inspection updates information, distinguish adaptation from improvement; OA6 compare intended remote route, stipulated realised local route in B and partial records E; OA7 identify missing evidence and limits of counterfactual, predictive and causal inference. Provide concise guided reasoning, not a validated assessment or industrial procedure. No new glossary entries or references. Reuse earlier diagrams where useful; proposed exercise sequence and timing sketches are planning aids, final asset decision at cross-check. Coordinate ES/EN and keep all quantities and assumptions identical. Owner review pending. No manuscript drafting or publication authorised.
