@@ -1,0 +1,58 @@
+name: TGCV C02.1 Chromium diagnostic
+on:
+  push:
+    branches: [web/pt0-browser-auxiliary]
+    paths: [.github/workflows/tgcv-web-chromium-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.event.created == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Install locked dependencies and Chromium
+        working-directory: web
+        run: |
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          npm exec -- playwright install --with-deps chromium
+      - name: Read-only sandbox diagnosis
+        working-directory: web
+        run: |
+          set -u
+          echo "SHA=$GITHUB_SHA image=${ImageOS:-unknown} version=${ImageVersion:-unknown}"
+          id
+          uname -r
+          for key in kernel.apparmor_restrict_unprivileged_userns kernel.unprivileged_userns_clone user.max_user_namespaces; do
+            sysctl "$key" || true
+          done
+          cat /proc/self/attr/current || true
+          sudo aa-status --enabled || true
+          unshare --user --map-root-user true; echo "unshare status=$?"
+          start=$(date '+%Y-%m-%d %H:%M:%S')
+          DEBUG=pw:browser node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          console.log('Executable reference:', chromium.executablePath());
+          let browser;
+          try {
+            browser = await chromium.launch({headless:true, chromiumSandbox:true, timeout:30000});
+            const page = await browser.newPage();
+            await page.goto('data:text/html,<title>Sandbox diagnostic</title>');
+            console.log('Navigation:', await page.title());
+          } catch (error) {
+            console.error(String(error));
+            process.exitCode = 1;
+          } finally {
+            await browser?.close();
+          }
+          NODE
+          result=$?
+          sudo journalctl -k --since "$start" --no-pager | grep -Ei 'apparmor.*(denied|userns)|audit.*(chrome|chromium)' | tail -60 || true
+          exit "$result"
