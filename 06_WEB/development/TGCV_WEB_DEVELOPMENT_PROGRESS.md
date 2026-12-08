@@ -38,6 +38,8 @@ Revisión independiente de candidato PT0-TRANS-03 (2026-12-08): GitHub confirma 
 Integración selectiva autorizada por dirección (2026-12-08): workflow permanente .github/workflows/tgcv-web-browser-validation.yml incorporado exclusivamente a main en 763240b64915e39c7153e4767bd66a62956d06e0, blob 8c14b52d85af0e0d58868297ec224f9fa1b0032f idéntico al candidato 8a61100e015a61f27fe0d53390c95846ef269825. API Actions confirma workflow activo ID 445678261. Incidencia no prevista: push a main activó workflows de investigación preexistentes runs 48089812169 y 48089812191, posteriormente comprobados directamente mediante API: ambos completed/success; no cancelados ni modificados. No se lanzó el workflow web. Paso 4 requiere autorización separada; seleccionar main como referencia del workflow, rama web/pt0-browser-auxiliary, SHA candidato completo y modalidad full. No se integra código web ni se publica. 4B permanece pendiente.
 
 
+Autorización expresa PT0-TRANS-04 (2026-12-08): primera ejecución full, workflow main 763240b64915e39c7153e4767bd66a62956d06e0, candidato web/pt0-browser-auxiliary 8a61100e015a61f27fe0d53390c95846ef269825, Ubuntu 24.04, máximo 30 min, informes 7 días. Autoriza instalación, pruebas y revisión de evidencias; no cambios main, publicación, F1 ni 4B. Pendiente de lanzamiento manual: conector disponible no ofrece workflow_dispatch.
+
 ## Punto de control histórico — 2026-12-07
 
 Registro no normativo: estados y siguientes pasos de entonces, sustituidos por el punto de control vigente.
