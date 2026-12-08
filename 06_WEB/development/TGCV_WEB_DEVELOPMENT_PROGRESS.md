@@ -18,12 +18,14 @@ Evidencia comunicada por dirección: npm ci y validate PASS en Cloud, descarga d
 | Transición | Estado |
 |---|---|
 | 1. Consolidación documental | Cerrado documentalmente |
-| 2. Configuración Cloud simplificada | Siguiente |
-| 3. Implementación auxiliar por Codex | Pendiente |
+| 2. Configuración Cloud simplificada | Cerrado documentalmente |
+| 3. Implementación auxiliar por Codex | Siguiente: preparar y autorizar |
 | 4. Acreditación real de tres navegadores | Pendiente |
 | 5. Aceptación PT0 y preparación F1 | Pendiente |
 
 Cierre documental del paso 1 (2026-12-08): 14/14 unidades revisadas, 13 modificadas y releídas, guía de fuentes locales compatible sin cambios. Referencias de consolidación: Master Plan a56a92a7, Codex Workflow b64f8be9a, Decision Register 8085c7a0, Technical Baseline 0d106f32, Work Packages d82e0f322 (reconciliación previa al cierre), Acceptance Criteria bc126e89, Codex Initial Prompt 092275bf, Authorized Source Map a4c2ba03, Source Inventory b573ea47, Evidence Artifact Register 7c37a155, AGENTS raíz 7fd97388, web/AGENTS c7558422. Comprobación textual de índices y anclajes vigentes de los doce documentos sin referencias internas no resueltas; no prueba de navegación externa ni renderizado Mermaid. Reconstrucción del siguiente paso a partir de Plan Maestro §7.7.1, Work Packages, Technical Baseline §1.1, Codex Workflow y Acceptance Criteria: simplificar setup y startup skill, sincronizar copias versionadas con interfaz Cloud, conservar red restringida y verificación explícita rama/SHA antes de instalación. No exigir acreditación automática del setup ni repetir investigación del entorno. La comprobación de continuidad se realizó en la sesión actual con relectura de GitHub, no constituye auditoría independiente en sesión nueva ni cierre de PT0.7. Paso 3 y ejecución real de navegadores pendientes; no main, CI-004, publicación ni F1.
+
+Cierre del paso 2 (2026-12-08): dirección confirma guardado del setup mínimo y habilidad de inicio de nueve apartados en la interfaz Cloud. Copias versionadas sincronizadas y releídas exactamente: cloud/setup.sh b0b834f867ec76a89c5d7d598be7612a1f9f946f; cloud/startup-skill.md bb6b95a88dda80437b841e1fe44c164f8461ad59. Se conserva entorno existente y política de red restringida; no se solicita nueva acreditación automática del setup. Confirmación de interfaz aportada por dirección, no inspección directa ni prueba de ejecución. Siguiente: preparar ficha y autorización expresa del paquete Codex del paso 3; no ejecutar todavía Actions, CI-004, main ni F1.
 
 ## Punto de control histórico — 2026-12-07
 
