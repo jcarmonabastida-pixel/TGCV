@@ -33,11 +33,15 @@ Registro de decisiones aprobadas, su alcance, justificación y antecedentes; el 
 
 ## DEC-PT0-CLOUD-003 — Arquitectura híbrida Cloud-first (2026-12-08)
 
-**Estado: aprobada por dirección; implantación pendiente.** Codex Cloud asume el ciclo de ingeniería de SP1–SP4: análisis, implementación, calidad, pruebas unitarias, build, diseño de pruebas de navegador, diagnóstico, corrección y documentación. GitHub Actions se limita a ejecutar Playwright y axe-core cuando sean aplicables, con herramientas e informes estándar. GitHub conserva la fuente única de verdad. Dirección y ChatGPT autorizan y aceptan paquetes.
+**Estado: aprobada por dirección; ejecutor auxiliar implantado y acreditado, 4B pendiente.** Codex Cloud asume el ciclo de ingeniería de SP1–SP4: análisis, implementación, calidad, pruebas unitarias, build, diseño de pruebas de navegador, diagnóstico, corrección y documentación. GitHub Actions se limita a ejecutar Playwright y axe-core cuando sean aplicables, con herramientas e informes estándar. GitHub conserva la fuente única de verdad. Dirección y ChatGPT autorizan y aceptan paquetes.
 
 Justificación: informes Cloud comunicados por dirección acreditan descarga de los tres motores pero no navegación segura en ninguno; Chromium sin sandbox utilizable, Firefox con uid_map de solo lectura y WebKit sin seis bibliotecas. Ejecución automática de setup v4–v6 no acreditada. No se afirma incompatibilidad permanente. No continuar investigación del entorno actual.
 
 PC01–PC03 quedan como antecedentes; PC04 cancelado; CI-004 descartado; infraestructura compleja no se integra. PT0 abierto. Transición aprobada: consolidación documental y esquema operativo, simplificación Cloud, implementación auxiliar por Codex, prueba real de tres motores, aceptación PT0 y preparación F1. Plan Maestro §§7.1, 7.4 y 7.7 son normativos. No autoriza main, publicación ni ejecución CI-004.
+
+Seguridad proporcional al riesgo como principio rector SP1–SP4; conservar sandbox Chromium obligatorio, protecciones predeterminadas de Firefox/WebKit, runner efímero, SHA autorizado, permisos mínimos, sin credenciales persistentes ni relajación global de AppArmor. Revisar amenazas ante cambios de alcance, contenido no confiable o actualización de navegador; no reducir controles sin decisión expresa.
+
+C03.4 (run 48132749450) acredita sandbox efectivo mediante perfil específico, UID ordinario, PID anidado y seccomp; C03.5 (run 48134895690, job 147720644781) acredita full: 330/369 E2E y 51/54 a11y PASS, cero FAIL, 42 exclusiones justificadas (F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio); A04 6/6 PASS. Candidato 8314cbf205619f75f4a2222a5835eefdd1cbdcff; workflow main 6d0c02b02fd1095ed309533a5798d76f0b5fa88e. Informes 16201093024 y 16200448566, retención siete días; metadatos y logs verificados, ZIP no inspeccionados. Véase Development Progress.
 
 Las decisiones anteriores se conservan como antecedentes en cuanto contradigan esta distribución.
 
