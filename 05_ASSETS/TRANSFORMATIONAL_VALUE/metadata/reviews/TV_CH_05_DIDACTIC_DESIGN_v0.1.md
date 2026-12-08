@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.7
+**Version:** 0.8
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.3 DESIGN OWNER-APPROVED; 5.4 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.4 DESIGN OWNER-APPROVED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -51,4 +51,4 @@ Fictional pipe inspection continuity: assume a maintenance window from hour 3 to
 
 Illustration proposed: paired horizontal timelines with shared hour axis, labelled maintenance window and preparation/wait/inspection segments, explicit admissible versus inadmissible schedule. Final bilingual SVG, captions, alt text and registration pending approval. Use labels as well as colour. No additional glossary entry proposed; explain temporal concepts locally and link reachability and trajectory.
 
-Sources: Core §4; Chapter 4 conditions and constraints; Fox & Long (2003) TV-REF-016 temporal action semantics as bounded formal analogy, exact passage pending; Meadows (2008) TV-REF-007 delays, exact passage pending; Sterman (2000) TV-REF-020 complementary reading only until full-text verification. No empirical claim, manuscript drafting or publication authorised. Owner review pending.
+Sources: Core §4; Chapter 4 conditions and constraints; Fox & Long (2003) TV-REF-016 temporal action semantics as bounded formal analogy, exact passage pending; Meadows (2008) TV-REF-007 delays, exact passage pending; Sterman (2000) TV-REF-020 complementary reading only until full-text verification. No empirical claim, manuscript drafting or publication authorised. Owner approved section 5.4 didactic design and paired temporal schedule illustration on 2026-12-08. No additional glossary entries approved or required. Final bilingual SVG, captions, alt text and asset registration remain pending, as do direct bibliographic passage checks before drafting. No manuscript or publication approval.
