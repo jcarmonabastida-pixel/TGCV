@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -445,6 +445,52 @@ Finally, distinguishing admissible, intended, realised and observed trajectories
 So far, we have studied which transformations are accessible, which states can be reached and how systems may evolve through different trajectories. Reaching a state or realising a trajectory, however, does not necessarily produce a favourable outcome or construct value.
 
 The next chapter examines the relationship between transformations, their outcomes and value construction, distinguishing possibilities for evolution from the consequences relevant to their evaluation.
+
+## Integrative exercise — Alternative inspection sequences
+
+### Starting situation
+
+Return to the pipe inspection case from Chapter 4. The objective is to reach a state in which diagnostic information satisfying stipulated requirements is available. The exercise does not seek to demonstrate repair, improved safety or value construction.
+
+This teaching model considers only two sequences of operations: one using a remote platform and the other using local storage and retrieval. Operations are sequential, with no overlap or additional waiting. The horizon is measured from the start of preparation. Images remain available at the branching point and, except for the changes specified in each scenario, all other requirements of both sequences are satisfied. Durations are fictional, not estimates for an actual inspection.
+
+![Preparation and image acquisition followed by two alternative sequences, remote and local, ending in analysis.](../../../assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.en.svg)
+
+*Figure 5.10. Alternative inspection sequences.* The diagram represents operations and their ordering, not a state graph. Durations correspond to the initial exercise conditions.
+
+| Operation | Duration | Relevant stipulated condition |
+|---|---:|---|
+| Preparation | 1 h | Resources and equipment available |
+| Image acquisition | 2 h | Preparation completed and access to the area |
+| Remote transfer | 1 h | Images available and communications operational |
+| Platform receipt | 0.5 h | Transfer completed and platform available |
+| Local storage | 0.5 h | Images available and compatible storage |
+| Local retrieval | 2 h | Storage completed and compatible retrieval means |
+| Image analysis | 1 h | Images received or retrieved and analysis means available |
+
+Completing either sequence within the horizon while satisfying its conditions is stipulated to provide diagnostic information meeting the same requirements.
+
+### Scenarios
+
+| Scenario | Conditions |
+|---|---|
+| A | Both sequences available. Horizon of 7 h. |
+| B | Communications become unavailable when acquisition ends and remain disrupted throughout the 7 h horizon. The local sequence remains available. |
+| C | Conditions of B, with a 6 h horizon. |
+| D | Conditions of B, but a compatible alternative means of local retrieval requiring 1 h instead of 2 h is available from the branching point. Its requirements are satisfied. Assess with both 7 h and 6 h horizons. |
+| E | Independent observation case: available records document only image acquisition, local retrieval and analysis. They are not assumed to correspond to any preceding scenario. |
+
+### Activities
+
+1. **Possibilities, selection and realisation.** In A, identify candidate operations at the branching point and distinguish accessible operations from those selected and realised. Explain what information would be needed to establish that an operation was realised.
+2. **Sequences and reachability.** Calculate the durations of the remote and local sequences. For A, B, C and D, determine which sequences are admissible and whether the target state is reachable within the corresponding horizon. Justify each answer using stipulated conditions and durations.
+3. **Branching, convergence and path dependence.** Identify branching and convergence in the diagram. Explain why obtaining equivalent diagnostic information does not imply that all states and conditions are identical. Consider, as additional hypotheses, that one sequence leaves a persistent loss of remote capability or that the other preserves local retrieval knowledge. How might these effects influence subsequent possibilities? Would returning to the same information state necessarily restore previous conditions?
+4. **Timing, disruption and substitution.** Compare B, C and D. Distinguish loss of accessibility of an operation from loss of reachability of the target state. Explain the role of the horizon and the alternative retrieval means.
+5. **Feedback and adaptation.** Identify possibilities lost or added as conditions change from B to D, distinguishing those already lost relative to A. Suppose additionally that diagnostic information influences the choice of a new inspection and that this inspection updates that information. Describe the feedback mechanism under this assumption and explain why adaptation does not guarantee improvement.
+6. **Intended, realised and observed trajectories.** Suppose that in B the remote sequence was intended and the local sequence was realised. Compare both with the admissible sequences in B. Separately, describe which part of a trajectory can be reconstructed from the records in E and which aspects remain unestablished.
+7. **Limits of inference.** For E, identify additional information needed to assess accessibility of the remote alternative, anticipate future trajectories and support a causal explanation of the choice of local retrieval. Distinguish these three tasks.
+
+Justify answers using the conditions, rules and horizons of the model. State any additional hypotheses explicitly. Do not extrapolate conclusions to an actual inspection or interpret target reachability as a demonstration of value.
 
 ## References
 
