@@ -1,6 +1,6 @@
 # TGCV — Registro de artefactos científicos
 
-## PT0 · Estado CI-003 — 2026-12-08
+## PT0 · Evidencia histórica CI-003 — 2026-12-08
 
 Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
 
@@ -9,7 +9,7 @@ Artefacto [16119213648](https://github.com/jcarmonabastida-pixel/TGCV/actions/ru
 
 ## Índice
 
-- [Estado vigente de validación funcional — 2026-12-07](#estado-vigente-de-validación-funcional--2026-12-07)
+- [Antecedente histórico de validación funcional — 2026-12-07](#antecedente-histórico-de-validación-funcional--2026-12-07)
 - [1. Propósito y alcance](#1-propósito-y-alcance)
 - [2. Esquema obligatorio de cada registro](#2-esquema-obligatorio-de-cada-registro)
 - [3. Registro operativo](#3-registro-operativo)
@@ -19,13 +19,15 @@ Artefacto [16119213648](https://github.com/jcarmonabastida-pixel/TGCV/actions/ru
 
 Registrar la procedencia, integridad, disponibilidad y condiciones de uso de las evidencias científicas y técnicas.
 
-## Estado vigente de validación funcional — 2026-12-07
+## Antecedente histórico de validación funcional — 2026-12-07
 
 PT0.5.6.7 — 5.1–5.4 completados localmente y evaluados PASS (2026-12-07); 5.4 e INC-T-PT0.5.6.7-001 CERRADOS documentalmente tras escritura y relectura exacta 6/6 (referencia a7cbf4493d63364f2147d695a1ec56da39999675). Paso 5: 4/7 (57,1 %); PT0.5.6.7 4/7 (57,1 %), PT0.5.6 6/8 (75 %), PT0.5 5/8 (62,5 %). Siguiente 5.5 matriz completa, pendiente autorización expresa y sincronización documental segura preservando tres cambios locales autorizados y 12 huellas. No aceptación WCAG, commit/push técnico, instalaciones, main ni publicación.
 
 Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Auditoría A01–A04 aportada por dirección: 369 pares únicos proyecto/control, F01–F41 completos; cada motor escritorio 32 PASS/9 SKIP, tablet y móvil 39 PASS/2 SKIP cada uno; F18–F26 6 PASS/3 SKIP cada uno, F33–F34 3 PASS/6 SKIP cada uno, restantes 9 PASS. 39 exclusiones coinciden exactamente con conjunto autorizado. Tres manifiestos e informes HTML verificados, seis huellas técnicas intactas, diff check y rama PASS. A05: F38 corregido (200/304 con navegación efectiva), 183 hints aislados mediante tsconfig strict, regeneración de informe mitigada con reporter explícito y almacenamiento externo. A06: cierre 5.3.7 y 5.3 7/7, paso 5 actividades 3/5; siguiente 5.4 ciclo servidor y aislamiento Vitest, después 5.5 validate. PT0.5.6.6 4/7, PT0.5.6 y PT0.5 5/8. Sin autorización commit/push técnico; no aceptación visual ni accesibilidad. Evidencias locales comunicadas, no acceso directo. Este registro técnico es independiente de los expedientes científicos y no acredita evidencia científica.
 
 ## 1. Propósito y alcance
+
+Para la validación web bajo DEC-PT0-CLOUD-003, conservar referencias de controles técnicos de Codex Cloud e informes estándar de Playwright/axe-core de Actions cuando proceda: candidato SHA, Run ID, alcance, resultados y enlace, retención y clasificación de acceso. No exigir colector personalizado ni G01–G10. La acreditación real de tres navegadores está pendiente; consultar Development Progress. Esta regla no altera el registro ni la custodia de evidencias científicas.
 
 Conectar cada expediente científico con sus artefactos originales independientemente de almacenamiento. GitHub conserva gobernanza, manuscritos, decisiones, matriz y trazabilidad; los datos históricos pueden permanecer en local y los artefactos Actions sujetos a retención. No subir todos los datos originales: conservar registro y manifiestos en GitHub.
 
@@ -37,7 +39,7 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
@@ -105,7 +107,7 @@ Preservar originales. Seleccionar informes, código, tablas, figuras y resultado
 
 ## 6. Registro de evidencias técnicas de preparación
 
-**Registro previsto — TGCV Web Validation, PT0.** Candidato `web/pt0-validation` en `1af6d9bb395d9931e5315640b3a0b2ff119969db`; no constituye evidencia de ejecución. summary.json y resumen nativo: solicitud, referencias Git, Run ID/intento, versiones, resultados por motor y G01–G10, recuentos e integridad; tiempos pendientes. Artefacto agregado público solo tras autorización, retención 30 días; capturas sintéticas no transferidas sin autorización, logs brutos e inventarios temporales, evidencias internas únicamente en destino privado autorizado. G01/G10 requieren contraste externo. Run ID y evidencia empírica pendientes. Contrato: Master Plan §7.7.6–10.
+**Registro histórico previsto — TGCV Web Validation, PT0 (contrato sustituido, no ejecutar).** Candidato `web/pt0-validation` en `1af6d9bb395d9931e5315640b3a0b2ff119969db`; no constituye evidencia de ejecución. summary.json y resumen nativo: solicitud, referencias Git, Run ID/intento, versiones, resultados por motor y G01–G10, recuentos e integridad; tiempos pendientes. Artefacto agregado público solo tras autorización, retención 30 días; capturas sintéticas no transferidas sin autorización, logs brutos e inventarios temporales, evidencias internas únicamente en destino privado autorizado. G01/G10 requieren contraste externo. Run ID y evidencia empírica pendientes. Contrato histórico conservado en anexo del Master Plan.
 
 ### PT0.5.6.6 — 5.3.6: matriz funcional completa PASS (2026-12-06)
 
