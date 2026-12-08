@@ -297,10 +297,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-011/source/observational-inference-limits.es.svg
       en: assets/diagrams/TV-DIA-011/source/observational-inference-limits.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.8; owner-approved concept, files not yet created.
+    # Planned placement: 5.8; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-012
     content_type: diagram
