@@ -1,0 +1,6 @@
+{
+  "request_id": "PT0-WEB-CI-003",
+  "candidate_branch": "strategy/tgcv-web-master",
+  "candidate_sha": "58ead5daa6d5d7592f3ff752dd7979ff3eb520e0",
+  "mode": "preflight"
+}
