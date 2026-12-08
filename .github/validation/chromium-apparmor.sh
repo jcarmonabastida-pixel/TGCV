@@ -19,7 +19,7 @@ prepare)
   cat "$flag" > "$state/global.before"
   [[ $(cat "$state/global.before") == 1 ]]
   sudo -n cat "$profiles" > "$state/profiles.before"
-  ! grep -Eq "^$profile " "$state/profiles.before"
+  if grep -Eq "^$profile " "$state/profiles.before"; then exit 1; else [[ $? == 1 ]]; fi
   printf 'PASS\n' > "$state/ownership"
   executable=$(cd "$GITHUB_WORKSPACE/candidate/web" && node -e 'process.stdout.write(require("@playwright/test").chromium.executablePath())')
   executable=$(realpath -e -- "$executable")
@@ -41,7 +41,7 @@ cleanup)
     sudo -n apparmor_parser -R -K "$state/profile"
   fi
   sudo -n cat "$profiles" > "$state/profiles.after"
-  ! grep -Eq "^$profile " "$state/profiles.after"
+  if grep -Eq "^$profile " "$state/profiles.after"; then exit 1; else [[ $? == 1 ]]; fi
   cmp -s "$flag" "$state/global.before"
   cmp -s <(sort "$state/profiles.before") <(sort "$state/profiles.after")
   printf 'PASS\n' > "$state/cleanup"
