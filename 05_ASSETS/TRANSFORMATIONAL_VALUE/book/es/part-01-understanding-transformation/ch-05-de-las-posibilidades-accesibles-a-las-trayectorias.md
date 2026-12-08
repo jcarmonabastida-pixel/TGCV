@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -28,6 +28,8 @@ related:
   - TV-TERM-026
   - TV-TERM-027
 references:
+  - TV-REF-007
+  - TV-REF-016
   - TV-REF-017
   - TV-REF-018
   - TV-REF-019
@@ -195,8 +197,50 @@ Responder a una de ellas no resuelve automáticamente las otras. En particular, 
 
 En el siguiente apartado incorporaremos el tiempo, las demoras y las ventanas de oportunidad al análisis de las secuencias.
 
+## 5.4 Tiempo, demoras, secuenciación y ventanas de oportunidad
+
+### El tiempo como condición de accesibilidad
+
+Las condiciones que permiten realizar una transformación pueden variar con el tiempo. Un recurso puede estar disponible únicamente durante un intervalo, una autorización puede caducar o una condición necesaria puede desaparecer antes de completar una operación.
+
+Por tanto, al examinar una secuencia no basta con comprobar que sus transformaciones son accesibles en algún momento. Es necesario comprobar que las condiciones pertinentes se satisfacen cuando cada transformación las requiere, durante el tiempo necesario y dentro del horizonte de análisis.
+
+### Duración y demora
+
+La duración de una operación es el tiempo que transcurre entre su inicio y su finalización. Una demora, en cambio, puede desplazar su inicio o retrasar la disponibilidad de un resultado respecto al momento previsto. Una espera programada no constituye necesariamente una demora.
+
+Durante una espera, el sistema puede seguir evolucionando. [Meadows (2008, pp. 38–39)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007) ilustra esta cuestión mediante sistemas en los que las existencias continúan cambiando mientras se espera una respuesta, como ocurre con un inventario pendiente de reposición.
+
+Una demora no tiene por qué modificar la duración de las operaciones posteriores para alterar su admisibilidad. Puede bastar con que desplace su ejecución a un momento en que ya no se satisfacen las condiciones necesarias.
+
+### Secuenciación y concurrencia
+
+Algunas operaciones requieren que otras hayan finalizado previamente. Otras pueden desarrollarse de forma simultánea o parcialmente solapada, siempre que sus requisitos y efectos sean compatibles. Por ejemplo, la preparación de un equipo y la revisión de documentación podrían realizarse en paralelo si no compiten por recursos indispensables.
+
+En planificación temporal, [Fox y Long (2003, apartado 5.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016) distinguen las condiciones exigidas en los extremos temporales de una acción de aquellas que deben mantenerse durante su desarrollo. También establecen restricciones de compatibilidad para acciones concurrentes en PDDL2.1. Esta formulación ilustra la importancia de especificar cuándo deben cumplirse las condiciones; no constituye una regla universal de TGCV.
+
+### Ventanas de oportunidad
+
+Una ventana de oportunidad es, en este contexto, un intervalo durante el cual se satisfacen determinadas condiciones temporales necesarias para una transformación. Según los requisitos, puede ser suficiente iniciar la operación dentro del intervalo o puede ser necesario completarla íntegramente en él.
+
+Retomemos la inspección de la tubería. Supongamos que existe una ventana de mantenimiento entre las horas 3 y 5, medidas desde un origen temporal común. La operación de inspección requiere dos horas ininterrumpidas dentro de esa ventana. La preparación dura dos horas y, una vez completada, debe transcurrir una hora de espera antes de iniciar la inspección. Las demás condiciones necesarias se consideran satisfechas.
+
+![Dos líneas temporales: A realiza la preparación entre 0 y 2, espera entre 2 y 3 e inspecciona entre 3 y 5; B propone las mismas operaciones una hora más tarde, por lo que la inspección excede la ventana.](../../../assets/diagrams/TV-DIA-007/source/sequences-time-windows.es.svg)
+
+*Figura 5.5. Secuencias y ventanas de oportunidad.* La secuencia A satisface el requisito temporal. La secuencia B, propuesta con una demora inicial de una hora, no lo satisface: la inspección prevista entre las horas 4 y 6 excede el intervalo permitido. B no representa una trayectoria realizada. Los tiempos son hipotéticos.
+
+Las operaciones y sus duraciones son iguales en ambas secuencias. Lo que cambia es su ubicación temporal respecto a la ventana de mantenimiento. En B, la inspección no es admisible en el momento previsto bajo las condiciones estipuladas.
+
+Esto no significa que la inspección sea imposible de forma permanente. Una nueva ventana o un procedimiento alternativo que satisfaga los requisitos podría permitirla posteriormente. Para determinar si el estado objetivo es alcanzable habría que examinar esas alternativas y el horizonte considerado.
+
+Completar la inspección tampoco equivale por sí solo a obtener información diagnóstica que satisfaga los requisitos, ni demuestra que se haya construido valor.
+
+En el siguiente apartado analizaremos cómo las interrupciones y las alternativas de sustitución pueden modificar las posibilidades de continuar una secuencia.
+
 ## Referencias
 
 - [LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-017)
 - [Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-018)
 - [Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-019)
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007)
+- [Fox, M., & Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”. *Journal of Artificial Intelligence Research, 20*, 61–124.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016)
