@@ -16,7 +16,7 @@ Definir el procedimiento ejecutable de cada paquete autorizado, desde su prepara
 
 ## 1. Entorno y responsabilidades
 
-Codex Cloud es el entorno principal de ejecución. Reutilizar el checkout autorizado del repositorio, proyecto web/, sin worktree adicional salvo petición expresa. Technical Baseline define los controles de entorno, versiones, instalación y aislamiento. La dirección autoriza y acepta; ChatGPT especifica y supervisa; Codex Cloud ejecuta; GitHub conserva el estado; Actions valida independientemente. El equipo local se reserva para respaldo y tareas auxiliares expresamente autorizadas.
+Codex Cloud es el entorno principal de ejecución. Reutilizar el checkout autorizado del repositorio, proyecto web/, sin worktree adicional salvo petición expresa. Technical Baseline define los controles de entorno, versiones, instalación y aislamiento. La dirección autoriza y acepta; ChatGPT especifica y supervisa; Codex Cloud ejecuta; GitHub conserva el estado; Actions ejecuta exclusivamente pruebas de navegador cuando sean aplicables. El equipo local se reserva para respaldo y tareas auxiliares expresamente autorizadas.
 
 ### 1.1 Aplicación al modelo operativo
 
@@ -26,9 +26,9 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 
 
-El modelo operativo de TGCV Web es Cloud-first (DEC-PT0-CLOUD-001). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
-El paquete autorizado es la unidad de trabajo, independiente de dispositivo y sesión. Ciclo: (1) ChatGPT prepara objetivo, alcance, exclusiones, fuentes con referencias Git, dependencias, entregables y criterios; (2) dirección autoriza el paquete; (3) GitHub proporciona base consolidada y rama específica, nunca main; (4) Codex Cloud implementa, prueba y corrige autónomamente dentro del alcance; (5) GitHub Actions realiza validación independiente reproducible cuando esté autorizada; (6) ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos; (7) consolidación Git autorizada, verificación remota, actualización de maestros y cierre. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Cada avance exige actualizar los maestros afectados y verificar su relectura remota antes del siguiente bloque. Para Actions, aplicar el contrato canónico del [Master Plan §7.7](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#77-workflow-principal-de-validación-transversal): ficha y SHA autorizados, modalidad, activación por fase, revisión de resultados y custodia; Codex diagnostica y corrige dentro del alcance, sin autorización automática de reejecución. Autorizaciones de implementación, commit/push/integración y publicación son independientes. Supervisar por hitos, no por comandos.
+El paquete autorizado es la unidad de trabajo, independiente de dispositivo y sesión. Ciclo: (1) ChatGPT prepara objetivo, alcance, exclusiones, fuentes con referencias Git, dependencias, entregables y criterios; (2) dirección autoriza el paquete; (3) GitHub proporciona base consolidada y rama específica, nunca main; (4) Codex Cloud implementa, prueba y corrige autónomamente dentro del alcance; (5) GitHub Actions ejecuta Playwright y axe-core sobre el candidato autorizado cuando sean aplicables; (6) ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos; (7) consolidación Git autorizada, verificación remota, actualización de maestros y cierre. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Cada avance exige actualizar los maestros afectados y verificar su relectura remota antes del siguiente bloque. Para Actions, aplicar el contrato canónico del [Master Plan §7.7](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#77-workflow-auxiliar-de-pruebas-de-navegador): ficha y SHA autorizados, alcance de navegador, revisión de resultados y custodia; Codex diagnostica y corrige dentro del alcance, sin autorización automática de reejecución. Autorizaciones de implementación, commit/push/integración y publicación son independientes. Supervisar por hitos, no por comandos.
 
 Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
 
@@ -94,7 +94,7 @@ Cuando el alcance sea grande, crear ramas de paquete de menor duración; por eje
 2. Dirección autoriza expresamente el paquete y sus límites.
 3. GitHub fija la base consolidada y la rama autorizada; comprobar checkout y preservar cambios, nunca trabajar en main.
 4. Codex Cloud ejecuta, prueba y corrige dentro del alcance; detiene cualquier ampliación no autorizada.
-5. GitHub Actions valida independientemente la referencia candidata cuando esté autorizado; conserva evidencias reproducibles.
+5. Cuando proceda, GitHub Actions ejecuta las pruebas de navegador de la referencia candidata autorizada; conserva informes estándar.
 6. ChatGPT y dirección revisan resultados técnicos, funcionales, visuales, editoriales y científicos aplicables, con preview privada verificada cuando proceda; dirección acepta expresamente.
 7. Consolidar en GitHub bajo autorización independiente, verificar contenido y referencia remotos, actualizar maestros y cerrar el paquete. Publicación requiere autorización separada.
 
@@ -122,7 +122,7 @@ Persistir incrementalmente las decisiones y resultados, comprobar la escritura r
 | Dirección | Decisiones estratégicas, científicas, editoriales y aceptación de resultados |
 | ChatGPT | Preparación de paquetes, análisis de decisiones, revisión de resultados y seguimiento del plan maestro |
 | Codex Cloud | Inspección, implementación, pruebas y correcciones dentro del paquete autorizado |
-| GitHub Actions | Validación independiente reproducible de la referencia candidata |
+| GitHub Actions | Ejecución auxiliar de Playwright y axe-core sobre la referencia candidata |
 | GitHub | Documentación, código, decisiones, trazabilidad y continuidad del proyecto |
 
 Las sesiones de Codex deben poder ser independientes sin perder el contexto esencial.
