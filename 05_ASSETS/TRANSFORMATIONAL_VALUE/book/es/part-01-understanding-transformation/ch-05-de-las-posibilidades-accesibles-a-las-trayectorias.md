@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -236,6 +236,42 @@ Esto no significa que la inspección sea imposible de forma permanente. Una nuev
 Completar la inspección tampoco equivale por sí solo a obtener información diagnóstica que satisfaga los requisitos, ni demuestra que se haya construido valor.
 
 En el siguiente apartado analizaremos cómo las interrupciones y las alternativas de sustitución pueden modificar las posibilidades de continuar una secuencia.
+
+## 5.5 Interrupción, sustitución y pérdida de posibilidades
+
+### Interrupción de una secuencia
+
+Una secuencia admisible puede dejar de serlo si cambian las condiciones necesarias para realizar alguna de sus transformaciones. La pérdida de un recurso, la indisponibilidad de un servicio o una nueva restricción pueden impedir continuar por el recorrido previsto.
+
+La interrupción no implica necesariamente que las transformaciones ya realizadas deban repetirse. Para examinar cómo continuar, es necesario partir del estado en el que se encuentra el sistema y comprobar las condiciones que se mantienen y las que han cambiado.
+
+### Sustitución y continuidad
+
+Una alternativa de sustitución permite continuar hacia un estado objetivo mediante una transformación o una secuencia diferente. No basta con identificar una operación que cumpla una función parecida: debe comprobarse que es accesible desde el estado actual y que sus resultados permiten satisfacer los requisitos de las operaciones posteriores.
+
+Retomemos la inspección de la tubería. Supongamos que, después de adquirir las imágenes, se interrumpe el servicio de comunicaciones necesario para transferirlas a una plataforma remota. Si las imágenes siguen disponibles, existe almacenamiento local compatible y es posible recuperarlas y analizarlas dentro del plazo establecido, puede haber una secuencia alternativa que permita obtener la información diagnóstica requerida.
+
+La sustitución no exige que ambos procedimientos sean equivalentes en duración, coste o recursos utilizados. Su admisibilidad y sus consecuencias deben evaluarse por separado.
+
+### Pérdida de accesibilidad y pérdida de alcanzabilidad
+
+La pérdida de una transformación accesible reduce las alternativas disponibles en el estado considerado si las demás posibilidades permanecen iguales. Sin embargo, un estado objetivo puede seguir siendo alcanzable mediante otra secuencia admisible.
+
+![Tres grafos comparan dos recorridos desde A hasta D, la pérdida de uno de ellos y la pérdida de ambos.](../../../assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.es.svg)
+
+*Figura 5.6. Interrupción, sustitución y alcanzabilidad.* Los tres grafos representan evaluaciones alternativas desde A, con reglas de transición deterministas estipuladas y un horizonte de dos transiciones. Inicialmente, D es alcanzable por A → B → D y A → C → D. Si deja de ser accesible la transformación de A a B, D sigue siendo alcanzable por C. Si también deja de ser accesible la transformación de A a C, D deja de ser alcanzable desde A en este modelo. Los trazos cruzados indican transformaciones que han perdido accesibilidad; los estados grises no son alcanzables desde A. Las transiciones posteriores representadas en gris conservan su admisibilidad condicionada a encontrarse en su estado de origen. No se representan trayectorias realizadas.
+
+En el ejemplo de la tubería, la interrupción de las comunicaciones no impide necesariamente obtener la información diagnóstica. Si tampoco existe una alternativa local admisible, y no hay otros recorridos dentro del modelo y del horizonte especificados, el estado objetivo deja de ser alcanzable bajo esas condiciones.
+
+No haber identificado una alternativa no equivale a haber demostrado que no existe. Esta distinción es importante cuando la descripción del sistema o el conocimiento de sus condiciones son incompletos.
+
+### Recuperación de posibilidades
+
+Restablecer un servicio o incorporar un recurso puede recuperar una posibilidad perdida o habilitar una alternativa diferente. Para determinar si esto permite alcanzar el estado objetivo, deben evaluarse nuevamente las condiciones, el estado actual y el tiempo restante. El restablecimiento de las comunicaciones, por ejemplo, no garantiza que las imágenes sigan disponibles ni que pueda completarse su análisis dentro del plazo.
+
+La recuperación de una posibilidad tampoco demuestra por sí sola que se haya mejorado el resultado o construido valor.
+
+En el siguiente apartado examinaremos cómo las propias transformaciones realizadas pueden modificar las condiciones de las que dependen las posibilidades posteriores.
 
 ## Referencias
 
