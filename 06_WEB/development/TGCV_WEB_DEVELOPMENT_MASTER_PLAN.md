@@ -489,6 +489,18 @@ flowchart TD
 
 La matriz conserva escritorio 1440 × 900, tablet 768 × 1024 y móvil 390 × 844. Reutilizar la configuración y las pruebas de producto existentes, ajustar la integración Astro–Playwright y añadir la suite básica axe. La preparación de Actions no duplica ordinariamente los controles de calidad de Cloud; la compilación necesaria para servir la aplicación de prueba sí forma parte de su preparación. Los informes estándar alimentan el diagnóstico de Codex; cada nueva ejecución requiere autorización aplicable. La implementación del candidato y la acreditación efectiva de navegadores son hitos distintos. El esquema representa la arquitectura objetivo, no una ejecución ya acreditada.
 
+#### Contrato técnico y modalidades del workflow auxiliar
+
+Especificación de implementación PT0-TRANS-03, pendiente de autorización expresa de ejecución. Nombre: TGCV Web Browser Validation; archivo .github/workflows/tgcv-web-browser-validation.yml; runner Ubuntu 24.04; activación objetivo workflow_dispatch; permisos contents: read y mínimo privilegio. Formulario manual: rama candidata, SHA completo autorizado y modalidad (e2e, a11y, full). Verificar coincidencia de rama y SHA antes de ejecutar; no utilizar entradas no confiables como código de shell. Modalidad e2e: funcional y responsive; a11y: accesibilidad; full: ambas. Las tres conservan la matriz de nueve proyectos; PT0 empleará full. No integrar en main para habilitar el lanzamiento sin autorización separada.
+
+Custodia: informes estándar Playwright, capturas y trazas necesarias, incluso ante fallos cuando existan; retención inicial siete días, revisable. No publicar informes ni subir secretos o datos restringidos al repositorio público. Registrar referencias, resultados y enlaces autorizados; no introducir colectores o supervisores personalizados.
+
+#### Suite básica de accesibilidad de PT0
+
+Usar Home existente sin rediseño. A01 carga efectiva y DOM; A02 axe con etiquetas WCAG 2.0/2.1/2.2 A y AA disponibles; A03 comprobar infracciones de reglas seleccionadas; A04 menú móvil abierto cuando aplique; A05 teclado y foco visible; A06 control positivo mediante infracción temporal en DOM de prueba; A07 restauración y nueva comprobación; A08 informes y capturas. Ejecutar en tres motores y tres dimensiones, con exclusiones justificadas por aplicabilidad. El control positivo debe detectar la infracción específica y la restauración eliminarla. No modificar código de producción para introducir el defecto. Distinguir infraestructura, producto y cobertura. No equivale a certificación WCAG completa. Conservar pruebas E2E existentes; organizar suite en web/tests/a11y/ con nombres mantenibles.
+
+Paso 3 acredita implementación, controles técnicos y descubrimiento de pruebas; paso 4 acredita ejecución real segura, DOM, captura, axe y resultados funcionales. No declarar PASS de navegador por revisión estática.
+
 #### 7.7.1 Transición PT0
 
 1. Consolidar maestros e instrucciones permanentes, con verificación remota.
