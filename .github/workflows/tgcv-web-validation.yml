@@ -139,9 +139,127 @@ jobs:
           exit "$failed"
       - name: Prepare temporary Chromium AppArmor profile
         id: apparmor_prepare
-        if: ${{ !cancelled() && steps.install_browsers.outcome == 'success' }}
+        if: ${{ !cancelled() && (steps.install_browsers.outcome == 'success' || steps.install_browsers.outcome == 'failure') }}
         timeout-minutes: 1
-        run: bash control/.github/validation/chromium-apparmor.sh prepare "$RUNNER_TEMP/tgcv-apparmor"
+        run: |
+          if grep -Fxq 
+      - name: Browser preflight
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && (steps.install_browsers.outcome == 'success' || steps.install_browsers.outcome == 'failure') }}
+        id: browser
+        run: |
+          TGCV_APPARMOR_PREPARE="${{ steps.apparmor_prepare.outcome }}" node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic" "$RUNNER_TEMP/tgcv-browser-install.tsv" > "$RUNNER_TEMP/browser-preflight.log" 2>&1
+      - name: Remove temporary Chromium AppArmor profile
+        id: apparmor_cleanup
+        if: ${{ always() && steps.apparmor_prepare.outcome != 'skipped' }}
+        timeout-minutes: 1
+        run: bash control/.github/validation/chromium-apparmor.sh cleanup "$RUNNER_TEMP/tgcv-apparmor"
+      - name: Integrity and summary
+        if: always() && steps.request.outcome != 'skipped'
+        env:
+          EXPECTED: ${{ steps.request.outputs.sha }}
+          ADMISSION: ${{ steps.request.outcome }}
+          G01: ${{ steps.request.outputs.g01 }}
+          G02: ${{ steps.request.outputs.g02 }}
+          BASELINE: ${{ steps.baseline.outcome }}
+          REQUEST_ID: ${{ steps.request.outputs.request_id }}
+          RUNNER_INFO: ${{ steps.runner_info.outcome }}
+          NODE_SETUP: ${{ steps.node_setup.outcome }}
+          DEPENDENCY_INVENTORY: ${{ steps.dependency_inventory.outcome }}
+          DEPENDENCY_PROVISION: ${{ steps.dependency_provision.outcome }}
+          INSTALL_BROWSERS: ${{ steps.install_browsers.outcome }}
+          SETUP: ${{ steps.setup.outcome }}
+          BROWSER: ${{ steps.browser.outcome }}
+          APPARMOR_PREPARE: ${{ steps.apparmor_prepare.outcome }}
+          APPARMOR_CLEANUP: ${{ steps.apparmor_cleanup.outcome }}
+        run: node control/.github/validation/collect-evidence.mjs candidate "$RUNNER_TEMP/tgcv-public" "$EXPECTED" "$SETUP" "$BROWSER"
+      - name: Fallback aggregate evidence
+        if: always() && !cancelled()
+        id: aggregate_gate
+        run: |
+          set -eu
+          validate_aggregate() {
+          node --input-type=module - "$1" <<'VALIDATE_AGGREGATE' >/dev/null 2>&1
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+          const keys=(v,expected)=>obj(v)&&Object.keys(v).length===expected.length&&expected.every(k=>Object.hasOwn(v,k));
+          const status=v=>['PASS','FAIL','BLOCKED'].includes(v);
+          const nullable=(v,test)=>v===null||test(v);
+          const string=v=>typeof v==='string';
+          const safe=v=>string(v)&&/^[a-zA-Z0-9._-]{1,100}$/.test(v);
+          const sha=v=>string(v)&&/^[a-f0-9]{40}$/.test(v);
+          const uint=v=>Number.isSafeInteger(v)&&v>=0;
+          const duration=v=>uint(v)&&v<=7200;
+          const controlsExpected=Array.from({length:10},(_,i)=>'G'+String(i+1).padStart(2,'0'));
+          const browsersExpected=['chromium','firefox','webkit'];
+          const statuses=['PASS','FAIL','BLOCKED'];
+          const stepExpected=['admission','baseline','runner_info','node_setup','setup','dependency_inventory','dependency_provision','install_browsers','browser'];
+          const versionsExpected=['node','npm','platform','arch','astro','@playwright/test','playwright','axe-core','@axe-core/playwright'];
+          const stageAllowed={"launch":["installation_unconfirmed","chromium_apparmor","launch_failed","chromium_sandbox_restriction","chromium_permission_denied","chromium_executable_missing","chromium_library_missing","chromium_launch_timeout","chromium_launch_unknown"],"sandbox":["sandbox_disabled","sandbox_unconfirmed"],"dom":["dom_failed","session_failed"],"capture":["capture_failed"],"axe":["axe_fixture_invalid","axe_violation_missing","axe_control_false_positive","axe_execution_failed"],"close":["close_failed"]};
+          const browserFields=['stageReasons','version','launch','dom','capture','axe','close','sandbox','reason'];
+          const schema=['workflow_sha','workflow_ref','run_id','run_attempt','request_id','candidate_branch','candidate_sha','mode','runner','versions','installations','browsers','synthetic_server','controls','counts','integrity_details','diagnostics','timings','step_outcomes','custody'];
+          const reasons={"G01":"External activation and interference verification required","G02":"Request and candidate baseline; human authorization checked separately","G03":"Strict installation and version checks","G04":"Per-engine installation","G05":"Chromium launch and sandbox diagnostic","G06":"Firefox and WebKit launch and close","G07":"Synthetic HTTP, DOM, JavaScript and capture","G08":"Deliberate accessibility violation","G09":"Candidate integrity and runner hygiene","G10":"Artifact upload and custody require external verification"};
+          const allowedDiagnostics=["candidate_integrity_changed","persistent_processes","new_zombies","ports_changed","integrity_snapshot_unavailable","synthetic_server_report_unavailable","g01_admission_unconfirmed","g02_request_unconfirmed","runner_validation_failed","node_setup_failed","candidate_setup_failed","dependency_inventory_incomplete","dependency_provision_incomplete","browser_installation_incomplete","browser_preflight_incomplete","server_start_or_runtime_failed","server_cleanup_failed","primary_evidence_unavailable","runner_userns_enabled","runner_userns_disabled","runner_userns_unknown","runner_apparmor_userns_enabled","runner_apparmor_userns_disabled","runner_apparmor_userns_unknown","apparmor_prepare_pass","apparmor_prepare_fail","apparmor_prepare_blocked","apparmor_cleanup_pass","apparmor_cleanup_fail","apparmor_cleanup_blocked"];
+          const record=r=>keys(r,schema)&&
+          nullable(r.workflow_sha,sha)&&r.workflow_ref==='web/pt0-validation'&&nullable(r.run_id,v=>string(v)&&/^\d+$/.test(v))&&nullable(r.run_attempt,v=>string(v)&&/^\d+$/.test(v))&&
+          nullable(r.request_id,v=>v==='PT0-WEB-CI-004')&&r.candidate_branch==='strategy/tgcv-web-master'&&nullable(r.candidate_sha,sha)&&r.mode==='preflight'&&r.runner==='ubuntu-24.04'&&
+          obj(r.versions)&&Object.keys(r.versions).every(k=>versionsExpected.includes(k)&&safe(r.versions[k]))&&
+          keys(r.installations,browsersExpected)&&browsersExpected.every(k=>status(r.installations[k]))&&
+          keys(r.browsers,browsersExpected)&&browsersExpected.every(k=>{const b=r.browsers[k];return keys(b,browserFields)&&obj(b.stageReasons)&&Object.entries(b.stageReasons).every(([k,s])=>Object.hasOwn(stageAllowed,k)&&stageAllowed[k].includes(s)&&['FAIL','BLOCKED'].includes(b[k]))&&nullable(b.version,v=>string(v)&&/^[0-9.]{1,40}$/.test(v))&&['launch','dom','capture','axe','close'].every(n=>status(b[n]))&&b.sandbox===(k==='chromium'?b.sandbox:'NOT_APPLICABLE')&&(k!=='chromium'||status(b.sandbox))&&nullable(b.reason,v=>['launch_failed','session_failed','installation_unconfirmed','chromium_apparmor','chromium_sandbox_restriction','chromium_permission_denied','chromium_executable_missing','chromium_library_missing','chromium_launch_timeout','chromium_launch_unknown','axe_fixture_invalid','axe_violation_missing','axe_control_false_positive','axe_execution_failed'].includes(v));})&&
+          keys(r.synthetic_server,['status','reason'])&&status(r.synthetic_server.status)&&nullable(r.synthetic_server.reason,v=>['server_start_or_runtime_failed','server_cleanup_failed'].includes(v))&&
+          keys(r.controls,controlsExpected)&&controlsExpected.every(k=>keys(r.controls[k],['status','reason'])&&status(r.controls[k].status)&&(r.controls[k].reason===reasons[k]||(r.controls[k].status==='BLOCKED'&&r.controls[k].reason==='Primary evidence unavailable')))&&
+          keys(r.counts,statuses)&&statuses.every(s=>uint(r.counts[s])&&r.counts[s]===controlsExpected.filter(k=>r.controls[k].status===s).length)&&
+          obj(r.integrity_details)&&Object.keys(r.integrity_details).every(k=>['gitClean','newRelevantProcesses','persistentRelevantProcesses','newZombies','portsChanged'].includes(k))&&
+          (['gitClean','portsChanged'].every(k=>!Object.hasOwn(r.integrity_details,k)||typeof r.integrity_details[k]==='boolean'))&&
+          (['newRelevantProcesses','persistentRelevantProcesses','newZombies'].every(k=>!Object.hasOwn(r.integrity_details,k)||uint(r.integrity_details[k])))&&
+          Array.isArray(r.diagnostics)&&r.diagnostics.length<=100&&r.diagnostics.every(v=>allowedDiagnostics.includes(v))&&
+          keys(r.timings,['started_at_utc','setup_seconds','browser_install_seconds'])&&nullable(r.timings.started_at_utc,v=>string(v)&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v))&&nullable(r.timings.setup_seconds,duration)&&
+          obj(r.timings.browser_install_seconds)&&Object.keys(r.timings.browser_install_seconds).every(k=>browsersExpected.includes(k)&&nullable(r.timings.browser_install_seconds[k],duration))&&
+          keys(r.step_outcomes,stepExpected)&&stepExpected.every(k=>status(r.step_outcomes[k]))&&
+          keys(r.custody,['retention_days','public_files','synthetic_captures'])&&r.custody.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(['summary.json'])&&r.custody.synthetic_captures==='not transferred pending explicit authorization';
+          if(!record(r))process.exit(1);
+          VALIDATE_AGGREGATE
+          }
+          report="$RUNNER_TEMP/tgcv-public/summary.json"
+          if validate_aggregate "$report"; then
+            printf '%s\n' 'publish=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          rm -f -- "$report"
+          mkdir -p "$RUNNER_TEMP/tgcv-public"
+          staging=$(mktemp "$RUNNER_TEMP/tgcv-public/.summary.XXXXXX")
+          trap 'rm -f -- "$staging"' EXIT
+          node --input-type=module - "$staging" <<'NODE'
+          import fs from 'node:fs';
+          const controls=Object.fromEntries(Array.from({length:10},(_,i)=>['G'+String(i+1).padStart(2,'0'),{status:'BLOCKED',reason:'Primary evidence unavailable'}]));
+          const sha=v=>/^[a-f0-9]{40}$/.test(v??'')?v:null;
+          const number=v=>/^\d+$/.test(v??'')?v:null;
+          const engines=['chromium','firefox','webkit'];
+          const blocked=Object.fromEntries(engines.map(n=>[n,'BLOCKED']));
+          const browsers=Object.fromEntries(engines.map(n=>[n,{version:null,launch:'BLOCKED',dom:'BLOCKED',capture:'BLOCKED',axe:'BLOCKED',close:'BLOCKED',stageReasons:{},sandbox:n==='chromium'?'BLOCKED':'NOT_APPLICABLE',reason:null}]));
+          const report={workflow_sha:sha(process.env.GITHUB_SHA),workflow_ref:'web/pt0-validation',run_id:number(process.env.GITHUB_RUN_ID),run_attempt:number(process.env.GITHUB_RUN_ATTEMPT),request_id:null,candidate_branch:'strategy/tgcv-web-master',candidate_sha:null,mode:'preflight',runner:'ubuntu-24.04',versions:{},installations:blocked,browsers,synthetic_server:{status:'BLOCKED',reason:null},controls,counts:{PASS:0,FAIL:0,BLOCKED:10},integrity_details:{},diagnostics:['primary_evidence_unavailable'],timings:{started_at_utc:null,setup_seconds:null,browser_install_seconds:{}},step_outcomes:Object.fromEntries(['admission','baseline','runner_info','node_setup','setup','dependency_inventory','dependency_provision','install_browsers','browser'].map(k=>[k,'BLOCKED'])),custody:{retention_days:30,public_files:['summary.json'],synthetic_captures:'not transferred pending explicit authorization'}};
+          fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2));
+          NODE
+          if validate_aggregate "$staging"; then
+            mv -f -- "$staging" "$report"
+            printf '%s\n' 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            rm -f -- "$report"
+          fi
+          exit 1
+      - name: Upload aggregate evidence
+        if: always() && !cancelled() && steps.aggregate_gate.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tgcv-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-public/summary.json
+          retention-days: 30
+          if-no-files-found: error
+chromium\tPASS' "$RUNNER_TEMP/tgcv-browser-install.tsv"; then
+            bash control/.github/validation/chromium-apparmor.sh prepare "$RUNNER_TEMP/tgcv-apparmor"
+          else
+            exit 1
+          fi
       - name: Browser preflight
         if: ${{ !cancelled() && steps.setup.outcome == 'success' && (steps.install_browsers.outcome == 'success' || steps.install_browsers.outcome == 'failure') }}
         id: browser
