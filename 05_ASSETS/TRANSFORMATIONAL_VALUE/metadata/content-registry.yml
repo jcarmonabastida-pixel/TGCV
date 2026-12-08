@@ -219,10 +219,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-005/source/branching-convergence.es.svg
       en: assets/diagrams/TV-DIA-005/source/branching-convergence.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.3; owner-approved concept, files not yet created.
+    # Planned placement: 5.3; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-006
     content_type: diagram
@@ -232,10 +232,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-006/source/path-dependence.es.svg
       en: assets/diagrams/TV-DIA-006/source/path-dependence.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.3; owner-approved concept, files not yet created.
+    # Planned placement: 5.3; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-007
     content_type: diagram
