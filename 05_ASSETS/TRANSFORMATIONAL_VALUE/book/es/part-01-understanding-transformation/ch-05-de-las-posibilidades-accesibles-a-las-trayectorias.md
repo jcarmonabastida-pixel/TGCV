@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -122,7 +122,7 @@ Mientras que la accesibilidad se refiere a una transformación evaluada en una s
 
 *Figura 5.1. Secuencias admisibles y estados alcanzables.* Las flechas representan transiciones admisibles bajo reglas deterministas y condiciones estipuladas. El horizonte es de hasta tres transiciones. Se sombrean los estados alcanzables mediante una o más transiciones, excluyendo S₀ por convención de esta figura. Las flechas no representan necesariamente cambios realizados ni demuestran causalidad.
 
-S₅ no es accesible mediante un único paso desde S₀, pero es alcanzable mediante cualquiera de las dos secuencias de tres transiciones representadas. Si el horizonte se redujera a dos transiciones, S₅ dejaría de ser alcanzable dentro de ese horizonte y modelo.
+S₅ no puede alcanzarse mediante una única transición desde S₀, pero es alcanzable mediante cualquiera de las dos secuencias de tres transiciones representadas. Si el horizonte se redujera a dos transiciones, S₅ dejaría de ser alcanzable dentro de ese horizonte y modelo.
 
 ### Las trayectorias del sistema
 
