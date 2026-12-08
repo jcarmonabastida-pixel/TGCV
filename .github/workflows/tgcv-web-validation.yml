@@ -137,11 +137,21 @@ jobs:
             printf '%s: %s (exit %s, %ss)\n' "$engine" "$outcome" "$rc" "$elapsed"
           done
           exit "$failed"
+      - name: Prepare temporary Chromium AppArmor profile
+        id: apparmor_prepare
+        if: ${{ !cancelled() && steps.install_browsers.outcome == 'success' }}
+        timeout-minutes: 1
+        run: bash control/.github/validation/chromium-apparmor.sh prepare "$RUNNER_TEMP/tgcv-apparmor"
       - name: Browser preflight
         if: ${{ !cancelled() && steps.setup.outcome == 'success' && (steps.install_browsers.outcome == 'success' || steps.install_browsers.outcome == 'failure') }}
         id: browser
         run: |
-          node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic" "$RUNNER_TEMP/tgcv-browser-install.tsv" > "$RUNNER_TEMP/browser-preflight.log" 2>&1
+          TGCV_APPARMOR_PREPARE="${{ steps.apparmor_prepare.outcome }}" node control/.github/validation/browser-preflight.mjs candidate/web "$RUNNER_TEMP/tgcv-synthetic" "$RUNNER_TEMP/tgcv-browser-install.tsv" > "$RUNNER_TEMP/browser-preflight.log" 2>&1
+      - name: Remove temporary Chromium AppArmor profile
+        id: apparmor_cleanup
+        if: ${{ always() && steps.apparmor_prepare.outcome != 'skipped' }}
+        timeout-minutes: 1
+        run: bash control/.github/validation/chromium-apparmor.sh cleanup "$RUNNER_TEMP/tgcv-apparmor"
       - name: Integrity and summary
         if: always() && steps.request.outcome != 'skipped'
         env:
@@ -158,6 +168,8 @@ jobs:
           INSTALL_BROWSERS: ${{ steps.install_browsers.outcome }}
           SETUP: ${{ steps.setup.outcome }}
           BROWSER: ${{ steps.browser.outcome }}
+          APPARMOR_PREPARE: ${{ steps.apparmor_prepare.outcome }}
+          APPARMOR_CLEANUP: ${{ steps.apparmor_cleanup.outcome }}
         run: node control/.github/validation/collect-evidence.mjs candidate "$RUNNER_TEMP/tgcv-public" "$EXPECTED" "$SETUP" "$BROWSER"
       - name: Fallback aggregate evidence
         if: always() && !cancelled()
