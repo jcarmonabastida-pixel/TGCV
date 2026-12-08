@@ -1,3 +1,4 @@
+import { env } from 'node:process';
 import { defineConfig } from '@playwright/test';
 
 const browsers = ['chromium', 'firefox', 'webkit'] as const;
@@ -34,7 +35,10 @@ export default defineConfig({
       use: {
         browserName,
         viewport: { width, height },
-        launchOptions: browserName === 'chromium' ? { chromiumSandbox: true } : {},
+        launchOptions:
+          browserName === 'chromium'
+            ? { chromiumSandbox: true, executablePath: env.TGCV_CHROMIUM_EXECUTABLE }
+            : {},
       },
     })),
   ),
