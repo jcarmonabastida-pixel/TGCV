@@ -1,7 +1,7 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.7
+**Version:** 0.8
 **Date:** 2026-12-07
 **Status:** EXTERNAL SOURCE SELECTION RECORDED — FINAL PROVENANCE AND EDITORIAL GATE PENDING
 **Branch:** strategy/transformational-value-learning
@@ -58,3 +58,7 @@ Direct original-text retrieval confirmed in this review: Meadows, Thinking in Sy
 ## Final direct-source gate — 2026-12-08
 
 All five originals retrieved together and inspected: LaValle https://lavalle.pl/planning/node37.html §2.1.1 equations 2.1–2.2 and Formulation 2.1; Arthur https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf printed pp.116–117 (PDF pages 2–3); Pierson https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf printed p.251 (PDF page 2); Fox and Long https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html §5.1 paragraphs 1–5; Meadows https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf printed pp.36–38 (PDF pages 2–4). These locators suffice for the approved bounded disciplinary uses; omit reliance on other unconfirmed locators. This supersedes all earlier pending external provenance statements. Sterman deferred. No scientific claim upgrade. Bibliographic gate passed for planned scope; owner drafting authorisation remains required.
+
+## Direct passage verification — 2026-12-08
+
+Direct retrieval successfully returned inspectable original text for LaValle §2.1.1, equations 2.1–2.2 and Formulation 2.1 (https://lavalle.pl/planning/node37.html); Arthur (1989), printed pp.116–117 (https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf), adoption, learning and reinforcement; Pierson (2000), printed pp.251–252 (https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf), increasing returns and distinction between broad and narrow path dependence. These checks substantiate the bounded planned uses in 5.2–5.3. Earlier direct retrieval claims lacked independently inspectable evidence in the available record; this verification supersedes those claims for these three sources only. Meadows and Fox & Long direct passage provenance remains to be confirmed before affected new citations. No general TGCV validation follows from these sources.
