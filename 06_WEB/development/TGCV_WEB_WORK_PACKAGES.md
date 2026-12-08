@@ -59,6 +59,19 @@ Revisión independiente de candidato PT0-TRANS-03 (2026-12-08): GitHub confirma 
 
 Integración selectiva autorizada por dirección (2026-12-08): workflow permanente .github/workflows/tgcv-web-browser-validation.yml incorporado exclusivamente a main en 763240b64915e39c7153e4767bd66a62956d06e0, blob 8c14b52d85af0e0d58868297ec224f9fa1b0032f idéntico al candidato 8a61100e015a61f27fe0d53390c95846ef269825. API Actions confirma workflow activo ID 445678261. Incidencia no prevista: push a main activó workflows de investigación preexistentes runs 48089812169 y 48089812191, en progreso al consultar; no cancelados ni modificados. No se lanzó el workflow web. Paso 4 requiere autorización separada; seleccionar main como referencia del workflow, rama web/pt0-browser-auxiliary, SHA candidato completo y modalidad full. No se integra código web ni se publica. 4B permanece pendiente.
 
+### PT0-TRANS-04-C01 — Corrección focalizada de primera validación
+
+- Fase: PT0, paso 4, SP1–SP4. Estado: preparado, pendiente de autorización expresa.
+- Base y rama: 8a61100e015a61f27fe0d53390c95846ef269825, web/pt0-browser-auxiliary; punta remota verificada idéntica.
+- Objetivo: resolver bloqueo de sandbox Chromium y defecto de localizador A04 del run 48090472291, job 147562429806.
+- Fuentes: AGENTS, Plan Maestro §7.7 vigente en strategy/tgcv-web-master, Development Progress, Acceptance Criteria, logs y artefactos E2E 16180924888 y a11y 16181683163 (caducidad 2026-12-15).
+- Alcance: diagnóstico de causa concreta de sandbox Ubuntu 24.04; solución mínima específica del ejecutable/entorno, preservando protecciones; corrección A04 con comprobación explícita de nombre accesible antes/después, aria-expanded, navegación visible y auditoría axe; conservar matriz y cobertura.
+- Exclusiones: no sandbox desactivado, relajación global AppArmor, infraestructura histórica, rediseño Home, cambios main, ejecución Actions, publicación, F1 o 4B. Si requiere privilegios específicos, justificar y someter a revisión antes de ejecución real.
+- Procedimiento: verificar identidad y autorización; recuperar evidencia; diagnosticar; implementar correcciones mínimas; npm ci, validate, descubrimiento E2E/a11y, revisión estática workflow y seguridad; comprobar no disparadores push; publicar candidato en misma rama y verificar SHA remoto; informe y actualización documental sin sobrescribir maestros posteriores.
+- Entregables: diff, referencias, diagnóstico y justificación de seguridad, resultados PASS/FAIL/BLOCKED, limitaciones, candidato limpio.
+- Aceptación: revisión técnica del candidato; ejecución real y eventual actualización selectiva de main requieren autorización separada. No declarar sandbox ni A04 acreditados por estática.
+- Custodia: preservar enlaces y resultados estándar; no publicar datos restringidos. No cerrar PT0.
+
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
 Estado: implementado y publicado en rama candidata; revisión estática APTO para preparar paso 4, no acreditación real.
