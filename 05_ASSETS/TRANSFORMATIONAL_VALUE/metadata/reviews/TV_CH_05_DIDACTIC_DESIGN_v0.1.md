@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTION 5.1 DESIGN OWNER-APPROVED; 5.2 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.2 DESIGN OWNER-APPROVED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -27,4 +27,4 @@ Proposed illustration: directed graph S0→S1→S3→S5 and S0→S2→S4→S5; d
 
 Proposed fictional pipe inspection example: prepare equipment, collect images, assess condition; alternative local or remote data handling only if each stage meets specified requirements. Distinguish information state from physical pipe condition; no assumption that inspection repairs pipe. A new alternative data-transfer method may reach an already reachable information state, without expanding reachable-state set under the specified model.
 
-Sources: Core §4; reachability gate §§2–5,8–10; LaValle TV-REF-017 §2.1.1 candidate locator pending direct verification; Chapter 3 one-step potential reach distinction. No new glossary entry, empirical claim or manuscript drafting authorised. Owner review pending.
+Sources: Core §4; reachability gate §§2–5,8–10; LaValle TV-REF-017 §2.1.1 candidate locator pending direct verification; Chapter 3 one-step potential reach distinction. No new glossary entry, empirical claim or manuscript drafting authorised. Owner approved section 5.2 and both explanatory illustrations on 2026-12-08. Second illustration: compare A→B via τ1 with A→B via distinct τ1 and τ2, holding represented states, transition semantics, horizon and subsequent possibilities fixed. More accessible alternatives, same reachable-state set in this bounded construction. Potential robustness, timing or dependency benefits require separate assessment. Both illustrations approved in concept; final bilingual SVG assets, captions, alt text and registration remain pending. External source passage verification remains a drafting gate. No manuscript or publication approval.
