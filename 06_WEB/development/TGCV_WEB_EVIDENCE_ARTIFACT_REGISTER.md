@@ -1,5 +1,12 @@
 # TGCV — Registro de artefactos científicos
 
+## PT0 · Estado CI-003 — 2026-12-08
+
+Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+
+Artefacto [16119213648](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360/artifacts/16119213648), tgcv-preflight-47951746360-1, 1368 bytes, SHA-256 registrado por GitHub 030529fdec475effb223e80903d820bddceebb393b59ad9783aa67d494424681; expiración 2027-01-07. Subida confirmada. La acreditación externa requiere inspección efectiva del contenido y contraste de huella; no confundir publicación de resumen agregado con publicación web.
+
+
 ## Índice
 
 - [Estado vigente de validación funcional — 2026-12-07](#estado-vigente-de-validación-funcional--2026-12-07)

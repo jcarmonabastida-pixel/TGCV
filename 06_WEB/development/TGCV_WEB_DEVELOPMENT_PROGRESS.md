@@ -1,5 +1,12 @@
 # TGCV — Seguimiento de desarrollo
 
+## PT0 · Estado CI-003 — 2026-12-08
+
+Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+
+Ejecución 003 terminada, no reintentar. Pasos 1–11 success, 12–13 failure, 14–15 success. Pendiente diagnóstico y corrección PC01–PC03, regresión y autorización separada. No acreditar PT0 completo.
+
+
 ## Índice
 
 - [Punto de control vigente — 2026-12-07](#punto-de-control-vigente--2026-12-07)

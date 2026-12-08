@@ -1,5 +1,12 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## PT0 · Estado CI-003 — 2026-12-08
+
+Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+
+La autorización de 003 queda consumida por su ejecución. No constituye autorización de 004. PC01–PC03 son propuestas de intervención, no decisiones técnicas acreditadas.
+
+
 ## Índice
 
 - [DEC-PT0-CLOUD-002 — Inicio explícito y valor operativo de Codex (2026-12-07)](#dec-pt0-cloud-002--inicio-explícito-y-valor-operativo-de-codex-2026-12-07)

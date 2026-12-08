@@ -1,5 +1,12 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
+## PT0 · Estado CI-003 — 2026-12-08
+
+Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+
+Siguiente: PC01 investigar compatibilidad Chromium/AppArmor preservando sandbox; PC02 aislar fallo axe; PC03 granularidad diagnóstica agregada. Propuestas pendientes de validación técnica; regresión independiente y autorización específica antes de nueva activación. No relajar controles ni publicar logs brutos.
+
+
 ## Índice
 
 - [1. Propósito y alcance](#1-propósito-y-alcance)
