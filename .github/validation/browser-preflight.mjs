@@ -40,6 +40,7 @@ await new Promise((ok,fail)=>{server.once('error',fail);server.listen(4322,'127.
 for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   const result = results[name] = { launch:'BLOCKED', sandbox:name==='chromium'?'BLOCKED':'NOT_APPLICABLE', dom:'BLOCKED', capture:'BLOCKED', axe:'BLOCKED', close:'BLOCKED', version:null, reason:null };
   if(!installed.has(name)) { result.reason='installation_unconfirmed'; continue; }
+  if(name==='chromium' && process.env.TGCV_APPARMOR_PREPARE!=='success') { result.reason='chromium_apparmor'; continue; }
   let browser;
   try {
     browser = await engine.launch({ headless:true, ...(name==='chromium'?{chromiumSandbox:true,channel:'chromium'}:{}) });
