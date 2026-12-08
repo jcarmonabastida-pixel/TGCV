@@ -125,9 +125,9 @@ content:
       es: book/es/part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md
       en: book/en/part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md
     status:
-      es: planned
-      en: planned
-    source_readiness: pre_drafting_review_pending
+      es: draft
+      en: draft
+    source_readiness: section_5_1_drafting_authorised
     prerequisites:
       - TV-CH-04
     glossary_terms:
