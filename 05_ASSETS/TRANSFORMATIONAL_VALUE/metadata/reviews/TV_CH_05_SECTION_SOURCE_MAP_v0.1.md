@@ -1,7 +1,7 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.4
+**Version:** 0.5
 **Date:** 2026-12-07
 **Status:** EXTERNAL SOURCE SELECTION VERIFIED — INTEGRATED EDITORIAL GATE PENDING
 **Branch:** strategy/transformational-value-learning
@@ -50,3 +50,7 @@ The following retrieved original passages supersede earlier provisional locators
 - TV-REF-020 Sterman: defer from Chapter 5 citation selection; full-text passage not verified and no indispensable unsupported claim remains. Retain registered candidate for later use.
 
 Internal scientific recheck: Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad; matrix v1.51 a81b1486378f55b83731665808d87ea9aef7b465; scientific disposition 658dddd48d804af8a23e7ad605c5e99fec07e950; dynamics analysis 6e44453788dcffd0d5fca9166864f8c0779d40f7. Bounded empirical trajectory causal support and bounded synthetic value causal support remain distinct; general prediction, sufficiency and causal identification open. 36 records support descriptive reconstruction only. No scientific claim upgrade. Bibliographic selection is sufficient for approved conceptual design; actual citation set and back matter reconciled with manuscripts later. Earlier pending external locator statements are historical. Integrated editorial gate, asset selection and registry reconciliation remain pending. No drafting or publication authorised.
+
+## Source provenance and approved design reconciliation — 2026-12-08
+
+Direct original-text retrieval confirmed in this review: Meadows, Thinking in Systems, p.39 (https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf#page=5), pp.151–152 (https://scrummaster.dk/lib/AgileLeanLibrary/People/DonellaMeadows/ThinkingInSystemsAPrimer.pdf#page=169), p.189 (https://knihovna.impactacademy.cz/wp-content/uploads/2020/03/Thinking-in-Systems_Meadows.pdf#page=206); Fox and Long, §5.1 (https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html), endpoint and invariant conditions and concurrency. These support the bounded uses in 5.4 and 5.6. Earlier recorded LaValle, Arthur and Pierson locators remain candidates pending independently reproducible retrieval; do not treat earlier reported verification alone as sufficient provenance. Sterman deferred. Owner-approved design v0.24 supersedes earlier candidate asset and exercise lists: nine conceptual figures plus one exercise diagram, twenty paired SVGs; seven learning objectives and approved exercise; terminology 025–027. Registry chapter entry planned; first-use guidance complete. No drafting authorised.
