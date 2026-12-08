@@ -1,0 +1,124 @@
+name: TGCV Web Browser Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_branch:
+        description: Rama candidata autorizada
+        required: true
+        type: string
+      candidate_sha:
+        description: SHA completo autorizado
+        required: true
+        type: string
+      mode:
+        description: Modalidad autorizada
+        required: true
+        type: choice
+        options:
+          - e2e
+          - a11y
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Validar entradas
+        env:
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          case "$MODE" in
+            e2e|a11y|full) ;;
+            *) exit 1 ;;
+          esac
+
+      - name: Obtener rama candidata
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: refs/heads/${{ inputs.candidate_branch }}
+          persist-credentials: false
+
+      - name: Verificar SHA antes de ejecutar código del candidato
+        env:
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          {
+            printf 'Rama candidata: `%s`\n\n' "$CANDIDATE_BRANCH"
+            printf 'SHA candidato: `%s`\n\n' "$CANDIDATE_SHA"
+            printf 'Modalidad: %s\n\n' "$MODE"
+            printf 'Referencia del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_REF"
+            printf 'SHA del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_SHA"
+            printf 'Ejecución: %s (intento %s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+
+      - name: Instalar dependencias del lockfile
+        working-directory: web
+        run: |
+          node --version
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+
+      - name: Instalar navegadores y dependencias oficiales de Playwright
+        id: browsers
+        working-directory: web
+        run: npm exec -- playwright install --with-deps chromium firefox webkit
+
+      - name: Ejecutar E2E
+        id: e2e
+        if: inputs.mode == 'e2e' || inputs.mode == 'full'
+        working-directory: web
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
+        run: npm run test:e2e -- --output=test-results/e2e
+
+      - name: Conservar informes E2E
+        if: ${{ !cancelled() && (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/playwright-report/e2e/
+            web/test-results/e2e/
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Ejecutar accesibilidad
+        id: a11y
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full') }}
+        working-directory: web
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/a11y
+        run: npm run test:a11y -- --output=test-results/a11y
+
+      - name: Conservar informes de accesibilidad
+        if: ${{ !cancelled() && (steps.a11y.outcome == 'success' || steps.a11y.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-a11y-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/playwright-report/a11y/
+            web/test-results/a11y/
+          retention-days: 7
+          if-no-files-found: error
