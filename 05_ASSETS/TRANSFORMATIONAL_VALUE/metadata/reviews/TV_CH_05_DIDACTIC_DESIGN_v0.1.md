@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.6
+**Version:** 0.7
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.3 DESIGN OWNER-APPROVED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.3 DESIGN OWNER-APPROVED; 5.4 PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -40,3 +40,15 @@ Illustration proposals: (1) diamond A→B/C→D, convergence under declared repr
 Terminology proposal: consider path dependence / dependencia de la trayectoria for glossary, as a cross-chapter concept; proposed definition: property whereby prior events or sequences condition subsequent possibilities through persistent effects on relevant system states or conditions. Not a new Core primitive or universal law. Branching, convergence and reversibility explained locally, no new canonical entries proposed for those. Owner approved on 2026-12-08; registered as TV-TERM-027 in both languages and central registers.
 
 Sources: Core §4; reachability gate; Arthur (1989) TV-REF-018 and Pierson (2000) TV-REF-019 for mechanism-specific historical dependence, not universal claims; direct passage verification remains a drafting gate. No manuscript drafting or publication authorised. Owner approved section 5.3 design, glossary definition and illustration approach on 2026-12-08. First two illustrations approved in concept; third optional. Final assets and direct source passage checks remain pending. No manuscript or publication approval.
+
+## 5.4 Timing, delay, sequencing and windows of opportunity / Tiempo, demoras, secuenciación y ventanas de oportunidad
+
+Purpose: explain temporal conditions of accessibility and admissible sequences; distinguish timing, duration, delay, sequencing, opportunity window and analytical horizon. Duration of execution differs from delay before effects or subsequent conditions become available. Ordering may allow concurrency; do not assume all transformations are sequential. Temporal availability does not imply value creation. A missed window need not imply permanent loss; later windows and alternatives require reassessment.
+
+Teaching blocks: time as an accessibility condition; durations and delays; order and temporal coordination; opportunity windows and analytical horizon. Distinguish structural possibility from admissibility under specified temporal constraints. No universal taxonomy or new Core primitive.
+
+Fictional pipe inspection continuity: assume a maintenance window from hour 3 to hour 5, inspection requires two uninterrupted hours entirely within it; preparation requires two hours and a subsequent one-hour waiting interval. Sequence A: preparation 0–2, wait 2–3, inspection 3–5; sequence B: preparation 1–3, wait 3–4, proposed inspection 4–6, violates window. Same order and durations; B is a proposed schedule, not an executed trajectory. Other conditions stipulated equal; no claim of actual industrial timing or impossibility of alternative schedules. A later window or alternative procedure could restore admissibility. Distinguish inspection completion from subsequent diagnostic information availability.
+
+Illustration proposed: paired horizontal timelines with shared hour axis, labelled maintenance window and preparation/wait/inspection segments, explicit admissible versus inadmissible schedule. Final bilingual SVG, captions, alt text and registration pending approval. Use labels as well as colour. No additional glossary entry proposed; explain temporal concepts locally and link reachability and trajectory.
+
+Sources: Core §4; Chapter 4 conditions and constraints; Fox & Long (2003) TV-REF-016 temporal action semantics as bounded formal analogy, exact passage pending; Meadows (2008) TV-REF-007 delays, exact passage pending; Sterman (2000) TV-REF-020 complementary reading only until full-text verification. No empirical claim, manuscript drafting or publication authorised. Owner review pending.
