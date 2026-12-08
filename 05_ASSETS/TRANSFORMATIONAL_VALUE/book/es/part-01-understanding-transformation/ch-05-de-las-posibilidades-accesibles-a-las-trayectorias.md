@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -352,6 +352,54 @@ En ese caso, la representación observada sería parcial. La ausencia de una ope
 Para contrastar lo previsto con lo realizado es necesario examinar la cobertura y fiabilidad de los registros y distinguir los hechos observados de las reconstrucciones que requieren supuestos adicionales.
 
 En el siguiente apartado profundizaremos en los límites de la inferencia sobre trayectorias y posibilidades no realizadas.
+
+## 5.8 Incertidumbre y límites de la inferencia sobre trayectorias
+
+### Incertidumbre sobre las posibilidades accesibles
+
+Al estudiar un sistema no siempre conocemos con suficiente precisión su estado, las condiciones que afectan a sus transformaciones o las consecuencias de estas. La incertidumbre puede afectar a distintos aspectos del análisis:
+
+- El estado del sistema y las condiciones relevantes.
+- La accesibilidad de las transformaciones candidatas.
+- Los efectos de las transiciones sobre el estado.
+- La selección de transformaciones entre las posibilidades disponibles.
+- La cobertura y fiabilidad de las observaciones.
+
+Conviene distinguir una transformación cuya accesibilidad no hemos podido establecer de otra cuya inaccesibilidad hemos comprobado bajo las condiciones especificadas. La falta de información no permite equiparar ambas situaciones.
+
+### Inferencia a partir de las trayectorias observadas
+
+Una trayectoria observada proporciona información sobre la evolución del sistema. Si los registros son fiables y permiten identificar las transformaciones realizadas, podemos utilizarlos para examinar las condiciones en las que ocurrieron. Sin embargo, conocer esas transformaciones no basta para reconstruir todas las posibilidades que existían en cada estado.
+
+![Dos modelos comparten la trayectoria observada A → B → C, pero contienen distintas alternativas postuladas.](../../../assets/diagrams/TV-DIA-011/source/observational-inference-limits.es.svg)
+
+*Figura 5.9. Una misma trayectoria observada, diferentes espacios de posibilidades.* Se comparan dos modelos con reglas de transición deterministas estipuladas y un horizonte de dos transiciones. Se supone que el registro de A → B → C es completo y exacto. Las líneas discontinuas representan alternativas postuladas en cada modelo, no transformaciones cuya accesibilidad haya sido demostrada mediante ese registro. La observación de la trayectoria común no permite por sí sola distinguir entre ambos modelos.
+
+### Alternativas no realizadas
+
+Retomemos la inspección de la tubería. Si los registros muestran la adquisición de imágenes, su recuperación local y su análisis, sabemos qué operaciones se han registrado. No podemos concluir únicamente a partir de esos datos que la transferencia remota era inaccesible, ni que se eligió la recuperación local debido a un fallo de comunicaciones.
+
+Para evaluar esas posibilidades necesitamos información adicional: la disponibilidad y compatibilidad de los equipos, los registros del servicio de comunicaciones, las condiciones de almacenamiento, los requisitos del procedimiento y los plazos aplicables en aquel momento.
+
+Reconstruir una alternativa no realizada exige examinar si sus condiciones de accesibilidad y las de las transformaciones posteriores se habrían satisfecho. No basta con describir un recorrido imaginable ni con comprobar que su primera operación era accesible.
+
+### Anticipación de trayectorias futuras
+
+El análisis de las secuencias admisibles permite explorar cómo podría evolucionar un sistema bajo determinados supuestos. Para ello es necesario especificar el estado inicial, las condiciones, las reglas de transición y el horizonte de análisis.
+
+Una trayectoria admisible según ese modelo no constituye por sí sola una predicción. Para anticipar qué recorrido se realizará necesitamos considerar también cómo se seleccionan las transformaciones, cómo pueden cambiar las condiciones y qué incertidumbre afecta a los efectos de las transiciones.
+
+Cuando no disponemos de información suficiente para estimar la probabilidad de las alternativas, es preferible describir las posibilidades y los supuestos bajo los que se consideran admisibles antes que asignarles probabilidades sin fundamento.
+
+### Límites de la atribución causal
+
+Observar que un cambio en las condiciones precede a un cambio de trayectoria permite plantear una explicación, pero no demuestra que el primero haya causado el segundo.
+
+En el ejemplo de la inspección, una interrupción de las comunicaciones podría explicar el abandono del recorrido remoto. Para sostener esa explicación sería necesario comprobar, entre otros aspectos, que la interrupción afectó a las condiciones requeridas para la transferencia, que ocurrió en el momento relevante y que otras explicaciones plausibles han sido examinadas. La mera coincidencia temporal no basta.
+
+TGCV distingue así entre caracterizar las posibilidades accesibles, analizar las trayectorias que permiten las condiciones, observar las trayectorias realizadas y establecer relaciones causales entre sus cambios. Los resultados obtenidos bajo condiciones de investigación específicas no autorizan a generalizar automáticamente esas relaciones a otros sistemas.
+
+Estas distinciones nos permiten explorar posibilidades de evolución sin confundirlas con predicciones, y formular explicaciones sin presentarlas como demostraciones causales antes de disponer de evidencia suficiente.
 
 ## Referencias
 
