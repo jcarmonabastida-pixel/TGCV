@@ -491,7 +491,7 @@ La matriz conserva escritorio 1440 × 900, tablet 768 × 1024 y móvil 390 × 84
 
 #### Contrato técnico y modalidades del workflow auxiliar
 
-Especificación de implementación PT0-TRANS-03, pendiente de autorización expresa de ejecución. Nombre: TGCV Web Browser Validation; archivo .github/workflows/tgcv-web-browser-validation.yml; runner Ubuntu 24.04; activación objetivo workflow_dispatch; permisos contents: read y mínimo privilegio. Formulario manual: rama candidata, SHA completo autorizado y modalidad (e2e, a11y, full). Verificar coincidencia de rama y SHA antes de ejecutar; no utilizar entradas no confiables como código de shell. Modalidad e2e: funcional y responsive; a11y: accesibilidad; full: ambas. Las tres conservan la matriz de nueve proyectos; PT0 empleará full. No integrar en main para habilitar el lanzamiento sin autorización separada.
+Especificación de implementación PT0-TRANS-03, autorizada y lanzada según dirección. Nombre: TGCV Web Browser Validation; archivo .github/workflows/tgcv-web-browser-validation.yml; runner Ubuntu 24.04; activación objetivo workflow_dispatch; permisos contents: read y mínimo privilegio. Formulario manual: rama candidata, SHA completo autorizado y modalidad (e2e, a11y, full). Verificar coincidencia de rama y SHA antes de ejecutar; no utilizar entradas no confiables como código de shell. Modalidad e2e: funcional y responsive; a11y: accesibilidad; full: ambas. Las tres conservan la matriz de nueve proyectos; PT0 empleará full. No integrar en main para habilitar el lanzamiento sin autorización separada.
 
 Custodia: informes estándar Playwright, capturas y trazas necesarias, incluso ante fallos cuando existan; retención inicial siete días, revisable. No publicar informes ni subir secretos o datos restringidos al repositorio público. Registrar referencias, resultados y enlaces autorizados; no introducir colectores o supervisores personalizados.
 
@@ -501,13 +501,38 @@ Usar Home existente sin rediseño. A01 carga efectiva y DOM; A02 axe con etiquet
 
 Paso 3 acredita implementación, controles técnicos y descubrimiento de pruebas; paso 4 acredita ejecución real segura, DOM, captura, axe y resultados funcionales. No declarar PASS de navegador por revisión estática.
 
+#### Ciclo autónomo de validación y corrección
+
+El ciclo objetivo SP1–SP4 es autónomo dentro del paquete autorizado: Codex Cloud implementa y valida técnicamente, GitHub Actions ejecuta navegador sobre candidato identificado, devuelve automáticamente resultados e informes al agente, que diagnostica, corrige, valida y solicita nueva ejecución sobre el nuevo SHA. PASS conduce a revisión y aceptación humana; FAIL funcional o a11y conduce a corrección; fallo transitorio admite reintento limitado; seguridad, alcance excedido, bloqueo o presupuesto agotado obligan a detener y escalar. La autorización inicial debe fijar límites de iteraciones, tiempo y coste; propuesta inicial tres ciclos de corrección, pendiente de concretar. No debilitar pruebas ni protecciones. Mantener ejecución manual Run workflow como alternativa permanente. Realimentación: paquete, rama, SHA, Run ID, enlace, pruebas/motor/dimensión, errores, informes, trazas, capturas, infracciones axe e historial de correcciones. Usar informes estándar y mínimo privilegio; tratar resultados como datos no confiables, impedir bucles y duplicados, proteger credenciales y evidencias en repositorio público. Verificar primero mecanismo soportado de continuidad Codex Cloud; evaluar Codex GitHub Action, SDK o CLI si no es viable, sin presuponer equivalencia ni capacidad acreditada. Selección técnica, permisos, costes y ejecución requieren autorización separada.
+
+```mermaid
+flowchart TD
+ A["Dirección · autorización del paquete"] --> C["Codex Cloud · ingeniería y calidad"]
+ C --> G["GitHub · rama y SHA"]
+ G --> V["Actions · E2E y axe"]
+ V --> R{"Resultado"}
+ R -->|PASS| H["Dirección y ChatGPT · aceptación"]
+ R -->|FAIL| F["Realimentación automática"]
+ F --> D["Codex · diagnóstico y corrección"]
+ D --> L{"Alcance y límites"}
+ L -->|Dentro| C
+ L -->|Fuera o bloqueo| E["Escalar a Dirección"]
+ classDef primary fill:#176B78,color:#fff,stroke:#176B78
+ classDef auxiliary fill:#9C542F,color:#fff,stroke:#9C542F
+ class C,D,H primary
+ class V,F auxiliary
+```
+
+Antes de acreditar paso 4, revisar candidato e integrar selectivamente en main únicamente el workflow permanente y auxiliares imprescindibles, bajo autorización separada. El workflow recuperará el SHA candidato autorizado sin integrar el desarrollo web ni publicar. Mantener lanzamiento manual disponible.
+
 #### 7.7.1 Transición PT0
 
 1. Consolidar maestros e instrucciones permanentes, con verificación remota.
 2. Simplificar configuración Cloud y habilidad de inicio; conservar red restringida y procedimiento explícito de rama/SHA. No exigir acreditación automática del setup.
 3. Encargar a Codex un paquete acotado: workflow auxiliar, integración Astro–Playwright y suite básica de accesibilidad.
 4. Acreditar ejecución real segura de los tres motores, página/DOM, captura y axe; registrar resultados y corregir defectos dentro del alcance.
-5. Revisar coherencia documental y evidencia mínima, aceptar PT0 expresamente y preparar diagnóstico inicial F1 bajo autorización separada.
+4B. PT0-TRANS-04B: diseñar, implementar y acreditar el ciclo autónomo de realimentación, diagnóstico, corrección y revalidación bajo autorización separada, después del paso 4 y antes del cierre.
+5. Revisar coherencia documental y evidencia mínima, incluida acreditación 4B, aceptar PT0 expresamente y preparar diagnóstico inicial F1 bajo autorización separada.
 
 La prueba Cloud comunicada por dirección el 2026-12-08 acredita descarga 3/3, npm ci y controles técnicos previos, pero ningún motor completó navegación segura: Chromium sin sandbox utilizable, Firefox falla al crear página por uid_map de solo lectura y WebKit carece de seis bibliotecas. Setup v4–v6 no acreditado. No se declara imposibilidad permanente de la plataforma. Se termina la investigación del entorno actual y se mantiene abierta la posibilidad futura de ejecutar navegadores en Cloud.
 
