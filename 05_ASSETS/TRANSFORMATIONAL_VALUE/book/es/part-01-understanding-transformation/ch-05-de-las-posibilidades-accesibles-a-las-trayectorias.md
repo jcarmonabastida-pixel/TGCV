@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -400,6 +400,51 @@ En el ejemplo de la inspección, una interrupción de las comunicaciones podría
 TGCV distingue así entre caracterizar las posibilidades accesibles, analizar las trayectorias que permiten las condiciones, observar las trayectorias realizadas y establecer relaciones causales entre sus cambios. Los resultados obtenidos bajo condiciones de investigación específicas no autorizan a generalizar automáticamente esas relaciones a otros sistemas.
 
 Estas distinciones nos permiten explorar posibilidades de evolución sin confundirlas con predicciones, y formular explicaciones sin presentarlas como demostraciones causales antes de disponer de evidencia suficiente.
+
+## 5.9 Síntesis del capítulo y preguntas de reflexión
+
+### De las posibilidades a la evolución del sistema
+
+El espacio de transformaciones accesibles caracteriza las posibilidades disponibles bajo unas condiciones determinadas, no las elecciones ni las transformaciones que necesariamente se realizarán. Para estudiar cómo puede evolucionar un sistema debemos considerar también las secuencias admisibles desde su estado inicial.
+
+La alcanzabilidad y las trayectorias admisibles ofrecen dos perspectivas complementarias: qué estados pueden alcanzarse y mediante qué recorridos. Una ampliación del espacio accesible puede proporcionar nuevos recorridos sin ampliar el conjunto de estados alcanzables. De forma análoga, perder una transformación no implica necesariamente perder la posibilidad de alcanzar un estado objetivo.
+
+Las trayectorias pueden ramificarse y converger. Alcanzar un mismo estado representado por recorridos diferentes no garantiza que sus consecuencias sean equivalentes. Los efectos persistentes de acontecimientos anteriores pueden condicionar las posibilidades posteriores, y retornar a un estado representado no implica recuperar todas las condiciones anteriores.
+
+El orden de las transformaciones, su duración, las demoras y las ventanas temporales afectan a la admisibilidad de las secuencias. Una interrupción puede impedir un recorrido previsto sin impedir necesariamente otros. La disponibilidad de sustituciones debe evaluarse desde el estado actual y dentro del horizonte considerado.
+
+Las transformaciones realizadas pueden modificar las condiciones y reconfigurar las posibilidades posteriores. Cuando existe un mecanismo cerrado de influencias podemos identificar un bucle de realimentación. La adaptación del sistema no supone necesariamente una ampliación de sus posibilidades ni una mejora de sus resultados.
+
+Finalmente, distinguir las trayectorias admisibles, previstas, realizadas y observadas permite separar lo posible, lo pretendido, lo ocurrido y lo que conocemos de ello. Incluso un registro completo de una trayectoria no basta para reconstruir todas las alternativas no realizadas, predecir la evolución posterior o demostrar las causas de los cambios observados.
+
+### Preguntas de reflexión
+
+**Posibilidades y alcanzabilidad**
+
+1. ¿Puede aumentar el número de transformaciones accesibles sin que aumente el conjunto de estados alcanzables? ¿En qué condiciones?
+2. ¿Puede perderse una transformación accesible y seguir siendo alcanzable el estado objetivo? ¿Qué habría que comprobar?
+
+**Trayectorias y tiempo**
+
+3. ¿Por qué dos trayectorias que llegan al mismo estado representado pueden tener consecuencias diferentes?
+4. ¿Cómo pueden las demoras y las ventanas temporales modificar la admisibilidad de una secuencia?
+
+**Realimentación y adaptación**
+
+5. ¿Cómo pueden las transformaciones realizadas modificar las posibilidades posteriores del sistema?
+6. ¿Por qué una adaptación no implica necesariamente una ampliación del espacio de transformaciones accesibles?
+
+**Evidencia e inferencia**
+
+7. ¿Qué información adicional necesitaríamos para identificar alternativas no realizadas a partir de una trayectoria observada?
+8. ¿Por qué conocer el espacio de transformaciones accesibles no basta para predecir la trayectoria que se realizará?
+9. ¿Qué evidencia necesitaríamos para sostener que un cambio en las condiciones de accesibilidad ha causado un cambio de trayectoria?
+
+### Hacia el análisis de los resultados y el valor
+
+Hasta aquí hemos estudiado qué transformaciones son accesibles, qué estados pueden alcanzarse y cómo pueden evolucionar los sistemas mediante distintas trayectorias. Sin embargo, alcanzar un estado o realizar una trayectoria no implica necesariamente obtener un resultado favorable ni construir valor.
+
+El siguiente capítulo abordará la relación entre las transformaciones, sus resultados y la construcción de valor, distinguiendo las posibilidades de evolución de las consecuencias que resultan relevantes para su evaluación.
 
 ## Referencias
 
