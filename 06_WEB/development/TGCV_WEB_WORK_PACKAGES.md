@@ -83,6 +83,8 @@ C02.1 identificó la causa mediante el run 48125888015 y las auditorías 129–1
 
 Autorización en `fca8dd3b6827baa46a3fe4b9a17a2c497cf2bb5b`. Publicar primero código y documentación revisados en `web/pt0-browser-auxiliary`. Tras su relectura, incorporar solo el workflow focalizado con rama, ruta, padre Git e intento limitados. Una ejecución de diez minutos en Ubuntu 24.04, sin full ni reintentos. Guardar evidencia siete días. C03.5, 4B, F1 e integración en main requieren decisión separada.
 
+C03.1–C03.4 verificados en su alcance. C03.4 PASS en el run 48132749450, único intento autorizado consumido. Conservación de evidencia y referencias en Development Progress. C03.5 permanece pendiente de autorización expresa.
+
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
 Estado: implementado y publicado en rama candidata; revisión estática APTO para preparar paso 4, no acreditación real.
