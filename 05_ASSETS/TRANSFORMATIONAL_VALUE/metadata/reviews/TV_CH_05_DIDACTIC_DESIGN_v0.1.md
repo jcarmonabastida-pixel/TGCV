@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.8
+**Version:** 0.9
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.4 DESIGN OWNER-APPROVED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.4 DESIGN OWNER-APPROVED; 5.5 PROPOSED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -52,3 +52,13 @@ Fictional pipe inspection continuity: assume a maintenance window from hour 3 to
 Illustration proposed: paired horizontal timelines with shared hour axis, labelled maintenance window and preparation/wait/inspection segments, explicit admissible versus inadmissible schedule. Final bilingual SVG, captions, alt text and registration pending approval. Use labels as well as colour. No additional glossary entry proposed; explain temporal concepts locally and link reachability and trajectory.
 
 Sources: Core §4; Chapter 4 conditions and constraints; Fox & Long (2003) TV-REF-016 temporal action semantics as bounded formal analogy, exact passage pending; Meadows (2008) TV-REF-007 delays, exact passage pending; Sterman (2000) TV-REF-020 complementary reading only until full-text verification. No empirical claim, manuscript drafting or publication authorised. Owner approved section 5.4 didactic design and paired temporal schedule illustration on 2026-12-08. No additional glossary entries approved or required. Final bilingual SVG, captions, alt text and asset registration remain pending, as do direct bibliographic passage checks before drafting. No manuscript or publication approval.
+
+## 5.5 Disruption, substitution and loss of possibilities / Interrupción, sustitución y pérdida de posibilidades
+
+Purpose: connect Chapter 4 accessibility reconfiguration with continuity of trajectories and reachability. Distinguish disruption, loss of accessibility, substitution, loss of reachability and recovery as local analytical explanations, not a universal taxonomy or new Core primitives. Losing one accessible transformation does not necessarily eliminate reachability of a specified target; assess remaining admissible sequences from current state under specified conditions and horizon. Distinguish planned continuation from realised history; no assumption of permanent loss or equivalent cost, timing, risk or value.
+
+Teaching blocks: interruptions during a trajectory; substitution and alternative sequences; loss of accessibility versus loss of reachability; recovery and reconfiguration. Fictional pipe inspection: communications failure after image acquisition interrupts planned remote transfer. Local storage and later retrieval may substitute only if available, compatible with information requirements and within relevant horizon. If neither route nor another admissible route exists, diagnostic information target is not reachable within the declared model and horizon; missing evidence is not proof of impossibility. Restoration of communications may restore an option, but reassess other conditions. Distinguish physical pipe state from information state.
+
+Proposed illustration: three versions of diamond A→B/C→D, horizon two transitions, fixed deterministic illustrative semantics. Initial both branches available; second A→B unavailable, D remains reachable via C; third both outgoing transitions unavailable, D no longer reachable from A in this model. Later edges remain admissible conditional on their source states, not accessible from A. Grey nodes indicate not reachable from A; crossed dashed edges indicate lost accessibility. Use bilingual labels, captions and alt text; final SVG and registration pending. Complement section 5.2 expansion example without implying general monotonicity under changing semantics.
+
+Sources: Core §§2,4; Chapter 4 §§4.5–4.8; reachability gate and Chapter 3 bounded formal distinctions. No new glossary entry or external empirical claim proposed. No manuscript drafting or publication authorised. Owner review pending.
