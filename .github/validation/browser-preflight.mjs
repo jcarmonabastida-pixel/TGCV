@@ -99,8 +99,19 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
               return matches.length===1 && matches[0]===element;
             } catch { return false; }
           }),targets);
-          result.axe=matched?'PASS':'FAIL';
-          if(result.axe==='FAIL') result.reason='axe_violation_missing';
+          if (!matched) {
+            result.axe='FAIL'; result.reason='axe_violation_missing';
+          } else {
+            // Positive control: repair only the deliberate missing accessible name.
+            await button.evaluate(el=>el.setAttribute('aria-label','Synthetic control'));
+            if (await button.getAttribute('aria-label')!=='Synthetic control' || !await button.isVisible()) {
+              result.axe='FAIL'; result.reason='axe_fixture_invalid';
+            } else {
+              const control=await new AxeBuilder({page}).analyze();
+              result.axe=control.violations.some(v=>v.id==='button-name')?'FAIL':'PASS';
+              if(result.axe==='FAIL') result.reason='axe_control_false_positive';
+            }
+          }
         }
       } catch { result.axe='FAIL'; result.reason='axe_execution_failed'; }
     }
