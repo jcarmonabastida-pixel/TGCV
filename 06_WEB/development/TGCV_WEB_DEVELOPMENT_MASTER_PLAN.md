@@ -13,17 +13,10 @@ Arquitectura híbrida aprobada el 2026-12-08; transición §7.7.1 pendiente de c
 - [5. SP3 — Evidencias científicas](#5-sp3--evidencias-científicas)
 - [6. SP4 — Playground y demostrador completo](#6-sp4--playground-y-demostrador-completo)
 - [7. Modelo operativo, dirección y ejecución](#7-modelo-operativo-dirección-y-ejecución)
-  - [7.7 Workflow principal de validación transversal](#77-workflow-principal-de-validación-transversal)
-    - [7.7.1 Arquitectura modular](#771-arquitectura-modular)
-    - [7.7.2 Modalidades y alcance de ejecución](#772-modalidades-y-alcance-de-ejecución)
-    - [7.7.3 Integración con el ciclo de trabajo](#773-integración-con-el-ciclo-de-trabajo)
-    - [7.7.4 Activación controlada por fase](#774-activación-controlada-por-fase)
-    - [7.7.5 Formulario de lanzamiento manual — TGCV Web Validation](#775-formulario-de-lanzamiento-manual--tgcv-web-validation)
-    - [7.7.6 Clasificación y custodia de evidencias](#776-clasificación-y-custodia-de-evidencias)
-    - [7.7.7 Política de conservación](#777-política-de-conservación)
-    - [7.7.8 Especificación técnica aprobada](#778-especificación-técnica-aprobada)
-    - [7.7.9 Protocolo de acreditación inicial](#779-protocolo-de-acreditación-inicial)
-    - [7.7.10 Componentes técnicos y control de implantación](#7710-componentes-técnicos-y-control-de-implantación)
+  - [7.1 Arquitectura operativa híbrida Cloud-first](#71-arquitectura-operativa-híbrida-cloud-first)
+  - [7.4 Modelo operativo integrado](#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo)
+  - [7.7 Workflow auxiliar de pruebas de navegador](#77-workflow-auxiliar-de-pruebas-de-navegador)
+    - [7.7.1 Transición PT0](#771-transición-pt0)
 - [8. Hoja de ruta y dependencias](#8-hoja-de-ruta-y-dependencias)
 - [9. Arquitectura documental](#9-arquitectura-documental)
 - [10. Control y seguimiento](#10-control-y-seguimiento)
@@ -387,21 +380,22 @@ La unidad fundamental de trabajo es el **paquete autorizado**, no la sesión de 
 
 ```mermaid
 flowchart TD
-    D["Dirección + ChatGPT · diseño y autorización"]
-    G["GitHub · paquete, fuentes, rama y SHA"]
-    X["Codex Cloud · implementación, calidad técnica y pruebas unitarias"]
-    A["GitHub Actions · E2E, responsive, accesibilidad y pruebas visuales"]
-    E["Evidencias · diagnóstico y corrección"]
-    R["Dirección + ChatGPT · revisión y aceptación"]
-    K["GitHub · consolidación autorizada"]
-    D --> G
-    G --> X
-    X -->|Candidato autorizado y navegador aplicable| A
-    X -->|Controles técnicos y resultados| E
-    A --> E
-    E -->|Defectos dentro del alcance| X
-    E -->|Controles satisfechos| R
-    R --> K
+ D["1. ChatGPT · especificación<br/>2. Dirección · autorización"]
+ G["3. GitHub · base consolidada, rama y SHA"]
+ X["4. Codex Cloud · análisis, implementación, calidad,<br/>Vitest, build, diseño de pruebas y documentación"]
+ A["5. GitHub Actions · Playwright, axe-core,<br/>capturas e informes estándar"]
+ E{"Resultados satisfactorios"}
+ R["6. Dirección + ChatGPT · revisión y aceptación"]
+ K["7. GitHub · consolidación autorizada,<br/>verificación remota y cierre"]
+ D --> G --> X
+ X -->|Navegador aplicable y candidato autorizado| A --> E
+ X -->|Sin navegador aplicable| E
+ E -->|Defectos dentro del alcance| X
+ E -->|Sí| R --> K
+ classDef primary fill:#176B78,color:#fff,stroke:#176B78
+ classDef auxiliary fill:#9C542F,color:#fff,stroke:#9C542F
+ class D,X,R primary
+ class A auxiliary
 ```
 
 La distribución aprobada prioriza Codex Cloud para implementación, calidad técnica, pruebas unitarias, diagnóstico y corrección; GitHub Actions para ejecución reproducible de navegadores, E2E, responsive, accesibilidad y capturas. Los resultados de Actions alimentan el ciclo de corrección de Codex mediante evidencias y referencias autorizadas; no se presupone acceso automático a ellas ni autorización automática de nuevas ejecuciones. La matriz objetivo conserva tres motores por tres dimensiones. El piloto Chromium Cloud del 2026-12-07 se cerró como diagnóstico no satisfactorio (2 PASS, 2 FAIL, 2 BLOCKED); no se relaja el sandbox. La investigación del entorno Cloud actual ha terminado; la ejecución auxiliar en Actions queda pendiente de acreditación empírica. Véase [resultado del piloto](cloud/PT0_CLOUD_BROWSER_PILOT_RESULT_2026-12-07.md). La custodia de evidencias debe considerar que el repositorio es público.
