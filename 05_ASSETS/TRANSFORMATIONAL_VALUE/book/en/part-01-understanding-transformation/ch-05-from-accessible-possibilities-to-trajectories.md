@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -28,6 +28,8 @@ related:
   - TV-TERM-026
   - TV-TERM-027
 references:
+  - TV-REF-007
+  - TV-REF-016
   - TV-REF-017
   - TV-REF-018
   - TV-REF-019
@@ -195,8 +197,50 @@ Answering one question does not automatically resolve the others. In particular,
 
 The next section incorporates timing, delays and windows of opportunity into sequence analysis.
 
+## 5.4 Timing, delay, sequencing and windows of opportunity
+
+### Time as a condition of accessibility
+
+The conditions enabling a transformation may vary over time. A resource may be available only during an interval, an authorisation may expire, or a necessary condition may disappear before an operation is completed.
+
+When examining a sequence, it is therefore insufficient to establish that its transformations are accessible at some point. We must check that relevant conditions hold when each transformation requires them, for the necessary period and within the analytical horizon.
+
+### Duration and delay
+
+The duration of an operation is the time between its start and completion. A delay, by contrast, may postpone its start or the availability of a result relative to the expected time. A scheduled wait is not necessarily a delay.
+
+While waiting, the system may continue to evolve. [Meadows (2008, pp. 38–39)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007) illustrates this issue through systems in which stocks continue changing while a response is pending, as with inventory awaiting replenishment.
+
+A delay need not alter the duration of subsequent operations to affect their admissibility. It may simply shift their execution to a time when necessary conditions no longer hold.
+
+### Sequencing and concurrency
+
+Some operations require others to have been completed first. Others may proceed simultaneously or partially overlap, provided their requirements and effects are compatible. For example, equipment preparation and documentation review might proceed in parallel if they do not compete for indispensable resources.
+
+In temporal planning, [Fox and Long (2003, section 5.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016) distinguish conditions required at an action's temporal endpoints from those that must hold throughout its execution. They also specify compatibility restrictions for concurrent actions in PDDL2.1. This formulation illustrates the importance of specifying when conditions must hold; it is not a universal TGCV rule.
+
+### Windows of opportunity
+
+A window of opportunity, in this context, is an interval during which particular temporal conditions necessary for a transformation are satisfied. Depending on the requirements, starting an operation within the interval may suffice, or the entire operation may need to be completed within it.
+
+Consider the pipe inspection again. Suppose a maintenance window extends from hour 3 to hour 5, measured from a common time origin. The inspection operation requires two uninterrupted hours within that window. Preparation takes two hours, followed by a required one-hour wait before inspection can begin. All other necessary conditions are assumed satisfied.
+
+![Two timelines: A prepares from 0 to 2, waits from 2 to 3 and inspects from 3 to 5; B proposes the same operations one hour later, so inspection extends beyond the window.](../../../assets/diagrams/TV-DIA-007/source/sequences-time-windows.en.svg)
+
+*Figure 5.5. Sequences and windows of opportunity.* Sequence A satisfies the temporal requirement. Proposed sequence B, with a one-hour initial delay, does not: inspection scheduled from hour 4 to hour 6 extends beyond the permitted interval. B does not represent a realised trajectory. The timings are hypothetical.
+
+The operations and their durations are identical in both sequences. What changes is their timing relative to the maintenance window. In B, inspection is not admissible at the proposed time under the stipulated conditions.
+
+This does not mean inspection is permanently impossible. A new window or an alternative procedure satisfying the requirements might enable it later. Determining whether the target state is reachable would require examining those alternatives and the relevant horizon.
+
+Completing inspection does not in itself establish that diagnostic information meeting the requirements has been obtained, nor that value has been constructed.
+
+The next section examines how disruptions and substitute alternatives may change the possibilities for continuing a sequence.
+
 ## References
 
 - [LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-017)
 - [Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-018)
 - [Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-019)
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green Publishing.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007)
+- [Fox, M., & Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”. *Journal of Artificial Intelligence Research, 20*, 61–124.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016)
