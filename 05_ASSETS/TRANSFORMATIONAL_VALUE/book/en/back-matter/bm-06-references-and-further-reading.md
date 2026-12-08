@@ -117,6 +117,11 @@ This appendix consolidates the references cited or recommended in the chapter ma
 
   Describes the PDDL2.1 extension to the Planning Domain Description Language and its parameterised action schemas, preconditions and effects. Cited in Chapter 4.6 only as a bounded formal illustration; it is not a TGCV model or empirical evidence about real systems.
 
+<a id="tv-ref-017"></a>
+- LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press. https://lavalle.pl/planning/node37.html
+
+  Section 2.1.1 presents a discrete planning model with state-dependent applicable actions and transition rules. Used as bounded formal background in Chapter 5.2, not as validation of TGCV.
+
 ## Datasets
 
 <a id="tv-ref-006"></a>
