@@ -122,6 +122,16 @@ Este apéndice reúne las referencias citadas o recomendadas en los capítulos d
 
   La sección 2.1.1 presenta un modelo discreto de planificación con acciones aplicables según el estado y reglas de transición. Se utiliza como fundamento formal acotado en el capítulo 5.2, no como validación de TGCV.
 
+<a id="tv-ref-018"></a>
+- Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131. https://doi.org/10.2307/2234208
+
+  Modelo de adopción tecnológica con mecanismos de rendimientos crecientes y efectos históricos persistentes. Se utiliza como ejemplo disciplinar acotado.
+
+<a id="tv-ref-019"></a>
+- Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267. https://doi.org/10.2307/2586011
+
+  Examina la dependencia de la trayectoria y los mecanismos de rendimientos crecientes en el análisis político. No establece una definición universal para TGCV.
+
 ## Conjuntos de datos
 
 <a id="tv-ref-006"></a>
