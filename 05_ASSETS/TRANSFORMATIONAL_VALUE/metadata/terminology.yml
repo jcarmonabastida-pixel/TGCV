@@ -774,6 +774,9 @@ terms:
         - "La alcanzabilidad no garantiza la realización."
       en:
         - "Reachability does not guarantee realisation."
+    first_use_guidance:
+      es: "Introducir y explicar en el capítulo 5, §5.2; enlazar la primera aparición sustantiva con la definición canónica y distinguir alcanzabilidad de accesibilidad inmediata."
+      en: "Introduce and explain in Chapter 5, §5.2; link the first substantive occurrence to the canonical definition and distinguish reachability from immediate accessibility."
     source_and_review:
       source: "Chapter 5 terminology preparation; owner approval 2026-12-07"
       review_status: author_approved
@@ -798,6 +801,9 @@ terms:
         - "Distinguir trayectorias admisibles, previstas y realizadas. La sucesión temporal no demuestra causalidad."
       en:
         - "Distinguish admissible, intended and realised trajectories. Temporal order does not establish causality."
+    first_use_guidance:
+      es: "Enlazar la primera aparición sustantiva en el capítulo 5 y desarrollar la definición en §5.2; distinguir las perspectivas de §5.7."
+      en: "Link the first substantive occurrence in Chapter 5 and develop the definition in §5.2; distinguish the perspectives in §5.7."
     source_and_review:
       source: "Chapter 5 terminology preparation; owner approval 2026-12-07"
       review_status: author_approved
