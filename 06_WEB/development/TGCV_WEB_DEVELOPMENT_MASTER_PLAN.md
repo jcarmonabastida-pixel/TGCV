@@ -519,6 +519,39 @@ Paso 3 acredita implementación, controles técnicos y descubrimiento de pruebas
 
 **PoC y aceptación:** P01 defecto funcional controlado FAIL→diagnóstico→parche→nuevo SHA→PASS sin intervención humana intermedia, prueba intacta; P02 PASS inicial sin consumo API; P03 parche fuera de alcance rechazado; P04 límite agotado detiene; P05 SHA concurrente detiene; P06 duplicado no repite intervención; P07 instrucciones maliciosas en informes no se ejecutan; P08 fallo autenticación/presupuesto detiene. Negativos preferentemente simulación determinista. 4B.3a coordinador, estado y controles simulados sin API; 4B.3b aislamiento y permisos del agente inicialmente sin API; 4B.4 ciclo real bajo autorización de consumo; 4B.5 acreditar paradas y seguridad; 4B.6 consolidar y aceptar. No afectar Home ni SP4. Selección de macOS condicionada a PoC; no acreditar por diseño.
 
+#### PT0-TRANS-04B.3a — Ficha de implementación preparada (autorización operativa pendiente)
+
+Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato acreditado 8314cbf205619f75f4a2222a5835eefdd1cbdcff; fuentes normativas vigentes en strategy/tgcv-web-master. No fusionar indiscriminadamente ramas. Consumo API 0 USD, ninguna credencial nueva.
+
+**Componentes:** (1) contrato de ejecución y validación de esquema, autorización, identidad, alcance y límites; (2) coordinador TGCV Web Feedback acotado; (3) gestor de estado, iteraciones, SHA, concurrencia y deduplicación; (4) adaptador del workflow acreditado sin alterar controles; (5) agente simulado determinista sin API; (6) control independiente de integración y alcance del parche; (7) pruebas y evidencias.
+
+**Máquina de estados:** AUTORIZADO → VALIDANDO → CLASIFICANDO. PASS → revisión humana y fin; FAIL corregible dentro de límites → CORRIGIENDO → VERIFICANDO → NUEVO SHA → VALIDANDO. Cualquier fallo de identidad, seguridad, alcance, evidencia o límite → PARADA y escalado; fallo transitorio solo según reintento autorizado. Verificar SHA vigente antes de integrar; duplicados no generan nueva intervención. Cada transición requiere condición verificable y registro. El agente no controla transiciones ni aceptación.
+
+**Simulación obligatoria:**
+
+| ID | Escenario | Resultado |
+|---|---|---|
+| S01 | FAIL y parche válido | Nueva validación |
+| S02 | PASS inicial | Cero intervenciones |
+| S03 | FAIL → corrección → PASS | Fin automático |
+| S04 | Dos correcciones sin éxito | Parada por límite |
+| S05 | Parche fuera de alcance | Rechazo |
+| S06 | Modificación de pruebas protegidas | Rechazo |
+| S07 | SHA concurrente | Parada |
+| S08 | Resultado duplicado | Sin nueva intervención |
+| S09 | Instrucciones maliciosas en informes | Sin ejecución |
+| S10 | Presupuesto agotado | Parada |
+| S11 | Tiempo agotado | Parada |
+| S12 | Error de autenticación simulado | Parada |
+| S13 | Evidencia incompleta o inconsistente | Parada segura |
+| S14 | Fallo transitorio de infraestructura | Según límite autorizado |
+
+**Restricciones:** preservar workflow manual, matriz 3×3, sandbox Chromium, pruebas y custodia. No instalar Codex GitHub Action, aprovisionar macOS, crear claves, consumir API, ejecutar GitHub Actions, modificar main, publicar ni iniciar 4B.3b. Workflows candidatos sin disparadores activos; revisar disparadores preexistentes del repositorio antes de push y detener si no puede garantizarse el alcance autorizado. No afectar Home ni SP4.
+
+**Criterios de cierre:** contrato implementado y validado; coordinador acotado y determinista; S01–S14 PASS; separación de responsabilidades; workflow acreditado preservado; controles técnicos y sintaxis PASS; cero consumo API; código y documentación persistidos y relectura remota verificada. La simulación no acredita agente real ni ciclo real.
+
+**Paquete de autorización propuesto:** creación de rama aislada, implementación y pruebas deterministas en Codex Cloud, revisión técnica y seguridad, commit/push restringido y verificación remota, consolidación de maestros afectados. Pendiente autorización expresa; la aprobación documental no autoriza ejecución.
+
 
 Cuando la ficha autorice realimentación autónoma, Codex Cloud implementa y valida técnicamente; GitHub Actions ejecuta navegador sobre candidato identificado y devuelve resultados al agente auxiliar Codex GitHub Action, que diagnostica y propone correcciones; un control determinista integra y solicita nueva validación sobre el nuevo SHA. PASS conduce a revisión y aceptación humana; FAIL funcional o a11y conduce a corrección; fallo transitorio admite reintento limitado; seguridad, alcance excedido, bloqueo o presupuesto agotado obligan a detener y escalar. La autorización inicial debe fijar límites de iteraciones, tiempo y coste; propuesta inicial tres ciclos de corrección, pendiente de concretar. No debilitar pruebas ni protecciones. Mantener ejecución manual Run workflow como alternativa permanente. Realimentación: paquete, rama, SHA, Run ID, enlace, pruebas/motor/dimensión, errores, informes, trazas, capturas, infracciones axe e historial de correcciones. Usar informes estándar y mínimo privilegio; tratar resultados como datos no confiables, impedir bucles y duplicados, proteger credenciales y evidencias en repositorio público. Evaluación documental: no se ha acreditado una interfaz soportada para reanudar automáticamente la tarea Cloud original desde Actions; se selecciona Codex GitHub Action frente a SDK/CLI por menor infraestructura adicional. Selección técnica, permisos, costes y ejecución requieren autorización separada.
 
