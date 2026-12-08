@@ -1848,3 +1848,7 @@ No normativo. Conservado para trazabilidad, no ejecutar.
 
 La configuración guardada por dirección en Codex Cloud se conserva en [setup.sh](cloud/setup.sh) (script provisional de diagnóstico sin instalación) y [startup-skill.md](cloud/startup-skill.md) (habilidad de inicio parametrizada por paquete). Mantener las copias Git sincronizadas con la configuración efectiva; su activación automática y orden no se han acreditado y no constituyen requisitos de aceptación conforme a DEC-PT0-CLOUD-002.
 
+
+
+### Entorno auxiliar de realimentación (4B, diseño aprobado)
+Codex Cloud principal; Ubuntu 24.04 para navegador acreditado y control determinista; macos-15-intel alojado por GitHub para agente Codex GitHub Action, condicionado a PoC de aislamiento y permisos. No emulación ni equipo local. No usar configuración Linux que relaje globalmente AppArmor. Fijar acciones por SHA y versiones, separar credenciales y jobs. Contrato normativo en Plan Maestro §7.7; sin instalación ni acreditación aún.
