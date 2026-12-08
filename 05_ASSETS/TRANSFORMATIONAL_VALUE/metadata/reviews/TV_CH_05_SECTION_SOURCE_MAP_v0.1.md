@@ -1,7 +1,7 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.9
+**Version:** 0.10
 **Date:** 2026-12-07
 **Status:** EXTERNAL SOURCE SELECTION RECORDED — FINAL PROVENANCE AND EDITORIAL GATE PENDING
 **Branch:** strategy/transformational-value-learning
@@ -66,3 +66,7 @@ Direct retrieval successfully returned inspectable original text for LaValle §2
 ## Confirmed original-text retrieval — 2026-12-08
 
 Actual returned text inspected: Arthur, https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf, PDF pages 2–3 (printed 116–117), adoption experience, reinforcement, historical events and contrasting return regimes; Pierson, https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf, PDF pages 2–3 (printed 251–252), increasing returns and broad versus narrow path dependence; LaValle, https://lavalle.pl/planning/node37.html, section 2.1.1, equations 2.1–2.2, formulation 2.1 and directed graph representation. These are now substantiated direct checks, superseding earlier unsubstantiated retrieval assertions for these three sources. Arthur and Pierson support mechanism-specific discussion, not the canonical TGCV definition as an externally validated universal law. Meadows and Fox & Long still require substantiated checks before new citations.
+
+## Section 5.4 original-text verification — 2026-12-08
+
+Directly retrieved and inspected Fox & Long (2003), section 5.1, https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html, paragraphs on endpoint and invariant conditions and concurrency; Meadows (2008), printed pp.38–39, https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf, PDF pages 4–5, ongoing stock changes during response delays. Both support the bounded uses in 5.4; neither establishes universal TGCV claims. Paired drafts created; owner review pending.
