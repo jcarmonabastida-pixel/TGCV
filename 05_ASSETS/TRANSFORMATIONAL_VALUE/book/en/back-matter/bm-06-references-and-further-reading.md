@@ -122,6 +122,16 @@ This appendix consolidates the references cited or recommended in the chapter ma
 
   Section 2.1.1 presents a discrete planning model with state-dependent applicable actions and transition rules. Used as bounded formal background in Chapter 5.2, not as validation of TGCV.
 
+<a id="tv-ref-018"></a>
+- Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131. https://doi.org/10.2307/2234208
+
+  Model of technology adoption with increasing returns and persistent historical effects. Used as a bounded disciplinary example.
+
+<a id="tv-ref-019"></a>
+- Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267. https://doi.org/10.2307/2586011
+
+  Examines path dependence and increasing-returns mechanisms in political analysis. Does not establish a universal definition for TGCV.
+
 ## Datasets
 
 <a id="tv-ref-006"></a>
