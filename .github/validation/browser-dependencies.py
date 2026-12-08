@@ -140,17 +140,26 @@ def main():
             ["dpkg-query", "-W", "-f=${Status}", package],
             capture_output=True, text=True, timeout=2,
         )
-        # dpkg-query exit 1 denotes an unknown (not installed) package.
-        # Other failures are fatal: never turn database errors into apt requests.
-        if result.returncode == 1 and not result.stdout.strip():
+        # Only the canonical dpkg-query "not found" diagnostic permits
+        # classification as missing. All ambiguous database errors fail closed.
+        if result.returncode == 1:
+            diagnostic = result.stderr.strip()
+            expected = f"dpkg-query: no packages found matching {package}"
+            if result.stdout or diagnostic != expected:
+                return 125
             missing.add(package)
         elif result.returncode != 0:
             return 125
         else:
             fields = result.stdout.strip().split()
-            # Status has three fields: selection, error flag, current state.
-            # "install reinstreq installed" is not healthy.
-            if len(fields) != 3:
+            # dpkg Status = selection / error / state.
+            selections = {"unknown", "install", "hold", "deinstall", "purge"}
+            errors = {"ok", "reinstreq"}
+            states = {"not-installed", "config-files", "half-installed",
+                      "unpacked", "half-configured", "triggers-awaited",
+                      "triggers-pending", "installed"}
+            if (len(fields) != 3 or fields[0] not in selections
+                    or fields[1] not in errors or fields[2] not in states):
                 return 125
             if fields[1] != "ok" or fields[2] != "installed":
                 missing.add(package)
