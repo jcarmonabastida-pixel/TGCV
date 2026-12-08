@@ -1,5 +1,5 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.41
+**Version:** 0.42
 **Date:** 2026-12-07
 **Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
 
@@ -206,3 +206,7 @@ ES a03e4ab22644917b5b8bac2bffeeadf611748b3b; EN 88196ff700e0edcec64e3d29886256b7
 ## Section 5.9 editorial approval — 2026-12-08
 
 Owner accepted paired section 5.9. ES a03e4ab22644917b5b8bac2bffeeadf611748b3b; EN 88196ff700e0edcec64e3d29886256b7849adb63. All nine sections editorially approved. Preserve approved prose. Next: paired integrative exercise and figure 5.10 under approved design. Final rendering and external-source provenance checks remain pending. No publication authorised.
+
+## Integrative exercise paired drafting — 2026-12-08
+
+ES ca616696a641bc6538f893120e816bfec4e6e97a; EN 85877067a0cdf1963f339cf57c7ad81f3727f48e. Figure 5.10 paired SVGs created and reread (ES 6eed699e17b16ab45b97bdc58d2ef937c8e7af44; EN 19e01a2baea15b7275018fe7a0b89e0b5d55b28e). Seven activities, five scenarios, identical durations and conditions. No answer chart, new terms or references. Sections 5.1–5.9 preserved. Owner review, visual verification and external-source provenance checks pending. No publication authorised.
