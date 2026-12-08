@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -26,8 +26,11 @@ related:
   - TV-CH-06
   - TV-TERM-025
   - TV-TERM-026
+  - TV-TERM-027
 references:
   - TV-REF-017
+  - TV-REF-018
+  - TV-REF-019
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_05_DIDACTIC_DESIGN_v0.1.md
@@ -142,6 +145,58 @@ In the inspection example, an additional transfer channel might deliver the same
 
 The next section examines how trajectories may branch, converge and condition subsequent possibilities.
 
+## 5.3 Branching, convergence, path dependence and reversibility
+
+### Branching and convergence
+
+Several admissible continuations may exist from the same state. Realising one transformation rather than another may lead to different intermediate states and alter the possibilities available at subsequent steps. Branching allows us to examine alternative courses of evolution without assuming that all will be realised or assigning probabilities that we do not know.
+
+Different sequences may also lead to the same represented state. We then speak of convergence relative to the variables and level of detail chosen to describe that state.
+
+![From A, either B or C can be reached; both branches lead to D.](../../../assets/diagrams/TV-DIA-005/source/branching-convergence.en.svg)
+
+*Figure 5.3. Branching and convergence.* Under stipulated conditions and deterministic rules, both sequences A → B → D and A → C → D are admissible within a two-transition horizon. D represents the same state according to the selected variables. The arrows do not demonstrate that either sequence occurred.
+
+Convergence does not imply that both sequences required the same resources, took the same time or produced the same consequences. If any of those differences matters to the analytical question, it should be incorporated into the system description.
+
+### Path dependence
+
+A system's history may be relevant to understanding its current possibilities. Observing that two events followed one another, or that two systems followed different paths, is not sufficient. We need to examine which effects of those paths persist and how they condition subsequent possibilities.
+
+> **[Path dependence](../../../glossary/en/path-dependence.md)**
+>
+> The property whereby prior events or sequences condition subsequent possibilities through persistent effects on relevant system states or conditions.
+
+In the study of technology adoption, [Arthur (1989)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-018) analyses increasing-returns mechanisms through which accumulated experience may reinforce particular alternatives. [Pierson (2000)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-019) examines these mechanisms in political analysis and distinguishes broader and narrower conceptions of path dependence.
+
+These works illustrate particular mechanisms. The definition used here does not require increasing returns or permanent lock-in to a configuration.
+
+Consider the pipe inspection again. Suppose two procedures produce equivalent diagnostic information. In one, the team develops and retains the capability to process images locally. In the other, a service relationship with a remote platform is established without acquiring that local capability. Suppose further that the acquired capabilities and commitments persist until the next inspection, and that each procedure then has only its corresponding processing option available.
+
+![A branches into B and C, leading respectively to D₁ with local capability and D₂ with remote service; subsequent processing alternatives differ.](../../../assets/diagrams/TV-DIA-006/source/path-dependence.en.svg)
+
+*Figure 5.4. Path dependence through persistent conditions.* In an illustrative model with two admissible transitions per path, D₁ and D₂ contain equivalent diagnostic information but differ in their retained processing conditions. We stipulate that τL, local processing, is accessible in D₁ but not D₂, and that τR, remote processing, is accessible in D₂ but not D₁. Other necessary conditions are assumed satisfied. The arrows do not constitute causal evidence.
+
+Within this example, the difference in subsequent possibilities is explained by the persistence of capabilities and relationships acquired along the earlier paths. It does not follow merely from the paths being different. In a real system, those conditions, their persistence and the alternatives available under different paths would need to be established.
+
+### Reversibility
+
+A transformation may be reversible with respect to particular system properties if an admissible sequence can restore their previous values within the horizon being considered. This possibility must be assessed from the resulting state, rather than assumed from the accessibility of the initial transformation.
+
+Recovering an observable configuration does not guarantee restoration of all earlier conditions. For example, returning to a remote platform after adopting a local procedure might require restoring the service, recovering knowledge or renewing permissions. If these conditions are not met, the intended return may not be admissible within the specified horizon.
+
+Path dependence and reversibility are distinct questions. Persistent effects of a decision may condition subsequent possibilities without preventing recovery of an earlier configuration. Likewise, inability to restore a property within a given horizon does not establish permanent lock-in.
+
+### Bringing the example together
+
+The inspection procedures allow us to distinguish three questions: whether different sequences can produce equivalent diagnostic information; whether acquired capabilities and relationships condition future inspections; and whether an earlier procedure can be restored under current conditions.
+
+Answering one question does not automatically resolve the others. In particular, equivalent information does not establish equivalent future possibilities or determine which procedure constructs more value.
+
+The next section incorporates timing, delays and windows of opportunity into sequence analysis.
+
 ## References
 
 - [LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-017)
+- [Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-018)
+- [Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267.](../back-matter/bm-06-references-and-further-reading.md#tv-ref-019)
