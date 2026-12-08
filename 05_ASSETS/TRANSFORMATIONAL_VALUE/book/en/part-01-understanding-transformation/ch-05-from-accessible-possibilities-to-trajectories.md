@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -400,6 +400,51 @@ In the inspection example, a communications disruption might explain abandonment
 TGCV thus distinguishes characterising accessible possibilities, analysing trajectories permitted by the conditions, observing realised trajectories and establishing causal relationships between their changes. Results obtained under specific research conditions do not warrant automatically generalising those relationships to other systems.
 
 These distinctions allow us to explore possibilities for evolution without confusing them with predictions, and to formulate explanations without presenting them as causal demonstrations before sufficient evidence is available.
+
+## 5.9 Chapter synthesis and reflection questions
+
+### From possibilities to system evolution
+
+The accessible transformation space characterises the possibilities available under specified conditions, not the choices or transformations that will necessarily be realised. To study how a system may evolve, we must also consider admissible sequences from its initial state.
+
+Reachability and admissible trajectories offer complementary perspectives: which states can be reached and through which paths. Expanding the accessible space may provide new paths without expanding the set of reachable states. Similarly, losing a transformation does not necessarily mean losing the possibility of reaching a target state.
+
+Trajectories may branch and converge. Reaching the same represented state through different paths does not guarantee equivalent consequences. Persistent effects of earlier events may condition subsequent possibilities, and returning to a represented state does not imply restoring all previous conditions.
+
+The order and duration of transformations, delays and time windows affect sequence admissibility. A disruption may prevent an intended path without necessarily preventing others. The availability of substitutes must be assessed from the current state and within the specified horizon.
+
+Realised transformations may modify conditions and reconfigure subsequent possibilities. Where a closed mechanism of influences exists, we can identify a feedback loop. System adaptation does not necessarily expand its possibilities or improve its outcomes.
+
+Finally, distinguishing admissible, intended, realised and observed trajectories separates what is possible, what is intended, what occurs and what we know about it. Even a complete record of a trajectory is insufficient on its own to reconstruct all unrealised alternatives, predict subsequent evolution or demonstrate the causes of observed changes.
+
+### Reflection questions
+
+**Possibilities and reachability**
+
+1. Can the number of accessible transformations increase without expanding the set of reachable states? Under what conditions?
+2. Can an accessible transformation be lost while the target state remains reachable? What would need to be established?
+
+**Trajectories and time**
+
+3. Why might two trajectories reaching the same represented state have different consequences?
+4. How can delays and time windows modify the admissibility of a sequence?
+
+**Feedback and adaptation**
+
+5. How can realised transformations modify a system's subsequent possibilities?
+6. Why does adaptation not necessarily expand the accessible transformation space?
+
+**Evidence and inference**
+
+7. What additional information would we need to identify unrealised alternatives from an observed trajectory?
+8. Why is knowing the accessible transformation space insufficient to predict the trajectory that will be realised?
+9. What evidence would we need to support the claim that a change in accessibility conditions caused a change in trajectory?
+
+### Towards the analysis of outcomes and value
+
+So far, we have studied which transformations are accessible, which states can be reached and how systems may evolve through different trajectories. Reaching a state or realising a trajectory, however, does not necessarily produce a favourable outcome or construct value.
+
+The next chapter examines the relationship between transformations, their outcomes and value construction, distinguishing possibilities for evolution from the consequences relevant to their evaluation.
 
 ## References
 
