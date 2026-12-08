@@ -271,10 +271,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.es.svg
       en: assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.6; owner-approved concept, files not yet created.
+    # Planned placement: 5.6; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-010
     content_type: diagram
