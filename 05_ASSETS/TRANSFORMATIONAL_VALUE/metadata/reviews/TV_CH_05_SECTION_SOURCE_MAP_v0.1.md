@@ -1,9 +1,9 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 2026-12-07
-**Status:** PREPARATORY MAP — TARGETED SOURCE VERIFICATION AND EDITORIAL REVIEW PENDING
+**Status:** EXTERNAL SOURCE SELECTION VERIFIED — INTEGRATED EDITORIAL GATE PENDING
 **Branch:** strategy/transformational-value-learning
 
 ## Governing sources
@@ -38,3 +38,15 @@ Verify English predecessor chapters and glossary links, external passages and bi
 English canonical manuscripts retrieved: Chapter 1 blob 83aed22d20a06e22816454f708ac55e2d69272b4; Chapter 2 1005f7fbee27e81fee2677d6fdc304a8a014a8b3; Chapter 3 `book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md` blob db10a6bb501b015347ef4849dbaf5ef0e93ce40c; Chapter 4 d8c56ae7446a812938b396fe2c142d3155445fa7. Targeted passages consistent with proposed Chapter 5 distinctions: temporal observations and feedback causal loops (1), transition versus mechanism (2), potential one-step reach versus runtime reachability (3), accessibility reconfiguration versus realised trajectories (4). Master architecture retrieved blob 342fb2cd38909156c64bd50fb69de080e447c169. No predecessor edits required on this targeted check.
 
 Previously reported external locators: LaValle §2.1.1; Pierson pp.251–252; Meadows pp.39,152. These were reported in prior preparation but underlying passages were not independently retrieved in this operation; retain as candidate locators, not verified quotations. Sterman remains complementary reading pending full-text access. Fox & Long temporal semantics require targeted locator before use. Section design can proceed provisionally using established internal sources; external claim verification remains a drafting gate. No publication or manuscript drafting authorised.
+
+## Direct source verification and selection — 2026-12-08
+
+The following retrieved original passages supersede earlier provisional locators for drafting purposes:
+- TV-REF-017 LaValle (2006), §2.1.1, Formulation 2.1: https://www.lavalle.pl/planning/node37.html — state-dependent actions, transition function, finite action sequences and directed graph. Use in 5.2 as discrete planning background, not TGCV validation.
+- TV-REF-018 Arthur (1989), p.116: https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf#page=2 — adoption experience and increasing returns can amplify early historical differences. Use in 5.3 only under stated mechanism; no universal lock-in.
+- TV-REF-019 Pierson (2000), original article abstract and discussion of political path dependence: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AC2137B913363E33D97FC5CEC17CC1059a.pdf/increasing-returns-path-dependence-and-the-study-of-politics.pdf and https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf#page=14 — timing, sequence, contingency and persistence under increasing returns. Use in 5.3; no general irreversibility claim.
+- TV-REF-016 Fox & Long (2003), §5 p.71 and introduction describing §§6–9: https://strathprints.strath.ac.uk/1846/5/Fox_Long_JAIR2003_PDDL2.1_extension_PDDL_expressing_temporal_planning_domains.pdf#page=11 and https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node1.html — durative actions and timed conditions/effects. Use in 5.4 as bounded formal analogy.
+- TV-REF-007 Meadows (2008), pp.152,189: https://knihovna.impactacademy.cz/wp-content/uploads/2020/03/Thinking-in-Systems_Meadows.pdf#page=169 and #page=206 — feedback delays and closed feedback mechanisms in stock-flow systems. Use in 5.4/5.6, not as evidence of accessibility causation.
+- TV-REF-020 Sterman: defer from Chapter 5 citation selection; full-text passage not verified and no indispensable unsupported claim remains. Retain registered candidate for later use.
+
+Internal scientific recheck: Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad; matrix v1.51 a81b1486378f55b83731665808d87ea9aef7b465; scientific disposition 658dddd48d804af8a23e7ad605c5e99fec07e950; dynamics analysis 6e44453788dcffd0d5fca9166864f8c0779d40f7. Bounded empirical trajectory causal support and bounded synthetic value causal support remain distinct; general prediction, sufficiency and causal identification open. 36 records support descriptive reconstruction only. No scientific claim upgrade. Bibliographic selection is sufficient for approved conceptual design; actual citation set and back matter reconciled with manuscripts later. Earlier pending external locator statements are historical. Integrated editorial gate, asset selection and registry reconciliation remain pending. No drafting or publication authorised.
