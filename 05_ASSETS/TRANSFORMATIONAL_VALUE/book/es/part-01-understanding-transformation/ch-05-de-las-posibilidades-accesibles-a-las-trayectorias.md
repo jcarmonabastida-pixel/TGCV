@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -106,7 +106,9 @@ La planificación discreta ofrece una representación formal útil para comprend
 
 ### La alcanzabilidad de estados
 
-La [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) es la propiedad de un estado o configuración de poder alcanzarse desde un estado inicial mediante una secuencia admisible de transformaciones, bajo las condiciones, reglas de transición y horizonte de análisis especificados.
+> **[Alcanzabilidad](../../../glossary/es/alcanzabilidad.md)**
+>
+> Propiedad de un estado o configuración de poder alcanzarse desde un estado inicial mediante una secuencia admisible de transformaciones, bajo las condiciones, reglas de transición y horizonte de análisis especificados.
 
 Mientras que la accesibilidad se refiere a una transformación evaluada en una situación determinada, la alcanzabilidad se refiere a un estado al que puede llegarse. Un estado puede ser alcanzable aunque no exista una transformación directa que conduzca a él desde el estado inicial.
 
@@ -118,7 +120,9 @@ S₅ no es accesible mediante un único paso desde S₀, pero es alcanzable medi
 
 ### Las trayectorias del sistema
 
-Una [trayectoria](../../../glossary/es/trayectoria.md) es una sucesión temporal de estados del sistema y de las transiciones que los conectan, dentro de un alcance de análisis determinado.
+> **[Trayectoria](../../../glossary/es/trayectoria.md)**
+>
+> Sucesión temporal de estados del sistema y de las transiciones que los conectan, dentro de un alcance de análisis determinado.
 
 En la figura anterior, S₀ → S₁ → S₃ → S₅ y S₀ → S₂ → S₄ → S₅ representan dos trayectorias admisibles. Ambas alcanzan el mismo estado representado, pero recorren estados intermedios diferentes. La alcanzabilidad permite examinar si existe una secuencia admisible hacia un estado; el análisis de trayectorias permite examinar cómo se suceden los estados y las transiciones.
 
