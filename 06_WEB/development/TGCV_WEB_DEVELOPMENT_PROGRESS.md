@@ -58,6 +58,9 @@ Chromium sigue BLOCKED para una segunda ejecución full. El fallo previo confirm
 
 **Resultado C02.1 (2026-12-08):** run 48125292426, commit d2eee3de55ea0679a202a6271bd638ef1cb420c5, FAIL. Instalación PASS, Ubuntu24 imagen 20261129.29.1, UID 1001, kernel 7.0.0-1018-aws, apparmor_restrict_unprivileged_userns=1, unprivileged_userns_clone=1, max_user_namespaces=55554. unshare falla al escribir uid_map (Operation not permitted). Defecto del instrumento: bash -e termina antes de lanzamiento Chromium y journalctl. AppArmor hipótesis reforzada, no causa acreditada. Cupo de una ejecución consumido; no repetir sin autorización. Sin cambios de seguridad ni main.
 
+
+**Autorización de repetición C02.1 (2026-12-08):** dirección autoriza corregir el tratamiento de errores del instrumento y verificarlo previamente, con una única ejecución adicional de diez minutos, mismas restricciones, sin main ni cambios de seguridad.
+
 ## Punto de control histórico — 2026-12-07
 
 Registro no normativo: estados y siguientes pasos de entonces, sustituidos por el punto de control vigente.
