@@ -42,7 +42,7 @@ PT0 se completa mediante los cinco pasos aprobados en DEC-PT0-CLOUD-003 y Plan M
 |---|---|---|
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Siguiente: preparar y autorizar |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y verificado en Cloud. Pendiente de revisión |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
@@ -50,7 +50,7 @@ PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 
 
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
-Estado: ficha preparada, pendiente de autorización expresa. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
+Implementación autorizada y controles del paso 3 verificados en Codex Cloud. Actividad interna de PT0 y transversal a SP1–SP4. La revisión del candidato y la acreditación del paso 4 siguen pendientes.
 
 | Campo | Especificación |
 |---|---|
@@ -63,7 +63,7 @@ Estado: ficha preparada, pendiente de autorización expresa. Actividad interna d
 | Entregables | Workflow, configuración y pruebas, informe, commits y documentación |
 | Validación | npm ci, npm run validate, descubrimiento E2E y a11y, revisión estática YAML y seguridad; distinguir no ejecutado |
 | Aceptación | Candidato listo para revisión y acreditación separada en paso 4 |
-| Consolidación | Rama propuesta web/pt0-browser-auxiliary desde SHA exacto que se fijará al autorizar; commits y push solo si autorizados; no integrar todavía |
+| Consolidación | Rama autorizada `web/pt0-browser-auxiliary` desde `strategy/tgcv-web-master` en `061fb6f4c87e3b1ff68c74772f815d3b3a05127e`. Push limitado a la rama candidata tras verificar disparadores. Integración sujeta a otra autorización. |
 
 Procedimiento: (1) verificar repositorio, rama, SHA, instrucciones y autorización; (2) revisar código y pruebas existentes; (3) npm ci y controles de referencia; (4) implementar workflow conforme al contrato §7.7; (5) ajustar servidor Astro–Playwright, sandbox explícito Chromium y conservar nueve proyectos; (6) implementar A01–A08 conforme al Plan Maestro; (7) ejecutar validate, descubrimiento de suites, revisión estática y corregir dentro del alcance; (8) documentar resultados, limitaciones, limpieza y candidato, consolidar solo según autorización. No relajar protecciones, no instalar navegadores en Cloud como requisito, no activar Actions ni afirmar acreditación real. Detenerse ante necesidad fuera de alcance. La ejecución manual y cualquier integración en main requieren decisión separada.
 

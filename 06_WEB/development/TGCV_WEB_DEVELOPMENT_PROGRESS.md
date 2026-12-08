@@ -19,7 +19,7 @@ Evidencia comunicada por dirección: npm ci y validate PASS en Cloud, descarga d
 |---|---|
 | 1. Consolidación documental | Cerrado documentalmente |
 | 2. Configuración Cloud simplificada | Cerrado documentalmente |
-| 3. Implementación auxiliar por Codex | Siguiente: preparar y autorizar |
+| 3. Implementación auxiliar por Codex | Candidato implementado y controles técnicos PASS. Pendiente de revisión |
 | 4. Acreditación real de tres navegadores | Pendiente |
 | 5. Aceptación PT0 y preparación F1 | Pendiente |
 
@@ -27,7 +27,11 @@ Cierre documental del paso 1 (2026-12-08): 14/14 unidades revisadas, 13 modifica
 
 Cierre del paso 2 (2026-12-08): dirección confirma guardado del setup mínimo y habilidad de inicio de nueve apartados en la interfaz Cloud. Copias versionadas sincronizadas y releídas exactamente: cloud/setup.sh b0b834f867ec76a89c5d7d598be7612a1f9f946f; cloud/startup-skill.md bb6b95a88dda80437b841e1fe44c164f8461ad59. Se conserva entorno existente y política de red restringida; no se solicita nueva acreditación automática del setup. Confirmación de interfaz aportada por dirección, no inspección directa ni prueba de ejecución. Siguiente: preparar ficha y autorización expresa del paquete Codex del paso 3; no ejecutar todavía Actions, CI-004, main ni F1.
 
-Paso 3: ficha PT0-TRANS-03 preparada, pendiente de autorización. Arquitectura técnica objetivo y contrato de modalidades, custodia y suite A01–A08 integrados en Plan Maestro (75a1f2e2, 589f0673). Ficha y procedimiento en Work Packages. Siguiente: fijar SHA de base y aprobar alcance, rama y permisos de consolidación antes de encargar tarea Codex. No ejecutar Actions todavía.
+Paso 3. PT0-TRANS-03 autorizado desde `strategy/tgcv-web-master` en `061fb6f4c87e3b1ff68c74772f815d3b3a05127e`. Rama candidata `web/pt0-browser-auxiliary`, implementación `ee7e0bc3473c3ef2405cb0e484b0762cd85c1f46`. El commit documental de esta entrada acompaña al candidato. Los pasos 4 y 5 requieren autorizaciones propias.
+
+Control técnico PASS en Codex Cloud, Debian 13 x86_64, Git 2.56.1, Node 24.22.3 y npm 11.19.1. Instalación desde lockfile sin cambios, Astro 7.4.14, Playwright 1.65.2, axe 4.14.1, Vitest 5.1.2 y TypeScript 6.0.3. `validate` PASS con 8 pruebas unitarias, sin descubrimiento de suites Playwright por Vitest. Descubrimiento PASS con 369 casos E2E y 54 a11y en nueve proyectos. A04 aplica a las seis combinaciones de tableta y móvil. YAML, referencias, permisos, modalidades y tratamiento de fallos revisados estáticamente con actionlint 1.7.7 y comprobaciones de Bash y Git. Ciclo de servidor PASS mediante HTTP, sin lanzar navegadores.
+
+Acreditación real BLOCKED hasta autorización del paso 4. Antes de ejecutar, fijar referencias del workflow y del candidato, confirmar mecanismo de lanzamiento, autorizar la custodia y seleccionar `full`. No hay Run ID ni evidencias de navegador para esta intervención.
 
 ## Punto de control histórico — 2026-12-07
 
@@ -183,6 +187,8 @@ Este bloque orienta la continuidad; no sustituye las actas históricas ni los do
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 ## Anexo A. Registro cronológico y antecedentes de ejecución
+
+**2026-12-08 · PT0-TRANS-03.** Se implementó el candidato y se verificaron los controles del paso 3. Astro 7.4.14 desacoplaba el preview al detectar un agente. Se detuvo el proceso de prueba y se corrigió el comando con `--ignore-lock`. Después, Playwright obtuvo HTTP 200 para Home y liberó el puerto 4322. También se verificaron el rechazo de reutilización y el fallo inmediato de Astro con el puerto ocupado. `npm ci` se completó al redirigir la caché npm a una ruta escribible. Véase el punto de control vigente para referencias, resultados y condiciones del paso 4.
 
 ### Antecedente de consolidación documental registrado el 2026-12-07
 
