@@ -200,6 +200,17 @@ jobs:
           const schema=['workflow_sha','workflow_ref','run_id','run_attempt','request_id','candidate_branch','candidate_sha','mode','runner','versions','installations','browsers','synthetic_server','controls','counts','integrity_details','diagnostics','timings','step_outcomes','custody'];
           const reasons={"G01":"External activation and interference verification required","G02":"Request and candidate baseline; human authorization checked separately","G03":"Strict installation and version checks","G04":"Per-engine installation","G05":"Chromium launch and sandbox diagnostic","G06":"Firefox and WebKit launch and close","G07":"Synthetic HTTP, DOM, JavaScript and capture","G08":"Deliberate accessibility violation","G09":"Candidate integrity and runner hygiene","G10":"Artifact upload and custody require external verification"};
           const allowedDiagnostics=["candidate_integrity_changed","persistent_processes","new_zombies","ports_changed","integrity_snapshot_unavailable","synthetic_server_report_unavailable","g01_admission_unconfirmed","g02_request_unconfirmed","runner_validation_failed","node_setup_failed","candidate_setup_failed","dependency_inventory_incomplete","dependency_provision_incomplete","browser_installation_incomplete","browser_preflight_incomplete","server_start_or_runtime_failed","server_cleanup_failed","primary_evidence_unavailable","runner_userns_enabled","runner_userns_disabled","runner_userns_unknown","runner_apparmor_userns_enabled","runner_apparmor_userns_disabled","runner_apparmor_userns_unknown","apparmor_prepare_pass","apparmor_prepare_fail","apparmor_prepare_blocked","apparmor_cleanup_pass","apparmor_cleanup_fail","apparmor_cleanup_blocked"];
+          const semantic=r=>{
+            const c=r.controls,b=r.browsers,t=r.step_outcomes,d=r.integrity_details;
+            const combine=v=>v.includes('FAIL')?'FAIL':v.every(x=>x==='PASS')?'PASS':'BLOCKED';
+            if(r.diagnostics.includes('primary_evidence_unavailable'))return controlsExpected.every(k=>c[k].status==='BLOCKED'&&c[k].reason==='Primary evidence unavailable');
+            const marker=n=>{const a=['PASS','FAIL','BLOCKED'].filter(v=>r.diagnostics.includes('apparmor_'+n+'_'+v.toLowerCase()));return a.length===1?a[0]:null;};
+            const prep=marker('prepare'),clean=marker('cleanup');
+            if(!prep||!clean)return false;
+            const integrity=Object.keys(d).length===5?(d.gitClean&&!d.persistentRelevantProcesses&&!d.newZombies&&!d.portsChanged?'PASS':'FAIL'):'BLOCKED';
+            const expected={G03:combine([t.runner_info,t.node_setup,t.setup]),G04:combine([t.install_browsers,...Object.values(r.installations)]),G05:combine([prep,b.chromium.launch,b.chromium.sandbox,b.chromium.close]),G06:combine(['firefox','webkit'].flatMap(n=>[b[n].launch,b[n].close])),G07:combine([r.synthetic_server.status,...browsersExpected.flatMap(n=>[b[n].dom,b[n].capture])]),G08:combine(browsersExpected.map(n=>b[n].axe)),G09:combine([integrity,clean])};
+            return c.G01.status!=='PASS'&&c.G10.status==='BLOCKED'&&(c.G02.status!=='PASS'||(t.admission==='PASS'&&t.baseline==='PASS'&&r.candidate_sha!==null&&r.request_id!==null))&&Object.entries(expected).every(([k,v])=>c[k].status===v);
+          };
           const record=r=>keys(r,schema)&&
           nullable(r.workflow_sha,sha)&&r.workflow_ref==='web/pt0-validation'&&nullable(r.run_id,v=>string(v)&&/^\d+$/.test(v))&&nullable(r.run_attempt,v=>string(v)&&/^\d+$/.test(v))&&
           nullable(r.request_id,v=>v==='PT0-WEB-CI-004')&&r.candidate_branch==='strategy/tgcv-web-master'&&nullable(r.candidate_sha,sha)&&r.mode==='preflight'&&r.runner==='ubuntu-24.04'&&
@@ -216,7 +227,7 @@ jobs:
           keys(r.timings,['started_at_utc','setup_seconds','browser_install_seconds'])&&nullable(r.timings.started_at_utc,v=>string(v)&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(v))&&nullable(r.timings.setup_seconds,duration)&&
           obj(r.timings.browser_install_seconds)&&Object.keys(r.timings.browser_install_seconds).every(k=>browsersExpected.includes(k)&&nullable(r.timings.browser_install_seconds[k],duration))&&
           keys(r.step_outcomes,stepExpected)&&stepExpected.every(k=>status(r.step_outcomes[k]))&&
-          keys(r.custody,['retention_days','public_files','synthetic_captures'])&&r.custody.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(['summary.json'])&&r.custody.synthetic_captures==='not transferred pending explicit authorization';
+          keys(r.custody,['retention_days','public_files','synthetic_captures'])&&r.custody.retention_days===30&&JSON.stringify(r.custody.public_files)===JSON.stringify(['summary.json'])&&r.custody.synthetic_captures==='not transferred pending explicit authorization'&&semantic(r);
           if(!record(r))process.exit(1);
           VALIDATE_AGGREGATE
           }
