@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.13
+**Version:** 0.14
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.6 DESIGN OWNER-APPROVED; 5.7 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.7 DESIGN OWNER-APPROVED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -81,4 +81,4 @@ Teaching blocks: possibilities to planning; planning to realisation; realisation
 
 Proposed bilingual illustration: three panels of the same stipulated deterministic graph, A→B→D→F and A→C→E→F, fixed conditions and three-transition horizon. First both admissible paths; second upper intended path dashed and highlighted; third lower observed path highlighted, explicitly assuming complete accurate records in this illustration only. Muted edges are model alternatives, not inferred from observation. Same represented target F does not imply equivalent trajectories. Final SVG, captions, alt text and registration pending approval.
 
-Sources: Core §4; reachability/trajectory sufficiency gate; bounded TGCV selection-policy comparison with equal represented S,C,Tacc but different realised trajectories, not general predictive or causal support. Reuse trajectory and reachability glossary entries. No new glossary entry or external source proposed; public manuscript must avoid internal experiment acronyms. No manuscript drafting or publication authorised. Owner review pending.
+Sources: Core §4; reachability/trajectory sufficiency gate; bounded TGCV selection-policy comparison with equal represented S,C,Tacc but different realised trajectories, not general predictive or causal support. Reuse trajectory and reachability glossary entries. No new glossary entry or external source proposed; public manuscript must avoid internal experiment acronyms. No manuscript drafting or publication authorised. Owner approved section 5.7 didactic design, continuity example and comparative illustration on 2026-12-08. No additional glossary entry required. Final bilingual SVG, captions, alt text and registration remain pending. No manuscript or publication approval.
