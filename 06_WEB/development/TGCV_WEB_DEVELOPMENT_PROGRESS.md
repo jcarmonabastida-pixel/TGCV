@@ -27,6 +27,8 @@ Cierre documental del paso 1 (2026-12-08): 14/14 unidades revisadas, 13 modifica
 
 Cierre del paso 2 (2026-12-08): dirección confirma guardado del setup mínimo y habilidad de inicio de nueve apartados en la interfaz Cloud. Copias versionadas sincronizadas y releídas exactamente: cloud/setup.sh b0b834f867ec76a89c5d7d598be7612a1f9f946f; cloud/startup-skill.md bb6b95a88dda80437b841e1fe44c164f8461ad59. Se conserva entorno existente y política de red restringida; no se solicita nueva acreditación automática del setup. Confirmación de interfaz aportada por dirección, no inspección directa ni prueba de ejecución. Siguiente: preparar ficha y autorización expresa del paquete Codex del paso 3; no ejecutar todavía Actions, CI-004, main ni F1.
 
+Paso 3: ficha PT0-TRANS-03 preparada, pendiente de autorización. Arquitectura técnica objetivo y contrato de modalidades, custodia y suite A01–A08 integrados en Plan Maestro (75a1f2e2, 589f0673). Ficha y procedimiento en Work Packages. Siguiente: fijar SHA de base y aprobar alcance, rama y permisos de consolidación antes de encargar tarea Codex. No ejecutar Actions todavía.
+
 ## Punto de control histórico — 2026-12-07
 
 Registro no normativo: estados y siguientes pasos de entonces, sustituidos por el punto de control vigente.
