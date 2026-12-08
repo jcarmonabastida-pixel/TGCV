@@ -16,6 +16,7 @@ Arquitectura híbrida aprobada el 2026-12-08; transición §7.7.1 pendiente de c
   - [7.1 Arquitectura operativa híbrida Cloud-first](#71-arquitectura-operativa-híbrida-cloud-first)
   - [7.4 Modelo operativo integrado](#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo)
   - [7.7 Workflow auxiliar de pruebas de navegador](#77-workflow-auxiliar-de-pruebas-de-navegador)
+    - [Arquitectura técnica objetivo del workflow auxiliar](#arquitectura-técnica-objetivo-del-workflow-auxiliar)
     - [7.7.1 Transición PT0](#771-transición-pt0)
 - [8. Hoja de ruta y dependencias](#8-hoja-de-ruta-y-dependencias)
 - [9. Arquitectura documental](#9-arquitectura-documental)
@@ -461,6 +462,32 @@ Un único workflow estándar reutilizable para SP1–SP4. Codex Cloud ejecuta np
 Secuencia mínima: checkout del candidato, configuración Node/npm conforme a la línea base, npm ci, instalación oficial Playwright con dependencias, ejecución de npm run test:e2e y npm run test:a11y según alcance, conservación de informes estándar. Mantener sandbox de Chromium explícitamente habilitado y protecciones de los demás motores; no eludir restricciones globales. La matriz objetivo conserva tres motores y tres dimensiones. No declarar PASS de suites ausentes, no ejecutadas o bloqueadas. Registrar rama, SHA, Run ID, resultados y enlaces a evidencias; proteger información restringida y aplicar retención mínima compatible con la revisión. El lanzamiento manual es el objetivo operativo; si requiere integración en main, solicitar autorización separada. No activar CI-004.
 
 No se requieren inventarios, supervisores, colectores personalizados, esquemas JSON ni controles G01–G10. PC01–PC03 se conservan como antecedentes, PC04 queda cancelado y CI-004 descartado. La rama web/pt0-validation se conserva como histórico sin integrar su infraestructura compleja.
+
+#### Arquitectura técnica objetivo del workflow auxiliar
+
+```mermaid
+flowchart TD
+ C["Codex Cloud · ingeniería principal<br/>Análisis, implementación y diseño de pruebas<br/>Astro Check, ESLint, Prettier, Vitest y build"]
+ G["GitHub · candidato autorizado<br/>Rama y SHA exactos"]
+ P["GitHub Actions · preparación reproducible<br/>Checkout, Node/npm, npm ci<br/>Instalación oficial Playwright con dependencias"]
+ B["Matriz Playwright · 3 motores × 3 dimensiones"]
+ CH["Chromium · sandbox explícito<br/>Escritorio / tablet / móvil"]
+ FF["Firefox · protecciones vigentes<br/>Escritorio / tablet / móvil"]
+ WK["WebKit · protecciones vigentes<br/>Escritorio / tablet / móvil"]
+ T["E2E, responsive, DOM, axe-core y capturas"]
+ I["Informes estándar Playwright<br/>Resultados y evidencias autorizadas"]
+ D["Codex Cloud · diagnóstico y corrección"]
+ C --> G --> P --> B
+ B --> CH & FF & WK
+ CH & FF & WK --> T --> I --> D
+ D -->|Corrección dentro del paquete| C
+ classDef primary fill:#176B78,color:#fff,stroke:#176B78
+ classDef auxiliary fill:#9C542F,color:#fff,stroke:#9C542F
+ class C,D primary
+ class P,B,CH,FF,WK,T,I auxiliary
+```
+
+La matriz conserva escritorio 1440 × 900, tablet 768 × 1024 y móvil 390 × 844. Reutilizar la configuración y las pruebas de producto existentes, ajustar la integración Astro–Playwright y añadir la suite básica axe. La preparación de Actions no duplica ordinariamente los controles de calidad de Cloud; la compilación necesaria para servir la aplicación de prueba sí forma parte de su preparación. Los informes estándar alimentan el diagnóstico de Codex; cada nueva ejecución requiere autorización aplicable. La implementación del candidato y la acreditación efectiva de navegadores son hitos distintos. El esquema representa la arquitectura objetivo, no una ejecución ya acreditada.
 
 #### 7.7.1 Transición PT0
 
