@@ -804,3 +804,30 @@ terms:
     related_terms: [TV-TERM-021, TV-TERM-022, TV-TERM-025]
     status: draft
     notes: "Author-approved bilingual definition; publication remains pending."
+
+  - term_id: TV-TERM-027
+    concept: path_dependence
+    preferred:
+      es: "dependencia de la trayectoria"
+      en: "path dependence"
+    definition:
+      es: "Propiedad por la cual acontecimientos o secuencias anteriores condicionan las posibilidades posteriores mediante efectos persistentes sobre los estados o las condiciones relevantes del sistema."
+      en: "The property whereby prior events or sequences condition subsequent possibilities through persistent effects on relevant system states or conditions."
+    accepted_synonyms:
+      es: []
+      en: []
+      review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No equivale a mera sucesión temporal, bloqueo permanente ni irreversibilidad."
+      en:
+        - "Not equivalent to mere temporal order, permanent lock-in or irreversibility."
+    first_use_guidance:
+      es: "Introducir en el capítulo 5, §5.3, y enlazar la definición canónica."
+      en: "Introduce in Chapter 5, §5.3, and link the canonical definition."
+    source_and_review:
+      source: "Chapter 5 section 5.3 design; owner approval 2026-12-08"
+      review_status: author_approved
+    related_terms: [TV-TERM-021, TV-TERM-025, TV-TERM-026]
+    status: draft
+    notes: "Author-approved bilingual analytical definition; no new Core primitive; publication pending."
