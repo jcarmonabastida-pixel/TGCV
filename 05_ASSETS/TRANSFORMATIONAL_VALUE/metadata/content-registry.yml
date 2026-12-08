@@ -185,6 +185,136 @@ content:
       en: assets/diagrams/TV-DIA-002/source/system-relationships-water-network.en.mmd
     status: draft
 
+  - content_id: TV-DIA-003
+    content_type: diagram
+    title:
+      es: "Secuencias admisibles y alcanzabilidad"
+      en: "Admissible sequences and reachability"
+    sources:
+      es: assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.es.svg
+      en: assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.2; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-004
+    content_type: diagram
+    title:
+      es: "Más alternativas, mismos estados alcanzables"
+      en: "More alternatives, same reachable states"
+    sources:
+      es: assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.es.svg
+      en: assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.2; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-005
+    content_type: diagram
+    title:
+      es: "Ramificación y convergencia"
+      en: "Branching and convergence"
+    sources:
+      es: assets/diagrams/TV-DIA-005/source/branching-convergence.es.svg
+      en: assets/diagrams/TV-DIA-005/source/branching-convergence.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.3; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-006
+    content_type: diagram
+    title:
+      es: "Dependencia de la trayectoria"
+      en: "Path dependence"
+    sources:
+      es: assets/diagrams/TV-DIA-006/source/path-dependence.es.svg
+      en: assets/diagrams/TV-DIA-006/source/path-dependence.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.3; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-007
+    content_type: diagram
+    title:
+      es: "Secuencias y ventanas temporales"
+      en: "Sequences and time windows"
+    sources:
+      es: assets/diagrams/TV-DIA-007/source/sequences-time-windows.es.svg
+      en: assets/diagrams/TV-DIA-007/source/sequences-time-windows.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.4; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-008
+    content_type: diagram
+    title:
+      es: "Interrupción, sustitución y pérdida de alcanzabilidad"
+      en: "Disruption, substitution and loss of reachability"
+    sources:
+      es: assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.es.svg
+      en: assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.5; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-009
+    content_type: diagram
+    title:
+      es: "Reconfiguración del espacio accesible"
+      en: "Reconfiguration of the accessible space"
+    sources:
+      es: assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.es.svg
+      en: assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.6; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-010
+    content_type: diagram
+    title:
+      es: "Trayectorias admisibles, previstas y observadas"
+      en: "Admissible, intended and observed trajectories"
+    sources:
+      es: assets/diagrams/TV-DIA-010/source/trajectory-perspectives.es.svg
+      en: assets/diagrams/TV-DIA-010/source/trajectory-perspectives.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.7; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-011
+    content_type: diagram
+    title:
+      es: "Límites de la inferencia a partir de observaciones"
+      en: "Limits of inference from observations"
+    sources:
+      es: assets/diagrams/TV-DIA-011/source/observational-inference-limits.es.svg
+      en: assets/diagrams/TV-DIA-011/source/observational-inference-limits.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: 5.8; owner-approved concept, files not yet created.
+
+  - content_id: TV-DIA-012
+    content_type: diagram
+    title:
+      es: "Secuencias alternativas de inspección"
+      en: "Alternative inspection sequences"
+    sources:
+      es: assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.es.svg
+      en: assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.en.svg
+    status: planned
+    related:
+      - TV-CH-05
+    # Planned placement: application exercise; owner-approved concept, files not yet created.
+
   - content_id: TV-LR-001
     content_type: learning_resource
     title:
