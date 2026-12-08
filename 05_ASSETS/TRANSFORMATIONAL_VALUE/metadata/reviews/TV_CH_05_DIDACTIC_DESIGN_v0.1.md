@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.5
+**Version:** 0.6
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.2 DESIGN OWNER-APPROVED; 5.3 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.3 DESIGN OWNER-APPROVED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -37,6 +37,6 @@ Proposed teaching blocks: branching and convergence; path dependence; reversibil
 
 Illustration proposals: (1) diamond A→B/C→D, convergence under declared representation; (2) A→B→D1 and A→C→D2 with different accessible sets, explicitly identify persistent mechanism in caption; (3) A→B→A return relative to selected variables, not full state restoration. Prefer first two as reusable bilingual SVGs; third is optional if prose suffices. Distinguish from 5.2 figures; no arrows as causal proof. Final assets pending.
 
-Terminology proposal: consider path dependence / dependencia de la trayectoria for glossary, as a cross-chapter concept; proposed definition: property whereby prior events or sequences condition subsequent possibilities through persistent effects on relevant system states or conditions. Not a new Core primitive or universal law. Branching, convergence and reversibility explained locally, no new canonical entries proposed for those. Owner approval required before registry changes.
+Terminology proposal: consider path dependence / dependencia de la trayectoria for glossary, as a cross-chapter concept; proposed definition: property whereby prior events or sequences condition subsequent possibilities through persistent effects on relevant system states or conditions. Not a new Core primitive or universal law. Branching, convergence and reversibility explained locally, no new canonical entries proposed for those. Owner approved on 2026-12-08; registered as TV-TERM-027 in both languages and central registers.
 
-Sources: Core §4; reachability gate; Arthur (1989) TV-REF-018 and Pierson (2000) TV-REF-019 for mechanism-specific historical dependence, not universal claims; direct passage verification remains a drafting gate. No manuscript drafting or publication authorised. Owner review pending.
+Sources: Core §4; reachability gate; Arthur (1989) TV-REF-018 and Pierson (2000) TV-REF-019 for mechanism-specific historical dependence, not universal claims; direct passage verification remains a drafting gate. No manuscript drafting or publication authorised. Owner approved section 5.3 design, glossary definition and illustration approach on 2026-12-08. First two illustrations approved in concept; third optional. Final assets and direct source passage checks remain pending. No manuscript or publication approval.
