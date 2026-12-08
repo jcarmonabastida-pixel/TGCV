@@ -396,8 +396,8 @@ flowchart TD
     K["GitHub · consolidación autorizada"]
     D --> G
     G --> X
-    X -->|Candidato autorizado| A
-    X --> E
+    X -->|Candidato autorizado y navegador aplicable| A
+    X -->|Controles técnicos y resultados| E
     A --> E
     E -->|Defectos dentro del alcance| X
     E -->|Controles satisfechos| R
@@ -435,7 +435,7 @@ Priorizar Playground, demostrador integrado y pruebas web automatizables. Medir 
 
 La dirección interviene en decisiones, autorizaciones y aceptación de resultados, no en la ejecución de comandos intermedios. Supervisar por hitos, no por comandos. No presumir contexto compartido entre agentes: persistir ficha, decisiones, resultados y referencias. Las correcciones permanecen dentro del paquete autorizado; cualquier ampliación requiere nueva autorización. Las autorizaciones de implementación, commit/push/integración y publicación son independientes. La aceptación de un paquete no autoriza automáticamente el siguiente ni la publicación.
 
-Este ciclo es normativo como arquitectura objetivo bajo DEC-PT0-CLOUD-001; su operatividad efectiva sigue pendiente de validación en PT0. No constituye autorización de Fase 1.
+Este ciclo es normativo como arquitectura objetivo bajo DEC-PT0-CLOUD-003; su operatividad efectiva sigue pendiente de validación en PT0. No constituye autorización de Fase 1.
 
 Repositorio público verificado mediante metadatos GitHub: cualquier push puede exponer contenido. Mantener visibilidad existente; entorno Solo yo, red pública general deshabilitada, dominios de paquetes habilitados únicamente según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. No equiparar instrucciones con controles efectivos. Sustituir perfiles CLI por capacidades remotas verificadas: auditoría de solo lectura y desarrollo limitado al paquete, aislamiento, mínimo privilegio, credenciales gestionadas sin exposición, operaciones Git supervisadas. No ampliar permisos automáticamente. Preview HTTP privada pendiente de verificar antes de uso. Material restringido requiere destino remoto autorizado separado; no crear repositorio ni cambiar visibilidad sin aprobación.
 
