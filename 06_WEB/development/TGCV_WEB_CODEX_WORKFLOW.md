@@ -44,6 +44,8 @@ PT0-TRANS-04-C01 conserva el contrato de despacho validado por el run 4809047229
 
 Para C02.4, la versión permanente actualmente en main no incluye las etapas de preparación y retirada del perfil. Hace falta una actualización selectiva del YAML con autorización separada y revisión de disparadores. El workflow obtiene el auxiliar de la ruta `.github/scripts/tgcv-chromium-sandbox.sh` en el checkout candidato verificado. Mantener el workflow diagnóstico de C02.1 fuera de la actualización. Registrar la identidad del ejecutable, la carga y retirada, los resultados y ambos SHA de workflow y candidato.
 
+Para C03.4, publicar y releer primero el candidato sin disparos. El commit posterior incorpora exclusivamente el workflow de validación focalizada y comprueba su padre autorizado y la incorporación exacta. Consultar el Run ID y el job, preservar logs con retención de siete días y registrar PASS, FAIL o BLOCKED. La actualización documental posterior no debe tocar la ruta que activa el workflow.
+
 ## 2. Instrucciones y fuentes
 
 | Nivel | Persistencia | Función |

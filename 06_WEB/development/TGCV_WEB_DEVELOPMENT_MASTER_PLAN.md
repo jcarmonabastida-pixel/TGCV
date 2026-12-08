@@ -536,6 +536,8 @@ El primer despacho se ejecutó desde el workflow de main y falló en navegador. 
 
 C02 propone para el runner efímero de Ubuntu 24.04 un perfil AppArmor temporal asociado solo al Chrome Headless Shell fijado. Conserva el sandbox de Chromium y la ejecución ordinaria. La protección de ruta, la preparación fail-closed y la retirada verificable se especifican en Technical Baseline. Su incorporación en la rama candidata acredita diseño e implementación. C02.4 requiere evidencia real y autorización separada.
 
+C03.4 verifica exclusivamente la selección segura de staging y el sandbox real de Chromium, con un único disparo excepcional en la rama candidata. El workflow permanente conserva su despacho manual y la matriz. Los resultados focalizados no acreditan el conjunto E2E ni la suite de accesibilidad.
+
 #### 7.7.1 Transición PT0
 
 1. Consolidar maestros e instrucciones permanentes, con verificación remota.

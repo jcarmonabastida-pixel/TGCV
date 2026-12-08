@@ -41,6 +41,8 @@ Para acreditar C01 con una segunda ejecución autorizada, comprobar el lanzamien
 
 C02.4 requiere comprobar en el runner autorizado la versión, revisión, SHA-256, propiedad y permisos efectivos de la ruta, transición al perfil específico, sandbox Chromium efectivo y navegación como usuario no root. Verificar también ausencia del perfil y staging al terminar, preservación de Firefox, WebKit y A04, y las nueve combinaciones e informes aplicables. La simulación local de fallos de C02.3 documenta la lógica y no acredita la aplicación de la política en el kernel.
 
+C03.4 requiere metadatos de rutas reales, instalación e integridad, perfil AppArmor observado en el proceso Chromium, navegación y DOM mínimos, y verificación del espacio PID anidado y filtros seccomp adicionales en los renderers. Confirmar retirada del perfil y del directorio y conservar evidencias por siete días. Éxito en C03.4 no equivale a aprobación de full.
+
 ## 2. Dimensiones de validación
 
 | Dimensión | Verificación |

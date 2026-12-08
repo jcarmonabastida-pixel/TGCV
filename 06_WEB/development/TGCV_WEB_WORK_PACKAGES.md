@@ -79,6 +79,10 @@ Resultado C01. A04 corregida y controles técnicos PASS. Compatibilidad real de 
 
 C02.1 identificó la causa mediante el run 48125888015 y las auditorías 129–130. C02.2 implementa el perfil temporal de ruta exacta y la instalación protegida del browser fijado. C02.3 verifica estática, integridad, errores, señales gestionadas e idempotencia con pruebas controladas. Referencias y resultados en Development Progress. C02.4 queda pendiente de autorización expresa y de fijar workflow y SHA candidatos. Mantener sin cambios el disparador del diagnóstico C02.1, main, 4B y F1 durante C02.2–C02.3.
 
+### PT0-TRANS-04-C03.1–C03.4 — Selección segura de staging y validación focalizada
+
+Autorización en `fca8dd3b6827baa46a3fe4b9a17a2c497cf2bb5b`. Publicar primero código y documentación revisados en `web/pt0-browser-auxiliary`. Tras su relectura, incorporar solo el workflow focalizado con rama, ruta, padre Git e intento limitados. Una ejecución de diez minutos en Ubuntu 24.04, sin full ni reintentos. Guardar evidencia siete días. C03.5, 4B, F1 e integración en main requieren decisión separada.
+
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
 Estado: implementado y publicado en rama candidata; revisión estática APTO para preparar paso 4, no acreditación real.
