@@ -151,8 +151,8 @@ content:
       - TV-REF-017
       - TV-REF-018
       - TV-REF-019
-    # Planned paths and candidate citation/link sets; reconcile against actual manuscripts.
-    # Owner-approved design; drafting not authorised. Ten bilingual figures pending registration.
+    # Manuscripts created; glossary and reference sets remain chapter-level planned coverage, not actual citations.
+    # Owner-authorised drafting; opening and 5.1 paired drafts awaiting review. TV-DIA-003–012 registered as planned.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
