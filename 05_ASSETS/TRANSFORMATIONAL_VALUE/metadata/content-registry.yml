@@ -258,10 +258,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.es.svg
       en: assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.en.svg
-    status: planned
+    status: draft
     related:
       - TV-CH-05
-    # Planned placement: 5.5; owner-approved concept, files not yet created.
+    # Planned placement: 5.5; paired SVG sources created; visual review pending.
 
   - content_id: TV-DIA-009
     content_type: diagram
