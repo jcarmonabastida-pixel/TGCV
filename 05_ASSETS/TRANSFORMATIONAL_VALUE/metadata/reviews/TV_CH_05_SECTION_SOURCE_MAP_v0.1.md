@@ -1,7 +1,7 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.8
+**Version:** 0.9
 **Date:** 2026-12-07
 **Status:** EXTERNAL SOURCE SELECTION RECORDED — FINAL PROVENANCE AND EDITORIAL GATE PENDING
 **Branch:** strategy/transformational-value-learning
@@ -62,3 +62,7 @@ All five originals retrieved together and inspected: LaValle https://lavalle.pl/
 ## Direct passage verification — 2026-12-08
 
 Direct retrieval successfully returned inspectable original text for LaValle §2.1.1, equations 2.1–2.2 and Formulation 2.1 (https://lavalle.pl/planning/node37.html); Arthur (1989), printed pp.116–117 (https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf), adoption, learning and reinforcement; Pierson (2000), printed pp.251–252 (https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf), increasing returns and distinction between broad and narrow path dependence. These checks substantiate the bounded planned uses in 5.2–5.3. Earlier direct retrieval claims lacked independently inspectable evidence in the available record; this verification supersedes those claims for these three sources only. Meadows and Fox & Long direct passage provenance remains to be confirmed before affected new citations. No general TGCV validation follows from these sources.
+
+## Confirmed original-text retrieval — 2026-12-08
+
+Actual returned text inspected: Arthur, https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf, PDF pages 2–3 (printed 116–117), adoption experience, reinforcement, historical events and contrasting return regimes; Pierson, https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf, PDF pages 2–3 (printed 251–252), increasing returns and broad versus narrow path dependence; LaValle, https://lavalle.pl/planning/node37.html, section 2.1.1, equations 2.1–2.2, formulation 2.1 and directed graph representation. These are now substantiated direct checks, superseding earlier unsubstantiated retrieval assertions for these three sources. Arthur and Pierson support mechanism-specific discussion, not the canonical TGCV definition as an externally validated universal law. Meadows and Fox & Long still require substantiated checks before new citations.
