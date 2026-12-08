@@ -59,7 +59,7 @@ if(out==='baseline'){
   else if(syntheticServerStatus==='BLOCKED') diagnostics.push('synthetic_server_report_unavailable');
   const browsers=Object.fromEntries(engines.map(name=>{
     const v=raw[name]??{};
-    return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE',reason:['launch_failed','session_failed','installation_unconfirmed','chromium_apparmor','chromium_sandbox_restriction','chromium_permission_denied','chromium_executable_missing','chromium_library_missing','chromium_launch_timeout','chromium_launch_unknown','axe_fixture_invalid','axe_violation_missing','axe_execution_failed'].includes(v.reason)?v.reason:null}];
+    return [name,{version:typeof v.version==='string'&&/^[0-9.]{1,40}$/.test(v.version)?v.version:null,...Object.fromEntries(['launch','dom','capture','axe','close'].map(k=>[k,status(v[k])])),sandbox:name==='chromium'?status(v.sandbox):'NOT_APPLICABLE',reason:['launch_failed','session_failed','installation_unconfirmed','chromium_apparmor','chromium_sandbox_restriction','chromium_permission_denied','chromium_executable_missing','chromium_library_missing','chromium_launch_timeout','chromium_launch_unknown','axe_fixture_invalid','axe_violation_missing','axe_control_false_positive','axe_execution_failed'].includes(v.reason)?v.reason:null}];
   }));
   const installations=Object.fromEntries(engines.map(n=>[n,'BLOCKED']));
   try {
