@@ -42,7 +42,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 |---|---|---|
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Autorizado y lanzado según dirección |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado estáticamente; pendiente acreditación de navegador |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
 | 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Pendiente de diseño y autorización operativa |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
@@ -53,9 +53,13 @@ PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 
 
 Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: evaluación de mecanismos soportados, ficha ejecutable con límites y permisos, implementación mínima, prueba controlada FAIL→diagnóstico→corrección→nuevo SHA→revalidación→PASS, prueba de parada y escalado, documentación y referencias verificables. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
 
+### Revisión del candidato PT0-TRANS-03
+
+Revisión independiente de candidato PT0-TRANS-03 (2026-12-08): GitHub confirma base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e; implementación ee7e0bc3473c3ef2405cb0e484b0762cd85c1f46; punta 8a61100e015a61f27fe0d53390c95846ef269825; 2 commits, 13 archivos afectados, cero ejecuciones push asociadas al SHA final. Revisados directamente workflow, Playwright, Astro y suite axe; el contrato de matriz 3×3, sandbox Chromium, modalidades, custodia 7 días y control positivo se encuentran implementados. Los PASS de npm ci, validate, 369 E2E y 54 a11y descubiertos, actionlint, servidor y limpieza proceden del informe de Codex, no de nueva ejecución independiente. La ejecución real de navegadores permanece pendiente. El workflow no figura en Actions de main (404); la rama candidata diverge de strategy/tgcv-web-master (2 ahead, 9 behind), por lo que su documentación no debe fusionarse sin reconciliar las decisiones posteriores, en especial PT0-TRANS-04B. Dictamen: candidato apto para preparar paso 4, condicionado a integración selectiva del workflow en main y autorización expresa, verificación de referencia, seguridad y ejecución. Sin tocar main, ejecutar Actions, publicar o cerrar PT0.
+
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
-Estado: autorizado y lanzado en Codex Cloud según dirección; informe pendiente.
+Estado: implementado y publicado en rama candidata; revisión estática APTO para preparar paso 4, no acreditación real.
 
 Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Dirección comunica lanzamiento con prompt completo antes de formalizar autorización; ejecución en curso según su comunicación, no verificada directamente. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
 
