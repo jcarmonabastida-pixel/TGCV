@@ -61,7 +61,7 @@ Integración selectiva autorizada por dirección (2026-12-08): workflow permanen
 
 ### PT0-TRANS-04-C01 — Corrección focalizada de primera validación
 
-- Fase: PT0, paso 4, SP1–SP4. Estado: preparado, pendiente de autorización expresa.
+- Fase: PT0, paso 4, SP1–SP4. Estado: autorizado expresamente por dirección el 2026-12-08 conforme a ficha, prompt, SHA, rama, alcance y restricciones; pendiente de lanzamiento en Codex Cloud.
 - Base y rama: 8a61100e015a61f27fe0d53390c95846ef269825, web/pt0-browser-auxiliary; punta remota verificada idéntica.
 - Objetivo: resolver bloqueo de sandbox Chromium y defecto de localizador A04 del run 48090472291, job 147562429806.
 - Fuentes: AGENTS, Plan Maestro §7.7 vigente en strategy/tgcv-web-master, Development Progress, Acceptance Criteria, logs y artefactos E2E 16180924888 y a11y 16181683163 (caducidad 2026-12-15).
