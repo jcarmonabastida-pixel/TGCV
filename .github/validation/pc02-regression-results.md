@@ -12,3 +12,7 @@ node .github/validation/pc02-instrument-regression.mjs
 node .github/validation/pc02-regression.mjs
 ```
 These standalone files were persisted and reread; standalone Node execution and real browser/axe execution have not been performed. The instrument mock substitutes selector matching, not a DOM test. CI-004 remains separately authorized. No product or dependency changes.
+
+## Final verification
+
+Four JavaScript bodies parsed successfully in V8 after adapting imports and import.meta.url. Both persisted regression harness bodies were retrieved and executed with mocked filesystem, URL and assertion interfaces: instrument 5/5 PASS; aggregate 27/27 PASS. Initial mock URL adapter failed; corrected adapter and reran both successfully without changing repository harnesses. Native Node execution and real browser/axe validation remain pending. Implementation closure is limited to static and simulated regression scope; PT0 acceptance and CI-004 authorization remain separate.
