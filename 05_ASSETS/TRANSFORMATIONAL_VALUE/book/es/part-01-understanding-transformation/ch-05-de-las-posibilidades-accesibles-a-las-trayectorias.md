@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-08
 updated: 2026-12-08
 authors: []
@@ -23,6 +23,7 @@ concepts:
 prerequisites:
   - TV-CH-04
 related:
+  - TV-TERM-009
   - TV-CH-06
   - TV-TERM-025
   - TV-TERM-026
@@ -272,6 +273,46 @@ Restablecer un servicio o incorporar un recurso puede recuperar una posibilidad 
 La recuperación de una posibilidad tampoco demuestra por sí sola que se haya mejorado el resultado o construido valor.
 
 En el siguiente apartado examinaremos cómo las propias transformaciones realizadas pueden modificar las condiciones de las que dependen las posibilidades posteriores.
+
+## 5.6 Realimentación, adaptación y cambio de trayectoria
+
+### La reconfiguración de las posibilidades accesibles
+
+Hasta ahora hemos examinado cómo los cambios en las condiciones pueden alterar la admisibilidad de una secuencia. Las propias transformaciones realizadas también pueden modificar los estados y las condiciones relevantes para evaluar las posibilidades posteriores.
+
+La adquisición de conocimientos, la utilización de recursos o el establecimiento de nuevas relaciones pueden habilitar algunas transformaciones y dejar otras fuera del espacio accesible. No es necesario que aumente o disminuya el número total de posibilidades para que cambie su composición.
+
+![Dos estados con sus condiciones y conjuntos accesibles de cuatro elementos, antes y después de realizar τ₁; τ₃ desaparece y τ₅ se incorpora.](../../../assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.es.svg)
+
+*Figura 5.7. Reconfiguración del espacio de transformaciones accesibles.* Se comparan dos evaluaciones bajo las condiciones estipuladas para cada estado. Tras realizar τ₁, el conjunto pasa de {τ₁, τ₂, τ₃, τ₄} a {τ₁, τ₂, τ₄, τ₅}. Se supone que τ₁ es repetible y sigue siendo accesible. Las líneas verticales relacionan cada evaluación con su estado y condiciones; la flecha horizontal representa una transformación realizada, no una demostración de que esta haya causado todas las diferencias observadas.
+
+La comparación permite identificar qué posibilidades se mantienen, cuáles se pierden y cuáles aparecen. Explicar por qué se han producido esos cambios requiere examinar los mecanismos y otras modificaciones de las condiciones que hayan podido intervenir.
+
+### Realimentación
+
+Como vimos en el capítulo 1, un [bucle de realimentación](../../../glossary/es/bucle-de-realimentacion.md) implica una cadena de influencias que retorna a una variable del sistema. No todo cambio de condiciones después de una transformación constituye un bucle de realimentación.
+
+Retomemos la inspección de la tubería. Supongamos que el análisis de imágenes proporciona información que indica un posible defecto. Bajo un procedimiento que exige investigar esas indicaciones, una inspección dirigida a una zona concreta puede pasar a ser admisible mientras se suspende la inspección rutinaria.
+
+Si la decisión sobre qué inspeccionar determina la información que se obtiene y esa información interviene a su vez en las decisiones posteriores de inspección, existe un mecanismo de realimentación. Para identificarlo es necesario especificar ese recorrido de influencias, no limitarse a observar una sucesión de cambios.
+
+La indicación de un posible defecto no equivale a confirmar su existencia ni a modificar físicamente la tubería.
+
+### Adaptación del sistema
+
+Un sistema puede modificar su funcionamiento, sus capacidades o sus relaciones en respuesta a cambios internos o del entorno. En este apartado utilizamos adaptación para describir esos ajustes, sin presuponer que sean deliberados, eficaces o beneficiosos.
+
+En el ejemplo, modificar el procedimiento de inspección ante nueva información puede constituir una adaptación. Sin embargo, la nueva modalidad puede requerir recursos adicionales, restringir otras operaciones o introducir nuevas dependencias. Por ello, la adaptación no implica necesariamente una ampliación del espacio accesible ni una mejora de los resultados.
+
+### Posibilidades de evolución y trayectorias
+
+Cuando cambia el espacio de transformaciones accesibles, es necesario reevaluar las secuencias admisibles desde el estado actual y los estados que pueden alcanzarse dentro del horizonte considerado.
+
+Una nueva posibilidad puede habilitar un recorrido antes inadmisible, pero también puede ofrecer una alternativa para alcanzar un estado que ya era alcanzable. La pérdida de una posibilidad puede eliminar un recorrido sin impedir alcanzar su estado objetivo por otros medios.
+
+Estas modificaciones tampoco determinan por sí solas la trayectoria que se realizará. Es necesario distinguir las posibilidades disponibles de las transformaciones que efectivamente ocurren y de los resultados que producen.
+
+En el siguiente apartado examinaremos esta distinción comparando las trayectorias admisibles, previstas, realizadas y observadas.
 
 ## Referencias
 
