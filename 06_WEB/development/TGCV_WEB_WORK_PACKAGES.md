@@ -36,23 +36,28 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 
 ### Modelo de ejecución de F0
 
-PT0 se completa mediante los cinco pasos aprobados en DEC-PT0-CLOUD-003 y Plan Maestro §7.7.1, sin crear otra fase ni repetir evidencias válidas.
+PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados en DEC-PT0-CLOUD-003 y Plan Maestro §7.7.1, sin crear otra fase ni repetir evidencias válidas.
 
 | Paso | Entregable | Estado |
 |---|---|---|
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Siguiente: preparar y autorizar |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Autorizado y lanzado según dirección |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Pendiente de diseño y autorización operativa |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
+
+### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
+
+Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: evaluación de mecanismos soportados, ficha ejecutable con límites y permisos, implementación mínima, prueba controlada FAIL→diagnóstico→corrección→nuevo SHA→revalidación→PASS, prueba de parada y escalado, documentación y referencias verificables. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
 
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
 Estado: autorizado, pendiente de lanzamiento en Codex Cloud.
 
-Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Ejecución Codex pendiente de lanzamiento por dirección. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
+Autorización expresa de dirección (2026-12-08): PT0-TRANS-03, base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e de strategy/tgcv-web-master, rama web/pt0-browser-auxiliary. Autoriza creación de rama, npm ci, implementación, controles técnicos, correcciones, documentación, commits y push condicionado a ausencia de activación de workflows. No autoriza Actions, main, CI-004, publicación ni F1. La base autorizada queda fija aunque avance la documentación. Dirección comunica lanzamiento con prompt completo antes de formalizar autorización; ejecución en curso según su comunicación, no verificada directamente. Actividad interna de PT0, transversal SP1–SP4; no nuevo paquete de primer nivel.
 
 | Campo | Especificación |
 |---|---|
