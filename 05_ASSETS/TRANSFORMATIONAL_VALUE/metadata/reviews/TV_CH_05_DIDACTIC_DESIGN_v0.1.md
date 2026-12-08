@@ -1,7 +1,7 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.9
+**Version:** 0.10
 **Date:** 2026-12-07
-**Status:** IN PREPARATION — SECTIONS 5.1–5.4 DESIGN OWNER-APPROVED; 5.5 PROPOSED
+**Status:** IN PREPARATION — SECTIONS 5.1–5.5 DESIGN OWNER-APPROVED
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
@@ -61,4 +61,4 @@ Teaching blocks: interruptions during a trajectory; substitution and alternative
 
 Proposed illustration: three versions of diamond A→B/C→D, horizon two transitions, fixed deterministic illustrative semantics. Initial both branches available; second A→B unavailable, D remains reachable via C; third both outgoing transitions unavailable, D no longer reachable from A in this model. Later edges remain admissible conditional on their source states, not accessible from A. Grey nodes indicate not reachable from A; crossed dashed edges indicate lost accessibility. Use bilingual labels, captions and alt text; final SVG and registration pending. Complement section 5.2 expansion example without implying general monotonicity under changing semantics.
 
-Sources: Core §§2,4; Chapter 4 §§4.5–4.8; reachability gate and Chapter 3 bounded formal distinctions. No new glossary entry or external empirical claim proposed. No manuscript drafting or publication authorised. Owner review pending.
+Sources: Core §§2,4; Chapter 4 §§4.5–4.8; reachability gate and Chapter 3 bounded formal distinctions. No new glossary entry or external empirical claim proposed. No manuscript drafting or publication authorised. Owner approved section 5.5 didactic design, continuity example and three-configuration comparative illustration on 2026-12-08. No additional glossary entries required. Final bilingual SVG, captions, alt text and registration remain pending. No manuscript or publication approval.
