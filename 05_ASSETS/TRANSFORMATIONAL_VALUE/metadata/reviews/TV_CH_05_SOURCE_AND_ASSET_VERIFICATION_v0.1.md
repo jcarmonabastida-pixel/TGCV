@@ -1,8 +1,8 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.9
+**Version:** 1.0
 **Date:** 2026-12-09
-**Status:** Checks 1–8 recorded; final closure pending
+**Status:** EDITORIAL CLOSURE — PASS
 **Branch:** strategy/transformational-value-learning
 
 ## 1. Bibliographic provenance — PASS
@@ -51,6 +51,6 @@ All 20 original sources retrieved; lightweight tag nesting check found no unmatc
 
 Remote baseline 957642bc02eea4f8bcf2197b2b2f6ed92515afeb, complete tree (not truncated). Recovered eight control documents: Learning Master Architecture v2.2 blob 78c1a0a0c15d0d4a78287fefd6267af849994ac5; Detailed TOC v1.3 fefda1222ac74b86dfd8a3c8942cf8c22455164f; readiness v0.6 71e9162e540467996b49aaf79cbcd4620cf337f6; didactic design v0.44 4f571d669ff36845f18ca31a21d954ded0b0a31f; source map v0.13 0bcf9440f0c688922dc2c753f2b5fe994c6b45c9; verification v0.8 42a1dda97d268e9fa1e3c317b0817940c969f1dc; content registry 1f944b259b19e50834281a520486ccfe19273568; bibliography 83aabcd58e1846bf342aed60a5a3eafae705ba97. Five reference IDs and nine terminology IDs match both manuscript front matters and exist in central registries. Ten diagram records reference regression run 48196953333. All twenty SVG paths and blobs match validated baseline dcdeca0f37dff90778cb06c9de6f9e1b748e5f79. ES v0.12 baac194a7926dbc9fb4b9b23e11109abd7c1552a and EN v0.11 9a30f7c35a3272b80825c18013b7d0b413c6e49b unchanged. Master §5.3 carries accessible enlargement requirement; browser acceptance remains pending. Bibliography cites source map v0.12 as historical provenance snapshot, not latest editorial version. Draft statuses intentionally retained until final decision. This is documentary consistency, not repeat scientific or browser validation. Artifact retention limitation in §7 remains.
 
-## 9. Final closure — pending
+## 9. Final closure — PASS
 
-Checks 1–8 recorded within their respective scopes. Final closure decision and status propagation pending. No publication authorised.
+Editorial closure decision on 2026-12-09 following owner instruction to proceed with step 9. Checks 1–8 passed within recorded scopes. Both manuscripts promoted to approved v1.0 by metadata-only changes; exact reread and unchanged manuscript bodies verified. ES commit bd98d2e65d3190efb28217bd907ac910138632be, blob 18b36da8f40858ced05830f8c62d418bd0e8e3e2; EN commit 254b7224770edd179878d6c340e513e1acdf0072, blob 0e641678f5d8cc80b62563898d0db7982af6da3e. Registry and ten diagram statuses approved in b2f798267f27d337be5785d6b6ac2f81b0827a79; didactic design v0.45 e9a80f7477e33ed26deacf0779ea0ba54fac8085; source map v0.14 eaced1ca36bcb197f8bdc6a7a08a9776166e63ca; readiness v0.7 251e32d3ee10ef7d529ec18fc4113d34d81f021d. Exact remote rereads passed. Prior checks remain historical evidence for the unchanged bodies and SVGs. No new scientific claim, browser acceptance or publication authorisation. Next editorial gate: Chapter 6 source preparation, not drafting. Preserve reviewed Chapter 5 content; future changes require controlled review.
