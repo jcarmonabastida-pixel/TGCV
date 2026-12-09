@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -598,6 +598,45 @@ The diversity of normative criteria is examined by [Fleurbaey (2026)](#ref-fleur
 ### Integrating the systemic perspective on value
 
 Evaluation requires joint consideration of objectives and criteria, consequences, stakeholders, environment, time horizons and uncertainty. These dimensions are related and do not constitute a causal sequence. Generative transformation may modify existing trade-offs, but its relevance must be evaluated using evidence and explicit criteria. No universal monetisation or aggregation rule is asserted here. The next section examines the scope of TGCV research evidence.
+
+## 6.8 The open research question connecting accessibility and value
+
+### From conceptual foundations to the scientific question
+
+The preceding chapters distinguish three complementary perspectives: structural, concerning system possibilities; dynamic, concerning trajectories; and evaluative, concerning the relevance of characteristics, possibilities and consequences to stakeholders. These are neither three ontological components of the system nor necessarily successive stages. The availability of an option may be relevant even without its exercise.
+
+Conceptual coherence enables a scientific question: under what conditions does a change in accessibility contribute causally to a change in evaluated value? Formulating the question is not equivalent to answering it.
+
+### The relationship between accessibility, reachability and trajectories
+
+A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. In a TGCV computational study, of 438,203 adjacent pairs with accessibility changes, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories.
+
+In pipe inspection, adding a new modality may expand options without changing the modality ultimately selected. It may also enable a previously inaccessible trajectory if the necessary conditions hold.
+
+### Investigating the causal relationship between accessibility and value
+
+As explained in section 6.5, observing a structural change alongside an evaluative change is insufficient for causal attribution. A hypothesis may consider pathways through trajectories and outcomes or through the availability of options itself. Other factors may affect both possibilities and consequences, while the evaluation context determines what is relevant. These pathways are hypotheses, not an identified causal model.
+
+Investigating causal contribution requires specifying the modification, reference comparison, evaluated outcome, identification conditions and scope of inference. An identified causal association for one outcome does not establish general predictive capacity.
+
+### Evidence obtained and scope of the findings
+
+TGCV research distinguishes four types of evidence, without imposing a linear maturity scale:
+
+- **Computational structural:** observed changes in accessibility and potential reachability in studied configurations.
+- **Empirical causal evidence on trajectories:** a randomised rural financial infrastructure expansion study, with 101 service areas and an archived sample of 4,184 households, provides bounded evidence on subsequent trajectories under a specific operationalisation of accessibility. It does not identify an isolated mediator effect or establish value causality.
+- **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. This qualifies a universal positive implication rather than estimating a general causal effect.
+- **Synthetic causal evidence on value:** a confirmatory experiment with nine conditions and 1,800 primary assignments provides evidence on an experimentally defined value measure under a stipulated mechanism and fixed identification assumptions. Three conditions exhibited positive directions, two adverse and four inconclusive. Inconclusive does not mean zero effect or equivalence; these frequencies do not describe real-world systems in general.
+
+TGCV research has obtained bounded empirical evidence of the causal contribution of accessibility changes to subsequent trajectories, as well as bounded synthetic causal evidence of their contribution to an experimentally defined measure of value.
+
+These findings do not establish a general causal relationship between accessibility and value. Nor do they support the conclusion that expanding a system's possibilities necessarily produces more value.
+
+### Open scientific questions
+
+Empirical value causality in other contexts and for other measures, predictive capacity regarding value, and cross-domain generalisation remain open. Independent replication and broader domains and measures are needed to assess these scopes. Predictive evidence concerning structural representation is not equivalent to value prediction.
+
+The next section addresses how to guide transformation analysis towards value construction without turning these hypotheses into guarantees.
 
 ## References
 
