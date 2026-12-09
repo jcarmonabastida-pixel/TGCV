@@ -613,9 +613,17 @@ A modification of accessible transformations may change potentially reachable st
 
 In pipe inspection, adding a new modality may expand options without changing the modality ultimately selected. It may also enable a previously inaccessible trajectory if the necessary conditions hold.
 
+![Changes in accessibility and potential reachability](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg)
+
+*Figure 6.25. Changes in accessibility and potential reachability.*
+
 ### Investigating the causal relationship between accessibility and value
 
 As explained in section 6.5, observing a structural change alongside an evaluative change is insufficient for causal attribution. A hypothesis may consider pathways through trajectories and outcomes or through the availability of options itself. Other factors may affect both possibilities and consequences, while the evaluation context determines what is relevant. These pathways are hypotheses, not an identified causal model.
+
+![The scientific question linking accessibility and value](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg)
+
+*Figure 6.26. The scientific question linking accessibility and value.*
 
 Investigating causal contribution requires specifying the modification, reference comparison, evaluated outcome, identification conditions and scope of inference. An identified causal association for one outcome does not establish general predictive capacity.
 
@@ -628,6 +636,10 @@ TGCV research distinguishes four types of evidence, without imposing a linear ma
 - **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. This qualifies a universal positive implication rather than estimating a general causal effect.
 - **Synthetic causal evidence on value:** a confirmatory experiment with nine conditions and 1,800 primary assignments provides evidence on an experimentally defined value measure under a stipulated mechanism and fixed identification assumptions. Three conditions exhibited positive directions, two adverse and four inconclusive. Inconclusive does not mean zero effect or equivalence; these frequencies do not describe real-world systems in general.
 
+![Results of synthetic causal research](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg)
+
+*Figure 6.27. Results of synthetic causal research.*
+
 TGCV research has obtained bounded empirical evidence of the causal contribution of accessibility changes to subsequent trajectories, as well as bounded synthetic causal evidence of their contribution to an experimentally defined measure of value.
 
 These findings do not establish a general causal relationship between accessibility and value. Nor do they support the conclusion that expanding a system's possibilities necessarily produces more value.
@@ -635,6 +647,10 @@ These findings do not establish a general causal relationship between accessibil
 ### Open scientific questions
 
 Empirical value causality in other contexts and for other measures, predictive capacity regarding value, and cross-domain generalisation remain open. Independent replication and broader domains and measures are needed to assess these scopes. Predictive evidence concerning structural representation is not equivalent to value prediction.
+
+![Evidence obtained and open scientific questions](../../../assets/diagrams/TV-DIA-040/source/scientific-status.en.svg)
+
+*Figure 6.28. Evidence obtained and open scientific questions.*
 
 The next section addresses how to guide transformation analysis towards value construction without turning these hypotheses into guarantees.
 
