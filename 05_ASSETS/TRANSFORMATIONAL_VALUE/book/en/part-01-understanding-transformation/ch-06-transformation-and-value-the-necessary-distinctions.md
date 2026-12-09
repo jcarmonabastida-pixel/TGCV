@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.12
+version: 0.13
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -655,6 +655,65 @@ Establishing empirical causality between accessibility and value, investigating 
 *Figure 6.28. Evidence obtained and open scientific questions.*
 
 The next section addresses how to guide transformation analysis towards value construction without turning these hypotheses into guarantees.
+
+## 6.9 What TGCV can inform—and what it cannot establish by itself
+
+### A complementary perspective for understanding systems
+
+Knowing a system's state, functioning and outcomes reveals an essential part of its reality. TGCV adds another question: which transformations are accessible from its current configuration, and how might those possibilities be modified?
+
+Two systems with similar current outcomes may differ in their possibilities for adaptation to new needs or conditions. Studying current indicators alone can therefore conceal differences relevant to future decisions. This perspective complements rather than replaces engineering, economics, management and other disciplines.
+
+### Exploring possibilities beyond existing alternatives
+
+A decision may involve choosing among already accessible alternatives or modifying the conditions that determine which alternatives are accessible. In the latter case, analysis extends to technological, organisational, institutional, relational and knowledge-related changes.
+
+In the pipe example, suppose visual inspection, local instrument-based inspection and external contracting are accessible. Adding remote inspection could expand that set if its technical, safety, staffing and operational requirements are satisfied and the previous modalities remain available. Identifying a candidate modality does not demonstrate that those conditions are met.
+
+Restricting an unsafe modality or reconfiguring existing possibilities may also be relevant. The aim is not to maximise their number but to understand which possibilities change and what consequences might follow.
+
+### Guiding transformations towards value construction
+
+Stakeholder needs, objectives and evaluation criteria can guide the exploration of structural changes. In inspection, reducing workers' exposure to risks, maintaining diagnostic quality and ensuring service continuity may guide the search for new modalities.
+
+These orientations help formulate value hypotheses: for example, that remote inspection reduces exposure without impairing the information obtained. Assessing that hypothesis requires checking the modality's accessibility, realised trajectories, consequences and evaluation criteria. An intention to construct value does not guarantee its realisation.
+
+![Needs, objectives and criteria guide structural changes towards value hypotheses requiring assessment](../../../assets/diagrams/TV-DIA-041/source/guiding-value.en.svg)
+
+*Figure 6.29. Guiding transformations towards value construction.*
+
+### The knowledge and evidence TGCV requires
+
+The structure of possibilities does not by itself provide the knowledge needed to determine whether an intervention is feasible, safe or valuable. Analysis requires domain knowledge, reliable information and data, stakeholder knowledge, evaluation methods, explicit criteria and principles, and relevant empirical evidence.
+
+For example, determining whether remote inspection meets diagnostic requirements requires knowledge of asset integrity and the instruments used. Evaluating its consequences also requires cost, safety and continuity data and an understanding of their distribution among stakeholders. The choice of criteria and methods depends on context ([evaluation criteria](#ref-oecd); [alternative appraisal](#ref-green-book)).
+
+![Domain knowledge, data, stakeholders, methods, criteria and evidence complement TGCV analysis](../../../assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg)
+
+*Figure 6.30. Knowledge and evidence required by TGCV.*
+
+### Limits of conclusions and decisions
+
+| TGCV can contribute to | It cannot establish by itself |
+|---|---|
+| Identifying candidate transformations | Their verified accessibility |
+| Exploring structural changes | Guaranteed improvement in outcomes |
+| Analysing possible trajectories | The trajectory necessarily realised |
+| Formulating value hypotheses | Guaranteed realised value |
+| Identifying candidate causal relationships | Demonstrated causality |
+| Comparing alternatives in context | A universal value function or optimum |
+| Analysing the distribution of consequences | Which distribution is just |
+| Structuring a decision | Which decision must necessarily be made |
+
+These limits differ in nature. **Conceptual** limits distinguish accessibility and value; **operational** limits depend on domain-specific conditions; **scientific** limits include open questions of general empirical value causality, prediction and generalisation; **evaluative** limits require criteria, data and evidence; **normative** limits require principles for judging, for example, distributive justice; and **decisional** limits depend on responsibilities, preferences and constraints. This classification is a learning aid, not a formal TGCV taxonomy.
+
+As Section 6.8 explained, bounded empirical causal evidence exists for trajectories and bounded synthetic causal evidence for an experimental value measure. Neither establishes a general causal relationship concerning value or its prediction. Even broader future scientific validation would not by itself determine which distribution is just or who should bear particular risks.
+
+### From understanding possibilities to value construction
+
+Understanding a system's possibilities broadens the object of analysis: not only choosing among alternatives but considering how to modify the conditions that make them accessible. Guiding those changes towards value construction requires integrating knowledge, evaluation and responsible decisions.
+
+The next section brings together the distinctions of Part I. Part II first addresses understanding value construction and then introduces VALUE as a methodological framework, without confusing the orientation of an intervention with demonstrating its effects.
 
 ## References
 
