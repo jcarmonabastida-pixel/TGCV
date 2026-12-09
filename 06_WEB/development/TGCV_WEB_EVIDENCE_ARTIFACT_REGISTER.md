@@ -44,7 +44,7 @@ El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El 
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
-Conservar manifiestos y hashes históricos. Registrar origen, referencia Git, run, job, artifact, SHA-256, clasificación, destino, retención y prueba de recuperación. Para LINUX-002, los artefactos de GitHub Actions tienen un periodo de retención configurado de siete días. El traslado a custodia permanente se acredita mediante recuperación desde el commit privado y cotejo de hashes y objetos Git.
+Conservar manifiestos y hashes históricos. Los artefactos Actions son temporales; no presuponer privacidad en repositorios públicos ni conservación permanente. La preservación local registrada no equivale a traslado remoto. No transferir originales sin autorización específica. Registrar origen, referencia Git, run, job, artifact, SHA-256, clasificación, destino, retención y prueba de recuperación. Para LINUX-002, los artefactos de GitHub Actions tienen un periodo de retención configurado de siete días. El traslado a custodia permanente se acredita mediante recuperación desde el commit privado y cotejo de hashes y objetos Git.
 
 ## 2. Esquema obligatorio de cada registro
 
@@ -107,7 +107,7 @@ Preservar originales. Seleccionar informes, código, tablas, figuras y resultado
 
 ## 5. Reglas permanentes
 
-- Acceso mínimo autorizado y de solo lectura a los originales en `TGCV-Evidence`. Mantener el depósito privado y Actions deshabilitado. Conservar permanentemente los originales, verificar su integridad al depositarlos y recuperarlos y registrar las nuevas versiones en rutas distintas, sin credenciales reales. Cualquier publicación requiere autorización expresa conforme a la clasificación del material.
+- Acceso mínimo autorizado y de solo lectura a todos los datos experimentales originales, cualquiera que sea su ubicación, incluidos los originales en `TGCV-Evidence`. Mantener el depósito privado y Actions deshabilitado. Conservar permanentemente los originales, verificar su integridad al depositarlos y recuperarlos y registrar las nuevas versiones en rutas distintas, sin credenciales reales. Cualquier publicación requiere autorización expresa conforme a la clasificación del material.
 - No modificar, eliminar ni reorganizar artefactos históricos.
 - No incorporar masivamente datos locales al repositorio Git.
 - No ejecutar nuevamente experimentos sin autorización.
