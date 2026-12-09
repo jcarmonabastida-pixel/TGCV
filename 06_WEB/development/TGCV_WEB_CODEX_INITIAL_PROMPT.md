@@ -96,6 +96,10 @@ Identifica los comandos disponibles de desarrollo, compilación, comprobación d
 
 No ejecutes instalaciones, compilaciones, pruebas, workflows ni tareas que modifiquen el repositorio. La revisión de la configuración y los resultados existentes es exclusivamente estática y documental.
 
+### Arquitectura de publicación selectiva
+
+Audita en solo lectura el Plan Maestro §2.1 y DEC-PUB-ORG-001: distingue fuentes canónicas científicas y editoriales de distribución organizativa; identifica necesidades de fichas por ID estable e idioma, reutilización de rutas, manifiesto, enlaces y configuración de destinos públicos. Contrasta SP2, SP3 y F5, registra dependencias de cuenta personal y decisiones pendientes de organización, dominio y alojamiento. No implementes, transfieras repositorios, configures servicios, copies activos ni publiques. Incluye carencias y bloqueos en el diagnóstico; no presupongas infraestructura organizativa disponible.
+
 ## 4. Entregable
 
 <a id="entregable"></a>
