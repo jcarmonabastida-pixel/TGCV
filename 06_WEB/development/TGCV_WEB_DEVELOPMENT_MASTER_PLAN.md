@@ -653,3 +653,26 @@ Dirección aprobó RA04–RA06. Codex Cloud mantiene la ingeniería principal. E
 Fuente editorial de exploradores: rama strategy/transformational-value-learning, directorio 05_ASSETS/TRANSFORMATIONAL_VALUE. Catálogo individual pendiente de recuperación y contraste; no modificar número de paquetes hasta aprobar su desglose.
 
 [Instantánea original íntegra](archive/2026-12-09/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md), [manifiesto Git](archive/2026-12-09/GIT_BLOB_MANIFEST.tsv). Los antecedentes, autorizaciones consumidas, diagnósticos y regresiones se conservan allí y en los registros especializados. Este candidato requiere contraste de cobertura y actualización de referencias cruzadas antes de integración.
+
+
+## Anexo B. Arquitectura documental e instrucciones de Codex
+
+Este anexo ofrece una visión conjunta de las relaciones entre los documentos y los agentes. Los diagramas son explicativos; las condiciones normativas se establecen en los capítulos 7–10, el anexo A y los documentos canónicos correspondientes.
+
+### B.1 Función de Codex Workflow en la arquitectura documental
+
+![Función de Codex Workflow en la arquitectura documental](figures/arquitectura-documental-codex.svg)
+
+El [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) traduce el modelo del Plan Maestro en un procedimiento ejecutable. AGENTS, Initial Prompt, Work Packages y Technical Baseline son fuentes complementarias con autoridad propia en su ámbito, no documentos subordinados editorialmente al Workflow.
+
+### B.2 Función del Initial Prompt
+
+![Función del Codex Initial Prompt](figures/funcion-initial-prompt.svg)
+
+El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) recupera el contexto desde GitHub y produce un diagnóstico de solo lectura. Su lanzamiento requiere cierre PT0 y autorización F1; la aceptación del diagnóstico no autoriza automáticamente el primer encargo de implementación.
+
+### B.3 Arquitectura de instrucciones de Codex
+
+![Arquitectura de instrucciones de Codex](figures/arquitectura-instrucciones-codex.svg)
+
+Las instrucciones permanentes se mantienen en [AGENTS.md raíz](../../AGENTS.md) y [web/AGENTS.md](../../web/AGENTS.md). El contrato del agente auxiliar J02 se genera a partir del paquete autorizado y aplica las restricciones del apartado Automatic feedback execution contract de web/AGENTS.md (capítulo 14), del capítulo 9 y anexo A de este maestro y del capítulo 6 de Codex Workflow. No se crea un tercer AGENTS permanente. La realimentación automática permanece condicionada a acreditación y autorización; el esquema no implica activación.
