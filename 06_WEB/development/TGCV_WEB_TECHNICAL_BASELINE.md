@@ -101,6 +101,10 @@ Validar preservación de significado, estructura, alcance científico y contenid
 
 Los exploradores Learning se implementarán en SP4 a partir de especificaciones y objetivos aprobados por SP2. Value Explorer no tiene código implementado; recuperar fuentes metodológicas VALUE, no auditar una implementación inexistente.
 
+### Distribución organizativa objetivo
+
+Plan Maestro §2.1: mantener destinos públicos configurables, rutas de evidencia estables por ID e idioma y manifiesto verificable. Organización, dominio, alojamiento y mecanismo de exportación no están acreditados ni seleccionados; no introducir dependencias o servicios sin autorización. Validar enlaces y ausencia de dependencia obligatoria de cuenta personal en F5 antes de publicación.
+
 ## Anexo A. Configuración técnica y referencias
 
 ### A.1 Navegadores y seguridad
