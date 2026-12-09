@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCK A NORMATIVE VERIFICATION COMPLETE; PRIMARY SOURCE REGISTRATION PARTIAL
+**Status:** SOURCE PREPARATION — BLOCK A CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK B NEXT
 
 ## Governing baseline
 
@@ -38,6 +38,10 @@ Candidate sources: ISO 56000:2025 (innovation management), ISO 55000:2024 (asset
 - TV-REF-023 OECD (2021), Applying Evaluation Criteria Thoughtfully, https://doi.org/10.1787/543e84ed-en; original executive summary printed pp.10–11 and chapter 4 p.37, chapter 3 practice excerpts. Supports complementary context-sensitive evaluation criteria, not universal valuation or causal identification. §§6.1, 6.2, 6.5, 6.7.
 - Registry commit 06e68420b53b198bdc4f9fd2dca72305c666b08c, exact remote reread PASS. Sen and Hanemann provenance from v0.2 retained as prior recorded work, not independently rechecked in this step; final registration pending. Approved definition unchanged. No manuscript changes.
 
+## Block A — Final disposition (2026-12-09)
+
+Independent retrieval: Sen publisher-indexed original introduction at https://academic.oup.com/book/9949/chapter/157296473 (direct DOI opening failed); Hanemann original indexed sections 1–3 at https://escholarship.org/uc/item/81w7290x and alternate indexed PDF https://ageconsearch.umn.edu/record/6279/files/wp840295.pdf (direct repository opening challenged by JavaScript). Sen notes 22–24 were not independently rechecked in this step. No full-text reading claimed. Scoped source coverage sufficient for human opportunity evaluation and distinctions among economic option-value measures. TV-REF-024 and TV-REF-025 registered in commit 2b7eda0220a3de2952e17fb78b518fb7b3037f11; exact remote reread PASS. Block A closed for source preparation, subject to normal final chapter review. Approved Spanish definition unchanged; English translation remains provisional. Next: block B, stakeholder perspectives, reusing ISO and OECD sources and identifying any specific stakeholder literature gap.
+
 ## Remaining preparation
 
-Complete block A provenance; B stakeholder perspectives; C potential/expected/realised value; D evaluation and attribution; E trade-offs/externalities/unintended effects; F distribution. Map all ten sections against detailed TOC and terminology registry. Preserve Chapter 5 approved bodies. No manuscript drafting or publication authorised at this gate.
+B stakeholder perspectives; C potential/expected/realised value; D evaluation and attribution; E trade-offs/externalities/unintended effects; F distribution. Map all ten sections against detailed TOC and terminology registry. Preserve Chapter 5 approved bodies. No manuscript drafting or publication authorised at this gate.
