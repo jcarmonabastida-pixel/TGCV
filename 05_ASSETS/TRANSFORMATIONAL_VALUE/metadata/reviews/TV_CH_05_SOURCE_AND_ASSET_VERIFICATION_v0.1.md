@@ -1,7 +1,7 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.6
-**Date:** 2026-12-08
+**Version:** 0.7
+**Date:** 2026-12-09
 **Status:** Closure checks in progress
 **Branch:** strategy/transformational-value-learning
 
@@ -41,10 +41,10 @@ Reviewed full paired exercise text from unchanged ES and EN blobs identified in 
 
 All seven activities address their corresponding learning objectives; arithmetic and reachability outcomes consistent across languages. Interpretive note for D is not a blocking defect because the exercise permits explicit assumptions and the main outcome is invariant. Recommend accepting qualified answers rather than silently assuming the old retrieval disappears. No manuscript changes. Not a validated assessment or industrial procedure.
 
-## 7. SVG verification — partial, rendering pending
+## 7. SVG verification — PASS within asset scope
 
-All 20 original sources retrieved; lightweight tag nesting check found no unmatched tags; all ten ES/EN pairs had identical markup after stripping text content. This is not a standards-compliant XML parser or rendering test. Reviewed labels and geometry. Six SVGs refined without changing conceptual content: TV-DIA-005 centred by translating graph 80 units (ES 4f33ec5396bbe44c0821b1b62af258e46db4173d, EN 9d8454661f1e33c2c50420eb132ac3c7cc8e571f); TV-DIA-008 darkened muted strokes to #667078 (ES da60cb56602feaf69105e377c06dde44f3ae23db, EN 48e725493b92d2340f6515ed9fee6f0ae45a16a4); TV-DIA-010 split first panel sequence label into two lines and darkened muted strokes (ES 51176d320da50a85455b67669d5efdaea1669a9f, EN 1b03a2158793d00b6d71530220c6d5c9a9807059). All six writes verified by exact remote reread. Manuscripts unchanged. Direct raw GitHub retrieval into rendering environment failed DNS resolution; no actual render or full XML parser validation performed. Keep step 7 open until original assets are parsed and rendered, including small-width legibility and accessibility review.
+All 20 original sources retrieved; lightweight tag nesting check found no unmatched tags; all ten ES/EN pairs had identical markup after stripping text content. This is not a standards-compliant XML parser or rendering test. Reviewed labels and geometry. Six SVGs refined without changing conceptual content: TV-DIA-005 centred by translating graph 80 units (ES 4f33ec5396bbe44c0821b1b62af258e46db4173d, EN 9d8454661f1e33c2c50420eb132ac3c7cc8e571f); TV-DIA-008 darkened muted strokes to #667078 (ES da60cb56602feaf69105e377c06dde44f3ae23db, EN 48e725493b92d2340f6515ed9fee6f0ae45a16a4); TV-DIA-010 split first panel sequence label into two lines and darkened muted strokes (ES 51176d320da50a85455b67669d5efdaea1669a9f, EN 1b03a2158793d00b6d71530220c6d5c9a9807059). All six writes verified by exact remote reread. Manuscripts unchanged. Initial DNS failure resolved using isolated GitHub Actions validation. Run 48196229955 (c4835efda974f30f3994db9ceb5c0fbbacb17055) passed 20 original Git blobs, XML parsing with Python ElementTree and 40 librsvg PNG renders (760/360 px). Visual review found no material clipping or overlap. Ten bilingual pairs share colour attributes. Main text contrast >=11.64:1 on tested light backgrounds; teal >=5.00:1 and terracotta >=4.58:1; muted grey graphical strokes >=4.11:1 on tested opaque backgrounds. Decorative separators exempt. Figure 5.5 grid opacity increased from .3 to .85 in seven lines per language, exact remote reread verified: ES f41d132e79fa30fa9ee2c748f427f2a944f6a27a, EN 64d980a9949bce0109033529ec5dfa513177a466. Regression run 48196953333 (c4b7f19b98843f8cf5f922acc43807eccbe43319), baseline dcdeca0f37dff90778cb06c9de6f9e1b748e5f79, passed all 20 XML and 40 renders. Artifact 16232738688 SHA256 68db4230b5a1a8b468b7c1d4e4a5d50fb4cc050fac1af96263b497380975989a verified locally; 36 PNGs byte-identical to first run; four corrected renders visually inspected without material clipping. Grid nominal contrast exceeds 3:1 on white and pale teal. Artifact expires 2026-12-23; run and blob references retained. Small-width text requires enlargement in future web presentation; carry requirement into web integration. This is scoped asset verification, not full WCAG certification or browser accessibility testing. No manuscript changes.
 
 ## 8–9. Remaining checks
 
-Registry and master-document reconciliation, final closure; step 1 provenance and step 7 rendering remain open. No publication authorised.
+Registry and master-document reconciliation, final closure; step 1 provenance remains open. No publication authorised.
