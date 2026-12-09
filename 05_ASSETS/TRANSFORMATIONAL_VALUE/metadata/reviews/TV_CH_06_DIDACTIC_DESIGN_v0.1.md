@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.12
+**Version:** 0.13
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4.1 APPROVED — STEP 2.4.2 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -279,3 +279,19 @@ Sources: Chapters 1–6, Core, master architecture and detailed TOC (retrieved t
 ## Step 2.3 closure — 2026-12-09
 
 All ten section designs explicitly approved (6.1–6.10). Eight learning objectives, 49 gross illustration concepts (3+5+5+4+5+6+7+6+5+3), three complementary interactive resource candidates and 17 active transfer units. Step 2.3 CLOSED. Next step 2.4: integrate examples and select/consolidate illustrations across sections and prior chapters; assess scientific fidelity, redundancy, density, bilingual parity and accessibility. Then 2.5 application exercise, 2.6 synthesis/reflection and 2.7 integrated verification and explicit overall design approval before bilingual drafting. No Core, manuscript, web implementation or publication approval.
+
+## 2.4.1 — Guiding example integration and continuity / Integración y coherencia del ejemplo conductor
+
+Owner explicitly approved the editorial reference sheet, continuity rules and separation of hypothetical scenarios on 2026-12-09.
+
+Focused review of ten ES/EN manuscripts Chapters 1–5 retrieved from editorial branch. Chapters 1–2 use water supply network examples; Chapter 3 addresses accessible transformations; the specific remote pipe inspection case begins in Chapter 4 and continues in Chapter 5. Do not retroactively assert a single continuous case history across all six chapters. Chapter 6 extends the inspection case to evaluation. Relevant manuscript blobs: Ch4 ES b020b45d6fdf638869944bcd72788149823e2c88, EN d8c56ae7446a812938b396fe2c142d3155445fa7; Ch5 ES 18b36da8f40858ced05830f8c62d418bd0e8e3e2, EN 0e641678f5d8cc80b62563898d0db7982af6da3e. Review focused on relevant passages, not full manuscript or SVG audit.
+
+Editorial reference sheet (not additional published section): pipe section; inspection device and image acquisition/storage equipment; monitoring platform and communications; inspection personnel, specialists and maintenance decision-makers; asset owner, operator and specialist suppliers; technical compatibility, calibration, availability and information quality; authorisations, safety, qualifications and operating windows. Diagnostic information satisfying specified requirements is an informational outcome. Subsequent targeted inspection, maintenance or repair are conditional separate actions. System boundaries may vary with question; make relevant changes explicit. Reference diagram: acquisition → alternative local storage/retrieval or remote transfer → interpretation → possible subsequent decisions. Alternatives conditional, not necessarily simultaneously accessible; diagram is planning aid only.
+
+Approved continuity rules: distinguish remote inspection from remote image transfer/processing; remote inspection can coexist with local handling. Communications disruption does not necessarily block inspection or diagnostic outcome; check alternatives and requirements. Distinguish choosing an existing accessible option from changing accessibility: illustrative selection of remote handling while local remains accessible versus separate hypothetical acquisition of local handling capability while preserving remote option and satisfying conditions. Distinguish informational state from physical condition; indication of possible defect is not confirmation, inspection is not repair, information can itself be valuable without subsequent physical intervention. Keep hypothetical consequences separate from actual TGCV research evidence. Preserve bilingual equivalence.
+
+Approved scenario separation: §6.2 durations 10/6/4 hours illustrate comparison reference; §§6.3 and 6.5 deliberately share fictional annual cost baseline EUR100,000 and observed EUR82,000, with §6.5 hypothetical same-period no-intervention EUR90,000; observed saving EUR18,000 versus conditional causal saving EUR8,000. Preserve §6.3 prospective scenarios and estimates as specified in its approved design. §6.6 incremental benefits EUR12,000 and costs EUR20,000 is a separate hypothetical scenario, not cumulative with §§6.3/5. §6.7 distributional and equity examples are independent scenarios with their own assumptions and units. Do not combine numerical results or imply empirical measurements. §6.8 actual research evidence separate from fictional pipe example.
+
+Continuity by section: 6.1 value and stakeholders; 6.2 context/criteria/reference; 6.3 potential/anticipated/realised value; 6.4 possibilities/trajectories/outcomes/evaluation; 6.5 observed change vs causal contribution; 6.6 structural modification and possible consequences; 6.7 trade-offs/distribution/third-party effects; 6.8 actual research evidence; 6.9 contributions/limits; 6.10 integration. Use shared visual vocabulary for physical asset, inspection, storage, platform, people, communications, information, intervention and evaluation. TG teal #176B78 for system/transformations/possibilities, CV brown #9C542F for evaluative dimension; dashed relations conditional or hypothetical according to explicit legend. Maintain prior illustration consistency, do not redesign closed chapters. Planning sketches do not add to 49 gross figure concepts.
+
+Disposition: continuity review approved and closed. No need identified to reopen prior chapters; no new transfer unit, definition, bibliography or interactive candidate. Next 2.4.2 inventory and classify all 49 approved figure concepts before redundancy/reuse analysis and final selection. No manuscript, Core, web implementation or publication changes authorised.
