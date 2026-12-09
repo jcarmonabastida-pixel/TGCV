@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -19,6 +19,10 @@ concepts:
   - TV-TERM-029
   - TV-TERM-030
   - TV-TERM-031
+  - TV-TERM-032
+  - TV-TERM-033
+  - TV-TERM-034
+  - TV-TERM-035
 prerequisites:
   - TV-CH-05
 references:
@@ -32,6 +36,9 @@ references:
   - TV-REF-028
   - TV-REF-029
   - TV-REF-030
+  - TV-REF-031
+  - TV-REF-032
+  - TV-REF-033
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -362,6 +369,69 @@ In particular, evaluation does not arise only at the end of a trajectory: a curr
 
 Distinguishing possibilities, realisation, outcomes and evaluation prepares us for a further question: what evidence is needed to determine whether a transformation contributed to producing observed value?
 
+## 6.5 Outcome is not automatically attributable impact
+
+### Observation of outcomes and evaluation of consequences
+
+Return to the fictional example in 6.3. Annual inspection costs fall from €100,000 to €82,000 after introducing a remote modality. The observed difference is a saving of €18,000. Under a cost-reduction criterion and with comparable cost items, this is a favourable outcome. It does not establish how much saving the new modality caused or whether overall value increased: diagnostic quality, safety and other criteria also matter.
+
+The [OECD (2021)](#ref-oecd) uses impact to examine significant higher-level effects, including unintended effects. In causal evaluation, impact may denote a difference attributable to an intervention. The intended meaning must be specified: the significance of a consequence does not establish its causal origin.
+
+### Association and causality
+
+Observing savings after introducing remote inspection establishes temporal ordering, not a sufficient explanation. Workload, prices or staff experience may also have changed. These factors may interact: technology can facilitate image acquisition, but its usefulness depends on knowledge and organisational procedures.
+
+![Inspection method, workload, prices and experience as possible explanations for observed cost; hypothetical relationships.](../../../assets/diagrams/TV-DIA-025/source/alternative-explanations.en.svg)
+
+*Figure 6.13. Alternative explanations for an outcome.* Inspection method, workload, prices and experience as possible explanations for observed cost; hypothetical relationships.
+
+### Counterfactual reasoning
+
+**Definition — [counterfactual](../../../glossary/en/counterfactual.md)**
+
+> A situation or outcome that would have occurred under an alternative condition or intervention to the one under consideration, within an explicitly specified comparison framework.
+
+The causal question is not simply how much inspection cost before, but how much it would have cost during the same subsequent period without introducing the new modality. Following [Hernán and Robins (2020)](#ref-hernan-robins) and [Pearl (2009)](#ref-pearl), the contrast must specify the intervention, outcome and comparison framework.
+
+Suppose, solely for illustration, that without the intervention the subsequent period's cost would have been €90,000. The causal saving conditional on that hypothesis would be 90,000 − 82,000 = €8,000, compared with the observed saving of €18,000. The €90,000 is neither an observation nor a validated estimate. If the counterfactual cost were €82,000, the effect would be zero; if lower, the intervention would have increased costs relative to that alternative.
+
+![Fictional costs of €100,000 before, €82,000 after and €90,000 without intervention in the same subsequent period; observed saving of €18,000 and conditional causal saving of €8,000.](../../../assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg)
+
+*Figure 6.14. Observed change and hypothetical causal effect.* Fictional costs of €100,000 before, €82,000 after and €90,000 without intervention in the same subsequent period; observed saving of €18,000 and conditional causal saving of €8,000.
+
+### Causal contribution and causal attribution
+
+**Definition — [causal contribution](../../../glossary/en/causal-contribution.md)**
+
+> The involvement of a factor, condition or intervention in producing an outcome through a causal relationship, without necessarily being its sole cause or being sufficient on its own to produce it.
+
+**Definition — [causal attribution](../../../glossary/en/causal-attribution.md)**
+
+> The evidence-based determination of which outcome, effect or difference in an outcome can be causally attributed to a factor or intervention within a specified analytical scope and set of conditions.
+
+Technology, knowledge and organisation may jointly contribute to improving a maintenance decision. None need be the sole cause, and their contributions need not be separately additive. Contribution analysis examines proposed mechanisms, assumptions, outcomes and rival explanations ([Mayne, 2012](#ref-mayne); [Magenta Book](#ref-magenta-book)). Contribution and attribution overlap; they are not mandatory stages, and attribution need not always be numerical.
+
+### Causal identification and limitations of evidence
+
+**Definition — [causal identification](../../../glossary/en/causal-identification.md)**
+
+> The determination of whether a specified causal effect can be uniquely established from the available information and the adopted assumptions about the system and research design.
+
+Identifying an effect under specified assumptions does not guarantee their validity or estimation precision. Experimental, quasi-experimental and observational designs can provide causal evidence under different conditions. Mechanism records and contribution analysis may strengthen or challenge an explanation without necessarily identifying a specific causal magnitude. The choice depends on the question and context.
+
+| Question | Relevant evidence in the example |
+|---|---|
+| What was observed? | Comparable cost and inspection records. |
+| Why does it matter? | Cost, safety and diagnostic quality criteria. |
+| What contributed to the outcome? | Usage records, mechanisms and rival explanations. |
+| What effect can be attributed? | Defensible comparison, design and explicit assumptions. |
+
+### Implications for value construction
+
+The availability of an alternative modality can also be evaluated without its use. To causally attribute the value of that availability to an intervention, we must specify what changed, the criterion applied and the relevant comparison. Observing changes in accessibility, trajectories and value does not itself establish causal relationships between them.
+
+These distinctions enable a further question: why does expanding a system's possibilities not guarantee greater value construction?
+
 ## References
 
 <a id="ref-iso-56000"></a>
@@ -393,3 +463,12 @@ Distinguishing possibilities, realisation, outcomes and evaluation prepares us f
 
 <a id="ref-magenta-book"></a>
 - HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).
+
+<a id="ref-hernan-robins"></a>
+- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Online revision consulted: January 2024.
+
+<a id="ref-pearl"></a>
+- Pearl, J. (2009). [Causal inference in statistics: An overview](https://doi.org/10.1214/09-SS057). Statistics Surveys, 3, 96–146.
+
+<a id="ref-mayne"></a>
+- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.
