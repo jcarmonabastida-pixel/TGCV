@@ -168,6 +168,10 @@ content:
       - TV-TERM-029
       - TV-TERM-030
       - TV-TERM-031
+      - TV-TERM-032
+      - TV-TERM-033
+      - TV-TERM-034
+      - TV-TERM-035
     references:
       - TV-REF-021
       - TV-REF-022
@@ -179,7 +183,10 @@ content:
       - TV-REF-028
       - TV-REF-029
       - TV-REF-030
-    # v0.8 paired sections 6.1–6.4 and figures 6.1–6.12; 6.1–6.3 editorially accepted, 6.4 review pending.
+      - TV-REF-031
+      - TV-REF-032
+      - TV-REF-033
+    # v0.9 paired sections 6.1–6.5 and figures 6.1–6.14; 6.1–6.4 accepted for continuation, 6.5 review pending; final visual validation pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -860,6 +867,30 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.es.svg
       en: assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-025
+    content_type: diagram
+    title:
+      es: "Explicaciones alternativas de un resultado"
+      en: "Alternative explanations for an outcome"
+    sources:
+      es: assets/diagrams/TV-DIA-025/source/alternative-explanations.es.svg
+      en: assets/diagrams/TV-DIA-025/source/alternative-explanations.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-026
+    content_type: diagram
+    title:
+      es: "Cambio observado y efecto causal hipotético"
+      en: "Observed change and hypothetical causal effect"
+    sources:
+      es: assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg
+      en: assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg
     status: draft
     related:
       - TV-CH-06
