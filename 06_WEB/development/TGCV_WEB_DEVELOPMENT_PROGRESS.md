@@ -11,7 +11,7 @@
 | PT0-TRANS-04 | Cerrado y aceptado en alcance de tres navegadores: C03.4 y C03.5. |
 | PT0-TRANS-04B | 4B.3a y revisión local 4B.3b aceptadas históricamente; etapa A Linux acreditada sintéticamente, H.4 pendiente. |
 | PT0-TRANS-05 | Pendiente: aceptación PT0 y preparación F1. |
-| CDI · consolidación integral actual | Trece documentos reconciliados antes de esta actualización; este documento constituye la unidad 14. Verificación remota de la escritura, revisión visual y auditoría transversal pendientes de acreditación. No confundir con CD1 histórico ni cierre PT0. |
+| CDI · consolidación integral actual | Catorce maestros recuperados y reconciliados en [5fe7317](https://github.com/jcarmonabastida-pixel/TGCV/commit/5fe7317228bef17e2924eaa62ff801dc57a6720b). A01.6d: 132 referencias internas examinadas, cero anclajes defectuosos entre maestros, 14 SVG disponibles y referenciados, 14 originales archivados coincidentes con manifiesto. Pendientes: referencias externas, contraste de controles V, revisión visual y auditoría transversal. No confundir con CD1 histórico ni cierre PT0. |
 
 ### 1.1 Estado de realimentación
 
@@ -28,7 +28,7 @@
 | SP1 | Home ES y componentes existentes; Home EN y aceptación bilingüe antes de Explora. C03.5 acredita 330 E2E y 51 a11y PASS, 42 exclusiones justificadas, cero fallos; no conformidad WCAG integral. |
 | SP2 | Libro y PoC Starlight como fuentes; integración editorial reproducible y aprobación de contenidos por paquete. |
 | SP3 | Expedientes científicos y activos autorizados; C10-S Direct Z confirmatorio preservado, distinto del PDF Tier A; disponibilidad material de otros activos por comprobar según paquete. |
-| SP4 | Tres familias de experiencias: Playground introductorio de Home; exploradores conceptuales asociados a Learning, destinados a experimentar con los conceptos del libro y coordinados con SP2; demostrador único Full Chain + VALUE. Desarrollo e integración pendientes según cada paquete; Value Explorer sin código implementado. La cobertura de exploradores conceptuales en Plan Maestro, Work Packages y fuentes debe reconciliarse en la auditoría transversal; no se presupone implementación ni catálogo cerrado. |
+| SP4 | Tres familias de experiencias: Playground introductorio de Home; exploradores conceptuales asociados a Learning, destinados a experimentar con los conceptos del libro y coordinados con SP2; demostrador único Full Chain + VALUE. Desarrollo e integración pendientes según cada paquete; Value Explorer sin código implementado. La cobertura de exploradores conceptuales se ha recuperado en Plan Maestro, Work Packages, fuentes e instrucciones; no se presupone implementación ni catálogo cerrado. |
 
 Consultar Source Inventory y Authorized Source Map para referencias concretas; Evidence Artifact Register para custodia y alcance probatorio. No extrapolar PASS técnico a aceptación científica, editorial o de producto.
 
@@ -45,7 +45,7 @@ flowchart TD
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. La siguiente actuación de CDI es revisar diagramas y cobertura/coherencia de los catorce documentos, corregir carencias y solicitar aceptación integral. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. La siguiente actuación de consolidación es resolver el contraste de controles V y referencias externas, cerrar A01 y continuar con revisión visual y cobertura/coherencia de los catorce documentos, antes de solicitar aceptación integral. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ## 3. Consolidación y mantenimiento
 
@@ -54,6 +54,8 @@ Los catorce documentos son Development Master Plan, Codex Workflow, Codex Initia
 En cada avance registrar paquete, base y candidato SHA, autorización y consumo, actividad, resultados y procedencia (observación directa o informe), evidencias y custodia, limitaciones, dictamen, maestros afectados, commit verificado y siguiente paso. Actualizar el punto único de continuidad y los maestros normativos correspondientes. No acumular instrucciones contradictorias ni depender del chat.
 
 ## 4. Registro cronológico íntegro anterior
+
+Archivo histórico de los catorce maestros: [manifiesto](archive/2026-12-09/GIT_BLOB_MANIFEST.tsv). Recuperación de 30 activos originales en `d4b9f4cd5a2cc87b1af40425a849e93ccc42ada7`; reconciliación de doce maestros en `5fe7317228bef17e2924eaa62ff801dc57a6720b`. Ambas escrituras verificadas, cero ejecuciones Actions. Divergencia respecto de `6fc67f3972054af1d1fe07941a1214e2cea2172f` resuelta selectivamente en contenido, sin fusión ni reescritura del historial; cierre de auditoría pendiente.
 
 El registro completo anterior se conserva **sin modificaciones** en [la versión Git fijada e00a536](https://github.com/jcarmonabastida-pixel/TGCV/blob/e00a5363dc39d5438f393b77a99132c7ee609dc9/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md), blob `854f66389f2c9d5f0862dd8c952bc194d927c678`. Incluye los antecedentes PT0, CD1, autorizaciones, incidentes, pruebas, hashes, runs, decisiones y cierres. Esta referencia permanente evita duplicar casi 380.000 caracteres en el documento operativo. Las instrucciones y próximos pasos de aquel registro son históricos cuando contradicen el punto de continuidad actual. Las autorizaciones consumidas no se renuevan. Para nuevas entradas cronológicas, añadirlas en este apartado con fecha y referencia, actualizando simultáneamente el punto de continuidad.
 
