@@ -4,10 +4,10 @@ language_pair_id: TV-CH-05
 title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
-status: draft
-version: 0.12
+status: approved
+version: 1.0
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 authors: []
 reviewers: []
 summary: "Examina cómo las transformaciones accesibles se relacionan con las secuencias admisibles y la evolución efectiva del sistema."
