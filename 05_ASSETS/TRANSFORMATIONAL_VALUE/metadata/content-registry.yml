@@ -186,7 +186,7 @@ content:
       - TV-REF-031
       - TV-REF-032
       - TV-REF-033
-    # v0.9 paired sections 6.1–6.5 and figures 6.1–6.14; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 next; final visual validation pending.
+    # v0.10 paired sections 6.1–6.6 and figures 6.1–6.18; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 review pending; final visual validation pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -891,6 +891,54 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg
       en: assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-027
+    content_type: diagram
+    title:
+      es: "Expansión, contracción y reconfiguración de posibilidades"
+      en: "Expansion, contraction and reconfiguration of possibilities"
+    sources:
+      es: assets/diagrams/TV-DIA-027/source/structural-change.es.svg
+      en: assets/diagrams/TV-DIA-027/source/structural-change.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-028
+    content_type: diagram
+    title:
+      es: "Más posibilidades, mismo valor evaluado"
+      en: "More possibilities, unchanged evaluated value"
+    sources:
+      es: assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.es.svg
+      en: assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-029
+    content_type: diagram
+    title:
+      es: "Beneficios y costes de ampliar posibilidades"
+      en: "Benefits and costs of expanding possibilities"
+    sources:
+      es: assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.es.svg
+      en: assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-030
+    content_type: diagram
+    title:
+      es: "Modificación de posibilidades y cambios en el valor"
+      en: "Modification of possibilities and changes in value"
+    sources:
+      es: assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg
+      en: assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg
     status: draft
     related:
       - TV-CH-06
