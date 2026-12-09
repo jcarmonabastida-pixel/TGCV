@@ -364,3 +364,39 @@ references:
     url: "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html"
     language: en
     note: "Section 1.7.1; benefits management versus evaluation; UK public intervention scope. Source excerpts recorded in chapter 6 source map; full text not reviewed."
+
+  - id: TV-REF-031
+    type: book
+    authors:
+      - Miguel A. Hernán
+      - James M. Robins
+    year: 2020
+    title: "Causal Inference: What If"
+    publication: "Chapman & Hall/CRC"
+    url: "https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf"
+    language: en
+    note: "Original book citation year 2020; consulted January 2024 online revision, sections 1.1–1.2. Edition metadata to be reconciled before final bibliography; publisher listing reports copyright 2023. Scoped excerpts only."
+
+  - id: TV-REF-032
+    type: journal_article
+    authors:
+      - Judea Pearl
+    year: 2009
+    title: "Causal inference in statistics: An overview"
+    publication: "Statistics Surveys, 3, 96–146"
+    doi: "10.1214/09-SS057"
+    url: "https://doi.org/10.1214/09-SS057"
+    language: en
+    note: "Chapter 6.5; abstract and sections 2.1 and 3.2.1; scoped original excerpts."
+
+  - id: TV-REF-033
+    type: journal_article
+    authors:
+      - John Mayne
+    year: 2012
+    title: "Contribution Analysis: Coming of Age?"
+    publication: "Evaluation, 18(3), 270–280"
+    doi: "10.1177/1356389012451663"
+    url: "https://doi.org/10.1177/1356389012451663"
+    language: en
+    note: "Chapter 6.5 and 6.8; abstract and p.271 overview; scoped original excerpts. Contribution analysis does not necessarily quantify a causal effect."
