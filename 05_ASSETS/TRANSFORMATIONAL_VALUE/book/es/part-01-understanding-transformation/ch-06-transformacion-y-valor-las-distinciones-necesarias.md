@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.19
+version: 0.20
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -829,6 +829,8 @@ Antes del cambio se consideró un escenario favorable de ahorro de 40 000 € y 
 7. (a) conclusión conceptual condicionada; (b) resultado descriptivo ficticio; (c) afirmación causal no sustentada; (d) hallazgo científico acotado, véase [6.8](#68-la-cuestión-abierta-de-investigación-que-conecta-accesibilidad-y-valor); (e) generalización no sustentada; (f) juicio normativo que requiere criterios.
 8. Una síntesis adecuada distingue la oportunidad abierta por D, su realización efectiva y la demostración de consecuencias. Integra perspectivas de los actores, criterios, efectos potenciales y observados, incertidumbre y necesidades de evidencia, sin convertir el cambio estructural en garantía de valor.
 
+Para comprobar la solidez de la síntesis, distingue explícitamente los datos del caso, los supuestos estipulados, las inferencias justificadas y las hipótesis pendientes de contrastar. Por ejemplo, la reducción observada de costes no acredita que se utilizara D ni que D causara el ahorro. Una conclusión sobre el valor debe indicar también los criterios y las partes interesadas a los que se refiere.
+
 Se aceptan respuestas cualitativas alternativas razonadas. No existe un juicio global de valor único impuesto por el ejercicio.
 
 ### Autoevaluación
@@ -836,7 +838,7 @@ Se aceptan respuestas cualitativas alternativas razonadas. No existe un juicio g
 Comprueba si puedes explicar, con tus propias palabras:
 
 - El carácter contextual del valor y las perspectivas de los actores.
-- Las diferencias entre valor potencial, anticipado y realizado.
+- Las diferencias entre valor potencial, esperado y realizado.
 - Las diferencias entre accesibilidad, realización, trayectoria y resultado.
 - La diferencia entre cambio observado y contribución causal.
 - Por qué una modificación estructural no garantiza más valor.
