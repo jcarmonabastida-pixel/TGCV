@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -123,6 +123,10 @@ Suppose two facilities have the same accessible inspection modalities: direct vi
 
 This distinction matters: a change in context can change evaluation without changing possibilities. If accessibility conditions also change, both changes need to be examined separately.
 
+![Same three accessible modalities in easy and difficult physical access contexts; relevance of remote inspection may differ.](../../../assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.en.svg)
+
+*Figure 6.3. Same possibilities, different contexts.* Same three accessible modalities in easy and difficult physical access contexts; relevance of remote inspection may differ.
+
 ### Stakeholders and evaluation perspectives
 
 [Stakeholders](../../../glossary/en/stakeholder.md) do not necessarily play the same role. Those evaluating a transformation may differ from those receiving its benefits or experiencing its consequences.
@@ -134,6 +138,10 @@ This distinction matters: a change in context can change evaluation without chan
 In the broad sense, beneficiaries are a subset of affected parties. An evaluator may belong to either group or may not directly experience the consequences. For example, a maintenance manager may evaluate an inspection modality, workers may benefit from reduced exposure, and users may be affected by changes in supply continuity.
 
 A stakeholder's influence over decisions is not equivalent to the magnitude of the consequences they experience. Research on stakeholder salience to organisational management ([Mitchell, Agle and Wood, 1997](#ref-mitchell)) and social responsibility guidance ([ISO, 2010](#ref-iso-26000)) help explain the need to consider different perspectives within their respective domains.
+
+![Beneficiaries nested within affected parties; evaluators partially overlap both sets.](../../../assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg)
+
+*Figure 6.4. Evaluators, beneficiaries and affected parties.* Beneficiaries nested within affected parties; evaluators partially overlap both sets.
 
 ### Objects of evaluation, outcomes and criteria
 
@@ -165,6 +173,10 @@ Alternative A takes four hours less than the current modality but two hours more
 
 This comparison does not demonstrate that A is preferable overall to the current modality, or that B is necessarily the best alternative. Nor does it establish a causal contribution to an observed outcome. Other conditions and evidence are required, as discussed in 6.5.
 
+![Hypothetical durations: current 10 h, A 6 h, B 4 h. A takes 4 h less than current and 2 h more than B.](../../../assets/diagrams/TV-DIA-017/source/comparison-reference.en.svg)
+
+*Figure 6.5. The importance of the comparison reference.* Hypothetical durations: current 10 h, A 6 h, B 4 h. A takes 4 h less than current and 2 h more than B.
+
 ### Time horizons and the evolution of value
 
 Equipment acquisition and training may require resources before an inspection modality comes into use. Potential operational benefits may emerge later, while assessing a possible reduction in failures may require a longer horizon.
@@ -172,6 +184,10 @@ Equipment acquisition and training may require resources before an inspection mo
 An evaluation restricted to the acquisition period may therefore differ from one considering several years of operation. Extending the horizon does not guarantee a more favourable evaluation: maintenance costs, obsolescence or new needs may emerge.
 
 Intertemporal evaluation requires explicit horizons, assumptions and treatment of costs and benefits occurring at different times. The [Green Book (HM Treasury, 2026)](#ref-green-book) develops appraisal methods in the UK public sector. Their application and other appraisal techniques will be addressed in Part II; here the purpose is to understand why time matters.
+
+![Illustrative timeline: acquisition and training, potential inspection improvements and potential failures avoided; no quantitative scale.](../../../assets/diagrams/TV-DIA-018/source/time-horizons.en.svg)
+
+*Figure 6.6. Costs and benefits across time horizons.* Illustrative timeline: acquisition and training, potential inspection improvements and potential failures avoided; no quantitative scale.
 
 ### Integrating the dimensions of evaluation
 
