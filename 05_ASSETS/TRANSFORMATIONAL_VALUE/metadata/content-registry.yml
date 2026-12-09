@@ -149,6 +149,30 @@ content:
     # ES v1.0; EN v1.0. Glossary coverage reflects manuscript concepts and related terms.
     # Paired review recorded in TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md v1.0; editorial closure approved. Publication not authorised.
 
+  - content_id: TV-CH-06
+    content_type: chapter
+    title:
+      es: "Transformación y valor: las distinciones necesarias"
+      en: "Transformation and Value: The Necessary Distinctions"
+    paths:
+      es: book/es/part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md
+      en: book/en/part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md
+    status:
+      es: draft
+      en: draft
+    source_readiness: bounded_drafting_ready
+    prerequisites:
+      - TV-CH-05
+    glossary_terms:
+      - TV-TERM-028
+    references:
+      - TV-REF-021
+      - TV-REF-022
+      - TV-REF-023
+      - TV-REF-024
+      - TV-REF-025
+    # v0.1 paired introduction, eight objectives and section 6.1; review and figures 6.1–6.2 pending.
+
   - content_id: TV-TERM-001
     content_type: glossary_entry
     term:
