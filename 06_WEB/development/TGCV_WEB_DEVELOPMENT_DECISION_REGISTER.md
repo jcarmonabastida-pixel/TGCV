@@ -42,6 +42,10 @@ Dirección solicita persistir arquitectura J01–J04, diagrama, C01–C08, crite
 
 Dirección aprueba expresamente la [ficha y encargo](PT0-TRANS-04B-B.1.md), Git bundle, plantilla inactiva, perímetro y exclusiones, 60 minutos y 3 ciclos de corrección técnica. Sin push remoto del candidato ni GitHub Actions. Autorización limitada a B.1; no consumida todavía.
 
+### Autorización complementaria de recuperación B.1
+
+Dirección autoriza expresamente la recuperación del checkout Cloud preservando la rama work y la reanudación de PT0-TRANS-04B-B.1 con los límites originales (60 minutos, 3 ciclos de corrección técnica, máximo una corrección por escenario, cero API del circuito, cero Actions, cero push remoto del candidato). Recuperar referencia focal, verificar SHA exacto e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f, seleccionar checkout sin modificar work, sin reset, merge, rebase ni nuevo worktree. Completar preflight y reanudar E01–E07 si todos los controles pasan; detener ante divergencia o impedimento. No amplía ni reinicia implícitamente presupuesto consumido. Fecha: 2026-12-10.
+
 ## 2. Arquitectura y evolución de las decisiones
 
 ```mermaid
