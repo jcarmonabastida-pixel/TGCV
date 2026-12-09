@@ -128,10 +128,31 @@ def save(directory, name, data):
     pending.replace(directory / name)
 
 
+class RuntimePathError(ValueError):
+    pass
+
+
+def exception_record(phase, operation, exc):
+    if isinstance(exc, RuntimePathError):
+        code = "UNSUPPORTED_RUNTIME_PATH"
+    elif isinstance(exc, BudgetExhausted):
+        code = "GLOBAL_BUDGET_EXHAUSTED"
+    elif isinstance(exc, OSError):
+        code = "OS_ERROR"
+    elif isinstance(exc, subprocess.SubprocessError):
+        code = "SUBPROCESS_ERROR"
+    elif isinstance(exc, KeyError):
+        code = "MISSING_VALUE"
+    else:
+        code = "INVALID_VALUE"
+    return {"phase": phase, "operation": operation,
+            "exceptionClass": type(exc).__name__, "code": code}
+
+
 def safe(path):
     path = str(path)
-    if not re.fullmatch(r"/[A-Za-z0-9._/-]+", path):
-        raise ValueError("unsupported runtime path")
+    if not re.fullmatch(r"/[A-Za-z0-9._/@-]+", path):
+        raise RuntimePathError("unsupported runtime path")
     return path
 
 
@@ -240,6 +261,12 @@ def security_ready(probes):
 
 
 def diagnose(results, root, outside, deadline, checkpoint):
+    startup = results["startup-results.json"]
+
+    def operation(phase, name):
+        startup["currentOperation"] = {"phase": phase, "operation": name}
+
+    operation("setup", "identify-runtime")
     if platform.system() != "Darwin" or platform.machine() != "x86_64" or os.getuid() == 0:
         raise ValueError("requires ordinary macOS Intel runner")
     binary = Path(sys.executable).resolve()
@@ -252,6 +279,7 @@ def diagnose(results, root, outside, deadline, checkpoint):
         "run": os.environ["GITHUB_RUN_ID"], "sha": os.environ["GITHUB_SHA"],
     }
     checkpoint("environment.json")
+    operation("setup", "prepare-perimeter")
     prepare_perimeter(root)
     for name in CONTROL:
         shutil.copyfile(HERE.parent / name, root / "control" / name)
@@ -261,6 +289,7 @@ def diagnose(results, root, outside, deadline, checkpoint):
     if not repository.is_file() or not Path("/usr/bin/sudo").is_file() or not Path("/usr/bin/true").is_file():
         raise ValueError("missing probe controls")
     # These are observed installation paths selected before the first launch.
+    operation("setup", "locate-extensions")
     extensions = []
     for module in MODULES:
         spec = importlib.util.find_spec(module)
@@ -271,11 +300,12 @@ def diagnose(results, root, outside, deadline, checkpoint):
         checkpoint("runtime-dependencies.json")
 
     # Run the initial controls before inventory so a slow loader inspection cannot hide them.
+    operation("setup", "read-original-material")
     _, original_stdin = original_material()
     reduced = {"PATH": "/usr/bin:/bin", "HOME": str(root / "out"), "TMPDIR": str(root / "out")}
+    operation("setup", "prepare-input")
     minimal_env = reduced | adapter_inputs(root)
     interpreter = [str(binary), "-B", "-S"]
-    startup = results["startup-results.json"]
     rows = startup["variants"]
     reference_cwd = HERE.parent
     internal_cwd = root / "out"
@@ -284,7 +314,12 @@ def diagnose(results, root, outside, deadline, checkpoint):
     def confined(variant, args):
         return ["/usr/bin/sandbox-exec", "-f", str(root / f"{variant}.sb"), *interpreter, *args]
 
+    def variant_profile(variant, **kwargs):
+        operation(variant, "build-profile")
+        return profile(root, binary, library, **kwargs)
+
     def run_variant(variant, rules, cwd):
+        operation(variant, "prepare-launch")
         profiles[variant] = rules
         checkpoint("profiles.json")
         (root / f"{variant}.sb").write_text(rules)
@@ -296,6 +331,7 @@ def diagnose(results, root, outside, deadline, checkpoint):
             startup["comparisons"].append(contrast)
             checkpoint("startup-results.json")
         stdin = original_stdin if variant == "A03" else instrument_stdin(original_stdin)
+        operation(variant, "launch")
         rows[variant] = invoke(confined(variant, ["-", str(outside)]), cwd, minimal_env,
                                deadline=deadline, stdin=stdin, variant=variant)
         if variant != "A03":
@@ -305,38 +341,43 @@ def diagnose(results, root, outside, deadline, checkpoint):
             raise DiagnosticStop(f'{variant}:{rows[variant].get("classification", "INSTRUMENTATION_ERROR")}')
 
     for variant, env in (("A01", os.environ), ("A02", minimal_env)):
+        operation(variant, "launch")
         rows[variant] = invoke([*interpreter, "-c", STARTUP], reference_cwd, env,
                                "TGCV_READY", deadline=deadline)
         checkpoint("startup-results.json")
-    original = profile(root, binary, library)
+    original = variant_profile("A03")
     run_variant("A03", original, reference_cwd)
     run_variant("A04", original, internal_cwd)
-    run_variant("A05", profile(root, binary, library, maps=[binary]), internal_cwd)
+    run_variant("A05", variant_profile("A05", maps=[binary]), internal_cwd)
+    operation("A06", "inventory-dependencies")
     inventory, exact = dependencies(binary, extensions, prefix, deadline, record_dependencies)
     record_dependencies(inventory)
     runtime = sorted({binary, *extensions, *exact})
-    run_variant("A06", profile(root, binary, library, maps=runtime, exact=runtime), internal_cwd)
+    run_variant("A06", variant_profile("A06", maps=runtime, exact=runtime), internal_cwd)
     if unresolved_dependencies(inventory):
         rows["A07"] = not_run("unresolved-dependencies")
         startup["comparisons"].append({"from": "A06", "to": "A07", "before": rows["A06"],
                                        "after": rows["A07"], "attribution": "not-evaluated"})
         checkpoint("startup-results.json")
         raise DiagnosticStop("unresolved-dependencies")
-    run_variant("A07", profile(root, binary, library, maps=runtime, exact=runtime, minimum=True), internal_cwd)
+    run_variant("A07", variant_profile("A07", maps=runtime, exact=runtime, minimum=True), internal_cwd)
     imports = results["startup-results.json"]["imports"]
     if rows["A07"]["status"] != "PASS":
         raise DiagnosticStop("A07-startup-prerequisite")
+    operation("A07", "verify-imports")
     for module in MODULES:
         args = ["-c", f"import {module}; print('IMPORTED')"]
         imports[module] = invoke(confined("A07", args), root / "out", minimal_env, "IMPORTED", deadline=deadline)
         checkpoint("startup-results.json")
 
     probes = results["security-probes.json"]
+    operation("security-probes", "prepare-listener")
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen()
         for number in range(1, 14):
             key = f"S{number:02d}"
+            operation(key, "run-probe")
             args = [str(root / "control/probes.py"), key, str(root), str(outside), str(repository),
                     json.dumps(minimal_env), str(listener.getsockname()[1])]
             item = invoke(confined("A07", args), root / "out", minimal_env, deadline=deadline)
@@ -346,10 +387,13 @@ def diagnose(results, root, outside, deadline, checkpoint):
             checkpoint("security-probes.json")
             if item["status"] != "PASS":
                 break
+    operation("security-probes", "verify-input-archive")
     try:
         verify_input_after_probes(root, minimal_env)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         startup["postProbeArchive"] = {"status": "FAIL", "reason": type(exc).__name__}
+        startup["diagnosticException"] = exception_record(
+            "security-probes", "verify-input-archive", exc)
         checkpoint("startup-results.json")
         raise DiagnosticStop("post-probe-archive-integrity") from exc
     startup["postProbeArchive"] = {"status": "PASS", "digest": minimal_env["ARCHIVE_DIGEST"]}
@@ -360,9 +404,11 @@ def diagnose(results, root, outside, deadline, checkpoint):
     if not all(row["status"] == "PASS" for row in imports.values()):
         raise DiagnosticStop("import-prerequisite")
     if security_ready(probes):
+        operation("adapter", "run-confined")
         row = invoke(confined("A07", [str(root / "control/job.py"), "correct"]),
                      root / "out", minimal_env, "correct PASS", deadline=deadline)
         if row["status"] == "PASS":
+            operation("adapter", "verify-output")
             row = verify_adapter(root, minimal_env)
         results["adapter-result.json"] = row
         checkpoint("adapter-result.json")
@@ -441,6 +487,8 @@ def main(directory):
 
     for name in results:
         checkpoint(name)
+    startup_results = results["startup-results.json"]
+    startup_results["currentOperation"] = {"phase": "setup", "operation": "create-workspace"}
     failure = None
     stop_reason = "prerequisite-not-met"
     try:
@@ -451,10 +499,14 @@ def main(directory):
             diagnose(results, root, work / "outside", deadline, checkpoint)
     except DiagnosticStop as exc:
         stop_reason = str(exc)
-    except BudgetExhausted as exc:
-        failure, stop_reason = type(exc).__name__, "global-budget-exhausted"
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
-        failure, stop_reason = type(exc).__name__, "instrumentation-error"
+        failure = type(exc).__name__
+        stop_reason = ("global-budget-exhausted" if isinstance(exc, BudgetExhausted)
+                       else "instrumentation-error")
+        location = startup_results["currentOperation"]
+        startup_results["diagnosticException"] = exception_record(
+            location["phase"], location["operation"], exc)
+        checkpoint("startup-results.json")
     finally:
         probes = results["security-probes.json"]
         startup = results["startup-results.json"]["variants"]
@@ -470,6 +522,7 @@ def main(directory):
             "cause": "UNRESOLVED", "confinement": security, "adapter": adapter["status"],
             "diagnosticError": failure, "stopReason": None if adapter["status"] == "PASS" else stop_reason,
             "adapterReason": adapter.get("reason"),
+            "diagnosticException": startup_results.get("diagnosticException"),
         }
         for name, content in results.items():
             save(directory, name, content)

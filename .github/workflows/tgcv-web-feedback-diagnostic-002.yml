@@ -1,0 +1,73 @@
+name: TGCV PT0-FEEDBACK-DIAG-002
+
+on:
+  push:
+    branches: [web/pt0-feedback-poc]
+    paths: [.github/workflows/tgcv-web-feedback-diagnostic-002.yml]
+
+permissions: {}
+
+jobs:
+  diagnose:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'jcarmonabastida-pixel/TGCV' && github.ref == 'refs/heads/web/pt0-feedback-poc' && github.event.before == '7052a8cd66058cd047e8372d0019e4bd9d70b843' && github.workflow_sha == github.event.after
+    runs-on: macos-15-intel
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify the focal activation
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          EXPECTED_PARENT: 7052a8cd66058cd047e8372d0019e4bd9d70b843
+        run: |
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
+          test "$AFTER" = "$GITHUB_SHA"
+          test "$BEFORE" = "$EXPECTED_PARENT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA $EXPECTED_PARENT"
+          expected=$(printf 'A\t%s\n' .github/workflows/tgcv-web-feedback-diagnostic-002.yml; \
+            printf 'M\t%s\n' \
+            web/feedback-poc/diagnostics/diagnose.py \
+            web/feedback-poc/diagnostics/test_diagnose.py \
+            web/feedback-poc/test_jobs.py)
+          test "$(git diff --name-status HEAD^ HEAD)" = "$expected"
+
+      - name: Run trusted diagnostics and confined probes
+        id: instrument
+        timeout-minutes: 4
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          ulimit -c 0
+          python3 web/feedback-poc/diagnostics/diagnose.py "$RUNNER_TEMP/tgcv-diagnostic"
+          git --version
+
+      - name: Finalize the evidence digest
+        if: always() && (steps.instrument.outcome == 'success' || steps.instrument.outcome == 'failure' || steps.instrument.outcome == 'cancelled')
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/tgcv-diagnostic"
+          LC_ALL=C shasum -a 256 ./*.json > SHA256SUMS
+
+      - name: Retain diagnostic evidence
+        if: always() && (steps.instrument.outcome == 'success' || steps.instrument.outcome == 'failure' || steps.instrument.outcome == 'cancelled')
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-feedback-diag-002-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-diagnostic/
+          retention-days: 7
+          if-no-files-found: error

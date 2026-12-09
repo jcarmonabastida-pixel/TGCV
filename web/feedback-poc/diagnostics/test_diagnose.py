@@ -272,3 +272,78 @@ class DiagnosticTests(unittest.TestCase):
             archive.symlink_to(target)
             with self.assertRaises(OSError):
                 diagnose.verify_input_after_probes(root, env)
+
+
+OBSERVED_PYTHON = Path(
+    "/usr/local/Cellar/python@3.14/3.14.7/Frameworks/"
+    "Python.framework/Versions/3.14/bin/python3.14"
+)
+
+
+class RuntimePathTests(unittest.TestCase):
+    def test_observed_python_path_is_accepted_verbatim(self):
+        self.assertEqual(diagnose.safe(OBSERVED_PYTHON), str(OBSERVED_PYTHON))
+
+    def test_a03_and_later_profiles_preserve_rules_for_at_paths(self):
+        root = Path("/private/perimeter")
+        library = OBSERVED_PYTHON.parent.parent / "lib/python3.14"
+        extension = library / "lib-dynload/example.so"
+        def without_at(path):
+            return Path(str(path).replace("@", "_"))
+
+        template, _ = diagnose.original_material()
+        for variant in ("A03", "A04", "A05", "A06", "A07"):
+            with self.subTest(variant=variant):
+                maps = {"A05": [OBSERVED_PYTHON], "A06": [OBSERVED_PYTHON, extension],
+                        "A07": [OBSERVED_PYTHON, extension]}.get(variant, [])
+                exact = maps if variant in ("A06", "A07") else []
+                minimum = variant == "A07"
+                actual = diagnose.profile(root, OBSERVED_PYTHON, library,
+                                          maps=maps, exact=exact, minimum=minimum)
+                reference = diagnose.profile(root, without_at(OBSERVED_PYTHON),
+                                             without_at(library), maps=list(map(without_at, maps)),
+                                             exact=list(map(without_at, exact)), minimum=minimum)
+                self.assertEqual(actual.replace("@", "_"), reference)
+                self.assertIn(f'(allow process-exec (literal "{OBSERVED_PYTHON}"))', actual)
+                if variant == "A03":
+                    self.assertEqual(actual, template.replace("$ROOT", str(root))
+                                     .replace("$PYTHON", str(OBSERVED_PYTHON))
+                                     .replace("$LIB", str(library)))
+
+    def test_only_allowlisted_paths_are_accepted(self):
+        prohibited = ("/", "relative/@python", '/opt/python@"', "/opt/python@'",
+                      "/opt/python@\n", "/opt/python@\x00", "/opt/python@\t",
+                      "/opt/python@\x7f", "/opt/python@ some", "/opt/python@$",
+                      "/opt/python@\\", "/opt/python@;", "/opt/python@é")
+        for path in prohibited:
+            with self.subTest(path=path), self.assertRaises(diagnose.RuntimePathError):
+                diagnose.safe(path)
+
+    def test_a03_path_error_keeps_prior_evidence_and_sanitizes_exception(self):
+        passed = {"status": "PASS"}
+        with tempfile.TemporaryDirectory() as output:
+            path = Path(output)
+            with (patch.object(diagnose.platform, "system", return_value="Darwin"),
+                  patch.object(diagnose.platform, "machine", return_value="x86_64"),
+                  patch.object(diagnose.os, "getuid", return_value=1001),
+                  patch.dict("os.environ", {"GITHUB_RUN_ID": "1", "GITHUB_SHA": "a" * 40}),
+                  patch.object(Path, "is_file", return_value=True),
+                  patch.object(diagnose, "adapter_inputs", return_value={}),
+                  patch.object(diagnose, "invoke", return_value=passed) as invoke,
+                  patch.object(diagnose, "safe", side_effect=diagnose.RuntimePathError("sensitive-text"))):
+                self.assertEqual(diagnose.main(path), 1)
+            self.assertEqual(invoke.call_count, 2)
+            startup = json.loads((path / "startup-results.json").read_text())
+            summary = json.loads((path / "diagnostic-summary.json").read_text())
+            record = {"phase": "A03", "operation": "build-profile",
+                      "exceptionClass": "RuntimePathError", "code": "UNSUPPORTED_RUNTIME_PATH"}
+            self.assertEqual(startup["diagnosticException"], record)
+            self.assertEqual(summary["diagnosticException"], record)
+            self.assertEqual(startup["variants"]["A01"], passed)
+            self.assertEqual(startup["variants"]["A02"], passed)
+            self.assertEqual(startup["variants"]["A03"], diagnose.not_run("instrumentation-error"))
+            self.assertEqual(summary["adapter"], "NOT RUN")
+            self.assertEqual(json.loads((path / "profiles.json").read_text()), {})
+            self.assertTrue((path / "SHA256SUMS").is_file())
+            for evidence in path.glob("*.json"):
+                self.assertNotIn("sensitive-text", evidence.read_text())

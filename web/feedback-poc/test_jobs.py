@@ -17,7 +17,7 @@ from job import AUTH, EDIT
 
 HERE = Path(__file__).resolve().parent
 BASE = "0a5995e33539dbcd516e4f834dd5a7ade958e713"
-PRESERVATION_BASE = "ce224f279dd061d4d8a4845eb761181ddeb1cadc"
+PRESERVATION_BASE = "7052a8cd66058cd047e8372d0019e4bd9d70b843"
 
 
 class JobsTests(unittest.TestCase):
