@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -16,6 +16,9 @@ chapter: TV-CH-06
 parent_id: TV-P1-OV
 concepts:
   - TV-TERM-028
+  - TV-TERM-029
+  - TV-TERM-030
+  - TV-TERM-031
 prerequisites:
   - TV-CH-05
 references:
@@ -27,6 +30,8 @@ references:
   - TV-REF-026
   - TV-REF-027
   - TV-REF-028
+  - TV-REF-029
+  - TV-REF-030
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -206,6 +211,78 @@ Las evidencias permiten fundamentar las respuestas y reconocer su incertidumbre.
 
 Una vez precisadas estas dimensiones, podemos distinguir entre el valor que una posibilidad podría aportar, el que esperamos obtener y el que evaluamos a partir de resultados efectivamente producidos.
 
+## 6.3 Valor potencial, valor esperado y valor realizado
+
+### Valor potencial
+
+**Definición — [Valor potencial](../../../glossary/es/valor-potencial.md)**
+
+> Valor que podría obtenerse bajo determinadas condiciones, considerando las posibilidades del sistema y los criterios de valoración pertinentes.
+
+La posibilidad de realizar una inspección remota puede abrir alternativas para obtener información diagnóstica con menor exposición de los trabajadores. Sin embargo, identificar esa posibilidad no basta para determinar el valor que podría obtenerse. Importan la calidad de la información, las condiciones de operación, los recursos necesarios y las necesidades de las partes interesadas.
+
+El valor potencial no equivale al espacio de transformaciones accesibles: este último describe posibilidades de transformación, mientras que el primero expresa una valoración condicionada. Tampoco representa necesariamente un máximo. Un escenario favorable puede omitir consecuencias positivas o negativas que todavía no se han identificado.
+
+### Valor esperado
+
+**Definición — [Valor esperado](../../../glossary/es/valor-esperado.md)**
+
+> Estimación anticipada del valor que podría obtenerse, basada en la información disponible, los supuestos adoptados y la incertidumbre existente.
+
+Antes de introducir una modalidad de inspección, una organización puede estimar sus posibles ahorros, mejoras de cobertura o consecuencias para la seguridad. Estas estimaciones ayudan a comparar alternativas, pero dependen de supuestos sobre frecuencia de inspección, costes, fiabilidad y utilización efectiva.
+
+El valor esperado puede expresarse cualitativamente, mediante escenarios o mediante estimaciones cuantitativas. En este libro no implica necesariamente una esperanza matemática: esta requeriría una distribución de probabilidades y una magnitud definida. El [Green Book (HM Treasury, 2026)](#ref-green-book) ofrece orientaciones sobre evaluación prospectiva e incertidumbre en el ámbito público británico.
+
+### Valor realizado
+
+**Definición — [Valor realizado](../../../glossary/es/valor-realizado.md)**
+
+> Valor efectivamente obtenido, evaluado mediante criterios y evidencias pertinentes dentro de un alcance y horizonte temporal determinados.
+
+Completar una inspección no significa haber obtenido necesariamente el valor esperado. Las imágenes pueden ser insuficientes para diagnosticar el estado de la tubería. Incluso si proporcionan información fiable, una reducción posterior de fallos requeriría otras condiciones e intervenciones.
+
+La información obtenida puede tener valor por sí misma si satisface necesidades de conocimiento y existen evidencias pertinentes. No es necesario esperar a una reparación para valorar ese resultado informacional. En cambio, afirmar que la inspección ha reducido los fallos exige evidencias adicionales.
+
+La [guía australiana de gestión de beneficios](#ref-benefits-guidance) distingue actividades de seguimiento de beneficios en inversiones públicas. El [Magenta Book (HM Treasury y Evaluation Task Force, 2026)](#ref-magenta-book) distingue la gestión de beneficios de la evaluación. Registrar un beneficio observado no demuestra por sí solo qué transformación lo causó.
+
+### Relaciones y diferencias entre las tres perspectivas
+
+Las tres perspectivas responden a preguntas complementarias: ¿qué valor podría obtenerse?, ¿qué valor estimamos que se obtendrá?, ¿qué valor se ha obtenido según las evidencias disponibles? No son etapas obligatorias ni magnitudes necesariamente ordenadas. Pueden evaluarse consecuencias que no habían sido anticipadas.
+
+Consideremos un ejemplo ficticio de inspección de tuberías, limitado al coste anual y a un alcance comparable. El coste de referencia es 100.000 euros. Un escenario favorable contempla un ahorro de 40.000 euros; la estimación inicial es de 25.000 euros. Al finalizar el periodo, se registra un coste de 82.000 euros.
+
+| Perspectiva | Ahorro anual |
+|---|---:|
+| Potencial, escenario favorable | 40.000 € |
+| Esperado, estimación inicial | 25.000 € |
+| Observado respecto a la referencia | 18.000 € |
+
+El ahorro observado es inferior al estimado, pero podría haber sido superior incluso al escenario favorable. Este escenario no establece un límite máximo. Los 18.000 euros representan una diferencia económica observada respecto a la referencia, no una estimación causal ni una medida del valor total. En 6.5 retomaremos este ejemplo para distinguir comparación y atribución.
+
+### El valor asociado a la disponibilidad de posibilidades
+
+Un generador de emergencia puede proporcionar capacidad de respuesta aunque nunca se produzca una interrupción eléctrica. Una ruta alternativa de suministro o una capacidad de producción de reserva pueden desempeñar funciones semejantes.
+
+La disponibilidad puede ser valorada en el presente por la preparación que proporciona, siempre que existan criterios y evidencias que sustenten esa valoración. Si se utiliza el generador, también pueden producirse beneficios asociados al suministro efectivo. Si no se utiliza, no se han producido esos beneficios de uso, pero ello no implica que la disponibilidad carezca de valor.
+
+Mantener una posibilidad disponible también puede requerir inversión, mantenimiento, formación o recursos que podrían destinarse a otros fines. La valoración puede ser favorable, desfavorable o neutra. Los conceptos económicos de valor de opción estudiados por [Hanemann (1984)](#ref-hanemann) ofrecen una perspectiva específica sobre decisiones bajo incertidumbre; no son sinónimos de toda valoración de disponibilidad. La gestión de activos también considera el valor en relación con objetivos y partes interesadas ([ISO, 2024](#ref-iso-55000)).
+
+No deben sumarse automáticamente el valor de disponibilidad y los beneficios condicionados al uso: podrían representar parcialmente las mismas consecuencias. La Parte II abordará su evaluación y el riesgo de doble contabilización.
+
+### Incertidumbre, evidencias y revisión de las valoraciones
+
+Las estimaciones pueden cambiar cuando se obtiene información sobre el funcionamiento del equipo, los costes o las condiciones de utilización. En el ejemplo económico anterior, supongamos tres revisiones prospectivas del ahorro anual:
+
+| Momento | Estimación | Rango ilustrativo |
+|---|---:|---:|
+| Inicial | 25.000 € | 10.000–40.000 € |
+| Revisión 1 | 22.000 € | 15.000–30.000 € |
+| Revisión 2 | 19.000 € | 16.000–23.000 € |
+
+Al finalizar el periodo se observa un ahorro comparativo de 18.000 euros. Los rangos son hipotéticos, no intervalos de confianza. Su estrechamiento ilustra una evolución posible, no una regla: nueva información puede ampliar la incertidumbre o revelar consecuencias antes ignoradas.
+
+Revisar una estimación no constituye por sí mismo un fracaso. Permite adaptar la valoración a las evidencias disponibles. Para comprender cómo se llega a los resultados que sustentan esa valoración, debemos distinguir las posibilidades accesibles, las trayectorias y las transformaciones efectivamente realizadas.
+
 ## Referencias
 
 <a id="ref-iso-56000"></a>
@@ -231,3 +308,9 @@ Una vez precisadas estas dimensiones, podemos distinguir entre el valor que una 
 
 <a id="ref-green-book"></a>
 - HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).
+
+<a id="ref-benefits-guidance"></a>
+- Australian Government (s. f.). [Benefits Management Policy guidance](https://www.digital.gov.au/policy/benefits-management-policy/guidance).
+
+<a id="ref-magenta-book"></a>
+- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).
