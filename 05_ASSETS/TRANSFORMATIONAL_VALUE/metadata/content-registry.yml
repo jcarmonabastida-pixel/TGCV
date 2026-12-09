@@ -199,7 +199,7 @@ content:
       - TV-REF-036
       - TV-REF-037
       - TV-REF-038
-    # v0.15 paired sections 6.1–6.10 and figures 6.1–6.33; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; 6.10 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; application exercise, answer guide and self-assessment integrated in both languages; exercise, answer guide and self-assessment explicitly approved by owner on 2026-12-09; independent Part I synthesis drafted in both languages; synthesis explicitly approved by owner on 2026-12-09; holistic reread and final visual validation pending.
+    # v0.20 paired sections 6.1–6.10 and figures 6.1–6.33; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; 6.10 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; application exercise, answer guide and self-assessment integrated in both languages; exercise, answer guide and self-assessment explicitly approved by owner on 2026-12-09; independent Part I synthesis drafted in both languages; synthesis explicitly approved by owner on 2026-12-09; holistic reread controls 1 (structural completeness) and 2 (conceptual completeness and enriched self-contained character) completed on 2026-12-10; bilingual enrichments v0.16–0.20 verified remotely; narrative coherence, scientific traceability, illustration integration, bilingual equivalence and final verification pending.
 
   - content_id: TV-P1-SYN
     content_type: synthesis
@@ -214,7 +214,7 @@ content:
       en: draft
     prerequisites:
       - TV-CH-06
-    # Independent Part I closing; explicitly approved by owner on 2026-12-09.
+    # Independent Part I closing; explicitly approved by owner on 2026-12-09; v0.2 learning transfer guidance integrated and verified on 2026-12-10; final review pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
