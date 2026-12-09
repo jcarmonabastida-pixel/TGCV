@@ -44,7 +44,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Diseño aprobado; 4B.3a pendiente de autorización |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a implementado y revisado; pendiente aceptación formal de dirección |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
@@ -57,7 +57,7 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 
 ### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
 
-#### PT0-TRANS-04B.3a — Ficha de implementación preparada (autorización operativa pendiente)
+#### PT0-TRANS-04B.3a — Especificación autorizada e implementada (aceptación formal pendiente)
 
 Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato acreditado 8314cbf205619f75f4a2222a5835eefdd1cbdcff; fuentes normativas vigentes en strategy/tgcv-web-master. No fusionar indiscriminadamente ramas. Consumo API 0 USD, ninguna credencial nueva.
 
