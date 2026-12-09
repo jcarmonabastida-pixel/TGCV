@@ -207,7 +207,7 @@ Do not merge entire editorial branches merely to retrieve approved content.
 
 Validate each integration, generate a change report and request acceptance before consolidation into the web integration branch.
 
-Content integration does not constitute authorization for public publication.
+Content integration does not constitute authorization for public publication. Apply Master Plan §2.1 and DEC-PUB-ORG-001: use one evidence record per stable evidence ID and language, shared across Aprende, Investiga and Experimenta; link manuscripts to the matching language. Distinguish editorial summaries, canonical originals and authorized public copies. Keep production destinations configurable and independent of personal-account URLs; never invent destinations. Maintain the publication manifest with ID, language, source revision, digest where applicable, license/permission, destination, status and link verification. F5 checks these properties; unresolved organizational infrastructure blocks publication, not prior authorized development. Do not create or transfer repositories, configure domains or hosting, upload artifacts or deploy without separate approval.
 
 Maintain the ability to integrate future approved chapters and resources independently of the initial website development cycle.
 
