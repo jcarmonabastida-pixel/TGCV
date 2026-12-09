@@ -143,7 +143,7 @@ Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, prue
 
 ### 6.4 Estado y puerta de avance
 
-C03.5 acredita navegador. H.1 PASS 18/18 acredita confinamiento sintético Linux; H.2 custodia y H.3 documentación cerradas, H.4 pendiente. Etapa B: cuatro jobs, defecto controlado, Git local y cero API, pendiente de autorización. Etapa C: API y escritura remota restringida pendientes de acreditación y autorización. DIAG-003 suspendido, preservar antecedentes y candidato; custodia pendiente. PT0 abierto, F1 no autorizada. No usar antiguas fichas de LINUX-001/002 o macOS como autorizaciones vigentes.
+C03.5 acredita navegador. H.1 PASS 18/18 acredita confinamiento sintético Linux; H.2 custodia y H.3 documentación cerradas, H.4 cerrado APTO (2026-12-09). Etapa B: cuatro jobs, defecto controlado, Git local y cero API, pendiente de autorización. Etapa C: API y escritura remota restringida pendientes de acreditación y autorización. DIAG-003 suspendido, preservar antecedentes y candidato; custodia pendiente. PT0 abierto, F1 no autorizada. No usar antiguas fichas de LINUX-001/002 o macOS como autorizaciones vigentes.
 
 ## 7. Autonomía y límites
 
