@@ -13,7 +13,7 @@ La línea base define las herramientas, configuración reproducible y capacidade
 | Desarrollo Astro y Starlight | Codex Cloud | Proyecto existente; instalación y validate parcialmente aceptados |
 | Pruebas unitarias y compilación | Codex Cloud | Ejecuciones previas satisfactorias |
 | Pruebas funcionales y accesibilidad | GitHub Actions | Tres motores acreditados |
-| Corrección auxiliar automática | GitHub Actions / Codex CLI | Aislamiento sintético acreditado; H.4, B y C pendientes |
+| Corrección auxiliar automática | GitHub Actions / Codex CLI | Aislamiento sintético acreditado; H.4 cerrado APTO; B y C pendientes |
 | Preview privada | Cloud | Pendiente de acreditar |
 | Custodia | GitHub TGCV / TGCV-Evidence | Separar documentación pública y evidencia privada |
 
@@ -82,7 +82,7 @@ La ejecución full aceptada el 8 de diciembre obtuvo 330 pruebas funcionales y 5
 
 ## 6. Realimentación automática
 
-El circuito auxiliar J01–J04 utiliza Linux. La etapa A acreditó el aislamiento sintético de Codex CLI con Bubblewrap y perfil AppArmor específico, sin relajar la restricción global. H.1–H.3 cerrados; H.4 pendiente. B debe acreditar transferencia y corrección distribuida sin API; C debe acreditar inferencia real, protección de credenciales y escritura remota restringida. No activar por defecto ni extrapolar resultados sintéticos. Aplicar Plan Maestro capítulo 9/anexo A, Acceptance Criteria A.2 y web/AGENTS.md. DIAG-003 suspendido; conservar antecedentes y candidato, custodia pendiente.
+El circuito auxiliar J01–J04 utiliza Linux. La etapa A acreditó el aislamiento sintético de Codex CLI con Bubblewrap y perfil AppArmor específico, sin relajar la restricción global. H.1–H.3 cerrados; H.4 cerrado APTO (2026-12-09). B debe acreditar transferencia y corrección distribuida sin API; C debe acreditar inferencia real, protección de credenciales y escritura remota restringida. No activar por defecto ni extrapolar resultados sintéticos. Aplicar Plan Maestro capítulo 9/anexo A, Acceptance Criteria A.2 y web/AGENTS.md. DIAG-003 suspendido; conservar antecedentes y candidato, custodia pendiente.
 
 ## 7. Integración editorial
 
