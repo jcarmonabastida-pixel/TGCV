@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.18
+version: 0.19
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -647,6 +647,8 @@ Para investigar una contribución causal es necesario especificar la modificaci�
 
 ### Evidencias obtenidas y alcance de los resultados
 
+Una evidencia computacional puede describir propiedades de configuraciones representadas sin observar el funcionamiento efectivo de los sistemas. Una evidencia empírica utiliza observaciones de sistemas reales; para interpretarla causalmente se necesita además un diseño y supuestos de identificación adecuados. Una evidencia sintética procede de configuraciones o mecanismos construidos para estudiar una cuestión bajo condiciones explícitas. Puede permitir contrastes controlados, pero sus conclusiones no se trasladan automáticamente a sistemas reales. Estas distinciones no son categorías mutuamente excluyentes: describen aspectos diferentes de la procedencia y el alcance de la evidencia.
+
 La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer una escala lineal de madurez:
 
 - **Estructural computacional:** cambios observados en la accesibilidad y la alcanzabilidad potencial en configuraciones estudiadas.
@@ -661,6 +663,8 @@ La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer un
 La investigación de TGCV ha obtenido evidencias empíricas acotadas de la contribución causal de cambios en la accesibilidad a trayectorias posteriores, así como evidencias causales sintéticas acotadas de su contribución a una medida de valor definida experimentalmente.
 
 Estos resultados no establecen una relación causal general entre accesibilidad y valor. Tampoco permiten concluir que una ampliación de las posibilidades del sistema produzca necesariamente más valor ([registro de investigación](#research-matrix)).
+
+Que una evidencia causal sea acotada significa que la conclusión se refiere a la modificación estudiada, la comparación utilizada, los resultados definidos y las condiciones bajo las que se obtuvo. Por ejemplo, el estudio empírico sobre trayectorias no permite atribuir cualquier cambio posterior exclusivamente a la accesibilidad como mecanismo aislado. El experimento sintético sobre valor tampoco permite trasladar sus efectos a otras medidas de valor o poblaciones sin justificación adicional. La identificación causal, la generalización y la predicción son cuestiones distintas.
 
 ### Las cuestiones científicas que permanecen abiertas
 
@@ -679,6 +683,8 @@ El siguiente apartado aborda cómo orientar el análisis de transformaciones hac
 Conocer el estado de un sistema, su funcionamiento y sus resultados permite comprender una parte esencial de su realidad. TGCV añade otra pregunta: ¿qué transformaciones son accesibles desde su configuración actual y cómo podrían modificarse esas posibilidades?
 
 Dos sistemas con resultados actuales similares pueden diferir en las posibilidades de adaptación ante nuevas necesidades o condiciones. Por ello, analizar exclusivamente sus indicadores actuales puede ocultar diferencias relevantes para decisiones futuras. Esta perspectiva complementa, no sustituye, el conocimiento de ingeniería, economía, gestión y otras disciplinas.
+
+Imaginemos dos sistemas de inspección que presentan la misma cobertura, coste y calidad diagnóstica durante el periodo observado. Uno dispone de una modalidad alternativa accesible para responder a una contingencia y el otro no. Sus resultados actuales no permiten distinguir esa diferencia estructural. Ante una nueva necesidad, sus posibilidades de respuesta podrían ser diferentes. Esto no demuestra que el primero tenga necesariamente más valor: la relevancia de la alternativa depende de las necesidades, sus condiciones de disponibilidad, sus costes y los criterios de evaluación.
 
 ### Explorar posibilidades más allá de las alternativas existentes
 
