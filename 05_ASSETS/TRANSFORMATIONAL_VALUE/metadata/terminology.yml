@@ -1161,3 +1161,111 @@ terms:
     related_terms: [TV-TERM-036, TV-TERM-037, TV-TERM-038]
     status: draft
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-040
+    concept: value_capture
+    preferred:
+      es: "apropiación de valor"
+      en: "value capture"
+    definition:
+      es: "Obtención o retención por parte de un actor de beneficios derivados del valor generado mediante las actividades, relaciones o transformaciones de un sistema."
+      en: "The acquisition or retention by an actor of benefits derived from the value generated through the activities, relationships or transformations of a system."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No implica una contribución proporcional a la construcción de valor."
+      en:
+        - "Does not imply a proportional contribution to value construction."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.7, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.7, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block F; TV-REF-036"
+      review_status: author_approved
+    related_terms: []
+    status: draft
+    notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-041
+    concept: value_distribution
+    preferred:
+      es: "distribución del valor"
+      en: "value distribution"
+    definition:
+      es: "Forma en que los beneficios, costes y demás consecuencias relevantes para la valoración de un sistema, sus actividades o sus transformaciones se distribuyen entre las partes interesadas, dentro de un contexto y horizonte temporal determinados."
+      en: "The way in which benefits, costs and other consequences relevant to the evaluation of a system, its activities or its transformations are distributed among stakeholders within a specified context and time horizon."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No presupone una magnitud total aditiva."
+      en:
+        - "Does not presuppose an additive total."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.7, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.7, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block F; TV-REF-023, TV-REF-027, TV-REF-028"
+      review_status: author_approved
+    related_terms: []
+    status: draft
+    notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-042
+    concept: equity
+    preferred:
+      es: "equidad"
+      en: "equity"
+    definition:
+      es: "Cualidad de un trato, procedimiento o distribución que se considera justo conforme a principios y criterios normativos explícitos, teniendo en cuenta las circunstancias relevantes de las partes interesadas."
+      en: "The quality of treatment, a procedure or a distribution considered fair according to explicit normative principles and criteria, taking into account the relevant circumstances of stakeholders."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No equivale necesariamente a igualdad."
+      en:
+        - "Does not necessarily mean equality."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.7, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.7, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block F; TV-REF-024, TV-REF-028, TV-REF-037"
+      review_status: author_approved
+    related_terms: []
+    status: draft
+    notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-043
+    concept: pareto_improvement
+    preferred:
+      es: "mejora de Pareto"
+      en: "Pareto improvement"
+    definition:
+      es: "Cambio entre dos situaciones por el cual al menos uno de los actores considerados mejora su situación y ninguno de los restantes empeora, conforme a las preferencias o criterios de bienestar pertinentes."
+      en: "A change between two situations whereby at least one of the actors under consideration becomes better off and none of the others becomes worse off, according to the relevant preferences or welfare criteria."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No equivale a una mejora agregada ni garantiza equidad."
+      en:
+        - "Does not equal aggregate improvement or guarantee equity."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.7, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.7, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block F; TV-REF-038"
+      review_status: author_approved
+    related_terms: []
+    status: draft
+    notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
