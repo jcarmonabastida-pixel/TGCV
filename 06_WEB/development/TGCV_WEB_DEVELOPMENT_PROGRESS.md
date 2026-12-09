@@ -45,7 +45,11 @@ flowchart TD
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. La siguiente actuación de consolidación es A02, revisión visual de los catorce SVG y su integración; después A03 cobertura, A04 coherencia, A05 operatividad, A06 continuidad independiente y A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. La siguiente actuación de consolidación es A02.4, resolución de legibilidad móvil y custodia de evidencia de A02.3; después A03 cobertura, A04 coherencia, A05 operatividad, A06 continuidad independiente y A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+
+### 2.1 A02 — revisión gráfica
+
+A02.1–2: siete SVG corregidos y tres maestros ajustados; referencia `02fb8cef76d29eb8ad06bfaa236e26a04e53d3d6`. Dirección autorizó A02.3 en Codex Cloud, solo lectura, sin instalación, escritura Git ni Actions. Resultado comunicado por Dirección: 42 renderizados Chromium; original y 800 px 14/14 PASS cada uno; 360 px 14/14 FAIL por texto mínimo de 4,9–6,8 px CSS, sin defectos geométricos observados. Expediente temporal `/tmp/tgcv-a023.xzJanGFm/A02.3-validacion-grafica.tar.gz`, SHA-256 comunicado `392571e72ea81b42c42fce431b189d1b92b88574d7e621a0c69ce9ff47d9f72e`; contiene informe, matriz, 42 PNG, 10 láminas, galería y manifiesto. Binario no recuperado ni hash verificado independientemente; custodia permanente pendiente. A02 permanece abierto. Propuesta pendiente de aprobación: apertura original y descripción textual accesible, adaptación vertical selectiva; no sustituir el criterio de 360 px sin decisión expresa.
 
 ## 3. Consolidación y mantenimiento
 
