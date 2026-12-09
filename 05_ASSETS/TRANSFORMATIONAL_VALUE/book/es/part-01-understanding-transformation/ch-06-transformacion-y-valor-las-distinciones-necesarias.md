@@ -5,9 +5,9 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.20
+version: 0.21
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Distingue las posibilidades de transformación, sus consecuencias y la valoración contextual de los sistemas."
@@ -78,6 +78,8 @@ Al finalizar el capítulo, el lector debería ser capaz de:
 En los capítulos anteriores hemos estudiado los sistemas, sus transformaciones y las condiciones que determinan sus posibilidades de evolución. Ahora nos interesa comprender qué importancia pueden tener esas posibilidades y las consecuencias de las transformaciones para las partes interesadas.
 
 Una transformación puede modificar un sistema sin mejorar los resultados que interesan a quienes lo utilizan o se ven afectados por él. También puede abrir posibilidades cuyo valor no depende exclusivamente de su utilización. Comprender estas diferencias es necesario para orientar las transformaciones hacia la construcción de valor.
+
+Retomaremos la inspección de tuberías como ejemplo conductor. A lo largo del capítulo utilizaremos variantes hipotéticas para aislar distintas cuestiones: unas comparan contextos de uso, otras examinan cambios de posibilidades o consecuencias económicas y distributivas. No describen necesariamente etapas sucesivas de una misma intervención. El ejercicio final reúne varias de estas cuestiones en un caso explícitamente definido; los estudios de investigación de 6.8 son independientes de los ejemplos didácticos.
 
 ## 6.1 ¿Qué entendemos por valor y para quién?
 
