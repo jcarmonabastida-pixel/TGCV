@@ -186,7 +186,7 @@ content:
       - TV-REF-031
       - TV-REF-032
       - TV-REF-033
-    # v0.10 paired sections 6.1–6.6 and figures 6.1–6.18; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 review pending; final visual validation pending.
+    # v0.10 paired sections 6.1–6.6 and figures 6.1–6.18; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 next; final visual validation pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
