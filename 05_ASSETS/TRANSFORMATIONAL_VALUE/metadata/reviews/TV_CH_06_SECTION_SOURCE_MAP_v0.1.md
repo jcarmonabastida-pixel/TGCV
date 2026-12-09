@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.20
+**Version:** 0.21
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F NEXT
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F IN PROGRESS
 
 ## Governing baseline
 
@@ -149,3 +149,7 @@ No dedicated indirect/delayed effect or internalisation entry proposed at this g
 ## Block E — Closure (2026-12-09)
 
 Owner explicitly approved four bilingual analytical definitions and contextual treatment of remaining concepts. TV-REF-034–035 registered; TV-TERM-036–039 and eight glossary files created and registered. Remote reread: 8/8 definition, ID, path and reference checks PASS. SNA publication metadata remains subject to independent final bibliography check; previous bibliography metadata pending unchanged. No fresh full-text review claimed. Block E CLOSED WITH SCOPED SOURCE COVERAGE; next Block F distribution of value. No Core or manuscript edits.
+
+## Block F — Didactic orientation (2026-12-09)
+
+Proposed scope: §6.7 and synthesis §§6.9–6.10; distinguish value construction, appropriation/capture, distribution of costs and risks, equity and aggregation. A favourable aggregate assessment does not imply every stakeholder benefits. Equity is not necessarily equality; no universal justice criterion or aggregation function is asserted by TGCV. Appropriation/capture is a narrower disciplinary concept to be scoped, not equivalent to all stakeholder benefits. Pipe inspection hypothetical: operator continuity and investment, workers safety and training, suppliers commercial opportunities and adaptation, users service continuity and possible tariff effects. No empirical claims. Reuse candidate references TV-REF-023 OECD, 024 Sen, 026 stakeholder salience, 027 ISO 26000, 028 Green Book, 030 Magenta Book; verify relevant distributional passages. Additional candidate sources: Brandenburger and Stuart (1996), Value-Based Business Strategy, and OECD distributional analysis / welfare economics sources as needed; no registration until scoped source verification. Avoid equating aggregate net benefit with fairness or actual compensation. Detailed weighting and distributional appraisal methods deferred to Part II or supplementary resources. No manuscript or Core changes. Next verify value creation/capture literature and its scope.
