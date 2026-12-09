@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.22
+version: 0.23
 created: 2026-12-09
 updated: 2026-12-10
 authors: []
@@ -684,9 +684,9 @@ The next section addresses how to guide transformation analysis towards value co
 
 Knowing a system's state, functioning and outcomes reveals an essential part of its reality. TGCV adds another question: which transformations are accessible from its current configuration, and how might those possibilities be modified?
 
-Two systems with similar current outcomes may differ in their possibilities for adaptation to new needs or conditions. Studying current indicators alone can therefore conceal differences relevant to future decisions. This perspective complements rather than replaces engineering, economics, management and other disciplines.
+This perspective complements rather than replaces engineering, economics, management and other disciplines.
 
-Imagine two inspection systems with identical coverage, cost and diagnostic quality during the observed period. One has an accessible alternative modality for responding to a contingency and the other does not. Their current outcomes do not reveal this structural difference. Faced with a new need, their response possibilities could differ. This does not demonstrate that the first necessarily has greater value: the alternative's relevance depends on needs, availability conditions, costs and evaluation criteria.
+Imagine two inspection systems with identical coverage, cost and diagnostic quality during the observed period. One has an accessible alternative modality for responding to a contingency and the other does not. Their current indicators do not reveal this structural difference, which could matter for future decisions when a new need arises. This does not demonstrate that the first necessarily has greater value: the alternative's relevance depends on needs, availability conditions, costs and evaluation criteria.
 
 ### Exploring possibilities beyond existing alternatives
 
