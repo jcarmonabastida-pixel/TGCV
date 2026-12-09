@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -249,6 +249,10 @@ La [guía australiana de gestión de beneficios](#ref-benefits-guidance) disting
 
 Las tres perspectivas responden a preguntas complementarias: ¿qué valor podría obtenerse?, ¿qué valor estimamos que se obtendrá?, ¿qué valor se ha obtenido según las evidencias disponibles? No son etapas obligatorias ni magnitudes necesariamente ordenadas. Pueden evaluarse consecuencias que no habían sido anticipadas.
 
+![Tres perspectivas paralelas relacionadas con contexto, criterios, horizonte y evidencias; no etapas ni orden de magnitud.](../../../assets/diagrams/TV-DIA-019/source/three-value-perspectives.es.svg)
+
+*Figura 6.7. Valor potencial, esperado y realizado.* Tres perspectivas paralelas relacionadas con contexto, criterios, horizonte y evidencias; no etapas ni orden de magnitud.
+
 Consideremos un ejemplo ficticio de inspección de tuberías, limitado al coste anual y a un alcance comparable. El coste de referencia es 100.000 euros. Un escenario favorable contempla un ahorro de 40.000 euros; la estimación inicial es de 25.000 euros. Al finalizar el periodo, se registra un coste de 82.000 euros.
 
 | Perspectiva | Ahorro anual |
@@ -259,6 +263,10 @@ Consideremos un ejemplo ficticio de inspección de tuberías, limitado al coste 
 
 El ahorro observado es inferior al estimado, pero podría haber sido superior incluso al escenario favorable. Este escenario no establece un límite máximo. Los 18.000 euros representan una diferencia económica observada respecto a la referencia, no una estimación causal ni una medida del valor total. En 6.5 retomaremos este ejemplo para distinguir comparación y atribución.
 
+![Coste de referencia 100.000 €, observado 82.000 €; ahorros de escenario favorable 40.000 €, estimación 25.000 € y diferencia observada 18.000 €. Ejemplo ficticio, no causal.](../../../assets/diagrams/TV-DIA-020/source/economic-value-perspectives.es.svg)
+
+*Figura 6.8. Tres perspectivas sobre el valor económico.* Coste de referencia 100.000 €, observado 82.000 €; ahorros de escenario favorable 40.000 €, estimación 25.000 € y diferencia observada 18.000 €. Ejemplo ficticio, no causal.
+
 ### El valor asociado a la disponibilidad de posibilidades
 
 Un generador de emergencia puede proporcionar capacidad de respuesta aunque nunca se produzca una interrupción eléctrica. Una ruta alternativa de suministro o una capacidad de producción de reserva pueden desempeñar funciones semejantes.
@@ -268,6 +276,10 @@ La disponibilidad puede ser valorada en el presente por la preparación que prop
 Mantener una posibilidad disponible también puede requerir inversión, mantenimiento, formación o recursos que podrían destinarse a otros fines. La valoración puede ser favorable, desfavorable o neutra. Los conceptos económicos de valor de opción estudiados por [Hanemann (1984)](#ref-hanemann) ofrecen una perspectiva específica sobre decisiones bajo incertidumbre; no son sinónimos de toda valoración de disponibilidad. La gestión de activos también considera el valor en relación con objetivos y partes interesadas ([ISO, 2024](#ref-iso-55000)).
 
 No deben sumarse automáticamente el valor de disponibilidad y los beneficios condicionados al uso: podrían representar parcialmente las mismas consecuencias. La Parte II abordará su evaluación y el riesgo de doble contabilización.
+
+![Generador disponible, utilizado o no utilizado; posible valor de disponibilidad en ambos casos, distinto de beneficios de uso.](../../../assets/diagrams/TV-DIA-021/source/availability-value.es.svg)
+
+*Figura 6.9. El valor de disponer de una posibilidad.* Generador disponible, utilizado o no utilizado; posible valor de disponibilidad en ambos casos, distinto de beneficios de uso.
 
 ### Incertidumbre, evidencias y revisión de las valoraciones
 
@@ -280,6 +292,10 @@ Las estimaciones pueden cambiar cuando se obtiene información sobre el funciona
 | Revisión 2 | 19.000 € | 16.000–23.000 € |
 
 Al finalizar el periodo se observa un ahorro comparativo de 18.000 euros. Los rangos son hipotéticos, no intervalos de confianza. Su estrechamiento ilustra una evolución posible, no una regla: nueva información puede ampliar la incertidumbre o revelar consecuencias antes ignoradas.
+
+![Estimaciones 25, 22 y 19 miles de euros, rangos 10–40, 15–30 y 16–23; observado 18. Rangos ilustrativos, no intervalos de confianza.](../../../assets/diagrams/TV-DIA-022/source/revising-value-estimates.es.svg)
+
+*Figura 6.10. Revisión de las estimaciones de valor.* Estimaciones 25, 22 y 19 miles de euros, rangos 10–40, 15–30 y 16–23; observado 18. Rangos ilustrativos, no intervalos de confianza.
 
 Revisar una estimación no constituye por sí mismo un fracaso. Permite adaptar la valoración a las evidencias disponibles. Para comprender cómo se llega a los resultados que sustentan esa valoración, debemos distinguir las posibilidades accesibles, las trayectorias y las transformaciones efectivamente realizadas.
 
