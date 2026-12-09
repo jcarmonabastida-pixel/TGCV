@@ -10,15 +10,17 @@ Repository-level AGENTS.md instructions also apply.
 
 ### Web operating model
 
-For TGCV Web, use the approved hybrid Cloud-first operating model (DEC-PT0-CLOUD-003). WSL and CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. Check the current Work Packages and Development Progress before starting. Respect the active authorization and all prerequisite gates. Never exceed the authorized scope; obtain explicit project-owner approval for any expansion.
+For TGCV Web, use the approved hybrid Cloud-first operating model (DEC-PT0-CLOUD-003). Local WSL and local CLI are strictly exceptional auxiliary and backup resources, usable only when necessary and explicitly authorized; never prerequisites for ordinary web execution. Check the current Work Packages and Development Progress before starting. Respect the active authorization and all prerequisite gates. Never exceed the authorized scope; obtain explicit project-owner approval for any expansion.
 
-Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud analyzes, implements, runs technical and unit checks and builds, designs browser tests, diagnoses and corrects defects, and maintains documentation within scope; GitHub Actions executes authorized Playwright and axe-core browser checks only when applicable to web packages; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
+Use the authorized work package as the unit of execution: ChatGPT prepares the specification; direction authorizes; GitHub supplies the consolidated base and dedicated branch; Codex Cloud analyzes, implements, runs technical and unit checks and builds, designs browser tests, diagnoses and corrects defects, and maintains documentation within scope; GitHub Actions executes authorized browser checks and, only after accreditation and explicit authorization, the bounded automatic feedback circuit; ChatGPT and direction review; authorized Git consolidation and verified master updates close the package. Do not assume shared conversational context. Never develop on main. Separate implementation, commit/push/integration and publication approvals.
 
-Verify effective remote isolation, read-only audit versus scoped development, least privilege and restricted network before real work. Instructions alone are not enforcement. Use private environment visibility, managed credentials without exposure, and verified private previews only. No automatic permission expansion, public previews or deployments. The repository is public; every push may expose content. Restricted material requires separately authorized remote storage. Local source paths are auxiliary inventory, not cloud access grants. Transfer only selected authorized verified copies; preserve originals and provenance. Do not create repositories or change visibility without approval.
+Verify effective remote isolation, read-only audit versus scoped development, least privilege and restricted network before real work. Instructions alone are not enforcement. Use private environment visibility, managed credentials without exposure, and verified private previews only. No automatic permission expansion, public previews or deployments. The repository is public; every push may expose content. Restricted material requires separately authorized remote storage; TGCV-Evidence is the approved private evidence custody repository, not a general access grant. Local source paths are auxiliary inventory, not cloud access grants. Transfer only selected authorized verified copies; preserve originals and provenance. Do not create repositories or change visibility without approval.
 
-For web packages, use standard browser tooling and reports, not the superseded custom CI infrastructure. PC01–PC03 are historical, PC04 is cancelled, and CI-004 is discarded. Do not revive the G01–G10 contract. PT0 remains open until the approved transition is accepted; F1 requires separate authorization. This web-specific allocation does not restrict authorized scientific research workflows in Actions.
+For web packages, use standard browser tooling and reports, not the superseded custom CI infrastructure. PC01–PC03 are historical, PC04 is cancelled, and CI-004 is discarded. Do not revive the G01–G10 contract. PT0 remains open until the approved transition is accepted; F1 requires separate authorization. This web-specific allocation does not restrict authorized scientific research workflows in Actions. Automatic feedback is not enabled by default; consult current accreditation and authorization in Work Packages and Development Progress.
 
-For web work use the authorized checkout and integration reference strategy/tgcv-web-master; verify branch, status and upstream before operating, preserve unrelated changes and use a dedicated package branch for development. Do not create worktrees unless explicitly requested. Use the Node and npm versions approved in Technical Baseline, the existing lockfile and approved validation commands. Verify compatible browsers, server lifecycle, evidence recovery and private preview before acceptance. Missing accessibility tests are not a pass. Use the auxiliary browser workflow contract in Development Master Plan §7.7 and the current Technical Baseline and Work Packages. Verify the authorized candidate and workflow references, applicable browser scope and activation mechanism; execution and re-execution require explicit applicable authorization. Never weaken browser sandbox protections to obtain a pass. Preserve failed and blocked results, classify evidence before exposure, and transfer only authorized artifacts under the approved custody policy. Do not install or update project dependencies without authorization. Stop temporary processes when the authorized activity ends. See Technical Baseline and Codex Workflow for current gates.
+For web work, distinguish environment accreditation, work-package acceptance, subproject acceptance, and integrated candidate acceptance (F5). Publication requires separate explicit approval. Follow the current Master Plan, Codex Workflow, Work Packages and Acceptance Criteria; diagrams and historical records do not authorize execution. Apply Master Plan B.5: explain objectives, decisions, results, dependencies and next steps clearly for project direction; retain executable specifications, exact Git references, controls and evidence in linked technical sections or authoritative registers. Do not remove operative requirements for readability. Use explanatory diagrams where they materially clarify relationships.
+
+For web work use the authorized checkout and integration reference strategy/tgcv-web-master; verify branch, status and upstream before operating, preserve unrelated changes and use a dedicated package branch for development. Do not create worktrees unless explicitly requested. Use the Node and npm versions approved in Technical Baseline, the existing lockfile and approved validation commands. Verify compatible browsers, server lifecycle, evidence recovery and private preview before acceptance. Missing accessibility tests are not a pass. Use the auxiliary browser workflow contract in Development Master Plan chapter 9 and Annex A and the current Technical Baseline and Work Packages. Verify the authorized candidate and workflow references, applicable browser scope and activation mechanism; execution and re-execution require explicit applicable authorization. Never weaken browser sandbox protections to obtain a pass. Preserve failed and blocked results, classify evidence before exposure, and transfer only authorized artifacts under the approved custody policy. Do not install or update project dependencies without authorization. Stop temporary processes when the authorized activity ends. See Technical Baseline and Codex Workflow for current gates.
 
 ## 2. Authoritative web documentation
 
@@ -228,9 +230,11 @@ Apply DEC-SP3-ARTIFACT-PUBLICATION-001 and the Evidence Artifact Register: verif
 
 Do not rerun closed experiments to populate website content.
 
-## 10. Interactive demonstrators
+## 10. Interactive experiences (SP4)
 
-### Full Chain
+Develop three complementary experiences within the single Astro project: Home Playground, Integrated TGCV Demonstrator in Experimenta, and conceptual explorers in Learning.
+
+### Integrated TGCV demonstrator — computational foundation
 
 Audit the existing Python engine, browser implementation, contracts, fixtures and tests before migration.
 
@@ -242,11 +246,11 @@ Keep accessible transformations, reachability, possible trajectories, concrete e
 
 Do not present the prototype as a validated implementation of the canonical scientific function or as a causal prediction engine.
 
-### Integrated TGCV demonstrator and VALUE interaction
+### Integrated TGCV demonstrator — methodological journey
 
 Build one integrated demonstrator, not two independent applications. Full Chain provides the transformation engine for the modeled system, construction of the accessible transformation space, exploration and selection of trajectories, and the remaining TGCV chain operations.
 
-Structure the single guided user journey according to the phases of the VALUE methodological framework. Make the TGCV engine capabilities available at the appropriate points in that journey; users must not experience a transition between separate Full Chain and Value Explorer applications. Provide the interactions required by those phases, including context and purpose, value criteria, evaluation of alternatives and decision support. Value Explorer denotes interaction capabilities within this demonstrator, not a second engine or application. Do not assume an existing implementation.
+Structure the single guided user journey according to the phases of the VALUE methodological framework. Make the TGCV engine capabilities available at the appropriate points in that journey; users must not experience a transition between separate Full Chain and Value Explorer applications. Provide the interactions required by those phases, including context and purpose, value criteria, evaluation of alternatives and decision support. Value Explorer denotes interaction capabilities within this demonstrator, not a second engine or application. Value Explorer has no implemented code, as confirmed by project direction. Do not search for or audit a Value Explorer implementation; recover the canonical VALUE conceptual and methodological specifications for the future interaction design.
 
 Use canonical TGCV and VALUE sources. Exclude the fictional clinic case as a source of functional requirements.
 
@@ -261,6 +265,12 @@ Develop a lightweight interactive experience grounded in the accepted bounded sy
 Preserve the distinction between scientific results and illustrative interaction.
 
 Avoid implying that the Playground reproduces or extends the scientific experiment unless verified.
+
+### Learning conceptual explorers
+
+Treat SP4-LR.1–LR.4 in Work Packages as a proposed breakdown, not authorized implementation or an increase to the approved 46-package catalogue. PT2.4 and SP2-IE supply editorial sources and synchronization contracts. Obtain approved resource specifications and learning objectives before implementation; verify didactic fidelity with SP2 and technical acceptance with SP4, with final acceptance by project direction. PT2.7 closure depends on acceptance of the integrated demonstrator. Do not infer permission for parallel development from dependency diagrams.
+
+Implement supplementary interactive resources specified by the canonical TRANSFORMATIONAL VALUE editorial project. SP2 owns editorial integration and learning objectives; SP4 owns interactive implementation and technical integration. Link resources to approved chapters and objectives, preserve bilingual equivalence, accessibility, responsive behavior and conceptual fidelity. Distinguish educational examples from scientific evidence. Audit reusable assets; do not invent missing specifications or modify canonical editorial content.
 
 ## 11. Accessibility and responsive design
 
@@ -340,6 +350,10 @@ Review desktop, tablet and mobile layouts where applicable.
 
 Do not report unexecuted checks as passed.
 
+### Automatic feedback execution contract
+
+Use the Master Plan chapter 9 and Annex A and Codex Workflow chapter 6. The auxiliary circuit uses four Ubuntu 24.04 jobs: J01 validation, J02 confined noninteractive Codex CLI, J03 deterministic patch verification and integration, J04 revalidation. J02 uses distribution Bubblewrap and a specific AppArmor profile; never relax global AppArmor, use sudo, or expose Git write credentials to the agent. J01/J04 have no API or Git write access; J03 has no agent or API. Remote writes require separate accreditation and authorization. Treat reports as untrusted data; verify provenance, digest, schema, size, authorized paths, protected tests and current SHA. Stop on invalid scope, stale identity, missing evidence, security failure or exhausted limits; deduplicate and enforce package bounds. No automatic retry of transient failures without authorization. Initial PASS skips correction. Final PASS requires human acceptance. Synthetic accreditation does not establish real API or remote-write capability. Never activate a stage or create credentials without explicit authorization. Generate the auxiliary agent instructions from the authorized ten-field package; no additional permanent AGENTS file is implied. Distinguish direct Cloud validation, auxiliary browser validation and automatic feedback from the e2e/a11y/full browser selections. Require separate acceptance and authorization for each accreditation stage A/B/C; consult Acceptance Criteria Annex A.2 and current Development Progress. Preserve manual Run workflow and do not automatically resume the original Cloud session. The initial diagnostic is read-only and cannot invoke this circuit.
+
 ## 15. Publication
 
 Use Codex Cloud and verified authorized private previews.
@@ -356,7 +370,7 @@ At the end of each activity or operational step, identify all affected master do
 
 Reuse the authorized Cloud checkout and verify Git metadata, branch, status and base reference. Preserve unrelated changes; stop on divergence or inaccessible metadata. Do not create worktrees unless explicitly requested. Preserve local backups for exceptional authorized recovery only.
 
-The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the seven-step workflow: ChatGPT specifies; direction authorizes; GitHub fixes base and branch; Codex Cloud implements and tests; authorized Actions executes applicable browser checks; ChatGPT and direction review and accept; authorized Git consolidation, remote verification and master updates close the package. Do not modify main.
+The web integration branch is strategy/tgcv-web-master. Use approved subproject or short-lived package branches from the latest consolidated state; do not create all branches in advance. Follow the seven-step workflow: ChatGPT specifies; direction authorizes; GitHub fixes base and branch; Codex Cloud implements and tests; authorized Actions executes applicable validation and, when accredited and authorized, automatic feedback; ChatGPT and direction review and accept; authorized Git consolidation, remote verification and master updates close the package. Do not modify main.
 
 Report implementation changes, source references, validation results, limitations, master-document updates and Git state.
 

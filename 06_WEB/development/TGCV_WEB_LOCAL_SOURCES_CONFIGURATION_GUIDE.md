@@ -4,18 +4,26 @@
 
 - [1. Modelo de trabajo](#1-modelo-de-trabajo)
 - [2. Configuración de ubicaciones](#2-configuración-de-ubicaciones)
-- [3. Localización preliminar de activos](#3-localización-preliminar-de-activos)
+- [3. Localización preliminar de activos](#3-localización-preliminar-de-activos-referencia-histórica-no-ejecutar-en-bloque)
 - [4. Activos identificados](#4-activos-identificados)
-- [5. Estructuras observadas](#5-estructuras-observadas)
+- [5. Estructuras observadas](#5-estructuras-observadas-inventario-histórico)
 - [6. Inventario y acceso durante ejecución](#6-inventario-y-acceso-durante-ejecución)
 
-Procedimiento de recuperación selectiva de activos que no estén disponibles en fuentes remotas autorizadas.
+Procedimiento de recuperación selectiva de activos que no estén disponibles en fuentes remotas autorizadas. Candidato de consolidación documental integral, 2026-12-09.
+
+![Recuperación excepcional de fuentes auxiliares](figures/recuperacion-fuentes-auxiliares.svg)
 
 ## 1. Modelo de trabajo
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
 GitHub conserva autoridad documental, decisiones, versiones, código y trazabilidad. Codex Cloud utiliza referencias Git y copias remotas seleccionadas y autorizadas por paquete. El equipo local conserva originales y respaldos auxiliares en solo lectura; no es requisito de ejecución. No montar directorios personales ni credenciales. Registrar procedencia, SHA256 cuando aplique, licencia, confidencialidad, destino y recuperación verificada antes de utilizar copias. Consultar Authorized Source Map, Source Inventory y Evidence Artifact Register.
+
+### 1.1 Selección y recuperación por paquete autorizado
+
+En los pasos 1–3 del modelo operativo, identificar el activo necesario y consultar primero las referencias de Authorized Source Map y Source Inventory. Buscar en TGCV y en las publicaciones científicas autorizadas; para evidencias restringidas consultar Evidence Artifact Register y TGCV-Evidence únicamente con acceso autorizado. Los artefactos temporales de Actions requieren identidad de ejecución, productor, SHA e integridad comprobados. Si la fuente remota es adecuada y recuperable, no acceder al equipo local. Si no lo es, documentar la carencia y solicitar autorización específica de recuperación local, con ruta, activo, finalidad y destino. Sin autorización, detener esa recuperación y comunicar el bloqueo.
+
+La recuperación local es supervisada por Dirección, no una tarea automática de Codex Cloud ni de J02. Verificar identidad, procedencia, integridad, licencia y confidencialidad de la copia seleccionada. No transferir credenciales, logs personales ni directorios completos. La transferencia a un destino autorizado y la publicación pública son decisiones separadas. Verificar la recuperación remota antes de utilizar la copia en Cloud. No convertir una carencia de fuente en autorización de repetir un experimento.
 
 ## 2. Configuración de ubicaciones
 
@@ -35,7 +43,7 @@ Las ubicaciones siguientes son inventario auxiliar histórico, no rutas accesibl
 
 Mantener rutas absolutas específicas del equipo fuera del control de versiones. Como convención portable propuesta, definir localmente BASE como raíz del perfil Windows accesible desde WSL, y usar rutas relativas de esta tabla. La guía no concede permisos efectivos por sí misma. Resto del perfil personal fuera de alcance; no conceder acceso indiscriminado.
 
-## 3. Localización preliminar de activos
+## 3. Localización preliminar de activos (referencia histórica, no ejecutar en bloque)
 
 Comandos de referencia para WSL, basados en las búsquedas ejecutadas en la auditoría original; no es necesario repetirlas ahora. El primer bloque presenta una variante portable y corregida, no una transcripción literal de la ejecución histórica. Configurar BASE localmente antes de usarlos.
 
@@ -85,7 +93,9 @@ Ambos bloques son de solo lectura y no ejecutan experimentos. Son referencias pa
 | MT5 | TGCV_MT5_Paving_Streets_RESTAT_2/ | Manifiesto de congelación y documentación |
 | EXT-1.1 Rust | TGCV_Rust_Audit/ | Base de datos experimental |
 | EXT-1.1 Rust | rust_repos_2022_09_07.zip | Dataset candidato |
-| C10-S | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe de auditoría diagnóstica |
+| C10-S Tier A (antecedente) | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe diagnóstico histórico; contenido y relación exacta pendientes de comprobar. No es el artefacto confirmatorio Direct Z_T ni requisito para recuperarlo |
+
+La evidencia confirmatoria C10-S Direct Z_T se recupera de la [Release permanente](https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-confirmatory-evidence), `confirmatory.zip` y `preservation-audit.json`, según Source Inventory §7.3. No solicitar el PDF local para presentar esa evidencia.
 
 | Activo tecnológico local | Referencia identificada |
 |---|---|
@@ -115,7 +125,7 @@ Contrastar distribuciones con commits, contratos y pruebas; no seleccionar por n
 
 Otras carpetas candidatas por nombre: tgcv_cargo_probe/, tgcv_cargo_probe_c2/, tgcv_cargo_probe_c3/, tgcv_test/. Clasificación provisional; no ampliar permisos sin necesidad.
 
-## 5. Estructuras observadas
+## 5. Estructuras observadas (inventario histórico)
 
 TGCV/ contiene .github, .publish_sync, .staging_sync, .venv-ti001, 00_GOVERNANCE, 01_CORE, 01_SCIENTIFIC_CORE, 02_EXTERNAL_SCIENCE, 02_LITERATURE, 03_EMPIRICAL_VALIDATION, 03_EXPERIMENTS, 04_IMPACT_TRANSFER, 04_RMA, 05_ASSETS, 05_IMPLEMENTATION, 06_APPLICATIONS, 06_WEB, 07_CODE, 08_DATA_MANIFESTS, VROTAR, prototypes, los directorios TR131 e índices indicados y README.md, STATUS.md, CHANGELOG.md, CITATION.cff, .gitignore, _TI001_RUNTIME_ORIGIN_MAIN.tmp, gcm-diagnose.log y los tres archivos .crate. Los logs y temporales no son fuentes autorizadas por su mera presencia.
 
@@ -131,5 +141,9 @@ Stratus contiene estructura Astro completa, pruebas, herramientas de validación
 
 PT0.3 identifica raíces y ubicaciones. SP3 realiza inventario material dirigido desde matriz vigente: vincular expediente, datos, resultados, artefactos, procedencia, identidad, integridad y permisos en Evidence Artifact Register. No calcular miles de hashes, descomprimir paquetes ni revisar todos los datasets durante F0. No repetir experimentos cerrados para recuperar información existente. No modificar, eliminar, reorganizar ni subir masivamente artefactos históricos. Verificar distribuciones Full Chain contra commits, contratos y pruebas antes de seleccionar referencia funcional. Identificación de ubicaciones concluida; verificación individual canónica pendiente.
 
-Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, conservar originales locales en solo lectura. Si un artefacto seleccionado carece de destino público, preparar una copia verificada únicamente dentro del espacio autorizado, registrar correspondencia, integridad, permisos y destino conforme a Evidence Artifact Register, y solicitar autorización expresa antes de subirla a GitHub público o repositorio científico adecuado. Preferir repositorios científicos para grandes datasets y paquetes; reutilizar enlaces públicos versionados existentes. Para material restringido presentar resultados autorizados y limitaciones, nunca rutas locales. No ejecutar copias ni subidas durante CD1; la autorización de acceso local no implica autorización de publicación.
+Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, conservar originales locales en solo lectura. Si un artefacto seleccionado carece de destino público, preparar una copia verificada únicamente dentro del espacio autorizado, registrar correspondencia, integridad, permisos y destino conforme a Evidence Artifact Register, y solicitar autorización expresa antes de subirla a GitHub público o repositorio científico adecuado. Preferir repositorios científicos para grandes datasets y paquetes; reutilizar enlaces públicos versionados existentes. Para material restringido presentar resultados autorizados y limitaciones, nunca rutas locales. No ejecutar copias ni subidas durante esta consolidación documental; la autorización de acceso local no implica autorización de publicación. Para custodia restringida utilizar TGCV-Evidence conforme a su política y autorización específica; TGCV es público. La realimentación automática no puede ampliar el alcance ni solicitar acceso a carpetas locales por sí misma.
+
+La comprobación de continuidad de Source Inventory §12.1 localizó ocho rutas experimentales explícitas y confirmó la matriz v1.51. No acredita la identidad de todos los archivos locales desde septiembre. Mantener el inventario como punto de partida y verificar únicamente los activos requeridos por cada paquete SP3. Value Explorer no tiene código implementado; no buscarlo localmente. Para Learning recuperar primero especificaciones editoriales autorizadas.
+
+[Original histórico íntegro](archive/2026-12-09/development/TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md). No se han ejecutado comandos locales ni transferencias en esta revisión. Candidato pendiente de auditoría exhaustiva y aceptación integral.
 

@@ -9,12 +9,26 @@
 - [5. SP1 — Componentes reutilizables](#5-sp1--componentes-reutilizables)
 - [6. SP2 — Contenidos detallados](#6-sp2--contenidos-detallados)
 - [7. SP3 — Evidencias científicas](#7-sp3--evidencias-científicas)
-- [8. SP4 — Playground y demostrador](#8-sp4--playground-y-demostrador)
+- [8. SP4 — Experiencias interactivas](#8-sp4--experiencias-interactivas)
 - [9. Gobernanza, contribución y licencias](#9-gobernanza-contribución-y-licencias)
 - [10. Reutilización prevista](#10-reutilización-prevista)
 - [11. Inventario auxiliar de ubicaciones locales](#11-inventario-auxiliar-de-ubicaciones-locales)
+- [12. Inventario de infraestructura y custodia](#12-inventario-de-infraestructura-y-custodia)
 
-Identificar los activos existentes, sus referencias y posibilidades de reutilización, sin confundir inventario con autorización.
+Identificar los activos existentes, sus referencias y posibilidades de reutilización, sin confundir inventario con autorización. Consultar [Authorized Source Map](TGCV_WEB_AUTHORIZED_SOURCE_MAP.md) para determinar autoridad y permisos.
+
+## Visión de conjunto
+
+![Visión de conjunto de los activos del proyecto](figures/vision-activos-proyecto.svg)
+
+| Subproyecto | Activos de partida | Trabajo pendiente |
+|---|---|---|
+| SP1 | Home Astro, componentes y maestros web | Home EN y páginas restantes |
+| SP2 | Libro, glosario y PoC Starlight | Integración editorial reproducible |
+| SP3 | Matriz, expedientes y resultados | Selección y comprobación individual de artefactos |
+| SP4 | Playground, Full Chain, especificaciones VALUE y Learning | Diseño integrado, migración y exploradores |
+
+Las referencias de auditoría de este inventario son históricas salvo indicación expresa. Localizado no significa aprobado, íntegro ni funcional.
 
 ## 1. Base web auditada
 
@@ -27,7 +41,7 @@ Repositorio jcarmonabastida-pixel/TGCV, rama strategy/tgcv-web-master, commit ff
 
 ### 1.1 Aplicación al modelo operativo
 
-Inventario histórico de infraestructura CI (2026-12-07; sustituida por DEC-PT0-CLOUD-003): rama `web/pt0-validation`, referencia `1af6d9bb395d9931e5315640b3a0b2ff119969db`; `.github/workflows/tgcv-web-validation.yml`, `.github/validation/validate-request.mjs`, `.github/validation/browser-preflight.mjs` y `.github/validation/collect-evidence.mjs`. Candidato inicial no acreditado; rama preservada como antecedente, sin integrar ni ejecutar CI-004. El workflow auxiliar estándar está pendiente de implementación; consultar Development Progress. No confundir existencia de código con autorización de ejecución.
+Inventario histórico de infraestructura CI (2026-12-07; sustituida por DEC-PT0-CLOUD-003): rama `web/pt0-validation`, referencia `1af6d9bb395d9931e5315640b3a0b2ff119969db`; `.github/workflows/tgcv-web-validation.yml`, `.github/validation/validate-request.mjs`, `.github/validation/browser-preflight.mjs` y `.github/validation/collect-evidence.mjs`. Candidato inicial no acreditado; rama preservada como antecedente, sin integrar ni ejecutar CI-004. El workflow manual de navegadores tgcv-web-browser-validation.yml está acreditado para e2e, a11y y full; consultar Technical Baseline y Work Packages anexo A.1. El circuito auxiliar de realimentación J01–J04 tiene aislamiento Linux acreditado; H.4, B y C pendientes. Consultar Development Progress. No confundir existencia de código con autorización de ejecución.
 
 <a id="aplicación-al-modelo-operativo"></a>
 
@@ -37,7 +51,7 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
-En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
+En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web disponible y validación de tres navegadores acreditada; aceptación del producto pendiente. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
 No se declara inventario material exhaustivo ni disponibilidad remota verificada de los activos externos.
 
@@ -92,7 +106,7 @@ web/
     content.config.ts
 ```
 
-Starlight integrado con configuración inicial mínima. AGENTS.md raíz ausente en la base auditada; web/AGENTS.md existente. El inventario transversal se desarrolla en los apartados siguientes.
+Starlight integrado con configuración inicial mínima. AGENTS.md raíz estaba ausente en la base histórica auditada; ambos AGENTS existen en el candidato documental actual. El inventario transversal se desarrolla en los apartados siguientes.
 
 ## 4. Referencias de la auditoría transversal PT0.2
 
@@ -178,7 +192,7 @@ Rama strategy/transformational-value-learning, fc7e6afbe:
   PoC/                 Prueba de concepto de publicación
 ```
 
-Cuatro capítulos localizados en ambos idiomas: 1. Pensar en sistemas; 2. Transformación como capacidad del sistema; 3. Espacio de transformaciones accesibles; 4. Condiciones, relaciones y restricciones. Localizada también la nota de investigación sobre contribución causal de accesibilidad a construcción de valor. No inventar títulos ingleses ni rutas individuales no mostradas en este punto.
+En la auditoría histórica se localizaron cuatro capítulos en ambos idiomas: 1. Pensar en sistemas; 2. Transformación como capacidad del sistema; 3. Espacio de transformaciones accesibles; 4. Condiciones, relaciones y restricciones. Localizada también la nota de investigación sobre contribución causal de accesibilidad a construcción de valor. No inventar títulos ingleses ni rutas individuales no mostradas en este punto.
 
 ### 6.3 PoC Starlight
 
@@ -238,9 +252,11 @@ Documentos localizados en main:
 | 00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md | Registro de conservación |
 | 00_GOVERNANCE/decisions/C10_S_DIRECT_ZT_CONFIRMATORY_SCIENTIFIC_ACCEPTANCE.md | Aceptación científica formal |
 
+**Artefacto confirmatorio canónico:** [Release permanente C10-S Direct Z_T](https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-confirmatory-evidence), archivos `confirmatory.zip` y `preservation-audit.json`. Run científico [47239499158](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47239499158), artefacto 15815775141, candidato `9c17fcf6b45102764e83d64aa357b1bb43c9c947`. SHA-256 del ZIP: `d5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f`. Preservación run 47359640029: 3606 archivos, 1800 identidades primarias únicas, PASS según registro canónico. Aceptación 2026-12-04: apoyo causal sintético acotado para V_CONT; no evidencia empírica ni predictiva. No depender del PDF local Tier A.
+
 Junto con 06_WEB/archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md, constituyen la referencia de presentación de evidencia causal sintética acotada. No reabrir el experimento ni modificar conclusiones.
 
-## 8. SP4 — Playground y demostrador
+## 8. SP4 — Experiencias interactivas
 
 Código experimental localizado en 03_EXPERIMENTS/C10-S/harness/:
 
@@ -295,6 +311,10 @@ Base 05_ASSETS/Business_Translation/:
 
 Confirmación de dirección: Value Explorer tiene caso de uso documentado, no código implementado. Marco VALUE existente; motor de software no implementado; interfaz pendiente de desarrollo; integración con Full Chain pendiente de diseño e implementación. No buscar una implementación inexistente. La ruta exacta del caso de uso original de Value Explorer quedó pendiente de identificación en PT0.2 (PDF, p. 109); no se confirmó que correspondiera al caso clínico. La decisión integrada posterior excluye el caso clínico como fuente de requisitos y sustituye el planteamiento de desarrollo independiente de Value Explorer. No convertir la búsqueda histórica en requisito nuevo del demostrador integrado. El marco VALUE es la fuente metodológica. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
 
+### 8.3 Exploradores conceptuales de Learning
+
+Fuente editorial: rama `strategy/transformational-value-learning`, bajo `05_ASSETS/TRANSFORMATIONAL_VALUE/`. Consultar Learning Master Architecture, Detailed TOC, Content Model Editorial Workflow y `learning-resources/` (rutas del apartado 6.2). La arquitectura editorial contempla recursos interactivos complementarios; el catálogo concreto de exploradores y sus especificaciones aprobadas aún deben recuperarse. No se acredita código existente ni se presupone su inexistencia. SP2 determina objetivos y fidelidad editorial; SP4 implementa e integra en Astro/Starlight. Los paquetes SP4-LR.1–LR.4 son provisionales. No inventar recursos ni iniciar desarrollo sin especificación y autorización.
+
 ## 9. Gobernanza, contribución y licencias
 
 Fuentes localizadas en main:
@@ -323,7 +343,8 @@ No se localizaron archivos específicos LICENSE ni CONTRIBUTING en el árbol ins
 | Matriz v1.51 (referencia histórica auditada; consultar puntero canónico vigente antes de uso) | Catálogo científico |
 | Código experimental sintético | Playground |
 | Full Chain web y Python | Demostrador completo |
-| Documentación VALUE | Experiencia integrada de construcción de valor |
+| Documentación VALUE | Experiencia integrada de construcción de valor; sin código Value Explorer |
+| Especificaciones Learning | Exploradores conceptuales; catálogo pendiente de recuperación |
 
 Priorizar integración y reutilización frente a reconstrucción. PT0.2 cerrado estructuralmente: SP1 fuentes principales localizadas; SP2 fuentes y PoC localizados, licencias y contribución pendientes; SP3 matriz y familias localizadas; SP4 Playground y Full Chain localizados, estado de Value Explorer determinado. No equivale a revisión exhaustiva de contenido, verificación individual de artefactos o aceptación funcional. PT0.3 verificó parcialmente autoridad y vigencia (7/8 controles); la comprobación individual completa permanece pendiente, según Authorized Source Map. En el cierre histórico de PT0.2 (PDF, p. 22) también quedó pendiente localizar la ruta exacta del caso de uso de Value Explorer; esta búsqueda dejó de ser requisito de desarrollo tras DEC-SP4-INTEGRATED-001, que excluye el caso clínico como fuente de requisitos. Las licencias y la guía de contribución no bloquean el desarrollo, pero deben resolverse antes de publicación.
 
@@ -356,7 +377,7 @@ Las nueve ubicaciones siguientes son un inventario histórico y describen el ré
 | MT5 | TGCV_MT5_Paving_Streets_RESTAT_2/ | Manifiesto de congelación y documentación |
 | EXT-1.1 Rust | TGCV_Rust_Audit/ | Base de datos experimental |
 | EXT-1.1 Rust | rust_repos_2022_09_07.zip | Dataset candidato |
-| C10-S | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe de auditoría diagnóstica |
+| C10-S Tier A (antecedente) | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe diagnóstico histórico; contenido y relación exacta pendientes de comprobar. No es el artefacto confirmatorio Direct Z_T ni requisito de recuperación para su presentación |
 
 | Activo tecnológico local | Referencia identificada |
 |---|---|
@@ -389,3 +410,38 @@ Otras carpetas candidatas de prioridad media identificadas por nombre: tgcv_carg
 Stratus contiene estructura Astro completa, pruebas, herramientas de validación, configuración editorial y documentación. Puede servir como referencia técnica opcional para PT0.5, especialmente Vitest, ESLint y controles de calidad. No sustituir el Astro existente, no incorporar automáticamente dependencias ni sistema de diseño y no confundir sus LICENSE y CONTRIBUTING.md con las licencias y normas TGCV. No es fuente normativa.
 
 PT0.3 identifica ubicaciones; SP3 realiza inventario material dirigido por matriz. No calcular masivamente hashes, descomprimir paquetes ni repetir experimentos en esta fase. Consultar guía local para comandos y política de acceso.
+
+
+## 12. Inventario de infraestructura y custodia
+
+| Activo | Referencia y tratamiento |
+|---|---|
+| Workflow manual de navegadores | `.github/workflows/tgcv-web-browser-validation.yml` en main; referencia acreditada en Work Packages A.1. Lectura, no modificación ni ejecución implícita |
+| Configuración de pruebas | `web/package.json`, `web/playwright.config.ts`, `web/vitest.config.ts`; consultar Technical Baseline para referencia auditada |
+| Instrucciones | `AGENTS.md`, `web/AGENTS.md` y Codex Initial Prompt del candidato documental |
+| Realimentación Linux | Candidato y controles R04 referenciados en Plan Maestro anexo A; etapa A técnicamente acreditada, cierre formal pendiente |
+| Evidencias temporales | GitHub Actions; recuperar solo artefactos autorizados y verificar identidad e integridad |
+| Custodia permanente restringida | TGCV-Evidence, expediente LINUX-002 en commit `ac339be1285b0f6cba9ff8d579fdb6beb8222c10`; consultar Evidence Artifact Register y política de custodia |
+| DIAG-003 | Suspendido; preservar candidato y antecedentes, custodia pendiente |
+
+No trasladar evidencias restringidas al repositorio público. Esta actualización no acredita acceso individual a cada activo, ni cierra PT0.3. Conservar [inventario histórico íntegro](archive/2026-12-09/development/TGCV_WEB_SOURCE_INVENTORY.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
+
+
+### 12.1 Contraste de continuidad científica (2026-12-09)
+
+Referencia main: `b77a2f8e169aa7adc503778dd464888b600fd81b`. Puntero vigente v1.51 (2026-12-04); alias y versión numerada idénticos. La matriz es acumulativa: desde v1.47 incorpora y reconcilia C10-S; no presupone que toda la evidencia anterior a diciembre permanezca sin cambios desde septiembre. Mantener inventario histórico como punto de partida y contrastar con los registros materiales vigentes por paquete SP3. C09 conserva apoyo causal empírico acotado (KGFS D5-A); C10 apoyo causal sintético acotado (Direct Z_T); no generalizar ni reabrir experimentos.
+
+Comprobación de rutas experimentales explícitas en el árbol main (existencia, no integridad de contenidos):
+
+| Ruta | Estado |
+|---|---|
+| `03_EXPERIMENTS/EMP-1.1/` | Localizada |
+| `03_EXPERIMENTS/EXT-1.0_CollegeMsg/` | Localizada |
+| `03_EXPERIMENTS/EXT-1.1_Rust/` | Localizada |
+| `03_EXPERIMENTS/C10-S/` | Localizada |
+| `03_EXPERIMENTS/MT4/` | Localizada |
+| `03_EXPERIMENTS/MT5/` | Localizada |
+| `03_EXPERIMENTS/VSL/` | Localizada |
+| `03_EXPERIMENTS/VSL_SYNTHETIC_MIN_V001/` | Localizada |
+
+Release confirmatoria localizada con ambos activos; no se descargaron ni recalcularon sus hashes en esta revisión. Las carpetas locales, expedientes sin ruta exacta y artefactos individuales restantes no se verificaron materialmente. No cerrar PT0.3 ni sustituir el inventario material SP3.
