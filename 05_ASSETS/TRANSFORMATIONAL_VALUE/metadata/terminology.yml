@@ -863,7 +863,7 @@ terms:
       review_status: author_approved
     related_terms: []
     status: draft
-    notes: "Editorial bilingual adaptation; approval inferred from continuation on 2026-12-09; not a Core definition. Publication pending."
+    notes: "Editorial bilingual adaptation; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-029
     concept: potential_value
@@ -890,7 +890,7 @@ terms:
       review_status: author_approved
     related_terms: [TV-TERM-028, TV-TERM-030, TV-TERM-031]
     status: draft
-    notes: "Editorial analytical definition; approval inferred from continuation; not a Core definition. Publication pending."
+    notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-030
     concept: anticipated_value
@@ -917,7 +917,7 @@ terms:
       review_status: author_approved
     related_terms: [TV-TERM-028, TV-TERM-029, TV-TERM-031]
     status: draft
-    notes: "Editorial analytical definition; approval inferred from continuation; not a Core definition. Publication pending."
+    notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-031
     concept: realised_value
@@ -944,7 +944,7 @@ terms:
       review_status: author_approved
     related_terms: [TV-TERM-028, TV-TERM-029, TV-TERM-030]
     status: draft
-    notes: "Editorial analytical definition; approval inferred from continuation; not a Core definition. Publication pending."
+    notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-032
     concept: counterfactual
