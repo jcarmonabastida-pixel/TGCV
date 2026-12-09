@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.19
+**Version:** 0.20
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E IN PROGRESS
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F NEXT
 
 ## Governing baseline
 
@@ -145,3 +145,7 @@ Proposed definitions pending explicit approval:
 - TV-TERM-039 efecto no anticipado / unanticipated effect. ES: Consecuencia de una acción, decisión o transformación cuya posible aparición no había sido contemplada por el actor o los actores considerados en el momento de referencia del análisis. EN: A consequence of an action, decision or transformation whose possible occurrence had not been considered by the actor or actors under consideration at the reference time of the analysis. Not necessarily adverse or impossible to anticipate; Merton candidate.
 
 No dedicated indirect/delayed effect or internalisation entry proposed at this gate; explain contextually. Intent and anticipation depend on actor and reference time; evaluation depends on criteria and stakeholder. These are editorial analytical definitions, not Core primitives or verbatim source definitions. Pending approval, candidate bibliography metadata checks, registration and closure. No Core or manuscript edits.
+
+## Block E — Closure (2026-12-09)
+
+Owner explicitly approved four bilingual analytical definitions and contextual treatment of remaining concepts. TV-REF-034–035 registered; TV-TERM-036–039 and eight glossary files created and registered. Remote reread: 8/8 definition, ID, path and reference checks PASS. SNA publication metadata remains subject to independent final bibliography check; previous bibliography metadata pending unchanged. No fresh full-text review claimed. Block E CLOSED WITH SCOPED SOURCE COVERAGE; next Block F distribution of value. No Core or manuscript edits.
