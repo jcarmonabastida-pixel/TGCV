@@ -33,15 +33,14 @@ Antes de aceptar operatividad remota, acreditar rama correcta, versiones y lockf
 
 Para PT0-TRANS-03 aplicar Plan Maestro §7.7 (contrato técnico, modalidades y suite A01–A08). Paso 3: npm ci, validate, descubrimiento de E2E y a11y, revisión estática del workflow y seguridad, candidato documentado. Paso 4: ejecución real segura en nueve combinaciones, DOM, captura, axe y control positivo/restauración, resultados funcionales y exclusiones justificadas. Distinguir defecto de producto, infraestructura y cobertura; no declarar conformidad WCAG integral. Informes estándar con retención inicial siete días, sin publicación.
 
-PT0-TRANS-04B: acreditar realimentación automática vinculada a paquete, rama, SHA y Run ID, diagnóstico, corrección autorizada, nuevo candidato y revalidación hasta PASS sin intervención intermedia; comprobar parada por límites, seguridad o alcance, ausencia de duplicados y protección de credenciales. Mantener Run workflow manual. No aceptar PT0 sin evidencia del ciclo y revisión humana; mecanismo y límites concretos pendientes de autorización.
+C03.4 (run 48132749450) acredita sandbox efectivo mediante perfil específico, UID ordinario, PID anidado y seccomp; C03.5 (run 48134895690, job 147720644781) acredita full: 330/369 E2E y 51/54 a11y PASS, cero FAIL, 42 exclusiones justificadas (F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio); A04 6/6 PASS. Candidato 8314cbf205619f75f4a2222a5835eefdd1cbdcff; workflow main 6d0c02b02fd1095ed309533a5798d76f0b5fa88e. Informes 16201093024 y 16200448566, retención siete días; metadatos y logs verificados, ZIP no inspeccionados. Véase Development Progress.
+
+Seguridad proporcional al riesgo como principio rector SP1–SP4; conservar sandbox Chromium obligatorio, protecciones predeterminadas de Firefox/WebKit, runner efímero, SHA autorizado, permisos mínimos, sin credenciales persistentes ni relajación global de AppArmor. Revisar amenazas ante cambios de alcance, contenido no confiable o actualización de navegador; no reducir controles sin decisión expresa.
+
+PT0-TRANS-04B: aplicar contrato aprobado en Plan Maestro §7.7. Para 4B.3a exigir contrato validado, coordinador determinista acotado, S01–S14 PASS según ficha Work Packages, separación de responsabilidades, workflow y pruebas acreditados intactos, controles técnicos/sintaxis PASS, cero API y persistencia/relectura remota. Simulación no equivale a acreditación real. Acreditar P01–P08, aislamiento macOS, permisos mínimos, identidad y trazabilidad, prueba intacta, PASS sin intervención intermedia, parada y deduplicación. Mantener Run workflow manual. No aceptar PT0 sin evidencia y revisión humana; ejecución y consumo requieren autorización separada.
 
 
-
-Para acreditar C01 con una segunda ejecución autorizada, comprobar el lanzamiento de Chromium con sandbox efectivo y navegación en los tres tamaños, y revisar A04 en las seis combinaciones de tableta y móvil con ambos estados accesibles y axe ejecutado sobre el menú visible. Verificar los resultados e informes independientes. Los controles estáticos de C01 acreditan el candidato técnico para revisión parcial.
-
-C02.4 requiere comprobar en el runner autorizado la versión, revisión, SHA-256, propiedad y permisos efectivos de la ruta, transición al perfil específico, sandbox Chromium efectivo y navegación como usuario no root. Verificar también ausencia del perfil y staging al terminar, preservación de Firefox, WebKit y A04, y las nueve combinaciones e informes aplicables. La simulación local de fallos de C02.3 documenta la lógica y no acredita la aplicación de la política en el kernel.
-
-C03.4 requiere metadatos de rutas reales, instalación e integridad, perfil AppArmor observado en el proceso Chromium, navegación y DOM mínimos, y verificación del espacio PID anidado y filtros seccomp adicionales en los renderers. Confirmar retirada del perfil y del directorio y conservar evidencias por siete días. Éxito en C03.4 no equivale a aprobación de full.
+La evidencia reproducible de 4B.3a es la batería `web/feedback-poc/test_feedback.py`. Debe verificar transición, número de intervenciones, SHA simulado y ausencia de cambios protegidos. El resultado técnico PASS conduce a revisión humana.
 
 ## 2. Dimensiones de validación
 

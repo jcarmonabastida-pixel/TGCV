@@ -2,7 +2,7 @@
 
 ## Estado vigente de PT0
 
-Arquitectura híbrida aprobada el 2026-12-08; transición §7.7.1 pendiente de completar. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
+Arquitectura híbrida aprobada el 2026-12-08; pasos 1–3 completados y paso 4 cerrado y aceptado; siguiente 4B, sujeto a autorización operativa. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
 
 ## Índice
 
@@ -459,6 +459,10 @@ La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependenci
 
 Un único workflow estándar reutilizable para SP1–SP4. Codex Cloud ejecuta npm ci y npm run validate, diseña las pruebas, interpreta resultados y corrige defectos. Actions no duplica ordinariamente los controles técnicos ni gobierna el ciclo de desarrollo. Ejecutar únicamente cuando el paquete requiera navegador y sobre SHA autorizado.
 
+Seguridad proporcional al riesgo como principio rector SP1–SP4; conservar sandbox Chromium obligatorio, protecciones predeterminadas de Firefox/WebKit, runner efímero, SHA autorizado, permisos mínimos, sin credenciales persistentes ni relajación global de AppArmor. Revisar amenazas ante cambios de alcance, contenido no confiable o actualización de navegador; no reducir controles sin decisión expresa.
+
+Workflow manual `.github/workflows/tgcv-web-browser-validation.yml` (blob 29a1e220082fc8131916c68f241b215b72f16c30) obtiene candidato, instala lockfile y navegadores con `--with-deps --no-shell chromium firefox webkit`, prepara Chromium mediante `.github/scripts/tgcv-chromium-sandbox.sh` del candidato y ejecuta suites con `setpriv --no-new-privs`. El script selecciona primera cadena protegida de /opt, /usr/local/lib, /var/lib; rechaza permisos inseguros, verifica ZIP y ELF fijados, instala perfil AppArmor temporal de ruta exacta y retira perfil y staging incluso ante fallo gestionado. Chromium 159.0.8154.6/revisión 1255; actualizar hashes y revisar al cambiar Playwright. No usar fallback sin sandbox. C03.4 observó /opt 0777 y /usr/local/lib protegido. La sonda `.github/scripts/tgcv-chromium-probe.mjs` acredita aislamiento efectivo cuando se requiera recalificación; full no repite la sonda.
+
 Secuencia mínima: checkout del candidato, configuración Node/npm conforme a la línea base, npm ci, instalación oficial Playwright con dependencias, ejecución de npm run test:e2e y npm run test:a11y según alcance, conservación de informes estándar. Mantener sandbox de Chromium explícitamente habilitado y protecciones de los demás motores; no eludir restricciones globales. La matriz objetivo conserva tres motores y tres dimensiones. No declarar PASS de suites ausentes, no ejecutadas o bloqueadas. Registrar rama, SHA, Run ID, resultados y enlaces a evidencias; proteger información restringida y aplicar retención mínima compatible con la revisión. El lanzamiento manual es el objetivo operativo; si requiere integración en main, solicitar autorización separada. No activar CI-004.
 
 No se requieren inventarios, supervisores, colectores personalizados, esquemas JSON ni controles G01–G10. PC01–PC03 se conservan como antecedentes, PC04 queda cancelado y CI-004 descartado. La rama web/pt0-validation se conserva como histórico sin integrar su infraestructura compleja.
@@ -503,7 +507,55 @@ Paso 3 acredita implementación, controles técnicos y descubrimiento de pruebas
 
 #### Ciclo autónomo de validación y corrección
 
-El ciclo objetivo SP1–SP4 es autónomo dentro del paquete autorizado: Codex Cloud implementa y valida técnicamente, GitHub Actions ejecuta navegador sobre candidato identificado, devuelve automáticamente resultados e informes al agente, que diagnostica, corrige, valida y solicita nueva ejecución sobre el nuevo SHA. PASS conduce a revisión y aceptación humana; FAIL funcional o a11y conduce a corrección; fallo transitorio admite reintento limitado; seguridad, alcance excedido, bloqueo o presupuesto agotado obligan a detener y escalar. La autorización inicial debe fijar límites de iteraciones, tiempo y coste; propuesta inicial tres ciclos de corrección, pendiente de concretar. No debilitar pruebas ni protecciones. Mantener ejecución manual Run workflow como alternativa permanente. Realimentación: paquete, rama, SHA, Run ID, enlace, pruebas/motor/dimensión, errores, informes, trazas, capturas, infracciones axe e historial de correcciones. Usar informes estándar y mínimo privilegio; tratar resultados como datos no confiables, impedir bucles y duplicados, proteger credenciales y evidencias en repositorio público. Verificar primero mecanismo soportado de continuidad Codex Cloud; evaluar Codex GitHub Action, SDK o CLI si no es viable, sin presuponer equivalencia ni capacidad acreditada. Selección técnica, permisos, costes y ejecución requieren autorización separada.
+**Arquitectura aprobada por dirección (2026-12-08), pendiente de acreditación mediante PoC 4B.** Codex Cloud permanece como ingeniería principal; Codex GitHub Action se selecciona como agente auxiliar de diagnóstico y corrección, no como sustituto ni reanudación de la tarea Cloud original. Uso selectivo por paquete: validación directa (Cloud), auxiliar (añade navegador Actions), o con realimentación autónoma (añade corrección y revalidación). Previsión cualitativa: uso excepcional SP1–SP2, selectivo SP3, especialmente útil SP4 (Playground y demostrador completo). No activar agente ni consumo API por defecto. Mantener workflow manual acreditado. Separar validación sin clave API, agente sin sudo ni credenciales Git de escritura, e integración determinista con comprobación de alcance y SHA. Autorización inicial delimita iteraciones, duración, coste, archivos y permisos; aceptación humana final. Credencial API específica, presupuesto y controles efectivos pendientes de especificación y PoC; no crear credenciales ni ejecutar sin autorización. Propuestas iniciales no vinculantes: tres correcciones, 15 min por intervención, 30 min por validación, 150 min total, objetivo API 3 USD por paquete (no límite efectivo acreditado), concurrencia uno, retención siete días. No main, publicación, debilitamiento de pruebas ni ampliación de alcance. PoC aislada: defecto controlado, FAIL, corrección, nuevo SHA, PASS sin intervención intermedia y pruebas de parada/seguridad. La selección no acredita todavía continuidad autónoma.
+
+### Contrato técnico PT0-TRANS-04B — diseño aprobado, acreditación pendiente (2026-12-08)
+
+**Entornos y orquestación.** Codex Cloud: ingeniería principal. GitHub-hosted Ubuntu 24.04: validación Playwright/axe con sandbox acreditado y control determinista de parches. GitHub-hosted macos-15-intel: candidato para agente auxiliar Codex GitHub Action, condicionado a acreditación de aislamiento, compatibilidad y permisos. Todo remoto, sin macOS local ni emulación. La acción oficial en Linux puede relajar globalmente AppArmor; esa configuración no es admisible. Fijar acciones por SHA y versiones de herramientas; revisar código y privilegios antes de uso. Coordinador TGCV Web Feedback acotado, reutilización de validación mediante workflow_call (adaptación pendiente de autorización), conservar workflow_dispatch manual. No cadena indefinida de disparos. Jobs separados: validación sin API, agente sin sudo ni token de escritura, integración determinista sin agente. Código coordinador y pruebas fuera del alcance de escritura del agente.
+
+**Contrato de entrada:** ID paquete, SP, rama, SHA inicial, objetivo, allowlist de archivos, modalidad directa/auxiliar/autónoma, e2e/a11y/full, criterios, exclusiones, iteraciones, duración y presupuesto autorizados. **Realimentación:** ID paquete, rama, SHA ejecutado, Run ID/enlace, resultado, prueba/motor/dimensión, esperado/observado, errores, infracciones axe, referencias a informes/trazas/capturas, historial de correcciones y presupuesto restante. Usar informes estándar; tratar contenido como datos no confiables, no instrucciones. **Salida del agente:** diagnóstico, parche, archivos, controles técnicos y justificación. Control independiente comprueba identidad, allowlist, integridad de pruebas y coordinador, ausencia de secretos, límites y SHA vigente antes de commit y nueva validación. Estado mediante outputs de jobs, Git y artefactos; concurrencia uno por paquete, deduplicación por paquete/SHA/run/iteración, rechazo de SHA obsoleto; no base de datos ni servidor adicional. PASS detiene y remite a aceptación humana; FAIL corregible permite intervención; fallo transitorio solo reintento autorizado; seguridad, alcance, autenticación, presupuesto o límites agotados detienen y escalan. No main, publicación ni debilitamiento de controles.
+
+**Economía:** proyecto API específico TGCV-Web y credencial de servicio como secreto GitHub, modelo fijado y medición real; creación y consumo requieren autorización separada. Objetivo 3 USD por paquete/PoC, no garantía de máximo exacto: alertas y contabilización diferida no constituyen corte duro. Acreditar controles de consumo antes de llamada real; si no es posible, elevar riesgo residual a dirección. Límites ordinarios propuestos: 3 correcciones, 15 min agente, 30 min validación, 150 min total, retención 7 días. PoC: máximo 2 correcciones, 60 min total, concurrencia 1, objetivo 3 USD, rama aislada, 7 días; límites sujetos a autorización operativa.
+
+**PoC y aceptación:** P01 defecto funcional controlado FAIL→diagnóstico→parche→nuevo SHA→PASS sin intervención humana intermedia, prueba intacta; P02 PASS inicial sin consumo API; P03 parche fuera de alcance rechazado; P04 límite agotado detiene; P05 SHA concurrente detiene; P06 duplicado no repite intervención; P07 instrucciones maliciosas en informes no se ejecutan; P08 fallo autenticación/presupuesto detiene. Negativos preferentemente simulación determinista. 4B.3a coordinador, estado y controles simulados sin API; 4B.3b aislamiento y permisos del agente inicialmente sin API; 4B.4 ciclo real bajo autorización de consumo; 4B.5 acreditar paradas y seguridad; 4B.6 consolidar y aceptar. No afectar Home ni SP4. Selección de macOS condicionada a PoC; no acreditar por diseño.
+
+#### PT0-TRANS-04B.3a — Simulación implementada y verificada
+
+La autorización operativa consta en `edc70102d843359924d7a881410b7f21502e22eb`. El coordinador y sus adaptadores están implementados en `web/feedback-poc/`. S01–S14 PASS en simulación. Para el ciclo real siguen pendientes el aislamiento y los permisos del agente, la autenticación y custodia de evidencias, y la integración Git efectiva.
+
+Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato acreditado 8314cbf205619f75f4a2222a5835eefdd1cbdcff; fuentes normativas vigentes en strategy/tgcv-web-master. No fusionar indiscriminadamente ramas. Consumo API 0 USD, ninguna credencial nueva.
+
+**Componentes:** (1) contrato de ejecución y validación de esquema, autorización, identidad, alcance y límites; (2) coordinador TGCV Web Feedback acotado; (3) gestor de estado, iteraciones, SHA, concurrencia y deduplicación; (4) adaptador del workflow acreditado sin alterar controles; (5) agente simulado determinista sin API; (6) control independiente de integración y alcance del parche; (7) pruebas y evidencias.
+
+**Máquina de estados:** AUTORIZADO → VALIDANDO → CLASIFICANDO. PASS → revisión humana y fin; FAIL corregible dentro de límites → CORRIGIENDO → VERIFICANDO → NUEVO SHA → VALIDANDO. Cualquier fallo de identidad, seguridad, alcance, evidencia o límite → PARADA y escalado; fallo transitorio solo según reintento autorizado. Verificar SHA vigente antes de integrar; duplicados no generan nueva intervención. Cada transición requiere condición verificable y registro. El agente no controla transiciones ni aceptación.
+
+**Simulación obligatoria:**
+
+| ID | Escenario | Resultado |
+|---|---|---|
+| S01 | FAIL y parche válido | Nueva validación |
+| S02 | PASS inicial | Cero intervenciones |
+| S03 | FAIL → corrección → PASS | Fin automático |
+| S04 | Dos correcciones sin éxito | Parada por límite |
+| S05 | Parche fuera de alcance | Rechazo |
+| S06 | Modificación de pruebas protegidas | Rechazo |
+| S07 | SHA concurrente | Parada |
+| S08 | Resultado duplicado | Sin nueva intervención |
+| S09 | Instrucciones maliciosas en informes | Sin ejecución |
+| S10 | Presupuesto agotado | Parada |
+| S11 | Tiempo agotado | Parada |
+| S12 | Error de autenticación simulado | Parada |
+| S13 | Evidencia incompleta o inconsistente | Parada segura |
+| S14 | Fallo transitorio de infraestructura | Según límite autorizado |
+
+**Restricciones:** preservar workflow manual, matriz 3×3, sandbox Chromium, pruebas y custodia. No instalar Codex GitHub Action, aprovisionar macOS, crear claves, consumir API, ejecutar GitHub Actions, modificar main, publicar ni iniciar 4B.3b. Workflows candidatos sin disparadores activos; revisar disparadores preexistentes del repositorio antes de push y detener si no puede garantizarse el alcance autorizado. No afectar Home ni SP4.
+
+**Criterios de cierre:** contrato implementado y validado; coordinador acotado y determinista; S01–S14 PASS; separación de responsabilidades; workflow acreditado preservado; controles técnicos y sintaxis PASS; cero consumo API; código y documentación persistidos y relectura remota verificada. La simulación no acredita agente real ni ciclo real.
+
+**Paquete de autorización propuesto:** creación de rama aislada, implementación y pruebas deterministas en Codex Cloud, revisión técnica y seguridad, commit/push restringido y verificación remota, consolidación de maestros afectados. Autorización operativa registrada para 4B.3a. La aprobación documental por sí sola no autoriza ejecuciones posteriores.
+
+
+Cuando la ficha autorice realimentación autónoma, Codex Cloud implementa y valida técnicamente; GitHub Actions ejecuta navegador sobre candidato identificado y devuelve resultados al agente auxiliar Codex GitHub Action, que diagnostica y propone correcciones; un control determinista integra y solicita nueva validación sobre el nuevo SHA. PASS conduce a revisión y aceptación humana; FAIL funcional o a11y conduce a corrección; fallo transitorio admite reintento limitado; seguridad, alcance excedido, bloqueo o presupuesto agotado obligan a detener y escalar. La autorización inicial debe fijar límites de iteraciones, tiempo y coste; propuesta inicial tres ciclos de corrección, pendiente de concretar. No debilitar pruebas ni protecciones. Mantener ejecución manual Run workflow como alternativa permanente. Realimentación: paquete, rama, SHA, Run ID, enlace, pruebas/motor/dimensión, errores, informes, trazas, capturas, infracciones axe e historial de correcciones. Usar informes estándar y mínimo privilegio; tratar resultados como datos no confiables, impedir bucles y duplicados, proteger credenciales y evidencias en repositorio público. Evaluación documental: no se ha acreditado una interfaz soportada para reanudar automáticamente la tarea Cloud original desde Actions; se selecciona Codex GitHub Action frente a SDK/CLI por menor infraestructura adicional. Selección técnica, permisos, costes y ejecución requieren autorización separada.
 
 ```mermaid
 flowchart TD
@@ -525,25 +577,22 @@ flowchart TD
 
 Antes de acreditar paso 4, revisar candidato e integrar selectivamente en main únicamente el workflow permanente y auxiliares imprescindibles, bajo autorización separada. El workflow recuperará el SHA candidato autorizado sin integrar el desarrollo web ni publicar. Mantener lanzamiento manual disponible.
 
-#### Recepción y revisión del candidato PT0-TRANS-03
+#### Acreditación del ejecutor auxiliar y antecedentes de integración
+
+C03.4 (run 48132749450) acredita sandbox efectivo mediante perfil específico, UID ordinario, PID anidado y seccomp; C03.5 (run 48134895690, job 147720644781) acredita full: 330/369 E2E y 51/54 a11y PASS, cero FAIL, 42 exclusiones justificadas (F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio); A04 6/6 PASS. Candidato 8314cbf205619f75f4a2222a5835eefdd1cbdcff; workflow main 6d0c02b02fd1095ed309533a5798d76f0b5fa88e. Informes 16201093024 y 16200448566, retención siete días; metadatos y logs verificados, ZIP no inspeccionados. Véase Development Progress.
+
+Los siguientes registros describen estados históricos anteriores a C03.5, no el estado vigente.
 
 Revisión independiente de candidato PT0-TRANS-03 (2026-12-08): GitHub confirma base 061fb6f4c87e3b1ff68c74772f815d3b3a05127e; implementación ee7e0bc3473c3ef2405cb0e484b0762cd85c1f46; punta 8a61100e015a61f27fe0d53390c95846ef269825; 2 commits, 13 archivos afectados, cero ejecuciones push asociadas al SHA final. Revisados directamente workflow, Playwright, Astro y suite axe; el contrato de matriz 3×3, sandbox Chromium, modalidades, custodia 7 días y control positivo se encuentran implementados. Los PASS de npm ci, validate, 369 E2E y 54 a11y descubiertos, actionlint, servidor y limpieza proceden del informe de Codex, no de nueva ejecución independiente. La ejecución real de navegadores permanece pendiente. El workflow no figura en Actions de main (404); la rama candidata diverge de strategy/tgcv-web-master (2 ahead, 9 behind), por lo que su documentación no debe fusionarse sin reconciliar las decisiones posteriores, en especial PT0-TRANS-04B. Dictamen: candidato apto para preparar paso 4, condicionado a integración selectiva del workflow en main y autorización expresa, verificación de referencia, seguridad y ejecución. Sin tocar main, ejecutar Actions, publicar o cerrar PT0.
 
 Integración selectiva autorizada por dirección (2026-12-08): workflow permanente .github/workflows/tgcv-web-browser-validation.yml incorporado exclusivamente a main en 763240b64915e39c7153e4767bd66a62956d06e0, blob 8c14b52d85af0e0d58868297ec224f9fa1b0032f idéntico al candidato 8a61100e015a61f27fe0d53390c95846ef269825. API Actions confirma workflow activo ID 445678261. Incidencia no prevista: push a main activó workflows de investigación preexistentes runs 48089812169 y 48089812191, en progreso al consultar; no cancelados ni modificados. No se lanzó el workflow web. Paso 4 requiere autorización separada; seleccionar main como referencia del workflow, rama web/pt0-browser-auxiliary, SHA candidato completo y modalidad full. No se integra código web ni se publica. 4B permanece pendiente.
-
-
-El primer despacho se ejecutó desde el workflow de main y falló en navegador. Véase [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md) para el resultado de PT0-TRANS-04-C01 y [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) para el diagnóstico y la propuesta de compatibilidad. C01 corrige el instrumento A04. La segunda ejecución full requiere resolver el bloqueo del sandbox y autorización expresa.
-
-C02 propone para el runner efímero de Ubuntu 24.04 un perfil AppArmor temporal asociado solo al Chrome Headless Shell fijado. Conserva el sandbox de Chromium y la ejecución ordinaria. La protección de ruta, la preparación fail-closed y la retirada verificable se especifican en Technical Baseline. Su incorporación en la rama candidata acredita diseño e implementación. C02.4 requiere evidencia real y autorización separada.
-
-C03.4 verifica exclusivamente la selección segura de staging y el sandbox real de Chromium, con un único disparo excepcional en la rama candidata. El workflow permanente conserva su despacho manual y la matriz. Los resultados focalizados no acreditan el conjunto E2E ni la suite de accesibilidad.
 
 #### 7.7.1 Transición PT0
 
 1. Consolidar maestros e instrucciones permanentes, con verificación remota.
 2. Simplificar configuración Cloud y habilidad de inicio; conservar red restringida y procedimiento explícito de rama/SHA. No exigir acreditación automática del setup.
 3. Encargar a Codex un paquete acotado: workflow auxiliar, integración Astro–Playwright y suite básica de accesibilidad.
-4. Acreditar ejecución real segura de los tres motores, página/DOM, captura y axe; registrar resultados y corregir defectos dentro del alcance.
+4. Acreditar ejecución real segura de los tres motores, página/DOM, captura y axe; registrar resultados y corregir defectos dentro del alcance. **Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS).**
 4B. PT0-TRANS-04B: diseñar, implementar y acreditar el ciclo autónomo de realimentación, diagnóstico, corrección y revalidación bajo autorización separada, después del paso 4 y antes del cierre.
 5. Revisar coherencia documental y evidencia mínima, incluida acreditación 4B, aceptar PT0 expresamente y preparar diagnóstico inicial F1 bajo autorización separada.
 

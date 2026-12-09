@@ -42,16 +42,58 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 |---|---|---|
 | 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado documentalmente |
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado estáticamente; pendiente acreditación de navegador |
-| 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Pendiente |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Pendiente de diseño y autorización operativa |
+| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
+| 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Diseño aprobado; 4B.3a pendiente de autorización |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
 
+### PT0-TRANS-04 — Resultado vigente
+
+C03.4 (run 48132749450) acredita sandbox efectivo mediante perfil específico, UID ordinario, PID anidado y seccomp; C03.5 (run 48134895690, job 147720644781) acredita full: 330/369 E2E y 51/54 a11y PASS, cero FAIL, 42 exclusiones justificadas (F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio); A04 6/6 PASS. Candidato 8314cbf205619f75f4a2222a5835eefdd1cbdcff; workflow main 6d0c02b02fd1095ed309533a5798d76f0b5fa88e. Informes 16201093024 y 16200448566, retención siete días; metadatos y logs verificados, ZIP no inspeccionados. Véase Development Progress.
+
+C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorización. Los registros de candidato y C01 siguientes son antecedentes históricos. Paso 4B requiere aceptación del paso 4 y autorización propia.
+
 ### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
 
-Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: evaluación de mecanismos soportados, ficha ejecutable con límites y permisos, implementación mínima, prueba controlada FAIL→diagnóstico→corrección→nuevo SHA→revalidación→PASS, prueba de parada y escalado, documentación y referencias verificables. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
+#### PT0-TRANS-04B.3a — Simulación implementada y verificada
+
+Resultado 4B.3a. S01–S14 PASS, además de guardas de autorización, ruta, contenido, presupuesto y seguridad. Cierre del paquete sujeto a revisión de dirección. 4B.3b requiere autorización separada.
+
+Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato acreditado 8314cbf205619f75f4a2222a5835eefdd1cbdcff; fuentes normativas vigentes en strategy/tgcv-web-master. No fusionar indiscriminadamente ramas. Consumo API 0 USD, ninguna credencial nueva.
+
+**Componentes:** (1) contrato de ejecución y validación de esquema, autorización, identidad, alcance y límites; (2) coordinador TGCV Web Feedback acotado; (3) gestor de estado, iteraciones, SHA, concurrencia y deduplicación; (4) adaptador del workflow acreditado sin alterar controles; (5) agente simulado determinista sin API; (6) control independiente de integración y alcance del parche; (7) pruebas y evidencias.
+
+**Máquina de estados:** AUTORIZADO → VALIDANDO → CLASIFICANDO. PASS → revisión humana y fin; FAIL corregible dentro de límites → CORRIGIENDO → VERIFICANDO → NUEVO SHA → VALIDANDO. Cualquier fallo de identidad, seguridad, alcance, evidencia o límite → PARADA y escalado; fallo transitorio solo según reintento autorizado. Verificar SHA vigente antes de integrar; duplicados no generan nueva intervención. Cada transición requiere condición verificable y registro. El agente no controla transiciones ni aceptación.
+
+**Simulación obligatoria:**
+
+| ID | Escenario | Resultado |
+|---|---|---|
+| S01 | FAIL y parche válido | Nueva validación |
+| S02 | PASS inicial | Cero intervenciones |
+| S03 | FAIL → corrección → PASS | Fin automático |
+| S04 | Dos correcciones sin éxito | Parada por límite |
+| S05 | Parche fuera de alcance | Rechazo |
+| S06 | Modificación de pruebas protegidas | Rechazo |
+| S07 | SHA concurrente | Parada |
+| S08 | Resultado duplicado | Sin nueva intervención |
+| S09 | Instrucciones maliciosas en informes | Sin ejecución |
+| S10 | Presupuesto agotado | Parada |
+| S11 | Tiempo agotado | Parada |
+| S12 | Error de autenticación simulado | Parada |
+| S13 | Evidencia incompleta o inconsistente | Parada segura |
+| S14 | Fallo transitorio de infraestructura | Según límite autorizado |
+
+**Restricciones:** preservar workflow manual, matriz 3×3, sandbox Chromium, pruebas y custodia. No instalar Codex GitHub Action, aprovisionar macOS, crear claves, consumir API, ejecutar GitHub Actions, modificar main, publicar ni iniciar 4B.3b. Workflows candidatos sin disparadores activos; revisar disparadores preexistentes del repositorio antes de push y detener si no puede garantizarse el alcance autorizado. No afectar Home ni SP4.
+
+**Criterios de cierre:** contrato implementado y validado; coordinador acotado y determinista; S01–S14 PASS; separación de responsabilidades; workflow acreditado preservado; controles técnicos y sintaxis PASS; cero consumo API; código y documentación persistidos y relectura remota verificada. La simulación no acredita agente real ni ciclo real.
+
+**Paquete de autorización propuesto:** creación de rama aislada, implementación y pruebas deterministas en Codex Cloud, revisión técnica y seguridad, commit/push restringido y verificación remota, consolidación de maestros afectados. Autorización operativa registrada para 4B.3a. La aprobación documental por sí sola no autoriza ejecuciones posteriores.
+
+
+Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: 4B.1 evaluación y 4B.2 diseño aprobados; 4B.3a coordinador y simulación sin API; 4B.3b aislamiento/permisos; 4B.4 ciclo real; 4B.5 parada y seguridad P02–P08; 4B.6 consolidación y aceptación. Contrato y límites en Plan Maestro §7.7. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.
 
 ### Revisión del candidato PT0-TRANS-03
 
@@ -71,19 +113,6 @@ Integración selectiva autorizada por dirección (2026-12-08): workflow permanen
 - Entregables: diff, referencias, diagnóstico y justificación de seguridad, resultados PASS/FAIL/BLOCKED, limitaciones, candidato limpio.
 - Aceptación: revisión técnica del candidato; ejecución real y eventual actualización selectiva de main requieren autorización separada. No declarar sandbox ni A04 acreditados por estática.
 - Custodia: preservar enlaces y resultados estándar; no publicar datos restringidos. No cerrar PT0.
-
-
-Resultado C01. A04 corregida y controles técnicos PASS. Compatibilidad real de Chromium BLOCKED hasta confirmar la política del runner y acordar una vía segura. El candidato queda disponible para revisión técnica parcial. La segunda ejecución full, los cambios de seguridad y cualquier actualización selectiva de main quedan sujetos a sus autorizaciones.
-
-### PT0-TRANS-04-C02 — Compatibilidad del sandbox Chromium
-
-C02.1 identificó la causa mediante el run 48125888015 y las auditorías 129–130. C02.2 implementa el perfil temporal de ruta exacta y la instalación protegida del browser fijado. C02.3 verifica estática, integridad, errores, señales gestionadas e idempotencia con pruebas controladas. Referencias y resultados en Development Progress. C02.4 queda pendiente de autorización expresa y de fijar workflow y SHA candidatos. Mantener sin cambios el disparador del diagnóstico C02.1, main, 4B y F1 durante C02.2–C02.3.
-
-### PT0-TRANS-04-C03.1–C03.4 — Selección segura de staging y validación focalizada
-
-Autorización en `fca8dd3b6827baa46a3fe4b9a17a2c497cf2bb5b`. Publicar primero código y documentación revisados en `web/pt0-browser-auxiliary`. Tras su relectura, incorporar solo el workflow focalizado con rama, ruta, padre Git e intento limitados. Una ejecución de diez minutos en Ubuntu 24.04, sin full ni reintentos. Guardar evidencia siete días. C03.5, 4B, F1 e integración en main requieren decisión separada.
-
-C03.1–C03.4 verificados en su alcance. C03.4 PASS en el run 48132749450, único intento autorizado consumido. Conservación de evidencia y referencias en Development Progress. C03.5 permanece pendiente de autorización expresa.
 
 ### PT0-TRANS-03 — Implementación auxiliar de navegador
 
