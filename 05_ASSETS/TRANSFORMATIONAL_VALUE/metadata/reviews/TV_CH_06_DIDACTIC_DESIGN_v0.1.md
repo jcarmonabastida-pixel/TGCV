@@ -1,5 +1,5 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.21
+**Version:** 0.22
 **Date:** 2026-12-09
 **Status:** INTEGRATED DIDACTIC DESIGN APPROVED — STEPS 2.1–2.7 CLOSED — BILINGUAL DRAFTING AUTHORISED
 
@@ -627,3 +627,6 @@ Owner explicitly approved the integrated Chapter 6 and Part I closing design, do
 Begin paired native ES/EN drafting in editorial branch, starting §6.1 and reviewing paired sections with owner before advancing. Establish Chapter 6 manuscript paths and TV-CH-06 registry entry, with draft status and accurate references/glossary links. Determine and register independent Part I synthesis location in both languages; avoid duplicating §6.10 and harmonise both approved transition passages. Translate and review twelve reflection questions in parallel. Maintain source/claim boundaries and canonical definitions, linked glossary and final chapter references, no public internal research acronyms. Introduce examples before references to them. Recheck primary scientific records before research figures and current evidence matrix before final closure. Produce 33 ES/EN SVG pairs with unique registered asset IDs, inspect reused assets, validate XML, visual readability, coordinates, numerical accuracy, captions, alt text and bilingual equivalence. Maintain 17 transfer units and reconcile against both manuscripts before chapter closure; authoritative VALUE alignment before Part II design. Candidate two-system example remains unapproved for insertion; seek editorial decision if used. Three explorers remain future Learning implementation, not required for book. No changes to closed chapters without review; no Core, main, web implementation or publication authorisation.
 
 Verification is documentary/design scope, not exhaustive literature review, independent experimental replication, completed manuscript or asset validation. Historical pending statements superseded by later explicit approvals. Step 2.7 and integrated design phase CLOSED. Drafting authorised, not manuscript acceptance or publication.
+
+## Production review record — 2026-12-09
+Owner explicitly accepted §6.1 editorial review of paired v0.2 manuscripts (ES be72ffb6d957100420fd63ea3f0e805adebaff5a; EN b698fa2fdc5ebeb7a599a195ae463d4f24d9c38d). Figures 6.1–6.2 technical/visual checks remain pending. §6.2 paired text drafted; figures 6.3–6.6 and editorial review pending. Mandatory holistic first-complete-draft reread applies under Master Architecture v2.4 §23 and Content Model v0.16 §11.3. No chapter closure or publication.
