@@ -728,3 +728,10 @@ El esquema relaciona los activos de partida de los cuatro subproyectos con sus r
 ![Recuperación excepcional de fuentes auxiliares](figures/recuperacion-fuentes-auxiliares.svg)
 
 Priorizar fuentes remotas autorizadas; recurrir al equipo local únicamente ante una carencia concreta y con autorización expresa. Consultar [Local Sources Configuration Guide](TGCV_WEB_LOCAL_SOURCES_CONFIGURATION_GUIDE.md). No confundir recuperación, transferencia y publicación.
+
+
+### B.12 Ciclo de evidencias y custodia
+
+![Ciclo de evidencias](figures/ciclo-evidencias.svg)
+
+Consultar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). Distinguir evidencias científicas, de desarrollo y de infraestructura; verificar identidad e integridad y separar custodia, aceptación y publicación.
