@@ -237,6 +237,6 @@ La habilitación de fuentes externas se realiza selectivamente, en lectura, medi
 | Actions | Evidencia temporal; identificar workflow, candidato, run, intento, productor y artefacto |
 | Fuentes locales | Acceso selectivo de solo lectura, excepcional y autorizado |
 
-Registrar rama, SHA, ruta, autoridad, aprobación, acceso efectivo y, cuando proceda, digest y licencia. No confundir localización, vigencia, integridad y permiso de publicación. La etapa A LINUX-002 tiene custodia permanente acreditada; DIAG-003 permanece suspendido con custodia pendiente. H.4, B y C pendientes. Consultar Plan Maestro capítulo 11 y Evidence Artifact Register. La verificación individual PT0.3 sigue pendiente (7/8 en el registro histórico); esta revisión documental no la cierra.
+Registrar rama, SHA, ruta, autoridad, aprobación, acceso efectivo y, cuando proceda, digest y licencia. No confundir localización, vigencia, integridad y permiso de publicación. La etapa A LINUX-002 tiene custodia permanente acreditada; DIAG-003 permanece suspendido con custodia pendiente. H.4 cerrado APTO; B y C pendientes. Consultar Plan Maestro capítulo 11 y Evidence Artifact Register. La verificación individual PT0.3 sigue pendiente (7/8 en el registro histórico); esta revisión documental no la cierra.
 
 [Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
