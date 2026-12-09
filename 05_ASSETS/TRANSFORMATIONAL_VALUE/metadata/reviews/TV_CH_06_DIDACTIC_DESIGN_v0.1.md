@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.1
+**Version:** 0.2
 **Date:** 2026-12-09
-**Status:** PURPOSE AND LEARNING OBJECTIVES APPROVED — CONCEPTUAL PROGRESSION NEXT
+**Status:** PURPOSE AND OBJECTIVES APPROVED — SECTION DESIGN IN PROGRESS
 
 ## 2.1 Purpose and learning objectives
 
@@ -52,3 +52,7 @@ ES: Aplicar las distinciones aprendidas al análisis de una situación concreta,
 EN: Apply the distinctions learned to a specific situation, identifying available possibilities, intended outcomes, for whom they might be valuable and what evidence would be needed to support their evaluation.
 
 Learning levels: understanding OA6.1–2; analytical distinctions OA6.3–4; critical analysis OA6.5–7; integrated application OA6.8. Advanced methods remain in active Part II transfer register v0.5. Planning illustrations shown in discussion are not approved book assets. Preserve scientific boundaries and parallel ES/EN development. Next 2.2 conceptual progression, then section design, examples/figures, exercise, synthesis/reflection and integrated design approval before drafting.
+
+## 2.2 Conceptual progression
+
+Owner requested continuation (“siguiente”) on 2026-12-09; interpreted as acceptance to proceed, not an explicit separate approval of figures. Five planning movements, not new published divisions: understanding value (§§6.1–3); distinguishing transformation, outcome and value (§§6.4–5); complexity of value (§§6.6–7); TGCV contributions and limits (§§6.8–9); transition to value construction (§6.10). Structural, dynamic and evaluative perspectives are teaching perspectives, not ontological layers. Continue fictional pipe inspection example, supplement where needed for causality, Pareto and equity. Transition first to Chapter 7, then Chapter 8 VALUE; no premature procedures or artefacts. Planning illustrations not approved final assets. No new transfer units identified. Next detailed section design §6.1; final integrated design approval still required.
