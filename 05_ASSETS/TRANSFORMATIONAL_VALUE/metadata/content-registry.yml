@@ -784,6 +784,54 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-036
+    content_type: glossary_entry
+    term:
+      es: "compromiso entre objetivos"
+      en: "trade-off"
+    paths:
+      es: glossary/es/compromiso-entre-objetivos.md
+      en: glossary/en/trade-off.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-037
+    content_type: glossary_entry
+    term:
+      es: "externalidad"
+      en: "externality"
+    paths:
+      es: glossary/es/externalidad.md
+      en: glossary/en/externality.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-038
+    content_type: glossary_entry
+    term:
+      es: "efecto no intencionado"
+      en: "unintended effect"
+    paths:
+      es: glossary/es/efecto-no-intencionado.md
+      en: glossary/en/unintended-effect.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-039
+    content_type: glossary_entry
+    term:
+      es: "efecto no anticipado"
+      en: "unanticipated effect"
+    paths:
+      es: glossary/es/efecto-no-anticipado.md
+      en: glossary/en/unanticipated-effect.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
