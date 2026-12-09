@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.14
+**Version:** 0.15
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEPS 2.4.1–2.4.2 APPROVED — STEP 2.4.3 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEPS 2.4.1–2.4.3 APPROVED — STEP 2.4.4 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -364,3 +364,65 @@ Approved integration families (section-concept suffixes refer to CG06 IDs):
 Families are candidates for analysis, not automatic merger decisions. Scientific controls: 08-02 verify denominator, counts, percentages and structural scope; 08-04 distinguish four evidence categories; 08-05 verify nine conditions and 1,800 assignments, uncertainty not absence of effect; 08-06 recheck current evidence matrix before editorial closure. Traceable primary references required; no invented experimental data. Prior section safeguards remain binding.
 
 Coverage 49/49, 10/10 sections, unique IDs, five categories, eight families. 29 high and 20 medium. Step 2.4.2 closed; next 2.4.3 compare redundancy, reuse and integration including existing chapter assets. Final selection pending 2.4.4. Three interactive candidates and 17 transfer units unchanged. No manuscript, Core, web implementation or publication changes authorised.
+
+## 2.4.3 — Redundancy, reuse and integration / Redundancias, reutilización e integración
+
+Owner explicitly approved the treatment of all 49 concepts and proposed integrations on 2026-12-09 as basis for final selection. Treatment codes (distinct from nature categories): C retain as new figure; I integrate; R reuse earlier figure by reference with complementary text where necessary; T text/table. No conceptual content removed. No arbitrary figure quota.
+
+| Concept ID | Treatment | Destination |
+|---|---|---|
+| CG06-01-01 | T | Table of perspectives and examples |
+| CG06-01-02 | C | Principal evaluation figure |
+| CG06-01-03 | C | Own figure |
+| CG06-02-01 | C | Own figure |
+| CG06-02-02 | C | Own figure |
+| CG06-02-03 | C | Own figure |
+| CG06-02-04 | C | Own figure |
+| CG06-02-05 | I | 01-02 |
+| CG06-03-01 | T | Text |
+| CG06-03-02 | C | Own figure |
+| CG06-03-03 | C | Own figure |
+| CG06-03-04 | C | Own figure |
+| CG06-03-05 | C | Own figure |
+| CG06-04-01 | R | Figures 5.1 and 5.8 plus text |
+| CG06-04-02 | R | Figure 5.8 |
+| CG06-04-03 | C | Own figure |
+| CG06-04-04 | C | Principal integrated figure |
+| CG06-05-01 | I | 05-03 |
+| CG06-05-02 | C | Own figure |
+| CG06-05-03 | C | Integrated economic comparison |
+| CG06-05-04 | I | 05-02 |
+| CG06-05-05 | T | Table of distinctions |
+| CG06-06-01 | R | Figure 5.7 plus 06-02 |
+| CG06-06-02 | C | Integrated comparative figure |
+| CG06-06-03 | C | Own figure |
+| CG06-06-04 | C | Own figure |
+| CG06-06-05 | I | 06-02 |
+| CG06-06-06 | C | Own figure |
+| CG06-07-01 | C | Own figure |
+| CG06-07-02 | C | Own figure |
+| CG06-07-03 | C | Own figure |
+| CG06-07-04 | C | Own figure |
+| CG06-07-05 | C | Own figure |
+| CG06-07-06 | C | Own figure |
+| CG06-07-07 | I | 01-02 plus text |
+| CG06-08-01 | I | 04-04 |
+| CG06-08-02 | C | Scientific figure |
+| CG06-08-03 | C | Research question figure |
+| CG06-08-04 | I | 08-06 |
+| CG06-08-05 | C | Scientific figure |
+| CG06-08-06 | C | Integrated scientific status figure |
+| CG06-09-01 | T | Contributions table |
+| CG06-09-02 | I | 06-02 |
+| CG06-09-03 | C | Own figure |
+| CG06-09-04 | C | Own figure |
+| CG06-09-05 | I | 10-03 |
+| CG06-10-01 | C | Learning map |
+| CG06-10-02 | C | Own figure |
+| CG06-10-03 | C | Integrated transition figure |
+
+Approved family decisions: integrate contextual evaluation 01-02/02-05/07-07 in 01-02, with explicit stakeholder, context, criteria, reference, horizon, evidence and objects; extend distribution, externalities and uncertainty in text. Reuse Chapter 5 figures 5.1, 5.7, 5.8 for structural/dynamic foundations, not as substitutes for new value distinctions. Integrate 04-04/08-01, retain 08-03 separately; show valuation of current characteristics and availability as well as outcomes, analytical links not causal necessities or new ontological layers. Retain 03-03, integrate 05-01/05-03 with shared fictional EUR100k prior, EUR82k posterior, EUR90k hypothetical same-period counterfactual, EUR18k observed saving and EUR8k conditional causal saving. Integrate 06-02/06-05/09-02 as comparative expansion, contraction and reconfiguration figure with enabling conditions and hypothetical benefits; 06-01 reused with complementary content; retain 06-06 matrix separately. Preserve approved numerical examples or explicitly reconcile any changes in final specification; planning sketches are not final numerical specifications. Integrate 08-04/08-06 with all four evidence categories and limitations, no maturity hierarchy; retain 08-02 and 08-05 separately with primary-record checks. Retain 01-03,04-03,10-02 with shared pipe vocabulary but distinct stakeholder, informational outcome and synthesis functions. Integrate 09-05/10-03; retain 10-01 learning map, no web implementation approval. All prior safeguards remain binding.
+
+Existing assets reviewed through repository inventory and manuscript captions: 5.1 TV-DIA-003, 5.2 TV-DIA-004 (antecedent only, reachability not value), 5.7 TV-DIA-009, 5.8 TV-DIA-010, 5.9 TV-DIA-011 (inference limits), 5.10 TV-DIA-012 (inspection sequence antecedent). No individual visual inspection of all bilingual SVGs performed. No Markdown image references found in examined Ch1–4 Spanish manuscripts; not proof of absence of every possible illustration. Planning sketches not exact reproductions. No modification of closed chapters.
+
+Disposition: 33 proposed new figures, 9 integrated concepts, 3 reused concepts, 4 text/table concepts; 49/49 accounted for. New figures by section: 6.1=2, 6.2=4, 6.3=4, 6.4=2, 6.5=2, 6.6=4, 6.7=6, 6.8=4, 6.9=2, 6.10=3. Final selection, bilingual titles, placement, technical requirements and readability review pending step 2.4.4. Step 2.4.3 closed. Three interactive candidates and 17 transfer units unchanged. No manuscript, Core, web implementation or publication changes authorised.
