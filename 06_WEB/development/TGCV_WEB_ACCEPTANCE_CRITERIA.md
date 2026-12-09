@@ -116,7 +116,7 @@ Aplicar [Plan Maestro, capítulo 9 y anexo A](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.m
 | Etapa | Condición verificable |
 |---|---|
 | Simulación local | S01–S14 PASS, coordinador determinista acotado, contrato validado, separación de responsabilidades, workflow y pruebas acreditados intactos, controles técnicos y sintaxis PASS, cero API, persistencia y relectura remota |
-| A · LINUX-002 | Ubuntu 24.04, Codex CLI no interactivo, Bubblewrap de distribución y perfil AppArmor específico, V01–V08 y D01–D08 efectivos; preservar restricción global, sin sudo, sin API real; H.1–H.3 cerrados, H.4 pendiente |
+| A · LINUX-002 | Ubuntu 24.04, Codex CLI no interactivo, Bubblewrap de distribución y perfil AppArmor específico, V01–V08 (V05a/V05b y V06a/V06b: diez comprobaciones V efectivas) y D01–D08 (ocho comprobaciones D) efectivos; preservar restricción global, sin sudo, sin API real; H.1–H.3 cerrados, H.4 pendiente |
 | B | B01–B12 adaptados a Linux; cuatro jobs, defecto controlado FAIL, transferencia íntegra, corrección determinista, integración Git local, nuevo SHA y revalidación PASS; cero API; no acreditar escritura remota por inferencia |
 | C | P01–P08, inferencia real, protección efectiva de API y red, límites y escritura remota restringida, aceptación humana; ejecución y consumo autorizados separadamente |
 
