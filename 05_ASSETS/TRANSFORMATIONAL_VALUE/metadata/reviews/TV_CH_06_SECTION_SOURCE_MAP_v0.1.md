@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.8
+**Version:** 0.9
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A AND B CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK C NEXT
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D NEXT
 
 ## Governing baseline
 
@@ -80,3 +80,7 @@ Original source excerpts retrieved in this step:
 - HM Treasury, Magenta Book, https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html, §1.7.1 (official PDF printed p.26). Distinguishes benefits management from wider evaluation, unintended effects, mechanisms and counterfactual attribution. UK public intervention scope. Reuse in block D.
 
 Editorial synthesis: transformation delivery, observed outcome, benefits/adverse effects and value assessment are analytically distinct; links require evidence and are not necessary causal steps. Realised value may include current availability of alternatives, not only effects of their use. Benefits management does not establish causal attribution. Preserve proposed three definitions and anticipated value English label pending explicit editorial approval. Recommend Green Book, Australian guidance and Magenta Book as core new references; APM complementary web source, no need to register full book without retrieval. No registry or glossary changes in this step; block C source review complete for scoped claims, closure pending terminology approval and registration.
+
+## Block C — Final disposition (2026-12-09)
+
+Closed for scoped source preparation. Continuation interpreted as approval of the three bilingual analytical definitions TV-TERM-029–031 and anticipated value / valor esperado; mathematical expected value reserved for probabilistic contexts. References TV-REF-028–030 registered; APM complementary. Six glossary entries and content registry reconciled. Remote cross-check 6/6 passed: definitions match terminology registry, content IDs and paths match content registry, and all three reference IDs resolve. Earlier pending statements are superseded. Publication years for TV-REF-029 and 030 remain null pending bibliographic verification before final chapter bibliography; no claim of full-text review. No Core or manuscript changes. Next block D: evaluation, contribution, attribution, counterfactual reasoning, distinguishing observed outcomes and assessed value from causal effects; reuse Magenta Book and OECD, verify scientific evidence scope separately.
