@@ -4,9 +4,9 @@ language_pair_id: TV-P1-SYN
 language: en
 content_type: synthesis
 status: draft
-version: 0.1
+version: 0.2
 parent_id: TV-P1-OV
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Foundations for understanding transformations and value
@@ -59,6 +59,8 @@ Use these questions to examine situations in your own domain. Justify your answe
 10. What does analysing accessible transformations contribute compared with studying only a system's current functioning and outcomes?
 11. What additional knowledge and evidence do we need to guide transformations towards value construction?
 12. Which conclusions can we currently substantiate and which require further research?
+
+To transfer the reflection to another domain, choose a concrete situation from your experience and delimit the system and period considered. Identify an accessible possibility and a candidate whose accessibility has not yet been verified. Explain which consequences might matter, to whom and under which criteria. Separate observations from assumptions and identify the information needed to substantiate your conclusions. This activity supports learning transfer; it is not a VALUE procedure.
 
 ## Open questions and resources for further study
 
