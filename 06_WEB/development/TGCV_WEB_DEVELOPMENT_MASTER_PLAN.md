@@ -676,3 +676,14 @@ El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) recupera el contexto desde
 ![Arquitectura de instrucciones de Codex](figures/arquitectura-instrucciones-codex.svg)
 
 Las instrucciones permanentes se mantienen en [AGENTS.md raíz](../../AGENTS.md) y [web/AGENTS.md](../../web/AGENTS.md). El contrato del agente auxiliar J02 se genera a partir del paquete autorizado y aplica las restricciones del apartado Automatic feedback execution contract de web/AGENTS.md (capítulo 14), del capítulo 9 y anexo A de este maestro y del capítulo 6 de Codex Workflow. No se crea un tercer AGENTS permanente. La realimentación automática permanece condicionada a acreditación y autorización; el esquema no implica activación.
+
+
+### B.4 Planificación general del desarrollo
+
+![Planificación general del desarrollo](figures/planificacion-general.svg)
+
+La preparación F0 y el diagnóstico inicial autorizado preceden al desarrollo. Los cuatro subproyectos se integran en una única plataforma y culminan en F5. El esquema representa la secuencia general, no un calendario ni una autorización de ejecución. Las dependencias específicas y las excepciones de auditoría anticipada se detallan en [Work Packages](TGCV_WEB_WORK_PACKAGES.md). El desglose de Learning es provisional.
+
+### B.5 Criterio de presentación de los documentos maestros
+
+Presentar en el cuerpo principal el propósito, alcance, decisiones, resultados, dependencias y siguientes pasos con lenguaje claro para Dirección. Utilizar diagramas conceptuales SVG y workflows Mermaid cuando faciliten la comprensión. Mantener las especificaciones ejecutables, identificadores, restricciones, referencias Git y evidencias en secciones técnicas, anexos o registros canónicos enlazados, sin perder requisitos ni duplicar autoridades. Aplicar este criterio durante la consolidación y el mantenimiento posterior.

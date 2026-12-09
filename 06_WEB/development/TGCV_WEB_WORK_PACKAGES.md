@@ -15,6 +15,8 @@ Este documento organiza alcance, dependencias, entregables y puertas de aceptaci
 | F4 / SP4 | Playground, Demostrador Integrado TGCV y exploradores de Learning | Diseño aprobado y aceptación de cada experiencia |
 | F5 | Validación integrada | Aceptación de candidato; publicación separada |
 
+![Planificación general del desarrollo](figures/planificacion-general.svg)
+
 Se mantienen 41 paquetes de primer nivel y cinco SP2-IE aprobados. El desglose de Learning es provisional. El número de paquetes no mide duración ni avance.
 
 ## F0 — Preparación del entorno y de Codex
@@ -44,16 +46,27 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a y revisión local 4B.3b aceptadas; RA04–RA06: etapa A Linux técnicamente acreditada en H.1, cierre formal H.4 pendiente y etapa B pendiente de autorización propia |
+| 4B | PT0-TRANS-04B: acreditación del ciclo autónomo | Simulación local aceptada. Aislamiento Linux acreditado; cierre formal y validación distribuida pendientes. |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Para la validación de producto, Codex Cloud mantiene el ciclo principal de ingeniería y GitHub Actions ejecuta la validación reproducible de navegadores cuando corresponda. En el modelo auxiliar 4B, GitHub Actions proporciona la infraestructura hospedada del circuito objetivo de realimentación distribuida conforme a RA04–RA06 y a las autorizaciones específicas de cada etapa. La acreditación sintética de la etapa A mantiene pendiente la acreditación operativa del circuito distribuido. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
 
 ### PT0-TRANS-04 — Resultado vigente
 
-C03.4 (run 48132749450) acredita sandbox efectivo mediante perfil específico, UID ordinario, PID anidado y seccomp; C03.5 (run 48134895690, job 147720644781) acredita full: 330/369 E2E y 51/54 a11y PASS, cero FAIL, 42 exclusiones justificadas (F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio); A04 6/6 PASS. Candidato 8314cbf205619f75f4a2222a5835eefdd1cbdcff; workflow main 6d0c02b02fd1095ed309533a5798d76f0b5fa88e. Informes 16201093024 y 16200448566, retención siete días; metadatos y logs verificados, ZIP no inspeccionados. Véase Development Progress.
+La validación de navegadores se completó y fue aceptada el 8 de diciembre. Se comprobó que Chromium puede funcionar con su aislamiento de seguridad activo y que los tres motores de navegador pueden ejecutar las pruebas previstas.
 
-C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorización. Los registros de candidato y C01 siguientes son antecedentes históricos. Paso 4B requiere aceptación del paso 4 y autorización propia.
+| Comprobación | Resultado |
+|---|---|
+| Funcionamiento de la web (E2E) | 330 pruebas superadas |
+| Accesibilidad automatizada | 51 pruebas superadas |
+| Pruebas fallidas | 0 |
+| Exclusiones justificadas | 42 |
+
+Las exclusiones corresponden a combinaciones de pruebas y dispositivos que no eran aplicables. No equivalen a pruebas superadas. Se verificaron los metadatos y registros de ejecución, pero no el contenido de los archivos ZIP de informes. Esta acreditación corresponde al entorno de validación, no a la aceptación de la web completa.
+
+Consultar el [anexo técnico A.1](#a1-referencias-de-validación-de-navegadores) para las referencias exactas y [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md) para el seguimiento.
+
+C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorización. Los registros de candidato y C01 se conservan en el archivo histórico. Paso 4B requiere aceptación del paso 4 y autorización propia.
 
 
 
@@ -66,7 +79,7 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 | B | Cuatro jobs Ubuntu, transferencia, defecto controlado, Git local y cero API | Autorización propia tras cierre A; B01–B12 adaptados a Linux |
 | C | Circuito real, API y escritura remota restringida | Acreditar P01–P08 y obtener autorizaciones específicas |
 
-RA04–RA06 sustituyen la arquitectura macOS y Landlock. Aplicar J01–J04, C01–C08, V01–V08 y D01–D08 conforme al capítulo 9 y anexo A del maestro. Separar permisos, credenciales, identidad Git, evidencia y límites. No reactivar DIAG-003: conservar candidato y antecedentes, custodia pendiente. R02 y R04 están referenciados en el maestro y Evidence Artifact Register. H.3 consolidada en 52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc. La etapa A no acredita inferencia real ni escritura remota.
+El modelo definitivo utiliza Linux en los cuatro jobs. Se ha comprobado el aislamiento del agente auxiliar mediante pruebas sintéticas; todavía falta acreditar la coordinación entre jobs y, posteriormente, el uso real de API y la escritura remota restringida. Las condiciones técnicas y referencias se recogen en el anexo A.2 de este documento.
 
 ### PT0.7 — Consolidación y aceptación
 
@@ -200,13 +213,6 @@ flowchart TD
 
 El esquema muestra dependencias de integración, no autorización de ejecución paralela. Mantener secuencia aprobada de fases; auditorías científicas y de motores pueden adelantarse solo con autorización y sin integración. PT2.7 puede prepararse antes, pero su cierre depende de SP4. Aplicar los siete pasos y seleccionar modalidad de validación por paquete. No repetir evidencias válidas ni reabrir experimentos cerrados.
 
-| Entregables | Source Inventory con rutas, referencias y carencias |
-| Validación | Diez controles siguientes |
-| Aceptación | Diez controles resueltos; carencias explícitamente asignadas |
-| Consolidación | Source Inventory y Development Progress; cierre histórico 10/10 |
-
- Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
-
 ### Secuencia técnica SP4
 
 | Etapa | Trabajo |
@@ -251,3 +257,35 @@ Incluir procedimiento ejecutable, referencia Git exacta, modalidad, permisos, al
 Los procedimientos detallados PT0.1–PT0.7, PT0.5.6 y las regresiones de transición se conservan íntegros en la [instantánea histórica de Work Packages](archive/2026-12-09/development/TGCV_WEB_WORK_PACKAGES.md). Recuperar únicamente procedimientos compatibles con el modelo vigente y con autorización propia. Consultar Technical Baseline para comandos y capacidades acreditadas, Development Progress para cierres y Evidence Artifact Register para custodia. No convertir instrucciones históricas en encargos activos.
 
 Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral.
+
+
+## Anexo A. Referencias y condiciones técnicas
+
+### A.1 Referencias de validación de navegadores
+
+| Elemento | Referencia o resultado |
+|---|---|
+| C03.4 | [Run 48132749450](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48132749450): perfil específico, UID ordinario, PID anidado y seccomp |
+| C03.5 | [Run 48134895690](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48134895690), job 147720644781 |
+| E2E | 330/369 PASS |
+| Accesibilidad | 51/54 PASS; A04 6/6 PASS |
+| Exclusiones | F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio; 42 en total |
+| Candidato | `8314cbf205619f75f4a2222a5835eefdd1cbdcff` |
+| Workflow main | `6d0c02b02fd1095ed309533a5798d76f0b5fa88e` |
+| Informes | 16201093024 y 16200448566; retención siete días |
+| Verificación | Metadatos y logs verificados; ZIP no inspeccionados |
+
+### A.2 Realimentación automática
+
+RA04–RA06 sustituyen macOS y Landlock. Aplicar J01–J04, C01–C08, V01–V08 y D01–D08 conforme al capítulo 9 y anexo A del Plan Maestro. Separar permisos, credenciales, identidad Git, evidencia y límites. No reactivar DIAG-003: conservar candidato y antecedentes, custodia pendiente. R02 y R04 están referenciados en el maestro y Evidence Artifact Register. H.3 consolidada en `52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc`. La etapa A no acredita inferencia real ni escritura remota.
+
+### A.3 Referencia histórica de PT0.2
+
+| Campo | Especificación |
+|---|---|
+| Entregables | Source Inventory con rutas, referencias y carencias |
+| Validación | Diez controles siguientes |
+| Aceptación | Diez controles resueltos; carencias explícitamente asignadas |
+| Consolidación | Source Inventory y Development Progress; cierre histórico 10/10 |
+
+ Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
