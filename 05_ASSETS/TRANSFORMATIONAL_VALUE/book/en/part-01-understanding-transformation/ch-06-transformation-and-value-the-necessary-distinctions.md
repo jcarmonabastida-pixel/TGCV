@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -63,6 +63,12 @@ This book uses the following didactic characterisation of value:
 
 This characterisation is compatible with contextual treatments of value in innovation and asset management ([ISO, 2025](#ref-iso-56000); [ISO, 2024](#ref-iso-55000)). It does not establish a universal value function or introduce a new ontological element into TGCV.
 
+
+
+![Characteristics, possibilities and outcomes linked to contextual evaluation considering stakeholders, needs, objectives, criteria, context, reference, horizon and evidence.](../../../assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.en.svg)
+
+*Figure 6.1. Objects and dimensions of evaluation. Relationships are analytical, not causal or aggregative.*
+
 ### Value and stakeholders
 
 **Definition — [Stakeholder](../../../glossary/en/stakeholder.md)**
@@ -72,6 +78,12 @@ An individual, group or organisation that has interests related to a system, can
 Consider an organisation responsible for a water distribution network that introduces the possibility of remotely inspecting a pipe. For the operator, this possibility might support service continuity or reduce costs; for workers, it might reduce exposure to hazardous conditions; for users, it might improve supply reliability; for the community, it might help reduce environmental risks.
 
 These consequences are illustrative hypotheses, not demonstrated outcomes. Stakeholders may evaluate the same possibility differently even when they agree on the observed facts.
+
+
+
+![Remote inspection linked to potential benefits for operator, workers, users and community.](../../../assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg)
+
+*Figure 6.2. Value from different perspectives. Hypothetical remote inspection example; benefits depend on conditions and evidence.*
 
 ### Different perspectives on value
 
