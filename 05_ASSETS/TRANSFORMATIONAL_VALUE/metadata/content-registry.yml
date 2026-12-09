@@ -700,6 +700,42 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-029
+    content_type: glossary_entry
+    term:
+      es: "valor potencial"
+      en: "potential value"
+    paths:
+      es: glossary/es/valor-potencial.md
+      en: glossary/en/potential-value.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-030
+    content_type: glossary_entry
+    term:
+      es: "valor esperado"
+      en: "anticipated value"
+    paths:
+      es: glossary/es/valor-esperado.md
+      en: glossary/en/anticipated-value.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-031
+    content_type: glossary_entry
+    term:
+      es: "valor realizado"
+      en: "realised value"
+    paths:
+      es: glossary/es/valor-realizado.md
+      en: glossary/en/realised-value.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
