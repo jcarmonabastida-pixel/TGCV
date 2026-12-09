@@ -688,6 +688,18 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-028
+    content_type: glossary_entry
+    term:
+      es: "parte interesada"
+      en: "stakeholder"
+    paths:
+      es: glossary/es/parte-interesada.md
+      en: glossary/en/stakeholder.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
