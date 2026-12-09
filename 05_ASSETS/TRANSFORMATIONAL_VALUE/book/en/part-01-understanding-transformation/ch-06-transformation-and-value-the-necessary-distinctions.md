@@ -5,9 +5,9 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.20
+version: 0.21
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Distinguishes transformation possibilities, their consequences and the contextual evaluation of systems."
@@ -78,6 +78,8 @@ By the end of this chapter, readers should be able to:
 In previous chapters we examined systems, their transformations and the conditions that determine their possibilities for evolution. We now consider what significance those possibilities and the consequences of transformations may have for stakeholders.
 
 A transformation may change a system without improving the outcomes that matter to those who use it or are affected by it. It may also open possibilities whose value does not depend exclusively on their use. Understanding these distinctions is necessary to guide transformations towards value construction.
+
+We will return to pipe inspection as the guiding example. Throughout the chapter, hypothetical variants isolate different questions: some compare contexts of use, while others examine changes in possibilities or economic and distributional consequences. They do not necessarily describe successive stages of a single intervention. The final exercise brings several of these questions together in an explicitly defined case; the research studies in 6.8 are independent of the teaching examples.
 
 ## 6.1 What is meant by value, and for whom?
 
@@ -521,7 +523,7 @@ Analysis of possibilities complements outcome evaluation but does not replace it
 
 ### Trade-offs between objectives and evaluation criteria
 
-**Definition — [trade off](../../../glossary/en/trade-off.md).** A relationship between objectives or evaluation criteria whereby, under specified conditions and among the alternatives considered, improving the degree to which one is satisfied entails reducing the degree to which another is satisfied.
+**Definition — [trade-off](../../../glossary/en/trade-off.md).** A relationship between objectives or evaluation criteria whereby, under specified conditions and among the alternatives considered, improving the degree to which one is satisfied entails reducing the degree to which another is satisfied.
 
 In pipe inspection, increasing coverage may require more resources. However, the coexistence of costs and benefits does not demonstrate an unavoidable trade-off. A new modality may provide greater coverage at lower cost than a previous alternative. This comparison is limited to those two criteria; it establishes neither an efficiency frontier nor the feasibility of intermediate configurations.
 
