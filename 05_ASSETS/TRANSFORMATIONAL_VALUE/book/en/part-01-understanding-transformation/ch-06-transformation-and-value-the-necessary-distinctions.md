@@ -603,13 +603,13 @@ Evaluation requires joint consideration of objectives and criteria, consequences
 
 ### From conceptual foundations to the scientific question
 
-The preceding chapters distinguish three complementary perspectives: structural, concerning system possibilities; dynamic, concerning trajectories; and evaluative, concerning the relevance of characteristics, possibilities and consequences to stakeholders. These are neither three ontological components of the system nor necessarily successive stages. The availability of an option may be relevant even without its exercise.
+The preceding chapters distinguish three complementary perspectives: structural, concerning system possibilities; dynamic, concerning trajectories; and evaluative, concerning the relevance of characteristics, possibilities and consequences to stakeholders. These are three ways of studying the same system, not separate components or necessarily successive stages. The availability of an option may be relevant even without its exercise.
 
 Conceptual coherence enables a scientific question: under what conditions does a change in accessibility contribute causally to a change in evaluated value? Formulating the question is not equivalent to answering it.
 
 ### The relationship between accessibility, reachability and trajectories
 
-A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. In a TGCV computational study, of 438,203 adjacent pairs with accessibility changes, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories ([research record](#research-structural)).
+A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. A TGCV computational study analysed 516,061 adjacent configuration pairs. Of the 438,203 pairs in which accessibility changed, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories ([research record](#research-structural)).
 
 Figure 6.25 summarises the results of the preceding computational study. It does not represent the pipe inspection teaching case.
 
@@ -627,7 +627,7 @@ As explained in section 6.5, observing a structural change alongside an evaluati
 
 *Figure 6.26. The scientific question linking accessibility and value.*
 
-Investigating causal contribution requires specifying the modification, reference comparison, evaluated outcome, identification conditions and scope of inference. An identified causal association for one outcome does not establish general predictive capacity.
+Investigating causal contribution requires specifying the modification, reference comparison, evaluated outcome, identification conditions and scope of inference. An identified causal effect for one outcome does not establish general predictive capacity.
 
 ### Evidence obtained and scope of the findings
 
@@ -635,7 +635,7 @@ TGCV research distinguishes four types of evidence, without imposing a linear ma
 
 - **Computational structural:** observed changes in accessibility and potential reachability in studied configurations.
 - **Empirical causal evidence on trajectories:** a randomised rural financial infrastructure expansion study, with 101 service areas and an archived sample of 4,184 households, provides bounded evidence on subsequent trajectories under a specific operationalisation of accessibility. It does not identify an isolated mediator effect or establish value causality ([research record](#research-trajectory)).
-- **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. This qualifies a universal positive implication rather than estimating a general causal effect ([research record](#research-qualifying); [second series](#research-qualifying-2)).
+- **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. These cases show why an increase in accessibility cannot be assumed always to increase value; they do not estimate a general causal effect ([research record](#research-qualifying); [second series](#research-qualifying-2)).
 - **Synthetic causal evidence on value:** a confirmatory experiment with nine conditions and 1,800 primary assignments provides evidence on an experimentally defined value measure under a stipulated mechanism and fixed identification assumptions. Three conditions exhibited positive directions, two adverse and four inconclusive. Inconclusive does not mean zero effect or equivalence; these frequencies do not describe real-world systems in general ([research record](#research-synthetic)).
 
 ![Results of synthetic causal research](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg)
@@ -648,7 +648,7 @@ These findings do not establish a general causal relationship between accessibil
 
 ### Open scientific questions
 
-Empirical value causality in other contexts and for other measures, predictive capacity regarding value, and cross-domain generalisation remain open. Independent replication and broader domains and measures are needed to assess these scopes. Predictive evidence concerning structural representation is not equivalent to value prediction.
+Establishing empirical causality between accessibility and value, investigating its scope across contexts and measures, assessing predictive capacity regarding value, and cross-domain generalisation remain open. Independent replication and broader domains and measures are needed to assess these scopes. Predictive evidence concerning structural representation is not equivalent to value prediction.
 
 ![Evidence obtained and open scientific questions](../../../assets/diagrams/TV-DIA-040/source/scientific-status.en.svg)
 
