@@ -45,7 +45,7 @@ flowchart TD
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. La siguiente actuación es A05 operatividad, seguida de A06 continuidad independiente y A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; siguiente A06 continuidad independiente y después A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ### 2.1 A02 — revisión gráfica
 
@@ -53,7 +53,11 @@ A02.1–2: siete SVG corregidos y tres maestros ajustados; referencia `02fb8cef7
 
 ### 2.2 A03–A04 — cobertura y coherencia
 
-Revisión proporcionada de los 14 maestros en `c320a2a9c22b6d3790aa481385b97f2d12abf9d2`: estructura y responsabilidades de todos los documentos; contraste de Cloud-first, siete pasos, instrucciones AGENTS, fases y dependencias, Home bilingüe, independencia editorial, SP4 integrado y Learning, inexistencia de código Value Explorer, autoridad y custodia, estado H.4/B/C y bloqueo F1. Resultado favorable en ese alcance, sin necesidad de nuevos maestros ni cambios normativos identificados. No constituye comparación exhaustiva línea a línea de antecedentes ni prueba de operatividad técnica. Pendientes ya declarados (catálogo Learning, activos por paquete, acreditación y autorizaciones) se mantienen. A05 siguiente.
+Revisión proporcionada de los 14 maestros en `c320a2a9c22b6d3790aa481385b97f2d12abf9d2`: estructura y responsabilidades de todos los documentos; contraste de Cloud-first, siete pasos, instrucciones AGENTS, fases y dependencias, Home bilingüe, independencia editorial, SP4 integrado y Learning, inexistencia de código Value Explorer, autoridad y custodia, estado H.4/B/C y bloqueo F1. Resultado favorable en ese alcance, sin necesidad de nuevos maestros ni cambios normativos identificados. No constituye comparación exhaustiva línea a línea de antecedentes ni prueba de operatividad técnica. Pendientes ya declarados (catálogo Learning, activos por paquete, acreditación y autorizaciones) se mantienen. A05 completada según §2.3.
+
+### 2.3 A05 — operatividad documental
+
+En referencia `9b2228ac9c5aeb054a7629d1240419e24e7d4326` se reconstruyó como ejercicio documental la ficha del siguiente gate H.4 de LINUX-002: objetivo, antecedentes H.1–H.3, candidato R04, evidencia y custodia referenciadas, exclusiones, aceptación humana y consolidación. Work Packages y Codex Workflow coinciden en los diez campos y condiciones adicionales aplicables. PASS de operatividad documental en este escenario; no se ejecutó H.4 ni se verificaron nuevamente los binarios o controles técnicos. La ficha real requerirá referencia vigente y autorización expresa tras la aceptación CDI. A06 debe comprobar continuidad independiente desde GitHub y declarar cobertura y limitaciones conforme a Acceptance Criteria §4.1; no confundir esta revisión proporcionada con la aceptación integral PT0.7. F1 sigue no autorizada.
 
 ## 3. Consolidación y mantenimiento
 
