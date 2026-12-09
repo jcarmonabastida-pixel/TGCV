@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.3  
+**Version:** 2.4  
 **Date:** 2026-12-09  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -775,6 +775,8 @@ This limited authorisation remains in force only for completing and documenting 
 Substantive chapter development must include a section-by-section conceptual review and a controlled correction cycle before a chapter is considered editorially complete. Findings are recorded in a persistent review record; unresolved conceptual choices are decided explicitly; accepted corrections are then integrated into both independently authored Spanish and English manuscripts; and the committed manuscripts are re-read to verify that the corrections and cross-language conceptual equivalence are present.
 
 A review log is not the manuscript and does not demonstrate that a correction has been applied. Review completion, decision resolution, manuscript integration and post-commit verification are distinct states and must be tracked separately. A chapter must not advance as complete merely because its review notes have been written.
+
+**Mandatory first-complete-draft editorial reread (owner decision, 2026-12-09).** For every book chapter, once its first complete Spanish and English drafts exist, perform a distinct end-to-end editorial reread of each chapter as a coherent, enriched, self-contained learning unit, against its approved didactic design and the book's editorial quality expectations. Assess completeness, explanatory depth, reader prerequisites, examples and illustrations, narrative progression, learning activities, references, scientific boundaries and native bilingual equivalence. Self-contained means intelligible with the book's stated prerequisites, without reliance on internal TGCV documentation or external reading to fill essential explanatory gaps; it does not require repeating earlier canonical definitions. Correct and enrich both canonical manuscripts where necessary, record findings and decisions, and verify committed changes before final chapter approval. This gate complements, rather than replaces, section-by-section review and technical/asset verification. It applies to Chapter 6 and every subsequent chapter; it does not automatically reopen already approved chapters. The operational checklist and exit criteria are in §11.3 of the Content Model & Editorial Workflow.
 
 The detailed operational procedure is defined in §11.3 of the Content Model & Editorial Workflow. It governs chapter work across the book; the chapter-specific review record provides traceability but does not replace the canonical ES/EN source files.
 
