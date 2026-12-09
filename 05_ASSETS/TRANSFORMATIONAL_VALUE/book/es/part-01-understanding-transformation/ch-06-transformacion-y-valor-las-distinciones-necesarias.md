@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -123,6 +123,10 @@ Supongamos que dos instalaciones disponen de las mismas modalidades accesibles d
 
 Esta distinción es importante: un cambio de contexto puede modificar la valoración sin modificar las posibilidades. Si también cambian las condiciones de accesibilidad, será necesario analizar ambos cambios por separado.
 
+![Mismas tres modalidades accesibles en dos contextos de acceso físico sencillo y difícil; la relevancia de la inspección remota puede variar.](../../../assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.es.svg)
+
+*Figura 6.3. Mismas posibilidades, diferentes contextos.* Mismas tres modalidades accesibles en dos contextos de acceso físico sencillo y difícil; la relevancia de la inspección remota puede variar.
+
 ### Partes interesadas y perspectivas de valoración
 
 Las [partes interesadas](../../../glossary/es/parte-interesada.md) no desempeñan necesariamente el mismo papel. Quien evalúa una transformación puede ser distinto de quien recibe sus beneficios o soporta sus consecuencias.
@@ -134,6 +138,10 @@ Las [partes interesadas](../../../glossary/es/parte-interesada.md) no desempeña
 En sentido amplio, los beneficiarios forman parte de las partes afectadas. Un evaluador puede pertenecer a cualquiera de estos grupos o no experimentar directamente las consecuencias. Por ejemplo, el responsable de mantenimiento puede evaluar una modalidad de inspección, los trabajadores pueden beneficiarse de una menor exposición y los usuarios pueden verse afectados por cambios en la continuidad del suministro.
 
 La influencia de una parte interesada en las decisiones no equivale a la magnitud de las consecuencias que experimenta. El estudio de la relevancia de las partes interesadas para la dirección de una organización ([Mitchell, Agle y Wood, 1997](#ref-mitchell)) y las orientaciones sobre responsabilidad social ([ISO, 2010](#ref-iso-26000)) ayudan a comprender la necesidad de considerar perspectivas diferentes, dentro de sus respectivos ámbitos.
+
+![Beneficiarios dentro del conjunto de partes afectadas; evaluadores se solapan parcialmente con ambos conjuntos.](../../../assets/diagrams/TV-DIA-016/source/stakeholder-roles.es.svg)
+
+*Figura 6.4. Evaluadores, beneficiarios y partes afectadas.* Beneficiarios dentro del conjunto de partes afectadas; evaluadores se solapan parcialmente con ambos conjuntos.
 
 ### Objetos de valoración, resultados y criterios
 
@@ -165,6 +173,10 @@ La alternativa A requiere cuatro horas menos que la modalidad actual, pero dos h
 
 Esta comparación no demuestra que A sea globalmente preferible a la modalidad actual, ni que B sea necesariamente la mejor alternativa. Tampoco establece una contribución causal a un resultado observado. Para ello se necesitan otras condiciones y evidencias, como veremos en 6.5.
 
+![Duraciones hipotéticas: actual 10 h, A 6 h, B 4 h. A requiere 4 h menos que la actual y 2 h más que B.](../../../assets/diagrams/TV-DIA-017/source/comparison-reference.es.svg)
+
+*Figura 6.5. La importancia de la referencia de comparación.* Duraciones hipotéticas: actual 10 h, A 6 h, B 4 h. A requiere 4 h menos que la actual y 2 h más que B.
+
 ### Horizontes temporales y evolución del valor
 
 La adquisición de equipamiento y la formación pueden requerir recursos antes de que una modalidad de inspección empiece a utilizarse. Los posibles beneficios operativos pueden aparecer posteriormente y una eventual reducción de fallos podría requerir un horizonte aún mayor para evaluarse.
@@ -172,6 +184,10 @@ La adquisición de equipamiento y la formación pueden requerir recursos antes d
 Por ello, una valoración limitada al periodo de adquisición puede diferir de otra que considere varios años de funcionamiento. Ampliar el horizonte tampoco garantiza una valoración más favorable: pueden aparecer costes de mantenimiento, obsolescencia o nuevas necesidades.
 
 La evaluación intertemporal exige hacer explícitos el horizonte, los supuestos y el tratamiento de costes y beneficios en distintos momentos. El [Green Book (HM Treasury, 2026)](#ref-green-book) desarrolla métodos de evaluación en el ámbito público británico. Su aplicación y la de otras técnicas de evaluación se abordarán en la Parte II; aquí interesa comprender por qué el tiempo importa.
+
+![Línea temporal ilustrativa: adquisición y formación, posibles mejoras de inspección y posibles fallos evitados; sin escala cuantitativa.](../../../assets/diagrams/TV-DIA-018/source/time-horizons.es.svg)
+
+*Figura 6.6. Costes y beneficios en diferentes horizontes temporales.* Línea temporal ilustrativa: adquisición y formación, posibles mejoras de inspección y posibles fallos evitados; sin escala cuantitativa.
 
 ### Integración de las dimensiones de valoración
 
