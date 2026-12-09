@@ -160,7 +160,7 @@ Commit and push only according to the authorized workflow. Obtain applicable tec
 
 Development, pushing to GitHub and deployment require separate authorization. The TGCV repository was verified as public; pushing to any public branch exposes its contents even without website deployment. Keep SSH and GitHub write credentials outside agent access; any separately authorized deterministic integration job must use only its scoped managed credentials. Perform remote Git operations under supervised authorization. Do not use unrestricted sandbox access or bypass verified source-access restrictions.
 
-Development authorization does not imply publication authorization.
+Development authorization does not imply publication authorization. Apply DEC-PUB-ORG-001 and Master Plan §2.1: keep canonical scientific and editorial sources distinct from selective organizational distribution. Do not mirror the entire research repository or make production depend on personal-account URLs. Preserve provenance and permissions; organization transfer, repository creation, domain, hosting and publication each require explicit authorization. The target architecture is not an implemented capability.
 
 Do not deploy publicly, publish releases, expose private artifacts, change repository visibility or initiate external services without explicit authorization.
 
