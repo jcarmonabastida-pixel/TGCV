@@ -67,7 +67,7 @@ Registro de preservación: [fuente canónica](https://github.com/jcarmonabastida
 
 ### 3.2 Evidencia de infraestructura LINUX-002
 
-**LINUX-002 · evidencia técnica en custodia permanente.** H.1 acredita la etapa A en el escenario sintético evaluado. H.4 sigue pendiente y la etapa B de feedback distribuido permanece pendiente de autorización propia. La inferencia mediante API y la escritura Git remota operativa siguen sin acreditarse. DIAG-003 está suspendido, PT0 abierto y Fase 1 no iniciada.
+**LINUX-002 · evidencia técnica en custodia permanente.** H.1 acredita la etapa A en el escenario sintético evaluado. H.4 cerrado APTO por Dirección y la etapa B de feedback distribuido permanece pendiente de autorización propia. La inferencia mediante API y la escritura Git remota operativa siguen sin acreditarse. DIAG-003 está suspendido, PT0 abierto y Fase 1 no iniciada.
 
 | Evidencia | Candidato | Run y job | Artifact | Resultado | SHA-256 del ZIP original |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Registrar por activo ID estable, idioma, fuente y revisión Git, digest cuando p
 | Expediente | Estado y referencia |
 |---|---|
 | C03.5 navegadores | Aceptado 2026-12-08; 330 funcionales y 51 accesibilidad PASS, 42 exclusiones justificadas, cero FAIL; [run 48134895690](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48134895690). Logs y metadatos contrastados; ZIP no inspeccionados. Consultar Work Packages A.1 |
-| LINUX-002 | R02/R04 y custodia H.2 en §3.2; H.3 integrado en `52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc`; H.4 pendiente |
+| LINUX-002 | R02/R04 y custodia H.2 en §3.2; H.3 integrado en `52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc`; H.4 cerrado APTO (2026-12-09) |
 | DIAG-003 | Suspendido; preservar antecedentes y candidato, custodia pendiente |
 | CI-003 y PT0.5.6.6–7 | Antecedentes conservados íntegramente en archivo histórico; no ejecutar instrucciones antiguas ni ampliar EXEC-004 |
 
