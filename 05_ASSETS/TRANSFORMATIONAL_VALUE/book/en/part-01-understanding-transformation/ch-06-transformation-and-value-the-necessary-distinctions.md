@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -336,6 +336,10 @@ These are analytical distinctions that depend on the scope considered, not a uni
 
 Obtaining information about a pipe changes the system's informational state but does not imply a change in its physical state. Detecting indications of deterioration is not equivalent to confirming a defect, and inspection is not repair.
 
+![Inspection, images and records, sufficient or insufficient information and potential subsequent decisions. Inspection is not repair.](../../../assets/diagrams/TV-DIA-023/source/inspection-information-consequences.en.svg)
+
+*Figure 6.11. From inspection to information and its consequences.* Inspection, images and records, sufficient or insufficient information and potential subsequent decisions. Inspection is not repair.
+
 ### From outcomes to their evaluation
 
 An outcome becomes relevant to value assessment when examined in relation to stakeholder needs, objectives and criteria. Reliable diagnostic information may reduce uncertainty and help determine whether another inspection is required. Its informational value can be assessed without waiting for physical intervention.
@@ -351,6 +355,10 @@ The structural perspective examines system configuration, conditions and accessi
 These perspectives are complementary ways of analysing the system, not new fundamental entities of TGCV. Their relationships help formulate questions about how modifying possibilities might affect system evolution and value construction. They do not establish a universal causal chain.
 
 In particular, evaluation does not arise only at the end of a trajectory: a current characteristic or the availability of an alternative may itself have value, as discussed in 6.3.
+
+![Configuration, conditions, accessible transformations, reachable states, trajectories and outcomes. Evaluation also considers current characteristics and available possibilities; analytical relationships, not established causal links.](../../../assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.en.svg)
+
+*Figure 6.12. Structural, dynamic and evaluative perspectives.* Configuration, conditions, accessible transformations, reachable states, trajectories and outcomes. Evaluation also considers current characteristics and available possibilities; analytical relationships, not established causal links.
 
 Distinguishing possibilities, realisation, outcomes and evaluation prepares us for a further question: what evidence is needed to determine whether a transformation contributed to producing observed value?
 
