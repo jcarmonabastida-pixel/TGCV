@@ -1,0 +1,17 @@
+name: TGCV PT0-FEEDBACK-LINUX-002
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_control_sha:
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  registration:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: exit 1
