@@ -575,7 +575,7 @@ Contributing to value construction does not guarantee proportional capture. Cons
 | Users | 20 | 10 |
 | Total | 100 | 120 |
 
-B improves the aggregate but worsens workers' situation relative to A. This does not establish that B is preferable. Distribution also encompasses risks and non-monetary consequences that need not be additive or transferable.
+B improves the aggregate but worsens the situation of workers and users relative to A. This does not establish that B is preferable. Distribution also encompasses risks and non-monetary consequences that need not be additive or transferable.
 
 The distinction between creation and capture has an economic antecedent in [Brandenburger and Stuart (1996)](#ref-brandenburger-stuart); it is used here with a broader analytical scope.
 
