@@ -1,6 +1,6 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.5
+**Version:** 0.6
 **Date:** 2026-12-08
 **Status:** Closure checks in progress
 **Branch:** strategy/transformational-value-learning
@@ -41,6 +41,10 @@ Reviewed full paired exercise text from unchanged ES and EN blobs identified in 
 
 All seven activities address their corresponding learning objectives; arithmetic and reachability outcomes consistent across languages. Interpretive note for D is not a blocking defect because the exercise permits explicit assumptions and the main outcome is invariant. Recommend accepting qualified answers rather than silently assuming the old retrieval disappears. No manuscript changes. Not a validated assessment or industrial procedure.
 
-## 7–9. Remaining checks
+## 7. SVG verification — partial, rendering pending
 
-Twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
+All 20 original sources retrieved; lightweight tag nesting check found no unmatched tags; all ten ES/EN pairs had identical markup after stripping text content. This is not a standards-compliant XML parser or rendering test. Reviewed labels and geometry. Six SVGs refined without changing conceptual content: TV-DIA-005 centred by translating graph 80 units (ES 4f33ec5396bbe44c0821b1b62af258e46db4173d, EN 9d8454661f1e33c2c50420eb132ac3c7cc8e571f); TV-DIA-008 darkened muted strokes to #667078 (ES da60cb56602feaf69105e377c06dde44f3ae23db, EN 48e725493b92d2340f6515ed9fee6f0ae45a16a4); TV-DIA-010 split first panel sequence label into two lines and darkened muted strokes (ES 51176d320da50a85455b67669d5efdaea1669a9f, EN 1b03a2158793d00b6d71530220c6d5c9a9807059). All six writes verified by exact remote reread. Manuscripts unchanged. Direct raw GitHub retrieval into rendering environment failed DNS resolution; no actual render or full XML parser validation performed. Keep step 7 open until original assets are parsed and rendered, including small-width legibility and accessibility review.
+
+## 8–9. Remaining checks
+
+Registry and master-document reconciliation, final closure; step 1 provenance and step 7 rendering remain open. No publication authorised.
