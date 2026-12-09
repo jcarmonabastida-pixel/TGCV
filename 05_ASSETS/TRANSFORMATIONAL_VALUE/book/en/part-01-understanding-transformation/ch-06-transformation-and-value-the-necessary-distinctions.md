@@ -716,24 +716,24 @@ The next section addresses how to guide transformation analysis towards value co
 
 <a id="research-structural"></a>
 
-- TGCV. [Computational research closure record](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/03_EXPERIMENTS/EXT-1.1_Rust/execution/RUST-DYN-2_SCIENTIFIC_INTEGRATION_CLOSURE_v01.md).
+- TGCV. [Computational research closure record](../research-records-ch06.md#structural).
 
 <a id="research-trajectory"></a>
 
-- TGCV. [Rural financial infrastructure study closure record](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_C09_KGFS_D5A_CLOSURE_RECORD_001.md).
+- TGCV. [Rural financial infrastructure study closure record](../research-records-ch06.md#trajectory).
 
 <a id="research-qualifying"></a>
 
-- TGCV. [Paired synthetic evidence control (first series)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E1_GATE_003.md).
+- TGCV. [Paired synthetic evidence control (first series)](../research-records-ch06.md#qualifying).
 
 <a id="research-qualifying-2"></a>
 
-- TGCV. [Paired synthetic evidence control (second series)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E2_GATE_003.md).
+- TGCV. [Paired synthetic evidence control (second series)](../research-records-ch06.md#qualifying-2).
 
 <a id="research-synthetic"></a>
 
-- TGCV. [Confirmatory synthetic causal experiment results](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md).
+- TGCV. [Confirmatory synthetic causal experiment results](../research-records-ch06.md#synthetic).
 
 <a id="research-matrix"></a>
 
-- TGCV. [Evidence-to-claim matrix, version 1.51](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md).
+- TGCV. [Evidence-to-claim matrix, version 1.51](../research-records-ch06.md#matrix).
