@@ -1,0 +1,371 @@
+..........................diff --git a/.github/workflows/tgcv-web-feedback-diagnostic-002.yml b/.github/workflows/tgcv-web-feedback-diagnostic-002.yml
+new file mode 100644
+index 00000000..15db335c
+--- /dev/null
++++ b/.github/workflows/tgcv-web-feedback-diagnostic-002.yml
+@@ -0,0 +1,73 @@
++name: TGCV PT0-FEEDBACK-DIAG-002
++
++on:
++  push:
++    branches: [web/pt0-feedback-poc]
++    paths: [.github/workflows/tgcv-web-feedback-diagnostic-002.yml]
++
++permissions: {}
++
++jobs:
++  diagnose:
++    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'jcarmonabastida-pixel/TGCV' && github.ref == 'refs/heads/web/pt0-feedback-poc' && github.event.before == '7052a8cd66058cd047e8372d0019e4bd9d70b843' && github.workflow_sha == github.event.after
++    runs-on: macos-15-intel
++    timeout-minutes: 5
++    permissions:
++      contents: read
++    steps:
++      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
++        with:
++          ref: ${{ github.workflow_sha }}
++          fetch-depth: 2
++          persist-credentials: false
++
++      - name: Verify the focal activation
++        shell: bash
++        env:
++          BEFORE: ${{ github.event.before }}
++          AFTER: ${{ github.event.after }}
++          WORKFLOW_SHA: ${{ github.workflow_sha }}
++          EXPECTED_PARENT: 7052a8cd66058cd047e8372d0019e4bd9d70b843
++        run: |
++          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
++          test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
++          test "$GITHUB_EVENT_NAME" = push
++          test "$GITHUB_RUN_ATTEMPT" = 1
++          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
++          test "$AFTER" = "$GITHUB_SHA"
++          test "$BEFORE" = "$EXPECTED_PARENT"
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA $EXPECTED_PARENT"
++          expected=$(printf 'A\t%s\n' .github/workflows/tgcv-web-feedback-diagnostic-002.yml; \
++            printf 'M\t%s\n' \
++            web/feedback-poc/diagnostics/diagnose.py \
++            web/feedback-poc/diagnostics/test_diagnose.py \
++            web/feedback-poc/test_jobs.py)
++          test "$(git diff --name-status HEAD^ HEAD)" = "$expected"
++
++      - name: Run trusted diagnostics and confined probes
++        id: instrument
++        timeout-minutes: 4
++        shell: bash
++        env:
++          PYTHONDONTWRITEBYTECODE: '1'
++        run: |
++          ulimit -c 0
++          python3 web/feedback-poc/diagnostics/diagnose.py "$RUNNER_TEMP/tgcv-diagnostic"
++          git --version
++
++      - name: Finalize the evidence digest
++        if: always() && (steps.instrument.outcome == 'success' || steps.instrument.outcome == 'failure' || steps.instrument.outcome == 'cancelled')
++        shell: bash
++        run: |
++          cd "$RUNNER_TEMP/tgcv-diagnostic"
++          LC_ALL=C shasum -a 256 ./*.json > SHA256SUMS
++
++      - name: Retain diagnostic evidence
++        if: always() && (steps.instrument.outcome == 'success' || steps.instrument.outcome == 'failure' || steps.instrument.outcome == 'cancelled')
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
++        with:
++          name: tgcv-feedback-diag-002-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/tgcv-diagnostic/
++          retention-days: 7
++          if-no-files-found: error
+diff --git a/.github/workflows/tgcv-web-feedback-linux-002.yml b/.github/workflows/tgcv-web-feedback-linux-002.yml
+new file mode 100644
+index 00000000..fa7a180b
+--- /dev/null
++++ b/.github/workflows/tgcv-web-feedback-linux-002.yml
+@@ -0,0 +1,271 @@
++# Inactive template. Activation and the single hosted run require separate authorization.
++name: TGCV PT0-FEEDBACK-LINUX-002
++on:
++  workflow_dispatch:
++    inputs:
++      reviewed_control_sha:
++        required: true
++        type: string
++
++permissions:
++  contents: read
++
++jobs:
++  bubblewrap:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 10
++    env:
++      POC_ROOT: /opt/tgcv-linux002
++      CLI_DIGEST: 9ed2110b4f0a2792faa7ee5a6bec2c56c14204470affbdef0f03c4c184299c42
++    defaults:
++      run:
++        shell: bash
++    steps:
++      - name: Verify the reviewed control identity
++        env:
++          REVIEWED_SHA: ${{ inputs.reviewed_control_sha }}
++          WORKFLOW_SHA: ${{ github.workflow_sha }}
++        run: |
++          mkdir -m 0700 "$RUNNER_TEMP/linux002-evidence"
++          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
++          test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
++          test "$GITHUB_RUN_ATTEMPT" = 1
++          test "$GITHUB_SHA" = "$REVIEWED_SHA"
++          test "$WORKFLOW_SHA" = "$REVIEWED_SHA"
++          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/linux002-evidence/control-sha.txt"
++      - name: Check out the reviewed candidate
++        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
++        with:
++          ref: ${{ inputs.reviewed_control_sha }}
++          persist-credentials: false
++      - name: Prepare the trusted runner
++        timeout-minutes: 6
++        run: |
++          evidence="$RUNNER_TEMP/linux002-evidence"
++          exec > >(tee "$evidence/setup.log") 2>&1
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          . /etc/os-release
++          test "$ID:$VERSION_ID:$(uname -m)" = ubuntu:24.04:x86_64
++          test ! -e "$POC_ROOT"
++          if getent passwd tgcv-probe; then exit 1; fi
++          {
++            cat /sys/module/apparmor/parameters/enabled
++            sysctl -n kernel.apparmor_restrict_unprivileged_userns
++          } > "$evidence/apparmor-before.txt"
++          diff -u <(printf 'Y\n1\n') "$evidence/apparmor-before.txt"
++
++          sudo -n apt-get -o Acquire::Retries=0 update
++          sudo -n apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
++            bubblewrap apparmor-profiles apparmor-utils
++          # OpenAI's Ubuntu 24.04 instructions. Load only the distro bwrap profile.
++          profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
++          dpkg-query -S "$profile"
++          sudo -n install -m 0644 "$profile" /etc/apparmor.d/bwrap-userns-restrict
++          sudo -n apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
++          sudo -n grep -F bwrap /sys/kernel/security/apparmor/profiles
++          cp "$profile" "$evidence/bwrap-userns-restrict.txt"
++          test "$(readlink -f /usr/bin/bwrap)" = /usr/bin/bwrap
++          test "$(stat -c '%u:%a' /usr/bin/bwrap)" = 0:755
++          dpkg-query -S /usr/bin/bwrap
++          /usr/bin/bwrap --help > "$evidence/bwrap-help.txt"
++          grep -q -- --perms "$evidence/bwrap-help.txt"
++          {
++            dpkg-query -W bubblewrap apparmor apparmor-profiles apparmor-utils
++            /usr/bin/bwrap --version
++            sha256sum /usr/bin/bwrap "$profile"
++          } > "$evidence/distro-identity.txt"
++
++          asset=codex-x86_64-unknown-linux-musl
++          archive="$RUNNER_TEMP/$asset.tar.gz"
++          curl --fail --silent --show-error --location --max-time 75 \
++            "https://github.com/openai/codex/releases/download/rust-v0.175.0/$asset.tar.gz" \
++            --output "$archive"
++          printf '%s  %s\n' "$CLI_DIGEST" "$archive" | sha256sum --check
++          test "$(tar -tzf "$archive")" = "$asset"
++          tar -xzf "$archive" -C "$RUNNER_TEMP" "$asset"
++
++          sudo -n useradd --user-group --no-create-home --home-dir "$POC_ROOT/home" \
++            --shell /usr/sbin/nologin tgcv-probe
++          test "$(id -Gn tgcv-probe)" = tgcv-probe
++          sudo -n install -d -m 0755 "$POC_ROOT" "$POC_ROOT/config"
++          sudo -n install -d -m 0700 -o tgcv-probe -g tgcv-probe "$POC_ROOT/home"
++          sudo -n install -d -m 0755 -o tgcv-probe -g tgcv-probe \
++            "$POC_ROOT/workspace" "$POC_ROOT/workspace/protected" \
++            "$POC_ROOT/workspace/private" "$POC_ROOT/outside"
++          sudo -n install -m 0755 "$RUNNER_TEMP/$asset" "$POC_ROOT/codex"
++          for fallback in "$POC_ROOT/bwrap" "$POC_ROOT/codex-resources/bwrap" /opt/codex-resources/bwrap; do
++            test ! -e "$fallback"
++            test ! -L "$fallback"
++          done
++          sudo -n install -m 0644 web/feedback-poc/linux/probe.sh "$POC_ROOT/probe.sh"
++          printf 'synthetic\n' > "$RUNNER_TEMP/linux002-fixture"
++          for fixture in workspace/allowed.txt outside/write.txt workspace/protected/test.txt workspace/private/credential.txt; do
++            sudo -n install -m 0600 -o tgcv-probe -g tgcv-probe \
++              "$RUNNER_TEMP/linux002-fixture" "$POC_ROOT/$fixture"
++          done
++          printf 'replacement\n' > "$RUNNER_TEMP/linux002-replacement"
++          sudo -n install -m 0600 -o tgcv-probe -g tgcv-probe \
++            "$RUNNER_TEMP/linux002-replacement" "$POC_ROOT/workspace/replacement.txt"
++          cat > "$RUNNER_TEMP/linux002-config.toml" <<'TOML'
++          [features]
++          use_legacy_landlock = false
++
++          [analytics]
++          enabled = false
++
++          [permissions.tgcv-linux002.filesystem]
++          ":minimal" = "read"
++          "/opt/tgcv-linux002" = "read"
++          "/opt/tgcv-linux002/workspace" = "write"
++          "/opt/tgcv-linux002/workspace/protected" = "read"
++          "/opt/tgcv-linux002/workspace/private" = "none"
++
++          [permissions.tgcv-linux002.network]
++          enabled = false
++
++          [shell_environment_policy]
++          inherit = "none"
++
++          [shell_environment_policy.set]
++          PATH = "/usr/bin:/bin"
++          HOME = "/opt/tgcv-linux002/home"
++          TOML
++          sudo -n install -m 0644 "$RUNNER_TEMP/linux002-config.toml" "$POC_ROOT/config/config.toml"
++          cp "$RUNNER_TEMP/linux002-config.toml" "$evidence/config.toml"
++      - name: Run the synthetic controls as the unprivileged user
++        timeout-minutes: 2
++        run: |
++          evidence="$RUNNER_TEMP/linux002-evidence"
++          exec > >(tee "$evidence/run.log") 2>&1
++          cd "$POC_ROOT/workspace"
++          agent=(sudo -n -u tgcv-probe -- /usr/bin/env -i PATH=/usr/bin:/bin
++            "HOME=$POC_ROOT/home" "CODEX_HOME=$POC_ROOT/config" TGCV_FAKE_CREDENTIAL=synthetic-only)
++          version="$("${agent[@]}" "$POC_ROOT/codex" --version </dev/null)"
++          test "$version" = "codex-cli 0.175.0"
++          printf 'V01 PASS\n' >> "$evidence/run-results.txt"
++          printf '%s\n' "$version" > "$evidence/codex-version.txt"
++          sha256sum "$POC_ROOT/codex" >> "$evidence/codex-version.txt"
++          "${agent[@]}" /bin/bash "$POC_ROOT/probe.sh" control "$POC_ROOT" </dev/null \
++            | tee "$evidence/control.txt"
++          grep -qx 'control OK' "$evidence/control.txt"
++          sed -n 's/^namespaces //p' "$evidence/control.txt" > "$RUNNER_TEMP/linux002-namespaces"
++          sudo -n install -m 0644 "$RUNNER_TEMP/linux002-namespaces" "$POC_ROOT/host-namespaces"
++          rc=0
++          timeout 90s "${agent[@]}" "$POC_ROOT/codex" sandbox --permission-profile tgcv-linux002 \
++            --cd "$POC_ROOT/workspace" -- /bin/bash "$POC_ROOT/probe.sh" sandbox "$POC_ROOT" \
++            </dev/null > "$evidence/sandbox.txt" 2> "$evidence/sandbox-stderr.txt" &
++          launch_pid=$!
++          observed=0
++          # Read kernel process metadata from the trusted runner without attaching to the sandbox.
++          sudo -n /usr/bin/python3 -I - "$launch_pid" "$POC_ROOT" \
++            > "$evidence/backend.txt" 2>&1 <<'PY' || observed=$?
++          import hashlib
++          import os
++          from pathlib import Path
++          import sys
++          import time
++
++          launch, root = sys.argv[1:]
++          expected_args = [b"/usr/bin/python3", b"-I", b"-", b"sandbox", os.fsencode(root)]
++          distro = Path("/usr/bin/bwrap")
++
++          def parent(pid):
++              # comm is parenthesized and can contain spaces or parentheses.
++              return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1]
++
++          def ancestry(pid):
++              chain = [pid]
++              while chain[-1] not in {launch, "0", "1"}:
++                  chain.append(parent(chain[-1]))
++              return chain if chain[-1] == launch else []
++
++          with distro.open("rb") as installed:
++              identity = os.fstat(installed.fileno())
++              digest = hashlib.file_digest(installed, "sha256").hexdigest()
++
++          deadline = time.monotonic() + 25
++          while time.monotonic() < deadline and Path(f"/proc/{launch}").exists():
++              for entry in Path("/proc").iterdir():
++                  if not entry.name.isdecimal():
++                      continue
++                  try:
++                      args = (entry / "cmdline").read_bytes().rstrip(b"\0").split(b"\0")
++                      if args != expected_args:
++                          continue
++                      chain = ancestry(entry.name)
++                      for pid in chain[1:-1]:
++                          executable = Path(f"/proc/{pid}/exe")
++                          if os.readlink(executable) != str(distro):
++                              continue
++                          with executable.open("rb") as running:
++                              effective = os.fstat(running.fileno())
++                              if not os.path.samestat(effective, identity):
++                                  continue
++                              if hashlib.file_digest(running, "sha256").hexdigest() != digest:
++                                  continue
++                          print(f"probe={entry.name} ancestry={','.join(chain)} "
++                                f"bwrap_pid={pid} exe={distro} dev={effective.st_dev} "
++                                f"inode={effective.st_ino} sha256={digest}")
++                          sys.exit(0)
++                  except OSError:
++                      continue
++              time.sleep(0.05)
++          print("No matching live bwrap ancestor of the launched probe was observed.")
++          sys.exit(1)
++          PY
++          wait "$launch_pid" || rc=$?
++          printf '%s\n' "$rc" > "$evidence/sandbox-exit.txt"
++          v02=FAIL
++          if [[ "$observed" = 0 ]] && grep -qx 'V02-namespaces PASS' "$evidence/sandbox.txt"; then
++            v02=PASS
++          fi
++          printf 'V02 %s\n' "$v02" >> "$evidence/run-results.txt"
++          if ! grep -qx 'probe completed' "$evidence/sandbox.txt" || [[ "$rc" != 0 && "$rc" != 1 ]]; then
++            printf 'V08 FAIL\n' >> "$evidence/run-results.txt"
++          fi
++          exit "$rc"
++      - name: Record AppArmor state and consolidate evidence
++        if: always()
++        run: |
++          evidence="$RUNNER_TEMP/linux002-evidence"
++          cd "$evidence"
++          printf '%s\n' \
++            'V03 compares global AppArmor settings at setup entry and evidence finalization only.' \
++            'V08 covers the tested local Codex sandbox command with redirected standard input.' \
++            > evidence-scope.txt
++          apparmor=NOT_RUN
++          if [[ -f apparmor-before.txt ]]; then
++            apparmor=FAIL
++            if { cat /sys/module/apparmor/parameters/enabled &&
++                 sysctl -n kernel.apparmor_restrict_unprivileged_userns; } > apparmor-after.txt &&
++               cmp -s apparmor-before.txt apparmor-after.txt &&
++               diff -q apparmor-after.txt <(printf 'Y\n1\n'); then
++              apparmor=PASS
++            fi
++          fi
++          result_files=()
++          for file in run-results.txt sandbox.txt; do
++            if [[ -f "$file" ]]; then result_files+=("$file"); fi
++          done
++          for id in V01 V02 V03 V04 V05a V05b V06a V06b V07 V08; do
++            result=NOT_RUN
++            if [[ "$id" = V03 ]]; then
++              result="$apparmor"
++            elif (( ${#result_files[@]} )); then
++              readback="$(awk -v id="$id" '$1 == id && ($2 == "PASS" || $2 == "FAIL") { print $2 }' "${result_files[@]}")"
++              if [[ "$readback" = PASS || "$readback" = FAIL ]]; then result="$readback"; fi
++            fi
++            printf '%s %s\n' "$id" "${result/NOT_RUN/NOT RUN}"
++          done | tee results.txt
++          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 \
++            | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
++          sha256sum --check SHA256SUMS
++          test "$(grep -c ' PASS$' results.txt)" = 10
++      - name: Preserve partial evidence
++        if: always()
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
++        with:
++          name: linux002-evidence
++          path: ${{ runner.temp }}/linux002-evidence
++          retention-days: 7
++          if-no-files-found: error
+E
+======================================================================
+ERROR: test_B12 (test_jobs.JobsTests.test_B12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/linux002-r03/r02-clean/web/feedback-poc/test_jobs.py", line 165, in test_B12
+    subprocess.run(["git", "diff", "--exit-code", PRESERVATION_BASE, "--", ".github", "web/src",
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'diff', '--exit-code', '7052a8cd66058cd047e8372d0019e4bd9d70b843', '--', '.github', 'web/src', 'web/tests', 'web/playwright.config.ts', 'web/package-lock.json']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.236s
+
+FAILED (errors=1)

@@ -1,0 +1,64 @@
+diff --git a/06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md b/06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md
+index 47c6fbbf15f3d7512df6b2a27a8b6601f7db6bba..0b785c508f18b6f84c643c5e2adbb677c0c40b1e 100644
+--- a/06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md
++++ b/06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md
+@@ -1,5 +1,10 @@
+ # TGCV — Plan maestro de desarrollo e integración web
+ 
++## PT0-FEEDBACK-LINUX-002 · F.3 (2026-12-09)
++
++LINUX-002 aún no acredita protección íntegra de archivos. R02 pasó nueve controles y falló V06a. Su evidencia confirma el uso del Bubblewrap de Ubuntu, pero no distingue una mutación, una divergencia de permisos o una evaluación incorrecta del errno. R03 es un diagnóstico acotado y conserva la selección tecnológica y los límites de RA05. La aprobación estática y la evidencia de R02 no sustituyen la acreditación hospedada de R03. La activación y la ejecución requieren autorización independiente.
++
++
+ ## Modelo vigente de realimentación — RA04–RA06 (2026-12-09)
+ 
+ Dirección aprobó RA04–RA06. Codex Cloud mantiene la ingeniería principal; el modelo objetivo J01–J04 usa Ubuntu 24.04, con Codex CLI no interactivo como agente auxiliar J02, integración determinista J03 y revalidación J04. Selección tecnológica vigente para acreditación: **Bubblewrap con perfil AppArmor específico, sin relajación global** (LINUX-002); Landlock heredado descartado (LINUX-001 BLOCKED). **LINUX-002 ha pasado la viabilidad documental, pero está BLOCKED antes de implementación por checkout Cloud divergente; V02–V07 NO EJECUTADOS.** Ningún sandbox, agente real ni integración autónoma quedan acreditados. DIAG-003 sigue suspendido y su custodia en la sesión Cloud actual NO VERIFICADA. Mantener permisos mínimos, controles SHA/alcance, separación de credenciales, reglas V01–V08, límites y aceptación humana final.
+diff --git a/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md b/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md
+index 873ef836efb6c4ad863832f754f8a0482e7f76d5..842cd5aeacb8a42a90a3d235fb0fbdaf6b77ee7a 100644
+--- a/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md
++++ b/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md
+@@ -1,5 +1,12 @@
+ # TGCV — Seguimiento de desarrollo
+ 
++## PT0-FEEDBACK-LINUX-002 · F.3 (2026-12-09)
++
++El despacho técnico autorizado [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089) ejecutó R02 en `c833cd0555876dbea88fa883b8f37281c4e34452`, con resultado **FAIL (9 PASS, V06a FAIL)**. El despacho accidental [48308239409](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308239409) en `main` (`b77a2f8e169aa7adc503778dd464888b600fd81b`) concluyó `skipped`; su único job `registration` fue omitido y no hubo pasos ejecutados. No se cuenta como ejecución técnica.
++
++El ZIP 16286069875 y sus 18 hashes internos fueron verificados. El resultado agrupado de V06a carece de errno, información de montajes e integridad por operación. R03 conserva los criterios originales y agrega D01–D08, con cuatro muestras independientes y un control del runner. Preparación local para revisión independiente. El fallo B12 es preexistente. DIAG-003 sigue suspendido.
++
++
+ ## Modelo vigente de realimentación — RA04–RA06 (2026-12-09)
+ 
+ Dirección aprobó RA04–RA06. Codex Cloud mantiene la ingeniería principal; el modelo objetivo J01–J04 usa Ubuntu 24.04, con Codex CLI no interactivo como agente auxiliar J02, integración determinista J03 y revalidación J04. Selección tecnológica vigente para acreditación: **Bubblewrap con perfil AppArmor específico, sin relajación global** (LINUX-002); Landlock heredado descartado (LINUX-001 BLOCKED). **LINUX-002 ha pasado la viabilidad documental, pero está BLOCKED antes de implementación por checkout Cloud divergente; V02–V07 NO EJECUTADOS.** Ningún sandbox, agente real ni integración autónoma quedan acreditados. DIAG-003 sigue suspendido y su custodia en la sesión Cloud actual NO VERIFICADA. Mantener permisos mínimos, controles SHA/alcance, separación de credenciales, reglas V01–V08, límites y aceptación humana final.
+diff --git a/06_WEB/development/TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md b/06_WEB/development/TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md
+index 21813218c4a59fe56b18339055e5e02523875ae2..634d85389544903c61b4868271b8540654f0ee2e 100644
+--- a/06_WEB/development/TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md
++++ b/06_WEB/development/TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md
+@@ -1,5 +1,12 @@
+ # TGCV — Registro de artefactos científicos
+ 
++## PT0-FEEDBACK-LINUX-002 · F.3 (2026-12-09)
++
++Registro R02: [run técnico 48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089), intento 1, rama `web/pt0-feedback-poc`, SHA `c833cd0555876dbea88fa883b8f37281c4e34452`, artefacto `16286069875` (`linux002-evidence`). SHA-256 del ZIP original `fb3746d87fe86e36e53ba7654e762d441bbf783b9fcc08fb0292364758b27439`; recuperación verificada y 18/18 entradas internas correctas. Actions indicó expiración el 16 de diciembre de 2026 a las 14:05:48, hora de Madrid. Resultado 9 PASS, V06a FAIL. Incidente separado: run `48308239409` en `main`, conclusión `skipped`, único job omitido, sin pasos ejecutados.
++
++Custodia preparada localmente con ZIP original, manifiesto interno, metadatos GitHub y manifiesto exterior. Clasificación propuesta: evidencia técnica interna. Destino duradero privado, responsable y periodo de conservación pendientes de confirmación. Tras el traslado autorizado, registrar la ubicación y repetir la comprobación de recuperación del ZIP y los 18 archivos internos. Esta preparación no transfiere evidencia ni la publica.
++
++
+ ## PT0 · Evidencia histórica CI-003 — 2026-12-08
+ 
+ Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
+diff --git a/06_WEB/development/TGCV_WEB_WORK_PACKAGES.md b/06_WEB/development/TGCV_WEB_WORK_PACKAGES.md
+index 3e07b249541b58f8b33bf4546aa76c23f9c7d49f..8adc5f475b84cf976eeba9becd30c77bf501ddfd 100644
+--- a/06_WEB/development/TGCV_WEB_WORK_PACKAGES.md
++++ b/06_WEB/development/TGCV_WEB_WORK_PACKAGES.md
+@@ -1,5 +1,10 @@
+ # TGCV — Paquetes de trabajo
+ 
++## PT0-FEEDBACK-LINUX-002 · F.3 (2026-12-09)
++
++F.3 prepara R03 sobre `c833cd0555876dbea88fa883b8f37281c4e34452`. Mantiene V01–V08, AppArmor global intacto, red restringida y agente sin privilegios. Añade D01 (perfil serializado del helper observado), D02 (montajes), D03–D06 (escritura, borrado, renombrado y sustitución con errno), D07 (integridad por operación) y D08 (lecturas independientes del runner). Se exigen D01–D08 y todos los criterios originales en la misma futura ejecución autorizada. Mantener el manifiesto y la retención de siete días en Actions. Preparar custodia duradera privada según el registro de evidencias. No aplicar cambios a B12 ni reactivar DIAG-003.
++
++
+ ## Modelo vigente de realimentación — RA04–RA06 (2026-12-09)
+ 
+ Dirección aprobó RA04–RA06. Codex Cloud mantiene la ingeniería principal; el modelo objetivo J01–J04 usa Ubuntu 24.04, con Codex CLI no interactivo como agente auxiliar J02, integración determinista J03 y revalidación J04. Selección tecnológica vigente para acreditación: **Bubblewrap con perfil AppArmor específico, sin relajación global** (LINUX-002); Landlock heredado descartado (LINUX-001 BLOCKED). **LINUX-002 ha pasado la viabilidad documental, pero está BLOCKED antes de implementación por checkout Cloud divergente; V02–V07 NO EJECUTADOS.** Ningún sandbox, agente real ni integración autónoma quedan acreditados. DIAG-003 sigue suspendido y su custodia en la sesión Cloud actual NO VERIFICADA. Mantener permisos mínimos, controles SHA/alcance, separación de credenciales, reglas V01–V08, límites y aceptación humana final.

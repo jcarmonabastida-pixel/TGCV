@@ -1,0 +1,9 @@
+test_control_uses_independent_files_and_restores_contents (test_protection.ProtectionTests.test_control_uses_independent_files_and_restores_contents) ... ok
+test_cross_mount_denial_requires_read_only_evidence (test_protection.ProtectionTests.test_cross_mount_denial_requires_read_only_evidence) ... ok
+test_diagnostics_record_each_errno_and_preserve_integrity (test_protection.ProtectionTests.test_diagnostics_record_each_errno_and_preserve_integrity) ... ok
+test_effective_profile_is_read_from_inner_argv (test_protection.ProtectionTests.test_effective_profile_is_read_from_inner_argv) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK
