@@ -1,6 +1,6 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 2026-12-08
 **Status:** Closure checks in progress
 **Branch:** strategy/transformational-value-learning
@@ -23,6 +23,10 @@ Central terminology blob ec0861bf9131f833bf7395a5c6e5f53b20cd6511; ES manuscript
 
 Reviewed paired manuscripts ES v0.12 blob baac194a7926dbc9fb4b9b23e11109abd7c1552a and EN v0.11 blob 9a30f7c35a3272b80825c18013b7d0b413c6e49b. Initial truncated retrieval resolved by targeted section retrieval. Matched section structure and paragraph-block counts, seven objectives, three canonical definitions, nine conceptual figures and captions, nine reflection questions, five exercise scenarios and seven activities, and five bibliography entries. Compared conceptual distinctions, assumptions, horizons, example quantities and scientific limitations across introduction and sections 5.1–5.9 and exercise. No substantive divergence identified; no manuscript edits. Figure source rendering, link resolution, independent exercise solution and original-source provenance remain separate checks.
 
-## 5–9. Remaining checks
+## 5. Internal links and bibliographic traceability — PASS
 
-Links, independent exercise resolution, twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
+Both manuscript blobs from step 4 unchanged. Per language: 28 link occurrences, 23 distinct destinations (8 glossary files, 10 SVG files, 5 bibliography anchors). All 46 distinct language-specific destinations fetched and resolved, including explicit anchor IDs in ES back matter blob b174f6057cafd8de99be68a4268ac2d812c6154e and EN 4e3d28a186fb9be629d0b054e1a91c141fbf5ca2. Body citations and final reference lists each contain 017, 018, 019, 007, 016 exactly once per language; same set in both frontmatters and central bibliography blob 3baf8e2bd7fc130f677f519a96ebb10b40cb63fc. Central metadata matches authors, years, titles and publications. Content registry blob 2da376ab5e3fd5234591ead9c490d94b5edc1c53 has matching reference set but stale drafting status and planned glossary coverage; reconcile at step 8, not a broken link. Internal resolution does not establish external original passage retrieval (step 1) or SVG rendering (step 7). No manuscript changes.
+
+## 6–9. Remaining checks
+
+Independent exercise resolution, twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
