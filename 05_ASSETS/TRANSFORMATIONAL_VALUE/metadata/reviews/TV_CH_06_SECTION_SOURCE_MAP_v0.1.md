@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.30
+**Version:** 0.31
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F CLOSED WITH SCOPED SOURCE COVERAGE; INTEGRATED REVIEW NEXT
 
@@ -195,3 +195,7 @@ Fresh retrieval from main: Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad; c
 ## Integrated review — terminology and bilingual consistency (2026-12-09)
 
 Fresh remote retrieval of terminology, content and reference registries and all 32 ES/EN glossary files for TV-TERM-028–043. All 32 definitions match registered wording by text inclusion; all 32 content/pair IDs match; all 32 registered paths resolve; all 32 reference lists resolve to registered IDs. First batch hit tool-call ceiling after 16 verified entries; remaining 16 verified in separate call. Semantic reading of all 16 registered pairs finds no material bilingual scope divergence. Preserve anticipated value vs mathematical expected value; realised value vs causal attribution; contribution vs attribution vs identification; unintended vs unanticipated; externality vs generic third-party effect; capture vs distribution; Pareto improvement vs equity. No new Core primitives or duplicate definitions required. Approval provenance: 028–031 recorded as inferred from continuation, 032–043 explicit; top-level review_status pending and publication draft retained, not equivalent to publication approval. Block A English value characterisation remains provisional; propose explicit confirmation of ES/EN pair before final integrated closure. Control 3 structural checks PASS, editorial confirmation pending; no glossary wording changes. Next bibliographic metadata review after confirmation. No Core or manuscript edits.
+
+## Integrated review — terminology closure (2026-12-09)
+
+Owner explicitly confirmed the bilingual didactic characterisation of value recorded in Block A, unchanged, and TV-TERM-028–031. This supersedes provisional English wording status and inferred approval provenance. Terminology registry updated solely for approval provenance, commit d5b44e8357b5a61ee2bc5ca2bfb81e4aad3a8f69. All 16 Chapter 6 glossary concepts now explicitly approved; 32/32 structural checks previously passed. Control 3/6 PASS. Publication status remains draft; no Core or manuscript edits. Next 1.13.8 bibliographic reconciliation.
