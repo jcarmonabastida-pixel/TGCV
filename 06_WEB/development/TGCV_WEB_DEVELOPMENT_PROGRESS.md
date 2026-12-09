@@ -83,7 +83,7 @@ Siguiente: especificar B (cuatro jobs sintéticos, Git local, cero API), sin eje
 
 ### Etapa B — preparación documental
 
-Arquitectura J01–J04, C01–C08, B01–B12 y plan B.1–B.4 persistidos por solicitud expresa de Dirección. Siguiente B.1: inspección de solo lectura de candidato 5a61d95825417d1c48f985c309ff8c8385086826, rama web/pt0-feedback-poc y solución LINUX-002; después ficha de adaptación Cloud y autorización propia. Sin implementación, ejecución, API ni push del circuito autorizados.
+Arquitectura J01–J04, C01–C08, B01–B12 y plan B.1–B.4 persistidos por solicitud expresa de Dirección. B.1: recuperación y revisión estática realizadas sobre candidato Linux `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f` y antecedente `5a61d95825417d1c48f985c309ff8c8385086826`; diez de once archivos históricos idénticos, test_jobs.py modificado. Dictamen APTO para preparar ficha. Diagrama J02 y requisitos de adaptación integrados en Plan Maestro; entregables E01–E07 en Work Packages. Git bundle y plantilla inactiva son propuestas pendientes de aprobación técnica. Siguiente: preparar ficha autorizable Cloud; no se han ejecutado pruebas ni modificado código. Sin implementación, ejecución, API ni push del circuito autorizados.
 
 ## 3. Consolidación y mantenimiento
 
