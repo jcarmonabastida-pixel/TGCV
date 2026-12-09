@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.21
+version: 0.22
 created: 2026-12-09
 updated: 2026-12-10
 authors: []
@@ -823,7 +823,7 @@ Antes del cambio se consideró un escenario favorable de ahorro de 40 000 € y 
 ### Guía de respuestas
 
 1. La información diagnóstica, la seguridad, la continuidad y los costes pueden ser valiosos para diferentes actores. El operador puede priorizar fiabilidad y costes; los trabajadores, seguridad y formación; los proveedores, actividad comercial; los usuarios, continuidad y calidad; la comunidad, consecuencias ambientales. Explicitar criterios y horizonte anual o de largo plazo. No es obligatorio agregar todo en una cifra.
-2. Los 40 000 € representan un escenario favorable de valor potencial, no un máximo universal; 25 000 €, ahorro anticipado; 18 000 €, diferencia observada de costes y componente de una valoración realizada, no ahorro causal demostrado. La disponibilidad de D puede aportar flexibilidad o preparación incluso sin uso, si se fundamenta su valoración.
+2. Los 40 000 € representan un escenario favorable de valor potencial, no un máximo universal; 25 000 €, ahorro esperado; 18 000 €, diferencia observada de costes y componente de una valoración realizada, no ahorro causal demostrado. La disponibilidad de D puede aportar flexibilidad o preparación incluso sin uso, si se fundamenta su valoración.
 3. ABCD es el conjunto estipulado; seleccionar D no equivale a realizarla. La alcanzabilidad de una configuración posterior depende de una trayectoria admisible; una trayectoria realizada puede producir imágenes e información, sin reparar la tubería. Un fallo de transmisión puede impedir el envío inmediato, pero no necesariamente la inspección ni el diagnóstico posterior si almacenamiento y procesamiento satisfacen los requisitos. Los indicadores no identifican por sí solos la modalidad ni la trayectoria realizada.
 4. Coste: −18 000 € (−18 %); cobertura: +25 puntos porcentuales; exposición: −50 horas (−41,7 %); interrupciones: −3 (−25 %). Bajo el contrafactual estipulado, 90 000 − 82 000 = 8 000 € de ahorro causal hipotético. Los 90 000 € no son un dato observado. Carga, precios y experiencia pueden contribuir; se requieren registros comparables, análisis de mecanismos y un diseño de evaluación que permita fundamentar el contrafactual.
 5. ABCD amplía; AC contrae; ACD reconfigura sin cambiar cardinalidad. Cada alternativa podría mejorar o empeorar la seguridad, cobertura, costes u otros criterios, o mantener su valoración. El bloqueo debe ser efectivo y D realmente accesible cuando corresponda. Son alternativas independientes, no etapas sucesivas.
@@ -844,8 +844,8 @@ Comprueba si puedes explicar, con tus propias palabras:
 - Las diferencias entre accesibilidad, realización, trayectoria y resultado.
 - La diferencia entre cambio observado y contribución causal.
 - Por qué una modificación estructural no garantiza más valor.
-- La diferencia entre mejora agregada, mejora de Pareto, distribución y equidad.
-- El alcance y los límites de las evidencias científicas de TGCV.
+- Cómo identificar compromisos entre objetivos, externalidades y efectos no intencionados o no anticipados, y distinguir apropiación, distribución, mejora agregada, mejora de Pareto y equidad.
+- Cómo distinguir fundamentos conceptuales, evidencias científicas acotadas y cuestiones abiertas de TGCV.
 - Una lectura integrada del caso que distinga oportunidad, realización y demostración.
 
 Esta autoevaluación es formativa, no una acreditación de competencias.
