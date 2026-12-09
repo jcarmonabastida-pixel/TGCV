@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.4
+**Version:** 0.5
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.2 DESIGN APPROVED — SECTION 6.3 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.3 DESIGN APPROVED — SECTION 6.4 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -91,3 +91,21 @@ Context can change valuation without changing accessibility; explicitly hold rep
 Approved illustration concepts (five): (1) same represented accessible set in two contexts, easy/difficult physical access, differing importance of remote inspection, conditional on unchanged accessibility; (2) stakeholder roles, final diagram must nest beneficiaries within affected parties, with evaluator overlap rather than three independent Venn sets; (3) fictional inspection durations current 10h, A 6h, B 4h; A saves 4h relative to current, takes 2h longer than B; (4) timeline acquisition/training, possible inspection improvements, possible avoided failures, no forecast or economic magnitudes; (5) integrative six-dimension contextual evaluation diagram. Final paired SVGs, captions, alt text and registration pending; review visual density and redundancy with §6.1.
 
 Sources: TV-REF-021,022,023,026,027,028 within scoped source map v0.34 limitations. Transfer TR06-02 stakeholder methods; 01/05 criteria and indicators; 04/11 prospective and intertemporal appraisal; 05/07 reference and baselines; 10 multicriteria weighting; 15/16 distribution. Explicit discounting refinement persisted in transfer register v0.6, commit dd3416dd1f2ed50b462fdd1bfdf4d27659c9c9af, exact remote reread PASS; no new unit. Learning outcome: contextualise a value assertion using six dimensions and identify missing information. Transition to §6.3 potential, anticipated and realised value. No manuscript or publication approval.
+
+## 2.3.3 — §6.3 Potential value, anticipated value and realised value / Valor potencial, valor esperado y valor realizado
+
+Owner explicitly approved the design and five illustration concepts on 2026-12-09. OA6.2. Use approved bilingual definitions TV-TERM-029–031 verbatim with glossary links; no Core definition changes.
+
+Approved internal sequence (ES / EN):
+1. Valor potencial / Potential value.
+2. Valor esperado / Anticipated value.
+3. Valor realizado / Realised value.
+4. Relaciones y diferencias entre las tres perspectivas / Relationships and distinctions between the three perspectives.
+5. El valor asociado a la disponibilidad de posibilidades / Value associated with the availability of possibilities.
+6. Incertidumbre, evidencias y revisión de las valoraciones / Uncertainty, evidence and revision of value assessments.
+
+Potential value is not the accessible transformation space or a universal upper bound. Anticipated value is prospective assessment, qualitative or quantitative, not necessarily mathematical expected value. Realised value requires criteria and evidence, not merely completed action or observed outcome, and does not establish causal attribution. Three analytical perspectives, not obligatory stages, nested sets or ordered scalars; unexpected benefits/adverse effects possible. Compare magnitudes only under comparable scope, criteria and horizon. Information and availability may themselves have realised value when supported by evidence. Distinguish current availability value from conditional future benefits of use; neither automatically positive nor necessarily additive; account for maintenance costs and avoid double counting. Option value is not synonymous with all availability value. Estimates may be revised as evidence changes; uncertainty need not decrease.
+
+Five approved illustration concepts: (1) information, assumptions and uncertainty inform prospective assessment, expressed qualitatively, by scenarios or quantitatively; not an algorithm. (2) parallel comparison of three value perspectives without mandatory sequence. (3) fictional pipe inspection annual cost reference EUR100,000, observed EUR82,000; favourable scenario saving EUR40,000, initial anticipated EUR25,000, observed comparative saving EUR18,000; not causal effect or comprehensive value measure. (4) available emergency response, use/non-use branches, distinguish possible current availability value from conditional use benefits; final diagram must not imply availability value exists only in non-use branch or contingency necessarily implies use. (5) fictional revised annual savings estimates EUR25k (range 10–40k), EUR22k (15–30k), EUR19k (16–23k), observed EUR18k; ranges illustrative not confidence intervals, narrowing not guaranteed. Final paired SVGs, captions, alt text and asset registration pending; review overlap with §§6.1–2 and visual density (13 concepts cumulatively). Examples: pipe inspection, emergency generator, alternative supply route, reserve production capacity.
+
+Sources: TV-REF-028 Green Book, 029 Australian benefits guidance, 030 Magenta Book, 025 Hanemann, 022 ISO 55000, within recorded scope/access limits. Existing transfer units TR06-03 availability/option methods and double counting, 04 scenarios/probability/expectation, 05 benefits management, 06/07 causal hypotheses and testing, 11 economic/intertemporal appraisal cover deferrals; no new unit or register revision needed. Learning outcome: distinguish possible, anticipated and actually obtained value; recognise possible value of availability and non-guaranteed benefits of transformation. Next §6.4. No manuscript or publication approval.
