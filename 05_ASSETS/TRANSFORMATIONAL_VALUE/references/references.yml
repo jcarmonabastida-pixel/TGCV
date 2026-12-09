@@ -353,17 +353,18 @@ references:
     title: "Benefits Management Policy guidance"
     url: "https://www.digital.gov.au/policy/benefits-management-policy/guidance"
     language: en
-    note: "Policy statements 4, 6 and 7; public investment scope. Source excerpts recorded in chapter 6 source map; full text not reviewed."
+    note: "Policy statements 4, 6 and 7; public investment scope. Source excerpts recorded in chapter 6 source map; full text not reviewed. Official guidance retrieved 2026-12-09; no explicit publication date displayed; cite n.d. / s. f."
 
   - id: TV-REF-030
     type: report
     authors:
       - HM Treasury
-    year: null
+      - Evaluation Task Force
+    year: 2026
     title: "The Magenta Book: Central Government Guidance on Evaluation"
     url: "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html"
     language: en
-    note: "Section 1.7.1; benefits management versus evaluation; UK public intervention scope. Source excerpts recorded in chapter 6 source map; full text not reviewed."
+    note: "Section 1.7.1; benefits management versus evaluation; UK public intervention scope. Source excerpts recorded in chapter 6 source map; full text not reviewed. Edition released 14 May 2026; HTML added 15 May 2026; official publication history https://www.gov.uk/government/publications/the-magenta-book."
 
   - id: TV-REF-031
     type: book
@@ -375,7 +376,7 @@ references:
     publication: "Chapman & Hall/CRC"
     url: "https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf"
     language: en
-    note: "Original book citation year 2020; consulted January 2024 online revision, sections 1.1–1.2. Edition metadata to be reconciled before final bibliography; publisher listing reports copyright 2023. Scoped excerpts only."
+    note: "Original book citation year 2020; consulted January 2024 online revision, sections 1.1–1.2. Author-recommended citation year 2020 confirmed at https://miguelhernan.org/whatifbook on 2026-12-09; January 2024 consulted revision retained separately. Scoped excerpts only."
 
   - id: TV-REF-032
     type: journal_article
@@ -413,7 +414,7 @@ references:
     title: "System of National Accounts 2008"
     url: "https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf"
     language: en
-    note: "Chapter 29, paragraph 29.42; scoped externalities passage recorded in source map v0.17. Title year differs from publication year; metadata pending independent final bibliography check."
+    note: "Chapter 29, paragraph 29.42; scoped externalities passage recorded in source map v0.17. Publication year 2009 confirmed by IMF https://doi.org/10.5089/9789211615227.071 and UN https://unstats.un.org/unsd/nationalaccount/timeline.asp on 2026-12-09."
 
   - id: TV-REF-035
     type: journal_article
