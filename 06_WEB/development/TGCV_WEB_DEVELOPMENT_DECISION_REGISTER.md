@@ -10,7 +10,7 @@
 | DEC-OP-PACKAGE-001 | **Paquete autorizado como unidad de trabajo**. Siete pasos: definir, autorizar, fijar fuentes/identidad, implementar y controlar, validar independientemente, revisar y aceptar, consolidar y verificar Git remoto. | Vigente; separar autorización de preparación, ejecución, commit, integración y publicación. | Continuidad por conversación, intervención comando a comando y ejecución automática implícita. |
 | DEC-DEV-PERSIST-001 (CD1-PERSIST-001) | Integración incremental de decisiones, procedimientos, resultados y límites en **todos los maestros afectados**, con commit y relectura remota. | Vigente. La consolidación final audita coherencia y cobertura, no sustituye mantenimiento durante la ejecución. | Aplazamiento documental a PT0.7 o almacenamiento exclusivo en el chat. |
 | DEC-WEB-VALIDATION-001 | Validación transversal reutilizable mediante GitHub Actions y **Run workflow**; parámetros y alcance según Plan Maestro; resultados técnicos y aceptación humana separados. | C03.4 y C03.5 acreditadas en su alcance. Cada ejecución nueva requiere la autorización que proceda. | CI-004 y PC04 descartados; contratos G01–G10 y activaciones históricas no reactivables. |
-| RA04–RA06 / DEC-FEEDBACK-ARCH-001 | Realimentación híbrida J01→J02→J03→J04 en Ubuntu 24.04; Codex CLI auxiliar aislado, integración determinista, revalidación y aceptación humana. **Bubblewrap de distribución + perfil AppArmor específico**, sin relajación global. | Etapa A LINUX-002: H.1 PASS sintético; H.2 custodia permanente verificada; H.3 documentación integrada; **H.4 pendiente**. Etapas B y C pendientes, sin aceptación automática. | Landlock heredado de LINUX-001 y ejecución auxiliar macOS como arquitectura objetivo. |
+| RA04–RA06 / DEC-FEEDBACK-ARCH-001 | Realimentación híbrida J01→J02→J03→J04 en Ubuntu 24.04; Codex CLI auxiliar aislado, integración determinista, revalidación y aceptación humana. **Bubblewrap de distribución + perfil AppArmor específico**, sin relajación global. | Etapa A LINUX-002: H.1 PASS sintético; H.2 custodia permanente verificada; H.3 documentación integrada; **H.4 cerrado APTO (2026-12-09)**. Etapas B y C pendientes, sin aceptación automática. | Landlock heredado de LINUX-001 y ejecución auxiliar macOS como arquitectura objetivo. |
 | DEC-EVIDENCE-001 | Tres clases independientes de evidencia: científica, desarrollo e infraestructura; trazabilidad, integridad, custodia, aceptación y publicación diferenciadas. | Vigente según Evidence Artifact Register y Anexo B.12 del Plan Maestro. | Inferencia de aceptación global por un PASS parcial o por mera custodia. |
 | DEC-SP4-INTEGRATED-001 | **Un único demostrador TGCV integrado**: Full Chain como motor de transformaciones y VALUE como recorrido de valoración. | Diseño conceptual aprobado, implementación funcional e integración pendientes; **Value Explorer no tiene código implementado**. | Dos aplicaciones independientes o derivación de requisitos desde el caso clínico. |
 | SP4-LR (etiqueta editorial, no nueva autorización) | Incorporar exploradores conceptuales complementarios de Learning en SP4, con autoridad editorial SP2. Decisión de Dirección registrada en [archivo histórico](archive/2026-12-09/README.md). | Alcance recuperado en Plan Maestro, Work Packages y criterios; catálogo individual y desglose pendientes de aprobación. Mantener 46 paquetes existentes. | Limita la descripción de SP4 a tres familias; no autoriza implementación. |
@@ -30,6 +30,10 @@ Dirección aprueba expresamente A07 y el cierre de CDI de los 14 maestros, sobre
 
 Dirección solicita persistir arquitectura, alternativas y solución propuesta. Se incorpora al Plan Maestro §2.1 la separación entre custodia científica, activos editoriales y distribución organizativa; publicación selectiva y fichas reutilizables ES/EN. Transferencia a organización GitHub recomendada, no ejecutada ni autorizada; dominio, alojamiento y permisos pendientes. No autoriza implementación ni publicación.
 
+### H.4 — aceptación formal LINUX-002
+
+Dirección aprueba expresamente H.4 el 2026-12-09 sobre base documental `b1d52cfbf01e061f5baff7a04d7d39804f75142d`, candidato `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f`, R04 18/18 PASS y custodia H.2, H.3 integrada. Dictamen APTO: etapa A cerrada exclusivamente en alcance sintético Linux, sin nuevas pruebas ni API. R02 permanece FAIL CONTROLADO; EXDEV explicación plausible no demostrada retrospectivamente. B y C requieren autorización propia; PT0 abierto y F1 no autorizada.
+
 ## 2. Arquitectura y evolución de las decisiones
 
 ```mermaid
@@ -41,7 +45,7 @@ flowchart TD
     F0 --> M["macOS + sandbox-exec\nantecedente DIAG; suspendido"]
     F0 --> LL["LINUX-001 · Landlock heredado\nBLOCKED; sustituido"]
     LL --> BW["LINUX-002 · Bubblewrap + AppArmor\nH.1 PASS sintético / H.2 custodia"]
-    BW --> H4{"H.4 cierre formal\npendiente"}
+    BW --> H4{"H.4 cierre formal\nAPTO"}
     H4 --> B["B · Cuatro jobs sintéticos\nrequiere autorización separada"]
     B --> C["C · Agente real y escritura remota\nrequiere nueva acreditación y autorización"]
     C --> A["Aceptación humana\nno automática"]
@@ -55,11 +59,11 @@ flowchart TD
 |---|---|---|
 | SP1 / navegador | [C03.4 run 48132749450](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48132749450) y [C03.5 run 48134895690](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48134895690): 330 pruebas funcionales PASS, 51 a11y PASS, cero fallos, 42 exclusiones justificadas. | Validación técnica acreditada en su alcance; no aprobación integral de producto, ni custodia científica. Los ZIP de C03.5 no se inspeccionaron en el registro previo. |
 | SP3 / ciencia | [Release C10-S Direct Zₜ](https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-confirmatory-evidence); 3.606 archivos y 1.800 identidades primarias documentadas. | Evidencia científica sintética acotada al expediente, sin extrapolación empírica/predictiva; no confundir PDF Tier A con el paquete confirmatorio. |
-| Infraestructura J02 | [LINUX-002 R04 run 48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 controles PASS; H.2 registra custodia privada íntegra. | Acredita el escenario sintético inspeccionado, no inferencia API, transferencia B, escritura remota ni autonomía C. **H.4 pendiente**. |
+| Infraestructura J02 | [LINUX-002 R04 run 48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 controles PASS; H.2 registra custodia privada íntegra. | Acredita el escenario sintético inspeccionado, no inferencia API, transferencia B, escritura remota ni autonomía C. **H.4 cerrado APTO (2026-12-09)**. |
 | Antecedentes macOS | DIAG-002 FAIL CONTROLADO por SIGABRT; DIAG-003 suspendido. | No reabrir autorización consumida ni reactivar candidato; custodia DIAG-003 pendiente de comprobar. |
 | PT0 / F1 | PT0 sigue abierto, PC04 cancelado y CI-004 descartado. | Ninguna evidencia aislada habilita Fase 1, publicación o cambios de main. |
 
-**Próxima decisión operativa:** cerrar formalmente H.4 sobre la evidencia LINUX-002 y documentar el dictamen; únicamente después, valorar ficha y autorización independientes para la etapa B, sin API. La etapa C permanece condicionada a controles reales de credenciales, inferencia, red, escritura remota, límites y P01–P08. El registro no concede por sí mismo ninguna de esas autorizaciones.
+**Próxima decisión operativa:** preparar ficha y autorización independientes para la etapa B, sin API. La etapa C permanece condicionada a controles reales de credenciales, inferencia, red, escritura remota, límites y P01–P08. El registro no concede por sí mismo ninguna de esas autorizaciones.
 
 ## 4. Contrato permanente de decisión y autorización
 
