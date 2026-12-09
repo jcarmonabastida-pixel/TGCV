@@ -716,24 +716,24 @@ El siguiente apartado aborda cómo orientar el análisis de transformaciones hac
 
 <a id="research-structural"></a>
 
-- TGCV. [Registro de cierre de la investigación computacional](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/03_EXPERIMENTS/EXT-1.1_Rust/execution/RUST-DYN-2_SCIENTIFIC_INTEGRATION_CLOSURE_v01.md).
+- TGCV. [Registro de cierre de la investigación computacional](../research-records-ch06.md#structural).
 
 <a id="research-trajectory"></a>
 
-- TGCV. [Registro de cierre del estudio de infraestructura financiera rural](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_C09_KGFS_D5A_CLOSURE_RECORD_001.md).
+- TGCV. [Registro de cierre del estudio de infraestructura financiera rural](../research-records-ch06.md#trajectory).
 
 <a id="research-qualifying"></a>
 
-- TGCV. [Control de evidencia sintética emparejada (primera serie)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E1_GATE_003.md).
+- TGCV. [Control de evidencia sintética emparejada (primera serie)](../research-records-ch06.md#qualifying).
 
 <a id="research-qualifying-2"></a>
 
-- TGCV. [Control de evidencia sintética emparejada (segunda serie)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E2_GATE_003.md).
+- TGCV. [Control de evidencia sintética emparejada (segunda serie)](../research-records-ch06.md#qualifying-2).
 
 <a id="research-synthetic"></a>
 
-- TGCV. [Resultados del experimento causal sintético confirmatorio](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md).
+- TGCV. [Resultados del experimento causal sintético confirmatorio](../research-records-ch06.md#synthetic).
 
 <a id="research-matrix"></a>
 
-- TGCV. [Matriz de evidencias y afirmaciones, versión 1.51](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md).
+- TGCV. [Matriz de evidencias y afirmaciones, versión 1.51](../research-records-ch06.md#matrix).
