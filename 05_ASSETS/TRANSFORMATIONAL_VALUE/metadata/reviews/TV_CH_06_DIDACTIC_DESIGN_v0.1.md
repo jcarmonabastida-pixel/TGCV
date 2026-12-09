@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTION 6.1 DESIGN APPROVED — SECTION 6.2 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.2 DESIGN APPROVED — SECTION 6.3 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -73,3 +73,21 @@ Use the previously approved bilingual didactic characterisation of value verbati
 Approved illustration concepts: six illustrative value perspectives; diagram of characteristics, available possibilities and outcomes/effects as objects of evaluation, with stakeholder, criteria, context and horizon framing, arrows analytical not causal or aggregative; fictional remote pipe inspection continuity illustration with operator (continuity/cost), workers (safety), users (service reliability), community (environmental risk). Benefits are hypotheses, not established results. Final paired SVGs, captions, alt text and asset registration remain pending; avoid unnecessary duplication with earlier figures. Introduce example before referring to it.
 
 Sources: TV-REF-021 ISO 56000:2025, 022 ISO 55000:2024, 023 OECD 2021, 024 Sen 1993, 025 Hanemann 1984, within scoped access and disciplinary limits in source map v0.34. Human capabilities are not equivalent to TGCV accessible transformations. Transfer units TR06-01,02,03,10,16 cover deferred operational methods; no new unit required. Learning outcome: explain why the same accessible possibility may be valued differently by actors without implying universal benefits or realised value. Parallel ES/EN design and drafting; no manuscript or publication approval. Next §6.2.
+
+## 2.3.2 — §6.2 Context, stakeholders, outcomes and time horizons / Contexto, partes interesadas, resultados y horizontes temporales
+
+Owner explicitly approved the section design, five illustration concepts and transfer refinement on 2026-12-09. Completes OA6.1. Six analytical prompts: object, perspective, context, criteria, comparison reference and time horizon; not a formal TGCV model or mandatory VALUE procedure.
+
+Approved internal sequence (ES / EN):
+1. El contexto de la valoración / The context of evaluation.
+2. Partes interesadas y perspectivas de valoración / Stakeholders and evaluation perspectives.
+3. Objetos de valoración, resultados y criterios / Objects of evaluation, outcomes and criteria.
+4. La situación de referencia / The reference situation.
+5. Horizontes temporales y evolución del valor / Time horizons and the evolution of value.
+6. Integración de las dimensiones de valoración / Integrating the dimensions of evaluation.
+
+Context can change valuation without changing accessibility; explicitly hold represented accessible set fixed. Reuse stakeholder glossary link, no repeated definition. Distinguish evaluator, beneficiary and affected party; beneficiary is a subset of affected parties in broad sense, evaluator may overlap; influence is not magnitude of effects. Distinguish object, outcome, effect, criterion and illustrative indicator (pipe inspection: equipment reliability, remote inspection, information obtained, possible service interruption reduction, safety/reliability/cost, interruption hours). Comparison depends on reference; descriptive difference is not causal attribution, nor global value improvement. Costs and possible benefits can occur at different times; needs and criteria may change.
+
+Approved illustration concepts (five): (1) same represented accessible set in two contexts, easy/difficult physical access, differing importance of remote inspection, conditional on unchanged accessibility; (2) stakeholder roles, final diagram must nest beneficiaries within affected parties, with evaluator overlap rather than three independent Venn sets; (3) fictional inspection durations current 10h, A 6h, B 4h; A saves 4h relative to current, takes 2h longer than B; (4) timeline acquisition/training, possible inspection improvements, possible avoided failures, no forecast or economic magnitudes; (5) integrative six-dimension contextual evaluation diagram. Final paired SVGs, captions, alt text and registration pending; review visual density and redundancy with §6.1.
+
+Sources: TV-REF-021,022,023,026,027,028 within scoped source map v0.34 limitations. Transfer TR06-02 stakeholder methods; 01/05 criteria and indicators; 04/11 prospective and intertemporal appraisal; 05/07 reference and baselines; 10 multicriteria weighting; 15/16 distribution. Explicit discounting refinement persisted in transfer register v0.6, commit dd3416dd1f2ed50b462fdd1bfdf4d27659c9c9af, exact remote reread PASS; no new unit. Learning outcome: contextualise a value assertion using six dimensions and identify missing information. Transition to §6.3 potential, anticipated and realised value. No manuscript or publication approval.
