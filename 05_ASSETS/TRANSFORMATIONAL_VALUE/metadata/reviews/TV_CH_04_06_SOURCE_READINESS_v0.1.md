@@ -1,12 +1,12 @@
 # Chapters 4–6 — TGCV Source Readiness and Claim-Boundary Map
 
 **Record ID:** TV-CH-04-06-SOURCE-READINESS-001  
-**Version:** 0.6  
+**Version:** 0.7  
 **Date:** 2026-12-09  
 **Editorial branch:** `strategy/transformational-value-learning`  
 **Scientific source of truth:** GitHub `main`  
 **Related planning record:** `TV_LEARNING_22_CHAPTER_SOURCE_CROSSWALK_v0.1.md`  
-**Status:** CHAPTER 4 CLOSED; CHAPTER 5 FINAL CLOSURE PENDING; CHAPTER 6 SOURCE PREPARATION PENDING
+**Status:** CHAPTER 4 CLOSED; CHAPTER 5 CLOSED; CHAPTER 6 SOURCE PREPARATION PENDING
 
 ## 1. Purpose and method
 
@@ -135,9 +135,9 @@ The current Evidence→Claim Matrix v1.51 classifies C09 as **PASS — BOUNDED E
 
 ### 4.4 Chapter 5 readiness and preparation
 
-**Status: APPROVED DESIGN IMPLEMENTED — FINAL CLOSURE PENDING.**
+**Status: APPROVED DESIGN IMPLEMENTED — CHAPTER CLOSED.**
 
-The [section source map](TV_CH_05_SECTION_SOURCE_MAP_v0.1.md) v0.13 and [didactic design](TV_CH_05_DIDACTIC_DESIGN_v0.1.md) v0.44 govern the nine sections, seven bilingual objectives, exercise and ten paired figures. Manuscripts ES v0.12 and EN v0.11 and twenty SVGs exist. [Verification record](TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md) v0.8 records checks 1–7. Five cited sources are recorded; Sterman remains deferred. Final reconciliation and closure remain pending.
+The [section source map](TV_CH_05_SECTION_SOURCE_MAP_v0.1.md) v0.14 and [didactic design](TV_CH_05_DIDACTIC_DESIGN_v0.1.md) v0.45 govern the nine sections, seven bilingual objectives, exercise and ten paired figures. Approved manuscripts ES v1.0 and EN v1.0 and twenty SVGs exist. [Verification record](TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md) v1.0 records checks 1–9. Five cited sources are recorded; Sterman remains deferred. Final reconciliation and editorial closure completed.
 
 The current matrix v1.51 distinguishes bounded empirical trajectory causality (C09), bounded synthetic causal value support (C10, V_CONT only), and open general trajectory sufficiency, causal identification, empirical value causality and predictive validity. C08 remains a hypothesis. The Core is unchanged. C09 does not imply C10.
 
@@ -145,7 +145,7 @@ The current matrix v1.51 distinguishes bounded empirical trajectory causality (C
 
 The three owner-approved bilingual glossary definitions are TV-TERM-025 (reachability), TV-TERM-026 (trajectory) and TV-TERM-027 (path dependence). Their canonical wording and first-use guidance are maintained in [terminology.yml](../terminology.yml). Reuse earlier terms where relevant rather than duplicate definitions. Preserve Spanish “bucle de realimentación”. Distinguish immediate accessibility, bounded potential reach, admissible sequences, actual transitions and partial observations. Explain path dependence through persistent mechanisms and reversibility relative to declared state variables and conditions. No new Core primitive.
 
-The next gate is final cross-document reconciliation and chapter closure. Publication remains unauthorised.
+The next editorial gate is Chapter 6 source preparation. Publication remains unauthorised.
 
 ## 5. Chapter 6 — Transformation and Value: The Necessary Distinctions
 
@@ -215,7 +215,7 @@ The chapter can be grounded in the current downstream boundary and the explicit 
 Closed; preserve reviewed manuscripts and separate publication gates.
 
 ### Chapter 5
-Complete final cross-document reconciliation and chapter closure. Future web integration must validate accessible figure enlargement under the Learning Master Architecture §5.3. No new scientific execution.
+Closed; preserve approved manuscripts. Future web integration must validate accessible figure enlargement under the Learning Master Architecture §5.3. No new scientific execution.
 
 ### Chapter 6
 Identify and review value literature (multi-stakeholder value, value theory/evaluation, public/social value and systems engineering as appropriate). Separate external concepts, editorial framing and governed TGCV evidence. Preserve contribution/attribution, outcomes, evaluation criteria and the bounded synthetic versus empirical distinction. Do not anticipate chapter design or approval.
@@ -234,4 +234,4 @@ This record does not:
 - alter the detailed table of contents or approve drafting;
 - change the Learning preview or publish/deploy the website.
 
-**Conclusion:** Chapter 4 is closed. Chapter 5 has a bounded conceptual, formal and scientific foundation and an approved didactic design; final cross-document reconciliation and closure remain pending. Chapter 6 requires dedicated literature and design work, respecting the bounded synthetic causal result and open general, empirical and predictive questions.
+**Conclusion:** Chapter 4 is closed. Chapter 5 has a bounded conceptual, formal and scientific foundation and an approved didactic design; editorial closure completed. Chapter 6 requires dedicated literature and design work, respecting the bounded synthetic causal result and open general, empirical and predictive questions.
