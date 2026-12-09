@@ -613,9 +613,17 @@ Una modificación de las transformaciones accesibles puede cambiar los estados p
 
 En la inspección de tuberías, incorporar una nueva modalidad puede ampliar las opciones sin modificar la modalidad finalmente elegida. También puede permitir una trayectoria antes inaccesible, si concurren las condiciones necesarias.
 
+![Cambios en accesibilidad y alcanzabilidad potencial](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg)
+
+*Figura 6.25. Cambios en accesibilidad y alcanzabilidad potencial.*
+
 ### La investigación de la relación causal entre accesibilidad y valor
 
 Como se explicó en [6.5](#65), observar conjuntamente un cambio estructural y un cambio evaluativo no basta para atribuir causalidad. Una hipótesis puede considerar vías a través de trayectorias y resultados, o a través de la propia disponibilidad de opciones. Otros factores pueden afectar tanto a las posibilidades como a las consecuencias, y el contexto evaluativo determina qué se considera relevante. Estas vías son hipótesis, no un modelo causal identificado.
+
+![La pregunta científica sobre accesibilidad y valor](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg)
+
+*Figura 6.26. La pregunta científica sobre accesibilidad y valor.*
 
 Para investigar una contribución causal es necesario especificar la modificación, la comparación de referencia, el resultado evaluado, las condiciones de identificación y el alcance de la inferencia. Una asociación causal identificada para un resultado no acredita capacidad predictiva general.
 
@@ -628,6 +636,10 @@ La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer un
 - **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Esto delimita una implicación positiva universal, no estima un efecto causal general.
 - **Causal sintética sobre valor:** un experimento confirmatorio con nueve condiciones y 1 800 asignaciones primarias aporta evidencia sobre una medida de valor definida experimentalmente, bajo un mecanismo estipulado y supuestos de identificación fijados. Tres condiciones presentaron dirección positiva, dos adversa y cuatro inconcluyente. Inconcluyente no significa efecto nulo ni equivalencia; estas frecuencias no describen sistemas reales en general.
 
+![Resultados de la investigación causal sintética](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg)
+
+*Figura 6.27. Resultados de la investigación causal sintética.*
+
 La investigación de TGCV ha obtenido evidencias empíricas acotadas de la contribución causal de cambios en la accesibilidad a trayectorias posteriores, así como evidencias causales sintéticas acotadas de su contribución a una medida de valor definida experimentalmente.
 
 Estos resultados no establecen una relación causal general entre accesibilidad y valor. Tampoco permiten concluir que una ampliación de las posibilidades del sistema produzca necesariamente más valor.
@@ -635,6 +647,10 @@ Estos resultados no establecen una relación causal general entre accesibilidad 
 ### Las cuestiones científicas que permanecen abiertas
 
 Queda por investigar la relación causal empírica entre accesibilidad y valor en otros contextos y con otras medidas, la capacidad predictiva respecto al valor y la generalización transversal de los resultados. La replicación independiente y la ampliación de dominios y medidas son necesarias para evaluar esos alcances. La evidencia predictiva relativa a la representación estructural no equivale a predicción del valor.
+
+![Evidencias obtenidas y cuestiones científicas abiertas](../../../assets/diagrams/TV-DIA-040/source/scientific-status.es.svg)
+
+*Figura 6.28. Evidencias obtenidas y cuestiones científicas abiertas.*
 
 El siguiente apartado aborda cómo orientar el análisis de transformaciones hacia la construcción de valor sin convertir estas hipótesis en garantías.
 
