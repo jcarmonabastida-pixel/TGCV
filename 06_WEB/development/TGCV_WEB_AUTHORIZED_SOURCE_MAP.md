@@ -95,6 +95,10 @@ GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos 
 
 Autoridad limitada al dominio de cada fuente; el Core no determina diseño visual.
 
+### Publicación y autoridad
+
+La distribución organizativa es una proyección selectiva, no fuente científica normativa. Las fichas ES/EN remiten a originales identificados por revisión y ruta; los enlaces de producción se resuelven a destinos públicos autorizados, sin dependencia obligatoria de la cuenta personal. Consultar [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
+
 ## 6. Fuentes por subproyecto
 
 ### SP1 — strategy/tgcv-web-master, ff23f832e
