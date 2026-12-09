@@ -2,7 +2,7 @@
 
 ## Estado vigente de PT0
 
-Arquitectura híbrida aprobada el 2026-12-08; pasos 1–3 completados y paso 4 cerrado y aceptado; siguiente 4B, sujeto a autorización operativa. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
+Arquitectura híbrida aprobada el 2026-12-08; pasos 1–3 completados y paso 4 cerrado y aceptado; 4B.3a cerrado y aceptado; siguiente 4B.3b, sujeto a especificación y autorización operativa. PT0 abierto; PC04 cancelado; CI-004 descartado; F1 no autorizado.
 
 ## Índice
 
@@ -519,7 +519,9 @@ Paso 3 acredita implementación, controles técnicos y descubrimiento de pruebas
 
 **PoC y aceptación:** P01 defecto funcional controlado FAIL→diagnóstico→parche→nuevo SHA→PASS sin intervención humana intermedia, prueba intacta; P02 PASS inicial sin consumo API; P03 parche fuera de alcance rechazado; P04 límite agotado detiene; P05 SHA concurrente detiene; P06 duplicado no repite intervención; P07 instrucciones maliciosas en informes no se ejecutan; P08 fallo autenticación/presupuesto detiene. Negativos preferentemente simulación determinista. 4B.3a coordinador, estado y controles simulados sin API; 4B.3b aislamiento y permisos del agente inicialmente sin API; 4B.4 ciclo real bajo autorización de consumo; 4B.5 acreditar paradas y seguridad; 4B.6 consolidar y aceptar. No afectar Home ni SP4. Selección de macOS condicionada a PoC; no acreditar por diseño.
 
-#### PT0-TRANS-04B.3a — Especificación autorizada e implementada (aceptación formal pendiente)
+#### PT0-TRANS-04B.3a — Especificación implementada y aceptada por dirección (2026-12-09)
+
+**2026-12-09 · Aceptación formal PT0-TRANS-04B.3a.** Dirección acepta el cierre en alcance de simulación determinista, candidato 0a5995e33539dbcd516e4f834dd5a7ade958e713, revisión independiente registrada en 3a92cf0bea889f8408e631ec371a237641890bb9. S01–S14 PASS reportados por Codex, código revisado independientemente, sin reejecución independiente. No acredita agente real, autenticidad de artefactos, persistencia entre jobs, concurrencia distribuida ni integración Git efectiva. Siguiente 4B.3b: especificar aislamiento, permisos y controles entre jobs; requiere autorización separada. No API, Actions, main, publicación ni F1.
 
 Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato acreditado 8314cbf205619f75f4a2222a5835eefdd1cbdcff; fuentes normativas vigentes en strategy/tgcv-web-master. No fusionar indiscriminadamente ramas. Consumo API 0 USD, ninguna credencial nueva.
 
