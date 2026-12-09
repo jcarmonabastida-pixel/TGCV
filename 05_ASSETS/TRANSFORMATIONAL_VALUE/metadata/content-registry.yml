@@ -199,7 +199,7 @@ content:
       - TV-REF-036
       - TV-REF-037
       - TV-REF-038
-    # v0.12 paired sections 6.1–6.8 and figures 6.1–6.28; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 next; final visual validation pending.
+    # v0.13 paired sections 6.1–6.9 and figures 6.1–6.30; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; owner review pending; final visual validation pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -1072,6 +1072,30 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-040/source/scientific-status.es.svg
       en: assets/diagrams/TV-DIA-040/source/scientific-status.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-041
+    content_type: diagram
+    title:
+      es: "Orientar las transformaciones hacia la construcción de valor"
+      en: "Guiding transformations towards value construction"
+    sources:
+      es: assets/diagrams/TV-DIA-041/source/guiding-value.es.svg
+      en: assets/diagrams/TV-DIA-041/source/guiding-value.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-042
+    content_type: diagram
+    title:
+      es: "Conocimientos y evidencias que TGCV requiere"
+      en: "Knowledge and evidence required by TGCV"
+    sources:
+      es: assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg
+      en: assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg
     status: draft
     related:
       - TV-CH-06
