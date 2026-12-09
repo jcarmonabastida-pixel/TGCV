@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.14
+version: 0.15
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -767,6 +767,66 @@ Chapter 7 will deepen the understanding of value construction; Chapter 8 will in
 ![Transition from Part I foundations to understanding value construction and developing VALUE](../../../assets/diagrams/TV-DIA-045/source/part-two-transition.en.svg)
 
 *Figure 6.33. From understanding transformations to value construction.*
+
+## Application exercise — From new possibilities to value construction
+
+**Indicative duration:** 45–60 minutes. Individual or group work. Fictional case; all data are educational, not research findings.
+
+An organisation manages pipe inspection in a water supply network. Initially three modalities are accessible: A, direct visual inspection; B, local instrument-based inspection; C, external specialist service. A generative modification adds D, remote inspection, preserving the previous modalities. A compatible calibrated device, image acquisition and storage, qualified staff, authorisations and necessary operational conditions are stipulated. Remote transmission depends on communications; local storage enables later processing, whose adequacy against requirements must be checked.
+
+Annual indicators have identical definitions, units and scope:
+
+| Indicator | Prior year | First year |
+|---|---:|---:|
+| Inspection cost | €100,000 | €82,000 |
+| Inspection coverage | 60% | 85% |
+| Personnel hazardous exposure (hours) | 120 | 70 |
+| Service interruptions | 12 | 9 |
+
+Before the change, a favourable saving scenario of €40,000 was considered and savings of €25,000 were anticipated. Workload, service prices and staff experience also changed during the first year. Workers recorded lower exposure but require new skills; external providers received fewer orders and users experienced fewer interruptions. Increased equipment energy consumption was anticipated; an unanticipated secondary use of images might emerge. Reduced leakage risk could benefit the community and environment, but has not been demonstrated.
+
+### Questions
+
+1. **Contextual value.** What could be valuable, and for whom? Identify objects of evaluation, needs, objectives, criteria and time horizons.
+2. **Perspectives on value.** Interpret savings of €40,000, €25,000 and €18,000. What value might availability of D have without its use?
+3. **Possibilities and trajectories.** Distinguish accessible modalities, selection, realised transformation, reachability, trajectory, information and subsequent intervention. What would a communications failure imply? What can the indicators tell us about the modality used?
+4. **Observation and causality.** Calculate descriptive changes in all four indicators. If first-year cost without the modification is hypothetically stipulated to be €90,000, what saving would be attributable under that assumption? What alternative explanations and evidence should be considered?
+5. **Structural changes.** Compare three independent alternatives relative to ABC: ABCD; AC, through effective blocking of B for safety reasons; ACD, replacing B with D. Classify each change and explain when evaluated value could increase, decrease or remain unchanged.
+6. **Distribution and consequences.** Identify trade-offs, possible externalities and unintended or unanticipated effects. In a separate exercise using comparable additive monetary units, values for operator, workers, providers and users respectively are X=(40,30,10,20) and Y=(100,−20,30,10). Compare totals, distribution and Pareto improvement. Is Y necessarily preferable or more equitable?
+7. **Scope of claims.** Classify: (a) adding accessible D while preserving ABC expands the set; (b) €18,000 savings were observed; (c) D caused all savings; (d) TGCV has bounded empirical causal evidence on accessibility and trajectories; (e) every expansion produces more value; (f) a distribution is fairer.
+8. **Synthesis.** Explain which possibilities changed, intended and observed outcomes, for whom and under which criteria, relevant additional consequences, justified conclusions and missing evidence.
+
+### Answer guide
+
+1. Diagnostic information, safety, continuity and costs may be valuable to different actors. The operator may prioritise reliability and costs; workers, safety and training; providers, commercial activity; users, continuity and quality; the community, environmental consequences. Specify criteria and annual or longer horizons. Aggregating everything into one number is not mandatory.
+2. €40,000 represents a favourable potential value scenario, not a universal maximum; €25,000, anticipated savings; €18,000, the observed cost difference and a component of realised evaluation, not demonstrated causal savings. Availability of D may provide flexibility or preparedness even without use, if its valuation is substantiated.
+3. ABCD is the stipulated set; selecting D is not equivalent to realising it. Reachability of a subsequent configuration depends on an admissible trajectory; a realised trajectory may produce images and information without repairing the pipe. Transmission failure may prevent immediate transfer but not necessarily inspection or subsequent diagnosis if storage and processing satisfy requirements. Indicators alone do not identify the realised modality or trajectory.
+4. Cost: −€18,000 (−18%); coverage: +25 percentage points; exposure: −50 hours (−41.7%); interruptions: −3 (−25%). Under the stipulated counterfactual, €90,000 − €82,000 = €8,000 hypothetical causal savings. €90,000 is not an observed datum. Workload, prices and experience may contribute; comparable records, mechanism analysis and an evaluation design supporting the counterfactual are needed.
+5. ABCD expands; AC contracts; ACD reconfigures without changing cardinality. Each alternative could improve or worsen safety, coverage, costs or other criteria, or leave evaluation unchanged. Blocking must be effective and D genuinely accessible where applicable. These are independent alternatives, not successive stages.
+6. Lower exposure and new skills requirements may coexist; reduced external demand affects providers. Energy consumption and possible leakage require assessment of third-party effects before classifying them as externalities. Secondary image use may be unanticipated without necessarily being adverse. X totals 100 and Y 120: +20 aggregate, but workers lose 50 and users 10, while the operator gains 60 and providers 20. This is not a Pareto improvement; neither preference nor equity follows from the total. These figures do not represent annual indicators.
+7. (a) conditional conceptual conclusion; (b) fictional descriptive result; (c) unsupported causal claim; (d) bounded scientific finding, see [6.8](#68-the-open-research-question-connecting-accessibility-and-value); (e) unsupported generalisation; (f) normative judgement requiring criteria.
+8. An adequate synthesis distinguishes the opportunity opened by D, its actual realisation and demonstration of consequences. It integrates stakeholder perspectives, criteria, potential and observed effects, uncertainty and evidence needs without treating structural change as a guarantee of value.
+
+Alternative reasoned qualitative answers are acceptable. The exercise imposes no single overall value judgement.
+
+### Self-assessment
+
+Check whether you can explain in your own words:
+
+- The contextual nature of value and stakeholder perspectives.
+- Differences between potential, anticipated and realised value.
+- Differences between accessibility, realisation, trajectory and outcome.
+- The difference between observed change and causal contribution.
+- Why structural modification does not guarantee more value.
+- Differences between aggregate improvement, Pareto improvement, distribution and equity.
+- The scope and limits of TGCV scientific evidence.
+- An integrated reading of the case distinguishing opportunity, realisation and demonstration.
+
+This self-assessment is formative, not a competency certification.
+
+**Closing question:** How can we guide system transformations towards value construction, considering their possibilities, stakeholder needs, consequences and available evidence?
+
+Chapter 7 will explore this question before VALUE is introduced in Chapter 8.
 
 ## References
 
