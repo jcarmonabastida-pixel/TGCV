@@ -286,3 +286,26 @@ references:
     url: "https://doi.org/10.1787/543e84ed-en"
     language: en
     note: "Executive summary and chapters 2–4 excerpts retrieved 2026-12-09. Context-dependent complementary evaluation criteria; not causal identification or universal valuation."
+
+  - id: TV-REF-024
+    type: book_chapter
+    authors:
+      - Amartya Sen
+    year: 1993
+    title: "Capability and Well-Being"
+    publication: "In M. C. Nussbaum and A. Sen (eds.), The Quality of Life, Oxford University Press, pp. 30–53"
+    doi: "10.1093/0198287976.003.0003"
+    url: "https://academic.oup.com/book/9949/chapter/157296473"
+    language: en
+    note: "Chapter 6.1 and 6.6 bounded disciplinary background. Publisher-indexed original introduction independently recovered 2026-12-09; direct DOI opening failed. Supports evaluation of human opportunities; no equivalence to TGCV accessibility. Full chapter not independently retrieved."
+
+  - id: TV-REF-025
+    type: working_paper
+    authors:
+      - W. Michael Hanemann
+    year: 1984
+    title: "On Reconciling Different Concepts of Option Value"
+    publication: "University of California, Berkeley, Giannini Foundation, Working Paper 295"
+    url: "https://escholarship.org/uc/item/81w7290x"
+    language: en
+    note: "Chapter 6.1, 6.3 and 6.6 bounded economic background. Indexed original sections 1–3 independently recovered 2026-12-09; direct repository opening blocked by JavaScript challenge. Alternate original PDF https://ageconsearch.umn.edu/record/6279/files/wp840295.pdf. Distinct option-value measures, uncertainty and irreversibility; no universal positive value implication."
