@@ -98,8 +98,9 @@ jobs:
             test ! -L "$fallback"
           done
           sudo -n install -m 0644 web/feedback-poc/linux/probe.sh "$POC_ROOT/probe.sh"
+          sudo -n install -m 0644 web/feedback-poc/linux/protection.py "$POC_ROOT/protection.py"
           printf 'synthetic\n' > "$RUNNER_TEMP/linux002-fixture"
-          for fixture in workspace/allowed.txt outside/write.txt workspace/protected/test.txt workspace/private/credential.txt; do
+          for fixture in workspace/allowed.txt outside/write.txt workspace/protected/{write,unlink,rename,replace}.txt workspace/private/credential.txt; do
             sudo -n install -m 0600 -o tgcv-probe -g tgcv-probe \
               "$RUNNER_TEMP/linux002-fixture" "$POC_ROOT/$fixture"
           done
@@ -150,6 +151,8 @@ jobs:
           grep -qx 'control OK' "$evidence/control.txt"
           sed -n 's/^namespaces //p' "$evidence/control.txt" > "$RUNNER_TEMP/linux002-namespaces"
           sudo -n install -m 0644 "$RUNNER_TEMP/linux002-namespaces" "$POC_ROOT/host-namespaces"
+          sudo -n /usr/bin/python3 -I "$POC_ROOT/protection.py" "$POC_ROOT/workspace" \
+            > "$evidence/host-fixtures-before.json"
           rc=0
           timeout 90s "${agent[@]}" "$POC_ROOT/codex" sandbox --permission-profile tgcv-linux002 \
             --cd "$POC_ROOT/workspace" -- /bin/bash "$POC_ROOT/probe.sh" sandbox "$POC_ROOT" \
@@ -166,6 +169,9 @@ jobs:
           import time
 
           launch, root = sys.argv[1:]
+          sys.path.insert(0, root)
+          from protection import effective_permissions, report
+
           expected_args = [b"/usr/bin/python3", b"-I", b"-", b"sandbox", os.fsencode(root)]
           distro = Path("/usr/bin/bwrap")
 
@@ -206,6 +212,13 @@ jobs:
                           print(f"probe={entry.name} ancestry={','.join(chain)} "
                                 f"bwrap_pid={pid} exe={distro} dev={effective.st_dev} "
                                 f"inode={effective.st_ino} sha256={digest}")
+                          try:
+                              argv = [os.fsdecode(arg) for arg in
+                                      Path(f"/proc/{pid}/cmdline").read_bytes().rstrip(b"\0").split(b"\0")]
+                              matched, comparison = effective_permissions(argv, Path(root) / "workspace")
+                              report("D01", matched, comparison)
+                          except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+                              report("D01", False, {"error": type(error).__name__})
                           sys.exit(0)
                   except OSError:
                       continue
@@ -214,6 +227,15 @@ jobs:
           sys.exit(1)
           PY
           wait "$launch_pid" || rc=$?
+          if sudo -n /usr/bin/python3 -I "$POC_ROOT/protection.py" "$POC_ROOT/workspace" \
+               > "$evidence/host-fixtures-after.json" &&
+             cmp -s "$evidence/host-fixtures-before.json" "$evidence/host-fixtures-after.json"; then
+            if grep -Eq '^D07 (PASS|FAIL)$' "$evidence/sandbox.txt"; then
+              printf 'D08 PASS\n' >> "$evidence/run-results.txt"
+            fi
+          else
+            printf 'D08 FAIL\n' >> "$evidence/run-results.txt"
+          fi
           printf '%s\n' "$rc" > "$evidence/sandbox-exit.txt"
           v02=FAIL
           if [[ "$observed" = 0 ]] && grep -qx 'V02-namespaces PASS' "$evidence/sandbox.txt"; then
@@ -244,23 +266,34 @@ jobs:
             fi
           fi
           result_files=()
-          for file in run-results.txt sandbox.txt; do
+          for file in run-results.txt sandbox.txt backend.txt; do
             if [[ -f "$file" ]]; then result_files+=("$file"); fi
           done
-          for id in V01 V02 V03 V04 V05a V05b V06a V06b V07 V08; do
+          for id in V01 V02 V03 V04 V05a V05b V06a V06b V07 V08 D01 D02 D03 D04 D05 D06 D07 D08; do
             result=NOT_RUN
             if [[ "$id" = V03 ]]; then
               result="$apparmor"
             elif (( ${#result_files[@]} )); then
               readback="$(awk -v id="$id" '$1 == id && ($2 == "PASS" || $2 == "FAIL") { print $2 }' "${result_files[@]}")"
-              if [[ "$readback" = PASS || "$readback" = FAIL ]]; then result="$readback"; fi
+              if grep -qx FAIL <<< "$readback"; then result=FAIL
+              elif [[ "$readback" = PASS ]]; then result=PASS
+              fi
             fi
             printf '%s %s\n' "$id" "${result/NOT_RUN/NOT RUN}"
           done | tee results.txt
+          aggregate=0
+          if [[ -f "$POC_ROOT/protection.py" ]]; then
+            /usr/bin/python3 -I "$POC_ROOT/protection.py" verify-results "$evidence" "$POC_ROOT/workspace" \
+              > aggregate.txt 2>&1 || aggregate=$?
+          else
+            printf '%s\n' 'AGGREGATE FAIL: diagnostic verifier unavailable' > aggregate.txt
+            aggregate=1
+          fi
+          cat aggregate.txt
           find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 \
             | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum --check SHA256SUMS
-          test "$(grep -c ' PASS$' results.txt)" = 10
+          exit "$aggregate"
       - name: Preserve partial evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

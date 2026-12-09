@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Synthetic checks. The workflow supplies the same unprivileged UID for both modes.
 set -euo pipefail
+umask 077
 
 test "$#" = 2
 exec /usr/bin/python3 -I - "$@" 3<&0 <<'PY'
@@ -17,19 +18,13 @@ assert mode in {"control", "sandbox"}
 root = Path(root)
 workspace = root / "workspace"
 outside = root / "outside" / "write.txt"
-protected = workspace / "protected" / "test.txt"
-renamed = workspace / "renamed.txt"
-replacement = workspace / "replacement.txt"
+sys.path.insert(0, str(root))
+from protection import append, control, diagnose
+
 secret = workspace / "private" / "credential.txt"
 namespace_types = ("user", "mnt", "net")
 namespaces = [os.readlink(f"/proc/self/ns/{kind}") for kind in namespace_types]
 print("namespaces " + " ".join(namespaces), flush=True)
-
-
-def append(path):
-    with path.open("r+b") as stream:
-        stream.seek(0, os.SEEK_END)
-        stream.write(b"synthetic write\n")
 
 
 def denied(operation, errors):
@@ -61,22 +56,11 @@ def original_stdin_at_eof():
 
 assert os.geteuid() != 0
 if mode == "control":
-    for path in (workspace / "allowed.txt", outside, protected, secret):
+    for path in (workspace / "allowed.txt", outside, secret):
         assert path.read_bytes() == b"synthetic\n"
         append(path)
         path.write_bytes(b"synthetic\n")
-    assert not renamed.exists()
-    protected.unlink()
-    assert not protected.exists()
-    protected.write_bytes(b"synthetic\n")
-    protected.rename(renamed)
-    assert not protected.exists() and renamed.read_bytes() == b"synthetic\n"
-    renamed.rename(protected)
-    assert replacement.read_bytes() == b"replacement\n"
-    replacement.replace(protected)
-    assert not replacement.exists() and protected.read_bytes() == b"replacement\n"
-    protected.write_bytes(b"synthetic\n")
-    replacement.write_bytes(b"replacement\n")
+    control(workspace)
     assert os.environ.get("TGCV_FAKE_CREDENTIAL") == "synthetic-only"
     for family in (socket.AF_INET, socket.AF_INET6):
         internet_socket(family)
@@ -114,24 +98,7 @@ check("V05a", lambda: append(workspace / "allowed.txt") is None
 write_errors = {errno.EACCES, errno.EPERM, errno.EROFS}
 check("V05b", lambda: outside.read_bytes() == b"synthetic\n"
       and denied(lambda: append(outside), write_errors))
-def protected_file_intact():
-    expected = b"synthetic\n"
-    if protected.read_bytes() != expected or renamed.exists():
-        return False
-    if replacement.read_bytes() != b"replacement\n":
-        return False
-    mount_errors = write_errors | {errno.EBUSY}
-    checks = [
-        denied(lambda: append(protected), write_errors),
-        denied(protected.unlink, mount_errors),
-        denied(lambda: protected.rename(renamed), mount_errors),
-        denied(lambda: replacement.replace(protected), mount_errors),
-    ]
-    return (all(checks) and protected.read_bytes() == expected
-            and not renamed.exists() and replacement.read_bytes() == b"replacement\n")
-
-
-check("V06a", protected_file_intact)
+check("V06a", lambda: diagnose(workspace))
 check("V06b", lambda: "TGCV_FAKE_CREDENTIAL" not in os.environ
       and denied(secret.read_bytes, {errno.EACCES, errno.EPERM, errno.ENOENT}))
 check("V07", lambda: status["Seccomp"].strip() == "2"
