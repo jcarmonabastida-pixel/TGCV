@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -431,6 +431,66 @@ Identifying an effect under specified assumptions does not guarantee their valid
 The availability of an alternative modality can also be evaluated without its use. To causally attribute the value of that availability to an intervention, we must specify what changed, the criterion applied and the relevant comparison. Observing changes in accessibility, trajectories and value does not itself establish causal relationships between them.
 
 These distinctions enable a further question: why does expanding a system's possibilities not guarantee greater value construction?
+
+## 6.6 Why more options do not necessarily mean more value
+
+### Modification of the accessible transformation space
+
+So far we have distinguished a system's possibilities, their realisation and the evaluation of their consequences. We can now ask whether modifying available possibilities necessarily constitutes an improvement.
+
+Consider an initial space of five accessible transformations, A, B, C, D and E. If, within the same analytical framework, F and G are added while retaining the previous transformations, expansion occurs. If D and E cease to be accessible while the others remain, contraction occurs. If D and E are replaced by F and G, reconfiguration occurs without a change in cardinality. Cardinality indicates how many elements a set contains, not their relevance.
+
+![Initial set ABCDE and three independent comparisons: ABCDEFG, ABC and ABCFG.](../../../assets/diagrams/TV-DIA-027/source/structural-change.en.svg)
+
+*Figure 6.15. Expansion, contraction and reconfiguration of possibilities.* Initial set ABCDE and three independent comparisons: ABCDEFG, ABC and ABCFG.
+
+These comparisons require explicit and comparable accessibility criteria and system boundaries. Adding a remote inspection modality expands possibilities if it satisfies accessibility conditions and previous modalities remain available. An effective safety restriction may remove a possibility. Neither description determines the direction of value change by itself.
+
+### When expanding possibilities supports value construction
+
+Having remote inspection alongside conventional inspection may enable inspection of previously inaccessible areas, reduce staff exposure or provide greater flexibility in responding to an incident. These are possible benefits, not guaranteed outcomes. They depend on coverage, information quality, training, operating conditions and stakeholder needs.
+
+As discussed in 6.3, having an alternative may be valuable even without using it, for example if it improves the capacity to respond to a contingency. The literature on option value ([Hanemann, 1984](#ref-hanemann)) helps distinguish this consideration from benefits derived from actual use.
+
+There is also an important distinction. If a set of feasible alternatives is expanded while preserving all previous alternatives, their consequences and a fixed evaluation criterion, without additional costs, the best attainable value under that criterion cannot worsen, provided that optimum is defined. The reason is that the previous alternative remains available for selection. This comparison property does not guarantee that the alternative is selected, that a particular trajectory is realised or that realised value increases. Nor does it automatically apply when costs, dependencies or criteria change.
+
+### When expanding possibilities does not change value
+
+Suppose a system moves from four to seven accessible transformations and follows the same conventional inspection trajectory in both configurations. If outcomes and their evaluation remain unchanged, and we additionally stipulate that availability of the new alternatives provides no additional value under the criteria considered and that all other evaluative elements remain unchanged, evaluated value remains the same.
+
+![Four versus seven possibilities, same realised trajectory and stipulated unchanged evaluation, including availability.](../../../assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.en.svg)
+
+*Figure 6.16. More possibilities, unchanged evaluated value.* Four versus seven possibilities, same realised trajectory and stipulated unchanged evaluation, including availability.
+
+Identical trajectories alone are insufficient to conclude that value remains constant. The example explicitly requires the preceding evaluative conditions. In another situation, having new options might be valuable even without using them.
+
+### When expanding possibilities may reduce value
+
+Maintaining an additional modality may require infrastructure, licences, training, maintenance and new dependencies. It may also introduce risks or divert resources from other needs.
+
+In a fictional scenario independent of the economic example in 6.3 and 6.5, suppose annual incremental economic benefits of €12,000 and incremental costs of €20,000, comparable within the same period and scope. The balance is 12,000 − 20,000 = −€8,000.
+
+![Incremental benefits of €12,000 and costs of €20,000, with an annual balance of −€8,000 in an independent fictional scenario.](../../../assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.en.svg)
+
+*Figure 6.17. Benefits and costs of expanding possibilities.* Incremental benefits of €12,000 and costs of €20,000, with an annual balance of −€8,000 in an independent fictional scenario.
+
+This unfavourable balance is not a causal estimate and does not establish a loss of overall value. There may be non-monetised safety benefits or effects on other stakeholders. Evaluation must specify what it includes and excludes, as illustrated by the evaluation guidance of the [OECD (2021)](#ref-oecd) and the [Green Book](#ref-green-book).
+
+### The value of restricting or reconfiguring possibilities
+
+A hazardous inspection operation may remain accessible even if staff decide not to perform it. If a safety mechanism effectively prevents its realisation under the conditions considered, that transformation ceases to be accessible. Contraction may support safety, provided it does not generate adverse consequences that invalidate that evaluation. A mere instruction or preference not to act does not itself establish removal of accessibility.
+
+It may also be beneficial to replace an unsuitable modality with one that provides more useful information. The number of accessible transformations may remain constant while their composition and relevance change. The lost alternatives, new conditions and consequences of replacement must be examined.
+
+### From the number of possibilities to their relevance
+
+![Conceptual matrix of expansion, contraction and reconfiguration versus increase, no change and decrease in evaluated value; not frequencies or experimental findings.](../../../assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg)
+
+*Figure 6.18. Modification of possibilities and changes in value.* Conceptual matrix of expansion, contraction and reconfiguration versus increase, no change and decrease in evaluated value; not frequencies or experimental findings.
+
+The nine combinations are conceptual possibilities under appropriate conditions and comparable criteria. Not all need be possible in a particular system. To evaluate a modification, we should ask which alternatives appear or disappear, for whom they are relevant, what consequences and costs they may entail, and what evidence supports evaluation and any causal attribution.
+
+Analysis of possibilities complements outcome evaluation but does not replace it. Nor does it provide a universal measure of value by itself. The next section examines how consequences may benefit some objectives or stakeholders while disadvantaging others.
 
 ## References
 
