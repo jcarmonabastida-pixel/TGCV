@@ -507,6 +507,35 @@ J01 transfiere evidencias, identidad y digest a J02; J03 verifica alcance, integ
 | C07 Concurrencia y deduplicación | Acreditar comportamiento distribuido |
 | C08 Registro y trazabilidad | Reutilizar y completar evidencias |
 
+#### Confinamiento efectivo de J02 — diseño objetivo de B
+
+```mermaid
+flowchart TD
+  subgraph R["J02 · Runner Ubuntu 24.04"]
+    P["Preparación confiable del runner<br/>Bubblewrap de distribución · perfil AppArmor específico<br/>Verificar identidad y configuración"]
+    subgraph S["Perímetro confinado · usuario sin privilegios"]
+      C["Corrección determinista · sin API"]
+      A["Permitido: leer evidencia autorizada<br/>escribir propuesta en salida acotada"]
+      D["Denegado: red, sudo, secretos<br/>y modificación de objetos protegidos"]
+      C --> A
+      C -. restricciones .-> D
+    end
+    V["Verificación externa y custodia temporal<br/>Manifiesto y propuesta para J03"]
+    P --> C
+    A --> V
+  end
+```
+
+La preparación privilegiada, descarga de dependencias y transferencia de artefactos quedan fuera del proceso corrector, en pasos confiables y acotados del runner. Mantener la restricción global AppArmor; no entregar credenciales al corrector. Verificar externamente identidad, integridad, alcance y protección antes de transferir a J03. La etapa A acredita la base tecnológica, no la integración efectiva de este perímetro en B; B04/B05 deben acreditarla.
+
+#### Requisitos de adaptación derivados de B.1
+
+- Separar SHA de control, base autorizada, base sintética efectiva y candidato corregido; distinguir run/attempt reales, ticket sintético, iteración, artifact ID y digest. No presentar enlaces sintéticos como runs reales.
+- J04 debe revalidar los objetos Git efectivamente producidos por J03, no solo reconstruir un commit equivalente. Git bundle verificado es la alternativa propuesta, pendiente de aprobación técnica; conservar límites de tamaño, esquema, procedencia e integridad.
+- Transferir estado y registro de intervención; comprobar rechazo de estados obsoletos y duplicados dentro del circuito sintético. No atribuir alcance remoto a bloqueos locales ni a compare-and-swap local.
+- Preservar S01–S14, controles negativos ZIP y pruebas del producto; adaptar B04/B05 a Linux y distinguir pruebas locales de acreditación hospedada. Reconciliar límites temporales y referencias de preservación sin debilitar controles.
+- Preparar plantilla inactiva fuera de .github/workflows como propuesta de implementación; preservar workflows históricos y exigir autorización independiente de activación. No API ni escritura remota del circuito.
+
 Criterios B01–B12 en Acceptance Criteria A.2; plan B.1–B.4 en Work Packages. La aprobación documental no autoriza implementación ni ejecución.
 
 ## 10. Gobernanza, agentes y autorizaciones
