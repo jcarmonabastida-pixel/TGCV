@@ -81,6 +81,17 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 
 El modelo definitivo utiliza Linux en los cuatro jobs. Se ha comprobado el aislamiento del agente auxiliar mediante pruebas sintéticas; todavía falta acreditar la coordinación entre jobs y, posteriormente, el uso real de API y la escritura remota restringida. Las condiciones técnicas y referencias se recogen en el anexo A.2 de este documento.
 
+#### Plan operativo de etapa B
+
+| Actuación | Alcance y salida |
+|---|---|
+| B.1 Recuperación y adaptación | Inspeccionar candidato histórico 5a61d95825417d1c48f985c309ff8c8385086826 y rama web/pt0-feedback-poc; recuperar componentes, adaptar Linux y preparar candidato Cloud tras autorización de implementación. Primera actuación: inspección de solo lectura. |
+| B.2 Validación previa y revisión independiente | Unitarias, regresión S01–S14, seguridad, YAML, permisos, contratos y disparadores; dictamen de aptitud para ejecución hospedada. |
+| B.3 Ejecución controlada | GitHub Actions, escenarios B01–B12, previa autorización expresa del candidato, disparadores, límites y alcance. |
+| B.4 Evidencias y aceptación | Revisar resultados, preservar evidencias, consolidar maestros y solicitar aceptación formal. |
+
+Aplicar arquitectura del Plan Maestro capítulo 9 y criterios B01–B12 de Acceptance Criteria A.2. Sin API, push del circuito ni cambios en main. Cada actuación técnica requiere autorización conforme a ficha; no reactivar macOS ni DIAG-003.
+
 ### PT0.7 — Consolidación y aceptación
 
 La consolidación integral de 14 documentos está cerrada y aceptada por Dirección (A07). Mantener actualización incremental y verificación remota. No iniciar F1 ni lanzar Initial Prompt antes del cierre PT0 y autorización F1. H.4 cerrado APTO; siguiente especificar B y obtener autorización expresa antes de ejecutar.
