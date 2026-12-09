@@ -1,10 +1,10 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.7
-**Date:** 2026-12-09
+**Version:** 0.8
+**Date:** 2026-12-10
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
-**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.34, commit b5f62efc477b602fad7ccee38742733dee5fd300
-**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.3.
+**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.35, commit 3a7cf98abe9c196b342a251580d9593a600fd52c
+**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.5.
 
 Owner instruction: collect and persist every concept, principle, method or other content deferred from Chapter 6 to Part II. Maintain this register as Chapter 6 preparation, drafting and review progress. No deferred item may disappear without a documented disposition. Preserve bilingual development and distinguish explicit deferrals from candidate operational elaborations inferred from source coverage. Proposed chapter destinations do not amend the approved architecture or establish a validated VALUE method.
 
@@ -60,3 +60,8 @@ Owner explicitly approved the §6.2 design and transfer refinement. Explicitly d
 
 ## Didactic design gate reconciliation — 2026-12-09
 Owner approved integrated design and documentary reconciliation. Current source map v0.34 (blob fdf06710373ba941746426a4d4e52ae167716b7b); historical v0.32 references in earlier review records retained as provenance. Chapter 6 design v0.20 reviewed through exercise and Part I synthesis: no additional independent transfer unit identified. All 17 units remain open; destination mapping provisional. Reconcile both manuscripts before Chapter 6 closure and authoritative VALUE sources before Part II design. No scope or destination changes.
+
+
+## Manuscript review reconciliation — 2026-12-10
+
+Reviewed explicit Part II deferrals in both v0.23 manuscripts against inventory and refinements. Intertemporal appraisal remains TR06-11; availability and double counting TR06-03; broader methodological transition covered by existing inventory. Retain all 17 units and existing provisional destinations; no independent new unit identified in explicit deferrals. Enrichments on criteria/indicators, causal designs, contingencies, trade-offs and hypothetical compensation fall within TR06-01/05/07/09/12/16. Scientific generalisation and prediction limits remain TR06-17. All units remain open; authoritative VALUE alignment and destination approval required before Part II design. No method validation or TOC amendment implied.
