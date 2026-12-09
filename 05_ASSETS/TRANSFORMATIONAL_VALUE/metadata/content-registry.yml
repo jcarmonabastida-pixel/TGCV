@@ -171,7 +171,10 @@ content:
       - TV-REF-023
       - TV-REF-024
       - TV-REF-025
-    # v0.2 paired introduction, eight objectives and section 6.1 with figures 6.1–6.2; review pending.
+      - TV-REF-026
+      - TV-REF-027
+      - TV-REF-028
+    # v0.4 paired introduction, objectives, sections 6.1–6.2 and figures 6.1–6.6; 6.1 editorially accepted, 6.2 review pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -732,6 +735,54 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg
       en: assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-015
+    content_type: diagram
+    title:
+      es: "Mismas posibilidades, diferentes contextos"
+      en: "Same possibilities, different contexts"
+    sources:
+      es: assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.es.svg
+      en: assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-016
+    content_type: diagram
+    title:
+      es: "Evaluadores, beneficiarios y partes afectadas"
+      en: "Evaluators, beneficiaries and affected parties"
+    sources:
+      es: assets/diagrams/TV-DIA-016/source/stakeholder-roles.es.svg
+      en: assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-017
+    content_type: diagram
+    title:
+      es: "La importancia de la referencia de comparación"
+      en: "The importance of the comparison reference"
+    sources:
+      es: assets/diagrams/TV-DIA-017/source/comparison-reference.es.svg
+      en: assets/diagrams/TV-DIA-017/source/comparison-reference.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-018
+    content_type: diagram
+    title:
+      es: "Costes y beneficios en diferentes horizontes temporales"
+      en: "Costs and benefits across time horizons"
+    sources:
+      es: assets/diagrams/TV-DIA-018/source/time-horizons.es.svg
+      en: assets/diagrams/TV-DIA-018/source/time-horizons.en.svg
     status: draft
     related:
       - TV-CH-06
