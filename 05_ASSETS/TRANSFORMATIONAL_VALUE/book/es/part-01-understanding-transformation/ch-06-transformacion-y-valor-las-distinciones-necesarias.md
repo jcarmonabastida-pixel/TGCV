@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -298,6 +298,61 @@ Al finalizar el periodo se observa un ahorro comparativo de 18.000 euros. Los ra
 *Figura 6.10. Revisión de las estimaciones de valor.* Estimaciones 25, 22 y 19 miles de euros, rangos 10–40, 15–30 y 16–23; observado 18. Rangos ilustrativos, no intervalos de confianza.
 
 Revisar una estimación no constituye por sí mismo un fracaso. Permite adaptar la valoración a las evidencias disponibles. Para comprender cómo se llega a los resultados que sustentan esa valoración, debemos distinguir las posibilidades accesibles, las trayectorias y las transformaciones efectivamente realizadas.
+
+## 6.4 Posibilidad no es acción; acción no es resultado
+
+### De las posibilidades accesibles a las transformaciones realizadas
+
+Como vimos en los [capítulos 3](ch-03-espacio-de-transformaciones-accesibles.md) y [4](ch-04-condiciones-relaciones-y-restricciones.md), una [transformación accesible](../../../glossary/es/transformacion-accesible.md) puede realizarse bajo determinadas condiciones del sistema. Esto no significa que vaya a realizarse.
+
+Supongamos que, en una configuración de referencia, un sistema dispone de seis transformaciones accesibles. Si se realiza una de ellas, las otras cinco no se han realizado en ese paso. No podemos concluir por ello que hayan dejado de ser accesibles: debemos examinar la configuración resultante y las condiciones pertinentes.
+
+En la inspección de tuberías, la disponibilidad de modalidades visual, instrumental local y remota no determina cuál se utilizará. Una organización puede seleccionar una modalidad atendiendo a sus objetivos y circunstancias. En otros sistemas, la realización de una transformación puede responder a mecanismos físicos o automáticos sin una decisión humana deliberada.
+
+Distinguir disponibilidad y realización permite identificar posibilidades no utilizadas, sin confundirlas con resultados obtenidos.
+
+### Alcanzabilidad y trayectorias
+
+El [capítulo 5](ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md) introdujo la [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) y las [trayectorias](../../../glossary/es/trayectoria.md). Una transformación accesible en una configuración puede dar lugar a otra configuración en la que cambien las posibilidades. Las secuencias admisibles permiten estudiar qué estados podrían alcanzarse y por qué caminos.
+
+Conviene distinguir cuatro preguntas: qué transformaciones son accesibles ahora, qué estados pueden alcanzarse bajo las condiciones consideradas, qué trayectorias permiten alcanzarlos y qué trayectoria se ha realizado efectivamente.
+
+La incorporación de una modalidad remota puede hacer accesible una secuencia antes indisponible para obtener información diagnóstica. Si se sigue utilizando la modalidad convencional, la trayectoria realizada puede permanecer igual aunque hayan cambiado las posibilidades o la alcanzabilidad. La figura 5.1 del capítulo anterior ilustra las secuencias admisibles; la figura 5.8 distingue las perspectivas sobre las trayectorias.
+
+No basta con conocer el conjunto de posibilidades iniciales para reconstruir una trayectoria realizada. Se necesitan registros de las transformaciones y estados pertinentes, con un grado de completitud adecuado al análisis.
+
+### De la acción a los resultados
+
+Realizar una transformación tampoco garantiza obtener el resultado que motivó su realización. En el ejemplo conductor, podemos distinguir:
+
+| Elemento | Ejemplo |
+|---|---|
+| Acción | Realizar una inspección remota. |
+| Producto inmediato | Imágenes y registros adquiridos. |
+| Resultado informacional | Información interpretable que satisface los requisitos diagnósticos, o información insuficiente. |
+| Consecuencia posterior posible | Una decisión de mantenimiento mejor fundamentada o la necesidad de repetir la inspección. |
+
+Estas distinciones son analíticas y dependen del alcance considerado; no constituyen una taxonomía universal. Las imágenes pueden presentar defectos de adquisición o no cubrir la zona necesaria. Incluso cuando la información es suficiente, la decisión posterior requiere interpretación, recursos y condiciones de actuación.
+
+Obtener información sobre una tubería modifica el estado informacional del sistema, pero no implica haber modificado su estado físico. Detectar indicios de deterioro no equivale a confirmar un defecto, y realizar una inspección no equivale a reparar la tubería.
+
+### De los resultados a su valoración
+
+Un resultado adquiere relevancia valorativa cuando se examina en relación con las necesidades, objetivos y criterios de las partes interesadas. Una información diagnóstica fiable puede reducir incertidumbre y ayudar a decidir si se requiere otra inspección. Su valor informacional puede evaluarse sin esperar a una intervención física.
+
+Sin embargo, una eventual reducción de fallos o interrupciones depende también de las decisiones posteriores, la ejecución del mantenimiento y otras condiciones. No debe atribuirse automáticamente a la inspección el valor de esas consecuencias.
+
+Los criterios de evaluación contextualizados de la [OCDE (2021)](#ref-oecd), la [guía australiana de gestión de beneficios](#ref-benefits-guidance) y el [Magenta Book](#ref-magenta-book) aportan perspectivas complementarias dentro de sus ámbitos de aplicación. Observar resultados, valorar sus consecuencias y establecer una contribución causal son cuestiones relacionadas, pero distintas.
+
+### Integración de las perspectivas estructural, dinámica y evaluativa
+
+La perspectiva estructural permite estudiar la configuración del sistema, sus condiciones y sus transformaciones accesibles. La perspectiva dinámica considera los estados alcanzables, las trayectorias posibles y las efectivamente realizadas. La perspectiva evaluativa considera la importancia de las características actuales, las posibilidades disponibles y los resultados o efectos para las partes interesadas.
+
+Estas perspectivas son formas complementarias de analizar el sistema, no nuevas entidades fundamentales de TGCV. Sus relaciones ayudan a formular preguntas sobre cómo una modificación de las posibilidades podría afectar a la evolución del sistema y a la construcción de valor. No establecen una cadena causal universal.
+
+En particular, la valoración no aparece únicamente al final de una trayectoria: una característica actual o la disponibilidad de una alternativa pueden tener valor por sí mismas, como vimos en 6.3.
+
+La distinción entre posibilidades, realización, resultados y valoración nos prepara para abordar una cuestión adicional: ¿qué evidencias necesitamos para determinar si una transformación ha contribuido a producir el valor observado?
 
 ## Referencias
 
