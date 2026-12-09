@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.17
+version: 0.18
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -505,6 +505,8 @@ Una operación de inspección peligrosa puede seguir siendo accesible aunque el 
 
 También puede ser conveniente sustituir una modalidad poco adecuada por otra que proporcione información más útil. El número de transformaciones accesibles puede mantenerse constante mientras cambia su composición y relevancia. Deben examinarse las alternativas perdidas, las nuevas condiciones y las consecuencias de la sustitución.
 
+La sustitución puede además eliminar una alternativa de respaldo que apenas se utilizaba. Por ejemplo, sustituir la inspección instrumental local por una modalidad remota puede mejorar la cobertura habitual, pero reducir la capacidad de respuesta ante una interrupción de comunicaciones si no existe otra alternativa adecuada. Por tanto, conviene examinar las posibilidades perdidas y las nuevas dependencias, no solo las incorporadas. La comparación debe considerar también situaciones de contingencia y el horizonte temporal pertinente.
+
 ### De la cantidad de posibilidades a su relevancia
 
 ![Matriz conceptual de expansión, contracción y reconfiguración frente a aumento, ausencia de cambio y disminución del valor evaluado; no representa frecuencias ni resultados experimentales.](../../../assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg)
@@ -528,6 +530,8 @@ La evaluación de alternativas con criterios explícitos se desarrolla en el [Gr
 ![Modificación de los compromisos entre objetivos](../../../assets/diagrams/TV-DIA-031/source/trade-offs.es.svg)
 
 *Figura 6.19. Modificación de los compromisos entre objetivos.*
+
+Para comprender un compromiso conviene comparar alternativas concretas. Si una modalidad proporciona mayor cobertura y menor coste que otra, no hay un compromiso entre esos dos criterios en esa comparación. Si proporciona mayor cobertura a mayor coste, sí existe un compromiso entre ambos para esas alternativas, pero no necesariamente para todas las posibilidades del sistema. Una modificación generativa podría hacer accesible una tercera modalidad que reduzca ese compromiso. La comparación no permite ignorar requisitos obligatorios ni otros criterios relevantes.
 
 ### Externalidades y consecuencias sobre terceros
 
@@ -557,9 +561,9 @@ La evaluación de efectos previstos e imprevistos también se aborda en la [OCDE
 
 ### Creación, apropiación y distribución del valor
 
-**Definición — [apropiacion de valor](../../../glossary/es/apropiacion-de-valor.md).** Obtención o retención por parte de un actor de beneficios derivados del valor generado mediante las actividades, relaciones o transformaciones de un sistema.
+**Definición — [apropiación de valor](../../../glossary/es/apropiacion-de-valor.md).** Obtención o retención por parte de un actor de beneficios derivados del valor generado mediante las actividades, relaciones o transformaciones de un sistema.
 
-**Definición — [distribucion del valor](../../../glossary/es/distribucion-del-valor.md).** Forma en que los beneficios, costes y demás consecuencias relevantes para la valoración de un sistema, sus actividades o sus transformaciones se distribuyen entre las partes interesadas, dentro de un contexto y horizonte temporal determinados.
+**Definición — [distribución del valor](../../../glossary/es/distribucion-del-valor.md).** Forma en que los beneficios, costes y demás consecuencias relevantes para la valoración de un sistema, sus actividades o sus transformaciones se distribuyen entre las partes interesadas, dentro de un contexto y horizonte temporal determinados.
 
 Contribuir a construir valor no garantiza apropiarse de una parte proporcional. Consideremos consecuencias monetarias ficticias, comparables y aditivas, respecto a una referencia común, sin doble contabilización:
 
@@ -571,7 +575,7 @@ Contribuir a construir valor no garantiza apropiarse de una parte proporcional. 
 | Usuarios | 20 | 10 |
 | Total | 100 | 120 |
 
-B mejora el agregado, pero empeora la situación de los trabajadores respecto a A. No se deduce que B sea preferible. La distribución comprende también riesgos y consecuencias no monetarias que no tienen por qué ser aditivas o transferibles.
+B mejora el agregado, pero empeora la situación de los trabajadores y los usuarios respecto a A. No se deduce que B sea preferible. La distribución comprende también riesgos y consecuencias no monetarias que no tienen por qué ser aditivas o transferibles.
 
 La distinción entre creación y apropiación tiene un antecedente económico en [Brandenburger y Stuart (1996)](#ref-brandenburger-stuart); aquí se utiliza con un alcance analítico más amplio.
 
@@ -592,6 +596,8 @@ La distinción entre mejora de Pareto y compensación hipotética se desarrolla 
 ![Mejora agregada y mejora de Pareto](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg)
 
 *Figura 6.23. Mejora agregada y mejora de Pareto.*
+
+La compensación hipotética permite explorar una redistribución, pero no elimina las pérdidas mientras no se realice. Además, determinadas consecuencias, como una exposición a riesgos de salud, no son necesariamente compensables mediante dinero. Incluso cuando una transferencia es factible, su aceptación y su adecuación normativa requieren un análisis propio.
 
 ### Equidad en la construcción y distribución del valor
 
