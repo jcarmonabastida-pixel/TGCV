@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.6
+**Version:** 0.7
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A AND B CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK C NEXT
 
@@ -65,3 +65,9 @@ Editorial adaptation, not canonical Core definition. Distinguish evaluator, bene
 TV-REF-026 and TV-REF-027 registered (212f613c1264320cd4649fc79f64bcb33976b04e). TV-TERM-028 registered (8ef18f174a97b9865dc0c083f2ee0b83fdd9ea2f); ES and EN glossary entries created (d64ea5a0136463482752eb1dcf8a9a695a5d8b18, 778e3fed5af952a6af14f232f3a7404b95fa7488). All exact remote rereads previously passed. Owner approval inferred from continuation, as recorded in terminology. Content registry reconciled in this step. Earlier pending statements in block B are historical and superseded by this disposition.
 
 Chapter 6.1–6.2: distinguish evaluator, beneficiary and affected party; influence does not measure effects. Six analytical prompts: object, perspective, context, criteria, comparison reference and time horizon. Economic, operational, human, social, environmental and strategic perspectives are illustrative, not canonical or exhaustive. Value can change without a change in accessible transformation space; accessibility changes do not guarantee value changes. Methods reserved for Part II. Block B closed for preparation, with previously recorded source access limitations. Next block C: potential, expected and realised value; distinguish present value of availability from conditional future benefits; avoid double counting. No manuscript or Core changes.
+
+## Block C — Appraisal and evaluation (2026-12-09)
+
+HM Treasury and Government Finance Function, The Green Book (2026), updated 28 October 2026, ISBN 978-1-918417-12-8. Official HTML https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026 and official indexed PDF https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf. Retrieved original excerpts §2.9–2.10, chapter 5, §6.67–6.68, chapter 10. Supports ex ante appraisal under uncertainty, alternatives, central estimates/ranges versus probability-weighted expected values, and ex post evaluation. Scope UK public interventions; not a universal TGCV valuation method. Candidate reference pending registration. Benefits management literature remains to be examined.
+
+Proposed distinctions (pending editorial approval): potential value = value that could be obtained under specified conditions; anticipated value (valor esperado) = prospective assessment based on available evidence, assumptions and uncertainty, not necessarily mathematical expectation; realised value = assessment of value actually obtained within specified scope and horizon using relevant criteria and evidence. These are analytical perspectives, not necessarily sequential stages or ordered scalar quantities. Present value of availability can be evaluated independently of future conditional use; avoid double counting. Realised value assessment is distinct from causal attribution. No new Core definition or manuscript changes.
