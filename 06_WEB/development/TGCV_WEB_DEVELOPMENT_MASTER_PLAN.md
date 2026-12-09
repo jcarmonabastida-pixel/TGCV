@@ -91,19 +91,7 @@ Definir y aprobar las licencias de investigación, contenidos didácticos y soft
 
 El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio GitHub, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. No crear un quinto subproyecto web.
 
-```text
-TRANSFORMATIONAL VALUE — strategy/transformational-value-learning
-  Redacción, revisión, traducción y aprobación (fuente canónica)
-                          |
-             Capítulos y recursos aprobados
-                          |
-       Sincronización editorial reproducible
-       Referencia Git · Adaptación técnica · Validación
-                          |
-WEB TGCV — strategy/tgcv-web-master (un único Astro)
-  SP1 Web y páginas principales | SP2 Integración editorial
-  SP3 Evidencias científicas    | SP4 Experiencias interactivas
-```
+![Integración editorial de TRANSFORMATIONAL VALUE](figures/integracion-editorial.svg)
 
 
 | Responsabilidad | Proyecto Libro | Proyecto Web |
@@ -178,20 +166,7 @@ La matriz vigente, consultada mediante su puntero canónico en main, es el punto
 
 ### 5.2 Almacenamiento y trazabilidad
 
-```text
-GitHub                    Local                    Actions
-Core y gobernanza         Datos originales         Artefactos
-Manuscritos               Resultados y logs        Ejecuciones
-Matriz y código           Artefactos históricos    Retención limitada
-      +------------------------+------------------------+
-                  Registro de fuentes y trazabilidad
-             Identidad · Procedencia · Integridad · Autorización
-                                |
-                    Codex Cloud — acceso controlado por paquete
-                     +-------------------------+
-              Starlight                       Astro
-              Expedientes científicos         Experiencias interactivas
-```
+![Fuentes y trazabilidad de evidencias](figures/fuentes-evidencias.svg)
 
 GitHub es autoridad para Core, gobernanza, manuscritos, decisiones, matriz, código y protocolos, pero no almacén obligatorio de todos los datos. Los experimentos anteriores a Actions conservan datos originales, resultados, registros, artefactos y paquetes de reproducción en almacenamiento local. Actions constituye una tercera modalidad, sujeta a retención y preservación. Los artefactos locales tienen igual valor probatorio cuando se acreditan procedencia, identidad e integridad. Mantener registro de trazabilidad y manifiestos en GitHub sin subir masivamente datos originales. Aplicar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, distinguir almacenamiento original y disponibilidad pública: reutilizar enlaces públicos verificados y versionados o publicar únicamente copias seleccionadas, verificadas y expresamente autorizadas en GitHub o repositorios científicos adecuados, preferidos para datasets voluminosos y paquetes grandes. Preservar originales, registrar correspondencia, integridad, permisos y comprobación de enlaces; declarar limitaciones de acceso para material restringido y no exponer rutas locales. La autorización de subida pública es independiente de la autorización de despliegue web. Aplicar durante SP3, no anticipar ejecución en CD1.
 
@@ -224,6 +199,8 @@ SP4 permite experimentar con los conceptos de TGCV en tres contextos complementa
 | Demostrador Integrado TGCV | Experimenta | Recorrer la cadena TGCV mediante las fases del marco VALUE |
 | Exploradores conceptuales | Aprende / Learning | Comprender y explorar los conceptos del libro TRANSFORMATIONAL VALUE |
 
+![Tres experiencias interactivas de SP4](figures/sp4-experiencias.svg)
+
 Las tres líneas comparten la plataforma Astro, el sistema de diseño, la experiencia bilingüe y los criterios de accesibilidad y calidad. No son productos independientes.
 
 ### 6.1 Playground de Home
@@ -240,24 +217,7 @@ Construir un único demostrador con un flujo integrado que realice la cadena com
 
 #### Arquitectura conceptual
 
-```text
-                  Demostrador integrado TGCV
-              Interfaz única y experiencia guiada
-               Recorrido por las fases de VALUE
-                             |
-          +------------------+------------------+
-          |                                     |
-     TGCV Full Chain                       Marco VALUE
-     Sistema modelado                      Contexto y propósito
-     Transformaciones accesibles           Criterios de valor
-     Exploración y selección               Evaluación de alternativas
-       de trayectorias                     Apoyo a decisiones
-     Cadena de transformación              Interacciones según fases
-          |                                     |
-          +------------------+------------------+
-                  Estado compartido y trazabilidad
-          Transformaciones · Alternativas · Decisiones · Valor
-```
+![Arquitectura conceptual del Demostrador Integrado TGCV](figures/demostrador-integrado.svg)
 
 Arquitectura conceptual, no especificación técnica definitiva ni representación exacta de las fases VALUE. Las fases organizan el recorrido y las capacidades del motor TGCV están disponibles cuando corresponde utilizarlas. El usuario no debe percibir un tránsito entre Full Chain y Value Explorer: recorre una sola experiencia de transformación y construcción de valor.
 
