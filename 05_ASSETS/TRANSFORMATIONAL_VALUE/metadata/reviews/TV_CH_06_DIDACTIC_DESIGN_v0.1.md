@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.20
+**Version:** 0.21
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 CLOSED — STEP 2.6 CLOSED — STEP 2.7 NEXT
+**Status:** INTEGRATED DIDACTIC DESIGN APPROVED — STEPS 2.1–2.7 CLOSED — BILINGUAL DRAFTING AUTHORISED
 
 ## 2.1 Purpose and learning objectives
 
@@ -604,3 +604,26 @@ Part II will address how these considerations can be integrated to guide transfo
 Editorial order: Chapter 6 §§6.1–6.9, §6.10 synthesis and transition, application exercise, answer guide and self-assessment, chapter references; independent Part I synthesis (six-chapter recap, compact reasoning, reflection questions, open questions/resources, closing); Part II Chapter 7 Understanding Value Construction, Chapter 8 Introducing VALUE, Chapters 9–17 framework development. No duplicate chapter synthesis section. No new figures, definitions or interactive resources; 33 figures/66 SVGs, three explorers and 17 transfer units unchanged.
 
 Step 2.6 CLOSED. Next 2.7 integrated verification and explicit overall design approval before bilingual drafting. No manuscript, Core, web implementation or publication changes authorised.
+
+
+## 2.7 — Integrated design verification and approval
+
+Owner explicitly approved the integrated Chapter 6 and Part I closing design, documentary reconciliation and subsequent bilingual drafting on 2026-12-09. Verdict: fit for drafting, with production-stage controls retained. Review baseline: design v0.20 blob 7e9136cdaf7e248f7e81f0f12be31f61e14b64d6; source map v0.34 fdf06710373ba941746426a4d4e52ae167716b7b; readiness v0.8 8f521d890ab1fabfeaa5423bae05f29a541574c9; master v2.3 4819a4da66e1a7b5ab09459f90972d0814c9c9b9; TOC v1.4 d91188a581bfc40c689e6d27bcbad7300a0decca; terminology 20a3f9f3757f8d29a70e4bc8c61e5d3c592e4bf4; bibliography db06a8f24ffcb89d3cb36d347e9c8492eb789f0e; content registry 65ce6ab7fee11c27ea3de7e26c83a5316187d76d. Fresh main Core cf3f88110928b1fc41191bdab2248c4eeded80ad, pointer 116f889c3f10ad603a3e54350af3ac826d421b61, matrix v1.51 a81b1486378f55b83731665808d87ea9aef7b465 match source baseline.
+
+| Control | Disposition |
+|---|---|
+| V01 source identity | PASS |
+| V02 conceptual/scientific coherence | PASS; C08 hypothesis, C09 bounded empirical trajectory causal support, C10 bounded synthetic value causal support; no universal causal/predictive claim |
+| V03 learning coverage | PASS; 8 objectives, 10 sections, 8 exercise blocks and self-assessment criteria |
+| V04 sources/terminology | PASS documentary; reuse preparation verification of 16 approved concepts/32 glossary entries and four bibliography incidents; 38 general registered references; scoped source access limits retained |
+| V05 guiding example | PASS design; 100k/82k observed costs, 90k hypothetical same-period counterfactual, 18k observed/8k conditional causal saving; separate scenarios |
+| V06 graphics | PASS planning; 49 concepts, 33 new figures, 9 integrated, 3 reused, 4 text/table, 66 planned paired SVGs, 3 complementary explorers |
+| V07 exercise/synthesis/reflection | PASS design; 12 reflection questions, independent Part I synthesis, Ch7 before Ch8 |
+| V08 transfer custody | PASS after reconciliation: transfer register v0.7 commit 6b2ba35aa17ea126c0072132ec84cf2551fe0b7b, exact reread PASS; current map v0.34; 17 open units, provisional destinations |
+| V09 editorial/registry readiness | PASS for drafting with production obligations below; no existing TV-CH-06 entry, no final asset IDs or manuscript validation yet |
+
+### Production obligations and authorised next action
+
+Begin paired native ES/EN drafting in editorial branch, starting §6.1 and reviewing paired sections with owner before advancing. Establish Chapter 6 manuscript paths and TV-CH-06 registry entry, with draft status and accurate references/glossary links. Determine and register independent Part I synthesis location in both languages; avoid duplicating §6.10 and harmonise both approved transition passages. Translate and review twelve reflection questions in parallel. Maintain source/claim boundaries and canonical definitions, linked glossary and final chapter references, no public internal research acronyms. Introduce examples before references to them. Recheck primary scientific records before research figures and current evidence matrix before final closure. Produce 33 ES/EN SVG pairs with unique registered asset IDs, inspect reused assets, validate XML, visual readability, coordinates, numerical accuracy, captions, alt text and bilingual equivalence. Maintain 17 transfer units and reconcile against both manuscripts before chapter closure; authoritative VALUE alignment before Part II design. Candidate two-system example remains unapproved for insertion; seek editorial decision if used. Three explorers remain future Learning implementation, not required for book. No changes to closed chapters without review; no Core, main, web implementation or publication authorisation.
+
+Verification is documentary/design scope, not exhaustive literature review, independent experimental replication, completed manuscript or asset validation. Historical pending statements superseded by later explicit approvals. Step 2.7 and integrated design phase CLOSED. Drafting authorised, not manuscript acceptance or publication.
