@@ -609,7 +609,7 @@ La coherencia conceptual permite formular una pregunta científica: ¿en qué co
 
 ### La relación entre accesibilidad, alcanzabilidad y trayectorias
 
-Una modificación de las transformaciones accesibles puede cambiar los estados potencialmente alcanzables, pero no necesariamente las trayectorias realizadas. En un estudio computacional de TGCV, de 438 203 pares adyacentes con cambios de accesibilidad, 278 282 presentaron cambios en la alcanzabilidad potencial a un paso (63,5 %) y 159 921 no (36,5 %). Son proporciones descriptivas de los pares analizados, no probabilidades generales ni estimaciones causales de trayectorias realizadas.
+Una modificación de las transformaciones accesibles puede cambiar los estados potencialmente alcanzables, pero no necesariamente las trayectorias realizadas. En un estudio computacional de TGCV, de 438 203 pares adyacentes con cambios de accesibilidad, 278 282 presentaron cambios en la alcanzabilidad potencial a un paso (63,5 %) y 159 921 no (36,5 %). Son proporciones descriptivas de los pares analizados, no probabilidades generales ni estimaciones causales de trayectorias realizadas ([registro de investigación](#research-structural)).
 
 La figura 6.25 resume los resultados del estudio computacional anterior. No representa el caso didáctico de inspección de tuberías.
 
@@ -621,7 +621,7 @@ Volviendo al ejemplo didáctico, en la inspección de tuberías, incorporar una 
 
 ### La investigación de la relación causal entre accesibilidad y valor
 
-Como se explicó en [6.5](#65), observar conjuntamente un cambio estructural y un cambio evaluativo no basta para atribuir causalidad. Una hipótesis puede considerar vías a través de trayectorias y resultados, o a través de la propia disponibilidad de opciones. Otros factores pueden afectar tanto a las posibilidades como a las consecuencias, y el contexto evaluativo determina qué se considera relevante. Estas vías son hipótesis, no un modelo causal identificado.
+Como se explicó en el apartado 6.5, observar conjuntamente un cambio estructural y un cambio evaluativo no basta para atribuir causalidad. Una hipótesis puede considerar vías a través de trayectorias y resultados, o a través de la propia disponibilidad de opciones. Otros factores pueden afectar tanto a las posibilidades como a las consecuencias, y el contexto evaluativo determina qué se considera relevante. Estas vías son hipótesis, no un modelo causal identificado.
 
 ![La pregunta científica sobre accesibilidad y valor](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg)
 
@@ -634,9 +634,9 @@ Para investigar una contribución causal es necesario especificar la modificaci�
 La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer una escala lineal de madurez:
 
 - **Estructural computacional:** cambios observados en la accesibilidad y la alcanzabilidad potencial en configuraciones estudiadas.
-- **Causal empírica sobre trayectorias:** un estudio de expansión aleatorizada de infraestructura financiera rural, con 101 áreas de servicio y una muestra archivada de 4 184 hogares, aporta evidencia acotada sobre trayectorias posteriores bajo una operacionalización específica de accesibilidad. No identifica un efecto mediador aislado ni acredita causalidad sobre el valor.
-- **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Esto delimita una implicación positiva universal, no estima un efecto causal general.
-- **Causal sintética sobre valor:** un experimento confirmatorio con nueve condiciones y 1 800 asignaciones primarias aporta evidencia sobre una medida de valor definida experimentalmente, bajo un mecanismo estipulado y supuestos de identificación fijados. Tres condiciones presentaron dirección positiva, dos adversa y cuatro inconcluyente. Inconcluyente no significa efecto nulo ni equivalencia; estas frecuencias no describen sistemas reales en general.
+- **Causal empírica sobre trayectorias:** un estudio de expansión aleatorizada de infraestructura financiera rural, con 101 áreas de servicio y una muestra archivada de 4 184 hogares, aporta evidencia acotada sobre trayectorias posteriores bajo una operacionalización específica de accesibilidad. No identifica un efecto mediador aislado ni acredita causalidad sobre el valor ([registro de investigación](#research-trajectory)).
+- **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Esto delimita una implicación positiva universal, no estima un efecto causal general ([registro de investigación](#research-qualifying); [segunda serie](#research-qualifying-2)).
+- **Causal sintética sobre valor:** un experimento confirmatorio con nueve condiciones y 1 800 asignaciones primarias aporta evidencia sobre una medida de valor definida experimentalmente, bajo un mecanismo estipulado y supuestos de identificación fijados. Tres condiciones presentaron dirección positiva, dos adversa y cuatro inconcluyente. Inconcluyente no significa efecto nulo ni equivalencia; estas frecuencias no describen sistemas reales en general ([registro de investigación](#research-synthetic)).
 
 ![Resultados de la investigación causal sintética](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg)
 
@@ -644,7 +644,7 @@ La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer un
 
 La investigación de TGCV ha obtenido evidencias empíricas acotadas de la contribución causal de cambios en la accesibilidad a trayectorias posteriores, así como evidencias causales sintéticas acotadas de su contribución a una medida de valor definida experimentalmente.
 
-Estos resultados no establecen una relación causal general entre accesibilidad y valor. Tampoco permiten concluir que una ampliación de las posibilidades del sistema produzca necesariamente más valor.
+Estos resultados no establecen una relación causal general entre accesibilidad y valor. Tampoco permiten concluir que una ampliación de las posibilidades del sistema produzca necesariamente más valor ([registro de investigación](#research-matrix)).
 
 ### Las cuestiones científicas que permanecen abiertas
 
@@ -711,3 +711,29 @@ El siguiente apartado aborda cómo orientar el análisis de transformaciones hac
 
 <a id="ref-kornhauser"></a>
 - Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.
+
+### Registros de investigación de TGCV
+
+<a id="research-structural"></a>
+
+- TGCV. [Registro de cierre de la investigación computacional](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/03_EXPERIMENTS/EXT-1.1_Rust/execution/RUST-DYN-2_SCIENTIFIC_INTEGRATION_CLOSURE_v01.md).
+
+<a id="research-trajectory"></a>
+
+- TGCV. [Registro de cierre del estudio de infraestructura financiera rural](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_C09_KGFS_D5A_CLOSURE_RECORD_001.md).
+
+<a id="research-qualifying"></a>
+
+- TGCV. [Control de evidencia sintética emparejada (primera serie)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E1_GATE_003.md).
+
+<a id="research-qualifying-2"></a>
+
+- TGCV. [Control de evidencia sintética emparejada (segunda serie)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E2_GATE_003.md).
+
+<a id="research-synthetic"></a>
+
+- TGCV. [Resultados del experimento causal sintético confirmatorio](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md).
+
+<a id="research-matrix"></a>
+
+- TGCV. [Matriz de evidencias y afirmaciones, versión 1.51](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md).
