@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.13
+**Version:** 0.14
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D IN PROGRESS
 
@@ -106,3 +106,14 @@ All records retrieved at scientific commit 6d0c02b02fd1095ed309533a5798d76f0b5fa
 - 00_GOVERNANCE/SIP/TGCV_VSL_POST_E1_GATE_003.md (blob ea02216d4458e2eadafb84ac2df69d3f724c3275) and TGCV_VSL_POST_E2_GATE_003.md (blob 18ad75274b3f543e3f647f5b32362e265783b1f8): A/B 100 fixtures each, delta accessibility +1, delta V*=0, independent reconstruction hashes match. Matrix additionally records unchanged specified realised trajectory. Integrity gates alone do not establish causal claim.
 
 Editorial allocation: §6.4 structural and realised distinctions; §6.6 non-guaranteed value; §6.8 bounded empirical trajectory versus bounded synthetic value evidence; §6.9 open empirical value causality, prediction, generalisation. Public text avoids internal experiment acronyms. No rerun or Core/manuscript changes. Review of primary closure/results records, not independent replication or full protocol/raw-data audit. Next terminology inventory and bibliography consolidation; preserve these limitations.
+
+## Block D — Terminology review and proposals (2026-12-09)
+
+Remote terminology registry reviewed: 31 existing entries; no dedicated causal/counterfactual entries. Reuse TV-TERM-010, 017, 018, 020, 022, 024–026, 031 via glossary links. Proposed analytical definitions, pending owner review, not Core primitives:
+
+- TV-TERM-032 contrafactual / counterfactual. ES: Situación o resultado que se habría producido bajo una condición o intervención alternativa a la considerada, manteniendo explícito el marco de comparación. EN: A situation or outcome that would have occurred under an alternative condition or intervention to the one under consideration, within an explicitly specified comparison framework. Not simply imagined or before-state. Sources: Hernán and Robins; Pearl.
+- TV-TERM-033 contribución causal / causal contribution. ES: Participación de un factor, condición o intervención en la producción de un resultado mediante una relación causal, sin que necesariamente constituya su única causa ni sea suficiente por sí sola para producirlo. EN: The involvement of a factor, condition or intervention in producing an outcome through a causal relationship, without necessarily being its sole cause or being sufficient on its own to produce it. Association is not proof. Sources: Mayne; Pearl.
+- TV-TERM-034 atribución causal / causal attribution. ES: Determinación fundamentada de qué resultado, efecto o diferencia en un resultado puede asignarse causalmente a un factor o intervención, dentro de un alcance y unas condiciones de análisis especificados. EN: The evidence-based determination of which outcome, effect or difference in an outcome can be causally attributed to a factor or intervention within a specified analytical scope and set of conditions. Does not require sole cause or necessarily quantitative effect. Sources: Mayne; Hernán and Robins; Magenta Book.
+- TV-TERM-035 identificación causal / causal identification. ES: Determinación de si un efecto causal especificado puede establecerse de manera unívoca a partir de la información disponible y de los supuestos adoptados sobre el sistema y el diseño de investigación. EN: The determination of whether a specified causal effect can be uniquely established from the available information and the adopted assumptions about the system and research design. Identification is distinct from estimation precision and assumption validity. Sources: Pearl; Hernán and Robins.
+
+These are editorial proposals, not verbatim source definitions. Contribution and attribution overlap and are not mutually exclusive methods or a mandatory hierarchy. Use impact with explicit meaning; no separate impact or outcome glossary entry proposed at this step, revisit if chapter drafting requires one. Pending owner approval, bibliographic registration and glossary/content registry updates. No Core or manuscript changes.
