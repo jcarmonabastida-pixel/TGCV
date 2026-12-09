@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.7
+**Version:** 0.8
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A AND B CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK C NEXT
 
@@ -71,3 +71,12 @@ Chapter 6.1–6.2: distinguish evaluator, beneficiary and affected party; influe
 HM Treasury and Government Finance Function, The Green Book (2026), updated 28 October 2026, ISBN 978-1-918417-12-8. Official HTML https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026 and official indexed PDF https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf. Retrieved original excerpts §2.9–2.10, chapter 5, §6.67–6.68, chapter 10. Supports ex ante appraisal under uncertainty, alternatives, central estimates/ranges versus probability-weighted expected values, and ex post evaluation. Scope UK public interventions; not a universal TGCV valuation method. Candidate reference pending registration. Benefits management literature remains to be examined.
 
 Proposed distinctions (pending editorial approval): potential value = value that could be obtained under specified conditions; anticipated value (valor esperado) = prospective assessment based on available evidence, assumptions and uncertainty, not necessarily mathematical expectation; realised value = assessment of value actually obtained within specified scope and horizon using relevant criteria and evidence. These are analytical perspectives, not necessarily sequential stages or ordered scalar quantities. Present value of availability can be evaluated independently of future conditional use; avoid double counting. Realised value assessment is distinct from causal attribution. No new Core definition or manuscript changes.
+
+## Block C — Benefits management source review (2026-12-09)
+
+Original source excerpts retrieved in this step:
+- Association for Project Management, What is benefits management and project success?, https://www.apm.org.uk/resources/what-is-project-management/what-is-benefits-management-and-project-success/, Definition, Benefits, Conditions for project success. Distinguishes delivery success and benefits realisation. Web summary of APM Body of Knowledge, not full book; project management scope.
+- Australian Government, Benefits Management Policy guidance, https://www.digital.gov.au/policy/benefits-management-policy/guidance, policy statements 4, 6 and 7. Supports observable evidence, baselines, dependencies on additional business changes and emergent benefits. Public investment scope.
+- HM Treasury, Magenta Book, https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html, §1.7.1 (official PDF printed p.26). Distinguishes benefits management from wider evaluation, unintended effects, mechanisms and counterfactual attribution. UK public intervention scope. Reuse in block D.
+
+Editorial synthesis: transformation delivery, observed outcome, benefits/adverse effects and value assessment are analytically distinct; links require evidence and are not necessary causal steps. Realised value may include current availability of alternatives, not only effects of their use. Benefits management does not establish causal attribution. Preserve proposed three definitions and anticipated value English label pending explicit editorial approval. Recommend Green Book, Australian guidance and Magenta Book as core new references; APM complementary web source, no need to register full book without retrieval. No registry or glossary changes in this step; block C source review complete for scoped claims, closure pending terminology approval and registration.
