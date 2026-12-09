@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.32
+**Version:** 0.33
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F CLOSED WITH SCOPED SOURCE COVERAGE; INTEGRATED REVIEW NEXT
 
@@ -203,3 +203,7 @@ Owner explicitly confirmed the bilingual didactic characterisation of value reco
 ## Integrated review — bibliography metadata reconciliation (2026-12-09)
 
 Fresh official source checks: TV-REF-029 https://www.digital.gov.au/policy/benefits-management-policy/guidance retrieved, statements 4,6,7 present, no explicit date displayed; retain null and cite n.d./s.f. TV-REF-030 official publication history https://www.gov.uk/government/publications/the-magenta-book confirms replacement 14 May 2026 and HTML 15 May; institutional authors HM Treasury and Evaluation Task Force, year 2026. TV-REF-031 author citation https://miguelhernan.org/whatifbook explicitly recommends 2020; retain January 2024 consulted revision. TV-REF-034 IMF DOI https://doi.org/10.5089/9789211615227.071 and UN timeline https://unstats.un.org/unsd/nationalaccount/timeline.asp confirm publication 2009, title 2008. Registry commit 491bab7326c3c9d49988d969e585161104c8685b. Remaining scoped source access limits retained, not full-text verification: original Kaldor/Hicks not cited directly; Brandenburger/Stuart partial transcription; Sen and Hanemann indexed excerpts; Merton transcription. Other bibliographic entries not independently revalidated in this step. Control 4 metadata incidents resolved with explicit undated convention; next transfer reconciliation. No manuscript or Core changes.
+
+## Integrated review — Part II transfer reconciliation (2026-12-09)
+
+Transfer register v0.5, commit 98792c8fa0fd3d861f9eb9e54e3971985b285a23, reconciles A–F against all 17 units and current TOC v1.4, updates stale source statuses and records provisional primary anchors and Chapter 18 overlap boundaries. No new independent unit identified; all remain open. Control 5 PASS for preparation documentation only; repeat against both manuscripts before Chapter 6 closure and against authoritative VALUE sources before Part II design. No TOC, Core or manuscript edits. Next integrated verdict and readiness reconciliation.
