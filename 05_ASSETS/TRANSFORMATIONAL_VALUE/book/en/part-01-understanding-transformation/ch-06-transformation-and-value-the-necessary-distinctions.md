@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.17
+version: 0.18
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -505,6 +505,8 @@ A hazardous inspection operation may remain accessible even if staff decide not 
 
 It may also be beneficial to replace an unsuitable modality with one that provides more useful information. The number of accessible transformations may remain constant while their composition and relevance change. The lost alternatives, new conditions and consequences of replacement must be examined.
 
+Replacement may also remove a rarely used fallback alternative. For example, replacing local instrumental inspection with a remote modality may improve routine coverage but reduce the ability to respond to a communications disruption if no adequate alternative exists. The possibilities lost and new dependencies should therefore be examined alongside those introduced. The comparison should also consider contingencies and the relevant time horizon.
+
 ### From the number of possibilities to their relevance
 
 ![Conceptual matrix of expansion, contraction and reconfiguration versus increase, no change and decrease in evaluated value; not frequencies or experimental findings.](../../../assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg)
@@ -528,6 +530,8 @@ Evaluation of alternatives against explicit criteria is discussed in the [Green 
 ![Changing trade-offs between objectives](../../../assets/diagrams/TV-DIA-031/source/trade-offs.en.svg)
 
 *Figure 6.19. Changing trade-offs between objectives.*
+
+Understanding a trade-off requires comparing specific alternatives. If one modality provides greater coverage at lower cost than another, there is no trade-off between those two criteria in that comparison. If it provides greater coverage at higher cost, a trade-off exists between them for those alternatives, but not necessarily across all system possibilities. A generative modification might make a third modality accessible that reduces that trade-off. The comparison does not justify ignoring mandatory requirements or other relevant criteria.
 
 ### Externalities and consequences for third parties
 
@@ -592,6 +596,8 @@ The distinction between Pareto improvement and hypothetical compensation is disc
 ![Aggregate improvement and Pareto improvement](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg)
 
 *Figure 6.23. Aggregate improvement and Pareto improvement.*
+
+Hypothetical compensation enables redistribution to be explored, but does not remove losses unless it is realised. Moreover, certain consequences, such as exposure to health risks, are not necessarily compensable through money. Even when a transfer is feasible, its acceptance and normative adequacy require separate analysis.
 
 ### Equity in value construction and distribution
 
