@@ -103,6 +103,10 @@ Consultar únicamente ubicaciones autorizadas en solo lectura. PT0.3 acredita lo
 
 Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. Seleccionar material público conforme a permisos; registrar carencias sin inventar resultados ni repetir experimentos cerrados. Definir y aprobar licencias de investigación, contenidos y software, y guía pública de contribución antes de publicación.
 
+### Aceptación de publicación organizativa
+
+Comprobar selección autorizada, manifiesto, paridad ES/EN, reutilización de fichas por ID, enlaces públicos estables, trazabilidad a originales y ausencia de dependencia obligatoria de la cuenta personal o exposición de material restringido. No confundir aceptación editorial con autorización de despliegue. Véase [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
+
 ## Anexo A. Controles técnicos de aceptación
 
 ### A.1 Entorno Cloud-first y navegador
