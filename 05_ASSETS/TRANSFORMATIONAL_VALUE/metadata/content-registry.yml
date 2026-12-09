@@ -199,7 +199,7 @@ content:
       - TV-REF-036
       - TV-REF-037
       - TV-REF-038
-    # v0.13 paired sections 6.1–6.9 and figures 6.1–6.30; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; 6.10 next; final visual validation pending.
+    # v0.14 paired sections 6.1–6.10 and figures 6.1–6.33; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; 6.10 paired draft and figures integrated; owner review pending; application exercise, answer guide, self-assessment, independent Part I synthesis, holistic reread and final visual validation pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -1096,6 +1096,42 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg
       en: assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-043
+    content_type: diagram
+    title:
+      es: "Recorrido conceptual de la Parte I"
+      en: "Conceptual progression of Part I"
+    sources:
+      es: assets/diagrams/TV-DIA-043/source/part-one-progression.es.svg
+      en: assets/diagrams/TV-DIA-043/source/part-one-progression.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-044
+    content_type: diagram
+    title:
+      es: "Una lectura integrada de la inspección de la tubería"
+      en: "An integrated reading of pipe inspection"
+    sources:
+      es: assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.es.svg
+      en: assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-045
+    content_type: diagram
+    title:
+      es: "De comprender las transformaciones a construir valor"
+      en: "From understanding transformations to value construction"
+    sources:
+      es: assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg
+      en: assets/diagrams/TV-DIA-045/source/part-two-transition.en.svg
     status: draft
     related:
       - TV-CH-06
