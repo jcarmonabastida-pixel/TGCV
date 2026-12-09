@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.6
+**Version:** 0.7
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.4 DESIGN APPROVED — SECTION 6.5 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.5 DESIGN APPROVED — SECTION 6.6 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -126,3 +126,23 @@ Accessibility does not imply realisation; mechanisms need not involve intentiona
 Four approved illustration concepts: (1) accessible set of six transformations with one realised at the reference configuration; (2) possible state-transition paths and highlighted realised trajectory, conditional transitions; prioritise reuse/cross-reference of Chapter 5 figures before creating new asset; (3) inspection and images leading to alternative information outcomes and possible downstream consequences; (4) principal integrative diagram configuration, accessible transformations, reachability, trajectories, outcomes/consequences and evaluation. Final diagram must show additional evaluative links or complementary representation for current characteristics and available possibilities, not imply value only at end. Arrows analytical, not necessary implications or established causal links. Structural, dynamic and evaluative perspectives are teaching perspectives, not new ontological layers. Review density and redundancy; 17 cumulative illustration concepts, not final asset count. Final bilingual SVGs, captions, alt text and registration pending.
 
 Core retrieved directly from main at 01_CORE/architecture/TGCV_CORE_v_current.md, §§2–6: T_acc derived from S,C,L; delta T_acc → delta Reach → delta Trajectory → Outcome → Value is analytical extension, not universal causal law. Value downstream evaluative layer, not independent ontological primitive or retrospective Core proof. No Core revision. Sources: prior Chapters 3–5, TV-REF-023 OECD, 029 Australian benefits guidance, 030 Magenta Book, scoped source-map limits. Existing transfer units TR06-09 alternatives/trajectory comparison, 05 benefits, 06 mechanisms/hypotheses, 07/08 causal assessment, 13 indirect/delayed consequences cover deferrals; no new unit or register revision. Learning outcome: distinguish possibilities, realisation, trajectory, outcomes and evaluation without inferring attribution. Next §6.5. No manuscript or publication approval.
+
+## 2.3.5 — §6.5 Outcome is not automatically attributable impact / Un resultado no es automáticamente un impacto atribuible
+
+Owner explicitly approved the design, five illustration concepts and complementary Learning interactive resource candidate on 2026-12-09. OA6.4. Use approved bilingual definitions TV-TERM-032–035 verbatim with glossary links.
+
+Approved internal sequence (ES / EN):
+1. Observación de resultados y valoración de consecuencias / Observation of outcomes and evaluation of consequences.
+2. Asociación y causalidad / Association and causality.
+3. El razonamiento contrafactual / Counterfactual reasoning.
+4. Contribución y atribución causal / Causal contribution and causal attribution.
+5. Identificación causal y límites de las evidencias / Causal identification and limitations of evidence.
+6. Implicaciones para la construcción de valor / Implications for value construction.
+
+Distinguish observed outcome, evaluative judgement, causal contribution and causal attribution; no obligatory hierarchy or sequence. Impact as significant higher-level consequence versus attributable causal effect must be contextualised. Temporal association is insufficient. Consider rival explanations, mechanisms and interactions. Counterfactual is not simply prior state or imagined alternative; specify same analysis period and comparison. Contribution and attribution overlap; neither requires sole cause or additive decomposition, attribution need not be quantitative. Distinguish identification under assumptions, estimation precision and validity of assumptions. Briefly introduce experimental, quasi-experimental, observational, mechanism and contribution evidence; no universal method hierarchy. Observing accessibility, trajectory and favourable value changes does not establish causal links. Prepare §§6.8–9.
+
+Five approved illustration concepts: (1) fictional annual inspection costs before EUR100k and after EUR82k, observed saving EUR18k, causal saving unknown; (2) candidate explanations new inspection method, workload, prices and staff experience, dashed hypothetical links; (3) same-period hypothetical no-intervention cost EUR90k versus observed EUR82k, conditional causal saving EUR8k versus before-after EUR18k, no intermediate observations implied; (4) technology, knowledge and organisation interacting through candidate mechanisms toward maintenance decisions, no additive contributions implied; (5) four complementary analytical questions observation, evaluation, contribution and attribution, not sequential maturity levels. Final bilingual SVGs, captions, alt text and registration pending; review redundancy and density, 22 cumulative concepts.
+
+Complementary Learning resource candidate (approved concept, not implementation authorization): interactive counterfactual exploration, bilingual ES/EN, fixed prior EUR100,000 and observed posterior EUR82,000, slider hypothetical no-intervention cost EUR70,000–110,000 in EUR1,000 increments, default/reset EUR90,000. Display three costs, constant before-after saving EUR18,000, conditional causal saving = hypothetical counterfactual minus EUR82,000; positive, zero and negative interpretations. Explicitly fictional, no slider value establishes a true counterfactual or causal evidence. Accessible controls and equivalent textual interpretation required at implementation. Custody here for later Learning materials planning; no web code or delivery commitment.
+
+Sources TV-REF-023 OECD, 030 Magenta Book, 031 Hernán and Robins, 032 Pearl, 033 Mayne, scoped source-map limits. Existing transfer TR06-06 mechanisms/theory of change/rivals, 07 confounding/designs/models/identification/estimation, 08 contribution/triangulation, 05 monitoring, 17 method selection/generalisation cover deferrals. Part II application within VALUE; Part III Chapter 18 principles and limits, avoid duplicate procedures. No new unit or register revision. Learning outcome: distinguish descriptive, evaluative and causal claims; formulate counterfactual question, recognise rival explanations and insufficient evidence. Next §6.6. No manuscript, Core, web implementation or publication approval.
