@@ -864,3 +864,84 @@ terms:
     related_terms: []
     status: draft
     notes: "Editorial bilingual adaptation; approval inferred from continuation on 2026-12-09; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-029
+    concept: potential_value
+    preferred:
+      es: "valor potencial"
+      en: "potential value"
+    definition:
+      es: "Valor que podría obtenerse bajo determinadas condiciones, considerando las posibilidades del sistema y los criterios de valoración pertinentes."
+      en: "Value that could be obtained under specified conditions, considering the system's possibilities and the relevant evaluation criteria."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No equivale al espacio de transformaciones accesibles."
+      en:
+        - "Not equivalent to the accessible transformation space."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.3, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.3, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block C; TV-REF-028, TV-REF-029, TV-REF-030"
+      review_status: author_approved
+    related_terms: [TV-TERM-028, TV-TERM-030, TV-TERM-031]
+    status: draft
+    notes: "Editorial analytical definition; approval inferred from continuation; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-030
+    concept: anticipated_value
+    preferred:
+      es: "valor esperado"
+      en: "anticipated value"
+    definition:
+      es: "Estimación anticipada del valor que podría obtenerse, basada en la información disponible, los supuestos adoptados y la incertidumbre existente."
+      en: "A prospective estimate of the value that could be obtained, based on available information, adopted assumptions and existing uncertainty."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No implica necesariamente esperanza matemática."
+      en:
+        - "Does not necessarily mean mathematical expectation."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.3, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.3, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block C; TV-REF-028, TV-REF-029, TV-REF-030"
+      review_status: author_approved
+    related_terms: [TV-TERM-028, TV-TERM-029, TV-TERM-031]
+    status: draft
+    notes: "Editorial analytical definition; approval inferred from continuation; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-031
+    concept: realised_value
+    preferred:
+      es: "valor realizado"
+      en: "realised value"
+    definition:
+      es: "Valor efectivamente obtenido, evaluado mediante criterios y evidencias pertinentes dentro de un alcance y horizonte temporal determinados."
+      en: "Value actually obtained, assessed using relevant criteria and evidence within a specified scope and time horizon."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "No demuestra por sí mismo atribución causal."
+      en:
+        - "Does not by itself establish causal attribution."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.3, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.3, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block C; TV-REF-028, TV-REF-029, TV-REF-030"
+      review_status: author_approved
+    related_terms: [TV-TERM-028, TV-TERM-029, TV-TERM-030]
+    status: draft
+    notes: "Editorial analytical definition; approval inferred from continuation; not a Core definition. Publication pending."
