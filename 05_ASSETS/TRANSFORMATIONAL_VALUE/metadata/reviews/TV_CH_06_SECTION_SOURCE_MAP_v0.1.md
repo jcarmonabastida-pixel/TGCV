@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.15
+**Version:** 0.16
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCKS D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E NEXT
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E IN PROGRESS
 
 ## Governing baseline
 
@@ -121,3 +121,7 @@ These are editorial proposals, not verbatim source definitions. Contribution and
 ## Block D — Closure (2026-12-09)
 
 Owner explicitly approved all four bilingual definitions and remaining concept treatment. TV-REF-031–033 registered; TV-TERM-032–035 and eight glossary files created and registered. Remote reread: 8/8 definition, ID, path and reference checks PASS. Bibliography edition reconciliation for TV-REF-031 and dates for TV-REF-029/030 remain pending final bibliography; no full-text or raw experiment audit claimed. Block D CLOSED WITH SCOPED SOURCE COVERAGE; next Block E systemic trade-offs, externalities and unintended effects. No Core or manuscript edits.
+
+## Block E — Didactic orientation (2026-12-09)
+
+Proposed scope for §6.7 and reinforcement of §6.6: trade-offs between objectives, externalities, unintended effects, indirect effects and temporal effects; overlapping analytical dimensions, not exclusive taxonomy. Distinguish unintended (not intended) from unforeseen (not anticipated), and adverse from unintended. Externalities are not all indirect effects or all effects on stakeholders; economic meaning concerns effects on third parties not fully reflected in relevant transactions/decisions. Coexisting costs and benefits do not alone demonstrate an unavoidable trade-off. No assumption of commensurability or universal net-value aggregation. Pipe inspection illustrative consequences: safety, coverage, early detection versus infrastructure cost, new dependencies and cybersecurity risk; hypothetical only. Distribution across stakeholders leads to Block F. Candidate reuse of TV-REF-007 Meadows, 008 INCOSE, 009 NASA, 023 OECD, 027 ISO 26000, 028 Green Book and 030 Magenta Book; check relevant original passages before claiming coverage. Additional economics source for externalities and original unintended-consequences literature to be assessed. Detailed optimization, multicriteria evaluation and monetization deferred to Part II or supplementary resources. No manuscript or Core changes. Next source verification for trade-offs and externalities.
