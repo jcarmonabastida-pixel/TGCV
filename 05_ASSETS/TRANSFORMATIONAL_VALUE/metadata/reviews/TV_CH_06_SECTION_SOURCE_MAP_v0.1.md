@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.33
+**Version:** 0.34
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F CLOSED WITH SCOPED SOURCE COVERAGE; INTEGRATED REVIEW NEXT
+**Status:** SOURCE PREPARATION CLOSED — INTEGRATED REVIEW PASS; READY FOR DIDACTIC DESIGN; DRAFTING NOT YET AUTHORISED
 
 ## Governing baseline
 
@@ -207,3 +207,7 @@ Fresh official source checks: TV-REF-029 https://www.digital.gov.au/policy/benef
 ## Integrated review — Part II transfer reconciliation (2026-12-09)
 
 Transfer register v0.5, commit 98792c8fa0fd3d861f9eb9e54e3971985b285a23, reconciles A–F against all 17 units and current TOC v1.4, updates stale source statuses and records provisional primary anchors and Chapter 18 overlap boundaries. No new independent unit identified; all remain open. Control 5 PASS for preparation documentation only; repeat against both manuscripts before Chapter 6 closure and against authoritative VALUE sources before Part II design. No TOC, Core or manuscript edits. Next integrated verdict and readiness reconciliation.
+
+## Integrated review — final disposition (2026-12-09)
+
+Controls 1–5 PASS: ten sections covered, current Core and matrix v1.51 verified, 16 explicitly approved bilingual concepts and 32 glossary entries checked, four bibliography metadata incidents resolved as recorded, 17 transfer units reconciled. Control 6 closes preparation with scoped coverage, not exhaustive literature review or independent scientific replication. Earlier pending statements are historical and superseded by subsequent dispositions. Approved bilingual value characterisation is editorial, not Core. Source access limits remain binding; no universal causal, predictive or valuation claim. Next: didactic design of all ten sections, learning objectives, examples, illustrations where useful, application exercise and synthesis/reflection, followed by explicit design approval before parallel native ES/EN drafting. Maintain transfer register during drafting and reconcile before chapter closure and Part II design. No manuscript, Core, scientific claim, publication or deployment changes.
