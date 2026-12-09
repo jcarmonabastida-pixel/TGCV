@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.15
+**Version:** 0.16
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEPS 2.4.1–2.4.3 APPROVED — STEP 2.4.4 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEPS 2.4.1–2.4.4 APPROVED — STEP 2.4.5 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -426,3 +426,49 @@ Approved family decisions: integrate contextual evaluation 01-02/02-05/07-07 in 
 Existing assets reviewed through repository inventory and manuscript captions: 5.1 TV-DIA-003, 5.2 TV-DIA-004 (antecedent only, reachability not value), 5.7 TV-DIA-009, 5.8 TV-DIA-010, 5.9 TV-DIA-011 (inference limits), 5.10 TV-DIA-012 (inspection sequence antecedent). No individual visual inspection of all bilingual SVGs performed. No Markdown image references found in examined Ch1–4 Spanish manuscripts; not proof of absence of every possible illustration. Planning sketches not exact reproductions. No modification of closed chapters.
 
 Disposition: 33 proposed new figures, 9 integrated concepts, 3 reused concepts, 4 text/table concepts; 49/49 accounted for. New figures by section: 6.1=2, 6.2=4, 6.3=4, 6.4=2, 6.5=2, 6.6=4, 6.7=6, 6.8=4, 6.9=2, 6.10=3. Final selection, bilingual titles, placement, technical requirements and readability review pending step 2.4.4. Step 2.4.3 closed. Three interactive candidates and 17 transfer units unchanged. No manuscript, Core, web implementation or publication changes authorised.
+
+## 2.4.4 — Final graphic plan and production requirements
+
+Owner explicitly approved the 33 figures, bilingual specifications, production and acceptance requirements on 2026-12-09. Numbering 6.1–6.33 in manuscript order; section placement follows CG06 section suffix. Prior approved detailed designs and integration destinations remain binding.
+
+| Figure | CG06 suffix | ES title | EN title | Specification and controls |
+|---|---|---|---|---|
+| 6.1 | 01-02 | Objetos y dimensiones de valoración | Objects and dimensions of evaluation | Objects, stakeholders, context, criteria, reference, horizon, evidence; analytical links. |
+| 6.2 | 01-03 | El valor desde diferentes perspectivas | Value from different perspectives | Pipe stakeholders and hypothetical benefits. |
+| 6.3 | 02-01 | Mismas posibilidades, diferentes contextos | Same possibilities, different contexts | Easy/difficult physical access, fixed accessible set. |
+| 6.4 | 02-02 | Evaluadores, beneficiarios y partes afectadas | Evaluators, beneficiaries and affected parties | Beneficiaries nested within affected parties; evaluator overlap. |
+| 6.5 | 02-03 | La importancia de la referencia de comparación | The importance of the comparison reference | 10/6/4 hours; A saves 4 versus baseline, takes 2 more than B. |
+| 6.6 | 02-04 | Costes y beneficios en diferentes horizontes temporales | Costs and benefits across time horizons | Acquisition/training, possible inspection improvements and avoided failures. |
+| 6.7 | 03-02 | Valor potencial, esperado y realizado | Potential, anticipated and realised value | No necessary sequence, ordering or inclusion. |
+| 6.8 | 03-03 | Tres perspectivas sobre el valor económico | Three perspectives on economic value | EUR100k baseline, 82k observed cost; 40k favourable scenario, 25k anticipated, 18k observed savings; not causal. |
+| 6.9 | 03-04 | El valor de disponer de una posibilidad | The value of having an option available | Emergency resource; availability value possible in both use and non-use branches. |
+| 6.10 | 03-05 | Revisión de las estimaciones de valor | Revising value estimates | 25/22/19k estimates, ranges 10–40/15–30/16–23k, observed 18k; not confidence intervals. |
+| 6.11 | 04-03 | De la inspección a la información y sus consecuencias | From inspection to information and its consequences | Sufficient/insufficient information and conditional decisions; inspection not repair. |
+| 6.12 | 04-04 | Perspectivas estructural, dinámica y evaluativa | Structural, dynamic and evaluative perspectives | Configuration, conditions, accessibility, reachability, trajectories, outcomes; valuation also of current characteristics and availability; analytical not causal. |
+| 6.13 | 05-02 | Explicaciones alternativas de un resultado | Alternative explanations for an outcome | Method, workload, prices, experience and interacting hypothetical mechanisms. |
+| 6.14 | 05-03 | Cambio observado y efecto causal hipotético | Observed change and hypothetical causal effect | 100k prior, 82k posterior, 90k hypothetical same-period counterfactual; 18k observed vs 8k conditional causal saving. |
+| 6.15 | 06-02 | Expansión, contracción y reconfiguración de posibilidades | Expansion, contraction and reconfiguration of possibilities | Initial 5, expansion 7, contraction 3, reconfiguration 5 with 2 replaced; remote inspection and effective safety blocking; conditions explicit. |
+| 6.16 | 06-03 | Más posibilidades, mismo valor evaluado | More possibilities, unchanged evaluated value | 4 vs 7, same realised trajectory and stipulated unchanged availability valuation. |
+| 6.17 | 06-04 | Beneficios y costes de ampliar posibilidades | Benefits and costs of expanding possibilities | 12k benefits, 20k costs, −8k annual balance; separate fictional scenario. |
+| 6.18 | 06-06 | Modificación de posibilidades y cambios en el valor | Modification of possibilities and changes in value | 3×3 structural change vs value direction; not empirical frequencies. |
+| 6.19 | 07-01 | Modificación de los compromisos entre objetivos | Changing trade-offs between objectives | Cost/coverage A B C and D dominating B; no inferred frontier. |
+| 6.20 | 07-02 | Externalidades positivas y negativas | Positive and negative externalities | Environmental risk and nuisance, conditional on incomplete incorporation or compensation. |
+| 6.21 | 07-03 | Intención y anticipación de las consecuencias | Intention and anticipation of consequences | 2×2 coverage, energy, image reuse; intended/unanticipated incompatible under same reference. |
+| 6.22 | 07-04 | Distribución de las consecuencias entre partes interesadas | Distribution of consequences among stakeholders | A 40/30/10/20, B 100/−20/30/10, totals 100/120; comparable additive fictional monetary units. |
+| 6.23 | 07-05 | Mejora agregada y mejora de Pareto | Aggregate improvement and Pareto improvement | Baseline (40,40), A (60,60), B (90,30), x+y=120; exact non-worsening region x>=40,y>=40, baseline not strict improvement. |
+| 6.24 | 07-06 | Igualdad y equidad en la asignación de recursos | Equality and equity in resource allocation | Needs 30/70, equal 50/50 vs proportional 30/70; normative criterion not universal. |
+| 6.25 | 08-02 | Cambios en accesibilidad y alcanzabilidad potencial | Changes in accessibility and potential reachability | 438203 changed-accessibility pairs; 278282 changed H=1 potential reach, 159921 unchanged; descriptive only. |
+| 6.26 | 08-03 | La pregunta científica sobre accesibilidad y valor | The scientific question linking accessibility and value | Hypothetical pathways through trajectories/outcomes and availability, other factors and context; not identified causal model. |
+| 6.27 | 08-05 | Resultados de la investigación causal sintética | Results of synthetic causal research | 9 conditions, 1800 primary assignments, 3 positive, 2 adverse, 4 inconclusive; not zero or real-world frequencies. |
+| 6.28 | 08-06 | Evidencias obtenidas y cuestiones científicas abiertas | Evidence obtained and open scientific questions | Four evidence categories and scope limits; general empirical value causality, prediction, generalisation open. |
+| 6.29 | 09-03 | Orientar las transformaciones hacia la construcción de valor | Guiding transformations towards value construction | Needs, objectives, stakeholders, criteria, structural modifications and value hypotheses; not VALUE procedure. |
+| 6.30 | 09-04 | Conocimientos y evidencias que TGCV requiere | Knowledge and evidence required by TGCV | Domain knowledge, data, evaluation methods, empirical evidence, criteria, stakeholder knowledge. |
+| 6.31 | 10-01 | Recorrido conceptual de la Parte I | Conceptual progression of Part I | Six chapters, learning progression not causal or intervention sequence. |
+| 6.32 | 10-02 | Una lectura integrada de la inspección de la tubería | An integrated reading of pipe inspection | System, accessible modalities, generative change, trajectories, information, possible consequences and evaluation. |
+| 6.33 | 10-03 | De comprender las transformaciones a construir valor | From understanding transformations to value construction | Part I to Ch7 then Ch8 then Ch9–17; coordinate with Part I synthesis, no premature procedures. |
+
+Production: 66 SVG files in 33 ES/EN pairs; shared composition, data, relationships and meaning; TGCV visual identity, IBM Plex Sans with compatible fallback; responsive legibility, contrast and non-colour-only encoding. Assign asset IDs through existing registry after availability check. Each asset requires bilingual title, caption, meaningful alt text, original and integrated CG06 traceability, source where applicable. Captions and alt text finalised with actual SVG and manuscript. Public text excludes internal research acronyms. Reuse earlier figures by reference, not duplicate assets.
+
+Acceptance: 49/49 original concepts traceable; 33 pairs/66 valid SVGs; bilingual equivalence; no clipping, overlaps or illegible elements; manuscript/figure/caption/alt consistency; verified calculations, scales, coordinates and units; primary scientific records checked and current evidence matrix reconciled; explicit separation of fictional examples, hypotheses and evidence; correct reused figure references; complete asset registry. Planning prototypes not final assets. In particular Pareto prototype shading must be corrected to exact region and equal-total line aligned with points; estimate chart labels must remain legible. Individual reused SVG inspection and primary source verification pending production. No SVGs created or manuscripts modified in this step.
+
+Step 2.4.4 closed. Next 2.4.5 complementary interactive resources; three candidates remain, 17 transfer units unchanged. No web implementation, Core or publication changes authorised.
