@@ -44,7 +44,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a cerrado y aceptado; 4B.3b pendiente de especificación y autorización |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a cerrado y aceptado; 4B.3b especificado y aprobado; autorización operativa pendiente |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
@@ -57,7 +57,7 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 
 ### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
 
-#### PT0-TRANS-04B.3b — Especificación propuesta, pendiente de aprobación y autorización
+#### PT0-TRANS-04B.3b — Especificación aprobada (2026-12-09), autorización operativa pendiente
 
 Base candidata 0a5995e33539dbcd516e4f834dd5a7ade958e713; entorno de ingeniería Codex Cloud TGCV Web. Reutilizar módulos Python de 4B.3a. Objetivo: acreditar infraestructura real entre jobs con agente y validación sintéticos, cero API; no acreditar ciclo funcional real P01 hasta 4B.4.
 
@@ -67,9 +67,9 @@ Separar permisos por job, checkout sin credenciales persistentes, acciones fijad
 
 Estado entre jobs mediante outputs y artefactos inmutables identificados por paquete, run, intento, iteración, SHA y digest; verificar procedencia con metadatos de Actions obtenidos por canal confiable, esquema, tamaño, rutas y digest antes de consumir; digest solo no acredita autenticidad. No ejecutar contenido de informes ni parches como código en job privilegiado. Rechazar enlaces simbólicos, rutas ambiguas, cambios de modo, archivos protegidos y discrepancias de identidad. Concurrencia por paquete sin cancelar ejecución vigente; comprobar duplicados y SHA remoto antes de integrar; no force push. Preservar workflow manual y sandbox acreditado.
 
-Pruebas propuestas B01 transferencia de estado entre runners; B02 identidad/digest incorrectos rechazados; B03 artefacto ausente o de otro run rechazado; B04 aislamiento macOS y ausencia de credenciales de escritura; B05 intento de acceso fuera de perímetro rechazado; B06 parche fuera de alcance/protegido rechazado; B07 integración Git sintética válida en rama aislada; B08 SHA concurrente rechazado; B09 duplicado sin segunda integración; B10 límites y parada segura; B11 PASS inicial sin agente; B12 regresión S01–S14 y preservación de workflow/suites. Evidencia por escenario, logs y referencias Git; distinguir controles simulados de efectivos. Si no es posible demostrar aislamiento o escritura restringida, no declarar acreditación.
+Pruebas aprobadas B01 transferencia de estado entre runners; B02 identidad/digest incorrectos rechazados; B03 artefacto ausente o de otro run rechazado; B04 aislamiento macOS y ausencia de credenciales de escritura; B05 intento de acceso fuera de perímetro rechazado; B06 parche fuera de alcance/protegido rechazado; B07 integración Git sintética válida en rama aislada; B08 SHA concurrente rechazado; B09 duplicado sin segunda integración; B10 límites y parada segura; B11 PASS inicial sin agente; B12 regresión S01–S14 y preservación de workflow/suites. Evidencia por escenario, logs y referencias Git; distinguir controles simulados de efectivos. Si no es posible demostrar aislamiento o escritura restringida, no declarar acreditación.
 
-Secuencia propuesta: diseño y revisión; implementación Cloud con workflows inactivos y pruebas locales; revisión independiente; autorización separada de activación y ejecución real sin API; revisión de evidencias y aceptación. No main, publicación, credenciales API, agente real, relajación de seguridad ni 4B.4. Cualquier cambio de workflow en main requiere autorización separada; evaluar disparadores preexistentes antes de push. Límites concretos y rama de ejecución se fijarán en ficha de autorización, no se presuponen.
+Secuencia aprobada: diseño y revisión; implementación Cloud con workflows inactivos y pruebas locales; revisión independiente; autorización separada de activación y ejecución real sin API; revisión de evidencias y aceptación. No main, publicación, credenciales API, agente real, relajación de seguridad ni 4B.4. Cualquier cambio de workflow en main requiere autorización separada; evaluar disparadores preexistentes antes de push. Límites concretos y rama de ejecución se fijarán en ficha de autorización, no se presuponen.
 
 #### PT0-TRANS-04B.3a — Especificación implementada y aceptada por dirección (2026-12-09)
 
