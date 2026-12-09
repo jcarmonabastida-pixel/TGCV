@@ -150,10 +150,10 @@ Revisar los mecanismos de preparación de contenidos de la PoC Starlight del lib
 | --- | --- |
 | PT3.1 | Inventario completo de la matriz de evidencias |
 | PT3.2 | Localización y auditoría de expedientes |
-| PT3.3 | Diseño de plantilla pública de evidencia |
+| PT3.3 | Diseño de plantilla pública de evidencia por ID estable e idioma, compartida entre Aprende, Investiga y Experimenta |
 | PT3.4 | Recopilación y verificación de artefactos |
-| PT3.5 | Elaboración de fichas públicas |
-| PT3.6 | Integración en Starlight |
+| PT3.5 | Elaboración de fichas ES/EN, síntesis editorial diferenciada del original y manifiesto de publicación |
+| PT3.6 | Integración en Starlight, referencias del mismo idioma y rutas reutilizables |
 | PT3.7 | Revisión de coherencia científica y trazabilidad |
 
 Cada expediente debe contener pregunta científica, hipótesis o proposición, método, resultados, interpretación, limitaciones, estado de evidencia, reproducibilidad y trazabilidad, conforme a Acceptance Criteria §3. La interpretación científica requiere aprobación de la dirección; distinguir evidencia sintética, empírica, aceptación funcional y validación científica. Identificadores internos solo para trazabilidad, no denominación pública.
@@ -193,7 +193,7 @@ Los identificadores LR son provisionales y no incrementan todavía el catálogo 
 
 | Paquete | Alcance |
 | --- | --- |
-| PT5.1 | Validación integrada de la versión candidata conforme a todos los criterios de aceptación; sin autorización implícita de publicación |
+| PT5.1 | Validación integrada de la candidata, manifiesto, enlaces, paridad ES/EN e independencia organizativa conforme a §2.1 del Plan Maestro; infraestructura pendiente bloquea publicación, no desarrollo previo; sin autorización implícita de publicación |
 
 
 
