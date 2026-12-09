@@ -400,3 +400,29 @@ references:
     url: "https://doi.org/10.1177/1356389012451663"
     language: en
     note: "Chapter 6.5 and 6.8; abstract and p.271 overview; scoped original excerpts. Contribution analysis does not necessarily quantify a causal effect."
+
+  - id: TV-REF-034
+    type: report
+    authors:
+      - European Commission
+      - International Monetary Fund
+      - Organisation for Economic Co-operation and Development
+      - United Nations
+      - World Bank
+    year: 2009
+    title: "System of National Accounts 2008"
+    url: "https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf"
+    language: en
+    note: "Chapter 29, paragraph 29.42; scoped externalities passage recorded in source map v0.17. Title year differs from publication year; metadata pending independent final bibliography check."
+
+  - id: TV-REF-035
+    type: journal_article
+    authors:
+      - Robert K. Merton
+    year: 1936
+    title: "The Unanticipated Consequences of Purposive Social Action"
+    publication: "American Sociological Review, 1(6), 894–904"
+    doi: "10.2307/2084615"
+    url: "https://doi.org/10.2307/2084615"
+    language: en
+    note: "Introduction and limiting factors pp.898–901; scoped transcription excerpts recorded in source map v0.18. Purposive social action scope; no full-text review claimed."
