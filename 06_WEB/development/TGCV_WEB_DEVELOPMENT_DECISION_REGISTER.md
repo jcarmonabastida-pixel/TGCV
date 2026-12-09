@@ -34,6 +34,10 @@ Dirección solicita persistir arquitectura, alternativas y solución propuesta. 
 
 Dirección aprueba expresamente H.4 el 2026-12-09 sobre base documental `b1d52cfbf01e061f5baff7a04d7d39804f75142d`, candidato `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f`, R04 18/18 PASS y custodia H.2, H.3 integrada. Dictamen APTO: etapa A cerrada exclusivamente en alcance sintético Linux, sin nuevas pruebas ni API. R02 permanece FAIL CONTROLADO; EXDEV explicación plausible no demostrada retrospectivamente. B y C requieren autorización propia; PT0 abierto y F1 no autorizada.
 
+### Etapa B — especificación y planificación documental (2026-12-09)
+
+Dirección solicita persistir arquitectura J01–J04, diagrama, C01–C08, criterios B01–B12 y plan B.1–B.4. Integrados en Plan Maestro capítulo 9, Acceptance Criteria A.2 y Work Packages PT0-TRANS-04B. No constituye autorización de implementación, ejecución, API, escritura remota ni F1. Primera actuación: recuperación técnica de solo lectura.
+
 ## 2. Arquitectura y evolución de las decisiones
 
 ```mermaid
