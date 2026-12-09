@@ -609,7 +609,7 @@ Conceptual coherence enables a scientific question: under what conditions does a
 
 ### The relationship between accessibility, reachability and trajectories
 
-A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. In a TGCV computational study, of 438,203 adjacent pairs with accessibility changes, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories.
+A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. In a TGCV computational study, of 438,203 adjacent pairs with accessibility changes, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories ([research record](#research-structural)).
 
 Figure 6.25 summarises the results of the preceding computational study. It does not represent the pipe inspection teaching case.
 
@@ -634,9 +634,9 @@ Investigating causal contribution requires specifying the modification, referenc
 TGCV research distinguishes four types of evidence, without imposing a linear maturity scale:
 
 - **Computational structural:** observed changes in accessibility and potential reachability in studied configurations.
-- **Empirical causal evidence on trajectories:** a randomised rural financial infrastructure expansion study, with 101 service areas and an archived sample of 4,184 households, provides bounded evidence on subsequent trajectories under a specific operationalisation of accessibility. It does not identify an isolated mediator effect or establish value causality.
-- **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. This qualifies a universal positive implication rather than estimating a general causal effect.
-- **Synthetic causal evidence on value:** a confirmatory experiment with nine conditions and 1,800 primary assignments provides evidence on an experimentally defined value measure under a stipulated mechanism and fixed identification assumptions. Three conditions exhibited positive directions, two adverse and four inconclusive. Inconclusive does not mean zero effect or equivalence; these frequencies do not describe real-world systems in general.
+- **Empirical causal evidence on trajectories:** a randomised rural financial infrastructure expansion study, with 101 service areas and an archived sample of 4,184 households, provides bounded evidence on subsequent trajectories under a specific operationalisation of accessibility. It does not identify an isolated mediator effect or establish value causality ([research record](#research-trajectory)).
+- **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. This qualifies a universal positive implication rather than estimating a general causal effect ([research record](#research-qualifying); [second series](#research-qualifying-2)).
+- **Synthetic causal evidence on value:** a confirmatory experiment with nine conditions and 1,800 primary assignments provides evidence on an experimentally defined value measure under a stipulated mechanism and fixed identification assumptions. Three conditions exhibited positive directions, two adverse and four inconclusive. Inconclusive does not mean zero effect or equivalence; these frequencies do not describe real-world systems in general ([research record](#research-synthetic)).
 
 ![Results of synthetic causal research](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg)
 
@@ -644,7 +644,7 @@ TGCV research distinguishes four types of evidence, without imposing a linear ma
 
 TGCV research has obtained bounded empirical evidence of the causal contribution of accessibility changes to subsequent trajectories, as well as bounded synthetic causal evidence of their contribution to an experimentally defined measure of value.
 
-These findings do not establish a general causal relationship between accessibility and value. Nor do they support the conclusion that expanding a system's possibilities necessarily produces more value.
+These findings do not establish a general causal relationship between accessibility and value. Nor do they support the conclusion that expanding a system's possibilities necessarily produces more value ([research record](#research-matrix)).
 
 ### Open scientific questions
 
@@ -711,3 +711,29 @@ The next section addresses how to guide transformation analysis towards value co
 
 <a id="ref-kornhauser"></a>
 - Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.
+
+### TGCV research records
+
+<a id="research-structural"></a>
+
+- TGCV. [Computational research closure record](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/03_EXPERIMENTS/EXT-1.1_Rust/execution/RUST-DYN-2_SCIENTIFIC_INTEGRATION_CLOSURE_v01.md).
+
+<a id="research-trajectory"></a>
+
+- TGCV. [Rural financial infrastructure study closure record](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_C09_KGFS_D5A_CLOSURE_RECORD_001.md).
+
+<a id="research-qualifying"></a>
+
+- TGCV. [Paired synthetic evidence control (first series)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E1_GATE_003.md).
+
+<a id="research-qualifying-2"></a>
+
+- TGCV. [Paired synthetic evidence control (second series)](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/TGCV_VSL_POST_E2_GATE_003.md).
+
+<a id="research-synthetic"></a>
+
+- TGCV. [Confirmatory synthetic causal experiment results](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md).
+
+<a id="research-matrix"></a>
+
+- TGCV. [Evidence-to-claim matrix, version 1.51](https://github.com/jcarmonabastida-pixel/TGCV/blob/main/00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md).
