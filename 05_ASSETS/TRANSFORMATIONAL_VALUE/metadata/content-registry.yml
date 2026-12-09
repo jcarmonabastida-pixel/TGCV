@@ -171,7 +171,7 @@ content:
       - TV-REF-023
       - TV-REF-024
       - TV-REF-025
-    # v0.1 paired introduction, eight objectives and section 6.1; review and figures 6.1–6.2 pending.
+    # v0.2 paired introduction, eight objectives and section 6.1 with figures 6.1–6.2; review pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -711,6 +711,30 @@ content:
     status:
       es: draft
       en: draft
+
+  - content_id: TV-DIA-013
+    content_type: diagram
+    title:
+      es: "Objetos y dimensiones de valoración"
+      en: "Objects and dimensions of evaluation"
+    sources:
+      es: assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.es.svg
+      en: assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-014
+    content_type: diagram
+    title:
+      es: "El valor desde diferentes perspectivas"
+      en: "Value from different perspectives"
+    sources:
+      es: assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg
+      en: assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg
+    status: draft
+    related:
+      - TV-CH-06
 
   - content_id: TV-TERM-028
     content_type: glossary_entry
