@@ -23,6 +23,14 @@ concepts:
   - TV-TERM-033
   - TV-TERM-034
   - TV-TERM-035
+  - TV-TERM-036
+  - TV-TERM-037
+  - TV-TERM-038
+  - TV-TERM-039
+  - TV-TERM-040
+  - TV-TERM-041
+  - TV-TERM-042
+  - TV-TERM-043
 prerequisites:
   - TV-CH-05
 references:
@@ -39,6 +47,11 @@ references:
   - TV-REF-031
   - TV-REF-032
   - TV-REF-033
+  - TV-REF-034
+  - TV-REF-035
+  - TV-REF-036
+  - TV-REF-037
+  - TV-REF-038
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -500,6 +513,8 @@ El análisis de posibilidades complementa la evaluación de resultados, pero no 
 
 En la inspección de tuberías, aumentar la cobertura puede requerir más recursos. Sin embargo, la coexistencia de costes y beneficios no demuestra que exista un compromiso inevitable. Una nueva modalidad puede proporcionar mayor cobertura a menor coste que una alternativa anterior. Esta comparación se limita a esos dos criterios; no acredita una frontera de eficiencia ni que las configuraciones intermedias sean factibles.
 
+La evaluación de alternativas con criterios explícitos se desarrolla en el [Green Book](#ref-green-book).
+
 ![Modificación de los compromisos entre objetivos](../../../assets/diagrams/TV-DIA-031/source/trade-offs.es.svg)
 
 *Figura 6.19. Modificación de los compromisos entre objetivos.*
@@ -509,6 +524,8 @@ En la inspección de tuberías, aumentar la cobertura puede requerir más recurs
 **Definición — [externalidad](../../../glossary/es/externalidad.md).** Efecto beneficioso o perjudicial que una actividad o decisión genera sobre terceros y que no queda plenamente incorporado en los costes, beneficios o mecanismos de compensación de quienes la originan.
 
 Una inspección que permita detectar antes una posible fuga podría reducir riesgos ambientales para terceros; también podría generar molestias durante su ejecución. Solo hablamos de externalidades en sentido económico si esos efectos no quedan plenamente incorporados o compensados por quienes los originan. No todo efecto indirecto ni todo efecto sobre una parte interesada es una externalidad.
+
+Esta delimitación es coherente con el tratamiento económico de las externalidades en el [Sistema de Cuentas Nacionales](#ref-sna).
 
 ![Externalidades positivas y negativas](../../../assets/diagrams/TV-DIA-032/source/externalities.es.svg)
 
@@ -520,7 +537,9 @@ Una inspección que permita detectar antes una posible fuga podría reducir ries
 
 **Definición — [efecto no anticipado](../../../glossary/es/efecto-no-anticipado.md).** Consecuencia de una acción, decisión o transformación cuya posible aparición no había sido contemplada por el actor o los actores considerados en el momento de referencia del análisis.
 
-El operador puede perseguir una mayor cobertura y anticipar un consumo energético adicional sin perseguirlo. Un uso posterior de imágenes que no había contemplado sería un efecto no anticipado. Para el mismo actor, resultado y momento de referencia, un resultado perseguido necesariamente ha sido contemplado. Los efectos no intencionados pueden ser beneficiosos o perjudiciales; también pueden aparecer indirectamente o con retraso. Merton (1936) analiza los límites de la anticipación en la acción social deliberada.
+El operador puede perseguir una mayor cobertura y anticipar un consumo energético adicional sin perseguirlo. Un uso posterior de imágenes que no había contemplado sería un efecto no anticipado. Para el mismo actor, resultado y momento de referencia, un resultado perseguido necesariamente ha sido contemplado. Los efectos no intencionados pueden ser beneficiosos o perjudiciales; también pueden aparecer indirectamente o con retraso. [Merton (1936)](#ref-merton) analiza los límites de la anticipación en la acción social deliberada.
+
+La evaluación de efectos previstos e imprevistos también se aborda en la [OCDE (2021)](#ref-oecd) y el [Magenta Book](#ref-magenta-book).
 
 ![Intención y anticipación de las consecuencias](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg)
 
@@ -544,6 +563,8 @@ Contribuir a construir valor no garantiza apropiarse de una parte proporcional. 
 
 B mejora el agregado, pero empeora la situación de los trabajadores respecto a A. No se deduce que B sea preferible. La distribución comprende también riesgos y consecuencias no monetarias que no tienen por qué ser aditivas o transferibles.
 
+La distinción entre creación y apropiación tiene un antecedente económico en [Brandenburger y Stuart (1996)](#ref-brandenburger-stuart); aquí se utiliza con un alcance analítico más amplio.
+
 ![Distribución de las consecuencias entre partes interesadas](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg)
 
 *Figura 6.22. Distribución de las consecuencias entre partes interesadas.*
@@ -556,6 +577,8 @@ Supongamos dos actores con valores iniciales (40,40). A=(60,60) y B=(90,30) tien
 
 Una transferencia hipotética de 10 unidades desde el primer actor en B al segundo produciría (80,40), una mejora de Pareto si las unidades fueran transferibles sin costes. La posibilidad aritmética no demuestra que la compensación sea accesible, acordada o efectivamente realizada.
 
+La distinción entre mejora de Pareto y compensación hipotética se desarrolla en [Kornhauser (2024)](#ref-kornhauser).
+
 ![Mejora agregada y mejora de Pareto](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg)
 
 *Figura 6.23. Mejora agregada y mejora de Pareto.*
@@ -565,6 +588,8 @@ Una transferencia hipotética de 10 unidades desde el primer actor en B al segun
 **Definición — [equidad](../../../glossary/es/equidad.md).** Cualidad de un trato, procedimiento o distribución que se considera justo conforme a principios y criterios normativos explícitos, teniendo en cuenta las circunstancias relevantes de las partes interesadas.
 
 Si dos comunidades presentan necesidades de recursos de 30 y 70 unidades, repartir 100 unidades por igual (50,50) difiere de asignarlas proporcionalmente a las necesidades (30,70). La proporcionalidad es un criterio normativo posible, no una regla universal de justicia. Una mejora de Pareto tampoco garantiza equidad: puede mantener desigualdades previas. TGCV no prescribe un criterio normativo único.
+
+La diversidad de criterios normativos se examina en [Fleurbaey (2026)](#ref-fleurbaey) y [Sen (1993)](#ref-sen).
 
 ![Igualdad y equidad en la asignación de recursos](../../../assets/diagrams/TV-DIA-036/source/resource-equity.es.svg)
 
@@ -614,3 +639,18 @@ La evaluación requiere considerar conjuntamente objetivos y criterios, consecue
 
 <a id="ref-mayne"></a>
 - Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.
+
+<a id="ref-sna"></a>
+- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.
+
+<a id="ref-merton"></a>
+- Merton, R. K. (1936). [The Unanticipated Consequences of Purposive Social Action](https://doi.org/10.2307/2084615). American Sociological Review, 1(6), 894–904.
+
+<a id="ref-brandenburger-stuart"></a>
+- Brandenburger, A. M., & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](https://doi.org/10.1111/j.1430-9134.1996.00005.x). Journal of Economics & Management Strategy, 5(1), 5–24.
+
+<a id="ref-fleurbaey"></a>
+- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](https://plato.stanford.edu/archives/sum2026/entries/economic-justice/). Stanford Encyclopedia of Philosophy, Summer 2026.
+
+<a id="ref-kornhauser"></a>
+- Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.
