@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.15
+version: 0.16
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -183,6 +183,10 @@ Para evitar ambigüedades conviene distinguir aquello que se valora de los crite
 Un resultado puede convertirse en objeto de valoración por sí mismo: disponer de información diagnóstica fiable puede ser importante antes de que se realice una reparación. Un indicador, por su parte, proporciona información sobre un aspecto del criterio; no equivale necesariamente al criterio completo ni al valor total.
 
 Los criterios deben responder a necesidades y objetivos relevantes. Una reducción de costes puede ser favorable desde una perspectiva económica y coexistir con un deterioro de la seguridad. Los criterios de evaluación complementarios y su aplicación contextual se desarrollan, en el ámbito de la evaluación de intervenciones, en [OCDE (2021)](#ref-oecd).
+
+Una necesidad expresa aquello que importa atender; un objetivo concreta una situación que se pretende conseguir; un criterio permite juzgar en qué medida una característica o consecuencia responde a ese objetivo; y un indicador aporta información para aplicar el criterio. Por ejemplo, ante la necesidad de proteger al personal, puede establecerse el objetivo de reducir su exposición a riesgos. Las horas de exposición son un indicador relevante, pero no describen por sí solas la gravedad ni la probabilidad de los daños.
+
+Medir y valorar son actividades relacionadas, pero distintas. Medir una reducción de horas proporciona información; juzgar si esa reducción es suficiente requiere considerar el riesgo, los requisitos de seguridad y las perspectivas pertinentes. Una valoración puede combinar magnitudes cuantitativas y juicios cualitativos fundamentados sin convertirlos necesariamente en dinero ni agregarlos en una puntuación única. Cuando un requisito de seguridad es obligatorio, un ahorro económico no compensa automáticamente su incumplimiento.
 
 ### La situación de referencia
 
