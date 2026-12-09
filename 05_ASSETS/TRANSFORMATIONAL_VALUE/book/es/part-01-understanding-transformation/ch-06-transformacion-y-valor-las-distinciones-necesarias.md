@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.16
+version: 0.17
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -335,6 +335,8 @@ En la inspección de tuberías, la disponibilidad de modalidades visual, instrum
 
 Distinguir disponibilidad y realización permite identificar posibilidades no utilizadas, sin confundirlas con resultados obtenidos.
 
+Conviene distinguir dos cambios diferentes: incorporar los medios y condiciones que hacen accesible la inspección remota, y realizar posteriormente una inspección mediante esa modalidad. El primero puede modificar el espacio de transformaciones accesibles; el segundo realiza una posibilidad concreta. Elegir una modalidad ya accesible no demuestra por sí solo que se haya ampliado dicho espacio. Para analizar un cambio generativo debemos comparar las posibilidades antes y después, bajo condiciones explícitas.
+
 ### Alcanzabilidad y trayectorias
 
 El [capítulo 5](ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md) introdujo la [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) y las [trayectorias](../../../glossary/es/trayectoria.md). Una transformación accesible en una configuración puede dar lugar a otra configuración en la que cambien las posibilidades. Las secuencias admisibles permiten estudiar qué estados podrían alcanzarse y por qué caminos.
@@ -416,6 +418,8 @@ Supongamos, únicamente a efectos didácticos, que sin la intervención el coste
 
 *Figura 6.14. Cambio observado y efecto causal hipotético.* Costes ficticios de 100 000 € antes, 82 000 € después y 90 000 € sin intervención en el mismo periodo posterior; ahorro observado de 18 000 € y causal condicionado de 8 000 €.
 
+¿Cómo podríamos fundamentar el coste contrafactual? Una posibilidad sería comparar unidades de inspección asignadas aleatoriamente a modalidades diferentes, cuando sea viable y éticamente admisible. Otra sería estudiar unidades comparables antes y después de la introducción de la modalidad, justificando los supuestos que permiten utilizar su evolución como referencia. Una comparación no aleatoria puede estar sesgada si, por ejemplo, se seleccionan para la nueva modalidad las tuberías más difíciles de inspeccionar. Ninguno de estos diseños acredita automáticamente la causalidad: deben examinarse sus supuestos, la calidad de los datos y la incertidumbre de las estimaciones.
+
 ### Contribución y atribución causal
 
 **Definición — [contribución causal](../../../glossary/es/contribucion-causal.md)**
@@ -442,6 +446,8 @@ Identificar un efecto bajo determinados supuestos no garantiza que estos sean v�
 | ¿Qué importancia tiene? | Criterios de costes, seguridad y calidad diagnóstica. |
 | ¿Qué contribuyó al resultado? | Registros de uso, mecanismos y explicaciones alternativas. |
 | ¿Qué efecto puede atribuirse? | Comparación defendible, diseño y supuestos explícitos. |
+
+Incluso si se fundamentara un ahorro causal de 8 000 €, ello establecería una contribución a un resultado económico específico, no necesariamente al valor global. Para evaluar este último habría que considerar también la calidad diagnóstica, la seguridad, los costes adicionales y la distribución de consecuencias. Una afirmación causal sobre una medida de valor requiere especificar esa medida y justificar el contraste causal correspondiente; no basta con demostrar un efecto sobre uno de sus indicadores.
 
 ### Implicaciones para la construcción de valor
 
