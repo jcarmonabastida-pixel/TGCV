@@ -1,10 +1,10 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.4
+**Version:** 0.5
 **Date:** 2026-12-09
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
-**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.21, commit 076b36e1a8476a9d2897b65b99f4398586fc5c13
-**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.3; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.2.
+**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.32, commit efdb073acc8c1de1a7da54d151a2ffee88f01d99
+**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.3.
 
 Owner instruction: collect and persist every concept, principle, method or other content deferred from Chapter 6 to Part II. Maintain this register as Chapter 6 preparation, drafting and review progress. No deferred item may disappear without a documented disposition. Preserve bilingual development and distinguish explicit deferrals from candidate operational elaborations inferred from source coverage. Proposed chapter destinations do not amend the approved architecture or establish a validated VALUE method.
 
@@ -27,9 +27,9 @@ E = explicit deferral in source map or recorded editorial decision; C = candidat
 | TR06-11 | E §6.7 | E | Monetización, costes y beneficios no monetizables, análisis económico / monetisation, non-monetisable effects and economic appraisal | 7.7,14.3 | 028 |
 | TR06-12 | E §6.7 | E | Internalización de externalidades y mecanismos de compensación / externality internalisation and compensation mechanisms | 12.6,14.2–3 | 028,034 |
 | TR06-13 | E §6.7 | C | Identificación y seguimiento de efectos indirectos, diferidos, no intencionados y no anticipados; realimentación / identification and monitoring of indirect, delayed, unintended and unanticipated effects; feedback | 11.5,12.6,15.7,16.3 | 007,023,030,035 |
-| TR06-14 | F §6.7 | C | Construcción, apropiación, distribución y pérdida de valor / value creation, capture, distribution and loss | 7.6 | F sources pending |
-| TR06-15 | F §6.7 | E | Análisis distributivo de beneficios, costes y riesgos por actor y horizonte / distributional appraisal of benefits, costs and risks by actor and horizon | 9.3–4,12.5–6,14.3,16.2 | 023,027,028,030; F verification pending |
-| TR06-16 | F §6.7 | E | Equidad, ponderaciones distributivas, agregación y compensaciones reales frente a hipotéticas / equity, distributional weights, aggregation and actual versus hypothetical compensation | 7.6–7,14.2–5 | F verification pending |
+| TR06-14 | F §6.7 | C | Construcción, apropiación, distribución y pérdida de valor / value creation, capture, distribution and loss | 7.6 | 036; scoped access |
+| TR06-15 | F §6.7 | E | Análisis distributivo de beneficios, costes y riesgos por actor y horizonte / distributional appraisal of benefits, costs and risks by actor and horizon | 9.3–4,12.5–6,14.3,16.2 | 023,027,028,030 |
+| TR06-16 | F §6.7 | E | Equidad, ponderaciones distributivas, agregación y compensaciones reales frente a hipotéticas / equity, distributional weights, aggregation and actual versus hypothetical compensation | 7.6–7,14.2–5 | 024,028,037,038; scoped access |
 | TR06-17 | D/F §6.9–10 | C | Selección de métodos según evidencia, propósito y alcance; límites de generalización / method selection by evidence, purpose and scope; generalisation limits | 13.9,14.5,16.4,17.7 | 023,030–033 |
 
 Reference numbers denote TV-REF IDs; candidate sources and specific method claims require verification. E items may be assigned to supplementary resources where detailed treatment would exceed the book's scope; Part II must explain the principle and link to that resource. C items are not approved additions or assertions that Chapter 6 explicitly deferred them.
@@ -49,3 +49,7 @@ Explicit deferred operational content (E): TR06-15: matrices of benefits, costs 
 ## TR06-09 and TR06-16 — Welfare and equity refinement (2026-12-09)
 
 Explicit deferred depth: TR06-09: Pareto improvement versus Pareto efficiency/optimality; dominance across actors versus across criteria; feasible Pareto frontier and dependence on alternative set; proposed §§12.3,14.2–3. TR06-16: equality of resources/opportunities/outcomes versus equity; normative criteria and their explicit justification; interpersonal comparability and aggregation limits; Kaldor and Hicks compensation tests, potential versus actual compensation, feasibility and transfer costs, reversal limitations; noncompensable rights and binding constraints; capability-based welfare evaluation and its distinction from TGCV accessibility. Proposed §§7.1,7.6–7,9.4,14.2–5; advanced welfare economics supplementary candidates. Sources: SEP scholarly secondary excerpts recorded in source map v0.25; Sen TV-REF-024 earlier scoped coverage. Original Kaldor/Hicks not retrieved; further verification required before detailed treatment. No mandatory welfare function or equity rule. Status open; no new IDs.
+
+## Integrated preparation reconciliation (2026-12-09)
+
+Compared source map v0.32, inventory and refinements, and current detailed TOC v1.4. Coverage A: 01,03; B: 01,02; C: 03–05; D: 06–08,17; E: 09–13; F: 09–12,14–17. All 17 inventory units retained; no additional independent unit identified in documented deferrals. TR06-14 broad unit remains C, explicit economic-depth refinement E; do not conflate. Proposed primary anchors (not approved TOC changes): 01 §9.4; 02 §9.3–5; 03 §7.2; 04 §14.3–5; 05 §15.6–9; 06 §12.5–8; 07 §13.2,13.7; 08 §13.4–5; 09 §14.2–3; 10 §14.3–4; 11 §14.3; 12 §12.6 and §14.2; 13 §12.6 and §16.3; 14 §7.6; 15 §14.3 and §16.2; 16 §7.6–7 and §14.2–5; 17 §13.9. Explicit refinements remain applicable, including §13.3 for disaggregated evidence. Stakeholder salience (power, legitimacy, urgency) as candidate operational elaboration under 02, not a normative priority rule; option-value assumptions and avoidance of double counting under 03; benefit baselines and emergent benefits under 05. Part III §18.3–4 integrates evaluation principles and causal limits without duplicating phase-level procedures (07–08); §18.5–7 integrates delayed, distributional and external effects and evidence (12–16). Detailed advanced methods remain candidates for linked resources; no universal VALUE method asserted. All units remain open; bilingual manuscript reconciliation mandatory before Chapter 6 closure, authoritative VALUE alignment and final destination approval before Part II design. Source limitations in map v0.32 retained. Control 5 PASS for documented preparation coverage only.
