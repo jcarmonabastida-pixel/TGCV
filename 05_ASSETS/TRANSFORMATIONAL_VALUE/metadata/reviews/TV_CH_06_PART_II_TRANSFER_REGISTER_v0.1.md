@@ -1,6 +1,6 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.5
+**Version:** 0.6
 **Date:** 2026-12-09
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.32, commit efdb073acc8c1de1a7da54d151a2ffee88f01d99
@@ -53,3 +53,7 @@ Explicit deferred depth: TR06-09: Pareto improvement versus Pareto efficiency/op
 ## Integrated preparation reconciliation (2026-12-09)
 
 Compared source map v0.32, inventory and refinements, and current detailed TOC v1.4. Coverage A: 01,03; B: 01,02; C: 03–05; D: 06–08,17; E: 09–13; F: 09–12,14–17. All 17 inventory units retained; no additional independent unit identified in documented deferrals. TR06-14 broad unit remains C, explicit economic-depth refinement E; do not conflate. Proposed primary anchors (not approved TOC changes): 01 §9.4; 02 §9.3–5; 03 §7.2; 04 §14.3–5; 05 §15.6–9; 06 §12.5–8; 07 §13.2,13.7; 08 §13.4–5; 09 §14.2–3; 10 §14.3–4; 11 §14.3; 12 §12.6 and §14.2; 13 §12.6 and §16.3; 14 §7.6; 15 §14.3 and §16.2; 16 §7.6–7 and §14.2–5; 17 §13.9. Explicit refinements remain applicable, including §13.3 for disaggregated evidence. Stakeholder salience (power, legitimacy, urgency) as candidate operational elaboration under 02, not a normative priority rule; option-value assumptions and avoidance of double counting under 03; benefit baselines and emergent benefits under 05. Part III §18.3–4 integrates evaluation principles and causal limits without duplicating phase-level procedures (07–08); §18.5–7 integrates delayed, distributional and external effects and evidence (12–16). Detailed advanced methods remain candidates for linked resources; no universal VALUE method asserted. All units remain open; bilingual manuscript reconciliation mandatory before Chapter 6 closure, authoritative VALUE alignment and final destination approval before Part II design. Source limitations in map v0.32 retained. Control 5 PASS for documented preparation coverage only.
+
+## TR06-11 — Intertemporal appraisal refinement (2026-12-09)
+
+Owner explicitly approved the §6.2 design and transfer refinement. Explicitly defer discounting and intertemporal appraisal methods, including assumptions and time horizon, under existing TR06-11, coordinated with TR06-04 (prospective uncertainty) and TR06-05/07 (reference and baseline). Proposed anchor §14.3–5; no universal discount rate or mandatory monetisation. Source: TV-REF-028 Green Book, within documented public appraisal scope; detailed passage verification required before Part II treatment. No new inventory unit; all 17 remain open.
