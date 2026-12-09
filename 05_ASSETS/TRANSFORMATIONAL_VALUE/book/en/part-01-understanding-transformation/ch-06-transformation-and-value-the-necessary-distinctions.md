@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.21
+version: 0.22
 created: 2026-12-09
 updated: 2026-12-10
 authors: []
@@ -844,8 +844,8 @@ Check whether you can explain in your own words:
 - Differences between accessibility, realisation, trajectory and outcome.
 - The difference between observed change and causal contribution.
 - Why structural modification does not guarantee more value.
-- Differences between aggregate improvement, Pareto improvement, distribution and equity.
-- The scope and limits of TGCV scientific evidence.
+- How to identify trade-offs, externalities and unintended or unanticipated effects, and distinguish value capture, distribution, aggregate improvement, Pareto improvement and equity.
+- How to distinguish conceptual foundations, bounded scientific evidence and open TGCV research questions.
 - An integrated reading of the case distinguishing opportunity, realisation and demonstration.
 
 This self-assessment is formative, not a competency certification.
