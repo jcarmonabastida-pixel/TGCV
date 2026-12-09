@@ -20,6 +20,8 @@ Mantener Solo yo, red restringida, dominios de paquetes solo según necesidad au
 
 ## 2. Instrucciones y fuentes
 
+![Arquitectura de instrucciones de Codex](figures/arquitectura-instrucciones-codex.svg)
+
 | Nivel | Persistencia | Función |
 | --- | --- | --- |
 | AGENTS.md raíz | Permanente | Principios generales TGCV y reglas del repositorio |
