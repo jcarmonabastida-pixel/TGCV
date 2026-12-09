@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.18
+**Version:** 0.19
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 CLOSED — STEP 2.6 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -509,3 +509,39 @@ Step 2.4 CLOSED: all five activities approved. 49 concepts traceable, 33 figures
 ## Continuity reconciliation — 2026-12-09
 
 Owner confirmed a parallel restatement of the purpose and eight learning objectives (OA6-01–08) in a conversation that had resumed at step 2.1. Remote retrieval established that v0.17 already contains explicitly approved, more detailed OA6.1–8 and completed steps 2.2–2.4. Preserve those canonical objectives, identifiers and all subsequent decisions; the parallel restatement is supplementary confirmation of the shared direction, not a replacement or amendment. In particular retain explicit reachability/trajectories, availability value, counterfactual reasoning, Pareto/equity and integrated application objective OA6.8. No new approval of manuscripts or implementation. Resume at 2.5 application exercise, then 2.6 and 2.7. No regression of completed steps.
+
+
+## 2.5 — Application exercise / Ejercicio de aplicación
+
+Owner explicitly approved on 2026-12-09 the exercise design, eight question blocks, indicative answers and self-assessment criteria. Title ES: De las nuevas posibilidades a la construcción de valor. EN: From new possibilities to value construction. Integrates Part I foundations, primarily OA6.8 and all eight chapter objectives; no VALUE procedure. After §§6.1–6.10, 45–60 minutes indicative, individual or group, bilingual equivalent data/questions/answers, standalone without interactive resources.
+
+Scenario: fictional water network pipe inspection. Initial accessible modalities A direct visual, B local instrumental, C external specialist service; generative change adds D remote inspection preserving previous modalities under stipulated enabling conditions. Compatible calibrated device, image acquisition/storage, qualified personnel, authorizations and operational conditions. Remote transmission depends on communications; local storage and later processing available. Distinguish transmission failure from impossibility of inspection or diagnostic outcome; do not assume alternatives satisfy criteria without checking. Distinguish inspection, information and subsequent physical intervention.
+
+Fictional comparable annual indicators (same definitions, units and scope):
+| Indicator | Prior year | First year | Descriptive change |
+|---|---:|---:|---:|
+| Inspection cost EUR | 100000 | 82000 | −18% |
+| Inspection coverage | 60% | 85% | +25 percentage points |
+| Personnel hazardous exposure hours | 120 | 70 | −41.7% |
+| Service interruptions | 12 | 9 | −25% |
+
+Prior favourable saving scenario EUR40000, anticipated EUR25000, observed EUR18000; favourable scenario not universal upper bound. Concurrent changes workload, service prices, staff experience. Workers less hazardous exposure but new skills required; external service providers fewer orders; users fewer interruptions with unknown causal contribution; anticipated increased equipment energy use; possible unanticipated secondary image use; potential reduced leakage risk benefiting community/environment. Distinguish observed, potential and unsubstantiated consequences.
+
+| Block | Objective | Questions and indicative answer |
+|---|---|---|
+| 1 | OA6.1 §§6.1–2 | What could be valuable and for whom? Identify objects, stakeholder needs, objectives, criteria, context and horizon; no necessary scalar aggregation. |
+| 2 | OA6.2 §6.3 | Interpret 40k favourable,25k anticipated,18k observed savings; distinguish potential/anticipated/realised evaluation and uncertainty; availability may have value without use. |
+| 3 | OA6.3 §6.4 | Distinguish accessible modalities, selection, realised transformation, reachability, trajectory, information and later intervention; analyse communications failure with local storage. Do not infer a realised modality or complete trajectory solely from availability or annual indicators. |
+| 4 | OA6.4 §6.5 | Observed saving 18k; stipulated hypothetical same-period no-intervention cost90k yields conditional causal saving8k; not evidence of actual counterfactual. Identify rival explanations and evidence needed. |
+| 5 | OA6.5 §6.6 | Independent alternatives from ABC: expansion ABCD; contraction AC by effective blocking of dangerous instrumental modality; reconfiguration ACD replacing B with D. Identify conditions for increased, decreased or unchanged evaluated value; not successive stages or cardinality-based prediction. |
+| 6 | OA6.6 §6.7 | Trade-offs, possible externalities, unintended/unanticipated effects, capture/distribution. Separate hypothetical comparable additive monetary units for operator/workers/providers/users: A=(40,30,10,20), B=(100,−20,30,10), totals100/120. B vs A +20 aggregate but workers and users worse; not Pareto improvement, no necessary preference or equity. No conflation with annual case observations. |
+| 7 | OA6.7 §§6.8–9 | Classify: adding accessible modality preserving prior set = conceptual conditional conclusion; 18k observed saving = fictional descriptive result; all saving caused by modality = unsupported causal claim; bounded TGCV empirical accessibility/trajectory evidence = scoped scientific finding; universal value increase from expansion = unsupported generalisation; fairer distribution = normative judgement requiring criteria. |
+| 8 | OA6.8 §6.10 | Integrated reasoned synthesis: possibilities and changes, intended and observed results, for whom and under which criteria, additional consequences, justified conclusions and further evidence. Distinguish opportunity, realisation and demonstration. |
+
+Guide after exercise: formative reasoning and calculations, alternative justified qualitative answers accepted, no single global value judgement. Self-assessment eight criteria aligned one-to-one with OA6.1–8: contextual value; potential/anticipated/realised; accessibility/realisation/trajectory/outcome; observed versus causal; structural change not guarantee; aggregate/Pareto/distribution/equity; scientific scope and limits; integrated application. Reflection not formal competency assessment. Reuse approved figures and tables, no extra static assets or fourth interactive resource. Chat sketches and answer reveal controls not production assets.
+
+Closing question ES: ¿Cómo podemos orientar las transformaciones de un sistema para construir valor, considerando sus posibilidades, las necesidades de las partes interesadas, las consecuencias y las evidencias disponibles?
+EN: How can we guide system transformations towards value construction, considering their possibilities, stakeholder needs, consequences and available evidence?
+Connect to Chapter 7 before introducing VALUE in Chapter 8. English wording subject to bilingual manuscript review.
+
+Step 2.5 CLOSED. Next 2.6 synthesis/reflection, then 2.7 integrated verification and explicit overall design approval before drafting. 33 figures/66 planned SVGs, three complementary explorers and 17 transfer units unchanged. No manuscript, Core, web implementation or publication changes authorised.
