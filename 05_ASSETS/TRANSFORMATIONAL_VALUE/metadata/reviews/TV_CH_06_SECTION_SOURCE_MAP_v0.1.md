@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.28
+**Version:** 0.29
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F CLOSED WITH SCOPED SOURCE COVERAGE; INTEGRATED REVIEW NEXT
 
@@ -187,3 +187,7 @@ Owner explicitly approved TV-TERM-040–043 and contextual/deferred treatment. T
 ## Integrated review — section coverage and terminology heading (2026-12-09)
 
 Reviewed current detailed TOC v1.3, source readiness record and source map v0.27. Scoped coverage: 6.1 A/B; 6.2 B/C; 6.3 C; 6.4 Core and prior chapters/D; 6.5 D; 6.6 A/C/D/E; 6.7 E/F; 6.8 governed scientific evidence; 6.9 Core and governed claim boundaries; 6.10 A–F and transfer register. All ten have identifiable foundations; this is a documentary coverage review, not independent source revalidation or final drafting readiness. Corrected §6.3 English heading expected value to anticipated value in detailed TOC v1.4, commit c99380e347b6a33240355424af8bafc9416284c7, exact reread PASS; no scope change. Master architecture has no matching conflicting phrase. Registry counts 43 terms, 38 references, transfer register 17 IDs. Pending: recheck scientific baseline and current pointer, full terminology cross-check, bibliographic metadata, transfer reconciliation and update stale readiness status after integrated gate. No manuscript or Core changes.
+
+## Integrated review — scientific consistency (2026-12-09)
+
+Fresh retrieval from main: Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad; current pointer 116f889c3f10ad603a3e54350af3ac826d421b61; versioned v1.51 and CURRENT alias both a81b1486378f55b83731665808d87ea9aef7b465. All match recorded baseline. Core §§1–8: S minimum, derived accessibility, sign-neutral reconfiguration, downstream evaluative Value, no retrospective validation. Matrix C08 H; C09 bounded empirical causal support for subsequent trajectories; C10 bounded synthetic causal support for V_CONT only, empirical causal validation, predictive testing and broader replication outstanding. C09 does not imply C10. VSL paired evidence qualifies universal positive implication, not a causal estimand. Core §7 representation-level predictive primary pass must not be conflated with value prediction. Editorial §§6.4–6.9 preserve these boundaries; §6.8 must acknowledge bounded synthetic causal evidence rather than claim complete absence of evidence; public prose avoids internal experiment acronyms. Approved didactic value characterisation remains editorial, not Core definition. Control 2/6 PASS for documentary consistency; no new scientific execution or independent raw artifact verification. Next terminology and bilingual consistency. No Core or manuscript edits.
