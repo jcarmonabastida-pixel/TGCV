@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -19,6 +19,10 @@ concepts:
   - TV-TERM-029
   - TV-TERM-030
   - TV-TERM-031
+  - TV-TERM-032
+  - TV-TERM-033
+  - TV-TERM-034
+  - TV-TERM-035
 prerequisites:
   - TV-CH-05
 references:
@@ -32,6 +36,9 @@ references:
   - TV-REF-028
   - TV-REF-029
   - TV-REF-030
+  - TV-REF-031
+  - TV-REF-032
+  - TV-REF-033
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -362,6 +369,69 @@ En particular, la valoración no aparece únicamente al final de una trayectoria
 
 La distinción entre posibilidades, realización, resultados y valoración nos prepara para abordar una cuestión adicional: ¿qué evidencias necesitamos para determinar si una transformación ha contribuido a producir el valor observado?
 
+## 6.5 Un resultado no es automáticamente un impacto atribuible
+
+### Observación de resultados y valoración de consecuencias
+
+Retomemos el ejemplo ficticio de 6.3. El coste anual de inspección pasa de 100 000 € a 82 000 € tras introducir una modalidad remota. La diferencia observada es un ahorro de 18 000 €. Bajo un criterio de reducción de costes y manteniendo comparables las partidas, constituye un resultado favorable. No demuestra cuánto ahorro produjo la nueva modalidad ni permite concluir que el valor global haya aumentado: también importan la calidad diagnóstica, la seguridad y otros criterios.
+
+La [OCDE (2021)](#ref-oecd) emplea impacto para examinar efectos significativos de nivel superior, incluidos los no intencionados. En evaluación causal, impacto puede designar la diferencia atribuible a una intervención. Conviene precisar el sentido utilizado: la importancia de una consecuencia no demuestra su origen causal.
+
+### Asociación y causalidad
+
+Que el ahorro se observe después de introducir la modalidad remota establece una sucesión temporal, no una explicación suficiente. También podrían haber cambiado la carga de trabajo, los precios o la experiencia del personal. Estos factores pueden interactuar: la tecnología puede facilitar la adquisición de imágenes, pero su utilidad depende de conocimientos y procedimientos organizativos.
+
+![Método de inspección, carga de trabajo, precios y experiencia como posibles explicaciones del coste observado; relaciones hipotéticas.](../../../assets/diagrams/TV-DIA-025/source/alternative-explanations.es.svg)
+
+*Figura 6.13. Explicaciones alternativas de un resultado.* Método de inspección, carga de trabajo, precios y experiencia como posibles explicaciones del coste observado; relaciones hipotéticas.
+
+### El razonamiento contrafactual
+
+**Definición — [contrafactual](../../../glossary/es/contrafactual.md)**
+
+> Situación o resultado que se habría producido bajo una condición o intervención alternativa a la considerada, manteniendo explícito el marco de comparación.
+
+La pregunta causal no es únicamente cuánto costaba inspeccionar antes, sino cuánto habría costado durante el mismo periodo posterior sin introducir la nueva modalidad. Siguiendo a [Hernán y Robins (2020)](#ref-hernan-robins) y [Pearl (2009)](#ref-pearl), el contraste debe especificar la intervención, el resultado y el marco de comparación.
+
+Supongamos, únicamente a efectos didácticos, que sin la intervención el coste del periodo posterior habría sido de 90 000 €. El ahorro causal condicionado a esa hipótesis sería 90 000 − 82 000 = 8 000 €, frente al ahorro observado de 18 000 €. Los 90 000 € no son una observación ni una estimación validada. Si el coste contrafactual fuera 82 000 €, el efecto sería nulo; si fuera inferior, la intervención habría aumentado el coste respecto a esa alternativa.
+
+![Costes ficticios de 100 000 € antes, 82 000 € después y 90 000 € sin intervención en el mismo periodo posterior; ahorro observado de 18 000 € y causal condicionado de 8 000 €.](../../../assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg)
+
+*Figura 6.14. Cambio observado y efecto causal hipotético.* Costes ficticios de 100 000 € antes, 82 000 € después y 90 000 € sin intervención en el mismo periodo posterior; ahorro observado de 18 000 € y causal condicionado de 8 000 €.
+
+### Contribución y atribución causal
+
+**Definición — [contribución causal](../../../glossary/es/contribucion-causal.md)**
+
+> Participación de un factor, condición o intervención en la producción de un resultado mediante una relación causal, sin que necesariamente constituya su única causa ni sea suficiente por sí sola para producirlo.
+
+**Definición — [atribución causal](../../../glossary/es/atribucion-causal.md)**
+
+> Determinación fundamentada de qué resultado, efecto o diferencia en un resultado puede asignarse causalmente a un factor o intervención, dentro de un alcance y unas condiciones de análisis especificados.
+
+La tecnología, el conocimiento y la organización pueden contribuir conjuntamente a mejorar una decisión de mantenimiento. No es necesario que uno de ellos sea la causa única ni que sus contribuciones puedan sumarse por separado. El análisis de contribución examina mecanismos propuestos, supuestos, resultados y explicaciones rivales ([Mayne, 2012](#ref-mayne); [Magenta Book](#ref-magenta-book)). Contribución y atribución se solapan; no son etapas obligatorias ni la atribución exige siempre una cifra.
+
+### Identificación causal y límites de las evidencias
+
+**Definición — [identificación causal](../../../glossary/es/identificacion-causal.md)**
+
+> Determinación de si un efecto causal especificado puede establecerse de manera unívoca a partir de la información disponible y de los supuestos adoptados sobre el sistema y el diseño de investigación.
+
+Identificar un efecto bajo determinados supuestos no garantiza que estos sean válidos ni que su estimación sea precisa. Los diseños experimentales, cuasiexperimentales y observacionales pueden aportar evidencia causal bajo condiciones diferentes. Los registros de mecanismos y el análisis de contribución pueden reforzar o cuestionar una explicación, sin identificar necesariamente una magnitud causal concreta. La elección depende de la pregunta y del contexto.
+
+| Pregunta | Evidencia pertinente en el ejemplo |
+|---|---|
+| ¿Qué se observó? | Registros comparables de costes e inspecciones. |
+| ¿Qué importancia tiene? | Criterios de costes, seguridad y calidad diagnóstica. |
+| ¿Qué contribuyó al resultado? | Registros de uso, mecanismos y explicaciones alternativas. |
+| ¿Qué efecto puede atribuirse? | Comparación defendible, diseño y supuestos explícitos. |
+
+### Implicaciones para la construcción de valor
+
+También podemos evaluar la disponibilidad de una modalidad alternativa sin que se haya utilizado. Si queremos atribuir causalmente el valor de esa disponibilidad a una intervención, debemos especificar qué cambió, qué criterio aplicamos y cuál es la comparación pertinente. Observar cambios en accesibilidad, trayectorias y valor no establece por sí solo sus relaciones causales.
+
+Estas distinciones permiten formular una nueva pregunta: ¿por qué ampliar las posibilidades de un sistema no garantiza construir más valor?
+
 ## Referencias
 
 <a id="ref-iso-56000"></a>
@@ -393,3 +463,12 @@ La distinción entre posibilidades, realización, resultados y valoración nos p
 
 <a id="ref-magenta-book"></a>
 - HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).
+
+<a id="ref-hernan-robins"></a>
+- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Revisión en línea consultada: enero de 2024.
+
+<a id="ref-pearl"></a>
+- Pearl, J. (2009). [Causal inference in statistics: An overview](https://doi.org/10.1214/09-SS057). Statistics Surveys, 3, 96–146.
+
+<a id="ref-mayne"></a>
+- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.
