@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.16
+**Version:** 0.17
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEPS 2.4.1–2.4.4 APPROVED — STEP 2.4.5 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -472,3 +472,36 @@ Production: 66 SVG files in 33 ES/EN pairs; shared composition, data, relationsh
 Acceptance: 49/49 original concepts traceable; 33 pairs/66 valid SVGs; bilingual equivalence; no clipping, overlaps or illegible elements; manuscript/figure/caption/alt consistency; verified calculations, scales, coordinates and units; primary scientific records checked and current evidence matrix reconciled; explicit separation of fictional examples, hypotheses and evidence; correct reused figure references; complete asset registry. Planning prototypes not final assets. In particular Pareto prototype shading must be corrected to exact region and equal-total line aligned with points; estimate chart labels must remain legible. Individual reused SVG inspection and primary source verification pending production. No SVGs created or manuscripts modified in this step.
 
 Step 2.4.4 closed. Next 2.4.5 complementary interactive resources; three candidates remain, 17 transfer units unchanged. No web implementation, Core or publication changes authorised.
+
+
+## 2.4.5 — Complementary interactive resources / Recursos interactivos complementarios
+
+Owner explicitly approved the three functional specifications, grouping and documentary custody on 2026-12-09. Family: Exploradores conceptuales / Conceptual Explorers. Provisional editorial IDs below. Learning complementary materials, independent of the book's readability and distinct from the scientific demonstrator. Future implementation pending separate authorization; no navigation architecture change approved.
+
+| ID | ES / EN | Learning linkage |
+|---|---|---|
+| TV-INT-CH06-01 | Explorador contrafactual / Counterfactual Explorer | §6.5, OA6.4, Fig. 6.14 |
+| TV-INT-CH06-02 | Explorador de posibilidades y valor / Possibilities and Value Explorer | §6.6, OA6.5, Figs. 6.15–6.18 |
+| TV-INT-CH06-03 | Explorador de distribución y mejora de Pareto / Distribution and Pareto Improvement Explorer | §6.7, OA6.6, Figs. 6.22–6.24 |
+
+01: fixed observed prior EUR100000 and posterior EUR82000; hypothetical same-period no-intervention cost slider EUR70000–110000 step1000, default/reset90000. Display three costs, observed saving18000, conditional causal saving cf−82000, positive/zero/negative interpretation. Fictional, no slider establishes actual counterfactual or evidence.
+02: initial set A–E; expansion A–H (+3), contraction A–C (−2), reconfiguration A–C,F,G (0, two replacements). Independent hypothetical annual incremental benefits/costs sliders EUR0–30000 step1000, defaults12000/20000. Show sets, cardinality change, balance benefits−costs and sign interpretation. Reset expansion and defaults. Economic assumptions independent of structural selection; no causal prediction or global value measure. Static figure 6.15 expansion to seven and interactive expansion to eight are distinct illustrative scenarios.
+03: baseline (40,40), default (90,30), independent outcome sliders a,b in 0–120 step5; hypothetical transfer t from actor1 to actor2, integer 0–a, reset transfer on either outcome change. Show (a−t,b+t), individual changes versus40, aggregate change a+b−80, Pareto improvement iff both >=40 and at least one >40. Distinguish baseline, aggregate loss/zero/gain and Pareto status. Reset all defaults. Plot non-worsening region exactly x>=40,y>=40, equal-total line and transfer movement; axes accommodate post-transfer outcome up to240. Comparable additive units and costless transfer are stipulated, not proof of feasibility, accessibility, actual compensation, equity or causality.
+
+Minimum functional acceptance cases:
+| Resource | Input | Expected |
+|---|---|---|
+| 01 | cf90000 | conditional saving8000 |
+| 01 | cf82000 | zero |
+| 01 | cf70000 | −12000 |
+| 02 | expansion,12000/20000 | +3,−8000 |
+| 02 | contraction,20000/12000 | −2,+8000 |
+| 02 | reconfiguration,equal benefits/costs | 0,0 |
+| 03 | 90,30,t0 | aggregate improvement, not Pareto |
+| 03 | 90,30,t10 | 80,40; Pareto improvement |
+| 03 | 40,40,t0 | no strict improvement |
+| 03 | 30,30,t0 | aggregate loss |
+
+Additional acceptance: boundary and reset tests, keyboard navigation, accessibility, responsive mobile layout, bilingual functional equivalence and textual interpretation equivalent to graphics. Each resource has introduction, instructions, initial scenario, controls, immediate interpretation, limitations and link to book section. Prototypes in chat are not production components or formal test evidence. Preserve these specifications for future Learning development; not part of 33 static figures or 66 SVG files.
+
+Step 2.4 CLOSED: all five activities approved. 49 concepts traceable, 33 figures/66 planned SVGs, three complementary resources, 17 open transfer units unchanged. Next 2.5 application exercise (OA6.8), then 2.6 synthesis/reflection and 2.7 integrated verification and explicit overall design approval before bilingual drafting. No manuscript, Core, Astro implementation or publication changes authorized.
