@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -598,6 +598,45 @@ La diversidad de criterios normativos se examina en [Fleurbaey (2026)](#ref-fleu
 ### Integración de la perspectiva sistémica del valor
 
 La evaluación requiere considerar conjuntamente objetivos y criterios, consecuencias, partes interesadas, entorno, horizontes temporales e incertidumbre. Estas dimensiones se relacionan y no constituyen una secuencia causal. Una transformación generativa puede modificar los compromisos existentes, pero su relevancia debe evaluarse con evidencia y criterios explícitos. No existe aquí una regla universal de monetización o agregación. El siguiente apartado examina el alcance de las evidencias de investigación de TGCV.
+
+## 6.8 La cuestión abierta de investigación que conecta accesibilidad y valor
+
+### De los fundamentos conceptuales a la pregunta científica
+
+Los capítulos anteriores permiten distinguir tres perspectivas complementarias: la estructural, que estudia las posibilidades del sistema; la dinámica, que estudia las trayectorias; y la evaluativa, que considera la relevancia de características, posibilidades y consecuencias para las partes interesadas. No son tres componentes ontológicos del sistema ni etapas necesariamente sucesivas. La disponibilidad de una opción puede ser relevante incluso sin realizarla.
+
+La coherencia conceptual permite formular una pregunta científica: ¿en qué condiciones un cambio en la accesibilidad contribuye causalmente a modificar el valor evaluado? Formularla no equivale a responderla.
+
+### La relación entre accesibilidad, alcanzabilidad y trayectorias
+
+Una modificación de las transformaciones accesibles puede cambiar los estados potencialmente alcanzables, pero no necesariamente las trayectorias realizadas. En un estudio computacional de TGCV, de 438 203 pares adyacentes con cambios de accesibilidad, 278 282 presentaron cambios en la alcanzabilidad potencial a un paso (63,5 %) y 159 921 no (36,5 %). Son proporciones descriptivas de los pares analizados, no probabilidades generales ni estimaciones causales de trayectorias realizadas.
+
+En la inspección de tuberías, incorporar una nueva modalidad puede ampliar las opciones sin modificar la modalidad finalmente elegida. También puede permitir una trayectoria antes inaccesible, si concurren las condiciones necesarias.
+
+### La investigación de la relación causal entre accesibilidad y valor
+
+Como se explicó en [6.5](#65), observar conjuntamente un cambio estructural y un cambio evaluativo no basta para atribuir causalidad. Una hipótesis puede considerar vías a través de trayectorias y resultados, o a través de la propia disponibilidad de opciones. Otros factores pueden afectar tanto a las posibilidades como a las consecuencias, y el contexto evaluativo determina qué se considera relevante. Estas vías son hipótesis, no un modelo causal identificado.
+
+Para investigar una contribución causal es necesario especificar la modificación, la comparación de referencia, el resultado evaluado, las condiciones de identificación y el alcance de la inferencia. Una asociación causal identificada para un resultado no acredita capacidad predictiva general.
+
+### Evidencias obtenidas y alcance de los resultados
+
+La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer una escala lineal de madurez:
+
+- **Estructural computacional:** cambios observados en la accesibilidad y la alcanzabilidad potencial en configuraciones estudiadas.
+- **Causal empírica sobre trayectorias:** un estudio de expansión aleatorizada de infraestructura financiera rural, con 101 áreas de servicio y una muestra archivada de 4 184 hogares, aporta evidencia acotada sobre trayectorias posteriores bajo una operacionalización específica de accesibilidad. No identifica un efecto mediador aislado ni acredita causalidad sobre el valor.
+- **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Esto delimita una implicación positiva universal, no estima un efecto causal general.
+- **Causal sintética sobre valor:** un experimento confirmatorio con nueve condiciones y 1 800 asignaciones primarias aporta evidencia sobre una medida de valor definida experimentalmente, bajo un mecanismo estipulado y supuestos de identificación fijados. Tres condiciones presentaron dirección positiva, dos adversa y cuatro inconcluyente. Inconcluyente no significa efecto nulo ni equivalencia; estas frecuencias no describen sistemas reales en general.
+
+La investigación de TGCV ha obtenido evidencias empíricas acotadas de la contribución causal de cambios en la accesibilidad a trayectorias posteriores, así como evidencias causales sintéticas acotadas de su contribución a una medida de valor definida experimentalmente.
+
+Estos resultados no establecen una relación causal general entre accesibilidad y valor. Tampoco permiten concluir que una ampliación de las posibilidades del sistema produzca necesariamente más valor.
+
+### Las cuestiones científicas que permanecen abiertas
+
+Queda por investigar la relación causal empírica entre accesibilidad y valor en otros contextos y con otras medidas, la capacidad predictiva respecto al valor y la generalización transversal de los resultados. La replicación independiente y la ampliación de dominios y medidas son necesarias para evaluar esos alcances. La evidencia predictiva relativa a la representación estructural no equivale a predicción del valor.
+
+El siguiente apartado aborda cómo orientar el análisis de transformaciones hacia la construcción de valor sin convertir estas hipótesis en garantías.
 
 ## Referencias
 
