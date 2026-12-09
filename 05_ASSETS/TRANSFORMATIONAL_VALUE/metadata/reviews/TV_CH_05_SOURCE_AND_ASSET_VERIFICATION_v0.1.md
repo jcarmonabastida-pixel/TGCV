@@ -1,6 +1,6 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.1
+**Version:** 0.2
 **Date:** 2026-12-08
 **Status:** Closure checks in progress
 **Branch:** strategy/transformational-value-learning
@@ -15,6 +15,10 @@ Direct GitHub retrieval of Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad, e
 
 Owner approved a targeted Spanish §5.2 correction: “S₅ no puede alcanzarse mediante una única transición desde S₀” replaces “S₅ no es accesible mediante un único paso desde S₀”. ES v0.12 commit 40d6a9c3093c64372d6330d6f3f14b56fcb15141, exact reread verified. EN unchanged. No other substantive manuscript changes.
 
-## 3–9. Remaining checks
+## 3. Terminology — PASS (focused)
 
-Terminology, bilingual equivalence, links, independent exercise resolution, twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
+Central terminology blob ec0861bf9131f833bf7395a5c6e5f53b20cd6511; ES manuscript baac194a7926dbc9fb4b9b23e11109abd7c1552a; EN 9a30f7c35a3272b80825c18013b7d0b413c6e49b. Six canonical definitions for 025–027 match glossary and central registry verbatim, with linked blockquote format. Glossary blobs ES a7aed89f53b42ad0ee431cc6d16491b6248c5942, 2cb3bf7ed7e1d6369822660f00066eaf7a9bea0f, d44a8ad6c5bd53aec4f1bfbeff1bf4fe288fee9f; EN ff73307943f0eaf737e375bee813c2335db45db7, ef2fb34927a4f8e9ebaaf9ed0ec820b7586ddfd9, 1183bdf4cbab052c2395bb138a6c99b38f0cef29. Definitions introduced in §§5.2–5.3; earlier mentions in learning objectives are previews, not substantive definitions. Related term 009 present in both frontmatters and linked in §5.6. Consistency checked against central definitions 020–024; no new terms or edits needed. Not a comprehensive re-audit of all 24 predecessor concepts. Full link audit pending. Draft status and synonym review retained.
+
+## 4–9. Remaining checks
+
+Bilingual equivalence, links, independent exercise resolution, twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
