@@ -1,5 +1,5 @@
 schema_version: 0.1
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 references:
   - id: TV-REF-001
     type: impact_evaluation_report
@@ -79,7 +79,7 @@ references:
     isbn: "978-1-60358-055-7"
     url: "https://www.chelseagreen.com/product/thinking-in-systems/"
     language: en
-    note: "Systems-thinking background for Chapters 1–2 and Chapter 5.4. Original text checked 2026-12-08, printed pp.38–39 (PDF pages 4–5), https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf: continuing stock changes during response delays, including inventory replenishment on p.39. Not TGCV validation."
+    note: "Systems-thinking background for Chapters 1–2 and Chapter 5.4. original passage provenance recorded in Chapter 5 source map v0.12 (2026-12-09), printed pp.38–39 (PDF pages 4–5), https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf: continuing stock changes during response delays, including inventory replenishment on p.39. Not TGCV validation. See metadata/reviews/TV_CH_05_SECTION_SOURCE_MAP_v0.1.md for detailed provenance and scope."
   - id: TV-REF-008
     type: technical_handbook
     authors:
@@ -206,7 +206,7 @@ references:
     doi: "10.1613/jair.1129"
     url: "https://doi.org/10.1613/jair.1129"
     language: en
-    note: "PDDL2.1 action schemas, preconditions and effects for Chapter 4.6; Chapter 5.4 original text checked 2026-12-08, section 5.1, https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html: endpoint and invariant conditions and concurrency constraints. Bounded formal analogy, not empirical TGCV evidence."
+    note: "PDDL2.1 action schemas, preconditions and effects for Chapter 4.6; Chapter 5.4 original passage provenance recorded in Chapter 5 source map v0.12 (2026-12-09), section 5.1, https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html: endpoint and invariant conditions and concurrency constraints. Bounded formal analogy, not empirical TGCV evidence. See metadata/reviews/TV_CH_05_SECTION_SOURCE_MAP_v0.1.md for detailed provenance and scope."
 
   - id: TV-REF-017
     type: book
@@ -217,7 +217,7 @@ references:
     publication: "Cambridge University Press"
     url: "https://msl.cs.uiuc.edu/~lavalle/planning/book.html"
     language: en
-    note: "Chapter 5.2 discrete planning background. Original text checked 2026-12-08, https://lavalle.pl/planning/node37.html, section 2.1.1 equations 2.1–2.2 and Formulation 2.1: state-dependent actions, transition function and finite sequences. Not a universal TGCV model."
+    note: "Chapter 5.2 discrete planning background. original passage provenance recorded in Chapter 5 source map v0.12 (2026-12-09), https://lavalle.pl/planning/node37.html, section 2.1.1 equations 2.1–2.2 and Formulation 2.1: state-dependent actions, transition function and finite sequences. Not a universal TGCV model. See metadata/reviews/TV_CH_05_SECTION_SOURCE_MAP_v0.1.md for detailed provenance and scope."
 
   - id: TV-REF-018
     type: journal_article
@@ -229,7 +229,7 @@ references:
     doi: "10.2307/2234208"
     url: "https://doi.org/10.2307/2234208"
     language: en
-    note: "Chapter 5.3 mechanism-specific background. Original text checked 2026-12-08, https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf, printed pp.116–117: adoption experience, increasing returns and reinforcement of historical differences. No universal irreversibility claim."
+    note: "Chapter 5.3 mechanism-specific background. original passage provenance recorded in Chapter 5 source map v0.12 (2026-12-09), https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf, printed pp.116–117: adoption experience, increasing returns and reinforcement of historical differences. No universal irreversibility claim. See metadata/reviews/TV_CH_05_SECTION_SOURCE_MAP_v0.1.md for detailed provenance and scope."
 
   - id: TV-REF-019
     type: journal_article
@@ -241,7 +241,7 @@ references:
     doi: "10.2307/2586011"
     url: "https://doi.org/10.2307/2586011"
     language: en
-    note: "Chapter 5.3 disciplinary background. Original text checked 2026-12-08, https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf, printed pp.251–252: broad and narrow path dependence; author focuses on increasing returns. Not universal lock-in."
+    note: "Chapter 5.3 disciplinary background. original passage provenance recorded in Chapter 5 source map v0.12 (2026-12-09), https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf, printed pp.251–252: broad and narrow path dependence; author focuses on increasing returns. Not universal lock-in. Direct PDF opening limitation and indexed/alternate-copy retrieval are recorded in that map. See metadata/reviews/TV_CH_05_SECTION_SOURCE_MAP_v0.1.md for detailed provenance and scope."
 
   - id: TV-REF-020
     type: book
