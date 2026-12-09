@@ -173,6 +173,10 @@ Registrar paquete, rama, SHA, controles, resultados individuales, Run ID, inform
 Al finalizar cada actividad o paso operativo, identificar todos los maestros e instrucciones afectados y actualizar sus secciones correspondientes con decisiones aprobadas, requisitos, procedimientos y resultados verificados. Development Progress es registro cronológico y punto de continuidad, no sustituto de los maestros. Distinguir estados propuestos, aprobados, implementados, verificados y pendientes. Persistir y verificar en GitHub los documentos afectados antes de declarar cerrada la actividad; informar de bloqueos de autorización o escritura. Mantener los documentos progresivamente, sin aplazar actualizaciones necesarias al cierre del paquete. La consolidación final verifica coherencia, no sustituye mantenimiento continuo. Evitar duplicaciones y preservar la función de cada documento. Mantener los límites de autorización vigentes.
 
 
+### Publicación selectiva organizativa
+
+En paquetes afectados aplicar Plan Maestro §2.1 y DEC-PUB-ORG-001: especificar selección, fuentes, ID e idioma, manifiesto, destinos y permisos; validar trazabilidad y enlaces sin publicar. Separar autorización de integración, subida pública, transferencia organizativa, dominio/alojamiento y despliegue. F5 registra bloqueos de infraestructura pendiente; no crear servicios ni duplicar repositorios por iniciativa del agente.
+
 ## 9. Referencias y antecedentes
 
 [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) · [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) · [Work Packages](TGCV_WEB_WORK_PACKAGES.md) · [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md) · [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md) · [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md).
