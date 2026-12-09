@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.22
+**Version:** 0.23
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F IN PROGRESS
 
@@ -157,3 +157,7 @@ Proposed scope: §6.7 and synthesis §§6.9–6.10; distinguish value constructi
 ## Mandatory Part II transfer register
 
 Owner instruction 2026-12-09: maintain [Chapter 6 Part II transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md) throughout source preparation, bilingual drafting and review; reconcile before Chapter 6 closure and Part II design. Initial inventory 17 items; explicit deferrals distinguished from inferred candidate elaborations. No silent loss.
+
+## Block F — Economic creation and capture (2026-12-09)
+
+Brandenburger, A.M. and Stuart, H.W. Jr. (1996), Value-Based Business Strategy, Journal of Economics & Management Strategy 5(1), 5–24, DOI 10.1111/j.1430-9134.1996.00005.x. Publisher abstract and metadata retrieved https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1430-9134.1996.00005.x; Columbia institutional abstract https://business.columbia.edu/faculty/research/value-based-business-strategy; author-hosted PDF indexed first page https://www.columbia.edu/~hws7/VBBS.pdf; sections 2–3 and 5 excerpts retrieved through third-party transcription https://es.scribd.com/doc/263943686/Brandenburger-Stuart-Jems-1996-Value-Based-Business-Strategy and https://id.scribd.com/doc/263943686/Brandenburger-Stuart-Jems-1996-Value-Based-Business-Strategy. No full-text or independent facsimile verification of sections 2–5 claimed. Candidate reference pending registration. Economic creation versus capture, simple chain willingness to pay minus supplier opportunity cost; negotiated price and resource payment allocate surplus under fixed endpoints. Illustrative WTP 150, opportunity cost 30, price 100, resource payment 60: buyer 50, firm 40, supplier 30. Not universal value function, not all benefits rival or transferable, not general causal TGCV evidence. Keep conceptual distinction in §6.7; detailed economic model, added value, bargaining assumptions and cooperative game theory deferred to Part II or supplementary resources, tracked in TR06-14. Next distributional appraisal and equity. No Core or manuscript edits.
