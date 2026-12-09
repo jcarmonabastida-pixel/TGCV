@@ -1,9 +1,9 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.13
+**Version:** 0.14
 **Date:** 2026-12-09
-**Status:** SOURCE MAP RECONCILED — FINAL CHAPTER CLOSURE PENDING
+**Status:** SOURCE MAP RECONCILED — CHAPTER EDITORIALLY CLOSED
 **Branch:** strategy/transformational-value-learning
 
 ## Governing sources
@@ -40,4 +40,4 @@ Independent retrieval on 2026-12-09: Meadows printed pp.38–39 (PDF indices 3�
 
 ## Editorial state and next gate
 
-All nine sections, seven objectives, nine conceptual figures and integrative exercise with its tenth figure approved by owner. Current paired manuscripts: ES v0.12 (blob baac194a7926dbc9fb4b9b23e11109abd7c1552a), EN v0.11 (blob 9a30f7c35a3272b80825c18013b7d0b413c6e49b). Didactic design v0.44 records implementation and historical approvals. Source and asset verification v0.8 records checks 1–7, including technical SVG regression run 48196953333. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635; bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86. Final cross-document reconciliation and closure decision remain pending. No publication authorised. Source scope and limitations above remain unchanged.
+All nine sections, seven objectives, nine conceptual figures and integrative exercise with its tenth figure approved by owner. Current paired manuscripts: ES v1.0 (blob 18b36da8f40858ced05830f8c62d418bd0e8e3e2), EN v1.0 (blob 0e641678f5d8cc80b62563898d0db7982af6da3e). Didactic design v0.45 records implementation and historical approvals. Source and asset verification v1.0 records checks 1–9, including technical SVG regression run 48196953333. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635; bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86. Editorial closure approved; manuscript bodies unchanged. No publication authorised. Source scope and limitations above remain unchanged.
