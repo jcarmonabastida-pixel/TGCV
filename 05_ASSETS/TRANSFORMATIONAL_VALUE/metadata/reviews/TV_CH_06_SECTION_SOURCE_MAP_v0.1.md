@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.5
+**Version:** 0.6
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCK A CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK B NEXT
+**Status:** SOURCE PREPARATION — BLOCKS A AND B CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK C NEXT
 
 ## Governing baseline
 
@@ -59,3 +59,9 @@ ES: Persona, grupo u organización que tiene intereses relacionados con un siste
 EN: An individual, group or organisation that has interests related to a system, can influence its operation or transformation, or may be affected by its characteristics, decisions, activities, outcomes or effects.
 
 Editorial adaptation, not canonical Core definition. Distinguish evaluator, beneficiary, affected party, criterion and time horizon. Candidate references Mitchell et al. and ISO 26000 pending registry inclusion; Freeman original pending or cite indirectly. No glossary or manuscript edits yet.
+
+## Block B — Final disposition (2026-12-09)
+
+TV-REF-026 and TV-REF-027 registered (212f613c1264320cd4649fc79f64bcb33976b04e). TV-TERM-028 registered (8ef18f174a97b9865dc0c083f2ee0b83fdd9ea2f); ES and EN glossary entries created (d64ea5a0136463482752eb1dcf8a9a695a5d8b18, 778e3fed5af952a6af14f232f3a7404b95fa7488). All exact remote rereads previously passed. Owner approval inferred from continuation, as recorded in terminology. Content registry reconciled in this step. Earlier pending statements in block B are historical and superseded by this disposition.
+
+Chapter 6.1–6.2: distinguish evaluator, beneficiary and affected party; influence does not measure effects. Six analytical prompts: object, perspective, context, criteria, comparison reference and time horizon. Economic, operational, human, social, environmental and strategic perspectives are illustrative, not canonical or exhaustive. Value can change without a change in accessible transformation space; accessibility changes do not guarantee value changes. Methods reserved for Part II. Block B closed for preparation, with previously recorded source access limitations. Next block C: potential, expected and realised value; distinguish present value of availability from conditional future benefits; avoid double counting. No manuscript or Core changes.
