@@ -199,7 +199,22 @@ content:
       - TV-REF-036
       - TV-REF-037
       - TV-REF-038
-    # v0.15 paired sections 6.1–6.10 and figures 6.1–6.33; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; 6.10 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; application exercise, answer guide and self-assessment integrated in both languages; exercise, answer guide and self-assessment explicitly approved by owner on 2026-12-09; independent Part I synthesis, holistic reread and final visual validation pending.
+    # v0.15 paired sections 6.1–6.10 and figures 6.1–6.33; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; 6.10 paired draft and figures integrated; editorial content explicitly approved by owner on 2026-12-09; application exercise, answer guide and self-assessment integrated in both languages; exercise, answer guide and self-assessment explicitly approved by owner on 2026-12-09; independent Part I synthesis drafted in both languages; synthesis owner review, holistic reread and final visual validation pending.
+
+  - content_id: TV-P1-SYN
+    content_type: synthesis
+    title:
+      es: "Fundamentos para comprender las transformaciones y el valor"
+      en: "Foundations for understanding transformations and value"
+    paths:
+      es: book/es/part-01-understanding-transformation/synthesis-and-reflection.md
+      en: book/en/part-01-understanding-transformation/synthesis-and-reflection.md
+    status:
+      es: draft
+      en: draft
+    prerequisites:
+      - TV-CH-06
+    # Independent Part I closing; owner review pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
