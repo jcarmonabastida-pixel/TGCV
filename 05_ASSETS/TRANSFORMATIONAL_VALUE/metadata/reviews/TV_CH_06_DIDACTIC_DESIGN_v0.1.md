@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.5
+**Version:** 0.6
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.3 DESIGN APPROVED — SECTION 6.4 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.4 DESIGN APPROVED — SECTION 6.5 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -109,3 +109,20 @@ Potential value is not the accessible transformation space or a universal upper 
 Five approved illustration concepts: (1) information, assumptions and uncertainty inform prospective assessment, expressed qualitatively, by scenarios or quantitatively; not an algorithm. (2) parallel comparison of three value perspectives without mandatory sequence. (3) fictional pipe inspection annual cost reference EUR100,000, observed EUR82,000; favourable scenario saving EUR40,000, initial anticipated EUR25,000, observed comparative saving EUR18,000; not causal effect or comprehensive value measure. (4) available emergency response, use/non-use branches, distinguish possible current availability value from conditional use benefits; final diagram must not imply availability value exists only in non-use branch or contingency necessarily implies use. (5) fictional revised annual savings estimates EUR25k (range 10–40k), EUR22k (15–30k), EUR19k (16–23k), observed EUR18k; ranges illustrative not confidence intervals, narrowing not guaranteed. Final paired SVGs, captions, alt text and asset registration pending; review overlap with §§6.1–2 and visual density (13 concepts cumulatively). Examples: pipe inspection, emergency generator, alternative supply route, reserve production capacity.
 
 Sources: TV-REF-028 Green Book, 029 Australian benefits guidance, 030 Magenta Book, 025 Hanemann, 022 ISO 55000, within recorded scope/access limits. Existing transfer units TR06-03 availability/option methods and double counting, 04 scenarios/probability/expectation, 05 benefits management, 06/07 causal hypotheses and testing, 11 economic/intertemporal appraisal cover deferrals; no new unit or register revision needed. Learning outcome: distinguish possible, anticipated and actually obtained value; recognise possible value of availability and non-guaranteed benefits of transformation. Next §6.4. No manuscript or publication approval.
+
+## 2.3.4 — §6.4 Possibility is not action; action is not outcome / Posibilidad no es acción; acción no es resultado
+
+Owner explicitly approved the design, four illustration concepts and prior-figure reuse criterion on 2026-12-09. OA6.3. Reuse earlier definitions through glossary and chapter links rather than repeat them.
+
+Approved internal sequence (ES / EN):
+1. De las posibilidades accesibles a las transformaciones realizadas / From accessible possibilities to realised transformations.
+2. Alcanzabilidad y trayectorias / Reachability and trajectories.
+3. De la acción a los resultados / From action to outcomes.
+4. De los resultados a su valoración / From outcomes to their evaluation.
+5. Integración de las perspectivas estructural, dinámica y evaluativa / Integrating structural, dynamic and evaluative perspectives.
+
+Accessibility does not imply realisation; mechanisms need not involve intentional human decisions. Distinguish accessible transformations at a specified configuration, reachable states under conditions, possible trajectories and realised trajectory. A new accessible possibility may change reachability without changing realised trajectory. Distinguish action, immediate output, outcome and subsequent effect as contextual analytical distinctions, not universal taxonomy. Pipe example: inspection, images/records, interpretable information or insufficient information, possible improved maintenance decisions or repeated inspection. Distinguish informational state from physical pipe state; inspection is not repair. Assess observed outcomes using stakeholder perspectives, criteria and evidence; information can itself have value, separate from conditional subsequent benefits. No automatic causal attribution.
+
+Four approved illustration concepts: (1) accessible set of six transformations with one realised at the reference configuration; (2) possible state-transition paths and highlighted realised trajectory, conditional transitions; prioritise reuse/cross-reference of Chapter 5 figures before creating new asset; (3) inspection and images leading to alternative information outcomes and possible downstream consequences; (4) principal integrative diagram configuration, accessible transformations, reachability, trajectories, outcomes/consequences and evaluation. Final diagram must show additional evaluative links or complementary representation for current characteristics and available possibilities, not imply value only at end. Arrows analytical, not necessary implications or established causal links. Structural, dynamic and evaluative perspectives are teaching perspectives, not new ontological layers. Review density and redundancy; 17 cumulative illustration concepts, not final asset count. Final bilingual SVGs, captions, alt text and registration pending.
+
+Core retrieved directly from main at 01_CORE/architecture/TGCV_CORE_v_current.md, §§2–6: T_acc derived from S,C,L; delta T_acc → delta Reach → delta Trajectory → Outcome → Value is analytical extension, not universal causal law. Value downstream evaluative layer, not independent ontological primitive or retrospective Core proof. No Core revision. Sources: prior Chapters 3–5, TV-REF-023 OECD, 029 Australian benefits guidance, 030 Magenta Book, scoped source-map limits. Existing transfer units TR06-09 alternatives/trajectory comparison, 05 benefits, 06 mechanisms/hypotheses, 07/08 causal assessment, 13 indirect/delayed consequences cover deferrals; no new unit or register revision. Learning outcome: distinguish possibilities, realisation, trajectory, outcomes and evaluation without inferring attribution. Next §6.5. No manuscript or publication approval.
