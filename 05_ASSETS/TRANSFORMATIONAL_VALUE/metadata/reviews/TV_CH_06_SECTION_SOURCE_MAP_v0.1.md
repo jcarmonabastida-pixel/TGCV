@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.16
+**Version:** 0.17
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E IN PROGRESS
 
@@ -125,3 +125,7 @@ Owner explicitly approved all four bilingual definitions and remaining concept t
 ## Block E — Didactic orientation (2026-12-09)
 
 Proposed scope for §6.7 and reinforcement of §6.6: trade-offs between objectives, externalities, unintended effects, indirect effects and temporal effects; overlapping analytical dimensions, not exclusive taxonomy. Distinguish unintended (not intended) from unforeseen (not anticipated), and adverse from unintended. Externalities are not all indirect effects or all effects on stakeholders; economic meaning concerns effects on third parties not fully reflected in relevant transactions/decisions. Coexisting costs and benefits do not alone demonstrate an unavoidable trade-off. No assumption of commensurability or universal net-value aggregation. Pipe inspection illustrative consequences: safety, coverage, early detection versus infrastructure cost, new dependencies and cybersecurity risk; hypothetical only. Distribution across stakeholders leads to Block F. Candidate reuse of TV-REF-007 Meadows, 008 INCOSE, 009 NASA, 023 OECD, 027 ISO 26000, 028 Green Book and 030 Magenta Book; check relevant original passages before claiming coverage. Additional economics source for externalities and original unintended-consequences literature to be assessed. Detailed optimization, multicriteria evaluation and monetization deferred to Part II or supplementary resources. No manuscript or Core changes. Next source verification for trade-offs and externalities.
+
+## Block E — Trade-offs and externalities source verification (2026-12-09)
+
+Original excerpts retrieved: NASA Systems Engineering Handbook, TV-REF-009, §6.8.1.1–2, especially §6.8.1.2.1–4, https://www.nasa.gov/reference/6-8-decision-analysis/; criteria, mandatory versus enhancing criteria, alternatives, evaluation and uncertainty. Reuse existing requirements, performance objectives and preferences glossary entries. HM Treasury Green Book 2026, TV-REF-028, chapters 6 and 8, https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026; shortlist trade-offs, social versus financial costs, nonmonetisable effects, market prices and externalities. Complementary original excerpt: System of National Accounts 2008, chapter 29 §29.42, https://www.elibrary.imf.org/abstract/book/9789211615227/ch029.xml, third-party impacts not accounted for in monetary transactions or arising without a transaction; candidate bibliography entry pending metadata review. No full-text reading claimed. Engineering and economic/accounting scopes distinct; not TGCV validation. Illustrative alternatives A/B/C trade cost against safety; B dominates D on those two criteria only. New accessible alternatives may alter feasible trade-offs but no guarantee. Boundary-crossing effects alone are not economic externalities. Proposed diagram conceptual, not empirical or estimated Pareto frontier. Next verify unintended versus unanticipated effects and systemic feedback. No Core or manuscript edits.
