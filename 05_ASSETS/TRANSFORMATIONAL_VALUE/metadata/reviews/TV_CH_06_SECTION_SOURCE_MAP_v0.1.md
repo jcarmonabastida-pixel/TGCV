@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.9
+**Version:** 0.10
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D NEXT
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D IN PROGRESS
 
 ## Governing baseline
 
@@ -84,3 +84,7 @@ Editorial synthesis: transformation delivery, observed outcome, benefits/adverse
 ## Block C — Final disposition (2026-12-09)
 
 Closed for scoped source preparation. Continuation interpreted as approval of the three bilingual analytical definitions TV-TERM-029–031 and anticipated value / valor esperado; mathematical expected value reserved for probabilistic contexts. References TV-REF-028–030 registered; APM complementary. Six glossary entries and content registry reconciled. Remote cross-check 6/6 passed: definitions match terminology registry, content IDs and paths match content registry, and all three reference IDs resolve. Earlier pending statements are superseded. Publication years for TV-REF-029 and 030 remain null pending bibliographic verification before final chapter bibliography; no claim of full-text review. No Core or manuscript changes. Next block D: evaluation, contribution, attribution, counterfactual reasoning, distinguishing observed outcomes and assessed value from causal effects; reuse Magenta Book and OECD, verify scientific evidence scope separately.
+
+## Block D — Evaluation, outcomes and impact (2026-12-09)
+
+Primary excerpts independently retrieved: OECD (2021), TV-REF-023, chapter 4, effectiveness and impact sections, https://www.oecd.org/en/publications/applying-evaluation-criteria-thoughtfully_543e84ed-en/full-report/understanding-the-six-criteria-definitions-elements-for-analysis-and-key-challenges_2843ff7d.html. Distinguishes results levels, achievement of objectives and significant higher-level effects, including adverse/unintended effects. HM Treasury, TV-REF-030, Magenta Book §§1.7–1.8 and chapter 2, https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html; Annex A §A1.4 https://www.gov.uk/government/publications/the-magenta-book/magenta-book-annex-a-analytical-methods-for-use-within-an-evaluation-html (updated 15 May 2026). Distinguishes process, impact and value-for-money evaluation, counterfactual comparison and evidence-based contribution claims; contribution analysis is not definitive proof or precise effect-size estimation. Scope: public interventions/development evaluation, not universal TGCV definitions. Impact as higher-level significance (OECD) and impact as causal difference (evaluation design) must be distinguished explicitly; no automatic equivalence. Example: reduced inspection duration observed after procedure introduction is not itself causal evidence; changes in workload, equipment or staffing may explain it. Valuation requires criteria and evidence independently of attribution. Next: causal inference foundations, then contribution analysis and TGCV evidence scope. No new glossary entries or manuscript changes.
