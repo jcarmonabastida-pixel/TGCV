@@ -609,13 +609,13 @@ Conceptual coherence enables a scientific question: under what conditions does a
 
 ### The relationship between accessibility, reachability and trajectories
 
-A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. A TGCV computational study analysed 516,061 adjacent configuration pairs. Of the 438,203 pairs in which accessibility changed, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories ([research record](#research-structural)).
+A modification of accessible transformations may change potentially reachable states, but not necessarily realised trajectories. A TGCV computational study conducted on the Rust ecosystem analysed 516,061 adjacent configuration pairs. Of the 438,203 pairs in which accessibility changed, 278,282 exhibited changes in one-step potential reachability (63.5%) and 159,921 did not (36.5%). These are descriptive proportions of the analysed pairs, not general probabilities or causal estimates of realised trajectories ([research record](#research-structural)).
 
 Figure 6.25 summarises the results of the preceding computational study. It does not represent the pipe inspection teaching case.
 
 ![Changes in accessibility and potential reachability](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg)
 
-*Figure 6.25. Changes in accessibility and potential reachability.*
+*Figure 6.25. Changes in accessibility and potential reachability in the Rust ecosystem study.*
 
 Returning to the teaching example, in pipe inspection, adding a new modality may expand options without changing the modality ultimately selected. It may also enable a previously inaccessible trajectory if the necessary conditions hold.
 
