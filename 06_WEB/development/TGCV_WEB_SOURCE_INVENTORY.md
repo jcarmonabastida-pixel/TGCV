@@ -250,6 +250,8 @@ Documentos localizados en main:
 | 00_GOVERNANCE/SIP/TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md | Registro de conservación |
 | 00_GOVERNANCE/decisions/C10_S_DIRECT_ZT_CONFIRMATORY_SCIENTIFIC_ACCEPTANCE.md | Aceptación científica formal |
 
+**Artefacto confirmatorio canónico:** [Release permanente C10-S Direct Z_T](https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-confirmatory-evidence), archivos `confirmatory.zip` y `preservation-audit.json`. Run científico [47239499158](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47239499158), artefacto 15815775141, candidato `9c17fcf6b45102764e83d64aa357b1bb43c9c947`. SHA-256 del ZIP: `d5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f`. Preservación run 47359640029: 3606 archivos, 1800 identidades primarias únicas, PASS según registro canónico. Aceptación 2026-12-04: apoyo causal sintético acotado para V_CONT; no evidencia empírica ni predictiva. No depender del PDF local Tier A.
+
 Junto con 06_WEB/archive/2026-12-04/TGCV_WEB_EVIDENCE_ACCESSIBILITY_VALUE_v0.1.md, constituyen la referencia de presentación de evidencia causal sintética acotada. No reabrir el experimento ni modificar conclusiones.
 
 ## 8. SP4 — Experiencias interactivas
@@ -373,7 +375,7 @@ Las nueve ubicaciones siguientes son un inventario histórico y describen el ré
 | MT5 | TGCV_MT5_Paving_Streets_RESTAT_2/ | Manifiesto de congelación y documentación |
 | EXT-1.1 Rust | TGCV_Rust_Audit/ | Base de datos experimental |
 | EXT-1.1 Rust | rust_repos_2022_09_07.zip | Dataset candidato |
-| C10-S | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe de auditoría diagnóstica |
+| C10-S Tier A (antecedente) | C10S_TierA_diagnostic_audit_run_46104676103_v2.pdf | Informe diagnóstico histórico; contenido y relación exacta pendientes de comprobar. No es el artefacto confirmatorio Direct Z_T ni requisito de recuperación para su presentación |
 
 | Activo tecnológico local | Referencia identificada |
 |---|---|
@@ -421,3 +423,23 @@ PT0.3 identifica ubicaciones; SP3 realiza inventario material dirigido por matri
 | DIAG-003 | Suspendido; preservar candidato y antecedentes, custodia pendiente |
 
 No trasladar evidencias restringidas al repositorio público. Esta actualización no acredita acceso individual a cada activo, ni cierra PT0.3. Conservar [inventario histórico íntegro](archive/2026-12-09/development/TGCV_WEB_SOURCE_INVENTORY.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
+
+
+### 12.1 Contraste de continuidad científica (2026-12-09)
+
+Referencia main: `b77a2f8e169aa7adc503778dd464888b600fd81b`. Puntero vigente v1.51 (2026-12-04); alias y versión numerada idénticos. La matriz es acumulativa: desde v1.47 incorpora y reconcilia C10-S; no presupone que toda la evidencia anterior a diciembre permanezca sin cambios desde septiembre. Mantener inventario histórico como punto de partida y contrastar con los registros materiales vigentes por paquete SP3. C09 conserva apoyo causal empírico acotado (KGFS D5-A); C10 apoyo causal sintético acotado (Direct Z_T); no generalizar ni reabrir experimentos.
+
+Comprobación de rutas experimentales explícitas en el árbol main (existencia, no integridad de contenidos):
+
+| Ruta | Estado |
+|---|---|
+| `03_EXPERIMENTS/EMP-1.1/` | Localizada |
+| `03_EXPERIMENTS/EXT-1.0_CollegeMsg/` | Localizada |
+| `03_EXPERIMENTS/EXT-1.1_Rust/` | Localizada |
+| `03_EXPERIMENTS/C10-S/` | Localizada |
+| `03_EXPERIMENTS/MT4/` | Localizada |
+| `03_EXPERIMENTS/MT5/` | Localizada |
+| `03_EXPERIMENTS/VSL/` | Localizada |
+| `03_EXPERIMENTS/VSL_SYNTHETIC_MIN_V001/` | Localizada |
+
+Release confirmatoria localizada con ambos activos; no se descargaron ni recalcularon sus hashes en esta revisión. Las carpetas locales, expedientes sin ruta exacta y artefactos individuales restantes no se verificaron materialmente. No cerrar PT0.3 ni sustituir el inventario material SP3.
