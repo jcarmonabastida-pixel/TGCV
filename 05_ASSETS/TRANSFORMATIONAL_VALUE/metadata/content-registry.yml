@@ -832,6 +832,54 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-040
+    content_type: glossary_entry
+    term:
+      es: "apropiación de valor"
+      en: "value capture"
+    paths:
+      es: glossary/es/apropiacion-de-valor.md
+      en: glossary/en/value-capture.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-041
+    content_type: glossary_entry
+    term:
+      es: "distribución del valor"
+      en: "value distribution"
+    paths:
+      es: glossary/es/distribucion-del-valor.md
+      en: glossary/en/value-distribution.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-042
+    content_type: glossary_entry
+    term:
+      es: "equidad"
+      en: "equity"
+    paths:
+      es: glossary/es/equidad.md
+      en: glossary/en/equity.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-043
+    content_type: glossary_entry
+    term:
+      es: "mejora de Pareto"
+      en: "Pareto improvement"
+    paths:
+      es: glossary/es/mejora-de-Pareto.md
+      en: glossary/en/Pareto-improvement.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
