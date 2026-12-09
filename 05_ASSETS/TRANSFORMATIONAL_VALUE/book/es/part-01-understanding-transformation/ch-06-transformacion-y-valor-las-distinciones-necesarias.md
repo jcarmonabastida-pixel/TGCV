@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.14
+version: 0.15
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -767,6 +767,66 @@ El capítulo 7 profundizará en la comprensión de la construcción de valor; el
 ![Transición desde los fundamentos de la Parte I a la comprensión de la construcción de valor y al desarrollo de VALUE](../../../assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg)
 
 *Figura 6.33. De comprender las transformaciones a construir valor.*
+
+## Ejercicio de aplicación — De las nuevas posibilidades a la construcción de valor
+
+**Duración orientativa:** 45–60 minutos. Individual o en grupo. Caso ficticio; todos los datos son didácticos, no resultados de investigación.
+
+Una entidad gestiona la inspección de tuberías de una red de abastecimiento de agua. Inicialmente dispone de tres modalidades accesibles: A, inspección visual directa; B, inspección instrumental local; C, servicio especializado externo. Una modificación generativa añade D, inspección remota, conservando las anteriores. Se estipula que dispone de un dispositivo compatible y calibrado, adquisición y almacenamiento de imágenes, personal cualificado, autorizaciones y condiciones operativas necesarias. La transmisión remota depende de las comunicaciones; existe almacenamiento local para procesamiento posterior, cuya adecuación a los requisitos debe comprobarse.
+
+Los indicadores anuales tienen idénticas definiciones, unidades y alcance:
+
+| Indicador | Año anterior | Primer año |
+|---|---:|---:|
+| Coste de inspección | 100 000 € | 82 000 € |
+| Cobertura de inspección | 60 % | 85 % |
+| Exposición del personal a riesgos (horas) | 120 | 70 |
+| Interrupciones del servicio | 12 | 9 |
+
+Antes del cambio se consideró un escenario favorable de ahorro de 40 000 € y se anticipó un ahorro de 25 000 €. Durante el primer año también cambiaron la carga de trabajo, los precios de los servicios y la experiencia del personal. Los trabajadores registraron menor exposición, pero necesitan nuevas competencias; los proveedores externos recibieron menos pedidos y los usuarios experimentaron menos interrupciones. Se anticipó mayor consumo energético de los equipos; podría aparecer un uso secundario no anticipado de las imágenes. Una reducción del riesgo de fugas podría beneficiar a la comunidad y al medio ambiente, pero no se ha acreditado.
+
+### Preguntas
+
+1. **Valor contextual.** ¿Qué podría ser valioso y para quién? Identifica objetos de valoración, necesidades, objetivos, criterios y horizontes temporales.
+2. **Perspectivas del valor.** Interpreta los ahorros de 40 000 €, 25 000 € y 18 000 €. ¿Qué valor podría tener disponer de D sin utilizarla?
+3. **Posibilidades y trayectorias.** Distingue modalidades accesibles, selección, transformación realizada, alcanzabilidad, trayectoria, información y posterior intervención. ¿Qué implicaría un fallo de comunicaciones? ¿Qué puede inferirse de los indicadores sobre la modalidad utilizada?
+4. **Observación y causalidad.** Calcula los cambios descriptivos de los cuatro indicadores. Si se estipula hipotéticamente que sin la modificación el coste del primer año habría sido 90 000 €, ¿cuál sería el ahorro atribuible bajo ese supuesto? ¿Qué explicaciones alternativas y evidencias habría que considerar?
+5. **Cambios estructurales.** Compara tres alternativas independientes respecto a ABC: ABCD; AC, mediante bloqueo efectivo de B por razones de seguridad; ACD, sustituyendo B por D. Clasifica cada cambio y explica cuándo podría aumentar, disminuir o mantener el valor evaluado.
+6. **Distribución y consecuencias.** Identifica compromisos, posibles externalidades y efectos no intencionados o no anticipados. En un ejercicio separado, con unidades monetarias comparables y aditivas, los valores para operador, trabajadores, proveedores y usuarios son respectivamente X=(40,30,10,20) e Y=(100,−20,30,10). Compara totales, distribución y mejora de Pareto. ¿Es Y necesariamente preferible o más equitativa?
+7. **Alcance de las afirmaciones.** Clasifica: (a) añadir D accesible conservando ABC amplía el conjunto; (b) se observaron 18 000 € de ahorro; (c) D causó todo el ahorro; (d) TGCV dispone de evidencia causal empírica acotada sobre accesibilidad y trayectorias; (e) toda ampliación produce más valor; (f) una distribución es más justa.
+8. **Síntesis.** Explica qué posibilidades cambiaron, qué resultados se pretendían y observaron, para quién y según qué criterios, qué consecuencias adicionales importan, qué conclusiones están justificadas y qué evidencias faltan.
+
+### Guía de respuestas
+
+1. La información diagnóstica, la seguridad, la continuidad y los costes pueden ser valiosos para diferentes actores. El operador puede priorizar fiabilidad y costes; los trabajadores, seguridad y formación; los proveedores, actividad comercial; los usuarios, continuidad y calidad; la comunidad, consecuencias ambientales. Explicitar criterios y horizonte anual o de largo plazo. No es obligatorio agregar todo en una cifra.
+2. Los 40 000 € representan un escenario favorable de valor potencial, no un máximo universal; 25 000 €, ahorro anticipado; 18 000 €, diferencia observada de costes y componente de una valoración realizada, no ahorro causal demostrado. La disponibilidad de D puede aportar flexibilidad o preparación incluso sin uso, si se fundamenta su valoración.
+3. ABCD es el conjunto estipulado; seleccionar D no equivale a realizarla. La alcanzabilidad de una configuración posterior depende de una trayectoria admisible; una trayectoria realizada puede producir imágenes e información, sin reparar la tubería. Un fallo de transmisión puede impedir el envío inmediato, pero no necesariamente la inspección ni el diagnóstico posterior si almacenamiento y procesamiento satisfacen los requisitos. Los indicadores no identifican por sí solos la modalidad ni la trayectoria realizada.
+4. Coste: −18 000 € (−18 %); cobertura: +25 puntos porcentuales; exposición: −50 horas (−41,7 %); interrupciones: −3 (−25 %). Bajo el contrafactual estipulado, 90 000 − 82 000 = 8 000 € de ahorro causal hipotético. Los 90 000 € no son un dato observado. Carga, precios y experiencia pueden contribuir; se requieren registros comparables, análisis de mecanismos y un diseño de evaluación que permita fundamentar el contrafactual.
+5. ABCD amplía; AC contrae; ACD reconfigura sin cambiar cardinalidad. Cada alternativa podría mejorar o empeorar la seguridad, cobertura, costes u otros criterios, o mantener su valoración. El bloqueo debe ser efectivo y D realmente accesible cuando corresponda. Son alternativas independientes, no etapas sucesivas.
+6. Menor exposición y nuevas competencias pueden coexistir; menor demanda externa afecta a proveedores. Consumo energético y posibles fugas requieren evaluar efectos sobre terceros antes de calificarlos como externalidades. Un uso secundario de imágenes puede ser no anticipado, sin ser necesariamente adverso. X suma 100 e Y 120: +20 agregado, pero trabajadores pierden 50 y usuarios 10, mientras operador gana 60 y proveedores 20. No es mejora de Pareto; ni preferencia ni equidad se deducen del total. Estas cifras no representan los indicadores anuales.
+7. (a) conclusión conceptual condicionada; (b) resultado descriptivo ficticio; (c) afirmación causal no sustentada; (d) hallazgo científico acotado, véase [6.8](#68-la-cuestión-abierta-de-investigación-que-conecta-accesibilidad-y-valor); (e) generalización no sustentada; (f) juicio normativo que requiere criterios.
+8. Una síntesis adecuada distingue la oportunidad abierta por D, su realización efectiva y la demostración de consecuencias. Integra perspectivas de los actores, criterios, efectos potenciales y observados, incertidumbre y necesidades de evidencia, sin convertir el cambio estructural en garantía de valor.
+
+Se aceptan respuestas cualitativas alternativas razonadas. No existe un juicio global de valor único impuesto por el ejercicio.
+
+### Autoevaluación
+
+Comprueba si puedes explicar, con tus propias palabras:
+
+- El carácter contextual del valor y las perspectivas de los actores.
+- Las diferencias entre valor potencial, anticipado y realizado.
+- Las diferencias entre accesibilidad, realización, trayectoria y resultado.
+- La diferencia entre cambio observado y contribución causal.
+- Por qué una modificación estructural no garantiza más valor.
+- La diferencia entre mejora agregada, mejora de Pareto, distribución y equidad.
+- El alcance y los límites de las evidencias científicas de TGCV.
+- Una lectura integrada del caso que distinga oportunidad, realización y demostración.
+
+Esta autoevaluación es formativa, no una acreditación de competencias.
+
+**Pregunta de cierre:** ¿Cómo podemos orientar las transformaciones de un sistema para construir valor, considerando sus posibilidades, las necesidades de las partes interesadas, las consecuencias y las evidencias disponibles?
+
+El capítulo 7 profundizará en esta cuestión antes de introducir VALUE en el capítulo 8.
 
 ## Referencias
 
