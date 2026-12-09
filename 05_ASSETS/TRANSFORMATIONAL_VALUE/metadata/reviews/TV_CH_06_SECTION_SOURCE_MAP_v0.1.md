@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.34
-**Date:** 2026-12-09
-**Status:** SOURCE PREPARATION CLOSED — INTEGRATED REVIEW PASS; READY FOR DIDACTIC DESIGN; DRAFTING NOT YET AUTHORISED
+**Version:** 0.35
+**Date:** 2026-12-10
+**Status:** SOURCE PREPARATION CLOSED — BILINGUAL DRAFT v0.23; SCIENTIFIC TRACEABILITY REVIEW PASS WITH DOCUMENTED ACCESS LIMITS; FINAL EDITORIAL REVIEW PENDING
 
 ## Governing baseline
 
@@ -15,7 +15,7 @@ Owner approved the following Spanish didactic characterisation on 2026-12-09:
 
 > Importancia o beneficio que se atribuye a las características, posibilidades, resultados o efectos de un sistema, considerando las necesidades, objetivos y criterios de las partes interesadas, en un contexto y horizonte temporal determinados.
 
-Working English equivalent (translation to be reviewed):
+English equivalent (subsequently explicitly approved; see terminology closure):
 
 > Importance or benefit attributed to the characteristics, possibilities, outcomes or effects of a system, considering stakeholders' needs, objectives and criteria in a given context and time horizon.
 
@@ -211,3 +211,8 @@ Transfer register v0.5, commit 98792c8fa0fd3d861f9eb9e54e3971985b285a23, reconci
 ## Integrated review — final disposition (2026-12-09)
 
 Controls 1–5 PASS: ten sections covered, current Core and matrix v1.51 verified, 16 explicitly approved bilingual concepts and 32 glossary entries checked, four bibliography metadata incidents resolved as recorded, 17 transfer units reconciled. Control 6 closes preparation with scoped coverage, not exhaustive literature review or independent scientific replication. Earlier pending statements are historical and superseded by subsequent dispositions. Approved bilingual value characterisation is editorial, not Core. Source access limits remain binding; no universal causal, predictive or valuation claim. Next: didactic design of all ten sections, learning objectives, examples, illustrations where useful, application exercise and synthesis/reflection, followed by explicit design approval before parallel native ES/EN drafting. Maintain transfer register during drafting and reconcile before chapter closure and Part II design. No manuscript, Core, scientific claim, publication or deployment changes.
+
+
+## Manuscript review — Control 4 (2026-12-10)
+
+Bilingual manuscripts v0.23 reconciled with scoped source coverage A–F and governed evidence for sections 6.1–6.10. Current Core and matrix v1.51 and six original scientific records checked; 18/18 external references cited in each language, no missing reference anchors; 32/32 definitions match terminology registry literally. Existing source access limitations remain: no fresh independent full-text or URL availability verification of all external sources, no raw experimental artifact audit or replication. No new scientific claims or Core definitions. Transfer reconciliation recorded separately; final illustration, bilingual and integrated checks remain pending. Historical preparation dispositions retained as provenance.
