@@ -14,9 +14,13 @@
 
 Determinar la autoridad, disponibilidad y restricciones de las fuentes utilizadas por cada paquete.
 
+![Mapa de autoridad de fuentes](figures/mapa-autoridad-fuentes.svg)
+
+Cada subproyecto utiliza las fuentes de su ámbito. Los documentos normativos establecen qué debe hacerse; el código y los resultados muestran qué existe o qué se ha comprobado. Los registros de evidencia permiten verificarlo, pero no autorizan nuevas actuaciones.
+
 ## 1. Regla de autoridad
 
-Para pruebas auxiliares de navegador en Actions, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro §7.7 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, alcance de pruebas y procedencia. Los controles técnicos y sus informes se generan ordinariamente en Codex Cloud.
+Para pruebas auxiliares de navegador en Actions, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro capítulos 9 y 11 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, alcance de pruebas y procedencia. Los controles técnicos se generan en Codex Cloud o GitHub Actions según la modalidad autorizada. En realimentación automática, distinguir los resultados J01–J04 y verificar su procedencia e integridad conforme a Codex Workflow y Acceptance Criteria A.2.
 
 GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. El mapa recoge el inventario y la verificación parcial realizados en F0; la verificación individual completa permanece pendiente.
 
@@ -38,11 +42,11 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
-En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
+En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web disponible; validación auxiliar de los tres navegadores acreditada, sin que ello implique aceptación del producto. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
 ## 2. Aplicación por subproyecto
 
-SP1: maestros web, Home y archivo histórico. SP2: fuentes de fundamentos, investigación, libro, guías y legal, con referencia principal por concepto. SP3: matriz → expediente original → resultados y artefactos verificados. SP4: experimento sintético de referencia, motor Full Chain y marco VALUE; auditar disponibilidad y alcance de cada activo. No presuponer implementaciones verificadas.
+SP1: maestros web, Home y archivo histórico. SP2: fuentes de fundamentos, investigación, libro, guías y legal, con referencia principal por concepto. SP3: matriz → expediente original → resultados y artefactos verificados. SP4: experimento sintético de referencia, motor Full Chain, marco VALUE y especificaciones didácticas de Learning. Auditar activos existentes; Value Explorer no tiene código implementado. No presuponer implementaciones verificadas.
 
 Las referencias recuperadas de PT0.2 y PT0.3 figuran en los apartados siguientes; no equivalen a verificación individual completa. No autorizar cambios fuera del alcance de cada paquete.
 
@@ -76,7 +80,7 @@ Para SP2, preservar capítulos ES/EN y evaluar PoC Starlight de la rama de apren
 
 ## 5. Arquitectura de almacenamiento y autoridad
 
-GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos versionados. Almacenamiento local: datos experimentales, resultados originales, registros de ejecución, artefactos históricos y paquetes de reproducción. GitHub Actions: artefactos de ejecución sujetos a retención y preservación. Registro común: identidad, ubicación, procedencia, integridad y autorización. Codex Cloud accede a fuentes remotas autorizadas; Codex CLI local es recurso auxiliar excepcional; Starlight presenta expedientes y Astro experiencias interactivas. Los artefactos locales tienen igual valor probatorio si se acredita procedencia, identidad e integridad.
+GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos versionados. Almacenamiento local: datos experimentales, resultados originales, registros de ejecución, artefactos históricos y paquetes de reproducción. GitHub Actions: artefactos temporales de ejecución sujetos a retención y preservación. TGCV-Evidence: repositorio privado para custodia permanente autorizada de evidencias restringidas; consultar su política de custodia y Evidence Artifact Register. TGCV es público: no trasladar material restringido a él. Registro común: identidad, ubicación, procedencia, integridad y autorización. Codex Cloud accede a fuentes remotas autorizadas; Codex CLI local es recurso auxiliar excepcional; Starlight presenta expedientes y Astro experiencias interactivas. Los artefactos locales tienen igual valor probatorio si se acredita procedencia, identidad e integridad.
 
 | Nivel | Fuente | Autoridad |
 |---|---|---|
@@ -159,13 +163,14 @@ La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar regist
 | Full Chain Python | prototypes/collective_toy/ | Referencia funcional |
 | Full Chain web | prototypes/collective_toy/web/ | Auditoría y migración |
 | Pruebas y fixtures | prototypes/collective_toy/ | Equivalencia |
-| Value Explorer | Marco VALUE, sin código Value Explorer | Capacidades de interacción dentro del demostrador único |
+| Value Explorer | Marco VALUE; inexistencia de código confirmada por Dirección | Recuperar especificaciones, no auditar implementación |
 | Marco VALUE | 05_ASSETS/Business_Translation/ | Referencia metodológica |
+| Exploradores conceptuales Learning | strategy/transformational-value-learning, especificaciones y objetivos aprobados de TRANSFORMATIONAL VALUE | SP2 autoridad editorial; SP4 implementación técnica. Catálogo concreto pendiente de recuperar y verificar |
 | Identidad visual | Maestros web | Aplicación transversal |
 
 ### Arquitectura vigente SP4
 
-El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado.
+El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. La tercera línea de SP4 comprende los exploradores conceptuales de Learning, vinculados a capítulos y objetivos didácticos. No inventar recursos ni dar por aprobados los cuatro paquetes provisionales SP4-LR.1–LR.4.
 
 ## 7. Restricciones de acceso y uso
 
@@ -216,4 +221,18 @@ Master Brief contiene material histórico y decisiones editoriales aprobadas: pr
 
 Referencias históricas verificadas: web ff23f832e, ciencia y gobernanza main eb17f4049, aprendizaje fc7e6afbe, investigación b0919caed. La lectura directa de ramas con barras devolvió error del conector en la auditoría original; se utilizaron commits identificados. Antes de PT0.7 comprobar nuevamente cabeceras y documentos pendientes. En CD1.5, 2026-12-06, se recuperaron las cabeceras vigentes de Master Brief 5.25 (rama CD1, blob 452a61564e2f42798542f62688afe5c2f0019448), Learning Master Architecture 2.1 (rama editorial, blob 342fb2cd38909156c64bd50fb69de080e447c169), puntero main (blob 116f889c3f10ad603a3e54350af3ac826d421b61), matriz CURRENT v1.51 (blob a81b1486378f55b83731665808d87ea9aef7b465) y GL-07 (blob b64e783be2e7df9ba2e62b253682b5a649b988f9). Coinciden puntero y versión declarada; no se acredita comparación íntegra con artefacto versionado ni revisión científica nueva. Las demás referencias históricas conservan su estado; verificar individualmente antes de uso. No confundir localización con vigencia. PT0.3 permanece en verificación parcial (7/8).
 
-La habilitación de fuentes externas se realiza selectivamente, en lectura, mediante la configuración local autorizada de perfiles y nueva comprobación de aislamiento. La consolidación supervisada no constituye un tercer perfil permanente. Consultar Technical Baseline 7.3 y Local Sources Configuration Guide. Los artefactos locales pueden sustentar evidencia en igualdad de condiciones con los de GitHub si se acredita identidad, procedencia e integridad; su publicación requiere autorización independiente. No repetir experimentos ni calcular indiscriminadamente hashes durante F0; verificación individual en SP3.
+La habilitación de fuentes externas se realiza selectivamente, en lectura, mediante la configuración local autorizada de perfiles y nueva comprobación de aislamiento. La consolidación supervisada no constituye un tercer perfil permanente. Consultar Technical Baseline capítulos 3 y 7 y anexo A y Local Sources Configuration Guide. Los artefactos locales pueden sustentar evidencia en igualdad de condiciones con los de GitHub si se acredita identidad, procedencia e integridad; su publicación requiere autorización independiente. No repetir experimentos ni calcular indiscriminadamente hashes durante F0; verificación individual en SP3.
+
+
+## Anexo A. Custodia y comprobación de fuentes
+
+| Fuente | Régimen |
+|---|---|
+| TGCV | Autoridad versionada por dominio; repositorio público |
+| TGCV-Evidence | [Política de custodia](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/CUSTODY_POLICY.md); acceso restringido, custodia autorizada |
+| Actions | Evidencia temporal; identificar workflow, candidato, run, intento, productor y artefacto |
+| Fuentes locales | Acceso selectivo de solo lectura, excepcional y autorizado |
+
+Registrar rama, SHA, ruta, autoridad, aprobación, acceso efectivo y, cuando proceda, digest y licencia. No confundir localización, vigencia, integridad y permiso de publicación. La etapa A LINUX-002 tiene custodia permanente acreditada; DIAG-003 permanece suspendido con custodia pendiente. H.4, B y C pendientes. Consultar Plan Maestro capítulo 11 y Evidence Artifact Register. La verificación individual PT0.3 sigue pendiente (7/8 en el registro histórico); esta revisión documental no la cierra.
+
+[Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.

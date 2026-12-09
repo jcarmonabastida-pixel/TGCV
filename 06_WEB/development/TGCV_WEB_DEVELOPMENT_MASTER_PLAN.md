@@ -707,3 +707,10 @@ La [línea base técnica](TGCV_WEB_TECHNICAL_BASELINE.md) distingue configuraci�
 ![Niveles de aceptación](figures/niveles-aceptacion.svg)
 
 Consultar [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). La publicación exige autorización separada.
+
+
+### B.9 Mapa de autoridad de fuentes
+
+![Mapa de autoridad de fuentes](figures/mapa-autoridad-fuentes.svg)
+
+Consultar [Authorized Source Map](TGCV_WEB_AUTHORIZED_SOURCE_MAP.md) para autoridad por dominio, referencias y restricciones. La identificación de una fuente no acredita su vigencia, integridad ni permiso de publicación.
