@@ -16,6 +16,23 @@ class Proposal:
     justification: str
 
 
+def verified_edits(proposal, authorization):
+    require(type(proposal) is Proposal and description(proposal.diagnosis) and
+            description(proposal.justification) and isinstance(proposal.checks, tuple) and
+            proposal.checks and all(map(description, proposal.checks)), "proposal-schema")
+    require(type(proposal.edits) is tuple and 0 < len(proposal.edits) <= 16, "patch")
+    edits = {}
+    for edit in proposal.edits:
+        require(type(edit) is tuple and len(edit) == 2, "patch")
+        path, value = edit
+        require(isinstance(path, str) and FIXTURE.fullmatch(path), "protected-path")
+        require(path in authorization.allowlist and path not in edits, "patch-scope")
+        # The only writable data in this PoC is a checked fixture enumeration.
+        require(value in ("broken-a\n", "broken-b\n", "fixed\n"), "unsafe-patch-content")
+        edits[path] = value
+    return edits
+
+
 class SimulatedTree:
     def __init__(self, sha, files):
         self._sha = sha
@@ -32,19 +49,7 @@ class SimulatedTree:
             return self._files[path]
 
     def integrate(self, expected, proposal, authorization):
-        require(type(proposal) is Proposal and description(proposal.diagnosis) and
-                description(proposal.justification) and isinstance(proposal.checks, tuple) and
-                proposal.checks and all(map(description, proposal.checks)), "proposal-schema")
-        require(type(proposal.edits) is tuple and 0 < len(proposal.edits) <= 16, "patch")
-        edits = {}
-        for edit in proposal.edits:
-            require(type(edit) is tuple and len(edit) == 2, "patch")
-            path, value = edit
-            require(isinstance(path, str) and FIXTURE.fullmatch(path), "protected-path")
-            require(path in authorization.allowlist and path not in edits, "patch-scope")
-            # The only writable data in this PoC is a checked fixture enumeration.
-            require(value in ("broken-a\n", "broken-b\n", "fixed\n"), "unsafe-patch-content")
-            edits[path] = value
+        edits = verified_edits(proposal, authorization)
 
         with self._lock:
             require(self._sha == expected, "concurrent-sha")
