@@ -28,9 +28,9 @@ Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Audit
 
 ## 1. Propósito y alcance
 
-Para la validación web bajo DEC-PT0-CLOUD-003, conservar referencias de controles técnicos de Codex Cloud e informes estándar de Playwright/axe-core de Actions cuando proceda: candidato SHA, Run ID, alcance, resultados y enlace, retención y clasificación de acceso. No exigir colector personalizado ni G01–G10. La acreditación real de tres navegadores está pendiente; consultar Development Progress. Esta regla no altera el registro ni la custodia de evidencias científicas.
+Para la validación web bajo DEC-PT0-CLOUD-003, conservar referencias de controles técnicos de Codex Cloud e informes estándar de Playwright/axe-core de Actions cuando proceda: candidato SHA, Run ID, alcance, resultados y enlace, retención y clasificación de acceso. No exigir colector personalizado ni G01–G10. La acreditación real de los tres navegadores quedó cerrada y aceptada por Dirección el 2026-12-08, mediante C03.5 PASS. Consultar Development Progress para su alcance y evidencias. PT0 permanece abierto. Esta regla no altera el registro ni la custodia de evidencias científicas.
 
-Conectar cada expediente científico con sus artefactos originales independientemente de almacenamiento. GitHub conserva gobernanza, manuscritos, decisiones, matriz y trazabilidad; los datos históricos pueden permanecer en local y los artefactos Actions sujetos a retención. No subir todos los datos originales: conservar registro y manifiestos en GitHub.
+TGCV-Evidence es el depósito permanente privado y transversal del programa TGCV. Conservar allí los originales autorizados, con acceso mínimo y según [CUSTODY_POLICY.md](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/CUSTODY_POLICY.md). Actions es el canal temporal de generación y recuperación inicial de artefactos. `TGCV` es el repositorio público de documentación normativa, código y referencias de trazabilidad. Los datos históricos pueden permanecer en su destino autorizado hasta un traslado expresamente aprobado.
 
 ### 1.1 Aplicación al modelo operativo
 
@@ -44,7 +44,7 @@ El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El 
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web y pruebas remotas disponibles parcialmente; suite a11y pendiente de traslado. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
-Conservar manifiestos y hashes históricos; registrar por unidad origen, referencia Git, hash, clasificación de acceso, destino autorizado, retención y prueba de recuperación. Actions artifacts son temporales; no asumir conservación permanente ni privacidad en repositorio público. Preservación local registrada no equivale a traslado remoto. No transferir en esta intervención.
+Conservar manifiestos y hashes históricos. Registrar origen, referencia Git, run, job, artifact, SHA-256, clasificación, destino, retención y prueba de recuperación. Para LINUX-002, los artefactos de GitHub Actions tienen un periodo de retención configurado de siete días. El traslado a custodia permanente se acredita mediante recuperación desde el commit privado y cotejo de hashes y objetos Git.
 
 ## 2. Esquema obligatorio de cada registro
 
@@ -55,7 +55,7 @@ Conservar manifiestos y hashes históricos; registrar por unidad origen, referen
 | Manuscrito | Ruta y versión Git |
 | Código | Rama, commit y ruta |
 | Artefacto | Nombre del archivo o paquete |
-| Almacenamiento | Local, GitHub o Actions |
+| Almacenamiento | Actions temporal, custodia privada permanente, GitHub normativo o fuente histórica autorizada |
 | Localizador | Ruta relativa o identificador |
 | Integridad | SHA-256 cuando disponible |
 | Verificación | Localizado, verificado o pendiente |
@@ -65,16 +65,21 @@ Interpretar los estados sin confundir localización con verificación: localizad
 
 ## 3. Registro operativo
 
-Registro R02: [run técnico 48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089), intento 1, rama `web/pt0-feedback-poc`, SHA `c833cd0555876dbea88fa883b8f37281c4e34452`, artefacto `16286069875` (`linux002-evidence`). SHA-256 del ZIP original `fb3746d87fe86e36e53ba7654e762d441bbf783b9fcc08fb0292364758b27439`; recuperación verificada y 18/18 entradas internas correctas. Actions indicó expiración el 16 de diciembre de 2026 a las 14:05:48, hora de Madrid. Resultado 9 PASS, V06a FAIL. Incidente separado: run `48308239409` en `main`, conclusión `skipped`, único job omitido, sin pasos ejecutados.
+**LINUX-002 · evidencia técnica en custodia permanente.** H.1 acredita la etapa A en el escenario sintético evaluado. H.4 sigue pendiente y la etapa B de feedback distribuido permanece pendiente de autorización propia. La inferencia mediante API y la escritura Git remota operativa siguen sin acreditarse. DIAG-003 está suspendido, PT0 abierto y Fase 1 no iniciada.
 
-Custodia preparada localmente con ZIP original, manifiesto interno, metadatos GitHub y manifiesto exterior. Clasificación propuesta: evidencia técnica interna. Destino duradero privado, responsable y periodo de conservación pendientes de confirmación. Tras el traslado autorizado, registrar la ubicación y repetir la comprobación de recuperación del ZIP y los 18 archivos internos. Esta preparación no transfiere evidencia ni la publica.
+| Evidencia | Candidato | Run y job | Artifact | Resultado | SHA-256 del ZIP original |
+|---|---|---|---|---|---|
+| R02 | `c833cd0555876dbea88fa883b8f37281c4e34452` | [R02, run 48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089), job `148318654371` | `16286069875` | FAIL CONTROLADO, 9 PASS y V06a FAIL | `fb3746d87fe86e36e53ba7654e762d441bbf783b9fcc08fb0292364758b27439` |
+| R04 | `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f` | [R04, run 48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416), job `148363859765` | `16293433840` | 18/18 PASS | `26b5a4b80483211eb0fd8723e02307d3aecabc56b5ff726816d530b61da490ba` |
 
-**Estado de revisión LINUX-002.** El [expediente R03 publicado](https://github.com/jcarmonabastida-pixel/TGCV/tree/ee0dc2c76edf51820d92eb89b9aa4508b4349dec) contiene el diagnóstico preparatorio posterior a la ejecución R02. R04 quedó integrado por autorización expresa de Dirección en F.5, tras el dictamen independiente F.4.4b APTO para integración controlada. SHA técnico `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f` y SHA documental `8edd2da7518889a4b10b76c80dc76ad931c5f468`. La revisión independiente de la integración precede a la autorización de G. No hay artefacto hospedado de R03 ni R04. La validación hospedada de R04 queda pendiente de autorización G. La custodia permanente del original R02 sigue pendiente.
+Ambos runs técnicos corresponden a `web/pt0-feedback-poc` de `jcarmonabastida-pixel/TGCV`. En R04, D03/D04 devolvieron `EROFS` y D05/D06 devolvieron `EXDEV`. Los objetos protegidos conservaron su integridad y D08 obtuvo instantáneas externas idénticas. `EXDEV` explica plausiblemente el fallo histórico R02. Su atribución causal retrospectiva sigue sin demostrarse. El run histórico `48308239409` de `main` concluyó `skipped`, con el único job omitido y cero pasos ejecutados.
+
+**Depósito H.2 y revisión independiente APTO.** El [expediente privado](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002) se recuperó desde el commit `ac339be1285b0f6cba9ff8d579fdb6beb8222c10`, árbol `2c014ed549b31c1b096fd36401de52c1a12ff8ba`. Ocho archivos recuperables. Se recalculó independientemente el SHA-256 de los tres binarios, incluidos ambos ZIP originales y el paquete previo de custodia R02, con coincidencia. Los cinco documentos se contrastaron con sus objetos Git. Los manifiestos internos verifican 18/18 archivos para R02 y 21/21 para R04. Privacidad verificada y cero ejecuciones registradas en TGCV-Evidence. La desactivación de Actions se acredita por confirmación administrativa de Dirección. La consulta de configuración mediante API no estuvo disponible.
 
 | Identificador | Afirmación científica | Manuscrito | Código | Artefacto | Almacenamiento | Localizador | Integridad | Verificación | Publicación |
 |---|---|---|---|---|---|---|---|---|---|
 
-Sin entradas verificadas individualmente en este punto. Incorporar registros durante localización y comprobación; no inventar hashes ni localizadores. Las ubicaciones candidatas se detallan en Source Inventory, sección 11, y Local Sources Configuration Guide. PT0.3 acredita ubicación, no identidad, integridad o correspondencia científica. SP3 vinculará cada artefacto con la matriz y expediente; no repetir experimentos ni calcular masivamente hashes en F0.
+Para las evidencias científicas, incorporar registros durante localización y comprobación; no inventar hashes ni localizadores. Las ubicaciones candidatas se detallan en Source Inventory, sección 11, y Local Sources Configuration Guide. PT0.3 acredita ubicación, no identidad, integridad o correspondencia científica. SP3 vinculará cada artefacto con la matriz y expediente; no repetir experimentos ni calcular masivamente hashes en F0.
 
 ## 4. Circuito de preparación de cada evidencia
 
@@ -82,8 +87,8 @@ Priorizar recuperación desde referencias remotas autorizadas. Solo si no existe
 
 1. Matriz vigente: identificar evidencia y alcance científico.
 2. Manuscrito y protocolo: recuperar descripción y condiciones experimentales.
-3. Localización: consultar GitHub, almacenamiento local y Actions.
-4. Integridad: comprobar procedencia, identidad y correspondencia.
+3. Localización: consultar primero la referencia de custodia privada cuando exista, luego el artefacto temporal de Actions o una fuente histórica autorizada.
+4. Integridad: comprobar procedencia, identidad y correspondencia. Para un depósito autorizado, preservar el original en el repositorio privado, fijar el enlace por commit y verificar los bytes y manifiestos al recuperarlo.
 5. Selección pública: determinar qué resultados y archivos pueden publicarse.
 6. Expediente Starlight: presentar resultados, límites y trazabilidad.
 
@@ -98,11 +103,11 @@ No repetir experimentos cerrados. Si falta un artefacto, registrar limitación y
 | Solo local, autorizado para publicación | Copia verificada en GitHub o repositorio científico adecuado; enlace público |
 | Local restringido o sin autorización | Resultados autorizados y limitación de acceso explícita; sin enlace local |
 
-Preservar originales. Seleccionar informes, código, tablas, figuras y resultados pertinentes; preferir repositorios científicos especializados para datasets voluminosos y paquetes grandes. Registrar destino público, versión, correspondencia con original, integridad, permisos y comprobación del enlace en el registro asociado. No duplicar indiscriminadamente ni exponer rutas personales. GitHub es público: autorización expresa antes de subir cada material seleccionado, independiente de autorización de despliegue web. No asumir que Actions ofrece enlaces públicos permanentes. Aplicar durante SP3, no en CD1.
+Preservar originales. Seleccionar informes, código, tablas, figuras y resultados pertinentes; preferir repositorios científicos especializados para datasets voluminosos y paquetes grandes. Registrar destino público, versión, correspondencia con original, integridad, permisos y comprobación del enlace en el registro asociado. No duplicar indiscriminadamente ni exponer rutas personales. `TGCV` es el repositorio público de documentación normativa, código y referencias de trazabilidad. `TGCV-Evidence` es el depósito privado permanente de originales autorizados. La custodia privada de un original no autoriza su publicación. Clasificar y verificar la integridad de cada material antes de transferirlo, limitar el acceso según su clasificación y obtener autorización expresa antes de publicarlo. La autorización de publicación del material y la del despliegue web son independientes. No asumir que Actions ofrece enlaces públicos permanentes. Aplicar durante SP3, no en CD1.
 
 ## 5. Reglas permanentes
 
-- Acceso de solo lectura a los datos experimentales originales.
+- Acceso mínimo autorizado y de solo lectura a los originales en `TGCV-Evidence`. Mantener el depósito privado y Actions deshabilitado. Conservar permanentemente los originales, verificar su integridad al depositarlos y recuperarlos y registrar las nuevas versiones en rutas distintas, sin credenciales reales. Cualquier publicación requiere autorización expresa conforme a la clasificación del material.
 - No modificar, eliminar ni reorganizar artefactos históricos.
 - No incorporar masivamente datos locales al repositorio Git.
 - No ejecutar nuevamente experimentos sin autorización.
