@@ -125,9 +125,9 @@ content:
       es: book/es/part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md
       en: book/en/part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md
     status:
-      es: draft
-      en: draft
-    source_readiness: closure_checks_1_to_7_recorded
+      es: approved
+      en: approved
+    source_readiness: bounded_drafting_ready
     prerequisites:
       - TV-CH-04
     glossary_terms:
@@ -146,8 +146,8 @@ content:
       - TV-REF-017
       - TV-REF-018
       - TV-REF-019
-    # ES v0.12; EN v0.11. Glossary coverage reflects manuscript concepts and related terms.
-    # Paired review recorded in TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md v0.8; final closure pending. Publication not authorised.
+    # ES v1.0; EN v1.0. Glossary coverage reflects manuscript concepts and related terms.
+    # Paired review recorded in TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md v1.0; editorial closure approved. Publication not authorised.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -188,10 +188,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.es.svg
       en: assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.2; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.2; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-004
     content_type: diagram
@@ -201,10 +201,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.es.svg
       en: assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.2; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.2; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-005
     content_type: diagram
@@ -214,10 +214,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-005/source/branching-convergence.es.svg
       en: assets/diagrams/TV-DIA-005/source/branching-convergence.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.3; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.3; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-006
     content_type: diagram
@@ -227,10 +227,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-006/source/path-dependence.es.svg
       en: assets/diagrams/TV-DIA-006/source/path-dependence.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.3; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.3; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-007
     content_type: diagram
@@ -240,10 +240,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-007/source/sequences-time-windows.es.svg
       en: assets/diagrams/TV-DIA-007/source/sequences-time-windows.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.4; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.4; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-008
     content_type: diagram
@@ -253,10 +253,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.es.svg
       en: assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.5; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.5; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-009
     content_type: diagram
@@ -266,10 +266,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.es.svg
       en: assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.6; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.6; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-010
     content_type: diagram
@@ -279,10 +279,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-010/source/trajectory-perspectives.es.svg
       en: assets/diagrams/TV-DIA-010/source/trajectory-perspectives.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.7; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.7; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-011
     content_type: diagram
@@ -292,10 +292,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-011/source/observational-inference-limits.es.svg
       en: assets/diagrams/TV-DIA-011/source/observational-inference-limits.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: 5.8; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: 5.8; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-DIA-012
     content_type: diagram
@@ -305,10 +305,10 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.es.svg
       en: assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-05
-    # Placement: application exercise; paired SVG sources created; technical regression run 48196953333 passed; final chapter closure pending.
+    # Placement: application exercise; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
   - content_id: TV-LR-001
     content_type: learning_resource
