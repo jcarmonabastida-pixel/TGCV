@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -336,6 +336,10 @@ Estas distinciones son analíticas y dependen del alcance considerado; no consti
 
 Obtener información sobre una tubería modifica el estado informacional del sistema, pero no implica haber modificado su estado físico. Detectar indicios de deterioro no equivale a confirmar un defecto, y realizar una inspección no equivale a reparar la tubería.
 
+![Inspección, imágenes y registros, información suficiente o insuficiente y posibles decisiones posteriores. Inspeccionar no equivale a reparar.](../../../assets/diagrams/TV-DIA-023/source/inspection-information-consequences.es.svg)
+
+*Figura 6.11. De la inspección a la información y sus consecuencias.* Inspección, imágenes y registros, información suficiente o insuficiente y posibles decisiones posteriores. Inspeccionar no equivale a reparar.
+
 ### De los resultados a su valoración
 
 Un resultado adquiere relevancia valorativa cuando se examina en relación con las necesidades, objetivos y criterios de las partes interesadas. Una información diagnóstica fiable puede reducir incertidumbre y ayudar a decidir si se requiere otra inspección. Su valor informacional puede evaluarse sin esperar a una intervención física.
@@ -351,6 +355,10 @@ La perspectiva estructural permite estudiar la configuración del sistema, sus c
 Estas perspectivas son formas complementarias de analizar el sistema, no nuevas entidades fundamentales de TGCV. Sus relaciones ayudan a formular preguntas sobre cómo una modificación de las posibilidades podría afectar a la evolución del sistema y a la construcción de valor. No establecen una cadena causal universal.
 
 En particular, la valoración no aparece únicamente al final de una trayectoria: una característica actual o la disponibilidad de una alternativa pueden tener valor por sí mismas, como vimos en 6.3.
+
+![Configuración, condiciones, transformaciones accesibles, estados alcanzables, trayectorias y resultados. La valoración considera también características actuales y posibilidades disponibles; relaciones analíticas, no causales demostradas.](../../../assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.es.svg)
+
+*Figura 6.12. Perspectivas estructural, dinámica y evaluativa.* Configuración, condiciones, transformaciones accesibles, estados alcanzables, trayectorias y resultados. La valoración considera también características actuales y posibilidades disponibles; relaciones analíticas, no causales demostradas.
 
 La distinción entre posibilidades, realización, resultados y valoración nos prepara para abordar una cuestión adicional: ¿qué evidencias necesitamos para determinar si una transformación ha contribuido a producir el valor observado?
 
