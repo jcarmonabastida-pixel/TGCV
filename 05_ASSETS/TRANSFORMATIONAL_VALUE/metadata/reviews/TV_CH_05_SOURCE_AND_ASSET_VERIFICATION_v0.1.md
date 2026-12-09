@@ -1,8 +1,8 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.8
+**Version:** 0.9
 **Date:** 2026-12-09
-**Status:** Closure checks in progress
+**Status:** Checks 1–8 recorded; final closure pending
 **Branch:** strategy/transformational-value-learning
 
 ## 1. Bibliographic provenance — PASS
@@ -47,6 +47,10 @@ All seven activities address their corresponding learning objectives; arithmetic
 
 All 20 original sources retrieved; lightweight tag nesting check found no unmatched tags; all ten ES/EN pairs had identical markup after stripping text content. This is not a standards-compliant XML parser or rendering test. Reviewed labels and geometry. Six SVGs refined without changing conceptual content: TV-DIA-005 centred by translating graph 80 units (ES 4f33ec5396bbe44c0821b1b62af258e46db4173d, EN 9d8454661f1e33c2c50420eb132ac3c7cc8e571f); TV-DIA-008 darkened muted strokes to #667078 (ES da60cb56602feaf69105e377c06dde44f3ae23db, EN 48e725493b92d2340f6515ed9fee6f0ae45a16a4); TV-DIA-010 split first panel sequence label into two lines and darkened muted strokes (ES 51176d320da50a85455b67669d5efdaea1669a9f, EN 1b03a2158793d00b6d71530220c6d5c9a9807059). All six writes verified by exact remote reread. Manuscripts unchanged. Initial DNS failure resolved using isolated GitHub Actions validation. Run 48196229955 (c4835efda974f30f3994db9ceb5c0fbbacb17055) passed 20 original Git blobs, XML parsing with Python ElementTree and 40 librsvg PNG renders (760/360 px). Visual review found no material clipping or overlap. Ten bilingual pairs share colour attributes. Main text contrast >=11.64:1 on tested light backgrounds; teal >=5.00:1 and terracotta >=4.58:1; muted grey graphical strokes >=4.11:1 on tested opaque backgrounds. Decorative separators exempt. Figure 5.5 grid opacity increased from .3 to .85 in seven lines per language, exact remote reread verified: ES f41d132e79fa30fa9ee2c748f427f2a944f6a27a, EN 64d980a9949bce0109033529ec5dfa513177a466. Regression run 48196953333 (c4b7f19b98843f8cf5f922acc43807eccbe43319), baseline dcdeca0f37dff90778cb06c9de6f9e1b748e5f79, passed all 20 XML and 40 renders. Artifact 16232738688 SHA256 68db4230b5a1a8b468b7c1d4e4a5d50fb4cc050fac1af96263b497380975989a verified locally; 36 PNGs byte-identical to first run; four corrected renders visually inspected without material clipping. Grid nominal contrast exceeds 3:1 on white and pale teal. Artifact expires 2026-12-23; run and blob references retained. Small-width text requires enlargement in future web presentation; carry requirement into web integration. This is scoped asset verification, not full WCAG certification or browser accessibility testing. No manuscript changes.
 
-## 8–9. Remaining checks
+## 8. Cross-document reconciliation — PASS within recorded scope
 
-Registry and master-document reconciliation, final closure; steps 1–7 passed within recorded scopes. No publication authorised.
+Remote baseline 957642bc02eea4f8bcf2197b2b2f6ed92515afeb, complete tree (not truncated). Recovered eight control documents: Learning Master Architecture v2.2 blob 78c1a0a0c15d0d4a78287fefd6267af849994ac5; Detailed TOC v1.3 fefda1222ac74b86dfd8a3c8942cf8c22455164f; readiness v0.6 71e9162e540467996b49aaf79cbcd4620cf337f6; didactic design v0.44 4f571d669ff36845f18ca31a21d954ded0b0a31f; source map v0.13 0bcf9440f0c688922dc2c753f2b5fe994c6b45c9; verification v0.8 42a1dda97d268e9fa1e3c317b0817940c969f1dc; content registry 1f944b259b19e50834281a520486ccfe19273568; bibliography 83aabcd58e1846bf342aed60a5a3eafae705ba97. Five reference IDs and nine terminology IDs match both manuscript front matters and exist in central registries. Ten diagram records reference regression run 48196953333. All twenty SVG paths and blobs match validated baseline dcdeca0f37dff90778cb06c9de6f9e1b748e5f79. ES v0.12 baac194a7926dbc9fb4b9b23e11109abd7c1552a and EN v0.11 9a30f7c35a3272b80825c18013b7d0b413c6e49b unchanged. Master §5.3 carries accessible enlargement requirement; browser acceptance remains pending. Bibliography cites source map v0.12 as historical provenance snapshot, not latest editorial version. Draft statuses intentionally retained until final decision. This is documentary consistency, not repeat scientific or browser validation. Artifact retention limitation in §7 remains.
+
+## 9. Final closure — pending
+
+Checks 1–8 recorded within their respective scopes. Final closure decision and status propagation pending. No publication authorised.
