@@ -714,3 +714,10 @@ Consultar [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). La publicació
 ![Mapa de autoridad de fuentes](figures/mapa-autoridad-fuentes.svg)
 
 Consultar [Authorized Source Map](TGCV_WEB_AUTHORIZED_SOURCE_MAP.md) para autoridad por dominio, referencias y restricciones. La identificación de una fuente no acredita su vigencia, integridad ni permiso de publicación.
+
+
+### B.10 Visión de conjunto de los activos del proyecto
+
+![Visión de conjunto de los activos del proyecto](figures/vision-activos-proyecto.svg)
+
+El esquema relaciona los activos de partida de los cuatro subproyectos con sus resultados previstos. Consultar [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md) para rutas, referencias y comprobaciones. Value Explorer no tiene código implementado; VALUE aporta especificaciones metodológicas. El catálogo concreto de exploradores Learning está pendiente de recuperar. La evidencia confirmatoria C10-S Direct Z_T está preservada en GitHub. El diagrama no acredita disponibilidad material ni aceptación de todos los activos.

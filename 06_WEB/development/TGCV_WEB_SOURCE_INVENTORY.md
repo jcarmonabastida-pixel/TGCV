@@ -19,6 +19,8 @@ Identificar los activos existentes, sus referencias y posibilidades de reutiliza
 
 ## Visión de conjunto
 
+![Visión de conjunto de los activos del proyecto](figures/vision-activos-proyecto.svg)
+
 | Subproyecto | Activos de partida | Trabajo pendiente |
 |---|---|---|
 | SP1 | Home Astro, componentes y maestros web | Home EN y páginas restantes |
