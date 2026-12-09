@@ -478,6 +478,37 @@ En PT0 solo activación focal expresamente autorizada; desde F1 Run workflow man
 La ficha debe fijar iteraciones, duración, presupuesto, archivos y permisos. Los límites ordinarios propuestos son tres correcciones, 15 min por intervención, 30 min por validación, 150 min total, concurrencia uno y retención siete días. El objetivo API de 3 USD no es un corte duro acreditado. No crear credenciales ni consumir API sin autorización específica. Los límites de PoC se fijan en su ficha propia.
 
 
+### Etapa B — arquitectura sintética distribuida
+
+Cuatro jobs Ubuntu 24.04, defecto controlado y corrección determinista conocida; sin inferencia API, credenciales Git de escritura, push del circuito ni publicación. J02 reutiliza el confinamiento Linux acreditado en A (Bubblewrap de distribución y perfil AppArmor específico, sin relajación global). No repetir A sin causa técnica; verificar su aplicación efectiva en B04/B05. El candidato histórico 5a61d95825417d1c48f985c309ff8c8385086826 aporta componentes y 27 pruebas locales reportadas; S01–S14 ya aceptados. Inspeccionar la rama vigente antes de decidir adaptación.
+
+```mermaid
+flowchart TD
+  J1["J01 · Validación inicial · Ubuntu 24.04"] --> Q{"Resultado inicial"}
+  Q -->|PASS| H["Aceptación humana"]
+  Q -->|FAIL controlado| J2["J02 · Corrección determinista · Bubblewrap / AppArmor"]
+  J2 -->|Parche y manifiesto verificado| J3["J03 · Integración Git local · nuevo SHA"]
+  J3 -->|Candidato e identidad verificables| J4["J04 · Revalidación · pruebas intactas"]
+  J4 -->|PASS| H
+  J4 -->|FAIL| S["Parada o escalado según límites autorizados"]
+  Q -->|Fallo no corregible| S
+```
+
+J01 transfiere evidencias, identidad y digest a J02; J03 verifica alcance, integridad y SHA antes de integrar; J04 verifica el candidato. Rechazar transferencias inválidas y detener ante límites o seguridad. No acreditar escritura remota mediante Git local.
+
+| Componente | Actuación |
+|---|---|
+| C01 Coordinador YAML | Adaptar cuatro jobs a Linux |
+| C02 Adaptador de estado | Reutilizar y verificar |
+| C03 Manifiesto de evidencias | Reutilizar y verificar |
+| C04 Confinamiento | Incorporar LINUX-002 |
+| C05 Transferencia de parches | Reutilizar y acreditar entre runners |
+| C06 Integrador Git | Reutilizar integración local transaccional |
+| C07 Concurrencia y deduplicación | Acreditar comportamiento distribuido |
+| C08 Registro y trazabilidad | Reutilizar y completar evidencias |
+
+Criterios B01–B12 en Acceptance Criteria A.2; plan B.1–B.4 en Work Packages. La aprobación documental no autoriza implementación ni ejecución.
+
 ## 10. Gobernanza, agentes y autorizaciones
 
 Dirección autoriza y acepta; ChatGPT especifica y revisa; Codex Cloud ejecuta ingeniería; CLI remoto solo corrige dentro de allowlist y perímetro acreditado; J03 verifica e integra candidato bajo autorización específica. CLI local/WSL exclusivamente auxiliar. No desarrollo en main, ampliación de permisos, debilitamiento de pruebas, publicación ni despliegue implícitos. Separar autorización de implementación, ejecución, commit/push, integración y publicación. AGENTS no sustituye aislamiento efectivo.
