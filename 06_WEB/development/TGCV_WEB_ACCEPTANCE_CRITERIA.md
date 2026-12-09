@@ -105,7 +105,7 @@ Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. 
 
 ### Aceptación de publicación organizativa
 
-Comprobar selección autorizada, manifiesto, paridad ES/EN, reutilización de fichas por ID, enlaces públicos estables, trazabilidad a originales y ausencia de dependencia obligatoria de la cuenta personal o exposición de material restringido. No confundir aceptación editorial con autorización de despliegue. Véase [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
+Comprobar selección autorizada, manifiesto, paridad ES/EN, reutilización de fichas por ID, enlaces públicos estables, trazabilidad a originales y ausencia de dependencia obligatoria de la cuenta personal o exposición de material restringido. Si la infraestructura organizativa aún no está aprobada o provisionada, registrar bloqueo de publicación sin declarar acreditada la independencia ni impedir desarrollo previo autorizado. No confundir aceptación editorial con autorización de despliegue. Véase [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
 
 ## Anexo A. Controles técnicos de aceptación
 
