@@ -334,3 +334,33 @@ references:
     url: "https://www.iso.org/standard/42546.html"
     language: en
     note: "Chapter 6.1–6.2 and 6.7; indexed original sections 2.20–2.21 and 5.3.2 recorded in source map v0.5. Scoped organisational guidance; no full-text reading claimed."
+
+  - id: TV-REF-028
+    type: report
+    authors:
+      - HM Treasury
+    year: 2026
+    title: "The Green Book (2026)"
+    url: "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+    language: en
+    note: "Sections 2.9–2.10, 6.67–6.68, chapters 5 and 10; UK public appraisal scope. Source excerpts recorded in chapter 6 source map; full text not reviewed."
+
+  - id: TV-REF-029
+    type: report
+    authors:
+      - Australian Government
+    year: null
+    title: "Benefits Management Policy guidance"
+    url: "https://www.digital.gov.au/policy/benefits-management-policy/guidance"
+    language: en
+    note: "Policy statements 4, 6 and 7; public investment scope. Source excerpts recorded in chapter 6 source map; full text not reviewed."
+
+  - id: TV-REF-030
+    type: report
+    authors:
+      - HM Treasury
+    year: null
+    title: "The Magenta Book: Central Government Guidance on Evaluation"
+    url: "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html"
+    language: en
+    note: "Section 1.7.1; benefits management versus evaluation; UK public intervention scope. Source excerpts recorded in chapter 6 source map; full text not reviewed."
