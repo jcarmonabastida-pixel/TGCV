@@ -29,6 +29,8 @@
 
 ### 1.3 Estado del producto y fuentes
 
+DEC-PUB-ORG-001: arquitectura objetivo de distribución selectiva organizativa (§2.1 Plan Maestro), fichas ES/EN reutilizables y manifiesto. Organización, dominio, alojamiento y ejecución pendientes de decisión/autorización; condicionan publicación, no desarrollo previo. Reconciliación transversal de instrucciones y paquetes realizada antes de H.4; no altera su alcance ni autoriza ejecución.
+
 | Subproyecto | Base disponible y pendiente |
 |---|---|
 | SP1 | Home ES y componentes existentes; Home EN y aceptación bilingüe antes de Explora. C03.5 acredita 330 E2E y 51 a11y PASS, 42 exclusiones justificadas, cero fallos; no conformidad WCAG integral. |
