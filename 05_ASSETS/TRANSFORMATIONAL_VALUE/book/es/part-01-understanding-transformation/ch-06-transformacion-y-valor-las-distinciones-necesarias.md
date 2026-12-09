@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -24,6 +24,9 @@ references:
   - TV-REF-023
   - TV-REF-024
   - TV-REF-025
+  - TV-REF-026
+  - TV-REF-027
+  - TV-REF-028
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -110,6 +113,83 @@ Reconocer que una posibilidad podría ser valiosa no equivale a demostrar que lo
 
 El siguiente apartado examina cómo el contexto, las partes interesadas, los criterios, las referencias de comparación y los horizontes temporales intervienen en esa valoración.
 
+## 6.2 Contexto, partes interesadas, resultados y horizontes temporales
+
+### El contexto de la valoración
+
+La disponibilidad de una transformación no determina por sí sola la importancia que tiene para el sistema o para quienes se relacionan con él. Para valorar esa posibilidad debemos considerar las circunstancias en las que podría utilizarse y las necesidades que permitiría atender.
+
+Supongamos que dos instalaciones disponen de las mismas modalidades accesibles de inspección: visual directa, instrumental local y remota. En una instalación, acceder físicamente a la tubería resulta sencillo; en la otra, resulta difícil, aunque las tres modalidades siguen siendo accesibles bajo las condiciones estipuladas. La inspección remota podría adquirir mayor importancia en la segunda instalación si permite reducir el esfuerzo o la exposición de los trabajadores. No estamos suponiendo que cambie el conjunto de transformaciones accesibles, sino examinando cómo cambia su valoración.
+
+Esta distinción es importante: un cambio de contexto puede modificar la valoración sin modificar las posibilidades. Si también cambian las condiciones de accesibilidad, será necesario analizar ambos cambios por separado.
+
+### Partes interesadas y perspectivas de valoración
+
+Las [partes interesadas](../../../glossary/es/parte-interesada.md) no desempeñan necesariamente el mismo papel. Quien evalúa una transformación puede ser distinto de quien recibe sus beneficios o soporta sus consecuencias.
+
+- El evaluador formula o aplica los criterios de valoración.
+- Los beneficiarios reciben consecuencias consideradas favorables.
+- Las partes afectadas experimentan consecuencias favorables, adversas o mixtas.
+
+En sentido amplio, los beneficiarios forman parte de las partes afectadas. Un evaluador puede pertenecer a cualquiera de estos grupos o no experimentar directamente las consecuencias. Por ejemplo, el responsable de mantenimiento puede evaluar una modalidad de inspección, los trabajadores pueden beneficiarse de una menor exposición y los usuarios pueden verse afectados por cambios en la continuidad del suministro.
+
+La influencia de una parte interesada en las decisiones no equivale a la magnitud de las consecuencias que experimenta. El estudio de la relevancia de las partes interesadas para la dirección de una organización ([Mitchell, Agle y Wood, 1997](#ref-mitchell)) y las orientaciones sobre responsabilidad social ([ISO, 2010](#ref-iso-26000)) ayudan a comprender la necesidad de considerar perspectivas diferentes, dentro de sus respectivos ámbitos.
+
+### Objetos de valoración, resultados y criterios
+
+Para evitar ambigüedades conviene distinguir aquello que se valora de los criterios utilizados y de la información que permite aplicar esos criterios.
+
+| Elemento | Ejemplo de inspección de tuberías |
+|---|---|
+| Objeto de valoración | Fiabilidad actual del equipo o disponibilidad de inspección remota. |
+| Resultado | Información diagnóstica obtenida mediante una inspección. |
+| Efecto posterior | Posible reducción de interrupciones tras una intervención de mantenimiento. |
+| Criterio | Seguridad, fiabilidad o coste. |
+| Indicador | Horas de exposición a condiciones peligrosas, horas de interrupción o coste anual. |
+
+Un resultado puede convertirse en objeto de valoración por sí mismo: disponer de información diagnóstica fiable puede ser importante antes de que se realice una reparación. Un indicador, por su parte, proporciona información sobre un aspecto del criterio; no equivale necesariamente al criterio completo ni al valor total.
+
+Los criterios deben responder a necesidades y objetivos relevantes. Una reducción de costes puede ser favorable desde una perspectiva económica y coexistir con un deterioro de la seguridad. Los criterios de evaluación complementarios y su aplicación contextual se desarrollan, en el ámbito de la evaluación de intervenciones, en [OCDE (2021)](#ref-oecd).
+
+### La situación de referencia
+
+Afirmar que una transformación mejora un resultado requiere aclarar respecto a qué situación se realiza la comparación. Consideremos tres duraciones hipotéticas de una inspección que satisface los mismos requisitos diagnósticos:
+
+| Situación | Duración |
+|---|---:|
+| Modalidad actual | 10 h |
+| Alternativa A | 6 h |
+| Alternativa B | 4 h |
+
+La alternativa A requiere cuatro horas menos que la modalidad actual, pero dos horas más que B. La duración de A no cambia; cambia la referencia de comparación. Si el criterio es minimizar la duración, A resulta favorable respecto a la modalidad actual y desfavorable respecto a B.
+
+Esta comparación no demuestra que A sea globalmente preferible a la modalidad actual, ni que B sea necesariamente la mejor alternativa. Tampoco establece una contribución causal a un resultado observado. Para ello se necesitan otras condiciones y evidencias, como veremos en 6.5.
+
+### Horizontes temporales y evolución del valor
+
+La adquisición de equipamiento y la formación pueden requerir recursos antes de que una modalidad de inspección empiece a utilizarse. Los posibles beneficios operativos pueden aparecer posteriormente y una eventual reducción de fallos podría requerir un horizonte aún mayor para evaluarse.
+
+Por ello, una valoración limitada al periodo de adquisición puede diferir de otra que considere varios años de funcionamiento. Ampliar el horizonte tampoco garantiza una valoración más favorable: pueden aparecer costes de mantenimiento, obsolescencia o nuevas necesidades.
+
+La evaluación intertemporal exige hacer explícitos el horizonte, los supuestos y el tratamiento de costes y beneficios en distintos momentos. El [Green Book (HM Treasury, 2026)](#ref-green-book) desarrolla métodos de evaluación en el ámbito público británico. Su aplicación y la de otras técnicas de evaluación se abordarán en la Parte II; aquí interesa comprender por qué el tiempo importa.
+
+### Integración de las dimensiones de valoración
+
+Las seis preguntas siguientes permiten precisar una afirmación de valor:
+
+| Dimensión | Pregunta |
+|---|---|
+| Objeto | ¿Qué característica, posibilidad, resultado o efecto se valora? |
+| Perspectiva | ¿Para quién y en relación con qué necesidades y objetivos? |
+| Contexto | ¿En qué circunstancias se realiza la valoración? |
+| Criterios | ¿Qué aspectos permiten juzgar las consecuencias? |
+| Referencia | ¿Respecto a qué situación o alternativa se compara? |
+| Horizonte | ¿Durante qué periodo se consideran las consecuencias? |
+
+Las evidencias permiten fundamentar las respuestas y reconocer su incertidumbre. Estas preguntas no constituyen una secuencia obligatoria ni un modelo formal de valoración. Pueden revisarse conjuntamente cuando aparece nueva información.
+
+Una vez precisadas estas dimensiones, podemos distinguir entre el valor que una posibilidad podría aportar, el que esperamos obtener y el que evaluamos a partir de resultados efectivamente producidos.
+
 ## Referencias
 
 <a id="ref-iso-56000"></a>
@@ -126,3 +206,12 @@ El siguiente apartado examina cómo el contexto, las partes interesadas, los cri
 
 <a id="ref-hanemann"></a>
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](https://escholarship.org/uc/item/81w7290x). Giannini Foundation Working Paper 295.
+
+<a id="ref-mitchell"></a>
+- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](https://doi.org/10.5465/amr.1997.9711022105). Academy of Management Review, 22(4), 853–886.
+
+<a id="ref-iso-26000"></a>
+- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](https://www.iso.org/standard/42546.html).
+
+<a id="ref-green-book"></a>
+- HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).
