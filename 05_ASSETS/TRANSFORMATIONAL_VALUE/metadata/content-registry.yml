@@ -736,6 +736,54 @@ content:
       es: draft
       en: draft
 
+  - content_id: TV-TERM-032
+    content_type: glossary_entry
+    term:
+      es: "contrafactual"
+      en: "counterfactual"
+    paths:
+      es: glossary/es/contrafactual.md
+      en: glossary/en/counterfactual.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-033
+    content_type: glossary_entry
+    term:
+      es: "contribución causal"
+      en: "causal contribution"
+    paths:
+      es: glossary/es/contribucion-causal.md
+      en: glossary/en/causal-contribution.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-034
+    content_type: glossary_entry
+    term:
+      es: "atribución causal"
+      en: "causal attribution"
+    paths:
+      es: glossary/es/atribucion-causal.md
+      en: glossary/en/causal-attribution.md
+    status:
+      es: draft
+      en: draft
+
+  - content_id: TV-TERM-035
+    content_type: glossary_entry
+    term:
+      es: "identificación causal"
+      en: "causal identification"
+    paths:
+      es: glossary/es/identificacion-causal.md
+      en: glossary/en/causal-identification.md
+    status:
+      es: draft
+      en: draft
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
