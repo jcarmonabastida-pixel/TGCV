@@ -253,3 +253,36 @@ references:
     url: "https://mitmgmtfaculty.mit.edu/jsterman/business-dynamics/"
     language: en
     note: "Candidate background for path dependence and delays, chapters 10–11. Detailed contents verified in preparation; full-text claim locators pending. Deferred from Chapter 5; retained as candidate for later use."
+
+  - id: TV-REF-021
+    type: standard
+    authors:
+      - International Organization for Standardization
+    year: 2025
+    title: "Innovation management — Fundamentals and vocabulary"
+    publication: "ISO 56000:2025, edition 2"
+    url: "https://www.iso.org/standard/84436.html"
+    language: en
+    note: "Section 3.7.7 and notes 1–5; 3.7.9. Original preview retrieved 2026-12-09; scoped innovation management terminology."
+
+  - id: TV-REF-022
+    type: standard
+    authors:
+      - International Organization for Standardization
+    year: 2024
+    title: "Asset management — Vocabulary, overview and principles"
+    publication: "ISO 55000:2024, edition 2"
+    url: "https://www.iso.org/standard/83053.html"
+    language: en
+    note: "Sections 3.3.28 and note 1, 3.2.1 note 1; English and Spanish original previews retrieved 2026-12-09. Scoped asset management terminology."
+
+  - id: TV-REF-023
+    type: report
+    authors:
+      - OECD
+    year: 2021
+    title: "Applying Evaluation Criteria Thoughtfully"
+    publication: "OECD Publishing, Paris"
+    url: "https://doi.org/10.1787/543e84ed-en"
+    language: en
+    note: "Executive summary and chapters 2–4 excerpts retrieved 2026-12-09. Context-dependent complementary evaluation criteria; not causal identification or universal valuation."
