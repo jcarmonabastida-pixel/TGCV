@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.2  
+**Version:** 2.3  
 **Date:** 2026-12-09  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -952,3 +952,7 @@ Synchronization is unidirectional, reproducible and versioned. Do not merge enti
 ### Version history
 
 - **v2.1 — 2026-12-06:** Records the approved continuous editorial integration contract and production platform, preserving SR-10 and the historical PoC decisions.
+
+## Chapter 6 to Part II content continuity
+
+Owner decision 2026-12-09: all concepts, principles, methods and other content deliberately deferred from Chapter 6 to Part II must be collected and maintained in [Chapter 6 Part II transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md). Reconcile at Chapter 6 closure and before Part II design; assign primary destination or justified supplementary treatment, preserving bilingual parity and avoiding duplication with Part III. Proposed mappings are not amendments to chapter structure or validation of methods.
