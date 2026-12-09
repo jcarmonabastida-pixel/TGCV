@@ -73,7 +73,7 @@ Antecedente histórico de 5.3.7 (superado por el estado vigente anterior): Audit
 
 ### 1.3 Arquitectura técnica Cloud-first
 
-Consultar esquema Mermaid canónico en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo). Astro, Starlight, TypeScript, Vitest y Playwright en entornos remotos; GitHub Actions exclusivamente para pruebas de navegador aplicables; preview privada y evidencias según destinos autorizados. Entorno local y perfiles CLI históricos/auxiliares, no requisitos de Fase 1. Validar equivalencia de versiones, permisos, aislamiento, comandos, navegadores, evidencias y acceso privado tras backup; no declarar validación remota realizada. Preservar cambios locales y evidencias antes de migrar.
+Consultar esquema Mermaid canónico en [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#74-modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo). Astro, Starlight, TypeScript, Vitest y Playwright en entornos remotos; GitHub Actions exclusivamente para pruebas de navegador aplicables; preview privada y evidencias según destinos autorizados. Entorno local y perfiles CLI históricos/auxiliares, no requisitos de Fase 1. Validar equivalencia de versiones, permisos, aislamiento, comandos, navegadores, evidencias y acceso privado tras backup; no declarar validación remota realizada. Preservar cambios locales y evidencias antes de migrar.
 
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
