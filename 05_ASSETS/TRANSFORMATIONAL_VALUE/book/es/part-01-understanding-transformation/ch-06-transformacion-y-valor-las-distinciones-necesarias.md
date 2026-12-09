@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -431,6 +431,66 @@ Identificar un efecto bajo determinados supuestos no garantiza que estos sean v�
 También podemos evaluar la disponibilidad de una modalidad alternativa sin que se haya utilizado. Si queremos atribuir causalmente el valor de esa disponibilidad a una intervención, debemos especificar qué cambió, qué criterio aplicamos y cuál es la comparación pertinente. Observar cambios en accesibilidad, trayectorias y valor no establece por sí solo sus relaciones causales.
 
 Estas distinciones permiten formular una nueva pregunta: ¿por qué ampliar las posibilidades de un sistema no garantiza construir más valor?
+
+## 6.6 Por qué más opciones no significan necesariamente más valor
+
+### La modificación del espacio de transformaciones accesibles
+
+Hasta aquí hemos distinguido las posibilidades del sistema, su realización y la valoración de sus consecuencias. Podemos ahora preguntarnos si modificar las posibilidades disponibles constituye necesariamente una mejora.
+
+Consideremos un espacio inicial de cinco transformaciones accesibles, A, B, C, D y E. Si, bajo un mismo marco de análisis, se incorporan F y G conservando las anteriores, se produce una expansión. Si dejan de ser accesibles D y E y se conservan las demás, se produce una contracción. Si D y E se sustituyen por F y G, se produce una reconfiguración sin cambio de cardinalidad. La cardinalidad indica cuántos elementos contiene un conjunto, no su relevancia.
+
+![Conjunto inicial ABCDE y tres comparaciones independientes: ABCDEFG, ABC y ABCFG.](../../../assets/diagrams/TV-DIA-027/source/structural-change.es.svg)
+
+*Figura 6.15. Expansión, contracción y reconfiguración de posibilidades.* Conjunto inicial ABCDE y tres comparaciones independientes: ABCDEFG, ABC y ABCFG.
+
+Estas comparaciones requieren criterios de accesibilidad y límites del sistema explícitos y comparables. Incorporar una modalidad de inspección remota amplía las posibilidades si satisface las condiciones de accesibilidad y las modalidades anteriores siguen disponibles. Una restricción efectiva de seguridad puede eliminar una posibilidad. Ninguna de estas descripciones determina por sí sola el sentido de la variación del valor.
+
+### Cuando ampliar las posibilidades favorece la construcción de valor
+
+Disponer de inspección remota además de la convencional puede permitir inspeccionar zonas antes inaccesibles, reducir la exposición del personal o responder con mayor flexibilidad ante una incidencia. Son beneficios posibles, no resultados garantizados. Dependen de la cobertura, la calidad de la información, la formación, las condiciones operativas y las necesidades de las partes interesadas.
+
+Como vimos en 6.3, disponer de una alternativa puede ser valioso incluso sin utilizarla, por ejemplo si mejora la capacidad de respuesta ante una contingencia. La literatura sobre el valor de opción ([Hanemann, 1984](#ref-hanemann)) ayuda a distinguir esta consideración de los beneficios derivados del uso efectivo.
+
+Existe además una distinción importante. Si se amplía un conjunto de alternativas factibles conservando todas las anteriores, sus consecuencias y un criterio fijo de evaluación, sin costes adicionales, el mejor valor alcanzable según ese criterio no puede empeorar, siempre que dicho óptimo esté definido. La razón es que sigue siendo posible elegir la alternativa anterior. Esta propiedad de la comparación no garantiza que se elija esa alternativa, que se realice una trayectoria determinada ni que aumente el valor realizado. Tampoco se aplica automáticamente cuando cambian costes, dependencias o criterios.
+
+### Cuando ampliar las posibilidades no modifica el valor
+
+Supongamos que un sistema pasa de cuatro a siete transformaciones accesibles y que en ambas configuraciones realiza la misma trayectoria de inspección convencional. Si los resultados y su valoración permanecen iguales, y estipulamos además que la disponibilidad de las nuevas alternativas no aporta valor adicional según los criterios considerados y que los demás elementos evaluativos no cambian, el valor evaluado permanece igual.
+
+![Cuatro frente a siete posibilidades, misma trayectoria realizada y valoración estipulada sin cambios, incluida la disponibilidad.](../../../assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.es.svg)
+
+*Figura 6.16. Más posibilidades, mismo valor evaluado.* Cuatro frente a siete posibilidades, misma trayectoria realizada y valoración estipulada sin cambios, incluida la disponibilidad.
+
+La igualdad de trayectorias por sí sola no basta para concluir que el valor permanece constante. El ejemplo requiere expresamente las condiciones evaluativas anteriores. En otra situación, disponer de las nuevas opciones podría tener valor aunque no se utilizaran.
+
+### Cuando ampliar las posibilidades puede reducir el valor
+
+Mantener una modalidad adicional puede exigir infraestructura, licencias, formación, mantenimiento y nuevas dependencias. También puede introducir riesgos o distraer recursos de otras necesidades.
+
+En un escenario ficticio independiente del ejemplo económico de 6.3 y 6.5, supongamos beneficios económicos incrementales anuales de 12 000 € y costes incrementales de 20 000 €, comparables dentro del mismo periodo y alcance. El balance es 12 000 − 20 000 = −8 000 €.
+
+![Beneficios incrementales de 12 000 € y costes de 20 000 €, con balance anual de −8 000 € en un escenario ficticio independiente.](../../../assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.es.svg)
+
+*Figura 6.17. Beneficios y costes de ampliar posibilidades.* Beneficios incrementales de 12 000 € y costes de 20 000 €, con balance anual de −8 000 € en un escenario ficticio independiente.
+
+Este balance desfavorable no constituye una estimación causal ni demuestra una pérdida de valor global. Podrían existir beneficios de seguridad no monetizados o efectos sobre otras partes interesadas. La evaluación debe explicitar qué incluye y qué excluye, como ilustran las orientaciones de evaluación de la [OCDE (2021)](#ref-oecd) y el [Green Book](#ref-green-book).
+
+### El valor de restringir o reconfigurar posibilidades
+
+Una operación de inspección peligrosa puede seguir siendo accesible aunque el personal decida no ejecutarla. Si un mecanismo de seguridad impide efectivamente su realización bajo las condiciones consideradas, esa transformación deja de ser accesible. La contracción puede favorecer la seguridad, siempre que no genere consecuencias adversas que invaliden esa valoración. Una mera instrucción o preferencia de no actuar no acredita por sí sola la eliminación de la accesibilidad.
+
+También puede ser conveniente sustituir una modalidad poco adecuada por otra que proporcione información más útil. El número de transformaciones accesibles puede mantenerse constante mientras cambia su composición y relevancia. Deben examinarse las alternativas perdidas, las nuevas condiciones y las consecuencias de la sustitución.
+
+### De la cantidad de posibilidades a su relevancia
+
+![Matriz conceptual de expansión, contracción y reconfiguración frente a aumento, ausencia de cambio y disminución del valor evaluado; no representa frecuencias ni resultados experimentales.](../../../assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg)
+
+*Figura 6.18. Modificación de posibilidades y cambios en el valor.* Matriz conceptual de expansión, contracción y reconfiguración frente a aumento, ausencia de cambio y disminución del valor evaluado; no representa frecuencias ni resultados experimentales.
+
+Las nueve combinaciones son posibilidades conceptuales bajo condiciones apropiadas y criterios comparables. No todas tienen por qué ser posibles en un sistema concreto. Para valorar una modificación conviene preguntar qué alternativas aparecen o desaparecen, para quién son relevantes, qué consecuencias y costes pueden tener, y qué evidencias sostienen la valoración y una eventual atribución causal.
+
+El análisis de posibilidades complementa la evaluación de resultados, pero no la sustituye. Tampoco proporciona por sí mismo una medida universal de valor. En el siguiente apartado examinaremos cómo las consecuencias pueden favorecer unos objetivos o partes interesadas y perjudicar a otros.
 
 ## Referencias
 
