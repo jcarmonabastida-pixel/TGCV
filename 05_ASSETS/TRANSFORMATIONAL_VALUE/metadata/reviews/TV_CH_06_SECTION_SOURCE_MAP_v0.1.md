@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.26
+**Version:** 0.27
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F IN PROGRESS
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F CLOSED WITH SCOPED SOURCE COVERAGE; INTEGRATED REVIEW NEXT
 
 ## Governing baseline
 
@@ -179,3 +179,7 @@ Remote terminology registry contains 39 concepts; no existing capture, distribut
 - TV-TERM-043 mejora de Pareto / Pareto improvement. ES: Cambio entre dos situaciones por el cual al menos uno de los actores considerados mejora su situación y ninguno de los restantes empeora, conforme a las preferencias o criterios de bienestar pertinentes. EN: A change between two situations whereby at least one of the actors under consideration becomes better off and none of the others becomes worse off, according to the relevant preferences or welfare criteria. Welfare economics concept; not aggregate improvement or equity guarantee; SEP Economic Analysis of Law §6.2 candidate.
 
 No new standalone construction-of-value definition at this gate: preserve Chapter 6 value characterisation and develop process in Chapter 7. Efficiency, equality and compensation explained contextually; Pareto efficiency/frontier, Kaldor/Hicks, welfare weights and advanced methods tracked in TR06-09/14/15/16 (transfer register v0.4). Candidate bibliography: TV-REF-036 Brandenburger and Stuart (1996), DOI 10.1111/j.1430-9134.1996.00005.x; TV-REF-037 SEP Normative Economics and Economic Justice; TV-REF-038 SEP Economic Analysis of Law archived spring 2024 §6.2. SEP author/version metadata must be checked before registration; original Kaldor/Hicks not retrieved, not proposed as direct citations. Reuse earlier recorded scoped coverage, no fresh external retrieval in this step. Pending approval, bibliography metadata verification, registration and block closure. No Core or manuscript edits.
+
+## Block F — Closure (2026-12-09)
+
+Owner explicitly approved TV-TERM-040–043 and contextual/deferred treatment. TV-REF-036–038 registered. SEP official citation metadata independently verified: Marc Fleurbaey, Summer 2026; Lewis Kornhauser, Spring 2024; stable archived URLs. Eight glossary entries registered; remote semantic checks of definitions, IDs, paths and references 8/8 PASS. Pareto filenames retain capital P, consistent with registry; future naming convention review if needed. Transfer register v0.4 remains active, 17 units with refinements; no new deferrals at this closure. Original Kaldor/Hicks and complete Brandenburger/Stuart facsimile not verified; earlier bibliography metadata checks pending. All six blocks closed for scoped preparation, not final chapter readiness; next integrated source/claim, bibliography and transfer reconciliation. No Core or manuscript edits.
