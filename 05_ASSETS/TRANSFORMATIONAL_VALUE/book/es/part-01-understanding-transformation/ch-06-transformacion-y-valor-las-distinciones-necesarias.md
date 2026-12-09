@@ -611,11 +611,13 @@ La coherencia conceptual permite formular una pregunta científica: ¿en qué co
 
 Una modificación de las transformaciones accesibles puede cambiar los estados potencialmente alcanzables, pero no necesariamente las trayectorias realizadas. En un estudio computacional de TGCV, de 438 203 pares adyacentes con cambios de accesibilidad, 278 282 presentaron cambios en la alcanzabilidad potencial a un paso (63,5 %) y 159 921 no (36,5 %). Son proporciones descriptivas de los pares analizados, no probabilidades generales ni estimaciones causales de trayectorias realizadas.
 
-En la inspección de tuberías, incorporar una nueva modalidad puede ampliar las opciones sin modificar la modalidad finalmente elegida. También puede permitir una trayectoria antes inaccesible, si concurren las condiciones necesarias.
+La figura 6.25 resume los resultados del estudio computacional anterior. No representa el caso didáctico de inspección de tuberías.
 
 ![Cambios en accesibilidad y alcanzabilidad potencial](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg)
 
 *Figura 6.25. Cambios en accesibilidad y alcanzabilidad potencial.*
+
+Volviendo al ejemplo didáctico, en la inspección de tuberías, incorporar una nueva modalidad puede ampliar las opciones sin modificar la modalidad finalmente elegida. También puede permitir una trayectoria antes inaccesible, si concurren las condiciones necesarias.
 
 ### La investigación de la relación causal entre accesibilidad y valor
 
