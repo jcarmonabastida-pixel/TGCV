@@ -165,6 +165,9 @@ content:
       - TV-CH-05
     glossary_terms:
       - TV-TERM-028
+      - TV-TERM-029
+      - TV-TERM-030
+      - TV-TERM-031
     references:
       - TV-REF-021
       - TV-REF-022
@@ -174,7 +177,9 @@ content:
       - TV-REF-026
       - TV-REF-027
       - TV-REF-028
-    # v0.4 paired introduction, objectives, sections 6.1–6.2 and figures 6.1–6.6; 6.1 editorially accepted, 6.2 review pending.
+      - TV-REF-029
+      - TV-REF-030
+    # v0.6 paired sections 6.1–6.3 and figures 6.1–6.10; 6.1–6.2 editorially accepted, 6.3 review pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
@@ -783,6 +788,54 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-018/source/time-horizons.es.svg
       en: assets/diagrams/TV-DIA-018/source/time-horizons.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-019
+    content_type: diagram
+    title:
+      es: "Valor potencial, esperado y realizado"
+      en: "Potential, anticipated and realised value"
+    sources:
+      es: assets/diagrams/TV-DIA-019/source/three-value-perspectives.es.svg
+      en: assets/diagrams/TV-DIA-019/source/three-value-perspectives.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-020
+    content_type: diagram
+    title:
+      es: "Tres perspectivas sobre el valor económico"
+      en: "Three perspectives on economic value"
+    sources:
+      es: assets/diagrams/TV-DIA-020/source/economic-value-perspectives.es.svg
+      en: assets/diagrams/TV-DIA-020/source/economic-value-perspectives.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-021
+    content_type: diagram
+    title:
+      es: "El valor de disponer de una posibilidad"
+      en: "The value of having an option available"
+    sources:
+      es: assets/diagrams/TV-DIA-021/source/availability-value.es.svg
+      en: assets/diagrams/TV-DIA-021/source/availability-value.en.svg
+    status: draft
+    related:
+      - TV-CH-06
+
+  - content_id: TV-DIA-022
+    content_type: diagram
+    title:
+      es: "Revisión de las estimaciones de valor"
+      en: "Revising value estimates"
+    sources:
+      es: assets/diagrams/TV-DIA-022/source/revising-value-estimates.es.svg
+      en: assets/diagrams/TV-DIA-022/source/revising-value-estimates.en.svg
     status: draft
     related:
       - TV-CH-06
