@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -249,6 +249,10 @@ The [Australian benefits management guidance](#ref-benefits-guidance) addresses 
 
 The three perspectives answer complementary questions: what value could be obtained, what value do we anticipate obtaining, and what value has been obtained according to available evidence? They are neither obligatory stages nor necessarily ordered magnitudes. Consequences that were not anticipated may also be evaluated.
 
+![Three parallel perspectives related to context, criteria, horizon and evidence; no stages or magnitude ordering.](../../../assets/diagrams/TV-DIA-019/source/three-value-perspectives.en.svg)
+
+*Figure 6.7. Potential, anticipated and realised value.* Three parallel perspectives related to context, criteria, horizon and evidence; no stages or magnitude ordering.
+
 Consider a fictional pipe inspection example restricted to annual cost and comparable scope. The reference cost is EUR 100,000. A favourable scenario envisages savings of EUR 40,000; the initial estimate is EUR 25,000. At the end of the period, a cost of EUR 82,000 is recorded.
 
 | Perspective | Annual saving |
@@ -259,6 +263,10 @@ Consider a fictional pipe inspection example restricted to annual cost and compa
 
 The observed saving is below the estimate, but it could have exceeded even the favourable scenario. That scenario does not establish an upper bound. EUR 18,000 represents an observed economic difference relative to the reference, not a causal estimate or a measure of overall value. Section 6.5 returns to this example to distinguish comparison from attribution.
 
+![Reference cost EUR 100,000, observed EUR 82,000; favourable scenario saving EUR 40,000, estimate EUR 25,000 and observed difference EUR 18,000. Fictional, not causal.](../../../assets/diagrams/TV-DIA-020/source/economic-value-perspectives.en.svg)
+
+*Figure 6.8. Three perspectives on economic value.* Reference cost EUR 100,000, observed EUR 82,000; favourable scenario saving EUR 40,000, estimate EUR 25,000 and observed difference EUR 18,000. Fictional, not causal.
+
 ### Value associated with the availability of possibilities
 
 An emergency generator can provide response capability even if a power interruption never occurs. An alternative supply route or reserve production capacity may serve similar functions.
@@ -268,6 +276,10 @@ Availability may be valued in the present for the preparedness it provides, prov
 Keeping a possibility available may also require investment, maintenance, training or resources that could serve other purposes. Evaluation may be favourable, adverse or neutral. The economic concepts of option value studied by [Hanemann (1984)](#ref-hanemann) offer a specific perspective on decisions under uncertainty; they are not synonymous with every evaluation of availability. Asset management also considers value in relation to objectives and stakeholders ([ISO, 2024](#ref-iso-55000)).
 
 Availability value and conditional benefits of use should not automatically be added: they may partly represent the same consequences. Part II will address their evaluation and the risk of double counting.
+
+![Available generator, used or not used; potential availability value in both cases, distinct from use-related benefits.](../../../assets/diagrams/TV-DIA-021/source/availability-value.en.svg)
+
+*Figure 6.9. The value of having an option available.* Available generator, used or not used; potential availability value in both cases, distinct from use-related benefits.
 
 ### Uncertainty, evidence and revision of value assessments
 
@@ -280,6 +292,10 @@ Estimates may change as information about equipment performance, costs or condit
 | Revision 2 | EUR 19,000 | EUR 16,000–23,000 |
 
 At the end of the period, an observed comparative saving of EUR 18,000 is recorded. The ranges are hypothetical, not confidence intervals. Their narrowing illustrates one possible development, not a rule: new information may increase uncertainty or reveal previously overlooked consequences.
+
+![Estimates 25, 22 and 19 thousand euros, ranges 10–40, 15–30 and 16–23; observed 18. Illustrative ranges, not confidence intervals.](../../../assets/diagrams/TV-DIA-022/source/revising-value-estimates.en.svg)
+
+*Figure 6.10. Revising value estimates.* Estimates 25, 22 and 19 thousand euros, ranges 10–40, 15–30 and 16–23; observed 18. Illustrative ranges, not confidence intervals.
 
 Revising an estimate is not in itself a failure. It enables evaluation to adapt to available evidence. To understand how the outcomes supporting that evaluation arise, we must distinguish accessible possibilities, trajectories and transformations actually performed.
 
