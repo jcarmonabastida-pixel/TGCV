@@ -44,7 +44,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a cerrado y aceptado; 4B.3b especificado y aprobado; autorización operativa pendiente |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a cerrado y aceptado; 4B.3b.2 autorizado; implementación pendiente |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
@@ -71,7 +71,7 @@ Pruebas aprobadas B01 transferencia de estado entre runners; B02 identidad/diges
 
 Secuencia aprobada: diseño y revisión; implementación Cloud con workflows inactivos y pruebas locales; revisión independiente; autorización separada de activación y ejecución real sin API; revisión de evidencias y aceptación. No main, publicación, credenciales API, agente real, relajación de seguridad ni 4B.4. Cualquier cambio de workflow en main requiere autorización separada; evaluar disparadores preexistentes antes de push. Límites concretos y rama de ejecución se fijarán en ficha de autorización, no se presuponen.
 
-##### 4B.3b.2 — Ficha operativa propuesta (autorización pendiente)
+##### 4B.3b.2 — Ficha operativa autorizada (2026-12-09)
 
 Entorno Codex Cloud TGCV Web, repositorio jcarmonabastida-pixel/TGCV, continuar web/pt0-feedback-poc desde 0a5995e33539dbcd516e4f834dd5a7ade958e713, sin reescribir historial. Fuentes normativas strategy/tgcv-web-master. Implementar C01–C08, reutilizando 4B.3a; código y pruebas bajo web/feedback-poc y plantillas YAML inactivas fuera de .github/workflows. Preparar B01–B12 y ejecutar controles locales posibles, regresión S01–S14, sintaxis y revisión de seguridad. Distinguir resultados locales de B01–B12 que requieren runners reales; no declarar acreditación anticipada. Diseñar y documentar mecanismo de aislamiento macOS, permisos efectivos, custodia, identidad, deduplicación y actualización Git condicionada; comprobar fuentes/versiones de acciones y registrar limitaciones. Revisar disparadores antes de push; detener si alcance no garantizado. Preservar workflow manual, sandbox, suites, Home y lockfile. Cero API, sin credenciales nuevas, sin ejecución Actions ni aprovisionamiento real macOS, sin activar workflows, sin main ni publicación. Entregar código, pruebas reproducibles, resultados, riesgos, instrucciones de activación posterior, commits y relectura remota. Autorización solicitada: implementación y pruebas locales Cloud, commit/push restringido, consolidación documental y revisión; 4B.3b.4 requiere autorización separada.
 
