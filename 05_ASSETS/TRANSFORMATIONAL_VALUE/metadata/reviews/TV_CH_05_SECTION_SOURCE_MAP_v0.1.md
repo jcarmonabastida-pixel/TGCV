@@ -1,9 +1,9 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.12
+**Version:** 0.13
 **Date:** 2026-12-09
-**Status:** ORIGINAL PASSAGES VERIFIED — CHAPTER CLOSURE CHECKS IN PROGRESS
+**Status:** SOURCE MAP RECONCILED — FINAL CHAPTER CLOSURE PENDING
 **Branch:** strategy/transformational-value-learning
 
 ## Governing sources
@@ -40,4 +40,4 @@ Independent retrieval on 2026-12-09: Meadows printed pp.38–39 (PDF indices 3�
 
 ## Editorial state and next gate
 
-All nine sections, seven objectives, nine conceptual figures and integrative exercise with its tenth figure approved by owner. Paired manuscripts v0.11 (ES ca616696a641bc6538f893120e816bfec4e6e97a; EN 85877067a0cdf1963f339cf57c7ad81f3727f48e). Twenty SVG sources created; visual checks pending. Didactic design v0.43 records approval. Original passage verification completed for the five cited sources; paired citation and link audit, current scientific consistency, terminology, exercise and visual verification remain pending. No publication authorised.
+All nine sections, seven objectives, nine conceptual figures and integrative exercise with its tenth figure approved by owner. Current paired manuscripts: ES v0.12 (blob baac194a7926dbc9fb4b9b23e11109abd7c1552a), EN v0.11 (blob 9a30f7c35a3272b80825c18013b7d0b413c6e49b). Didactic design v0.44 records implementation and historical approvals. Source and asset verification v0.8 records checks 1–7, including technical SVG regression run 48196953333. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635; bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86. Final cross-document reconciliation and closure decision remain pending. No publication authorised. Source scope and limitations above remain unchanged.
