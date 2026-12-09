@@ -28,7 +28,7 @@
 | SP1 | Home ES y componentes existentes; Home EN y aceptación bilingüe antes de Explora. C03.5 acredita 330 E2E y 51 a11y PASS, 42 exclusiones justificadas, cero fallos; no conformidad WCAG integral. |
 | SP2 | Libro y PoC Starlight como fuentes; integración editorial reproducible y aprobación de contenidos por paquete. |
 | SP3 | Expedientes científicos y activos autorizados; C10-S Direct Z confirmatorio preservado, distinto del PDF Tier A; disponibilidad material de otros activos por comprobar según paquete. |
-| SP4 | Demostrador único Full Chain + VALUE aprobado conceptualmente; migración e integración pendientes; Value Explorer sin código implementado. |
+| SP4 | Tres familias de experiencias: Playground introductorio de Home; exploradores conceptuales asociados a Learning, destinados a experimentar con los conceptos del libro y coordinados con SP2; demostrador único Full Chain + VALUE. Desarrollo e integración pendientes según cada paquete; Value Explorer sin código implementado. La cobertura de exploradores conceptuales en Plan Maestro, Work Packages y fuentes debe reconciliarse en la auditoría transversal; no se presupone implementación ni catálogo cerrado. |
 
 Consultar Source Inventory y Authorized Source Map para referencias concretas; Evidence Artifact Register para custodia y alcance probatorio. No extrapolar PASS técnico a aceptación científica, editorial o de producto.
 
