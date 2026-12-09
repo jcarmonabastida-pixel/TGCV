@@ -500,11 +500,19 @@ El análisis de posibilidades complementa la evaluación de resultados, pero no 
 
 En la inspección de tuberías, aumentar la cobertura puede requerir más recursos. Sin embargo, la coexistencia de costes y beneficios no demuestra que exista un compromiso inevitable. Una nueva modalidad puede proporcionar mayor cobertura a menor coste que una alternativa anterior. Esta comparación se limita a esos dos criterios; no acredita una frontera de eficiencia ni que las configuraciones intermedias sean factibles.
 
+![Modificación de los compromisos entre objetivos](../../../assets/diagrams/TV-DIA-031/source/trade-offs.es.svg)
+
+*Figura 6.19. Modificación de los compromisos entre objetivos.*
+
 ### Externalidades y consecuencias sobre terceros
 
 **Definición — [externalidad](../../../glossary/es/externalidad.md).** Efecto beneficioso o perjudicial que una actividad o decisión genera sobre terceros y que no queda plenamente incorporado en los costes, beneficios o mecanismos de compensación de quienes la originan.
 
 Una inspección que permita detectar antes una posible fuga podría reducir riesgos ambientales para terceros; también podría generar molestias durante su ejecución. Solo hablamos de externalidades en sentido económico si esos efectos no quedan plenamente incorporados o compensados por quienes los originan. No todo efecto indirecto ni todo efecto sobre una parte interesada es una externalidad.
+
+![Externalidades positivas y negativas](../../../assets/diagrams/TV-DIA-032/source/externalities.es.svg)
+
+*Figura 6.20. Externalidades positivas y negativas.*
 
 ### Efectos no intencionados y no anticipados
 
@@ -513,6 +521,10 @@ Una inspección que permita detectar antes una posible fuga podría reducir ries
 **Definición — [efecto no anticipado](../../../glossary/es/efecto-no-anticipado.md).** Consecuencia de una acción, decisión o transformación cuya posible aparición no había sido contemplada por el actor o los actores considerados en el momento de referencia del análisis.
 
 El operador puede perseguir una mayor cobertura y anticipar un consumo energético adicional sin perseguirlo. Un uso posterior de imágenes que no había contemplado sería un efecto no anticipado. Para el mismo actor, resultado y momento de referencia, un resultado perseguido necesariamente ha sido contemplado. Los efectos no intencionados pueden ser beneficiosos o perjudiciales; también pueden aparecer indirectamente o con retraso. Merton (1936) analiza los límites de la anticipación en la acción social deliberada.
+
+![Intención y anticipación de las consecuencias](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg)
+
+*Figura 6.21. Intención y anticipación de las consecuencias.*
 
 ### Creación, apropiación y distribución del valor
 
@@ -532,6 +544,10 @@ Contribuir a construir valor no garantiza apropiarse de una parte proporcional. 
 
 B mejora el agregado, pero empeora la situación de los trabajadores respecto a A. No se deduce que B sea preferible. La distribución comprende también riesgos y consecuencias no monetarias que no tienen por qué ser aditivas o transferibles.
 
+![Distribución de las consecuencias entre partes interesadas](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg)
+
+*Figura 6.22. Distribución de las consecuencias entre partes interesadas.*
+
 ### Mejora agregada y mejora de Pareto
 
 **Definición — [mejora de Pareto](../../../glossary/es/mejora-de-Pareto.md).** Cambio entre dos situaciones por el cual al menos uno de los actores considerados mejora su situación y ninguno de los restantes empeora, conforme a las preferencias o criterios de bienestar pertinentes.
@@ -540,11 +556,19 @@ Supongamos dos actores con valores iniciales (40,40). A=(60,60) y B=(90,30) tien
 
 Una transferencia hipotética de 10 unidades desde el primer actor en B al segundo produciría (80,40), una mejora de Pareto si las unidades fueran transferibles sin costes. La posibilidad aritmética no demuestra que la compensación sea accesible, acordada o efectivamente realizada.
 
+![Mejora agregada y mejora de Pareto](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg)
+
+*Figura 6.23. Mejora agregada y mejora de Pareto.*
+
 ### Equidad en la construcción y distribución del valor
 
 **Definición — [equidad](../../../glossary/es/equidad.md).** Cualidad de un trato, procedimiento o distribución que se considera justo conforme a principios y criterios normativos explícitos, teniendo en cuenta las circunstancias relevantes de las partes interesadas.
 
 Si dos comunidades presentan necesidades de recursos de 30 y 70 unidades, repartir 100 unidades por igual (50,50) difiere de asignarlas proporcionalmente a las necesidades (30,70). La proporcionalidad es un criterio normativo posible, no una regla universal de justicia. Una mejora de Pareto tampoco garantiza equidad: puede mantener desigualdades previas. TGCV no prescribe un criterio normativo único.
+
+![Igualdad y equidad en la asignación de recursos](../../../assets/diagrams/TV-DIA-036/source/resource-equity.es.svg)
+
+*Figura 6.24. Igualdad y equidad en la asignación de recursos.*
 
 ### Integración de la perspectiva sistémica del valor
 
