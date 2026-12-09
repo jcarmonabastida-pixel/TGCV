@@ -1,9 +1,9 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.6
+**Version:** 0.7
 **Date:** 2026-12-09
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
-**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.32, commit efdb073acc8c1de1a7da54d151a2ffee88f01d99
+**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.34, commit b5f62efc477b602fad7ccee38742733dee5fd300
 **Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.3.
 
 Owner instruction: collect and persist every concept, principle, method or other content deferred from Chapter 6 to Part II. Maintain this register as Chapter 6 preparation, drafting and review progress. No deferred item may disappear without a documented disposition. Preserve bilingual development and distinguish explicit deferrals from candidate operational elaborations inferred from source coverage. Proposed chapter destinations do not amend the approved architecture or establish a validated VALUE method.
@@ -57,3 +57,6 @@ Compared source map v0.32, inventory and refinements, and current detailed TOC v
 ## TR06-11 — Intertemporal appraisal refinement (2026-12-09)
 
 Owner explicitly approved the §6.2 design and transfer refinement. Explicitly defer discounting and intertemporal appraisal methods, including assumptions and time horizon, under existing TR06-11, coordinated with TR06-04 (prospective uncertainty) and TR06-05/07 (reference and baseline). Proposed anchor §14.3–5; no universal discount rate or mandatory monetisation. Source: TV-REF-028 Green Book, within documented public appraisal scope; detailed passage verification required before Part II treatment. No new inventory unit; all 17 remain open.
+
+## Didactic design gate reconciliation — 2026-12-09
+Owner approved integrated design and documentary reconciliation. Current source map v0.34 (blob fdf06710373ba941746426a4d4e52ae167716b7b); historical v0.32 references in earlier review records retained as provenance. Chapter 6 design v0.20 reviewed through exercise and Part I synthesis: no additional independent transfer unit identified. All 17 units remain open; destination mapping provisional. Reconcile both manuscripts before Chapter 6 closure and authoritative VALUE sources before Part II design. No scope or destination changes.
