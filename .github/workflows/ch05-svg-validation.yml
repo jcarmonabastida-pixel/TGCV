@@ -1,0 +1,52 @@
+name: Chapter 5 - SVG Validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+      - name: Validate and render
+        shell: bash
+        run: |
+          mkdir -p svg-evidence
+          python3 - <<'PY'
+          import pathlib, subprocess, hashlib, json, xml.etree.ElementTree as ET
+          root = pathlib.Path('05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams')
+          out = pathlib.Path('svg-evidence')
+          ns = '{http://www.w3.org/2000/svg}'
+          results = []
+          for i in range(3,13):
+              files = sorted((root / f'TV-DIA-{i:03d}' / 'source').glob('*.svg'))
+              assert len(files) == 2, files
+              assert {p.stem.split('.')[-1] for p in files} == {'es','en'}
+              for p in files:
+                  b = p.read_bytes()
+                  sha = hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+                  expected = subprocess.check_output(['git','rev-parse',f'3a02f7e037d70eef3784fd10407e7d7eccac1fee:{p}'],text=True).strip()
+                  assert sha == expected, p
+                  svg = ET.fromstring(b)
+                  assert svg.tag == ns+'svg', p
+                  entry = dict(path=str(p),blob=sha,xml='PASS',title=svg.findtext(ns+'title'),description=svg.findtext(ns+'desc'),role=svg.get('role'),aria_labelledby=svg.get('aria-labelledby'),renders=[])
+                  for width in (760,360):
+                      dest = out / f'{i:03d}-{p.stem}-{width}.png'
+                      subprocess.run(['rsvg-convert','-w',str(width),'-o',str(dest),str(p)],check=True)
+                      entry['renders'].append(str(dest))
+                  results.append(entry)
+                  (out/'report.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          assert len(results)==20
+          print('PASS: 20 original blobs, XML documents and 40 renders; visual and accessibility review pending.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chapter5-svg-evidence
+          path: svg-evidence/
+          retention-days: 14
