@@ -21,7 +21,13 @@
 - B: cuatro jobs sintéticos, sin API, pendiente de autorización independiente. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. B12 es excepción histórica preexistente.
 - DIAG-003 suspendido; custodia permanente pendiente. PC04 cancelado; CI-004 descartado. No reactivar autorizaciones consumidas.
 
-### 1.2 Estado del producto y fuentes
+### 1.2 Pendientes adicionales para aceptación PT0
+
+- PT0.3: verificación individual de autoridad y vigencia pendiente, 7/8 controles según [Authorized Source Map](TGCV_WEB_AUTHORIZED_SOURCE_MAP.md), §9 y anexo A. No confundir localización con vigencia.
+- Preview privada: acreditar privacidad efectiva antes de uso, según [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md). No iniciar nuevas pruebas sin autorización.
+- PT0.7: aplicar los controles restantes y la aceptación expresa de los 14 maestros y de PT0 conforme a [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md), §4.1 y anexo A. CDI no equivale al cierre integral PT0. DIAG-003 conserva su estado suspendido y custodia pendiente; no reactivar por este registro.
+
+### 1.3 Estado del producto y fuentes
 
 | Subproyecto | Base disponible y pendiente |
 |---|---|
@@ -41,11 +47,11 @@ flowchart TD
     D --> H["H.4 · cierre formal LINUX-002"]
     H --> B["B · autorización y validación sintética distribuida"]
     B --> C["C · autorización y acreditación real"]
-    C --> P["Aceptación PT0 · preparación F1"]
+    C --> P["Controles restantes PT0.3 / preview / PT0.7 y aceptación PT0"]
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; siguiente A06 continuidad independiente y después A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; A06 completada APTO CON SALVEDADES, con ajuste del punto único de continuidad; siguiente A07 aceptación documental expresa. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ### 2.1 A02 — revisión gráfica
 
@@ -58,6 +64,10 @@ Revisión proporcionada de los 14 maestros en `c320a2a9c22b6d3790aa481385b97f2d1
 ### 2.3 A05 — operatividad documental
 
 En referencia `9b2228ac9c5aeb054a7629d1240419e24e7d4326` se reconstruyó como ejercicio documental la ficha del siguiente gate H.4 de LINUX-002: objetivo, antecedentes H.1–H.3, candidato R04, evidencia y custodia referenciadas, exclusiones, aceptación humana y consolidación. Work Packages y Codex Workflow coinciden en los diez campos y condiciones adicionales aplicables. PASS de operatividad documental en este escenario; no se ejecutó H.4 ni se verificaron nuevamente los binarios o controles técnicos. La ficha real requerirá referencia vigente y autorización expresa tras la aceptación CDI. A06 debe comprobar continuidad independiente desde GitHub y declarar cobertura y limitaciones conforme a Acceptance Criteria §4.1; no confundir esta revisión proporcionada con la aceptación integral PT0.7. F1 sigue no autorizada.
+
+### 2.4 A06 — continuidad independiente
+
+Informe independiente aportado por Dirección sobre `0f5effdd9ecde14d69b750ec813e801136d9b857`: APTO CON SALVEDADES. Declara recuperación directa de 14 maestros, correspondencia de 14 originales archivados con manifiesto, 14 SVG presentes y referenciados, contraste de metadatos de runs y expediente Git de custodia, reconstrucción del producto, modelo, autorizaciones y siguiente gate H.4. Excluye inspección binaria, recálculo de huellas, revisión visual y comprobación exhaustiva PT0.7. Salvedad: punto único no explicitaba PT0.3 (7/8), preview privada ni controles restantes PT0.7. Se incorporan en §1.2 y secuencia de continuidad; contrastados con Source Map, Technical Baseline y Acceptance Criteria. Se conserva dictamen original; no se declara nueva auditoría independiente ni cierre PT0. A07 pendiente de aceptación expresa de Dirección; H.4 posterior con autorización propia.
 
 ## 3. Consolidación y mantenimiento
 
