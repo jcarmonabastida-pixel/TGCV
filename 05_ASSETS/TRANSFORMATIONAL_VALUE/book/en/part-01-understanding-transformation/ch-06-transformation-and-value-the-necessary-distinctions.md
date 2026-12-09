@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.19
+version: 0.20
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -828,6 +828,8 @@ Before the change, a favourable saving scenario of €40,000 was considered and 
 6. Lower exposure and new skills requirements may coexist; reduced external demand affects providers. Energy consumption and possible leakage require assessment of third-party effects before classifying them as externalities. Secondary image use may be unanticipated without necessarily being adverse. X totals 100 and Y 120: +20 aggregate, but workers lose 50 and users 10, while the operator gains 60 and providers 20. This is not a Pareto improvement; neither preference nor equity follows from the total. These figures do not represent annual indicators.
 7. (a) conditional conceptual conclusion; (b) fictional descriptive result; (c) unsupported causal claim; (d) bounded scientific finding, see [6.8](#68-the-open-research-question-connecting-accessibility-and-value); (e) unsupported generalisation; (f) normative judgement requiring criteria.
 8. An adequate synthesis distinguishes the opportunity opened by D, its actual realisation and demonstration of consequences. It integrates stakeholder perspectives, criteria, potential and observed effects, uncertainty and evidence needs without treating structural change as a guarantee of value.
+
+To check the soundness of the synthesis, explicitly distinguish case data, stipulated assumptions, justified inferences and hypotheses still requiring testing. For example, the observed cost reduction does not establish that D was used or that D caused the savings. A conclusion about value should also specify the criteria and stakeholders to which it refers.
 
 Alternative reasoned qualitative answers are acceptable. The exercise imposes no single overall value judgement.
 
