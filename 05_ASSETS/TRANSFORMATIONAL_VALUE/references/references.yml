@@ -426,3 +426,38 @@ references:
     url: "https://doi.org/10.2307/2084615"
     language: en
     note: "Introduction and limiting factors pp.898–901; scoped transcription excerpts recorded in source map v0.18. Purposive social action scope; no full-text review claimed."
+
+  - id: TV-REF-036
+    type: journal_article
+    authors:
+      - Adam M. Brandenburger
+      - Harborne W. Stuart Jr.
+    year: 1996
+    title: "Value-Based Business Strategy"
+    publication: "Journal of Economics & Management Strategy, 5(1), 5–24"
+    doi: "10.1111/j.1430-9134.1996.00005.x"
+    url: "https://doi.org/10.1111/j.1430-9134.1996.00005.x"
+    language: en
+    note: "Scoped abstract and transcription excerpts recorded in source map v0.23; no full facsimile verification."
+
+  - id: TV-REF-037
+    type: book_chapter
+    authors:
+      - Marc Fleurbaey
+    year: 2026
+    title: "Normative Economics and Economic Justice"
+    publication: "The Stanford Encyclopedia of Philosophy, Summer 2026 Edition, Edward N. Zalta and Uri Nodelman (eds.)"
+    url: "https://plato.stanford.edu/archives/sum2026/entries/economic-justice/"
+    language: en
+    note: "Official citation metadata verified 2026-12-09; scoped secondary background on normative economics and capabilities."
+
+  - id: TV-REF-038
+    type: book_chapter
+    authors:
+      - Lewis Kornhauser
+    year: 2024
+    title: "The Economic Analysis of Law"
+    publication: "The Stanford Encyclopedia of Philosophy, Spring 2024 Edition, Edward N. Zalta and Uri Nodelman (eds.)"
+    url: "https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/"
+    language: en
+    note: "Official citation metadata verified 2026-12-09; section 6.2, secondary disciplinary background."
