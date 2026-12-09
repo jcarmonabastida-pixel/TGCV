@@ -1,5 +1,5 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.22
+**Version:** 0.23
 **Date:** 2026-12-09
 **Status:** INTEGRATED DIDACTIC DESIGN APPROVED — STEPS 2.1–2.7 CLOSED — BILINGUAL DRAFTING AUTHORISED
 
@@ -630,3 +630,5 @@ Verification is documentary/design scope, not exhaustive literature review, inde
 
 ## Production review record — 2026-12-09
 Owner explicitly accepted §6.1 editorial review of paired v0.2 manuscripts (ES be72ffb6d957100420fd63ea3f0e805adebaff5a; EN b698fa2fdc5ebeb7a599a195ae463d4f24d9c38d). Figures 6.1–6.2 technical/visual checks remain pending. §6.2 paired text drafted; figures 6.3–6.6 and editorial review pending. Mandatory holistic first-complete-draft reread applies under Master Architecture v2.4 §23 and Content Model v0.16 §11.3. No chapter closure or publication.
+
+Owner explicitly accepted §6.2 editorial review of paired v0.4 manuscripts (ES e84c7174bd81775981e5c2ee97fe6468f24abb09; EN e917926c7c9cd425c8a0506812b337090dd2002b). Figures 6.3–6.6 technical/visual checks pending. §6.3 paired text drafted using approved definitions TV-TERM-029–031; figures 6.7–6.10 and editorial review pending. No new transfer unit. No chapter closure or publication.
