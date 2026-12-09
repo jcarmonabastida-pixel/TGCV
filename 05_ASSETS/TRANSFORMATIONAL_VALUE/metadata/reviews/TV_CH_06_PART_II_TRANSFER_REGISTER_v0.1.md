@@ -1,6 +1,6 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.2
+**Version:** 0.3
 **Date:** 2026-12-09
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.21, commit 076b36e1a8476a9d2897b65b99f4398586fc5c13
@@ -41,3 +41,7 @@ At each Chapter 6 source, drafting or review step, capture new deferrals and upd
 ## TR06-14 — Scope refinement (2026-12-09)
 
 Explicit deferral (E) of operational economic model depth: disposición a pagar / willingness to pay; coste de oportunidad / opportunity cost; excedente económico y su reparto / economic surplus and allocation; valor añadido marginal / added value; negociación y supuestos de apropiación / bargaining and capture assumptions; fundamentos de teoría de juegos cooperativos / cooperative game theory foundations. Primary proposed destination §7.6, application links §14.3; advanced formalism may be supplementary, subject to Part II review. Source: Brandenburger and Stuart (1996), DOI 10.1111/j.1430-9134.1996.00005.x, source map v0.23. Keep broader conceptual distinctions in Chapter 6; do not generalise fixed monetary surplus to all value dimensions. Status open; no new inventory ID because this elaborates TR06-14.
+
+## TR06-15 and TR06-16 — Distributional appraisal refinement (2026-12-09)
+
+Explicit deferred operational content (E): TR06-15: matrices of benefits, costs and risks by stakeholder/group/place/time; proportional depth of distributional appraisal; qualitative, nonmonetary quantitative and monetary disaggregation; design-stage planning of disaggregated evidence and monitoring. Destinations §§9.3–4,12.5–6,13.3,14.3,16.2. TR06-16: household income equivalisation; diminishing marginal utility of income; distributional/welfare weighting; weighted and unweighted estimates side by side; sensitivity of weights; treatment of economic transfers in aggregate versus distributional accounts; actual versus hypothetical compensation; distinguish binding constraints from compensable criteria. Destinations §§7.6–7,14.2–5; specialised public appraisal formulas supplementary candidates only. Sources TV-REF-028 ch7 §§7.1–3,7.11–15 and ch9, TV-REF-023 ch4 differential results/impact; source map v0.24. No universal VALUE weighting formula or mandatory monetisation. Status open; no new inventory IDs.
