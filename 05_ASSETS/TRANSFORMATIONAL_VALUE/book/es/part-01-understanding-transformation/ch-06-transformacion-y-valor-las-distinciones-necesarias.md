@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -63,6 +63,12 @@ En este libro utilizaremos la siguiente caracterización didáctica del valor:
 
 Esta caracterización es compatible con el tratamiento contextual del valor en la gestión de la innovación y de activos ([ISO, 2025](#ref-iso-56000); [ISO, 2024](#ref-iso-55000)). No establece una función universal de valor ni introduce un nuevo elemento ontológico en TGCV.
 
+
+
+![Características, posibilidades y resultados relacionados con una valoración contextual que considera partes interesadas, necesidades, objetivos, criterios, contexto, referencia, horizonte y evidencias.](../../../assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.es.svg)
+
+*Figura 6.1. Objetos y dimensiones de valoración. Las relaciones son analíticas, no causales ni de agregación.*
+
 ### Valor y partes interesadas
 
 **Definición — [Parte interesada](../../../glossary/es/parte-interesada.md)**
@@ -72,6 +78,12 @@ Persona, grupo u organización que tiene intereses relacionados con un sistema, 
 Consideremos la organización responsable de una red de distribución de agua que incorpora la posibilidad de inspeccionar remotamente una tubería. Para el operador, esta posibilidad podría facilitar la continuidad del servicio o reducir costes; para los trabajadores, podría reducir la exposición a condiciones peligrosas; para los usuarios, podría favorecer la fiabilidad del suministro; para la comunidad, podría contribuir a reducir riesgos ambientales.
 
 Estas consecuencias son hipótesis ilustrativas, no resultados demostrados. Las partes interesadas pueden valorar de manera diferente una misma posibilidad, incluso cuando coinciden en los hechos observados.
+
+
+
+![Inspección remota vinculada a posibles beneficios para operador, trabajadores, usuarios y comunidad.](../../../assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg)
+
+*Figura 6.2. El valor desde diferentes perspectivas. Ejemplo hipotético de inspección remota; los beneficios requieren condiciones y evidencias.*
 
 ### Diferentes perspectivas del valor
 
