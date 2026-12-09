@@ -4,10 +4,10 @@ language_pair_id: TV-CH-05
 title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
-status: draft
-version: 0.11
+status: approved
+version: 1.0
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 authors: []
 reviewers: []
 summary: "Examines how accessible transformations relate to admissible sequences and the actual evolution of a system."
