@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -16,6 +16,9 @@ chapter: TV-CH-06
 parent_id: TV-P1-OV
 concepts:
   - TV-TERM-028
+  - TV-TERM-029
+  - TV-TERM-030
+  - TV-TERM-031
 prerequisites:
   - TV-CH-05
 references:
@@ -27,6 +30,8 @@ references:
   - TV-REF-026
   - TV-REF-027
   - TV-REF-028
+  - TV-REF-029
+  - TV-REF-030
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -206,6 +211,78 @@ Evidence supports the answers and helps recognise uncertainty. These questions a
 
 Once these dimensions are specified, we can distinguish the value a possibility might offer, the value we anticipate obtaining and the value evaluated from outcomes that have actually occurred.
 
+## 6.3 Potential value, anticipated value and realised value
+
+### Potential value
+
+**Definition — [Potential value](../../../glossary/en/potential-value.md)**
+
+> Value that could be obtained under specified conditions, considering the system's possibilities and the relevant evaluation criteria.
+
+Remote inspection may open alternatives for obtaining diagnostic information with less worker exposure. Identifying that possibility, however, is insufficient to determine the value that could be obtained. Information quality, operating conditions, required resources and stakeholder needs matter.
+
+Potential value is not equivalent to the accessible transformation space: the latter describes transformation possibilities, whereas the former expresses a conditional evaluation. Nor does it necessarily represent a maximum. A favourable scenario may omit positive or adverse consequences that have not yet been identified.
+
+### Anticipated value
+
+**Definition — [Anticipated value](../../../glossary/en/anticipated-value.md)**
+
+> A prospective estimate of the value that could be obtained, based on available information, adopted assumptions and existing uncertainty.
+
+Before introducing an inspection modality, an organisation may estimate possible savings, coverage improvements or safety consequences. These estimates help compare alternatives but depend on assumptions about inspection frequency, costs, reliability and actual use.
+
+Anticipated value may be expressed qualitatively, through scenarios or through quantitative estimates. In this book it does not necessarily mean mathematical expectation, which would require a probability distribution and a defined quantity. The [Green Book (HM Treasury, 2026)](#ref-green-book) provides guidance on prospective appraisal and uncertainty in the UK public sector.
+
+### Realised value
+
+**Definition — [Realised value](../../../glossary/en/realised-value.md)**
+
+> Value actually obtained, assessed using relevant criteria and evidence within a specified scope and time horizon.
+
+Completing an inspection does not necessarily mean that anticipated value has been obtained. Images may be insufficient to diagnose the pipe's condition. Even if they provide reliable information, a subsequent reduction in failures would require other conditions and interventions.
+
+The information obtained may itself have value if it meets knowledge needs and relevant evidence supports that assessment. A repair need not take place before this informational outcome can be evaluated. Claiming that inspection has reduced failures, by contrast, requires additional evidence.
+
+The [Australian benefits management guidance](#ref-benefits-guidance) addresses benefit monitoring in public investment. The [Magenta Book (HM Treasury and Evaluation Task Force, 2026)](#ref-magenta-book) distinguishes benefits management from evaluation. Recording an observed benefit does not by itself establish which transformation caused it.
+
+### Relationships and distinctions between the three perspectives
+
+The three perspectives answer complementary questions: what value could be obtained, what value do we anticipate obtaining, and what value has been obtained according to available evidence? They are neither obligatory stages nor necessarily ordered magnitudes. Consequences that were not anticipated may also be evaluated.
+
+Consider a fictional pipe inspection example restricted to annual cost and comparable scope. The reference cost is EUR 100,000. A favourable scenario envisages savings of EUR 40,000; the initial estimate is EUR 25,000. At the end of the period, a cost of EUR 82,000 is recorded.
+
+| Perspective | Annual saving |
+|---|---:|
+| Potential, favourable scenario | EUR 40,000 |
+| Anticipated, initial estimate | EUR 25,000 |
+| Observed relative to reference | EUR 18,000 |
+
+The observed saving is below the estimate, but it could have exceeded even the favourable scenario. That scenario does not establish an upper bound. EUR 18,000 represents an observed economic difference relative to the reference, not a causal estimate or a measure of overall value. Section 6.5 returns to this example to distinguish comparison from attribution.
+
+### Value associated with the availability of possibilities
+
+An emergency generator can provide response capability even if a power interruption never occurs. An alternative supply route or reserve production capacity may serve similar functions.
+
+Availability may be valued in the present for the preparedness it provides, provided that relevant criteria and evidence support that assessment. If the generator is used, benefits associated with actual supply may also occur. If it is not used, those use-related benefits have not occurred, but this does not imply that availability has no value.
+
+Keeping a possibility available may also require investment, maintenance, training or resources that could serve other purposes. Evaluation may be favourable, adverse or neutral. The economic concepts of option value studied by [Hanemann (1984)](#ref-hanemann) offer a specific perspective on decisions under uncertainty; they are not synonymous with every evaluation of availability. Asset management also considers value in relation to objectives and stakeholders ([ISO, 2024](#ref-iso-55000)).
+
+Availability value and conditional benefits of use should not automatically be added: they may partly represent the same consequences. Part II will address their evaluation and the risk of double counting.
+
+### Uncertainty, evidence and revision of value assessments
+
+Estimates may change as information about equipment performance, costs or conditions of use becomes available. In the preceding economic example, suppose there are three prospective assessments of annual savings:
+
+| Moment | Estimate | Illustrative range |
+|---|---:|---:|
+| Initial | EUR 25,000 | EUR 10,000–40,000 |
+| Revision 1 | EUR 22,000 | EUR 15,000–30,000 |
+| Revision 2 | EUR 19,000 | EUR 16,000–23,000 |
+
+At the end of the period, an observed comparative saving of EUR 18,000 is recorded. The ranges are hypothetical, not confidence intervals. Their narrowing illustrates one possible development, not a rule: new information may increase uncertainty or reveal previously overlooked consequences.
+
+Revising an estimate is not in itself a failure. It enables evaluation to adapt to available evidence. To understand how the outcomes supporting that evaluation arise, we must distinguish accessible possibilities, trajectories and transformations actually performed.
+
 ## References
 
 <a id="ref-iso-56000"></a>
@@ -231,3 +308,9 @@ Once these dimensions are specified, we can distinguish the value a possibility 
 
 <a id="ref-green-book"></a>
 - HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).
+
+<a id="ref-benefits-guidance"></a>
+- Australian Government (n.d.). [Benefits Management Policy guidance](https://www.digital.gov.au/policy/benefits-management-policy/guidance).
+
+<a id="ref-magenta-book"></a>
+- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).
