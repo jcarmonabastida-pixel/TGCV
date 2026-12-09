@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.15
+version: 0.16
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -183,6 +183,10 @@ To avoid ambiguity, distinguish what is evaluated from the criteria used and the
 An outcome can itself become an object of evaluation: reliable diagnostic information may matter before any repair is performed. An indicator provides information about an aspect of a criterion; it is not necessarily equivalent to the entire criterion or to overall value.
 
 Criteria should reflect relevant needs and objectives. Lower costs may be favourable economically while safety deteriorates. Complementary evaluation criteria and their contextual application are discussed in the intervention evaluation domain by [OECD (2021)](#ref-oecd).
+
+A need expresses what matters and should be addressed; an objective specifies an intended situation; a criterion enables judgement of how far a characteristic or consequence meets that objective; and an indicator provides information for applying the criterion. For example, the need to protect personnel may lead to an objective of reducing hazardous exposure. Exposure hours are a relevant indicator, but do not by themselves describe the severity or probability of harm.
+
+Measurement and evaluation are related but distinct activities. Measuring a reduction in hours provides information; judging whether that reduction is sufficient requires considering risk, safety requirements and relevant perspectives. Evaluation may combine quantitative measures and reasoned qualitative judgements without necessarily converting them into money or aggregating them into a single score. Where a safety requirement is mandatory, financial savings do not automatically compensate for non-compliance.
 
 ### The reference situation
 
