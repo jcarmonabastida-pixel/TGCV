@@ -1,8 +1,8 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.11
-**Date:** 2026-12-08
+**Version:** 0.12
+**Date:** 2026-12-09
 **Status:** ORIGINAL PASSAGES VERIFIED — CHAPTER CLOSURE CHECKS IN PROGRESS
 **Branch:** strategy/transformational-value-learning
 
@@ -24,7 +24,7 @@ Detailed TOC blob fefda1222ac74b86dfd8a3c8942cf8c22455164f; Chapter 4–6 readin
 
 ## External source verification — 2026-12-08
 
-Actual original passages retrieved and inspected in this operation. Earlier unsupported assertions of direct retrieval are superseded, not retroactively validated. Git history retains the earlier records.
+Historical retrieval assertions below were not independently substantiated at the time of the closure audit. See the new independent retrieval record. Earlier unsupported assertions of direct retrieval are superseded, not retroactively validated. Git history retains the earlier records.
 
 - TV-REF-007: Systems-thinking background for Chapters 1–2 and Chapter 5.4. Original text checked 2026-12-08, printed pp.38–39 (PDF pages 4–5), https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf: continuing stock changes during response delays, including inventory replenishment on p.39. Not TGCV validation.
 - TV-REF-016: PDDL2.1 action schemas, preconditions and effects for Chapter 4.6; Chapter 5.4 original text checked 2026-12-08, section 5.1, https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html: endpoint and invariant conditions and concurrency constraints. Bounded formal analogy, not empirical TGCV evidence.
@@ -33,6 +33,10 @@ Actual original passages retrieved and inspected in this operation. Earlier unsu
 - TV-REF-019: Chapter 5.3 disciplinary background. Original text checked 2026-12-08, https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf, printed pp.251–252: broad and narrow path dependence; author focuses on increasing returns. Not universal lock-in.
 
 TV-REF-020 Sterman remains deferred; no full-text verification claimed. Other previously proposed locators are not relied upon. The five sources are disciplinary foundations, not independent validation of TGCV.
+
+## Independent provenance verification — 2026-12-09
+
+Independent retrieval on 2026-12-09: Meadows printed pp.38–39 (PDF indices 3–4), https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf, thermostat and inventory response delays; Fox & Long §5.1 https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html, endpoint/invariant conditions and concurrency; LaValle §2.1.1 https://lavalle.pl/planning/node37.html, equations 2.1–2.2 and Formulation 2.1; Arthur printed pp.116–117 https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf, adoption reinforcement and conditional lock-in; Pierson printed pp.251–252 retrieved as indexed original page text at https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf#page=2 and #page=3, with alternate copy p.252 https://www.critical-juncture.net/uploads/2/1/9/9/21997192/pierson_increasing_returns.pdf#page=2. Direct opening of the JKU PDF failed, but indexed original passages were available. Broad versus narrow path dependence confirmed. All five support the scoped uses in the section map, not independent TGCV validation. Earlier retrieval assertions are not retroactively validated. No manuscript changes.
 
 ## Editorial state and next gate
 
