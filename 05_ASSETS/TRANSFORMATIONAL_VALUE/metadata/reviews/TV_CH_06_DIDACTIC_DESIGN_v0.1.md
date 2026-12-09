@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.19
+**Version:** 0.20
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 CLOSED — STEP 2.6 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 CLOSED — STEP 2.6 CLOSED — STEP 2.7 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -545,3 +545,62 @@ EN: How can we guide system transformations towards value construction, consider
 Connect to Chapter 7 before introducing VALUE in Chapter 8. English wording subject to bilingual manuscript review.
 
 Step 2.5 CLOSED. Next 2.6 synthesis/reflection, then 2.7 integrated verification and explicit overall design approval before drafting. 33 figures/66 planned SVGs, three complementary explorers and 17 transfer units unchanged. No manuscript, Core, web implementation or publication changes authorised.
+
+
+## 2.6 — Synthesis and reflection / Síntesis y reflexión
+
+Owner explicitly approved the synthesis and reflection design, twelve questions, Part I closing editorial organisation and bilingual transition passage on 2026-12-09. Reconciled with detailed TOC v1.4 (independent Part I synthesis: core relationships, compact reasoning sequence, open questions, further reading and research links), master architecture v2.3 and Chapter 5 precedent.
+
+Chapter 6 synthesis remains in §6.10.2: contextual value; possible value of availability without use; accessibility distinct from realisation and outcomes; observation distinct from attribution; structural change does not guarantee value improvement; distributional consequences; evidence scope; understanding possibilities complements domain knowledge, methods and decisions. These are didactic conclusions, not new Core axioms or definitions. Preserve previously approved §6.10 design and closing passage, harmonise with Part I closing during drafting to avoid repetition.
+
+Independent Part I synthesis title ES: Fundamentos para comprender las transformaciones y el valor. EN: Foundations for understanding transformations and value. Recap six chapters: systems (configuration, boundaries, relationships); transformations (change and modification of possibilities); accessibility (accessible transformation space); conditions (constraints and dependencies); reachability and trajectories (admissible sequences, reachable states); value (contextual evaluation, distribution, evidence). Use figure 6.31 by reference; learning progression not causal or mandatory procedure. Compact reasoning questions relate system, possibilities, conditions, evolution and consequences to evaluation of current characteristics, available possibilities and consequences, with stakeholders, needs, objectives, criteria, context, horizon and evidence. Iterative analytical dimensions, not simplified VALUE. Reuse 6.12, 6.31, 6.32; no additional figures.
+
+### Approved reflection questions (ES; EN equivalent to be drafted and reviewed in parallel)
+
+A. Comprender el valor
+1. ¿Puede una misma transformación ser valiosa para una parte interesada y perjudicial para otra? ¿De qué depende?
+2. ¿En qué circunstancias puede tener valor una posibilidad que nunca llega a utilizarse?
+3. ¿Por qué una estimación favorable del valor no garantiza su realización?
+
+B. Comprender las posibilidades
+4. ¿Puede ampliarse el espacio de transformaciones accesibles sin que cambie la trayectoria realizada?
+5. ¿En qué circunstancias restringir una transformación accesible podría contribuir a construir valor?
+6. ¿Por qué dos trayectorias que alcanzan un mismo estado pueden tener consecuencias diferentes?
+
+C. Comprender las consecuencias
+7. ¿Qué información adicional necesitaríamos para determinar si una mejora observada ha sido causada por una transformación?
+8. ¿Puede una mejora agregada ocultar pérdidas relevantes para determinadas partes interesadas?
+9. ¿Por qué una mejora de Pareto no resuelve necesariamente una cuestión de equidad?
+
+D. Integrar los fundamentos de TGCV
+10. ¿Qué aporta analizar las transformaciones accesibles frente a estudiar exclusivamente el funcionamiento y los resultados actuales de un sistema?
+11. ¿Qué conocimientos y evidencias adicionales necesitamos para orientar las transformaciones hacia la construcción de valor?
+12. ¿Qué conclusiones podemos fundamentar actualmente y cuáles requieren investigación adicional?
+
+Reflection promotes transfer to readers' own situations and reasoned answers, distinct from quantitative application exercise. During review, question 10 was discussed using two hypothetical pipe inspection systems with identical observed annual indicators but different accessible modalities (remote inspection available but unused in one). This is an illustrative discussion, not a separately approved addition to §6.9 or a new asset. Preserve as candidate for editorial consideration only; no automatic change to approved section design.
+
+Open questions: conceptual foundations, bounded computational structural evidence, bounded empirical causal accessibility-to-trajectory evidence, bounded synthetic causal evidence for experimentally defined value measure; general empirical value causality, prediction and generalisation remain open. No linear evidence hierarchy or universal causal conclusion. Refer to §6.8 and relevant research, without repeating quantitative results. Further reading: bilingual glossary, chapters 1–6 references, TGCV research, conceptual explorers and Learning materials. Link only verified available destinations; planned resources not represented as published.
+
+### Approved Part I closing passage
+
+ES:
+Los fundamentos desarrollados en esta primera parte permiten ampliar la perspectiva desde la que comprendemos los sistemas y sus transformaciones.
+
+Además de estudiar cómo funcionan los sistemas y qué resultados obtienen, podemos considerar qué transformaciones tienen a su alcance, qué condiciones determinan esas posibilidades y cómo podrían modificarse.
+
+Esta perspectiva abre nuevas oportunidades para abordar la construcción de valor, pero también plantea preguntas sobre las consecuencias de las transformaciones, las necesidades de las partes interesadas y las evidencias necesarias para fundamentar nuestras decisiones.
+
+La Parte II abordará cómo integrar estas cuestiones para orientar las transformaciones hacia la construcción de valor.
+
+EN:
+The foundations developed in this first part broaden the perspective from which we understand systems and their transformations.
+
+In addition to studying how systems operate and what outcomes they achieve, we can consider which transformations are accessible to them, what conditions determine those possibilities and how they might be modified.
+
+This perspective opens new opportunities for addressing value construction, while also raising questions about the consequences of transformations, stakeholder needs and the evidence required to support our decisions.
+
+Part II will address how these considerations can be integrated to guide transformations towards value construction.
+
+Editorial order: Chapter 6 §§6.1–6.9, §6.10 synthesis and transition, application exercise, answer guide and self-assessment, chapter references; independent Part I synthesis (six-chapter recap, compact reasoning, reflection questions, open questions/resources, closing); Part II Chapter 7 Understanding Value Construction, Chapter 8 Introducing VALUE, Chapters 9–17 framework development. No duplicate chapter synthesis section. No new figures, definitions or interactive resources; 33 figures/66 SVGs, three explorers and 17 transfer units unchanged.
+
+Step 2.6 CLOSED. Next 2.7 integrated verification and explicit overall design approval before bilingual drafting. No manuscript, Core, web implementation or publication changes authorised.
