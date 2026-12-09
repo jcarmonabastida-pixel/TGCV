@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.18
+version: 0.19
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -647,6 +647,8 @@ Investigating causal contribution requires specifying the modification, referenc
 
 ### Evidence obtained and scope of the findings
 
+Computational evidence may describe properties of represented configurations without observing actual system operation. Empirical evidence uses observations of real systems; causal interpretation additionally requires an appropriate design and identification assumptions. Synthetic evidence comes from configurations or mechanisms constructed to investigate a question under explicit conditions. It may enable controlled contrasts, but its conclusions do not automatically transfer to real systems. These distinctions are not mutually exclusive categories: they describe different aspects of the origin and scope of evidence.
+
 TGCV research distinguishes four types of evidence, without imposing a linear maturity scale:
 
 - **Computational structural:** observed changes in accessibility and potential reachability in studied configurations.
@@ -661,6 +663,8 @@ TGCV research distinguishes four types of evidence, without imposing a linear ma
 TGCV research has obtained bounded empirical evidence of the causal contribution of accessibility changes to subsequent trajectories, as well as bounded synthetic causal evidence of their contribution to an experimentally defined measure of value.
 
 These findings do not establish a general causal relationship between accessibility and value. Nor do they support the conclusion that expanding a system's possibilities necessarily produces more value ([research record](#research-matrix)).
+
+Bounded causal evidence means that the conclusion concerns the studied modification, the comparison used, the defined outcomes and the conditions under which it was obtained. For example, the empirical trajectory study does not allow every subsequent change to be attributed exclusively to accessibility as an isolated mechanism. Nor does the synthetic value experiment allow its effects to be transferred to other value measures or populations without further justification. Causal identification, generalisation and prediction are distinct questions.
 
 ### Open scientific questions
 
@@ -679,6 +683,8 @@ The next section addresses how to guide transformation analysis towards value co
 Knowing a system's state, functioning and outcomes reveals an essential part of its reality. TGCV adds another question: which transformations are accessible from its current configuration, and how might those possibilities be modified?
 
 Two systems with similar current outcomes may differ in their possibilities for adaptation to new needs or conditions. Studying current indicators alone can therefore conceal differences relevant to future decisions. This perspective complements rather than replaces engineering, economics, management and other disciplines.
+
+Imagine two inspection systems with identical coverage, cost and diagnostic quality during the observed period. One has an accessible alternative modality for responding to a contingency and the other does not. Their current outcomes do not reveal this structural difference. Faced with a new need, their response possibilities could differ. This does not demonstrate that the first necessarily has greater value: the alternative's relevance depends on needs, availability conditions, costs and evaluation criteria.
 
 ### Exploring possibilities beyond existing alternatives
 
