@@ -38,6 +38,10 @@ Dirección aprueba expresamente H.4 el 2026-12-09 sobre base documental `b1d52cf
 
 Dirección solicita persistir arquitectura J01–J04, diagrama, C01–C08, criterios B01–B12 y plan B.1–B.4. Integrados en Plan Maestro capítulo 9, Acceptance Criteria A.2 y Work Packages PT0-TRANS-04B. No constituye autorización de implementación, ejecución, API, escritura remota ni F1. Primera actuación: recuperación técnica de solo lectura.
 
+### Autorización PT0-TRANS-04B-B.1 — 2026-12-10
+
+Dirección aprueba expresamente la [ficha y encargo](PT0-TRANS-04B-B.1.md), Git bundle, plantilla inactiva, perímetro y exclusiones, 60 minutos y 3 ciclos de corrección técnica. Sin push remoto del candidato ni GitHub Actions. Autorización limitada a B.1; no consumida todavía.
+
 ## 2. Arquitectura y evolución de las decisiones
 
 ```mermaid
