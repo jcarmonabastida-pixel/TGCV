@@ -81,6 +81,10 @@ Dirección aprueba expresamente H.4 el 2026-12-09 sobre base documental `b1d52cf
 
 Siguiente: especificar B (cuatro jobs sintéticos, Git local, cero API), sin ejecución hasta autorización expresa.
 
+### Etapa B — preparación documental
+
+Arquitectura J01–J04, C01–C08, B01–B12 y plan B.1–B.4 persistidos por solicitud expresa de Dirección. Siguiente B.1: inspección de solo lectura de candidato 5a61d95825417d1c48f985c309ff8c8385086826, rama web/pt0-feedback-poc y solución LINUX-002; después ficha de adaptación Cloud y autorización propia. Sin implementación, ejecución, API ni push del circuito autorizados.
+
 ## 3. Consolidación y mantenimiento
 
 Los catorce documentos son Development Master Plan, Codex Workflow, Codex Initial Prompt, AGENTS.md raíz, web/AGENTS.md, Work Packages, Acceptance Criteria, Technical Baseline, Authorized Source Map, Source Inventory, Local Sources Configuration Guide, Evidence Artifact Register, Development Decision Register y Development Progress. Referencias recientes: [Evidence Artifact Register 6fc67f3](https://github.com/jcarmonabastida-pixel/TGCV/commit/6fc67f3972054af1d1fe07941a1214e2cea2172f), [Decision Register e00a536](https://github.com/jcarmonabastida-pixel/TGCV/commit/e00a5363dc39d5438f393b77a99132c7ee609dc9). La auditoría final debe fijar una referencia común, verificar cobertura histórica y vigencia, anclajes, diagramas, fuentes, permisos, gates y recuperación independiente.
