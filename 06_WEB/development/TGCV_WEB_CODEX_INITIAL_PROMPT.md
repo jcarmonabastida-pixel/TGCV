@@ -10,6 +10,8 @@
 
 Instrucción ejecutable de diagnóstico inicial de solo lectura, una vez autorizado el inicio de F1.
 
+![Función del Codex Initial Prompt](figures/funcion-initial-prompt.svg)
+
 ## 1. Activación y alcance
 
 <a id="activación-y-alcance"></a>
