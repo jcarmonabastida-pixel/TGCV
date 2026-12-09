@@ -105,6 +105,10 @@ Los exploradores Learning se implementarán en SP4 a partir de especificaciones 
 
 Plan Maestro §2.1: mantener destinos públicos configurables, rutas de evidencia estables por ID e idioma y manifiesto verificable. Organización, dominio, alojamiento y mecanismo de exportación no están acreditados ni seleccionados; no introducir dependencias o servicios sin autorización. Validar enlaces y ausencia de dependencia obligatoria de cuenta personal en F5 antes de publicación.
 
+### Distribución organizativa objetivo
+
+Plan Maestro §2.1: mantener destinos públicos configurables, rutas de evidencia estables por ID e idioma y manifiesto verificable. Organización, dominio, alojamiento y mecanismo de exportación no están acreditados ni seleccionados; no introducir dependencias o servicios sin autorización. Validar enlaces y ausencia de dependencia obligatoria de cuenta personal en F5 antes de publicación.
+
 ## Anexo A. Configuración técnica y referencias
 
 ### A.1 Navegadores y seguridad
