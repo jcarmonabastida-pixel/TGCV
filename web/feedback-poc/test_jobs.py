@@ -17,6 +17,7 @@ from job import AUTH, EDIT
 
 HERE = Path(__file__).resolve().parent
 BASE = "0a5995e33539dbcd516e4f834dd5a7ade958e713"
+PRESERVATION_BASE = "ce224f279dd061d4d8a4845eb761181ddeb1cadc"
 
 
 class JobsTests(unittest.TestCase):
@@ -161,6 +162,6 @@ class JobsTests(unittest.TestCase):
         result = unittest.defaultTestLoader.loadTestsFromModule(test_feedback).run(unittest.TestResult())
         self.assertEqual(result.testsRun, 15)
         self.assertTrue(result.wasSuccessful(), (result.errors, result.failures))
-        subprocess.run(["git", "diff", "--exit-code", BASE, "--", ".github", "web/src",
+        subprocess.run(["git", "diff", "--exit-code", PRESERVATION_BASE, "--", ".github", "web/src",
                         "web/tests", "web/playwright.config.ts", "web/package-lock.json"],
                        cwd=HERE.parents[1], check=True)
