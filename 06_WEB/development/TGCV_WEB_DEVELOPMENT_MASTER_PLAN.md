@@ -691,7 +691,7 @@ Presentar en el cuerpo principal el propósito, alcance, decisiones, resultados,
 
 ### B.6 Visión conjunta de la arquitectura documental y las instrucciones de Codex
 
-![Arquitectura documental e instrucciones de Codex](figures/arquitectura-documental-codex.svg)
+Véase el diagrama de [B.1 Función de Codex Workflow en la arquitectura documental](#b1-función-de-codex-workflow-en-la-arquitectura-documental).
 
 El Plan Maestro define la arquitectura y el modelo operativo. Workflow, Work Packages y Acceptance Criteria concretan el procedimiento, alcance y aceptación. Los AGENTS establecen reglas permanentes; el Initial Prompt se utiliza exclusivamente para el diagnóstico inicial autorizado de solo lectura. Los paquetes autorizados gobiernan la ingeniería principal en Codex Cloud y, cuando proceda, el contrato auxiliar J02. El diagnóstico inicial no activa J02. El esquema expresa relaciones de autoridad y aplicación, no una secuencia de ejecución ni una autorización.
 
