@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.9
+**Version:** 0.10
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.7 DESIGN APPROVED — SECTION 6.8 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.8 DESIGN APPROVED — SECTION 6.9 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -187,3 +187,32 @@ Seven approved illustration concepts: (1) cost versus inspection coverage, initi
 Third complementary Learning resource candidate (approved concept, not implementation authorization): bilingual interactive distribution, aggregate improvement, Pareto improvement and hypothetical compensation. Fixed baseline (40,40), actor outcomes independently adjustable 0–120 in steps of 5, default (90,30); hypothetical transfer t from actor 1 to 2, integer 0–actor 1 outcome, reset transfer on outcome change; reset all to defaults. Show post-transfer (a-t,b+t), individual changes relative to 40, aggregate change a+b-80, Pareto condition both >=40 and at least one >40. Distinguish loss, unchanged baseline and Pareto improvement. Assume comparable additive units and costless transfer only for illustration; no feasibility, accessibility, actual transfer, equity or causal claim. Accessible controls and equivalent textual interpretation required. Custody here for later Learning materials planning; no web implementation commitment.
 
 Sources TV-REF-009 NASA, 007 Meadows, 023 OECD, 027 ISO26000, 028 Green Book, 030 Magenta Book, 034 SNA 2008 (2009), 035 Merton, 036 Brandenburger/Stuart, 024 Sen, 037 Fleurbaey, 038 Kornhauser, within scoped source-map limits. Existing transfer TR06-09 through 16 cover dominance/optimisation, multicriteria/sensitivity, economic appraisal, externality internalisation, indirect/delayed/unanticipated effects, capture/surplus/bargaining, distributional appraisal, equity and compensation. No new unit or register revision. Learning outcome: distinguish trade-offs, third-party and unintended consequences, capture/distribution, aggregate and Pareto improvement and equity. Next §6.8. No Core, manuscript, web implementation or publication approval.
+
+## 2.3.8 — §6.8 The open research question connecting accessibility and value / La cuestión abierta de investigación que conecta accesibilidad y valor
+
+Owner explicitly approved the design, six illustration concepts and bilingual scientific-status formulation on 2026-12-09. OA6.7 (shared with §6.9).
+
+Approved internal sequence (ES / EN):
+1. De los fundamentos conceptuales a la pregunta científica / From conceptual foundations to the scientific question.
+2. La relación entre accesibilidad, alcanzabilidad y trayectorias / The relationship between accessibility, reachability and trajectories.
+3. La investigación de la relación causal entre accesibilidad y valor / Investigating the causal relationship between accessibility and value.
+4. Evidencias obtenidas y alcance de los resultados / Evidence obtained and scope of the findings.
+5. Las cuestiones científicas que permanecen abiertas / Open scientific questions.
+
+Distinguish structural, dynamic and evaluative teaching perspectives, not ontological primitives. Conceptual coherence formulates questions but does not establish empirical answers. Distinguish structural co-occurrence, causal contribution and predictive validity. Reuse §6.5 definitions by links. Four evidence categories, not a linear maturity scale: bounded computational structural evidence; bounded empirical causal trajectory evidence from randomized rural financial infrastructure expansion under specified accessibility operationalization; bounded synthetic methodological/qualifying evidence of accessibility increase with unchanged specified realised trajectory and value measure; bounded synthetic causal evidence for a specific experimentally defined value endpoint under stipulated mechanism and frozen identification assumptions. Empirical trajectory evidence does not imply value causality. No universal positive implication, predictive value, general empirical causal value linkage or transversal validity. Independent replication, broader domains and value endpoints remain open.
+
+Approved central bilingual wording:
+
+ES: La investigación de TGCV ha obtenido evidencias empíricas acotadas de la contribución causal de cambios en la accesibilidad a trayectorias posteriores, así como evidencias causales sintéticas acotadas de su contribución a una medida de valor definida experimentalmente.
+
+Estos resultados no establecen una relación causal general entre accesibilidad y valor. Tampoco permiten concluir que una ampliación de las posibilidades del sistema produzca necesariamente más valor.
+
+EN: TGCV research has obtained bounded empirical evidence of the causal contribution of accessibility changes to subsequent trajectories, as well as bounded synthetic causal evidence of their contribution to an experimentally defined measure of value.
+
+These findings do not establish a general causal relationship between accessibility and value. Nor do they support the conclusion that expanding a system's possibilities necessarily produces more value.
+
+Six approved illustration concepts: (1) structural/dynamic/evaluative perspectives, final figure must show valuation of current characteristics and availability as well as downstream outcomes, not imply value only at end. (2) computational study 438,203 adjacent pairs with changed accessibility, 278,282 with changed H=1 potential Reach (63.5%), 159,921 without (36.5%); sample-specific descriptive proportions, not general probabilities or causal trajectory effects. (3) research question diagram with possible pathways through trajectories/outcomes and availability, other factors and evaluation context, not identified causal model. (4) four evidence categories with distinct scope limitations, no maturity ranking. (5) confirmatory synthetic experiment nine conditions, 1,800 primary assignments, three positive, two adverse, four inconclusive directions; inconclusive not zero/equivalence, no real-world frequency or general value claim. (6) scientific status summary distinguishing bounded structural, empirical trajectory and synthetic value evidence from open empirical value causality, prediction and generalisation. Prioritise research results and open-question synthesis; review redundancy in step 2.4. Recheck primary records and classification before final figures, paired SVGs/captions/alt text/registration pending; 41 cumulative concepts, not final asset count. No new interactive candidate; three existing candidates remain.
+
+Scientific baseline freshly retrieved from main on 2026-12-09: Core 01_CORE/architecture/TGCV_CORE_v_current.md blob cf3f88110928b1fc41191bdab2248c4eeded80ad; pointer 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md blob 116f889c3f10ad603a3e54350af3ac826d421b61; versioned matrix 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md blob a81b1486378f55b83731665808d87ea9aef7b465. Matches source preparation baseline. C08 general hypothesis open; C09 bounded empirical causal support; C10 bounded synthetic causal-generation support for V_CONT only; general G4/G5 remain open. Core representation-level predictive test does not establish value prediction. Primary evidence references and limitations preserved in source map v0.34; current check documentary, no independent experimental replication or raw artifact audit. Public prose must avoid internal experiment/claim acronyms; public references to pertinent research results to be resolved during drafting, no invented publication links.
+
+Existing transfer TR06-06 causal hypotheses/mechanisms, 07 experimental designs/identification, 08 contribution/triangulation, 17 method selection/scope/generalisation cover deferrals. Part II application within VALUE, Part III Chapter 18 evaluation principles and limits. No new unit or register revision. Next §6.9. No Core, manuscript, web implementation or publication approval.
