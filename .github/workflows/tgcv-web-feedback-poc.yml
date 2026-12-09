@@ -1,0 +1,272 @@
+name: TGCV Feedback PT0-FEEDBACK-RO-001
+on:
+  push:
+    branches: [web/pt0-feedback-poc]
+    paths: [.github/workflows/tgcv-web-feedback-poc.yml]
+
+permissions: {}
+concurrency:
+  group: tgcv-feedback-PT0-TRANS-04B.3b.2
+  cancel-in-progress: false
+
+env:
+  POC_RUN: ${{ github.run_id }}
+  POC_ATTEMPT: ${{ github.run_attempt }}
+  POC_CONTROL: ${{ github.workflow_sha }}
+  POC_CANDIDATE: 0a5995e33539dbcd516e4f834dd5a7ade958e713
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  validate:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'jcarmonabastida-pixel/TGCV' && github.ref == 'refs/heads/web/pt0-feedback-poc' && github.event.before == '5a61d95825417d1c48f985c309ff8c8385086826' && github.workflow_sha == github.event.after
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+      epoch: ${{ steps.start.outputs.epoch }}
+      intervention: ${{ steps.run.outputs.intervention }}
+    steps:
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 2
+          path: control
+          persist-credentials: false
+
+      - name: Verify the focal activation
+        id: start
+        shell: bash
+        working-directory: control
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          EXPECTED_PARENT: 5a61d95825417d1c48f985c309ff8c8385086826
+        run: |
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
+          test "$POC_ATTEMPT" = 1
+          test "$GITHUB_SHA" = "$POC_CONTROL"
+          test "$AFTER" = "$POC_CONTROL"
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          test "$BEFORE" = "$EXPECTED_PARENT"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$POC_CONTROL $EXPECTED_PARENT"
+          test "$(git diff --name-status HEAD^ HEAD)" = $'A\t.github/workflows/tgcv-web-feedback-poc.yml'
+          printf 'epoch=%s\n' "$(date +%s)" >> "$GITHUB_OUTPUT"
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ steps.start.outputs.epoch }}
+          POC_CASE: correction
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          uname -smr
+          python3 --version
+          git --version
+          python3 job.py validate
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-validate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          retention-days: 7
+          if-no-files-found: error
+
+  correct:
+    runs-on: macos-15-intel
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    needs: [validate]
+    if: ${{ needs.validate.outputs.intervention == 'yes' }}
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+    steps:
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Require immutable validate artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve validate archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-validate
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+          INBOUND: ${{ runner.temp }}/tgcv-validate
+          ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+          MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          uname -smr
+          python3 --version
+          git --version
+          bash macos-sandbox.sh
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-correct-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          retention-days: 7
+          if-no-files-found: error
+
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    needs: [validate, correct]
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+    steps:
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Require immutable correct artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.correct.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve correct archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.correct.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-correct
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Require immutable validate artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve validate archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-validate
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+          INBOUND: ${{ runner.temp }}/tgcv-correct
+          ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+          MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+          VALIDATION_INBOUND: ${{ runner.temp }}/tgcv-validate
+          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          uname -smr
+          python3 --version
+          git --version
+          python3 job.py integrate
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-integrate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          retention-days: 7
+          if-no-files-found: error
+
+  revalidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    needs: [validate, integrate]
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+    steps:
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Require immutable integrate artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.integrate.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve integrate archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.integrate.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-integrate
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+          INBOUND: ${{ runner.temp }}/tgcv-integrate
+          ARTIFACT_ID: ${{ needs.integrate.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.integrate.outputs.archive_digest }}
+          MANIFEST_DIGEST: ${{ needs.integrate.outputs.manifest_digest }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          uname -smr
+          python3 --version
+          git --version
+          python3 job.py revalidate
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-revalidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          retention-days: 7
+          if-no-files-found: error
