@@ -996,6 +996,8 @@ El formulario debe permitir seleccionar la modalidad autorizada. Los controles c
 
 #### 7.7.6 Clasificación y custodia de evidencias
 
+![Ciclo de evidencias](figures/ciclo-evidencias.svg)
+
 | Nivel | Clasificación y ejemplos | Destino autorizado |
 |---|---|---|
 | 1 | Públicas autorizadas: resultados agregados, versiones, SHA, tiempos, recuentos y diagnósticos sin contenido restringido. | GitHub Actions y registros de evidencias TGCV, previa autorización de exposición. |
