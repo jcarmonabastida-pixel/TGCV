@@ -1,13 +1,15 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.7
+**Version:** 0.8
 **Date:** 2026-12-09
 **Status:** Closure checks in progress
 **Branch:** strategy/transformational-value-learning
 
-## 1. Bibliographic provenance — pending
+## 1. Bibliographic provenance — PASS
 
-Prior source-map v0.11 (commit 81eafc1ba5126862667377d69850f4070de4743b) and bibliography commit 250c48924b9879bef8ea7432b8a37baf220293fc report original passage retrieval, but the available audit record does not substantiate those retrieval assertions. Treat locators as candidates until inspectable original text is recovered. Do not count this gate as passed.
+Prior source-map v0.11 (commit 81eafc1ba5126862667377d69850f4070de4743b) and bibliography commit 250c48924b9879bef8ea7432b8a37baf220293fc report original passage retrieval, but the available audit record does not substantiate those retrieval assertions. Treat locators as candidates until inspectable original text is recovered. Historical limitation resolved by the following independent retrieval.
+
+Independent retrieval on 2026-12-09: Meadows printed pp.38–39 (PDF indices 3–4), https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems35-72.pdf, thermostat and inventory response delays; Fox & Long §5.1 https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html, endpoint/invariant conditions and concurrency; LaValle §2.1.1 https://lavalle.pl/planning/node37.html, equations 2.1–2.2 and Formulation 2.1; Arthur printed pp.116–117 https://gamef21.classes.ryansafner.com/readings/Arthur-1989.pdf, adoption reinforcement and conditional lock-in; Pierson printed pp.251–252 retrieved as indexed original page text at https://moodle.jku.at/pluginfile.php/286836/mod_resource/content/1/Pierson_2000.pdf#page=2 and #page=3, with alternate copy p.252 https://www.critical-juncture.net/uploads/2/1/9/9/21997192/pierson_increasing_returns.pdf#page=2. Direct opening of the JKU PDF failed, but indexed original passages were available. Broad versus narrow path dependence confirmed. All five support the scoped uses in the section map, not independent TGCV validation. Earlier retrieval assertions are not retroactively validated. No manuscript changes.
 
 ## 2. Scientific consistency — focused check passed
 
@@ -47,4 +49,4 @@ All 20 original sources retrieved; lightweight tag nesting check found no unmatc
 
 ## 8–9. Remaining checks
 
-Registry and master-document reconciliation, final closure; step 1 provenance remains open. No publication authorised.
+Registry and master-document reconciliation, final closure; steps 1–7 passed within recorded scopes. No publication authorised.
