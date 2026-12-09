@@ -126,6 +126,10 @@ Preservar originales. Seleccionar informes, código, tablas, figuras y resultado
 
 
 
+### Manifiesto de publicación selectiva
+
+Registrar por activo ID estable, idioma, fuente y revisión Git, digest cuando proceda, licencia/permisos, destino organizativo, estado y comprobación de enlaces. Separar ficha editorial bilingüe, original científico y copia pública autorizada. No publicar por defecto originales ni material restringido; aplicar [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
+
 ## 6. Evidencias técnicas y antecedentes
 
 | Expediente | Estado y referencia |
