@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.16  
+**Version:** 0.17  
 **Date:** 2026-12-09  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -380,6 +380,12 @@ A future claim register may be warranted if the book contains many scientific cl
 ### 9.3 Reference rendering
 
 The publishing system may format references differently by language, but reference identity and bibliographic facts should be maintained once in the central registry where possible.
+
+### 9.1 Reusable bilingual research detail sheets and publication mapping
+
+Under DEC-PUB-ORG-001, assign a stable evidence identity independent of chapter, with one ES and one EN editorial sheet. Each sheet records purpose, context, method, results, scope and limitations, original scientific source and revision; label summaries as editorial, not full translations or scientific authority. Chapter references resolve to the matching language. Reuse across Learning, Research and Experiment; do not duplicate sheets by chapter. Existing Chapter 6 grouped sheets are provisional and must be mapped to the shared catalogue before production.
+
+The publication manifest maps evidence ID and language to authorised destination, source revision, digest where applicable, rights, status and link validation. Production links use stable organisational URLs; selected originals may be hosted in authorised scientific repositories. Restricted originals remain in custody. Validate bilingual parity, traceability, access and absence of obligatory personal-account dependencies. See [Web Development Master Plan](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva). No full repository clone, transfer or deployment authorised.
 
 ## 10. Diagrams, images and reusable assets
 
