@@ -1,0 +1,39 @@
+# Chapter 6 — Part II content transfer register
+
+**Version:** 0.1
+**Date:** 2026-12-09
+**Status:** ACTIVE — owner-mandated collection; destination mapping provisional
+**Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.21, commit 076b36e1a8476a9d2897b65b99f4398586fc5c13
+**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.3; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.2.
+
+Owner instruction: collect and persist every concept, principle, method or other content deferred from Chapter 6 to Part II. Maintain this register as Chapter 6 preparation, drafting and review progress. No deferred item may disappear without a documented disposition. Preserve bilingual development and distinguish explicit deferrals from candidate operational elaborations inferred from source coverage. Proposed chapter destinations do not amend the approved architecture or establish a validated VALUE method.
+
+## Inventory
+
+E = explicit deferral in source map or recorded editorial decision; C = candidate elaboration inferred from Chapter 6 foundations, requiring review. All items open for Part II design; chapter references are proposed.
+
+| ID | Origin | Type | Content to develop (ES / EN) | Proposed destination | Basis |
+|---|---|---|---|---|---|
+| TR06-01 | A/B §6.1–2 | E | Selección y operacionalización de criterios de valor / selection and operationalisation of value criteria | 7.1, 7.7, 9.4 | 021–024 |
+| TR06-02 | B §6.2 | E | Identificación de actores, evaluadores, beneficiarios y afectados; perspectivas, contexto, comparación y horizonte / stakeholder identification and evaluation framing | 9.3–5, 11.3–4 | 023,026,027 |
+| TR06-03 | A/C §6.1–3 | C | Valor de disponibilidad y de opción; evitar doble cómputo / availability and option value; avoid double counting | 7.2, 10.4, 12.5, 14.3 | 024,025,028 |
+| TR06-04 | C §6.3 | C | Evaluación ex ante, escenarios, incertidumbre, estimaciones y esperanza matemática cuando proceda / ex ante appraisal, scenarios, uncertainty and mathematical expectation where appropriate | 12.5,13.7,14.3–5 | 028 |
+| TR06-05 | C §6.3–4 | C | Gestión y realización de beneficios, indicadores, línea base, seguimiento / benefits management, indicators, baseline and monitoring | 12.5,15.6–9,16.1–3 | 029,030 |
+| TR06-06 | D §6.5,6.8–9 | C | Teoría de cambio e hipótesis causales; mecanismos y explicaciones alternativas / theory of change, causal hypotheses, mechanisms and rival explanations | 12.5–8,13.4,16.4 | 030–033 |
+| TR06-07 | D §6.5 | C | Diseños contrafactuales, identificación y estimación causal, supuestos y límites / counterfactual designs, causal identification and estimation, assumptions and limits | 13.2,13.7,16.4; coordinate Ch18 | 030–032 |
+| TR06-08 | D §6.5 | C | Análisis de contribución y triangulación de evidencias / contribution analysis and evidence triangulation | 13.4–5,16.4; coordinate Ch18 | 030,033 |
+| TR06-09 | E §6.6–7 | E | Optimización, dominancia, compromisos, mejora local y global / optimisation, dominance, trade-offs, local versus global improvement | 12.3,12.7,14.2–3 | 007,009,028 |
+| TR06-10 | E/F §6.7 | E | Evaluación multicriterio, ponderación, comparabilidad y sensibilidad / multicriteria evaluation, weighting, comparability and sensitivity | 9.4,14.2–5 | 009,028 |
+| TR06-11 | E §6.7 | E | Monetización, costes y beneficios no monetizables, análisis económico / monetisation, non-monetisable effects and economic appraisal | 7.7,14.3 | 028 |
+| TR06-12 | E §6.7 | E | Internalización de externalidades y mecanismos de compensación / externality internalisation and compensation mechanisms | 12.6,14.2–3 | 028,034 |
+| TR06-13 | E §6.7 | C | Identificación y seguimiento de efectos indirectos, diferidos, no intencionados y no anticipados; realimentación / identification and monitoring of indirect, delayed, unintended and unanticipated effects; feedback | 11.5,12.6,15.7,16.3 | 007,023,030,035 |
+| TR06-14 | F §6.7 | C | Construcción, apropiación, distribución y pérdida de valor / value creation, capture, distribution and loss | 7.6 | F sources pending |
+| TR06-15 | F §6.7 | E | Análisis distributivo de beneficios, costes y riesgos por actor y horizonte / distributional appraisal of benefits, costs and risks by actor and horizon | 9.3–4,12.5–6,14.3,16.2 | 023,027,028,030; F verification pending |
+| TR06-16 | F §6.7 | E | Equidad, ponderaciones distributivas, agregación y compensaciones reales frente a hipotéticas / equity, distributional weights, aggregation and actual versus hypothetical compensation | 7.6–7,14.2–5 | F verification pending |
+| TR06-17 | D/F §6.9–10 | C | Selección de métodos según evidencia, propósito y alcance; límites de generalización / method selection by evidence, purpose and scope; generalisation limits | 13.9,14.5,16.4,17.7 | 023,030–033 |
+
+Reference numbers denote TV-REF IDs; candidate sources and specific method claims require verification. E items may be assigned to supplementary resources where detailed treatment would exceed the book's scope; Part II must explain the principle and link to that resource. C items are not approved additions or assertions that Chapter 6 explicitly deferred them.
+
+## Maintenance and closure rule
+
+At each Chapter 6 source, drafting or review step, capture new deferrals and update origin, scope, source, destination and disposition. Before Chapter 6 closure, reconcile all blocks A–F, both manuscript versions and the source map. Before Part II drafting, reconcile against current TOC and VALUE authoritative sources, resolve overlap with Part III (especially Chapter 18), and assign each item a primary location or explicitly justified alternative. Track planned, drafted, reviewed and verified status; no silent deletion. No universal aggregation, causal prediction, monetisation requirement or validated method is implied. Preserve Chapter 6 conceptual explanations and glossary links; transfer only operational depth or deliberately excluded content.
