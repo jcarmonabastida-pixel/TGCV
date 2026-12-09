@@ -199,7 +199,7 @@ content:
       - TV-REF-036
       - TV-REF-037
       - TV-REF-038
-    # v0.12 paired sections 6.1–6.8 and figures 6.1–6.28; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text and figures integrated; research references and review pending; final visual validation pending.
+    # v0.12 paired sections 6.1–6.8 and figures 6.1–6.28; 6.1–6.4 accepted for continuation; 6.5 explicitly approved by owner on 2026-12-09; 6.6 explicitly approved by owner on 2026-12-09; 6.7 text, figures and bibliography integrated and explicitly approved by owner on 2026-12-09; 6.8 text, figures, Rust context and bilingual research sheets integrated; editorial content explicitly approved by owner on 2026-12-09; 6.9 next; final visual validation pending.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
