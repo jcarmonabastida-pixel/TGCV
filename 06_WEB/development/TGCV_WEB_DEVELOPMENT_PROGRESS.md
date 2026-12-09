@@ -9,14 +9,14 @@
 | PT0-TRANS pasos 1–2 | Cerrados documentalmente: modelo y configuración Cloud simplificada; configuración de interfaz confirmada por Dirección, no inspeccionada directamente. |
 | PT0-TRANS-03 | Implementación auxiliar realizada y revisada. |
 | PT0-TRANS-04 | Cerrado y aceptado en alcance de tres navegadores: C03.4 y C03.5. |
-| PT0-TRANS-04B | 4B.3a y revisión local 4B.3b aceptadas históricamente; etapa A Linux acreditada sintéticamente, H.4 pendiente. |
+| PT0-TRANS-04B | 4B.3a y revisión local 4B.3b aceptadas históricamente; etapa A Linux acreditada sintéticamente, H.4 cerrado APTO (2026-12-09). |
 | PT0-TRANS-05 | Pendiente: aceptación PT0 y preparación F1. |
 | CDI · consolidación integral actual | Catorce maestros recuperados y reconciliados en [5fe7317](https://github.com/jcarmonabastida-pixel/TGCV/commit/5fe7317228bef17e2924eaa62ff801dc57a6720b). A01.6d: 132 referencias internas examinadas, cero anclajes defectuosos entre maestros, 14 SVG disponibles y referenciados, 14 originales archivados coincidentes con manifiesto. A01.6e: 21 referencias externas únicas recuperadas (6 Astro, 15 GitHub), incluidas las añadidas durante A01.6d; R04 confirma diez comprobaciones V y ocho D. Plan Maestro y Acceptance Criteria precisados en c12eac8 y fe7dbf6. A01 cerrado en alcance de integridad y reconciliación; revisión visual, cobertura, coherencia, operatividad, continuidad independiente y aceptación pendientes. No confundir con CD1 histórico ni cierre PT0. |
 
 ### 1.1 Estado de realimentación
 
 - LINUX-001 (Landlock): cerrado BLOCKED; alternativa sustituida.
-- LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 pendiente.
+- LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 cerrado APTO (2026-12-09).
 - R02 [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089): FAIL CONTROLADO. R04 [48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 PASS, candidato e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. Custodia [TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002).
 - B: cuatro jobs sintéticos, sin API, pendiente de autorización independiente. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. B12 es excepción histórica preexistente.
 - DIAG-003 suspendido; custodia permanente pendiente. PC04 cancelado; CI-004 descartado. No reactivar autorizaciones consumidas.
@@ -46,14 +46,14 @@ Consultar Source Inventory y Authorized Source Map para referencias concretas; E
 flowchart TD
     A["CDI · 14 documentos · cerrada"] --> V["A01–A07 · aceptadas"]
     V --> D{"Aceptación documental"}
-    D --> H["H.4 · cierre formal LINUX-002"]
+    D --> H["H.4 · cerrado APTO"]
     H --> B["B · autorización y validación sintética distribuida"]
     B --> C["C · autorización y acreditación real"]
     C --> P["Controles restantes PT0.3 / preview / PT0.7 y aceptación PT0"]
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; A06 completada APTO CON SALVEDADES, con ajuste del punto único de continuidad; A07 aceptada expresamente por Dirección; CDI cerrada. Siguiente H.4, preparar ficha y solicitar autorización propia. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; A06 completada APTO CON SALVEDADES, con ajuste del punto único de continuidad; A07 aceptada expresamente por Dirección; CDI cerrada. H.4 cerrado APTO por Dirección; siguiente preparar ficha B y solicitar autorización propia; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ### 2.1 A02 — revisión gráfica
 
@@ -74,6 +74,12 @@ Informe independiente aportado por Dirección sobre `0f5effdd9ecde14d69b750ec813
 ### 2.5 A07 — aceptación integral CDI
 
 Dirección aprueba expresamente el cierre de la consolidación de los 14 maestros sobre `0bffbe2c0abb44fc9140fb4865df06420a4d4d70`. A01–A07 cerradas en su alcance documental; se preserva el dictamen independiente A06 y sus limitaciones. Siguiente actuación: preparar ficha H.4 de LINUX-002 y obtener autorización expresa. PT0 permanece abierto, incluidos PT0.3, preview privada, B/C y controles restantes PT0.7; F1 no autorizada. No repetir auditoría CDI sin causa material.
+
+### H.4 — cierre etapa A
+
+Dirección aprueba expresamente H.4 el 2026-12-09 sobre base documental `b1d52cfbf01e061f5baff7a04d7d39804f75142d`, candidato `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f`, R04 18/18 PASS y custodia H.2, H.3 integrada. Dictamen APTO: etapa A cerrada exclusivamente en alcance sintético Linux, sin nuevas pruebas ni API. R02 permanece FAIL CONTROLADO; EXDEV explicación plausible no demostrada retrospectivamente. B y C requieren autorización propia; PT0 abierto y F1 no autorizada.
+
+Siguiente: especificar B (cuatro jobs sintéticos, Git local, cero API), sin ejecución hasta autorización expresa.
 
 ## 3. Consolidación y mantenimiento
 
