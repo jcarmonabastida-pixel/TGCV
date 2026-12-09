@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -298,6 +298,61 @@ At the end of the period, an observed comparative saving of EUR 18,000 is record
 *Figure 6.10. Revising value estimates.* Estimates 25, 22 and 19 thousand euros, ranges 10–40, 15–30 and 16–23; observed 18. Illustrative ranges, not confidence intervals.
 
 Revising an estimate is not in itself a failure. It enables evaluation to adapt to available evidence. To understand how the outcomes supporting that evaluation arise, we must distinguish accessible possibilities, trajectories and transformations actually performed.
+
+## 6.4 Possibility is not action; action is not outcome
+
+### From accessible possibilities to realised transformations
+
+As discussed in [Chapters 3](ch-03-space-of-accessible-transformations.md) and [4](ch-04-conditions-relations-and-constraints.md), an [accessible transformation](../../../glossary/en/accessible-transformation.md) can be performed under specified system conditions. This does not mean that it will be performed.
+
+Suppose that, in a reference configuration, a system has six accessible transformations. If one is performed, the other five have not been performed in that step. This does not establish that they have ceased to be accessible: the resulting configuration and relevant conditions must be examined.
+
+In pipe inspection, the availability of direct visual, local instrumental and remote modalities does not determine which will be used. An organisation may select a modality according to its objectives and circumstances. In other systems, a transformation may occur through physical or automatic mechanisms without deliberate human choice.
+
+Distinguishing availability from realisation enables unused possibilities to be identified without confusing them with outcomes obtained.
+
+### Reachability and trajectories
+
+[Chapter 5](ch-05-from-accessible-possibilities-to-trajectories.md) introduced [reachability](../../../glossary/en/reachability.md) and [trajectories](../../../glossary/en/trajectory.md). A transformation accessible in one configuration may lead to another configuration in which possibilities change. Admissible sequences enable us to examine which states could be reached and along which paths.
+
+Four questions should be distinguished: which transformations are accessible now, which states can be reached under the conditions considered, which trajectories enable them to be reached, and which trajectory has actually been realised.
+
+Introducing a remote modality may make a previously unavailable sequence for obtaining diagnostic information accessible. If conventional inspection continues to be used, the realised trajectory may remain unchanged even though possibilities or reachability have changed. Figure 5.1 in the preceding chapter illustrates admissible sequences; Figure 5.8 distinguishes perspectives on trajectories.
+
+Knowing the initial set of possibilities is insufficient to reconstruct a realised trajectory. Records of relevant transformations and states are needed, with completeness appropriate to the analysis.
+
+### From action to outcomes
+
+Performing a transformation does not guarantee the outcome that motivated it. In the guiding example, we can distinguish:
+
+| Element | Example |
+|---|---|
+| Action | Performing remote inspection. |
+| Immediate output | Acquired images and records. |
+| Informational outcome | Interpretable information satisfying diagnostic requirements, or insufficient information. |
+| Potential subsequent consequence | A better-informed maintenance decision or the need to repeat inspection. |
+
+These are analytical distinctions that depend on the scope considered, not a universal taxonomy. Images may have acquisition defects or fail to cover the required area. Even when information is sufficient, subsequent decisions require interpretation, resources and conditions for action.
+
+Obtaining information about a pipe changes the system's informational state but does not imply a change in its physical state. Detecting indications of deterioration is not equivalent to confirming a defect, and inspection is not repair.
+
+### From outcomes to their evaluation
+
+An outcome becomes relevant to value assessment when examined in relation to stakeholder needs, objectives and criteria. Reliable diagnostic information may reduce uncertainty and help determine whether another inspection is required. Its informational value can be assessed without waiting for physical intervention.
+
+A possible reduction in failures or interruptions, however, also depends on subsequent decisions, maintenance execution and other conditions. The value of those consequences should not automatically be attributed to inspection.
+
+The contextual evaluation criteria of the [OECD (2021)](#ref-oecd), the [Australian benefits management guidance](#ref-benefits-guidance) and the [Magenta Book](#ref-magenta-book) offer complementary perspectives within their domains of application. Observing outcomes, evaluating consequences and establishing causal contribution are related but distinct questions.
+
+### Integrating structural, dynamic and evaluative perspectives
+
+The structural perspective examines system configuration, conditions and accessible transformations. The dynamic perspective considers reachable states, possible trajectories and those actually realised. The evaluative perspective considers the importance of current characteristics, available possibilities and outcomes or effects for stakeholders.
+
+These perspectives are complementary ways of analysing the system, not new fundamental entities of TGCV. Their relationships help formulate questions about how modifying possibilities might affect system evolution and value construction. They do not establish a universal causal chain.
+
+In particular, evaluation does not arise only at the end of a trajectory: a current characteristic or the availability of an alternative may itself have value, as discussed in 6.3.
+
+Distinguishing possibilities, realisation, outcomes and evaluation prepares us for a further question: what evidence is needed to determine whether a transformation contributed to producing observed value?
 
 ## References
 
