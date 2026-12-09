@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.10
+**Version:** 0.11
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.8 DESIGN APPROVED — SECTION 6.9 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.9 DESIGN APPROVED — SECTION 6.10 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -216,3 +216,23 @@ Six approved illustration concepts: (1) structural/dynamic/evaluative perspectiv
 Scientific baseline freshly retrieved from main on 2026-12-09: Core 01_CORE/architecture/TGCV_CORE_v_current.md blob cf3f88110928b1fc41191bdab2248c4eeded80ad; pointer 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md blob 116f889c3f10ad603a3e54350af3ac826d421b61; versioned matrix 00_GOVERNANCE/EVIDENCE_TO_CLAIM_MATRIX_v1.51.md blob a81b1486378f55b83731665808d87ea9aef7b465. Matches source preparation baseline. C08 general hypothesis open; C09 bounded empirical causal support; C10 bounded synthetic causal-generation support for V_CONT only; general G4/G5 remain open. Core representation-level predictive test does not establish value prediction. Primary evidence references and limitations preserved in source map v0.34; current check documentary, no independent experimental replication or raw artifact audit. Public prose must avoid internal experiment/claim acronyms; public references to pertinent research results to be resolved during drafting, no invented publication links.
 
 Existing transfer TR06-06 causal hypotheses/mechanisms, 07 experimental designs/identification, 08 contribution/triangulation, 17 method selection/scope/generalisation cover deferrals. Part II application within VALUE, Part III Chapter 18 evaluation principles and limits. No new unit or register revision. Next §6.9. No Core, manuscript, web implementation or publication approval.
+
+## 2.3.9 — §6.9 What TGCV can inform—and what it cannot establish by itself / Qué puede aportar TGCV y qué no puede establecer por sí misma
+
+Owner explicitly approved the design, five illustration concepts and distinction between contributions and types of limitations on 2026-12-09. Completes OA6.7 with §6.8.
+
+Approved internal sequence (ES / EN):
+1. Una perspectiva complementaria para comprender los sistemas / A complementary perspective for understanding systems.
+2. Explorar posibilidades más allá de las alternativas existentes / Exploring possibilities beyond existing alternatives.
+3. Orientar las transformaciones hacia la construcción de valor / Guiding transformations towards value construction.
+4. Los conocimientos y evidencias que TGCV necesita / The knowledge and evidence TGCV requires.
+5. Los límites de las conclusiones y decisiones / Limits of conclusions and decisions.
+6. De la comprensión de las posibilidades a la construcción de valor / From understanding possibilities to value construction.
+
+TGCV complements analysis of state, functioning and outcomes with accessible transformations and modification of their structure. No exclusivity, replacement of established disciplines or demonstrated general explanatory superiority. Explore changes in technological, organisational, institutional, relational and knowledge conditions; candidate identification is not accessibility verification. Pipe example: conventional alternatives retained and remote inspection added only under stipulated satisfied conditions. Orient expansion, contraction and reconfiguration toward stakeholder needs and explicit criteria; intention is not guarantee. Domain knowledge, data, stakeholder knowledge, evaluation methods, normative criteria and empirical evidence remain necessary; transversal aspiration is not established transversal validity.
+
+Approved contributions/limits table: candidate identification vs verified accessibility; structural exploration vs guaranteed improved outcomes; possible trajectories vs necessary realised trajectory; value hypotheses vs guaranteed realised value; candidate causal relations vs demonstrated causality; contextual alternative comparison vs universal value function or optimum; distributional analysis vs determination of justice; decision structuring vs prescribed necessary decision. Distinguish six didactic limitation types (not canonical taxonomy): conceptual (accessibility not value), operational (domain-specific conditions), scientific (general causal value linkage open), evaluative (criteria/data/evidence), normative (justice principles), decisional (responsibilities/preferences/constraints). Future scientific validation cannot by itself resolve normative or decisional questions. Preserve §6.8 bounded empirical trajectory and bounded synthetic value evidence, no general empirical value causality or predictive validation.
+
+Five approved illustration concepts: (1) complementary questions about configuration, functioning/outcomes, accessible transformations and generative modification; no exclusivity. (2) hypothetical pipe inspection initial visual, local instrumental and external alternatives, new remote inspection with prior alternatives preserved and enabling conditions satisfied. (3) needs/objectives/stakeholders/criteria orient expansion, contraction or reconfiguration toward value hypotheses requiring assessment, not VALUE procedure. (4) complementary domain knowledge, information/data, evaluation methods, empirical evidence, criteria/principles and stakeholder knowledge around TGCV analysis. (5) transition from Part I understanding transformations to Part II value construction, Chapter 7 before Chapter 8 introducing VALUE; no premature phases, procedures or artefacts. Prioritise 2–4; review redundancy with earlier chapters and §§6.4,6.6,6.10 in step 2.4. Keep contributions/limits as table. Final paired SVGs/captions/alt text/registration pending; 46 cumulative concepts, not final asset count. No new interactive candidate; three remain.
+
+Sources Core §§1–8, governed matrix v1.51, Chapters 1–5 and §§6.1–8, scoped source map v0.34 retrieved for this design. No new bibliography entries. Existing transfer TR06-01 criteria, 02 stakeholders, 06 causal hypotheses, 09 comparison/dominance/optimisation, 10 multicriteria, 15/16 distribution/equity, 17 methods/evidence cover deferrals; no new unit or register revision. Next §6.10. No Core, manuscript, web implementation or publication approval.
