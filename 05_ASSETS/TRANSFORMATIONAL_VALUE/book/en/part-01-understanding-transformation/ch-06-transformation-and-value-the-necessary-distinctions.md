@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.16
+version: 0.17
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -335,6 +335,8 @@ In pipe inspection, the availability of direct visual, local instrumental and re
 
 Distinguishing availability from realisation enables unused possibilities to be identified without confusing them with outcomes obtained.
 
+Two different changes should be distinguished: introducing the resources and conditions that make remote inspection accessible, and subsequently performing an inspection using that modality. The first may modify the accessible transformation space; the second realises a particular possibility. Choosing an already accessible modality does not itself demonstrate that this space has expanded. Analysing generative change requires comparing possibilities before and after under explicit conditions.
+
 ### Reachability and trajectories
 
 [Chapter 5](ch-05-from-accessible-possibilities-to-trajectories.md) introduced [reachability](../../../glossary/en/reachability.md) and [trajectories](../../../glossary/en/trajectory.md). A transformation accessible in one configuration may lead to another configuration in which possibilities change. Admissible sequences enable us to examine which states could be reached and along which paths.
@@ -416,6 +418,8 @@ Suppose, solely for illustration, that without the intervention the subsequent p
 
 *Figure 6.14. Observed change and hypothetical causal effect.* Fictional costs of €100,000 before, €82,000 after and €90,000 without intervention in the same subsequent period; observed saving of €18,000 and conditional causal saving of €8,000.
 
+How could the counterfactual cost be substantiated? One possibility would be to compare inspection units randomly assigned to different modalities, where feasible and ethically permissible. Another would be to study comparable units before and after introducing the modality, justifying the assumptions that allow their evolution to serve as a reference. A non-randomised comparison may be biased if, for example, the most difficult pipes to inspect are selected for the new modality. Neither design automatically establishes causality: its assumptions, data quality and estimation uncertainty must be examined.
+
 ### Causal contribution and causal attribution
 
 **Definition — [causal contribution](../../../glossary/en/causal-contribution.md)**
@@ -442,6 +446,8 @@ Identifying an effect under specified assumptions does not guarantee their valid
 | Why does it matter? | Cost, safety and diagnostic quality criteria. |
 | What contributed to the outcome? | Usage records, mechanisms and rival explanations. |
 | What effect can be attributed? | Defensible comparison, design and explicit assumptions. |
+
+Even if causal savings of €8,000 were substantiated, this would establish a contribution to a specific economic outcome, not necessarily to overall value. Evaluating the latter would also require considering diagnostic quality, safety, additional costs and the distribution of consequences. A causal claim about a value measure requires specifying that measure and justifying the corresponding causal contrast; demonstrating an effect on one of its indicators is insufficient.
 
 ### Implications for value construction
 
