@@ -126,6 +126,25 @@ Aplicar [Plan Maestro, capítulo 9 y anexo A](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.m
 
 Aplicar contratos J01–J04 y C01–C08 del maestro y web/AGENTS.md. J01/J04 sin API ni escritura Git; J02 sin sudo ni credenciales Git de escritura; J03 integración determinista sin agente ni API. Verificar identidad, procedencia, digest, esquema, tamaño, allowlist, pruebas y coordinador protegidos, SHA actual, deduplicación, límites y parada. PASS inicial omite corrección; PASS final exige aceptación humana. No reintentar sin autorización. Mantener Run workflow manual. Cada etapa exige revisión y aceptación antes de avanzar. DIAG-003 suspendido, preservar candidato y antecedentes, custodia pendiente. No reactivar macOS ni Landlock. No extrapolar aislamiento sintético a protección de credenciales reales.
 
+#### Matriz de aceptación etapa B
+
+| ID | Comprobación |
+|---|---|
+| B01 | Transferencia efectiva de artefactos entre runners |
+| B02 | Identidad, procedencia e integridad mediante digest |
+| B03 | Rechazo de artefactos ausentes o ajenos |
+| B04 | Confinamiento Linux y ausencia de credenciales de escritura |
+| B05 | Denegación de accesos fuera del perímetro autorizado |
+| B06 | Rechazo de parches fuera de alcance |
+| B07 | Integración Git local y generación de nuevo SHA |
+| B08 | Detección de SHA concurrente u obsoleto |
+| B09 | Deduplicación |
+| B10 | Respeto de límites y condiciones de parada |
+| B11 | PASS inicial omite corrección |
+| B12 | Regresión S01–S14 |
+
+Distinguir controles efectivos de simulaciones negativas; registrar evidencia y limitaciones por control. FAIL controlado → parche → nuevo SHA → PASS con pruebas intactas; PASS inicial omite J02. No acredita inferencia real ni escritura remota. Aceptación humana tras custodia y revisión.
+
 ### A.3 Preparación documental y fuentes
 
 PT0.3 exige ocho controles resueltos, autoridad por ámbito, referencias exactas y carencias explícitas; localizar no acredita integridad material ni permisos efectivos. PT0.4 exige AGENTS raíz y web, ficha de diez campos e Initial Prompt reconciliados, preservación de instrucciones válidas y aceptación antes de activar. PT0.7 exige auditoría independiente 14/14 y aceptación expresa. No ejecutar diagnóstico F1 antes del cierre PT0.
