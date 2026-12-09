@@ -42,7 +42,7 @@ Consultar Source Inventory y Authorized Source Map para referencias concretas; E
 
 ```mermaid
 flowchart TD
-    A["CDI · 14 documentos"] --> V["Revisión visual y auditoría transversal"]
+    A["CDI · 14 documentos · cerrada"] --> V["A01–A07 · aceptadas"]
     V --> D{"Aceptación documental"}
     D --> H["H.4 · cierre formal LINUX-002"]
     H --> B["B · autorización y validación sintética distribuida"]
@@ -51,7 +51,7 @@ flowchart TD
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; A06 completada APTO CON SALVEDADES, con ajuste del punto único de continuidad; siguiente A07 aceptación documental expresa. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. A05 cerrada en alcance de operatividad documental; A06 completada APTO CON SALVEDADES, con ajuste del punto único de continuidad; A07 aceptada expresamente por Dirección; CDI cerrada. Siguiente H.4, preparar ficha y solicitar autorización propia. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ### 2.1 A02 — revisión gráfica
 
@@ -67,7 +67,11 @@ En referencia `9b2228ac9c5aeb054a7629d1240419e24e7d4326` se reconstruyó como ej
 
 ### 2.4 A06 — continuidad independiente
 
-Informe independiente aportado por Dirección sobre `0f5effdd9ecde14d69b750ec813e801136d9b857`: APTO CON SALVEDADES. Declara recuperación directa de 14 maestros, correspondencia de 14 originales archivados con manifiesto, 14 SVG presentes y referenciados, contraste de metadatos de runs y expediente Git de custodia, reconstrucción del producto, modelo, autorizaciones y siguiente gate H.4. Excluye inspección binaria, recálculo de huellas, revisión visual y comprobación exhaustiva PT0.7. Salvedad: punto único no explicitaba PT0.3 (7/8), preview privada ni controles restantes PT0.7. Se incorporan en §1.2 y secuencia de continuidad; contrastados con Source Map, Technical Baseline y Acceptance Criteria. Se conserva dictamen original; no se declara nueva auditoría independiente ni cierre PT0. A07 pendiente de aceptación expresa de Dirección; H.4 posterior con autorización propia.
+Informe independiente aportado por Dirección sobre `0f5effdd9ecde14d69b750ec813e801136d9b857`: APTO CON SALVEDADES. Declara recuperación directa de 14 maestros, correspondencia de 14 originales archivados con manifiesto, 14 SVG presentes y referenciados, contraste de metadatos de runs y expediente Git de custodia, reconstrucción del producto, modelo, autorizaciones y siguiente gate H.4. Excluye inspección binaria, recálculo de huellas, revisión visual y comprobación exhaustiva PT0.7. Salvedad: punto único no explicitaba PT0.3 (7/8), preview privada ni controles restantes PT0.7. Se incorporan en §1.2 y secuencia de continuidad; contrastados con Source Map, Technical Baseline y Acceptance Criteria. Se conserva dictamen original; no se declara nueva auditoría independiente ni cierre PT0. A07 aceptada expresamente por Dirección el 2026-12-09; H.4 posterior con autorización propia.
+
+### 2.5 A07 — aceptación integral CDI
+
+Dirección aprueba expresamente el cierre de la consolidación de los 14 maestros sobre `0bffbe2c0abb44fc9140fb4865df06420a4d4d70`. A01–A07 cerradas en su alcance documental; se preserva el dictamen independiente A06 y sus limitaciones. Siguiente actuación: preparar ficha H.4 de LINUX-002 y obtener autorización expresa. PT0 permanece abierto, incluidos PT0.3, preview privada, B/C y controles restantes PT0.7; F1 no autorizada. No repetir auditoría CDI sin causa material.
 
 ## 3. Consolidación y mantenimiento
 
