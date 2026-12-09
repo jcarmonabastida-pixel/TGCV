@@ -687,3 +687,10 @@ La preparación F0 y el diagnóstico inicial autorizado preceden al desarrollo. 
 ### B.5 Criterio de presentación de los documentos maestros
 
 Presentar en el cuerpo principal el propósito, alcance, decisiones, resultados, dependencias y siguientes pasos con lenguaje claro para Dirección. Utilizar diagramas conceptuales SVG y workflows Mermaid cuando faciliten la comprensión. Mantener las especificaciones ejecutables, identificadores, restricciones, referencias Git y evidencias en secciones técnicas, anexos o registros canónicos enlazados, sin perder requisitos ni duplicar autoridades. Aplicar este criterio durante la consolidación y el mantenimiento posterior.
+
+
+### B.6 Visión conjunta de la arquitectura documental y las instrucciones de Codex
+
+![Arquitectura documental e instrucciones de Codex](figures/arquitectura-documental-codex.svg)
+
+El Plan Maestro define la arquitectura y el modelo operativo. Workflow, Work Packages y Acceptance Criteria concretan el procedimiento, alcance y aceptación. Los AGENTS establecen reglas permanentes; el Initial Prompt se utiliza exclusivamente para el diagnóstico inicial autorizado de solo lectura. Los paquetes autorizados gobiernan la ingeniería principal en Codex Cloud y, cuando proceda, el contrato auxiliar J02. El diagnóstico inicial no activa J02. El esquema expresa relaciones de autoridad y aplicación, no una secuencia de ejecución ni una autorización.
