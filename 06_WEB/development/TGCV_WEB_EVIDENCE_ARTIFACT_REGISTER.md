@@ -1,5 +1,6 @@
 # TGCV — Registro de artefactos científicos
 
+
 ## PT0 · Evidencia histórica CI-003 — 2026-12-08
 
 Run [47951746360](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47951746360), intento 1, completed/failure; candidato 58ead5daa6d5d7592f3ff752dd7979ff3eb520e0, control b6571bef154f2648220867f3fc922cf4a7f29fdc. Inventario, provisión e instalación de tres motores superados. Preflight negativo; el colector devuelve código 1 ante controles no superados, no implica ausencia de evidencia. Artefacto agregado publicado. PT0 permanece abierto; no autoriza CI-004, Fase 1 ni publicación. Los resultados históricos anteriores no representan el estado vigente.
@@ -63,6 +64,12 @@ Conservar manifiestos y hashes históricos; registrar por unidad origen, referen
 Interpretar los estados sin confundir localización con verificación: localizado acredita una ubicación candidata; verificado exige comprobar procedencia, identidad, integridad y correspondencia con el expediente; pendiente identifica comprobaciones o carencias no resueltas. Si SHA-256 no está disponible, registrar explícitamente la carencia y las comprobaciones realizadas, sin inventar valores ni dar por acreditada la integridad. La autorización de publicación del artefacto no sustituye la autorización general de publicación de la web.
 
 ## 3. Registro operativo
+
+Registro R02: [run técnico 48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089), intento 1, rama `web/pt0-feedback-poc`, SHA `c833cd0555876dbea88fa883b8f37281c4e34452`, artefacto `16286069875` (`linux002-evidence`). SHA-256 del ZIP original `fb3746d87fe86e36e53ba7654e762d441bbf783b9fcc08fb0292364758b27439`; recuperación verificada y 18/18 entradas internas correctas. Actions indicó expiración el 16 de diciembre de 2026 a las 14:05:48, hora de Madrid. Resultado 9 PASS, V06a FAIL. Incidente separado: run `48308239409` en `main`, conclusión `skipped`, único job omitido, sin pasos ejecutados.
+
+Custodia preparada localmente con ZIP original, manifiesto interno, metadatos GitHub y manifiesto exterior. Clasificación propuesta: evidencia técnica interna. Destino duradero privado, responsable y periodo de conservación pendientes de confirmación. Tras el traslado autorizado, registrar la ubicación y repetir la comprobación de recuperación del ZIP y los 18 archivos internos. Esta preparación no transfiere evidencia ni la publica.
+
+**Estado de revisión LINUX-002.** El [expediente R03 publicado](https://github.com/jcarmonabastida-pixel/TGCV/tree/ee0dc2c76edf51820d92eb89b9aa4508b4349dec) contiene el diagnóstico preparatorio posterior a la ejecución R02. R04 queda preparado localmente para revisión independiente. No hay artefacto hospedado de R03 ni R04. La custodia permanente del original R02 sigue pendiente.
 
 | Identificador | Afirmación científica | Manuscrito | Código | Artefacto | Almacenamiento | Localizador | Integridad | Verificación | Publicación |
 |---|---|---|---|---|---|---|---|---|---|
