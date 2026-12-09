@@ -603,13 +603,13 @@ La evaluación requiere considerar conjuntamente objetivos y criterios, consecue
 
 ### De los fundamentos conceptuales a la pregunta científica
 
-Los capítulos anteriores permiten distinguir tres perspectivas complementarias: la estructural, que estudia las posibilidades del sistema; la dinámica, que estudia las trayectorias; y la evaluativa, que considera la relevancia de características, posibilidades y consecuencias para las partes interesadas. No son tres componentes ontológicos del sistema ni etapas necesariamente sucesivas. La disponibilidad de una opción puede ser relevante incluso sin realizarla.
+Los capítulos anteriores permiten distinguir tres perspectivas complementarias: la estructural, que estudia las posibilidades del sistema; la dinámica, que estudia las trayectorias; y la evaluativa, que considera la relevancia de características, posibilidades y consecuencias para las partes interesadas. Son tres maneras de estudiar el mismo sistema, no componentes separados ni etapas necesariamente sucesivas. La disponibilidad de una opción puede ser relevante incluso sin realizarla.
 
 La coherencia conceptual permite formular una pregunta científica: ¿en qué condiciones un cambio en la accesibilidad contribuye causalmente a modificar el valor evaluado? Formularla no equivale a responderla.
 
 ### La relación entre accesibilidad, alcanzabilidad y trayectorias
 
-Una modificación de las transformaciones accesibles puede cambiar los estados potencialmente alcanzables, pero no necesariamente las trayectorias realizadas. En un estudio computacional de TGCV, de 438 203 pares adyacentes con cambios de accesibilidad, 278 282 presentaron cambios en la alcanzabilidad potencial a un paso (63,5 %) y 159 921 no (36,5 %). Son proporciones descriptivas de los pares analizados, no probabilidades generales ni estimaciones causales de trayectorias realizadas ([registro de investigación](#research-structural)).
+Una modificación de las transformaciones accesibles puede cambiar los estados potencialmente alcanzables, pero no necesariamente las trayectorias realizadas. En un estudio computacional de TGCV se analizaron 516 061 pares adyacentes de configuraciones. De los 438 203 pares en los que cambió la accesibilidad, 278 282 presentaron cambios en la alcanzabilidad potencial a un paso (63,5 %) y 159 921 no (36,5 %). Son proporciones descriptivas de los pares analizados, no probabilidades generales ni estimaciones causales de trayectorias realizadas ([registro de investigación](#research-structural)).
 
 La figura 6.25 resume los resultados del estudio computacional anterior. No representa el caso didáctico de inspección de tuberías.
 
@@ -627,7 +627,7 @@ Como se explicó en el apartado 6.5, observar conjuntamente un cambio estructura
 
 *Figura 6.26. La pregunta científica sobre accesibilidad y valor.*
 
-Para investigar una contribución causal es necesario especificar la modificación, la comparación de referencia, el resultado evaluado, las condiciones de identificación y el alcance de la inferencia. Una asociación causal identificada para un resultado no acredita capacidad predictiva general.
+Para investigar una contribución causal es necesario especificar la modificación, la comparación de referencia, el resultado evaluado, las condiciones de identificación y el alcance de la inferencia. Un efecto causal identificado para un resultado no acredita capacidad predictiva general.
 
 ### Evidencias obtenidas y alcance de los resultados
 
@@ -635,7 +635,7 @@ La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer un
 
 - **Estructural computacional:** cambios observados en la accesibilidad y la alcanzabilidad potencial en configuraciones estudiadas.
 - **Causal empírica sobre trayectorias:** un estudio de expansión aleatorizada de infraestructura financiera rural, con 101 áreas de servicio y una muestra archivada de 4 184 hogares, aporta evidencia acotada sobre trayectorias posteriores bajo una operacionalización específica de accesibilidad. No identifica un efecto mediador aislado ni acredita causalidad sobre el valor ([registro de investigación](#research-trajectory)).
-- **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Esto delimita una implicación positiva universal, no estima un efecto causal general ([registro de investigación](#research-qualifying); [segunda serie](#research-qualifying-2)).
+- **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Estos casos muestran que no cabe afirmar que todo aumento de accesibilidad implique un aumento de valor; no estiman un efecto causal general ([registro de investigación](#research-qualifying); [segunda serie](#research-qualifying-2)).
 - **Causal sintética sobre valor:** un experimento confirmatorio con nueve condiciones y 1 800 asignaciones primarias aporta evidencia sobre una medida de valor definida experimentalmente, bajo un mecanismo estipulado y supuestos de identificación fijados. Tres condiciones presentaron dirección positiva, dos adversa y cuatro inconcluyente. Inconcluyente no significa efecto nulo ni equivalencia; estas frecuencias no describen sistemas reales en general ([registro de investigación](#research-synthetic)).
 
 ![Resultados de la investigación causal sintética](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg)
@@ -648,7 +648,7 @@ Estos resultados no establecen una relación causal general entre accesibilidad 
 
 ### Las cuestiones científicas que permanecen abiertas
 
-Queda por investigar la relación causal empírica entre accesibilidad y valor en otros contextos y con otras medidas, la capacidad predictiva respecto al valor y la generalización transversal de los resultados. La replicación independiente y la ampliación de dominios y medidas son necesarias para evaluar esos alcances. La evidencia predictiva relativa a la representación estructural no equivale a predicción del valor.
+Queda por establecer empíricamente la relación causal entre accesibilidad y valor, así como investigar su alcance en distintos contextos y con distintas medidas, la capacidad predictiva respecto al valor y la generalización transversal de los resultados. La replicación independiente y la ampliación de dominios y medidas son necesarias para evaluar esos alcances. La evidencia predictiva relativa a la representación estructural no equivale a predicción del valor.
 
 ![Evidencias obtenidas y cuestiones científicas abiertas](../../../assets/diagrams/TV-DIA-040/source/scientific-status.es.svg)
 
