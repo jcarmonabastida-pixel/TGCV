@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.22
+version: 0.23
 created: 2026-12-09
 updated: 2026-12-10
 authors: []
@@ -684,9 +684,9 @@ El siguiente apartado aborda cómo orientar el análisis de transformaciones hac
 
 Conocer el estado de un sistema, su funcionamiento y sus resultados permite comprender una parte esencial de su realidad. TGCV añade otra pregunta: ¿qué transformaciones son accesibles desde su configuración actual y cómo podrían modificarse esas posibilidades?
 
-Dos sistemas con resultados actuales similares pueden diferir en las posibilidades de adaptación ante nuevas necesidades o condiciones. Por ello, analizar exclusivamente sus indicadores actuales puede ocultar diferencias relevantes para decisiones futuras. Esta perspectiva complementa, no sustituye, el conocimiento de ingeniería, economía, gestión y otras disciplinas.
+Esta perspectiva complementa, no sustituye, el conocimiento de ingeniería, economía, gestión y otras disciplinas.
 
-Imaginemos dos sistemas de inspección que presentan la misma cobertura, coste y calidad diagnóstica durante el periodo observado. Uno dispone de una modalidad alternativa accesible para responder a una contingencia y el otro no. Sus resultados actuales no permiten distinguir esa diferencia estructural. Ante una nueva necesidad, sus posibilidades de respuesta podrían ser diferentes. Esto no demuestra que el primero tenga necesariamente más valor: la relevancia de la alternativa depende de las necesidades, sus condiciones de disponibilidad, sus costes y los criterios de evaluación.
+Imaginemos dos sistemas de inspección que presentan la misma cobertura, coste y calidad diagnóstica durante el periodo observado. Uno dispone de una modalidad alternativa accesible para responder a una contingencia y el otro no. Sus indicadores actuales no revelan esa diferencia estructural, que podría resultar relevante para decisiones futuras ante una nueva necesidad. Esto no demuestra que el primero tenga necesariamente más valor: la relevancia de la alternativa depende de las necesidades, sus condiciones de disponibilidad, sus costes y los criterios de evaluación.
 
 ### Explorar posibilidades más allá de las alternativas existentes
 
