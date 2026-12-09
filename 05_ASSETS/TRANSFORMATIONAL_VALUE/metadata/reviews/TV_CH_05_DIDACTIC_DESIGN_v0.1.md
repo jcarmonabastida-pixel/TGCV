@@ -1,11 +1,11 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.44
+**Version:** 0.45
 **Date:** 2026-12-09
-**Status:** APPROVED DIDACTIC DESIGN — IMPLEMENTED IN PAIRED MANUSCRIPTS; FINAL CHAPTER CLOSURE PENDING
+**Status:** APPROVED DIDACTIC DESIGN — IMPLEMENTED IN PAIRED MANUSCRIPTS; CHAPTER EDITORIALLY CLOSED
 
 ## Current implementation and verification status
 
-The approved design comprises nine sections, seven bilingual learning objectives, nine conceptual figures and one integrative exercise figure, with five exercise scenarios and seven activities. Implemented in ES v0.12 and EN v0.11. The source and asset verification record v0.8 records checks 1–7; technical SVG regression run 48196953333 passed. The exercise interpretation note concerning scenario D is retained in that verification record. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635 and bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86 record current coverage. Future web integration must support enlargement of figures at narrow widths. Final chapter closure and publication are distinct; publication is not authorised.
+The approved design comprises nine sections, seven bilingual learning objectives, nine conceptual figures and one integrative exercise figure, with five exercise scenarios and seven activities. Implemented in approved ES and EN v1.0 (metadata-only promotion from ES v0.12 and EN v0.11). The source and asset verification record v1.0 records checks 1–9; technical SVG regression run 48196953333 passed. The exercise interpretation note concerning scenario D is retained in that verification record. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635 and bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86 record current coverage. Future web integration must support enlargement of figures at narrow widths. Final chapter closure and publication are distinct; publication is not authorised.
 
 ## Historical design and approval record
 
