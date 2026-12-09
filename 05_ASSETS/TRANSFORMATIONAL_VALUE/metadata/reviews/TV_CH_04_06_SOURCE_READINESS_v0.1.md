@@ -1,12 +1,12 @@
 # Chapters 4–6 — TGCV Source Readiness and Claim-Boundary Map
 
 **Record ID:** TV-CH-04-06-SOURCE-READINESS-001  
-**Version:** 0.7  
+**Version:** 0.8  
 **Date:** 2026-12-09  
 **Editorial branch:** `strategy/transformational-value-learning`  
 **Scientific source of truth:** GitHub `main`  
 **Related planning record:** `TV_LEARNING_22_CHAPTER_SOURCE_CROSSWALK_v0.1.md`  
-**Status:** CHAPTER 4 CLOSED; CHAPTER 5 CLOSED; CHAPTER 6 SOURCE PREPARATION PENDING
+**Status:** CHAPTER 4 CLOSED; CHAPTER 5 CLOSED; CHAPTER 6 SOURCE PREPARATION CLOSED; DIDACTIC DESIGN NEXT
 
 ## 1. Purpose and method
 
@@ -189,9 +189,9 @@ The current TGCV sources establish the downstream placement, bounded synthetic c
 
 ### 5.5 Chapter 6 readiness
 
-**Status: PARTIAL SOURCE COVERAGE — CONCEPTUAL DISTINCTIONS SUPPORTED; VALUE DEFINITION AND EVALUATION LITERATURE GAP REMAINS.**
+**Status: SCOPED SOURCE PREPARATION CLOSED — READY FOR DIDACTIC DESIGN.**
 
-The chapter can be grounded in the current downstream boundary and the explicit non-claims. It cannot yet present a complete definition or model of Value as a settled TGCV construct. A dedicated literature/source review and a clear decision about what the book explains versus what it leaves open are required.
+The six foundation blocks and integrated controls are complete. See [Chapter 6 source map v0.34](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), commit b5f62efc477b602fad7ccee38742733dee5fd300. All ten sections have scoped foundations; 16 bilingual concepts explicitly approved, 32 glossary entries verified, bibliography metadata incidents reconciled and 17 transfer units retained. Value characterisation is editorial, not Core. Source access limitations and open scientific questions remain binding. Drafting requires prior didactic design approval.
 
 ## 6. Consolidated claim/source matrix
 
@@ -218,7 +218,7 @@ Closed; preserve reviewed manuscripts and separate publication gates.
 Closed; preserve approved manuscripts. Future web integration must validate accessible figure enlargement under the Learning Master Architecture §5.3. No new scientific execution.
 
 ### Chapter 6
-Identify and review value literature (multi-stakeholder value, value theory/evaluation, public/social value and systems engineering as appropriate). Separate external concepts, editorial framing and governed TGCV evidence. Preserve contribution/attribution, outcomes, evaluation criteria and the bounded synthetic versus empirical distinction. Do not anticipate chapter design or approval.
+Develop and review didactic design, including learning objectives, section outlines, examples, figures where useful, application exercise and synthesis/reflection. Preserve scoped source coverage, scientific boundaries and the active Part II transfer register. Obtain design approval before bilingual drafting.
 
 ### Shared assets
 Reuse existing diagrams only where their semantics fit; register approved new figures and verify bilingual labels, captions, alt text and links before manuscript closure.
@@ -234,4 +234,4 @@ This record does not:
 - alter the detailed table of contents or approve drafting;
 - change the Learning preview or publish/deploy the website.
 
-**Conclusion:** Chapter 4 is closed. Chapter 5 has a bounded conceptual, formal and scientific foundation and an approved didactic design; editorial closure completed. Chapter 6 requires dedicated literature and design work, respecting the bounded synthetic causal result and open general, empirical and predictive questions.
+**Conclusion:** Chapter 4 is closed. Chapter 5 has a bounded conceptual, formal and scientific foundation and an approved didactic design; editorial closure completed. Chapter 6 source preparation is closed with scoped coverage; didactic design is next, respecting the bounded synthetic causal result and open general, empirical and predictive questions.
