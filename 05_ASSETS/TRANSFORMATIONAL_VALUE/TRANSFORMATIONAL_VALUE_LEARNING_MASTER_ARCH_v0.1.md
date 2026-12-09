@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.1  
-**Date:** 2026-12-06  
+**Version:** 2.2  
+**Date:** 2026-12-09  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
 **Canonical location:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`
@@ -277,6 +277,7 @@ The exact arrangement is a design decision for the later UX phase. The left-hand
 - All navigation must be keyboard operable.
 - Heading structure, focus order, contrast and link semantics must be accessible.
 - Diagrams must have meaningful text alternatives or accompanying explanations.
+- When a figure cannot remain legible at narrow viewport widths, provide an accessible enlargement mechanism that preserves labels, proportions and the canonical language-specific asset. It must work with touch and keyboard, have an accessible name and predictable focus behaviour, and allow return to the reading position. Do not rely solely on browser zoom or shrink text below legibility. Validate representative dense figures at mobile and desktop widths during web integration, including keyboard operation and text alternatives. This is a reusable Learning requirement, not a mandate for a particular component or implementation. Chapter 5 SVG verification provides the motivating evidence; browser-level acceptance remains pending.
 - Do not rely on colour alone to communicate status or distinctions.
 - Search and navigation must remain usable without pointer interaction.
 - Page layouts must work at common desktop, tablet and mobile widths.
