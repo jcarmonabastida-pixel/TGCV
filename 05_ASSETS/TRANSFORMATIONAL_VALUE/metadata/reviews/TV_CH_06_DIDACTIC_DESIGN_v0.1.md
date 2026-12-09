@@ -1,5 +1,5 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.17
+**Version:** 0.18
 **Date:** 2026-12-09
 **Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 CLOSED — STEP 2.5 NEXT
 
@@ -505,3 +505,7 @@ Minimum functional acceptance cases:
 Additional acceptance: boundary and reset tests, keyboard navigation, accessibility, responsive mobile layout, bilingual functional equivalence and textual interpretation equivalent to graphics. Each resource has introduction, instructions, initial scenario, controls, immediate interpretation, limitations and link to book section. Prototypes in chat are not production components or formal test evidence. Preserve these specifications for future Learning development; not part of 33 static figures or 66 SVG files.
 
 Step 2.4 CLOSED: all five activities approved. 49 concepts traceable, 33 figures/66 planned SVGs, three complementary resources, 17 open transfer units unchanged. Next 2.5 application exercise (OA6.8), then 2.6 synthesis/reflection and 2.7 integrated verification and explicit overall design approval before bilingual drafting. No manuscript, Core, Astro implementation or publication changes authorized.
+
+## Continuity reconciliation — 2026-12-09
+
+Owner confirmed a parallel restatement of the purpose and eight learning objectives (OA6-01–08) in a conversation that had resumed at step 2.1. Remote retrieval established that v0.17 already contains explicitly approved, more detailed OA6.1–8 and completed steps 2.2–2.4. Preserve those canonical objectives, identifiers and all subsequent decisions; the parallel restatement is supplementary confirmation of the shared direction, not a replacement or amendment. In particular retain explicit reachability/trajectories, availability value, counterfactual reasoning, Pareto/equity and integrated application objective OA6.8. No new approval of manuscripts or implementation. Resume at 2.5 application exercise, then 2.6 and 2.7. No regression of completed steps.
