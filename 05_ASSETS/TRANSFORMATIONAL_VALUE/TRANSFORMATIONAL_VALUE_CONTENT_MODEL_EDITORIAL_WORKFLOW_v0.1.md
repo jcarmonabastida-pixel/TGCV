@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.15  
-**Date:** 2026-12-01  
+**Version:** 0.16  
+**Date:** 2026-12-09  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
 **Related specification:** `TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md`  
@@ -399,6 +399,20 @@ The publishing system may format references differently by language, but referen
 `Planned → Draft → Editorial review → Subject review (when required) → Cross-language review → Approved → Published`
 
 A page may return to `needs_revision` at any review stage. Publication is a separate release action; approval alone does not publish it automatically.
+
+#### Mandatory holistic reread of the first complete chapter draft
+
+Owner decision 2026-12-09; applies to every chapter at its first complete paired ES/EN draft, including Chapter 6. This is a separate required editorial gate before final chapter approval, in addition to section-by-section review. Read each entire manuscript continuously from the reader's perspective, then compare the pair against the approved chapter design, learning objectives, source map and book-level editorial expectations. Do not equate section presence or prior section approval with chapter completeness.
+
+Assess and actively improve:
+- Completeness and depth: every approved objective, concept, distinction, argument and planned learning component is developed sufficiently, not merely mentioned. Explain why distinctions matter, relevant assumptions, consequences and limits.
+- Enriched self-contained character: supply the context, reasoning, explanations, examples, analogies, illustrations or tables needed for understanding, without forcing the reader to consult internal TGCV records or external sources to fill essential gaps. Respect stated prerequisites; link earlier canonical definitions and glossary entries instead of unnecessarily repeating them. Introduce examples before referring to them.
+- Didactic and narrative coherence: progression, transitions, balance of abstraction and application, integration of figures and captions, exercises, answer guidance and synthesis where specified; avoid abrupt jumps, fragmented exposition, unnecessary repetition or padding.
+- Editorial quality: precise, clear, natural, readable prose in each language, adequate depth for the intended audience, consistent terminology and notation, accessible illustrations and meaningful references. Enrichment is driven by learning needs, not a length quota.
+- Scientific and bibliographic integrity: trace claims to authorised sources, preserve epistemic qualifications, distinguish illustrative examples from evidence, and avoid unsupported causal, predictive or normative claims. Essential explanation belongs in the chapter; references support verification and further reading.
+- Bilingual and book-wide coherence: equivalent scope, depth, examples, qualifications and pedagogical quality in native ES/EN; respect preceding chapters and prepare subsequent ones. Maintain deferred-content registers and avoid silently expanding approved scope.
+
+Operational sequence: retrieve the complete committed paired drafts and approved design; perform whole-chapter reread; record findings with locations, rationale, proposed treatment and parity implications; resolve substantive conceptual/scope decisions explicitly; implement necessary corrections and enrichment in both canonical manuscripts; re-read the revised whole chapters and verify committed files; record residual limitations and gate verdict. The review report alone is not completion. Exit requires documented coverage of the approved design, sufficient self-contained explanatory depth and editorial quality, resolved material findings, verified bilingual integration, and explicit final chapter approval through the existing workflow. Asset, link, scientific and other required technical checks remain applicable. No automatic reopening of closed chapters or publication authorisation.
 
 #### Chapter-level conceptual review and correction cycle
 
