@@ -1,6 +1,10 @@
 name: Chapter 5 - SVG Validation
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - learning/ch05-svg-validation
+    paths:
+      - .github/workflows/ch05-svg-validation.yml
 permissions:
   contents: read
 jobs:
