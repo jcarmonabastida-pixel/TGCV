@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.2
+**Version:** 0.3
 **Date:** 2026-12-09
-**Status:** PURPOSE AND OBJECTIVES APPROVED — SECTION DESIGN IN PROGRESS
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTION 6.1 DESIGN APPROVED — SECTION 6.2 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -55,4 +55,21 @@ Learning levels: understanding OA6.1–2; analytical distinctions OA6.3–4; cri
 
 ## 2.2 Conceptual progression
 
-Owner requested continuation (“siguiente”) on 2026-12-09; interpreted as acceptance to proceed, not an explicit separate approval of figures. Five planning movements, not new published divisions: understanding value (§§6.1–3); distinguishing transformation, outcome and value (§§6.4–5); complexity of value (§§6.6–7); TGCV contributions and limits (§§6.8–9); transition to value construction (§6.10). Structural, dynamic and evaluative perspectives are teaching perspectives, not ontological layers. Continue fictional pipe inspection example, supplement where needed for causality, Pareto and equity. Transition first to Chapter 7, then Chapter 8 VALUE; no premature procedures or artefacts. Planning illustrations not approved final assets. No new transfer units identified. Next detailed section design §6.1; final integrated design approval still required.
+Owner explicitly confirmed approval of the conceptual progression and chapter-wide guiding thread on 2026-12-09, superseding the earlier inferred acceptance from “siguiente”. Planning diagrams remain distinct from final book assets. Five planning movements, not new published divisions: understanding value (§§6.1–3); distinguishing transformation, outcome and value (§§6.4–5); complexity of value (§§6.6–7); TGCV contributions and limits (§§6.8–9); transition to value construction (§6.10). Structural, dynamic and evaluative perspectives are teaching perspectives, not ontological layers. Continue fictional pipe inspection example, supplement where needed for causality, Pareto and equity. Transition first to Chapter 7, then Chapter 8 VALUE; no premature procedures or artefacts. Planning illustrations not approved final assets. No new transfer units identified. Next detailed section design §6.1; final integrated design approval still required.
+
+## 2.3.1 — §6.1 What is meant by value, and for whom? / ¿Qué entendemos por valor y para quién?
+
+Owner explicitly approved the section design including proposed illustrations on 2026-12-09. OA6.1 begins here and continues in §6.2.
+
+Approved internal sequence (ES / EN):
+1. La noción de valor / The notion of value.
+2. Valor y partes interesadas / Value and stakeholders.
+3. Diferentes perspectivas del valor / Different perspectives on value.
+4. El valor de las características, las posibilidades y los resultados / The value of characteristics, possibilities and outcomes.
+5. Del reconocimiento del valor a su valoración / From recognising value to assessing it.
+
+Use the previously approved bilingual didactic characterisation of value verbatim, not as a canonical Core definition. Introduce approved stakeholder definition and glossary link. Illustrative economic, operational, human, social, environmental and strategic perspectives are overlapping and non-exhaustive. Value may concern current characteristics, available possibilities, outcomes and effects; favourable, adverse or neutral consequences need not be aggregated into a single measure. Emergency-system availability example: availability can itself be valuable even without use. Distinguish recognising possible value from substantiating an assessment. Transition to §6.2 for context, criteria and stakeholder analysis.
+
+Approved illustration concepts: six illustrative value perspectives; diagram of characteristics, available possibilities and outcomes/effects as objects of evaluation, with stakeholder, criteria, context and horizon framing, arrows analytical not causal or aggregative; fictional remote pipe inspection continuity illustration with operator (continuity/cost), workers (safety), users (service reliability), community (environmental risk). Benefits are hypotheses, not established results. Final paired SVGs, captions, alt text and asset registration remain pending; avoid unnecessary duplication with earlier figures. Introduce example before referring to it.
+
+Sources: TV-REF-021 ISO 56000:2025, 022 ISO 55000:2024, 023 OECD 2021, 024 Sen 1993, 025 Hanemann 1984, within scoped access and disciplinary limits in source map v0.34. Human capabilities are not equivalent to TGCV accessible transformations. Transfer units TR06-01,02,03,10,16 cover deferred operational methods; no new unit required. Learning outcome: explain why the same accessible possibility may be valued differently by actors without implying universal benefits or realised value. Parallel ES/EN design and drafting; no manuscript or publication approval. Next §6.2.
