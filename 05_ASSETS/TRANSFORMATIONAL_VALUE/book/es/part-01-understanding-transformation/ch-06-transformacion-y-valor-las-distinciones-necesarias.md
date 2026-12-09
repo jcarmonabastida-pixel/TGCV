@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.12
+version: 0.13
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -655,6 +655,65 @@ Queda por establecer empíricamente la relación causal entre accesibilidad y va
 *Figura 6.28. Evidencias obtenidas y cuestiones científicas abiertas.*
 
 El siguiente apartado aborda cómo orientar el análisis de transformaciones hacia la construcción de valor sin convertir estas hipótesis en garantías.
+
+## 6.9 Qué puede aportar TGCV y qué no puede establecer por sí misma
+
+### Una perspectiva complementaria para comprender los sistemas
+
+Conocer el estado de un sistema, su funcionamiento y sus resultados permite comprender una parte esencial de su realidad. TGCV añade otra pregunta: ¿qué transformaciones son accesibles desde su configuración actual y cómo podrían modificarse esas posibilidades?
+
+Dos sistemas con resultados actuales similares pueden diferir en las posibilidades de adaptación ante nuevas necesidades o condiciones. Por ello, analizar exclusivamente sus indicadores actuales puede ocultar diferencias relevantes para decisiones futuras. Esta perspectiva complementa, no sustituye, el conocimiento de ingeniería, economía, gestión y otras disciplinas.
+
+### Explorar posibilidades más allá de las alternativas existentes
+
+Una decisión puede consistir en elegir entre alternativas ya accesibles o en modificar las condiciones que determinan cuáles son accesibles. En el segundo caso, el análisis se extiende a cambios tecnológicos, organizativos, institucionales, relacionales y de conocimiento.
+
+En el ejemplo de la tubería, supongamos que la inspección visual, la inspección instrumental local y la contratación externa son accesibles. Incorporar una modalidad de inspección remota podría ampliar ese conjunto si se satisfacen sus requisitos técnicos, de seguridad, personal y operación, y se conservan las modalidades anteriores. Identificar la modalidad candidata no demuestra que esas condiciones se cumplan.
+
+También puede ser pertinente restringir una modalidad insegura o reconfigurar las posibilidades existentes. El interés no reside en maximizar su número, sino en comprender qué posibilidades cambian y qué consecuencias podrían tener.
+
+### Orientar las transformaciones hacia la construcción de valor
+
+Las necesidades de las partes interesadas, los objetivos y los criterios de evaluación permiten orientar la exploración de cambios estructurales. En la inspección, reducir la exposición del personal a riesgos, mantener la calidad del diagnóstico y asegurar la continuidad del servicio pueden orientar la búsqueda de nuevas modalidades.
+
+Estas orientaciones permiten formular hipótesis de valor: por ejemplo, que una modalidad remota reduzca la exposición sin deteriorar la información obtenida. Para evaluar esa hipótesis habría que comprobar la accesibilidad de la modalidad, las trayectorias que se realizan, sus consecuencias y los criterios de valoración. La intención de construir valor no garantiza su realización.
+
+![Orientación de cambios estructurales mediante necesidades, objetivos y criterios hacia hipótesis de valor que requieren evaluación](../../../assets/diagrams/TV-DIA-041/source/guiding-value.es.svg)
+
+*Figura 6.29. Orientar las transformaciones hacia la construcción de valor.*
+
+### Los conocimientos y evidencias que TGCV necesita
+
+La estructura de posibilidades no proporciona por sí sola el conocimiento necesario para determinar si una intervención es viable, segura o valiosa. El análisis necesita conocimientos del dominio, información y datos fiables, conocimiento de las partes interesadas, métodos de evaluación, criterios y principios explícitos y evidencias empíricas pertinentes.
+
+Por ejemplo, determinar si una inspección remota satisface las exigencias de diagnóstico requiere conocimientos de integridad de activos y de los instrumentos utilizados. Evaluar sus consecuencias exige además datos sobre costes, seguridad y continuidad, y comprender cómo se distribuyen entre las partes interesadas. La selección de criterios y métodos depende del contexto ([criterios de evaluación](#ref-oecd); [evaluación de alternativas](#ref-green-book)).
+
+![Conocimientos del dominio, datos, partes interesadas, métodos, criterios y evidencias complementan el análisis TGCV](../../../assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg)
+
+*Figura 6.30. Conocimientos y evidencias que TGCV requiere.*
+
+### Los límites de las conclusiones y decisiones
+
+| TGCV puede contribuir a | No establece por sí misma |
+|---|---|
+| Identificar transformaciones candidatas | Su accesibilidad verificada |
+| Explorar cambios estructurales | La mejora garantizada de resultados |
+| Analizar trayectorias posibles | La trayectoria que necesariamente se realizará |
+| Formular hipótesis de valor | El valor realizado garantizado |
+| Identificar relaciones causales candidatas | Su causalidad demostrada |
+| Comparar alternativas en un contexto | Una función universal de valor o un óptimo universal |
+| Analizar la distribución de consecuencias | Qué distribución es justa |
+| Estructurar una decisión | Qué decisión debe adoptarse necesariamente |
+
+Estos límites tienen distinta naturaleza. Los **conceptuales** distinguen accesibilidad y valor; los **operativos** dependen de condiciones específicas del dominio; los **científicos** incluyen la causalidad empírica general sobre valor, la predicción y la generalización aún abiertas; los **evaluativos** requieren criterios, datos y evidencias; los **normativos** requieren principios para juzgar, por ejemplo, la justicia distributiva; y los **decisionales** dependen de responsabilidades, preferencias y restricciones. Esta clasificación es una ayuda didáctica, no una taxonomía formal de TGCV.
+
+Como vimos en el apartado 6.8, existen evidencias causales empíricas acotadas sobre trayectorias y evidencias causales sintéticas acotadas sobre una medida experimental de valor. No acreditan una relación causal general sobre valor ni su predicción. Incluso una futura validación científica más amplia no resolvería por sí sola qué distribución es justa o quién debe asumir determinados riesgos.
+
+### De la comprensión de las posibilidades a la construcción de valor
+
+Comprender las posibilidades de un sistema permite ampliar el objeto de análisis: no solo elegir entre alternativas, sino considerar cómo modificar las condiciones que las hacen accesibles. Orientar esos cambios hacia la construcción de valor requiere integrar conocimiento, evaluación y decisiones responsables.
+
+El apartado siguiente reúne las distinciones de la Parte I. La Parte II abordará primero la comprensión de la construcción de valor y después introducirá VALUE como marco metodológico, sin confundir la orientación de una intervención con la demostración de sus efectos.
 
 ## Referencias
 
