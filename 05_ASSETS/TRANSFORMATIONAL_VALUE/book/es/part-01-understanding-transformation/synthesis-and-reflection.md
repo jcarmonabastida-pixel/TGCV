@@ -4,9 +4,9 @@ language_pair_id: TV-P1-SYN
 language: es
 content_type: synthesis
 status: draft
-version: 0.1
+version: 0.2
 parent_id: TV-P1-OV
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Fundamentos para comprender las transformaciones y el valor
@@ -59,6 +59,8 @@ Utiliza las preguntas para examinar situaciones de tu propio ámbito. Fundamenta
 10. ¿Qué aporta analizar las transformaciones accesibles frente a estudiar exclusivamente el funcionamiento y los resultados actuales de un sistema?
 11. ¿Qué conocimientos y evidencias adicionales necesitamos para orientar las transformaciones hacia la construcción de valor?
 12. ¿Qué conclusiones podemos fundamentar actualmente y cuáles requieren investigación adicional?
+
+Para trasladar la reflexión a otro ámbito, elige una situación concreta de tu experiencia y delimita el sistema y el periodo considerado. Identifica una posibilidad accesible y una candidata cuya accesibilidad todavía no esté comprobada. Explica qué consecuencias podrían importar, a quién y con qué criterios. Separa las observaciones de los supuestos y señala qué información necesitarías para fundamentar tus conclusiones. Esta actividad es una ayuda para transferir el aprendizaje, no un procedimiento de VALUE.
 
 ## Cuestiones abiertas y recursos para profundizar
 
