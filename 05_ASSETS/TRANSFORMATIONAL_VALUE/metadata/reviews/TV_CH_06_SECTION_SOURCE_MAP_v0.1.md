@@ -1,9 +1,9 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.14
+**Version:** 0.15
 **Date:** 2026-12-09
-**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D IN PROGRESS
+**Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCKS D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E NEXT
 
 ## Governing baseline
 
@@ -117,3 +117,7 @@ Remote terminology registry reviewed: 31 existing entries; no dedicated causal/c
 - TV-TERM-035 identificación causal / causal identification. ES: Determinación de si un efecto causal especificado puede establecerse de manera unívoca a partir de la información disponible y de los supuestos adoptados sobre el sistema y el diseño de investigación. EN: The determination of whether a specified causal effect can be uniquely established from the available information and the adopted assumptions about the system and research design. Identification is distinct from estimation precision and assumption validity. Sources: Pearl; Hernán and Robins.
 
 These are editorial proposals, not verbatim source definitions. Contribution and attribution overlap and are not mutually exclusive methods or a mandatory hierarchy. Use impact with explicit meaning; no separate impact or outcome glossary entry proposed at this step, revisit if chapter drafting requires one. Pending owner approval, bibliographic registration and glossary/content registry updates. No Core or manuscript changes.
+
+## Block D — Closure (2026-12-09)
+
+Owner explicitly approved all four bilingual definitions and remaining concept treatment. TV-REF-031–033 registered; TV-TERM-032–035 and eight glossary files created and registered. Remote reread: 8/8 definition, ID, path and reference checks PASS. Bibliography edition reconciliation for TV-REF-031 and dates for TV-REF-029/030 remain pending final bibliography; no full-text or raw experiment audit claimed. Block D CLOSED WITH SCOPED SOURCE COVERAGE; next Block E systemic trade-offs, externalities and unintended effects. No Core or manuscript edits.
