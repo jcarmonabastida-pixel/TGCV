@@ -1,6 +1,6 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.3
+**Version:** 0.4
 **Date:** 2026-12-09
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.21, commit 076b36e1a8476a9d2897b65b99f4398586fc5c13
@@ -45,3 +45,7 @@ Explicit deferral (E) of operational economic model depth: disposición a pagar 
 ## TR06-15 and TR06-16 — Distributional appraisal refinement (2026-12-09)
 
 Explicit deferred operational content (E): TR06-15: matrices of benefits, costs and risks by stakeholder/group/place/time; proportional depth of distributional appraisal; qualitative, nonmonetary quantitative and monetary disaggregation; design-stage planning of disaggregated evidence and monitoring. Destinations §§9.3–4,12.5–6,13.3,14.3,16.2. TR06-16: household income equivalisation; diminishing marginal utility of income; distributional/welfare weighting; weighted and unweighted estimates side by side; sensitivity of weights; treatment of economic transfers in aggregate versus distributional accounts; actual versus hypothetical compensation; distinguish binding constraints from compensable criteria. Destinations §§7.6–7,14.2–5; specialised public appraisal formulas supplementary candidates only. Sources TV-REF-028 ch7 §§7.1–3,7.11–15 and ch9, TV-REF-023 ch4 differential results/impact; source map v0.24. No universal VALUE weighting formula or mandatory monetisation. Status open; no new inventory IDs.
+
+## TR06-09 and TR06-16 — Welfare and equity refinement (2026-12-09)
+
+Explicit deferred depth: TR06-09: Pareto improvement versus Pareto efficiency/optimality; dominance across actors versus across criteria; feasible Pareto frontier and dependence on alternative set; proposed §§12.3,14.2–3. TR06-16: equality of resources/opportunities/outcomes versus equity; normative criteria and their explicit justification; interpersonal comparability and aggregation limits; Kaldor and Hicks compensation tests, potential versus actual compensation, feasibility and transfer costs, reversal limitations; noncompensable rights and binding constraints; capability-based welfare evaluation and its distinction from TGCV accessibility. Proposed §§7.1,7.6–7,9.4,14.2–5; advanced welfare economics supplementary candidates. Sources: SEP scholarly secondary excerpts recorded in source map v0.25; Sen TV-REF-024 earlier scoped coverage. Original Kaldor/Hicks not retrieved; further verification required before detailed treatment. No mandatory welfare function or equity rule. Status open; no new IDs.
