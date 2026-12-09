@@ -694,3 +694,16 @@ Presentar en el cuerpo principal el propósito, alcance, decisiones, resultados,
 ![Arquitectura documental e instrucciones de Codex](figures/arquitectura-documental-codex.svg)
 
 El Plan Maestro define la arquitectura y el modelo operativo. Workflow, Work Packages y Acceptance Criteria concretan el procedimiento, alcance y aceptación. Los AGENTS establecen reglas permanentes; el Initial Prompt se utiliza exclusivamente para el diagnóstico inicial autorizado de solo lectura. Los paquetes autorizados gobiernan la ingeniería principal en Codex Cloud y, cuando proceda, el contrato auxiliar J02. El diagnóstico inicial no activa J02. El esquema expresa relaciones de autoridad y aplicación, no una secuencia de ejecución ni una autorización.
+
+
+### B.7 Arquitectura de capacidades técnicas
+
+![Arquitectura de capacidades técnicas](figures/capacidades-tecnicas.svg)
+
+La [línea base técnica](TGCV_WEB_TECHNICAL_BASELINE.md) distingue configuración declarada, capacidades acreditadas y pendientes. El circuito auxiliar no está activado por defecto.
+
+### B.8 Niveles de aceptación
+
+![Niveles de aceptación](figures/niveles-aceptacion.svg)
+
+Consultar [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md). La publicación exige autorización separada.
