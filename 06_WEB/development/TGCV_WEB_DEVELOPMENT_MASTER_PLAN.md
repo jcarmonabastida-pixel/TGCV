@@ -48,7 +48,7 @@ Arquitectura híbrida Cloud-first vigente; pasos 1–4 cerrados; 4B.3a y revisi�
 - [6. SP4 — Playground y demostrador completo](#6-sp4--playground-y-demostrador-completo)
 - [7. Modelo operativo, dirección y ejecución](#7-modelo-operativo-dirección-y-ejecución)
   - [7.1 Arquitectura operativa híbrida Cloud-first](#71-arquitectura-operativa-híbrida-cloud-first)
-  - [7.4 Modelo operativo integrado](#modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo)
+  - [7.4 Modelo operativo integrado](#74-modelo-operativo-integrado--el-paquete-autorizado-como-unidad-de-trabajo)
   - [7.7 Workflow auxiliar de pruebas de navegador](#77-workflow-auxiliar-de-pruebas-de-navegador)
     - [Arquitectura técnica objetivo del workflow auxiliar](#arquitectura-técnica-objetivo-del-workflow-auxiliar)
     - [7.7.1 Transición PT0](#771-transición-pt0)
