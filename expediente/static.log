@@ -1,0 +1,5 @@
+e238de1bcd1053af0d24da373a37391f5dd4df63	refs/tags/rust-v0.175.0^{}
+1.7.11
+installed by downloading from release page
+built with go1.25.7 compiler for linux/amd64
+Bash/Python, YAML/TOML, actionlint e identidad de YAML: PASS
