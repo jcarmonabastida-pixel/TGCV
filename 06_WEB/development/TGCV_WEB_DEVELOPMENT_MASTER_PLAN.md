@@ -22,18 +22,18 @@ Un único proyecto Astro en web/, con identidad, sistema de diseño, componentes
 
 ### 2.1 Arquitectura de publicación organizativa y selectiva
 
-La plataforma pública no depende de la cuenta personal como infraestructura de publicación ni replica íntegramente el repositorio científico. Se distinguen custodia científica (originales y autoridad), activos editoriales bilingües reutilizables y distribución pública organizativa. La publicación es una proyección seleccionada, no una segunda fuente de verdad.
+La arquitectura objetivo establece que la plataforma pública no dependa de la cuenta personal como infraestructura de publicación ni replique íntegramente el repositorio científico. Se distinguen custodia científica (originales y autoridad), activos editoriales bilingües reutilizables y distribución pública organizativa. La publicación es una proyección seleccionada, no una segunda fuente de verdad.
 
 ```mermaid
 flowchart TD
   A["Repositorio de investigación TGCV<br/>Core · experimentos · gobernanza · originales"]
   B["Activos editoriales bilingües<br/>Libro · glosario · fichas · ilustraciones"]
   C["Publicación selectiva controlada<br/>Autorización · versión · integridad · trazabilidad"]
-  D["Entorno organizativo TGCV<br/>Dominio y URLs estables"]
+  D["Distribución organizativa objetivo<br/>Dominio y alojamiento pendientes"]
   E["Aprende · Investiga · Experimenta<br/>Fichas compartidas ES/EN y evidencias publicables"]
   A --> C
   B --> C
-  C --> D --> E
+  C --> E --> F["F5 · validación y autorización separada"] --> D
 ```
 
 | Alternativa | Evaluación |
@@ -42,7 +42,7 @@ flowchart TD
 | Publicación selectiva | Solución propuesta: exportar exclusivamente activos autorizados, con versiones, integridad y trazabilidad. |
 | Transferencia a organización GitHub TGCV | Complemento recomendado para independencia de titularidad; pendiente de decisión operativa, organización y permisos. No sustituye la selección. |
 
-Combinar publicación selectiva y futura titularidad organizativa. Una ficha por evidencia e idioma, con identificador estable independiente del capítulo, reutilizable desde Aprende, Investiga y Experimenta. Los manuscritos enlazan a fichas del mismo idioma; estas distinguen síntesis editorial y original científico. En producción, resolver enlaces a URLs organizativas estables; originales seleccionados podrán publicarse en repositorios científicos adecuados o mediante enlaces públicos verificados. No exponer rutas privadas, credenciales ni artefactos restringidos. El manifiesto de publicación registra ID, idioma, fuente y revisión Git, digest cuando proceda, licencia/permisos, destino, estado y comprobación de enlaces. SP2 prepara fichas y referencias; SP3 selecciona y verifica evidencias; F5 valida el conjunto y la independencia de la cuenta personal. El proceso Cloud-first aplica controles y autorización separada de publicación. La transferencia, dominio, alojamiento y ejecución técnica no quedan autorizados por esta decisión documental (2026-12-09).
+Combinar publicación selectiva y futura titularidad organizativa. Una ficha por evidencia e idioma, con identificador estable independiente del capítulo, reutilizable desde Aprende, Investiga y Experimenta. Los manuscritos enlazan a fichas del mismo idioma; estas distinguen síntesis editorial y original científico. En producción, resolver enlaces a URLs organizativas estables; originales seleccionados podrán publicarse en repositorios científicos adecuados o mediante enlaces públicos verificados. No exponer rutas privadas, credenciales ni artefactos restringidos. El manifiesto de publicación registra ID, idioma, fuente y revisión Git, digest cuando proceda, licencia/permisos, destino, estado y comprobación de enlaces. SP2 define la integración editorial y las referencias bilingües; SP3 prepara las fichas de evidencia y selecciona y verifica originales y destinos; SP1 y SP4 reutilizan las rutas compartidas sin duplicar fichas. F5 valida la candidata y la independencia de la cuenta personal cuando la infraestructura objetivo haya sido aprobada y provisionada; de lo contrario registra el bloqueo de publicación, sin impedir el desarrollo previo. El proceso Cloud-first aplica controles y autorización separada de publicación. La transferencia, dominio, alojamiento y ejecución técnica no quedan autorizados por esta decisión documental (2026-12-09).
 
 ## 3. SP1 — Layout y páginas estáticas
 
@@ -113,7 +113,7 @@ Definir y aprobar las licencias de investigación, contenidos didácticos y soft
 
 ### 4.5 Integración editorial continua
 
-El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio GitHub, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. No crear un quinto subproyecto web.
+El proyecto editorial TRANSFORMATIONAL VALUE conserva su independencia; la web es uno de sus canales de publicación y no condiciona su producción editorial. Un repositorio canónico de investigación y desarrollo en la configuración vigente, un proyecto Astro y dos líneas de trabajo independientes y coordinadas. La distribución organizativa selectiva de §2.1 no constituye una segunda fuente canónica ni obliga a duplicar el proyecto. No crear un quinto subproyecto web.
 
 ![Integración editorial de TRANSFORMATIONAL VALUE](figures/integracion-editorial.svg)
 
