@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.13
+version: 0.14
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -714,6 +714,59 @@ Como vimos en el apartado 6.8, existen evidencias causales empíricas acotadas s
 Comprender las posibilidades de un sistema permite ampliar el objeto de análisis: no solo elegir entre alternativas, sino considerar cómo modificar las condiciones que las hacen accesibles. Orientar esos cambios hacia la construcción de valor requiere integrar conocimiento, evaluación y decisiones responsables.
 
 El apartado siguiente reúne las distinciones de la Parte I. La Parte II abordará primero la comprensión de la construcción de valor y después introducirá VALUE como marco metodológico, sin confundir la orientación de una intervención con la demostración de sus efectos.
+
+## 6.10 Síntesis y transición a la Parte II
+
+### Integración de los fundamentos conceptuales de TGCV
+
+Los seis capítulos de la Parte I han construido una perspectiva desde la que comprender los sistemas, sus posibilidades de transformación y la relación de estas con el valor. El recorrido parte de la comprensión sistémica, distingue las transformaciones y sus condiciones de accesibilidad, examina cómo pueden modificarse las posibilidades y cómo se relacionan con la alcanzabilidad y las trayectorias, y finalmente introduce las distinciones necesarias para evaluar el valor.
+
+Este recorrido es una secuencia de aprendizaje, no una cadena causal ni un procedimiento de intervención.
+
+![Recorrido conceptual de los seis capítulos de la Parte I](../../../assets/diagrams/TV-DIA-043/source/part-one-progression.es.svg)
+
+*Figura 6.31. Recorrido conceptual de la Parte I.*
+
+### Principios para comprender la relación entre transformación y valor
+
+Los siguientes principios sintetizan lo aprendido; no constituyen nuevos axiomas de TGCV.
+
+1. **Perspectiva sistémica.** Comprender las transformaciones exige considerar el sistema, sus relaciones, condiciones y límites.
+2. **Accesibilidad condicionada.** Las transformaciones accesibles dependen de la configuración y las condiciones relevantes.
+3. **Posibilidades modificables.** El espacio de transformaciones accesibles puede ampliarse, contraerse o reconfigurarse.
+4. **Distinción estructural y dinámica.** Las posibilidades accesibles, la alcanzabilidad y las trayectorias realizadas son distintas (véase [6.4](#64-posibilidad-no-es-acción-acción-no-es-resultado)).
+5. **Carácter contextual del valor.** Las partes interesadas, necesidades, objetivos, criterios y horizontes temporales importan (véase [6.2](#62-contexto-partes-interesadas-resultados-y-horizontes-temporales)).
+6. **Valor no garantizado.** Transformar un sistema o ampliar sus posibilidades no implica necesariamente construir más valor (véase [6.6](#66-por-qué-más-opciones-no-significan-necesariamente-más-valor)).
+7. **Dimensión distributiva.** Los beneficios, costes y demás consecuencias pueden distribuirse de forma diferente entre las partes interesadas (véase [6.7](#67-compromisos-entre-objetivos-distribución-del-valor-externalidades-y-efectos-no-intencionados)).
+8. **Fundamentación mediante evidencias.** Observar y valorar resultados no basta para establecer una contribución causal (véanse [6.5](#65-un-resultado-no-es-automáticamente-un-impacto-atribuible) y [6.8](#68-la-cuestión-abierta-de-investigación-que-conecta-accesibilidad-y-valor)).
+
+### Una lectura integrada del ejemplo conductor
+
+Consideremos de nuevo el sistema de inspección de una tubería: el activo físico, las personas, los instrumentos, los procedimientos y las relaciones que permiten obtener información sobre su estado. Las modalidades accesibles dependen de las condiciones del sistema.
+
+Supongamos que una modificación generativa incorpora la posibilidad de inspección remota, preservando las modalidades anteriores y satisfaciendo las condiciones necesarias. Esto cambia el espacio de posibilidades, pero no determina qué modalidad se utilizará ni qué trayectoria se realizará. La disponibilidad de comunicaciones, almacenamiento y capacidad de análisis puede condicionar los pasos posteriores; una interrupción de comunicaciones no implica necesariamente que la inspección sea imposible si existen alternativas adecuadas.
+
+Una trayectoria realizada puede producir imágenes, mediciones e información suficiente para identificar un posible defecto. Identificar un indicio no equivale a confirmar el defecto, e inspeccionar no equivale a reparar. La información puede tener valor por sí misma y también orientar decisiones posteriores.
+
+La evaluación podría considerar seguridad, calidad del conocimiento, continuidad del servicio y costes, atendiendo a las perspectivas de las partes interesadas. Para atribuir una mejora a la modificación generativa se necesitarían evidencias adecuadas que permitan distinguir su contribución de otras explicaciones. Estas consecuencias son hipotéticas, no resultados empíricos de TGCV.
+
+![Lectura integrada del ejemplo de inspección: posibilidades, trayectorias, información y evaluación contextual](../../../assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.es.svg)
+
+*Figura 6.32. Una lectura integrada de la inspección de la tubería.*
+
+### De comprender las transformaciones a construir valor
+
+Comprender un sistema implica considerar no solo su configuración actual y los resultados que obtiene, sino también las transformaciones que puede realizar y las condiciones que determinan sus posibilidades.
+
+Modificar esas posibilidades puede abrir nuevas vías para construir valor, restringir transformaciones perjudiciales o permitir formas diferentes de alcanzar los objetivos perseguidos. Sin embargo, la construcción de valor requiere considerar las necesidades y perspectivas de las partes interesadas, las consecuencias de las transformaciones y las evidencias que permiten fundamentar su valoración.
+
+Sobre estos fundamentos, la Parte II abordará cómo orientar las transformaciones de los sistemas hacia la construcción de valor.
+
+El capítulo 7 profundizará en la comprensión de la construcción de valor; el capítulo 8 introducirá VALUE, y los capítulos 9–17 desarrollarán el marco metodológico.
+
+![Transición desde los fundamentos de la Parte I a la comprensión de la construcción de valor y al desarrollo de VALUE](../../../assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg)
+
+*Figura 6.33. De comprender las transformaciones a construir valor.*
 
 ## Referencias
 
