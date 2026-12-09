@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 1.3  
+**Version:** 1.4  
 **Date:** 2026-11-26  
 **Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -140,7 +140,7 @@ Each chapter should be independently addressable in Learning while retaining a c
 
 6.1 What is meant by value, and for whom?  
 6.2 Context, stakeholders, outcomes and time horizons  
-6.3 Potential value, expected value and realised value  
+6.3 Potential value, anticipated value and realised value  
 6.4 Possibility is not action; action is not outcome  
 6.5 Outcome is not automatically attributable impact  
 6.6 Why more options do not necessarily mean more value  
