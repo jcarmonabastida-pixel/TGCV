@@ -1,7 +1,15 @@
 # Chapter 5 — Didactic Design
-**Version:** 0.43
-**Date:** 2026-12-07
-**Status:** OWNER-AUTHORISED PAIRED DRAFTING — EXTERNAL PASSAGE PROVENANCE TO BE CONFIRMED BEFORE AFFECTED CITATIONS
+**Version:** 0.44
+**Date:** 2026-12-09
+**Status:** APPROVED DIDACTIC DESIGN — IMPLEMENTED IN PAIRED MANUSCRIPTS; FINAL CHAPTER CLOSURE PENDING
+
+## Current implementation and verification status
+
+The approved design comprises nine sections, seven bilingual learning objectives, nine conceptual figures and one integrative exercise figure, with five exercise scenarios and seven activities. Implemented in ES v0.12 and EN v0.11. The source and asset verification record v0.8 records checks 1–7; technical SVG regression run 48196953333 passed. The exercise interpretation note concerning scenario D is retained in that verification record. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635 and bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86 record current coverage. Future web integration must support enlargement of figures at narrow widths. Final chapter closure and publication are distinct; publication is not authorised.
+
+## Historical design and approval record
+
+The following sections preserve the approved design and its chronological preparation decisions. Statements about proposed assets, pending drafting, source retrieval or approvals describe the stage at which they were recorded, not current operational blockers. Current status is governed by the implementation summary above and TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md. No didactic decision is reopened.
 
 ## 5.1 Possibilities, choices and actual transitions / Posibilidades, elecciones y transiciones efectivas
 
