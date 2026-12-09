@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -491,6 +491,64 @@ También puede ser conveniente sustituir una modalidad poco adecuada por otra qu
 Las nueve combinaciones son posibilidades conceptuales bajo condiciones apropiadas y criterios comparables. No todas tienen por qué ser posibles en un sistema concreto. Para valorar una modificación conviene preguntar qué alternativas aparecen o desaparecen, para quién son relevantes, qué consecuencias y costes pueden tener, y qué evidencias sostienen la valoración y una eventual atribución causal.
 
 El análisis de posibilidades complementa la evaluación de resultados, pero no la sustituye. Tampoco proporciona por sí mismo una medida universal de valor. En el siguiente apartado examinaremos cómo las consecuencias pueden favorecer unos objetivos o partes interesadas y perjudicar a otros.
+
+## 6.7 Compromisos entre objetivos, distribución del valor, externalidades y efectos no intencionados
+
+### Compromisos entre objetivos y criterios de valoración
+
+**Definición — [compromiso entre objetivos](../../../glossary/es/compromiso-entre-objetivos.md).** Relación entre objetivos o criterios de valoración por la cual, bajo determinadas condiciones y entre las alternativas consideradas, mejorar el grado de satisfacción de uno implica reducir el grado de satisfacción de otro.
+
+En la inspección de tuberías, aumentar la cobertura puede requerir más recursos. Sin embargo, la coexistencia de costes y beneficios no demuestra que exista un compromiso inevitable. Una nueva modalidad puede proporcionar mayor cobertura a menor coste que una alternativa anterior. Esta comparación se limita a esos dos criterios; no acredita una frontera de eficiencia ni que las configuraciones intermedias sean factibles.
+
+### Externalidades y consecuencias sobre terceros
+
+**Definición — [externalidad](../../../glossary/es/externalidad.md).** Efecto beneficioso o perjudicial que una actividad o decisión genera sobre terceros y que no queda plenamente incorporado en los costes, beneficios o mecanismos de compensación de quienes la originan.
+
+Una inspección que permita detectar antes una posible fuga podría reducir riesgos ambientales para terceros; también podría generar molestias durante su ejecución. Solo hablamos de externalidades en sentido económico si esos efectos no quedan plenamente incorporados o compensados por quienes los originan. No todo efecto indirecto ni todo efecto sobre una parte interesada es una externalidad.
+
+### Efectos no intencionados y no anticipados
+
+**Definición — [efecto no intencionado](../../../glossary/es/efecto-no-intencionado.md).** Consecuencia de una acción, decisión o transformación que no formaba parte de los resultados perseguidos por el actor o los actores considerados, con independencia de que hubiera sido anticipada o de cómo se valore.
+
+**Definición — [efecto no anticipado](../../../glossary/es/efecto-no-anticipado.md).** Consecuencia de una acción, decisión o transformación cuya posible aparición no había sido contemplada por el actor o los actores considerados en el momento de referencia del análisis.
+
+El operador puede perseguir una mayor cobertura y anticipar un consumo energético adicional sin perseguirlo. Un uso posterior de imágenes que no había contemplado sería un efecto no anticipado. Para el mismo actor, resultado y momento de referencia, un resultado perseguido necesariamente ha sido contemplado. Los efectos no intencionados pueden ser beneficiosos o perjudiciales; también pueden aparecer indirectamente o con retraso. Merton (1936) analiza los límites de la anticipación en la acción social deliberada.
+
+### Creación, apropiación y distribución del valor
+
+**Definición — [apropiacion de valor](../../../glossary/es/apropiacion-de-valor.md).** Obtención o retención por parte de un actor de beneficios derivados del valor generado mediante las actividades, relaciones o transformaciones de un sistema.
+
+**Definición — [distribucion del valor](../../../glossary/es/distribucion-del-valor.md).** Forma en que los beneficios, costes y demás consecuencias relevantes para la valoración de un sistema, sus actividades o sus transformaciones se distribuyen entre las partes interesadas, dentro de un contexto y horizonte temporal determinados.
+
+Contribuir a construir valor no garantiza apropiarse de una parte proporcional. Consideremos consecuencias monetarias ficticias, comparables y aditivas, respecto a una referencia común, sin doble contabilización:
+
+| Parte interesada | A | B |
+|---|---:|---:|
+| Operador | 40 | 100 |
+| Trabajadores | 30 | −20 |
+| Proveedores | 10 | 30 |
+| Usuarios | 20 | 10 |
+| Total | 100 | 120 |
+
+B mejora el agregado, pero empeora la situación de los trabajadores respecto a A. No se deduce que B sea preferible. La distribución comprende también riesgos y consecuencias no monetarias que no tienen por qué ser aditivas o transferibles.
+
+### Mejora agregada y mejora de Pareto
+
+**Definición — [mejora de Pareto](../../../glossary/es/mejora-de-Pareto.md).** Cambio entre dos situaciones por el cual al menos uno de los actores considerados mejora su situación y ninguno de los restantes empeora, conforme a las preferencias o criterios de bienestar pertinentes.
+
+Supongamos dos actores con valores iniciales (40,40). A=(60,60) y B=(90,30) tienen el mismo total de 120 frente a 80 inicial. A es una mejora de Pareto; B no lo es porque el segundo actor empeora. La región de no empeoramiento incluye todas las parejas con ambos valores al menos 40, pero el punto inicial no constituye una mejora estricta.
+
+Una transferencia hipotética de 10 unidades desde el primer actor en B al segundo produciría (80,40), una mejora de Pareto si las unidades fueran transferibles sin costes. La posibilidad aritmética no demuestra que la compensación sea accesible, acordada o efectivamente realizada.
+
+### Equidad en la construcción y distribución del valor
+
+**Definición — [equidad](../../../glossary/es/equidad.md).** Cualidad de un trato, procedimiento o distribución que se considera justo conforme a principios y criterios normativos explícitos, teniendo en cuenta las circunstancias relevantes de las partes interesadas.
+
+Si dos comunidades presentan necesidades de recursos de 30 y 70 unidades, repartir 100 unidades por igual (50,50) difiere de asignarlas proporcionalmente a las necesidades (30,70). La proporcionalidad es un criterio normativo posible, no una regla universal de justicia. Una mejora de Pareto tampoco garantiza equidad: puede mantener desigualdades previas. TGCV no prescribe un criterio normativo único.
+
+### Integración de la perspectiva sistémica del valor
+
+La evaluación requiere considerar conjuntamente objetivos y criterios, consecuencias, partes interesadas, entorno, horizontes temporales e incertidumbre. Estas dimensiones se relacionan y no constituyen una secuencia causal. Una transformación generativa puede modificar los compromisos existentes, pero su relevancia debe evaluarse con evidencia y criterios explícitos. No existe aquí una regla universal de monetización o agregación. El siguiente apartado examina el alcance de las evidencias de investigación de TGCV.
 
 ## Referencias
 
