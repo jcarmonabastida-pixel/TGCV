@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.13
+**Version:** 0.14
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4.1 APPROVED — STEP 2.4.2 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEPS 2.4.1–2.4.2 APPROVED — STEP 2.4.3 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -295,3 +295,72 @@ Approved scenario separation: §6.2 durations 10/6/4 hours illustrate comparison
 Continuity by section: 6.1 value and stakeholders; 6.2 context/criteria/reference; 6.3 potential/anticipated/realised value; 6.4 possibilities/trajectories/outcomes/evaluation; 6.5 observed change vs causal contribution; 6.6 structural modification and possible consequences; 6.7 trade-offs/distribution/third-party effects; 6.8 actual research evidence; 6.9 contributions/limits; 6.10 integration. Use shared visual vocabulary for physical asset, inspection, storage, platform, people, communications, information, intervention and evaluation. TG teal #176B78 for system/transformations/possibilities, CV brown #9C542F for evaluative dimension; dashed relations conditional or hypothetical according to explicit legend. Maintain prior illustration consistency, do not redesign closed chapters. Planning sketches do not add to 49 gross figure concepts.
 
 Disposition: continuity review approved and closed. No need identified to reopen prior chapters; no new transfer unit, definition, bibliography or interactive candidate. Next 2.4.2 inventory and classify all 49 approved figure concepts before redundancy/reuse analysis and final selection. No manuscript, Core, web implementation or publication changes authorised.
+
+## 2.4.2 — Graphic concept inventory and classification / Inventario y clasificación de conceptos gráficos
+
+Owner explicitly approved all 49 inventory entries, provisional identifiers, categories, priorities and eight integration families on 2026-12-09. Inventory is derived from approved section designs above, which retain full didactic functions, assumptions, numerical specifications and bilingual requirements. IDs are editorial, not final figure or asset IDs. C conceptual; E hypothetical example; Q quantitative; R research; S synthesis. A high, M medium. No low priority assigned at this stage. No concept removed.
+
+| ID | Concept | Category | Priority |
+|---|---|---|---|
+| CG06-01-01 | Value perspectives | C | M |
+| CG06-01-02 | Objects and criteria of evaluation | C | A |
+| CG06-01-03 | Pipe inspection stakeholders | E | A |
+| CG06-02-01 | Same possibilities different contexts | E | A |
+| CG06-02-02 | Evaluators beneficiaries affected parties | C | A |
+| CG06-02-03 | Duration comparison 10/6/4 hours | Q | A |
+| CG06-02-04 | Time horizons of costs and benefits | E | M |
+| CG06-02-05 | Six contextual evaluation dimensions | S | M |
+| CG06-03-01 | Information assumptions uncertainty | C | M |
+| CG06-03-02 | Three value perspectives | C | A |
+| CG06-03-03 | Economic example of three perspectives | Q | A |
+| CG06-03-04 | Value of option availability | E | A |
+| CG06-03-05 | Revised estimates and uncertainty | Q | M |
+| CG06-04-01 | Accessible possibilities and realised transformation | C | M |
+| CG06-04-02 | Possible and realised trajectories | C | M |
+| CG06-04-03 | Inspection information consequences | E | A |
+| CG06-04-04 | Structural dynamic evaluative integration | S | A |
+| CG06-05-01 | Before-after economic comparison | Q | A |
+| CG06-05-02 | Alternative explanations | C | A |
+| CG06-05-03 | Counterfactual comparison | Q | A |
+| CG06-05-04 | Interacting factors and mechanisms | C | M |
+| CG06-05-05 | Four analytical questions | S | M |
+| CG06-06-01 | Expansion contraction reconfiguration | C | M |
+| CG06-06-02 | Remote inspection and possible benefits | E | M |
+| CG06-06-03 | More possibilities same evaluated value | E | A |
+| CG06-06-04 | Incremental benefits and costs | Q | M |
+| CG06-06-05 | Restriction of dangerous operation | E | M |
+| CG06-06-06 | Structural change and value matrix | C | A |
+| CG06-07-01 | Cost versus inspection coverage | Q | A |
+| CG06-07-02 | Positive and negative externalities | E | M |
+| CG06-07-03 | Intention and anticipation matrix | C | A |
+| CG06-07-04 | Distribution across actors | Q | A |
+| CG06-07-05 | Aggregate and Pareto improvement | Q | A |
+| CG06-07-06 | Equality and equity in allocation | Q | M |
+| CG06-07-07 | Systemic evaluation dimensions | S | M |
+| CG06-08-01 | Structural dynamic evaluative perspectives | S | M |
+| CG06-08-02 | Computational reachability results | R | A |
+| CG06-08-03 | Possible causal relations accessibility-value | C | A |
+| CG06-08-04 | Four evidence categories | R | A |
+| CG06-08-05 | Synthetic causal experiment results | R | A |
+| CG06-08-06 | Scientific status and open questions | R | A |
+| CG06-09-01 | Complementary systems questions | C | M |
+| CG06-09-02 | Modification of existing alternatives | E | A |
+| CG06-09-03 | Orienting transformations towards value | C | A |
+| CG06-09-04 | Complementary knowledge and evidence | C | A |
+| CG06-09-05 | Transition to value construction | S | M |
+| CG06-10-01 | Six-chapter conceptual progression | S | A |
+| CG06-10-02 | Integrated pipe example | S | A |
+| CG06-10-03 | Part I to Part II transition | S | M |
+
+Approved integration families (section-concept suffixes refer to CG06 IDs):
+- Context and evaluation: 01-02, 02-05, 07-07; conceptual integration.
+- Possibilities and trajectories: 04-01, 04-02, 06-01; prior chapter reuse.
+- Structural/dynamic/evaluative perspectives: 04-04, 08-01, 08-03; principal figure and variants.
+- Economic comparisons: 03-03, 05-01, 05-03; graphical and numerical continuity.
+- Modification of possibilities: 06-02, 06-05, 09-02; shared representation.
+- Scientific evidence: 08-04, 08-06; integrate evidence and limits.
+- Pipe example: 01-03, 04-03, 10-02; shared visual vocabulary.
+- Transition between parts: 09-05, 10-01, 10-03; editorial consolidation.
+Families are candidates for analysis, not automatic merger decisions. Scientific controls: 08-02 verify denominator, counts, percentages and structural scope; 08-04 distinguish four evidence categories; 08-05 verify nine conditions and 1,800 assignments, uncertainty not absence of effect; 08-06 recheck current evidence matrix before editorial closure. Traceable primary references required; no invented experimental data. Prior section safeguards remain binding.
+
+Coverage 49/49, 10/10 sections, unique IDs, five categories, eight families. 29 high and 20 medium. Step 2.4.2 closed; next 2.4.3 compare redundancy, reuse and integration including existing chapter assets. Final selection pending 2.4.4. Three interactive candidates and 17 transfer units unchanged. No manuscript, Core, web implementation or publication changes authorised.
