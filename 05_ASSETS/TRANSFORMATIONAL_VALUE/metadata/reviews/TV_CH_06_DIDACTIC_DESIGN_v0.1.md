@@ -1,7 +1,7 @@
 # Chapter 6 — Didactic Design
-**Version:** 0.11
+**Version:** 0.12
 **Date:** 2026-12-09
-**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.9 DESIGN APPROVED — SECTION 6.10 NEXT
+**Status:** PURPOSE, OBJECTIVES, CONCEPTUAL PROGRESSION AND SECTIONS 6.1–6.10 DESIGN APPROVED — STEP 2.3 CLOSED — STEP 2.4 NEXT
 
 ## 2.1 Purpose and learning objectives
 
@@ -236,3 +236,46 @@ Approved contributions/limits table: candidate identification vs verified access
 Five approved illustration concepts: (1) complementary questions about configuration, functioning/outcomes, accessible transformations and generative modification; no exclusivity. (2) hypothetical pipe inspection initial visual, local instrumental and external alternatives, new remote inspection with prior alternatives preserved and enabling conditions satisfied. (3) needs/objectives/stakeholders/criteria orient expansion, contraction or reconfiguration toward value hypotheses requiring assessment, not VALUE procedure. (4) complementary domain knowledge, information/data, evaluation methods, empirical evidence, criteria/principles and stakeholder knowledge around TGCV analysis. (5) transition from Part I understanding transformations to Part II value construction, Chapter 7 before Chapter 8 introducing VALUE; no premature phases, procedures or artefacts. Prioritise 2–4; review redundancy with earlier chapters and §§6.4,6.6,6.10 in step 2.4. Keep contributions/limits as table. Final paired SVGs/captions/alt text/registration pending; 46 cumulative concepts, not final asset count. No new interactive candidate; three remain.
 
 Sources Core §§1–8, governed matrix v1.51, Chapters 1–5 and §§6.1–8, scoped source map v0.34 retrieved for this design. No new bibliography entries. Existing transfer TR06-01 criteria, 02 stakeholders, 06 causal hypotheses, 09 comparison/dominance/optimisation, 10 multicriteria, 15/16 distribution/equity, 17 methods/evidence cover deferrals; no new unit or register revision. Next §6.10. No Core, manuscript, web implementation or publication approval.
+
+## 2.3.10 — §6.10 Chapter synthesis and transition to Part II / Síntesis y transición a la Parte II
+
+Owner explicitly approved the design, eight synthesis principles, three illustration concepts and bilingual closing passage on 2026-12-09. OA6.8, completed through the application exercise in step 2.5.
+
+Approved internal sequence (ES / EN):
+1. Integración de los fundamentos conceptuales de TGCV / Integrating the conceptual foundations of TGCV.
+2. Principios para comprender la relación entre transformación y valor / Principles for understanding the relationship between transformation and value.
+3. Una lectura integrada del ejemplo conductor / An integrated reading of the guiding example.
+4. De comprender las transformaciones a construir valor / From understanding transformations to value construction.
+
+Eight approved didactic synthesis principles (not new Core axioms):
+1. Perspectiva sistémica / Systems perspective: understand transformations considering system, relations, conditions and boundaries.
+2. Accesibilidad condicionada / Conditional accessibility: accessible transformations depend on configuration and relevant conditions.
+3. Posibilidades modificables / Modifiable possibilities: accessible transformation space may expand, contract or reconfigure.
+4. Distinción estructural y dinámica / Structural and dynamic distinction: accessible possibilities, reachability and realised trajectories are distinct.
+5. Carácter contextual del valor / Contextual nature of value: stakeholders, needs, objectives, criteria and time horizons matter.
+6. Valor no garantizado / Non-guaranteed value: transformation or expansion does not necessarily produce more value.
+7. Dimensión distributiva / Distributional dimension: benefits, costs and other consequences may differ across stakeholders.
+8. Fundamentación mediante evidencias / Evidence-based grounding: observing and evaluating outcomes is insufficient to establish causal contribution.
+Link to earlier relevant sections; no new definitions. Integrate the six chapters, not a causal or intervention sequence. Pipe example: system, accessible inspection modalities, generative change enabling remote inspection, reachability and trajectories, images/measurements/information, possible safety/knowledge/service/cost value, evidence requirements. Inspection is not repair; information may itself be valuable and support subsequent decisions. Hypothetical consequences, not empirical findings.
+
+Approved bilingual Part I closing passage:
+
+ES: Comprender un sistema implica considerar no solo su configuración actual y los resultados que obtiene, sino también las transformaciones que puede realizar y las condiciones que determinan sus posibilidades.
+
+Modificar esas posibilidades puede abrir nuevas vías para construir valor, restringir transformaciones perjudiciales o permitir formas diferentes de alcanzar los objetivos perseguidos. Sin embargo, la construcción de valor requiere considerar las necesidades y perspectivas de las partes interesadas, las consecuencias de las transformaciones y las evidencias que permiten fundamentar su valoración.
+
+Sobre estos fundamentos, la Parte II abordará cómo orientar las transformaciones de los sistemas hacia la construcción de valor.
+
+EN: Understanding a system involves considering not only its current configuration and the outcomes it achieves, but also the transformations it can perform and the conditions that determine its possibilities.
+
+Modifying those possibilities may open new avenues for value construction, restrict harmful transformations or enable different ways of achieving intended objectives. However, value construction requires consideration of stakeholder needs and perspectives, the consequences of transformations and the evidence supporting their evaluation.
+
+Building on these foundations, Part II will address how system transformations can be guided towards value construction.
+
+Three approved illustration concepts: (1) six-chapter Part I learning progression, not causal/procedural sequence; possible reuse as Learning navigation map, no implementation authorization. (2) integrated hypothetical pipe inspection example, distinguish information from physical repair and possible value from evidence. (3) transition Part I to Part II: Chapter 7 understanding value construction, Chapter 8 introducing VALUE, Chapters 9–17 development; consolidate overlapping §6.9.6 concept into one final figure in §6.10, subject to step 2.4 integrated selection. Prioritise 1–2. 49 gross concepts, not final asset count. No fourth interactive candidate. Final paired SVGs/captions/alt text/registration pending.
+
+Sources: Chapters 1–6, Core, master architecture and detailed TOC (retrieved to verify transition), source map v0.34. No new bibliography or terminology. All 17 transfer units remain active; no new unit or register revision. Do not expose internal transfer inventory in public prose. No premature VALUE phases, procedures or artefacts.
+
+## Step 2.3 closure — 2026-12-09
+
+All ten section designs explicitly approved (6.1–6.10). Eight learning objectives, 49 gross illustration concepts (3+5+5+4+5+6+7+6+5+3), three complementary interactive resource candidates and 17 active transfer units. Step 2.3 CLOSED. Next step 2.4: integrate examples and select/consolidate illustrations across sections and prior chapters; assess scientific fidelity, redundancy, density, bilingual parity and accessibility. Then 2.5 application exercise, 2.6 synthesis/reflection and 2.7 integrated verification and explicit overall design approval before bilingual drafting. No Core, manuscript, web implementation or publication approval.
