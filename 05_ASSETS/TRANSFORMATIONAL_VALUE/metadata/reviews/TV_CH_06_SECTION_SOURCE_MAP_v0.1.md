@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.29
+**Version:** 0.30
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCKS A, B AND C CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK D CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK E CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK F CLOSED WITH SCOPED SOURCE COVERAGE; INTEGRATED REVIEW NEXT
 
@@ -191,3 +191,7 @@ Reviewed current detailed TOC v1.3, source readiness record and source map v0.27
 ## Integrated review — scientific consistency (2026-12-09)
 
 Fresh retrieval from main: Core blob cf3f88110928b1fc41191bdab2248c4eeded80ad; current pointer 116f889c3f10ad603a3e54350af3ac826d421b61; versioned v1.51 and CURRENT alias both a81b1486378f55b83731665808d87ea9aef7b465. All match recorded baseline. Core §§1–8: S minimum, derived accessibility, sign-neutral reconfiguration, downstream evaluative Value, no retrospective validation. Matrix C08 H; C09 bounded empirical causal support for subsequent trajectories; C10 bounded synthetic causal support for V_CONT only, empirical causal validation, predictive testing and broader replication outstanding. C09 does not imply C10. VSL paired evidence qualifies universal positive implication, not a causal estimand. Core §7 representation-level predictive primary pass must not be conflated with value prediction. Editorial §§6.4–6.9 preserve these boundaries; §6.8 must acknowledge bounded synthetic causal evidence rather than claim complete absence of evidence; public prose avoids internal experiment acronyms. Approved didactic value characterisation remains editorial, not Core definition. Control 2/6 PASS for documentary consistency; no new scientific execution or independent raw artifact verification. Next terminology and bilingual consistency. No Core or manuscript edits.
+
+## Integrated review — terminology and bilingual consistency (2026-12-09)
+
+Fresh remote retrieval of terminology, content and reference registries and all 32 ES/EN glossary files for TV-TERM-028–043. All 32 definitions match registered wording by text inclusion; all 32 content/pair IDs match; all 32 registered paths resolve; all 32 reference lists resolve to registered IDs. First batch hit tool-call ceiling after 16 verified entries; remaining 16 verified in separate call. Semantic reading of all 16 registered pairs finds no material bilingual scope divergence. Preserve anticipated value vs mathematical expected value; realised value vs causal attribution; contribution vs attribution vs identification; unintended vs unanticipated; externality vs generic third-party effect; capture vs distribution; Pareto improvement vs equity. No new Core primitives or duplicate definitions required. Approval provenance: 028–031 recorded as inferred from continuation, 032–043 explicit; top-level review_status pending and publication draft retained, not equivalent to publication approval. Block A English value characterisation remains provisional; propose explicit confirmation of ES/EN pair before final integrated closure. Control 3 structural checks PASS, editorial confirmation pending; no glossary wording changes. Next bibliographic metadata review after confirmation. No Core or manuscript edits.
