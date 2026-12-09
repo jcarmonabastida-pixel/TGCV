@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.4  
+**Version:** 2.5  
 **Date:** 2026-12-09  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -537,6 +537,20 @@ The choice between Starlight, another documentation framework, or a custom imple
 - maintenance and contributor workflow evaluation.
 
 This document does not authorise implementation or migration.
+
+### 9.1 Organisational and selective publication — DEC-PUB-ORG-001
+
+Scientific custody, bilingual editorial assets and public organisational distribution are distinct. The public website is a selected projection, not a second source of scientific truth or a full repository mirror. The preferred combination is selective publication and eventual organisational GitHub ownership; transfer, domain, hosting and permissions remain separately governed decisions. Full repository cloning is not the publication strategy.
+
+```mermaid
+flowchart TD
+  A["Scientific repository: originals and governance"] --> C["Controlled selective publication"]
+  B["Bilingual editorial assets: book, glossary, research sheets, figures"] --> C
+  C --> D["TGCV organisational domain and stable URLs"]
+  D --> E["Learning / Research / Experiment: shared ES/EN evidence sheets"]
+```
+
+One reusable research detail sheet per evidence identity and language, independent of chapters, shall distinguish editorial synthesis from original scientific records. Learning links resolve to the matching language and stable organisational destination; original sources retain revision-level traceability and may be exposed only through authorised public destinations. No obligatory dependency on a personal account or exposure of restricted material. Publication manifest records identity, language, source revision, integrity, rights, destination and link checks. Coordinate SP2 editorial preparation, SP3 evidence selection and F5 acceptance under the [Web Development Master Plan](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva). Existing chapter 6 sheets are provisional editorial assets, not a final catalogue or full translations. No deployment or repository transfer authorised.
 
 ## 10. Relationship with the TGCV website
 
