@@ -90,6 +90,8 @@ El modelo definitivo utiliza Linux en los cuatro jobs. Se ha comprobado el aisla
 | B.3 Ejecución controlada | GitHub Actions, escenarios B01–B12, previa autorización expresa del candidato, disparadores, límites y alcance. |
 | B.4 Evidencias y aceptación | Revisar resultados, preservar evidencias, consolidar maestros y solicitar aceptación formal. |
 
+Entregables previstos de B.1 (sujetos a ficha y autorización de implementación): E01 plantilla inactiva de cuatro jobs Linux; E02 lanzador confinado J02; E03 contrato de identidades y estados; E04 transferencia efectiva de objetos Git y manifiestos (Git bundle propuesto); E05 controles de concurrencia, deduplicación y parada; E06 pruebas B01–B12 y regresión S01–S14; E07 informe técnico, inventario de cambios y evidencias previas. Aplicar los requisitos de adaptación y diagrama de confinamiento del Plan Maestro.
+
 Aplicar arquitectura del Plan Maestro capítulo 9 y criterios B01–B12 de Acceptance Criteria A.2. Sin API, push del circuito ni cambios en main. Cada actuación técnica requiere autorización conforme a ficha; no reactivar macOS ni DIAG-003.
 
 ### PT0.7 — Consolidación y aceptación
