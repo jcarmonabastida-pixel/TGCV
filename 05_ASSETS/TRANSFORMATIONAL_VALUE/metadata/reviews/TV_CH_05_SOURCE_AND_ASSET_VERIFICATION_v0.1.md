@@ -1,6 +1,6 @@
 # Chapter 5 — Source and asset verification
 
-**Version:** 0.4
+**Version:** 0.5
 **Date:** 2026-12-08
 **Status:** Closure checks in progress
 **Branch:** strategy/transformational-value-learning
@@ -27,6 +27,20 @@ Reviewed paired manuscripts ES v0.12 blob baac194a7926dbc9fb4b9b23e11109abd7c155
 
 Both manuscript blobs from step 4 unchanged. Per language: 28 link occurrences, 23 distinct destinations (8 glossary files, 10 SVG files, 5 bibliography anchors). All 46 distinct language-specific destinations fetched and resolved, including explicit anchor IDs in ES back matter blob b174f6057cafd8de99be68a4268ac2d812c6154e and EN 4e3d28a186fb9be629d0b054e1a91c141fbf5ca2. Body citations and final reference lists each contain 017, 018, 019, 007, 016 exactly once per language; same set in both frontmatters and central bibliography blob 3baf8e2bd7fc130f677f519a96ebb10b40cb63fc. Central metadata matches authors, years, titles and publications. Content registry blob 2da376ab5e3fd5234591ead9c490d94b5edc1c53 has matching reference set but stale drafting status and planned glossary coverage; reconcile at step 8, not a broken link. Internal resolution does not establish external original passage retrieval (step 1) or SVG rendering (step 7). No manuscript changes.
 
-## 6–9. Remaining checks
+## 6. Independent exercise resolution — PASS with interpretive note
 
-Independent exercise resolution, twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
+Reviewed full paired exercise text from unchanged ES and EN blobs identified in step 4. Internal solution, not for manuscript publication.
+
+1. At hour 3 in A, remote transfer and local storage are accessible; neither selection nor realisation follows from availability. Execution evidence and resulting state/condition records are needed.
+2. Remote duration = 1+2+1+0.5+1 = 5.5 h; local = 1+2+0.5+2+1 = 6.5 h; faster local = 1+2+0.5+1+1 = 5.5 h. A/7: both complete, target reachable. B/7: local only, target reachable. C/6: neither completes, target unreachable within stipulated model/horizon. D/7 and D/6: faster local completes, target reachable; remote remains blocked. D wording does not establish whether original slower retrieval is removed or retained: if retained it also completes within 7 h, not 6 h. This does not change target reachability; accept either explicitly qualified interpretation.
+3. Branch after acquisition, convergence at analysis and equivalent stipulated diagnostic requirements; not identical complete states, resources or consequences. Persistent capability loss or retained knowledge can condition future accessibility under additional hypotheses. Restoring information alone does not restore all conditions.
+4. B loses remote transfer accessibility but retains target reachability. C loses target reachability within shorter horizon without necessarily losing immediate local storage accessibility. D restores reachability at 6 h via faster retrieval, not via restored communications.
+5. A to B loses remote transfer; B to D introduces compatible faster retrieval at the relevant post-storage state. Do not infer removal of slower retrieval or immediate accessibility at branching. Diagnostic information -> inspection choice -> new inspection -> updated diagnostic information closes stipulated feedback loop; adaptation alone does not establish improvement.
+6. In B intended remote route is not admissible after interruption; stipulated realised local route is admissible. E records only acquisition, retrieval, analysis; cannot establish complete states, missing operations, exact timing or earlier accessible alternatives without further evidence.
+7. Accessibility assessment needs contemporaneous communication, platform, image, resource and timing conditions. Anticipation also needs transition rules, future conditions and selection mechanisms; no justified probabilities supplied. Causal explanation needs evidence of decision mechanism and credible counterfactual/comparison, not mere observed ordering.
+
+All seven activities address their corresponding learning objectives; arithmetic and reachability outcomes consistent across languages. Interpretive note for D is not a blocking defect because the exercise permits explicit assumptions and the main outcome is invariant. Recommend accepting qualified answers rather than silently assuming the old retrieval disappears. No manuscript changes. Not a validated assessment or industrial procedure.
+
+## 7–9. Remaining checks
+
+Twenty SVG technical and visual checks, registry and master-document reconciliation, final closure. No publication authorised.
