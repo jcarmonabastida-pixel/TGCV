@@ -1,6 +1,6 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.1
+**Version:** 0.2
 **Date:** 2026-12-09
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.21, commit 076b36e1a8476a9d2897b65b99f4398586fc5c13
@@ -37,3 +37,7 @@ Reference numbers denote TV-REF IDs; candidate sources and specific method claim
 ## Maintenance and closure rule
 
 At each Chapter 6 source, drafting or review step, capture new deferrals and update origin, scope, source, destination and disposition. Before Chapter 6 closure, reconcile all blocks A–F, both manuscript versions and the source map. Before Part II drafting, reconcile against current TOC and VALUE authoritative sources, resolve overlap with Part III (especially Chapter 18), and assign each item a primary location or explicitly justified alternative. Track planned, drafted, reviewed and verified status; no silent deletion. No universal aggregation, causal prediction, monetisation requirement or validated method is implied. Preserve Chapter 6 conceptual explanations and glossary links; transfer only operational depth or deliberately excluded content.
+
+## TR06-14 — Scope refinement (2026-12-09)
+
+Explicit deferral (E) of operational economic model depth: disposición a pagar / willingness to pay; coste de oportunidad / opportunity cost; excedente económico y su reparto / economic surplus and allocation; valor añadido marginal / added value; negociación y supuestos de apropiación / bargaining and capture assumptions; fundamentos de teoría de juegos cooperativos / cooperative game theory foundations. Primary proposed destination §7.6, application links §14.3; advanced formalism may be supplementary, subject to Part II review. Source: Brandenburger and Stuart (1996), DOI 10.1111/j.1430-9134.1996.00005.x, source map v0.23. Keep broader conceptual distinctions in Chapter 6; do not generalise fixed monetary surplus to all value dimensions. Status open; no new inventory ID because this elaborates TR06-14.
