@@ -44,7 +44,7 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | Diseño aprobado; 4B.3a pendiente de autorización |
+| 4B | PT0-TRANS-04B: ciclo autónomo acreditado | 4B.3a cerrado y aceptado; 4B.3b.2 autorizado; implementación pendiente |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
 PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Codex ejecuta controles técnicos y corrige; Actions ejecuta únicamente navegador cuando aplique. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
@@ -57,9 +57,29 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 
 ### PT0-TRANS-04B — Automatización del ciclo de validación, diagnóstico y corrección
 
-#### PT0-TRANS-04B.3a — Simulación implementada y verificada
+#### PT0-TRANS-04B.3b — Especificación aprobada (2026-12-09), autorización operativa pendiente
 
-Resultado 4B.3a. S01–S14 PASS, además de guardas de autorización, ruta, contenido, presupuesto y seguridad. Cierre del paquete sujeto a revisión de dirección. 4B.3b requiere autorización separada.
+Base candidata 0a5995e33539dbcd516e4f834dd5a7ade958e713; entorno de ingeniería Codex Cloud TGCV Web. Reutilizar módulos Python de 4B.3a. Objetivo: acreditar infraestructura real entre jobs con agente y validación sintéticos, cero API; no acreditar ciclo funcional real P01 hasta 4B.4.
+
+Arquitectura: coordinador acotado TGCV Web Feedback; job Ubuntu 24.04 de validación lectura; job macos-15-intel candidato de corrección simulada sin credenciales Git de escritura; job Ubuntu de control e integración determinista; job Ubuntu de revalidación del nuevo SHA. PASS remite a revisión humana, incumplimiento detiene. C01 coordinador YAML; C02 adaptador de estado; C03 manifiesto de evidencias; C04 entorno macOS y aislamiento; C05 transferencia de parches; C06 integrador Git; C07 concurrencia/deduplicación; C08 registro. Sin servidores ni bases de datos adicionales.
+
+Separar permisos por job, checkout sin credenciales persistentes, acciones fijadas por SHA, código de control de referencia confiable separado del candidato. Validación y agente sin escritura Git; integración sin API ni agente, escritura solo a rama aislada autorizada, con comprobación de referencia y actualización Git no forzada condicionada al SHA esperado. contents:write no restringe por sí solo a una rama; evaluar protección efectiva y detener si no puede garantizarse el alcance. macOS remoto no implica aislamiento: comprobar confinamiento, acceso a archivos y credenciales, capacidad de elevación y red del proceso simulado; no extrapolar al agente real sin verificar su configuración efectiva.
+
+Estado entre jobs mediante outputs y artefactos inmutables identificados por paquete, run, intento, iteración, SHA y digest; verificar procedencia con metadatos de Actions obtenidos por canal confiable, esquema, tamaño, rutas y digest antes de consumir; digest solo no acredita autenticidad. No ejecutar contenido de informes ni parches como código en job privilegiado. Rechazar enlaces simbólicos, rutas ambiguas, cambios de modo, archivos protegidos y discrepancias de identidad. Concurrencia por paquete sin cancelar ejecución vigente; comprobar duplicados y SHA remoto antes de integrar; no force push. Preservar workflow manual y sandbox acreditado.
+
+Pruebas aprobadas B01 transferencia de estado entre runners; B02 identidad/digest incorrectos rechazados; B03 artefacto ausente o de otro run rechazado; B04 aislamiento macOS y ausencia de credenciales de escritura; B05 intento de acceso fuera de perímetro rechazado; B06 parche fuera de alcance/protegido rechazado; B07 integración Git sintética válida en rama aislada; B08 SHA concurrente rechazado; B09 duplicado sin segunda integración; B10 límites y parada segura; B11 PASS inicial sin agente; B12 regresión S01–S14 y preservación de workflow/suites. Evidencia por escenario, logs y referencias Git; distinguir controles simulados de efectivos. Si no es posible demostrar aislamiento o escritura restringida, no declarar acreditación.
+
+Secuencia aprobada: diseño y revisión; implementación Cloud con workflows inactivos y pruebas locales; revisión independiente; autorización separada de activación y ejecución real sin API; revisión de evidencias y aceptación. No main, publicación, credenciales API, agente real, relajación de seguridad ni 4B.4. Cualquier cambio de workflow en main requiere autorización separada; evaluar disparadores preexistentes antes de push. Límites concretos y rama de ejecución se fijarán en ficha de autorización, no se presuponen.
+
+##### 4B.3b.2 — Ficha operativa autorizada (2026-12-09)
+
+C01–C08 implementados en alcance local o preparados como controles de runner. B01–B03 y B05–B12 con controles locales PASS. B04 pasó sintaxis y rechazo de un entorno ajeno a macOS; el confinamiento real sigue pendiente. B01, B03, B05, B07–B09 y B11 requieren evidencia adicional entre runners para acreditarse operativamente. Resultado apto para revisión independiente 4B.3b.3.
+
+Entorno Codex Cloud TGCV Web, repositorio jcarmonabastida-pixel/TGCV, continuar web/pt0-feedback-poc desde 0a5995e33539dbcd516e4f834dd5a7ade958e713, sin reescribir historial. Fuentes normativas strategy/tgcv-web-master. Implementar C01–C08, reutilizando 4B.3a; código y pruebas bajo web/feedback-poc y plantillas YAML inactivas fuera de .github/workflows. Preparar B01–B12 y ejecutar controles locales posibles, regresión S01–S14, sintaxis y revisión de seguridad. Distinguir resultados locales de B01–B12 que requieren runners reales; no declarar acreditación anticipada. Diseñar y documentar mecanismo de aislamiento macOS, permisos efectivos, custodia, identidad, deduplicación y actualización Git condicionada; comprobar fuentes/versiones de acciones y registrar limitaciones. Revisar disparadores antes de push; detener si alcance no garantizado. Preservar workflow manual, sandbox, suites, Home y lockfile. Cero API, sin credenciales nuevas, sin ejecución Actions ni aprovisionamiento real macOS, sin activar workflows, sin main ni publicación. Entregar código, pruebas reproducibles, resultados, riesgos, instrucciones de activación posterior, commits y relectura remota. Autorización solicitada: implementación y pruebas locales Cloud, commit/push restringido, consolidación documental y revisión; 4B.3b.4 requiere autorización separada.
+
+#### PT0-TRANS-04B.3a — Especificación implementada y aceptada por dirección (2026-12-09)
+
+**2026-12-09 · Aceptación formal PT0-TRANS-04B.3a.** Dirección acepta el cierre en alcance de simulación determinista, candidato 0a5995e33539dbcd516e4f834dd5a7ade958e713, revisión independiente registrada en 3a92cf0bea889f8408e631ec371a237641890bb9. S01–S14 PASS reportados por Codex, código revisado independientemente, sin reejecución independiente. No acredita agente real, autenticidad de artefactos, persistencia entre jobs, concurrencia distribuida ni integración Git efectiva. Siguiente 4B.3b: especificar aislamiento, permisos y controles entre jobs; requiere autorización separada. No API, Actions, main, publicación ni F1.
 
 Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato acreditado 8314cbf205619f75f4a2222a5835eefdd1cbdcff; fuentes normativas vigentes en strategy/tgcv-web-master. No fusionar indiscriminadamente ramas. Consumo API 0 USD, ninguna credencial nueva.
 
@@ -90,7 +110,7 @@ Ingeniería en Codex Cloud; rama propuesta web/pt0-feedback-poc desde candidato 
 
 **Criterios de cierre:** contrato implementado y validado; coordinador acotado y determinista; S01–S14 PASS; separación de responsabilidades; workflow acreditado preservado; controles técnicos y sintaxis PASS; cero consumo API; código y documentación persistidos y relectura remota verificada. La simulación no acredita agente real ni ciclo real.
 
-**Paquete de autorización propuesto:** creación de rama aislada, implementación y pruebas deterministas en Codex Cloud, revisión técnica y seguridad, commit/push restringido y verificación remota, consolidación de maestros afectados. Autorización operativa registrada para 4B.3a. La aprobación documental por sí sola no autoriza ejecuciones posteriores.
+**Paquete de autorización propuesto:** creación de rama aislada, implementación y pruebas deterministas en Codex Cloud, revisión técnica y seguridad, commit/push restringido y verificación remota, consolidación de maestros afectados. Pendiente autorización expresa; la aprobación documental no autoriza ejecución.
 
 
 Actividad transversal SP1–SP4 entre pasos 4 y 5. Dependencia: paso 4 acreditado y workflow manual disponible en main tras integración selectiva autorizada. Objetivo y alcance: Plan Maestro §7.7, ciclo autónomo, sin ampliar PT0-TRANS-03. Entregables: 4B.1 evaluación y 4B.2 diseño aprobados; 4B.3a coordinador y simulación sin API; 4B.3b aislamiento/permisos; 4B.4 ciclo real; 4B.5 parada y seguridad P02–P08; 4B.6 consolidación y aceptación. Contrato y límites en Plan Maestro §7.7. No activar automatización, credenciales ni modificar main sin autorización específica. No cerrar PT0 antes de acreditar 4B.

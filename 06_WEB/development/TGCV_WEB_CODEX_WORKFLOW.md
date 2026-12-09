@@ -43,7 +43,7 @@ El ejecutor auxiliar de navegador está acreditado; hasta acreditar 4B, realimen
 Los procedimientos CLI, perfiles TOML y localhost descritos posteriormente son exclusivamente referencias históricas o de recuperación excepcional. El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación. Las referencias completas de AGENTS se mantienen sincronizadas con los archivos activos mediante la sección normativa cloud-first.
 
 
-Reproducir 4B.3a desde la raíz con `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s web/feedback-poc -v`. El ensayo usa reloj inyectado y validación y agente simulados. Las decisiones solo usan el contrato autorizado y campos estructurados del informe. La ejecución local no despacha workflows ni emplea credenciales.
+Para repetir 4B.3b.2 en Cloud, ejecutar `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s web/feedback-poc -v` desde la raíz. La plantilla queda en `web/feedback-poc/templates/feedback.yml`. Tras revisión 4B.3b.3 y autorización específica para 4B.3b.4, fijar SHA de control y candidato, política de rama y evidencia, confirmar el mecanismo admitido para activar el workflow e inspeccionar los disparadores preexistentes antes de cualquier envío. `workflow_dispatch` puede requerir registro desde la rama predeterminada. Si el mecanismo exige tocar main, pedir autorización separada o acordar un repositorio aislado. Acreditar primero la ejecución sintética con lectura, confinamiento y custodia. La ampliación de permisos queda sujeta a decisión y pruebas específicas.
 
 ## 2. Instrucciones y fuentes
 
