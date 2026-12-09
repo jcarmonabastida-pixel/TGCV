@@ -11,7 +11,7 @@
 | PT0-TRANS-04 | Cerrado y aceptado en alcance de tres navegadores: C03.4 y C03.5. |
 | PT0-TRANS-04B | 4B.3a y revisión local 4B.3b aceptadas históricamente; etapa A Linux acreditada sintéticamente, H.4 pendiente. |
 | PT0-TRANS-05 | Pendiente: aceptación PT0 y preparación F1. |
-| CDI · consolidación integral actual | Catorce maestros recuperados y reconciliados en [5fe7317](https://github.com/jcarmonabastida-pixel/TGCV/commit/5fe7317228bef17e2924eaa62ff801dc57a6720b). A01.6d: 132 referencias internas examinadas, cero anclajes defectuosos entre maestros, 14 SVG disponibles y referenciados, 14 originales archivados coincidentes con manifiesto. Pendientes: referencias externas, contraste de controles V, revisión visual y auditoría transversal. No confundir con CD1 histórico ni cierre PT0. |
+| CDI · consolidación integral actual | Catorce maestros recuperados y reconciliados en [5fe7317](https://github.com/jcarmonabastida-pixel/TGCV/commit/5fe7317228bef17e2924eaa62ff801dc57a6720b). A01.6d: 132 referencias internas examinadas, cero anclajes defectuosos entre maestros, 14 SVG disponibles y referenciados, 14 originales archivados coincidentes con manifiesto. A01.6e: 21 referencias externas únicas recuperadas (6 Astro, 15 GitHub), incluidas las añadidas durante A01.6d; R04 confirma diez comprobaciones V y ocho D. Plan Maestro y Acceptance Criteria precisados en c12eac8 y fe7dbf6. A01 cerrado en alcance de integridad y reconciliación; revisión visual, cobertura, coherencia, operatividad, continuidad independiente y aceptación pendientes. No confundir con CD1 histórico ni cierre PT0. |
 
 ### 1.1 Estado de realimentación
 
@@ -45,7 +45,7 @@ flowchart TD
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. La siguiente actuación de consolidación es resolver el contraste de controles V y referencias externas, cerrar A01 y continuar con revisión visual y cobertura/coherencia de los catorce documentos, antes de solicitar aceptación integral. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. La siguiente actuación de consolidación es A02, revisión visual de los catorce SVG y su integración; después A03 cobertura, A04 coherencia, A05 operatividad, A06 continuidad independiente y A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ## 3. Consolidación y mantenimiento
 
@@ -55,7 +55,7 @@ En cada avance registrar paquete, base y candidato SHA, autorización y consumo,
 
 ## 4. Registro cronológico íntegro anterior
 
-Archivo histórico de los catorce maestros: [manifiesto](archive/2026-12-09/GIT_BLOB_MANIFEST.tsv). Recuperación de 30 activos originales en `d4b9f4cd5a2cc87b1af40425a849e93ccc42ada7`; reconciliación de doce maestros en `5fe7317228bef17e2924eaa62ff801dc57a6720b`. Ambas escrituras verificadas, cero ejecuciones Actions. Divergencia respecto de `6fc67f3972054af1d1fe07941a1214e2cea2172f` resuelta selectivamente en contenido, sin fusión ni reescritura del historial; cierre de auditoría pendiente.
+Archivo histórico de los catorce maestros: [manifiesto](archive/2026-12-09/GIT_BLOB_MANIFEST.tsv). Recuperación de 30 activos originales en `d4b9f4cd5a2cc87b1af40425a849e93ccc42ada7`; reconciliación de doce maestros en `5fe7317228bef17e2924eaa62ff801dc57a6720b`. Ambas escrituras verificadas, cero ejecuciones Actions. Divergencia respecto de `6fc67f3972054af1d1fe07941a1214e2cea2172f` resuelta selectivamente en contenido, sin fusión ni reescritura del historial; A01 cerrado tras comprobar referencias externas y precisar los controles R04; auditoría integral y aceptación pendientes.
 
 El registro completo anterior se conserva **sin modificaciones** en [la versión Git fijada e00a536](https://github.com/jcarmonabastida-pixel/TGCV/blob/e00a5363dc39d5438f393b77a99132c7ee609dc9/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md), blob `854f66389f2c9d5f0862dd8c952bc194d927c678`. Incluye los antecedentes PT0, CD1, autorizaciones, incidentes, pruebas, hashes, runs, decisiones y cierres. Esta referencia permanente evita duplicar casi 380.000 caracteres en el documento operativo. Las instrucciones y próximos pasos de aquel registro son históricos cuando contradicen el punto de continuidad actual. Las autorizaciones consumidas no se renuevan. Para nuevas entradas cronológicas, añadirlas en este apartado con fecha y referencia, actualizando simultáneamente el punto de continuidad.
 
