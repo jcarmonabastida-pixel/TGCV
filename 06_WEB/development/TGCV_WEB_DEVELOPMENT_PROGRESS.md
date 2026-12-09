@@ -1451,3 +1451,5 @@ Siguiente: formalizar contrato técnico y protocolo PoC; autorización de implem
 **2026-12-09 · Especificación propuesta 4B.3b.** Arquitectura entre jobs, C01–C08, permisos, custodia, integración Git y pruebas B01–B12 en Plan Maestro §7.7 y Work Packages. Pendiente aprobación de diseño y autorización operativa separada; sin implementación ni ejecución.
 
 **2026-12-09 · Aprobación documental 4B.3b.** Dirección solicita persistir la especificación y continuar. Se adopta el diseño C01–C08, B01–B12 y secuencia 4B.3b.1–.5 de Plan Maestro §7.7 y Work Packages (2a6df5749e40276b41d58e98f804dd5dfdc5ee39 y 699aac8ac092577c4a2497811b86b7554a319604). Siguiente: preparar ficha de implementación Cloud, sin API ni Actions, con autorización operativa separada. No acredita aislamiento ni integración efectiva.
+
+**2026-12-09 · Ficha 4B.3b.2 preparada.** Continuar web/pt0-feedback-poc desde 0a5995e33539dbcd516e4f834dd5a7ade958e713; implementación C01–C08 y pruebas locales, plantillas inactivas, cero API y Actions. Ficha en Plan Maestro y Work Packages; autorización pendiente.
