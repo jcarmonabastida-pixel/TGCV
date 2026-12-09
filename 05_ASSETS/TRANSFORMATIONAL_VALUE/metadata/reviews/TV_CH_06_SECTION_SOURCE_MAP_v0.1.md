@@ -1,7 +1,7 @@
 # Chapter 6 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-06-SOURCE-MAP-001
-**Version:** 0.4
+**Version:** 0.5
 **Date:** 2026-12-09
 **Status:** SOURCE PREPARATION — BLOCK A CLOSED WITH SCOPED SOURCE COVERAGE; BLOCK B NEXT
 
@@ -45,3 +45,17 @@ Independent retrieval: Sen publisher-indexed original introduction at https://ac
 ## Remaining preparation
 
 B stakeholder perspectives; C potential/expected/realised value; D evaluation and attribution; E trade-offs/externalities/unintended effects; F distribution. Map all ten sections against detailed TOC and terminology registry. Preserve Chapter 5 approved bodies. No manuscript drafting or publication authorised at this gate.
+
+## Block B — Stakeholder identification (2026-12-09)
+
+Original indexed Mitchell, Agle & Wood (1997), DOI https://doi.org/10.5465/amr.1997.9711022105, publisher abstract and original article table 3 p.869 and dependent stakeholders p.877 (https://fenix.iseg.ulisboa.pt/downloadFile/1688983004261128/Mitchell%20et%20al.%201997%20%28AMR%29%20Toward%20a%20theory%20of%20stakeholder%20identification%20and%20salience%20Defining%20the%20principle%20of%20who%20and%20what%20really%20counts.pdf). Freeman 1984 p.46 definition verified indirectly via table 3; original book not retrieved. Distinguish managerial salience from magnitude of effects; no mandatory salience ranking in TGCV.
+
+ISO 26000:2010 published edition §2.20–2.21 indexed at https://standards.iteh.ai/catalog/standards/iso/3b961c39-fd40-41bd-bd95-dda0b44308a9/iso-26000-2010 and §5.3.2 printed p.17 at https://share.ansi.org/Shared%20Documents/News%20and%20Publications/Links%20Within%20Stories/ISO%2026000%20Guidance.pdf. Supports competing interests, affected and unrepresented groups, future generations. Scoped organisational social responsibility guidance, not universal ontology. Indexed passages only, no full-text reading claimed.
+
+Terminology registry searched for stakeholder/interesada/beneficiar/criterio de valor; no matching lines. Proposed bilingual glossary definition pending owner approval:
+
+ES: Persona, grupo u organización que tiene intereses relacionados con un sistema, puede influir en su funcionamiento o transformación, o puede verse afectada por sus características, decisiones, actividades, resultados o efectos.
+
+EN: An individual, group or organisation that has interests related to a system, can influence its operation or transformation, or may be affected by its characteristics, decisions, activities, outcomes or effects.
+
+Editorial adaptation, not canonical Core definition. Distinguish evaluator, beneficiary, affected party, criterion and time horizon. Candidate references Mitchell et al. and ISO 26000 pending registry inclusion; Freeman original pending or cite indirectly. No glossary or manuscript edits yet.
