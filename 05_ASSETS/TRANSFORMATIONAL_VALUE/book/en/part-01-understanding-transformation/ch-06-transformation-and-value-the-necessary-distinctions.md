@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-09
 updated: 2026-12-09
 authors: []
@@ -24,6 +24,9 @@ references:
   - TV-REF-023
   - TV-REF-024
   - TV-REF-025
+  - TV-REF-026
+  - TV-REF-027
+  - TV-REF-028
 source_assets:
   - 01_CORE/architecture/TGCV_CORE_v_current.md
   - 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_CH_06_DIDACTIC_DESIGN_v0.1.md
@@ -110,6 +113,83 @@ Recognising that a possibility might be valuable is not equivalent to demonstrat
 
 The next section examines how context, stakeholders, criteria, comparison references and time horizons shape that evaluation.
 
+## 6.2 Context, stakeholders, outcomes and time horizons
+
+### The context of evaluation
+
+The availability of a transformation does not by itself determine its significance for a system or those who interact with it. Evaluating that possibility requires considering the circumstances in which it might be used and the needs it could address.
+
+Suppose two facilities have the same accessible inspection modalities: direct visual, local instrumental and remote inspection. Physical access to the pipe is easy in one facility and difficult in the other, although all three modalities remain accessible under the stipulated conditions. Remote inspection might be more significant in the second facility if it reduces effort or workers' exposure. We are not assuming a change in the accessible transformation set, but examining how its evaluation changes.
+
+This distinction matters: a change in context can change evaluation without changing possibilities. If accessibility conditions also change, both changes need to be examined separately.
+
+### Stakeholders and evaluation perspectives
+
+[Stakeholders](../../../glossary/en/stakeholder.md) do not necessarily play the same role. Those evaluating a transformation may differ from those receiving its benefits or experiencing its consequences.
+
+- Evaluators formulate or apply evaluation criteria.
+- Beneficiaries experience consequences considered favourable.
+- Affected parties experience favourable, adverse or mixed consequences.
+
+In the broad sense, beneficiaries are a subset of affected parties. An evaluator may belong to either group or may not directly experience the consequences. For example, a maintenance manager may evaluate an inspection modality, workers may benefit from reduced exposure, and users may be affected by changes in supply continuity.
+
+A stakeholder's influence over decisions is not equivalent to the magnitude of the consequences they experience. Research on stakeholder salience to organisational management ([Mitchell, Agle and Wood, 1997](#ref-mitchell)) and social responsibility guidance ([ISO, 2010](#ref-iso-26000)) help explain the need to consider different perspectives within their respective domains.
+
+### Objects of evaluation, outcomes and criteria
+
+To avoid ambiguity, distinguish what is evaluated from the criteria used and the information that enables those criteria to be applied.
+
+| Element | Pipe inspection example |
+|---|---|
+| Object of evaluation | Current equipment reliability or availability of remote inspection. |
+| Outcome | Diagnostic information obtained through inspection. |
+| Subsequent effect | Possible reduction in interruptions following maintenance intervention. |
+| Criterion | Safety, reliability or cost. |
+| Indicator | Hours of hazardous exposure, hours of interruption or annual cost. |
+
+An outcome can itself become an object of evaluation: reliable diagnostic information may matter before any repair is performed. An indicator provides information about an aspect of a criterion; it is not necessarily equivalent to the entire criterion or to overall value.
+
+Criteria should reflect relevant needs and objectives. Lower costs may be favourable economically while safety deteriorates. Complementary evaluation criteria and their contextual application are discussed in the intervention evaluation domain by [OECD (2021)](#ref-oecd).
+
+### The reference situation
+
+Claiming that a transformation improves an outcome requires specifying the situation against which it is compared. Consider three hypothetical inspection durations satisfying the same diagnostic requirements:
+
+| Situation | Duration |
+|---|---:|
+| Current modality | 10 h |
+| Alternative A | 6 h |
+| Alternative B | 4 h |
+
+Alternative A takes four hours less than the current modality but two hours more than B. A's duration does not change; the comparison reference does. If the criterion is minimising duration, A compares favourably with the current modality and unfavourably with B.
+
+This comparison does not demonstrate that A is preferable overall to the current modality, or that B is necessarily the best alternative. Nor does it establish a causal contribution to an observed outcome. Other conditions and evidence are required, as discussed in 6.5.
+
+### Time horizons and the evolution of value
+
+Equipment acquisition and training may require resources before an inspection modality comes into use. Potential operational benefits may emerge later, while assessing a possible reduction in failures may require a longer horizon.
+
+An evaluation restricted to the acquisition period may therefore differ from one considering several years of operation. Extending the horizon does not guarantee a more favourable evaluation: maintenance costs, obsolescence or new needs may emerge.
+
+Intertemporal evaluation requires explicit horizons, assumptions and treatment of costs and benefits occurring at different times. The [Green Book (HM Treasury, 2026)](#ref-green-book) develops appraisal methods in the UK public sector. Their application and other appraisal techniques will be addressed in Part II; here the purpose is to understand why time matters.
+
+### Integrating the dimensions of evaluation
+
+The following six questions help clarify a value assertion:
+
+| Dimension | Question |
+|---|---|
+| Object | Which characteristic, possibility, outcome or effect is evaluated? |
+| Perspective | For whom, and in relation to which needs and objectives? |
+| Context | Under what circumstances is the evaluation made? |
+| Criteria | Which aspects enable consequences to be assessed? |
+| Reference | Against which situation or alternative is comparison made? |
+| Horizon | Over what period are consequences considered? |
+
+Evidence supports the answers and helps recognise uncertainty. These questions are neither a mandatory sequence nor a formal evaluation model. They may be revisited together as new information emerges.
+
+Once these dimensions are specified, we can distinguish the value a possibility might offer, the value we anticipate obtaining and the value evaluated from outcomes that have actually occurred.
+
 ## References
 
 <a id="ref-iso-56000"></a>
@@ -126,3 +206,12 @@ The next section examines how context, stakeholders, criteria, comparison refere
 
 <a id="ref-hanemann"></a>
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](https://escholarship.org/uc/item/81w7290x). Giannini Foundation Working Paper 295.
+
+<a id="ref-mitchell"></a>
+- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](https://doi.org/10.5465/amr.1997.9711022105). Academy of Management Review, 22(4), 853–886.
+
+<a id="ref-iso-26000"></a>
+- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](https://www.iso.org/standard/42546.html).
+
+<a id="ref-green-book"></a>
+- HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).
