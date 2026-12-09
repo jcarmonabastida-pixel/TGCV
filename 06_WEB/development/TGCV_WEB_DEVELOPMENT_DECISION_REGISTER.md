@@ -26,6 +26,10 @@
 
 Dirección aprueba expresamente A07 y el cierre de CDI de los 14 maestros, sobre la referencia `0bffbe2c0abb44fc9140fb4865df06420a4d4d70`. A06 independiente APTO CON SALVEDADES, ajuste de continuidad incorporado y verificado. Aceptación documental proporcionada, no cierre integral PT0.7 ni acreditación técnica adicional. H.4 siguiente, con autorización propia; B, C y F1 no autorizadas por esta decisión.
 
+### DEC-PUB-ORG-001 — Publicación selectiva organizativa (2026-12-09)
+
+Dirección solicita persistir arquitectura, alternativas y solución propuesta. Se incorpora al Plan Maestro §2.1 la separación entre custodia científica, activos editoriales y distribución organizativa; publicación selectiva y fichas reutilizables ES/EN. Transferencia a organización GitHub recomendada, no ejecutada ni autorizada; dominio, alojamiento y permisos pendientes. No autoriza implementación ni publicación.
+
 ## 2. Arquitectura y evolución de las decisiones
 
 ```mermaid
