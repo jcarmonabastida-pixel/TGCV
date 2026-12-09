@@ -837,3 +837,30 @@ terms:
     related_terms: [TV-TERM-021, TV-TERM-025, TV-TERM-026]
     status: draft
     notes: "Author-approved bilingual analytical definition; no new Core primitive; publication pending."
+
+  - term_id: TV-TERM-028
+    concept: stakeholder
+    preferred:
+      es: "parte interesada"
+      en: "stakeholder"
+    definition:
+      es: "Persona, grupo u organización que tiene intereses relacionados con un sistema, puede influir en su funcionamiento o transformación, o puede verse afectada por sus características, decisiones, actividades, resultados o efectos."
+      en: "An individual, group or organisation that has interests related to a system, can influence its operation or transformation, or may be affected by its characteristics, decisions, activities, outcomes or effects."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: pending
+    avoid_or_distinctions:
+      es:
+        - "La influencia no equivale a la magnitud de los efectos recibidos."
+      en:
+        - "Influence is not equivalent to the magnitude of effects experienced."
+    first_use_guidance:
+      es: "Introducir en el capítulo 6, §6.1, y enlazar el glosario."
+      en: "Introduce in Chapter 6, §6.1, and link the glossary."
+    source_and_review:
+      source: "Chapter 6 block B; TV-REF-026 and TV-REF-027"
+      review_status: author_approved
+    related_terms: []
+    status: draft
+    notes: "Editorial bilingual adaptation; approval inferred from continuation on 2026-12-09; not a Core definition. Publication pending."
