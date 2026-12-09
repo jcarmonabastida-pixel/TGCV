@@ -75,7 +75,7 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 | Hito | Alcance | Estado y condición de avance |
 |---|---|---|
 | 4B.3a | Simulación S01–S14 | Aceptada; preservar regresión |
-| A / LINUX-002 | Confinamiento sintético Linux | H.1 PASS 18/18, H.2 custodia y H.3 documentación cerradas; H.4 pendiente |
+| A / LINUX-002 | Confinamiento sintético Linux | H.1 PASS 18/18, H.2 custodia y H.3 documentación cerradas; H.4 cerrado APTO (2026-12-09) |
 | B | Cuatro jobs Ubuntu, transferencia, defecto controlado, Git local y cero API | Autorización propia tras cierre A; B01–B12 adaptados a Linux |
 | C | Circuito real, API y escritura remota restringida | Acreditar P01–P08 y obtener autorizaciones específicas |
 
@@ -83,7 +83,7 @@ El modelo definitivo utiliza Linux en los cuatro jobs. Se ha comprobado el aisla
 
 ### PT0.7 — Consolidación y aceptación
 
-La consolidación integral de 14 documentos está en curso. Completar auditoría de cobertura, coherencia, referencias, instrucciones, evidencia y continuidad independiente. Verificar GitHub y obtener aceptación expresa. No iniciar F1 ni lanzar Initial Prompt antes del cierre PT0 y autorización F1. La siguiente actuación técnica pendiente sigue siendo H.4, no una nueva ejecución.
+La consolidación integral de 14 documentos está cerrada y aceptada por Dirección (A07). Mantener actualización incremental y verificación remota. No iniciar F1 ni lanzar Initial Prompt antes del cierre PT0 y autorización F1. H.4 cerrado APTO; siguiente especificar B y obtener autorización expresa antes de ejecutar.
 
 ## F1 — Layout y páginas estáticas — SP1
 
