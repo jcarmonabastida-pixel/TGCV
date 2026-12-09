@@ -83,6 +83,8 @@ Para las evidencias científicas, incorporar registros durante localización y c
 
 ## 4. Circuito de preparación de cada evidencia
 
+![Ciclo de evidencias](figures/ciclo-evidencias.svg)
+
 Priorizar recuperación desde referencias remotas autorizadas. Solo si no existe una fuente remota adecuada, solicitar recuperación auxiliar selectiva y registrar procedencia, integridad, destino y autorización.
 
 1. Matriz vigente: identificar evidencia y alcance científico.
