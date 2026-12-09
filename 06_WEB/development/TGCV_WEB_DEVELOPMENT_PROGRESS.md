@@ -45,11 +45,15 @@ flowchart TD
     P --> F["F1 · autorización expresa"]
 ```
 
-La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. La siguiente actuación es A03 cobertura; después A04 coherencia, A05 operatividad, A06 continuidad independiente y A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
+La secuencia muestra dependencias, no autorizaciones. A02 cerrado PASS conforme al alcance revisado por Dirección. A03 y A04 revisadas conjuntamente, con resultado favorable en cobertura funcional y coherencia de las decisiones principales. La siguiente actuación es A05 operatividad, seguida de A06 continuidad independiente y A07 aceptación. El siguiente gate técnico identificado es H.4; no ejecutar B, C ni F1 por este registro. Mantener separación entre escritura documental, implementación, ejecución, integración y publicación.
 
 ### 2.1 A02 — revisión gráfica
 
 A02.1–2: siete SVG corregidos y tres maestros ajustados; referencia `02fb8cef76d29eb8ad06bfaa236e26a04e53d3d6`. Dirección autorizó A02.3 en Codex Cloud, solo lectura, sin instalación, escritura Git ni Actions. Resultado comunicado por Dirección: 42 renderizados Chromium; original y 800 px 14/14 PASS cada uno; 360 px 14/14 FAIL por texto mínimo de 4,9–6,8 px CSS, sin defectos geométricos observados. Expediente temporal `/tmp/tgcv-a023.xzJanGFm/A02.3-validacion-grafica.tar.gz`, SHA-256 comunicado `392571e72ea81b42c42fce431b189d1b92b88574d7e621a0c69ce9ff47d9f72e`; contiene informe, matriz, 42 PNG, 10 láminas, galería y manifiesto. Binario no recuperado ni hash verificado independientemente; custodia permanente pendiente. Dirección revisa el alcance: los maestros son documentos de trabajo interno, no entregables de la web pública. Basta la legibilidad efectiva a tamaño normal; 360 px no es requisito de aceptación. A02 cerrado PASS conforme al alcance revisado, conservando el FAIL original a 360 px como observación histórica. No procede adaptación vertical, nuevas variantes, revalidación ni exigir custodia del paquete temporal como gate de cierre. Esta decisión no modifica requisitos responsive o de accesibilidad del producto web ni la visibilidad efectiva del repositorio. A03 siguiente.
+
+### 2.2 A03–A04 — cobertura y coherencia
+
+Revisión proporcionada de los 14 maestros en `c320a2a9c22b6d3790aa481385b97f2d12abf9d2`: estructura y responsabilidades de todos los documentos; contraste de Cloud-first, siete pasos, instrucciones AGENTS, fases y dependencias, Home bilingüe, independencia editorial, SP4 integrado y Learning, inexistencia de código Value Explorer, autoridad y custodia, estado H.4/B/C y bloqueo F1. Resultado favorable en ese alcance, sin necesidad de nuevos maestros ni cambios normativos identificados. No constituye comparación exhaustiva línea a línea de antecedentes ni prueba de operatividad técnica. Pendientes ya declarados (catálogo Learning, activos por paquete, acreditación y autorizaciones) se mantienen. A05 siguiente.
 
 ## 3. Consolidación y mantenimiento
 
