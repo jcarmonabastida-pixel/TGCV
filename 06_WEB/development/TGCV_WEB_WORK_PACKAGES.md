@@ -158,6 +158,10 @@ Revisar los mecanismos de preparación de contenidos de la PoC Starlight del lib
 
 Cada expediente debe contener pregunta científica, hipótesis o proposición, método, resultados, interpretación, limitaciones, estado de evidencia, reproducibilidad y trazabilidad, conforme a Acceptance Criteria §3. La interpretación científica requiere aprobación de la dirección; distinguir evidencia sintética, empírica, aceptación funcional y validación científica. Identificadores internos solo para trazabilidad, no denominación pública.
 
+### Contrato transversal SP2/SP3 de publicación selectiva
+
+Aplicar la arquitectura del [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva). SP2 prepara fichas científicas reutilizables ES/EN y referencias por ID; SP3 verifica originales, permisos, selección y manifiesto de publicación. F5 comprueba resolución de URLs organizativas, paridad lingüística, ausencia de material restringido y trazabilidad. No clonar el repositorio completo ni ejecutar transferencia o publicación sin autorización específica.
+
 ## F4 — Experiencias interactivas — SP4
 
 | Paquete | Alcance |
