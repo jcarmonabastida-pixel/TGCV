@@ -6,6 +6,7 @@
 - [2. Restricciones](#2-restricciones)
 - [3. Trabajo solicitado](#3-trabajo-solicitado)
 - [4. Entregable](#4-entregable)
+- [Referencias](#referencias)
 
 Instrucción ejecutable de diagnóstico inicial de solo lectura, una vez autorizado el inicio de F1.
 
@@ -79,9 +80,9 @@ Organiza el diagnóstico en las tres líneas de SP4 definidas en el capítulo 6 
 
 **Playground y Demostrador Integrado TGCV.**
 
-Localiza el experimento sintético de referencia para el Playground, el prototipo TGCV Full Chain y las fuentes metodológicas VALUE. Value Explorer no tiene código implementado. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. Identifica fuentes canónicas y contratos necesarios para el diseño funcional posterior, sin inventar correspondencias ni iniciar implementación.
+Localiza el experimento sintético de referencia para el Playground, el prototipo TGCV Full Chain y las fuentes metodológicas VALUE. El inventario anterior no acreditó código implementado de Value Explorer; comprueba el estado actual sin asumir que sigue siendo el mismo. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. Identifica fuentes canónicas y contratos necesarios para el diseño funcional posterior, sin inventar correspondencias ni iniciar implementación.
 
-**Exploradores conceptuales de Learning.** Recupera las especificaciones canónicas de los recursos interactivos complementarios de TRANSFORMATIONAL VALUE, sus objetivos didácticos, capítulos asociados y estado editorial. Identifica activos y código reutilizables, dependencias de SP2, integración prevista en Astro/Starlight y requisitos ES/EN, accesibilidad y responsive. Distingue recursos especificados, implementados y verificados; si no encuentras el catálogo, registra la carencia sin inventarlo. No desarrolles recursos ni modifiques el libro.
+**Exploradores conceptuales de Learning.** Recupera las especificaciones canónicas de los recursos interactivos complementarios de TRANSFORMATIONAL VALUE, sus objetivos didácticos, capítulos asociados y estado editorial. Identifica activos y código reutilizables, dependencias de SP2, integración prevista en Astro/Starlight y requisitos ES/EN, accesibilidad y responsive. Distingue recursos especificados, implementados y verificados; si no encuentras el catálogo, registra la carencia sin inventarlo. Contrasta PT2.4 y SP2-IE con la propuesta SP4-LR.1–LR.4 de Work Packages. Los identificadores LR son provisionales y no amplían el catálogo aprobado de 46 paquetes. Identifica dependencias, criterios de aceptación didáctica y técnica y carencias de especificación. No desarrolles recursos ni modifiques el libro.
 
 Para las tres líneas, determina qué código existe realmente, sus dependencias, interfaces, estado funcional documentado y posibilidades iniciales de reutilización.
 
@@ -89,7 +90,7 @@ Distingue los hechos verificados de las hipótesis técnicas.
 
 ### 3.6 Desarrollo y validación
 
-Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas. Comprueba la rama de integración strategy/tgcv-web-master y el procedimiento de siete pasos de Codex Workflow. La compilación npm run build desde web/ será obligatoria en futuras tareas de implementación; no equivale a aceptación. Identifica carencias sin ejecutar cambios.
+Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas. Comprueba la rama de integración strategy/tgcv-web-master y el procedimiento de siete pasos de Codex Workflow. La compilación npm run build desde web/ será obligatoria en futuras tareas de implementación; no equivale a aceptación. Identifica carencias sin ejecutar cambios. Contrasta el orden de fases, las dependencias y las puertas de avance de Work Packages con el Plan Maestro y Acceptance Criteria. Distingue aceptación de paquete, subproyecto y versión integrada F5, así como acreditación del entorno y autorización separada de publicación. Comprueba que la guía PT2.7 depende de la aceptación del demostrador; no conviertas auditorías anticipadas en autorizaciones de implementación.
 
 No ejecutes instalaciones, compilaciones, pruebas, workflows ni tareas que modifiquen el repositorio. La revisión de la configuración y los resultados existentes es exclusivamente estática y documental.
 
@@ -120,12 +121,12 @@ Para SP2, incluye adicionalmente:
 - Propuesta de contrato de integración y controles de fidelidad editorial.
 - Riesgos, discrepancias y decisiones pendientes de integración editorial.
 
-Incluye rutas exactas de los archivos que fundamenten tus conclusiones.
+Presenta primero una visión comprensible para Dirección: conclusiones, capacidades acreditadas, carencias, dependencias y siguiente paquete propuesto. Utiliza diagramas cuando aclaren relaciones. Conserva rutas exactas, SHA, controles y evidencias en tablas o anexos técnicos del informe, según Plan Maestro B.5. Distingue hechos comprobados de propuestas y no declares aceptaciones ni ejecuciones por inferencia.
 
 Finaliza sin modificar el repositorio y espera autorización para la siguiente tarea. No cierres PT0, no autorices F1 ni PT1.1 por inferencia. Entrega el informe en la sesión; su persistencia y consolidación corresponden a una actuación separada autorizada.
 
 ## Referencias
 
-[Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) · [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) · [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md) · [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) · [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md).
+[Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) · [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) · [Work Packages](TGCV_WEB_WORK_PACKAGES.md) · [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md) · [Technical Baseline](TGCV_WEB_TECHNICAL_BASELINE.md) · [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md).
 
 [Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_CODEX_INITIAL_PROMPT.md). Candidato documental pendiente de aceptación integral; no constituye autorización de lanzamiento.
