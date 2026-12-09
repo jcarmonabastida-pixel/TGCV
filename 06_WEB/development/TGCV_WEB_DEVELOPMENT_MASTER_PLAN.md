@@ -20,6 +20,30 @@ Un único proyecto Astro en web/, con identidad, sistema de diseño, componentes
 | SP4 — Experiencias interactivas | Playground de Home, Demostrador Integrado TGCV y exploradores conceptuales de Learning | Astro, Starlight y motores de simulación |
 
 
+### 2.1 Arquitectura de publicación organizativa y selectiva
+
+La plataforma pública no depende de la cuenta personal como infraestructura de publicación ni replica íntegramente el repositorio científico. Se distinguen custodia científica (originales y autoridad), activos editoriales bilingües reutilizables y distribución pública organizativa. La publicación es una proyección seleccionada, no una segunda fuente de verdad.
+
+```mermaid
+flowchart TD
+  A["Repositorio de investigación TGCV<br/>Core · experimentos · gobernanza · originales"]
+  B["Activos editoriales bilingües<br/>Libro · glosario · fichas · ilustraciones"]
+  C["Publicación selectiva controlada<br/>Autorización · versión · integridad · trazabilidad"]
+  D["Entorno organizativo TGCV<br/>Dominio y URLs estables"]
+  E["Aprende · Investiga · Experimenta<br/>Fichas compartidas ES/EN y evidencias publicables"]
+  A --> C
+  B --> C
+  C --> D --> E
+```
+
+| Alternativa | Evaluación |
+|---|---|
+| Clonar todo el repositorio | Descartada como estrategia de publicación: duplica activos internos y aumenta exposición y mantenimiento. |
+| Publicación selectiva | Solución propuesta: exportar exclusivamente activos autorizados, con versiones, integridad y trazabilidad. |
+| Transferencia a organización GitHub TGCV | Complemento recomendado para independencia de titularidad; pendiente de decisión operativa, organización y permisos. No sustituye la selección. |
+
+Combinar publicación selectiva y futura titularidad organizativa. Una ficha por evidencia e idioma, con identificador estable independiente del capítulo, reutilizable desde Aprende, Investiga y Experimenta. Los manuscritos enlazan a fichas del mismo idioma; estas distinguen síntesis editorial y original científico. En producción, resolver enlaces a URLs organizativas estables; originales seleccionados podrán publicarse en repositorios científicos adecuados o mediante enlaces públicos verificados. No exponer rutas privadas, credenciales ni artefactos restringidos. El manifiesto de publicación registra ID, idioma, fuente y revisión Git, digest cuando proceda, licencia/permisos, destino, estado y comprobación de enlaces. SP2 prepara fichas y referencias; SP3 selecciona y verifica evidencias; F5 valida el conjunto y la independencia de la cuenta personal. El proceso Cloud-first aplica controles y autorización separada de publicación. La transferencia, dominio, alojamiento y ejecución técnica no quedan autorizados por esta decisión documental (2026-12-09).
+
 ## 3. SP1 — Layout y páginas estáticas
 
 ### 3.1 Requisitos comunes
