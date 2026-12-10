@@ -607,3 +607,7 @@ Codex comunica APTO PARA REVISIÓN INDEPENDIENTE local: recuperación B.1 sobre 
 
 ### B.2.6 — recepción independiente del expediente (2026-12-10)
 TGCV-Exchange privado, commit fb8b774668b993ea1c022d813b1f2760ee665a4f, único archivo PT0/TRANS-04B/B.2.6/PT0-TRANS-04B-B2-correcciones-review.tar.gz. ChatGPT recuperó contenido GitHub base64, decodificó y calculó SHA-256 independientemente: 25271 bytes; 7c1510d1d9d0a283c381dc9fed39d7f564efdf0392e2cb3417127bacf34c2656, ambos PASS. Consulta de runs push del commit: 0. Recepción e integridad PASS; inspección interna tar.gz, manifiesto, diff y revisión técnica E01–E07 aún pendientes. SEG02 permanece abierto por diferencia seccomp IPv4/IPv6 frente a aislamiento namespace. No B.3/F1, Actions, custodia permanente, ni candidato publicado.
+
+
+### B.2.7 — autorización de Dirección (2026-12-10)
+Dirección autoriza CF01–CF04, 60 minutos, tres ciclos, npm ci si necesario, encargo Codex Cloud y persistencia/verificación documental. Ficha normativa [B.2.7](https://github.com/jcarmonabastida-pixel/TGCV/blob/55c777d32973902095025bd3dde7e0066c670b3b/06_WEB/development/PT0-TRANS-04B-B.2.7.md), relectura exacta PASS. Siguiente: ejecutar encargo Cloud; ejecución aún no acreditada. Transferencia Exchange requiere autorización específica; sin commit/push candidato, Actions, main, B.3/F1.
