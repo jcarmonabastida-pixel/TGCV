@@ -15,11 +15,11 @@
 
 ### 1.1 Estado de realimentación
 
-- B.3.2: [run 48607741068](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48607741068), B11 acreditado con J01 PASS en Chromium, Firefox y WebKit y J02–J04 omitidos. Custodia autorizada, con depósito detenido hasta recuperar el ZIP original y completar los controles del destino. B.3 en revisión humana. [Ficha y matriz](work-packages/PT0/PT0-TRANS-04B-B.3.2.md).
+- B.3 permanece en revisión humana. B.3.1 correction y B.3.2 initial-pass (B11) acreditados con custodia verificada. B.3.3 ejecutada, S01–S14 PASS, B12 ERROR histórico y CF03/B10 parciales. Quedan la comprobación hospedada de vencimiento/cancelación y limpieza, la reconciliación de B12 y la resolución documental de las salvedades B.3.2. [Ficha y matriz B.3.3](work-packages/PT0/PT0-TRANS-04B-B.3.3.md).
 - LINUX-001 (Landlock): cerrado BLOCKED; alternativa sustituida.
 - LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 cerrado APTO (2026-12-09).
 - R02 [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089): FAIL CONTROLADO. R04 [48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 PASS, candidato e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. Custodia [TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002).
-- B: cuatro jobs sintéticos, sin API, pendiente de autorización independiente. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. B12 es excepción histórica preexistente.
+- B: recorridos sintéticos de cuatro jobs e initial-pass acreditados en su alcance, sin API, con verificación residual registrada arriba. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. B12 es excepción histórica preexistente.
 - DIAG-003 suspendido; custodia permanente pendiente. PC04 cancelado; CI-004 descartado. No reactivar autorizaciones consumidas.
 
 ### 1.2 Pendientes adicionales para aceptación PT0
@@ -359,3 +359,8 @@ Seguridad administrativa: Dirección confirmó `Disable actions` en UI de TGCV-E
 
 ### Autorización expresa de Dirección — 2026-12-10
 Autorizada ejecución integrada B.3.3 conforme a ficha 3f1330c7dc85a1698c3d2fbfd4a4a5aac699d94a. Un ciclo Cloud máximo 60 minutos, base fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, checkout independiente, pruebas existentes y harness temporal fuera del árbol versionado, cero cambios técnicos, push técnico, despachos hospedados o API corrector. Sin main, TinyFish, B.4 ni F1. Informe integrado y persistencia documental con relectura. Estado AUTORIZADO pendiente ejecución; cualquier ensayo hospedado o modificación técnica requiere autorización específica.
+
+
+### B.3.3 · Verificación residual ejecutada (2026-12-10)
+
+Base técnica `fc7e9a939fb3757e4ddf440aa79142f79e9cfd84`, árbol `1028bf252dd89456dfa97ed5a155826dc8078ebb` limpio antes y después. Evidencia reutilizada de los runs 48603795806 y 48607741068, con cinco ZIP verificados en custodia. CF03/B10 PASS local con simulaciones y procesos reales inocuos, acreditación hospedada parcial. S01–S14 PASS por separado y B12 ERROR de preservación por un único workflow. Diagnóstico auxiliar 20 PASS y tres ERROR por el argumento `expected` ausente. J01 de B.3.2 escribió el fixture Git local; el POST fuera de alcance al run histórico recibió HTTP 409. [Informe integrado y propuesta única](work-packages/PT0/PT0-TRANS-04B-B.3.3.md). B.3 en revisión humana. Sin cambios técnicos, despachos ni API del corrector. B.4 y F1 sin iniciar.

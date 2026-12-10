@@ -719,3 +719,8 @@ Seguridad administrativa: Dirección confirmó `Disable actions` en UI de TGCV-E
 
 ### Autorización expresa de Dirección — 2026-12-10
 Autorizada ejecución integrada B.3.3 conforme a ficha 3f1330c7dc85a1698c3d2fbfd4a4a5aac699d94a. Un ciclo Cloud máximo 60 minutos, base fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, checkout independiente, pruebas existentes y harness temporal fuera del árbol versionado, cero cambios técnicos, push técnico, despachos hospedados o API corrector. Sin main, TinyFish, B.4 ni F1. Informe integrado y persistencia documental con relectura. Estado AUTORIZADO pendiente ejecución; cualquier ensayo hospedado o modificación técnica requiere autorización específica.
+
+
+### B.3.3 · Dictamen y propuesta pendiente de Dirección (2026-12-10)
+
+Se conserva la acreditación de los dos recorridos hospedados y el alcance exacto de E01-R2. B.3 continúa en revisión humana. El dictamen identifica como pendientes obligatorios CF03/B10 (vencimiento, cancelación activa y limpieza de descendientes hospedados) y B12 (preservación con el blob autorizado, con S01–S14 PASS local). Para la decisión integrada figuran un ensayo hospedado delimitado, la reconciliación estricta de B12 y la resolución documental de la escritura local de fixture y del POST histórico fuera de perímetro. Los tres TypeError conocidos de DIAG-002 se clasifican como mantenimiento separado. Esta entrada registra resultados y una propuesta, sin conceder una autorización de ejecución. [Ficha, matriz y condiciones](work-packages/PT0/PT0-TRANS-04B-B.3.3.md).
