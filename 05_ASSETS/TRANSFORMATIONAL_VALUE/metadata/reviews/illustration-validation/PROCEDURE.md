@@ -21,7 +21,7 @@ flowchart TD
 
 ## Identidad y preparación del checkout Cloud
 
-Autorizado el 2026-12-10: si no existe selector de rama, iniciar una tarea nueva limpia desde la rama predeterminada y recuperar explícitamente la referencia editorial autorizada. El nombre local no determina la identidad. Comprobar repositorio, integridad Git, índice y árbol limpios (incluidos no rastreados), SHA remoto y HEAD inicial. Si difieren, recuperar únicamente la referencia autorizada, verificar FETCH_HEAD y crear una rama local nueva con git switch --no-track -c, sin seguimiento remoto. Comprobar de nuevo SHA, limpieza y activos requeridos. Si HEAD ya coincide, no cambiar de rama. Los comandos concretos y las condiciones de parada figuran en [el encargo operativo](CODEX_TASK_CH06.md). No modificar refspecs, forzar cambios, limpiar, resetear, crear worktrees ni escribir referencias remotas. Preservar tareas bloqueadas. La preparación aún no está acreditada en Cloud.
+Autorizado el 2026-12-10: si no existe selector de rama, iniciar una tarea nueva limpia desde la rama predeterminada y recuperar explícitamente la referencia editorial autorizada. El nombre local no determina la identidad. Comprobar repositorio, integridad Git, índice y árbol limpios (incluidos no rastreados), SHA remoto y HEAD inicial. Si difieren, recuperar únicamente la referencia autorizada, verificar FETCH_HEAD y crear una rama local nueva con git switch --no-track -c, sin seguimiento remoto. Comprobar de nuevo SHA, limpieza y activos requeridos. Si HEAD ya coincide, no cambiar de rama. Los comandos concretos y las condiciones de parada figuran en [el encargo operativo](CODEX_TASK_CH06.md). No modificar refspecs, forzar cambios, limpiar, resetear, crear worktrees ni escribir referencias remotas. Preservar tareas bloqueadas. La preparación quedó acreditada según el informe Cloud del 2026-12-10: HEAD 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5, rama local sin upstream, árbol limpio y 66 SVG presentes.
 
 ```mermaid
 flowchart TD
@@ -37,6 +37,10 @@ flowchart TD
  E -->|Fallo| H
  F -->|Fallo| H
 ```
+
+## Preparación del entorno de renderizado
+
+Autorización del propietario (2026-12-10): entorno virtual Python fuera del árbol editorial, CairoSVG 2.8.2, Pillow 11.3.0 y dependencias necesarias; IBM Plex Sans oficial en ámbito de usuario, con procedencia, versión y hashes registrados. Verificar pesos requeridos, resolución efectiva sin sustitución, imports, versiones y prueba PNG antes de validar. No ampliar permisos de red o sistema. Conservar la revisión base acreditada durante la ejecución; los commits posteriores exclusivamente documentales de autorización no obligan a cambiar el checkout. Si falla una condición, BLOCKED. Instalación y renderizado aún pendientes.
 
 ## Validación técnica
 
