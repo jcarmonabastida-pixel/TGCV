@@ -34,8 +34,8 @@ content:
       es: book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md
       en: book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     glossary_terms:
       - TV-TERM-002
       - TV-TERM-003
@@ -68,7 +68,7 @@ content:
       - TV-REF-007
       - TV-REF-008
       - TV-REF-009
-    # CH01-HOL-001–003 owner-approved enrichments integrated in paired v1.18; final review pending.
+    # Owner approved paired v1.20, HOL-001–006 and eleven figure pairs on 2026-12-10; CH01 block 3B closed.
 
   - content_id: TV-CH-03
     content_type: chapter

@@ -4,7 +4,7 @@ language_pair_id: TV-CH-01
 title: "Pensar en sistemas"
 language: es
 content_type: chapter
-status: draft
+status: approved
 version: 1.20
 created: 2026-11-27
 updated: 2026-12-10

@@ -1,7 +1,7 @@
 # TV-CH-01 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
-Version: 0.4
-Status: CANDIDATE INTEGRATED — FINAL EDITORIAL APPROVAL PENDING
+Version: 0.5
+Status: OWNER APPROVED — CH01 BLOCK 3B CLOSED
 Date: 2026-12-10
 Baseline: 89f0aacac0949db477ddce0b1e05649eda715735
 
@@ -54,3 +54,6 @@ Exact Exchange commit `508aff92330d7e42545ebe7855dd4057b4a880f2` and ZIP SHA-256
 ## Controlled integration — 2026-12-10
 
 Figures 1.1–1.11 are embedded in the ES and EN drafts at the approved anchors. Figures 1.7 and 1.11 are retained. Figure 1.5 (TV-DIA-050) develops TV-DIA-002 and takes the place of its former supporting link in CH01. TV-DIA-002 remains in the asset collection and its canonical association is pending reconciliation during CH03 review. The [integration record](illustration-validation/TV-ILLUSTRATION-CH01-PRODUCTION-001_INDEPENDENT_REVIEW.md#controlled-integration--2026-12-10) documents provenance and validation. Block 3B CH01 remains open for final editorial approval.
+
+## Owner approval and closure — 2026-12-10
+Owner explicitly approved paired chapter v1.20, all eleven illustration pairs TV-DIA-046–056, six retrospective improvements CH01-HOL-001–006 and closure of CH01 within Part I block 3B. Approved baseline: 2cec50e965cf9e8b33a21e6d9b821689b2d70224. Manuscript status promotion only; no body or asset changes. Browser accessibility remains a web integration gate; TV-DIA-002 reconciliation deferred to CH03. No publication authorised. Next: CH02 retrospective review.
