@@ -222,3 +222,7 @@ Comprobación independiente GitHub: `main` aún `b77a2f8e169aa7adc503778dd464888
 
 ### B.3-P02 — autorización de preparación aislada (2026-12-10)
 Dirección autoriza exclusivamente preflight técnico y preparación aislada conforme a [ficha P02](work-packages/PT0/PT0-TRANS-04B-B.3-P02-PREPARATION.md), commit 4c48aeff62983184edf70aac60db6551894d47c3. Sin instalación de plantilla activa, commit técnico, push, modificación de main ni Actions. Resolver compatibilidad de inputs y presentar delta e identidad verificables antes de solicitar autorización de activación. B.2 abierto; ejecución pendiente.
+
+
+### B.3-P02 resultado / B.3-P03 propuesta (2026-12-10)
+P02 reportado APTO condicionado: árbol activado cd8eaf80d3750c4db15606e137cb0ac80fccd2e1, delta único workflow, SHA256 133360f2a814cbc9589449e9fe54d43a1b0ce762424084d3cf4c4b2c3a729742, input único SHA:case, 13/13 casos locales reportados; diff no recibido independientemente. Resultado en ficha P02 commit fc7433e22559b56a2410cd62f526c6b9f6515270. [P03 propuesta](work-packages/PT0/PT0-TRANS-04B-B.3-P03.md) commit a22d50c7730dc3ef91d600059f7fe994d72dd9e7: reconstrucción, verificación material, control de disparadores y publicación de un commit técnico previa autorización expresa; sin main ni despacho Actions. B.2 abierto; P03 ejecución no autorizada.
