@@ -1,16 +1,23 @@
 """Validate original chapter SVGs and produce paired visual evidence."""
-import hashlib, json, re, subprocess, sys
+import argparse, hashlib, json, subprocess
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import cairosvg
 from PIL import Image, ImageOps, ImageDraw
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--chapter", type=int, required=True)
+parser.add_argument("--first-id", type=int, required=True)
+parser.add_argument("--last-id", type=int, required=True)
+args = parser.parse_args()
+if not (1 <= args.chapter <= 99 and 1 <= args.first_id <= args.last_id <= 999 and args.last_id-args.first_id < 100):
+    parser.error("Invalid chapter or diagram range")
 root = Path("05_ASSETS/TRANSFORMATIONAL_VALUE")
 out = Path("illustration-evidence")
 out.mkdir(exist_ok=True)
 revision = subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip()
 records = []
-for number in range(13,46):
+for number in range(args.first_id,args.last_id+1):
     pair = []
     for lang in ("es","en"):
         paths = list((root / "assets/diagrams" / f"TV-DIA-{number:03d}" / "source").glob(f"*.{lang}.svg"))
@@ -25,7 +32,7 @@ for number in range(13,46):
         xml = ET.fromstring(data)
         if xml.tag != "{http://www.w3.org/2000/svg}svg":
             raise RuntimeError(f"Invalid SVG root: {p}")
-        png = out / f"6.{number-12:02d}.{lang}.png"
+        png = out / f"{args.chapter}.{number-args.first_id+1:02d}.{lang}.png"
         cairosvg.svg2png(bytestring=data,write_to=str(png),output_width=1440)
         with Image.open(png) as im:
             im.load()
@@ -38,9 +45,9 @@ for number in range(13,46):
     draw=ImageDraw.Draw(sheet)
     for i,im in enumerate(pair):
         x=i*(w+30)
-        draw.text((x+10,10),f"Figure 6.{number-12} | {('ES','EN')[i]}",fill="black")
+        draw.text((x+10,10),f"Figure {args.chapter}.{number-args.first_id+1} | {('ES','EN')[i]}",fill="black")
         sheet.paste(im,(x,40))
-    sheet.save(out/f"6.{number-12:02d}.pair.png")
-assert len(records)==66
+    sheet.save(out/f"{args.chapter}.{number-args.first_id+1:02d}.pair.png")
+assert len(records)==2*(args.last_id-args.first_id+1)
 (out/"manifest.json").write_text(json.dumps(dict(revision=revision,records=records,visual_review="pending"),ensure_ascii=False,indent=2))
-print(f"PASS: {len(records)} SVGs parsed and rendered; 33 pairs; revision {revision}")
+print(f"PASS: {len(records)} SVGs parsed and rendered; {len(records)//2} pairs; revision {revision}")
