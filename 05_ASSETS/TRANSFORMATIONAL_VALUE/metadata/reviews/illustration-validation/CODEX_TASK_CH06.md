@@ -4,9 +4,9 @@ Owner approved hybrid model on 2026-12-10. Repository: `jcarmonabastida-pixel/TG
 
 ## Checkout recovery after BLOCKED (2026-12-10)
 
-Previous preflight: current local branch `work`, HEAD `b77a2f8e169aa7adc503778dd464888b600fd81b`, clean working tree; task stopped before validation. This is a local checkout mismatch, not evidence that the remote source branch is missing. The owner has approved the hybrid workflow, but **has not yet explicitly authorised changing the existing Codex checkout branch**. This subsection is a **conditional recovery plan**, not permission to execute a checkout change.
+Previous preflight: current local branch `work`, HEAD `b77a2f8e169aa7adc503778dd464888b600fd81b`, clean working tree; task stopped before validation. This is a local checkout mismatch, not evidence that the remote source branch is missing. The owner explicitly authorised the controlled local checkout recovery on 2026-12-10, limited to the source branch and safeguards below. No remote changes, destructive commands or additional permissions are authorised.
 
-After the owner explicitly authorises local checkout recovery, perform the following:
+Under this recorded owner authorisation, perform the following:
 
 1. Verify repository identity, `git status --porcelain`, current HEAD and current branch; ensure no uncommitted changes. STOP on any unexpected state. Do not reset, clean, stash or overwrite local work.
 2. Fetch the exact source branch from `origin` without modifying remote refs: `git fetch origin refs/heads/strategy/transformational-value-learning`. If outbound Git is unavailable, STOP and report the blocker.
