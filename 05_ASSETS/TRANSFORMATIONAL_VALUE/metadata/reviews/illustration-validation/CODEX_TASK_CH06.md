@@ -43,6 +43,51 @@ Transfer is authorized only to private TGCV-Exchange `BOOK/CH06/TV-ILLUSTRATION-
 
 The candidate diff has been independently inspected from the temporary ZIP. Current inactive GH Actions template still provisions CairoSVG/Pillow, not rsvg-convert or controlled official IBM Plex Sans TTFs. Before adoption: produce a reproducible fail-closed font/backend provisioned candidate (and preserve inactive workflow), strengthen stale-output/completeness checks and white-background compositing where necessary, and reconcile manifest visual-review status. Integration and full 66-SVG run still require explicit approval. Do not fetch a new editorial base merely because these documentary records advanced.
 
+## Arquitectura del validador reutilizable
+
+```mermaid
+flowchart TD
+ A[Entradas: capítulo, rango, revisión Git] --> B[Control de originales: Git, XML, inventario]
+ A --> C[Control del entorno: librsvg, IBM Plex Sans, pesos]
+ B --> D[Motor rsvg-convert: resolución controlada]
+ C --> D
+ D --> E[PNG individuales]
+ D --> F[Láminas ES/EN]
+ D --> G[Manifiesto: hashes y metadatos]
+ E --> H[Codex Cloud: inspección y corrección editorial]
+ F --> H
+ G --> H
+ E --> I[GitHub Actions: validación técnica independiente]
+ F --> I
+ G --> I
+ H --> J[Dictamen de aceptación y custodia]
+ I --> J
+ J --> K[TGCV: resultados canónicos]
+ J --> L[TGCV-Evidence: evidencias seleccionadas y autorizadas]
+ H -. Entrega temporal autorizada .-> X[TGCV-Exchange]
+ X --> R[Revisión independiente ChatGPT]
+ R --> J
+```
+
+Las entradas parametrizadas delimitan capítulo, rango e identidad Git. Los controles de originales y entorno son puertas previas obligatorias: inventario exacto, identidad de blobs, XML seguro, versiones y procedencia verificable de librsvg y fuentes oficiales IBM Plex Sans, selección efectiva de pesos 400/500/600. El motor produce PNG individuales a resolución controlada, láminas bilingües sobre blanco y manifiesto con hashes, dimensiones, procedencia y estado de revisión. Codex Cloud realiza inspección y corrección editorial iterativa; GitHub Actions realiza validación técnica independiente únicamente tras autorización. El éxito técnico no equivale a aprobación visual. TGCV-Exchange es canal privado temporal de entrega y revisión conforme a DEC-CLOUD-EXCHANGE-002; TGCV conserva autoridad canónica y TGCV-Evidence solo custodia permanente seleccionada y autorizada. No limpiar ni activar workflows automáticamente.
+
+## Paquete autorizado V01–V10 (2026-12-10)
+
+| Unidad | Alcance y aceptación |
+|---|---|
+| V01 | Sustituir CairoSVG por rsvg-convert; reproducir prueba focalizada 6.1 ES/EN. |
+| V02 | Provisión reproducible de backend y fuentes oficiales, versiones, hashes, dependencias y configuración aislada; no ampliar permisos. |
+| V03 | Acreditar selección real Regular/Medium/SemiBold y rasterizaciones distintas 400/500/600; detener ante sustitución. |
+| V04 | Validar inventario, identidad Git, XML seguro y originales ausentes/alterados/inválidos; distinguir base rastreada y candidato editorial sin relajar identidad. |
+| V05 | Directorio de salida nuevo, sin residuos; comprobar conteos exactos y fallo explícito. |
+| V06 | Componer transparencias sobre blanco en láminas. |
+| V07 | Manifiesto con procedencia, versiones, hashes, dimensiones, parejas y estado visual por figura; no inferir aprobación visual. |
+| V08 | Adaptar plantilla inactiva GitHub Actions con provisión reproducible y controles equivalentes; no activar. |
+| V09 | Regresión positiva y negativa, condiciones de parada, parametrización por capítulo; acreditar resultados reales y distinguir comprobaciones pendientes en runner hospedado. |
+| V10 | Entregar diff, informe, pruebas y manifiesto por TGCV-Exchange, ruta única BOOK/CH06/TV-ILLUSTRATION-VALIDATOR-V01-V10/; verificar privacidad, permisos, confirmación administrativa Actions deshabilitado T03/T04, tamaño, SHA-256, commit exacto y lectura posterior; no secretos ni sobrescritura. |
+
+Dirección aprueba expresamente arquitectura y preparación/validación del candidato V01–V10 y entrega temporal. Mantener checkout editorial base acreditado 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5; recuperar documentación vigente en solo lectura y comprobar que las entradas técnicas no han divergido. Conservar originales, preparar diff candidato sin commit/push en TGCV; únicamente se autoriza commit/push del paquete de entrega en Exchange. No modificar SVG editoriales, Core, main de TGCV, ni activar workflows, ejecutar validación completa de 66 SVG, integrar candidato, custodiar permanentemente o cerrar control 5. Si un control falla, informar BLOCKED. Entregar evidencia y revisión independiente antes de nueva autorización.
+
 ## Scope
 
 Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and current content registry. Use original tracked SVGs only.
