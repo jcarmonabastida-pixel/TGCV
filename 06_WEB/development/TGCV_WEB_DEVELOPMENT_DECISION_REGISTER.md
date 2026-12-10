@@ -631,3 +631,7 @@ Transferencia TGCV-Exchange `main` confirmada por commit dc855f336ea9ba478759923
 
 ### B.2.7-A — autorización expresa (2026-12-10)
 Dirección autoriza implementación CF01–CF04 desacoplada de acreditación hospedada, límites originales, npm ci si necesario, encargo Cloud, transferencia en misma sesión y persistencia documental. Ficha normativa 06_WEB/development/PT0-TRANS-04B-B.2.7-A.md fijada en 26629de52987008c8244f1090ded2be346b55f48, relectura exacta PASS. Excepción única commit/push expediente Exchange privado main en ruta especificada, no candidato. Siguiente ejecución Cloud y revisión independiente B.2.7-B; ejecución aún no acreditada. B.3, Actions y F1 no autorizadas.
+
+
+### Reconciliación de especificaciones Learning (2026-12-10)
+Fuente canónica verificada en strategy/transformational-value-learning:05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md, v1.0, blob d18ee0c0656384b95037763bc2868bbdbcba603f. TV-CE-001–003 especificados; catálogo global, aprobación integral e implementación pendientes. Reconciliados ambos AGENTS, Master Plan, Authorized Source Map, Initial Prompt, Workflow, Acceptance Criteria, Technical Baseline y Local Sources Configuration Guide; Source Inventory y Work Packages ya contienen referencia y estado parcial; Evidence Artifact Register sin impacto directo. SP2 autoridad editorial, SP4 implementación; fijar revisión autorizada por paquete. Sin cambios editoriales, técnicos ni autorización de implementación o publicación. B.2.7-A no alterado.
