@@ -567,6 +567,17 @@ Conservar la trazabilidad de resultados y aceptación más allá de la expiraci�
 
 TGCV-Evidence es el destino privado autorizado de custodia permanente según CUSTODY_POLICY.md y Evidence Artifact Register. No publicar material interno o restringido. Conservar originales, procedencia, digest y referencias; no confundir política de inmutabilidad con protección técnica de rama.
 
+### 11.3 Intercambio Cloud y custodia
+
+```mermaid
+flowchart TD
+ C[Codex Cloud: desarrollo y validación] <-->|Paquetes autorizados y verificados| E[TGCV-Evidence: intercambio privado y custodia]
+ E <-->|Recuperación por commit y SHA-256| R[ChatGPT: revisión independiente]
+ R -->|Decisiones, dictámenes y referencias| T[TGCV: autoridad normativa y técnica]
+```
+
+**DEC-CLOUD-EXCHANGE-001.** TGCV-Evidence es el canal privado ordinario bidireccional de intercambio de archivos entre Codex Cloud y ChatGPT, además de custodia permanente. La ficha autorizada delimita archivos, dirección, destino y límites; no requiere autorización adicional para transferencias ya comprendidas, ni concede acceso general. Antes de transferir, confirmar privacidad, acceso mínimo y Actions deshabilitado (confirmación administrativa de Dirección si la API no permite comprobarlo); detenerse si falta confirmación. Usar rutas únicas por fase, paquete y operación; distinguir entregas de trabajo y originales permanentes. Registrar procedencia, tamaño, SHA-256, manifiesto cuando corresponda y commit; recuperar por SHA y verificar integridad y rutas seguras. No ejecutar código recibido sin autorización, almacenar secretos, sobrescribir originales, publicar ni ampliar permisos. TGCV conserva autoridad normativa y técnica. No usar Base64 manual como canal ordinario. Política: [CUSTODY_POLICY.md](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/89233638b2530806a0883dbace3b444ab139f793/CUSTODY_POLICY.md).
+
 ## 12. Planificación y dependencias
 
 | Fase | Alcance | Resultado |
