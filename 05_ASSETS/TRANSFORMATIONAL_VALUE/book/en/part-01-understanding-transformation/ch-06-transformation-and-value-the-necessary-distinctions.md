@@ -111,7 +111,7 @@ These consequences are illustrative hypotheses, not demonstrated outcomes. Stake
 
 
 
-![Remote inspection linked to potential benefits for operator, workers, users and community.](../../../assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg)
+![Remote pipe inspection relates to continuity and costs for the operator, safety for workers, supply reliability for users and environmental risks for the community.](../../../assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg)
 
 *Figure 6.2. Value from different perspectives. Hypothetical remote inspection example; benefits depend on conditions and evidence.*
 
@@ -529,7 +529,7 @@ In pipe inspection, increasing coverage may require more resources. However, the
 
 Evaluation of alternatives against explicit criteria is discussed in the [Green Book](#ref-green-book).
 
-![Changing trade-offs between objectives](../../../assets/diagrams/TV-DIA-031/source/trade-offs.en.svg)
+![Fictional plot of cost versus coverage. D costs 40 units and covers 75%; B costs 55 and covers 55%. D improves on both criteria without establishing an efficiency frontier.](../../../assets/diagrams/TV-DIA-031/source/trade-offs.en.svg)
 
 *Figure 6.19. Changing trade-offs between objectives.*
 
@@ -543,7 +543,7 @@ Inspection that enables earlier detection of a possible leak could reduce enviro
 
 This distinction is consistent with the economic treatment of externalities in the [System of National Accounts](#ref-sna).
 
-![Positive and negative externalities](../../../assets/diagrams/TV-DIA-032/source/externalities.en.svg)
+![Inspection may lower environmental risk for third parties while causing operational nuisance. These are externalities when they are not fully incorporated or compensated.](../../../assets/diagrams/TV-DIA-032/source/externalities.en.svg)
 
 *Figure 6.20. Positive and negative externalities.*
 
@@ -557,7 +557,7 @@ The operator may seek greater coverage and anticipate additional energy consumpt
 
 Evaluation of intended and unintended effects is also addressed by the [OECD (2021)](#ref-oecd) and the [Magenta Book](#ref-magenta-book).
 
-![Intention and anticipation of consequences](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg)
+![Intention and anticipation matrix: greater coverage is intended and anticipated; energy consumption is unintended and anticipated; image reuse is unintended and unanticipated. Intended and unanticipated is incompatible for the same actor, outcome and reference time.](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg)
 
 *Figure 6.21. Intention and anticipation of consequences.*
 
@@ -581,7 +581,7 @@ B improves the aggregate but worsens the situation of workers and users relative
 
 The distinction between creation and capture has an economic antecedent in [Brandenburger and Stuart (1996)](#ref-brandenburger-stuart); it is used here with a broader analytical scope.
 
-![Distribution of consequences among stakeholders](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg)
+![In the fictional example, B totals 120 versus 100 in A. The operator rises from 40 to 100 and suppliers from 10 to 30; workers fall from 30 to −20 and users from 20 to 10.](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg)
 
 *Figure 6.22. Distribution of consequences among stakeholders.*
 
@@ -595,7 +595,7 @@ A hypothetical transfer of 10 units from the first actor in B to the second woul
 
 The distinction between Pareto improvement and hypothetical compensation is discussed in [Kornhauser (2024)](#ref-kornhauser).
 
-![Aggregate improvement and Pareto improvement](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg)
+![Initial point (40, 40), A (60, 60) and B (90, 30). A and B total 120; only A improves both stakeholders. The shaded region requires at least 40 for each stakeholder.](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg)
 
 *Figure 6.23. Aggregate improvement and Pareto improvement.*
 
@@ -609,7 +609,7 @@ If two communities have resource needs of 30 and 70 units, dividing 100 units eq
 
 The diversity of normative criteria is examined by [Fleurbaey (2026)](#ref-fleurbaey) and [Sen (1993)](#ref-sen).
 
-![Equality and equity in resource allocation](../../../assets/diagrams/TV-DIA-036/source/resource-equity.en.svg)
+![Communities 1 and 2 need 30 and 70 units. Equal allocation gives 50 to each; proportional allocation gives 30 and 70. Proportionality is one possible normative criterion.](../../../assets/diagrams/TV-DIA-036/source/resource-equity.en.svg)
 
 *Figure 6.24. Equality and equity in resource allocation.*
 
@@ -631,7 +631,7 @@ A modification of accessible transformations may change potentially reachable st
 
 Figure 6.25 summarises the results of the preceding computational study. It does not represent the pipe inspection teaching case.
 
-![Changes in accessibility and potential reachability](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg)
+![Rust computational study: of 438,203 pairs with accessibility changes, 278,282 (63.5%) also change in one-step potential reachability and 159,921 (36.5%) do not. These are descriptive proportions.](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg)
 
 *Figure 6.25. Changes in accessibility and potential reachability in the Rust ecosystem study.*
 
@@ -641,7 +641,7 @@ Returning to the teaching example, in pipe inspection, adding a new modality may
 
 As explained in section 6.5, observing a structural change alongside an evaluative change is insufficient for causal attribution. A hypothesis may consider pathways through trajectories and outcomes or through the availability of options itself. Other factors may affect both possibilities and consequences, while the evaluation context determines what is relevant. These pathways are hypotheses, not an identified causal model.
 
-![The scientific question linking accessibility and value](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg)
+![Hypothesised links from accessibility change to evaluated value through trajectories and outcomes or through option availability, with other factors and the evaluation context.](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg)
 
 *Figure 6.26. The scientific question linking accessibility and value.*
 
@@ -658,7 +658,7 @@ TGCV research distinguishes four types of evidence, without imposing a linear ma
 - **Synthetic qualifying evidence:** paired configurations show that accessibility can increase without changing the specified realised trajectory or value measure. These cases show why an increase in accessibility cannot be assumed always to increase value; they do not estimate a general causal effect ([research record](#research-qualifying); [second series](#research-qualifying-2)).
 - **Synthetic causal evidence on value:** a confirmatory experiment with nine conditions and 1,800 primary assignments provides evidence on an experimentally defined value measure under a stipulated mechanism and fixed identification assumptions. Three conditions exhibited positive directions, two adverse and four inconclusive. Inconclusive does not mean zero effect or equivalence; these frequencies do not describe real-world systems in general ([research record](#research-synthetic)).
 
-![Results of synthetic causal research](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg)
+![Nine conditions and 1,800 primary assignments: three positive, two adverse and four inconclusive outcomes for a specific experimental measure. Inconclusive does not imply zero effect or equivalence.](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg)
 
 *Figure 6.27. Results of synthetic causal research.*
 
@@ -672,7 +672,7 @@ Bounded causal evidence means that the conclusion concerns the studied modificat
 
 Establishing empirical causality between accessibility and value, investigating its scope across contexts and measures, assessing predictive capacity regarding value, and cross-domain generalisation remain open. Independent replication and broader domains and measures are needed to assess these scopes. Predictive evidence concerning structural representation is not equivalent to value prediction.
 
-![Evidence obtained and open scientific questions](../../../assets/diagrams/TV-DIA-040/source/scientific-status.en.svg)
+![Four types of bounded evidence are distinguished. Empirical value causality, value prediction and cross-domain generalisation remain open questions.](../../../assets/diagrams/TV-DIA-040/source/scientific-status.en.svg)
 
 *Figure 6.28. Evidence obtained and open scientific questions.*
 

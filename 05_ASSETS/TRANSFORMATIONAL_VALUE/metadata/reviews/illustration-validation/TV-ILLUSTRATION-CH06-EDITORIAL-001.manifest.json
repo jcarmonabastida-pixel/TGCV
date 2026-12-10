@@ -1,0 +1,2726 @@
+{
+  "schema_version": 2,
+  "chapter": 6,
+  "first_id": 13,
+  "last_id": 45,
+  "revision": "991f1514e407ea9cc2a9d2c8369d90eb8e096cd5",
+  "editorial_base": "991f1514e407ea9cc2a9d2c8369d90eb8e096cd5",
+  "numbering_manuscripts": {
+    "es": {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md",
+      "blob": "fe1ce4fbdeba73db1f432b8c3fd66422beaeb8a1",
+      "candidate_sha256": "ec06f8c743b33f16e86ea821d86f508ed8ae6f1e035102ef5f40517a18f08ab1"
+    },
+    "en": {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md",
+      "blob": "cb9ee33a69ee1719013e6ee68fa0f323d33b1ec7",
+      "candidate_sha256": "04586c72e265e15c0c7791eb382b1dd965115bed84032a53bda4a307daf5893a"
+    }
+  },
+  "source_mode": "uncommitted_editorial_overlay",
+  "environment": {
+    "platform": {
+      "id": "debian",
+      "version": "13",
+      "architecture": "x86_64"
+    },
+    "renderer": "rsvg-convert version 2.60.0",
+    "package_version": "2.60.0+dfsg-1+deb13u1",
+    "package_url": "https://deb.debian.org/debian-security/pool/main/libr/librsvg/librsvg2-bin_2.60.0+dfsg-1+deb13u1_amd64.deb",
+    "package_sha256": "13c228660facc9f7d154aa106425eacaf2a63a020dd8bec402ad3cb56db9665d",
+    "linked_libraries": [
+      {
+        "soname": "libX11.so.6",
+        "path": "/lib/x86_64-linux-gnu/libX11.so.6"
+      },
+      {
+        "soname": "libXau.so.6",
+        "path": "/lib/x86_64-linux-gnu/libXau.so.6"
+      },
+      {
+        "soname": "libXdmcp.so.6",
+        "path": "/lib/x86_64-linux-gnu/libXdmcp.so.6"
+      },
+      {
+        "soname": "libXext.so.6",
+        "path": "/lib/x86_64-linux-gnu/libXext.so.6"
+      },
+      {
+        "soname": "libXrender.so.1",
+        "path": "/lib/x86_64-linux-gnu/libXrender.so.1"
+      },
+      {
+        "soname": "libatomic.so.1",
+        "path": "/lib/x86_64-linux-gnu/libatomic.so.1"
+      },
+      {
+        "soname": "libblkid.so.1",
+        "path": "/lib/x86_64-linux-gnu/libblkid.so.1"
+      },
+      {
+        "soname": "libbrotlicommon.so.1",
+        "path": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1"
+      },
+      {
+        "soname": "libbrotlidec.so.1",
+        "path": "/lib/x86_64-linux-gnu/libbrotlidec.so.1"
+      },
+      {
+        "soname": "libbz2.so.1.0",
+        "path": "/lib/x86_64-linux-gnu/libbz2.so.1.0"
+      },
+      {
+        "soname": "libc.so.6",
+        "path": "/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      {
+        "soname": "libcairo-gobject.so.2",
+        "path": "/lib/x86_64-linux-gnu/libcairo-gobject.so.2"
+      },
+      {
+        "soname": "libcairo.so.2",
+        "path": "/lib/x86_64-linux-gnu/libcairo.so.2"
+      },
+      {
+        "soname": "libdatrie.so.1",
+        "path": "/lib/x86_64-linux-gnu/libdatrie.so.1"
+      },
+      {
+        "soname": "libdav1d.so.7",
+        "path": "/lib/x86_64-linux-gnu/libdav1d.so.7"
+      },
+      {
+        "soname": "libexpat.so.1",
+        "path": "/lib/x86_64-linux-gnu/libexpat.so.1"
+      },
+      {
+        "soname": "libffi.so.8",
+        "path": "/lib/x86_64-linux-gnu/libffi.so.8"
+      },
+      {
+        "soname": "libfontconfig.so.1",
+        "path": "/lib/x86_64-linux-gnu/libfontconfig.so.1"
+      },
+      {
+        "soname": "libfreetype.so.6",
+        "path": "/lib/x86_64-linux-gnu/libfreetype.so.6"
+      },
+      {
+        "soname": "libfribidi.so.0",
+        "path": "/lib/x86_64-linux-gnu/libfribidi.so.0"
+      },
+      {
+        "soname": "libgcc_s.so.1",
+        "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1"
+      },
+      {
+        "soname": "libgio-2.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libgio-2.0.so.0"
+      },
+      {
+        "soname": "libglib-2.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libglib-2.0.so.0"
+      },
+      {
+        "soname": "libgmodule-2.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libgmodule-2.0.so.0"
+      },
+      {
+        "soname": "libgobject-2.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libgobject-2.0.so.0"
+      },
+      {
+        "soname": "libgraphite2.so.3",
+        "path": "/lib/x86_64-linux-gnu/libgraphite2.so.3"
+      },
+      {
+        "soname": "libharfbuzz.so.0",
+        "path": "/lib/x86_64-linux-gnu/libharfbuzz.so.0"
+      },
+      {
+        "soname": "liblzma.so.5",
+        "path": "/lib/x86_64-linux-gnu/liblzma.so.5"
+      },
+      {
+        "soname": "libm.so.6",
+        "path": "/lib/x86_64-linux-gnu/libm.so.6"
+      },
+      {
+        "soname": "libmount.so.1",
+        "path": "/lib/x86_64-linux-gnu/libmount.so.1"
+      },
+      {
+        "soname": "libpango-1.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libpango-1.0.so.0"
+      },
+      {
+        "soname": "libpangocairo-1.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0"
+      },
+      {
+        "soname": "libpangoft2-1.0.so.0",
+        "path": "/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0"
+      },
+      {
+        "soname": "libpcre2-8.so.0",
+        "path": "/lib/x86_64-linux-gnu/libpcre2-8.so.0"
+      },
+      {
+        "soname": "libpixman-1.so.0",
+        "path": "/lib/x86_64-linux-gnu/libpixman-1.so.0"
+      },
+      {
+        "soname": "libpng16.so.16",
+        "path": "/lib/x86_64-linux-gnu/libpng16.so.16"
+      },
+      {
+        "soname": "libselinux.so.1",
+        "path": "/lib/x86_64-linux-gnu/libselinux.so.1"
+      },
+      {
+        "soname": "libthai.so.0",
+        "path": "/lib/x86_64-linux-gnu/libthai.so.0"
+      },
+      {
+        "soname": "libxcb-render.so.0",
+        "path": "/lib/x86_64-linux-gnu/libxcb-render.so.0"
+      },
+      {
+        "soname": "libxcb-shm.so.0",
+        "path": "/lib/x86_64-linux-gnu/libxcb-shm.so.0"
+      },
+      {
+        "soname": "libxcb.so.1",
+        "path": "/lib/x86_64-linux-gnu/libxcb.so.1"
+      },
+      {
+        "soname": "libxml2.so.2",
+        "path": "/lib/x86_64-linux-gnu/libxml2.so.2"
+      },
+      {
+        "soname": "libz.so.1",
+        "path": "/lib/x86_64-linux-gnu/libz.so.1"
+      }
+    ],
+    "executable_sha256": "aeba32f8e9aaa571e72b7f083f5d40ff306d0de9abb19cfc8373f5a00ab4eb91",
+    "python": "3.12.14",
+    "pillow": "11.3.0",
+    "dependencies": [
+      "libcairo-gobject2=1.18.4-1+b1",
+      "libcairo2=1.18.4-1+b1",
+      "libdav1d7=1.5.1-1",
+      "libfontconfig1=2.15.0-2.3",
+      "libfreetype6=2.13.3+dfsg-1+deb13u1",
+      "libglib2.0-0t64=2.84.4-3~deb13u5",
+      "libpango-1.0-0=1.56.3-1",
+      "libpangocairo-1.0-0=1.56.3-1",
+      "libxml2=2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+    ],
+    "fonts": [
+      {
+        "weight": 400,
+        "file": "IBMPlexSans-Regular.ttf",
+        "url": "https://raw.githubusercontent.com/IBM/plex/242c4cccd37e87985a5337815c99b960ef13c65c/IBM-Plex-Sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf",
+        "release": "IBM Plex v6.4.2",
+        "source_revision": "242c4cccd37e87985a5337815c99b960ef13c65c",
+        "sha256": "975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5",
+        "raster_sha256": "1fb087da88c027a01f76e639ca8353e13f64a53653537519ed8aca310c4136d6",
+        "png_sha256": "d236d6d6615759ce396a8dd2ba4cd433d98b10da4bfd59a9eac3c2aa24af9dc5"
+      },
+      {
+        "weight": 500,
+        "file": "IBMPlexSans-Medium.ttf",
+        "url": "https://raw.githubusercontent.com/IBM/plex/242c4cccd37e87985a5337815c99b960ef13c65c/IBM-Plex-Sans/fonts/complete/ttf/IBMPlexSans-Medium.ttf",
+        "release": "IBM Plex v6.4.2",
+        "source_revision": "242c4cccd37e87985a5337815c99b960ef13c65c",
+        "sha256": "331c8639d7598b2cde62a911a71db195e30cb655cd6bdf2e324a7e984955f907",
+        "raster_sha256": "1feb580aba8a5475defe3ac08555bee0fbd203587fa1b7704beacb7466c771cb",
+        "png_sha256": "f951995aed43107b395dfdc6ec382c6a8fc17ba8f411317d1466fb20ed47678b"
+      },
+      {
+        "weight": 600,
+        "file": "IBMPlexSans-SemiBold.ttf",
+        "url": "https://raw.githubusercontent.com/IBM/plex/242c4cccd37e87985a5337815c99b960ef13c65c/IBM-Plex-Sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf",
+        "release": "IBM Plex v6.4.2",
+        "source_revision": "242c4cccd37e87985a5337815c99b960ef13c65c",
+        "sha256": "a20caf8286023a6a7a85e40b1d2a4ae9fc3e3b1f9eda8f4c542dd4986af67bb1",
+        "raster_sha256": "7fd73d434f6cf548cba7516b099df3eed06a15899b71f6eb264a69b0a1b28d28",
+        "png_sha256": "f2510bf8534908b7243aeb26e2716b9b55a52127cb9d052a889aadea8316a154"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "figure": "6.01",
+      "diagram": "TV-DIA-013",
+      "languages": {
+        "es": {
+          "figure_number": 1,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.es.svg",
+          "blob": "f388045af6bfb418422bce6faf6ac985a73d947c",
+          "sha256": "391892cceee541e71f4ba891ef03a922cb08808ab8f207015735ef7fc206de45",
+          "viewBox": "0 0 960 590",
+          "font_weights": [
+            400,
+            500,
+            600
+          ],
+          "title": "Objetos y dimensiones de valoración",
+          "description": "Características, posibilidades y resultados relacionados con una valoración contextual que considera partes interesadas, necesidades, objetivos, criterios, contexto, referencia, horizonte y evidencias.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.es.svg",
+          "editorial_base_blob": "59be4346913f6ed52f3dd4f2b35755a6c3b83fb1",
+          "editorial_base_sha256": "878c5982699e88c376aec708209b3e772f2e5783c248d9e7143196c25932de98",
+          "png": "6.01.es.png",
+          "dimensions": [
+            1440,
+            885
+          ],
+          "png_sha256": "6fc8b6c793f094657a55e198b7afd2cdc49d2243e8fde6e01fc4d98f5786f9ff",
+          "effective_fonts": [
+            "IBMPlexSans-Medium.ttf",
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 98,
+          "manuscript_section": "La noción de valor",
+          "manuscript_caption": "*Figura 6.1. Objetos y dimensiones de valoración. Las relaciones son analíticas, no causales ni de agregación.*",
+          "manuscript_alt": "Características, posibilidades y resultados relacionados con una valoración contextual que considera partes interesadas, necesidades, objetivos, criterios, contexto, referencia, horizonte y evidencias."
+        },
+        "en": {
+          "figure_number": 1,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.en.svg",
+          "blob": "a35dd0f1f6aa0e7bd8148cc9155fce7c7f5f8c06",
+          "sha256": "ae3206eaf3d564dcf757bc73b253b9f2cae295e82a43483557c473ae074c6b69",
+          "viewBox": "0 0 960 590",
+          "font_weights": [
+            400,
+            500,
+            600
+          ],
+          "title": "Objects and dimensions of evaluation",
+          "description": "Characteristics, possibilities and outcomes linked to contextual evaluation considering stakeholders, needs, objectives, criteria, context, reference, horizon and evidence.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.en.svg",
+          "editorial_base_blob": "29161d5fbd6c221eeea65108c487eb1ed1d4958d",
+          "editorial_base_sha256": "bd0877672b822ba65e627a6327c3d2ed493cc224efbd11d8791a2e4d5b9f2544",
+          "png": "6.01.en.png",
+          "dimensions": [
+            1440,
+            885
+          ],
+          "png_sha256": "916de6251c65432a5297ce5ab13ca80152e1d422953f9d421c284ece0867d3dc",
+          "effective_fonts": [
+            "IBMPlexSans-Medium.ttf",
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 98,
+          "manuscript_section": "The notion of value",
+          "manuscript_caption": "*Figure 6.1. Objects and dimensions of evaluation. Relationships are analytical, not causal or aggregative.*",
+          "manuscript_alt": "Characteristics, possibilities and outcomes linked to contextual evaluation considering stakeholders, needs, objectives, criteria, context, reference, horizon and evidence."
+        }
+      },
+      "pair": {
+        "path": "6.01.pair.png",
+        "dimensions": [
+          2910,
+          935
+        ],
+        "sha256": "cbd361bd70dab70da50e3089a18b29aa8b099f4eec28174ab080bf60091a5f33"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Valoración contextual y relaciones analíticas. Las tres clases de objeto y los siete elementos se corresponden con el pie.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.02",
+      "diagram": "TV-DIA-014",
+      "languages": {
+        "es": {
+          "figure_number": 2,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg",
+          "blob": "b7005dcb6e4ffc539c9102b8739c4d4c3586fa50",
+          "sha256": "f22f44b3efe0259aabfd9f5d350250ad0f8d7ffc1ead6bfd10e9154c5c08feee",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400,
+            500,
+            600
+          ],
+          "title": "El valor desde diferentes perspectivas",
+          "description": "La inspección remota de tuberías se relaciona con continuidad y costes para el operador, seguridad para los trabajadores, fiabilidad para los usuarios y riesgos ambientales para la comunidad.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg",
+          "editorial_base_blob": "f2ee171f8a79f027314554ed6fa2c52388e65b12",
+          "editorial_base_sha256": "aa1ca4c7bdaade6bc5112930c1d52baa2a4a172933486cd68d9ac22a7dfa1a74",
+          "png": "6.02.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "1d4c1612900fa7a8a485fbd547f0f6427f32b8f287d9245c32a276d7cfea7743",
+          "effective_fonts": [
+            "IBMPlexSans-Medium.ttf",
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 114,
+          "manuscript_section": "Valor y partes interesadas",
+          "manuscript_caption": "*Figura 6.2. El valor desde diferentes perspectivas. Ejemplo hipotético de inspección remota; los beneficios requieren condiciones y evidencias.*",
+          "manuscript_alt": "La inspección remota de tuberías se relaciona con continuidad y costes para el operador, seguridad para los trabajadores, fiabilidad para los usuarios y riesgos ambientales para la comunidad."
+        },
+        "en": {
+          "figure_number": 2,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg",
+          "blob": "60d0d7e83b225ae6a0086c5536b9d860586bd367",
+          "sha256": "0675281bdce852b729752b5ad07b5f3f316465268800b9a4c32d069749abd231",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400,
+            500,
+            600
+          ],
+          "title": "Value from different perspectives",
+          "description": "Remote pipe inspection relates to continuity and costs for the operator, safety for workers, supply reliability for users and environmental risks for the community.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg",
+          "editorial_base_blob": "4f08269ba96d697983dd449fcb974e2012cbeb6c",
+          "editorial_base_sha256": "afe6ebb09ce7d70cdcdd4fdafb700f74cbcb47b5d7f1a39833e60056105fcfb7",
+          "png": "6.02.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "629f4b257c5edc05580294ed6cbb118e2648674ff38febbe27429990c4b80024",
+          "effective_fonts": [
+            "IBMPlexSans-Medium.ttf",
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 114,
+          "manuscript_section": "Value and stakeholders",
+          "manuscript_caption": "*Figure 6.2. Value from different perspectives. Hypothetical remote inspection example; benefits depend on conditions and evidence.*",
+          "manuscript_alt": "Remote pipe inspection relates to continuity and costs for the operator, safety for workers, supply reliability for users and environmental risks for the community."
+        }
+      },
+      "pair": {
+        "path": "6.02.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "4104ff4c8d3c993fbf7cd2d11008aa81d2ab316d1ebd4c0c482cec5a30e1eea9"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Cuatro perspectivas sobre la inspección remota. El texto alternativo explicita los riesgos ambientales de la comunidad.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.03",
+      "diagram": "TV-DIA-015",
+      "languages": {
+        "es": {
+          "figure_number": 3,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.es.svg",
+          "blob": "2b8f4576901f414aabb35872b7847789c53b3c93",
+          "sha256": "626fad3141c5be9a2d1097d052e725d7d64ea83425ac0a661aca3861f22bb5fd",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Mismas posibilidades, diferentes contextos",
+          "description": "Mismas tres modalidades accesibles en dos contextos de acceso físico sencillo y difícil; la relevancia de la inspección remota puede variar.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.es.svg",
+          "editorial_base_blob": "92f5461f87f4c5603acdd4ba4a7ca02a7cba8bf6",
+          "editorial_base_sha256": "d8226a83bae0b484fcd055057a11896fbe333c6fe4641debeed0da1c00c48cdc",
+          "png": "6.03.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "af7698062a950c36f957327b938fc3601ced124461a3fa243958ffab4026d1f7",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 153,
+          "manuscript_section": "El contexto de la valoración",
+          "manuscript_caption": "*Figura 6.3. Mismas posibilidades, diferentes contextos.* Mismas tres modalidades accesibles en dos contextos de acceso físico sencillo y difícil; la relevancia de la inspección remota puede variar.",
+          "manuscript_alt": "Mismas tres modalidades accesibles en dos contextos de acceso físico sencillo y difícil; la relevancia de la inspección remota puede variar."
+        },
+        "en": {
+          "figure_number": 3,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.en.svg",
+          "blob": "dd08db66a8af8772f1224b1705f4027ed8f6e0c5",
+          "sha256": "c5cc05567300924af7bb450503f2ef5a97aa1f78123746a3aacb30365270371c",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Same possibilities, different contexts",
+          "description": "Same three accessible modalities in easy and difficult physical access contexts; relevance of remote inspection may differ.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.en.svg",
+          "editorial_base_blob": "29813010f126243f5dee64b7a18dc9ac1f6b91c4",
+          "editorial_base_sha256": "caa9e43d884f018d1c66a8fd46022679ff378092798b5ef471fa28f47baf5552",
+          "png": "6.03.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "ba293bd47e2117abb002cce2fef9c3cd409d3097c8fa341e0b255b93242fd5c4",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 153,
+          "manuscript_section": "The context of evaluation",
+          "manuscript_caption": "*Figure 6.3. Same possibilities, different contexts.* Same three accessible modalities in easy and difficult physical access contexts; relevance of remote inspection may differ.",
+          "manuscript_alt": "Same three accessible modalities in easy and difficult physical access contexts; relevance of remote inspection may differ."
+        }
+      },
+      "pair": {
+        "path": "6.03.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "b1094c810f27da9c694b7b73feb84df1722842f2c91523791db2be2629e8d8b6"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Las tres modalidades se mantienen en ambos contextos; cambia la relevancia posible de la inspección remota.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.04",
+      "diagram": "TV-DIA-016",
+      "languages": {
+        "es": {
+          "figure_number": 4,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-016/source/stakeholder-roles.es.svg",
+          "blob": "9648adee546c89b1d430b50a5ec7e43e750d1b4e",
+          "sha256": "504efa8bf6f49e273cc2f7f76adcfd5d21a025d296bca65c2c9635d5438461aa",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Evaluadores, beneficiarios y partes afectadas",
+          "description": "Beneficiarios dentro del conjunto de partes afectadas; evaluadores se solapan parcialmente con ambos conjuntos.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-016/source/stakeholder-roles.es.svg",
+          "editorial_base_blob": "35c203918b86aea17516fea0873a228865447c64",
+          "editorial_base_sha256": "d48d1587896f4ac30f12fcf44f87dfd1c4314cdbe9fe7d871ff9f5f69e816e85",
+          "png": "6.04.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "63b3be17e3ef22c3710b02e91a7b0b76c9cde4691650c4cc5e0ecda9b0fab962",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 169,
+          "manuscript_section": "Partes interesadas y perspectivas de valoración",
+          "manuscript_caption": "*Figura 6.4. Evaluadores, beneficiarios y partes afectadas.* Beneficiarios dentro del conjunto de partes afectadas; evaluadores se solapan parcialmente con ambos conjuntos.",
+          "manuscript_alt": "Beneficiarios dentro del conjunto de partes afectadas; evaluadores se solapan parcialmente con ambos conjuntos."
+        },
+        "en": {
+          "figure_number": 4,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg",
+          "blob": "21ace1ae8cf8ff31e90d1b84998604cd7bf1d129",
+          "sha256": "57b25906bee0bc6c69ca28a12fe5cbb1f8b178e1bc8cec270fe9288685fc9269",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Evaluators, beneficiaries and affected parties",
+          "description": "Beneficiaries nested within affected parties; evaluators partially overlap both sets.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg",
+          "editorial_base_blob": "b55dd153e1945ae5baf0c4d0fedf94da90d70a00",
+          "editorial_base_sha256": "e6fe5b9bf755371f1902ac1c7f15a3d52b6fa6b5929556e499d279d53309adb4",
+          "png": "6.04.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "d0483150fb87a4f4ca2b743b75df817b8766fcf9d8237aef6a2c1388805bcfa0",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 169,
+          "manuscript_section": "Stakeholders and evaluation perspectives",
+          "manuscript_caption": "*Figure 6.4. Evaluators, beneficiaries and affected parties.* Beneficiaries nested within affected parties; evaluators partially overlap both sets.",
+          "manuscript_alt": "Beneficiaries nested within affected parties; evaluators partially overlap both sets."
+        }
+      },
+      "pair": {
+        "path": "6.04.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "3a5cf5f481fa7392a97a28384a915c43e37381b4758874cd8a0897ad0588bef0"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Separé el rótulo de partes afectadas del contorno. Los beneficiarios quedan dentro del conjunto y se conserva la intersección con evaluadores.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.05",
+      "diagram": "TV-DIA-017",
+      "languages": {
+        "es": {
+          "figure_number": 5,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-017/source/comparison-reference.es.svg",
+          "blob": "5fd7cc545f17934b095a980fc80294c22338977b",
+          "sha256": "2da6cb6db7e9d83c3ed59792d5382aebc5fe7ee9778ef34c5e67c194aadaf137",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "La importancia de la referencia de comparación",
+          "description": "Duraciones hipotéticas: actual 10 h, A 6 h, B 4 h. A requiere 4 h menos que la actual y 2 h más que B.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-017/source/comparison-reference.es.svg",
+          "editorial_base_blob": "a246860fb4f741d1c288f5185f62e8a97c34b2e1",
+          "editorial_base_sha256": "827e34920616be36af283a4ced26165dab6ce94268729932dc5ba5e862a946dc",
+          "png": "6.05.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "f6862ad8fde9fb5ed3dbe56bb6eb8297caaa643be4d383e65dec4f47a046e033",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 207,
+          "manuscript_section": "La situación de referencia",
+          "manuscript_caption": "*Figura 6.5. La importancia de la referencia de comparación.* Duraciones hipotéticas: actual 10 h, A 6 h, B 4 h. A requiere 4 h menos que la actual y 2 h más que B.",
+          "manuscript_alt": "Duraciones hipotéticas: actual 10 h, A 6 h, B 4 h. A requiere 4 h menos que la actual y 2 h más que B."
+        },
+        "en": {
+          "figure_number": 5,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-017/source/comparison-reference.en.svg",
+          "blob": "146c400ad4d285e1bcc932ff6b5f87c34e4b1b93",
+          "sha256": "210afc384dcb4ef509e51a50be5bfceec1caeb5ee0f26fb68bc3864d32a560b6",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "The importance of the comparison reference",
+          "description": "Hypothetical durations: current 10 h, A 6 h, B 4 h. A takes 4 h less than current and 2 h more than B.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-017/source/comparison-reference.en.svg",
+          "editorial_base_blob": "f6c4efa39dcdde067412d314a72c821d1c206c7e",
+          "editorial_base_sha256": "59233ce4891128372bf713b0b617d7847f31fa8c99d8448f4cdc59749d3cf35d",
+          "png": "6.05.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "d47c27976d6ef9629c575abf8d27319041cc0b50468f78257f482660dac8d648",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 207,
+          "manuscript_section": "The reference situation",
+          "manuscript_caption": "*Figure 6.5. The importance of the comparison reference.* Hypothetical durations: current 10 h, A 6 h, B 4 h. A takes 4 h less than current and 2 h more than B.",
+          "manuscript_alt": "Hypothetical durations: current 10 h, A 6 h, B 4 h. A takes 4 h less than current and 2 h more than B."
+        }
+      },
+      "pair": {
+        "path": "6.05.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "efa63d5791aa15928c608116f2e215c880988d2034a614f63ae7d6334d38c81f"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Verifiqué la escala proporcional de 10, 6 y 4 h y las diferencias de 4 y 2 h para A.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.06",
+      "diagram": "TV-DIA-018",
+      "languages": {
+        "es": {
+          "figure_number": 6,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-018/source/time-horizons.es.svg",
+          "blob": "5bd198689957777276bcb7baa207898f428737ce",
+          "sha256": "7986fb677737962704f80adf2fb1b788b7c229a045f074defd9eef59948cf695",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Costes y beneficios en diferentes horizontes temporales",
+          "description": "Línea temporal ilustrativa: adquisición y formación, posibles mejoras de inspección y posibles fallos evitados; sin escala cuantitativa.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-018/source/time-horizons.es.svg",
+          "editorial_base_blob": "9c25156b6f55c81098f3514e297e0602d7d85b70",
+          "editorial_base_sha256": "770cf234a3739b980a6e26986a31048552cf495e6a293c08793a303d4ff069a0",
+          "png": "6.06.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "01414d358c6f2645e371c057f7c1d775d4e47aaedd40e013c63bb812909821b3",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 219,
+          "manuscript_section": "Horizontes temporales y evolución del valor",
+          "manuscript_caption": "*Figura 6.6. Costes y beneficios en diferentes horizontes temporales.* Línea temporal ilustrativa: adquisición y formación, posibles mejoras de inspección y posibles fallos evitados; sin escala cuantitativa.",
+          "manuscript_alt": "Línea temporal ilustrativa: adquisición y formación, posibles mejoras de inspección y posibles fallos evitados; sin escala cuantitativa."
+        },
+        "en": {
+          "figure_number": 6,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-018/source/time-horizons.en.svg",
+          "blob": "99e5c8dc4d90d318b399cfdb9d8932d7d458badc",
+          "sha256": "e41e7d584b3d32325b2654fe7fce3912038f778051afba5f435dce34efbb7527",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Costs and benefits across time horizons",
+          "description": "Illustrative timeline: acquisition and training, potential inspection improvements and potential failures avoided; no quantitative scale.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-018/source/time-horizons.en.svg",
+          "editorial_base_blob": "07f61e015a0700a0d24c97466ac9321817e2c0df",
+          "editorial_base_sha256": "36ead44c8b165f191865a18585fa93f80ffa2c575af292b8739036a38840d3b3",
+          "png": "6.06.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "018cbebbc8b641046ecb6dafff7e7cb72ea7c524ad12cd2f47a9b52ab70c5f35",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 219,
+          "manuscript_section": "Time horizons and the evolution of value",
+          "manuscript_caption": "*Figure 6.6. Costs and benefits across time horizons.* Illustrative timeline: acquisition and training, potential inspection improvements and potential failures avoided; no quantitative scale.",
+          "manuscript_alt": "Illustrative timeline: acquisition and training, potential inspection improvements and potential failures avoided; no quantitative scale."
+        }
+      },
+      "pair": {
+        "path": "6.06.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "54e92aea1e8c1cdd729ddbcee3885fbd4b6768e2494cc8a95ba391f0aff2cce8"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "La cronología conserva adquisición/formación y dos beneficios posibles, sin escala cuantitativa.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.07",
+      "diagram": "TV-DIA-019",
+      "languages": {
+        "es": {
+          "figure_number": 7,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-019/source/three-value-perspectives.es.svg",
+          "blob": "23ce18559707498c729d7d6bf44e64bdc2e1bef1",
+          "sha256": "f56fceac68eab93fc327412e9a449b540bcc1aee24859f59babf32ab578efb4e",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Valor potencial, esperado y realizado",
+          "description": "Tres perspectivas paralelas relacionadas con contexto, criterios, horizonte y evidencias; no etapas ni orden de magnitud.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-019/source/three-value-perspectives.es.svg",
+          "editorial_base_blob": "611b89780bf5f9ffd6d8cf76d9e522e01997593b",
+          "editorial_base_sha256": "9fcc79b28accd34453e148873981bd0d67645c6de689c7f44f9908e4e723aa19",
+          "png": "6.07.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "084e4107eec4e047ab8306a2d534326c556ad79d7b2837ff649b22148860bf0b",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 278,
+          "manuscript_section": "Relaciones y diferencias entre las tres perspectivas",
+          "manuscript_caption": "*Figura 6.7. Valor potencial, esperado y realizado.* Tres perspectivas paralelas relacionadas con contexto, criterios, horizonte y evidencias; no etapas ni orden de magnitud.",
+          "manuscript_alt": "Tres perspectivas paralelas relacionadas con contexto, criterios, horizonte y evidencias; no etapas ni orden de magnitud."
+        },
+        "en": {
+          "figure_number": 7,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-019/source/three-value-perspectives.en.svg",
+          "blob": "64ea85075e3f4f67b9e07570227d320853e7f969",
+          "sha256": "814a6d2c484c9aefd32c1250105855da32e8ef692e9912aa244c0e8d55c3246c",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Potential, anticipated and realised value",
+          "description": "Three parallel perspectives related to context, criteria, horizon and evidence; no stages or magnitude ordering.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-019/source/three-value-perspectives.en.svg",
+          "editorial_base_blob": "8ba3a6ad0632357515572943e3a217a5282892a8",
+          "editorial_base_sha256": "27ebe5e124deafa54d706b1fc36fa70a09dc4536cb8ee80c8cc80ee5229d0dba",
+          "png": "6.07.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "a63a4fe51f774df19f53cabf36fdcbe515b299d70c70d76e8925e5a40d4249fe",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 278,
+          "manuscript_section": "Relationships and distinctions between the three perspectives",
+          "manuscript_caption": "*Figure 6.7. Potential, anticipated and realised value.* Three parallel perspectives related to context, criteria, horizon and evidence; no stages or magnitude ordering.",
+          "manuscript_alt": "Three parallel perspectives related to context, criteria, horizon and evidence; no stages or magnitude ordering."
+        }
+      },
+      "pair": {
+        "path": "6.07.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "94db8579fb5d4fcd92edea5b92da4eab4470f074d9b9f0c7bb1847f0fc2437f4"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Potencial, esperado y realizado mantienen el mismo peso gráfico y los criterios compartidos.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.08",
+      "diagram": "TV-DIA-020",
+      "languages": {
+        "es": {
+          "figure_number": 8,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-020/source/economic-value-perspectives.es.svg",
+          "blob": "dbd788c06fa81e9f13bf29bddd6faa4a3961af14",
+          "sha256": "907170b6d81328d6da1d367782bbd37e0a5d89ed283634c4843bb907fe1d541f",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Tres perspectivas sobre el valor económico",
+          "description": "Coste de referencia 100.000 €, observado 82.000 €; ahorros de escenario favorable 40.000 €, estimación 25.000 € y diferencia observada 18.000 €. Ejemplo ficticio, no causal.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-020/source/economic-value-perspectives.es.svg",
+          "editorial_base_blob": "b38d529eed36d82c7271770f042ecacd0771e752",
+          "editorial_base_sha256": "6dac68edd5a2cbbe440b81639d12a3ee555157eb40a42a39f15ef1d09ccaa6f5",
+          "png": "6.08.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "ffcc51b76c986052d31ee4a955841018a03d03a6dac0fb87bd1a2b3f7dfd7f51",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 292,
+          "manuscript_section": "Relaciones y diferencias entre las tres perspectivas",
+          "manuscript_caption": "*Figura 6.8. Tres perspectivas sobre el valor económico.* Coste de referencia 100.000 €, observado 82.000 €; ahorros de escenario favorable 40.000 €, estimación 25.000 € y diferencia observada 18.000 €. Ejemplo ficticio, no causal.",
+          "manuscript_alt": "Coste de referencia 100.000 €, observado 82.000 €; ahorros de escenario favorable 40.000 €, estimación 25.000 € y diferencia observada 18.000 €. Ejemplo ficticio, no causal."
+        },
+        "en": {
+          "figure_number": 8,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-020/source/economic-value-perspectives.en.svg",
+          "blob": "ea3e6f2188fc3ac3b967a38a1964ff4954577d48",
+          "sha256": "268578cbe8be6af9d4abfd519bc2800d70381b92c1b2d0790b75c2bba128c79f",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Three perspectives on economic value",
+          "description": "Reference cost EUR 100,000, observed EUR 82,000; favourable scenario saving EUR 40,000, estimate EUR 25,000 and observed difference EUR 18,000. Fictional, not causal.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-020/source/economic-value-perspectives.en.svg",
+          "editorial_base_blob": "dfc48b6764c4f2464a943504c4cbeb3e0bb280ec",
+          "editorial_base_sha256": "f0f3619c5c3acb37c04284f4ffda91e73f46d586124195811861a67f8cc73925",
+          "png": "6.08.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "402955d5be51273c15755959652bad4c91a407f9819f145d6264f6d9136f69eb",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 292,
+          "manuscript_section": "Relationships and distinctions between the three perspectives",
+          "manuscript_caption": "*Figure 6.8. Three perspectives on economic value.* Reference cost EUR 100,000, observed EUR 82,000; favourable scenario saving EUR 40,000, estimate EUR 25,000 and observed difference EUR 18,000. Fictional, not causal.",
+          "manuscript_alt": "Reference cost EUR 100,000, observed EUR 82,000; favourable scenario saving EUR 40,000, estimate EUR 25,000 and observed difference EUR 18,000. Fictional, not causal."
+        }
+      },
+      "pair": {
+        "path": "6.08.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "40584e0496fe7fd4af45ab4ffcae070a071c839a406b4e2cb8807a153e76a7e8"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Separé las cifras de los extremos de las barras. Se conservan 40 000, 25 000 y 18 000 € y la diferencia 100 000 − 82 000.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.09",
+      "diagram": "TV-DIA-021",
+      "languages": {
+        "es": {
+          "figure_number": 9,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-021/source/availability-value.es.svg",
+          "blob": "daa55703545563d4adf2ba615f908d4aaff545e9",
+          "sha256": "f2b7f5121978a6dd673a0eab9322f474febad3aa10d61b2d0d727074cb57c32d",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "El valor de disponer de una posibilidad",
+          "description": "Generador disponible, utilizado o no utilizado; posible valor de disponibilidad en ambos casos, distinto de beneficios de uso.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-021/source/availability-value.es.svg",
+          "editorial_base_blob": "36b695f6277114a4df1e25eeb04682504c406bf1",
+          "editorial_base_sha256": "b2d6af3984e57717083c9a8e1d1b5b0ab50e082410f510603c58f9e36c43ae61",
+          "png": "6.09.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "a4c5784a718824cefd79b58470edab442500c625c6c66c30b6c3a82c7d470ad2",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 306,
+          "manuscript_section": "El valor asociado a la disponibilidad de posibilidades",
+          "manuscript_caption": "*Figura 6.9. El valor de disponer de una posibilidad.* Generador disponible, utilizado o no utilizado; posible valor de disponibilidad en ambos casos, distinto de beneficios de uso.",
+          "manuscript_alt": "Generador disponible, utilizado o no utilizado; posible valor de disponibilidad en ambos casos, distinto de beneficios de uso."
+        },
+        "en": {
+          "figure_number": 9,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-021/source/availability-value.en.svg",
+          "blob": "413c4b2b607440b89d3b059b6753caf34fdada32",
+          "sha256": "5b54943fd1d47b8dcb419aabd3c87632e8fa5ef330d6b7bb8dc862c91ac01af8",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "The value of having an option available",
+          "description": "Available generator, used or not used; potential availability value in both cases, distinct from use-related benefits.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-021/source/availability-value.en.svg",
+          "editorial_base_blob": "fbc1ce490e84696fe203c0cb9f37ed6b5ecefbaa",
+          "editorial_base_sha256": "e4e48feec98859fbe35a885a43e982abe3164a65dc1a29d57e2611090d9cd54e",
+          "png": "6.09.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "37fff059c500139301eacc00558792885dd0653267294403c3c3548b2bd4f633",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 306,
+          "manuscript_section": "Value associated with the availability of possibilities",
+          "manuscript_caption": "*Figure 6.9. The value of having an option available.* Available generator, used or not used; potential availability value in both cases, distinct from use-related benefits.",
+          "manuscript_alt": "Available generator, used or not used; potential availability value in both cases, distinct from use-related benefits."
+        }
+      },
+      "pair": {
+        "path": "6.09.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "59deff9102d7c4fc3e55782e7502d97e19f22be38a184b967bf07fc0ce0fcd6f"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Las dos ramas conservan el valor posible de disponibilidad y distinguen los beneficios de uso.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.10",
+      "diagram": "TV-DIA-022",
+      "languages": {
+        "es": {
+          "figure_number": 10,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-022/source/revising-value-estimates.es.svg",
+          "blob": "9c534a2e8f2d96b91abb90f3cf7e2a57059d4748",
+          "sha256": "fbeb7369ce9008f76ccca2a119a86df47fd88dcf4ec56a1c31bf0c83ee4fbb31",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Revisión de las estimaciones de valor",
+          "description": "Estimaciones 25, 22 y 19 miles de euros, rangos 10–40, 15–30 y 16–23; observado 18. Rangos ilustrativos, no intervalos de confianza.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-022/source/revising-value-estimates.es.svg",
+          "editorial_base_blob": "05e6c42b471a4246ce158efdfc671b1262389824",
+          "editorial_base_sha256": "d6f69c1282b40dcc898abdc3b676d84b0528eaf835c959c3054b597df11de969",
+          "png": "6.10.es.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "933cd0c1c468bcf47cd942ffa29c083568a33e0fb9e70b34c1697224b42ffe0a",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 322,
+          "manuscript_section": "Incertidumbre, evidencias y revisión de las valoraciones",
+          "manuscript_caption": "*Figura 6.10. Revisión de las estimaciones de valor.* Estimaciones 25, 22 y 19 miles de euros, rangos 10–40, 15–30 y 16–23; observado 18. Rangos ilustrativos, no intervalos de confianza.",
+          "manuscript_alt": "Estimaciones 25, 22 y 19 miles de euros, rangos 10–40, 15–30 y 16–23; observado 18. Rangos ilustrativos, no intervalos de confianza."
+        },
+        "en": {
+          "figure_number": 10,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-022/source/revising-value-estimates.en.svg",
+          "blob": "f6ec20603c249b611bb5104c3f4303b026ad2ed0",
+          "sha256": "2bb2da959c6fb189f34d945f94771bb8175e120f48c3814a4874ed4fb56ab352",
+          "viewBox": "0 0 960 455",
+          "font_weights": [
+            400
+          ],
+          "title": "Revising value estimates",
+          "description": "Estimates 25, 22 and 19 thousand euros, ranges 10–40, 15–30 and 16–23; observed 18. Illustrative ranges, not confidence intervals.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-022/source/revising-value-estimates.en.svg",
+          "editorial_base_blob": "6257478e5d1b3238a98399bc92838cead22ab51d",
+          "editorial_base_sha256": "615c80a84790268464932bc3b7832c4cbb1f422e299767c604ef0acdcb631839",
+          "png": "6.10.en.png",
+          "dimensions": [
+            1440,
+            683
+          ],
+          "png_sha256": "7b66d641c4b102aea8353025901889ca23afcc79a3b5b543a5fe3af98cf89232",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 322,
+          "manuscript_section": "Uncertainty, evidence and revision of value assessments",
+          "manuscript_caption": "*Figure 6.10. Revising value estimates.* Estimates 25, 22 and 19 thousand euros, ranges 10–40, 15–30 and 16–23; observed 18. Illustrative ranges, not confidence intervals.",
+          "manuscript_alt": "Estimates 25, 22 and 19 thousand euros, ranges 10–40, 15–30 and 16–23; observed 18. Illustrative ranges, not confidence intervals."
+        }
+      },
+      "pair": {
+        "path": "6.10.pair.png",
+        "dimensions": [
+          2910,
+          733
+        ],
+        "sha256": "0cf90941068f9ddec177ebb4893418577b306c195a252cd602c1aab4ba6817d6"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Verifiqué puntos 25, 22, 19 y 18, y rangos 10–40, 15–30 y 16–23. La nota los identifica como ilustrativos.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.11",
+      "diagram": "TV-DIA-023",
+      "languages": {
+        "es": {
+          "figure_number": 11,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-023/source/inspection-information-consequences.es.svg",
+          "blob": "0430f0a2f21f79d9f42fbd114d77d5aa1a31c91e",
+          "sha256": "beef8a94429de0638b0c3be10b73a3d4c6e4ee595cc111d71e1bad51d5eeb547",
+          "viewBox": "0 0 960 615",
+          "font_weights": [
+            400
+          ],
+          "title": "De la inspección a la información y sus consecuencias",
+          "description": "Inspección, imágenes y registros, información suficiente o insuficiente y posibles decisiones posteriores. Inspeccionar no equivale a reparar.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-023/source/inspection-information-consequences.es.svg",
+          "editorial_base_blob": "8f5a8283054be63baa342c116c4f279fa648f878",
+          "editorial_base_sha256": "53de475dde331621958c16a43a119c4f4f5a66054f3c1c5ece47e254d069703b",
+          "png": "6.11.es.png",
+          "dimensions": [
+            1440,
+            923
+          ],
+          "png_sha256": "966f0549bf8c2a86bc5ec269d9933a5a58425d9503e70373b50a8a019d3d716a",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 367,
+          "manuscript_section": "De la acción a los resultados",
+          "manuscript_caption": "*Figura 6.11. De la inspección a la información y sus consecuencias.* Inspección, imágenes y registros, información suficiente o insuficiente y posibles decisiones posteriores. Inspeccionar no equivale a reparar.",
+          "manuscript_alt": "Inspección, imágenes y registros, información suficiente o insuficiente y posibles decisiones posteriores. Inspeccionar no equivale a reparar."
+        },
+        "en": {
+          "figure_number": 11,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-023/source/inspection-information-consequences.en.svg",
+          "blob": "a3340a186b39bf538d403c12ee157547cd08bf1f",
+          "sha256": "56e9ae4d81d43e31f16da9f9797c0d1ea51ae3c6216b01ffbc94797b374e801f",
+          "viewBox": "0 0 960 615",
+          "font_weights": [
+            400
+          ],
+          "title": "From inspection to information and its consequences",
+          "description": "Inspection, images and records, sufficient or insufficient information and potential subsequent decisions. Inspection is not repair.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-023/source/inspection-information-consequences.en.svg",
+          "editorial_base_blob": "1639358ca7843dd91401523925d620899b45aae7",
+          "editorial_base_sha256": "6c80a8f43d2138943b7f4f3706ba95d533fc8b067142c6fc5f4bf328b5de5949",
+          "png": "6.11.en.png",
+          "dimensions": [
+            1440,
+            923
+          ],
+          "png_sha256": "20ec80db30e5e2e3c9211df1bf7f4c823c83c13e965d43878202ca9b395453a4",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 367,
+          "manuscript_section": "From action to outcomes",
+          "manuscript_caption": "*Figure 6.11. From inspection to information and its consequences.* Inspection, images and records, sufficient or insufficient information and potential subsequent decisions. Inspection is not repair.",
+          "manuscript_alt": "Inspection, images and records, sufficient or insufficient information and potential subsequent decisions. Inspection is not repair."
+        }
+      },
+      "pair": {
+        "path": "6.11.pair.png",
+        "dimensions": [
+          2910,
+          973
+        ],
+        "sha256": "3076d8cfeeef57c78d0c55418d178363631f6172c7d1c3f864657aec430d1a1c"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Las ramas distinguen información suficiente e insuficiente y consecuencias condicionadas.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.12",
+      "diagram": "TV-DIA-024",
+      "languages": {
+        "es": {
+          "figure_number": 12,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.es.svg",
+          "blob": "188e9dc80c45bfd9abc6460639257c3580b44e9e",
+          "sha256": "f57187231ca54f179f1b1282d433b2643839f9c75e8331545d7b29417a8e7634",
+          "viewBox": "0 0 960 680",
+          "font_weights": [
+            400
+          ],
+          "title": "Perspectivas estructural, dinámica y evaluativa",
+          "description": "Configuración, condiciones, transformaciones accesibles, estados alcanzables, trayectorias y resultados. La valoración considera también características actuales y posibilidades disponibles; relaciones analíticas, no causales demostradas.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.es.svg",
+          "editorial_base_blob": "ebbb0ed40979c32053652ba2cfc6355e7c256948",
+          "editorial_base_sha256": "c473d24e5c16cca0214ae3ba78ed2594c218350ddb7bea2b8447ba58d393cec7",
+          "png": "6.12.es.png",
+          "dimensions": [
+            1440,
+            1020
+          ],
+          "png_sha256": "cd7241ac912f94fad3925dce160ba0ec5ba236ce20bed0cbc9e2e9aa4147a5fe",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 387,
+          "manuscript_section": "Integración de las perspectivas estructural, dinámica y evaluativa",
+          "manuscript_caption": "*Figura 6.12. Perspectivas estructural, dinámica y evaluativa.* Configuración, condiciones, transformaciones accesibles, estados alcanzables, trayectorias y resultados. La valoración considera también características actuales y posibilidades disponibles; relaciones analíticas, no causales demostradas.",
+          "manuscript_alt": "Configuración, condiciones, transformaciones accesibles, estados alcanzables, trayectorias y resultados. La valoración considera también características actuales y posibilidades disponibles; relaciones analíticas, no causales demostradas."
+        },
+        "en": {
+          "figure_number": 12,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.en.svg",
+          "blob": "64de59eb246f62f8a08a325048bd029c3e1e1dac",
+          "sha256": "0a2e4d224ca7f102a475b26204db5d5f0cf44243bc052f21bd4c502f4c8734ea",
+          "viewBox": "0 0 960 680",
+          "font_weights": [
+            400
+          ],
+          "title": "Structural, dynamic and evaluative perspectives",
+          "description": "Configuration, conditions, accessible transformations, reachable states, trajectories and outcomes. Evaluation also considers current characteristics and available possibilities; analytical relationships, not established causal links.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.en.svg",
+          "editorial_base_blob": "80f74ab330cba96ef48cbb412a7376b4ebd81a5f",
+          "editorial_base_sha256": "29ea1c5b03369877fb0d7d8c74a8747ad5a9f0291c2808862d3ddfcade1444f0",
+          "png": "6.12.en.png",
+          "dimensions": [
+            1440,
+            1020
+          ],
+          "png_sha256": "e032d8f80448275ced27f55e9284c9e3e2072593b813cb2531f62a8c55bb11be",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 387,
+          "manuscript_section": "Integrating structural, dynamic and evaluative perspectives",
+          "manuscript_caption": "*Figure 6.12. Structural, dynamic and evaluative perspectives.* Configuration, conditions, accessible transformations, reachable states, trajectories and outcomes. Evaluation also considers current characteristics and available possibilities; analytical relationships, not established causal links.",
+          "manuscript_alt": "Configuration, conditions, accessible transformations, reachable states, trajectories and outcomes. Evaluation also considers current characteristics and available possibilities; analytical relationships, not established causal links."
+        }
+      },
+      "pair": {
+        "path": "6.12.pair.png",
+        "dimensions": [
+          2910,
+          1070
+        ],
+        "sha256": "848d9751dbe53fe7c9260418a2f96cfa681737e0ed9234b0dc2a8e1a75a07f35"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Desvié el conector de transformaciones accesibles para liberar el encabezado dinámico y conservar los mismos puntos de origen y destino conceptuales.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.13",
+      "diagram": "TV-DIA-025",
+      "languages": {
+        "es": {
+          "figure_number": 13,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-025/source/alternative-explanations.es.svg",
+          "blob": "c83114be3a13c699cbd5842cef1659359b8b179e",
+          "sha256": "5922630770241f4f9d9b50a2f897cf9f93cf51748704c2cfc8e0d3ecf7cccfca",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Explicaciones alternativas de un resultado",
+          "description": "Método de inspección, carga de trabajo, precios y experiencia como posibles explicaciones del coste observado; relaciones hipotéticas.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-025/source/alternative-explanations.es.svg",
+          "editorial_base_blob": "2ab3ef6d3caf443144ee459ec9e080814e4f56f9",
+          "editorial_base_sha256": "9327d0382a8e8d229d483a85635752078872387c602a48164bab5a98a116fdc8",
+          "png": "6.13.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "685258647101c67510137eddf6081bb0cc4dd76859cbd1e79df2d0edf9f2204d",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 405,
+          "manuscript_section": "Asociación y causalidad",
+          "manuscript_caption": "*Figura 6.13. Explicaciones alternativas de un resultado.* Método de inspección, carga de trabajo, precios y experiencia como posibles explicaciones del coste observado; relaciones hipotéticas.",
+          "manuscript_alt": "Método de inspección, carga de trabajo, precios y experiencia como posibles explicaciones del coste observado; relaciones hipotéticas."
+        },
+        "en": {
+          "figure_number": 13,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-025/source/alternative-explanations.en.svg",
+          "blob": "d12c861c9aea6fb93ce093b907b9179474c8e4a8",
+          "sha256": "d7ea69deb6cadd3d67b6625918fa14439868e96d2e0ee841c1170eab0f018093",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Alternative explanations for an outcome",
+          "description": "Inspection method, workload, prices and experience as possible explanations for observed cost; hypothetical relationships.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-025/source/alternative-explanations.en.svg",
+          "editorial_base_blob": "1ba4e7663a32392af6f9d347b5feeae4f9865bb5",
+          "editorial_base_sha256": "169b1966c488ebf45baebae9f906d0a2425b9f45514b1dc75a780b0a3f774646",
+          "png": "6.13.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "74c5d481c743e8cb525902a4598195a241be6375744f8e327ff48403a9597cd6",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 405,
+          "manuscript_section": "Association and causality",
+          "manuscript_caption": "*Figure 6.13. Alternative explanations for an outcome.* Inspection method, workload, prices and experience as possible explanations for observed cost; hypothetical relationships.",
+          "manuscript_alt": "Inspection method, workload, prices and experience as possible explanations for observed cost; hypothetical relationships."
+        }
+      },
+      "pair": {
+        "path": "6.13.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "90be5a99818e93e937405b735b03d3bfa2ad96421ab88c30ac0ea3e1e1f3b948"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Dispuse los cuatro factores como ramas paralelas de la explicación hipotética del coste. La geometría anterior podía sugerir dos cadenas causales.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.14",
+      "diagram": "TV-DIA-026",
+      "languages": {
+        "es": {
+          "figure_number": 14,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg",
+          "blob": "a0a9497ecc5a2244e64dfcd789505d8c522bc6b9",
+          "sha256": "60137e2ad76eb10537724f52566ecfdbb62f176948014cc5ab1ca6d4d8bb3fc5",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Cambio observado y efecto causal hipotético",
+          "description": "Costes ficticios de 100 000 € antes, 82 000 € después y 90 000 € sin intervención en el mismo periodo posterior; ahorro observado de 18 000 € y causal condicionado de 8 000 €.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg",
+          "editorial_base_blob": "da886662a9464dbf3b09cf37df7523c3b7e00628",
+          "editorial_base_sha256": "1b938bf0fa196bd9cf45f43787d9e0dce4f2e7f8001016ca85580527f7d1a11c",
+          "png": "6.14.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "00d986eeff3296c36e411e08859bd57449ec180cc1bbb602e07594fae98de1ea",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 419,
+          "manuscript_section": "El razonamiento contrafactual",
+          "manuscript_caption": "*Figura 6.14. Cambio observado y efecto causal hipotético.* Costes ficticios de 100 000 € antes, 82 000 € después y 90 000 € sin intervención en el mismo periodo posterior; ahorro observado de 18 000 € y causal condicionado de 8 000 €.",
+          "manuscript_alt": "Costes ficticios de 100 000 € antes, 82 000 € después y 90 000 € sin intervención en el mismo periodo posterior; ahorro observado de 18 000 € y causal condicionado de 8 000 €."
+        },
+        "en": {
+          "figure_number": 14,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg",
+          "blob": "8592e3910fbb0f12aae7f287409cb049e274041d",
+          "sha256": "363e1029afb82bf9dce4734344a7caaab74570b8b27ff3ca801bb741a631ed40",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Observed change and hypothetical causal effect",
+          "description": "Fictional costs of €100,000 before, €82,000 after and €90,000 without intervention in the same subsequent period; observed saving of €18,000 and conditional causal saving of €8,000.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg",
+          "editorial_base_blob": "364ee77d2a6b79ec40abe34c89c7dc2da513d735",
+          "editorial_base_sha256": "ba094a37f4ec8a8b9ac68d2e73703c192ee545bce46edd3bb3af3a79afe03d6e",
+          "png": "6.14.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "c90da4140cb7ccf6a57becd5afd4f9c2732e813057d56bb18b1aa13c7b6dcde8",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 419,
+          "manuscript_section": "Counterfactual reasoning",
+          "manuscript_caption": "*Figure 6.14. Observed change and hypothetical causal effect.* Fictional costs of €100,000 before, €82,000 after and €90,000 without intervention in the same subsequent period; observed saving of €18,000 and conditional causal saving of €8,000.",
+          "manuscript_alt": "Fictional costs of €100,000 before, €82,000 after and €90,000 without intervention in the same subsequent period; observed saving of €18,000 and conditional causal saving of €8,000."
+        }
+      },
+      "pair": {
+        "path": "6.14.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "450935ddcfa2a147c5fffe7386e5d378454172117fcf3ff82eedfe44499fc1b4"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Verifiqué 100 000, 82 000 y 90 000 €, con diferencias observada de 18 000 y condicionada de 8 000 €.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.15",
+      "diagram": "TV-DIA-027",
+      "languages": {
+        "es": {
+          "figure_number": 15,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-027/source/structural-change.es.svg",
+          "blob": "bf403048fdd06167aaed2fad99467222c60fc2d5",
+          "sha256": "b5af0532ff44c2dffea8deffd78f39a136dc824c9fd246efc8fa56ebe34408ac",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Expansión, contracción y reconfiguración",
+          "description": "Conjunto inicial ABCDE y tres comparaciones independientes: ABCDEFG, ABC y ABCFG.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-027/source/structural-change.es.svg",
+          "editorial_base_blob": "34ee7c60bd58a0ba7d2ae004324e3090cc2e560c",
+          "editorial_base_sha256": "c6b642aa95a5e6a2d7753ac31387cfe013d6f16f8e8f28f4eb679521de60dda6",
+          "png": "6.15.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "a131749963827acd7458fec34cebc3c6017962e94d10bfc6651a621536452cc0",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 468,
+          "manuscript_section": "La modificación del espacio de transformaciones accesibles",
+          "manuscript_caption": "*Figura 6.15. Expansión, contracción y reconfiguración de posibilidades.* Conjunto inicial ABCDE y tres comparaciones independientes: ABCDEFG, ABC y ABCFG.",
+          "manuscript_alt": "Conjunto inicial ABCDE y tres comparaciones independientes: ABCDEFG, ABC y ABCFG."
+        },
+        "en": {
+          "figure_number": 15,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-027/source/structural-change.en.svg",
+          "blob": "0b6a7f6ec17974e1ad33702bb46aca0b437079e9",
+          "sha256": "1a65e50d7f39b96075c5b3f284d3c642d5d7e999360ac8cfe45e435cb0769320",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Expansion, contraction and reconfiguration",
+          "description": "Initial set ABCDE and three independent comparisons: ABCDEFG, ABC and ABCFG.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-027/source/structural-change.en.svg",
+          "editorial_base_blob": "0d38577ddac771ef2e78b84d119139f652fe2af1",
+          "editorial_base_sha256": "e502aaf220645e555841299132c8d48c192b53ef13fc9e6ab5924d65aff73878",
+          "png": "6.15.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "7dbe4b360fcd6c3d09e38e21bddd26ae774aa53cf6685e684b743d89baaf0650",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 468,
+          "manuscript_section": "Modification of the accessible transformation space",
+          "manuscript_caption": "*Figure 6.15. Expansion, contraction and reconfiguration of possibilities.* Initial set ABCDE and three independent comparisons: ABCDEFG, ABC and ABCFG.",
+          "manuscript_alt": "Initial set ABCDE and three independent comparisons: ABCDEFG, ABC and ABCFG."
+        }
+      },
+      "pair": {
+        "path": "6.15.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "4012cf65beee325291f1b41a4d813d970665bc44747fc2855b5a15b6cc861e42"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Los conjuntos ABCDE, ABCDEFG, ABC y ABCFG tienen 5, 7, 3 y 5 elementos. Las comparaciones siguen siendo independientes.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.16",
+      "diagram": "TV-DIA-028",
+      "languages": {
+        "es": {
+          "figure_number": 16,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.es.svg",
+          "blob": "318a0aa02fc5b643eca47320e5b152878f613a28",
+          "sha256": "2eaa50187a3260991fd0f7e8cde651fbce7cdfb3b86c7fc363c667efe1aebbb9",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Más posibilidades, mismo valor evaluado",
+          "description": "Cuatro frente a siete posibilidades, misma trayectoria realizada y valoración estipulada sin cambios, incluida la disponibilidad.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.es.svg",
+          "editorial_base_blob": "5d81f723ddf6567ff3f37f84e8e16483821b9088",
+          "editorial_base_sha256": "0b9ddf0bde3a2634a02d92902ab5e5639e2282a437a5961cde499ac829566832",
+          "png": "6.16.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "7e18857d45a0945a28055f960fc2be5bed9ea73706b962f63974f0303190f8c7",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 486,
+          "manuscript_section": "Cuando ampliar las posibilidades no modifica el valor",
+          "manuscript_caption": "*Figura 6.16. Más posibilidades, mismo valor evaluado.* Cuatro frente a siete posibilidades, misma trayectoria realizada y valoración estipulada sin cambios, incluida la disponibilidad.",
+          "manuscript_alt": "Cuatro frente a siete posibilidades, misma trayectoria realizada y valoración estipulada sin cambios, incluida la disponibilidad."
+        },
+        "en": {
+          "figure_number": 16,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.en.svg",
+          "blob": "c2450429f91f561f32718ef60b4cec9699b31a4f",
+          "sha256": "b53e1dcf76a1ab411141fbeba9d53a7c53b7e290c1c9a16e0e16842e1db57507",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "More possibilities, unchanged evaluated value",
+          "description": "Four versus seven possibilities, same realised trajectory and stipulated unchanged evaluation, including availability.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.en.svg",
+          "editorial_base_blob": "c5d11d24f178b3fbed869b9fb203d37fc0333c09",
+          "editorial_base_sha256": "794bffe4292cec8803ff2efe380f8341cf688f85e14c5b066136e7cecb3c7be4",
+          "png": "6.16.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "6e51d7442aae59549c6f2f587df0710aeeb97d509d3bd3a0f2675fa21b448a65",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 486,
+          "manuscript_section": "When expanding possibilities does not change value",
+          "manuscript_caption": "*Figure 6.16. More possibilities, unchanged evaluated value.* Four versus seven possibilities, same realised trajectory and stipulated unchanged evaluation, including availability.",
+          "manuscript_alt": "Four versus seven possibilities, same realised trajectory and stipulated unchanged evaluation, including availability."
+        }
+      },
+      "pair": {
+        "path": "6.16.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "18a336553f1eecda4d7bdc2c4cb52e20a21bc4fab2b2fc6923ff98e0b61dc94c"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Comparación de cuatro y siete posibilidades con trayectoria A y valoración estipulada constantes.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.17",
+      "diagram": "TV-DIA-029",
+      "languages": {
+        "es": {
+          "figure_number": 17,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.es.svg",
+          "blob": "2dc56c267fc5887012797acb2d23f4f63618149c",
+          "sha256": "f50959d4d7b8f589102213b0e1092d92326155fd171c5cd1a0d261af3b04ddb8",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Beneficios y costes de ampliar posibilidades",
+          "description": "Beneficios incrementales de 12 000 € y costes de 20 000 €, con balance anual de −8 000 € en un escenario ficticio independiente.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.es.svg",
+          "editorial_base_blob": "e11953b0def50ffe90236f5ed6cd7b819c500bb0",
+          "editorial_base_sha256": "5af098e73674ad9c596725848d8938228b29b6d3cd35d945d5874273f40d58ba",
+          "png": "6.17.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "9d3324c20a7a0a35152973e7cf1075e5c55b7b2c278122a60d6d1087309e253c",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 498,
+          "manuscript_section": "Cuando ampliar las posibilidades puede reducir el valor",
+          "manuscript_caption": "*Figura 6.17. Beneficios y costes de ampliar posibilidades.* Beneficios incrementales de 12 000 € y costes de 20 000 €, con balance anual de −8 000 € en un escenario ficticio independiente.",
+          "manuscript_alt": "Beneficios incrementales de 12 000 € y costes de 20 000 €, con balance anual de −8 000 € en un escenario ficticio independiente."
+        },
+        "en": {
+          "figure_number": 17,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.en.svg",
+          "blob": "ed2c896a9e09bb8a73fb6678c9e0a01cec698318",
+          "sha256": "346c659efc85c4e9e2eb17568990520ccb261c414974edd998a01e0b3d97bf1f",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Benefits and costs of expanding possibilities",
+          "description": "Incremental benefits of €12,000 and costs of €20,000, with an annual balance of −€8,000 in an independent fictional scenario.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.en.svg",
+          "editorial_base_blob": "7fae74deb7abdc9b59e86513e2fd0d43e83bd059",
+          "editorial_base_sha256": "241086b5e3c7a01df27f0c0b2e051528453d72a93c5103eb28c2771177e7f5ac",
+          "png": "6.17.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "65ab79c498711a4b91f3c98d4fe306244fe17e5aaaf0a619aa7af1162488a74f",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 498,
+          "manuscript_section": "When expanding possibilities may reduce value",
+          "manuscript_caption": "*Figure 6.17. Benefits and costs of expanding possibilities.* Incremental benefits of €12,000 and costs of €20,000, with an annual balance of −€8,000 in an independent fictional scenario.",
+          "manuscript_alt": "Incremental benefits of €12,000 and costs of €20,000, with an annual balance of −€8,000 in an independent fictional scenario."
+        }
+      },
+      "pair": {
+        "path": "6.17.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "32411bd23b595964eb8cf6ba5e7969c3adcf55a1209fb8e41a4d2da8a0f3fb2c"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Las barras conservan la proporción 12:20 y el balance anual ficticio es −8 000 €.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.18",
+      "diagram": "TV-DIA-030",
+      "languages": {
+        "es": {
+          "figure_number": 18,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg",
+          "blob": "777004f29c43f59233c8e2f24c4caff9f2f67231",
+          "sha256": "d441c99f710fff93d0e11e770b0c0f8f779b56c123b70c88b00490fe144de3e9",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Modificación de posibilidades y cambios en el valor",
+          "description": "Matriz conceptual de expansión, contracción y reconfiguración frente a aumento, ausencia de cambio y disminución del valor evaluado; no representa frecuencias ni resultados experimentales.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg",
+          "editorial_base_blob": "ad753792b621f0b985988604e5b9f224df1f504e",
+          "editorial_base_sha256": "0496d75220a8702273855d3754f7490c1281df96ad0c88cc5c0a6f6b16abd5b8",
+          "png": "6.18.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "6c35d5f98fb94c9073383a4a39d58672a4e95aea47ebbd559f5c420b56addede",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 514,
+          "manuscript_section": "De la cantidad de posibilidades a su relevancia",
+          "manuscript_caption": "*Figura 6.18. Modificación de posibilidades y cambios en el valor.* Matriz conceptual de expansión, contracción y reconfiguración frente a aumento, ausencia de cambio y disminución del valor evaluado; no representa frecuencias ni resultados experimentales.",
+          "manuscript_alt": "Matriz conceptual de expansión, contracción y reconfiguración frente a aumento, ausencia de cambio y disminución del valor evaluado; no representa frecuencias ni resultados experimentales."
+        },
+        "en": {
+          "figure_number": 18,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg",
+          "blob": "77f0ea500109a8a992c20fc9f2adaaaf6e66846c",
+          "sha256": "fab392a762dc12bf626e1dea91ef93788ed3c1e225e32c25c59abe2c3cc3c1d5",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Modification of possibilities and changes in value",
+          "description": "Conceptual matrix of expansion, contraction and reconfiguration versus increase, no change and decrease in evaluated value; not frequencies or experimental findings.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg",
+          "editorial_base_blob": "b0ec490efec455b5936ffa19491b1c1d39326b25",
+          "editorial_base_sha256": "9a4b74b2cf435963eb0f0afe44bbe1ae8a57ed2b73d471356941fe4a2fcdb959",
+          "png": "6.18.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "50e6911e2511dd21ce7052e146fadf5fcc33d9f46e66d661d7a240bcf05dc9dd",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 514,
+          "manuscript_section": "From the number of possibilities to their relevance",
+          "manuscript_caption": "*Figure 6.18. Modification of possibilities and changes in value.* Conceptual matrix of expansion, contraction and reconfiguration versus increase, no change and decrease in evaluated value; not frequencies or experimental findings.",
+          "manuscript_alt": "Conceptual matrix of expansion, contraction and reconfiguration versus increase, no change and decrease in evaluated value; not frequencies or experimental findings."
+        }
+      },
+      "pair": {
+        "path": "6.18.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "9e018c93fab70435373c7ac5cadec3668d312ecf67539cc2aaf4a076a690f8d5"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Las nueve celdas representan posibilidades conceptuales condicionadas, con las mismas categorías en ambos idiomas.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.19",
+      "diagram": "TV-DIA-031",
+      "languages": {
+        "es": {
+          "figure_number": 19,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-031/source/trade-offs.es.svg",
+          "blob": "9a576e9e1eb19c0692b4a85930ecc4db6e5fe315",
+          "sha256": "3bd626e4f8e6135c12473d4e9a7ad6f498f2e5cfeeac0d39f16ad4966c3e1682",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Modificación de los compromisos entre objetivos",
+          "description": "Gráfico ficticio de coste frente a cobertura. D cuesta 40 unidades y cubre el 75 %; B cuesta 55 y cubre el 55 %. D mejora en ambos criterios sin establecer una frontera de eficiencia.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-031/source/trade-offs.es.svg",
+          "editorial_base_blob": "f839d15c5fc7d5dac030f1cf3a0a4d9d02b4d9c6",
+          "editorial_base_sha256": "c5f6d010e5aa02dbec59745a778c89a87ac647a1dcc98fe2d6465041a3c6ede3",
+          "png": "6.19.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "6655088eebde2a5ffb3c8822f42a86282dab9a5b97a6147aacd7846954f811b2",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 532,
+          "manuscript_section": "Compromisos entre objetivos y criterios de valoración",
+          "manuscript_caption": "*Figura 6.19. Modificación de los compromisos entre objetivos.*",
+          "manuscript_alt": "Gráfico ficticio de coste frente a cobertura. D cuesta 40 unidades y cubre el 75 %; B cuesta 55 y cubre el 55 %. D mejora en ambos criterios sin establecer una frontera de eficiencia."
+        },
+        "en": {
+          "figure_number": 19,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-031/source/trade-offs.en.svg",
+          "blob": "8cd49016d8b5fa47f43581da02d2b1dae3663cb3",
+          "sha256": "797d226cef5849329b13daa0be6116d70e54740b00142e6bfa09f31524916016",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Changing trade-offs between objectives",
+          "description": "Fictional plot of cost versus coverage. D costs 40 units and covers 75%; B costs 55 and covers 55%. D improves on both criteria without establishing an efficiency frontier.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-031/source/trade-offs.en.svg",
+          "editorial_base_blob": "db57109ede92d3fe30b4c5fd76bfb9e0cad90aef",
+          "editorial_base_sha256": "4cbb3488e6d6840c257757e29961fc62b101a586f149d30bccf2fcb99c9900f5",
+          "png": "6.19.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "73f27b1a8014c8afc0aa9d6ce321a5ee71871d76fc15ad5f593ee164deefa46d",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 532,
+          "manuscript_section": "Trade-offs between objectives and evaluation criteria",
+          "manuscript_caption": "*Figure 6.19. Changing trade-offs between objectives.*",
+          "manuscript_alt": "Fictional plot of cost versus coverage. D costs 40 units and covers 75%; B costs 55 and covers 55%. D improves on both criteria without establishing an efficiency frontier."
+        }
+      },
+      "pair": {
+        "path": "6.19.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "d759c2eaa84b3cc3e449471377618a927bb9944807d20fd84e98991de419aeda"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Restauré la distinción visual entre ejes y cuadrícula. D (40; 75 %) mejora a B (55; 55 %) en ambos criterios. Amplié el texto alternativo.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.20",
+      "diagram": "TV-DIA-032",
+      "languages": {
+        "es": {
+          "figure_number": 20,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-032/source/externalities.es.svg",
+          "blob": "a90fbe0b5f63ff41bb96106a0f89a3d60ce0d2ec",
+          "sha256": "23bead2820762b987263582839cc6aebd334c9ae3536af81f0d70881803b5643",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Externalidades positivas y negativas",
+          "description": "La inspección puede reducir el riesgo ambiental para terceros, pero también causarles molestias operativas. Son externalidades cuando no se incorporan o compensan plenamente.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-032/source/externalities.es.svg",
+          "editorial_base_blob": "579585033bd037b12694089103aaeeca0f3777d0",
+          "editorial_base_sha256": "1d6a022acfc2a6919dd0be3b011db11ad5d0efeb5101f4ae13b8caf6ab596830",
+          "png": "6.20.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "3ba576fa1ef375a44b0e2da7799458d79884b054da05c5b3a975af3d85a7dd3c",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 546,
+          "manuscript_section": "Externalidades y consecuencias sobre terceros",
+          "manuscript_caption": "*Figura 6.20. Externalidades positivas y negativas.*",
+          "manuscript_alt": "La inspección puede reducir el riesgo ambiental para terceros, pero también causarles molestias operativas. Son externalidades cuando no se incorporan o compensan plenamente."
+        },
+        "en": {
+          "figure_number": 20,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-032/source/externalities.en.svg",
+          "blob": "785c083d40dd9cbe07007aa6a283fdde57a28a52",
+          "sha256": "7500d4484973ab39c7b0e4d8ca6c28a7fec80e6cfbd38ad948585f9e3b1e17b5",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Positive and negative externalities",
+          "description": "Inspection may lower environmental risk for third parties while causing operational nuisance. These are externalities when they are not fully incorporated or compensated.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-032/source/externalities.en.svg",
+          "editorial_base_blob": "48d7897e852f72cb0e07a21231ebb927e3440157",
+          "editorial_base_sha256": "64f94a30b60603b2b902e3a02ddb585901fd87b44483d2a228cf565d9ef6c681",
+          "png": "6.20.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "fac0d972d3ed97a9f3aea175a1e11859ea4bf7c6bb8287af975e511f6444df06",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 546,
+          "manuscript_section": "Externalities and consequences for third parties",
+          "manuscript_caption": "*Figure 6.20. Positive and negative externalities.*",
+          "manuscript_alt": "Inspection may lower environmental risk for third parties while causing operational nuisance. These are externalities when they are not fully incorporated or compensated."
+        }
+      },
+      "pair": {
+        "path": "6.20.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "c2094f9b32965ae12ddfd42771681b3ef4b885888a4733800343cbe8b4e72b7f"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "El texto alternativo recoge el riesgo ambiental, las molestias a terceros y el criterio de incorporación o compensación.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.21",
+      "diagram": "TV-DIA-033",
+      "languages": {
+        "es": {
+          "figure_number": 21,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg",
+          "blob": "4ba67436cd890194867480245e4ce4e2808fde4e",
+          "sha256": "89204ad26ecc85987697fcb0f091c20448facca0c2b7759ba16c006b1be2755c",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Intención y anticipación de las consecuencias",
+          "description": "Matriz de intención y anticipación: mayor cobertura, intencionada y anticipada; consumo energético, no intencionado y anticipado; reutilización de imágenes, no intencionada ni anticipada. Intencionado y no anticipado es incompatible para el mismo actor, resultado y momento.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg",
+          "editorial_base_blob": "39260e57eb4693578604643be04a3d77e825bcc4",
+          "editorial_base_sha256": "09b95bcc49613c58991c66633080e21d1fe08ea5f0380729a962ec9b39485a5c",
+          "png": "6.21.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "9fea1d722870c927d380d917a3949331ae379090ae8c9dafe75f0e78ecc889ad",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 560,
+          "manuscript_section": "Efectos no intencionados y no anticipados",
+          "manuscript_caption": "*Figura 6.21. Intención y anticipación de las consecuencias.*",
+          "manuscript_alt": "Matriz de intención y anticipación: mayor cobertura, intencionada y anticipada; consumo energético, no intencionado y anticipado; reutilización de imágenes, no intencionada ni anticipada. Intencionado y no anticipado es incompatible para el mismo actor, resultado y momento."
+        },
+        "en": {
+          "figure_number": 21,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg",
+          "blob": "65f94287a84b8729cec804ed1923988823724a53",
+          "sha256": "1eaec337ef07c385c1aae54451214a87546b4ba2e08f8c94369d3ec6cb0e6052",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Intention and anticipation of consequences",
+          "description": "Intention and anticipation matrix: greater coverage is intended and anticipated; energy consumption is unintended and anticipated; image reuse is unintended and unanticipated. Intended and unanticipated is incompatible for the same actor, outcome and reference time.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg",
+          "editorial_base_blob": "a45e8ee81f96e2d21d5633bc989f517e1fbea06f",
+          "editorial_base_sha256": "b4b43a4859448b77131e8342ea460aed159cf74831dd00f1cedd652c21215391",
+          "png": "6.21.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "3e60489cd558b691c7dded7e88685b5217c5dde0c628627b7c477988bec8eb09",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 560,
+          "manuscript_section": "Unintended and unanticipated effects",
+          "manuscript_caption": "*Figure 6.21. Intention and anticipation of consequences.*",
+          "manuscript_alt": "Intention and anticipation matrix: greater coverage is intended and anticipated; energy consumption is unintended and anticipated; image reuse is unintended and unanticipated. Intended and unanticipated is incompatible for the same actor, outcome and reference time."
+        }
+      },
+      "pair": {
+        "path": "6.21.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "473dfd9e80761b6a7efde10667fcea48f7555af4bed6f34fdb75c05c45860ab1"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "El texto alternativo explica las cuatro celdas y el marco de actor, resultado y tiempo.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.22",
+      "diagram": "TV-DIA-034",
+      "languages": {
+        "es": {
+          "figure_number": 22,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg",
+          "blob": "c7dcea8e35e313e709d432bd1d032be5e7754fdb",
+          "sha256": "8280bf0a50f8266a0f8fefdb29bd48f30cd04e9ed183df67f2b1d854e9004e39",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Distribución de las consecuencias entre partes interesadas",
+          "description": "En el ejemplo ficticio, B suma 120 frente a 100 en A. El operador pasa de 40 a 100 y los proveedores de 10 a 30; los trabajadores bajan de 30 a −20 y los usuarios de 20 a 10.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg",
+          "editorial_base_blob": "46ad38c1310a45ab9cf4a7829389d30ac895badc",
+          "editorial_base_sha256": "de3c0920d3ef90cbb7cc7b68df9db503c9d94eb0f1f94b6019016026b6bce3b9",
+          "png": "6.22.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "e5022243f4ecb22eff48a352fccf7390721de01281ed6afdcc52ee02c2f310b3",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 584,
+          "manuscript_section": "Creación, apropiación y distribución del valor",
+          "manuscript_caption": "*Figura 6.22. Distribución de las consecuencias entre partes interesadas.*",
+          "manuscript_alt": "En el ejemplo ficticio, B suma 120 frente a 100 en A. El operador pasa de 40 a 100 y los proveedores de 10 a 30; los trabajadores bajan de 30 a −20 y los usuarios de 20 a 10."
+        },
+        "en": {
+          "figure_number": 22,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg",
+          "blob": "10ae0b533df7477948e0977ebb798fc599eaab96",
+          "sha256": "2a1d5a17f120931b758f6d757c791bf0999c54ad4481144e7306af67b95ab1f4",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Distribution of consequences among stakeholders",
+          "description": "In the fictional example, B totals 120 versus 100 in A. The operator rises from 40 to 100 and suppliers from 10 to 30; workers fall from 30 to −20 and users from 20 to 10.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg",
+          "editorial_base_blob": "c870087bc711e9e5daf4132ccc3aa2086769ed63",
+          "editorial_base_sha256": "d5086b9062c60f3dc7b2738953e2c21e7b856da25d506f909038fc8b9de42b4c",
+          "png": "6.22.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "a8cbc6a9fe0526e15e6ee18774e5b46736591c521f6337bf4fd052dd4bbfb7df",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 584,
+          "manuscript_section": "Value creation, capture and distribution",
+          "manuscript_caption": "*Figure 6.22. Distribution of consequences among stakeholders.*",
+          "manuscript_alt": "In the fictional example, B totals 120 versus 100 in A. The operator rises from 40 to 100 and suppliers from 10 to 30; workers fall from 30 to −20 and users from 20 to 10."
+        }
+      },
+      "pair": {
+        "path": "6.22.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "35aeed216da6d825ba99ad78a1c1c22e3cfb43ee8f386617265bce86eb1ba566"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Verifiqué totales de 100 y 120, incluida la disminución para trabajadores y usuarios; los datos se trasladaron al texto alternativo.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.23",
+      "diagram": "TV-DIA-035",
+      "languages": {
+        "es": {
+          "figure_number": 23,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg",
+          "blob": "c507baf69309588279bb30630e118bccfe8e370a",
+          "sha256": "d8b316e00157cbc2c3f13d6135bca5e36b97383ad94e8f2a6ff922db41921726",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Mejora agregada y mejora de Pareto",
+          "description": "Punto inicial (40, 40), A (60, 60) y B (90, 30). A y B suman 120; solo A mejora a ambas partes. La región sombreada exige al menos 40 para cada parte.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg",
+          "editorial_base_blob": "bd9fed80c0819260b38106c8dcfe4726f49d7262",
+          "editorial_base_sha256": "c1ece22f691df2d7a3a6159123ab35bb90c4363c160a328282c5f7aaeee422ed",
+          "png": "6.23.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "abf1f9d5ab21d27d388f931004cb23e1734015df086f97df30ee6c32643ebdab",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 598,
+          "manuscript_section": "Mejora agregada y mejora de Pareto",
+          "manuscript_caption": "*Figura 6.23. Mejora agregada y mejora de Pareto.*",
+          "manuscript_alt": "Punto inicial (40, 40), A (60, 60) y B (90, 30). A y B suman 120; solo A mejora a ambas partes. La región sombreada exige al menos 40 para cada parte."
+        },
+        "en": {
+          "figure_number": 23,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg",
+          "blob": "80a5d0976173221cbceb495e8b445a891bbeb762",
+          "sha256": "1e5ba538fb8c7d3f5fc41412b567dae6e24e8e4feb06174a7c6f2bdfbda76808",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Aggregate improvement and Pareto improvement",
+          "description": "Initial point (40, 40), A (60, 60) and B (90, 30). A and B total 120; only A improves both stakeholders. The shaded region requires at least 40 for each stakeholder.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg",
+          "editorial_base_blob": "4ae4369b834ca739ce98e12b93887ef602ae649d",
+          "editorial_base_sha256": "3bfc668c78ba0af643b12a597d5b2660cabd3fa72b4439d2b768d5798ffbfd2a",
+          "png": "6.23.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "ea494f3b0667bd9c93027bdf77c112e233c00a44bcd63845c3f343673b857083",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 598,
+          "manuscript_section": "Aggregate improvement and Pareto improvement",
+          "manuscript_caption": "*Figure 6.23. Aggregate improvement and Pareto improvement.*",
+          "manuscript_alt": "Initial point (40, 40), A (60, 60) and B (90, 30). A and B total 120; only A improves both stakeholders. The shaded region requires at least 40 for each stakeholder."
+        }
+      },
+      "pair": {
+        "path": "6.23.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "f115d1a6247939bb029b3789c1805cab38f2e81b2824dcbfe01c71c9a2cf3a9a"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Separé «Inicial» del borde sombreado y restauré el contraste de los ejes. Inicial (40,40), A (60,60) y B (90,30); A y B suman 120 y solo A mejora ambas posiciones.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.24",
+      "diagram": "TV-DIA-036",
+      "languages": {
+        "es": {
+          "figure_number": 24,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-036/source/resource-equity.es.svg",
+          "blob": "b9877e2e58e6c6563610c466a500becfa5bf3eb7",
+          "sha256": "c0499fde3be98213df3dec738d9c65c0ce20be29a06c8fe91227a868641dfaeb",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Igualdad y equidad en la asignación de recursos",
+          "description": "Las comunidades 1 y 2 necesitan 30 y 70 unidades. El reparto igual asigna 50 a cada una; el proporcional asigna 30 y 70. La proporcionalidad es un criterio normativo posible.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-036/source/resource-equity.es.svg",
+          "editorial_base_blob": "776e0beeac966ff9b4770af8e49fa3012abf7d78",
+          "editorial_base_sha256": "10c9a2d3f8f882b7e15fa121f44629ec9eb4fd449b12a8b199185a8673fb863a",
+          "png": "6.24.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "80ca699dd0aa26761e85f499c5cb034522abe07ebf2dd4200cc97a7b0f4babd3",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 612,
+          "manuscript_section": "Equidad en la construcción y distribución del valor",
+          "manuscript_caption": "*Figura 6.24. Igualdad y equidad en la asignación de recursos.*",
+          "manuscript_alt": "Las comunidades 1 y 2 necesitan 30 y 70 unidades. El reparto igual asigna 50 a cada una; el proporcional asigna 30 y 70. La proporcionalidad es un criterio normativo posible."
+        },
+        "en": {
+          "figure_number": 24,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-036/source/resource-equity.en.svg",
+          "blob": "e22a3bf7d720673503297f98b36cbed562f968e8",
+          "sha256": "c48dc296de44151f954243e6223e1afcdc5a18c254fbe7050f059a746e25b061",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Equality and equity in resource allocation",
+          "description": "Communities 1 and 2 need 30 and 70 units. Equal allocation gives 50 to each; proportional allocation gives 30 and 70. Proportionality is one possible normative criterion.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-036/source/resource-equity.en.svg",
+          "editorial_base_blob": "062cc2881860ee28d223bbb6485a78ffc98da500",
+          "editorial_base_sha256": "0459513de84159b12826005eed83101e413d9432baf19011e2e7a2874da4e5fb",
+          "png": "6.24.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "f059dbc3952b6250081ff4c71e2a9bfe0c85c44fe564a0b6a1ca82a81442575d",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 612,
+          "manuscript_section": "Equity in value construction and distribution",
+          "manuscript_caption": "*Figure 6.24. Equality and equity in resource allocation.*",
+          "manuscript_alt": "Communities 1 and 2 need 30 and 70 units. Equal allocation gives 50 to each; proportional allocation gives 30 and 70. Proportionality is one possible normative criterion."
+        }
+      },
+      "pair": {
+        "path": "6.24.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "599f6662acfadfa1693b57fa6d6823e77378f52115ca6e230b536a2026843c09"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Verifiqué necesidades 30/70, reparto igual 50/50 y proporcional 30/70. Amplié el texto alternativo.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.25",
+      "diagram": "TV-DIA-037",
+      "languages": {
+        "es": {
+          "figure_number": 25,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg",
+          "blob": "48186b3034e8f32be074cc20f2dc826bbf7c86a4",
+          "sha256": "49352f1735c322805a6cb9c297cb91834b0c9f3994d5caeb6f1ad8a194e0aa83",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Cambios en accesibilidad y alcanzabilidad potencial",
+          "description": "Estudio computacional de Rust: de 438 203 pares con cambio de accesibilidad, 278 282 (63,5 %) cambian también en alcanzabilidad potencial a un paso y 159 921 (36,5 %) no. Son proporciones descriptivas.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg",
+          "editorial_base_blob": "db3f947b2a442bbb06856e3a897913e234c47309",
+          "editorial_base_sha256": "4996790d7f9181db16ae8bf86ab99e7cbaf1ab7e2699ee5aecdf4f2e7177a09e",
+          "png": "6.25.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "28e8b078f21e6cce4871f135b0233e854fc55df7abbf2f5b99e1fe4eabdaf250",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 634,
+          "manuscript_section": "La relación entre accesibilidad, alcanzabilidad y trayectorias",
+          "manuscript_caption": "*Figura 6.25. Cambios en accesibilidad y alcanzabilidad potencial en el estudio del ecosistema Rust.*",
+          "manuscript_alt": "Estudio computacional de Rust: de 438 203 pares con cambio de accesibilidad, 278 282 (63,5 %) cambian también en alcanzabilidad potencial a un paso y 159 921 (36,5 %) no. Son proporciones descriptivas."
+        },
+        "en": {
+          "figure_number": 25,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg",
+          "blob": "96ab2ae3ee37aa78c5fc3ffa2791650dc6b12594",
+          "sha256": "15b9e95cbc2a24c27b7bef53f8e8dcc991ca8e64f5e5f22495e4bd238a44bad0",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Changes in accessibility and potential reachability",
+          "description": "Rust computational study: of 438,203 pairs with accessibility changes, 278,282 (63.5%) also change in one-step potential reachability and 159,921 (36.5%) do not. These are descriptive proportions.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg",
+          "editorial_base_blob": "e08c1f0d0f1d4bd002d7e9b0bed724569615f932",
+          "editorial_base_sha256": "d3031bfa3e1428626b18212c2b2a9577fb905c4903f5405902d7179f279ec142",
+          "png": "6.25.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "74dde60594e2bc079819463ba9b50ed95704bb76f6a573c36394be1cbd4f3ca8",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 634,
+          "manuscript_section": "The relationship between accessibility, reachability and trajectories",
+          "manuscript_caption": "*Figure 6.25. Changes in accessibility and potential reachability in the Rust ecosystem study.*",
+          "manuscript_alt": "Rust computational study: of 438,203 pairs with accessibility changes, 278,282 (63.5%) also change in one-step potential reachability and 159,921 (36.5%) do not. These are descriptive proportions."
+        }
+      },
+      "pair": {
+        "path": "6.25.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "7c80affc361ba72baa4580a35f7216f802a3ceac399d3c049242c92583334479"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Los subtotales 278 282 + 159 921 suman 438 203 y los porcentajes redondean a 63,5 % y 36,5 %. H = 1. Identifiqué el estudio Rust en el alternativo.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.26",
+      "diagram": "TV-DIA-038",
+      "languages": {
+        "es": {
+          "figure_number": 26,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg",
+          "blob": "69a35886f6f23cd57dc2e03c3574173a2bb3c9c8",
+          "sha256": "a64d5f55910870105f44e20863342840da22bfe865dccda23683cd7acd9d7a5f",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "La pregunta científica sobre accesibilidad y valor",
+          "description": "Relaciones hipotéticas entre cambios de accesibilidad y valor evaluado, a través de trayectorias y resultados o de la disponibilidad de opciones, con otros factores y el contexto evaluativo.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg",
+          "editorial_base_blob": "a24da689538f166453ed176245d12782f0d6db44",
+          "editorial_base_sha256": "8a77933c70598b4986da3c2a9e9b06de0749e5d7b612aa5d1d7ec1689731aed9",
+          "png": "6.26.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "6dd8bae3d4decc772863ddc1c63fccc585f4c42cd5d1cab43c16376b5eeee4a7",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 644,
+          "manuscript_section": "La investigación de la relación causal entre accesibilidad y valor",
+          "manuscript_caption": "*Figura 6.26. La pregunta científica sobre accesibilidad y valor.*",
+          "manuscript_alt": "Relaciones hipotéticas entre cambios de accesibilidad y valor evaluado, a través de trayectorias y resultados o de la disponibilidad de opciones, con otros factores y el contexto evaluativo."
+        },
+        "en": {
+          "figure_number": 26,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg",
+          "blob": "93a09d3e47308367ab8c4721f6182ca6694a9e3e",
+          "sha256": "d65b2e3d04ff1cbbc77f8f6a7966ab53f6395b40adf0605550c5f9c8969158e3",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "The scientific question linking accessibility and value",
+          "description": "Hypothesised links from accessibility change to evaluated value through trajectories and outcomes or through option availability, with other factors and the evaluation context.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg",
+          "editorial_base_blob": "8eb0b9d27f2133cdb5f6fc5d417141df51ab1bfd",
+          "editorial_base_sha256": "3378b5e0c4ba59988c0285eccdd244d1f1141109012f17e120576a8bb9418845",
+          "png": "6.26.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "cbf748cf073db472212a559a8590542b7e5506d0afdd7c9d3c5484904ea7aa62",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 644,
+          "manuscript_section": "Investigating the causal relationship between accessibility and value",
+          "manuscript_caption": "*Figure 6.26. The scientific question linking accessibility and value.*",
+          "manuscript_alt": "Hypothesised links from accessibility change to evaluated value through trajectories and outcomes or through option availability, with other factors and the evaluation context."
+        }
+      },
+      "pair": {
+        "path": "6.26.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "4d4080988237c1ec540a5d9496441a92ac281865e68398abc794592424ff4d3b"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "El alternativo recoge las dos vías hipotéticas, otros factores y el contexto evaluativo.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.27",
+      "diagram": "TV-DIA-039",
+      "languages": {
+        "es": {
+          "figure_number": 27,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg",
+          "blob": "94945e4ecf9e14d9c0f7b1af074a4e870cecac3e",
+          "sha256": "34c8435119c7cb686da54824153ab2cccb52dc728ac713dc3f43a8e84b93cd5d",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Resultados de la investigación causal sintética",
+          "description": "Nueve condiciones y 1 800 asignaciones primarias: tres resultados positivos, dos adversos y cuatro inconcluyentes para una medida experimental específica. Inconcluyente no implica efecto nulo ni equivalencia.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg",
+          "editorial_base_blob": "47ea9cd34e8ad50f8f81eefc1462b6fc6d559ca7",
+          "editorial_base_sha256": "9a5011bd2fcf7d11cea02e641c10822255219bdee5186ebea15374b39d815bbd",
+          "png": "6.27.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "a8aab2894e20da832f67f1af1aece9bceba3a8603cc2fdc2a98e680e042ca4e3",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 661,
+          "manuscript_section": "Evidencias obtenidas y alcance de los resultados",
+          "manuscript_caption": "*Figura 6.27. Resultados de la investigación causal sintética.*",
+          "manuscript_alt": "Nueve condiciones y 1 800 asignaciones primarias: tres resultados positivos, dos adversos y cuatro inconcluyentes para una medida experimental específica. Inconcluyente no implica efecto nulo ni equivalencia."
+        },
+        "en": {
+          "figure_number": 27,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg",
+          "blob": "9255f8387542c0a2f7c895c2a5b9a0d61653dc3e",
+          "sha256": "218cfb140666185559d75898d1b49ffb3e746e870e5f8a4d90e8d1edb3a5ff0c",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Results of synthetic causal research",
+          "description": "Nine conditions and 1,800 primary assignments: three positive, two adverse and four inconclusive outcomes for a specific experimental measure. Inconclusive does not imply zero effect or equivalence.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg",
+          "editorial_base_blob": "aea7ef547f824252cc52b91f5b11c026938af34f",
+          "editorial_base_sha256": "2ddba8402d6b3b0898b65e942f725626c44fd6d39206ec5449b0ad61b06c0c25",
+          "png": "6.27.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "ef164f3db9b5fbed7596be207171ab818cbc08719b64a6fa6db72193a71c6d58",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 661,
+          "manuscript_section": "Evidence obtained and scope of the findings",
+          "manuscript_caption": "*Figure 6.27. Results of synthetic causal research.*",
+          "manuscript_alt": "Nine conditions and 1,800 primary assignments: three positive, two adverse and four inconclusive outcomes for a specific experimental measure. Inconclusive does not imply zero effect or equivalence."
+        }
+      },
+      "pair": {
+        "path": "6.27.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "dc4e536e3517a4e34bcc9f4964a43b570ebedb31dc486c44103680f729b1fc22"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Verifiqué 3 + 2 + 4 = 9 en 1 800 asignaciones. El alternativo conserva el alcance experimental.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.28",
+      "diagram": "TV-DIA-040",
+      "languages": {
+        "es": {
+          "figure_number": 28,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-040/source/scientific-status.es.svg",
+          "blob": "e188b05647ddd2eba81ff6dd1e30fd1762d52aa9",
+          "sha256": "47a30703bc5150610912636c66183aa20a51fff5d7f005468491fb1efd7d7513",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Evidencias obtenidas y cuestiones científicas abiertas",
+          "description": "Se distinguen cuatro tipos de evidencia acotada. Siguen abiertas la causalidad empírica sobre el valor, su predicción y la generalización transversal.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-040/source/scientific-status.es.svg",
+          "editorial_base_blob": "222832f1e63d23fd9da6d82886d1087f6bbc1ae8",
+          "editorial_base_sha256": "1864220a2a2d6c499f273840ded69eceba33532275bb52958af83e020677be22",
+          "png": "6.28.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "f3d0cd239d413a357416c6dc933d2c080e70f180a31d0181448ebd7b669f8870",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 675,
+          "manuscript_section": "Las cuestiones científicas que permanecen abiertas",
+          "manuscript_caption": "*Figura 6.28. Evidencias obtenidas y cuestiones científicas abiertas.*",
+          "manuscript_alt": "Se distinguen cuatro tipos de evidencia acotada. Siguen abiertas la causalidad empírica sobre el valor, su predicción y la generalización transversal."
+        },
+        "en": {
+          "figure_number": 28,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-040/source/scientific-status.en.svg",
+          "blob": "a9d503901c28548a300bd96382c64f45d3c18dbf",
+          "sha256": "b500f1e27d5a9dc65f07425734f887b7f2f4b494470ab9181c1d2100f91d4e28",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400
+          ],
+          "title": "Evidence obtained and open scientific questions",
+          "description": "Four types of bounded evidence are distinguished. Empirical value causality, value prediction and cross-domain generalisation remain open questions.",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-040/source/scientific-status.en.svg",
+          "editorial_base_blob": "0196ff69587a534f9442dd45af381f8850438a03",
+          "editorial_base_sha256": "4fe404bd63e76ec3062531397a5c4e75cee01cb3dfcc296a21503c5ae2bf164a",
+          "png": "6.28.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "abbf80d1b0459ffe2035d05a8333c488ae167914ae1f1f6e9f84c18813b2765f",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf"
+          ],
+          "manuscript_image_line": 675,
+          "manuscript_section": "Open scientific questions",
+          "manuscript_caption": "*Figure 6.28. Evidence obtained and open scientific questions.*",
+          "manuscript_alt": "Four types of bounded evidence are distinguished. Empirical value causality, value prediction and cross-domain generalisation remain open questions."
+        }
+      },
+      "pair": {
+        "path": "6.28.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "92113e42bec2fee4399d295d2b257bb2e216643fbaa8f830d13a5926e1cf326d"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "El alternativo distingue cuatro categorías de evidencia acotada y tres preguntas abiertas.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.29",
+      "diagram": "TV-DIA-041",
+      "languages": {
+        "es": {
+          "figure_number": 29,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-041/source/guiding-value.es.svg",
+          "blob": "07d9449648ac12d1b714253def02dea95a72db1d",
+          "sha256": "bde9e789debb340e73f43ab5797982fb5e45ee145a4e2eaabb1ed5c1faf3d48d",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Orientar las transformaciones hacia la construcción de valor",
+          "description": "Orientación de cambios estructurales mediante necesidades, objetivos y criterios hacia hipótesis de valor que requieren evaluación",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-041/source/guiding-value.es.svg",
+          "editorial_base_blob": "a9acc236c23f29f89418b9b307a063731447234a",
+          "editorial_base_sha256": "c3e6f5b833a28ff3376d64c05c171520cb0ec98029541ff837e3cc8a3eeb9bd6",
+          "png": "6.29.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "fb1f42956a45127016d110692017a4721353606d6847c5f12d7169d0ccad3443",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 705,
+          "manuscript_section": "Orientar las transformaciones hacia la construcción de valor",
+          "manuscript_caption": "*Figura 6.29. Orientar las transformaciones hacia la construcción de valor.*",
+          "manuscript_alt": "Orientación de cambios estructurales mediante necesidades, objetivos y criterios hacia hipótesis de valor que requieren evaluación"
+        },
+        "en": {
+          "figure_number": 29,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-041/source/guiding-value.en.svg",
+          "blob": "d690d627985cca89f1c9e21aa65a0b377a1066b0",
+          "sha256": "d99de7a2051e98a79227c664a408f85fd189fd58c6a398634e04d73848adcf87",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Guiding transformations towards value construction",
+          "description": "Needs, objectives and criteria guide structural changes towards value hypotheses requiring assessment",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-041/source/guiding-value.en.svg",
+          "editorial_base_blob": "9d3ae4c51f84c3f6861f3ca221b0547674d44817",
+          "editorial_base_sha256": "c434fa28ebc65045694d695b15ad6f02325a30e6071f440fc5ed291ea06661d5",
+          "png": "6.29.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "6a96a0631175d5f22429209451ea94e65e2ece4e3298a65665cda2a1c1f0f5d7",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 705,
+          "manuscript_section": "Guiding transformations towards value construction",
+          "manuscript_caption": "*Figure 6.29. Guiding transformations towards value construction.*",
+          "manuscript_alt": "Needs, objectives and criteria guide structural changes towards value hypotheses requiring assessment"
+        }
+      },
+      "pair": {
+        "path": "6.29.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "9c695fa0d44d36e231aa51292c52b98acfbeb707ffaf0569156627fd5fca8495"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Las flechas llevan de necesidades y objetivos a hipótesis que exigen valoración. Se conserva la nota conceptual.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.30",
+      "diagram": "TV-DIA-042",
+      "languages": {
+        "es": {
+          "figure_number": 30,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg",
+          "blob": "e0cbcfd7a6be619c67fbbcdcae5282658746e965",
+          "sha256": "c2a878166adaca700c0ea3c55c1ad1d18aae6e9b9db2c7ad990bc94232a43f1d",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Conocimientos y evidencias que TGCV requiere",
+          "description": "Conocimientos del dominio, datos, partes interesadas, métodos, criterios y evidencias complementan el análisis TGCV",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg",
+          "editorial_base_blob": "14482a357f926bbc545426aa9d872712fbcd490a",
+          "editorial_base_sha256": "45dfb075624ae93e00d21f3eff135ad21ee512fe6069584c66e74f145dfe93a5",
+          "png": "6.30.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "1c9e0c1c9875c717b8f7aac4a0b8c009908ade92eb9c0d74a2beb2e66f7395bf",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 715,
+          "manuscript_section": "Los conocimientos y evidencias que TGCV necesita",
+          "manuscript_caption": "*Figura 6.30. Conocimientos y evidencias que TGCV requiere.*",
+          "manuscript_alt": "Conocimientos del dominio, datos, partes interesadas, métodos, criterios y evidencias complementan el análisis TGCV"
+        },
+        "en": {
+          "figure_number": 30,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg",
+          "blob": "4b3f3e7fe5e37840957179467a7a3f31f0dcc592",
+          "sha256": "f259f72276f4cc347df7c7fb111c12bcb711d6005b033ff77aadbe480e2bb8ca",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Knowledge and evidence required by TGCV",
+          "description": "Domain knowledge, data, stakeholders, methods, criteria and evidence complement TGCV analysis",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg",
+          "editorial_base_blob": "680a7f7912d3842bb2d79a23c9515780a0268dc9",
+          "editorial_base_sha256": "ef1c88ba317183f2a60447ad072f33c53a1cd4c2b9b1f81e605e57747a79053c",
+          "png": "6.30.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "bad85c758f16242ff3af24cf320f157a010af216cc535eb214d3908e6309967c",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 715,
+          "manuscript_section": "The knowledge and evidence TGCV requires",
+          "manuscript_caption": "*Figure 6.30. Knowledge and evidence required by TGCV.*",
+          "manuscript_alt": "Domain knowledge, data, stakeholders, methods, criteria and evidence complement TGCV analysis"
+        }
+      },
+      "pair": {
+        "path": "6.30.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "07a2d15463567c72139c72c8f8fbc3b0f1ce1cb27a70c16a155680f3c08f9f47"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Separé los seis extremos de flecha en dos grupos de tres para que cada origen se pueda seguir hasta el análisis.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.31",
+      "diagram": "TV-DIA-043",
+      "languages": {
+        "es": {
+          "figure_number": 31,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-043/source/part-one-progression.es.svg",
+          "blob": "922e60372c00a4cb73f18a575306381f86f339d7",
+          "sha256": "aa72f339ea709c30d770991a8786e70b30b2738daada14cc4f4a1fe40099329a",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Recorrido conceptual de la Parte I",
+          "description": "Recorrido conceptual de los seis capítulos de la Parte I",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-043/source/part-one-progression.es.svg",
+          "editorial_base_blob": "8ebe9da1e7d3006b64533ea75e022bf239d50a5c",
+          "editorial_base_sha256": "3c96c9f28cdb5668d1001bfd96478c9ead4b54385ec939e163a2a7fd684c5b5a",
+          "png": "6.31.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "f3c38920745006486e943c41b7d3186d2ff567d271d8f50df8c9233e5f509d27",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 750,
+          "manuscript_section": "Integración de los fundamentos conceptuales de TGCV",
+          "manuscript_caption": "*Figura 6.31. Recorrido conceptual de la Parte I.*",
+          "manuscript_alt": "Recorrido conceptual de los seis capítulos de la Parte I"
+        },
+        "en": {
+          "figure_number": 31,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-043/source/part-one-progression.en.svg",
+          "blob": "3f85601a32668f32f381b7015615d9f1180ce6bd",
+          "sha256": "4a1aed63712d98de971330b5254d19b12db2ea83d31523edc4be10f0e53804fe",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Conceptual progression of Part I",
+          "description": "Conceptual progression across the six chapters of Part I",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-043/source/part-one-progression.en.svg",
+          "editorial_base_blob": "6ea34736b22d6ebb906304d31866dd237e79d07b",
+          "editorial_base_sha256": "26ed76510ac6e9fd81ff79758d67f409af35770c0a943ee259ca4b823b571414",
+          "png": "6.31.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "503b4dc00c73c33f5a2a0183f70acf51414aa6281add09f20ff54fb6e727fc04",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 750,
+          "manuscript_section": "Integrating the conceptual foundations of TGCV",
+          "manuscript_caption": "*Figure 6.31. Conceptual progression of Part I.*",
+          "manuscript_alt": "Conceptual progression across the six chapters of Part I"
+        }
+      },
+      "pair": {
+        "path": "6.31.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "b62e81a34cb84a3376649af12314c1a92ae0d2a0d04b501426df5252eb3ed233"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Los seis recuadros se corresponden con el orden editorial de la Parte I.",
+      "visual_change": false
+    },
+    {
+      "figure": "6.32",
+      "diagram": "TV-DIA-044",
+      "languages": {
+        "es": {
+          "figure_number": 32,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.es.svg",
+          "blob": "bc745f7183966f57ef48d2dc5f4d9143c7a6809b",
+          "sha256": "d7dda49e0536086a0340c4ef80e3dc69a298a578539cd85174ff84f5f789f0c5",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "Una lectura integrada de la inspección de la tubería",
+          "description": "Lectura integrada del ejemplo de inspección: posibilidades, trayectorias, información y evaluación contextual",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.es.svg",
+          "editorial_base_blob": "3ffa2aadcf723f757132bf1e819184198cf20c8a",
+          "editorial_base_sha256": "e99aa7e57f2c79877bb4d3f8bc5adc5da27af1e1ff59cd42f4f63a192d17c0c0",
+          "png": "6.32.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "bca3128a342b2dc641ad8ee513852647048415fef537b2c7256b227836baebd3",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 777,
+          "manuscript_section": "Una lectura integrada del ejemplo conductor",
+          "manuscript_caption": "*Figura 6.32. Una lectura integrada de la inspección de la tubería.*",
+          "manuscript_alt": "Lectura integrada del ejemplo de inspección: posibilidades, trayectorias, información y evaluación contextual"
+        },
+        "en": {
+          "figure_number": 32,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.en.svg",
+          "blob": "837623937c99ab7f45720c5875928a3a91667838",
+          "sha256": "02ddd2cbfaf69e1ecad622d8152bb53770c46145e57df860bf020f2cbe3321ff",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "An integrated reading of pipe inspection",
+          "description": "Integrated reading of inspection: possibilities, trajectories, information and contextual evaluation",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.en.svg",
+          "editorial_base_blob": "fd9c2f8656f42df0a7e6ce35203649046c407a20",
+          "editorial_base_sha256": "bb8a07ffadc69f56fdccc9f5e0e06b676500ead627e26ce9c1afb6d4f5f840f7",
+          "png": "6.32.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "369e016f7f415b3de703c244ee54af74b70584e201816d46cbda0836adea0d98",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 777,
+          "manuscript_section": "An integrated reading of the guiding example",
+          "manuscript_caption": "*Figure 6.32. An integrated reading of pipe inspection.*",
+          "manuscript_alt": "Integrated reading of inspection: possibilities, trajectories, information and contextual evaluation"
+        }
+      },
+      "pair": {
+        "path": "6.32.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "e1574d154603490ab7eada4a4c62b4fbfe505c2f385917a0fda40f292c14ccc9"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Di margen al rótulo de decisión posterior en ambos idiomas; se conservan los seis elementos y el carácter hipotético.",
+      "visual_change": true
+    },
+    {
+      "figure": "6.33",
+      "diagram": "TV-DIA-045",
+      "languages": {
+        "es": {
+          "figure_number": 33,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg",
+          "blob": "b2f560b9c5115a3fb9bbb6ed1f5c9c6c6210de46",
+          "sha256": "f8f03059d64f9ad7db6a0d4aded49839944bf485f608c3b043b553f411edb557",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "De comprender las transformaciones a construir valor",
+          "description": "Transición desde los fundamentos de la Parte I a la comprensión de la construcción de valor y al desarrollo de VALUE",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg",
+          "editorial_base_blob": "0a863e9109e7ec5f93b63c42cedfcadb39d381a6",
+          "editorial_base_sha256": "22be3eca9f4f0d019783c1a1fbdc9068a2fc9014894878834accf296d16f7729",
+          "png": "6.33.es.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "f04eff672ad05a5d8a0739b009e3edb90503bde81ba6109275a95d875be31ef7",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 791,
+          "manuscript_section": "De comprender las transformaciones a construir valor",
+          "manuscript_caption": "*Figura 6.33. De comprender las transformaciones a construir valor.*",
+          "manuscript_alt": "Transición desde los fundamentos de la Parte I a la comprensión de la construcción de valor y al desarrollo de VALUE"
+        },
+        "en": {
+          "figure_number": 33,
+          "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-045/source/part-two-transition.en.svg",
+          "blob": "dbe50b6a075a1ac4cc95cf3530c6a374fa565550",
+          "sha256": "86dc59c685041f8982ec506fbe102c2f505d967cec1f074ec03c4b06bb4d7eec",
+          "viewBox": "0 0 960 535",
+          "font_weights": [
+            400,
+            600
+          ],
+          "title": "From understanding transformations to value construction",
+          "description": "Transition from Part I foundations to understanding value construction and developing VALUE",
+          "editorial_base_path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-045/source/part-two-transition.en.svg",
+          "editorial_base_blob": "85619fadd8e3e2883d93edc371a00b01196449a7",
+          "editorial_base_sha256": "a284d2c7da41114ba767906f7c111ee370e0675e799709a81c7ce3f58a26e55d",
+          "png": "6.33.en.png",
+          "dimensions": [
+            1440,
+            803
+          ],
+          "png_sha256": "477121dbab450191b46f5f54caf33f5e91ea69c533b152de520c1c72795197f9",
+          "effective_fonts": [
+            "IBMPlexSans-Regular.ttf",
+            "IBMPlexSans-SemiBold.ttf"
+          ],
+          "manuscript_image_line": 791,
+          "manuscript_section": "From understanding transformations to value construction",
+          "manuscript_caption": "*Figure 6.33. From understanding transformations to value construction.*",
+          "manuscript_alt": "Transition from Part I foundations to understanding value construction and developing VALUE"
+        }
+      },
+      "pair": {
+        "path": "6.33.pair.png",
+        "dimensions": [
+          2910,
+          853
+        ],
+        "sha256": "67d163df3bf02773a417ee7d497d631a10cf8b26d3200f9ebfcff674c58b3355"
+      },
+      "visual_review": "reviewed_locally_pending_editorial_acceptance",
+      "editorial_finding": "Se conserva la transición de Parte I a capítulo 7, capítulo 8 y desarrollo del marco en capítulos 9–17.",
+      "visual_change": false
+    }
+  ],
+  "counts": {
+    "individual": 66,
+    "pairs": 33
+  },
+  "visual_review": "reviewed_locally_pending_editorial_acceptance",
+  "editorial_branch_head_at_comparison": "f79f8ce3ea4f6bacf1cf0194d01070df93155304",
+  "corrections_sha256": "24616e202e7a1c512d600cb8737abdc8c0d2b352f4a3fd77b44ce2ca3ead4ada",
+  "visual_review_scope": {
+    "individual_panels": 66,
+    "bilingual_sheets": 33,
+    "rerendered": 66,
+    "pairs_with_visible_change": [
+      "6.4",
+      "6.8",
+      "6.12",
+      "6.13",
+      "6.19",
+      "6.23",
+      "6.30",
+      "6.32"
+    ],
+    "manuscript_alt_changes": 22
+  },
+  "authorization_documents": {
+    "PROCEDURE.md": "8a6aa04be447f66c4b6f573f958fbd9d54d45357",
+    "CODEX_TASK_CH06.md": "1af37b3b4fd911908ab12ac9babd932cd4ec4441"
+  }
+}

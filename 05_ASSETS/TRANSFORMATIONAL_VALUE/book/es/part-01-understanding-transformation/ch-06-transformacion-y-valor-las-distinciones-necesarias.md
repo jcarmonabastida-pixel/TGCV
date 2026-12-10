@@ -111,7 +111,7 @@ Estas consecuencias son hipótesis ilustrativas, no resultados demostrados. Las 
 
 
 
-![Inspección remota vinculada a posibles beneficios para operador, trabajadores, usuarios y comunidad.](../../../assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg)
+![La inspección remota de tuberías se relaciona con continuidad y costes para el operador, seguridad para los trabajadores, fiabilidad para los usuarios y riesgos ambientales para la comunidad.](../../../assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg)
 
 *Figura 6.2. El valor desde diferentes perspectivas. Ejemplo hipotético de inspección remota; los beneficios requieren condiciones y evidencias.*
 
@@ -529,7 +529,7 @@ En la inspección de tuberías, aumentar la cobertura puede requerir más recurs
 
 La evaluación de alternativas con criterios explícitos se desarrolla en el [Green Book](#ref-green-book).
 
-![Modificación de los compromisos entre objetivos](../../../assets/diagrams/TV-DIA-031/source/trade-offs.es.svg)
+![Gráfico ficticio de coste frente a cobertura. D cuesta 40 unidades y cubre el 75 %; B cuesta 55 y cubre el 55 %. D mejora en ambos criterios sin establecer una frontera de eficiencia.](../../../assets/diagrams/TV-DIA-031/source/trade-offs.es.svg)
 
 *Figura 6.19. Modificación de los compromisos entre objetivos.*
 
@@ -543,7 +543,7 @@ Una inspección que permita detectar antes una posible fuga podría reducir ries
 
 Esta delimitación es coherente con el tratamiento económico de las externalidades en el [Sistema de Cuentas Nacionales](#ref-sna).
 
-![Externalidades positivas y negativas](../../../assets/diagrams/TV-DIA-032/source/externalities.es.svg)
+![La inspección puede reducir el riesgo ambiental para terceros, pero también causarles molestias operativas. Son externalidades cuando no se incorporan o compensan plenamente.](../../../assets/diagrams/TV-DIA-032/source/externalities.es.svg)
 
 *Figura 6.20. Externalidades positivas y negativas.*
 
@@ -557,7 +557,7 @@ El operador puede perseguir una mayor cobertura y anticipar un consumo energéti
 
 La evaluación de efectos previstos e imprevistos también se aborda en la [OCDE (2021)](#ref-oecd) y el [Magenta Book](#ref-magenta-book).
 
-![Intención y anticipación de las consecuencias](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg)
+![Matriz de intención y anticipación: mayor cobertura, intencionada y anticipada; consumo energético, no intencionado y anticipado; reutilización de imágenes, no intencionada ni anticipada. Intencionado y no anticipado es incompatible para el mismo actor, resultado y momento.](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg)
 
 *Figura 6.21. Intención y anticipación de las consecuencias.*
 
@@ -581,7 +581,7 @@ B mejora el agregado, pero empeora la situación de los trabajadores y los usuar
 
 La distinción entre creación y apropiación tiene un antecedente económico en [Brandenburger y Stuart (1996)](#ref-brandenburger-stuart); aquí se utiliza con un alcance analítico más amplio.
 
-![Distribución de las consecuencias entre partes interesadas](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg)
+![En el ejemplo ficticio, B suma 120 frente a 100 en A. El operador pasa de 40 a 100 y los proveedores de 10 a 30; los trabajadores bajan de 30 a −20 y los usuarios de 20 a 10.](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg)
 
 *Figura 6.22. Distribución de las consecuencias entre partes interesadas.*
 
@@ -595,7 +595,7 @@ Una transferencia hipotética de 10 unidades desde el primer actor en B al segun
 
 La distinción entre mejora de Pareto y compensación hipotética se desarrolla en [Kornhauser (2024)](#ref-kornhauser).
 
-![Mejora agregada y mejora de Pareto](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg)
+![Punto inicial (40, 40), A (60, 60) y B (90, 30). A y B suman 120; solo A mejora a ambas partes. La región sombreada exige al menos 40 para cada parte.](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg)
 
 *Figura 6.23. Mejora agregada y mejora de Pareto.*
 
@@ -609,7 +609,7 @@ Si dos comunidades presentan necesidades de recursos de 30 y 70 unidades, repart
 
 La diversidad de criterios normativos se examina en [Fleurbaey (2026)](#ref-fleurbaey) y [Sen (1993)](#ref-sen).
 
-![Igualdad y equidad en la asignación de recursos](../../../assets/diagrams/TV-DIA-036/source/resource-equity.es.svg)
+![Las comunidades 1 y 2 necesitan 30 y 70 unidades. El reparto igual asigna 50 a cada una; el proporcional asigna 30 y 70. La proporcionalidad es un criterio normativo posible.](../../../assets/diagrams/TV-DIA-036/source/resource-equity.es.svg)
 
 *Figura 6.24. Igualdad y equidad en la asignación de recursos.*
 
@@ -631,7 +631,7 @@ Una modificación de las transformaciones accesibles puede cambiar los estados p
 
 La figura 6.25 resume los resultados del estudio computacional anterior. No representa el caso didáctico de inspección de tuberías.
 
-![Cambios en accesibilidad y alcanzabilidad potencial](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg)
+![Estudio computacional de Rust: de 438 203 pares con cambio de accesibilidad, 278 282 (63,5 %) cambian también en alcanzabilidad potencial a un paso y 159 921 (36,5 %) no. Son proporciones descriptivas.](../../../assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg)
 
 *Figura 6.25. Cambios en accesibilidad y alcanzabilidad potencial en el estudio del ecosistema Rust.*
 
@@ -641,7 +641,7 @@ Volviendo al ejemplo didáctico, en la inspección de tuberías, incorporar una 
 
 Como se explicó en el apartado 6.5, observar conjuntamente un cambio estructural y un cambio evaluativo no basta para atribuir causalidad. Una hipótesis puede considerar vías a través de trayectorias y resultados, o a través de la propia disponibilidad de opciones. Otros factores pueden afectar tanto a las posibilidades como a las consecuencias, y el contexto evaluativo determina qué se considera relevante. Estas vías son hipótesis, no un modelo causal identificado.
 
-![La pregunta científica sobre accesibilidad y valor](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg)
+![Relaciones hipotéticas entre cambios de accesibilidad y valor evaluado, a través de trayectorias y resultados o de la disponibilidad de opciones, con otros factores y el contexto evaluativo.](../../../assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg)
 
 *Figura 6.26. La pregunta científica sobre accesibilidad y valor.*
 
@@ -658,7 +658,7 @@ La investigación de TGCV distingue cuatro tipos de evidencia, sin establecer un
 - **Sintética de delimitación:** configuraciones emparejadas muestran que puede aumentar la accesibilidad sin cambiar la trayectoria realizada especificada ni la medida de valor utilizada. Estos casos muestran que no cabe afirmar que todo aumento de accesibilidad implique un aumento de valor; no estiman un efecto causal general ([registro de investigación](#research-qualifying); [segunda serie](#research-qualifying-2)).
 - **Causal sintética sobre valor:** un experimento confirmatorio con nueve condiciones y 1 800 asignaciones primarias aporta evidencia sobre una medida de valor definida experimentalmente, bajo un mecanismo estipulado y supuestos de identificación fijados. Tres condiciones presentaron dirección positiva, dos adversa y cuatro inconcluyente. Inconcluyente no significa efecto nulo ni equivalencia; estas frecuencias no describen sistemas reales en general ([registro de investigación](#research-synthetic)).
 
-![Resultados de la investigación causal sintética](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg)
+![Nueve condiciones y 1 800 asignaciones primarias: tres resultados positivos, dos adversos y cuatro inconcluyentes para una medida experimental específica. Inconcluyente no implica efecto nulo ni equivalencia.](../../../assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg)
 
 *Figura 6.27. Resultados de la investigación causal sintética.*
 
@@ -672,7 +672,7 @@ Que una evidencia causal sea acotada significa que la conclusión se refiere a l
 
 Queda por establecer empíricamente la relación causal entre accesibilidad y valor, así como investigar su alcance en distintos contextos y con distintas medidas, la capacidad predictiva respecto al valor y la generalización transversal de los resultados. La replicación independiente y la ampliación de dominios y medidas son necesarias para evaluar esos alcances. La evidencia predictiva relativa a la representación estructural no equivale a predicción del valor.
 
-![Evidencias obtenidas y cuestiones científicas abiertas](../../../assets/diagrams/TV-DIA-040/source/scientific-status.es.svg)
+![Se distinguen cuatro tipos de evidencia acotada. Siguen abiertas la causalidad empírica sobre el valor, su predicción y la generalización transversal.](../../../assets/diagrams/TV-DIA-040/source/scientific-status.es.svg)
 
 *Figura 6.28. Evidencias obtenidas y cuestiones científicas abiertas.*
 
