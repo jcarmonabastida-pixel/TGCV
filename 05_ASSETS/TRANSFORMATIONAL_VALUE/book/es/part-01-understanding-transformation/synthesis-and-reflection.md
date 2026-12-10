@@ -4,7 +4,7 @@ language_pair_id: TV-P1-SYN
 language: es
 content_type: synthesis
 status: draft
-version: 0.3
+version: 0.4
 parent_id: TV-P1-OV
 updated: 2026-12-10
 ---
@@ -52,7 +52,7 @@ Utiliza las preguntas para examinar situaciones de tu propio ámbito. Fundamenta
 
 4. ¿Puede ampliarse el espacio de transformaciones accesibles sin que cambie la trayectoria realizada?
 5. ¿En qué circunstancias restringir una transformación accesible podría contribuir a construir valor?
-6. ¿Por qué dos trayectorias que alcanzan un mismo estado pueden tener consecuencias diferentes?
+6. ¿Por qué dos trayectorias que alcanzan un mismo estado representado pueden tener consecuencias diferentes?
 
 ### C. Comprender las consecuencias
 

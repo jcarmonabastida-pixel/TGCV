@@ -4,7 +4,7 @@ language_pair_id: TV-P1-SYN
 language: en
 content_type: synthesis
 status: draft
-version: 0.3
+version: 0.4
 parent_id: TV-P1-OV
 updated: 2026-12-10
 ---
@@ -52,7 +52,7 @@ Use these questions to examine situations in your own domain. Justify your answe
 
 4. Can the space of accessible transformations expand without changing the realised trajectory?
 5. Under what circumstances could restricting an accessible transformation contribute to value construction?
-6. Why can two trajectories reaching the same state have different consequences?
+6. Why can two trajectories reaching the same represented state have different consequences?
 
 ### C. Understanding consequences
 
