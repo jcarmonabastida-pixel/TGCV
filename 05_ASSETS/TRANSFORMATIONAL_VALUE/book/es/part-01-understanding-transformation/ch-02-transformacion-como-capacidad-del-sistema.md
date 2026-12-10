@@ -5,9 +5,9 @@ title: "La transformación como capacidad del sistema"
 language: es
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Distingue cambio, acción, operación y transformación como base para comprender qué cambios puede realizar un sistema."
@@ -310,6 +310,10 @@ Esta perspectiva evita atribuir automáticamente al sistema la capacidad de un c
 
 ### La capacidad de transformar
 
+> **Capacidad de transformar**
+>
+> Aptitud del sistema, considerado como conjunto, para modificar su estado, configuración o una condición relevante bajo determinadas condiciones, mediante la combinación y coordinación de sus recursos, competencias y relaciones.
+
 La capacidad de transformar puede entenderse como la aptitud del sistema para realizar modificaciones en su estado, configuración, relaciones o modo de operación. No constituye necesariamente una capacidad aislada ni un recurso adicional: suele apoyarse en la combinación de capacidades más específicas y en la forma en que estas se integran.
 
 En la red de suministro, poder desviar el caudal por una ruta alternativa puede requerir que la conducción esté conectada y sea adecuada, que las válvulas puedan accionarse, que el bombeo proporcione condiciones suficientes, que el sistema de control coordine las maniobras y que se disponga de información para supervisar el resultado. La posibilidad de efectuar la modificación no depende de una sola pieza, sino de la configuración del conjunto.
@@ -373,6 +377,10 @@ Ambas perspectivas están relacionadas, pero no son equivalentes. Un mecanismo a
 
 ### Cómo intervienen los mecanismos
 
+> **Mecanismo de transformación**
+>
+> Conjunto organizado de procesos, acciones e interacciones mediante los cuales se produce una modificación del sistema.
+
 En el análisis de sistemas, un mecanismo de transformación puede examinarse como la organización de acciones, procesos e interacciones mediante la que una modificación llega a producirse. Puede incluir fenómenos físicos, operaciones de componentes, señales de control, decisiones de actores y coordinación entre subsistemas. Su descripción debe mostrar cómo se relacionan esas contribuciones, y no limitarse a enumerar los elementos presentes.
 
 En una red de suministro de agua, desviar el caudal por una conducción alternativa puede implicar una secuencia coordinada: aislar un tramo, modificar la posición de determinadas válvulas, ajustar el bombeo y supervisar las presiones y los caudales. La transformación no se explica simplemente porque existan válvulas y bombas. Es necesario comprender cómo sus estados e interacciones permiten modificar la ruta del agua y mantener el comportamiento requerido de la red.
@@ -380,6 +388,10 @@ En una red de suministro de agua, desviar el caudal por una conducción alternat
 El mecanismo puede incluir actividades simultáneas, ciclos de control, retroalimentación y ajustes durante la operación. Por tanto, no debe suponerse que toda transformación responde a una cadena lineal y completamente predeterminada. En sistemas complejos, distintas interacciones pueden contribuir al mismo resultado, y una misma acción puede producir efectos diferentes según las condiciones en las que se desarrolla.
 
 ### Dependencias que condicionan una transformación
+
+> **Dependencia**
+>
+> Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
 
 Una dependencia existe cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. No toda relación entre elementos constituye una dependencia: debe existir una condición efectiva sobre el funcionamiento o el resultado considerado.
 
@@ -704,7 +716,17 @@ Prepara un análisis que:
 
 No supongas que recuperar la presión demuestra la reparación de la conducción ni que la maniobra mejoró globalmente el sistema. Separa conclusiones respaldadas, inferencias y aspectos no determinados.
 
+### Solución razonada del ejercicio
+
+1. **Distinciones:** la recuperación gradual de presión es un cambio observado; emitir órdenes y accionar válvulas son acciones; la regulación y distribución coordinadas constituyen la operación; el desvío confirmado del caudal constituye la transformación de la configuración operativa.
+2. **Estados:** inicialmente se utiliza la conducción principal; después, el tramo queda aislado y la ruta alternativa conduce caudal. La presión se recupera, pero no se conoce su valor final ni el estado de reparación.
+3. **Descripción:** el alcance es la zona afectada de la red; la incidencia y la ruta alternativa son condiciones iniciales; la modificación es el desvío; las operaciones previstas incluyen aislamiento, apertura y ajuste del bombeo. Las posiciones de válvulas y el caudal observado respaldan el resultado; el ajuste efectivo del bombeo no está confirmado.
+4. **Capacidad y dependencias:** válvulas, conducciones, bombeo, sensores, procedimientos y competencias de operación sustentan la maniobra. El mecanismo depende de la disponibilidad de la ruta, energía, información y coordinación. Son condiciones pertinentes, no todas verificadas por el enunciado.
+5. **Evidencia:** el procedimiento acredita planificación; las órdenes y posiciones acreditan acciones realizadas; el caudal confirma el desvío. La recuperación de presión no acredita por sí sola el restablecimiento completo del servicio ni la reparación. Se requieren inspección del tramo y mediciones contrastadas con criterios de servicio.
+
 ### Transición al capítulo siguiente
+
+La posibilidad se utiliza aquí en su sentido descriptivo, no como una categoría formal independiente. El capítulo 3 introducirá la transformación accesible para precisar qué modificaciones están al alcance del sistema en un contexto determinado.
 
 Este capítulo ha tratado la transformación como una capacidad que debe describirse en relación con un sistema, sus condiciones y sus operaciones. Sin embargo, identificar lo que un sistema puede transformar todavía no permite caracterizar de manera completa el conjunto de transformaciones que tiene a su alcance en un contexto determinado.
 
@@ -712,8 +734,8 @@ El capítulo 3 introduce el **espacio de transformaciones accesibles**. El anál
 
 ## Referencias
 
-- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-008) (5th ed.). John Wiley & Sons..
-- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration..
-- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007). Chelsea Green Publishing..
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-008) (5th ed.). John Wiley & Sons.
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration.
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007). Chelsea Green Publishing.
 
 Estas referencias aportan fundamentos generales de pensamiento sistémico e ingeniería de sistemas. La distinción editorial presentada en esta sección se formula para los fines didácticos del libro y no se atribuye como definición literal a dichas publicaciones.

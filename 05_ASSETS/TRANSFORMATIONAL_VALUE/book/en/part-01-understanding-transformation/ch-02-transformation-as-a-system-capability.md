@@ -5,9 +5,9 @@ title: "Transformation as a System Capability"
 language: en
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Distinguishes change, action, operation and transformation as a foundation for understanding the changes a system can perform."
@@ -310,6 +310,10 @@ This perspective prevents the capability of an individual component from being a
 
 ### The ability to transform
 
+> **Ability to transform**
+>
+> The ability of the system, considered as a whole, to modify its state, configuration or a relevant condition under specified conditions, through the combination and coordination of its resources, competencies and relationships.
+
 The ability to transform can be understood as the system's aptitude for modifying its state, configuration, relationships or mode of operation. It is not necessarily a separate capability or an additional resource: it is usually supported by a combination of more specific capabilities and by the way they are integrated.
 
 In the supply network, the ability to divert flow through an alternative route may require the pipeline to be connected and suitable, valves to be operable, pumping to provide sufficient conditions, the control system to coordinate the manoeuvres and information to be available for monitoring the result. The ability to make the modification does not depend on a single component, but on the configuration of the system as a whole.
@@ -373,6 +377,10 @@ The two perspectives are related, but they are not equivalent. A mechanism helps
 
 ### How mechanisms contribute
 
+> **Transformation mechanism**
+>
+> An organised set of processes, actions and interactions through which a modification of the system occurs.
+
 In systems analysis, a transformation mechanism can be examined as the organisation of actions, processes and interactions through which a modification comes about. It may include physical phenomena, component operations, control signals, actors' decisions and coordination between subsystems. Its description should show how these contributions relate to one another rather than merely listing the elements involved.
 
 In a water supply network, diverting flow through an alternative pipeline may involve a coordinated sequence: isolating one section, changing the position of particular valves, adjusting pumping and monitoring pressures and flow rates. The transformation is not explained simply by the existence of valves and pumps. It is necessary to understand how their states and interactions make it possible to change the water route while maintaining the required behaviour of the network.
@@ -380,6 +388,10 @@ In a water supply network, diverting flow through an alternative pipeline may in
 A mechanism may include simultaneous activities, control loops, feedback and adjustments during operation. It should therefore not be assumed that every transformation follows a linear and fully predetermined chain. In complex systems, different interactions may contribute to the same outcome, and the same action may produce different effects depending on the conditions under which it takes place.
 
 ### Dependencies that condition a transformation
+
+> **Dependency**
+>
+> A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship.
 
 A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. Not every relationship between elements constitutes a dependency: there must be an actual condition affecting the operation or outcome under consideration.
 
@@ -704,7 +716,17 @@ Prepare an analysis that:
 
 Do not assume that pressure recovery proves the pipeline was repaired or that the manoeuvre improved the system overall. Separate supported conclusions, inferences and undetermined aspects.
 
+### Worked solution
+
+1. **Distinctions:** gradual pressure recovery is an observed change; issuing commands and actuating valves are actions; coordinated regulation and distribution constitute the operation; confirmed flow diversion constitutes the transformation of the operating configuration.
+2. **States:** initially the main pipeline is used; afterwards the affected section is isolated and the alternative route carries flow. Pressure is recovering, but its final value and the repair status are unknown.
+3. **Description:** the scope is the affected network area; the incident and alternative route are starting conditions; the modification is diversion; planned operations include isolation, opening and pumping adjustment. Valve positions and observed flow support the outcome; actual pumping adjustment is not confirmed.
+4. **Capability and dependencies:** valves, pipelines, pumping, sensors, procedures and operating competencies support the manoeuvre. The mechanism depends on route availability, energy, information and coordination. These are relevant conditions, not all verified by the exercise.
+5. **Evidence:** the procedure supports planning; commands and valve positions support performed actions; flow confirms diversion. Pressure recovery alone does not establish full service restoration or repair. Inspection of the section and measurements assessed against service criteria are required.
+
 ### Transition to the next chapter
+
+Possibility is used here in its descriptive sense, not as an independent formal category. Chapter 3 introduces accessible transformation to specify which modifications are within the system's reach in a given context.
 
 This chapter has treated transformation as a capability that must be described in relation to a system, its conditions and its operations. However, identifying what a system can transform does not yet provide a complete account of the set of transformations within its reach in a particular context.
 
@@ -712,8 +734,8 @@ Chapter 3 introduces the **space of accessible transformations**. The analysis w
 
 ## References
 
-- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-008) (5th ed.). John Wiley & Sons..
-- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration..
-- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007). Chelsea Green Publishing..
+- [International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-008) (5th ed.). John Wiley & Sons.
+- [Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev 2). National Aeronautics and Space Administration.
+- [Meadows, D. H. (2008). *Thinking in Systems: A Primer*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007). Chelsea Green Publishing.
 
 These references provide general foundations in systems thinking and systems engineering. The editorial distinction presented in this section is formulated for the book's teaching purposes and is not attributed as a verbatim definition from those publications.
