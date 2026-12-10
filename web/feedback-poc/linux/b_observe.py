@@ -21,6 +21,9 @@ CHILD_LABEL = "bwrap//&unpriv_bwrap (enforce)"
 LOADED_LABELS = (LAUNCHER_LABEL, "unpriv_bwrap (enforce)")
 # Ubuntu Noble apparmor-profiles 4.0.1really4.0.1-0ubuntu0.24.04.9.
 PROFILE_SHA256 = "11d39094f044f0cda0febb3ad517b830301da6b2ce929664af09ee9e4dd264f9"
+# Bubblewrap injects PWD after --clearenv and --chdir, just before exec.
+EXPECTED_ENVIRONMENT = (b"LC_ALL=C", b"PATH=/usr/bin:/bin", b"PWD=/")
+ENVIRONMENT_KEYS = tuple(entry.split(b"=", 1)[0].decode("ascii") for entry in EXPECTED_ENVIRONMENT)
 BWRAP = Path("/usr/bin/bwrap")
 PROFILE = Path("/etc/apparmor.d/bwrap-userns-restrict")
 LOADED_PROFILES = Path("/sys/kernel/security/apparmor/profiles")
@@ -90,13 +93,17 @@ def policy_digest(fd):
     return hashlib.sha256(contents).hexdigest()
 
 
+def verify_environment(raw):
+    assert raw.endswith(b"\0") and sorted(raw[:-1].split(b"\0")) == list(
+        EXPECTED_ENVIRONMENT), "credential-environment"
+
+
 def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, progress):
     # sudo closes inherited descriptors. Open the supervisor's live sealed copy.
     progress["phase"] = "policy-fd"
     with open(f"/proc/{supervisor_pid}/fd/{policy_fd}", "rb") as source:
         digest_policy = policy_digest(source.fileno())
     horizon = time.monotonic() + 6
-    inherited = {"PATH=/usr/bin:/bin", "LC_ALL=C"}
     namespace = os.readlink("/proc/self/ns/net")
     last_missing = "discovery"
     while time.monotonic() < horizon:
@@ -120,8 +127,7 @@ def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, prog
                     assert os.readlink(process / "ns" / kind) != os.readlink(
                         Path("/proc/self/ns") / kind), f"{kind}-namespace"
                 progress["phase"] = "environment"
-                environment = (process / "environ").read_text().strip("\0").split("\0")
-                assert set(environment) == inherited, "credential-environment"
+                verify_environment((process / "environ").read_bytes())
                 progress["phase"] = "status"
                 status = dict(line.split(":", 1) for line in (process / "status").read_text().splitlines())
                 assert int(status["Uid"].split()[1]) != 0, "effective-user"
@@ -166,7 +172,7 @@ def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, prog
                         **apparmor,
                         "distributionExecutable": str(BWRAP), "distributionSha256": digest,
                         "seccompMode": 2, "seccompPolicySha256": digest_policy,
-                        "inheritedDescriptors": [0, 1, 2], "networkNamespaceIsolated": True, "environmentKeys": ["LC_ALL", "PATH"],
+                        "inheritedDescriptors": [0, 1, 2], "networkNamespaceIsolated": True, "environmentKeys": list(ENVIRONMENT_KEYS),
                         "processIdentityVerified": True, "protectedResourcesAbsent": True, "readOnlyMounts": sorted(observed)}
         except (FileNotFoundError, ProcessLookupError):
             last_missing = progress["phase"]

@@ -95,7 +95,7 @@ class AppArmorEvidenceTests(unittest.TestCase):
             "hostListenerUnreached", "protectedCanaryUnchanged", "processIdentityVerified",
             "fixtureSnapshotsUnchanged", "observedProcessExited"), True) | {
             "distributionExecutable": "/usr/bin/bwrap", "distributionSha256": hash_value,
-            "environmentKeys": ["LC_ALL", "PATH"], "protectedCanarySha256": hash_value,
+            "environmentKeys": ["LC_ALL", "PATH", "PWD"], "protectedCanarySha256": hash_value,
             "protectedFileDigests": dict.fromkeys(("HEAD", "test_feedback.py", "protection.py"), hash_value),
             "seccompMode": 2, "seccompPolicySha256": hashlib.sha256(policy()).hexdigest(),
             "appArmorGlobalPolicy": "1", "inheritedDescriptors": [0, 1, 2],
@@ -120,6 +120,7 @@ class AppArmorEvidenceTests(unittest.TestCase):
             "loadedProfiles": ["bwrap (enforce)", "unpriv_bwrap (complain)"],
             "profileSha256": "0" * 64, "appArmorGlobalPolicy": "0",
             "processIdentityVerified": False, "seccompMode": 0,
+            "environmentKeys": ["LC_ALL", "PATH"],
             "process": original["process"] | {"seccompFilters": 1},
         }
         for key, wrong in changes.items():
@@ -152,6 +153,19 @@ class ObserverDiagnosticsTests(unittest.TestCase):
 
         with patch.object(b_sandbox, "managed_process", observer):
             return b_sandbox.observe(Mock(pid=42), "/canary", "/protected", 3, time.monotonic() + 1)
+
+    def test_environment_includes_only_fixed_bubblewrap_values(self):
+        clean = b"PATH=/usr/bin:/bin\0LC_ALL=C\0PWD=/\0"
+        b_observe.verify_environment(clean)
+        for raw in (
+                clean.replace(b"PWD=/", b"PWD=/home/runner"),
+                clean.replace(b"PWD=/\0", b""),
+                clean + b"PWD=/\0",
+                clean + b"TGCV_FAKE_CREDENTIAL=synthetic-only\0",
+                clean.replace(b"LC_ALL=C", b"LC_ALL=other"),
+                clean[:-1]):
+            with self.subTest(raw=raw), self.assertRaisesRegex(AssertionError, "credential-environment"):
+                b_observe.verify_environment(raw)
 
     def test_denial_and_allowlisted_assertion_preserve_cause(self):
         for diagnostic in ("policy-fd permission", "apparmor child-profile-mode"):

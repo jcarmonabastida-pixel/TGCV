@@ -15,7 +15,7 @@ from contract import AUTHORIZED_BASE, Authorization, Rejected, require
 from coordinator import Coordinator
 from git_adapter import FIXTURE, LocalGitTree
 from b_sandbox import correct_fixture, verify_controls
-from linux.b_observe import CHILD_LABEL, LAUNCHER_LABEL, LOADED_LABELS, PROFILE_SHA256
+from linux.b_observe import CHILD_LABEL, ENVIRONMENT_KEYS, LAUNCHER_LABEL, LOADED_LABELS, PROFILE_SHA256
 from linux.b_policy import policy
 from b_bundle import MAX_BUNDLE, export_bundle, import_bundle
 from handoff import HEX, ID, LIMIT, SHA, digest, identity, read_members, seal, unseal
@@ -184,7 +184,7 @@ def verify_isolation(proof):
             proof.get("loadedProfiles") == list(LOADED_LABELS) and
             proof.get("profileSha256") == PROFILE_SHA256 and
             proof.get("distributionExecutable") == "/usr/bin/bwrap" and
-            proof.get("environmentKeys") == ["LC_ALL", "PATH"] and
+            proof.get("environmentKeys") == list(ENVIRONMENT_KEYS) and
             isinstance(proof.get("distributionSha256"), str) and HEX.fullmatch(proof["distributionSha256"]) and
             type(proof.get("protectedFileDigests")) is dict and
             set(proof["protectedFileDigests"]) == {"HEAD", "test_feedback.py", "protection.py"} and
