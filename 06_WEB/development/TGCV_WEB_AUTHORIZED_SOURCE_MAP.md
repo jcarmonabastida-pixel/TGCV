@@ -171,7 +171,7 @@ La matriz es punto de entrada, no la mera existencia de carpetas. Aplicar regist
 | Pruebas y fixtures | prototypes/collective_toy/ | Equivalencia |
 | Value Explorer | Marco VALUE; inexistencia de código confirmada por Dirección | Recuperar especificaciones, no auditar implementación |
 | Marco VALUE | 05_ASSETS/Business_Translation/ | Referencia metodológica |
-| Exploradores conceptuales Learning | strategy/transformational-value-learning, especificaciones y objetivos aprobados de TRANSFORMATIONAL VALUE | SP2 autoridad editorial; SP4 implementación técnica. Catálogo concreto pendiente de recuperar y verificar |
+| Exploradores conceptuales Learning | [TV_INTERACTIVE_RESOURCES_SPECIFICATION.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/f6d7638d675eed11900fb6b4a56f28d9c254bcda/05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md), strategy/transformational-value-learning, 05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/; objetivos editoriales | SP2 autoridad editorial; SP4 implementación técnica. Catálogo concreto pendiente de recuperar y verificar |
 | Identidad visual | Maestros web | Aplicación transversal |
 
 ### Arquitectura vigente SP4
