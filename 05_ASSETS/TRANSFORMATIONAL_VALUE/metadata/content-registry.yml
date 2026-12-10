@@ -291,13 +291,14 @@ content:
       es: book/es/part-01-understanding-transformation/synthesis-and-reflection.md
       en: book/en/part-01-understanding-transformation/synthesis-and-reflection.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     prerequisites:
       - TV-CH-06
     # 2026-12-10: Part I closure step 1: SYN-P1-001 and SYN-P1-002 integrated in paired synthesis v0.3; final integrated review and owner closure pending.
     # 2026-12-10: Part I closure step 2 favourable; twelve paired reflection questions retained, Q6 precision correction SYN-P1-003 integrated in v0.4. Step 3 retrospective review pending; final synthesis approval pending.
     # Independent Part I closing; explicitly approved by owner on 2026-12-09; v0.2 learning transfer guidance integrated and verified on 2026-12-10; final review pending.
+    # 2026-12-10: retrospective review favourable; owner explicitly approved paired v0.4 and authorized editorial closure. Synthesis closed; Part I transfer and integrated closure remain separate.
 
   - content_id: TV-TERM-001
     content_type: glossary_entry
