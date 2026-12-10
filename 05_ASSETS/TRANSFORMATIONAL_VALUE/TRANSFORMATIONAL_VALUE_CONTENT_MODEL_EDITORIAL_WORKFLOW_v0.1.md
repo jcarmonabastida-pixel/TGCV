@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.24  
+**Version:** 0.26  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -921,9 +921,15 @@ The owner authorized the O1–O2 corrective iteration on 2026-12-10, including i
 
 The reusable rendering architecture and authorized C01–C09 consolidation scope are governed by the [illustration validator procedure](metadata/reviews/illustration-validation/PROCEDURE.md). Owner authorization 2026-12-10 covers candidate preparation and focused regression only; integration and full validation remain separately gated.
 
+### 24.10 C01–C09 consolidation and independent receipt
+
+The chapter 6 reusable validator consolidation has a verified [independent acceptance report](metadata/reviews/illustration-validation/CONSOLIDATION_001_INDEPENDENT_REVIEW.md). The temporary Exchange package at commit `df98bc4fc22b3f808ab3d33e7deed622acb60169` passes exact ZIP SHA-256, 40/40 CRC and 39/39 internal hashes. Producer regression logs report 25 tests each in Debian 13 and isolated Ubuntu 24.04, with the same Figure 6.1 PNG hashes across environments. This does **not** substitute for running the approved candidate in the actual GitHub Actions hosted runner or independent editorial inspection. Integration in the editorial branch, workflow activation (including default-branch constraints), 66 SVG/33 pair inspection, selected permanent custody and control 5 closure are separate authorization gates. The inactive template remains inactive; no `main` changes are authorized.
+
 ## 25. Version history
 
-- **v0.23 — 2026-12-10:** Records authorized reusable rendering consolidation C01–C09 and links its governing diagram and scope.
+- **v0.26 — 2026-12-10:** Records independently verified C01–C09 Exchange package and local platform results; preserves hosted and editorial acceptance gates.
+
+- **v0.25 — 2026-12-10:** Records authorized reusable rendering consolidation C01–C09 and links its governing diagram and scope.
 
 - **v0.24 — 2026-12-10:** Records owner authorization for O1–O2 corrective iteration.
 
