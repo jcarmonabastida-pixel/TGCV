@@ -507,26 +507,42 @@ J01 transfiere evidencias, identidad y digest a J02; J03 verifica alcance, integ
 | C07 Concurrencia y deduplicación | Acreditar comportamiento distribuido |
 | C08 Registro y trazabilidad | Reutilizar y completar evidencias |
 
-#### Confinamiento efectivo de J02 — diseño objetivo de B
+#### Confinamiento efectivo de J02 — arquitectura de seguridad de B
+
+La arquitectura sintética entregada en B.1 y revisada estáticamente en B.2.4 separa la preparación confiable del runner, el corrector confinado y la verificación exterior. El corrector recibe únicamente el token autorizado y devuelve una salida acotada; no necesita checkout ni directorio escribible.
 
 ```mermaid
 flowchart TD
   subgraph R["J02 · Runner Ubuntu 24.04"]
-    P["Preparación confiable del runner<br/>Bubblewrap de distribución · perfil AppArmor específico<br/>Verificar identidad y configuración"]
-    subgraph S["Perímetro confinado · usuario sin privilegios"]
-      C["Corrección determinista · sin API"]
-      A["Permitido: leer evidencia autorizada<br/>escribir propuesta en salida acotada"]
-      D["Denegado: red, sudo, secretos<br/>y modificación de objetos protegidos"]
-      C --> A
+    P["Preparación confiable y privilegiada<br/>Bubblewrap de distribución · perfil AppArmor específico<br/>Restricción global preservada"]
+    subgraph S["Perímetro confinado · sistema de archivos de solo lectura"]
+      I["Entrada autorizada: broken-a"]
+      C["Corrector determinista · sin API<br/>UID no root · CapEff = 0 · NoNewPrivs = 1"]
+      D["Sin red exterior, sudo, credenciales ni checkout<br/>Sin escritura en objetos protegidos"]
+      O["Salida acotada: fixed"]
+      I --> C --> O
       C -. restricciones .-> D
     end
-    V["Verificación externa y custodia temporal<br/>Manifiesto y propuesta para J03"]
-    P --> C
-    A --> V
+    V["Verificación exterior de salida, identidad y alcance<br/>Propuesta y manifiesto para J03"]
+    P --> I
+    O --> V
   end
+  V --> J3["J03 · Verificación e integración Git local"]
 ```
 
-La preparación privilegiada, descarga de dependencias y transferencia de artefactos quedan fuera del proceso corrector, en pasos confiables y acotados del runner. Mantener la restricción global AppArmor; no entregar credenciales al corrector. Verificar externamente identidad, integridad, alcance y protección antes de transferir a J03. La etapa A acredita la base tecnológica, no la integración efectiva de este perímetro en B; B04/B05 deben acreditarla.
+| Control | Diseño entregado y condición de aceptación |
+|---|---|
+| Preparación | Instalar dependencias y cargar perfil específico fuera del corrector; verificar procedencia, propietario y permisos de Bubblewrap. |
+| Privilegios | Usuario no root, capacidades efectivas nulas, NoNewPrivs y ausencia de sudo. |
+| Red | Namespace independiente; acreditar denegación efectiva de comunicación exterior. |
+| Credenciales | Entorno limpio, sin home ni checkout; verificar externamente ausencia de acceso a credenciales y protección de objetos. |
+| Escritura | Montajes de solo lectura y prueba negativa; salida por canal acotado, sin escritura directa del corrector en Git. |
+| Límites | Corrector limitado a 15 segundos; revisar presupuesto total de J02, actualmente tres minutos. |
+| Transferencia | Validar salida exacta, identidad, integridad y alcance antes de emitir propuesta; J03 verifica antes de integrar. |
+
+La etapa A acredita la base tecnológica, no su aplicación efectiva en B. El dictamen estático B.2.4 es APTO CON RESERVAS. SEG-01: verificar identidad exacta y modo efectivo del perfil AppArmor; SEG-02: acreditar denegación efectiva de red exterior; SEG-03: aportar evidencias externas del perímetro, credenciales y objetos protegidos; SEG-04: revisar presupuesto de preparación y ejecución. Contrastar SEG-01–03 con LINUX-002 y resolver o delimitar las reservas antes de autorizar B.3; B04/B05 acreditarán el confinamiento hospedado. No se autoriza aquí ninguna ejecución ni modificación técnica.
+
+Fuente: [expediente privado B.2.1](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/52ed766a8066ef562e416703ffa6530bafffd946/PT0/TRANS-04B/B.2.1/PT0-TRANS-04B-B1-review.tar.gz), `linux/b_correct.sh`, `handoff.py` y `test_jobs.py` en el parche custodiado.
 
 #### Requisitos de adaptación derivados de B.1
 
