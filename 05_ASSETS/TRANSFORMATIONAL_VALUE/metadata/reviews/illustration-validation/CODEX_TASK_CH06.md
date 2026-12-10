@@ -37,6 +37,12 @@ Next gate: make ZIP or at least exact report and unified diff available for inde
 
 Transfer is authorized only to private TGCV-Exchange `BOOK/CH06/TV-ILLUSTRATION-TRANSFER-001/` on main under EXCHANGE_POLICY.md; verify exact ZIP and manifest, commit, record commit SHA, read back and compare SHA-256 and size. Do not write to TGCV or TGCV-Evidence, activate Actions, or clean transfer files.
 
+## Independent Exchange receipt and focused review
+
+2026-12-10: TV-ILLUSTRATION-TRANSFER-001 independent reception PASS. TGCV-Exchange exact delivery commit c2cb1bf28e601a16ef4cf713cf4c71aedc143b52; ZIP 525127 bytes, SHA-256 b63f0ffc5cf23b72ca7c57d2befc40254f70a0b39daf9dd993bdab6dc50851ce; exact commit adds ZIP + transfer manifest only; 0 push workflow runs. Archive contents opened and candidate diff reviewed independently; bilingual figure 6.1 (2910x935 sheet, two original PNGs 1440x885 each) visually favorable. Original SVG Git blob IDs verified against editorial base. Report: metadata/reviews/illustration-validation/TRANSFER_001_INDEPENDENT_REVIEW.md. Full 66 SVG inspection, render backend/font reproducibility, candidate integration and control 5 remain open. Direct Actions settings unavailable; Director's prior disabled confirmation recorded in Web T03/T04 governs.
+
+The candidate diff has been independently inspected from the temporary ZIP. Current inactive GH Actions template still provisions CairoSVG/Pillow, not rsvg-convert or controlled official IBM Plex Sans TTFs. Before adoption: produce a reproducible fail-closed font/backend provisioned candidate (and preserve inactive workflow), strengthen stale-output/completeness checks and white-background compositing where necessary, and reconcile manifest visual-review status. Integration and full 66-SVG run still require explicit approval. Do not fetch a new editorial base merely because these documentary records advanced.
+
 ## Scope
 
 Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and current content registry. Use original tracked SVGs only.
