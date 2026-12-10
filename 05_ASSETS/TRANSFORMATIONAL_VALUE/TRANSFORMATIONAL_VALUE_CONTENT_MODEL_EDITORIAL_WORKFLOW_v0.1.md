@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.20  
+**Version:** 0.21  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -869,7 +869,11 @@ Apply [TV-ILLUSTRATION-VALIDATION-001](metadata/reviews/illustration-validation/
 
 For managed Cloud checkouts, verify authorized source branch provenance, exact remote commit identity and clean index/worktree rather than requiring the local branch name to match. Where no branch selector exists, a fresh clean default-branch checkout may be prepared by explicitly fetching the authorized source ref, verifying FETCH_HEAD against its remote SHA, and creating a new local branch without upstream tracking. Verify exact HEAD identity, cleanliness and required assets before editorial work. Stop on failure; never mutate a blocked checkout. See the procedure for safeguards.
 
+Rendering environment preparation requires explicit authorization, isolated pinned dependencies, official font provenance and effective font resolution, and a preliminary render gate. Preserve the verified execution base when subsequent commits only record authorization; record the authorization revision separately. See TV-ILLUSTRATION-VALIDATION-001.
+
 ## 25. Version history
+
+- **v0.21 — 2026-12-10:** Records rendering environment authorization and gates; Cloud source preparation reported successful.
 
 - **v0.20 — 2026-12-10:** Records approved explicit source preparation without upstream tracking for Cloud environments without a branch selector.
 
