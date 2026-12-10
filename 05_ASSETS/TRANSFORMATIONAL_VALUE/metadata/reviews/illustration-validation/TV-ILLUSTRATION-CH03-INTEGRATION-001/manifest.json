@@ -1,0 +1,791 @@
+{
+  "git_base": "71e98e135ea11319f8599bafd09f787410de6f8f",
+  "renderer": "rsvg-convert version 2.60.0",
+  "fonts": {
+    "400": {
+      "file": "IBMPlexSans-Regular.ttf",
+      "sha256": "975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5"
+    },
+    "500": {
+      "file": "IBMPlexSans-Medium.ttf",
+      "sha256": "331c8639d7598b2cde62a911a71db195e30cb655cd6bdf2e324a7e984955f907"
+    },
+    "600": {
+      "file": "IBMPlexSans-SemiBold.ttf",
+      "sha256": "a20caf8286023a6a7a85e40b1d2a4ae9fc3e3b1f9eda8f4c542dd4986af67bb1"
+    }
+  },
+  "width_px": 1440,
+  "figures": [
+    {
+      "figure": "3.1",
+      "id": "TV-DIA-068",
+      "section": "3.1",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.es.svg",
+          "title": "Catálogo de acciones y universo candidato",
+          "caption": "Catálogo de acciones y universo candidato",
+          "alt": "Acciones de válvula y bombeo frente a cambios de configuración; no equivalencia uno a uno.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "El propósito de este paso",
+          "anchor_line": 82,
+          "placement": "after",
+          "insertion_reference_line": 82,
+          "source_sha256": "194d5165a30deab742ff3030109861f3f43047c8856fc9a2f48391e75a2f3c76",
+          "svg_dimensions": [
+            960,
+            433
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/action-catalogue-candidate-universe.es.png",
+          "png_sha256": "ce09b59be437958c4589410b7d5009a958271f0e5d46bf930891924f185aca81",
+          "png_dimensions": [
+            1440,
+            650
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.en.svg",
+          "title": "Action catalogue and candidate universe",
+          "caption": "Action catalogue and candidate universe",
+          "alt": "Valve and pumping actions versus configuration changes; no one-to-one equivalence.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "The purpose of this step",
+          "anchor_line": 82,
+          "placement": "after",
+          "insertion_reference_line": 82,
+          "source_sha256": "0c32a1c5b4b05f878cdc755033c05d4a578f0ab8fe84e56bf545d28a22ffbaf3",
+          "svg_dimensions": [
+            960,
+            433
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/action-catalogue-candidate-universe.en.png",
+          "png_sha256": "5c55956eebe5c3c7a55f01d2d10c959fb871c8bdf80a65237b4e4b035740e546",
+          "png_dimensions": [
+            1440,
+            650
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-068.png",
+        "sha256": "77ea24a7dbcb9eb026fc04e572eefa6cf04044c8a30aa2ac4fce59a92f53f0ae",
+        "dimensions": [
+          2952,
+          746
+        ]
+      }
+    },
+    {
+      "figure": "3.2",
+      "id": "TV-DIA-069",
+      "section": "3.2",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-069/source/candidate-accessible-space.es.svg",
+          "title": "Universo candidato y espacio accesible",
+          "caption": "Universo candidato y espacio accesible",
+          "alt": "A–C accesibles, D–F no accesibles, condiciones completamente determinadas.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "El predicado debe establecerse",
+          "anchor_line": 105,
+          "placement": "before",
+          "insertion_reference_line": 105,
+          "source_sha256": "5002bca04c6d45e95a13ee5a2dd8dee72020cb81b112db15079333dc80fb08cd",
+          "svg_dimensions": [
+            960,
+            439
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/candidate-accessible-space.es.png",
+          "png_sha256": "114b7ca2a61534b63268382bc99b06dd010f263193120dad1d944d6be39bfbee",
+          "png_dimensions": [
+            1440,
+            659
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-069/source/candidate-accessible-space.en.svg",
+          "title": "Candidate universe and accessible space",
+          "caption": "Candidate universe and accessible space",
+          "alt": "A–C accessible, D–F inaccessible, fully determined conditions.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "The predicate must be specified",
+          "anchor_line": 105,
+          "placement": "before",
+          "insertion_reference_line": 105,
+          "source_sha256": "88cd7259a23973804d6d71126c286fbbe16885615baaab405b14558d8e4a0418",
+          "svg_dimensions": [
+            960,
+            439
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/candidate-accessible-space.en.png",
+          "png_sha256": "3e6c719a5cf087fd2ab8ed1c4aad4ff32e729b3b160f1390d0d201d4544326ad",
+          "png_dimensions": [
+            1440,
+            659
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-069.png",
+        "sha256": "f8524aa2a419545703defa2722bb556a8d518dbf6847a33ad98d6762cd915685",
+        "dimensions": [
+          2952,
+          755
+        ]
+      }
+    },
+    {
+      "figure": "3.3",
+      "id": "TV-DIA-070",
+      "section": "3.2",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.es.svg",
+          "title": "Condición y evidencia",
+          "caption": "Condición y evidencia",
+          "alt": "Predicado 0/1 separado de evaluación accesible/no accesible/indeterminada.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "El predicado expresa una condición binaria",
+          "anchor_line": 107,
+          "placement": "after",
+          "insertion_reference_line": 107,
+          "source_sha256": "e327f51712cac513510faff2897e59b33ac37059917a7cb0ddc3258ae6405705",
+          "svg_dimensions": [
+            960,
+            440
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessibility-predicate-evidence.es.png",
+          "png_sha256": "4eed17aaa3bbe46bbd624b031014773bba58d939973832e9d182fb25e6b0ccf3",
+          "png_dimensions": [
+            1440,
+            660
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.en.svg",
+          "title": "Condition and evidence",
+          "caption": "Condition and evidence",
+          "alt": "Binary predicate separate from accessible/inaccessible/undetermined assessment.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "The predicate expresses a binary",
+          "anchor_line": 107,
+          "placement": "after",
+          "insertion_reference_line": 107,
+          "source_sha256": "b6926adf411d1d0c2e4f594902279989df01a1a3bcd8b8f8cd087759d523ba56",
+          "svg_dimensions": [
+            960,
+            440
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessibility-predicate-evidence.en.png",
+          "png_sha256": "e58cf81492cbb892f64fda51335cc0f18042a7387f019022cc21afffd7f0b637",
+          "png_dimensions": [
+            1440,
+            660
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-070.png",
+        "sha256": "bc0d4c67ae7705d32442c114ecd69f0d40cf45a0a034731064be284fe5f90f1e",
+        "dimensions": [
+          2952,
+          756
+        ]
+      }
+    },
+    {
+      "figure": "3.4",
+      "id": "TV-DIA-001",
+      "section": "3.3",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.svg",
+          "title": "Evolución temporal del espacio accesible",
+          "caption": "Evolución temporal del espacio accesible",
+          "alt": "Dos momentos de evaluación del espacio accesible, con realización opcional, estado sucesor y cambios independientes de las condiciones externas.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "Esta secuencia representa",
+          "anchor_line": 131,
+          "placement": "after",
+          "insertion_reference_line": 131,
+          "source_sha256": "c97ce155b48563ba2c5093785fe76e600595919512a25ee540fee4e3212fcf48",
+          "svg_dimensions": [
+            960,
+            522
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessible-transformation-space-sequence.es.png",
+          "png_sha256": "d9ba718df233799538a095dd4980a34bc3252ef7e3be10ec33de719e2a3da50a",
+          "png_dimensions": [
+            1440,
+            783
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.en.svg",
+          "title": "Temporal evolution of the accessible space",
+          "caption": "Temporal evolution of the accessible space",
+          "alt": "Two assessments of the accessible space, with optional realisation, successor state and independently changing external conditions.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "This sequence provides",
+          "anchor_line": 131,
+          "placement": "after",
+          "insertion_reference_line": 131,
+          "source_sha256": "306446590fb5bf52b5cd687f7fe32f9721d415e24ea34248ab7076f7df1d2d29",
+          "svg_dimensions": [
+            960,
+            522
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessible-transformation-space-sequence.en.png",
+          "png_sha256": "f6721e10abb477f783f6062e7258e3f190b714623bd7204b0c24237c433a4a50",
+          "png_dimensions": [
+            1440,
+            783
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-001.png",
+        "sha256": "2d45f883619e2dd5fd8e6dedf557e78dbb6a6c054cc72f714b17fd1d44621d58",
+        "dimensions": [
+          2952,
+          879
+        ]
+      }
+    },
+    {
+      "figure": "3.5",
+      "id": "TV-DIA-071",
+      "section": "3.4",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.es.svg",
+          "title": "Condiciones operativas de accesibilidad",
+          "caption": "Condiciones operativas de accesibilidad",
+          "alt": "Bomba, personal, conocimiento y coordinación; recursos aislados no bastan.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "Estas dimensiones se relacionan",
+          "anchor_line": 149,
+          "placement": "after",
+          "insertion_reference_line": 149,
+          "source_sha256": "48f39b852a6de9453a1f0ef1eb6a5b1502dc6a342f8a221bb26f5bbdab3fbcbf",
+          "svg_dimensions": [
+            960,
+            454
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/operational-accessibility-conditions.es.png",
+          "png_sha256": "b75dbafd08099b93808b5225d7219be9460e1207631b506a6a9185e35c9e399f",
+          "png_dimensions": [
+            1440,
+            681
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.en.svg",
+          "title": "Operational accessibility conditions",
+          "caption": "Operational accessibility conditions",
+          "alt": "Pump, staff, knowledge and coordination; isolated resources are insufficient.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "These dimensions are related",
+          "anchor_line": 149,
+          "placement": "after",
+          "insertion_reference_line": 149,
+          "source_sha256": "a1bfbb19903af0c21cb47837ae590c7d5eda0c35db3abbabe479c8530751fe7c",
+          "svg_dimensions": [
+            960,
+            454
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/operational-accessibility-conditions.en.png",
+          "png_sha256": "eda743e03059f11609b6d1936f1666296ce5ca9c54b3b5c4381de03b6b1840c4",
+          "png_dimensions": [
+            1440,
+            681
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-071.png",
+        "sha256": "5217f2b2f37c0ebb6e0166f0c4d6ab5ffd3caced785fb9da629286022236c0ba",
+        "dimensions": [
+          2952,
+          777
+        ]
+      }
+    },
+    {
+      "figure": "3.6",
+      "id": "TV-DIA-072",
+      "section": "3.5",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.es.svg",
+          "title": "Condiciones institucionales",
+          "caption": "Condiciones institucionales",
+          "alt": "Conexión vecina, derechos de acceso, autoridad y reglas; disponibilidad física no equivale a permiso.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "La accesibilidad se determina para una transformación concreta",
+          "anchor_line": 168,
+          "placement": "after",
+          "insertion_reference_line": 168,
+          "source_sha256": "d4b9a3b9fd7ec16fca960b146fd02c6e3dd8c93c0675850b0daeec25ffba94a5",
+          "svg_dimensions": [
+            960,
+            431
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/institutional-accessibility-conditions.es.png",
+          "png_sha256": "1766eb805542a4befb51b421784dd14f4a986bba50063ce91981f6de1fd6cfbd",
+          "png_dimensions": [
+            1440,
+            647
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.en.svg",
+          "title": "Institutional conditions",
+          "caption": "Institutional conditions",
+          "alt": "Neighbouring connection, access rights, authority and rules; physical availability is not permission.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "Accessibility is assessed for a specific transformation",
+          "anchor_line": 168,
+          "placement": "after",
+          "insertion_reference_line": 168,
+          "source_sha256": "c8edbfb99fa530c146a6a656cd7b2cd0c7bed343a38540c0700cd62d275cfd6d",
+          "svg_dimensions": [
+            960,
+            431
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/institutional-accessibility-conditions.en.png",
+          "png_sha256": "f6d1181b03ac29d02b969c84a66cad6a910d3f58fcfe5539b78b8eb6f005ae69",
+          "png_dimensions": [
+            1440,
+            647
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-072.png",
+        "sha256": "0ff72e00504736e148893fe32489399013cc2e2dad862e524d50f20d1a76bd7a",
+        "dimensions": [
+          2952,
+          743
+        ]
+      }
+    },
+    {
+      "figure": "3.7",
+      "id": "TV-DIA-073",
+      "section": "3.6",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.es.svg",
+          "title": "Viabilidad técnica y accesibilidad práctica",
+          "caption": "Viabilidad técnica y accesibilidad práctica",
+          "alt": "Misma solución técnica, condiciones operativas y autorización distintas; no garantía de ejecución.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "La distinción puede resumirse así",
+          "anchor_line": 188,
+          "placement": "after",
+          "insertion_reference_line": 188,
+          "source_sha256": "f29da9e633396747ac11aa5a7cdd46468385ec70dc611725530d86d67190c807",
+          "svg_dimensions": [
+            960,
+            451
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/technical-feasibility-practical-accessibility.es.png",
+          "png_sha256": "83daf1a7daf1dd2a60f84d398e68d26e0e49179c08b77fcdb64ad238aaac0578",
+          "png_dimensions": [
+            1440,
+            677
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.en.svg",
+          "title": "Technical feasibility and practical accessibility",
+          "caption": "Technical feasibility and practical accessibility",
+          "alt": "Same technical solution, different operational and authorisation conditions; no execution guarantee.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "The distinction can be summarised as follows",
+          "anchor_line": 188,
+          "placement": "after",
+          "insertion_reference_line": 188,
+          "source_sha256": "09160ba8bec157ae6cc69da5ddc619a08addcc75824d70ecf2382e674d897953",
+          "svg_dimensions": [
+            960,
+            451
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/technical-feasibility-practical-accessibility.en.png",
+          "png_sha256": "eb1fc6e0ffa4db63682d8a2e4dd8a10c90e3a17a23c1dc5b88ecb2275eebc16a",
+          "png_dimensions": [
+            1440,
+            677
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-073.png",
+        "sha256": "f67698b0fef88f691271ce225c999468c98a8c5e1ddd0d2c7cb317354051d9ab",
+        "dimensions": [
+          2952,
+          773
+        ]
+      }
+    },
+    {
+      "figure": "3.8",
+      "id": "TV-DIA-074",
+      "section": "3.7",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.es.svg",
+          "title": "Dinámica del espacio accesible",
+          "caption": "Dinámica del espacio accesible",
+          "alt": "Expansión, contracción, reconfiguración y sustitución; dimensiones no excluyentes.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "En ocasiones se habla de **posibilidades latentes**",
+          "anchor_line": 199,
+          "placement": "before",
+          "insertion_reference_line": 199,
+          "source_sha256": "a0611f9cb55d0d4794b98f557a97efebef263e43b55a482af72cd47bc431b5ea",
+          "svg_dimensions": [
+            960,
+            460
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessible-space-dynamics.es.png",
+          "png_sha256": "5d0975f61dd4eee60f3719d99736e1af447d26c73dbe12988d2f75abe0cc2856",
+          "png_dimensions": [
+            1440,
+            690
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.en.svg",
+          "title": "Accessible-space dynamics",
+          "caption": "Accessible-space dynamics",
+          "alt": "Expansion, contraction, reconfiguration and substitution; non-exclusive dimensions.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "The term **latent possibilities**",
+          "anchor_line": 199,
+          "placement": "before",
+          "insertion_reference_line": 199,
+          "source_sha256": "a9c53cdd0ed31218ea4c57e7fbaaf2226c8d1f464ad46dc2a5883c82d8e17c9c",
+          "svg_dimensions": [
+            960,
+            460
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessible-space-dynamics.en.png",
+          "png_sha256": "67d06d715bfbc23729f77adc9e43eb0944fc7c9a5f0bdfc77887eaf419a5d40c",
+          "png_dimensions": [
+            1440,
+            690
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-074.png",
+        "sha256": "cb5280f44548131c77e9108a5d9d25f095c97f7ccd72dc32815dcc9777db28f7",
+        "dimensions": [
+          2952,
+          786
+        ]
+      }
+    },
+    {
+      "figure": "3.9",
+      "id": "TV-DIA-075",
+      "section": "3.8",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.es.svg",
+          "title": "Comparación de composición y cardinalidad",
+          "caption": "Comparación de composición y cardinalidad",
+          "alt": "ABCD→CDEF; P=2 G=2 Q=2 R=4 D=0; R no es tasa.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "Cuando las transformaciones pueden identificarse de forma consistente entre dos momentos",
+          "anchor_line": 252,
+          "placement": "before",
+          "insertion_reference_line": 252,
+          "source_sha256": "8087f99df72196ba69193708e6261028d67ba0c95de3a1ff2738da2f29577d53",
+          "svg_dimensions": [
+            960,
+            465
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/composition-cardinality-comparison.es.png",
+          "png_sha256": "749427b6f528827f451981a9a2708a1fb82bf45fe7155423d0a0bf6a3261887e",
+          "png_dimensions": [
+            1440,
+            698
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.en.svg",
+          "title": "Comparing composition and cardinality",
+          "caption": "Comparing composition and cardinality",
+          "alt": "ABCD→CDEF; P=2 G=2 Q=2 R=4 D=0; R is not a rate.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "Where transformations can be identified consistently across two points",
+          "anchor_line": 252,
+          "placement": "before",
+          "insertion_reference_line": 252,
+          "source_sha256": "5a9d334b57b072fbb14cb9b63178a7d3a46b6e36ff9fc2ddbc9dff523008c043",
+          "svg_dimensions": [
+            960,
+            465
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/composition-cardinality-comparison.en.png",
+          "png_sha256": "f6479066c66c04b409b44c20e8562fe1777cc8c00ebb5e10698e702d0bd56f65",
+          "png_dimensions": [
+            1440,
+            698
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-075.png",
+        "sha256": "70e49de7fa1defee949fe864538fbf2cf417691b9169e298ae61567ac01be32d",
+        "dimensions": [
+          2952,
+          794
+        ]
+      }
+    },
+    {
+      "figure": "3.10",
+      "id": "TV-DIA-076",
+      "section": "3.8",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.es.svg",
+          "title": "Espacio accesible y alcance potencial",
+          "caption": "Espacio accesible y alcance potencial",
+          "alt": "A y B llevan a X e Y; C adicional lleva a X; alcance a un paso invariable.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "La comparación entre dominios exige",
+          "anchor_line": 287,
+          "placement": "before",
+          "insertion_reference_line": 287,
+          "source_sha256": "9ac79f2982c0dae72fc5b22d4071c51913877e0b43e8a60669f2ddb34a670441",
+          "svg_dimensions": [
+            960,
+            470
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessible-space-potential-reach.es.png",
+          "png_sha256": "c6bb8132ce8630b1c3684a9f1d7542af2f904e17dec43122658a9ecc6c8f4331",
+          "png_dimensions": [
+            1440,
+            705
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.en.svg",
+          "title": "Accessible space and potential reach",
+          "caption": "Accessible space and potential reach",
+          "alt": "A and B lead to X and Y; added C leads to X; one-step reach unchanged.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "Cross-domain comparison requires",
+          "anchor_line": 285,
+          "placement": "before",
+          "insertion_reference_line": 285,
+          "source_sha256": "1c251c672a8b96b312d5b3c6792434d29d2353647e555f5694a6bc292ebfd8e9",
+          "svg_dimensions": [
+            960,
+            470
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessible-space-potential-reach.en.png",
+          "png_sha256": "a0c00ccd759d16929fb66beeecf83e7d921770e55cd47f3d5dc14030f1476fa5",
+          "png_dimensions": [
+            1440,
+            705
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-076.png",
+        "sha256": "2d75a5fa0847b36ffb03654d47c08b35ee1f53905157e630144a8f8bcce4c3a1",
+        "dimensions": [
+          2952,
+          801
+        ]
+      }
+    },
+    {
+      "figure": "3.11",
+      "id": "TV-DIA-077",
+      "section": "3.9",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.es.svg",
+          "title": "Accesibilidad, realización, trayectoria, resultado y valor",
+          "caption": "Accesibilidad, realización, trayectoria, resultado y valor",
+          "alt": "Cinco niveles separados, vínculos condicionados, no cadena causal necesaria.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "Ningún nivel debe definirse retrospectivamente",
+          "anchor_line": 321,
+          "placement": "before",
+          "insertion_reference_line": 321,
+          "source_sha256": "8a603d87208ddbb8185aa3b9816b72efe241f3100cf8b4c35662e01a203f8f1e",
+          "svg_dimensions": [
+            960,
+            459
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessibility-realisation-trajectory-outcome-value.es.png",
+          "png_sha256": "a9157c526d32a074e24697e331b4ea295e002263a8bc965f4ce9b728b7566b27",
+          "png_dimensions": [
+            1440,
+            689
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.en.svg",
+          "title": "Accessibility, realisation, trajectory, outcome and value",
+          "caption": "Accessibility, realisation, trajectory, outcome and value",
+          "alt": "Five separate levels, conditional links, no necessary causal chain.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "No level should be defined retrospectively",
+          "anchor_line": 319,
+          "placement": "before",
+          "insertion_reference_line": 319,
+          "source_sha256": "6a3530b76c49f87f69d89532ff9504538b123d34a36c3bfb80f31bdc4f1c3a03",
+          "svg_dimensions": [
+            960,
+            459
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/accessibility-realisation-trajectory-outcome-value.en.png",
+          "png_sha256": "46f34f445b5901cec4da0ecb3bd9fc2a13eb45f3c4796b5cf5a8311e7d3af2fc",
+          "png_dimensions": [
+            1440,
+            689
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-077.png",
+        "sha256": "2dc099373ec14f5b0d9af8baf3725719ccfbecc17cb09dcdef143c643178bfa8",
+        "dimensions": [
+          2952,
+          785
+        ]
+      }
+    },
+    {
+      "figure": "3.12",
+      "id": "TV-DIA-078",
+      "section": "3.10",
+      "languages": {
+        "es": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.es.svg",
+          "title": "Escenario de la red de suministro",
+          "caption": "Escenario de la red de suministro",
+          "alt": "Esquema de rutas principal y alternativa, válvulas, red vecina sin conexión, bomba móvil y depósito aislado; anotaciones de condiciones en t₀ y t₁.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+          "anchor_text": "1. Delimita el universo candidato",
+          "anchor_line": 398,
+          "placement": "before",
+          "insertion_reference_line": 398,
+          "source_sha256": "2a535ba4b4bee44a95c7dcb34ec7d78232628af5d8a4f4e5426e98cfbdd219f6",
+          "svg_dimensions": [
+            960,
+            590
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/water-network-accessibility-exercise.es.png",
+          "png_sha256": "412a8fec108e09e77626d294b98e31733209243dde0d3a13d53fa9286ec472fb",
+          "png_dimensions": [
+            1440,
+            885
+          ]
+        },
+        "en": {
+          "source": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.en.svg",
+          "title": "Water supply network scenario",
+          "caption": "Water supply network scenario",
+          "alt": "Schematic of main and alternative routes, valves, unconnected neighbouring network, mobile pump and isolated tank; condition annotations at t₀ and t₁.",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+          "anchor_text": "1. Delimit the candidate universe",
+          "anchor_line": 396,
+          "placement": "before",
+          "insertion_reference_line": 396,
+          "source_sha256": "8da6a5d4e36e350dab4514781aa78fa4ae3172ee8b25085dec03c13355fb2844",
+          "svg_dimensions": [
+            960,
+            590
+          ],
+          "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/png/water-network-accessibility-exercise.en.png",
+          "png_sha256": "6912844f7830f2775c237ddac37c810abc94e4d108ba85b287a3b425c0ead43c",
+          "png_dimensions": [
+            1440,
+            885
+          ]
+        }
+      },
+      "pair": {
+        "png": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001/pairs/TV-DIA-078.png",
+        "sha256": "1aa991134983d48ee45c351230c4882b771b2c463273056d276082e474a5930a",
+        "dimensions": [
+          2952,
+          981
+        ]
+      }
+    }
+  ],
+  "status": "integrated_on_editorial_branch",
+  "operation": "TV-ILLUSTRATION-CH03-INTEGRATION-001",
+  "task_commit": "af3bd7d59a4ef4f01607d21ebef6c37202c8dbc6",
+  "mermaid_preservation": [
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.mmd",
+      "bytes": 749,
+      "baseline_sha256": "19ac2ec67372578c8800884fd7e4b8c910e62ef4c6d02c511f196a5a84db24d8",
+      "verified_sha256": "19ac2ec67372578c8800884fd7e4b8c910e62ef4c6d02c511f196a5a84db24d8",
+      "git_blob": "8e42c3e3aa6ab94001d3b4f647339f95f433f630"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.mmd",
+      "bytes": 693,
+      "baseline_sha256": "32a7aa50f396f642e4164139c47fade9273fd9ef362bec7dbc268c3dbe530f02",
+      "verified_sha256": "32a7aa50f396f642e4164139c47fade9273fd9ef362bec7dbc268c3dbe530f02",
+      "git_blob": "19c3fb4374abadc1334c4f498e20f0d4600f9a41"
+    }
+  ],
+  "environment": {
+    "os": "Debian GNU/Linux 13.7 (trixie)",
+    "librsvg_debian_package": "2.60.0+dfsg-1+deb13u1",
+    "rsvg_convert_package_sha256": "13c228660facc9f7d154aa106425eacaf2a63a020dd8bec402ad3cb56db9665d",
+    "fontconfig": "fontconfig version 2.15.0",
+    "python": "Python 3.12.14",
+    "pillow": "13.0.0",
+    "font_origin": "https://github.com/IBM/plex/tree/%40ibm/plex-sans%401.1.0/packages/plex-sans/fonts/complete/ttf",
+    "fontconfig_weights": {
+      "400": 80,
+      "500": 100,
+      "600": 180
+    }
+  },
+  "correction": {
+    "operation": "TV-ILLUSTRATION-CH03-CORRECTION-001",
+    "original_zip_sha256": "8334858f43a2d99c01b46aad130dc2895141300ee9fe50d05a0b448f0a513a81",
+    "renderer_corrected_pairs": "rsvg-convert version 2.60.0; IBM Plex Sans 400/500/600",
+    "metadata_only": "TV-DIA-001 SVG desc changed; raster unchanged",
+    "preserved_raster_pairs": [
+      "TV-DIA-068",
+      "TV-DIA-069",
+      "TV-DIA-070",
+      "TV-DIA-001",
+      "TV-DIA-071",
+      "TV-DIA-072",
+      "TV-DIA-074",
+      "TV-DIA-075",
+      "TV-DIA-076",
+      "TV-DIA-077"
+    ],
+    "input_zip_sha256": "b52e2fda6618fc4cc1dce95cdcab290e6f4017e21fe8a22f094230c86b76c6c4",
+    "fallback_rasters_superseded": true
+  },
+  "production_operation": "TV-ILLUSTRATION-CH03-PRODUCTION-001",
+  "editorial_parent": "6fcf305af6f670c7df0defeff2888707e30ada5b",
+  "production_exchange_commit": "819bce39b6747eafae873f2ff80f53fb080860de",
+  "production_patch": {
+    "path": "candidato.diff",
+    "sha256": "a1328a6f13379b1096e9a5bfac53e43f02bd4280e54ebce0195902fc2bc2034d",
+    "verified_paths": 24,
+    "scope": "historical production package"
+  }
+}

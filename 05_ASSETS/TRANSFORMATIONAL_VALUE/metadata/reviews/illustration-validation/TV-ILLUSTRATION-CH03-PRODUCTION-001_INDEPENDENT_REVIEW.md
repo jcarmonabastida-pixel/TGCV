@@ -26,3 +26,7 @@ Reviewed original bilingual PNG sheets TV-DIA-001 and 068–078 extracted from t
 ## Acceptance gate
 
 Integrity: PASS. Static visual inspection: completed for 12/12 bilingual sheets; generally favourable, subject to R01–R02. Semantic/editorial acceptance: NOT YET PASS due to R01–R02; metadata R03 is non-visual and should be updated with corrected handoff. Require corrected SVG ES/EN for 073 and 078, corrected 1440px PNGs and bilingual sheets, refreshed manifest/hashes, and independent visual reinspection of both corrected pairs. The other ten pairs need not be reproduced if hashes remain identical. No manuscript changes, registry promotion, final editorial approval or publication is authorized by this record. No modifications to main. The production record remains immutable and a corrected delivery must be separately identified.
+
+## Subsequent integration
+
+The [CH03 integration record](TV-ILLUSTRATION-CH03-INTEGRATION-001.md) documents the closure of R01–R03. The verdict above applies to the original production delivery.

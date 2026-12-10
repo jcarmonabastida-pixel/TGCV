@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="439" viewBox="0 0 960 439" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Universo candidato y espacio accesible</title>
+<desc id="desc">A–C accesibles, D–F no accesibles, condiciones completamente determinadas.</desc>
+<defs><marker id="info" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#52616B"/></marker><marker id="water" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#176B78"/></marker></defs>
+<rect width="960" height="439" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="47" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Universo candidato y espacio accesible</text>
+<rect x="36" y="83" width="888" height="279" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="480" y="118" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Universo candidato</text>
+<rect x="59" y="143" width="401" height="188" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<rect x="500" y="143" width="401" height="188" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="259" y="189" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Espacio accesible</text>
+<rect x="99" y="222" width="96" height="65" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="147.0" y="265.0" text-anchor="middle" font-size="26" font-weight="600" fill="#242B31">A</text>
+<rect x="211" y="222" width="96" height="65" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="259.0" y="265.0" text-anchor="middle" font-size="26" font-weight="600" fill="#242B31">B</text>
+<rect x="323" y="222" width="96" height="65" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="371.0" y="265.0" text-anchor="middle" font-size="26" font-weight="600" fill="#242B31">C</text>
+<text x="700" y="189" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Candidatas no accesibles</text>
+<rect x="540" y="222" width="96" height="65" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="588.0" y="265.0" text-anchor="middle" font-size="26" font-weight="600" fill="#242B31">D</text>
+<rect x="652" y="222" width="96" height="65" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="700.0" y="265.0" text-anchor="middle" font-size="26" font-weight="600" fill="#242B31">E</text>
+<rect x="764" y="222" width="96" height="65" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="812.0" y="265.0" text-anchor="middle" font-size="26" font-weight="600" fill="#242B31">F</text>
+<text x="480" y="395" text-anchor="middle" font-size="17" font-weight="500" fill="#52616B">Estado, contexto y condiciones completamente determinados.</text>
+<text x="480" y="420" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Ejemplo ficticio</text>
+</g>
+</svg>

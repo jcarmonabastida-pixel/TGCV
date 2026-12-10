@@ -11,3 +11,9 @@ TV-CH-02 uses the bilingual SVG pairs TV-DIA-057–067. The chapter manuscript
 embeds each pair in the corresponding language, with approved alt text and
 captions. Figure 2.7 is deliberately placed before 2.8 at the approved
 component/subsystem/system insertion point.
+
+TV-CH-03 uses bilingual SVG pairs TV-DIA-068–078 and TV-DIA-001. The
+[TV-DIA-001 source record](TV-DIA-001/README.md) lists the original Mermaid variants.
+TV-DIA-002 retains its supporting registry association. The
+[CH03 integration record](../../metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001.md)
+links the rendered evidence and SHA-256 inventory.

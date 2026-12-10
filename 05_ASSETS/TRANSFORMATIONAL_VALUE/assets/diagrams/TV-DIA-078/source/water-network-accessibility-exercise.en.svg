@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en"><title id="title">Water supply network scenario</title><desc id="desc">Schematic of main and alternative routes, valves, unconnected neighbouring network, mobile pump and isolated tank; condition annotations at t₀ and t₁.</desc><rect width="960" height="590" fill="white"/><g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="42" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Water supply network scenario</text>
+<rect x="36" y="135" width="150" height="60" rx="8" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="111" y="171" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Supply</text>
+<rect x="774" y="135" width="150" height="60" rx="8" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="849" y="171" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Local network</text>
+<path d="M186 165 H774 M230 165 V270 H730 V165" fill="none" stroke="#176B78" stroke-width="3"/>
+<path d="M288 155 L312 175 V155 L288 175 Z" fill="white" stroke="#176B78" stroke-width="2"/>
+<path d="M648 155 L672 175 V155 L648 175 Z" fill="white" stroke="#176B78" stroke-width="2"/>
+<path d="M468 260 L492 280 V260 L468 280 Z" fill="white" stroke="#176B78" stroke-width="2"/>
+<text x="480" y="112" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">A · Isolate section</text>
+<text x="480" y="148" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">Main route</text>
+<text x="480" y="202" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">t₀ / t₁: operational valves</text>
+<text x="480" y="250" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">B · Alternative route</text>
+<text x="480" y="300" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">t₀: capacity verified · t₁: actuator failure</text>
+<rect x="36" y="350" width="270" height="130" rx="8" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<rect x="345" y="350" width="270" height="130" rx="8" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<rect x="654" y="350" width="270" height="130" rx="8" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="171" y="379" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">C · Neighbouring network</text>
+<text x="171" y="414" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">No physical connection</text>
+<text x="171" y="440" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">t₀ / t₁</text>
+<text x="480" y="379" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">D · Mobile pump</text>
+<text x="480" y="414" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">t₀: availability unconfirmed</text>
+<text x="480" y="440" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">t₁: arrival and authorised staff</text>
+<text x="789" y="379" text-anchor="middle" font-size="18" font-weight="600" fill="#242B31">E · Emergency tank</text>
+<text x="789" y="414" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Isolated for maintenance</text>
+<text x="789" y="440" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">t₀ / t₁</text>
+<path d="M171 350 V330 M171 312 V195" fill="none" stroke="#176B78" stroke-width="3"/>
+<path d="M480 350 V320" fill="none" stroke="#176B78" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M789 350 V330 M789 312 V195" fill="none" stroke="#176B78" stroke-width="3"/>
+<text x="480" y="520" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Lines: schematic infrastructure; gaps: no operational connection depicted.</text>
+<text x="480" y="552" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Fictional scenario · refer to the conditions in the table</text>
+</g></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="431" viewBox="0 0 960 431" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Institutional conditions</title>
+<desc id="desc">Neighbouring connection, access rights, authority and rules; physical availability is not permission.</desc>
+<defs><marker id="info" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#52616B"/></marker><marker id="water" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#176B78"/></marker></defs>
+<rect width="960" height="431" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="47" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Institutional conditions</text>
+<rect x="36" y="96" width="267" height="254" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="169.5" y="181.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Neighbouring connection</text>
+<text x="169.5" y="211.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">The infrastructure exists and</text>
+<text x="169.5" y="234.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">is compatible. Its use</text>
+<text x="169.5" y="257.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">depends on institutional</text>
+<text x="169.5" y="280.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">conditions.</text>
+<rect x="349" y="96" width="575" height="254" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="376" y="141" text-anchor="start" font-size="20" font-weight="600" fill="#242B31">Access rights</text>
+<text x="376" y="168" text-anchor="start" font-size="18" font-weight="400" fill="#242B31">Who may use the connection?</text>
+<path d="M376 179 H896" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="376" y="216" text-anchor="start" font-size="20" font-weight="600" fill="#242B31">Authority</text>
+<text x="376" y="243" text-anchor="start" font-size="18" font-weight="400" fill="#242B31">Who can authorise connection between networks?</text>
+<path d="M376 254 H896" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="376" y="291" text-anchor="start" font-size="20" font-weight="600" fill="#242B31">Rules and agreements</text>
+<text x="376" y="318" text-anchor="start" font-size="18" font-weight="400" fill="#242B31">What requirements govern its use?</text>
+<text x="480" y="387" text-anchor="middle" font-size="17" font-weight="500" fill="#52616B">Physical availability and permission to use are distinct conditions.</text>
+<text x="480" y="412" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Fictional example</text>
+</g>
+</svg>

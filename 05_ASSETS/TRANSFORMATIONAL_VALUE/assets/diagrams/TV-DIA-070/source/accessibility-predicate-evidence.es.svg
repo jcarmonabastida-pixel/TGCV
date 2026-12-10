@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Condición y evidencia</title>
+<desc id="desc">Predicado 0/1 separado de evaluación accesible/no accesible/indeterminada.</desc>
+<defs><marker id="info" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#52616B"/></marker><marker id="water" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#176B78"/></marker></defs>
+<rect width="960" height="440" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="47" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Condición y evidencia</text>
+<rect x="36" y="87" width="282" height="302" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<rect x="342" y="87" width="582" height="302" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="177" y="126" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">Condición del sistema</text>
+<text x="633" y="126" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">Evaluación con la evidencia disponible</text>
+<rect x="55" y="151" width="244" height="76" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="177.0" y="196.5" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">1 · Se cumple</text>
+<rect x="55" y="250" width="244" height="76" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="177.0" y="295.5" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">0 · No se cumple</text>
+<rect x="365" y="146" width="536" height="69" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="633.0" y="173.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Accesible</text>
+<text x="633.0" y="203.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">La evidencia establece que se cumple.</text>
+<rect x="365" y="224" width="536" height="69" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="633.0" y="251.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">No accesible</text>
+<text x="633.0" y="281.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">La evidencia establece que no se cumple.</text>
+<rect x="365" y="302" width="536" height="69" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="633.0" y="329.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Indeterminada</text>
+<text x="633.0" y="359.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">La evidencia no permite asignar 0 ni 1.</text>
+<text x="480" y="417" text-anchor="middle" font-size="17" font-weight="500" fill="#52616B">El predicado es binario. La indeterminación describe el estado del conocimiento.</text>
+</g>
+</svg>

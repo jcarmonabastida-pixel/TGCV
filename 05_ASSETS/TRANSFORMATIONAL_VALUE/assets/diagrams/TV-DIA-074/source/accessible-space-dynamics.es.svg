@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Dinámica del espacio accesible</title>
+<desc id="desc">Expansión, contracción, reconfiguración y sustitución; dimensiones no excluyentes.</desc>
+<defs><marker id="info" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#52616B"/></marker><marker id="water" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#176B78"/></marker></defs>
+<rect width="960" height="460" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="47" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Dinámica del espacio accesible</text>
+<text x="480" y="91" text-anchor="middle" font-size="18" font-weight="500" fill="#52616B">Cuatro dimensiones para describir cambios de composición</text>
+<rect x="36" y="117" width="432" height="126" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="252" y="150" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Expansión</text>
+<text x="252" y="185" text-anchor="middle" font-size="24" font-weight="500" fill="#242B31">{A, B} → {A, B, C}</text>
+<text x="252" y="210" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Se incorpora C.</text>
+<rect x="492" y="117" width="432" height="126" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="708" y="150" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Contracción</text>
+<text x="708" y="185" text-anchor="middle" font-size="24" font-weight="500" fill="#242B31">{A, B} → {A}</text>
+<text x="708" y="210" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">B deja de estar disponible.</text>
+<rect x="36" y="261" width="432" height="126" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="252" y="294" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Reconfiguración</text>
+<text x="252" y="329" text-anchor="middle" font-size="24" font-weight="500" fill="#242B31">{A, B} → {A, C, D}</text>
+<text x="252" y="354" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Cambia la composición, con o sin cambio de</text>
+<text x="252" y="374" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">tamaño.</text>
+<rect x="492" y="261" width="432" height="126" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="708" y="294" text-anchor="middle" font-size="22" font-weight="600" fill="#242B31">Sustitución</text>
+<text x="708" y="329" text-anchor="middle" font-size="24" font-weight="500" fill="#242B31">{A, B} → {A, C}</text>
+<text x="708" y="354" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Sale B y entra C en la misma comparación.</text>
+<text x="480" y="416" text-anchor="middle" font-size="17" font-weight="500" fill="#52616B">Las dimensiones pueden coexistir. La sustitución también reconfigura el espacio.</text>
+<text x="480" y="441" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Ejemplo ficticio</text>
+</g>
+</svg>

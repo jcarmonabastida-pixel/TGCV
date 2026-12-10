@@ -81,6 +81,10 @@ The analysis must therefore move from an inventory of actions to the identificat
 
 The purpose of this step is not to assert in advance what the system can do, but to construct an explicit set of transformations that can be examined systematically. Distinguishing candidate transformations from [accessible transformations](../../../glossary/en/accessible-transformation.md) prevents the initial formulation of an alternative from being mistaken for evidence that the transformation is within the system's reach.
 
+![Valve and pumping actions versus configuration changes; no one-to-one equivalence.](../../../assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.en.svg)
+
+*Figure 3.1. Action catalogue and candidate universe.*
+
 ## 3.2 Candidate transformations and accessible transformations
 
 
@@ -102,9 +106,17 @@ An accessibility predicate can be defined for each candidate transformation:
 \tau \in T_{acc} \quad \text{if and only if} \quad P_{\tau}(S,C,L)=1
 \]
 
+![A–C accessible, D–F inaccessible, fully determined conditions.](../../../assets/diagrams/TV-DIA-069/source/candidate-accessible-space.en.svg)
+
+*Figure 3.2. Candidate universe and accessible space.*
+
 The predicate must be specified independently of downstream outcomes. It would be invalid to define a transformation as accessible simply because we observe that it succeeded, or to conclude that it was available because the system eventually achieved a favourable result. That would introduce retrospective reasoning and confuse starting conditions with what happened afterwards.
 
 The predicate expresses a binary accessibility condition for a candidate transformation under specified assessment conditions: it is either satisfied or not satisfied. This truth condition is distinct from the analyst's ability to determine it from the available evidence. The assessment may therefore conclude that accessibility has been established, that inaccessibility has been established, or that the status is undetermined. Here, “undetermined” describes the state of knowledge and the limits of the evidence; it is not a third truth value of the predicate and is not equivalent to assigning it zero. Insufficient evidence must not automatically be interpreted as evidence that accessibility is absent.
+
+![Binary predicate separate from accessible/inaccessible/undetermined assessment.](../../../assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.en.svg)
+
+*Figure 3.3. Condition and evidence.*
 
 ## 3.3 Accessibility as conditional, contextual and time-dependent
 
@@ -130,6 +142,10 @@ T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
 
 This sequence provides an analytical organisation of observations, not a universal dynamic or a claim that every state transition results exclusively from a transformation realised within the system. Changes in context and external conditions may also modify the accessible space.
 
+![Two assessments of the accessible space, with optional realisation, successor state and independently changing external conditions.](../../../assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.en.svg)
+
+*Figure 3.4. Temporal evolution of the accessible space.*
+
 ## 3.4 Capability, resources, knowledge and operational readiness
 
 Practical accessibility depends, among other conditions, on whether the system can mobilise the capabilities, resources and knowledge required, and whether they are available in a form that can be used operationally. It is not enough for these elements to exist somewhere: what matters is whether they can be combined, coordinated and made available for the transformation under consideration, at the relevant time and in the relevant conditions.
@@ -147,6 +163,10 @@ Practical accessibility depends, among other conditions, on whether the system c
 **Operational readiness** brings together the conditions that allow a potential capability to become practicable in the context being assessed. These may include available and qualified personnel, prepared equipment, compatible procedures, coordinated interfaces, up-to-date maintenance, feasible sequencing and adequate safety conditions. It does not assert that the transformation has been selected or executed; it forms part of the ex-ante assessment of whether it is within the system's reach.
 
 These dimensions are related but not interchangeable. A system may have resources without the required knowledge, possess knowledge without authority to act, or have technical capability without sufficient operational readiness. The analysis should identify which conditions matter for each candidate transformation and what evidence can establish whether they are met. Where the information is insufficient, the classification should remain undetermined rather than turning a lack of evidence into a conclusion of inaccessibility.
+
+![Pump, staff, knowledge and coordination; isolated resources are insufficient.](../../../assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.en.svg)
+
+*Figure 3.5. Operational accessibility conditions.*
 
 ## 3.5 Permissions, authority, rules and institutional conditions
 
@@ -166,6 +186,10 @@ Rules do not always operate as absolute prohibitions. They may permit a transfor
 The absence of a necessary authorisation may prevent a transformation from currently being within the system's reach, even when capability and resources are present. However, missing information about who holds authority or the status of a permission does not demonstrate that the authorisation is absent. As with the other dimensions, the actual condition must be distinguished from the evidence available to assess it.
 
 Accessibility is assessed for a specific transformation under specified conditions. It should not be confused with whether performing the transformation is desirable, with a decision to proceed, or with the operational authorisation that may subsequently be issued within an intervention process. Assessing existing permissions and authority is part of describing current conditions; it does not replace the applicable decision and control procedures.
+
+![Neighbouring connection, access rights, authority and rules; physical availability is not permission.](../../../assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.en.svg)
+
+*Figure 3.6. Institutional conditions.*
 
 ## 3.6 Technical feasibility versus practical accessibility
 
@@ -187,6 +211,10 @@ Not every dimension has the same relevance in every domain. Nor do they form a u
 
 The distinction can be summarised as follows: technical feasibility is one dimension of the assessment; practical accessibility depends on the concurrence of the necessary conditions defined for the system and transformation under consideration. Confusing the two can lead either to overestimating the system's actual possibilities or to dismissing options that could become accessible under different conditions.
 
+![Same technical solution, different operational and authorisation conditions; no execution guarantee.](../../../assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.en.svg)
+
+*Figure 3.7. Technical feasibility and practical accessibility.*
+
 ## 3.7 Latent, newly accessible and no-longer-accessible transformations
 
 The accessible transformation space need not remain constant. It can change when the system's state or any relevant condition changes. Such change can be described along several dimensions, which are not necessarily mutually exclusive:
@@ -195,6 +223,10 @@ The accessible transformation space need not remain constant. It can change when
 - **Contraction:** some transformations cease to be available.
 - **Reconfiguration:** the composition of the space changes, regardless of whether its total size increases, decreases or remains the same.
 - **Substitution:** some transformations cease to be accessible and others take their place.
+
+![Expansion, contraction, reconfiguration and substitution; non-exclusive dimensions.](../../../assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.en.svg)
+
+*Figure 3.8. Accessible-space dynamics.*
 
 The term **latent possibilities** is sometimes used for transformations that are already accessible but have not yet been realised. It should be used carefully: it does not refer to a mysterious capability or a merely imaginable possibility. It is meaningful only where the accessibility conditions can be justified independently. A transformation that becomes accessible for the first time may be described as newly enabled; one that no longer meets the relevant conditions ceases to belong to the accessible space.
 
@@ -249,6 +281,10 @@ Nor should it be confused with a general measure of capability. A system may hav
 
 First consider a fictional example with comparable identities: A, B, C and D are initially accessible; subsequently C, D, E and F are accessible. Two identities are added, two removed and two persist. The total number remains unchanged, but the available options change. The following indicators formalise this comparison.
 
+![ABCD→CDEF; P=2 G=2 Q=2 R=4 D=0; R is not a rate.](../../../assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.en.svg)
+
+*Figure 3.9. Comparing composition and cardinality.*
+
 Where transformations can be identified consistently across two points in time, change can be described using several indicators:
 
 \[
@@ -281,6 +317,10 @@ There is no need to reduce all dynamics to a single indicator. A system may reta
 ### One-step potential reach
 
 Some analyses also examine **potential one-step reach**: the set of structurally possible successor states from a given state, under a specified representation and set of transition rules. Its composition and cardinality depend on how states and transitions are defined in the model. This construct is not equivalent to observed execution or effective runtime reachability. Available evidence shows that changes in the accessible space and changes in potential one-step reach can be distinguished; they should therefore not be treated as the same quantity.
+
+![A and B lead to X and Y; added C leads to X; one-step reach unchanged.](../../../assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.en.svg)
+
+*Figure 3.10. Accessible space and potential reach.*
 
 Cross-domain comparison requires an additional precaution. The same analytical structure may be usable in different systems without assuming that their specific transformations are equivalent. Consistency should be sought in the role played by the concepts—state, accessibility, realisation and successor state—not by imposing identical labels on different phenomena. Equivalence between mechanisms or effects must be established through domain-specific evidence.
 
@@ -315,6 +355,10 @@ Five related but non-equivalent analytical levels should be kept distinct:
 3. **Trajectory:** the observed sequence of realised transformations and successive states.
 4. **Outcome:** a specific consequence in the domain being considered.
 5. **Value:** an evaluation of that consequence against relevant criteria, actors and time horizons.
+
+![Five separate levels, conditional links, no necessary causal chain.](../../../assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.en.svg)
+
+*Figure 3.11. Accessibility, realisation, trajectory, outcome and value.*
 
 No level should be defined retrospectively from the next. The observed realisation of a transformation provides evidence that it could be carried out under the specific conditions of that case. However, it does not automatically reconstruct the full space of alternatives or, by itself, demonstrate that the accessibility criterion has been correctly specified. Similarly, a favourable outcome does not by itself demonstrate that every preceding transformation was accessible or that a particular change in the accessible space caused the outcome.
 
@@ -392,6 +436,10 @@ Assess two points in time:
 | E. Use the tank | Tank isolated for maintenance | Remains isolated for maintenance |
 
 Complete these tasks:
+
+![Schematic of main and alternative routes, valves, unconnected neighbouring network, mobile pump and isolated tank; condition annotations at t₀ and t₁.](../../../assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.en.svg)
+
+*Figure 3.12. Water supply network scenario.*
 
 1. Delimit the candidate universe and explain why the alternatives are not automatically accessible.
 2. Specify the conditions required for each alternative to be considered accessible, independently of execution or outcome.

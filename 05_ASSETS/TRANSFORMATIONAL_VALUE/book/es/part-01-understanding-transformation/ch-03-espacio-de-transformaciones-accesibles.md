@@ -81,6 +81,10 @@ El análisis requiere, por ello, pasar del inventario de acciones a la identific
 
 El propósito de este paso no es afirmar de antemano qué puede hacer el sistema, sino construir un conjunto explícito de transformaciones que puedan examinarse de manera sistemática. La distinción entre transformaciones candidatas y [transformaciones accesibles](../../../glossary/es/transformacion-accesible.md) permite evitar que la formulación inicial de una alternativa se confunda con la demostración de que está al alcance del sistema.
 
+![Acciones de válvula y bombeo frente a cambios de configuración; no equivalencia uno a uno.](../../../assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.es.svg)
+
+*Figura 3.1. Catálogo de acciones y universo candidato.*
+
 ## 3.2 Transformaciones candidatas y transformaciones accesibles
 
 
@@ -102,9 +106,17 @@ Para cada transformación candidata puede definirse un predicado de accesibilida
 \tau \in T_{acc} \quad \text{si y solo si} \quad P_{\tau}(S,C,L)=1
 \]
 
+![A–C accesibles, D–F no accesibles, condiciones completamente determinadas.](../../../assets/diagrams/TV-DIA-069/source/candidate-accessible-space.es.svg)
+
+*Figura 3.2. Universo candidato y espacio accesible.*
+
 El predicado debe establecerse de manera independiente de los resultados posteriores. No sería válido definir una transformación como accesible simplemente porque observamos que tuvo éxito, ni concluir que estaba disponible porque el sistema acabó obteniendo un resultado favorable. Eso introduciría razonamiento retrospectivo y confundiría las condiciones de partida con lo que ocurrió después.
 
 El predicado expresa una condición binaria de accesibilidad para una transformación candidata y unas condiciones de evaluación especificadas: se cumple o no se cumple. Esta condición de verdad es distinta de la capacidad del analista para determinarla a partir de la evidencia disponible. Por ello, la evaluación puede concluir que la accesibilidad está establecida, que la falta de accesibilidad está establecida o que la situación es indeterminada. «Indeterminada» describe aquí el estado del conocimiento y los límites de la evidencia; no constituye un tercer valor de verdad del predicado ni equivale a asignarle cero. La ausencia de evidencia suficiente no debe interpretarse automáticamente como evidencia de ausencia de accesibilidad.
+
+![Predicado 0/1 separado de evaluación accesible/no accesible/indeterminada.](../../../assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.es.svg)
+
+*Figura 3.3. Condición y evidencia.*
 
 ## 3.3 Accesibilidad condicional, contextual y temporal
 
@@ -130,6 +142,10 @@ T_{acc,t}\rightarrow T_{real,t}\rightarrow S_{t+1}
 
 Esta secuencia representa una organización analítica de las observaciones, no una dinámica universal ni una afirmación de que toda transición de estado proceda exclusivamente de una transformación realizada dentro del sistema. Los cambios contextuales y las condiciones externas también pueden modificar el espacio accesible.
 
+![Dos momentos de evaluación del espacio accesible, con realización opcional, estado sucesor y cambios independientes de las condiciones externas.](../../../assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.svg)
+
+*Figura 3.4. Evolución temporal del espacio accesible.*
+
 ## 3.4 Capacidad, recursos, conocimiento y preparación operativa
 
 La accesibilidad práctica depende, entre otras condiciones, de que el sistema pueda movilizar las capacidades, los recursos y el conocimiento necesarios y de que estos estén disponibles de una forma operativamente utilizable. No basta con que esos elementos existan en algún lugar: importa si pueden combinarse, coordinarse y ponerse a disposición de la transformación considerada, en el momento y bajo las condiciones relevantes.
@@ -147,6 +163,10 @@ El **conocimiento** incluye información, experiencia y saber hacer necesarios p
 La **preparación operativa** reúne las condiciones que permiten pasar de una capacidad potencial a una posibilidad practicable en el contexto evaluado. Puede incluir personal disponible y habilitado, equipos preparados, procedimientos compatibles, interfaces coordinadas, mantenimiento al día, secuencias viables y condiciones de seguridad adecuadas. No es una afirmación de que la transformación se haya seleccionado o ejecutado; es parte de la evaluación ex ante de si está al alcance del sistema.
 
 Estas dimensiones se relacionan, pero no son intercambiables. Un sistema puede disponer de recursos sin contar con el conocimiento necesario, tener conocimiento sin autoridad para actuar, o poseer capacidad técnica sin preparación operativa suficiente. El análisis debe identificar qué condiciones son relevantes para cada transformación candidata y qué evidencia permite establecer si se cumplen. Cuando la información no permite determinarlo, la clasificación debe permanecer indeterminada, en lugar de convertir la falta de evidencia en una conclusión de inaccesibilidad.
+
+![Bomba, personal, conocimiento y coordinación; recursos aislados no bastan.](../../../assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.es.svg)
+
+*Figura 3.5. Condiciones operativas de accesibilidad.*
 
 ## 3.5 Permisos, autoridad, reglas y condiciones institucionales
 
@@ -166,6 +186,10 @@ Las reglas tampoco tienen que operar siempre como prohibiciones absolutas. Puede
 La ausencia de una autorización necesaria puede impedir que una transformación esté actualmente al alcance del sistema, aunque este disponga de capacidad y recursos. Sin embargo, la falta de información sobre quién tiene autoridad o sobre el estado de un permiso no demuestra que la autorización no exista. Como en las demás dimensiones, hay que distinguir la condición real de la evidencia disponible para evaluarla.
 
 La accesibilidad se determina para una transformación concreta y unas condiciones especificadas. No debe confundirse con la conveniencia de realizarla, con la decisión de hacerlo ni con la autorización operativa que pudiera emitirse después dentro de un proceso de intervención. La evaluación de permisos y autoridad forma parte de la descripción de las condiciones existentes; no sustituye los procedimientos de decisión y control que correspondan.
+
+![Conexión vecina, derechos de acceso, autoridad y reglas; disponibilidad física no equivale a permiso.](../../../assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.es.svg)
+
+*Figura 3.6. Condiciones institucionales.*
 
 ## 3.6 Viabilidad técnica frente a accesibilidad práctica
 
@@ -187,6 +211,10 @@ No todas las dimensiones tienen la misma relevancia en todos los dominios. Tampo
 
 La distinción puede resumirse así: la viabilidad técnica es una dimensión de la evaluación; la accesibilidad práctica depende de la concurrencia de las condiciones necesarias definidas para el sistema y la transformación considerados. Confundir ambas puede llevar tanto a sobreestimar las posibilidades reales del sistema como a descartar opciones que serían accesibles bajo otras condiciones.
 
+![Misma solución técnica, condiciones operativas y autorización distintas; no garantía de ejecución.](../../../assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.es.svg)
+
+*Figura 3.7. Viabilidad técnica y accesibilidad práctica.*
+
 ## 3.7 Transformaciones latentes, recién accesibles y que dejan de serlo
 
 El espacio de transformaciones accesibles no tiene por qué permanecer constante. Puede cambiar cuando se modifica el estado del sistema o alguna de las condiciones relevantes. El cambio puede describirse atendiendo a distintas dimensiones, que no son necesariamente excluyentes:
@@ -195,6 +223,10 @@ El espacio de transformaciones accesibles no tiene por qué permanecer constante
 - **Contracción:** algunas transformaciones dejan de estar disponibles.
 - **Reconfiguración:** cambia la composición del espacio, con independencia de que su tamaño total aumente, disminuya o permanezca igual.
 - **Sustitución:** unas transformaciones dejan de ser accesibles mientras otras se incorporan.
+
+![Expansión, contracción, reconfiguración y sustitución; dimensiones no excluyentes.](../../../assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.es.svg)
+
+*Figura 3.8. Dinámica del espacio accesible.*
 
 En ocasiones se habla de **posibilidades latentes** para referirse a transformaciones que ya forman parte del espacio accesible, pero todavía no se han realizado. El término debe utilizarse con cuidado: no designa una capacidad misteriosa ni una posibilidad meramente imaginable. Solo tiene sentido cuando las condiciones que hacen accesible la transformación pueden justificarse de forma independiente de su realización. Una transformación que se incorpora al espacio accesible puede describirse como recién habilitada; una que deja de cumplir las condiciones relevantes deja de formar parte de él.
 
@@ -249,6 +281,10 @@ Consideremos primero un ejemplo ficticio con identidades comparables: inicialmen
 
 ### Indicadores de composición y cambio
 
+![ABCD→CDEF; P=2 G=2 Q=2 R=4 D=0; R no es tasa.](../../../assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.es.svg)
+
+*Figura 3.9. Comparación de composición y cardinalidad.*
+
 Cuando las transformaciones pueden identificarse de forma consistente entre dos momentos, podemos describir el cambio mediante varios indicadores:
 
 \[
@@ -284,6 +320,10 @@ No es necesario reducir toda la dinámica a un único indicador. Un sistema pued
 
 En algunos análisis puede estudiarse también el **alcance potencial a un paso**: el conjunto de estados sucesores estructuralmente posibles desde un estado dado, bajo una representación y unas reglas de transición especificadas. Su composición y cardinalidad dependen de cómo se definan los estados y las transiciones en el modelo. Este objeto no equivale a la ejecución observada ni a la alcanzabilidad efectiva en tiempo de ejecución. La evidencia disponible muestra que el cambio del espacio accesible y el cambio de ese alcance potencial pueden distinguirse; por tanto, no deben tratarse como una misma magnitud.
 
+![A y B llevan a X e Y; C adicional lleva a X; alcance a un paso invariable.](../../../assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.es.svg)
+
+*Figura 3.10. Espacio accesible y alcance potencial.*
+
 La comparación entre dominios exige una precaución adicional. Puede ser posible utilizar una misma estructura analítica en sistemas diferentes sin asumir que sus transformaciones concretas, mecanismos o significados sean equivalentes. La consistencia debe buscarse en el papel que desempeñan los conceptos —estado, accesibilidad, realización y estado sucesor— y en la validez de las operaciones aplicadas, no en imponer etiquetas idénticas a fenómenos distintos. La equivalencia de los mecanismos o de los efectos debe establecerse mediante evidencia específica.
 
 ### Evidencia acotada: resultados y alcance
@@ -317,6 +357,10 @@ Conviene mantener separados cinco niveles analíticos relacionados entre sí, pe
 3. **Trayectoria:** qué secuencia de transformaciones realizadas y estados sucesivos se observa.
 4. **Resultado:** qué consecuencia específica aparece en el dominio considerado.
 5. **Valor:** cómo se evalúa esa consecuencia atendiendo a criterios, actores y horizontes temporales pertinentes.
+
+![Cinco niveles separados, vínculos condicionados, no cadena causal necesaria.](../../../assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.es.svg)
+
+*Figura 3.11. Accesibilidad, realización, trayectoria, resultado y valor.*
 
 Ningún nivel debe definirse retrospectivamente a partir del siguiente. La realización observada de una transformación aporta evidencia de que pudo llevarse a cabo bajo las condiciones concretas de ese caso. Sin embargo, no permite reconstruir automáticamente todo el espacio de alternativas ni demuestra, por sí sola, que el criterio de accesibilidad se haya especificado correctamente. Del mismo modo, un resultado favorable no demuestra que todas las transformaciones previas fueran accesibles ni que una modificación concreta del espacio causara ese resultado.
 
@@ -394,6 +438,10 @@ Evalúa dos momentos:
 | E. Usar el depósito | Depósito aislado por mantenimiento | Continúa aislado por mantenimiento |
 
 Realiza estas tareas:
+
+![Esquema de rutas principal y alternativa, válvulas, red vecina sin conexión, bomba móvil y depósito aislado; anotaciones de condiciones en t₀ y t₁.](../../../assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.es.svg)
+
+*Figura 3.12. Escenario de la red de suministro.*
 
 1. Delimita el universo candidato y explica por qué las alternativas no son automáticamente accesibles.
 2. Especifica para cada alternativa las condiciones necesarias para considerarla accesible, con independencia de su ejecución o resultado.

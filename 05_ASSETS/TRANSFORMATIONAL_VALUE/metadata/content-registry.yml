@@ -102,7 +102,18 @@ content:
       - TV-TERM-023
       - TV-TERM-024
     assets:
+      - TV-DIA-068
+      - TV-DIA-069
+      - TV-DIA-070
       - TV-DIA-001
+      - TV-DIA-071
+      - TV-DIA-072
+      - TV-DIA-073
+      - TV-DIA-074
+      - TV-DIA-075
+      - TV-DIA-076
+      - TV-DIA-077
+      - TV-DIA-078
       - TV-DIA-002
     references:
       - TV-REF-001
@@ -290,9 +301,14 @@ content:
       es: "De las condiciones del sistema al siguiente espacio de transformaciones accesibles"
       en: "From system conditions to the next accessible transformation space"
     sources:
+      es: assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.svg
+      en: assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.en.svg
+    conceptual_sources:
       es: assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.mmd
       en: assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.mmd
     status: draft
+    related:
+      - TV-CH-03
 
   - content_id: TV-DIA-002
     content_type: diagram
@@ -1475,6 +1491,138 @@ content:
     status: draft
     related:
       - TV-CH-02
+
+  - content_id: TV-DIA-068
+    content_type: diagram
+    title:
+      es: "Catálogo de acciones y universo candidato"
+      en: "Action catalogue and candidate universe"
+    sources:
+      es: assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.es.svg
+      en: assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-069
+    content_type: diagram
+    title:
+      es: "Universo candidato y espacio accesible"
+      en: "Candidate universe and accessible space"
+    sources:
+      es: assets/diagrams/TV-DIA-069/source/candidate-accessible-space.es.svg
+      en: assets/diagrams/TV-DIA-069/source/candidate-accessible-space.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-070
+    content_type: diagram
+    title:
+      es: "Condición y evidencia"
+      en: "Condition and evidence"
+    sources:
+      es: assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.es.svg
+      en: assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-071
+    content_type: diagram
+    title:
+      es: "Condiciones operativas de accesibilidad"
+      en: "Operational accessibility conditions"
+    sources:
+      es: assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.es.svg
+      en: assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-072
+    content_type: diagram
+    title:
+      es: "Condiciones institucionales"
+      en: "Institutional conditions"
+    sources:
+      es: assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.es.svg
+      en: assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-073
+    content_type: diagram
+    title:
+      es: "Viabilidad técnica y accesibilidad práctica"
+      en: "Technical feasibility and practical accessibility"
+    sources:
+      es: assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.es.svg
+      en: assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-074
+    content_type: diagram
+    title:
+      es: "Dinámica del espacio accesible"
+      en: "Accessible-space dynamics"
+    sources:
+      es: assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.es.svg
+      en: assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-075
+    content_type: diagram
+    title:
+      es: "Comparación de composición y cardinalidad"
+      en: "Comparing composition and cardinality"
+    sources:
+      es: assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.es.svg
+      en: assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-076
+    content_type: diagram
+    title:
+      es: "Espacio accesible y alcance potencial"
+      en: "Accessible space and potential reach"
+    sources:
+      es: assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.es.svg
+      en: assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-077
+    content_type: diagram
+    title:
+      es: "Accesibilidad, realización, trayectoria, resultado y valor"
+      en: "Accessibility, realisation, trajectory, outcome and value"
+    sources:
+      es: assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.es.svg
+      en: assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.en.svg
+    status: draft
+    related:
+      - TV-CH-03
+
+  - content_id: TV-DIA-078
+    content_type: diagram
+    title:
+      es: "Escenario de la red de suministro"
+      en: "Water supply network scenario"
+    sources:
+      es: assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.es.svg
+      en: assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.en.svg
+    status: draft
+    related:
+      - TV-CH-03
 
   - content_id: TV-TERM-028
     content_type: glossary_entry

@@ -63,3 +63,10 @@ A horizontal diagram with six process or input nodes: initial system state and r
 - [ ] Confirm third-party rights and select an explicit asset licence before publication.
 
 The source files provide controlled Spanish and English variants. Captions and alternative text are maintained here as paired reader-facing metadata. Visual rendering, accessibility and chapter integration remain unverified.
+
+## Chapter 3 figure 3.4
+
+The manuscripts embed the enriched [ES SVG](source/accessible-transformation-space-sequence.es.svg) and [EN SVG](source/accessible-transformation-space-sequence.en.svg). The Mermaid variants above are preserved as conceptual sources and their hashes are checked in the [CH03 integration record](../../../metadata/reviews/illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001.md).
+
+- ES alt text — Dos momentos de evaluación del espacio accesible, con realización opcional, estado sucesor y cambios independientes de las condiciones externas.
+- EN alt text — Two assessments of the accessible space, with optional realisation, successor state and independently changing external conditions.

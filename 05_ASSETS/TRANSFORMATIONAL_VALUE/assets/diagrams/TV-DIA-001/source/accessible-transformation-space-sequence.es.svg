@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="522" viewBox="0 0 960 522" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Evolución temporal del espacio accesible</title>
+<desc id="desc">Dos momentos de evaluación del espacio accesible, con realización opcional, estado sucesor y cambios independientes de las condiciones externas.</desc>
+<defs><marker id="info" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#52616B"/></marker><marker id="water" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#176B78"/></marker></defs>
+<rect width="960" height="522" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="47" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Evolución temporal del espacio accesible</text>
+<text x="162" y="92" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">Momento t</text>
+<text x="792" y="92" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">Momento t+1</text>
+<rect x="36" y="117" width="252" height="95" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="162.0" y="157.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Estado y condiciones</text>
+<text x="162" y="186" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">S<tspan font-size="13" dy="4">t</tspan><tspan dy="-4"> </tspan>, C<tspan font-size="13" dy="4">t</tspan><tspan dy="-4"> </tspan>, L<tspan font-size="13" dy="4">t</tspan><tspan dy="-4"> </tspan></text>
+<rect x="36" y="273" width="252" height="97" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="162.0" y="314.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Espacio accesible en t</text>
+<text x="162" y="344" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">T<tspan font-size="13" dy="4">acc,t</tspan><tspan dy="-4"> </tspan></text>
+<path d="M162 213 V270" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info)"/>
+<text x="174" y="245" text-anchor="start" font-size="16" font-weight="500" fill="#52616B">evaluación</text>
+<rect x="354" y="273" width="252" height="97" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="480.0" y="314.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Realización en t</text>
+<text x="480.0" y="344.0" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">Puede ocurrir o no</text>
+<path d="M289 321 H351" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#info)"/>
+<rect x="660" y="273" width="264" height="97" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7"/>
+<text x="792.0" y="314.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Estado sucesor</text>
+<text x="792" y="344" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">S<tspan font-size="13" dy="4">t+1</tspan><tspan dy="-4"> </tspan></text>
+<path d="M607 321 H657" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#info)"/>
+<text x="631" y="393" text-anchor="middle" font-size="16" font-weight="500" fill="#52616B">si se realiza, modifica el estado</text>
+<rect x="660" y="117" width="264" height="95" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7"/>
+<text x="792.0" y="157.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Espacio accesible en t+1</text>
+<text x="792" y="186" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">T<tspan font-size="13" dy="4">acc,t+1</tspan><tspan dy="-4"> </tspan></text>
+<path d="M792 272 V215" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info)"/>
+<text x="805" y="245" text-anchor="start" font-size="16" font-weight="500" fill="#52616B">evaluación</text>
+<rect x="355" y="117" width="251" height="95" rx="9" fill="white" stroke="#52616B" stroke-width="1.7"/>
+<text x="480.5" y="157.0" text-anchor="middle" font-size="20" font-weight="600" fill="#242B31">Cambios externos</text>
+<text x="480" y="186" text-anchor="middle" font-size="18" font-weight="400" fill="#242B31">C<tspan font-size="13" dy="4">t+1</tspan><tspan dy="-4"> </tspan>, L<tspan font-size="13" dy="4">t+1</tspan><tspan dy="-4"> </tspan></text>
+<path d="M607 164 H657" fill="none" stroke="#52616B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info)"/>
+<text x="480" y="437" text-anchor="middle" font-size="18" font-weight="500" fill="#52616B">Las condiciones externas pueden variar con independencia de la realización.</text>
+<text x="480" y="466" text-anchor="middle" font-size="18" font-weight="500" fill="#52616B">La reevaluación puede conservar o cambiar las identidades accesibles.</text>
+<text x="480" y="499" text-anchor="middle" font-size="17" font-weight="500" fill="#52616B">Accesibilidad ≠ realización ≠ trayectoria ≠ resultado ≠ valor</text>
+</g>
+</svg>
