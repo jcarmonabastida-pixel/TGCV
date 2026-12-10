@@ -104,7 +104,7 @@ Para analizar una condición conviene formular preguntas distintas, en lugar de 
 
 Estas preguntas requieren distinguir entre la ausencia de una condición, la falta de evidencia sobre ella y la existencia de una alternativa. Si no se sabe si una condición se cumple, no puede tratarse automáticamente como incumplida. Y si una condición no se satisface para un procedimiento concreto, todavía puede existir otra configuración o procedimiento que permita evaluar la transformación de forma diferente.
 
-La formulación de TGCV sitúa el análisis en relación con el estado o configuración del sistema y con las condiciones y límites especificados: (T_{acc}=F(S,C,L)). Para una transformación candidata, el criterio debe expresarse mediante un predicado definido para el caso, por ejemplo (P_\tau(S,C,L)). La formulación no proporciona por sí sola una lista de condiciones: obliga a explicitar cuáles se consideran relevantes, cómo se relacionan con el criterio y bajo qué supuestos se evalúan. [TGCV Core, §2]
+La formulación de TGCV sitúa el análisis en relación con el estado o configuración del sistema y con las condiciones y límites especificados: $T_{acc}=F(S,C,L)$. Para una transformación candidata, el criterio debe expresarse mediante un predicado definido para el caso, por ejemplo $P_\tau(S,C,L)$. La formulación no proporciona por sí sola una lista de condiciones: obliga a explicitar cuáles se consideran relevantes, cómo se relacionan con el criterio y bajo qué supuestos se evalúan. [TGCV Core, §2]
 
 ![Tres círculos superpuestos muestran papeles necesarios, habilitantes y limitantes, con ejemplos de permiso de acceso, dispositivo compatible y ventana operativa.](../../../assets/diagrams/TV-DIA-080/source/roles-of-conditions.es.svg)
 
@@ -722,12 +722,11 @@ Prepara una ficha estructurada de evaluación que incluya:
 
 ## Referencias
 
-- [Fox, M. y Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016)
-- [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
-
 - [Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook*.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009)
 - [International Organization for Standardization e International Electrotechnical Commission (2008). *ISO/IEC 25012:2008 — Data quality model*.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-010)
 - [Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-011)
+- [Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
 - [Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013)
 - [Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities*.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-014)
 - [Ostrom, E. (2005). *Understanding Institutional Diversity*.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-015)
+- [Fox, M. y Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”.](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016)
