@@ -216,6 +216,7 @@ content:
     # 2026-12-10: TV-ILLUSTRATION-CH06-EDITORIAL-001 aprobado por Dirección, integrado en e687da7f80cfacbe798c132b96e5498a5c64bd96 y verificado mediante recuperación independiente de la rama editorial. Control 5 cerrado para las ilustraciones del capítulo 6. Dictamen y evidencia en reviews/illustration-validation/TV-ILLUSTRATION-CH06-EDITORIAL-001.md.
 
     # 2026-12-10: current status supersedes historical pending notes above: control 5 closed; control 6 bilingual editorial review favorable after C6-BIL-001 correction, paired manuscript v0.24. See reviews/TV_CH_06_BILINGUAL_EQUIVALENCE_v0.1.md. Final editorial verification, transfer reconciliation and owner closure approval remain pending; publication not authorised.
+    # 2026-12-10: final structural verification PASS; transfer register v0.9 reconciled (17/17 retained open for Part II); final editorial verification favourable for owner decision. See reviews/TV_CH_06_FINAL_EDITORIAL_VERIFICATION_v0.1.md. Owner closure approval pending; draft status retained; publication not authorised.
 
   - content_id: TV-P1-SYN
     content_type: synthesis
