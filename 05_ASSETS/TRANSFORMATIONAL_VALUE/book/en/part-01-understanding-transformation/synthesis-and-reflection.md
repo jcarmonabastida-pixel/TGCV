@@ -4,7 +4,7 @@ language_pair_id: TV-P1-SYN
 language: en
 content_type: synthesis
 status: draft
-version: 0.2
+version: 0.3
 parent_id: TV-P1-OV
 updated: 2026-12-10
 ---
@@ -24,11 +24,17 @@ The six chapters of this first part enable us to study a system not only in term
 | [5. From accessible possibilities to trajectories](ch-05-from-accessible-possibilities-to-trajectories.md) | Admissible sequences, reachability and realised trajectories. |
 | [6. Transformation and value](ch-06-transformation-and-value-the-necessary-distinctions.md) | Contextual evaluation, distribution and evidence. |
 
+Understanding a system's configuration, boundaries and relationships provides the starting point for studying its transformations. Not every conceivable transformation is accessible from a given configuration: accessibility depends on conditions, resources, capabilities, relationships and constraints. These conditions can change, altering the system's possibilities.
+
+The accessibility of a transformation does not imply the reachability of any desired state. Studying reachability requires considering admissible sequences of transformations and the conditions that may change along them. A realised trajectory is only one of the trajectories that might be accessible. Its consequences, as well as the availability of unused possibilities, may matter for evaluation. That evaluation depends on stakeholders, criteria, context and time horizon; it does not follow automatically from the number of possibilities or from the trajectory.
+
 [Figure 6.31](ch-06-transformation-and-value-the-necessary-distinctions.md#610-chapter-synthesis-and-transition-to-part-ii) summarises this learning progression. It is not a causal chain or mandatory procedure.
 
 ## Relating the fundamental questions
 
 Which system are we studying and what are its boundaries? Which transformations are accessible and under what conditions? How might those possibilities be modified? Which states might be reached, through which trajectories and with what consequences? What value might current characteristics, available possibilities and consequences have, for whom, under which needs, objectives, criteria, context and time horizon? What evidence supports evaluation and causal attribution?
+
+Analysing current functioning and analysing transformation possibilities are complementary. The former helps us understand how the system operates and what outcomes it achieves; the latter helps us examine alternatives, identify conditions that constrain or enable change, and consider what might happen if those conditions changed. Two systems with similar current outcomes may therefore have different possibilities. Recognising that difference broadens the questions we can ask, but does not by itself enable us to predict consequences, establish causal effects or determine which alternative will construct more value.
 
 These questions relate iteratively: discovering new conditions or consequences may prompt reconsideration of boundaries, possibilities or evaluation criteria. They do not constitute a simplified version of VALUE. Figures 6.12 and 6.32 in [Chapter 6](ch-06-transformation-and-value-the-necessary-distinctions.md) help connect the distinctions and the guiding example.
 

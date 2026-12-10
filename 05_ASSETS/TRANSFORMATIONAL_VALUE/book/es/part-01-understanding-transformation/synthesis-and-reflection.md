@@ -4,7 +4,7 @@ language_pair_id: TV-P1-SYN
 language: es
 content_type: synthesis
 status: draft
-version: 0.2
+version: 0.3
 parent_id: TV-P1-OV
 updated: 2026-12-10
 ---
@@ -24,11 +24,17 @@ Los seis capítulos de esta primera parte permiten estudiar un sistema no solo p
 | [5. De las posibilidades accesibles a las trayectorias](ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md) | Secuencias admisibles, alcanzabilidad y trayectorias realizadas. |
 | [6. Transformación y valor](ch-06-transformacion-y-valor-las-distinciones-necesarias.md) | Valoración contextual, distribución y evidencias. |
 
+Comprender la configuración de un sistema, sus límites y relaciones proporciona el punto de partida para estudiar sus transformaciones. No todas las transformaciones concebibles son accesibles desde una configuración determinada: su accesibilidad depende de condiciones, recursos, capacidades, relaciones y restricciones. Estas condiciones pueden cambiar, modificando las posibilidades del sistema.
+
+La accesibilidad de una transformación no equivale a la alcanzabilidad de cualquier estado deseado. Para estudiar esta última es necesario considerar las secuencias admisibles de transformaciones y las condiciones que pueden variar a lo largo de ellas. Una trayectoria realizada es solo una de las que podrían resultar accesibles. Sus consecuencias, y también la disponibilidad de posibilidades no utilizadas, pueden ser relevantes para la valoración. Esta valoración depende de las partes interesadas, los criterios, el contexto y el horizonte temporal; no se deduce automáticamente del número de posibilidades ni de la trayectoria.
+
 La [figura 6.31](ch-06-transformacion-y-valor-las-distinciones-necesarias.md#610-síntesis-y-transición-a-la-parte-ii) resume este recorrido de aprendizaje. No representa una cadena causal ni un procedimiento obligatorio.
 
 ## Relacionar las preguntas fundamentales
 
 ¿Qué sistema estamos estudiando y cuáles son sus límites? ¿Qué transformaciones son accesibles y bajo qué condiciones? ¿Cómo podrían modificarse esas posibilidades? ¿Qué estados podrían alcanzarse, mediante qué trayectorias y con qué consecuencias? ¿Qué valor podrían tener las características actuales, las posibilidades disponibles y las consecuencias, para quién, según qué necesidades, objetivos, criterios, contexto y horizonte temporal? ¿Qué evidencias permiten fundamentar la valoración y la atribución causal?
+
+El análisis del funcionamiento actual y el de las posibilidades de transformación son complementarios. El primero permite conocer cómo opera el sistema y qué resultados obtiene; el segundo permite examinar alternativas, identificar condiciones que limitan o habilitan cambios y considerar qué podría ocurrir si esas condiciones se modificaran. Así, dos sistemas con resultados actuales semejantes pueden disponer de posibilidades diferentes. Conocer esa diferencia amplía las preguntas que podemos formular, pero no permite por sí solo predecir consecuencias, demostrar efectos causales ni determinar qué alternativa construirá más valor.
 
 Estas preguntas se relacionan de manera iterativa: conocer nuevas condiciones o consecuencias puede llevar a reconsiderar los límites, las posibilidades o los criterios de evaluación. No constituyen una versión simplificada de VALUE. Las figuras 6.12 y 6.32 del [capítulo 6](ch-06-transformacion-y-valor-las-distinciones-necesarias.md) ayudan a relacionar las distinciones y el ejemplo conductor.
 

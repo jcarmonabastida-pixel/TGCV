@@ -233,6 +233,7 @@ content:
       en: draft
     prerequisites:
       - TV-CH-06
+    # 2026-12-10: Part I closure step 1: SYN-P1-001 and SYN-P1-002 integrated in paired synthesis v0.3; final integrated review and owner closure pending.
     # Independent Part I closing; explicitly approved by owner on 2026-12-09; v0.2 learning transfer guidance integrated and verified on 2026-12-10; final review pending.
 
   - content_id: TV-TERM-001
