@@ -672,3 +672,6 @@ Dirección aclaró que la elección STOP fue accidental. Sigue autorizado RECOVE
 ### RECOVERY-01 — aplicación acotada de E01-R/E02-R (2026-12-10)
 
 Las excepciones se aplicaron únicamente al árbol `0b7174e9cee5d7ac8c66c65119ecf89bb537cbd5` y al push técnico `3f8ccb18defb0b73f57328f42f8c64e54cc290ff`. B12 sigue siendo ERROR. El run `48601114580` falló en J02 en la comprobación del entorno. El nuevo árbol local `1028bf252dd89456dfa97ed5a155826dc8078ebb` queda fuera de ambas excepciones. Segundo despacho no realizado. TGCV-Evidence sin workflows en el árbol y sin runs visibles, configuración Actions no verificada.
+
+### RECOVERY-01: revisión independiente de 48601114580 (2026-12-10)
+Run GitHub completed/failure: J01 success, J02 fail credential-environment (114ms, rc1), J03/J04 omitidos. Publicado árbol 0b7174e9cee5d7ac8c66c65119ecf89bb537cbd5 con tres rutas, main intacto. Inspeccionado parche custodiado de nuevo árbol 1028bf252dd89456dfa97ed5a155826dc8078ebb: valores exactos LC_ALL=C, PATH=/usr/bin:/bin, PWD=/, rechazos negativos, nuevo contrato job; suite focal 16/16 según log. Causa PWD es plausible sin env real capturado. Segundo despacho aún STOP por falta de E01-R2/E02-R2 explícitas para este árbol; primer despacho consumido. Ficha independiente 4c67f3746affa2165de0fb77ad076128323484d8.
