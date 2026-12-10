@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.29
+version: 0.30
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -242,6 +242,8 @@ T_{acc,t+1}=\{A,B,E,F\}
 Ambos espacios contienen cuatro transformaciones. Si comparáramos únicamente sus cardinalidades, concluiríamos que el tamaño del espacio no ha cambiado. Sin embargo, esa comparación ocultaría una modificación de su composición: dos transformaciones persisten, dos desaparecen y dos nuevas se incorporan. Ha habido reconfiguración con conservación de cardinalidad.
 
 Esta observación introduce una distinción importante: **el número de transformaciones no describe por sí solo la identidad ni la estructura del espacio**. Dos espacios de igual tamaño pueden contener transformaciones diferentes. Un aumento del número de transformaciones accesibles tampoco permite concluir que el cambio sea favorable. Las nuevas opciones podrían tener escasa relevancia, exigir recursos adicionales o producir consecuencias desfavorables para determinados actores. Su valoración requiere un análisis posterior que no puede deducirse de la mera expansión del espacio.
+
+Las comparaciones de cardinalidad solo son significativas cuando las fronteras de los sistemas, los universos de transformaciones candidatas, las identidades de las transformaciones y los niveles de granularidad son suficientemente compatibles. De lo contrario, una diferencia aparente en el número de transformaciones accesibles puede reflejar diferencias en la delimitación o representación de los espacios, en lugar de un cambio en el propio sistema. Incluso cuando las cardinalidades son comparables, un espacio mayor no implica necesariamente una mayor capacidad ni una mejora.
 
 En análisis donde las transformaciones pueden identificarse de forma consistente, es útil distinguir:
 

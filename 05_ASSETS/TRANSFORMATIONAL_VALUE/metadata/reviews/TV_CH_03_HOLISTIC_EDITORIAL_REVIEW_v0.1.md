@@ -52,3 +52,7 @@ Owner approval: “de acuerdo”. Applied in both manuscripts: numerical indicat
 ## Documentary and targeted bilingual validation — 2026-12-10
 
 At base eb958d688f7f09f41bf827ce2c39a2e30c70dedb: 26/26 relative link destinations per language exist; 4/4 bibliographic anchors per language verified; 12 illustration identifiers and 10 display equations correspond. Four canonical definition pairs checked against glossary; seven exact matches and one Spanish grammatical prefix aligned in this commit. Two minor English corrections applied (repeated transition and B notation). Sections 3.8–3.10 received targeted semantic review; full line-by-line bilingual review and external DOI resolution not independently certified. Final owner approval pending; draft status retained.
+
+## Full bilingual rereading, sections 3.1–3.7 — 2026-12-10
+
+Sections 3.1–3.6: no substantive discrepancies requiring changes. Section 3.7: owner explicitly requested implementation of R01–R03. Added the missing Spanish paragraph on cardinality comparability; removed the unnecessary first-time restriction in English; aligned inline mathematical notation A–F. No illustration changes. Sections 3.8–3.10 remain pending exhaustive rereading. Draft status retained.

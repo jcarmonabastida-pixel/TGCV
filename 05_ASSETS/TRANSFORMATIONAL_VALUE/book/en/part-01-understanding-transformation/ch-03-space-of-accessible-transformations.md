@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.11
+version: 1.12
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -228,9 +228,9 @@ The accessible transformation space need not remain constant. It can change when
 
 *Figure 3.8. Accessible-space dynamics.*
 
-The term **latent possibilities** is sometimes used for transformations that are already accessible but have not yet been realised. It should be used carefully: it does not refer to a mysterious capability or a merely imaginable possibility. It is meaningful only where the accessibility conditions can be justified independently. A transformation that becomes accessible for the first time may be described as newly enabled; one that no longer meets the relevant conditions ceases to belong to the accessible space.
+The term **latent possibilities** is sometimes used for transformations that are already accessible but have not yet been realised. It should be used carefully: it does not refer to a mysterious capability or a merely imaginable possibility. It is meaningful only where the accessibility conditions can be justified independently. A transformation that becomes accessible may be described as newly enabled; one that no longer meets the relevant conditions ceases to belong to the accessible space.
 
-Suppose that, at an initial point, the system has transformations (A), (B), (C) and (D) available. Later, (C) and (D) are no longer accessible, while (E) and (F) become accessible:
+Suppose that, at an initial point, the system has transformations \(A\), \(B\), \(C\) and \(D\) available. Later, \(C\) and \(D\) are no longer accessible, while \(E\) and \(F\) become accessible:
 
 \[
 T_{acc,t}=\{A,B,C,D\}
