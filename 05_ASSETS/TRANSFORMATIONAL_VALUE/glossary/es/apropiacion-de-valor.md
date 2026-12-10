@@ -4,7 +4,7 @@ language_pair_id: TV-TERM-040
 title: "apropiación de valor"
 language: es
 content_type: glossary_entry
-status: draft
+status: approved
 version: 0.1
 created: 2026-12-09
 updated: 2026-12-09
