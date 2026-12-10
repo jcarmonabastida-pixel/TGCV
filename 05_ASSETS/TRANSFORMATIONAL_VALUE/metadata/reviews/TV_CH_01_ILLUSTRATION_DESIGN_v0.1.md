@@ -1,6 +1,6 @@
 # TV-CH-01 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
-Version: 0.1
+Version: 0.2
 Status: CONCEPTUAL DESIGN APPROVED — PRODUCTION PENDING
 Date: 2026-12-10
 Baseline: 89f0aacac0949db477ddce0b1e05649eda715735
@@ -28,3 +28,21 @@ Use consistent water-network vocabulary and recognisable components across figur
 ## Next gate
 
 Prepare canonical asset inventory and production specification, then produce bilingual SVG candidates and validate under the established procedure. Final association of TV-DIA-002 remains open until CH03 review.
+
+## Production allocation — 2026-12-10
+
+Registry at 532d78488b829e8f8466f2c11afcdd96455c84db contains TV-DIA-001–045. Reserve candidate IDs 046–056 for this chapter; recheck repository tree and registry before creation. TV-DIA-050 derives from TV-DIA-002; preserve original and defer final association.
+
+| Figure | Candidate ID | Source basename |
+|---|---|---|
+| 1.1 | TV-DIA-046 | components-organised-system |
+| 1.2 | TV-DIA-047 | purpose-boundary-environment-context |
+| 1.3 | TV-DIA-048 | elements-properties-states-behaviours |
+| 1.4 | TV-DIA-049 | capability-conditions |
+| 1.5 | TV-DIA-050 | water-network-relationships |
+| 1.6 | TV-DIA-051 | pressure-feedback-loop |
+| 1.7 | TV-DIA-052 | open-system-exchanges |
+| 1.8 | TV-DIA-053 | snapshot-trajectory |
+| 1.9 | TV-DIA-054 | one-system-different-models |
+| 1.10 | TV-DIA-055 | local-system-optimisation |
+| 1.11 | TV-DIA-056 | integrated-systems-thinking |
