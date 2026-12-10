@@ -15,11 +15,11 @@
 
 ### 1.1 Estado de realimentación
 
-- B.3 permanece en revisión humana. B.3.1 correction y B.3.2 initial-pass (B11) acreditados con custodia verificada. B.3.3 ejecutada, S01–S14 PASS, B12 ERROR histórico y CF03/B10 parciales. Quedan la comprobación hospedada de vencimiento/cancelación y limpieza, la reconciliación de B12 y la resolución documental de las salvedades B.3.2. [Ficha y matriz B.3.3](work-packages/PT0/PT0-TRANS-04B-B.3.3.md).
+- B.3 permanece en revisión humana. B.3.1 correction y B.3.2 initial-pass (B11) acreditados con custodia histórica. B.3-CLOSURE-01 preparado bajo la autorización 4e500e48: B12 PASS en el árbol local A, CF03/B10 residual hospedado NOT RUN y en STOP, salvedades B.3.2 pendientes de decisión. [Ficha y propuesta para Dirección](work-packages/PT0/PT0-TRANS-04B-B.3-CLOSURE-01.md).
 - LINUX-001 (Landlock): cerrado BLOCKED; alternativa sustituida.
 - LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 cerrado APTO (2026-12-09).
 - R02 [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089): FAIL CONTROLADO. R04 [48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 PASS, candidato e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. Custodia [TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002).
-- B: recorridos sintéticos de cuatro jobs e initial-pass acreditados en su alcance, sin API, con verificación residual registrada arriba. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. B12 es excepción histórica preexistente.
+- B: recorridos sintéticos de cuatro jobs e initial-pass acreditados en su alcance, sin API, con verificación residual registrada arriba. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. La reconciliación local de B12 permanece pendiente de autorización de publicación.
 - DIAG-003 suspendido; custodia permanente pendiente. PC04 cancelado; CI-004 descartado. No reactivar autorizaciones consumidas.
 
 ### 1.2 Pendientes adicionales para aceptación PT0
@@ -371,3 +371,8 @@ Releída directamente la ficha B.3.3 en commit a4db9278e321b2870d24be94c8f1118a9
 
 ### Autorización expresa de Dirección — 2026-12-10
 Aprobada la preparación técnica integrada de B.3-CLOSURE-01 conforme a ficha 2c85a7da053c68c127e3f34e3769b59311566398, sin autorizar todavía publicaciones técnicas ni nuevos despachos de GitHub Actions. Se permite preparar y validar localmente en Cloud el ajuste estricto B12 y el diseño/harness aislado CF03/B10, preservando candidato funcional y workflow acreditado. Entregar diff, hashes, pruebas positivas y negativas, viabilidad de observación y custodia, propuesta de resolución documental de salvedades (sin ratificación implícita) y preflight de publicación y ensayos. Cero push técnico, despacho, API corrector, cambios de main o permisos; sin TinyFish, B.4 ni F1. Persistencia documental de resultados y relectura. Estado AUTORIZADO PARA PREPARACIÓN; publicación y despacho pendientes de decisión expresa.
+
+
+### B.3-CLOSURE-01 · Resultado de preparación (2026-12-10)
+
+Puerta A: B12 PASS 1/1, regresión 67/67, guardas históricas 15/15, focales 16/16, LINUX-002 11/11 y ocho negativas rechazadas. Árbol A 987a8a4306f0416c607a17e77f139eb33f136842, una modificación de test_jobs.py. Puerta B: tres casos locales de interrupción con procesos inocuos y análisis estático del workflow auxiliar PASS. STOP hospedado hasta resolver registro de workflow en rama por defecto y observador independiente con custodia posterior a cancelación. Puerta C: salvedades documentadas sin ratificación retroactiva. DIAG-002 separado. Cero publicaciones técnicas, despachos, cancelaciones o API del corrector. Referencia técnica protegida fc7e9a93 y scope de E01-R2 preservados. B.4 y F1 sin iniciar. [Resultados, hashes, criterios y decisión propuesta](work-packages/PT0/PT0-TRANS-04B-B.3-CLOSURE-01.md).

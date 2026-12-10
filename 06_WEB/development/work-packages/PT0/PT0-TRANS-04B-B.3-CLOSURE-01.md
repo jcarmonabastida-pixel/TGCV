@@ -28,3 +28,69 @@ Dirección debe aprobar límites de implementación, publicación y hasta DOS de
 
 ### Autorización expresa de Dirección — 2026-12-10
 Aprobada la preparación técnica integrada de B.3-CLOSURE-01 conforme a ficha 2c85a7da053c68c127e3f34e3769b59311566398, sin autorizar todavía publicaciones técnicas ni nuevos despachos de GitHub Actions. Se permite preparar y validar localmente en Cloud el ajuste estricto B12 y el diseño/harness aislado CF03/B10, preservando candidato funcional y workflow acreditado. Entregar diff, hashes, pruebas positivas y negativas, viabilidad de observación y custodia, propuesta de resolución documental de salvedades (sin ratificación implícita) y preflight de publicación y ensayos. Cero push técnico, despacho, API corrector, cambios de main o permisos; sin TinyFish, B.4 ni F1. Persistencia documental de resultados y relectura. Estado AUTORIZADO PARA PREPARACIÓN; publicación y despacho pendientes de decisión expresa.
+
+
+### Resultado integrado de la preparación · 2026-12-10
+
+**Dictamen.** Puerta A apta para revisión del diff y decisión de publicación técnica separada. Puerta B en **STOP para publicación y ejecución del paquete hospedado** hasta resolver el registro del workflow y la observación independiente del apagado. Puerta C documentada para resolución expresa de Dirección. B.3 permanece abierto.
+
+**Identidad verificada.** Candidato protegido `web/pt0-feedback-poc@fc7e9a939fb3757e4ddf440aa79142f79e9cfd84`, árbol `1028bf252dd89456dfa97ed5a155826dc8078ebb` y workflow Linux-002 `9b9a3ed81a6b55031c1d29a3f0d53f9fefe42940`. Se cotejaron los AGENTS.md de raíz y web en ambas ramas, la ficha, la autorización, B.3.2 y B.3.3, el punto de continuidad y los maestros aplicables. Base documental `3207b76d1bc4551831c624de5716d3b9962a4a02`. El candidato A se verificó en un clon independiente con directorio .git real: el worktree de la primera tentativa daba NotADirectoryError en código acreditado que lee .git/HEAD.
+
+#### Puerta A · Candidato de preservación
+
+Única modificación en `web/feedback-poc/test_jobs.py`, dentro de test_B12. Siguen fijas las bases `7052a8cd66058cd047e8372d0019e4bd9d70b843` y `e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f`, las dos adiciones históricas y las 15 pruebas originales. Se comparan índice y copia de trabajo en todas las rutas protegidas. Para el único archivo reconciliado se fijan las dos entradas de árbol 100644 y la transición `6a1c7058d2c4bbcd89815e86e3f39ff9f28ec22a` → `9b9a3ed81a6b55031c1d29a3f0d53f9fefe42940`. Se verifica el blob de los bytes efectivos sin filtros, se rechazan enlaces simbólicos, permiso ejecutable y adiciones no seguidas y no ignoradas en el perímetro. E01-R2 conserva su alcance histórico.
+
+Árbol exacto A `987a8a4306f0416c607a17e77f139eb33f136842`, blob Git del test `42424a997592da8019338ae472a15ef8ca44fbc0`. Propuesta de rama nueva `web/pt0-closure-b12` en TGCV, padre fijo fc7e9a93 y diff de un archivo. Repetir B12 y regresiones, inspeccionar disparadores y refs, publicar solo tras autorización expresa y verificar remotamente el padre, árbol, diff y blob.
+
+Cloud Debian 13: B12 real 1/1, suite B y regresiones 67/67, S01–S14 y guarda 15/15, focales 16/16, LINUX-002 11/11. Ocho negativas rechazadas en índice/copia de trabajo desechables: bytes, permiso ejecutable, borrado y reversión histórica del workflow, modificación de otra ruta protegida, workflow extra indexado y sin indexar, y modificación indexada ocultada mediante restauración de bytes de la copia de trabajo. B12 volvió a PASS tras restaurar las mutaciones. Los casos fueron inocuos y locales.
+
+#### Puerta B · Ensayo aislado e instrumentación
+
+Árbol auxiliar autónomo `769f2f832d6176794137df451a28755ad6fc09c6`. Dos altas en el árbol auxiliar: `cf03.py` (blob Git `8ab695ae93d217fe4949517902d7cd4648b34135`) y `.github/workflows/cf03.yml` (blob Git `169d3a19c86a812b34e28dd5e9a1559c63acee14`). En Cloud la plantilla se conserva fuera del árbol funcional. Las pruebas locales se conducen con `check_local.py` y `negative_b12.py`, fuera de ambos árboles candidatos.
+
+| Archivo local | SHA-256 |
+|---|---|
+| B12.patch | `35aeb38736a15ee4abb7ff97ad5527b329ac24a6883c76eaeda9782d5584a37f` |
+| test_jobs.py | `da3d145ad100cde76d8778ece7ea5e9d612ba4aa1e1071ee8f4387c5dedab887` |
+| CF03.patch | `8f76fe25bbf4a73d53310ea442df3aa037deee4639186885de2380aefdd69343` |
+| cf03.py | `d3f0b42015683b97acf9ed4d4bf4c11ee0d49ab629497ab91625fd9d81952822` |
+| cf03.yml | `f254a59f133bcb035b9ac4a91b30c2ba0925051958e82106334482c50c82825f` |
+| check_local.py | `345b32f8483501e39ed52a09de8ebf19bb77ec06425797964ce414eec8d490bf` |
+| negative_b12.py | `4de9b851036175fec54560e851fae8a40807e6ab474849d219f42dc622868a25` |
+
+La plantilla solo contempla `workflow_dispatch` y Ubuntu 24.04 x86_64, con escenario tipado, igualdad entre SHA revisado, HEAD y workflow, identidad de repositorio/rama, tentativa 1, acciones fijadas por commit, permisos por defecto vacíos, `contents: read` en el job y checkout sin persistir credenciales. Un solo grupo de concurrencia sin cancelación automática. El job tiene techo de ocho minutos. Lint actionlint 1.7.12, AST Python, sintaxis Bash y comprobaciones estáticas de triggers, permisos y pinning PASS. El lanzamiento hospedado está NOT RUN.
+
+El harness carga la política seccomp sellada, el lanzador Bubblewrap, el observador externo al sandbox y el probe sintético del checkout funcional fijado, manteniendo el perfil AppArmor de distribución y la restricción global. Mide los positivos exteriores y las cuatro denegaciones, red y exclusión de recursos, montajes, descriptores, canario y snapshots antes y después. Para D07 se preserva el alcance distinguido en B.3.3: el cotejo posmutación de B se hace fuera del sandbox. El probe se bloquea sobre su entrada antes del token de corrección. La rama de vencimiento usa reloj monotónico y una espera real con dos o más identidades entre launcher y descendientes. En cancelación espera señal real de runner. Instrumenta run, intento, SHA, nombre/imagen del runner, boot ID, PID, start ticks, parentesco, grupos, instante y causa; registra TERM y KILL si el grupo sigue existiendo, verifica desaparición por identidad, coteja integridad y comprueba la eliminación del directorio temporal. La plantilla carece de etapas de propuesta, handoff e integración. El ensayo local pasó vencimiento, SIGINT y SIGTERM, con dos procesos inocuos resistentes a TERM por caso, KILL observado y recolección de ambos. Esto acredita la ruta local de interrupción, sin extender el resultado a D03–D08 hospedados ni a una cancelación de GitHub.
+
+**Cadena de evidencia.** Para vencimiento, guardar JSONL emitido hasta cleanup y copiarlo a artefacto con retención de siete días, además de recuperar logs y metadatos de Actions. Para cancelación, el paso usa exec y emite JSONL sin buffer. Esto permite capturar señal y cleanup si ocurren antes de que el servicio corte el proceso y los logs lleguen al servidor. Un HTTP aceptado, el estado cancelled, un log truncado, la desaparición de la VM o una tarea `always()` sin evidencia no acreditan el fin de los descendientes ni el snapshot final. Incluso un colector remoto de logs necesita que una fuente en el host siga viva para medir después de la señal; el runner administrado por GitHub no ofrece aquí un observador independiente con supervivencia garantizada.
+
+**Alternativa a decidir.** Destino propuesto `jcarmonabastida-pixel/TGCV-CF03-Lab`, repositorio privado dedicado por autorizar, rama por defecto `trial/cf03-b10`. Es un nombre propuesto y no se creó. GitHub exige la presencia del workflow manual en la rama por defecto. Un push de la plantilla a una rama auxiliar de TGCV no la registra por sí solo; el workflow nuevo no existe en el main verificado. La separación propuesta evita modificar main, la rama funcional y los repositorios de custodia. En caso de aprobarse, vencimiento puede usar el runner administrado de Ubuntu 24.04 y la plantilla preparada. Para cancelación, usar Ubuntu 24.04 en VM dedicada con runner Actions de un solo uso, un cgroup exclusivo para el ensayo y un observador operado fuera del servicio del runner. El observador correlacionaría boot ID, cgroup, PID/start ticks y run ID/attempt, confirmaría vida antes del POST y mediría cgroup vacío, identidades ausentes e integridad mediante snapshots externos antes de apagar la VM. Persistiría eventos con acuse, secuencia y hashes en almacenamiento controlado fuera de la VM. Preprobar el canal con señales locales, pérdida de runner y corte de transporte. La modalidad autohospedada externa exige autorización y una plantilla revisada con otros hashes. Si se exige específicamente GitHub-hosted para ambos, mantener cancelación en STOP hasta contar con un mecanismo equivalente y acreditable.
+
+**Preflight y límites posteriores, sujetos a decisión de Dirección.** Cotejar árbol, commit, padre y allowlist de A; revisar repositorio privado, rama por defecto, workflow registrado, commit y blob de B y control fc7e9a93; comprobar ausencia de automatismos y ejecuciones concurrentes con lecturas, permisos mínimos, custodia, observador y reloj externo. Separar el operador del run y el job sin permisos de escritura. Para cancelación, el operador habilitado comprueba repositorio, identificador del workflow, run ID recién creado, ref, head SHA, escenario, intento, ventana temporal y acuse externo de procesos activos; el permiso de cancelar se limita al uso operativo autorizado y no se valida contra runs ajenos. El job no recibe ese permiso. Máximo un despacho de vencimiento y uno de cancelación para el paquete, intento 1 y cero reintentos, máximo 30 minutos por despacho incluida cola, con alarma antes de 29m30s y parada sobre el ID propio únicamente si autorizada. Ante cualquier fallo de identidad, condiciones del observador, cola, concurrencia, límites o evidencia, registrar STOP y no continuar ni reintentar.
+
+**Aceptación posterior.** Vencimiento comprobado contra reloj monotónico antes de la limpieza, o recepción de señal correlacionada con la cancelación aceptada y conclusión cancelled según el escenario. Proceso y descendientes vivos hasta la interrupción; señal y resultados de terminación, identidades desaparecidas e integridad final exacta en registros recuperados. Confirmar política global intacta, cero propuestas/manifiestos/bundles de handoff e integración y cero API de corrector. Cualquier pérdida de evidencia terminal da resultado inconcluso y STOP. Custodia permanente propuesta en TGCV-Evidence, rama `custody/pt0-recovery-01`, rutas nuevas `06_WEB/PT0/PT0-FEEDBACK-LINUX-002/B.3-CLOSURE-01/run-<id>/`, con autorización de transferencia específica, privacidad y Actions deshabilitado confirmados, run/jobs, logs originales, JSONL, artefactos disponibles, recibos externos, SHA-256 y relectura por commit. H1/H2 conservan su custodia histórica. Ningún destino nuevo recibió código o evidencias técnicas en esta preparación.
+
+#### Puerta C · Resolución para Dirección
+
+1. B.3.2 J01 inicializó un repositorio sintético local y creó un commit y una ref desechables. Registrar por separado esa escritura local, la integración correctiva J03 (omitida) y la escritura de refs remotas (ausente). Mantener la salvedad hasta resolución expresa. Propuesta prospectiva: permitir solo inicialización local indispensable bajo ruta temporal, sin remotos ni credenciales de escritura y con inventario y limpieza; si la interpretación de Dirección abarca cualquier escritura Git, mantener la no conformidad y exigir un diseño autorizado diferente.
+2. El POST histórico a 48603795806 quedó fuera del perímetro y GitHub lo rechazó con HTTP 409. Sin efecto observado; el run histórico permaneció en completed/success. No aporta evidencia de cancelación activa.
+3. Preflight exclusivamente de lectura. Mantener el mutador separado y sin credenciales en el harness; exigir destino y ID del nuevo run autorizado, verificación previa de identidad, estado y acuse, allowlist de operación única y diario del operador y su respuesta. Denegar históricos, estados terminales, identidades incompletas e intentos distintos de 1. Ante respuesta ambigua, releer por GET y parar sin repetir el POST.
+
+Los tres TypeError de DIAG-002 siguen en mantenimiento separado. Se conserva el resultado histórico de 20 PASS y 3 ERROR. No se repitió la suite auxiliar ni se modificó ese código.
+
+#### Matriz de continuidad
+
+| Control | Cloud de esta preparación | Hospedado |
+|---|---|---|
+| CF01, CF02 | Observador y controles existentes, guardas locales PASS | PASS histórico H1 en su alcance; ensayo residual NOT RUN |
+| CF03 | PASS local para vencimiento y señales, con procesos reales inocuos | PASS parcial histórico; ambos casos residuales NOT RUN |
+| CF04 | Regresiones existentes PASS | PASS histórico H1 en su alcance |
+| D03, D04, D05, D06 | Harness preparado y revisado estáticamente | PASS histórico H1; nueva topología NOT RUN |
+| D07 | Comparación externa prevista en B | PASS histórico A/R04 para el método original; ensayo NOT RUN |
+| D08 | Snapshots antes/después instrumentados, prueba con confinamiento NOT RUN | PASS histórico H1 en salida normal; interrupción NOT RUN |
+| B01, B02, B03, B04, B05, B06, B07, B08, B09 | Regresiones pertinentes 67/67 | Cobertura histórica por control en B.3.3. Negativos y carreras sin evidencia hospedada siguen NOT RUN |
+| B10 | PASS para test_B10 y ensayo local de interrupción | PASS parcial histórico; ambos casos residuales NOT RUN |
+| B11 | Regresión de suite PASS | PASS histórico H2 |
+| B12 | PASS en el árbol A; ocho negativas rechazadas | NOT RUN para A |
+
+Detalle histórico y enlaces a H1, H2 y custodia en [B.3.3](PT0-TRANS-04B-B.3.3.md) y [B.3.2](PT0-TRANS-04B-B.3.2.md). Esta preparación consumió cero publicaciones técnicas, despachos, cancelaciones y llamadas al corrector. Cero cambios de main, permisos, TinyFish, B.4 o F1.
