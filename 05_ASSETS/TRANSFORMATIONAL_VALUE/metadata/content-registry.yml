@@ -158,8 +158,8 @@ content:
       es: book/es/part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md
       en: book/en/part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     source_readiness: bounded_drafting_ready
     prerequisites:
       - TV-CH-05
@@ -217,6 +217,8 @@ content:
 
     # 2026-12-10: current status supersedes historical pending notes above: control 5 closed; control 6 bilingual editorial review favorable after C6-BIL-001 correction, paired manuscript v0.24. See reviews/TV_CH_06_BILINGUAL_EQUIVALENCE_v0.1.md. Final editorial verification, transfer reconciliation and owner closure approval remain pending; publication not authorised.
     # 2026-12-10: final structural verification PASS; transfer register v0.9 reconciled (17/17 retained open for Part II); final editorial verification favourable for owner decision. See reviews/TV_CH_06_FINAL_EDITORIAL_VERIFICATION_v0.1.md. Owner closure approval pending; draft status retained; publication not authorised.
+    # 2026-12-10: Dirección explicitly approved internal editorial closure of paired Chapter 6 v0.24. Controls 1–7 closed within recorded scope; 17 transfer units remain open for Part II. No public release or Part I closure authorised.
+
 
   - content_id: TV-P1-SYN
     content_type: synthesis

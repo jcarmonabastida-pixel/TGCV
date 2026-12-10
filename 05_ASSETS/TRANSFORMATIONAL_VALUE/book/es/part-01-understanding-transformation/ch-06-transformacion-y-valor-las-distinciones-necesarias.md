@@ -4,7 +4,7 @@ language_pair_id: TV-CH-06
 title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
-status: draft
+status: approved
 version: 0.24
 created: 2026-12-09
 updated: 2026-12-10
