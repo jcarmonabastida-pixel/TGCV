@@ -4,7 +4,7 @@ language_pair_id: TV-TERM-024
 title: "transformación accesible"
 language: es
 content_type: glossary_entry
-status: draft
+status: approved
 version: 0.5
 created: 2026-11-30
 updated: 2026-12-10
