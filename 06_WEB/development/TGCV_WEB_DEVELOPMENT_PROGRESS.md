@@ -270,3 +270,7 @@ Dirección autoriza alcance integrado workflow, plantilla, observador, integrado
 
 ### B.3.1-R02 — transferido, revisado independientemente y condicionado (2026-12-10)
 Expediente R02 custodiado en TGCV-Exchange commit `a347998f5c5c5e56720bd6c22714e93347a08343` (35687 bytes, SHA256 `d425b56d4df10ee7665cd1b70517171a1d9eff19826c51116972f073ca78f622`); manifiesto (1161 bytes, SHA256 `4e5e9cc03979563a87e47abc7c4e6c0e4a4f88eca991bdcae2f920dfb1899c72`), diff cinco rutas (28324 bytes, SHA256 `7c50eb3a92cadb2348d46c99e9230ede353244973658ff0e5a24101fde4d47a2`), árbol candidato `22b5801281d044d950c411e1b7fd43c3cea52500`. Dictamen independiente: **APTO CONDICIONADO para preparar publicación y validación hospedada; STOP activación/aceptación**; revisión `804b95457b5c9c1a379deb2cf8200da399295c3e`, ficha R02 `bdda82b71774e48134ec2e91ab2ab891c9b1cc67`. Cloud PASS focalizadas 9/9, Linux 11/11 y npm validate (8/8 Vitest/build). B12 ERROR 50/51 y diagnósticos 20/23 errores previos tanto base como candidato, sin alterar. J02→J03 Ubuntu/CF01 NOT RUN. Rama técnica sin nuevo commit/push en base `2406d8eb3d28f84920f1e79804c076cbfb89586c`. Publicación y ejecución requieren dos autorizaciones separadas; B.3/B.2/F1 no cerrados.
+
+
+### B.3.1-R02-P01 — autorizado (2026-12-10)
+Dirección autoriza un único commit y push técnico condicionado a controles previos, exclusivamente web/pt0-feedback-poc, ficha 38fad1108b1b3d0ce7b93bff8232a078a42f2554. Sin despacho manual Actions, main, B.3.2 ni F1. Pendiente ejecución Cloud y verificación independiente.
