@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.26
+version: 0.27
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -112,6 +112,8 @@ La accesibilidad no es una propiedad absoluta de una transformación considerada
 
 La dimensión temporal forma parte de esta evaluación. Las condiciones relevantes pueden cambiar, y una transformación que hoy está disponible puede dejar de estarlo —o suceder lo contrario— cuando cambian el estado del sistema, el contexto o las condiciones operativas.
 
+En una red de suministro, una ruta alternativa puede quedar disponible al repararse una válvula, incluso si todavía no se ha desviado ningún caudal. También puede dejar de estar disponible por una avería externa. Por ello, comparar dos momentos exige evaluar nuevamente las condiciones, no solo registrar las operaciones realizadas.
+
 Para estudiar la evolución temporal podemos comparar el espacio accesible en dos momentos sucesivos. Una secuencia analítica útil es:
 
 \[
@@ -131,6 +133,10 @@ Esta secuencia representa una organización analítica de las observaciones, no 
 ## 3.4 Capacidad, recursos, conocimiento y preparación operativa
 
 La accesibilidad práctica depende, entre otras condiciones, de que el sistema pueda movilizar las capacidades, los recursos y el conocimiento necesarios y de que estos estén disponibles de una forma operativamente utilizable. No basta con que esos elementos existan en algún lugar: importa si pueden combinarse, coordinarse y ponerse a disposición de la transformación considerada, en el momento y bajo las condiciones relevantes.
+
+> **[Capacidad del sistema](../../../glossary/es/capacidad-del-sistema.md)**
+>
+> Aptitud del sistema, considerado como conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Esta capacidad depende de la combinación y coordinación de sus recursos, competencias, relaciones y condiciones operativas. Que exista una capacidad no implica que esté siempre disponible o pueda ejercerse efectivamente en cualquier situación.
 
 La **capacidad** se refiere a la aptitud del sistema, considerado en su conjunto, para realizar una acción o alcanzar un resultado bajo determinadas condiciones. Puede depender de competencias distribuidas entre personas, equipos, procesos y otros sistemas relacionados. Por ello, no debe inferirse únicamente de la capacidad aislada de un componente. Tampoco debe confundirse la existencia de una capacidad con su disponibilidad efectiva en cualquier circunstancia: una capacidad puede estar limitada por dependencias, prioridades concurrentes, restricciones temporales o falta de coordinación.
 
@@ -219,6 +225,10 @@ Estas son descripciones estructurales, no puntuaciones de calidad. La forma adec
 
 Una vez delimitadas las transformaciones candidatas y definido el criterio de accesibilidad, podemos representar el conjunto —o estructura— de transformaciones que están disponibles para su realización bajo las condiciones consideradas. A esa representación la llamamos **espacio de transformaciones accesibles**, y la expresamos como \(T_{acc}\).
 
+> **[Espacio de transformaciones accesibles](../../../glossary/es/espacio-de-transformaciones-accesibles.md)**
+>
+> Representación analítica del conjunto o estructura de transformaciones que resultan accesibles a un sistema bajo un estado y unas condiciones relevantes especificados. En la formulación de TGCV, se deriva del estado del sistema y de las condiciones, restricciones y relaciones pertinentes mediante un criterio de accesibilidad explícito.
+
 La palabra *espacio* no implica necesariamente un espacio geométrico ni una colección que deba enumerarse por completo. Designa una estructura analítica de posibilidades delimitadas. Según el dominio, esa estructura podrá representarse mediante conjuntos, relaciones, funciones, estados de admisibilidad u otras formas adecuadas.
 
 En las representaciones basadas en conjuntos, las transformaciones accesibles se tratan como elementos identificables de \(T_{acc}\). En otros dominios puede ser necesario representar también relaciones, dependencias o restricciones entre ellas. La elección depende de la estructura del sistema y de la pregunta analítica; no debe suponerse que una representación basada únicamente en la pertenencia a un conjunto recoge toda la información relevante.
@@ -236,6 +246,8 @@ El espacio de transformaciones accesibles es una representación derivada del es
 Tampoco debe confundirse con una medida general de capacidad. Un sistema puede tener muchas transformaciones accesibles en un dominio y estar severamente limitado en otro. La cantidad, la diversidad, la importancia y la distribución de las transformaciones son cuestiones diferentes. Para interpretarlas necesitamos conocer el significado de cada transformación y el contexto en el que puede realizarse. Incluso la comparación del número de transformaciones requiere cautela: depende de cómo se haya delimitado el universo candidato y de cómo se identifiquen y agrupen las transformaciones. Una mayor cardinalidad bajo una representación no implica necesariamente una mayor capacidad del sistema.
 
 Consideremos primero un ejemplo ficticio con identidades comparables: inicialmente A, B, C y D son accesibles; después lo son C, D, E y F. Hay dos incorporaciones, dos retiradas y dos persistencias. El número total no cambia, pero sí las opciones disponibles. Los indicadores siguientes formalizan esta comparación.
+
+### Indicadores de composición y cambio
 
 Cuando las transformaciones pueden identificarse de forma consistente entre dos momentos, podemos describir el cambio mediante varios indicadores:
 
@@ -267,6 +279,8 @@ Estas relaciones permiten comprobar que la cardinalidad sucesora se compone de l
 Estas cantidades describen aspectos distintos: el cambio neto no revela por sí solo cuántas identidades se han sustituido, y el volumen de identidades añadidas y retiradas no indica si el espacio ha aumentado o disminuido en términos netos.
 
 No es necesario reducir toda la dinámica a un único indicador. Un sistema puede mantener el mismo número de transformaciones y, aun así, experimentar una sustitución profunda. Otro puede ampliar el espacio incorporando opciones que apenas modifican las trayectorias que realmente puede seguir. La selección de descriptores debe responder a la pregunta analítica, a la calidad de los datos y a la semántica del dominio. Ninguno de estos descriptores constituye por sí mismo una puntuación de calidad, capacidad o valor.
+
+### Alcance potencial a un paso
 
 En algunos análisis puede estudiarse también el **alcance potencial a un paso**: el conjunto de estados sucesores estructuralmente posibles desde un estado dado, bajo una representación y unas reglas de transición especificadas. Su composición y cardinalidad dependen de cómo se definan los estados y las transiciones en el modelo. Este objeto no equivale a la ejecución observada ni a la alcanzabilidad efectiva en tiempo de ejecución. La evidencia disponible muestra que el cambio del espacio accesible y el cambio de ese alcance potencial pueden distinguirse; por tanto, no deben tratarse como una misma magnitud.
 
