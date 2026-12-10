@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.19
+version: 1.20
 created: 2026-11-27
 updated: 2026-12-10
 authors: []
@@ -175,7 +175,7 @@ The purpose of the analysis is different: we may study the network to understand
 
 > **[System boundary](../../../glossary/en/system-boundary.md)**
 >
-> The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may take account of interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter.
+> The delimitation that establishes which elements, relationships, processes and aspects are considered inside the system of interest and which are outside it, according to the purpose and question of the analysis. It may account for interfaces and physical, functional, operational or temporal dimensions, and may be revised when necessary. It need not coincide with a physical or administrative perimeter.
 
 The **system boundary** establishes which elements and relationships are treated as inside or outside the system of interest. It is an analytical decision that needs justification, not necessarily a physical or administrative limit.
 
@@ -745,7 +745,7 @@ The point is not always to choose the broadest level. It is to select the level 
 
 > **[Bottleneck](../../../glossary/en/bottleneck.md)**
 >
-> An element, capability or process whose limitation significantly constrains system performance in relation to a specified outcome and under particular conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
+> An element, capability or process whose limitation significantly constrains system performance, operational capacity or flow in relation to a specified transformation or objective under defined conditions. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 
 The distinction matters: a constraint may limit available alternatives, actions or outcomes without thereby constituting a bottleneck. Identifying a bottleneck requires specifying the outcome being considered and the conditions under which it is assessed. Its identification depends on how the whole is organised and operates, and may change when its capabilities, configuration or operating conditions are modified.
 

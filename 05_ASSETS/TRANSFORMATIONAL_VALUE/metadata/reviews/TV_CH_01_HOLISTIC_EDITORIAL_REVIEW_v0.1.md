@@ -15,3 +15,6 @@ Both manuscripts advanced to v1.18, draft. No new empirical claims or references
 
 ## CH01-HOL-004 — 2026-12-10
 Owner approved correction. Both manuscripts v1.19 draft now reproduce the exact canonical TV-TERM-008 glossary definition in the definition block; the immediately following duplicate sentence was removed. Examples and subsequent explanations retained. Final terminology comparison pending.
+
+## CH01-HOL-005–006 — 2026-12-10
+Owner explicitly approved both corrections. The prior comparison of all 30 linked definition blocks against canonical glossary entries found 27 exact matches and three discrepancies. The English system-boundary block and both bottleneck blocks now reproduce their respective canonical glossary definitions exactly. Both manuscripts v1.20 draft; glossary unchanged. Final remote regression check pending.

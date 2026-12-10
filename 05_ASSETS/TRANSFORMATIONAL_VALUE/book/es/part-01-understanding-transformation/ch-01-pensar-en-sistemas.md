@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.19
+version: 1.20
 created: 2026-11-27
 updated: 2026-12-10
 authors: []
@@ -745,7 +745,7 @@ No se trata de elegir siempre el nivel más amplio. Se trata de seleccionar el n
 
 > **[Cuello de botella](../../../glossary/es/cuello-de-botella.md)**
 >
-> Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento del sistema en relación con un resultado determinado y bajo unas condiciones específicas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
+> Elemento, capacidad o proceso cuya limitación restringe de manera significativa el rendimiento, la capacidad operativa o el flujo del sistema respecto a una transformación u objetivo especificado, bajo unas condiciones determinadas. Su identificación depende de cómo se organiza y opera el conjunto, y puede cambiar cuando se modifican sus capacidades, configuración o condiciones de funcionamiento.
 
 La distinción es importante: una restricción puede limitar las alternativas, las acciones o los resultados posibles sin constituir por ello un cuello de botella. Para identificar un cuello de botella hay que precisar qué resultado se examina y bajo qué condiciones.
 
