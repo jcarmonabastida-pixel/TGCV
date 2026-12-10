@@ -173,3 +173,7 @@ Revisión R01–R05 concluida: NO APTO para aceptación del candidato actual, AP
 
 ### B.2.7 — autorización de Dirección (2026-12-10)
 Dirección autoriza CF01–CF04, 60 minutos, tres ciclos, npm ci si necesario, encargo Codex Cloud y persistencia/verificación documental. Ficha normativa [B.2.7](https://github.com/jcarmonabastida-pixel/TGCV/blob/55c777d32973902095025bd3dde7e0066c670b3b/06_WEB/development/PT0-TRANS-04B-B.2.7.md), relectura exacta PASS. Siguiente: ejecutar encargo Cloud; ejecución aún no acreditada. Transferencia Exchange requiere autorización específica; sin commit/push candidato, Actions, main, B.3/F1.
+
+
+### B.2.7 — resultado Cloud BLOCKED (2026-12-10)
+Resultado reportado por Codex Cloud, pendiente de verificación independiente: Bubblewrap falla uid_map por filesystem solo lectura e interfaces AppArmor ausentes; parada j02-platform. CF01–CF04 pendientes, sin candidato B.2.7. Reconstrucción B.2.6 exacta, 15/15 hashes manifiesto, 10/10 archivos, 40 Python regresión, 11 LINUX-002, validate y 8 Vitest PASS reportados; manifiestos dependencias intactos. Expediente preservado /workspace/work/PT0-TRANS-04B-B.2.7-BLOCKED.tar.gz, 124130 bytes, SHA256 cec3584d7f86671f7fe45763690f175f524267ab3726f31dee536c87b36be646. Sin transferencia, commits/push candidato ni Actions según informe. Siguiente: autorización específica de transferencia Exchange, recepción independiente y revisión de dependencia entre implementación CF01–CF04 y acreditación hospedada; no repetir ejecución idéntica. B.2 abierto, B.3/F1 no autorizadas.
