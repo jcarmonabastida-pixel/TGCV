@@ -5,9 +5,9 @@ title: "accessible transformation"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Canonical definition of accessible transformation."
@@ -23,5 +23,3 @@ license: null
 A candidate transformation that, under a specified system state and specified contextual conditions, constraints, resources and operating conditions, satisfies an explicit accessibility criterion and is available for realisation. Accessibility is assessed independently of subsequent selection, planning, attempt, execution and outcomes.
 
 **Key distinction:** Accessibility does not imply selection or realisation. Insufficient evidence leaves the state of knowledge undetermined; it does not justify automatically classifying the transformation as inaccessible.
-
-**Key distinction:** Accessibility does not imply selection or realisation; insufficient evidence produces an undetermined state of knowledge, not an automatic assignment of inaccessibility.
