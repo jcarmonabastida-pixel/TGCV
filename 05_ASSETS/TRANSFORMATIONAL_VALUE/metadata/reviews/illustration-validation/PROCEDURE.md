@@ -19,6 +19,18 @@ flowchart TD
  H --> I[Custodia de evidencias y cierre documentado]
 ```
 
+## Identidad del checkout Cloud
+
+Iniciar una tarea nueva seleccionando la rama de origen autorizada. El nombre local gestionado (por ejemplo, work) no es un criterio de rechazo por sí solo. Verificar identidad del repositorio, rama de origen seleccionada, igualdad exacta de HEAD con el SHA remoto autorizado y limpieza del índice y árbol de trabajo. Registrar ambos SHA. Si no se acredita la identidad, detenerse sin cambiar ramas, refspecs ni crear worktrees. El checkout anterior bloqueado queda intacto.
+
+```mermaid
+flowchart TD
+ A[Nueva tarea: seleccionar rama de origen] --> B[Verificar repositorio, SHA remoto y HEAD]
+ B --> C{Identidad exacta y árbol limpio?}
+ C -->|Sí| D[Validar originales]
+ C -->|No| E[BLOCKED: conservar checkout]
+```
+
 ## Validación técnica
 
 Ejecutar desde la raíz del repositorio:
