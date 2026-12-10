@@ -683,3 +683,6 @@ Dirección aprueba ambas excepciones exclusivamente para el árbol `1028bf252dd8
 ### RECOVERY-01 — aplicación acotada de E01-R2/E02-R2 (2026-12-10)
 
 Excepciones aplicadas al único fast-forward técnico `fc7e9a939fb3757e4ddf440aa79142f79e9cfd84`, árbol `1028bf252dd89456dfa97ed5a155826dc8078ebb`, workflow H01 idéntico. B12 sigue ERROR. Último despacho `48603795806` PASS J01–J04, dos despachos acumulados y ninguno adicional. Evidencias releídas en TGCV-Evidence. La aceptación y el cierre de B.3 requieren revisión humana.
+
+### RECOVERY-01 · recepción independiente de PASS hospedado (2026-12-10)
+Verificados por consulta directa commit fc7e9a939fb3757e4ddf440aa79142f79e9cfd84 árbol 1028bf252dd89456dfa97ed5a155826dc8078ebb, tres rutas, workflow idéntico, main sin cambios; run 48603795806 completed/success, J01–J04 success y logs con validate/correct/integrate/revalidate PASS. Cuatro artefactos y SHA256 comparados con índice de custodia privada a97c016ecfde5875dd75317d005c3923890ed32b. Dictamen PASS recorrido hospedado; B12 ERROR histórico bajo E01-R2, 3 TypeError auxiliares y pruebas forzadas/negativas hospedadas sin completar; diario REVISIÓN HUMANA, B.3 no cerrado. Ficha independiente commit 59a1b6d022a48f45f48612ad4222f4726b833f6c.
