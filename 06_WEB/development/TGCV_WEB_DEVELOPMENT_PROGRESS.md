@@ -250,3 +250,7 @@ Dirección autoriza un despacho correction, SHA 2406d8eb3d28f84920f1e79804c076cb
 
 ### B.3.1 — FAIL hospedado y custodia parcial (2026-12-10)
 [Run 48560369884](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48560369884), workflow_dispatch, único intento, 13:48:24–13:50:18 UTC, SHA 2406d8eb3d28f84920f1e79804c076cbfb89586c. J01 validate PASS (FAIL sintético esperado en Chromium/Firefox/WebKit); J02 correct FAIL paso «Prepare the LINUX-002 distribution profile» tras dpkg-query -S y exit 1 sin localizar comando concreto; corrector NO EJECUTADO. J03/J04 NOT RUN. B01/B02 PASS limitado transporte/digest J01→J02; B10 PASS parcial vigilancia/parada; CF01 FAIL preparación perfil; demás controles NOT RUN; ninguna corrección o SHA candidato. Artefacto ID 16412892477 (851 B), sha256 eb89045341959c5a258b6d0eb34013972fc1767f9418a6362fada8310a583874; Codex conservó expediente en Cloud, custodia durable aún pendiente. [Ficha y dictamen B.3.1](work-packages/PT0/PT0-TRANS-04B-B.3.1.md), commit 6d7677a125350e37d09953deac7a34ba0ba6c61e. Autorización de una ejecución consumida; no repetir, no lanzar B.3.2. Próximo diagnóstico focalizado sin Actions, autorización independiente antes de activación. B.2/B.3 abiertos y F1 pendiente.
+
+
+### B.3.1-R01 — autorizado (2026-12-10)
+Dirección autoriza un ciclo Cloud de 30 minutos de diagnóstico focalizado J02 y preparación de corrección mínima, ficha dd394d64b920fdb155aa283dd4624f31dc656ae8. Sin commit/push técnico, Actions, main, F1 ni nueva transferencia Exchange. Pendiente ejecución y revisión independiente.
