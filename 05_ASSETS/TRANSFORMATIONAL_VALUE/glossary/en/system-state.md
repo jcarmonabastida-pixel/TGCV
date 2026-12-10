@@ -5,7 +5,7 @@ title: "system state"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-11-30
 updated: 2026-12-10
 authors: []
@@ -20,7 +20,7 @@ license: null
 
 # system state
 
-A description of the system's situation at a particular moment or over a defined interval, constructed from the properties, conditions, relationships and configurations relevant to the analysis.
+A selective description of the system's properties, conditions, relationships and configurations that are relevant at a particular moment or interval for answering an analytical question. It does not represent everything that exists in the system and depends on the chosen purpose, scope and level of detail.
 
 It is a selective, purpose-dependent description, not a complete representation of the system. It must be distinguished from observations used to understand it; an unknown value is not equivalent to zero.
 
