@@ -17,3 +17,6 @@
 
 ## Exclusiones y puerta siguiente
 Publicación no significa activar manualmente ni acreditar Ubuntu: `workflow_dispatch`, J01–J04 y CF01 requieren otra autorización con control SHA exacto, límites de tiempo y vigilancia. El modo del hijo `bwrap//&unpriv_bwrap (enforce)` es hipótesis hospedada pendiente. B12 y tres diagnósticos auxiliares permanecen abiertos; no cerrar B.3.1/B.3/B.2 ni iniciar B.3.2/F1. No TinyFish.
+
+## Autorización expresa de Dirección — 2026-12-10
+Dirección autoriza la ejecución P01 con el alcance y límites definidos: un único commit y push técnico condicionado a todos los controles previos, exclusivamente en web/pt0-feedback-poc. Sin despacho manual de Actions, main, B.3.2 ni F1. Esta autorización sustituye el estado previo NO AUTORIZADO; los demás límites permanecen vigentes.
