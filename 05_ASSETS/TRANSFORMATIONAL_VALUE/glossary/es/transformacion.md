@@ -5,9 +5,9 @@ title: "transformación"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Definición canónica de transformación."
@@ -19,6 +19,8 @@ license: null
 ---
 
 # transformación
+
+Modificación del estado, la configuración o una condición relevante del sistema de interés, descrita mediante la comparación entre una situación inicial y otra resultante. No implica por sí sola intención, deseabilidad, ejecución completa ni creación de valor.
 
 Se refiere a una modificación identificable del sistema, descrita comparando una situación inicial y otra resultante. No es sinónimo de cualquier cambio observado, acción u operación.
 
