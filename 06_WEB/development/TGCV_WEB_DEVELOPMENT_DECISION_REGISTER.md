@@ -595,3 +595,7 @@ La autorización de 003 queda consumida por su ejecución. No constituye autoriz
 
 
 </details>
+
+
+### PT0-TRANS-04B · B.2.6 — autorización (2026-12-10)
+Dirección autoriza expresamente paquete integrado C01–C04 (ARQ01–03, SEG01–04, REG01–03), 60 minutos, tres ciclos técnicos, npm ci con dependencias declaradas, encargo Codex Cloud y persistencia documental. Ficha normativa del encargo [B.2.6](https://github.com/jcarmonabastida-pixel/TGCV/blob/08124a70f3f4c9a4dba2a1b9c06d25cedeaafb21/06_WEB/development/PT0-TRANS-04B-B.2.6.md), relectura exacta PASS. Siguiente: ejecución del encargo en Codex Cloud y revisión independiente; ejecución aún no acreditada. Sin commit/push del candidato, Actions, main, B.3 ni F1. Pendientes hospedados separados; transferencia binaria Exchange no acreditada.
