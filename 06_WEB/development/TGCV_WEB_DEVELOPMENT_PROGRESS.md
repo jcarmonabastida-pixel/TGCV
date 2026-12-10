@@ -325,3 +325,6 @@ Publicado y releído `fc7e9a939fb3757e4ddf440aa79142f79e9cfd84`, árbol autoriza
 
 ### RECOVERY-01 · recepción independiente de PASS hospedado (2026-12-10)
 Verificados por consulta directa commit fc7e9a939fb3757e4ddf440aa79142f79e9cfd84 árbol 1028bf252dd89456dfa97ed5a155826dc8078ebb, tres rutas, workflow idéntico, main sin cambios; run 48603795806 completed/success, J01–J04 success y logs con validate/correct/integrate/revalidate PASS. Cuatro artefactos y SHA256 comparados con índice de custodia privada a97c016ecfde5875dd75317d005c3923890ed32b. Dictamen PASS recorrido hospedado; B12 ERROR histórico bajo E01-R2, 3 TypeError auxiliares y pruebas forzadas/negativas hospedadas sin completar; diario REVISIÓN HUMANA, B.3 no cerrado. Ficha independiente commit 59a1b6d022a48f45f48612ad4222f4726b833f6c.
+
+### B.3 — plan de cierre aprobado y B.3.2 autorizado (2026-12-10)
+Dirección aprueba plan B.3.1 acreditado → B.3.2 initial-pass (un despacho, 30 min, SHA fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, sin cambios técnicos) → B.3.3 revisión residual CF03, B12/S01–S14 y tres errores auxiliares → B.4 aceptación formal. Ficha autorizada 522e06c40df9cf48593eeb46b833a2dbec4fc528. B.3.3 planificación aprobada, ejecución adicional requiere autorización específica. B.3.2 pendiente de ejecución.
