@@ -739,3 +739,7 @@ Finalizada la preparación autorizada por 4e500e48. Se eleva A para revisión y 
 
 ### B.3-CLOSURE-01 · revisión independiente del candidato de preparación (2026-12-10)
 La revisión de documentación y código original confirma estructura del problema B12. Los objetos Git candidatos A 987a8a4306f0416c607a17e77f139eb33f136842 y B 769f2f832d6176794137df451a28755ad6fc09c6 no están publicados ni su diff/TAR transferido; los resultados Cloud son reporte, no verificación independiente del parche. Se requiere recepción acotada del parche A antes de autorizar su publicación. B permanece STOP por observabilidad de cancelación del runner efímero. C pendiente resolución expresa, DIAG-002 separado. Ref ficha 49b27fe12be169d4b4ba57803b970736dcb33991. Sin autorización de push técnico ni Actions, B.3 abierto.
+
+
+### B.3-CLOSURE-01 · Transferencia B12 autorizada (2026-12-10)
+Dirección autoriza una única transferencia delimitada del candidato B12 y evidencias a TGCV-Exchange para revisión independiente, conforme a ficha 3758979ce172128795fafcc4c952aa0ab27ade5c. Sin publicación técnica ni despachos de Actions. Pendiente depósito desde workspace original, verificación de precondiciones y relectura. Puerta B STOP; B.3 abierto.
