@@ -1,7 +1,7 @@
 # TV-CH-02 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
-Version: 0.2
-Status: CONCEPTUAL ORIENTATION OWNER APPROVED — DETAILED DESIGN PROPOSED
+Version: 0.3
+Status: DETAILED DESIGN OWNER APPROVED — PRODUCTION PACKAGE PREPARED
 Date: 2026-12-10
 Baseline: 312b601601305242ff3be7da586dc0a63f756dbb
 
@@ -67,3 +67,6 @@ Use a consistent main/alternative water route, valves, pumping and control. Nati
 | 2.11 | Situación ficticia del ejercicio: datos disponibles y aspectos no verificados. | Fictional exercise situation: available data and unverified aspects. | Ruta alternativa con caudal observado, válvulas confirmadas y presión en recuperación; reparación no verificada. | Alternative route with observed flow, confirmed valve positions and recovering pressure; repair unverified. |
 
 Detailed proposal pending owner approval and asset inventory. No manuscript changes or production.
+
+## Owner approval — 2026-12-10
+Owner explicitly approved detailed design of all eleven pairs, including anchors, captions, alt text and acceptance criteria. Production package: [CODEX_TASK_CH02.md](illustration-validation/CODEX_TASK_CH02.md). Proposed IDs 057–067 remain conditional on collision check in canonical registry and Git tree before production. No manuscript changes or production yet.
