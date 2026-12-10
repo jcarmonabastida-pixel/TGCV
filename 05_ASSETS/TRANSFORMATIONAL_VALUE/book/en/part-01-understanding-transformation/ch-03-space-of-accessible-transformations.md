@@ -5,9 +5,9 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.7
+version: 1.8
 created: 2026-11-26
-updated: 2026-12-04
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Explains how to represent the transformations available for realisation by a system under specified conditions, and why accessibility, realisation, trajectory, outcome and value must remain distinct."
@@ -235,6 +235,8 @@ The accessible transformation space is a representation derived from system stat
 
 Nor should it be confused with a general measure of capability. A system may have many accessible transformations in one domain and be severely constrained in another. Quantity, diversity, importance and distribution are different questions. Interpreting them requires understanding what each transformation means and the context in which it can be realised.
 
+First consider a fictional example with comparable identities: A, B, C and D are initially accessible; subsequently C, D, E and F are accessible. Two identities are added, two removed and two persist. The total number remains unchanged, but the available options change. The following indicators formalise this comparison.
+
 Where transformations can be identified consistently across two points in time, change can be described using several indicators:
 
 \[
@@ -384,6 +386,22 @@ Complete these tasks:
 5. Delimit what can be claimed and what information is missing. Explain why accessibility does not demonstrate selection, execution, a trajectory change or value creation.
 
 The scenario is fictional and is intended only to practise the analytical criterion; it is not a real assessment or an empirical estimate.
+
+### Worked solution
+
+The candidate universe is {A, B, C, D, E}. For this exercise, assume that the listed conditions are sufficient and that all other relevant conditions remain satisfied. A real assessment would need to verify this assumption.
+
+| Transformation | Assessment at t₀ | Assessment at t₁ | Rationale |
+|---|---|---|---|
+| A | Accessible | Accessible | Operational valves and authorisation available |
+| B | Accessible | Inaccessible | A necessary actuator fails |
+| C | Inaccessible | Inaccessible | Physical connection absent |
+| D | Undetermined | Accessible | Initial availability is not established; subsequently confirmed |
+| E | Inaccessible | Inaccessible | Tank remains isolated |
+
+A persists and B is removed. D is established as accessible at the second point, but actual addition cannot be asserted without resolving its initial condition. The sets compatible with initial evidence are {A, B} and {A, B, D}; the subsequent set is {A, D}. In the first case, P=1, G=1, Q=1, R=2 and Dₜ=0; in the second, P=2, G=0, Q=1, R=1 and Dₜ=−1. Initial cardinality is therefore 2 or 3, not necessarily 2.
+
+This example shows why absence of evidence is not inaccessibility and why set comparisons must declare uncertainty. We do not know which alternative was selected, whether it was executed successfully, how supply evolved or what value resulted.
 
 ### Transition to the next chapter
 
