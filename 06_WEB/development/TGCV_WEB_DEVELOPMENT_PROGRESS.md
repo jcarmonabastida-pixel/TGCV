@@ -117,6 +117,10 @@ Dirección confirma configuración administrativa de TGCV-Exchange. Repositorio 
 
 T04.1 PASS según informe Codex Cloud, desafío commit d9f553ec69783551e4ac1d807afc99dd83ad797f, 84 bytes, SHA-256 25385a1e9cf541cf18457f96acc2e351b06696b0c5e0e869940a1e28cbd7b6d2. T04.2 PASS independiente ChatGPT: TGCV-Exchange privado, main=7dcdf1a1fa74bfc1b447d058d825170162fd43ee, response.txt único archivo de commit, recuperado en dicho commit, 103 bytes, SHA-256 e79d81ead1ab5f6484ec0ff95bddb117d79146ae53ad5bf578ad9b9e062006a1, contenido exacto, 0 Actions push. Transferencia bidireccional de texto inocuo acreditada, no binarios voluminosos, automatización ni limpieza; Actions deshabilitado según confirmación administrativa. Siguiente T05 reconciliación documental integrada, T06 comprobación cierre y posterior B.2.6. Sin modificar candidato ni iniciar Actions.
 
+#### PT0-CLOUD-TRANSFER-001 — T05 integración (2026-12-10)
+
+Arquitectura DEC-CLOUD-EXCHANGE-002 integrada en los 14 maestros, incluidos ambos AGENTS, Plan Maestro con Mermaid, Workflow, Initial Prompt, Work Packages, fuentes, evidencias, línea base, aceptación y registro de decisiones. Custody Policy actualizada en f1691655055b07c99a6c941e249e01b68cf99fa3. T06 pendiente: auditoría cruzada, verificación de política y runs, revisión de referencias y estado vigente. B.2.6 no iniciado.
+
 ## 3. Consolidación y mantenimiento
 
 Los catorce documentos son Development Master Plan, Codex Workflow, Codex Initial Prompt, AGENTS.md raíz, web/AGENTS.md, Work Packages, Acceptance Criteria, Technical Baseline, Authorized Source Map, Source Inventory, Local Sources Configuration Guide, Evidence Artifact Register, Development Decision Register y Development Progress. Referencias recientes: [Evidence Artifact Register 6fc67f3](https://github.com/jcarmonabastida-pixel/TGCV/commit/6fc67f3972054af1d1fe07941a1214e2cea2172f), [Decision Register e00a536](https://github.com/jcarmonabastida-pixel/TGCV/commit/e00a5363dc39d5438f393b77a99132c7ee609dc9). La auditoría final debe fijar una referencia común, verificar cobertura histórica y vigencia, anclajes, diagramas, fuentes, permisos, gates y recuperación independiente.
