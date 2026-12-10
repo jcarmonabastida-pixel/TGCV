@@ -2,6 +2,14 @@
 
 Owner approved hybrid model on 2026-12-10. Repository: `jcarmonabastida-pixel/TGCV`. Required source branch: `strategy/transformational-value-learning`. Do not modify `main`, activate workflows, deploy or use TinyFish. GitHub is the source of truth.
 
+## Resultado acreditado de consolidación C01–C09 (2026-12-10)
+
+[Informe independiente](CONSOLIDATION_001_INDEPENDENT_REVIEW.md). TGCV-Exchange entregó el candidato en el commit `df98bc4fc22b3f808ab3d33e7deed622acb60169`, ZIP de 1.501.143 bytes, SHA-256 `d8d6e11b519ffddcc958e3393ab4936feffb9f45b1aa37043d76543e2c4f4186`. Recepción verificada independientemente: 40/40 CRC, 39/39 SHA-256 internos, rutas seguras y 0 runs por push.
+
+El productor informa **25/25 regresiones PASS en Debian 13 y 25/25 en Ubuntu 24.04 aislado**, con pesos 400/500/600 correctos y PNG de figura 6.1 idénticos entre plataformas. Los registros y la guía de instalación se han leído y contrastado con el alcance autorizado, **sin reejecución independiente**. Se considera resuelta localmente la compatibilidad O2 en el entorno aislado documentado, **no acreditada aún en el runner hospedado de GitHub Actions**. La plantilla sigue inactiva y el código no está integrado en TGCV.
+
+Quedan explícitamente separados: (i) la decisión de integrar el candidato en rama editorial sin modificar `main`; (ii) la activación y ejecución hospedada manual —con las exigencias propias del workflow en rama predeterminada—; (iii) el renderizado e inspección de **66 SVG y 33 parejas**; (iv) la custodia permanente autorizada y cierre del control 5. No ejecutar esas fases por inferencia de este PASS local.
+
 ## Fresh task preflight and authorized source preparation
 
 Owner authorization 2026-12-10: when the Cloud interface has no source-branch selector, a fresh clean checkout from main is an admissible starting point, not the editorial source. Preserve all prior blocked tasks. Verify repository identity and clean index/worktree (including untracked files), record initial HEAD and branch, and verify Git integrity. Obtain the exact authorized remote SHA with git ls-remote or a read-only GitHub branch lookup. If HEAD differs, fetch only the authorized ref and verify FETCH_HEAD equals that SHA before switching. Use a new local branch without upstream tracking:
