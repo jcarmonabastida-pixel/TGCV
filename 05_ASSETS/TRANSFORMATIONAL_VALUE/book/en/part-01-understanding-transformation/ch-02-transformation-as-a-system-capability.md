@@ -5,7 +5,7 @@ title: "Transformation as a System Capability"
 language: en
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-11-30
 updated: 2026-12-10
 authors: []
@@ -728,7 +728,7 @@ Do not assume that pressure recovery proves the pipeline was repaired or that th
 
 Possibility is used here in its descriptive sense, not as an independent formal category. Chapter 3 introduces accessible transformation to specify which modifications are within the system's reach in a given context.
 
-This chapter has treated transformation as a capability that must be described in relation to a system, its conditions and its operations. However, identifying what a system can transform does not yet provide a complete account of the set of transformations within its reach in a particular context.
+This chapter has examined system transformations and the capabilities that enable them, considering their conditions, mechanisms, dependencies and operations. However, identifying what a system can transform does not yet provide a complete account of the set of transformations within its reach in a particular context.
 
 Chapter 3 introduces the **space of accessible transformations**. The analysis will move from describing individual transformations and the capabilities that support them to examining how a system's conditions delimit, in each context, the transformations that are effectively within its reach. This transition should not be confused with claiming that accessible transformations will necessarily be executed, adopted or produce value.
 

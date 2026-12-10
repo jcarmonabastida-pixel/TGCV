@@ -5,7 +5,7 @@ title: "La transformación como capacidad del sistema"
 language: es
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-11-30
 updated: 2026-12-10
 authors: []
@@ -728,7 +728,7 @@ No supongas que recuperar la presión demuestra la reparación de la conducción
 
 La posibilidad se utiliza aquí en su sentido descriptivo, no como una categoría formal independiente. El capítulo 3 introducirá la transformación accesible para precisar qué modificaciones están al alcance del sistema en un contexto determinado.
 
-Este capítulo ha tratado la transformación como una capacidad que debe describirse en relación con un sistema, sus condiciones y sus operaciones. Sin embargo, identificar lo que un sistema puede transformar todavía no permite caracterizar de manera completa el conjunto de transformaciones que tiene a su alcance en un contexto determinado.
+Este capítulo ha estudiado las transformaciones de un sistema y las capacidades que le permiten realizarlas, considerando sus condiciones, mecanismos, dependencias y operaciones. Sin embargo, identificar lo que un sistema puede transformar todavía no permite caracterizar de manera completa el conjunto de transformaciones que tiene a su alcance en un contexto determinado.
 
 El capítulo 3 introduce el **espacio de transformaciones accesibles**. El análisis pasará de describir transformaciones individuales y las capacidades que las sustentan a examinar cómo las condiciones de un sistema delimitan, en cada contexto, las transformaciones que están efectivamente a su alcance. Esta transición no debe confundirse con afirmar que las transformaciones accesibles vayan a ejecutarse, adoptarse o producir valor.
 
