@@ -1,5 +1,5 @@
 # PT0-TRANS-04B · B.3-P03 — Integración y publicación controlada
-Estado: PROPUESTA pendiente de autorización expresa. No autoriza despacho Actions.
+Estado: AUTORIZADO por Dirección el 2026-12-10: reconstrucción y verificación material, un commit y push exclusivamente a web/pt0-feedback-poc, activación manual sin despacho, 30 minutos y un ciclo, parada ante discrepancia o riesgo de ejecución automática, persistencia documental de resultados. No autoriza despacho Actions, main ni F1.
 Referencias: P01, P02 (resultado fijado en fc7433e22559b56a2410cd62f526c6b9f6515270), B.2.7-B y ambos AGENTS.
 ## Alcance propuesto
 Codex Cloud, máximo 30 minutos, un ciclo, rama exclusiva web/pt0-feedback-poc. Base remota exacta e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. main debe permanecer b77a2f8e169aa7adc503778dd464888b600fd81b.
