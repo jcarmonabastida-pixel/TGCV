@@ -1,6 +1,6 @@
 # TV-ILLUSTRATION-VALIDATION-001 — Procedimiento de validación de ilustraciones
 
-Estado: procedimiento ordinario simplificado por decisión de Dirección del 2026-12-10. Aplicable a todos los capítulos ES/EN. Primera aplicación pendiente: capítulo 6, TV-DIA-013–045 (66 SVG, 33 parejas). Control 5 abierto.
+Estado: procedimiento ordinario simplificado por decisión de Dirección del 2026-12-10. Aplicable a todos los capítulos ES/EN. Primera aplicación completada en el capítulo 6, TV-DIA-013–045 (66 SVG, 33 parejas). [Cierre del control 5](TV-ILLUSTRATION-CH06-EDITORIAL-001.md).
 
 ## Objetivo y modelo operativo
 
@@ -45,7 +45,7 @@ No repetir acreditaciones multiplataforma ni revisiones exhaustivas de infraestr
 
 Reutilizar el candidato C01–C09 disponible en Codex Cloud, sin convertir su integración técnica previa en requisito para renderizar. El productor informó 25/25 regresiones PASS en Debian 13 y 25/25 en Ubuntu 24.04 aislado, librsvg 2.60.0 y pesos correctos; no se ha reejecutado independientemente ni acreditado runner hospedado. La revisión íntegra del código y su integración siguen pendientes; no afirmar que el script vigente en GitHub incorpora el candidato.
 
-Pendientes: renderizar 66 SVG, generar 33 parejas, inspeccionar todas, corregir, integrar resultados aprobados y cerrar control 5. Esta actualización documental no constituye ejecución ni autorización adicional para activar Actions. La autorización previa de integración técnica controlada conserva sus límites; el encargo histórico no debe utilizarse sin adaptar su alcance al procedimiento vigente.
+La revisión de los 66 SVG y 33 parejas, la aceptación editorial y la comprobación remota de la integración constan en el [dictamen del capítulo 6](TV-ILLUSTRATION-CH06-EDITORIAL-001.md).
 
 ## Referencias y antecedentes
 

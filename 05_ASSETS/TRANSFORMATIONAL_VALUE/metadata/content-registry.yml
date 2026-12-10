@@ -213,6 +213,7 @@ content:
 
     # 2026-12-10: owner authorized C01–C09 consolidated reusable rendering candidate; diagram and scope in illustration-validation/PROCEDURE.md and CODEX_TASK_CH06.md. Exchange operation TV-ILLUSTRATION-CONSOLIDATION-001; integration, full rendering and control 5 pending.
     # 2026-12-10: C01–C09 delivery independent receipt PASS: Exchange df98bc4fc22b3f808ab3d33e7deed622acb60169, ZIP 1501143 bytes SHA-256 d8d6e11b519ffddcc958e3393ab4936feffb9f45b1aa37043d76543e2c4f4186; CRC 40/40, internal SHA-256 39/39; 25 Debian 13 + 25 isolated Ubuntu 24.04 regressions PASS in producer logs, not independently rerun. Technical local candidate favorable; hosted runner, integration, 66 SVG/33 pairs and control 5 remain pending. See illustration-validation/CONSOLIDATION_001_INDEPENDENT_REVIEW.md.
+    # 2026-12-10: TV-ILLUSTRATION-CH06-EDITORIAL-001 aprobado por Dirección, integrado en e687da7f80cfacbe798c132b96e5498a5c64bd96 y verificado mediante recuperación independiente de la rama editorial. Control 5 cerrado para las ilustraciones del capítulo 6. Dictamen y evidencia en reviews/illustration-validation/TV-ILLUSTRATION-CH06-EDITORIAL-001.md.
 
   - content_id: TV-P1-SYN
     content_type: synthesis
