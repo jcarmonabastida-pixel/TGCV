@@ -294,3 +294,6 @@ Commit técnico 1c05cc9ac2b652119d93e65b57804535aa20d22e, padre 2406d8eb3d28f849
 
 ## B.3.1-R02-H01 — autorización expresa (2026-12-10)
 Dirección autoriza un único despacho correction sobre 1c05cc9ac2b652119d93e65b57804535aa20d22e, según ficha H01, Ubuntu 24.04, máximo integral 30 minutos, vigilancia y capacidad de cancelación obligatorias, sin reintentos, cambios técnicos, main, B.3.2 ni F1. Sustituye estado previo propuesto de H01. Pendiente ejecución y revisión independiente.
+
+### H01 — FAIL observado en J02 (2026-12-10)
+Run 48592418709 J01 success, J02 failure j02-external-observation, J03/J04 skipped. AppArmor profile provenance/load global PASS; confinement efectivo y seccomp/D03–D08 NOT ACCREDITED. Revisión independiente del código revela supresión de stderr del observador por require del supervisor, sin causa material determinada. Evidencia del ZIP original J01 y logs J01/J02 custodiados en TGCV-Evidence commit 30531e3812b65494a2bf21c51c7dfad98f926051; TAR temporal Codex no recuperado. Ficha H01 resultado 89d01577196d302e925027b20d7613f937f8bd57. No más lanzamientos integrales sin captura causal y comprobaciones previas específicas; B.3 abierto.
