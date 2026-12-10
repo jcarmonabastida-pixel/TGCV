@@ -34,3 +34,9 @@ Owner approval: “Sí”, in response to the proposed twelve bilingual illustra
 | 3.12 | 3.10 | Application exercise scenario |
 
 Eleven new IDs require collision checks against registry and tree. SVG ES/EN, captions, alt text, common visual conventions, fictitious examples explicitly identified. Scientific evidence audit, production, inspection and integration remain pending. Approval is of conceptual design, not final chapter closure.
+
+## Scientific evidence traceability — 2026-12-10
+
+Editorial baseline 7142a12502209d5d92067e9fc388aca71f95c0f3. Core and matrix v1.47 checked for architectural consistency. RUST-DYN-2 counts 516061, 438203, 159921, 278282, 266201 match closure; TR-131 36 records, zero invalid and descriptor mismatches match analysis; C10C002 beta -0.031421 and non-detection interpretation match closure; MT5 independent predicate identification limitation matches result; C09 bounded empirical causal trajectory support matches consolidation. These are targeted checks, not independent experimental reruns or exhaustive audit.
+
+C10 primary sources absent from editorial tree but recovered from main at b77a2f8e169aa7adc503778dd464888b600fd81b: 00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md; C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md; TGCV_C10_S_DIRECT_ZT_PRESERVATION_RECORD_001.md (same directory). 1800 primary assignments, nine cells, +17.6013 pp [14.0434,21.1591], three positive, two negative, four uncertain match chapter and TV-LR-003. Accepted bounded synthetic causal support, not empirical or predictive validation. Preservation PASS. Cross-branch provenance must be explicit; no merge or change to main. Remaining detailed bilingual and reference-link checks pending. No scientific claim change authorized or required by these targeted checks.
