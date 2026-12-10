@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="473" viewBox="0 0 960 473" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">One reality, different models</title>
+<desc id="desc">Three models of the same network select different aspects. The hydraulic model represents flows and pressures, the energy model represents consumption and the organisational model represents responsibilities and authorisations. Each model states its omissions.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="473" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">One reality, different models</text>
+<rect x="290" y="85" width="380" height="55" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="118.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">One water supply network</text>
+<path d="M480 140 V165 M180 165 H780" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<path d="M180 165 V191" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="36" y="191" width="288" height="229" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="180" y="226" text-anchor="middle" font-size="21" font-weight="600" fill="#176B78">Hydraulic</text>
+<text x="180" y="260" text-anchor="middle" font-size="15" font-weight="500" fill="#242B31">What pressure reaches each area?</text>
+<text x="180" y="306" text-anchor="middle" font-size="15" font-weight="600" fill="#176B78">Includes</text>
+<text x="180" y="331" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Flows, pressures and pipes</text>
+<text x="180" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#9C542F">Omits</text>
+<text x="180" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Costs and staff shifts</text>
+<path d="M480 165 V191" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="336" y="191" width="288" height="229" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480" y="226" text-anchor="middle" font-size="21" font-weight="600" fill="#176B78">Energy</text>
+<text x="480" y="260" text-anchor="middle" font-size="15" font-weight="500" fill="#242B31">How much energy does pumping use?</text>
+<text x="480" y="306" text-anchor="middle" font-size="15" font-weight="600" fill="#176B78">Includes</text>
+<text x="480" y="331" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Power, operating hours and use</text>
+<text x="480" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#9C542F">Omits</text>
+<text x="480" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Pressure at individual points of use</text>
+<path d="M780 165 V191" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="636" y="191" width="288" height="229" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="780" y="226" text-anchor="middle" font-size="21" font-weight="600" fill="#176B78">Organisational</text>
+<text x="780" y="260" text-anchor="middle" font-size="15" font-weight="500" fill="#242B31">Who authorises a repair?</text>
+<text x="780" y="306" text-anchor="middle" font-size="15" font-weight="600" fill="#176B78">Includes</text>
+<text x="780" y="331" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Roles, permissions and coordination</text>
+<text x="780" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#9C542F">Omits</text>
+<text x="780" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">Flows and electricity use</text>
+<text x="480" y="449" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Each model selects what matters for its question.</text>
+</g>
+</svg>

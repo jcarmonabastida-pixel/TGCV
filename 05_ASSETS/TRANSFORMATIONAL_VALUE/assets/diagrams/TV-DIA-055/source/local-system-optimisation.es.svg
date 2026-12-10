@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Optimización local y rendimiento global</title>
+<desc id="desc">Aumentar el bombeo puede mejorar el suministro si la red admite más caudal, pero puede afectar a presión, energía y costes. Se comprueban los requisitos y después se comparan objetivos y preferencias a distintos plazos.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="504" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Optimización local y rendimiento global</text>
+<rect x="205" y="83" width="550" height="60" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="118.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Intervención local · aumentar el bombeo</text>
+<text x="480" y="183" text-anchor="middle" font-size="20" font-weight="600" fill="#176B78">Posibles efectos en la red</text>
+<rect x="40" y="210" width="280" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="180" y="246" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Suministro</text>
+<text x="180" y="276" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Puede mejorar si la red</text>
+<text x="180" y="297" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">admite mayor caudal</text>
+<rect x="340" y="210" width="280" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480" y="246" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Presión</text>
+<text x="480" y="276" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Puede superar límites</text>
+<text x="480" y="297" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">en algunos tramos</text>
+<rect x="640" y="210" width="280" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="780" y="246" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Energía y costes</text>
+<text x="780" y="276" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Pueden aumentar según</text>
+<text x="780" y="297" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">el régimen de operación</text>
+<text x="95" y="359" text-anchor="start" font-size="17" font-weight="600" fill="#176B78">Requisito</text>
+<text x="277" y="359" text-anchor="start" font-size="17" font-weight="400" fill="#242B31">Cumplir los límites de presión aplicables</text>
+<text x="95" y="400" text-anchor="start" font-size="17" font-weight="600" fill="#176B78">Objetivo</text>
+<text x="277" y="400" text-anchor="start" font-size="17" font-weight="400" fill="#242B31">Mejorar la continuidad del suministro</text>
+<text x="95" y="441" text-anchor="start" font-size="17" font-weight="600" fill="#176B78">Preferencia</text>
+<text x="277" y="441" text-anchor="start" font-size="17" font-weight="400" fill="#242B31">Priorizar el menor coste entre opciones admisibles</text>
+<text x="480" y="480" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Evaluar según la demanda, la capacidad de la red y los efectos a distintos plazos.</text>
+</g>
+</svg>

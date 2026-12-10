@@ -1,7 +1,7 @@
 # TV-CH-01 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
-Version: 0.3
-Status: CONCEPTUAL DESIGN APPROVED — CANDIDATE INDEPENDENTLY REVIEWED, INTEGRATION PENDING
+Version: 0.4
+Status: CANDIDATE INTEGRATED — FINAL EDITORIAL APPROVAL PENDING
 Date: 2026-12-10
 Baseline: 89f0aacac0949db477ddce0b1e05649eda715735
 
@@ -50,3 +50,7 @@ Registry at 532d78488b829e8f8466f2c11afcdd96455c84db contains TV-DIA-001–045. 
 ## Candidate independent reception — 2026-12-10
 
 Exact Exchange commit `508aff92330d7e42545ebe7855dd4057b4a880f2` and ZIP SHA-256 `1e69e7167fc87f7b2c2ca9ca98c0a29fec5ff315dce6edd35c5ad25388d33111`. All 11 ES/EN pairs inspected independently. Retain both 1.7 and 1.11 for distinct didactic purposes. Original TV-DIA-002 already linked from CH01 manuscript but associated with CH03 in registry: retain asset and reconcile association at CH03 stage, with TV-DIA-050 as proposed CH01 embedded replacement. See `illustration-validation/TV-ILLUSTRATION-CH01-PRODUCTION-001_INDEPENDENT_REVIEW.md`. This is candidate acceptance for controlled integration, not final owner approval or publication.
+
+## Controlled integration — 2026-12-10
+
+Figures 1.1–1.11 are embedded in the ES and EN drafts at the approved anchors. Figures 1.7 and 1.11 are retained. Figure 1.5 (TV-DIA-050) develops TV-DIA-002 and takes the place of its former supporting link in CH01. TV-DIA-002 remains in the asset collection and its canonical association is pending reconciliation during CH03 review. The [integration record](illustration-validation/TV-ILLUSTRATION-CH01-PRODUCTION-001_INDEPENDENT_REVIEW.md#controlled-integration--2026-12-10) documents provenance and validation. Block 3B CH01 remains open for final editorial approval.

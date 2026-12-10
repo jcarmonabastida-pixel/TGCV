@@ -52,6 +52,18 @@ content:
       - TV-TERM-014
       - TV-TERM-015
       - TV-TERM-016
+    assets:
+      - TV-DIA-046
+      - TV-DIA-047
+      - TV-DIA-048
+      - TV-DIA-049
+      - TV-DIA-050
+      - TV-DIA-051
+      - TV-DIA-052
+      - TV-DIA-053
+      - TV-DIA-054
+      - TV-DIA-055
+      - TV-DIA-056
     references:
       - TV-REF-007
       - TV-REF-008
@@ -1182,6 +1194,140 @@ content:
     status: draft
     related:
       - TV-CH-06
+
+  - content_id: TV-DIA-046
+    content_type: diagram
+    title:
+      es: "Componentes aislados y sistema organizado"
+      en: "Isolated components and organised system"
+    sources:
+      es: assets/diagrams/TV-DIA-046/source/components-organised-system.es.svg
+      en: assets/diagrams/TV-DIA-046/source/components-organised-system.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-047
+    content_type: diagram
+    title:
+      es: "Propósito, frontera, entorno y contexto"
+      en: "Purpose, boundary, environment and context"
+    sources:
+      es: assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.es.svg
+      en: assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-048
+    content_type: diagram
+    title:
+      es: "Elementos, propiedades, estados y comportamientos"
+      en: "Elements, properties, states and behaviours"
+    sources:
+      es: assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.es.svg
+      en: assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-049
+    content_type: diagram
+    title:
+      es: "Condiciones que hacen posible una capacidad"
+      en: "Conditions enabling a capability"
+    sources:
+      es: assets/diagrams/TV-DIA-049/source/capability-conditions.es.svg
+      en: assets/diagrams/TV-DIA-049/source/capability-conditions.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-050
+    content_type: diagram
+    title:
+      es: "Relaciones, flujos y estructura"
+      en: "Relationships, flows and structure"
+    sources:
+      es: assets/diagrams/TV-DIA-050/source/water-network-relationships.es.svg
+      en: assets/diagrams/TV-DIA-050/source/water-network-relationships.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+      - TV-DIA-002
+    # Derived from TV-DIA-002. Reconcile its canonical CH03 association during CH03 review.
+
+  - content_id: TV-DIA-051
+    content_type: diagram
+    title:
+      es: "Bucle de realimentación"
+      en: "Feedback loop"
+    sources:
+      es: assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.es.svg
+      en: assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-052
+    content_type: diagram
+    title:
+      es: "Sistema abierto"
+      en: "Open system"
+    sources:
+      es: assets/diagrams/TV-DIA-052/source/open-system-exchanges.es.svg
+      en: assets/diagrams/TV-DIA-052/source/open-system-exchanges.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-053
+    content_type: diagram
+    title:
+      es: "Una fotografía y una trayectoria"
+      en: "A snapshot and a trajectory"
+    sources:
+      es: assets/diagrams/TV-DIA-053/source/snapshot-trajectory.es.svg
+      en: assets/diagrams/TV-DIA-053/source/snapshot-trajectory.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-054
+    content_type: diagram
+    title:
+      es: "Una realidad, distintos modelos"
+      en: "One reality, different models"
+    sources:
+      es: assets/diagrams/TV-DIA-054/source/one-system-different-models.es.svg
+      en: assets/diagrams/TV-DIA-054/source/one-system-different-models.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-055
+    content_type: diagram
+    title:
+      es: "Optimización local y rendimiento global"
+      en: "Local optimisation and system-level performance"
+    sources:
+      es: assets/diagrams/TV-DIA-055/source/local-system-optimisation.es.svg
+      en: assets/diagrams/TV-DIA-055/source/local-system-optimisation.en.svg
+    status: draft
+    related:
+      - TV-CH-01
+
+  - content_id: TV-DIA-056
+    content_type: diagram
+    title:
+      es: "Visión integrada del pensamiento sistémico"
+      en: "Integrated systems thinking"
+    sources:
+      es: assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.es.svg
+      en: assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.en.svg
+    status: draft
+    related:
+      - TV-CH-01
 
   - content_id: TV-TERM-028
     content_type: glossary_entry

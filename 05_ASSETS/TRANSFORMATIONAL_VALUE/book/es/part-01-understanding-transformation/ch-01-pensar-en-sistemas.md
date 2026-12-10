@@ -70,6 +70,10 @@ Pensemos en una red de suministro de agua. Podemos identificar la fuente de capt
 
 Un sistema es, por tanto, algo más que una colección de elementos presentes en un mismo lugar. Lo reconocemos como un conjunto organizado porque sus elementos mantienen relaciones o dependencias relevantes y, al interactuar o condicionarse entre sí, contribuyen al comportamiento que queremos comprender.
 
+![El mismo inventario aparece primero sin conexiones y luego como una red. El agua circula del depósito al consumo por la bomba y las tuberías. El sensor mide la red y el control ordena ajustes a la bomba.](../../../assets/diagrams/TV-DIA-046/source/components-organised-system.es.svg)
+
+*Figura 1.1. El inventario y la configuración muestran los mismos componentes. Las conexiones permiten seguir el agua y las señales de control.*
+
 ### Una definición operativa
 
 A efectos de este libro, utilizaremos la siguiente definición:
@@ -222,6 +226,10 @@ No existe una frontera correcta para todas las preguntas. Lo que cabe establecer
 
 La delimitación del sistema de interés y la identificación de sus interfaces también se abordan en INCOSE (2023) y en la guía de ingeniería de sistemas de NASA (2016).
 
+![Dos fronteras para la misma red. La primera incluye infraestructura hidráulica. La segunda incluye también control y mantenimiento. Una sequía y las prioridades de servicio sitúan ambas preguntas.](../../../assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.es.svg)
+
+*Figura 1.2. La pregunta hidráulica y la de continuidad del servicio justifican fronteras distintas para la misma red. La sequía ayuda a interpretar ambas.*
+
 ### Idea clave
 
 La comprensión de un sistema depende de cómo definimos el propósito del análisis, seleccionamos su frontera e interfaces y distinguimos el entorno del contexto. Estas decisiones deben ser explícitas porque condicionan la evidencia y las conclusiones.
@@ -281,6 +289,10 @@ Estas dimensiones se comprenden mejor cuando se consideran conjuntamente. Identi
 Supongamos que aumenta el consumo de agua en una zona. Podemos observar cambios en el caudal y la presión, identificar las bombas y válvulas que están operando y examinar la respuesta del sistema de control. Para explicar lo que sucede necesitamos relacionar las variables observadas con los elementos, las conexiones y las condiciones de operación de la red.
 
 Una misma observación puede admitir distintas explicaciones según la configuración del sistema y la información disponible sobre sus elementos relevantes. Describir un sistema no consiste, por tanto, en reunir valores aislados, sino en organizarlos de modo que permitan interpretar su funcionamiento.
+
+![Una bomba tiene un caudal nominal de 100 m³/h bajo condiciones especificadas. A las 10 h está en marcha y entrega 65 m³/h. Una serie hipotética muestra 50, 65 y 75 m³/h entre las 9 y las 11 h.](../../../assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.es.svg)
+
+*Figura 1.3. El caudal nominal caracteriza la bomba bajo condiciones especificadas. La serie hipotética sitúa el caudal de las 10:00 en una trayectoria.*
 
 ### Información disponible y omisiones deliberadas
 
@@ -376,6 +388,10 @@ Imaginemos una avería en una conducción principal. Detectarla puede requerir s
 
 Para comprender la capacidad operativa del sistema debemos preguntar qué actividades puede realizar, qué actores intervienen, qué capacidades individuales y colectivas requiere, con qué recursos cuenta, qué contribuciones necesita y qué restricciones condicionan su actuación.
 
+![Un equipo competente puede reparar la bomba si dispone de herramientas y repuestos, acceso seguro y autorización. En el caso ilustrado, la autorización está pendiente y la reparación no está disponible en ese momento.](../../../assets/diagrams/TV-DIA-049/source/capability-conditions.es.svg)
+
+*Figura 1.4. El equipo aporta su competencia técnica. En este escenario, el permiso pendiente impide iniciar la reparación.*
+
 ### Cómo incorporar estas dimensiones a una descripción
 
 Al analizar un sistema con participación humana u organizativa, puede resultar útil registrar:
@@ -434,6 +450,10 @@ Estas formas son perspectivas de análisis, no categorías mutuamente excluyente
 
 Para evitar confusiones, conviene indicar qué representa cada conexión en un modelo. Una línea puede significar flujo físico, transferencia de información, dependencia o influencia; si no se explica, el lector puede atribuirle un significado que no se pretendía.
 
+![El agua pasa del depósito al consumo por tratamiento, bombeo y distribución. Los sensores informan al control, que ajusta bomba y válvulas. El bombeo depende de electricidad y el mantenimiento interviene en la bomba y las válvulas.](../../../assets/diagrams/TV-DIA-050/source/water-network-relationships.es.svg)
+
+*Figura 1.5. El suministro de agua depende de la infraestructura hidráulica, las señales de control, la electricidad y el mantenimiento.*
+
 ### La estructura y las interacciones condicionan el comportamiento
 
 La estructura describe la configuración de las relaciones relevantes; las interacciones describen las acciones, intercambios e influencias que se producen a través de ellas. Ambas dimensiones están relacionadas: las interacciones pueden mantener las relaciones existentes o, en determinadas circunstancias, modificarlas. Por tanto, la estructura puede condicionar el comportamiento del sistema y también cambiar como consecuencia de su funcionamiento.
@@ -451,6 +471,10 @@ También puede ocurrir que una modificación local mejore el funcionamiento de u
 Para reconocer un bucle de realimentación hay que poder seguir una cadena cerrada de relaciones causales: el resultado de un proceso influye, directa o indirectamente, en alguna de las condiciones o procesos que contribuyeron a producirlo. La existencia de una conexión de retorno en un dibujo no demuestra por sí sola que exista ese mecanismo. La cadena puede representar una relación causal bien establecida o una hipótesis causal que todavía necesita contrastarse; el modelo debe dejar claro cuál es su estatus.
 
 En una red de agua puede representarse un bucle de control mediante esta secuencia: una variable del sistema —la presión— se mide; la medición se transmite al sistema de control; el control compara la lectura con la consigna y modifica la actuación de una bomba; el cambio de bombeo afecta a la presión; y la presión resultante vuelve a medirse. La cadena se cierra porque el resultado de la actuación informa una decisión posterior. Se trata de un ejemplo de realimentación de control; la clasificación del bucle depende de la lógica de control y de la respuesta del sistema.
+
+![La presión se mide y se compara con una consigna externa. El control ordena un ajuste al bombeo y se vuelve a medir la presión resultante. El bucle es compensador si reduce la desviación.](../../../assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.es.svg)
+
+*Figura 1.6. La presión resultante vuelve a medirse. El bucle es compensador si el ajuste reduce la desviación respecto de la consigna.*
 
 Un bucle es **reforzador** cuando la estructura causal amplifica una tendencia o cambio. Es **compensador** cuando contrarresta una desviación o contribuye a regular una variable. En el ejemplo anterior, el bucle sería compensador si la actuación de control reduce la desviación respecto de la consigna; no basta con que haya medición y ajuste para afirmarlo. Estas denominaciones describen el comportamiento del bucle, no si sus efectos son beneficiosos o perjudiciales. Además, que un bucle sea compensador no garantiza que el sistema alcance un equilibrio estable: pueden intervenir retardos, límites, reglas de control y otras relaciones que provoquen oscilaciones o respuestas no deseadas.
 
@@ -473,8 +497,6 @@ La estructura de un sistema es la configuración de las relaciones relevantes en
 ### Pregunta de reflexión
 
 Elige un sistema que conozcas y dibuja sus principales elementos y conexiones. Distingue los flujos físicos de los intercambios de información y de las dependencias. Si representas una relación causal, ¿qué mecanismo la justifica y qué evidencia necesitarías para sostenerla? ¿Qué conexiones importantes no aparecen en tu representación?
-
-**Diagrama de apoyo:** [TV-DIA-002 — Relaciones y estructura de una red de suministro de agua](../../../assets/diagrams/TV-DIA-002/README.md)
 
 
 ## 1.6. Sistemas abiertos, entornos cambiantes y tiempo
@@ -507,6 +529,10 @@ La siguiente tabla muestra esa distinción. No pretende ser una clasificación u
 Esta distinción evita confundir la dirección del intercambio con la naturaleza de lo que se intercambia. En algunos sistemas también pueden ser relevantes los flujos financieros, normativos, biológicos o sociales. Su inclusión debe justificarse por la pregunta de análisis.
 
 Tampoco debemos confundir la recepción de una entrada con la disponibilidad efectiva de las condiciones necesarias para utilizarla. Una instalación puede recibir suministro eléctrico y, sin embargo, no estar en condiciones de operar porque no hay personal disponible, el sistema de control está averiado o existe una restricción operativa que impide utilizarlo. La recepción de una entrada, por tanto, no equivale a disponer de las condiciones para utilizarla. Conviene distinguir entre recibirla, tenerla efectivamente disponible, integrarla en el funcionamiento del sistema y utilizarla para realizar una función o alcanzar un resultado. La existencia de un intercambio no demuestra por sí sola que el sistema pueda completar esa secuencia.
+
+![Entran agua bruta, electricidad y avisos de demanda, mientras salen agua suministrada y avisos de servicio. Una ola de calor puede elevar la demanda y modificar las condiciones de operación.](../../../assets/diagrams/TV-DIA-052/source/open-system-exchanges.es.svg)
+
+*Figura 1.7. La frontera seleccionada permite identificar entradas, salidas y condiciones externas que pueden modificar la operación.*
 
 ### El entorno puede cambiar
 
@@ -557,6 +583,10 @@ Una descripción puntual de la red de agua puede mostrar qué depósitos, bombas
 
 La perspectiva temporal también obliga a declarar cuándo se recogieron los datos, qué periodo cubren y a qué horizonte se refieren las conclusiones. Una trayectoria observada o reconstruida describe los cambios producidos durante el periodo que abarca la evidencia, pero no predice por sí sola lo que ocurrirá después. Sin esa información, podemos atribuir a la estructura del sistema lo que en realidad se debe a una condición temporal o a una perturbación externa.
 
+![A las 10 h, el nivel del depósito es de 3 m. La serie hipotética muestra un descenso de 4 m a 3 m entre las 8 y las 10 h, seguido de una recuperación hasta 3,5 m a las 12 h.](../../../assets/diagrams/TV-DIA-053/source/snapshot-trajectory.es.svg)
+
+*Figura 1.8. La lectura de las 10:00 fija una referencia. La trayectoria hipotética muestra lo que sucede antes y después.*
+
 ### Idea clave
 
 Para comprender cómo se relaciona un sistema con su entorno debemos identificar los intercambios que cruzan la frontera elegida y distinguir su dirección de su naturaleza. También debemos considerar las condiciones cambiantes, la cobertura temporal de la evidencia y la diferencia entre responder a un cambio, adaptarse y transformarse.
@@ -595,6 +625,10 @@ No existe un único modelo que resulte igualmente útil para todas las preguntas
 | ¿Cómo se mantiene la continuidad del servicio? | Modelo socio-técnico del servicio | Equipos, personal, procedimientos, repuestos y coordinación | Detalles de componentes que no condicionen la continuidad |
 
 Las representaciones de la tabla no son intercambiables. Cada una hace visibles determinados aspectos y facilita un tipo de razonamiento. Una puede complementar a otra cuando la pregunta exige conectar dimensiones distintas.
+
+![Tres modelos de la misma red seleccionan aspectos distintos. El hidráulico representa caudales y presiones, el energético representa consumos y el organizativo representa responsabilidades y autorizaciones. Cada modelo indica sus omisiones.](../../../assets/diagrams/TV-DIA-054/source/one-system-different-models.es.svg)
+
+*Figura 1.9. Los modelos hidráulico, energético y organizativo seleccionan aspectos distintos de la misma red según la pregunta.*
 
 ### Supuestos: lo que damos por válido para poder analizar
 
@@ -772,6 +806,10 @@ Un razonamiento a escala de sistema sitúa el detalle técnico dentro de una con
 
 Estas preguntas no constituyen un método exhaustivo ni garantizan que se identifiquen todos los efectos. Ayudan a organizar el análisis alrededor de las consecuencias relevantes para la decisión.
 
+![Aumentar el bombeo puede mejorar el suministro si la red admite más caudal, pero puede afectar a presión, energía y costes. Se comprueban los requisitos y después se comparan objetivos y preferencias a distintos plazos.](../../../assets/diagrams/TV-DIA-055/source/local-system-optimisation.es.svg)
+
+*Figura 1.10. El efecto de aumentar el bombeo se evalúa mediante requisitos de presión, objetivos de suministro y preferencias de coste en distintos plazos.*
+
 ### El valor de una mejora depende de dónde y cómo se manifiesta
 
 Una mejora técnica adquiere sentido cuando se relaciona con los resultados que el sistema debe producir. Reducir el consumo de una bomba puede ser positivo, pero su relevancia depende de si se mantiene el servicio requerido, de cómo afecta a otros equipos y de qué costes o riesgos introduce.
@@ -813,6 +851,10 @@ La tabla reúne las dimensiones que conviene considerar conjuntamente al describ
 | Tiempo y cambio | ¿Qué varía, cómo responde el sistema y en qué horizonte? | Estados, trayectorias, perturbaciones, respuestas y tendencias | Permite interpretar comportamientos y evaluar efectos de intervenciones a lo largo del tiempo |
 | Modelo y evidencia | ¿Qué representa la descripción, en qué se basa y qué deja fuera? | Adecuación al propósito, datos, estimaciones, supuestos, omisiones e incertidumbre | Hace explícitos los límites con los que deben interpretarse las demás dimensiones |
 | Rendimiento del conjunto | ¿Cómo afectan las decisiones a los resultados del sistema y a sus partes conectadas? | Requisitos, objetivos, preferencias, restricciones, cuellos de botella, compromisos y efectos indirectos | Integra capacidades, interdependencias, criterios de evaluación y horizontes temporales; distingue condiciones obligatorias de criterios de comparación |
+
+![Siete dimensiones se conectan con una pregunta común sobre la continuidad del suministro durante una sequía. La figura vincula prioridades, depósitos y bombeo, coordinación de válvulas, disponibilidad en la fuente, reservas, datos y previsiones, y resultados de servicio.](../../../assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.es.svg)
+
+*Figura 1.11. Un caso de sequía muestra cómo aplicar conjuntamente las siete dimensiones al análisis de la continuidad del suministro.*
 
 
 ### Preguntas de reflexión

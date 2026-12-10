@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="471" viewBox="0 0 960 471" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">A snapshot and a trajectory</title>
+<desc id="desc">At 10:00 the reservoir level is 3 m. The hypothetical series falls from 4 m to 3 m between 08:00 and 10:00, then recovers to 3.5 m at 12:00.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="471" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">A snapshot and a trajectory</text>
+<rect x="44" y="131" width="272" height="236" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="180" y="171" text-anchor="middle" font-size="20" font-weight="600" fill="#176B78">Snapshot · 10:00</text>
+<rect x="128" y="197" width="104" height="93" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<path d="M139 233 H221 V279 H139 Z" fill="#BDDDE0"/>
+<text x="180" y="263" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">3 m</text>
+<text x="180" y="328" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Reservoir level</text>
+<text x="648" y="115" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">Level over time</text>
+<path d="M402 358.0 h491" stroke="#CCD9DC"/>
+<text x="389" y="363.0" text-anchor="end" font-size="15" font-weight="400" fill="#52616B">2</text>
+<path d="M402 293.0 h491" stroke="#CCD9DC"/>
+<text x="389" y="298.0" text-anchor="end" font-size="15" font-weight="400" fill="#52616B">3</text>
+<path d="M402 228.0 h491" stroke="#CCD9DC"/>
+<text x="389" y="233.0" text-anchor="end" font-size="15" font-weight="400" fill="#52616B">4</text>
+<path d="M402 163.0 h491" stroke="#CCD9DC"/>
+<text x="389" y="168.0" text-anchor="end" font-size="15" font-weight="400" fill="#52616B">5</text>
+<text x="392" y="145" text-anchor="start" font-size="16" font-weight="600" fill="#242B31">m</text>
+<path d="M402 163 V358 H893" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<path d="M647.5 163 V358" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5"/>
+<path d="M402.0 228.0 L524.75 260.5 L647.5 293.0 L770.25 276.75 L893.0 260.5" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="402.0" cy="228.0" r="4" fill="#176B78" stroke="white" stroke-width="1.5"/>
+<text x="402.0" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">08:00</text>
+<circle cx="524.75" cy="260.5" r="4" fill="#176B78" stroke="white" stroke-width="1.5"/>
+<text x="524.75" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">09:00</text>
+<circle cx="647.5" cy="293.0" r="7" fill="#9C542F" stroke="white" stroke-width="1.5"/>
+<text x="647.5" y="382" text-anchor="middle" font-size="15" font-weight="600" fill="#242B31">10:00</text>
+<circle cx="770.25" cy="276.75" r="4" fill="#176B78" stroke="white" stroke-width="1.5"/>
+<text x="770.25" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">11:00</text>
+<circle cx="893.0" cy="260.5" r="4" fill="#176B78" stroke="white" stroke-width="1.5"/>
+<text x="893.0" y="382" text-anchor="middle" font-size="15" font-weight="400" fill="#242B31">12:00</text>
+<text x="647.5" y="411" text-anchor="middle" font-size="16" font-weight="500" fill="#242B31">Time</text>
+<text x="480" y="447" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Hypothetical series · level measured from the reservoir floor.</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Purpose, boundary, environment and context</title>
+<desc id="desc">Two boundaries for the same network. The first includes hydraulic infrastructure. The second also includes control and maintenance. A drought and service priorities provide context for both questions.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="486" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Purpose, boundary, environment and context</text>
+<text x="250" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">How does water move?</text>
+<rect x="40" y="132" width="420" height="129" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="250" y="167" text-anchor="middle" font-size="17" font-weight="600" fill="#176B78">Inside the boundary</text>
+<text x="250" y="208" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Reservoir, pumps, pipes and valves</text>
+<text x="250" y="303" text-anchor="middle" font-size="17" font-weight="600" fill="#176B78">Environment</text>
+<text x="250" y="335" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Control, maintenance, demand and power</text>
+<text x="710" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#242B31">How can supply be maintained?</text>
+<rect x="500" y="132" width="420" height="129" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="710" y="167" text-anchor="middle" font-size="17" font-weight="600" fill="#176B78">Inside the boundary</text>
+<text x="710" y="208" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Hydraulic infrastructure</text>
+<text x="710" y="230" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Control and maintenance</text>
+<text x="710" y="303" text-anchor="middle" font-size="17" font-weight="600" fill="#176B78">Environment</text>
+<text x="710" y="335" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Demand and electricity supply</text>
+<text x="480" y="403" text-anchor="middle" font-size="20" font-weight="600" fill="#9C542F">Context for interpretation</text>
+<text x="480" y="436" text-anchor="middle" font-size="17" font-weight="400" fill="#242B31">Prolonged drought · service continuity priorities</text>
+<text x="480" y="462" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Two analytical boundaries for the same network.</text>
+</g>
+</svg>

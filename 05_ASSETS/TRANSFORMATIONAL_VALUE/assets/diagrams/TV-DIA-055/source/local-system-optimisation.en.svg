@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Local optimisation and system-level performance</title>
+<desc id="desc">Increasing pumping may improve supply if the network can carry more flow, but it may affect pressure, energy use and costs. Requirements are checked before comparing objectives and preferences across time horizons.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="504" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Local optimisation and system-level performance</text>
+<rect x="205" y="83" width="550" height="60" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="118.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Local intervention · increase pumping</text>
+<text x="480" y="183" text-anchor="middle" font-size="20" font-weight="600" fill="#176B78">Possible effects across the network</text>
+<rect x="40" y="210" width="280" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="180" y="246" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Supply</text>
+<text x="180" y="276" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">May improve if the network</text>
+<text x="180" y="297" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">can carry more flow</text>
+<rect x="340" y="210" width="280" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480" y="246" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Pressure</text>
+<text x="480" y="276" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">May exceed limits</text>
+<text x="480" y="297" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">in parts of the network</text>
+<rect x="640" y="210" width="280" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="780" y="246" text-anchor="middle" font-size="19" font-weight="600" fill="#242B31">Energy and costs</text>
+<text x="780" y="276" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">May rise depending</text>
+<text x="780" y="297" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">on how the network operates</text>
+<text x="95" y="359" text-anchor="start" font-size="17" font-weight="600" fill="#176B78">Requirement</text>
+<text x="277" y="359" text-anchor="start" font-size="17" font-weight="400" fill="#242B31">Meet applicable pressure limits</text>
+<text x="95" y="400" text-anchor="start" font-size="17" font-weight="600" fill="#176B78">Objective</text>
+<text x="277" y="400" text-anchor="start" font-size="17" font-weight="400" fill="#242B31">Improve continuity of supply</text>
+<text x="95" y="441" text-anchor="start" font-size="17" font-weight="600" fill="#176B78">Preference</text>
+<text x="277" y="441" text-anchor="start" font-size="17" font-weight="400" fill="#242B31">Favour lower cost among admissible options</text>
+<text x="480" y="480" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Evaluate against demand, network capacity and effects over time.</text>
+</g>
+</svg>

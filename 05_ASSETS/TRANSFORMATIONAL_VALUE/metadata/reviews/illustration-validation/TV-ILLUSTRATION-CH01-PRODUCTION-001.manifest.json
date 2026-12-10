@@ -1,0 +1,576 @@
+{
+  "git_base": "cf70ed244f258335ce54783848d324e725e3e952",
+  "renderer": "rsvg-convert version 2.60.0",
+  "fonts": {
+    "400": {
+      "file": "IBMPlexSans-Regular.ttf",
+      "sha256": "b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6"
+    },
+    "500": {
+      "file": "IBMPlexSans-Medium.ttf",
+      "sha256": "a494d5a69fa094f7071a9ffbc98e86c85337d1a29f3fc1ff7c2e1c46161ddf27"
+    },
+    "600": {
+      "file": "IBMPlexSans-SemiBold.ttf",
+      "sha256": "c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d"
+    }
+  },
+  "width_px": 1440,
+  "figures": [
+    {
+      "figure": "1.1",
+      "id": "TV-DIA-046",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-046/source/components-organised-system.es.svg",
+          "title": "Componentes aislados y sistema organizado",
+          "alt": "El mismo inventario aparece primero sin conexiones y luego como una red. El agua circula del depósito al consumo por la bomba y las tuberías. El sensor mide la red y el control ordena ajustes a la bomba.",
+          "source_sha256": "2e4d8e4b6ca20413680a7ac075403dd31a7eb43d572f33f2411dc41bc3db6a78",
+          "svg_dimensions": [
+            960,
+            514
+          ],
+          "png": "png/components-organised-system.es.png",
+          "png_sha256": "0267a9557e12158197003cb80f27a24990b7147e0380526ee50b603a55154345",
+          "png_dimensions": [
+            1440,
+            771
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-046/source/components-organised-system.en.svg",
+          "title": "Isolated components and organised system",
+          "alt": "The same inventory appears first without connections and then as a network. Water flows from the reservoir to users through the pump and pipes. The sensor measures the network and the controller sends commands to the pump.",
+          "source_sha256": "46bf433b96eb7249674acdd65f2fc6f2bdbf8a8daebe6bb00443155c19fc5807",
+          "svg_dimensions": [
+            960,
+            514
+          ],
+          "png": "png/components-organised-system.en.png",
+          "png_sha256": "986565f540480932f0141cbd86c639f843710bb73867bf331426adaaea0d892c",
+          "png_dimensions": [
+            1440,
+            771
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-046.png",
+        "sha256": "a17e95cbf8e5f0e3c5e3f56b5bd966debc2b19f43c95401c0e0d9c42a74c4367",
+        "dimensions": [
+          2952,
+          867
+        ]
+      }
+    },
+    {
+      "figure": "1.2",
+      "id": "TV-DIA-047",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.es.svg",
+          "title": "Propósito, frontera, entorno y contexto",
+          "alt": "Dos fronteras para la misma red. La primera incluye infraestructura hidráulica. La segunda incluye también control y mantenimiento. Una sequía y las prioridades de servicio sitúan ambas preguntas.",
+          "source_sha256": "0a53e8f39d5fa6922d93d5d9e80d68536bcfb207734b2ff61de4aa675a02c2a4",
+          "svg_dimensions": [
+            960,
+            486
+          ],
+          "png": "png/purpose-boundary-environment-context.es.png",
+          "png_sha256": "5878d6f3ce2273d939b9b569162687a682dc893e082917fda41e95d48edf1a5c",
+          "png_dimensions": [
+            1440,
+            729
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.en.svg",
+          "title": "Purpose, boundary, environment and context",
+          "alt": "Two boundaries for the same network. The first includes hydraulic infrastructure. The second also includes control and maintenance. A drought and service priorities provide context for both questions.",
+          "source_sha256": "6d1337ca1295fc15d535bef914b8401c5cdfbaae9a7da8ba795c1c283de3f6db",
+          "svg_dimensions": [
+            960,
+            486
+          ],
+          "png": "png/purpose-boundary-environment-context.en.png",
+          "png_sha256": "3adf4202abece849022a638c491d8691ac6bf250a4977f36168c246a217d0d8b",
+          "png_dimensions": [
+            1440,
+            729
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-047.png",
+        "sha256": "071cb353ee6c369b78fdd2aa05cc732daac9f3678214070545f4e584b3faa04d",
+        "dimensions": [
+          2952,
+          825
+        ]
+      }
+    },
+    {
+      "figure": "1.3",
+      "id": "TV-DIA-048",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.es.svg",
+          "title": "Elementos, propiedades, estados y comportamientos",
+          "alt": "Una bomba tiene un caudal nominal de 100 m³/h bajo condiciones especificadas. A las 10 h está en marcha y entrega 65 m³/h. Una serie hipotética muestra 50, 65 y 75 m³/h entre las 9 y las 11 h.",
+          "source_sha256": "3865bedee322fce7bd15854728ed376a5a5497bc38f4843d30a72a1933988277",
+          "svg_dimensions": [
+            960,
+            486
+          ],
+          "png": "png/elements-properties-states-behaviours.es.png",
+          "png_sha256": "7f82055d49c294e840ccb1347c87c6be224d5039a78146d80d12c643f47a2291",
+          "png_dimensions": [
+            1440,
+            729
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.en.svg",
+          "title": "Elements, properties, states and behaviours",
+          "alt": "A pump has a rated flow of 100 m³/h under specified conditions. At 10:00 it is running and delivers 65 m³/h. A hypothetical series shows 50, 65 and 75 m³/h from 09:00 to 11:00.",
+          "source_sha256": "8989edc9eb0d874e899484999548c216216e2e70146b7730b2a3de96b84b743d",
+          "svg_dimensions": [
+            960,
+            486
+          ],
+          "png": "png/elements-properties-states-behaviours.en.png",
+          "png_sha256": "228aee69320644271b7730adb32bb31f7ef5497dda3167e47eee3fe9ecc23e95",
+          "png_dimensions": [
+            1440,
+            729
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-048.png",
+        "sha256": "5ba5322f8915ef8c2cd82a61dcb1137253ce98f5e2ad0b6e8b1717aacbe06503",
+        "dimensions": [
+          2952,
+          825
+        ]
+      }
+    },
+    {
+      "figure": "1.4",
+      "id": "TV-DIA-049",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-049/source/capability-conditions.es.svg",
+          "title": "Condiciones que hacen posible una capacidad",
+          "alt": "Un equipo competente puede reparar la bomba si dispone de herramientas y repuestos, acceso seguro y autorización. En el caso ilustrado, la autorización está pendiente y la reparación no está disponible en ese momento.",
+          "source_sha256": "66e9425e8c842114fc6089275590df1a1c64ceb92ecafb963cf2e688209d8c96",
+          "svg_dimensions": [
+            960,
+            487
+          ],
+          "png": "png/capability-conditions.es.png",
+          "png_sha256": "c9a1658b801c7cac2e7da002ced2131f0c21decf146e275df8f9b107588ee41d",
+          "png_dimensions": [
+            1440,
+            731
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-049/source/capability-conditions.en.svg",
+          "title": "Conditions enabling a capability",
+          "alt": "A competent team can repair the pump given tools and spares, safe access and authorisation. In this example, authorisation is pending and the repair cannot proceed at that time.",
+          "source_sha256": "e11ace684983cbd7d3a920dfc5966b3e1cb1a3a53738524a5bcdd3f39f6aa6ea",
+          "svg_dimensions": [
+            960,
+            487
+          ],
+          "png": "png/capability-conditions.en.png",
+          "png_sha256": "2e2d67d07b91776ec3b94ec9d03af27c87f9b3e1c818bff8b43a009e9d71a6a4",
+          "png_dimensions": [
+            1440,
+            731
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-049.png",
+        "sha256": "d8cba10e370fad8e9a0a0db3fd372a7392846bd0da360372e35912c47e0dea6e",
+        "dimensions": [
+          2952,
+          827
+        ]
+      }
+    },
+    {
+      "figure": "1.5",
+      "id": "TV-DIA-050",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-050/source/water-network-relationships.es.svg",
+          "title": "Relaciones, flujos y estructura",
+          "alt": "El agua pasa del depósito al consumo por tratamiento, bombeo y distribución. Los sensores informan al control, que ajusta bomba y válvulas. El bombeo depende de electricidad y el mantenimiento interviene en la bomba y las válvulas.",
+          "source_sha256": "c8ca9b3d6a0c35411d1384b0a51e63687b235b4fd33ed023735beca9247d43f7",
+          "svg_dimensions": [
+            960,
+            599
+          ],
+          "png": "png/water-network-relationships.es.png",
+          "png_sha256": "49e592649d1c7042475fcde36ec71777ae3f0da8eadc38b61103caaf2b5f630f",
+          "png_dimensions": [
+            1440,
+            899
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-050/source/water-network-relationships.en.svg",
+          "title": "Relationships, flows and structure",
+          "alt": "Water moves from the reservoir to users through treatment, pumping and distribution. Sensors report to the controller, which adjusts the pump and valves. Pumping depends on electricity, and maintenance covers the pump and valves.",
+          "source_sha256": "f2aaed3b559391d8310f47062ec77383c4eb661ab8a1df8f1c4406842e431f53",
+          "svg_dimensions": [
+            960,
+            599
+          ],
+          "png": "png/water-network-relationships.en.png",
+          "png_sha256": "d83a212fc4268154ff8a42747758df98ff37e8e867bb719ee139ddfc86c9c1b5",
+          "png_dimensions": [
+            1440,
+            899
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-050.png",
+        "sha256": "41c23aabc0b763f8e44fa53a51d31ae3030bef2df26d0856588c6fd0cb66719b",
+        "dimensions": [
+          2952,
+          995
+        ]
+      }
+    },
+    {
+      "figure": "1.6",
+      "id": "TV-DIA-051",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.es.svg",
+          "title": "Bucle de realimentación",
+          "alt": "La presión se mide y se compara con una consigna externa. El control ordena un ajuste al bombeo y se vuelve a medir la presión resultante. El bucle es compensador si reduce la desviación.",
+          "source_sha256": "4ffcdc37d7ac90d5fe813f22cfb50dd9fb19d56ba29104f8269c7ce20a39593b",
+          "svg_dimensions": [
+            960,
+            497
+          ],
+          "png": "png/pressure-feedback-loop.es.png",
+          "png_sha256": "33e16b8860a938ba148c1ffc319de17817561e2baa1f8cfb6710bb1752f93556",
+          "png_dimensions": [
+            1440,
+            746
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.en.svg",
+          "title": "Feedback loop",
+          "alt": "Pressure is measured and compared with an external set point. The controller commands a pumping adjustment and the resulting pressure is measured again. The loop is balancing if it reduces the deviation.",
+          "source_sha256": "f70de415d2e0c1c3e9e89cdc59969b201b12da61bb3771ac70a81e57dd323504",
+          "svg_dimensions": [
+            960,
+            497
+          ],
+          "png": "png/pressure-feedback-loop.en.png",
+          "png_sha256": "7a69133e81e2aa7d372cf680f1ecf76e87600f65b2f0cec334eff66374ac3c39",
+          "png_dimensions": [
+            1440,
+            746
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-051.png",
+        "sha256": "c56c916f99a94aca64991cac4c6387e9c7e6f43b9f7b9919d5b65a83ad4e7d8e",
+        "dimensions": [
+          2952,
+          842
+        ]
+      }
+    },
+    {
+      "figure": "1.7",
+      "id": "TV-DIA-052",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-052/source/open-system-exchanges.es.svg",
+          "title": "Sistema abierto",
+          "alt": "Entran agua bruta, electricidad y avisos de demanda, mientras salen agua suministrada y avisos de servicio. Una ola de calor puede elevar la demanda y modificar las condiciones de operación.",
+          "source_sha256": "36b17d45feebb796ff9426bb2c5b3e9d5ab8eb47ea41c5d60171ca436a1d283f",
+          "svg_dimensions": [
+            960,
+            496
+          ],
+          "png": "png/open-system-exchanges.es.png",
+          "png_sha256": "a833e019b073327551d35cf2f14f499551192646518bcfed9e418e9f0ccd54ed",
+          "png_dimensions": [
+            1440,
+            744
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-052/source/open-system-exchanges.en.svg",
+          "title": "Open system",
+          "alt": "Raw water, electricity and demand reports enter the system. Water delivered to users and service notices leave it. A heatwave may raise demand and change operating conditions.",
+          "source_sha256": "e8cbe200b17468891d550b172e7f710600a32faa24412c246c9ed84a842f6ee5",
+          "svg_dimensions": [
+            960,
+            496
+          ],
+          "png": "png/open-system-exchanges.en.png",
+          "png_sha256": "24bae33e55f60e7feb7b76baea1b144b395b389a27726d7e2959c1dbc006c0a2",
+          "png_dimensions": [
+            1440,
+            744
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-052.png",
+        "sha256": "50af79e8b8ec5cf8c6f2d576a0ffa2cf758db31db89ca79f94119cc83a8faa56",
+        "dimensions": [
+          2952,
+          840
+        ]
+      }
+    },
+    {
+      "figure": "1.8",
+      "id": "TV-DIA-053",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-053/source/snapshot-trajectory.es.svg",
+          "title": "Una fotografía y una trayectoria",
+          "alt": "A las 10 h, el nivel del depósito es de 3 m. La serie hipotética muestra un descenso de 4 m a 3 m entre las 8 y las 10 h, seguido de una recuperación hasta 3,5 m a las 12 h.",
+          "source_sha256": "8387dd61308ccf3374f7b4227dd5c638f13fd615ddf76fbbed51fe21b0fdc2d3",
+          "svg_dimensions": [
+            960,
+            471
+          ],
+          "png": "png/snapshot-trajectory.es.png",
+          "png_sha256": "4558744ab94fe48f6981b8c3a7d319e45cebf2cc1e8c9ce98b63d65b06311e43",
+          "png_dimensions": [
+            1440,
+            707
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-053/source/snapshot-trajectory.en.svg",
+          "title": "A snapshot and a trajectory",
+          "alt": "At 10:00 the reservoir level is 3 m. The hypothetical series falls from 4 m to 3 m between 08:00 and 10:00, then recovers to 3.5 m at 12:00.",
+          "source_sha256": "bea2f75788b64387df39b75aa6d9dfd958e32fd8b8d922f28646125ebb545d2c",
+          "svg_dimensions": [
+            960,
+            471
+          ],
+          "png": "png/snapshot-trajectory.en.png",
+          "png_sha256": "f90f117d9ee5ad99739997300dfc92af6ded2c41a84806993079fe7304bea11a",
+          "png_dimensions": [
+            1440,
+            707
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-053.png",
+        "sha256": "923da615c55292a6cc24b3f596ab11e28babb5fa09559b84c73d53af7670bd6d",
+        "dimensions": [
+          2952,
+          803
+        ]
+      }
+    },
+    {
+      "figure": "1.9",
+      "id": "TV-DIA-054",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-054/source/one-system-different-models.es.svg",
+          "title": "Una realidad, distintos modelos",
+          "alt": "Tres modelos de la misma red seleccionan aspectos distintos. El hidráulico representa caudales y presiones, el energético representa consumos y el organizativo representa responsabilidades y autorizaciones. Cada modelo indica sus omisiones.",
+          "source_sha256": "cd67673a3e83125079db3e1cf72fff6cc3e5491dd67ca697ff09aa18622be75f",
+          "svg_dimensions": [
+            960,
+            473
+          ],
+          "png": "png/one-system-different-models.es.png",
+          "png_sha256": "5020b27123b0957bf32a4d570ff37d059f95a8ae9b375146c22543c9215c68ee",
+          "png_dimensions": [
+            1440,
+            710
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-054/source/one-system-different-models.en.svg",
+          "title": "One reality, different models",
+          "alt": "Three models of the same network select different aspects. The hydraulic model represents flows and pressures, the energy model represents consumption and the organisational model represents responsibilities and authorisations. Each model states its omissions.",
+          "source_sha256": "246bfc66834af68716701a73d91fe250f22e7b7b552d693db00bd2bd62142b8a",
+          "svg_dimensions": [
+            960,
+            473
+          ],
+          "png": "png/one-system-different-models.en.png",
+          "png_sha256": "3c1bdfc804e10f5d526f81cfc13959cbd82e1c9b553b492ded173a89b60f5c73",
+          "png_dimensions": [
+            1440,
+            710
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-054.png",
+        "sha256": "f3f5de3693bdc9bf39262ed98d10ef86b892b67d12384650aafe2238eb1e67b7",
+        "dimensions": [
+          2952,
+          806
+        ]
+      }
+    },
+    {
+      "figure": "1.10",
+      "id": "TV-DIA-055",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-055/source/local-system-optimisation.es.svg",
+          "title": "Optimización local y rendimiento global",
+          "alt": "Aumentar el bombeo puede mejorar el suministro si la red admite más caudal, pero puede afectar a presión, energía y costes. Se comprueban los requisitos y después se comparan objetivos y preferencias a distintos plazos.",
+          "source_sha256": "ad50d3c4d5edd843c8496f827e125e3041b7ba0cf5b31819d608252b632225e9",
+          "svg_dimensions": [
+            960,
+            504
+          ],
+          "png": "png/local-system-optimisation.es.png",
+          "png_sha256": "7ea1cd19068e9e7409588abd3f8c43b55d24d369fc2c3a9455657d35d8377683",
+          "png_dimensions": [
+            1440,
+            756
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-055/source/local-system-optimisation.en.svg",
+          "title": "Local optimisation and system-level performance",
+          "alt": "Increasing pumping may improve supply if the network can carry more flow, but it may affect pressure, energy use and costs. Requirements are checked before comparing objectives and preferences across time horizons.",
+          "source_sha256": "7c227aacaff9c7902b94013c35b2eb10f7b01fee8e8a40401d60f2f027ad9643",
+          "svg_dimensions": [
+            960,
+            504
+          ],
+          "png": "png/local-system-optimisation.en.png",
+          "png_sha256": "9d7b34780c945bee5002d7c60e78cba8d04ec757d0f34f792f57173f64ecf496",
+          "png_dimensions": [
+            1440,
+            756
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-055.png",
+        "sha256": "faa76b8b99ca487bb20e09dfe44996c757541a50c4d64e6396fc61e23990fed0",
+        "dimensions": [
+          2952,
+          852
+        ]
+      }
+    },
+    {
+      "figure": "1.11",
+      "id": "TV-DIA-056",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.es.svg",
+          "title": "Visión integrada del pensamiento sistémico",
+          "alt": "Siete dimensiones se conectan con una pregunta común sobre la continuidad del suministro durante una sequía. La figura vincula prioridades, depósitos y bombeo, coordinación de válvulas, disponibilidad en la fuente, reservas, datos y previsiones, y resultados de servicio.",
+          "source_sha256": "408fd9fd2dc7cf31022958090aa7079628c4181946ca5c022c19dc10c23b9fe2",
+          "svg_dimensions": [
+            960,
+            469
+          ],
+          "png": "png/integrated-systems-thinking.es.png",
+          "png_sha256": "cc584b639ba39a129637a52f6514588ab3cbf9f7c3ed82c0ff9fe5ca592034f0",
+          "png_dimensions": [
+            1440,
+            704
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.en.svg",
+          "title": "Integrated systems thinking",
+          "alt": "Seven dimensions connect to a common question about maintaining supply during a drought. The figure links priorities, reservoirs and pumping, valve coordination, water availability at source, stored water, readings and forecasts, and service outcomes.",
+          "source_sha256": "5b47914da097be934c9e303c1eca5297bf2df2db351c010cb7b6f41f0319fb9b",
+          "svg_dimensions": [
+            960,
+            469
+          ],
+          "png": "png/integrated-systems-thinking.en.png",
+          "png_sha256": "05bbb32814ae4a6fc4dcd5b933413cb4e7ec771cacf1df8a41a8be8703439e55",
+          "png_dimensions": [
+            1440,
+            704
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-056.png",
+        "sha256": "45db0f9caaa3ff893a99c8179317026f56fcfc3160ab911a0d87c7e9e178ac23",
+        "dimensions": [
+          2952,
+          800
+        ]
+      }
+    }
+  ],
+  "status": "candidate_pending_independent_editorial_review",
+  "typography_probe": [
+    {
+      "weight": 400,
+      "nonzero_alpha_pixels": 6526,
+      "ink_bbox": [
+        22,
+        25,
+        630,
+        70
+      ],
+      "png_sha256": "82327473692231e217a237161dd38dc887a10b46b870af6706e6a412e5459c2a"
+    },
+    {
+      "weight": 500,
+      "nonzero_alpha_pixels": 7971,
+      "ink_bbox": [
+        22,
+        25,
+        644,
+        70
+      ],
+      "png_sha256": "df7633a7794ae4e9c97295531ecf67cbeebd6ac6e687f9c6cfe03347a1cb541b"
+    },
+    {
+      "weight": 600,
+      "nonzero_alpha_pixels": 8930,
+      "ink_bbox": [
+        22,
+        25,
+        651,
+        70
+      ],
+      "png_sha256": "7692bab68b3208d1310746a29c20289d225f3485cd293c29552c5d1d379239da"
+    }
+  ],
+  "font_source_revision": "ba3013d72a8419a22c758cc51c44e04ac7ea565b",
+  "visual_inspection": {
+    "production_pairs_inspected": 11,
+    "corrected_pairs": [
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.10",
+      "1.11"
+    ],
+    "unchanged_pairs_verified_by_hash": 6
+  },
+  "patch_sha256": "76949c843bff8c33746a132d4710aacfdb7e2acdd9623798d32c869b39330b16"
+}

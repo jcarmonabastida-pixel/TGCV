@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="496" viewBox="0 0 960 496" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Sistema abierto</title>
+<desc id="desc">Entran agua bruta, electricidad y avisos de demanda, mientras salen agua suministrada y avisos de servicio. Una ola de calor puede elevar la demanda y modificar las condiciones de operación.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="496" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Sistema abierto</text>
+<rect x="380" y="102" width="200" height="270" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="480" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#176B78">Frontera de la red</text>
+<text x="480" y="238" text-anchor="middle" font-size="19" font-weight="500" fill="#242B31">Captar, tratar</text>
+<text x="480" y="262" text-anchor="middle" font-size="19" font-weight="500" fill="#242B31">y distribuir</text>
+<path d="M310 180 H396" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<text x="297" y="185" text-anchor="end" font-size="16" font-weight="500" fill="#242B31">Materia · agua bruta</text>
+<path d="M310 244 H396" fill="none" stroke="#9C542F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 4 2 4" marker-end="url(#power)"/>
+<text x="297" y="249" text-anchor="end" font-size="16" font-weight="500" fill="#242B31">Energía · electricidad</text>
+<path d="M310 308 H396" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="297" y="313" text-anchor="end" font-size="16" font-weight="500" fill="#242B31">Información · avisos de demanda</text>
+<path d="M564 180 H650" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<text x="663" y="185" text-anchor="start" font-size="16" font-weight="500" fill="#242B31">Materia · agua suministrada</text>
+<path d="M564 308 H650" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="663" y="313" text-anchor="start" font-size="16" font-weight="500" fill="#242B31">Información · avisos de servicio</text>
+<path d="M480 423 V355" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#dependency)"/>
+<text x="480" y="449" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Influencia externa · una ola de calor puede elevar la demanda</text>
+<text x="480" y="472" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Intercambios seleccionados para la frontera ilustrada.</text>
+</g>
+</svg>

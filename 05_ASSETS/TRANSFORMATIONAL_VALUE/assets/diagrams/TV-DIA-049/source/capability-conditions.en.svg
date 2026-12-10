@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="487" viewBox="0 0 960 487" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Conditions enabling a capability</title>
+<desc id="desc">A competent team can repair the pump given tools and spares, safe access and authorisation. In this example, authorisation is pending and the repair cannot proceed at that time.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="487" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Conditions enabling a capability</text>
+<rect x="36" y="107" width="213" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="142.5" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="#242B31">Actor</text>
+<text x="142.5" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Maintenance team</text>
+<text x="142.5" y="189" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">with technical expertise</text>
+<path d="M142.5 211 V255" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="261" y="107" width="213" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="367.5" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="#242B31">Resources</text>
+<text x="367.5" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Tools and spares</text>
+<text x="367.5" y="189" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">available</text>
+<path d="M367.5 211 V255" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="486" y="107" width="213" height="104" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="592.5" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="#242B31">Access</text>
+<text x="592.5" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Safe isolation</text>
+<text x="592.5" y="189" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">and access</text>
+<path d="M592.5 211 V255" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="711" y="107" width="213" height="104" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="817.5" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="#242B31">Authorisation</text>
+<text x="817.5" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">Permission to proceed</text>
+<text x="817.5" y="189" text-anchor="middle" font-size="16" font-weight="400" fill="#242B31">pending</text>
+<path d="M817.5 211 V255" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<path d="M142.5 255 H817.5" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<path d="M480 255 V288" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#dependency)"/>
+<rect x="180" y="288" width="600" height="70" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="328.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Capability to repair the pump under the required conditions</text>
+<rect x="180" y="384" width="600" height="58" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="418.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Availability today · awaiting authorisation</text>
+<text x="480" y="463" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Hypothetical repair scenario.</text>
+</g>
+</svg>

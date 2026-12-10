@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="599" viewBox="0 0 960 599" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Relationships, flows and structure</title>
+<desc id="desc">Water moves from the reservoir to users through treatment, pumping and distribution. Sensors report to the controller, which adjusts the pump and valves. Pumping depends on electricity, and maintenance covers the pump and valves.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="599" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Relationships, flows and structure</text>
+<rect x="34" y="256" width="140" height="55" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="104.0" y="289.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Reservoir</text>
+<rect x="222" y="256" width="140" height="55" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="292.0" y="289.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Treatment</text>
+<path d="M174 283 H222" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="410" y="256" width="140" height="55" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="289.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Pumping</text>
+<path d="M362 283 H410" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="598" y="256" width="140" height="55" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="668.0" y="289.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Distribution</text>
+<path d="M550 283 H598" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="786" y="256" width="140" height="55" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="856.0" y="289.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Users</text>
+<path d="M738 283 H786" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="593" y="99" width="150" height="51" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="668.0" y="130.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Sensors</text>
+<rect x="325" y="99" width="164" height="51" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="407.0" y="119.11000000000001" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Monitoring</text>
+<text x="407.0" y="141.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">and control</text>
+<path d="M668 256 V150" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="682" y="210" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Reading</text>
+<path d="M593 125 H489" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="541" y="111" text-anchor="middle" font-size="15" font-weight="500" fill="#242B31">Signals</text>
+<path d="M453 150 V256" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="464" y="192" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Commands</text>
+<rect x="598" y="361" width="140" height="49" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="668.0" y="391.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Valves</text>
+<path d="M407 99 V75 H938 V385 H738" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="836" y="373" text-anchor="middle" font-size="15" font-weight="500" fill="#242B31">Adjustment commands</text>
+<path d="M668 361 V311" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="48" y="180" width="165" height="48" rx="9" fill="white" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="130.5" y="209.28" text-anchor="middle" font-size="16" font-weight="500" fill="#242B31">Electricity supply</text>
+<path d="M213 205 H427 V256" fill="none" stroke="#9C542F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 4 2 4" marker-end="url(#power)"/>
+<rect x="62" y="460" width="188" height="51" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="156.0" y="491.11" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Maintenance</text>
+<path d="M250 485 H668 V410" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#dependency)"/>
+<path d="M513 485 V311" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#dependency)"/>
+<text x="372" y="474" text-anchor="middle" font-size="15" font-weight="500" fill="#242B31">Inspection and repair</text>
+<path d="M56.0 550 h38" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<text x="105.0" y="555" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Water</text>
+<path d="M271.0 550 h38" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="320.0" y="555" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Information</text>
+<path d="M486.0 550 h38" fill="none" stroke="#9C542F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="12 4 2 4" marker-end="url(#power)"/>
+<text x="535.0" y="555" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Energy</text>
+<path d="M701.0 550 h38" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#dependency)"/>
+<text x="750.0" y="555" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Operational dependency</text>
+<text x="480" y="575" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Simplified functional diagram of a water network.</text>
+</g>
+</svg>

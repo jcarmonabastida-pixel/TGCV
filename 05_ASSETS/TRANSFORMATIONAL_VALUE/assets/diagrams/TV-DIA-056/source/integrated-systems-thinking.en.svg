@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="469" viewBox="0 0 960 469" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Integrated systems thinking</title>
+<desc id="desc">Seven dimensions connect to a common question about maintaining supply during a drought. The figure links priorities, reservoirs and pumping, valve coordination, water availability at source, stored water, readings and forecasts, and service outcomes.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="469" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Integrated systems thinking</text>
+<rect x="315" y="217" width="330" height="92" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="256.93" text-anchor="middle" font-size="21" font-weight="500" fill="#242B31">How can supply be maintained</text>
+<text x="480.0" y="282.93" text-anchor="middle" font-size="21" font-weight="500" fill="#242B31">during a drought?</text>
+<rect x="359" y="80" width="242" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="480.0" y="106" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Purpose and context</text>
+<text x="480.0" y="129" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Drought priorities</text>
+<path d="M480 147 V217" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="42" y="133" width="236" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="160.0" y="159" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Composition and capabilities</text>
+<text x="160.0" y="182" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Reservoirs and pumping</text>
+<path d="M278 166 H346 V217" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="682" y="133" width="236" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="800.0" y="159" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Organisation and interactions</text>
+<text x="800.0" y="182" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Valve coordination</text>
+<path d="M682 166 H614 V217" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="42" y="230" width="236" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="160.0" y="256" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Boundary and environment</text>
+<text x="160.0" y="279" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Water availability at source</text>
+<path d="M278 263 H315" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="682" y="230" width="236" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="800.0" y="256" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Time and change</text>
+<text x="800.0" y="279" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Changes in stored water</text>
+<path d="M682 263 H645" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="42" y="344" width="236" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="160.0" y="370" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Model and evidence</text>
+<text x="160.0" y="393" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Readings and demand forecast</text>
+<path d="M278 377 H346 V309" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="682" y="344" width="236" height="67" rx="9" fill="white" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="800.0" y="370" text-anchor="middle" font-size="16" font-weight="600" fill="#242B31">Overall performance</text>
+<text x="800.0" y="393" text-anchor="middle" font-size="15" font-weight="400" fill="#52616B">Continuity, pressure and cost</text>
+<path d="M682 377 H614 V309" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="480" y="445" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">The lines connect each dimension to the analytical question.</text>
+</g>
+</svg>
