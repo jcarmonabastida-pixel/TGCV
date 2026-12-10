@@ -142,6 +142,8 @@ Website integration must preserve approved editorial material and maintain expli
 
 Do not create competing editable versions of canonical documents.
 
+For web Learning interactive resources, use the canonical editorial specification at strategy/transformational-value-learning:05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md. Resolve and pin the authorized revision through the web Authorized Source Map before implementation; distinguish specification existence, editorial approval, implementation and validation. Do not duplicate or edit the editorial source from the web branch.
+
 Editorial corrections must be made in the authoritative editorial source and subsequently integrated through the approved synchronization workflow.
 
 ## 9. Validation and consolidation
