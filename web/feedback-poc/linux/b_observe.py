@@ -9,12 +9,36 @@ from pathlib import Path
 import sys
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from b_policy import GET_SEALS, SEALS, policy
+if __package__:
+    from .b_policy import GET_SEALS, SEALS, policy
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from b_policy import GET_SEALS, SEALS, policy
 
-LABEL = "bwrap (unconfined)"
+LAUNCHER_LABEL = "bwrap (enforce)"
+CHILD_LABEL = "bwrap//&unpriv_bwrap (enforce)"
+LOADED_LABELS = (LAUNCHER_LABEL, "unpriv_bwrap (enforce)")
+# Ubuntu Noble apparmor-profiles 4.0.1really4.0.1-0ubuntu0.24.04.9.
+PROFILE_SHA256 = "11d39094f044f0cda0febb3ad517b830301da6b2ce929664af09ee9e4dd264f9"
 BWRAP = Path("/usr/bin/bwrap")
 PROFILE = Path("/etc/apparmor.d/bwrap-userns-restrict")
+LOADED_PROFILES = Path("/sys/kernel/security/apparmor/profiles")
+
+
+def observe_apparmor(launcher, child):
+    profile_hash = hashlib.sha256(PROFILE.read_bytes()).hexdigest()
+    assert profile_hash == PROFILE_SHA256, "profile-digest"
+    for name in ("bwrap-userns-restrict", "unpriv_bwrap"):
+        override = PROFILE.parent / "local" / name
+        assert not override.exists() and not override.is_symlink(), "profile-local-override"
+    loaded = LOADED_PROFILES.read_text().splitlines()
+    assert all(loaded.count(label) == 1 for label in LOADED_LABELS), "profile-loaded"
+    launcher_label = (launcher / "attr/apparmor/current").read_text().strip()
+    child_label = (child / "attr/apparmor/current").read_text().strip()
+    assert launcher_label == LAUNCHER_LABEL, "launcher-profile-mode"
+    assert child_label == CHILD_LABEL, "child-profile-mode"
+    return {"launcherProfile": launcher_label, "profile": child_label,
+            "loadedProfiles": list(LOADED_LABELS), "profileSha256": profile_hash}
 
 
 def descendants(pid):
@@ -52,7 +76,7 @@ def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch):
                 if (len(args) != 6 or args[2] != b"/b_probe.py" or args[-2] != os.fsencode(canary)
                         or not (process / "exe").samefile("/usr/bin/python3")):
                     continue
-                assert (process / "attr/current").read_text().strip() == LABEL, "profile-mode"
+                apparmor = observe_apparmor(Path("/proc") / str(pid), process)
                 assert os.readlink(process / "ns/net") != namespace, "network-namespace"
                 for kind in ("mnt", "pid", "user"):
                     assert os.readlink(process / "ns" / kind) != os.readlink(
@@ -96,7 +120,7 @@ def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch):
                 return {"process": {"pid": int(child), "startTicks": int(start),
                                     "seccompFilters": filters,
                                     "launcherSeccompFilters": int(launcher_status["Seccomp_filters"])},
-                        "profile": LABEL, "profileSha256": hashlib.sha256(PROFILE.read_bytes()).hexdigest(),
+                        **apparmor,
                         "distributionExecutable": str(BWRAP), "distributionSha256": digest,
                         "seccompMode": 2, "seccompPolicySha256": digest_policy,
                         "inheritedDescriptors": [0, 1, 2], "networkNamespaceIsolated": True, "environmentKeys": ["LC_ALL", "PATH"],

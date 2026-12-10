@@ -131,24 +131,45 @@ jobs:
           digest-mismatch: error
       - name: Prepare the LINUX-002 distribution profile
         run: |
-          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
-          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
-          budget() {
-            local seconds
-            seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(44, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 23)))')"
-            test "$seconds" != 0
-            test "$seconds" != 0.0
-            sudo -n timeout --kill-after=1s "${seconds}s" "$@"
+          set -euo pipefail
+          checked() {
+            local step="$1" started=$SECONDS rc=0
+            shift
+            "$@" || rc=$?
+            printf 'j02-provision step=%s rc=%s elapsed_s=%s\n' "$step" "$rc" "$((SECONDS - started))"
+            if (( rc != 0 )); then exit "$rc"; fi
           }
-          budget apt-get -o Acquire::Retries=0 update
-          budget apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
+          budget() {
+            local seconds rc=0
+            seconds="$(/usr/bin/python3 -c 'import math, os, time; end = float(os.environ["TGCV_J02_DEADLINE"]); assert math.isfinite(end); print(max(0, min(44, end - time.monotonic() - 23)))')" || return 125
+            if [[ "$seconds" == 0 || "$seconds" == 0.0 ]]; then return 124; fi
+            sudo -n timeout --kill-after=1s "${seconds}s" "$@" || rc=$?
+            return "$rc"
+          }
+          global_policy() {
+            [[ "$(cat /sys/module/apparmor/parameters/enabled)" == Y &&
+               "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" == 1 ]]
+          }
+          checked global-before global_policy
+          checked apt-update budget apt-get -o Acquire::Retries=0 update
+          checked apt-install budget apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
             bubblewrap apparmor-profiles apparmor-utils
           profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
-          dpkg-query -S "$profile"
-          budget install -m 0644 "$profile" /etc/apparmor.d/bwrap-userns-restrict
-          budget apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
-          budget grep -Fx "bwrap (unconfined)" /sys/kernel/security/apparmor/profiles
-          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+          installed=/etc/apparmor.d/bwrap-userns-restrict
+          # Ubuntu Noble apparmor-profiles 4.0.1really4.0.1-0ubuntu0.24.04.9.
+          profile_sha=11d39094f044f0cda0febb3ad517b830301da6b2ce929664af09ee9e4dd264f9
+          checked package-owner budget dpkg-query -S "$profile"
+          checked profile-source budget sha256sum --status --check <<< "$profile_sha  $profile"
+          checked no-local-overrides budget bash -ec '
+            for file in /etc/apparmor.d/local/{bwrap-userns-restrict,unpriv_bwrap}; do
+              [[ ! -e "$file" && ! -L "$file" ]] || exit 1
+            done'
+          checked profile-install budget install -m 0644 "$profile" "$installed"
+          checked profile-copy budget sha256sum --status --check <<< "$profile_sha  $installed"
+          checked profile-load budget apparmor_parser -r "$installed"
+          checked launcher-loaded budget grep -Fx 'bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+          checked child-loaded budget grep -Fx 'unpriv_bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+          checked global-after global_policy
       - name: Execute the synthetic step
         id: run
         working-directory: control/web/feedback-poc

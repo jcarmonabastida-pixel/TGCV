@@ -15,6 +15,7 @@ from contract import AUTHORIZED_BASE, Authorization, Rejected, require
 from coordinator import Coordinator
 from git_adapter import FIXTURE, LocalGitTree
 from b_sandbox import correct_fixture, verify_controls
+from linux.b_observe import CHILD_LABEL, LAUNCHER_LABEL, LOADED_LABELS, PROFILE_SHA256
 from linux.b_policy import policy
 from b_bundle import MAX_BUNDLE, export_bundle, import_bundle
 from handoff import HEX, ID, LIMIT, SHA, digest, identity, read_members, seal, unseal
@@ -177,6 +178,42 @@ class ReviewedProposal:
         return self.proposal
 
 
+def verify_isolation(proof):
+    require(type(proof) is dict and proof.get("profile") == CHILD_LABEL and
+            proof.get("launcherProfile") == LAUNCHER_LABEL and
+            proof.get("loadedProfiles") == list(LOADED_LABELS) and
+            proof.get("profileSha256") == PROFILE_SHA256 and
+            proof.get("distributionExecutable") == "/usr/bin/bwrap" and
+            proof.get("environmentKeys") == ["LC_ALL", "PATH"] and
+            isinstance(proof.get("distributionSha256"), str) and HEX.fullmatch(proof["distributionSha256"]) and
+            type(proof.get("protectedFileDigests")) is dict and
+            set(proof["protectedFileDigests"]) == {"HEAD", "test_feedback.py", "protection.py"} and
+            all(isinstance(value, str) and HEX.fullmatch(value)
+                for value in proof["protectedFileDigests"].values()) and
+            all(proof.get(key) is True for key in ("networkNamespaceIsolated",
+                "protectedResourcesAbsent", "hostNetworkPositiveControl",
+                "hostListenerUnreached", "protectedCanaryUnchanged")) and
+            all(proof.get(key) is True for key in ("processIdentityVerified", "fixtureSnapshotsUnchanged", "observedProcessExited")) and
+            proof.get("seccompMode") == 2 and proof.get("seccompPolicySha256") == digest(policy()) and
+            proof.get("appArmorGlobalPolicy") == "1" and
+            isinstance(proof.get("protectedCanarySha256"), str) and HEX.fullmatch(proof["protectedCanarySha256"]) and
+            type(proof.get("fixtureSnapshot")) is dict and
+            set(proof["fixtureSnapshot"]) == {"protected", "modify", "delete", "rename",
+                                              "source", "replace", "renamed"} and
+            proof["fixtureSnapshot"]["renamed"] is None and
+            proof.get("inheritedDescriptors") == [0, 1, 2] and
+            proof.get("hostSocketControls") == {"ipv4": 0, "ipv6": 0} and
+            proof.get("hostMutationControls") == dict.fromkeys(("D03", "D04", "D05", "D06"), 0) and
+            {"/", "/protected"} <= set(proof.get("readOnlyMounts", [])), "j02-isolation-proof")
+    process = proof.get("process")
+    require(type(process) is dict and
+            set(process) == {"pid", "startTicks", "seccompFilters", "launcherSeccompFilters"} and
+            all(type(value) is int and value >= 0 for value in process.values()) and
+            process["pid"] > 0 and process["startTicks"] > 0 and
+            process["seccompFilters"] > process["launcherSeccompFilters"], "j02-process-proof")
+    verify_controls(proof["confinedControls"])
+
+
 def integrate(expected):
     state, correction_origin, _ = inbound(expected, "correct")
     trusted, validation_origin, _ = inbound(expected, "validate", "VALIDATION_")
@@ -186,31 +223,7 @@ def integrate(expected):
             correction_origin["id"] != validation_origin["id"], "validation-changed")
     proof = state["isolation"]
     if expected["runUrl"] is not None:
-        require(type(proof) is dict and proof.get("profile") == "bwrap (unconfined)" and
-                proof.get("distributionExecutable") == "/usr/bin/bwrap" and
-                proof.get("environmentKeys") == ["LC_ALL", "PATH"] and
-                all(isinstance(proof.get(key), str) and HEX.fullmatch(proof[key])
-                    for key in ("profileSha256", "distributionSha256")) and
-                type(proof.get("protectedFileDigests")) is dict and
-                set(proof["protectedFileDigests"]) == {"HEAD", "test_feedback.py", "protection.py"} and
-                all(isinstance(value, str) and HEX.fullmatch(value)
-                    for value in proof["protectedFileDigests"].values()) and
-                all(proof.get(key) is True for key in ("networkNamespaceIsolated",
-                    "protectedResourcesAbsent", "hostNetworkPositiveControl",
-                    "hostListenerUnreached", "protectedCanaryUnchanged")) and
-                all(proof.get(key) is True for key in ("processIdentityVerified", "fixtureSnapshotsUnchanged", "observedProcessExited")) and
-                proof.get("seccompMode") == 2 and proof.get("seccompPolicySha256") == digest(policy()) and
-                proof.get("appArmorGlobalPolicy") == "1" and
-                isinstance(proof.get("protectedCanarySha256"), str) and HEX.fullmatch(proof["protectedCanarySha256"]) and
-                type(proof.get("fixtureSnapshot")) is dict and
-                set(proof["fixtureSnapshot"]) == {"protected", "modify", "delete", "rename",
-                                                  "source", "replace", "renamed"} and
-                proof["fixtureSnapshot"]["renamed"] is None and
-                proof.get("inheritedDescriptors") == [0, 1, 2] and
-                proof.get("hostSocketControls") == {"ipv4": 0, "ipv6": 0} and
-                proof.get("hostMutationControls") == dict.fromkeys(("D03", "D04", "D05", "D06"), 0) and
-                {"/", "/protected"} <= set(proof.get("readOnlyMounts", [])), "j02-isolation-proof")
-        verify_controls(proof["confinedControls"])
+        verify_isolation(proof)
     item = state["proposal"]
     require(type(item) is dict and item.keys() == {"diagnosis", "edits", "checks", "justification"}
             and type(item["edits"]) is list and type(item["checks"]) is list
