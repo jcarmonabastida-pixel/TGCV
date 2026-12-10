@@ -14,3 +14,7 @@ Solo evidencias de B.3.2 ya recuperadas (ZIP original, manifest.json, log J01, r
 
 ### Autorización expresa de Dirección — 2026-12-10
 Autorizada custodia delimitada B.3.2 conforme a ficha 0c20a641f7fe2b44f46f5fe070a518eff0a6f3f7, manteniendo condiciones de seguridad y sin nuevos despachos. Depósito condicionado a verificación de política de destino; Actions NO VERIFICADA no equivale a deshabilitada. Sin cambios de permisos, código o main. Vencimiento artefacto 16432489826: 2026-12-17T17:45:01Z. Estado AUTORIZADO CONDICIONAL, pendiente depósito y relectura.
+
+
+### Confirmación administrativa de Dirección — 2026-12-10
+Dirección confirma expresamente haber comprobado en TGCV-Evidence > Settings > Actions > General que está seleccionada la opción Disable actions. Se satisface la condición administrativa de custodia mediante confirmación humana; no equivale a verificación independiente API, que sigue limitada. Puede continuar el encargo de custodia ya autorizado, sujeto al resto de controles de la ficha. Sin nuevos despachos ni cambios de permisos. Depósito pendiente de ejecución y relectura.
