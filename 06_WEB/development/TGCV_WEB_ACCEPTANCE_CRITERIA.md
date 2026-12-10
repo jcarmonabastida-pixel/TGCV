@@ -6,6 +6,8 @@ Candidato de consolidación documental integral · 2026-12-09
 
 Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, ejecución auxiliar de pruebas de navegador mediante GitHub Actions cuando sea aplicable y autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
 
+Cuando el paquete incluya intercambio, exigir identidad, alcance autorizado, privacidad, SHA-256 y recuperación por commit; TGCV-Exchange para temporales y TGCV-Evidence solo para custodia permanente. T04 acredita texto inocuo, no binarios voluminosos.
+
 ### 1.1 Aplicación al modelo operativo
 
 El paquete autorizado es la unidad de trabajo. Codex Cloud realiza la ingeniería principal; GitHub Actions proporciona validación de navegadores y, cuando esté acreditado y autorizado, el circuito auxiliar de realimentación. El entorno local es un respaldo excepcional, de alcance mínimo y autorizado.
