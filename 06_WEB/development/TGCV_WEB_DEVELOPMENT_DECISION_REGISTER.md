@@ -668,3 +668,7 @@ Dirección aprueba el paquete integrado: implementación y validación Cloud has
 
 ### RECOVERY-01 — rectificación de STOP y alcance E01-R/E02-R (2026-12-10)
 Dirección aclaró que la elección STOP fue accidental. Sigue autorizado RECOVERY-01. Candidato Cloud no publicado árbol 0b7174e9cee5d7ac8c66c65119ecf89bb537cbd5, tres rutas; B12 ERROR histórico bajo excepción limitada si árbol y workflow iguales a H01. Aceptación administrativa residual limitada a un push vigilado; TGCV-Evidence privado, workflows0, runs0 observados, Actions deshabilitado **NO VERIFICABLE** (HTTP403/configuración no accesible), no afirmar lo contrario. Confirmar controles antes de publicar, STOP solo ante automatismo concreto incompatible. Ficha resolución 4ec5a9f0552dc1f667f4ad602abc705fe6ee2f14; no commit técnico ni hosted en este paso.
+
+### RECOVERY-01 — aplicación acotada de E01-R/E02-R (2026-12-10)
+
+Las excepciones se aplicaron únicamente al árbol `0b7174e9cee5d7ac8c66c65119ecf89bb537cbd5` y al push técnico `3f8ccb18defb0b73f57328f42f8c64e54cc290ff`. B12 sigue siendo ERROR. El run `48601114580` falló en J02 en la comprobación del entorno. El nuevo árbol local `1028bf252dd89456dfa97ed5a155826dc8078ebb` queda fuera de ambas excepciones. Segundo despacho no realizado. TGCV-Evidence sin workflows en el árbol y sin runs visibles, configuración Actions no verificada.

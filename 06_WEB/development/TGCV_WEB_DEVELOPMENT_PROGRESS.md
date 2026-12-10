@@ -307,3 +307,7 @@ Dirección aprueba el paquete integrado: implementación y validación Cloud has
 
 ### RECOVERY-01 — rectificación de STOP y alcance E01-R/E02-R (2026-12-10)
 Dirección aclaró que la elección STOP fue accidental. Sigue autorizado RECOVERY-01. Candidato Cloud no publicado árbol 0b7174e9cee5d7ac8c66c65119ecf89bb537cbd5, tres rutas; B12 ERROR histórico bajo excepción limitada si árbol y workflow iguales a H01. Aceptación administrativa residual limitada a un push vigilado; TGCV-Evidence privado, workflows0, runs0 observados, Actions deshabilitado **NO VERIFICABLE** (HTTP403/configuración no accesible), no afirmar lo contrario. Confirmar controles antes de publicar, STOP solo ante automatismo concreto incompatible. Ficha resolución 4ec5a9f0552dc1f667f4ad602abc705fe6ee2f14; no commit técnico ni hosted en este paso.
+
+### RECOVERY-01 — publicación verificada y FAIL hospedado (2026-12-10)
+
+Fast-forward técnico a `3f8ccb18defb0b73f57328f42f8c64e54cc290ff`, árbol autorizado `0b7174e9cee5d7ac8c66c65119ecf89bb537cbd5`. Único despacho correction `48601114580`. J01 validó y transfirió su ZIP. J02 falló con `environment/credential-environment`. J03 y J04 omitidos. El ZIP y los logs están custodiados y verificados en TGCV-Evidence `f5424a1e4a024c1d0cfeda45d5d4d6e3678cbacb`. La revisión local de la lista de entorno pasó 16/16 focales, con B12 histórico abierto y nuevo árbol fuera de E01-R/E02-R. No se repitió el despacho. Ver [resultado integrado](work-packages/PT0/PT0-TRANS-04B-B.3.1-R02-RECOVERY-01.md).
