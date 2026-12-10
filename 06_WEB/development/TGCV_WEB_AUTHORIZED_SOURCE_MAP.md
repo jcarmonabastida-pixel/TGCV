@@ -235,7 +235,7 @@ La habilitación de fuentes externas se realiza selectivamente, en lectura, medi
 | Fuente | Régimen |
 |---|---|
 | TGCV | Autoridad versionada por dominio; repositorio público |
-| TGCV-Evidence | [Política de custodia](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/CUSTODY_POLICY.md); acceso restringido, custodia autorizada |
+| TGCV-Evidence | [Política de custodia](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/f1691655055b07c99a6c941e249e01b68cf99fa3/CUSTODY_POLICY.md); acceso restringido, custodia autorizada |
 | Actions | Evidencia temporal; identificar workflow, candidato, run, intento, productor y artefacto |
 | Fuentes locales | Acceso selectivo de solo lectura, excepcional y autorizado |
 
