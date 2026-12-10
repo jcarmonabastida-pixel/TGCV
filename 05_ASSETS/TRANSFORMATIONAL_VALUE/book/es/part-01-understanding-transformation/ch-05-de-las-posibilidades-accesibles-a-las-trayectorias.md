@@ -5,7 +5,7 @@ title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
 status: draft
-version: 1.1
+version: 1.2
 created: 2026-12-08
 updated: 2026-12-10
 authors: []
@@ -473,7 +473,7 @@ El siguiente capítulo abordará la relación entre las transformaciones, sus re
 
 Retomemos el caso de la inspección de la tubería del capítulo 4. El objetivo es alcanzar un estado en el que se dispone de información diagnóstica que satisface los requisitos estipulados. No se pretende demostrar una reparación, una mejora de la seguridad ni la construcción de valor.
 
-En este modelo didáctico se consideran exclusivamente dos secuencias de operaciones: una mediante una plataforma remota y otra mediante almacenamiento y recuperación locales. Las operaciones son secuenciales, sin solapamientos ni esperas adicionales. El horizonte se mide desde el inicio de la preparación. Las imágenes permanecen disponibles en el punto de bifurcación y, salvo las modificaciones indicadas en cada escenario, se satisfacen los demás requisitos de ambas secuencias. Las duraciones son ficticias, no estimaciones de una inspección real.
+En su configuración inicial, este modelo didáctico considera exclusivamente dos secuencias de operaciones: una mediante una plataforma remota y otra mediante almacenamiento y recuperación locales. Las operaciones son secuenciales, sin solapamientos ni esperas adicionales. El horizonte se mide desde el inicio de la preparación. Las imágenes permanecen disponibles en el punto de bifurcación y, salvo las modificaciones indicadas en cada escenario, se satisfacen los demás requisitos de ambas secuencias. Las duraciones son ficticias, no estimaciones de una inspección real.
 
 ![Preparación y adquisición de imágenes seguidas de dos secuencias alternativas, remota y local, que terminan en el análisis.](../../../assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.es.svg)
 
@@ -517,8 +517,10 @@ Justificar las respuestas mediante las condiciones, reglas y horizontes del mode
 
 Contrasta tu razonamiento con estas orientaciones después de resolver las actividades.
 
-1. En A, a la hora 3, son accesibles la transferencia remota y el almacenamiento local. Su disponibilidad no demuestra selección ni realización; hacen falta registros de ejecución y del cambio producido.
-2. La secuencia remota dura 5,5 h; la local original, 6,5 h; la local con recuperación rápida, 5,5 h.
+
+**1.** En A, a la hora 3, son accesibles la transferencia remota y el almacenamiento local. Su disponibilidad no demuestra selección ni realización; hacen falta registros de ejecución y del cambio producido.
+
+**2.** Remota: 1 + 2 + 1 + 0,5 + 1 = 5,5 h. Local original: 1 + 2 + 0,5 + 2 + 1 = 6,5 h. Local rápida: 1 + 2 + 0,5 + 1 + 1 = 5,5 h.
 
 | Escenario y horizonte | Secuencias admisibles completas | Estado objetivo alcanzable |
 |---|---|---|
@@ -530,11 +532,16 @@ Contrasta tu razonamiento con estas orientaciones después de resolver las activ
 
 D no especifica si se conserva el medio de recuperación original. Ambas interpretaciones son aceptables si se declaran; no modifican la alcanzabilidad del objetivo.
 
-3. La bifurcación se produce después de la adquisición y las secuencias convergen en el análisis. La equivalencia de información no garantiza igualdad de condiciones. Una pérdida persistente de capacidad o la conservación de conocimientos pueden modificar posibilidades posteriores. Recuperar la información no restablece necesariamente las demás condiciones.
-4. B pierde la transferencia remota, pero conserva la alcanzabilidad. En C, el horizonte impide completar la secuencia local, sin que necesariamente deje de ser accesible el almacenamiento inmediato. D recupera la alcanzabilidad a 6 h mediante la recuperación rápida, no mediante la restauración de comunicaciones.
-5. De A a B se pierde la transferencia remota; de B a D se incorpora la recuperación rápida desde el estado posterior al almacenamiento. No se presupone que desaparezca la recuperación original. La información diagnóstica influye en la elección de inspección, esta produce nueva información y se cierra el bucle estipulado. La adaptación no demuestra mejora.
-6. En B, la secuencia remota prevista deja de ser admisible y la local realizada es admisible. En E solo constan adquisición, recuperación y análisis; no se establecen todas las operaciones, estados, tiempos ni alternativas.
-7. Para reconstruir la accesibilidad hacen falta registros contemporáneos de comunicaciones, plataforma, imágenes, recursos y plazos. Para anticipar trayectorias se requieren además reglas, condiciones futuras y mecanismos de selección. Para sostener una explicación causal se necesitan evidencias del mecanismo de decisión y una comparación o contrafactual creíble, no solo el orden observado.
+
+**3.** La bifurcación se produce después de la adquisición y las secuencias convergen en el análisis. La equivalencia de información no garantiza igualdad de condiciones. Una pérdida persistente de capacidad o la conservación de conocimientos pueden modificar posibilidades posteriores. Recuperar la información no restablece necesariamente las demás condiciones.
+
+**4.** B pierde la transferencia remota, pero conserva la alcanzabilidad. En C, el horizonte impide completar la secuencia local, sin que necesariamente deje de ser accesible el almacenamiento inmediato. D recupera la alcanzabilidad a 6 h mediante la recuperación rápida, no mediante la restauración de comunicaciones.
+
+**5.** De A a B se pierde la transferencia remota; de B a D se incorpora la recuperación rápida desde el estado posterior al almacenamiento. No se presupone que desaparezca la recuperación original. La información diagnóstica influye en la elección de inspección, esta produce nueva información y se cierra el bucle estipulado. La adaptación no demuestra mejora.
+
+**6.** En B, la secuencia remota prevista deja de ser admisible y la local realizada es admisible. En E solo constan adquisición, recuperación y análisis; no se establecen todas las operaciones, estados, tiempos ni alternativas.
+
+**7.** Para reconstruir la accesibilidad hacen falta registros contemporáneos de comunicaciones, plataforma, imágenes, recursos y plazos. Para anticipar trayectorias se requieren además reglas, condiciones futuras y mecanismos de selección. Para sostener una explicación causal se necesitan evidencias del mecanismo de decisión y una comparación o contrafactual creíble, no solo el orden observado.
 
 ### Autoevaluación del aprendizaje
 

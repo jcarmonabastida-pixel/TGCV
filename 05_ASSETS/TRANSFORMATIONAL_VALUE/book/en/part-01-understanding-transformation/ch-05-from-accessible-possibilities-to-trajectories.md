@@ -5,7 +5,7 @@ title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
 status: draft
-version: 1.1
+version: 1.2
 created: 2026-12-08
 updated: 2026-12-10
 authors: []
@@ -473,7 +473,7 @@ The next chapter examines the relationship between transformations, their outcom
 
 Return to the pipe inspection case from Chapter 4. The objective is to reach a state in which diagnostic information satisfying stipulated requirements is available. The exercise does not seek to demonstrate repair, improved safety or value construction.
 
-This teaching model considers only two sequences of operations: one using a remote platform and the other using local storage and retrieval. Operations are sequential, with no overlap or additional waiting. The horizon is measured from the start of preparation. Images remain available at the branching point and, except for the changes specified in each scenario, all other requirements of both sequences are satisfied. Durations are fictional, not estimates for an actual inspection.
+In its initial configuration, this teaching model considers only two sequences of operations: one using a remote platform and the other using local storage and retrieval. Operations are sequential, with no overlap or additional waiting. The horizon is measured from the start of preparation. Images remain available at the branching point and, except for the changes specified in each scenario, all other requirements of both sequences are satisfied. Durations are fictional, not estimates for an actual inspection.
 
 ![Preparation and image acquisition followed by two alternative sequences, remote and local, ending in analysis.](../../../assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.en.svg)
 
@@ -517,8 +517,10 @@ Justify answers using the conditions, rules and horizons of the model. State any
 
 Compare your reasoning with this guidance after completing the activities.
 
-1. In A, at hour 3, remote transfer and local storage are accessible. Availability does not establish selection or realisation; records of execution and the resulting change are needed.
-2. The remote sequence takes 5.5 h; the original local sequence, 6.5 h; the local sequence with faster retrieval, 5.5 h.
+
+**1.** In A, at hour 3, remote transfer and local storage are accessible. Availability does not establish selection or realisation; records of execution and the resulting change are needed.
+
+**2.** Remote: 1 + 2 + 1 + 0.5 + 1 = 5.5 h. Original local: 1 + 2 + 0.5 + 2 + 1 = 6.5 h. Faster local: 1 + 2 + 0.5 + 1 + 1 = 5.5 h.
 
 | Scenario and horizon | Complete admissible sequences | Target state reachable |
 |---|---|---|
@@ -530,11 +532,16 @@ Compare your reasoning with this guidance after completing the activities.
 
 D does not specify whether the original retrieval means remains available. Either interpretation is acceptable if stated; neither changes target reachability.
 
-3. Branching occurs after acquisition and the sequences converge at analysis. Equivalent information does not guarantee identical conditions. Persistent capability loss or retained knowledge may alter subsequent possibilities. Recovering information does not necessarily restore other conditions.
-4. B loses remote transfer but retains reachability. In C, the horizon prevents completion of the local sequence without necessarily making immediate storage inaccessible. D restores reachability within 6 h through faster retrieval, not restored communications.
-5. From A to B, remote transfer is lost; from B to D, faster retrieval is added from the post-storage state. Removal of original retrieval is not assumed. Diagnostic information influences inspection choice, which produces new information, closing the stipulated loop. Adaptation does not establish improvement.
-6. In B, the intended remote sequence ceases to be admissible and the realised local sequence is admissible. E records only acquisition, retrieval and analysis; not all operations, states, timings or alternatives are established.
-7. Reconstructing accessibility requires contemporaneous records of communications, platform, images, resources and deadlines. Anticipating trajectories additionally requires rules, future conditions and selection mechanisms. Supporting a causal explanation requires evidence of the decision mechanism and a credible comparison or counterfactual, not merely observed ordering.
+
+**3.** Branching occurs after acquisition and the sequences converge at analysis. Equivalent information does not guarantee identical conditions. Persistent capability loss or retained knowledge may alter subsequent possibilities. Recovering information does not necessarily restore other conditions.
+
+**4.** B loses remote transfer but retains reachability. In C, the horizon prevents completion of the local sequence without necessarily making immediate storage inaccessible. D restores reachability within 6 h through faster retrieval, not restored communications.
+
+**5.** From A to B, remote transfer is lost; from B to D, faster retrieval is added from the post-storage state. Removal of original retrieval is not assumed. Diagnostic information influences inspection choice, which produces new information, closing the stipulated loop. Adaptation does not establish improvement.
+
+**6.** In B, the intended remote sequence ceases to be admissible and the realised local sequence is admissible. E records only acquisition, retrieval and analysis; not all operations, states, timings or alternatives are established.
+
+**7.** Reconstructing accessibility requires contemporaneous records of communications, platform, images, resources and deadlines. Anticipating trajectories additionally requires rules, future conditions and selection mechanisms. Supporting a causal explanation requires evidence of the decision mechanism and a credible comparison or counterfactual, not merely observed ordering.
 
 ### Learning self-assessment
 
