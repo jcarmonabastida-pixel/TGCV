@@ -258,3 +258,7 @@ Dirección autoriza un ciclo Cloud de 30 minutos de diagnóstico focalizado J02 
 
 ### B.3.1-R01 — candidatura diagnóstica recibida, revisión parcial (2026-12-10)
 Codex reporta APTO para revisión, STOP activación: expediente Cloud PT0-TRANS-04B-B.3.1-R01-review.tar.gz SHA256 declarado 35079dd28bc86b286c1da06adf25f0fb385c6fce74b603fb039a52c988e737e3, árbol d9fa67ec465474cfdce77050f9b259b55d012373; contenido y diffs aún no recibidos/verificados independientemente. Verificación independiente de logs LINUX-002 R02 (48308368089) y R04 (48321191416): `bwrap (enforce)`; workflow B.3.1 y observador exigen `bwrap (unconfined)`. Hipótesis principal de incompatibilidad apoyada, comando concreto de exit 1 indeterminado. Publicación/Actions bloqueadas; revisar también observador/integrador. GitHub artefacto B.3.1 ID 16412892477 caduca 2026-12-17T13:49:48Z; custodia durable aún pendiente. [Ficha R01 con revisión parcial](work-packages/PT0/PT0-TRANS-04B-B.3.1-R01.md), commit b7a094ba4f815d04b6985dc8037e34cd6e598d19. No se altera rama técnica ni main.
+
+
+### B.3.1-R01 — STOP transferencia (2026-12-10)
+Expediente original no localizado en Cloud; destino Exchange HTTP404, sin escritura según Codex. ZIP J01 preservado en Exchange commit 3b486c713e8a98cf2d5f78dc88829cf5980263df. R01 no verificable íntegramente; dependencias comprobadas en fuente publicada. Ficha 4ce2320ec94d9cd8f2b0bcf338abe2fd56ff8860. Propuesta R02 nuevo candidato con alcance ampliado y transferencia en misma sesión, pendiente autorización. Sin activación ni Actions.
