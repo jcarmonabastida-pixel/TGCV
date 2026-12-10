@@ -642,3 +642,6 @@ Dirección había autorizado R02 en ficha `06_WEB/development/work-packages/PT0/
 
 ### Criterio administrativo y autorización P01-R01 (2026-12-10)
 Dirección confirma que bloqueos administrativos no deben bloquear indefinidamente el proyecto. Evaluar controles alternativos, distinguir falta de visibilidad de ausencia de riesgo y someter riesgo residual a decisión explícita. Autoriza diagnóstico P01-R01 según ficha, no publicación, cambios de permisos ni Actions.
+
+### P01-R01 — dictamen condicionado (2026-12-10)
+Ficha dc6ab52c3998d1eb6c1dd2ba5326c68ccc655a7b. Comparativa Cloud sin nuevas regresiones observadas: B12 ERROR 50/51, Linux 11/11, diagnósticos 20/23. Plataforma falla en worktree enlazado por .git/HEAD, pasa en checkout independiente; fuente comprobada independientemente, pruebas no reejecutadas. Auditoría Cloud 0/13 push aplicables, cobertura externa parcial HTTP403/404. Pendiente aceptación expresa de excepción B12 limitada al workflow y árbol R02 y riesgo externo residual con vigilancia. Sin publicación ni Actions; hosted NOT RUN.
