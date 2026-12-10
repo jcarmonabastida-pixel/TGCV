@@ -1,18 +1,21 @@
 """Local R02 contract checks. Process labels and privileged commands are doubles."""
 
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import errno
 import hashlib
 import os
 from pathlib import Path
+import signal
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+import b_sandbox
 from contract import Rejected
-from job import integrate, verify_isolation
+from job import integrate, propose, verify_isolation
 from linux import b_observe
 from linux.b_policy import policy
 
@@ -135,6 +138,82 @@ class AppArmorEvidenceTests(unittest.TestCase):
                         with self.assertRaisesRegex(Rejected, "j02-(isolation|process)-proof"):
                             integrate({"runUrl": "synthetic-hosted"})
                         fixture.assert_not_called()
+
+
+class ObserverDiagnosticsTests(unittest.TestCase):
+    def observe_output(self, stdout=b"", stderr=b"", status=0, failure=None):
+        @contextmanager
+        def observer(*args, **kwargs):
+            kwargs["stdout"].write(stdout)
+            kwargs["stdout"].flush()
+            kwargs["stderr"].write(stderr)
+            kwargs["stderr"].flush()
+            yield Mock(wait=Mock(return_value=status, side_effect=failure))
+
+        with patch.object(b_sandbox, "managed_process", observer):
+            return b_sandbox.observe(Mock(pid=42), "/canary", "/protected", 3, time.monotonic() + 1)
+
+    def test_denial_and_allowlisted_assertion_preserve_cause(self):
+        for diagnostic in ("policy-fd permission", "apparmor child-profile-mode"):
+            with self.subTest(diagnostic=diagnostic):
+                with self.assertRaisesRegex(Rejected, f"reason={diagnostic.replace(' ', '/')} rc=1"):
+                    self.observe_output(stderr=f"j02-observation {diagnostic}\n".encode(), status=1)
+        self.assertEqual(b_observe.failure_reason(PermissionError(errno.EACCES, "restricted")), "permission")
+
+    def test_failure_logs_exclude_raw_output(self):
+        private = b"/private/synthetic-marker"
+        for stderr, status, reason in (
+                (private, 1, "unknown-exit"),
+                (b"j02-observation policy-fd " + private, 1, "unknown-exit"),
+                (private * 1000, 1, "stderr-limit"),
+                (private, -signal.SIGXFSZ, "signal"),
+                (private, 124, "child-timeout"),
+                (private, 127, "wrapper-failure")):
+            with self.subTest(reason=reason):
+                with self.assertRaisesRegex(Rejected, f"reason={reason} rc={status} "
+                                            r"elapsed_ms=\d+ stdout_bytes=25 stderr_bytes=\d+") as result:
+                    self.observe_output(stdout=private, stderr=stderr, status=status)
+                self.assertNotIn(private.decode(), str(result.exception))
+
+    def test_success_and_invalid_output(self):
+        valid = b'{"seccompPolicySha256":"synthetic","process":{"pid":42,"startTicks":1}}'
+        self.assertEqual(self.observe_output(stdout=valid)["process"]["pid"], 42)
+        for stdout, stderr, reason in (
+                (b"", b"", "empty-output"), (b"x" * 4097, b"", "stdout-limit"),
+                (b"{", b"", "invalid-json"), (b"[]", b"", "invalid-proof"),
+                (valid, b"warning", "unexpected-stderr")):
+            with self.subTest(reason=reason), self.assertRaisesRegex(Rejected, f"reason={reason} rc=0"):
+                self.observe_output(stdout=stdout, stderr=stderr)
+
+    def test_budget_timeout_and_startup(self):
+        with patch.object(b_sandbox, "managed_process") as start:
+            with self.assertRaisesRegex(Rejected, "reason=budget"):
+                b_sandbox.observe(Mock(pid=42), "/canary", "/protected", 3, time.monotonic() - 1)
+            start.assert_not_called()
+            start.side_effect = FileNotFoundError(errno.ENOENT, "/private/path")
+            with self.assertRaisesRegex(Rejected, "reason=startup") as result:
+                b_sandbox.observe(Mock(pid=42), "/canary", "/protected", 3, time.monotonic() + 1)
+            self.assertNotIn("/private/path", str(result.exception))
+        with self.assertRaisesRegex(Rejected, "reason=supervisor-timeout"):
+            self.observe_output(failure=subprocess.TimeoutExpired("observer", 1))
+
+    def test_managed_process_reaped_on_timeout(self):
+        with self.assertRaises(subprocess.TimeoutExpired):
+            with b_sandbox.managed_process([sys.executable, "-c", "import time; time.sleep(30)"],
+                                           stdin=subprocess.DEVNULL) as process:
+                process.wait(timeout=0.01)
+        self.assertIn(process.returncode, (-signal.SIGTERM, -signal.SIGKILL))
+
+    def test_observation_failure_stops_proposal_and_handoff(self):
+        with patch("job.inbound", return_value=({"report": {"observed": "broken-a"}}, {}, b"")), \
+                patch("job.WorkflowValidation") as validation, patch("job.outbound") as outbound, \
+                patch("job.SimulatedAgent") as agent, patch("job.correct_fixture") as correct:
+            validation.return_value.classify.return_value = "FAIL"
+            correct.side_effect = Rejected("j02-external-observation reason=policy-fd/permission")
+            with self.assertRaisesRegex(Rejected, "policy-fd/permission"):
+                propose({})
+            agent.assert_not_called()
+            outbound.assert_not_called()
 
 
 class ProvisioningBudgetTests(unittest.TestCase):

@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory, TemporaryFile
 import time
 
 from contract import Rejected, require
+from linux.b_observe import ERROR_REASONS, PHASES
 from linux.b_policy import ADD_SEALS, SEALS, policy
 from linux.b_probe import connect, fixtures, mutation_controls, snapshot, socket_controls
 
@@ -127,6 +128,31 @@ def verify_controls(result):
         type(result["listener"]) is int and result["listener"] in DENIAL, "j02-socket-control")
 
 
+def observer_rejection(reason, started, output, error, status=None):
+    sizes = [os.fstat(stream.fileno()).st_size for stream in (output, error)]
+    stdout, stderr = (min(size, 4097) for size in sizes)
+    elapsed = int((time.monotonic() - started) * 1000)
+    return Rejected(f"j02-external-observation reason={reason} rc={status} "
+                    f"elapsed_ms={elapsed} stdout_bytes={stdout} stderr_bytes={stderr}")
+
+
+def observer_reason(status, error):
+    if status < 0:
+        return "signal"
+    if status == 124:
+        return "child-timeout"
+    if status in (125, 126, 127):
+        return "wrapper-failure"
+    raw = read_at(error, 4097)
+    if len(raw) >= 4096:
+        return "stderr-limit"
+    fields = raw.decode("ascii", "replace").split()
+    if (status == 1 and len(fields) == 3 and fields[0] == "j02-observation" and
+            fields[1] in PHASES and fields[2] in ERROR_REASONS):
+        return f"{fields[1]}/{fields[2]}"
+    return "unknown-exit"
+
+
 def observe(process, canary, root, fd, deadline):
     with TemporaryFile() as output, TemporaryFile() as error:
         # timeout runs with the observer's UID so it can also stop privileged
@@ -135,11 +161,38 @@ def observe(process, canary, root, fd, deadline):
                    "/usr/bin/prlimit", "--fsize=4096", "--",
                    "/usr/bin/python3", "-IB", str(LINUX / "b_observe.py"), str(process.pid),
                    str(canary), str(os.getpid()), str(fd), str(root)]
-        with managed_process(command, stdin=subprocess.DEVNULL, stdout=output, stderr=error, env=ENV) as observer:
-            require(observer.wait(timeout=remaining(deadline, 8)) == 0, "j02-external-observation")
+        started = time.monotonic()
+        try:
+            budget = remaining(deadline, 8)
+        except Rejected:
+            raise observer_rejection("budget", started, output, error) from None
+        observer = None
+        try:
+            with managed_process(command, stdin=subprocess.DEVNULL, stdout=output, stderr=error, env=ENV) as observer:
+                status = observer.wait(timeout=budget)
+        except subprocess.TimeoutExpired:
+            raise observer_rejection("supervisor-timeout", started, output, error) from None
+        except OSError:
+            reason = "cleanup" if observer is not None else "startup"
+            raise observer_rejection(reason, started, output, error) from None
+        if status != 0:
+            raise observer_rejection(observer_reason(status, error), started, output, error, status)
         evidence = read_at(output, 4097)
-        require(0 < len(evidence) <= 4096, "j02-external-observation")
-        return json.loads(evidence)
+        if not evidence or len(evidence) > 4096:
+            reason = "empty-output" if not evidence else "stdout-limit"
+            raise observer_rejection(reason, started, output, error, status)
+        try:
+            proof = json.loads(evidence)
+        except (ValueError, RecursionError):
+            raise observer_rejection("invalid-json", started, output, error, status) from None
+        if (type(proof) is not dict or type(proof.get("seccompPolicySha256")) is not str or
+                type(proof.get("process")) is not dict or
+                any(type(proof["process"].get(key)) is not int or proof["process"][key] <= 0
+                    for key in ("pid", "startTicks"))):
+            raise observer_rejection("invalid-proof", started, output, error, status)
+        if os.fstat(error.fileno()).st_size:
+            raise observer_rejection("unexpected-stderr", started, output, error, status)
+        return proof
 
 
 def observed_process_exited(proof):
