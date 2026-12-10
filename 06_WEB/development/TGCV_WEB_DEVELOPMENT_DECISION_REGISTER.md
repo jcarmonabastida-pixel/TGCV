@@ -661,3 +661,7 @@ Run 48592418709 J01 success, J02 failure j02-external-observation, J03/J04 skipp
 
 ### Recuperación integrada posterior a H01 (2026-12-10)
 Propuesta B.3.1-R02-RECOVERY-01, ficha commit 14b06aee06754bb08dde2721250568e452f636fa: eliminar fallos opacos del observador, pruebas positivas/negativas y diagnóstico causal, corrección sin rebajar aislamiento, una publicación y hasta dos hosted controlados solo con nueva autorización expresa. Prioridad: funcionamiento end-to-end y evidencias duraderas; no fragmentar en sucesivos diagnósticos sin trazas. Estado propuesta, aún no autorizada. H01 FAIL y B.3 abierto.
+
+
+### RECOVERY-01 — autorización expresa (2026-12-10)
+Dirección aprueba el paquete integrado: implementación y validación Cloud hasta 90 minutos y dos ciclos, publicación técnica condicionada y hasta dos despachos hospedados de máximo 30 minutos cada uno, segundo únicamente tras causa acreditada y reparación validada. Mantener todos los controles, vigilancia, custodia y límites de la ficha. No main, B.3.2, F1 ni TinyFish. E01/E02 anteriores no se amplían automáticamente; nuevas excepciones de seguridad o preservación fuera del alcance requieren decisión expresa. Estado AUTORIZADO, pendiente ejecución. No fragmentar en autorizaciones menores dentro del perímetro.
