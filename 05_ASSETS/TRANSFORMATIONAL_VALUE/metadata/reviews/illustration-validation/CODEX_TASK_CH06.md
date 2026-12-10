@@ -2,11 +2,16 @@
 
 Owner approved hybrid model on 2026-12-10. Repository: `jcarmonabastida-pixel/TGCV`. Required source branch: `strategy/transformational-value-learning`. Do not modify `main`, activate workflows, deploy or use TinyFish. GitHub is the source of truth.
 
-## Fresh task preflight (approved 2026-12-10)
+## Fresh task preflight and authorized source preparation
 
-The previous task is BLOCKED and must remain untouched: its attempted tracking switch failed because origin only configured main; HEAD remained on work and 378 changes were staged. Do not resume, reset or clean that checkout.
+Owner authorization 2026-12-10: when the Cloud interface has no source-branch selector, a fresh clean checkout from main is an admissible starting point, not the editorial source. Preserve all prior blocked tasks. Verify repository identity and clean index/worktree (including untracked files), record initial HEAD and branch, and verify Git integrity. Obtain the exact authorized remote SHA with git ls-remote or a read-only GitHub branch lookup. If HEAD differs, fetch only the authorized ref and verify FETCH_HEAD equals that SHA before switching. Use a new local branch without upstream tracking:
 
-Start a fresh Codex task selecting strategy/transformational-value-learning as the source branch. A managed local branch named work is acceptable: source identity is established by commit, not local branch name. Verify repository identity, clean index and working tree, and exact HEAD equality with the current authorized remote branch SHA (obtain via read-only GitHub branch lookup or git ls-remote). Record both SHAs and selected source branch. Verify required manuscripts, procedure and validator exist at HEAD. If any check fails or remote identity cannot be established, STOP. Do not switch branches, alter refspecs or create worktrees. No push or remote changes are authorized.
+```bash
+git fetch origin refs/heads/strategy/transformational-value-learning
+git switch --no-track -c tv-illustration-validation FETCH_HEAD
+```
+
+Execute commands separately, checking exit status and SHA between them. Stop if the local branch already exists, fetch fails, SHA differs, or any unexpected state occurs. After switching verify HEAD equals the authorized remote SHA, index/worktree are clean, and required manuscripts, procedure and validator exist. Record all results. If HEAD already matches, no switch is needed. No reset, clean, stash, forced switch, refspec change, worktree creation, push or remote branch change. On failure preserve the checkout and report BLOCKED. This preparation is authorized; dependency installation and integration remain separately gated.
 
 ## Scope
 
