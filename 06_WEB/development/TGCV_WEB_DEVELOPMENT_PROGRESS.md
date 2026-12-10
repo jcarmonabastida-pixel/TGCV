@@ -287,3 +287,6 @@ Ficha dc6ab52c3998d1eb6c1dd2ba5326c68ccc655a7b. Comparativa Cloud sin nuevas reg
 
 ### P01-R02 autorizado (2026-12-10)
 Dirección aprueba E01 B12 ERROR limitado al workflow Linux y árbol exacto R02, E02 riesgo administrativo residual limitado a único push con vigilancia inmediata/+5/+15/+30 min. Autoriza publicación condicionada según ficha 0bd4cde245676b420eeaa229773abfd3b8e4eb2f. Sin main ni despacho manual Actions; hosted NOT RUN. Pendiente ejecución Cloud.
+
+### P01-R02 — publicación técnica completada (2026-12-10)
+Commit técnico 1c05cc9ac2b652119d93e65b57804535aa20d22e, padre 2406d8eb3d28f84920f1e79804c076cbfb89586c, árbol 22b5801281d044d950c411e1b7fd43c3cea52500, cinco rutas/blobs verificados independientemente, main inalterado. Codex completó cuatro puntos vigilancia inicial/+5/+15/+30 sin incidencias visibles; verificación independiente push runs0, checks0. Excepción E01 B12 ERROR y tres auxiliares históricos abiertos, E02 incertidumbre externa residual documentada. Ficha de resultado commit fb7a8df8f0c4a6045bf858fc2f182518837b2a15. P01-R02 APTO publicación; hosted NOT RUN, no cierre B.3.1/B.3.
