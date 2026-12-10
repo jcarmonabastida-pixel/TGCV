@@ -308,8 +308,8 @@ content:
       es: glossary/es/espacio-de-transformaciones-accesibles.md
       en: glossary/en/accessible-transformation-space.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
   - content_id: TV-DIA-001
     content_type: diagram
     title:
@@ -511,8 +511,8 @@ content:
       es: glossary/es/sistema-de-interes.md
       en: glossary/en/system-of-interest.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-003
     content_type: glossary_entry
@@ -523,8 +523,8 @@ content:
       es: glossary/es/frontera-del-sistema.md
       en: glossary/en/system-boundary.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-004
     content_type: glossary_entry
@@ -535,8 +535,8 @@ content:
       es: glossary/es/entorno.md
       en: glossary/en/environment.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-005
     content_type: glossary_entry
@@ -547,8 +547,8 @@ content:
       es: glossary/es/contexto.md
       en: glossary/en/context.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-006
     content_type: glossary_entry
@@ -559,8 +559,8 @@ content:
       es: glossary/es/comportamiento-emergente.md
       en: glossary/en/emergent-behaviour.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-007
     content_type: glossary_entry
@@ -571,8 +571,8 @@ content:
       es: glossary/es/capacidad-del-sistema.md
       en: glossary/en/system-capability.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-008
     content_type: glossary_entry
@@ -583,8 +583,8 @@ content:
       es: glossary/es/dependencia.md
       en: glossary/en/dependency.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-009
     content_type: glossary_entry
@@ -595,8 +595,8 @@ content:
       es: glossary/es/bucle-de-realimentacion.md
       en: glossary/en/feedback-loop.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-010
     content_type: glossary_entry
@@ -607,8 +607,8 @@ content:
       es: glossary/es/supuesto.md
       en: glossary/en/assumption.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-011
     content_type: glossary_entry
@@ -619,8 +619,8 @@ content:
       es: glossary/es/omision-deliberada.md
       en: glossary/en/deliberate-omission.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-012
     content_type: glossary_entry
@@ -631,8 +631,8 @@ content:
       es: glossary/es/restriccion.md
       en: glossary/en/constraint.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-013
     content_type: glossary_entry
@@ -643,8 +643,8 @@ content:
       es: glossary/es/cuello-de-botella.md
       en: glossary/en/bottleneck.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-014
     content_type: glossary_entry
@@ -655,8 +655,8 @@ content:
       es: glossary/es/requisito.md
       en: glossary/en/requirement.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-015
     content_type: glossary_entry
@@ -667,8 +667,8 @@ content:
       es: glossary/es/objetivo-de-rendimiento.md
       en: glossary/en/performance-objective.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-016
     content_type: glossary_entry
@@ -679,8 +679,8 @@ content:
       es: glossary/es/preferencia.md
       en: glossary/en/preference.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-BM-06
     content_type: back_matter
@@ -722,8 +722,8 @@ content:
       es: glossary/es/cambio.md
       en: glossary/en/change.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-018
     content_type: glossary_entry
@@ -734,8 +734,8 @@ content:
       es: glossary/es/accion.md
       en: glossary/en/action.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-019
     content_type: glossary_entry
@@ -746,8 +746,8 @@ content:
       es: glossary/es/operacion.md
       en: glossary/en/operation.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-020
     content_type: glossary_entry
@@ -758,8 +758,8 @@ content:
       es: glossary/es/transformacion.md
       en: glossary/en/transformation.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-021
     content_type: glossary_entry
@@ -770,8 +770,8 @@ content:
       es: glossary/es/estado-del-sistema.md
       en: glossary/en/system-state.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-022
     content_type: glossary_entry
@@ -782,8 +782,8 @@ content:
       es: glossary/es/transicion.md
       en: glossary/en/transition.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-023
     content_type: glossary_entry
@@ -794,8 +794,8 @@ content:
       es: glossary/es/transformacion-candidata.md
       en: glossary/en/candidate-transformation.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-024
     content_type: glossary_entry
@@ -806,8 +806,8 @@ content:
       es: glossary/es/transformacion-accesible.md
       en: glossary/en/accessible-transformation.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-025
     content_type: glossary_entry
@@ -818,8 +818,8 @@ content:
       es: glossary/es/alcanzabilidad.md
       en: glossary/en/reachability.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-026
     content_type: glossary_entry
@@ -830,8 +830,8 @@ content:
       es: glossary/es/trayectoria.md
       en: glossary/en/trajectory.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-027
     content_type: glossary_entry
@@ -842,8 +842,8 @@ content:
       es: glossary/es/dependencia-de-la-trayectoria.md
       en: glossary/en/path-dependence.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-DIA-013
     content_type: diagram
@@ -1792,8 +1792,8 @@ content:
       es: glossary/es/parte-interesada.md
       en: glossary/en/stakeholder.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-029
     content_type: glossary_entry
@@ -1804,8 +1804,8 @@ content:
       es: glossary/es/valor-potencial.md
       en: glossary/en/potential-value.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-030
     content_type: glossary_entry
@@ -1816,8 +1816,8 @@ content:
       es: glossary/es/valor-esperado.md
       en: glossary/en/anticipated-value.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-031
     content_type: glossary_entry
@@ -1828,8 +1828,8 @@ content:
       es: glossary/es/valor-realizado.md
       en: glossary/en/realised-value.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-032
     content_type: glossary_entry
@@ -1840,8 +1840,8 @@ content:
       es: glossary/es/contrafactual.md
       en: glossary/en/counterfactual.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-033
     content_type: glossary_entry
@@ -1852,8 +1852,8 @@ content:
       es: glossary/es/contribucion-causal.md
       en: glossary/en/causal-contribution.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-034
     content_type: glossary_entry
@@ -1864,8 +1864,8 @@ content:
       es: glossary/es/atribucion-causal.md
       en: glossary/en/causal-attribution.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-035
     content_type: glossary_entry
@@ -1876,8 +1876,8 @@ content:
       es: glossary/es/identificacion-causal.md
       en: glossary/en/causal-identification.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-036
     content_type: glossary_entry
@@ -1888,8 +1888,8 @@ content:
       es: glossary/es/compromiso-entre-objetivos.md
       en: glossary/en/trade-off.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-037
     content_type: glossary_entry
@@ -1900,8 +1900,8 @@ content:
       es: glossary/es/externalidad.md
       en: glossary/en/externality.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-038
     content_type: glossary_entry
@@ -1912,8 +1912,8 @@ content:
       es: glossary/es/efecto-no-intencionado.md
       en: glossary/en/unintended-effect.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-039
     content_type: glossary_entry
@@ -1924,8 +1924,8 @@ content:
       es: glossary/es/efecto-no-anticipado.md
       en: glossary/en/unanticipated-effect.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-040
     content_type: glossary_entry
@@ -1936,8 +1936,8 @@ content:
       es: glossary/es/apropiacion-de-valor.md
       en: glossary/en/value-capture.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-041
     content_type: glossary_entry
@@ -1948,8 +1948,8 @@ content:
       es: glossary/es/distribucion-del-valor.md
       en: glossary/en/value-distribution.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-042
     content_type: glossary_entry
@@ -1960,8 +1960,8 @@ content:
       es: glossary/es/equidad.md
       en: glossary/en/equity.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-TERM-043
     content_type: glossary_entry
@@ -1972,8 +1972,8 @@ content:
       es: glossary/es/mejora-de-Pareto.md
       en: glossary/en/Pareto-improvement.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
 
   - content_id: TV-CASE-001
     content_type: case_study
