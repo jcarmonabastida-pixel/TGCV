@@ -46,6 +46,10 @@ Dirección aprueba expresamente la [ficha y encargo](PT0-TRANS-04B-B.1.md), Git 
 
 Dirección autoriza expresamente la recuperación del checkout Cloud preservando la rama work y la reanudación de PT0-TRANS-04B-B.1 con los límites originales (60 minutos, 3 ciclos de corrección técnica, máximo una corrección por escenario, cero API del circuito, cero Actions, cero push remoto del candidato). Recuperar referencia focal, verificar SHA exacto e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f, seleccionar checkout sin modificar work, sin reset, merge, rebase ni nuevo worktree. Completar preflight y reanudar E01–E07 si todos los controles pasan; detener ante divergencia o impedimento. No amplía ni reinicia implícitamente presupuesto consumido. Fecha: 2026-12-10.
 
+### DEC-CLOUD-EXCHANGE-001 — decisión de Dirección (2026-12-10)
+
+**DEC-CLOUD-EXCHANGE-001.** TGCV-Evidence es el canal privado ordinario bidireccional de intercambio de archivos entre Codex Cloud y ChatGPT, además de custodia permanente. La ficha autorizada delimita archivos, dirección, destino y límites; no requiere autorización adicional para transferencias ya comprendidas, ni concede acceso general. Antes de transferir, confirmar privacidad, acceso mínimo y Actions deshabilitado (confirmación administrativa de Dirección si la API no permite comprobarlo); detenerse si falta confirmación. Usar rutas únicas por fase, paquete y operación; distinguir entregas de trabajo y originales permanentes. Registrar procedencia, tamaño, SHA-256, manifiesto cuando corresponda y commit; recuperar por SHA y verificar integridad y rutas seguras. No ejecutar código recibido sin autorización, almacenar secretos, sobrescribir originales, publicar ni ampliar permisos. TGCV conserva autoridad normativa y técnica. No usar Base64 manual como canal ordinario. Política: [CUSTODY_POLICY.md](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/89233638b2530806a0883dbace3b444ab139f793/CUSTODY_POLICY.md).
+
 ## 2. Arquitectura y evolución de las decisiones
 
 ```mermaid
