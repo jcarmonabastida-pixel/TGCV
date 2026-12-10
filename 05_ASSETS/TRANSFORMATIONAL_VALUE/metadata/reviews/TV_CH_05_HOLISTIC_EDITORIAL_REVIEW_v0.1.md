@@ -20,3 +20,19 @@ Both manuscripts contain introduction, sections 5.1–5.9 in approved order, sev
 7. Final verification and renewed owner approval.
 
 No manuscript or asset changes at control 1. Original approval remains historical and current baseline status; retrospective review is not complete. No publication authorised.
+
+## Control 2 — Conceptual completeness and self-contained learning (review findings)
+
+2026-12-10. Paired approved v1.0 manuscripts inspected at c57b28edc48c0e3b08b713eaf6198cebf60171ce. All nine approved conceptual units are present. No missing canonical definition identified in this review. Proposed bounded enrichments, pending owner acceptance and paired drafting:
+
+| ID | Location | Proposed treatment |
+|---|---|---|
+| CH05-HOL-001 | Exercise | Reader-facing answer guidance based on prior independent solution, including qualified scenario D interpretations; seven objective-linked self-assessment prompts. |
+| CH05-HOL-002 | 5.1 | Compact comparison of accessible, selected, attempted and realised transformations; not mandatory stages. |
+| CH05-HOL-003 | 5.2 | Explicitly distinguish immediate accessibility from reachability through successive admissible steps; explain horizon and state-dependent conditions using Fig. 5.1, without introducing new formalism. |
+| CH05-HOL-004 | 5.3 | Explain why convergence depends on represented variables and how relevant persistent differences can require refining representation; distinguish from full-state restoration. |
+| CH05-HOL-005 | 5.4 | Expand PDDL (Planning Domain Definition Language) on first use, retain scoped formal analogy. |
+| CH05-HOL-006 | 5.6 | Use Fig. 5.7 to distinguish equal cardinality from equal membership and consequences; no automatic value or causal inference. |
+| CH05-HOL-007 | 5.8 | Compact comparison of retrospective accessibility reconstruction, future anticipation and causal attribution, with distinct evidence needs; existing prose already covers all three. |
+
+5.5 and 5.7 sufficient as written; reconcile 5.9 after accepted changes. These are didactic enrichments, not established scientific defects. No new figures or canonical terms proposed at this gate. No fresh external source audit, visual rendering or manuscript changes. Control 2 review findings recorded; implementation and final disposition pending owner decision. Control 3 remains pending.
