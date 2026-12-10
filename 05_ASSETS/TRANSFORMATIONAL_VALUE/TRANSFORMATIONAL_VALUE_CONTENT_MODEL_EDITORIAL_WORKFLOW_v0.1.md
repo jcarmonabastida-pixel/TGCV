@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.23  
+**Version:** 0.24  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -917,7 +917,11 @@ Parameterized chapter/range/revision inputs pass source identity, XML and invent
 
 V01–V10 technical candidate was delivered through TGCV-Exchange (commit `bcbfa00410cd56541bd4117e21fd409fdc895713`) and independently recovered and checked on 2026-12-10: ZIP SHA-256 exact, 21/21 declared file hashes, 18/18 regressions reported by producer, and preliminary static vocabulary compatibility of 66 SVGs. **Do not adopt the reusable pipeline before correcting the figure-numbering defect for non-initial subsets and proving the Debian-packaged renderer on the Ubuntu 24.04 hosted runner.** This does not authorize integration, workflows, 66 renders or Control 5 closure. See [independent V01–V10 review](metadata/reviews/illustration-validation/V01_V10_INDEPENDENT_REVIEW.md).
 
+The owner authorized the O1–O2 corrective iteration on 2026-12-10, including isolated Ubuntu 24.04 compatibility testing and a new Exchange handoff. If no authorized Ubuntu environment is available, O2 remains BLOCKED. Integration and Actions activation remain separately gated.
+
 ## 25. Version history
+
+- **v0.24 — 2026-12-10:** Records owner authorization for O1–O2 corrective iteration.
 
 - **v0.23 — 2026-12-10:** Records independent V01–V10 receipt and adoption gates O1/O2, reconciles unique section numbering.
 
