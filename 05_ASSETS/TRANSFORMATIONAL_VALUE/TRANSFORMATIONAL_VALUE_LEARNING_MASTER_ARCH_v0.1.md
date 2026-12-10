@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.5  
-**Date:** 2026-12-09  
+**Version:** 2.6  
+**Date:** 2026-12-10  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
 **Canonical location:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`
@@ -319,6 +319,30 @@ Not all page types need to be populated at launch.
 - Rich concept maps or graph navigation.
 
 Do not let later enhancements delay a coherent first release.
+
+### 5.6 Complementary learning resources — Conceptual Explorers
+
+Learning combines the autonomous bilingual book with complementary tutorials, exercises, guides, conceptual explorers and future workshops/courses. Explorers enable controlled hypothetical experimentation, immediate feedback and explicit interpretation and limitations; they do not reproduce illustrations or constitute TGCV scientific evidence. The book remains independently comprehensible. This is a conceptual architecture, not a navigation or publication authorisation.
+
+| Resource | Chapter / objective / figures | Didactic purpose |
+|---|---|---|
+| TV-CE-001 Counterfactual Explorer / Explorador contrafactual | 6.5 / OA6.4 / 6.14 | Distinguish observed change from hypothetical causal effect |
+| TV-CE-002 Possibilities and Value Explorer / Explorador de posibilidades y valor | 6.6 / OA6.5 / 6.15–6.18 | Distinguish structural change from economic consequences |
+| TV-CE-003 Distribution and Pareto Improvement Explorer / Explorador de distribución y mejora de Pareto | 6.7 / OA6.6 / 6.22–6.24 | Distinguish aggregate, individual and Pareto improvement |
+
+```mermaid
+flowchart TD
+ L[Learning] --> B[Autonomous book]
+ L --> M[Complementary materials]
+ M --> E[Conceptual Explorers]
+ B -. learning objectives .-> E
+ E --> C1[Counterfactual]
+ E --> C2[Possibilities and value]
+ E --> C3[Distribution and Pareto]
+ M -. future .-> F[Exercises, guides, workshops, courses]
+```
+
+The [canonical resource specification](learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md) records the recovered partial catalogue, functional models, acceptance cases and gaps. All three are specified and prototypes are described; executable prototypes, complete editorial approvals, implementation and verification are not yet evidenced. SP2 retains editorial authority; SP4 implements approved resources in the shared Astro/Starlight platform. Native ES/EN equivalence, accessibility, responsive design and links to the corresponding chapter are mandatory. The global catalogue remains unverified. No manuscript changes or development authorised.
 
 ## 6. Knowledge and content architecture
 
