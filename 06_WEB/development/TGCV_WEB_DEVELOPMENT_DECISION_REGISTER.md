@@ -658,3 +658,6 @@ Dirección autoriza un único despacho correction sobre 1c05cc9ac2b652119d93e65b
 
 ### H01 — FAIL observado en J02 (2026-12-10)
 Run 48592418709 J01 success, J02 failure j02-external-observation, J03/J04 skipped. AppArmor profile provenance/load global PASS; confinement efectivo y seccomp/D03–D08 NOT ACCREDITED. Revisión independiente del código revela supresión de stderr del observador por require del supervisor, sin causa material determinada. Evidencia del ZIP original J01 y logs J01/J02 custodiados en TGCV-Evidence commit 30531e3812b65494a2bf21c51c7dfad98f926051; TAR temporal Codex no recuperado. Ficha H01 resultado 89d01577196d302e925027b20d7613f937f8bd57. No más lanzamientos integrales sin captura causal y comprobaciones previas específicas; B.3 abierto.
+
+### Recuperación integrada posterior a H01 (2026-12-10)
+Propuesta B.3.1-R02-RECOVERY-01, ficha commit 14b06aee06754bb08dde2721250568e452f636fa: eliminar fallos opacos del observador, pruebas positivas/negativas y diagnóstico causal, corrección sin rebajar aislamiento, una publicación y hasta dos hosted controlados solo con nueva autorización expresa. Prioridad: funcionamiento end-to-end y evidencias duraderas; no fragmentar en sucesivos diagnósticos sin trazas. Estado propuesta, aún no autorizada. H01 FAIL y B.3 abierto.
