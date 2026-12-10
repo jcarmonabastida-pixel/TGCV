@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.28
+version: 0.29
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -90,7 +90,7 @@ El propósito de este paso no es afirmar de antemano qué puede hacer el sistema
 
 > **[Transformación accesible](../../../glossary/es/transformacion-accesible.md)**
 >
-> Transformación candidata que, bajo un estado del sistema y unas condiciones contextuales, restricciones, recursos y condiciones operativas especificados, satisface un criterio explícito de accesibilidad y está disponible para su realización. La accesibilidad se evalúa independientemente de la selección, planificación, intento, ejecución y resultados posteriores.
+> Es una transformación candidata que, bajo un estado del sistema y unas condiciones contextuales, restricciones, recursos y condiciones operativas especificados, satisface un criterio explícito de accesibilidad y está disponible para su realización. La accesibilidad se evalúa independientemente de la selección, planificación, intento, ejecución y resultados posteriores.
 
 Una transformación candidata es accesible cuando, dadas unas condiciones especificadas, está al alcance del sistema: es decir, cuando el estado del sistema, el contexto y las restricciones, los recursos y las condiciones operativas pertinentes permiten considerarla disponible para su realización. La accesibilidad expresa una evaluación condicionada de esa disponibilidad; no significa que la transformación haya sido seleccionada, planificada, intentada, ejecutada o realizada. En el modelo analítico actual, el espacio se representa como una función del estado del sistema y de las condiciones y restricciones pertinentes:
 

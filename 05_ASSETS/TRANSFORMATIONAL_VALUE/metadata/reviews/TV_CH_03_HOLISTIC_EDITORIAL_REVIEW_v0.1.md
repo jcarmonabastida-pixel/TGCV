@@ -48,3 +48,7 @@ Twelve bilingual figures were placed at the approved anchors. The [CH03 integrat
 ## Editorial refinements M01–M04 — 2026-12-10
 
 Owner approval: “de acuerdo”. Applied in both manuscripts: numerical indicator table, evidence contribution/limitations table, figure 3.12 before task instructions, and explicit exercise assumptions before tasks. Illustration assets and scientific results unchanged. Final editorial approval remains pending.
+
+## Documentary and targeted bilingual validation — 2026-12-10
+
+At base eb958d688f7f09f41bf827ce2c39a2e30c70dedb: 26/26 relative link destinations per language exist; 4/4 bibliographic anchors per language verified; 12 illustration identifiers and 10 display equations correspond. Four canonical definition pairs checked against glossary; seven exact matches and one Spanish grammatical prefix aligned in this commit. Two minor English corrections applied (repeated transition and B notation). Sections 3.8–3.10 received targeted semantic review; full line-by-line bilingual review and external DOI resolution not independently certified. Final owner approval pending; draft status retained.

@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.10
+version: 1.11
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -362,11 +362,11 @@ The available evidence comes from distinct studies and analyses. It is not one c
 | Synthetic illustration | Non-equivalence between levels | Does not estimate real-world frequency |
 | Synthetic value experiment | Bounded causal contribution | Empirical validation remains open |
 
-Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. They also provide bounded synthetic causal evidence concerning a specific measure of value. They do not demonstrate a universal theory of transformation dynamics or resolve the general relationship between accessibility and value.
+Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. In addition, they provide bounded synthetic causal evidence concerning a specific measure of value. They do not demonstrate a universal theory of transformation dynamics or resolve the general relationship between accessibility and value.
 
 ## 3.9 What accessibility does not imply: execution, adoption or value
 
-Consider a system for which four transformations, \(A\), \(B\), \(C\) and \(D\), are available. Their presence in its accessible space does not mean that any of them will necessarily be realised. The system may choose (B), take no action, postpone a decision or follow a different trajectory at another time.
+Consider a system for which four transformations, \(A\), \(B\), \(C\) and \(D\), are available. Their presence in its accessible space does not mean that any of them will necessarily be realised. The system may choose \(B\), take no action, postpone a decision or follow a different trajectory at another time.
 
 Five related but non-equivalent analytical levels should be kept distinct:
 
