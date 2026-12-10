@@ -15,7 +15,7 @@
 
 ## Technical evidence inspection (producer report and intact logs)
 
-The archive contains `INFORME.md`, `candidate/RUNBOOK.md`, `candidate/provision.py`, `candidate/validate.py`, `candidate/workflow.template.yml`, lockfile, two diffs, Dockerfile, Ubuntu test script, and per-environment PNGs, manifests, diagnostic traces and regression logs. These were inspected as source/evidence, not executed independently.
+The archive contains `INFORME.md`, `candidate/RUNBOOK.md`, `candidate/provision.py`, `candidate/validate.py`, `candidate/workflow.template.yml`, lockfile, two diffs, Dockerfile, Ubuntu test script, and per-environment PNGs, manifests, diagnostic traces and regression logs. The report, runbook, platform-comparison evidence, both regression logs, and workflow template were read; the remaining code and diff files were confirmed as present and cryptographically intact but have **not** received a complete independent line-by-line review or execution. No extracted code was executed.
 
 | Area | Finding and boundary |
 |---|---|
