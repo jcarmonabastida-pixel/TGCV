@@ -1,7 +1,7 @@
 # PT0-TRANS-04B · B.3-P01 — Reconstrucción exacta
-Estado: propuesta pendiente de autorización expresa de ejecución. No autoriza B.3 ni Actions.
+Estado: AUTORIZADO por Dirección el 2026-12-10 para ejecución B.3-P01 en Codex Cloud, npm ci si necesario y persistencia documental de resultados. No autoriza B.3 hospedada ni Actions.
 Base técnica web/pt0-feedback-poc: e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f.
 Recuperar TGCV-Exchange privado, commit 02e57da1137cef32e868df194978e2bda52680d5, PT0/TRANS-04B/B.2.7-A/PT0-TRANS-04B-B2.7-A-review.tar.gz, 37262 bytes, SHA256 06b2b0d2c5acaf40a7e9fbfeadf30d36304536aa4bf5f7be035745459c84c75e.
 Consultar revisión B.2.7-B en este directorio y ambos AGENTS vigentes.
-## Encargo propuesto
+## Encargo autorizado
 Codex Cloud: verificar base y manifiesto 19/19, aplicar E01-candidate.patch sobre checkout limpio de la base exacta; verificar inventario de 13 rutas, identidad de blobs resultantes, diff protegido y sintaxis. Repetir 40 pruebas Python, 11 CF, 11 LINUX-002 y npm run validate (8 Vitest y build); npm ci solo si necesario, telemetría Astro deshabilitada. No modificar candidato ni corregir defectos: STOP ante discrepancia. Registrar árbol Git resultante, diff, hashes, comandos y resultados; conservar expediente original. Proponer mecanismo de activación manual sin main, sin implementarlo. No commit/push, API del circuito, Actions, nuevas dependencias, cambios de workflows activos ni F1. Límite propuesto 30 minutos, un ciclo. Comunicar resultados en sesión; cualquier transferencia nueva requiere autorización específica. La ejecución efectiva de confinamiento queda para B.3. P02 y publicación del candidato requieren decisión separada.
