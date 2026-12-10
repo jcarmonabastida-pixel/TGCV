@@ -10,8 +10,8 @@ content:
       es: book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md
       en: book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     glossary_terms:
       - TV-TERM-007
       - TV-TERM-008
@@ -37,6 +37,7 @@ content:
       - TV-REF-007
       - TV-REF-008
       - TV-REF-009
+    # Owner approved paired v0.5 on 2026-12-10; editorial closure recorded in TV_CH_02_HOLISTIC_EDITORIAL_REVIEW_v0.1.md.
   - content_id: TV-CH-01
     content_type: chapter
     title:
