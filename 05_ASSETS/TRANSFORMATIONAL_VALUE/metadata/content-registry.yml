@@ -114,7 +114,6 @@ content:
       - TV-DIA-076
       - TV-DIA-077
       - TV-DIA-078
-      - TV-DIA-002
     references:
       - TV-REF-001
       - TV-REF-002
@@ -322,7 +321,7 @@ content:
     conceptual_sources:
       es: assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.mmd
       en: assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.mmd
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1250,7 +1249,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-046/source/components-organised-system.es.svg
       en: assets/diagrams/TV-DIA-046/source/components-organised-system.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1262,7 +1261,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.es.svg
       en: assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1274,7 +1273,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.es.svg
       en: assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1286,7 +1285,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-049/source/capability-conditions.es.svg
       en: assets/diagrams/TV-DIA-049/source/capability-conditions.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1298,7 +1297,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-050/source/water-network-relationships.es.svg
       en: assets/diagrams/TV-DIA-050/source/water-network-relationships.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
       - TV-DIA-002
@@ -1312,7 +1311,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.es.svg
       en: assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1324,7 +1323,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-052/source/open-system-exchanges.es.svg
       en: assets/diagrams/TV-DIA-052/source/open-system-exchanges.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1336,7 +1335,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-053/source/snapshot-trajectory.es.svg
       en: assets/diagrams/TV-DIA-053/source/snapshot-trajectory.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1348,7 +1347,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-054/source/one-system-different-models.es.svg
       en: assets/diagrams/TV-DIA-054/source/one-system-different-models.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1360,7 +1359,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-055/source/local-system-optimisation.es.svg
       en: assets/diagrams/TV-DIA-055/source/local-system-optimisation.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1372,7 +1371,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.es.svg
       en: assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-01
 
@@ -1384,7 +1383,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.es.svg
       en: assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1396,7 +1395,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-058/source/comparable-states-transition.es.svg
       en: assets/diagrams/TV-DIA-058/source/comparable-states-transition.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1408,7 +1407,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-059/source/transformation-description.es.svg
       en: assets/diagrams/TV-DIA-059/source/transformation-description.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1420,7 +1419,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.es.svg
       en: assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1432,7 +1431,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.es.svg
       en: assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1444,7 +1443,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.es.svg
       en: assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1456,7 +1455,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-063/source/transformation-system-levels.es.svg
       en: assets/diagrams/TV-DIA-063/source/transformation-system-levels.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1468,7 +1467,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.es.svg
       en: assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1480,7 +1479,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.es.svg
       en: assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1492,7 +1491,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.es.svg
       en: assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1504,7 +1503,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.es.svg
       en: assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-02
 
@@ -1516,7 +1515,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.es.svg
       en: assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1528,7 +1527,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-069/source/candidate-accessible-space.es.svg
       en: assets/diagrams/TV-DIA-069/source/candidate-accessible-space.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1540,7 +1539,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.es.svg
       en: assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1552,7 +1551,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.es.svg
       en: assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1564,7 +1563,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.es.svg
       en: assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1576,7 +1575,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.es.svg
       en: assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1588,7 +1587,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.es.svg
       en: assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1600,7 +1599,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.es.svg
       en: assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1612,7 +1611,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.es.svg
       en: assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1624,7 +1623,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.es.svg
       en: assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
@@ -1636,7 +1635,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.es.svg
       en: assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-03
 
