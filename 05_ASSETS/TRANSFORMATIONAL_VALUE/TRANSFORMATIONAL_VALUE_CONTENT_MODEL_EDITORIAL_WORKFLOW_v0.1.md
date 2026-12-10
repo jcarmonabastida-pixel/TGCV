@@ -919,7 +919,11 @@ V01–V10 technical candidate was delivered through TGCV-Exchange (commit `bcbfa
 
 The owner authorized the O1–O2 corrective iteration on 2026-12-10, including isolated Ubuntu 24.04 compatibility testing and a new Exchange handoff. If no authorized Ubuntu environment is available, O2 remains BLOCKED. Integration and Actions activation remain separately gated.
 
+The reusable rendering architecture and authorized C01–C09 consolidation scope are governed by the [illustration validator procedure](metadata/reviews/illustration-validation/PROCEDURE.md). Owner authorization 2026-12-10 covers candidate preparation and focused regression only; integration and full validation remain separately gated.
+
 ## 25. Version history
+
+- **v0.23 — 2026-12-10:** Records authorized reusable rendering consolidation C01–C09 and links its governing diagram and scope.
 
 - **v0.24 — 2026-12-10:** Records owner authorization for O1–O2 corrective iteration.
 
