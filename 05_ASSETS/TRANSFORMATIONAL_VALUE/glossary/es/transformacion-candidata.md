@@ -5,9 +5,9 @@ title: "transformación candidata"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Definición canónica de transformación candidata."
@@ -23,5 +23,3 @@ license: null
 Descripción suficientemente concreta de un posible cambio en el sistema, formulada como objeto de análisis para determinar su viabilidad o accesibilidad. Su condición de candidata no demuestra que el sistema pueda realizarla ni que esté disponible para su realización.
 
 **Distinción clave:** No debe confundirse una transformación candidata con una transformación que el sistema pueda realizar bajo las condiciones consideradas.
-
-**Distinción clave:** No debe confundirse una alternativa formulada con una transformación que el sistema pueda realizar en las condiciones consideradas.
