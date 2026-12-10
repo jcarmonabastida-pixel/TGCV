@@ -56,6 +56,12 @@ La aceptación exige selección verificable de los pesos 400/500/600, no solo no
 
 La revisión independiente del diff y evidencias constituye una puerta de aceptación distinta del PASS informado por Codex. No aceptar la adaptación ni modificar workflows antes de esa revisión y autorización.
 
+## Intercambio Cloud temporal · TV-ILLUSTRATION-TRANSFER-001
+
+2026-12-10 transfer TV-ILLUSTRATION-TRANSFER-001: Codex Cloud BLOCKED before commit because GitHub Actions settings query returned HTTP 403. Existing prior Director administrative confirmation is explicitly recorded in TGCV Web Development Progress (06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md, strategy/tgcv-web-master, T03 and T04): TGCV-Exchange Actions disabled, administrative API inaccessible; T04 text bidirectional PASS under this confirmation. ChatGPT reverified TGCV-Exchange private, main, push permission on 2026-12-10; direct current Actions setting remains inaccessible, not reverified. No new administrative decision or permission change required on current evidence; Codex should recover recorded confirmation and use it as policy's alternative, stopping if there is conflicting/new evidence. ZIP reported integrity PASS, 525127 bytes, SHA-256 b63f0ffc5cf23b72ca7c57d2befc40254f70a0b39daf9dd993bdab6dc50851ce; original at /workspace/shared/downloads/TV-ILLUSTRATION-VALIDATION-001-rsvg.zip and editorial HEAD 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5 preserved. Transfer remains NOT EXECUTED, do not claim binary transfer PASS until exact commit readback and independent byte/hash verification.
+
+La confirmación previa es evidencia administrativa documentada, no verificación directa actual de configuración. Respetar condiciones de parada ante evidencia contradictoria. La transferencia, revisión independiente y custodia permanente siguen pendientes.
+
 ## Validación técnica
 
 Ejecutar desde la raíz del repositorio:
