@@ -5,9 +5,9 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.17
+version: 1.18
 created: 2026-11-27
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Introduces the foundations for understanding and describing systems as organised configurations of elements and relationships."
@@ -60,6 +60,12 @@ By the end of this chapter, you should be able to:
 5. **Reason about interventions at the system level**, considering interdependencies, constraints, direct and indirect effects, trade-offs among criteria and time horizons.
 
 
+## Introduction
+
+Before asking how to transform a system or create value, we need to understand which system we are considering, what it can do and which conditions its operation depends on. An intervention that improves a component may not improve the service delivered by the whole. Similarly, a technical capability may exist without the conditions required to exercise it being available.
+
+This chapter develops a way of looking at systems that connects their composition, organisation, environment and evolution with the questions we want to answer. We will use a water supply network as a recurring example to connect conceptual distinctions with concrete situations. The purpose is not to learn a universal method, but to acquire foundations for describing systems, recognising the limits of our representations and reasoning about possible changes. The following chapters develop transformation and its accessible possibilities.
+
 ## 1.1. What Do We Mean by a System?
 
 ### Looking beyond the components
@@ -69,6 +75,8 @@ When we examine an installation, a service or an organisation, we may begin by l
 Consider a water supply network. We can identify the water source, treatment facilities, reservoirs, pumping stations, pipes, valves and consumption points. Yet listing these elements does not explain how water reaches each area, how the network responds when demand changes or how a failure may cause interruptions elsewhere. To answer these questions, we need to consider the network configuration, its connections, operating conditions, and its energy and control dependencies.
 
 A system is therefore more than a collection of elements located in the same place. We recognise it as an organised whole because its elements maintain relevant relationships or dependencies and, through their interactions or by conditioning one another, contribute to the behaviour we want to understand.
+
+In Figure 1.1, compare the two panels: the inventory is unchanged, but the connections allow us to interpret how the whole operates.
 
 ![The same inventory appears first without connections and then as a network. Water flows from the reservoir to users through the pump and pipes. The sensor measures the network and the controller sends commands to the pump.](../../../assets/diagrams/TV-DIA-046/source/components-organised-system.en.svg)
 
@@ -290,6 +298,8 @@ Suppose water consumption increases in one area. We may observe changes in flow 
 
 The same observation may have different explanations if the configuration changes or if information about relevant elements is missing. Describing a system is therefore not a matter of collecting isolated values, but of organising them so that its operation can be interpreted.
 
+Figure 1.3 distinguishes the rated value, the state at the reference time and the evolution of flow.
+
 ![A pump has a rated flow of 100 m³/h under specified conditions. At 10:00 it is running and delivers 65 m³/h. A hypothetical series shows 50, 65 and 75 m³/h from 09:00 to 11:00.](../../../assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.en.svg)
 
 *Figure 1.3. Rated flow characterises the pump under specified conditions. The hypothetical series places the 10:00 flow rate in a trajectory.*
@@ -450,6 +460,8 @@ These forms are analytical perspectives, not mutually exclusive categories. A si
 
 To avoid ambiguity, a model should make clear what each connection represents. A line may indicate a physical flow, information transfer, dependency or influence; without an explanation, readers may assign it a meaning that was never intended.
 
+In Figure 1.5, trace the water, control signals and operational dependencies separately; the connections do not all represent the same kind of relationship.
+
 ![Water moves from the reservoir to users through treatment, pumping and distribution. Sensors report to the controller, which adjusts the pump and valves. Pumping depends on electricity, and maintenance covers the pump and valves.](../../../assets/diagrams/TV-DIA-050/source/water-network-relationships.en.svg)
 
 *Figure 1.5. Water supply relies on hydraulic infrastructure, control signals, electricity and maintenance.*
@@ -471,6 +483,8 @@ A local change may also improve the performance of one component while making th
 To identify a feedback loop, it must be possible to trace a chain of causal relationships that closes: the outcome of a process directly or indirectly influences one or more of the conditions or processes that contributed to producing it. A return connection in a diagram does not, by itself, demonstrate that such a mechanism exists. The chain may represent a well-established causal relationship or a causal hypothesis that still needs testing; the model should make its status clear.
 
 In a water network, a control loop can be represented as follows: a system variable—pressure—is measured; the measurement is transmitted to the control system; the controller compares the reading with the set point and changes a pump's operation; the change in pumping affects pressure; and the resulting pressure is measured again. The chain closes because the outcome of the action informs a subsequent decision. This is an example of control feedback; how the loop is classified depends on the control logic and the system's response.
+
+Figure 1.6 lets us trace the closure of the loop from the resulting pressure to a new control decision.
 
 ![Pressure is measured and compared with an external set point. The controller commands a pumping adjustment and the resulting pressure is measured again. The loop is balancing if it reduces the deviation.](../../../assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.en.svg)
 
@@ -529,6 +543,8 @@ The table illustrates this distinction. It is not intended as a universal or exh
 This way of organising exchanges avoids confusing their direction with the nature of what is exchanged. In some systems, financial, regulatory, biological or social flows may also be relevant. Their inclusion should be justified by the analytical question.
 
 Nor should receiving an input be confused with having the conditions required to use it effectively. A facility may receive an electricity supply and still be unable to operate because personnel are unavailable, its control system is faulty or an operational constraint prevents its use. Receiving an input, therefore, is not the same as having the conditions required to use it. It is useful to distinguish between receiving an input, having it effectively available, integrating it into the system's operation, and using it to perform a function or achieve an outcome. The existence of an exchange does not, by itself, demonstrate that the system can complete this sequence.
+
+Unlike Figure 1.2, which compares boundaries, Figure 1.7 uses a selected boundary to examine the direction and nature of exchanges.
 
 ![Raw water, electricity and demand reports enter the system. Water delivered to users and service notices leave it. A heatwave may raise demand and change operating conditions.](../../../assets/diagrams/TV-DIA-052/source/open-system-exchanges.en.svg)
 
@@ -625,6 +641,8 @@ There is no single model that is equally useful for every question. Consider sev
 | How is continuity of service maintained? | Socio-technical service model | Equipment, staff, procedures, spare parts and coordination | Component details that do not affect continuity |
 
 The representations in the table are not interchangeable. Each makes certain aspects visible and supports a particular kind of reasoning. One may complement another when the question requires different dimensions to be connected.
+
+Figure 1.9 lets us compare what each model makes visible and what it leaves out.
 
 ![Three models of the same network select different aspects. The hydraulic model represents flows and pressures, the energy model represents consumption and the organisational model represents responsibilities and authorisations. Each model states its omissions.](../../../assets/diagrams/TV-DIA-054/source/one-system-different-models.en.svg)
 
@@ -852,6 +870,8 @@ The table connects dimensions that should remain in view when describing and ana
 | Model and evidence | What does the description represent, what is it based on and what does it leave out? | Fitness for purpose, data, estimates, assumptions, omissions and uncertainty | Makes explicit the limits within which the other dimensions should be interpreted |
 | Overall performance | How do decisions affect system outcomes and connected parts? | Requirements, objectives, preferences, constraints, bottlenecks, trade-offs and indirect effects | Integrates capabilities, interdependencies, evaluation criteria and time horizons; distinguishes mandatory conditions from comparison criteria |
 
+Figure 1.11 applies the dimensions in the table to a common question about maintaining supply during a drought.
+
 ![Seven dimensions connect to a common question about maintaining supply during a drought. The figure links priorities, reservoirs and pumping, valve coordination, water availability at source, stored water, readings and forecasts, and service outcomes.](../../../assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.en.svg)
 
 *Figure 1.11. A drought scenario shows how the seven dimensions inform an analysis of supply continuity.*
@@ -875,6 +895,26 @@ Choose a system you know — a facility, a service, an organisational process or
 4. **Scope and limits:** what your description helps explain and which conclusions it would not justify.
 
 The important task is to justify your analytical choices and distinguish what has been observed or supported from what is estimated, assumed or still unknown. Add one further check: if a relevant condition, dependency or relationship changed, which other parts of the system might be affected, and why?
+
+#### Guidance for the exercise
+
+As a hypothetical example, consider a water network during a drought. The question might be whether supply continuity can be maintained over the coming week. A suitable boundary for that question might include reservoirs, pumping, distribution, control and maintenance, leaving the external water source and electricity supplier in the environment. The drought and service priorities form part of the context.
+
+Describe storage, pumping and coordination capabilities, the actors responsible and their dependencies. Distinguish the levels and flows that would need to be measured from demand forecasts and assumptions about electricity and staff availability. Without those data, you cannot claim that supply is guaranteed. If water availability at source falls, examine how stored water might change and which other conditions would need to be checked before assessing an intervention. A change in pumping should be assessed against pressure requirements, supply continuity and energy consumption over the selected horizon.
+
+This example illustrates one way to organise the reasoning, not a unique solution or a diagnosis of a real network.
+
+#### Self-assessment
+
+Check whether your description:
+
+1. Justifies the purpose, boundary and context in relation to the question.
+2. Connects elements, actors, capabilities, resources and dependencies rather than merely listing them.
+3. Identifies exchanges, changing conditions and a relevant time horizon.
+4. Distinguishes evidence, estimates, assumptions, missing information and omissions, and makes the limits of conclusions explicit.
+5. Examines a possible intervention or change in conditions in terms of effects on the whole, requirements, objectives and uncertainties.
+
+If a criterion is not met, revise the description or explain why that aspect falls outside its scope.
 
 ### Closing the chapter
 
