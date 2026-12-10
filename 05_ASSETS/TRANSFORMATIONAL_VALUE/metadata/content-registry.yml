@@ -280,6 +280,7 @@ content:
     # 2026-12-10: current status supersedes historical pending notes above: control 5 closed; control 6 bilingual editorial review favorable after C6-BIL-001 correction, paired manuscript v0.24. See reviews/TV_CH_06_BILINGUAL_EQUIVALENCE_v0.1.md. Final editorial verification, transfer reconciliation and owner closure approval remain pending; publication not authorised.
     # 2026-12-10: final structural verification PASS; transfer register v0.9 reconciled (17/17 retained open for Part II); final editorial verification favourable for owner decision. See reviews/TV_CH_06_FINAL_EDITORIAL_VERIFICATION_v0.1.md. Owner closure approval pending; draft status retained; publication not authorised.
     # 2026-12-10: Dirección explicitly approved internal editorial closure of paired Chapter 6 v0.24. Controls 1–7 closed within recorded scope; 17 transfer units remain open for Part II. No public release or Part I closure authorised.
+    # 2026-12-10: Registry reconciliation: TV-DIA-013–045 marked approved to reflect the existing owner-approved illustration integration and final Chapter 6 closure; no asset or manuscript changes.
 
 
   - content_id: TV-P1-SYN
@@ -853,7 +854,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.es.svg
       en: assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -865,7 +866,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg
       en: assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -877,7 +878,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.es.svg
       en: assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -889,7 +890,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-016/source/stakeholder-roles.es.svg
       en: assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -901,7 +902,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-017/source/comparison-reference.es.svg
       en: assets/diagrams/TV-DIA-017/source/comparison-reference.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -913,7 +914,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-018/source/time-horizons.es.svg
       en: assets/diagrams/TV-DIA-018/source/time-horizons.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -925,7 +926,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-019/source/three-value-perspectives.es.svg
       en: assets/diagrams/TV-DIA-019/source/three-value-perspectives.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -937,7 +938,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-020/source/economic-value-perspectives.es.svg
       en: assets/diagrams/TV-DIA-020/source/economic-value-perspectives.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -949,7 +950,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-021/source/availability-value.es.svg
       en: assets/diagrams/TV-DIA-021/source/availability-value.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -961,7 +962,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-022/source/revising-value-estimates.es.svg
       en: assets/diagrams/TV-DIA-022/source/revising-value-estimates.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -973,7 +974,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-023/source/inspection-information-consequences.es.svg
       en: assets/diagrams/TV-DIA-023/source/inspection-information-consequences.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -985,7 +986,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.es.svg
       en: assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -997,7 +998,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-025/source/alternative-explanations.es.svg
       en: assets/diagrams/TV-DIA-025/source/alternative-explanations.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1009,7 +1010,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg
       en: assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1021,7 +1022,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-027/source/structural-change.es.svg
       en: assets/diagrams/TV-DIA-027/source/structural-change.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1033,7 +1034,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.es.svg
       en: assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1045,7 +1046,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.es.svg
       en: assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1057,7 +1058,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg
       en: assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1069,7 +1070,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-031/source/trade-offs.es.svg
       en: assets/diagrams/TV-DIA-031/source/trade-offs.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1081,7 +1082,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-032/source/externalities.es.svg
       en: assets/diagrams/TV-DIA-032/source/externalities.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1093,7 +1094,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg
       en: assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1105,7 +1106,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg
       en: assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1117,7 +1118,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg
       en: assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1129,7 +1130,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-036/source/resource-equity.es.svg
       en: assets/diagrams/TV-DIA-036/source/resource-equity.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1141,7 +1142,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg
       en: assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1153,7 +1154,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg
       en: assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1165,7 +1166,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg
       en: assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1177,7 +1178,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-040/source/scientific-status.es.svg
       en: assets/diagrams/TV-DIA-040/source/scientific-status.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1189,7 +1190,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-041/source/guiding-value.es.svg
       en: assets/diagrams/TV-DIA-041/source/guiding-value.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1201,7 +1202,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg
       en: assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1213,7 +1214,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-043/source/part-one-progression.es.svg
       en: assets/diagrams/TV-DIA-043/source/part-one-progression.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1225,7 +1226,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.es.svg
       en: assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
@@ -1237,7 +1238,7 @@ content:
     sources:
       es: assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg
       en: assets/diagrams/TV-DIA-045/source/part-two-transition.en.svg
-    status: draft
+    status: approved
     related:
       - TV-CH-06
 
