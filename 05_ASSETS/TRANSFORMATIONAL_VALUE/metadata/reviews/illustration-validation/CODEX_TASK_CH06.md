@@ -94,6 +94,37 @@ Paquete entregado por Codex en TGCV-Exchange, commit exacto [`bcbfa00410cd56541b
 
 **Dictamen:** entrega e integridad PASS; candidato favorable en revisión estática, **pendiente de corregir O1 y acreditar O2 antes de la adopción global**. O1: `generate` reinicia numeración de figuras desde 1 al validar subconjuntos, alterando identidad editorial. O2: ejecutable librsvg Debian 13 y dependencias dinámicas locales no han demostrado compatibilidad real en el runner Ubuntu 24.04 de la plantilla. Estado: NO integrado, 66 SVG y 33 parejas no ejecutados en esta validación, control 5 abierto. Informe canónico [`V01_V10_INDEPENDENT_REVIEW.md`](V01_V10_INDEPENDENT_REVIEW.md). Cualquier prueba hospedada o integración requiere autorización separada; no `main`, no workflow activado.
 
+## Consolidación técnica C01–C09 — autorizada por Dirección, 2026-12-10
+
+Solución reutilizable para todos los capítulos del libro. La prueba focalizada de librsvg 2.60.0 y la recepción independiente TV-ILLUSTRATION-TRANSFER-001 son favorables; no equivalen a validación completa ni a integración definitiva.
+
+```mermaid
+flowchart TD
+ A[GitHub: SVG canónicos, validador y configuración] --> B[Entorno reproducible: librsvg, IBM Plex Sans TTF, Fontconfig, Pillow]
+ B --> C[Codex Cloud: renderizado, inspección y corrección iterativa]
+ B --> D[GitHub Actions: validación técnica independiente del candidato aprobado]
+ C --> E[PNG individuales, parejas ES/EN, manifiesto e informe]
+ D --> E
+ E --> F[TGCV-Exchange: intercambio temporal verificado]
+ F --> G[Revisión y aceptación editorial]
+ G --> H[TGCV: resultados canónicos aprobados]
+ G --> I[TGCV-Evidence: custodia permanente expresamente autorizada]
+```
+
+| Unidad | Alcance autorizado |
+|---|---|
+| C01 | Incorporar rsvg-convert al validador candidato. |
+| C02 | Fijar procedencia, versiones y SHA-256 de los TTF oficiales Regular/Medium/SemiBold. |
+| C03 | Configuración reproducible Cloud y GitHub Actions; documentar diferencias de plataforma y versiones. |
+| C04 | Fallar ante sustitución tipográfica, errores de renderizado, salidas residuales o inventario incompleto. |
+| C05 | Composición sobre blanco y dimensiones correctas. |
+| C06 | Manifiesto con versiones, fuentes, hashes, revisión base y estado real de revisión visual. |
+| C07 | Regresión positiva y negativa, incluida ausencia de fuente/backend, salidas residuales y fallo de renderizado. |
+| C08 | Adaptar plantilla GitHub Actions inactiva; no activar ni ejecutar workflows. |
+| C09 | Documentar instalación, ejecución, aceptación, intercambio y límites. |
+
+Preparar las nueve unidades como paquete candidato único en la tarea Cloud existente, conservando el checkout acreditado 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5 y las evidencias previas. Usar permisos existentes; detenerse si se requiere ampliación. No modificar SVG originales ni manuscritos, no integrar en TGCV ni modificar su main. Entregar diff, pruebas, versiones, trazas, manifiesto e informe mediante TGCV-Exchange, operación TV-ILLUSTRATION-CONSOLIDATION-001, ruta única BOOK/CH06/TV-ILLUSTRATION-CONSOLIDATION-001/; commit y lectura exacta con tamaño y SHA-256 conforme a EXCHANGE_POLICY.md. No limpiar entregas anteriores ni escribir en TGCV-Evidence. La autorización cubre preparación y pruebas de regresión focalizadas, no ejecución completa de 66 SVG, adopción definitiva, activación de Actions ni cierre del control 5. La reproducibilidad efectiva en runner hospedado queda pendiente de acreditación.
+
 ## Scope
 
 Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and current content registry. Use original tracked SVGs only.
