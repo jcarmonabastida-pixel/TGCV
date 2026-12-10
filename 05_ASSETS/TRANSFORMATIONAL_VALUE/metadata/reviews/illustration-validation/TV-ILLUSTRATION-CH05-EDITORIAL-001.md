@@ -23,4 +23,4 @@ All four accepted source blobs independently reconstructed from the delivered `c
 This approval closes the **chapter 5 illustration editorial control** in the standalone assets/manuscript scope. It does not certify narrow viewport enlargement, browser WCAG accessibility, public release, or independent exhaustive font/render equivalence. Carry browser and accessible enlargement tests into WEB integration. Chapter 5 manuscript v1.2 remains draft pending controls 6–7 and owner final closure. No main modifications or workflow activation.
 
 ## Integration readback
-Four SVG sources, this report, chapter 5 holistic review and the content registry must match the new remote commit; record the exact resulting SHA from the GitHub commit linked in the branch history.
+Integrated in commit `09dccbcbbbe3f0dab309e2adee2c3356ed0c1bb6` on `strategy/transformational-value-learning`: 4/4 candidate SVG Git blob IDs verified against source ZIP, plus this report, the holistic review and content registry. All seven paths read back from remote after commit; the branch tip matched its SHA. This record remains canonical in the editorial branch.
