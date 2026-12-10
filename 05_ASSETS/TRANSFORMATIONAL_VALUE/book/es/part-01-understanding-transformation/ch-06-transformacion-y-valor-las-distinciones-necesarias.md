@@ -5,7 +5,7 @@ title: "Transformación y valor: las distinciones necesarias"
 language: es
 content_type: chapter
 status: draft
-version: 0.23
+version: 0.24
 created: 2026-12-09
 updated: 2026-12-10
 authors: []
@@ -555,7 +555,7 @@ Esta delimitación es coherente con el tratamiento económico de las externalida
 
 El operador puede perseguir una mayor cobertura y anticipar un consumo energético adicional sin perseguirlo. Un uso posterior de imágenes que no había contemplado sería un efecto no anticipado. Para el mismo actor, resultado y momento de referencia, un resultado perseguido necesariamente ha sido contemplado. Los efectos no intencionados pueden ser beneficiosos o perjudiciales; también pueden aparecer indirectamente o con retraso. [Merton (1936)](#ref-merton) analiza los límites de la anticipación en la acción social deliberada.
 
-La evaluación de efectos previstos e imprevistos también se aborda en la [OCDE (2021)](#ref-oecd) y el [Magenta Book](#ref-magenta-book).
+La evaluación de efectos intencionados y no intencionados también se aborda en la [OCDE (2021)](#ref-oecd) y el [Magenta Book](#ref-magenta-book).
 
 ![Matriz de intención y anticipación: mayor cobertura, intencionada y anticipada; consumo energético, no intencionado y anticipado; reutilización de imágenes, no intencionada ni anticipada. Intencionado y no anticipado es incompatible para el mismo actor, resultado y momento.](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg)
 

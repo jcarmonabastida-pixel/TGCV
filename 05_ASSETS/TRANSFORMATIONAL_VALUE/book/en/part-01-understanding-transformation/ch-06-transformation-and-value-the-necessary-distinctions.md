@@ -5,7 +5,7 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: draft
-version: 0.23
+version: 0.24
 created: 2026-12-09
 updated: 2026-12-10
 authors: []
