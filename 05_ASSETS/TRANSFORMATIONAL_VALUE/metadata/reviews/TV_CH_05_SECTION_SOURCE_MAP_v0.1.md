@@ -1,9 +1,9 @@
 # Chapter 5 — Section-Level Source and Claim Map
 
 **Record ID:** TV-CH-05-SOURCE-MAP-001
-**Version:** 0.14
-**Date:** 2026-12-09
-**Status:** SOURCE MAP RECONCILED — CHAPTER EDITORIALLY CLOSED
+**Version:** 0.15
+**Date:** 2026-12-10
+**Status:** SOURCE MAP RECONCILED — RETROSPECTIVE REVIEW IN PROGRESS
 **Branch:** strategy/transformational-value-learning
 
 ## Governing sources
@@ -41,3 +41,7 @@ Independent retrieval on 2026-12-09: Meadows printed pp.38–39 (PDF indices 3�
 ## Editorial state and next gate
 
 All nine sections, seven objectives, nine conceptual figures and integrative exercise with its tenth figure approved by owner. Current paired manuscripts: ES v1.0 (blob 18b36da8f40858ced05830f8c62d418bd0e8e3e2), EN v1.0 (blob 0e641678f5d8cc80b62563898d0db7982af6da3e). Didactic design v0.45 records implementation and historical approvals. Source and asset verification v1.0 records checks 1–9, including technical SVG regression run 48196953333. Content Registry reconciliation commit 8acc3b82f6e6a3053ba9322b2e721ddd82742635; bibliography reconciliation commit 75d806bedfd39f7ce31a5d41a1559ce3b3755f86. Editorial closure approved; manuscript bodies unchanged. No publication authorised. Source scope and limitations above remain unchanged.
+
+## Control 4 — Scientific and bibliographic traceability: focused documentary review
+
+2026-12-10; paired v1.2 baseline `d56df4f68aa782d4f05c608055be76a545f7a397`. Reopened source map v0.14, source/asset verification v1.0, paired manuscripts and both consolidated bibliographies. Compared ordered Markdown link destinations and all blockquote definition lines with approved v1.0 at c57b28edc48c0e3b08b713eaf6198cebf60171ce: identical in both languages. All five bibliography anchors per language explicitly present. Prior original-source provenance and focused Core/evidence/reachability review reused within their documented scope, not independently repeated. HOL-001/008 exercise guidance and arithmetic trace to verification §6; HOL-002 to map 5.1; HOL-003 to 5.2; HOL-004 to 5.3; HOL-005 to 5.4; HOL-006 to 5.6 and existing Fig. 5.7 caption (equal cardinality, changed membership, no causal proof); HOL-007 to 5.8 and prior exercise solution. No new empirical finding, predictive guarantee or universal causal claim introduced by these additions. Existing figure 5.1 caption retains stipulated deterministic rules and three-transition horizon. Five disciplinary sources retained; no additional bibliography needed for the bounded enrichments. No manuscript changes. Focused documentary check favourable; direct current Core and evidence matrix retrieval, fresh external source retrieval and exhaustive scientific audit not performed in this control. Historical source map closure describes v1.0; v1.2 remains draft pending renewed approval. Control 5 pending.
