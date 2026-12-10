@@ -863,7 +863,13 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 - Maintain equivalent citation coverage and source scope in Spanish and English. Localise author conjunctions, punctuation and spelling naturally, without changing the source or its evidential role.
 - While a chapter is still being drafted section by section, keep its References section at the end of the current manuscript and insert subsequent sections before it. Reconcile the list as the chapter grows.
 
+### 24.7 Illustration validation and chapter closure
+
+Apply [TV-ILLUSTRATION-VALIDATION-001](metadata/reviews/illustration-validation/PROCEDURE.md) to each chapter's bilingual illustration set before editorial closure. GitHub remains the source of truth; Codex Cloud performs iterative rendering, visual inspection and editorial corrections, while GitHub Actions provides independent reproducible technical validation and evidence custody. The procedure contains the governing operational diagrams, acceptance criteria, authorization boundaries and reusable assets. Source review alone does not establish visual validation. Record actual rendering, bilingual inspection, accessibility, corrections and evidence recovery before closing the illustration control. No main modification or workflow activation is authorized by this editorial rule.
+
 ## 25. Version history
+
+- **v0.18 — 2026-12-10:** Integrates the approved reusable hybrid illustration validation procedure and its operational diagrams into chapter closure.
 
 - **v0.16 — 2026-12-01:** Requires a chapter-end references section in both languages and reader-facing author–date citations linked to stable entries in the consolidated bilingual bibliography; prohibits exposing internal TV-REF identifiers as in-text citations.
 
