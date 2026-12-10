@@ -611,3 +611,7 @@ TGCV-Exchange privado, commit fb8b774668b993ea1c022d813b1f2760ee665a4f, único a
 
 ### B.2.7 — autorización de Dirección (2026-12-10)
 Dirección autoriza CF01–CF04, 60 minutos, tres ciclos, npm ci si necesario, encargo Codex Cloud y persistencia/verificación documental. Ficha normativa [B.2.7](https://github.com/jcarmonabastida-pixel/TGCV/blob/55c777d32973902095025bd3dde7e0066c670b3b/06_WEB/development/PT0-TRANS-04B-B.2.7.md), relectura exacta PASS. Siguiente: ejecutar encargo Cloud; ejecución aún no acreditada. Transferencia Exchange requiere autorización específica; sin commit/push candidato, Actions, main, B.3/F1.
+
+
+### B.2.7 BLOCKED — autorización de intercambio (2026-12-10)
+Dirección autoriza exclusivamente un commit y push del expediente existente /workspace/work/PT0-TRANS-04B-B.2.7-BLOCKED.tar.gz (124130 bytes, SHA256 cec3584d7f86671f7fe45763690f175f524267ab3726f31dee536c87b36be646) a TGCV-Exchange privado, main, PT0/TRANS-04B/B.2.7/PT0-TRANS-04B-B.2.7-BLOCKED.tar.gz, conforme DEC-CLOUD-EXCHANGE-002. Verificar privacidad, política Actions deshabilitadas, único archivo, identidad remota y hash; preservar original hasta recepción independiente. Autorizadas recepción, revisión independiente documental y persistencia/verificación. No nuevas ejecuciones técnicas, cambios candidato, escrituras TGCV-Evidence, Actions, B.3/F1. Transferencia aún pendiente.
