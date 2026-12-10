@@ -10,3 +10,7 @@ Repositorio privado jcarmonabastida-pixel/TGCV-Evidence, rama de custodia vigent
 La configuración Actions de TGCV-Evidence es NO VERIFICADA por HTTP 403. Privacidad y ausencia de workflows/runs no prueban que Actions esté deshabilitado. Antes de depositar, solicitar confirmación administrativa verificable de la política requerida; si no está disponible, optar por destino alternativo autorizado con equivalentes controles, sin ampliar permisos ni presumir ausencia de riesgo. No usar TinyFish.
 ## Límites
 Solo evidencias de B.3.2 ya recuperadas (ZIP original, manifest.json, log J01, run/jobs/artifacts JSON y SHA256SUMS + observación). Un único push supervisado dentro del destino aprobado, sin tocar TGCV técnico, main ni workflows; no se ejecutan nuevos despachos, no hay reconciliación de código. La recuperación de ZIP puede reintentarse como lectura si su hash/bytes no están disponibles en origen, nunca un run nuevo. STOP ante discrepancia, automatismo incompatible o transferencia no autorizada.
+
+
+### Autorización expresa de Dirección — 2026-12-10
+Autorizada custodia delimitada B.3.2 conforme a ficha 0c20a641f7fe2b44f46f5fe070a518eff0a6f3f7, manteniendo condiciones de seguridad y sin nuevos despachos. Depósito condicionado a verificación de política de destino; Actions NO VERIFICADA no equivale a deshabilitada. Sin cambios de permisos, código o main. Vencimiento artefacto 16432489826: 2026-12-17T17:45:01Z. Estado AUTORIZADO CONDICIONAL, pendiente depósito y relectura.
