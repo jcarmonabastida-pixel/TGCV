@@ -617,7 +617,7 @@ La autonomía no comprende cambios de diseño, ciencia, arquitectura, dependenci
 | Auxiliar | Añade validación reproducible de navegadores mediante Actions; Codex Cloud interpreta resultados y corrige. |
 | Con realimentación automática | Añade un agente auxiliar y un circuito controlado de corrección y revalidación. Solo cuando esté acreditado y autorizado. |
 
-La modalidad se selecciona en la ficha de cada paquete. La realimentación es excepcional en SP1–SP2, selectiva en SP3 y especialmente útil en SP4, incluidos los exploradores de Learning. Ninguna modalidad sustituye la aceptación humana.
+La modalidad de trabajo se selecciona en la ficha de cada paquete, separadamente de la modalidad de realimentación (9.3). La validación auxiliar de navegadores no implica consumo API. Ninguna modalidad sustituye la aceptación humana.
 
 ### 9.2 Validación de navegadores
 
@@ -631,29 +631,46 @@ Un workflow manual reutilizable, TGCV Web Browser Validation, ejecuta las prueba
 
 La matriz comprende tres motores por tres dimensiones: escritorio 1440 × 900, tablet 768 × 1024 y móvil 390 × 844. Codex Cloud ejecuta npm ci y npm run validate; Actions prepara la aplicación y ejecuta las suites de navegador, sin duplicar ordinariamente los controles técnicos. Registrar resultados, omisiones, bloqueos y evidencias; no declarar PASS de pruebas no ejecutadas. C03.5 acredita la ejecución de los tres navegadores, no la aceptación del producto ni certificación WCAG completa. Contrato técnico en anexo A.1.
 
-### 9.3 Realimentación automática
+### 9.3 Arquitectura de realimentación selectiva
 
-La finalidad es reducir la intervención manual entre la detección de un defecto y su corrección, manteniendo el control de Dirección. Codex Cloud sigue siendo el responsable de la ingeniería principal. El circuito auxiliar se sitúa en el paso 5 y no reanuda automáticamente la sesión Cloud original.
+La finalidad es reducir la intervención manual entre detección y corrección manteniendo el control de Dirección. Codex Cloud es responsable de la ingeniería principal. La modalidad preferente utiliza la cuota incluida en ChatGPT Plus; la auxiliar utiliza Codex CLI en GitHub Actions con API de pago. La elección es independiente de dónde se validan las pruebas.
+
+| Modalidad de realimentación | Operación | Condición |
+|---|---|---|
+| Preferente (predeterminada) | Evidencias devueltas a Codex Cloud; diagnóstico, corrección y revalidación con Plus | Continuación desatendida no acreditada; retorno y continuación con intervención humana cuando sea necesario |
+| Auxiliar selectiva | J01–J04: diagnóstico y parche por Codex CLI, integración determinista y revalidación | Acreditación técnica, autorización explícita por paquete/caso y presupuesto disponible |
+
+El circuito auxiliar se sitúa en el paso 5 y no reanuda automáticamente la sesión Cloud original. No utilizar credenciales personales de Plus en CI ni mecanismos de autenticación no soportados. No activar pago por fallo o agotamiento de cuota Plus.
 
 ```mermaid
 flowchart TD
- C["Paso 4 · Codex Cloud: candidato"] --> J1["J01 · Validación inicial"]
- J1 --> R{"Resultado"}
- R -->|PASS| H["Paso 6 · Revisión y aceptación humana"]
- R -->|FAIL corregible| L{"Alcance y límites autorizados"}
+ C["Paso 4 · Codex Cloud · Plus"] --> V["Paso 5 · Validación Cloud o Actions"]
+ V --> R{"Resultado"}
+ R -->|PASS| H["Paso 6 · Aceptación humana"]
+ R -->|FAIL corregible| M{"Modalidad autorizada del paquete"}
  R -->|Bloqueo| S["Parada y escalado"]
- L -->|Dentro| J2["J02 · Codex CLI confinado: diagnóstico y parche"]
- L -->|Fuera| S
- J2 --> J3["J03 · Control e integración determinista"]
- J3 -->|Parche válido y nuevo SHA| J4["J04 · Revalidación"]
+ M -->|Preferente| E["Retorno de evidencias a Cloud"]
+ E --> P["Corrección con Plus"]
+ P --> V
+ M -->|Auxiliar selectiva| L{"Seguridad, alcance y presupuesto"}
+ L -->|No| S
+ L -->|Sí| J1["J01 · Evidencias verificadas"]
+ J1 --> J2["J02 · Codex CLI · API de pago"]
+ J2 --> J3["J03 · Integración determinista"]
+ J3 -->|Válido| J4["J04 · Revalidación"]
  J3 -->|Rechazo| S
- J4 --> R
+ J4 -->|PASS| H
+ J4 -->|FAIL| S
  H --> G["Paso 7 · Consolidación autorizada"]
  classDef primary fill:#176B78,color:#fff,stroke:#176B78
  classDef auxiliary fill:#9C542F,color:#fff,stroke:#9C542F
- class C,H,G primary
+ class C,E,P,H,G primary
  class J1,J2,J3,J4 auxiliary
 ```
+
+El retorno a Cloud puede requerir intervención humana; el diagrama representa la arquitectura objetivo, no una automatización ya acreditada. Ambas vías preservan identidad del candidato, pruebas, alcance, trazabilidad y aceptación. Los límites de iteración se aplican también a la vía preferente.
+
+#### Contrato técnico de la modalidad auxiliar
 
 | Job | Responsabilidad | Separación de permisos |
 |---|---|---|
@@ -671,8 +688,8 @@ PASS inicial evita la corrección. Solo un FAIL corregible dentro del paquete pe
 | Etapa | Alcance | Estado |
 |---|---|---|
 | A | Viabilidad del confinamiento Linux | H.1 PASS 18/18; H.2 custodia y H.3 documentación cerradas; H.4 cerrado APTO (2026-12-09) |
-| B | Circuito sintético distribuido, cuatro jobs, Git local, cero API | Pendiente de autorización y ejecución |
-| C | Realimentación real con API y escritura remota restringida | Pendiente de acreditación y autorización |
+| B | Circuito sintético distribuido, cuatro jobs, Git local, cero API | Recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto: B12 y CF03/B10 pendientes de aceptación |
+| C | Realimentación real con API e integración determinista local/artefacto | Autorización condicionada; STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Escritura remota automática no autorizada |
 
 La etapa A no acredita el agente real ni el circuito completo. Las referencias de ejecución, escenarios y condiciones de aceptación se conservan en A.3–A.4 y los registros especializados. PT0 sigue abierto; F1 no está autorizada.
 
@@ -683,7 +700,32 @@ En PT0 solo activación focal expresamente autorizada; desde F1 Run workflow man
 La ficha debe fijar iteraciones, duración, presupuesto, archivos y permisos. Los límites ordinarios propuestos son tres correcciones, 15 min por intervención, 30 min por validación, 150 min total, concurrencia uno y retención siete días. El objetivo API de 3 USD no es un corte duro acreditado. No crear credenciales ni consumir API sin autorización específica. Los límites de PoC se fijan en su ficha propia.
 
 
-### Etapa B — arquitectura sintética distribuida
+### 9.6 Política económica y selección por paquete
+
+La decisión DEC-PT0-FEEDBACK-ECONOMICS-01 establece Plus como recurso ordinario y API como inversión auxiliar selectiva. La ficha de cada paquete identifica modalidad de trabajo, modalidad de realimentación, alcance, límites, autorización y presupuesto cuando corresponda.
+
+| Familia | Realimentación prevista | API adicional |
+|---|---|---|
+| SP1 · Home, páginas estáticas, navegación y diseño compartido | Preferente | No |
+| SP2 · Detalle Starlight, contenidos bilingües y libro | Preferente | No |
+| SP3 · Evidencias | Preferente | No por defecto |
+| SP4 · Exploradores y recursos Learning | Preferente | No por defecto |
+| SP4 · Playground TGCV | Preferente y auxiliar selectiva | Autorizable |
+| SP4 · Demostrador integrado TGCV | Preferente y auxiliar selectiva | Autorizable |
+
+Las páginas estáticas y de detalle Starlight deben poder desarrollarse íntegramente con Plus, sin dependencia de API de pago. Si se agota la cuota, reorganizar el trabajo o esperar su renovación. Playground y demostrador son prioridades de eventual inversión, no autorizaciones de gasto. La selección predeterminada es sin API; no hay escalado automático a pago.
+
+### 9.7 Evaluación económica y autenticación en PT0
+
+El [mandato integrado](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01.md) gobierna la acreditación residual. Aprovechar C01–C04 ya autorizados para registrar modalidad, modelo, tokens de entrada/caché/salida y razonamiento cuando se informen, duración, invocaciones, resultado, coste atribuible, acumulado y coste por corrección exitosa. Si no hay coste real atribuible, estimar con tarifa oficial fechada y declarar limitaciones, evitando doble cómputo. Verificar margen antes y después de cada caso.
+
+Contrastar autenticación soportada Plus/API, cuotas, automatización desatendida, retorno de evidencias, seguridad y costes mediante documentación oficial vigente y capacidades existentes. Si la continuación automática en Cloud no es viable, documentar el mecanismo mínimo con intervención humana explícita. No experimentar con tokens personales ni añadir despachos, consumo o permisos para esta evaluación.
+
+Entregar recomendación por familia y mecanismo mínimo de selección, sin exigir implementación de automatización Cloud no acreditada para cerrar PT0. Permanecen los 10 USD de presupuesto objetivo (no techo instantáneo), cinco despachos máximos, puertas B12/CF03 y STOP condicionado de C. No autoriza gasto posterior a PT0, main ni F1.
+
+### 9.8 Antecedente técnico de etapa B — arquitectura sintética distribuida
+
+El diseño histórico siguiente conserva sus condiciones originales; el estado vigente es el de 9.4 y el mandato integrado.
 
 Cuatro jobs Ubuntu 24.04, defecto controlado y corrección determinista conocida; sin inferencia API, credenciales Git de escritura, push del circuito ni publicación. J02 reutiliza el confinamiento Linux acreditado en A (Bubblewrap de distribución y perfil AppArmor específico, sin relajación global). No repetir A sin causa técnica; verificar su aplicación efectiva en B04/B05. El candidato histórico 5a61d95825417d1c48f985c309ff8c8385086826 aporta componentes y 27 pruebas locales reportadas; S01–S14 ya aceptados. Inspeccionar la rama vigente antes de decidir adaptación.
 
@@ -1076,7 +1118,3 @@ Priorizar fuentes remotas autorizadas; recurrir al equipo local únicamente ante
 ![Ciclo de evidencias](figures/ciclo-evidencias.svg)
 
 Consultar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). Distinguir evidencias científicas, de desarrollo y de infraestructura; verificar identidad e integridad y separar custodia, aceptación y publicación.
-
-
-### DEC-PT0-FEEDBACK-ECONOMICS-01 — Política de realimentación selectiva y evaluación económica (Dirección, 2026-12-11)
-Dirección dispone incorporar al mandato integrado PT0, sin reabrir pruebas ni ampliar presupuesto/despachos, dos modalidades seleccionables por paquete de trabajo: preferente Codex Cloud con cuota incluida en Plus, auxiliar Codex CLI en GitHub Actions con API de pago. La modalidad preferente debe permitir recepción de evidencias y continuación de corrección; su automatización desatendida no está acreditada y se evaluará documentalmente y mediante capacidades existentes, sin nuevo proyecto de investigación ni nuevos despachos/API. Si no es viable, documentar alternativa de retorno de evidencias y continuación en Cloud, distinguiendo intervención humana de automatización. No usar credenciales personales de Plus en CI ni mecanismos no soportados. No activar modalidad de pago automáticamente por fallo o agotamiento de cuota Plus. Páginas estáticas y páginas de detalle Starlight deben poder desarrollarse íntegramente con Plus, sin dependencia de API de pago; esperar cuota o reorganizar trabajo si se agota. Navegación, diseño compartido, contenidos bilingües, libro y Learning: Plus por defecto. Playground TGCV y demostrador integrado TGCV son candidatos prioritarios para inversión selectiva de pago, no autorización de gasto futuro. Selección explícita por paquete/caso, default sin API; mantener validación e integración comunes, controles de seguridad y trazabilidad. En C01–C04 ya autorizados registrar modelo, modalidad, tokens disponibles (entrada, caché, salida/razonamiento según reporte), duración, invocaciones, resultado, coste real atribuible si disponible o estimación con tarifa fechada y limitaciones, consumo acumulado y coste por corrección exitosa; sin exponer secretos ni conceder permisos adicionales. Contrastar alternativas de autenticación soportadas, cuotas, automatización, seguridad y costes mediante documentación oficial vigente y capacidades existentes; no experimentar con tokens personales ni añadir pruebas pagadas. Presentar recomendación de modalidad por familia y mecanismo mínimo de selección, sin exigir implementación de automatización Cloud no acreditada para cerrar PT0. Los 10 USD, cinco despachos máximos, condiciones de seguridad, aceptación B12/CF03 y STOP condicionado de C permanecen intactos. Incorporar resultados al dictamen integrado y reconciliar maestros afectados. No autoriza gasto posterior a PT0, nuevos secretos, cambios de permisos, main ni F1.
