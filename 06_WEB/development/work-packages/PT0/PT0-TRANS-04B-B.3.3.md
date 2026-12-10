@@ -10,3 +10,6 @@ Un ciclo Cloud de hasta 60 min, solo checkout independiente y fixtures desechabl
 5. Revisar salvedades B.3.2: Git local fixture vs escritura correctiva/remota; cancelación histórica HTTP409 fuera de alcance, prohibir probes mutantes fuera del run autorizado.
 6. Entregar informe integrado, comandos, resultados, hashes, matriz residual y propuesta mínima de cierre; registrar en ficha y maestros con relectura. No declarar cierre automático ni transferir binarios a otro repositorio sin alcance aprobado.
 STOP ante discrepancia de identidad, necesidad de cambios técnicos, privilegios adicionales o ejecución hospedada. No main, TinyFish, B.4 ni F1. Cualquier ensayo hospedado posterior requiere autorización delimitada.
+
+### Autorización expresa de Dirección — 2026-12-10
+Autorizada ejecución integrada B.3.3 conforme a ficha 3f1330c7dc85a1698c3d2fbfd4a4a5aac699d94a. Un ciclo Cloud máximo 60 minutos, base fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, checkout independiente, pruebas existentes y harness temporal fuera del árbol versionado, cero cambios técnicos, push técnico, despachos hospedados o API corrector. Sin main, TinyFish, B.4 ni F1. Informe integrado y persistencia documental con relectura. Estado AUTORIZADO pendiente ejecución; cualquier ensayo hospedado o modificación técnica requiere autorización específica.
