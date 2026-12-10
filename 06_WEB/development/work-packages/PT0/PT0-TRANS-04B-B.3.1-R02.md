@@ -1,5 +1,5 @@
 # B.3.1-R02 — Candidato integrado de aprovisionamiento y evidencia AppArmor
-Estado: propuesta preparada tras conformidad de Dirección con la preparación; pendiente autorización operativa expresa.
+Estado: AUTORIZADO expresamente por Dirección el 2026-12-10, incluido el perímetro ampliado, máximo dos ciclos en 60 minutos y transferencia en misma sesión conforme a esta ficha.
 Base exacta 2406d8eb3d28f84920f1e79804c076cbfb89586c. R01 STOP transferencia, ficha 4ce2320ec94d9cd8f2b0bcf338abe2fd56ff8860. Run 48560369884; antecedentes 48308368089 y 48321191416. ZIP J01 custodiado Exchange 3b486c713e8a98cf2d5f78dc88829cf5980263df.
 ## Alcance propuesto
 60 minutos, máximo dos ciclos locales. Nuevo candidato R02, no reconstrucción atribuida a R01. Revisar semántica real del perfil de distribución y diferencia entre etiqueta cargada y etiqueta efectiva del proceso; no inferir equivalencia por nombre. Instrumentar retornos, tiempos y diagnóstico no sensible. Definir contrato coherente de identidad, modo y evidencia entre workflow, plantilla, observador e integrador; rechazo explícito de modos inesperados, evidencia contradictoria o ausente. Preservar restricción global AppArmor, Bubblewrap, seccomp, D03–D08, aislamiento, límites y fail closed. No aceptar ambos modos indiscriminadamente.
