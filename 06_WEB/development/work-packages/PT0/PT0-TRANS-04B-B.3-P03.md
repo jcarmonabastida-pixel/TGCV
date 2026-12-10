@@ -46,24 +46,24 @@ edits = [
     (
         '''        id: start
         env:
-          REVIEWED_SHA: \${{ inputs.reviewed_control_sha }}
+          REVIEWED_SHA: ${{ inputs.reviewed_control_sha }}
         run: |
           test "$POC_CONTROL" = "$REVIEWED_SHA"''',
         '''        id: start
         shell: bash
         env:
-          REVIEWED_CONTROL: \${{ inputs.reviewed_control_sha }}
+          REVIEWED_CONTROL: ${{ inputs.reviewed_control_sha }}
         run: |
           [[ "$REVIEWED_CONTROL" =~ ^([0-9a-f]{40}):(correction|initial-pass)$ ]]
-          reviewed_sha="\${BASH_REMATCH[1]}"
-          dispatch_case="\${BASH_REMATCH[2]}"
+          reviewed_sha="${BASH_REMATCH[1]}"
+          dispatch_case="${BASH_REMATCH[2]}"
           test "$POC_CONTROL" = "$reviewed_sha"''',
     ),
     (
         r"""          printf 'epoch=%s\n' "$(date +%s)" >> "$GITHUB_OUTPUT" """.rstrip(),
         r"""          printf 'epoch=%s\ncase=%s\n' "$(date +%s)" "$dispatch_case" >> "$GITHUB_OUTPUT" """.rstrip(),
     ),
-    ('POC_CASE: \${{ inputs.case }}', 'POC_CASE: \${{ steps.start.outputs.case }}'),
+    ('POC_CASE: ${{ inputs.case }}', 'POC_CASE: ${{ steps.start.outputs.case }}'),
 ]
 for old, new in edits:
     assert source.count(old) == 1
@@ -86,3 +86,7 @@ printf '%s  %s\n' \
 
 ### Interpretación del HTTP 403 de webhooks
 La consulta administrativa puede estar vedada al token de Codex aunque la lectura de workflows sea válida. Registrar NOT ACCESSIBLE (403), que no significa ausencia de hooks ni demuestra riesgo efectivo. Verificar los disparadores GitHub visibles, estado del registro Actions, PRs y dependencias accesibles; STOP ante indicio positivo de ejecución automática, dependencia activa no descartable con los controles disponibles o discrepancia de rutas. Si solo subsiste la imposibilidad de consultar un endpoint administrativo, registrar la incertidumbre residual sin afirmar cobertura completa; exigir justificación explícita de que el riesgo es compatible con el perímetro antes de cualquier commit/push. No relajar controles técnicos ni ejecutar Actions. Completar preflight material pendiente (actionlint, sintaxis, inputs, perímetro, árbol, diff) antes de publicar. No ampliar alcance ni transferencias.
+
+
+## Autorización expresa de reanudación (2026-12-10)
+Dirección autoriza un segundo ciclo de Codex Cloud de máximo 30 minutos, mismo perímetro P03. Reutilizar reconstrucción previa si está disponible y se verifica su integridad; en otro caso reconstruir exacto. Ejecutar receta P02 autocontenida, verificar delta, completar controles técnicos y evaluar riesgo residual HTTP 403 sin ampliar permisos. Publicar un único commit solo si se satisfacen todos los controles; STOP en caso contrario. Sin main, despacho Actions, F1 ni nueva transferencia Exchange. Persistir resultados. Se corrigen asimismo los escapes de dólar introducidos en la transcripción documental de la receta, sin alterar sus identidades esperadas.
