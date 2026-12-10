@@ -13,13 +13,19 @@ git switch --no-track -c tv-illustration-validation FETCH_HEAD
 
 Execute commands separately, checking exit status and SHA between them. Stop if the local branch already exists, fetch fails, SHA differs, or any unexpected state occurs. After switching verify HEAD equals the authorized remote SHA, index/worktree are clean, and required manuscripts, procedure and validator exist. Record all results. If HEAD already matches, no switch is needed. No reset, clean, stash, forced switch, refspec change, worktree creation, push or remote branch change. On failure preserve the checkout and report BLOCKED. This preparation is authorized; dependency installation and integration remain separately gated.
 
+## Recorded checkout result and environment authorization
+
+2026-12-10: owner authorized isolated rendering environment preparation and continuation. Cloud report: initial clean main b77a2f8, fsck exit 0 (dangling commit), explicit fetch and no-track switch PASS; final clean local tv-illustration-validation without upstream at 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5, matching remote at preflight; both manuscripts, registry, procedure, validator and 66 tracked SVGs present. Python 3.12.14, Pillow 13.0.0, CairoSVG absent, IBM Plex Sans resolves to OpenAI Sans. Rendering BLOCKED before installation.
+
+Resume the current verified task, not a fresh checkout. The recorded base SHA is fixed for this run; later documentation-only commits recording this authorization do not require switching the checkout. Verify HEAD and clean status again, and retrieve this authorization read-only. Owner authorizes a Python virtual environment outside the editorial tree, CairoSVG 2.8.2 and Pillow 11.3.0 with necessary dependencies, and official IBM Plex Sans user-scope installation (required weights, record source/version/digests). Use existing network and system permissions only; stop if expansion or privileged installation is needed. Verify imports, versions, actual font resolution for required weights and a preliminary PNG render before full validation. Do not accept fallback font. Record dependency versions and font evidence. No commit, push, workflow activation or main changes. If any gate fails, report BLOCKED.
+
 ## Scope
 
 Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and current content registry. Use original tracked SVGs only.
 
 ## Procedure
 
-1. Inspect `validate.py` and dependencies; check IBM Plex Sans availability and record actual font resolution. Stop before unapproved dependency installation or network expansion.
+1. Inspect `validate.py` and dependencies; check IBM Plex Sans availability and record actual font resolution. Install only the dependencies explicitly authorized above; stop before any additional installation or network expansion.
 2. Run validator from repository root with `--chapter 6 --first-id 13 --last-id 45`. Record revision, versions, exit status, manifest and actual output count.
 3. Inspect all 66 rendered PNGs and 33 pairs individually for clipping, overlaps, contrast, connectors, mathematical accuracy and language equivalence. If image inspection is unavailable, report BLOCKED rather than infer visual success.
 4. Check each figure's placement, caption and alt text against both manuscripts. Harmonize standalone SVG title/desc and accessible naming; preserve approved concepts and numbers.
