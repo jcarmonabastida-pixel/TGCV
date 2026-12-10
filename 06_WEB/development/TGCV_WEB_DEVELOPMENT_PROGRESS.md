@@ -278,3 +278,6 @@ Dirección autoriza un único commit y push técnico condicionado a controles pr
 
 ### B.3.1-R02-P01 — STOP prepublicación (2026-12-10)
 Codex completó reconstrucción e identidad R02 y validaciones focalizadas; no publicó. B12 no repetido tras recuperar referencia de preservación; `test_safe_stop_on_unsuitable_platform` falla en base sin diagnóstico; 13 triggers push visibles excluidos, webhooks HTTP403 e integraciones externas sin verificar. No commit/push y rama técnica leída independientemente en `2406d8eb3d28f84920f1e79804c076cbfb89586c`; main inalterado. Confinamiento hosted NOT RUN. Ficha P01 actualizada commit `0885ea7095cc8eaae9796b0f133f4bd32f9304c3`. Sigue STOP publicación/activación; proponer diagnóstico focalizado sin publicación, pendiente autorización operativa distinta.
+
+### P01-R01 autorizado (2026-12-10)
+Dirección autoriza diagnóstico focalizado de regresiones y webhooks, 30 minutos, un ciclo, sin publicación ni Actions. Limitaciones administrativas no deben bloquear indefinidamente: evaluar controles alternativos y documentar riesgo residual.
