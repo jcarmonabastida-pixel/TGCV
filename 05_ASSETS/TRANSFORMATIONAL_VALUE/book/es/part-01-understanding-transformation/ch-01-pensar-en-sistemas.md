@@ -5,7 +5,7 @@ title: "Pensar en sistemas"
 language: es
 content_type: chapter
 status: draft
-version: 1.18
+version: 1.19
 created: 2026-11-27
 updated: 2026-12-10
 authors: []
@@ -380,9 +380,7 @@ Tampoco debemos confundir recursos y capacidades. Un equipo de diagnóstico es u
 
 > **[Dependencia](../../../glossary/es/dependencia.md)**
 >
-> En la práctica, identificar una dependencia exige precisar qué contribución, servicio, estado o condición aporta un elemento y cómo condiciona el funcionamiento o los resultados de otro. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
-
-Existe una **dependencia** cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento.
+> Existe una dependencia cuando el funcionamiento, la disponibilidad o la capacidad de un elemento, proceso o sistema para alcanzar un resultado está condicionada por una contribución, servicio, estado o condición proporcionada por otro elemento. La dependencia puede ser total o parcial, crítica o sustituible, y no implica necesariamente una relación recíproca.
 
 Por ejemplo, una reparación puede depender de que haya repuestos disponibles, de que el equipo de mantenimiento tenga acceso a la instalación y de que se pueda interrumpir temporalmente el suministro. La operación de una estación de bombeo puede depender de la energía eléctrica, de la disponibilidad de agua y del funcionamiento de sus sistemas de control.
 

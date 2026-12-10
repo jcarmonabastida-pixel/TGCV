@@ -5,7 +5,7 @@ title: "Thinking in Systems"
 language: en
 content_type: chapter
 status: draft
-version: 1.18
+version: 1.19
 created: 2026-11-27
 updated: 2026-12-10
 authors: []
@@ -381,8 +381,6 @@ Resources should not be confused with capabilities. Diagnostic equipment is a re
 > **[Dependency](../../../glossary/en/dependency.md)**
 >
 > A dependency exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element. The dependency may be total or partial, critical or substitutable, and does not necessarily imply a reciprocal relationship.
-
-A **dependency** exists when the operation, availability or ability of an element, process or system to achieve an outcome is conditioned by a contribution, service, state or condition provided by another element.
 
 For example, a repair may depend on spare parts being available, maintenance personnel having access to the site, and the possibility of temporarily interrupting supply. The operation of a pumping station may depend on electricity, water availability and the functioning of its control systems.
 

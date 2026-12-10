@@ -12,3 +12,6 @@ Structural and didactic review: five objectives, nine sections, eleven paired fi
 - CH01-HOL-003: seven selective interpretive references to figures 1.1, 1.3, 1.5, 1.6, 1.7, 1.9, 1.11 in both languages; no asset, caption or alt-text change.
 
 Both manuscripts advanced to v1.18, draft. No new empirical claims or references; hypothetical example is explicitly labelled. No new scientific audit or exhaustive paragraph-level review claimed. Final bilingual editorial reread remains pending. TV-DIA-002 reconciliation remains deferred to CH03. No main, workflow or publication changes authorised.
+
+## CH01-HOL-004 — 2026-12-10
+Owner approved correction. Both manuscripts v1.19 draft now reproduce the exact canonical TV-TERM-008 glossary definition in the definition block; the immediately following duplicate sentence was removed. Examples and subsequent explanations retained. Final terminology comparison pending.
