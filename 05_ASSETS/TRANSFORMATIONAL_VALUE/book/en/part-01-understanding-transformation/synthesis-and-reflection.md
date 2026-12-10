@@ -3,7 +3,7 @@ content_id: TV-P1-SYN
 language_pair_id: TV-P1-SYN
 language: en
 content_type: synthesis
-status: draft
+status: approved
 version: 0.4
 parent_id: TV-P1-OV
 updated: 2026-12-10
