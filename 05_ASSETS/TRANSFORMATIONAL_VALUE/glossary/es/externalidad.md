@@ -4,7 +4,7 @@ language_pair_id: TV-TERM-037
 title: "externalidad"
 language: es
 content_type: glossary_entry
-status: draft
+status: approved
 version: 0.1
 created: 2026-12-09
 updated: 2026-12-09
