@@ -15,7 +15,7 @@ La línea base define las herramientas, configuración reproducible y capacidade
 | Pruebas funcionales y accesibilidad | GitHub Actions | Tres motores acreditados |
 | Corrección auxiliar automática | GitHub Actions / Codex CLI | Aislamiento sintético acreditado; H.4 cerrado APTO; B y C pendientes |
 | Preview privada | Cloud | Pendiente de acreditar |
-| Custodia | GitHub TGCV / TGCV-Evidence | Separar documentación pública y evidencia privada |
+| Custodia e intercambio | TGCV / TGCV-Evidence / TGCV-Exchange | Autoridad canónica / custodia permanente / intercambio temporal privado |
 
 El entorno local es respaldo excepcional autorizado, no requisito de desarrollo. PT0 permanece abierto; F1 y publicación requieren autorización expresa. La acreditación del entorno no equivale a aceptación de producto ni certificación WCAG.
 
