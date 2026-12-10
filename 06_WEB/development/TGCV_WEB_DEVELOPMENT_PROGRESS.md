@@ -15,7 +15,7 @@
 
 ### 1.1 Estado de realimentación
 
-- B.3.2: [run 48607741068](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48607741068), B11 acreditado con J01 PASS en Chromium, Firefox y WebKit y J02–J04 omitidos. Custodia permanente pendiente. B.3 en revisión humana. [Ficha y matriz](work-packages/PT0/PT0-TRANS-04B-B.3.2.md).
+- B.3.2: [run 48607741068](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48607741068), B11 acreditado con J01 PASS en Chromium, Firefox y WebKit y J02–J04 omitidos. Custodia autorizada, con depósito detenido hasta recuperar el ZIP original y completar los controles del destino. B.3 en revisión humana. [Ficha y matriz](work-packages/PT0/PT0-TRANS-04B-B.3.2.md).
 - LINUX-001 (Landlock): cerrado BLOCKED; alternativa sustituida.
 - LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 cerrado APTO (2026-12-09).
 - R02 [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089): FAIL CONTROLADO. R04 [48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 PASS, candidato e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. Custodia [TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002).
@@ -344,3 +344,7 @@ Autorizada custodia delimitada B.3.2 conforme a ficha 0c20a641f7fe2b44f46f5fe070
 
 ### Confirmación administrativa de Dirección — 2026-12-10
 Dirección confirma expresamente haber comprobado en TGCV-Evidence > Settings > Actions > General que está seleccionada la opción Disable actions. Se satisface la condición administrativa de custodia mediante confirmación humana; no equivale a verificación independiente API, que sigue limitada. Puede continuar el encargo de custodia ya autorizado, sujeto al resto de controles de la ficha. Sin nuevos despachos ni cambios de permisos. Depósito pendiente de ejecución y relectura.
+
+### Custodia B.3.2 · verificación parcial y depósito detenido — 2026-12-10
+
+Dirección confirmó Actions deshabilitado en TGCV-Evidence. La autorización del depósito sigue sin consumir. Coinciden los SHA-256 del log J01 y de los tres JSON de origen. La descarga del ZIP original quedó bloqueada por HTTP 403 y la verificación de webhooks y reglas efectivas sigue limitada. Depósito y relectura pendientes. B.3 continúa en revisión humana. [Ficha de custodia](work-packages/PT0/PT0-TRANS-04B-B.3.2-EVIDENCE-CUSTODY.md).

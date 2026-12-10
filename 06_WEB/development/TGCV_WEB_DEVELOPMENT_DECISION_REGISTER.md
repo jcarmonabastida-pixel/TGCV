@@ -704,3 +704,7 @@ Autorizada custodia delimitada B.3.2 conforme a ficha 0c20a641f7fe2b44f46f5fe070
 
 ### Confirmación administrativa de Dirección — 2026-12-10
 Dirección confirma expresamente haber comprobado en TGCV-Evidence > Settings > Actions > General que está seleccionada la opción Disable actions. Se satisface la condición administrativa de custodia mediante confirmación humana; no equivale a verificación independiente API, que sigue limitada. Puede continuar el encargo de custodia ya autorizado, sujeto al resto de controles de la ficha. Sin nuevos despachos ni cambios de permisos. Depósito pendiente de ejecución y relectura.
+
+### Custodia B.3.2 · verificación parcial y depósito detenido — 2026-12-10
+
+Dirección confirmó Actions deshabilitado en TGCV-Evidence. La autorización del depósito sigue sin consumir. Coinciden los SHA-256 del log J01 y de los tres JSON de origen. La descarga del ZIP original quedó bloqueada por HTTP 403 y la verificación de webhooks y reglas efectivas sigue limitada. Depósito y relectura pendientes. B.3 continúa en revisión humana. [Ficha de custodia](work-packages/PT0/PT0-TRANS-04B-B.3.2-EVIDENCE-CUSTODY.md).
