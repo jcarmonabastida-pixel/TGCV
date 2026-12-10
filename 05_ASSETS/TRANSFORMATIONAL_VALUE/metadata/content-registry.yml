@@ -92,8 +92,8 @@ content:
       es: book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md
       en: book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     source_readiness: bounded_drafting_ready
     prerequisites:
       - TV-CH-02
@@ -120,6 +120,7 @@ content:
       - TV-REF-002
       - TV-REF-003
       - TV-REF-006
+    notes: Owner approved ES v0.31 and EN v1.13 on 2026-12-10; editorial closure recorded in holistic review.
   - content_id: TV-CH-04
     content_type: chapter
     title:

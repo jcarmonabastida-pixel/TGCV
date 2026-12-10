@@ -4,7 +4,7 @@ language_pair_id: TV-CH-03
 title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
-status: draft
+status: approved
 version: 1.13
 created: 2026-11-26
 updated: 2026-12-10

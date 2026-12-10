@@ -60,3 +60,7 @@ Sections 3.1–3.6: no substantive discrepancies requiring changes. Section 3.7:
 ## Final refinements R04–R07 — 2026-12-10
 
 Owner authorised implementation. Aligned cross-domain operational validity, minimal structural feasibility and wild cluster bootstrap terminology; standardised exercise indicator notation. Draft status retained. External DOI resolution and final owner approval remain pending.
+
+## Final editorial approval and closure — 2026-12-10
+
+The owner explicitly approved both complete manuscripts after receiving exact-commit reading links (reviewed commit `c89f542e0a85f00115bdf1a73a98d187d22638aa`; ES v0.31, EN v1.13). Editorial closure approved for TV-CH-03, including twelve bilingual figure pairs and R01–R07. Manuscript bodies unchanged at closure. External DOI resolution and independent specialist endorsement are not certified; no scientific status change or public release is authorised.

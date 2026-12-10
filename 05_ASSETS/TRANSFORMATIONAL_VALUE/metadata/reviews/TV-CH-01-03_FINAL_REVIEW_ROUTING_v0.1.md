@@ -134,3 +134,7 @@ For each reviewer, record:
 - All three chapters remain `draft` and are being prepared as parts of the complete bilingual book. No chapter or partial batch will be released publicly before the whole book is ready. No independent approval or community endorsement is asserted.
 
 **Next action:** assign qualified reviewers and obtain explicit editorial approval. Until then, preserve the current chapter statuses and do not label Chapters 1–3 approved or publication-ready.
+
+## Disposition update — 2026-12-10
+
+TV-CH-03: final owner editorial approval received for ES v0.31 and EN v1.13 at `c89f542e0a85f00115bdf1a73a98d187d22638aa`. Both manuscripts and registry marked approved. This supersedes the earlier draft disposition for Chapter 3 only; independent specialist review remains optional and no public release or scientific status change is authorised.
