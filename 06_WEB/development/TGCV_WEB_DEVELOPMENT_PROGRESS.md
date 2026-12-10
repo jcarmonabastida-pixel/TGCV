@@ -274,3 +274,7 @@ Expediente R02 custodiado en TGCV-Exchange commit `a347998f5c5c5e56720bd6c22714e
 
 ### B.3.1-R02-P01 — autorizado (2026-12-10)
 Dirección autoriza un único commit y push técnico condicionado a controles previos, exclusivamente web/pt0-feedback-poc, ficha 38fad1108b1b3d0ce7b93bff8232a078a42f2554. Sin despacho manual Actions, main, B.3.2 ni F1. Pendiente ejecución Cloud y verificación independiente.
+
+
+### B.3.1-R02-P01 — STOP prepublicación (2026-12-10)
+Codex completó reconstrucción e identidad R02 y validaciones focalizadas; no publicó. B12 no repetido tras recuperar referencia de preservación; `test_safe_stop_on_unsuitable_platform` falla en base sin diagnóstico; 13 triggers push visibles excluidos, webhooks HTTP403 e integraciones externas sin verificar. No commit/push y rama técnica leída independientemente en `2406d8eb3d28f84920f1e79804c076cbfb89586c`; main inalterado. Confinamiento hosted NOT RUN. Ficha P01 actualizada commit `0885ea7095cc8eaae9796b0f133f4bd32f9304c3`. Sigue STOP publicación/activación; proponer diagnóstico focalizado sin publicación, pendiente autorización operativa distinta.
