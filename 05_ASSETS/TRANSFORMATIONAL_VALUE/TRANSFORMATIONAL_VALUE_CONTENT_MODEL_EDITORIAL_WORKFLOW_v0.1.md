@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.18  
+**Version:** 0.19  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -867,7 +867,11 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 
 Apply [TV-ILLUSTRATION-VALIDATION-001](metadata/reviews/illustration-validation/PROCEDURE.md) to each chapter's bilingual illustration set before editorial closure. GitHub remains the source of truth; Codex Cloud performs iterative rendering, visual inspection and editorial corrections, while GitHub Actions provides independent reproducible technical validation and evidence custody. The procedure contains the governing operational diagrams, acceptance criteria, authorization boundaries and reusable assets. Source review alone does not establish visual validation. Record actual rendering, bilingual inspection, accessibility, corrections and evidence recovery before closing the illustration control. No main modification or workflow activation is authorized by this editorial rule.
 
+For managed Cloud checkouts, verify authorized source branch provenance, exact remote commit identity and clean index/worktree rather than requiring the local branch name to match. Start a fresh task on mismatch; do not mutate a blocked checkout.
+
 ## 25. Version history
+
+- **v0.19 — 2026-12-10:** Clarifies managed Cloud checkout identity and safe fresh-task recovery.
 
 - **v0.18 — 2026-12-10:** Integrates the approved reusable hybrid illustration validation procedure and its operational diagrams into chapter closure.
 
