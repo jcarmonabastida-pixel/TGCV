@@ -50,6 +50,12 @@ La aceptación exige selección verificable de los pesos 400/500/600, no solo no
 
 2026-12-10: owner explicitly authorized a focused rsvg-convert trial and candidate validator adaptation only if typography checks pass. Preserve base 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5 and current isolated environment. Check availability; install only within existing permissions, no privileged installation or network expansion. Record renderer and dependency versions, actual font files and hashes for weights 400/500/600, distinct glyph raster tests, and render figure 6.1 ES/EN at width 1440; inspect dimensions, clipping and layout. If any gate fails, BLOCKED. If PASS, prepare candidate validator adaptation for 66 SVGs, preserving original, no commit/push; report diff and evidence before definitive adoption or GitHub Actions changes. No full validation or closure authorized by this trial.
 
+## Ensayo focalizado librsvg — resultado informado
+
+2026-12-10 Codex Cloud reported focused librsvg PASS: rsvg-convert 2.60.0 selected the official IBM Plex Sans Regular (400), Medium (500), SemiBold (600) TTFs and produced distinct raster glyphs for identical test text. Figure 6.1 rendered ES/EN at 1440 × 885; visual review reported legible labels, aligned connectors, no clipping or overlap. Candidate diff switches renderer to rsvg-convert and records its version in manifest; git apply --check PASS; test run produced ES/EN PNG files identical to direct trial, paired sheet and manifest. User-reported ZIP TV-ILLUSTRATION-VALIDATION-001-rsvg.zip is in Codex Cloud /workspace/shared/downloads/ with report/diff/PNGs/traces/hashes. Current chat cannot directly access this Codex-local ZIP; neither diff nor images have been independently inspected here, and they are not integrated in GitHub. Cloud local checkout clean at 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5. Whole chapter 66/66 rendering, 33 paired inspections, candidate integration and control 5 closure remain pending. A focused PASS does not authorize implementation/integration or GitHub Actions activation.
+
+La revisión independiente del diff y evidencias constituye una puerta de aceptación distinta del PASS informado por Codex. No aceptar la adaptación ni modificar workflows antes de esa revisión y autorización.
+
 ## Validación técnica
 
 Ejecutar desde la raíz del repositorio:
@@ -88,7 +94,7 @@ Runner Ubuntu 24.04, máximo 10 minutos, permisos de contenido de solo lectura, 
 7. Recuperar y verificar evidencias.
 8. Cerrar control 5 únicamente tras inspección efectiva, correcciones verificadas y dictamen técnico/editorial.
 
-Etapas 1–4 realizadas; revisión preliminar realizada, ejecución y recuperación pendientes. No se acredita renderizado de ningún original en esta ejecución.
+Etapas 1–4 realizadas; checkout y entorno preparados; figura 6.1 ES/EN renderizada en prueba focalizada con librsvg según informe Cloud. Revisión externa del ZIP, integración del diff y validación de los 66 originales pendientes. Control 5 abierto.
 
 ## Activos operativos
 
