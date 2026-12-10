@@ -312,6 +312,7 @@ content:
       - TV-CH-05
     # Placement: 5.3; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
+    # 2026-12-10: CH05-EDITORIAL-001 accepted correction rendered at 1440 px, ES/EN verified; see illustration-validation/TV-ILLUSTRATION-CH05-EDITORIAL-001.md.
   - content_id: TV-DIA-006
     content_type: diagram
     title:
@@ -338,6 +339,7 @@ content:
       - TV-CH-05
     # Placement: 5.4; paired SVG sources created; technical regression run 48196953333 passed; chapter editorial closure approved.
 
+    # 2026-12-10: CH05-EDITORIAL-001 accepted correction rendered at 1440 px, ES/EN verified; see illustration-validation/TV-ILLUSTRATION-CH05-EDITORIAL-001.md.
   - content_id: TV-DIA-008
     content_type: diagram
     title:
