@@ -689,3 +689,7 @@ Verificados por consulta directa commit fc7e9a939fb3757e4ddf440aa79142f79e9cfd84
 
 ### B.3 — plan de cierre aprobado y B.3.2 autorizado (2026-12-10)
 Dirección aprueba plan B.3.1 acreditado → B.3.2 initial-pass (un despacho, 30 min, SHA fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, sin cambios técnicos) → B.3.3 revisión residual CF03, B12/S01–S14 y tres errores auxiliares → B.4 aceptación formal. Ficha autorizada 522e06c40df9cf48593eeb46b833a2dbec4fc528. B.3.3 planificación aprobada, ejecución adicional requiere autorización específica. B.3.2 pendiente de ejecución.
+
+### B.3.2 — acreditación de B11 y límites del resultado (2026-12-10)
+
+[Dictamen y matriz](work-packages/PT0/PT0-TRANS-04B-B.3.2.md). Run 48607741068, intento 1. B11 acreditado sobre el candidato autorizado en Chromium, Firefox y WebKit. J02–J04 omitidos, sin propuesta, corrector ni integración. Escritura Git local limitada a la inicialización de la prueba con un fixture desechable. B02 limitado a procedencia e integridad de J01. B04 y B10 parciales. B12 ERROR histórico y CF03 sin ejercicio. Custodia permanente pendiente por alcance de transferencia y falta de acreditación de Actions deshabilitado en TGCV-Evidence. Se mantiene la revisión humana y se conserva la planificación autorizada de B.3.3 sin iniciarla.

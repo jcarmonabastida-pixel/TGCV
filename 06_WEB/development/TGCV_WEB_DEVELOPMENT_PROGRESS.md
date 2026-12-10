@@ -15,6 +15,7 @@
 
 ### 1.1 Estado de realimentación
 
+- B.3.2: [run 48607741068](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48607741068), B11 acreditado con J01 PASS en Chromium, Firefox y WebKit y J02–J04 omitidos. Custodia permanente pendiente. B.3 en revisión humana. [Ficha y matriz](work-packages/PT0/PT0-TRANS-04B-B.3.2.md).
 - LINUX-001 (Landlock): cerrado BLOCKED; alternativa sustituida.
 - LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 cerrado APTO (2026-12-09).
 - R02 [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089): FAIL CONTROLADO. R04 [48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 PASS, candidato e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. Custodia [TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002).
@@ -328,3 +329,7 @@ Verificados por consulta directa commit fc7e9a939fb3757e4ddf440aa79142f79e9cfd84
 
 ### B.3 — plan de cierre aprobado y B.3.2 autorizado (2026-12-10)
 Dirección aprueba plan B.3.1 acreditado → B.3.2 initial-pass (un despacho, 30 min, SHA fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, sin cambios técnicos) → B.3.3 revisión residual CF03, B12/S01–S14 y tres errores auxiliares → B.4 aceptación formal. Ficha autorizada 522e06c40df9cf48593eeb46b833a2dbec4fc528. B.3.3 planificación aprobada, ejecución adicional requiere autorización específica. B.3.2 pendiente de ejecución.
+
+### B.3.2 — ejecución initial-pass y revisión humana (2026-12-10)
+
+Único despacho consumido, intento 1, cero reintentos. Run 48607741068, 64 s incluida cola. J01 PASS en los tres motores y J02–J04 omitidos. B11 PASS y B02/B04/B10 limitados al alcance indicado en la [ficha](work-packages/PT0/PT0-TRANS-04B-B.3.2.md). Sin propuesta ni integración. J01 inicializó su fixture Git desechable local. Evidencia de J01 recuperada e íntegra en Cloud. ZIP agregado de logs inaccesible por HTTP 403 y custodia permanente pendiente. B12 sigue ERROR histórico. CF03 sin ejercicio. B.3.3, B.4 y F1 sin iniciar.
