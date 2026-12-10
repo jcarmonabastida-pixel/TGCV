@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.12
+version: 1.13
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -332,7 +332,7 @@ Some analyses also examine **potential one-step reach**: the set of structurally
 
 *Figure 3.10. Accessible space and potential reach.*
 
-Cross-domain comparison requires an additional precaution. The same analytical structure may be usable in different systems without assuming that their specific transformations are equivalent. Consistency should be sought in the role played by the concepts—state, accessibility, realisation and successor state—not by imposing identical labels on different phenomena. Equivalence between mechanisms or effects must be established through domain-specific evidence.
+Cross-domain comparison requires an additional precaution. The same analytical structure may be usable in different systems without assuming that their specific transformations are equivalent. Consistency should be sought in the role played by the concepts—state, accessibility, realisation and successor state—and in the validity of the operations applied, not by imposing identical labels on different phenomena. Equivalence between mechanisms or effects must be established through domain-specific evidence.
 
 ### Bounded evidence: findings and scope
 
@@ -344,7 +344,7 @@ The available evidence comes from distinct studies and analyses. It is not one c
 
 **Bounded causal evidence concerning subsequent trajectories.** An experimental evaluation of rural financial-services expansion in southern India used randomised branch openings to change local infrastructure for access to formal financial services. The intervention introduced structural access to a package of services that included loans, savings, insurance and tailored financial advice. The identified effect corresponds to the structural access intervention as implemented; it does not allow independent effects to be attributed to each of the services in the package. TGCV's consolidated evidence interprets this structural intervention as an expansion of accessibility and finds bounded causal support that it affected subsequent household trajectories in the setting studied. The interpretation keeps structural access separate from later use of financial products and from observed changes in employment, economic activity and income. This is evidence for a bounded relationship in a specific setting; it does not establish that every accessibility change produces a trajectory change, or that accessibility is its only cause.
 
-**A non-detectable causal result in urban infrastructure.** A second TGCV analysis used the replication data from an experiment involving infrastructure investment in urban neighbourhoods in Mexico. On the basis of a bounded structural feasibility operationalisation—six infrastructure dimensions and twelve elementary opening or closure families—it estimated the effect of treatment assignment on the net cardinality change of that set, not on a complete reconstruction of the accessible transformation space. The estimate was not statistically detectable: the effect was approximately \(-0.031\) (clustered standard error: 0.165; p-value: 0.849), and the 95% confidence interval included both negative and positive effects. Wild-cluster-bootstrap inference also did not detect an effect. This does not show that the true effect is exactly zero or refute the general proposition. Possible interference between units remains unresolved, and minimal structural feasibility is not a complete mechanistic identification of the accessibility predicate. This TGCV analysis has its own estimand and must not be confused with the original authors' published results on infrastructure access, housing investment or property values.
+**A non-detectable causal result in urban infrastructure.** A second TGCV analysis used the replication data from an experiment involving infrastructure investment in urban neighbourhoods in Mexico. On the basis of a bounded minimal structural feasibility operationalisation—six infrastructure dimensions and twelve elementary opening or closure families—it estimated the effect of treatment assignment on the net cardinality change of that set, not on a complete reconstruction of the accessible transformation space. The estimate was not statistically detectable: the effect was approximately \(-0.031\) (clustered standard error: 0.165; p-value: 0.849), and the 95% confidence interval included both negative and positive effects. Wild-cluster-bootstrap inference also did not detect an effect. This does not show that the true effect is exactly zero or refute the general proposition. Possible interference between units remains unresolved, and minimal structural feasibility is not a complete mechanistic identification of the accessibility predicate. This TGCV analysis has its own estimand and must not be confused with the original authors' published results on infrastructure access, housing investment or property values.
 
 **A case of partial identification in street paving.** In the experimental study of residential street paving in Acayucan, Mexico, candidate functions—such as enabling vehicle, pedestrian and bicycle movement—could be specified in advance, and longitudinal changes in connectivity could be reconstructed. However, the data did not permit independent identification of the complete accessibility predicate or reconstruction of the full accessible transformation space. The case shows why a physical intervention and an observed change in connectivity do not automatically amount to an identified change in \(T_{acc}\).
 
@@ -484,7 +484,7 @@ The candidate universe is {A, B, C, D, E}. For this exercise, assume that the li
 | D | Undetermined | Accessible | Initial availability is not established; subsequently confirmed |
 | E | Inaccessible | Inaccessible | Tank remains isolated |
 
-A persists and B is removed. D is established as accessible at the second point, but actual addition cannot be asserted without resolving its initial condition. The sets compatible with initial evidence are {A, B} and {A, B, D}; the subsequent set is {A, D}. In the first case, P=1, G=1, Q=1, R=2 and Dₜ=0; in the second, P=2, G=0, Q=1, R=1 and Dₜ=−1. Initial cardinality is therefore 2 or 3, not necessarily 2.
+A persists and B is removed. D is established as accessible at the second point, but actual addition cannot be asserted without resolving its initial condition. The sets compatible with initial evidence are {A, B} and {A, B, D}; the subsequent set is {A, D}. In the first case, \(P_t=1\), \(G_t=1\), \(Q_t=1\), \(R_t=2\) and \(D_t=0\); in the second, \(P_t=2\), \(G_t=0\), \(Q_t=1\), \(R_t=1\) and \(D_t=-1\). Initial cardinality is therefore 2 or 3, not necessarily 2.
 
 This example shows why absence of evidence is not inaccessibility and why set comparisons must declare uncertainty. We do not know which alternative was selected, whether it was executed successfully, how supply evolved or what value resulted.
 
