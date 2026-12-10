@@ -95,6 +95,8 @@ GitHub: Core, gobernanza, manuscritos, matriz, código, protocolos y artefactos 
 
 Autoridad limitada al dominio de cada fuente; el Core no determina diseño visual.
 
+DEC-CLOUD-EXCHANGE-001: TGCV-Evidence es el canal privado ordinario bidireccional de intercambio Codex Cloud–ChatGPT y custodia permanente. La ficha autorizada delimita archivos, dirección, destino y límites; verificar privacidad, acceso mínimo y Actions deshabilitado (confirmación administrativa si API indisponible). Usar rutas únicas, registrar procedencia, tamaño, SHA-256, manifiesto cuando proceda y commit; recuperar por commit y verificar integridad antes de consumir. Sin secretos, sobrescritura, publicación, ejecución no autorizada ni ampliación de permisos. TGCV conserva autoridad. Detener ante falta de confirmación o integridad.
+
 ### Publicación y autoridad
 
 La distribución organizativa es una proyección selectiva, no fuente científica normativa. Las fichas ES/EN remiten a originales identificados por revisión y ruta; los enlaces de producción se resuelven a destinos públicos autorizados, sin dependencia obligatoria de la cuenta personal. Consultar [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
