@@ -5,7 +5,7 @@ title: "estado del sistema"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-11-30
 updated: 2026-12-10
 authors: []
@@ -20,7 +20,7 @@ license: null
 
 # estado del sistema
 
-Descripción de la situación del sistema en un momento o intervalo determinado, construida a partir de las propiedades, condiciones, relaciones y configuraciones relevantes para el análisis.
+Descripción selectiva de las propiedades, condiciones, relaciones y configuraciones del sistema relevantes en un momento o intervalo para responder a una pregunta de análisis. No representa todo lo que existe en el sistema y depende del propósito, alcance y nivel de detalle elegidos.
 
 Es una descripción selectiva y dependiente del propósito, no una representación completa del sistema. Debe distinguirse de las observaciones utilizadas para conocerlo; un valor desconocido no equivale a cero.
 
