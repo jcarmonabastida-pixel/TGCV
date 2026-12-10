@@ -1,7 +1,7 @@
 # TV-CH-01 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
-Version: 0.2
-Status: CONCEPTUAL DESIGN APPROVED — PRODUCTION PENDING
+Version: 0.3
+Status: CONCEPTUAL DESIGN APPROVED — CANDIDATE INDEPENDENTLY REVIEWED, INTEGRATION PENDING
 Date: 2026-12-10
 Baseline: 89f0aacac0949db477ddce0b1e05649eda715735
 
@@ -46,3 +46,7 @@ Registry at 532d78488b829e8f8466f2c11afcdd96455c84db contains TV-DIA-001–045. 
 | 1.9 | TV-DIA-054 | one-system-different-models |
 | 1.10 | TV-DIA-055 | local-system-optimisation |
 | 1.11 | TV-DIA-056 | integrated-systems-thinking |
+
+## Candidate independent reception — 2026-12-10
+
+Exact Exchange commit `508aff92330d7e42545ebe7855dd4057b4a880f2` and ZIP SHA-256 `1e69e7167fc87f7b2c2ca9ca98c0a29fec5ff315dce6edd35c5ad25388d33111`. All 11 ES/EN pairs inspected independently. Retain both 1.7 and 1.11 for distinct didactic purposes. Original TV-DIA-002 already linked from CH01 manuscript but associated with CH03 in registry: retain asset and reconcile association at CH03 stage, with TV-DIA-050 as proposed CH01 embedded replacement. See `illustration-validation/TV-ILLUSTRATION-CH01-PRODUCTION-001_INDEPENDENT_REVIEW.md`. This is candidate acceptance for controlled integration, not final owner approval or publication.
