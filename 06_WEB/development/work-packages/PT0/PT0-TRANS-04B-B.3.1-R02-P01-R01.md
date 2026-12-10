@@ -18,3 +18,6 @@ Reauditar TODOS los workflows activos pertinentes y triggers `push`, `pull_reque
 
 ## Entregables y puerta siguiente
 Informe de reproducción comparada base-candidato, referencias Git efectivamente usadas, trazas de caso de plataforma, matriz de triggers y limitaciones de webhooks, riesgo residual, dictamen `APTO PARA SOLICITAR NUEVA AUTORIZACIÓN P01-R02` o `STOP`. Nunca declarar seguro un push exclusivamente por ausencia de runs anteriores, ni convertir 403 en bloqueo administrativo universal sin examen de controles alternativos. Preparar instrucciones verificables de publicación por separado; **ningún commit técnico, push, despacho Actions, PR, cambio en main, B.3.2, F1 ni aceptación de confinamiento**. Cualquier ejecución requiere autorización expresa del usuario.
+
+## Autorización expresa — 2026-12-10
+Dirección autoriza el diagnóstico focalizado definido, 30 minutos y un ciclo, sin publicación ni Actions. Establece que limitaciones administrativas no deben bloquear indefinidamente el proyecto: distinguir riesgo residual, controles alternativos y decisión explícita, sin presumir ausencia de riesgo. No autoriza push ni cambios de permisos.
