@@ -4,7 +4,7 @@ language_pair_id: TV-TERM-018
 title: "action"
 language: en
 content_type: glossary_entry
-status: draft
+status: approved
 version: 0.3
 created: 2026-11-30
 updated: 2026-12-10
