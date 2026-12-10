@@ -1,6 +1,6 @@
 # PT0-TRANS-04B · B.3-P02 — Preparación controlada del workflow hospedado
 
-**Estado: PROPUESTA DOCUMENTAL, NO AUTORIZADA PARA IMPLEMENTACIÓN, COMMIT DE ACTIVACIÓN NI EJECUCIÓN.** 2026-12-10. Preparación posterior a B.3-P01, con B.2 abierto.
+**Estado: AUTORIZADO por Dirección el 2026-12-10 exclusivamente para preflight técnico y preparación aislada, sin commit, push ni GitHub Actions.** 2026-12-10. Preparación posterior a B.3-P01, con B.2 abierto.
 
 ## Propósito y referencias inmutables
 
@@ -42,4 +42,4 @@ flowchart TD
 
 **No autorizado en esta ficha:** modificar `main`, cambiar rama por defecto, instalar plantilla, crear commit técnico, push, PR, activar workflow, despachar Actions, extender permisos, consumir API, escribir Git remotamente, ejecutar F1 ni cerrar B.2. El estado P01 es reconstrucción local reportada con corrección puntual B12 tras completar checkout superficial, no acreditación hospedada.
 
-**Siguiente decisión:** revisión de esta ficha y autorización expresa únicamente para realizar el preflight y la preparación aislada de P02, sin commit ni Actions, si Dirección lo considera procedente.
+**Siguiente actuación:** ejecutar el preflight y preparación aislada autorizados. Presentar resultados y solicitar autorización separada para cualquier commit de activación. No realizar despacho de Actions ni modificar main. El delta de activación podrá prepararse en memoria o como diff local, sin instalar la plantilla en la ruta activa.
