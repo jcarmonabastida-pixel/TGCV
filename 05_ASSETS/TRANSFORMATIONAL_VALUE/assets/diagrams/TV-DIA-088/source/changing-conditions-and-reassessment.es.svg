@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="493" viewBox="0 0 960 493" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Cambio de condiciones y reevaluación</title>
+<desc id="desc">Dos configuraciones se evalúan con la misma candidata y el mismo criterio. La comparación puede mostrar ganancia, pérdida, ausencia de cambio o indeterminación, sin atribuir causalidad a cambios concurrentes.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="493" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Cambio de condiciones y reevaluación</text>
+<rect x="36" y="82" width="888" height="57" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="480.0" y="116.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Misma inspección candidata · mismo criterio explícito</text>
+<rect x="36" y="176" width="432" height="94" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="252.0" y="205" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Configuración inicial</text>
+<text x="252.0" y="230" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Condiciones y evidencia del momento</text>
+<rect x="492" y="176" width="432" height="94" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="708.0" y="205" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Configuración posterior</text>
+<text x="708.0" y="230" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Condiciones y evidencia del momento</text>
+<path d="M480 139 V154 M252 169 V154 H708 V169" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M252 270 V294 H708 V270 M480 294 V313" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="480" y="344" font-size="21" font-weight="600" fill="#242B31" text-anchor="middle">Comparar las evaluaciones</text>
+<rect x="36" y="368" width="216" height="54" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="144.0" y="400.76" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Ganancia</text>
+<rect x="260" y="368" width="216" height="54" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="368.0" y="400.76" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Pérdida</text>
+<rect x="484" y="368" width="216" height="54" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="592.0" y="400.76" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Sin cambio</text>
+<rect x="708" y="368" width="216" height="54" rx="9" fill="#FAF1EB" stroke="#9C542F" stroke-width="1.7" />
+<text x="816.0" y="400.76" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Sin determinar</text>
+<text x="480" y="459" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">Los cambios concurrentes requieren evidencia adicional para atribuir causalidad.</text>
+</g>
+</svg>

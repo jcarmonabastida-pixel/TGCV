@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Secuencia integrada de análisis</title>
+<desc id="desc">Nueve pasos del manuscrito se agrupan en tres filas. Una flecha de retorno permite revisar pasos anteriores al evaluar los límites del análisis.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="550" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Secuencia integrada de análisis</text>
+<rect x="65" y="91" width="250" height="86" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<circle cx="87" cy="134" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="87" y="140" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">1</text>
+<text x="205" y="140" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Delimitar el sistema</text>
+<rect x="355" y="91" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="377" cy="134" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="377" y="140" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">2</text>
+<text x="495" y="129" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Precisar la</text>
+<text x="495" y="150" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">transformación</text>
+<rect x="645" y="91" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="667" cy="134" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="667" y="140" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">3</text>
+<text x="785" y="129" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Identificar las</text>
+<text x="785" y="150" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">condiciones</text>
+<rect x="645" y="226" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="667" cy="269" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="667" y="275" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">4</text>
+<text x="785" y="264" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Examinar recursos</text>
+<text x="785" y="285" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">y capacidades</text>
+<rect x="355" y="226" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="377" cy="269" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="377" y="275" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">5</text>
+<text x="495" y="264" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Examinar información</text>
+<text x="495" y="285" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">y conocimiento</text>
+<rect x="65" y="226" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="87" cy="269" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="87" y="275" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">6</text>
+<text x="205" y="264" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Analizar el contexto</text>
+<text x="205" y="285" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">social y organizativo</text>
+<rect x="65" y="361" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="87" cy="404" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="87" y="410" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">7</text>
+<text x="205" y="399" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Analizar interacciones</text>
+<text x="205" y="420" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">y restricciones</text>
+<rect x="355" y="361" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="377" cy="404" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="377" y="410" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">8</text>
+<text x="495" y="399" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Examinar combinaciones</text>
+<text x="495" y="420" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">y cambios</text>
+<rect x="645" y="361" width="250" height="86" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<circle cx="667" cy="404" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="667" y="410" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">9</text>
+<text x="785" y="399" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Evaluar y declarar</text>
+<text x="785" y="420" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">los límites</text>
+<path d="M315 134 H347" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M605 134 H637" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M770 177 V218" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M645 269 H613" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M355 269 H323" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M190 312 V353" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M315 404 H347" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M605 404 H637" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M770 447 V476 H39 V134 H57" fill="none" stroke="#9C542F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#rust)"/>
+<text x="480" y="469" font-size="16" font-weight="500" fill="#9C542F" text-anchor="middle">Revisar pasos anteriores según la evidencia</text>
+<text x="480" y="519" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">Secuencia didáctica para orientar el análisis.</text>
+</g>
+</svg>

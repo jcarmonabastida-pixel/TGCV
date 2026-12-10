@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="498" viewBox="0 0 960 498" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Restricciones y requisitos en competencia</title>
+<desc id="desc">Ventana de acceso, cobertura mínima y límite de interrupción convergen en la evaluación conjunta. El posible cuello de botella se examina en la configuración concreta y las preferencias se aplican entre opciones admisibles.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="498" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Restricciones y requisitos en competencia</text>
+<text x="480" y="93" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Si los tres requisitos son obligatorios</text>
+<rect x="36" y="113" width="288" height="61" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="149.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Ventana de acceso</text>
+<rect x="336" y="113" width="288" height="61" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="480.0" y="149.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Cobertura mínima</text>
+<rect x="636" y="113" width="288" height="61" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="149.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Límite de interrupción</text>
+<path d="M180 174 V200 H780 V174 M480 174 V220" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="194" y="229" width="572" height="82" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="480.0" y="258" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Evaluar cada configuración</text>
+<text x="480.0" y="283" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Puede satisfacer los tres requisitos a la vez?</text>
+<path d="M480 311 V338 H252 V357 M480 338 H708 V357" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="358" width="432" height="105" rx="9" fill="#FAF1EB" stroke="#9C542F" stroke-width="1.7" />
+<text x="252.0" y="387" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Posible cuello de botella</text>
+<text x="252.0" y="412" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Qué límite afecta al objetivo</text>
+<text x="252.0" y="433" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">en esta ventana y con estas alternativas?</text>
+<rect x="492" y="358" width="432" height="105" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="708.0" y="387" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Preferencias</text>
+<text x="708.0" y="412" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Comparar atributos entre</text>
+<text x="708.0" y="433" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">configuraciones admisibles.</text>
+</g>
+</svg>

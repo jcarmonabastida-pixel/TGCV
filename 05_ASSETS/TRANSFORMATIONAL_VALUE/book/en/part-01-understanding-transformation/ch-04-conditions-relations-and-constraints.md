@@ -80,6 +80,10 @@ Finally, we will examine how changing conditions may alter the set of accessible
 
 **The central boundary of this chapter is deliberate:** identifying a transformation as accessible does not mean that it will be selected, executed or produce a particular outcome. Nor does it demonstrate that value will be constructed. These questions require further analysis, which we will address in subsequent chapters.
 
+![Contextual perspectives converge on an assessment that checks the accessibility criterion against the evidence and distinguishes three findings.](../../../assets/diagrams/TV-DIA-079/source/architecture-accessibility-conditions.en.svg)
+
+*Figure 4.1. Architecture of accessibility conditions.*
+
 ---
 
 ## 4.1 Necessary, enabling and limiting conditions
@@ -101,6 +105,10 @@ Rather than assigning a label by intuition, analyse a condition through distinct
 These questions require us to distinguish the absence of a condition, a lack of evidence about it and the existence of an alternative. If it is not known whether a condition is satisfied, it cannot automatically be treated as unsatisfied. And if a condition is not met for one particular procedure, another configuration or procedure may still provide a different basis for assessing the transformation.
 
 The TGCV formulation locates the analysis in relation to the system's state or configuration and the specified conditions and limits: (T_{acc}=F(S,C,L)). For a candidate transformation, the criterion must be expressed through a predicate defined for the case, such as (P_\tau(S,C,L)). The formulation does not itself provide a list of conditions. It requires us to make explicit which conditions are considered relevant, how they relate to the criterion and under which assumptions they are assessed. [TGCV Core, §2]
+
+![Three overlapping circles show necessary, enabling and limiting roles, with examples of access permission, a compatible device and an operating window.](../../../assets/diagrams/TV-DIA-080/source/roles-of-conditions.en.svg)
+
+*Figure 4.2. Roles of conditions.*
 
 ### Applying the distinctions without creating a taxonomy
 
@@ -156,6 +164,10 @@ These checks are not a universal scale and do not guarantee that the transformat
 
 Capability must be analysed in relation to the system and the boundary selected for the analysis. A capability attributed to one component cannot automatically be transferred to the system as a whole: we must establish which other functions, resources and conditions allow that aptitude to contribute to the transformation. Similarly, the fact that the system has performed similar activities before does not demonstrate, without examining the current configuration and conditions, that the capability is available in the present case.
 
+![Four checks on the device surround an assessment of joint sufficiency with the other contributions.](../../../assets/diagrams/TV-DIA-081/source/effective-contribution.en.svg)
+
+*Figure 4.3. From existence to effective contribution.*
+
 ### Analysing dependencies
 
 Dependency analysis begins by identifying what contribution is required and where it resides. A dependency may remain within the boundary of the system under consideration or cross it—for example, when a supplier, shared infrastructure, external authority or communications service is involved.
@@ -169,6 +181,10 @@ For each dependency, consider:
 5. **Alternatives:** whether it can be substituted, avoided or provided through another configuration or procedure.
 
 A dependency is not necessarily a blockage or a necessary condition in every case. Its indispensable character can be justified only after examining the alternatives within the declared scope. Nor is it enough to draw a connection between two components: we must specify what is exchanged or contributed, under what conditions and why that contribution matters to the transformation.
+
+![Inside the system boundary, staff operate the device and it supplies images to the platform, which receives connectivity from an external service.](../../../assets/diagrams/TV-DIA-082/source/capabilities-and-dependencies.en.svg)
+
+*Figure 4.4. Architecture of capabilities and dependencies.*
 
 ### Example: remote inspection of a pipe section
 
@@ -225,6 +241,10 @@ The assessment should keep several related questions separate:
 These dimensions do not constitute a new TGCV taxonomy or a checklist that must be applied in full in every case. The 25012 standard jointly issued by the International Organization for Standardization (ISO) and the International Electrotechnical Commission (IEC), designated ISO/IEC 25012, provides a model of data-quality characteristics for structured data retained in computer systems. It is a useful reference for formulating data-quality requirements and evaluations, but its scope should not automatically be extended to every kind of information, experience or tacit knowledge. The relevant characteristic and required level depend on the context of use and the transformation being examined. [ISO/IEC 25012:2008](../back-matter/bm-06-references-and-further-reading.md#tv-ref-010)
 
 A database may therefore be available and contain complete records, yet be out of date for the current decision; a report may be accurate but arrive after the operational window; an image may have been transmitted correctly but lack sufficient resolution to identify the relevant defect; or a procedure may be documented even though personnel lack the knowledge needed to apply it. These are not equivalent failures and require different evidence.
+
+![Image capture is linked to availability, quality, interpretation and use. Two branches distinguish information required for action from information that provides evidence about a condition.](../../../assets/diagrams/TV-DIA-083/source/usable-information-and-knowledge.en.svg)
+
+*Figure 4.5. Usable information and knowledge.*
 
 ### The role of information in a transformation
 
@@ -306,6 +326,10 @@ The participation of these actors does not guarantee that the inspection is with
 
 The table is not a universal checklist and does not replace any legal, contractual, regulatory or safety review that may be required. Its purpose is to make the questions needed to assess the case explicit and to prevent a nominal relationship from being mistaken for an available contribution.
 
+![The owner, operator, provider and interpreter are linked to inspection through distinct access authorisation, operational responsibility and technical contributions.](../../../assets/diagrams/TV-DIA-084/source/actors-authority-and-relations.en.svg)
+
+*Figure 4.6. Actors, authority and relationships.*
+
 ### Recording what is known and what remains undetermined
 
 The analysis should record the relevant actors and their position relative to the system boundary; the roles, competencies and authority attributed to them; the applicable agreements and rules; evidence that these are in force and can be complied with; dependencies between organisations; the alternatives considered; and any remaining uncertainties.
@@ -371,6 +395,10 @@ These are different issues. The technical interface requires checking whether th
 | Response to change | What happens if an interface fails, an activity is delayed or a contribution becomes unavailable? | Alternative procedures, substitutes, time margins and conditions for reconfiguring the operation. |
 
 The table organises questions for this hypothetical case; it is not a universal checklist and does not claim that the interfaces, agreements or alternatives described have been implemented or are available. Each conclusion requires evidence appropriate to the configuration and accessibility criterion under consideration.
+
+![Three distinct connections show image transfer to the platform, scheduling agreement between teams and the platform’s dependence on the communications service.](../../../assets/diagrams/TV-DIA-085/source/interfaces-coordination-interdependence.en.svg)
+
+*Figure 4.7. Interfaces, coordination and interdependencies.*
 
 ### Recording interactions and the limits of the conclusion
 
@@ -444,6 +472,10 @@ Requirements or criteria may also come into tension. For example, the operation 
 
 The table organises the analysis of this hypothetical case; it is not an exhaustive taxonomy and does not determine in advance which factors are mandatory, constraining or dominant. Those conclusions depend on the applicable evidence and decision framework.
 
+![The access window, minimum coverage and interruption limit converge on a joint assessment. A possible bottleneck is examined in the specific configuration and preferences apply among admissible options.](../../../assets/diagrams/TV-DIA-086/source/constraints-and-competing-requirements.en.svg)
+
+*Figure 4.8. Constraints and competing requirements.*
+
 ### Using formal models without confusing them with the real system
 
 A formal action model can help represent that an action is applicable only when certain preconditions are met in a declared symbolic state. The Planning Domain Description Language (PDDL) is a formal language for representing planning domains and parameterised actions. In PDDL2.1, the extension of PDDL described in the cited reference, action schemas include parameters, preconditions and effects, and applicability is assessed relative to the represented state [Fox & Long (2003)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016). This structure provides a bounded illustration of how a condition can delimit the applicability of an action.
@@ -477,6 +509,10 @@ Several capabilities may contribute to the same transformation without being com
 These possibilities are neither mutually exclusive nor an exhaustive classification. A configuration may, for example, combine complementarity between two capabilities with redundancy between two alternative channels. It may also be complementary for one objective and conflicting for another.
 
 Complementarity requires particular care because it is often associated with the idea that the whole produces more than the sum of its parts. In the empirical literature on organisations, Ennen and Richter (2010) review studies examining interactions among resources and organisational elements. Their review identifies examples in which the appropriate matching of heterogeneous resources generates returns beyond those produced by the resources separately. It also reports mixed empirical findings for certain organisational practices and cautions that no general theory can predict which elements will be complementary or the conditions under which such a relationship will emerge. The review therefore supports the relevance of studying combinations in specific contexts; it does not establish a universal law or a general measure of complementarity applicable to TGCV. [Ennen and Richter (2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012)
+
+![Five diagrams distinguish joint necessity, complementarity, substitution, redundancy and conflict, with questions for assessing each relationship.](../../../assets/diagrams/TV-DIA-087/source/capability-combinations.en.svg)
+
+*Figure 4.9. Capability combinations.*
 
 ### Analysing the joint contribution
 
@@ -565,6 +601,10 @@ Keeping the criterion constant does not mean that all conditions must remain unc
 
 Nor should the result automatically be attributed to the most visible condition. A new tool may coincide with improved connectivity, a change in permissions, staff training or revised procedures. The comparison may show that accessibility differs between configurations without identifying which of these changes explains the difference. Causal attribution requires further analysis and appropriate evidence; it cannot be established merely by observing a temporal sequence.
 
+![Two configurations are assessed using the same candidate and criterion. The comparison may show a gain, a loss, no change or an undetermined result, without attributing causality to concurrent changes.](../../../assets/diagrams/TV-DIA-088/source/changing-conditions-and-reassessment.en.svg)
+
+*Figure 4.10. Changing conditions and reassessment.*
+
 ### Example: changes in the remote inspection of a pipe
 
 Suppose that remotely inspecting a section of pipe requires obtaining images, transmitting them or making them available locally, analysing them and producing a report that meets a previously specified technical criterion.
@@ -604,6 +644,10 @@ The following sequence may help organise a particular assessment. It is a teachi
 7. **Analyse interactions and constraints:** examine interfaces, coordination, interdependencies, constraints and bottlenecks.
 8. **Examine combinations and changes:** consider how capabilities interact and what may change when conditions are reconfigured.
 9. **Evaluate and state limitations:** assess accessibility only against the specified predicate and available evidence, making assumptions and unidentified aspects explicit.
+
+![Nine manuscript steps are grouped in three rows. A return arrow allows earlier steps to be revisited when assessing the limits of the analysis.](../../../assets/diagrams/TV-DIA-089/source/integrated-analytical-sequence.en.svg)
+
+*Figure 4.11. Integrated analytical sequence.*
 
 ### Interpreting the assessment outcome
 
@@ -658,6 +702,10 @@ The next chapter addresses the subsequent analytical level: accessible possibili
 ### Assessing a reconfiguration of possibilities
 
 A company carries out remote inspections of pipelines. In the initial configuration, it has a suitable camera and trained personnel, but connectivity does not allow images to be transferred within the specified operating window. The organisation subsequently installs an alternative transmission channel. During the same period, it revises the inspection procedure and updates access authorisations.
+
+![In the initial configuration, the camera and staff are available, but the link does not allow images to be transferred in time. A second panel shows the channel installed, procedure revised and authorisations updated in the same period.](../../../assets/diagrams/TV-DIA-090/source/remote-inspection-scenario.en.svg)
+
+*Figure 4.12. Remote inspection scenario.*
 
 Prepare a structured assessment sheet covering:
 

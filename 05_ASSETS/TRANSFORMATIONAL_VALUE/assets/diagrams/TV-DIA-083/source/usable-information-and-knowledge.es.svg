@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="502" viewBox="0 0 960 502" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Información y conocimiento utilizables</title>
+<desc id="desc">La captura de imágenes se vincula con disponibilidad, calidad, interpretación y uso. Dos ramas distinguen la información requerida para actuar de la que aporta evidencia sobre una condición.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="502" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Información y conocimiento utilizables</text>
+<rect x="36" y="87" width="888" height="64" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<g transform="translate(285 119)">
+<rect x="-14" y="-9" width="24" height="17" rx="3" fill="white" stroke="#176B78" stroke-width="1.7" />
+<path d="M10 -4 L18 -9 V8 L10 3" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-5" cy="0" r="3" stroke="#176B78" fill="white" stroke-width="2" />
+</g>
+<text x="505" y="126" font-size="21" font-weight="600" fill="#242B31" text-anchor="middle">Captura de imágenes de la tubería</text>
+<path d="M480 151 V171 M144 183 V171 H816 V183 M368 171 V183 M592 171 V183" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="185" width="216" height="79" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="144.0" y="214" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Disponibilidad</text>
+<text x="144.0" y="239" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Llegan a tiempo?</text>
+<rect x="260" y="185" width="216" height="79" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="368.0" y="214" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Calidad</text>
+<text x="368.0" y="239" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Sirve la resolución?</text>
+<rect x="484" y="185" width="216" height="79" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="592.0" y="214" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Interpretación</text>
+<text x="592.0" y="239" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Puede interpretarse?</text>
+<rect x="708" y="185" width="216" height="79" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="816.0" y="214" font-size="18" font-weight="600" fill="#242B31" text-anchor="middle">Uso</text>
+<text x="816.0" y="239" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Pueden incorporarse?</text>
+<path d="M144 266 V292 H816 V266 M368 266 V292 M592 266 V292 M480 292 V313 M252 329 V313 H708 V329" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="332" width="432" height="103" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="252.0" y="361" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Condición para actuar</text>
+<text x="252.0" y="386" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Identificar el tramo cuando</text>
+<text x="252.0" y="407" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">el procedimiento lo exige.</text>
+<rect x="492" y="332" width="432" height="103" rx="9" fill="#FAF1EB" stroke="#9C542F" stroke-width="1.7" />
+<text x="708.0" y="361" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Evidencia sobre una condición</text>
+<text x="708.0" y="386" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Usar el registro de recepción</text>
+<text x="708.0" y="407" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">para verificar que llegó a tiempo.</text>
+<text x="480" y="470" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">El papel de la información depende del uso previsto.</text>
+</g>
+</svg>

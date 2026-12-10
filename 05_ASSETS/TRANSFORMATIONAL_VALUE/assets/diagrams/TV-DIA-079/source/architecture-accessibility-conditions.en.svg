@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="574" viewBox="0 0 960 574" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Architecture of accessibility conditions</title>
+<desc id="desc">Contextual perspectives converge on an assessment that checks the accessibility criterion against the evidence and distinguishes three findings.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="574" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Architecture of accessibility conditions</text>
+<rect x="36" y="80" width="888" height="58" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="480.0" y="115.08" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Candidate inspection · system, configuration, context and boundaries</text>
+<text x="480" y="174" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Perspectives for the case</text>
+<rect x="36" y="190" width="288" height="45" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="217.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Resources and dependencies</text>
+<rect x="336" y="190" width="288" height="45" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="480.0" y="217.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Information and knowledge</text>
+<rect x="636" y="190" width="288" height="45" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="217.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Actors and authority</text>
+<rect x="36" y="246" width="288" height="45" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="273.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Interfaces and coordination</text>
+<rect x="336" y="246" width="288" height="45" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="480.0" y="273.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Constraints and requirements</text>
+<rect x="636" y="246" width="288" height="45" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="273.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Combinations and changes</text>
+<path d="M36 304 V315 H924 V304 M480 315 V340" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="36" y="351" width="432" height="75" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="252.0" y="380" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Accessibility criterion</text>
+<text x="252.0" y="405" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">What must be met?</text>
+<rect x="492" y="351" width="432" height="75" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="708.0" y="380" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Available evidence</text>
+<text x="708.0" y="405" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">What can be established?</text>
+<path d="M252 426 V447 H708 V426 M480 447 V456" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M180 469 V456 H780 V469 M480 456 V469" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="478" width="288" height="62" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="503.44000000000005" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Accessibility</text>
+<text x="180.0" y="525.44" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">identified</text>
+<rect x="336" y="478" width="288" height="62" rx="9" fill="#FAF1EB" stroke="#9C542F" stroke-width="1.7" />
+<text x="480.0" y="503.44000000000005" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Criterion</text>
+<text x="480.0" y="525.44" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">not met</text>
+<rect x="636" y="478" width="288" height="62" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="503.44000000000005" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Accessibility</text>
+<text x="780.0" y="525.44" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">not identified</text>
+</g>
+</svg>

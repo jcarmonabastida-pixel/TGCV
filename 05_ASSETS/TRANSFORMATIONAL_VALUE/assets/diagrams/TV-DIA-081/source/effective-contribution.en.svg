@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="506" viewBox="0 0 960 506" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">From existence to effective contribution</title>
+<desc id="desc">Four checks on the device surround an assessment of joint sufficiency with the other contributions.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="506" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">From existence to effective contribution</text>
+<path d="M180 172 V225 H314" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780 172 V225 H646" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 351 V284 H314" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780 351 V284 H646" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="91" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="120" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Existence</text>
+<text x="180.0" y="145" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Is it in the inventory?</text>
+<rect x="636" y="91" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="120" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Access and allocation</text>
+<text x="780.0" y="145" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Is it assigned to this inspection?</text>
+<rect x="36" y="351" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="380" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Condition and compatibility</text>
+<text x="180.0" y="405" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Does it work in this configuration?</text>
+<rect x="636" y="351" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="380" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Timing of use</text>
+<text x="780.0" y="405" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">Can it be used within the window?</text>
+<rect x="314" y="183" width="332" height="143" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<g transform="translate(480 210)">
+<rect x="-14" y="-9" width="24" height="17" rx="3" fill="white" stroke="#176B78" stroke-width="1.7" />
+<path d="M10 -4 L18 -9 V8 L10 3" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-5" cy="0" r="3" stroke="#176B78" fill="white" stroke-width="2" />
+</g>
+<text x="480" y="246" font-size="21" font-weight="600" fill="#242B31" text-anchor="middle">Joint sufficiency</text>
+<text x="480" y="273" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">Does it meet the criterion with</text>
+<text x="480" y="295" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">the other contributions?</text>
+<text x="480" y="474" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">Related checks with no prescribed order.</text>
+</g>
+</svg>

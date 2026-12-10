@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Integrated analytical sequence</title>
+<desc id="desc">Nine manuscript steps are grouped in three rows. A return arrow allows earlier steps to be revisited when assessing the limits of the analysis.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="550" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Integrated analytical sequence</text>
+<rect x="65" y="91" width="250" height="86" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<circle cx="87" cy="134" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="87" y="140" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">1</text>
+<text x="205" y="140" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Delimit the system</text>
+<rect x="355" y="91" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="377" cy="134" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="377" y="140" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">2</text>
+<text x="495" y="129" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Specify the</text>
+<text x="495" y="150" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">transformation</text>
+<rect x="645" y="91" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="667" cy="134" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="667" y="140" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">3</text>
+<text x="785" y="129" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Identify the</text>
+<text x="785" y="150" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">conditions</text>
+<rect x="645" y="226" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="667" cy="269" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="667" y="275" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">4</text>
+<text x="785" y="264" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Examine resources</text>
+<text x="785" y="285" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">and capabilities</text>
+<rect x="355" y="226" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="377" cy="269" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="377" y="275" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">5</text>
+<text x="495" y="264" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Examine information</text>
+<text x="495" y="285" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">and knowledge</text>
+<rect x="65" y="226" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="87" cy="269" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="87" y="275" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">6</text>
+<text x="205" y="264" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Analyse the social and</text>
+<text x="205" y="285" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">organisational context</text>
+<rect x="65" y="361" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="87" cy="404" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="87" y="410" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">7</text>
+<text x="205" y="399" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Analyse interactions</text>
+<text x="205" y="420" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">and constraints</text>
+<rect x="355" y="361" width="250" height="86" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<circle cx="377" cy="404" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="377" y="410" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">8</text>
+<text x="495" y="399" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Examine combinations</text>
+<text x="495" y="420" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">and changes</text>
+<rect x="645" y="361" width="250" height="86" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<circle cx="667" cy="404" r="13" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="667" y="410" font-size="15" font-weight="600" fill="#242B31" text-anchor="middle">9</text>
+<text x="785" y="399" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">Evaluate and state</text>
+<text x="785" y="420" font-size="16" font-weight="600" fill="#242B31" text-anchor="middle">limitations</text>
+<path d="M315 134 H347" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M605 134 H637" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M770 177 V218" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M645 269 H613" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M355 269 H323" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M190 312 V353" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M315 404 H347" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M605 404 H637" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M770 447 V476 H39 V134 H57" fill="none" stroke="#9C542F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#rust)"/>
+<text x="480" y="469" font-size="16" font-weight="500" fill="#9C542F" text-anchor="middle">Revisit earlier steps as the evidence warrants</text>
+<text x="480" y="519" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">A teaching sequence to guide the analysis.</text>
+</g>
+</svg>

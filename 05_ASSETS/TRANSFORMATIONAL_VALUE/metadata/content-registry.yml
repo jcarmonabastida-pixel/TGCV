@@ -145,6 +145,19 @@ content:
       - TV-TERM-016
       - TV-TERM-023
       - TV-TERM-024
+    assets:
+      - TV-DIA-079
+      - TV-DIA-080
+      - TV-DIA-081
+      - TV-DIA-082
+      - TV-DIA-083
+      - TV-DIA-084
+      - TV-DIA-085
+      - TV-DIA-086
+      - TV-DIA-087
+      - TV-DIA-088
+      - TV-DIA-089
+      - TV-DIA-090
     references:
       - TV-REF-009
       - TV-REF-010
@@ -1624,6 +1637,150 @@ content:
     status: draft
     related:
       - TV-CH-03
+
+  - content_id: TV-DIA-079
+    content_type: diagram
+    title:
+      es: "Arquitectura de condiciones"
+      en: "Architecture of accessibility conditions"
+    sources:
+      es: assets/diagrams/TV-DIA-079/source/architecture-accessibility-conditions.es.svg
+      en: assets/diagrams/TV-DIA-079/source/architecture-accessibility-conditions.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-080
+    content_type: diagram
+    title:
+      es: "Papeles de las condiciones"
+      en: "Roles of conditions"
+    sources:
+      es: assets/diagrams/TV-DIA-080/source/roles-of-conditions.es.svg
+      en: assets/diagrams/TV-DIA-080/source/roles-of-conditions.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-081
+    content_type: diagram
+    title:
+      es: "De la existencia a la contribución efectiva"
+      en: "From existence to effective contribution"
+    sources:
+      es: assets/diagrams/TV-DIA-081/source/effective-contribution.es.svg
+      en: assets/diagrams/TV-DIA-081/source/effective-contribution.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-082
+    content_type: diagram
+    title:
+      es: "Arquitectura de capacidades y dependencias"
+      en: "Architecture of capabilities and dependencies"
+    sources:
+      es: assets/diagrams/TV-DIA-082/source/capabilities-and-dependencies.es.svg
+      en: assets/diagrams/TV-DIA-082/source/capabilities-and-dependencies.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-083
+    content_type: diagram
+    title:
+      es: "Información y conocimiento utilizables"
+      en: "Usable information and knowledge"
+    sources:
+      es: assets/diagrams/TV-DIA-083/source/usable-information-and-knowledge.es.svg
+      en: assets/diagrams/TV-DIA-083/source/usable-information-and-knowledge.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-084
+    content_type: diagram
+    title:
+      es: "Actores, autoridad y relaciones"
+      en: "Actors, authority and relationships"
+    sources:
+      es: assets/diagrams/TV-DIA-084/source/actors-authority-and-relations.es.svg
+      en: assets/diagrams/TV-DIA-084/source/actors-authority-and-relations.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-085
+    content_type: diagram
+    title:
+      es: "Interfaces, coordinación e interdependencias"
+      en: "Interfaces, coordination and interdependencies"
+    sources:
+      es: assets/diagrams/TV-DIA-085/source/interfaces-coordination-interdependence.es.svg
+      en: assets/diagrams/TV-DIA-085/source/interfaces-coordination-interdependence.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-086
+    content_type: diagram
+    title:
+      es: "Restricciones y requisitos en competencia"
+      en: "Constraints and competing requirements"
+    sources:
+      es: assets/diagrams/TV-DIA-086/source/constraints-and-competing-requirements.es.svg
+      en: assets/diagrams/TV-DIA-086/source/constraints-and-competing-requirements.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-087
+    content_type: diagram
+    title:
+      es: "Combinaciones de capacidades"
+      en: "Capability combinations"
+    sources:
+      es: assets/diagrams/TV-DIA-087/source/capability-combinations.es.svg
+      en: assets/diagrams/TV-DIA-087/source/capability-combinations.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-088
+    content_type: diagram
+    title:
+      es: "Cambio de condiciones y reevaluación"
+      en: "Changing conditions and reassessment"
+    sources:
+      es: assets/diagrams/TV-DIA-088/source/changing-conditions-and-reassessment.es.svg
+      en: assets/diagrams/TV-DIA-088/source/changing-conditions-and-reassessment.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-089
+    content_type: diagram
+    title:
+      es: "Secuencia integrada de análisis"
+      en: "Integrated analytical sequence"
+    sources:
+      es: assets/diagrams/TV-DIA-089/source/integrated-analytical-sequence.es.svg
+      en: assets/diagrams/TV-DIA-089/source/integrated-analytical-sequence.en.svg
+    status: draft
+    related:
+      - TV-CH-04
+
+  - content_id: TV-DIA-090
+    content_type: diagram
+    title:
+      es: "Escenario de inspección remota"
+      en: "Remote inspection scenario"
+    sources:
+      es: assets/diagrams/TV-DIA-090/source/remote-inspection-scenario.es.svg
+      en: assets/diagrams/TV-DIA-090/source/remote-inspection-scenario.en.svg
+    status: draft
+    related:
+      - TV-CH-04
 
   - content_id: TV-TERM-028
     content_type: glossary_entry

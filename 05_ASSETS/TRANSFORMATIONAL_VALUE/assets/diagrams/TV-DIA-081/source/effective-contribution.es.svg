@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="506" viewBox="0 0 960 506" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">De la existencia a la contribución efectiva</title>
+<desc id="desc">Cuatro comprobaciones sobre el dispositivo rodean una evaluación de suficiencia conjunta con las demás aportaciones.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="506" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">De la existencia a la contribución efectiva</text>
+<path d="M180 172 V225 H314" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780 172 V225 H646" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 351 V284 H314" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780 351 V284 H646" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="91" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="120" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Existencia</text>
+<text x="180.0" y="145" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Figura en el inventario?</text>
+<rect x="636" y="91" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="120" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Acceso y asignación</text>
+<text x="780.0" y="145" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Está asignado a esta inspección?</text>
+<rect x="36" y="351" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="180.0" y="380" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Estado y compatibilidad</text>
+<text x="180.0" y="405" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Funciona en esta configuración?</text>
+<rect x="636" y="351" width="288" height="81" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="780.0" y="380" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Oportunidad de uso</text>
+<text x="780.0" y="405" font-size="16" font-weight="400" fill="#242B31" text-anchor="middle">¿Puede usarse dentro de la ventana?</text>
+<rect x="314" y="183" width="332" height="143" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<g transform="translate(480 210)">
+<rect x="-14" y="-9" width="24" height="17" rx="3" fill="white" stroke="#176B78" stroke-width="1.7" />
+<path d="M10 -4 L18 -9 V8 L10 3" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-5" cy="0" r="3" stroke="#176B78" fill="white" stroke-width="2" />
+</g>
+<text x="480" y="246" font-size="21" font-weight="600" fill="#242B31" text-anchor="middle">Suficiencia conjunta</text>
+<text x="480" y="273" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">¿Satisface el criterio con las</text>
+<text x="480" y="295" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">demás contribuciones?</text>
+<text x="480" y="474" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">Comprobaciones relacionadas, sin orden obligatorio.</text>
+</g>
+</svg>

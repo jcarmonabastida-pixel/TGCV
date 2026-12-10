@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="539" viewBox="0 0 960 539" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Capability combinations</title>
+<desc id="desc">Five diagrams distinguish joint necessity, complementarity, substitution, redundancy and conflict, with questions for assessing each relationship.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="539" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Capability combinations</text>
+<text x="480" y="92" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Possible relationships between inspection contributions</text>
+<rect x="36" y="114" width="888" height="60" rx="7" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="210" y="139" font-size="18" font-weight="600" fill="#242B31" text-anchor="start">Joint necessity</text>
+<text x="210" y="160" font-size="16" font-weight="400" fill="#242B31" text-anchor="start">Are both contributions required by the criterion?</text>
+<circle cx="63" cy="144" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="63" y="149" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">A</text>
+<circle cx="107" cy="144" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="107" y="149" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">B</text>
+<path d="M122 144 H143" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 158 V164 H133 V144" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="145" y="134" width="29" height="20" rx="4" fill="white" stroke="#176B78" stroke-width="1.7" />
+<text x="159" y="149" font-size="13" font-weight="600" fill="#242B31" text-anchor="middle">&amp;</text>
+<rect x="36" y="183" width="888" height="60" rx="7" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="210" y="208" font-size="18" font-weight="600" fill="#242B31" text-anchor="start">Complementarity</text>
+<text x="210" y="229" font-size="16" font-weight="400" fill="#242B31" text-anchor="start">Does one contribution improve the other?</text>
+<circle cx="63" cy="213" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="63" y="218" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">A</text>
+<circle cx="107" cy="213" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="107" y="218" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">B</text>
+<path d="M78 213 H90" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="149" y="219" font-size="20" font-weight="600" fill="#176B78" text-anchor="middle">+</text>
+<rect x="36" y="252" width="888" height="60" rx="7" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="210" y="277" font-size="18" font-weight="600" fill="#242B31" text-anchor="start">Substitution</text>
+<text x="210" y="298" font-size="16" font-weight="400" fill="#242B31" text-anchor="start">Can another route cover the same function?</text>
+<circle cx="63" cy="282" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="63" y="287" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">A</text>
+<circle cx="107" cy="282" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="107" y="287" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">B</text>
+<path d="M122 282 H143" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 296 V302 H133 V282" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<rect x="145" y="272" width="29" height="20" rx="4" fill="white" stroke="#176B78" stroke-width="1.7" />
+<text x="159" y="287" font-size="13" font-weight="600" fill="#242B31" text-anchor="middle">F</text>
+<rect x="36" y="321" width="888" height="60" rx="7" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="210" y="346" font-size="18" font-weight="600" fill="#242B31" text-anchor="start">Redundancy</text>
+<text x="210" y="367" font-size="16" font-weight="400" fill="#242B31" text-anchor="start">Does the backup maintain the function if one route fails?</text>
+<circle cx="63" cy="351" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="63" y="356" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">A</text>
+<circle cx="107" cy="351" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="107" y="356" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">B</text>
+<path d="M122 351 H143" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M63 365 V371 H133 V351" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="145" y="341" width="29" height="20" rx="4" fill="white" stroke="#176B78" stroke-width="1.7" />
+<text x="159" y="356" font-size="13" font-weight="600" fill="#242B31" text-anchor="middle">F</text>
+<rect x="36" y="390" width="888" height="60" rx="7" fill="#FAF1EB" stroke="#9C542F" stroke-width="1.7" />
+<text x="210" y="415" font-size="18" font-weight="600" fill="#242B31" text-anchor="start">Conflict</text>
+<text x="210" y="436" font-size="16" font-weight="400" fill="#242B31" text-anchor="start">Do they compete for resources or interfere with one another?</text>
+<circle cx="63" cy="420" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="63" y="425" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">A</text>
+<circle cx="107" cy="420" r="14" stroke="#176B78" fill="white" stroke-width="2" />
+<text x="107" y="425" font-size="14" font-weight="600" fill="#242B31" text-anchor="middle">B</text>
+<text x="85" y="425" font-size="16" font-weight="600" fill="#9C542F" text-anchor="middle">×</text>
+<text x="480" y="479" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">A and B: contributions · F: function</text>
+<text x="480" y="510" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">Several relationships can coexist. Sufficiency is assessed separately.</text>
+</g>
+</svg>

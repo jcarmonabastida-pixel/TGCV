@@ -80,6 +80,10 @@ Por último, examinaremos cómo la modificación de las condiciones puede cambia
 
 **El límite central del capítulo es deliberado:** identificar una transformación como accesible no significa que vaya a seleccionarse, ejecutarse o producir un resultado determinado. Tampoco demuestra que se construya valor. Estas cuestiones requieren análisis adicionales, que abordaremos en los capítulos siguientes.
 
+![Perspectivas contextuales convergen en una evaluación que contrasta el criterio de accesibilidad con la evidencia y distingue tres dictámenes.](../../../assets/diagrams/TV-DIA-079/source/architecture-accessibility-conditions.es.svg)
+
+*Figura 4.1. Arquitectura de condiciones.*
+
 ---
 
 ## 4.1 Condiciones necesarias, habilitantes y limitantes
@@ -101,6 +105,10 @@ Para analizar una condición conviene formular preguntas distintas, en lugar de 
 Estas preguntas requieren distinguir entre la ausencia de una condición, la falta de evidencia sobre ella y la existencia de una alternativa. Si no se sabe si una condición se cumple, no puede tratarse automáticamente como incumplida. Y si una condición no se satisface para un procedimiento concreto, todavía puede existir otra configuración o procedimiento que permita evaluar la transformación de forma diferente.
 
 La formulación de TGCV sitúa el análisis en relación con el estado o configuración del sistema y con las condiciones y límites especificados: (T_{acc}=F(S,C,L)). Para una transformación candidata, el criterio debe expresarse mediante un predicado definido para el caso, por ejemplo (P_\tau(S,C,L)). La formulación no proporciona por sí sola una lista de condiciones: obliga a explicitar cuáles se consideran relevantes, cómo se relacionan con el criterio y bajo qué supuestos se evalúan. [TGCV Core, §2]
+
+![Tres círculos superpuestos muestran papeles necesarios, habilitantes y limitantes, con ejemplos de permiso de acceso, dispositivo compatible y ventana operativa.](../../../assets/diagrams/TV-DIA-080/source/roles-of-conditions.es.svg)
+
+*Figura 4.2. Papeles de las condiciones.*
 
 ### Aplicar las distinciones sin convertirlas en una taxonomía
 
@@ -156,6 +164,10 @@ Estas comprobaciones no constituyen una escala universal ni garantizan que la tr
 
 La capacidad debe analizarse en relación con el sistema y con el límite elegido para el análisis. Una capacidad atribuida a un componente no puede trasladarse automáticamente al sistema completo: hay que establecer qué otras funciones, recursos y condiciones permiten que esa aptitud contribuya a la transformación. Del mismo modo, que el sistema haya realizado actividades similares anteriormente no demuestra, sin examinar la configuración y las condiciones actuales, que la capacidad esté disponible para el caso presente.
 
+![Cuatro comprobaciones sobre el dispositivo rodean una evaluación de suficiencia conjunta con las demás aportaciones.](../../../assets/diagrams/TV-DIA-081/source/effective-contribution.es.svg)
+
+*Figura 4.3. De la existencia a la contribución efectiva.*
+
 ### Analizar las dependencias
 
 El análisis de dependencias empieza por identificar qué contribución se necesita y dónde se encuentra. La dependencia puede permanecer dentro del límite del sistema considerado o atravesarlo, por ejemplo cuando intervienen un proveedor, una infraestructura compartida, una autoridad externa o un servicio de comunicaciones.
@@ -169,6 +181,10 @@ Para cada dependencia conviene determinar:
 5. **Alternativas:** si puede sustituirse, evitarse o proporcionarse mediante otra configuración o procedimiento.
 
 Una dependencia no es necesariamente un bloqueo ni una condición necesaria en todos los casos. Su carácter indispensable solo puede justificarse después de examinar las alternativas dentro del alcance declarado. Tampoco basta con dibujar una conexión entre dos componentes: hay que especificar qué se intercambia o aporta, en qué condiciones y por qué esa contribución importa para la transformación.
+
+![Dentro del límite del sistema, el personal opera el dispositivo y este aporta imágenes a la plataforma, que recibe conectividad de un servicio externo.](../../../assets/diagrams/TV-DIA-082/source/capabilities-and-dependencies.es.svg)
+
+*Figura 4.4. Arquitectura de capacidades y dependencias.*
 
 ### Ejemplo: inspección remota de un tramo de tubería
 
@@ -225,6 +241,10 @@ La evaluación debe mantener separadas varias preguntas relacionadas:
 Estas dimensiones no constituyen una nueva taxonomía TGCV ni una lista que deba aplicarse íntegramente en todos los casos. La norma 25012 de la Organización Internacional de Normalización (ISO) y la Comisión Electrotécnica Internacional (IEC), identificada como ISO/IEC 25012, ofrece un modelo de características de calidad para datos estructurados mantenidos en sistemas informáticos. Es una referencia útil para formular requisitos y evaluaciones de calidad de datos, pero su alcance no debe extenderse automáticamente a todo tipo de información, experiencia o conocimiento tácito. La característica pertinente y el nivel requerido dependen del contexto de uso y de la transformación examinada. [ISO/IEC 25012:2008](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-010)
 
 Por tanto, una base de datos puede estar disponible y contener registros completos, pero estar desactualizada para la decisión actual; un informe puede ser exacto, pero llegar después de la ventana operativa; una imagen puede haberse transmitido correctamente, pero no tener resolución suficiente para identificar el defecto relevante; o un procedimiento puede estar documentado sin que el personal tenga el conocimiento necesario para aplicarlo. No son fallos equivalentes y requieren evidencias diferentes.
+
+![La captura de imágenes se vincula con disponibilidad, calidad, interpretación y uso. Dos ramas distinguen la información requerida para actuar de la que aporta evidencia sobre una condición.](../../../assets/diagrams/TV-DIA-083/source/usable-information-and-knowledge.es.svg)
+
+*Figura 4.5. Información y conocimiento utilizables.*
 
 ### El papel de la información en la transformación
 
@@ -306,6 +326,10 @@ La participación de estos actores no garantiza que la inspección esté al alca
 
 La tabla no constituye una lista universal ni sustituye la revisión jurídica, contractual, regulatoria o de seguridad que corresponda. Su función es hacer explícitas las preguntas necesarias para evaluar el caso y evitar que una relación nominal se confunda con una contribución disponible.
 
+![El propietario, el operador, el proveedor y el intérprete se relacionan con la inspección mediante autorización, responsabilidad operativa y aportaciones técnicas diferenciadas.](../../../assets/diagrams/TV-DIA-084/source/actors-authority-and-relations.es.svg)
+
+*Figura 4.6. Actores, autoridad y relaciones.*
+
 ### Registrar lo que se sabe y lo que sigue sin determinarse
 
 El análisis debe dejar constancia de los actores relevantes y de su posición respecto de la frontera del sistema; las funciones, competencias y autoridades atribuidas; los acuerdos y reglas aplicables; la evidencia de que están vigentes y pueden cumplirse; las dependencias entre organizaciones; las alternativas consideradas; y las incertidumbres que permanecen abiertas.
@@ -371,6 +395,10 @@ Son cuestiones diferentes. La interfaz técnica exige comprobar que los sistemas
 | Respuesta ante cambios | ¿Qué sucede si una interfaz falla, una actividad se retrasa o una contribución deja de estar disponible? | Procedimientos alternativos, sustitutos, márgenes temporales y condiciones para reconfigurar la operación. |
 
 La tabla organiza preguntas para este caso hipotético; no es una lista universal ni afirma que las interfaces, acuerdos o alternativas descritos estén implementados o disponibles. Cada conclusión requiere evidencia adecuada a la configuración y al criterio de accesibilidad considerados.
+
+![Tres conexiones diferenciadas muestran la transferencia de imágenes a la plataforma, el acuerdo de horario entre equipos y la dependencia de la plataforma respecto del servicio de comunicaciones.](../../../assets/diagrams/TV-DIA-085/source/interfaces-coordination-interdependence.es.svg)
+
+*Figura 4.7. Interfaces, coordinación e interdependencias.*
 
 ### Registrar interacciones y límites de la conclusión
 
@@ -444,6 +472,10 @@ También pueden aparecer requisitos o criterios en tensión. Por ejemplo, la ope
 
 La tabla organiza el análisis del caso hipotético; no es una taxonomía exhaustiva ni determina de antemano qué factores son obligatorios, restrictivos o dominantes. Esas conclusiones dependen de la evidencia y del marco de decisión aplicables.
 
+![Ventana de acceso, cobertura mínima y límite de interrupción convergen en la evaluación conjunta. El posible cuello de botella se examina en la configuración concreta y las preferencias se aplican entre opciones admisibles.](../../../assets/diagrams/TV-DIA-086/source/constraints-and-competing-requirements.es.svg)
+
+*Figura 4.8. Restricciones y requisitos en competencia.*
+
 ### Utilizar modelos formales sin confundirlos con el sistema real
 
 Un modelo formal de acciones puede ayudar a representar que una acción solo es aplicable cuando se cumplen determinadas precondiciones en un estado simbólico declarado. El *Planning Domain Description Language* (PDDL, lenguaje de descripción de dominios de planificación) permite representar dominios de planificación y acciones parametrizadas. En PDDL2.1, la extensión de PDDL descrita en la referencia citada, los esquemas de acción incluyen parámetros, precondiciones y efectos, y su aplicabilidad se evalúa respecto del estado representado [Fox y Long (2003)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016). Esta estructura permite ilustrar de manera acotada cómo una condición puede delimitar la aplicabilidad de una acción.
@@ -477,6 +509,10 @@ Varias capacidades pueden concurrir en una misma transformación sin que exista 
 Estas posibilidades no constituyen categorías mutuamente excluyentes ni una clasificación exhaustiva. Una configuración puede combinar, por ejemplo, complementariedad entre dos capacidades y redundancia entre dos canales alternativos. También puede ser complementaria para un objetivo y conflictiva para otro.
 
 La complementariedad merece especial cuidado porque suele asociarse a la idea de que el conjunto produce más que la suma de sus partes. En la literatura empírica sobre organizaciones, Ennen y Richter (2010) revisan estudios que examinan interacciones entre recursos y elementos organizativos. Su revisión encuentra ejemplos en los que la combinación adecuada de recursos heterogéneos genera rendimientos adicionales a los que producirían por separado, pero también recoge resultados empíricos mixtos para determinadas prácticas organizativas y advierte que no existe una teoría general capaz de predecir qué elementos serán complementarios ni bajo qué condiciones aparecerá esa relación. Por tanto, la revisión respalda la relevancia de estudiar combinaciones en contextos concretos; no establece una ley universal ni una medida general de complementariedad aplicable a TGCV. [Ennen y Richter (2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012)
+
+![Cinco esquemas distinguen necesidad conjunta, complementariedad, sustitución, redundancia y conflicto, con preguntas para evaluar cada relación.](../../../assets/diagrams/TV-DIA-087/source/capability-combinations.es.svg)
+
+*Figura 4.9. Combinaciones de capacidades.*
 
 ### Analizar la contribución conjunta
 
@@ -565,6 +601,10 @@ Mantener constante el criterio no significa que todas las condiciones deban perm
 
 Tampoco debe atribuirse automáticamente el resultado a la condición más visible. Una nueva herramienta puede coincidir con una mejora de conectividad, una modificación de permisos, formación del personal o cambios en los procedimientos. La comparación puede mostrar que la accesibilidad difiere entre configuraciones sin identificar cuál de esos cambios explica la diferencia. La atribución causal requiere análisis adicional y evidencia adecuada; no se obtiene únicamente observando una secuencia temporal.
 
+![Dos configuraciones se evalúan con la misma candidata y el mismo criterio. La comparación puede mostrar ganancia, pérdida, ausencia de cambio o indeterminación, sin atribuir causalidad a cambios concurrentes.](../../../assets/diagrams/TV-DIA-088/source/changing-conditions-and-reassessment.es.svg)
+
+*Figura 4.10. Cambio de condiciones y reevaluación.*
+
 ### Ejemplo: cambios en la inspección remota de una tubería
 
 Supongamos que la inspección remota de un tramo de tubería requiere obtener imágenes, transmitirlas o disponer de ellas localmente, analizarlas y producir un informe que satisfaga un criterio técnico previamente establecido.
@@ -604,6 +644,10 @@ Para organizar una evaluación concreta puede resultar útil la siguiente secuen
 7. **Analizar interacciones y restricciones:** examinar interfaces, coordinación, interdependencias, restricciones y cuellos de botella.
 8. **Examinar combinaciones y cambios:** considerar cómo interactúan las capacidades y qué puede cambiar cuando se reconfiguran las condiciones.
 9. **Evaluar y declarar los límites:** valorar la accesibilidad únicamente frente al predicado especificado y la evidencia disponible, explicitando los supuestos y aspectos no determinados.
+
+![Nueve pasos del manuscrito se agrupan en tres filas. Una flecha de retorno permite revisar pasos anteriores al evaluar los límites del análisis.](../../../assets/diagrams/TV-DIA-089/source/integrated-analytical-sequence.es.svg)
+
+*Figura 4.11. Secuencia integrada de análisis.*
 
 ### Interpretar el resultado de la evaluación
 
@@ -658,6 +702,10 @@ El capítulo siguiente aborda el nivel analítico posterior: las posibilidades a
 ### Evaluar una reconfiguración de posibilidades
 
 Una empresa realiza inspecciones remotas de tuberías. En la configuración inicial, dispone de una cámara adecuada y de personal capacitado, pero la conectividad no permite transferir imágenes dentro de la ventana operativa definida. Posteriormente, la organización instala un canal alternativo de transmisión. En el mismo periodo, revisa el procedimiento de inspección y actualiza las autorizaciones de acceso.
+
+![En la configuración inicial, la cámara y el personal están disponibles, pero el enlace no permite transferir imágenes en plazo. Un segundo panel muestra el canal instalado, el procedimiento revisado y las autorizaciones actualizadas en el mismo periodo.](../../../assets/diagrams/TV-DIA-090/source/remote-inspection-scenario.es.svg)
+
+*Figura 4.12. Escenario de inspección remota.*
 
 Prepara una ficha estructurada de evaluación que incluya:
 

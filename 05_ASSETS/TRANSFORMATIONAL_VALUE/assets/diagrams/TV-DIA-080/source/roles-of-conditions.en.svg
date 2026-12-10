@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Roles of conditions</title>
+<desc id="desc">Three overlapping circles show necessary, enabling and limiting roles, with examples of access permission, a compatible device and an operating window.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="544" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Roles of conditions</text>
+<circle cx="395" cy="217" r="134" stroke="#176B78" fill="none" stroke-width="2" />
+<circle cx="565" cy="217" r="134" stroke="#52616B" fill="none" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="480" cy="337" r="134" stroke="#9C542F" fill="none" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="359" y="177" font-size="22" font-weight="600" fill="#176B78" text-anchor="middle">Necessary</text>
+<text x="339" y="205" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">Access permission</text>
+<text x="601" y="177" font-size="22" font-weight="600" fill="#52616B" text-anchor="middle">Enabling</text>
+<text x="616" y="201" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">Compatible</text>
+<text x="616" y="223" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">device</text>
+<path d="M473 239 H487 M480 232 V246" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M487 239 H507 L719 303" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="734" y="291" font-size="17" font-weight="600" fill="#242B31" text-anchor="start">Overlapping</text>
+<text x="734" y="313" font-size="17" font-weight="600" fill="#242B31" text-anchor="start">roles</text>
+<text x="480" y="392" font-size="22" font-weight="600" fill="#9C542F" text-anchor="middle">Limiting</text>
+<text x="480" y="420" font-size="17" font-weight="400" fill="#242B31" text-anchor="middle">Operating window</text>
+<text x="480" y="511" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">The role depends on the criterion, procedure and alternatives.</text>
+</g>
+</svg>

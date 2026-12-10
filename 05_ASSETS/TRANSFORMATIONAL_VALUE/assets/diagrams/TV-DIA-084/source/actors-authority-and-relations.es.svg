@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="508" viewBox="0 0 960 508" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Actores, autoridad y relaciones</title>
+<desc id="desc">El propietario, el operador, el proveedor y el intérprete se relacionan con la inspección mediante autorización, responsabilidad operativa y aportaciones técnicas diferenciadas.</desc>
+<defs><marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#176B78" stroke-width="1.6"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.6"/></marker><marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9C542F" stroke-width="1.6"/></marker></defs>
+<rect width="960" height="508" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="46" font-size="28" font-weight="600" fill="#242B31" text-anchor="middle">Actores, autoridad y relaciones</text>
+<rect x="36" y="92" width="245" height="65" rx="9" fill="#FAF1EB" stroke="#9C542F" stroke-width="1.7" />
+<text x="158.5" y="130.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Propietario del activo</text>
+<rect x="679" y="92" width="245" height="65" rx="9" fill="#F4F6F7" stroke="#52616B" stroke-width="1.7" />
+<text x="801.5" y="129.94" font-size="17" font-weight="600" fill="#242B31" text-anchor="middle">Operador de la instalación</text>
+<rect x="36" y="369" width="245" height="65" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="158.5" y="407.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Proveedor especializado</text>
+<rect x="679" y="369" width="245" height="65" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="801.5" y="407.58" font-size="19" font-weight="600" fill="#242B31" text-anchor="middle">Intérprete de imágenes</text>
+<rect x="336" y="225" width="288" height="74" rx="9" fill="#EAF4F5" stroke="#176B78" stroke-width="1.7" />
+<text x="480.0" y="269.04" font-size="22" font-weight="600" fill="#242B31" text-anchor="middle">Inspección remota</text>
+<path d="M158 157 V228 H328" fill="none" stroke="#9C542F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#rust)"/>
+<path d="M802 157 V228 H632" fill="none" stroke="#52616B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5" marker-end="url(#gray)"/>
+<path d="M158 369 V296 H328" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M802 369 V296 H632" fill="none" stroke="#176B78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="244" y="214" font-size="17" font-weight="500" fill="#9C542F" text-anchor="middle">Autorizar acceso</text>
+<text x="710" y="198" font-size="17" font-weight="500" fill="#242B31" text-anchor="middle">Aislar el tramo</text>
+<text x="708" y="217" font-size="15" font-weight="400" fill="#242B31" text-anchor="middle">Responsabilidad operativa</text>
+<text x="244" y="326" font-size="17" font-weight="500" fill="#176B78" text-anchor="middle">Aportar equipo</text>
+<text x="710" y="326" font-size="17" font-weight="500" fill="#176B78" text-anchor="middle">Interpretar imágenes</text>
+<text x="480" y="476" font-size="17" font-weight="500" fill="#52616B" text-anchor="middle">Verificar delegaciones, acuerdos y responsabilidades efectivas.</text>
+</g>
+</svg>
