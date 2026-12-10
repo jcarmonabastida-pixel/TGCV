@@ -40,7 +40,13 @@ flowchart TD
 
 ## Preparación del entorno de renderizado
 
-Autorización del propietario (2026-12-10): entorno virtual Python fuera del árbol editorial, CairoSVG 2.8.2, Pillow 11.3.0 y dependencias necesarias; IBM Plex Sans oficial en ámbito de usuario, con procedencia, versión y hashes registrados. Verificar pesos requeridos, resolución efectiva sin sustitución, imports, versiones y prueba PNG antes de validar. No ampliar permisos de red o sistema. Conservar la revisión base acreditada durante la ejecución; los commits posteriores exclusivamente documentales de autorización no obligan a cambiar el checkout. Si falla una condición, BLOCKED. Instalación y renderizado aún pendientes.
+Autorización del propietario (2026-12-10): entorno virtual Python fuera del árbol editorial, CairoSVG 2.8.2, Pillow 11.3.0 y dependencias necesarias; IBM Plex Sans oficial en ámbito de usuario, con procedencia, versión y hashes registrados. Verificar pesos requeridos, resolución efectiva sin sustitución, imports, versiones y prueba PNG antes de validar. No ampliar permisos de red o sistema. Conservar la revisión base acreditada durante la ejecución; los commits posteriores exclusivamente documentales de autorización no obligan a cambiar el checkout. Si falla una condición, BLOCKED. Instalación de dependencias y fuente completada según informe Cloud; renderizado preliminar realizado, pero el control de pesos tipográficos falló. La validación completa sigue pendiente.
+
+## Incidencia tipográfica del renderizador (2026-12-10)
+
+Informe Cloud del 2026-12-10: checkout local tv-illustration-validation limpio en 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5; Python 3.12.14, CairoSVG 2.8.2, Pillow 11.3.0, Cairo 1.18.4, imports y pip check PASS. IBM Plex Sans @ibm/plex-sans 2.0.0, SHA-256 del paquete 2d3fe0bd0261a1941562bf9b793436ca66d97e334759ca316178d1b84cd2cf59; fontconfig detecta Regular/Medium/SemiBold/Bold. PNG preliminar ES 6.1 a 1440x885 PASS técnico, pero traza real 400→Medium, 500→Medium, 600→Bold y prueba de glifos idénticos 400=500 y 600=700; BLOCKED por insuficiente fidelidad tipográfica. No se ha ejecutado validación de los 66 originales ni inspección bilingüe. Propuesta SIN AUTORIZAR: prueba aislada librsvg/rsvg-convert (Pango/Fontconfig), verificar 400/500/600 sobre archivos de fuente reales, comparación visual, integración candidata en validador y plantilla solo tras autorización. No aceptar CairoSVG como prueba final ni cerrar control 5.
+
+La aceptación exige selección verificable de los pesos 400/500/600, no solo nombres de familias instaladas ni diferencias arbitrarias entre imágenes; comprobar soporte real del backend y artefactos generados. La modificación del renderizador es una decisión técnica separada, pendiente de autorización.
 
 ## Validación técnica
 
