@@ -422,6 +422,7 @@ PT0.3 identifica ubicaciones; SP3 realiza inventario material dirigido por matri
 | Realimentación Linux | Candidato y controles R04 referenciados en Plan Maestro anexo A; etapa A técnicamente acreditada, cierre formal pendiente |
 | Evidencias temporales | GitHub Actions; recuperar solo artefactos autorizados y verificar identidad e integridad |
 | Custodia permanente restringida | TGCV-Evidence, expediente LINUX-002 en commit `ac339be1285b0f6cba9ff8d579fdb6beb8222c10`; consultar Evidence Artifact Register y política de custodia |
+| Intercambio temporal | TGCV-Exchange privado; no fuente canónica ni custodia; T04 acreditado para texto |
 | DIAG-003 | Suspendido; preservar candidato y antecedentes, custodia pendiente |
 
 No trasladar evidencias restringidas al repositorio público. Esta actualización no acredita acceso individual a cada activo, ni cierra PT0.3. Conservar [inventario histórico íntegro](archive/2026-12-09/development/TGCV_WEB_SOURCE_INVENTORY.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
