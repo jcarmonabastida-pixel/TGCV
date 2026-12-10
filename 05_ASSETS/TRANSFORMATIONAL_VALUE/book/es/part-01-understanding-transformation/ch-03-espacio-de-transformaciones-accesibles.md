@@ -5,9 +5,9 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.25
+version: 0.26
 created: 2026-11-26
-updated: 2026-12-04
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Explica cómo representar las transformaciones que están disponibles para su realización por un sistema bajo condiciones especificadas, y por qué accesibilidad, realización, trayectoria, resultado y valor deben mantenerse diferenciados."
@@ -235,6 +235,8 @@ El espacio de transformaciones accesibles es una representación derivada del es
 
 Tampoco debe confundirse con una medida general de capacidad. Un sistema puede tener muchas transformaciones accesibles en un dominio y estar severamente limitado en otro. La cantidad, la diversidad, la importancia y la distribución de las transformaciones son cuestiones diferentes. Para interpretarlas necesitamos conocer el significado de cada transformación y el contexto en el que puede realizarse. Incluso la comparación del número de transformaciones requiere cautela: depende de cómo se haya delimitado el universo candidato y de cómo se identifiquen y agrupen las transformaciones. Una mayor cardinalidad bajo una representación no implica necesariamente una mayor capacidad del sistema.
 
+Consideremos primero un ejemplo ficticio con identidades comparables: inicialmente A, B, C y D son accesibles; después lo son C, D, E y F. Hay dos incorporaciones, dos retiradas y dos persistencias. El número total no cambia, pero sí las opciones disponibles. Los indicadores siguientes formalizan esta comparación.
+
 Cuando las transformaciones pueden identificarse de forma consistente entre dos momentos, podemos describir el cambio mediante varios indicadores:
 
 \[
@@ -386,6 +388,22 @@ Realiza estas tareas:
 5. Delimita qué puede afirmarse y qué información falta. Explica por qué la accesibilidad no demuestra selección, ejecución, cambio de trayectoria ni creación de valor.
 
 El escenario es ficticio y sirve únicamente para practicar el criterio analítico; no representa una evaluación real ni una estimación empírica.
+
+### Resolución razonada del ejercicio
+
+El universo candidato es {A, B, C, D, E}. Para este ejercicio se supone que las condiciones enumeradas son suficientes y que las restantes condiciones relevantes se mantienen satisfechas. En una evaluación real habría que verificar esa hipótesis.
+
+| Transformación | Evaluación en t₀ | Evaluación en t₁ | Justificación |
+|---|---|---|---|
+| A | Accesible | Accesible | Válvulas y autorización disponibles |
+| B | Accesible | No accesible | Falla un actuador necesario |
+| C | No accesible | No accesible | Falta la conexión física |
+| D | Indeterminada | Accesible | La disponibilidad inicial no está acreditada; después se confirma |
+| E | No accesible | No accesible | El depósito permanece aislado |
+
+A persiste y B se retira. D está acreditada como accesible en el segundo momento, pero no puede afirmarse que se haya incorporado realmente sin resolver su condición inicial. Los conjuntos compatibles con la evidencia inicial son {A, B} y {A, B, D}; el posterior es {A, D}. En el primer caso, P=1, G=1, Q=1, R=2 y Dₜ=0; en el segundo, P=2, G=0, Q=1, R=1 y Dₜ=−1. La cardinalidad inicial es, por tanto, 2 o 3, no necesariamente 2.
+
+Este ejemplo muestra por qué la falta de evidencia no equivale a inaccesibilidad y por qué una comparación de conjuntos exige declarar la incertidumbre. No sabemos qué alternativa se seleccionó, si se ejecutó correctamente, cómo evolucionó el suministro ni qué valor produjo.
 
 ### Transición al siguiente capítulo
 
