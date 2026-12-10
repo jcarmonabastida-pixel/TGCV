@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.8
+version: 1.9
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -112,6 +112,8 @@ Accessibility is not an absolute property of a transformation considered indepen
 
 The temporal dimension is part of this assessment. Relevant conditions may change, and a transformation that is available now may cease to be available—or the reverse—when the system state, context or operating conditions change.
 
+In a water supply network, an alternative route may become available when a valve is repaired, even if no flow has yet been diverted. It may also become unavailable because of an external failure. Comparing two points in time therefore requires reassessing the conditions, not merely recording the operations performed.
+
 To study change over time, we can compare the accessible space at two successive points. One useful analytical sequence is:
 
 \[
@@ -131,6 +133,10 @@ This sequence provides an analytical organisation of observations, not a univers
 ## 3.4 Capability, resources, knowledge and operational readiness
 
 Practical accessibility depends, among other conditions, on whether the system can mobilise the capabilities, resources and knowledge required, and whether they are available in a form that can be used operationally. It is not enough for these elements to exist somewhere: what matters is whether they can be combined, coordinated and made available for the transformation under consideration, at the relevant time and in the relevant conditions.
+
+> **[System capability](../../../glossary/en/system-capability.md)**
+>
+> The ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. This capability depends on the combination and coordination of its resources, competencies, relationships and operating conditions. The existence of a capability does not mean that it is always available or can be exercised effectively in every situation.
 
 **Capability** refers to the ability of the system, considered as a whole, to perform an action or achieve an outcome under specified conditions. It may depend on competencies distributed across people, equipment, processes and other connected systems. It should therefore not be inferred solely from the capability of an individual component. Nor should the existence of a capability be confused with its effective availability in every circumstance: it may be limited by dependencies, competing priorities, time constraints or lack of coordination.
 
@@ -207,6 +213,8 @@ This introduces an important distinction: **the number of transformations does n
 
 Comparisons of cardinality are meaningful only when the system boundaries, candidate universes, transformation identities and levels of granularity are sufficiently compatible. Otherwise, an apparent difference in the number of accessible transformations may reflect differences in how the spaces were delimited or represented rather than a change in the system itself. Even when cardinalities are comparable, a larger space does not necessarily indicate greater capability or improvement.
 
+### Composition and change indicators
+
 Where transformations can be identified consistently across time, it is useful to distinguish:
 
 - added transformations;
@@ -220,6 +228,10 @@ These are structural descriptions, not quality scores. The appropriate way to co
 ## 3.8 Describing and comparing accessible transformation spaces
 
 Once candidate transformations have been delimited and an accessibility criterion specified, we can represent the set—or structure—of transformations that are available for realisation by the system under the conditions being considered. We call this representation the **accessible transformation space**, denoted by \(T_{acc}\).
+
+> **[Accessible transformation space](../../../glossary/en/accessible-transformation-space.md)**
+>
+> An analytical representation of the set or structure of transformations accessible to a system under a specified state and relevant conditions. In the TGCV formulation, it is derived from the system state and the relevant conditions, constraints and relationships through an explicit accessibility criterion.
 
 The word *space* does not necessarily imply a geometric space or a collection that must be exhaustively enumerated. It refers to an analytical structure of delimited possibilities. Depending on the domain, that structure may be represented through sets, relations, functions, admissibility states or other suitable forms. A set-based representation identifies transformations as elements of \(T_{acc}\). However, membership alone may not capture all the relevant information. In some domains, relationships, dependencies, ordering constraints or other structural properties between transformations are also necessary to describe the accessible space adequately. The choice of representation should therefore reflect the analytical requirements of the domain and the question being addressed.
 
