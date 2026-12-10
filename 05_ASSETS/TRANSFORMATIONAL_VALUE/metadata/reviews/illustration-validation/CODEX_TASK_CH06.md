@@ -2,19 +2,11 @@
 
 Owner approved hybrid model on 2026-12-10. Repository: `jcarmonabastida-pixel/TGCV`. Required source branch: `strategy/transformational-value-learning`. Do not modify `main`, activate workflows, deploy or use TinyFish. GitHub is the source of truth.
 
-## Checkout recovery after BLOCKED (2026-12-10)
+## Fresh task preflight (approved 2026-12-10)
 
-Previous preflight: current local branch `work`, HEAD `b77a2f8e169aa7adc503778dd464888b600fd81b`, clean working tree; task stopped before validation. This is a local checkout mismatch, not evidence that the remote source branch is missing. The owner explicitly authorised the controlled local checkout recovery on 2026-12-10, limited to the source branch and safeguards below. No remote changes, destructive commands or additional permissions are authorised.
+The previous task is BLOCKED and must remain untouched: its attempted tracking switch failed because origin only configured main; HEAD remained on work and 378 changes were staged. Do not resume, reset or clean that checkout.
 
-Under this recorded owner authorisation, perform the following:
-
-1. Verify repository identity, `git status --porcelain`, current HEAD and current branch; ensure no uncommitted changes. STOP on any unexpected state. Do not reset, clean, stash or overwrite local work.
-2. Fetch the exact source branch from `origin` without modifying remote refs: `git fetch origin refs/heads/strategy/transformational-value-learning`. If outbound Git is unavailable, STOP and report the blocker.
-3. Verify that `FETCH_HEAD` represents the requested GitHub branch. Check that the task document, procedure, both manuscripts and validator exist at that commit. Do not assume the former remote head is still current.
-4. Switch only the **local** checkout to the authorized source branch, using `git switch -c strategy/transformational-value-learning --track origin/strategy/transformational-value-learning` when absent or `git switch strategy/transformational-value-learning` when already present. If remote tracking was not established by fetch, use `git fetch origin refs/heads/strategy/transformational-value-learning:refs/remotes/origin/strategy/transformational-value-learning` first. Do not use `git switch -f`, `git reset --hard`, or detached-HEAD hacks to evade the check.
-5. Verify the resulting branch is exactly `strategy/transformational-value-learning`, `HEAD` matches `origin/strategy/transformational-value-learning` and the working tree is clean. Record SHA and continue only after those checks pass. Never push or change remote branches in this recovery phase.
-
-If Codex's managed checkout does not support a normal branch switch, stop and instruct the operator to select the required branch through Codex's task branch selector and launch a fresh task. Do not treat `work` as an equivalent branch merely because its files appear similar.
+Start a fresh Codex task selecting strategy/transformational-value-learning as the source branch. A managed local branch named work is acceptable: source identity is established by commit, not local branch name. Verify repository identity, clean index and working tree, and exact HEAD equality with the current authorized remote branch SHA (obtain via read-only GitHub branch lookup or git ls-remote). Record both SHAs and selected source branch. Verify required manuscripts, procedure and validator exist at HEAD. If any check fails or remote identity cannot be established, STOP. Do not switch branches, alter refspecs or create worktrees. No push or remote changes are authorized.
 
 ## Scope
 
