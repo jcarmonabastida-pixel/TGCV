@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.17  
-**Date:** 2026-12-09  
+**Version:** 0.18  
+**Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
 **Related specification:** `TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md`  
