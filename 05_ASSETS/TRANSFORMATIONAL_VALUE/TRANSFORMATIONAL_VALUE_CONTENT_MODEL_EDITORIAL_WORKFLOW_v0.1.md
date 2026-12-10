@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.26  
+**Version:** 0.27  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -516,6 +516,17 @@ Independent subject-matter review and external editorial approval are desirable 
 
 After launch, individual chapters and supporting resources may be updated through the documented contribution and change process. Such maintenance does not turn the initial publication into a chapter-by-chapter release. A later curated edition may receive a new edition identifier and an explicit author/editor release decision. Record reviewers and approvals only when they have actually occurred.
 
+### 11.7 Part I closure — retrospective improvement and harmonisation
+
+Owner decision 2026-12-10. Follow the ordered five-step Part I closure plan in the Learning Master Architecture. Step 3 is mandatory before the integrated Chapters 1–6 review.
+
+**3A — Chapter 5 holistic reread and improvement.** Retrieve both approved manuscripts and their design, source map, review records and existing assets at an explicit Git reference. Apply the same sequence used for Chapter 6: (1) structural completeness; (2) conceptual completeness and enriched self-contained character; (3) narrative progression, guiding examples and didactic quality; (4) scientific and bibliographic integrity and traceability; (5) illustration validation; (6) native bilingual editorial equivalence; (7) final integrated verification and closure decision. Reuse verified prior evidence where still applicable, recording its scope and any gaps rather than repeating work without justification. Record findings, resolve substantive decisions explicitly, integrate accepted improvements in both manuscripts, verify remotely and obtain renewed owner approval of the revised pair. Existing approval remains historical evidence, not proof of the new review.
+
+**3B — Chapters 1–4 illustration assessment and integration.** Inventory existing illustrations and assess each chapter against its approved learning objectives, conceptual difficulty, examples and narrative. Identify missing or inadequate visuals and justify each proposed addition, replacement or retention; no numerical illustration quota. Present chapter-specific proposals for owner review before production. For approved proposals, apply the Chapter 5–6 design and validation criteria, including conceptual fidelity, readable layout and typography, native ES/EN equivalence, captions, alt text, accessibility, placement, cross-references, canonical asset IDs and paths. Use the existing [illustration validation procedure](metadata/reviews/illustration-validation/PROCEDURE.md), Cloud rendering and iterative correction, and applicable technical validation and evidence custody gates in §24. Integrate both language versions and affected metadata, verify committed assets and manuscripts, and record chapter-level acceptance. Do not silently change scientific claims or reopen unrelated content. Existing workflow activation and publication restrictions remain in force.
+
+**Exit criteria:** both blocks have persistent review records, resolved material findings, approved scope, verified bilingual changes and documented residual limits; any chapter requiring no new illustration has a reasoned disposition. Only then proceed to step 4. Step 5 requires explicit Part I owner approval and verified persistence. Chapter 6 remains closed unless a specific cross-chapter finding warrants an explicitly approved correction.
+
+
 ## 12. GitHub contribution workflow
 
 GitHub is the proposed review and contribution mechanism, subject to future governance approval.
@@ -926,6 +937,8 @@ The reusable rendering architecture and authorized C01–C09 consolidation scope
 The chapter 6 reusable validator consolidation has a verified [independent acceptance report](metadata/reviews/illustration-validation/CONSOLIDATION_001_INDEPENDENT_REVIEW.md). The temporary Exchange package at commit `df98bc4fc22b3f808ab3d33e7deed622acb60169` passes exact ZIP SHA-256, 40/40 CRC and 39/39 internal hashes. Producer regression logs report 25 tests each in Debian 13 and isolated Ubuntu 24.04, with the same Figure 6.1 PNG hashes across environments. This does **not** substitute for running the approved candidate in the actual GitHub Actions hosted runner or independent editorial inspection. Integration in the editorial branch, workflow activation (including default-branch constraints), 66 SVG/33 pair inspection, selected permanent custody and control 5 closure are separate authorization gates. The inactive template remains inactive; no `main` changes are authorized.
 
 ## 25. Version history
+
+- **v0.27 — 2026-12-10:** Adds the mandatory Part I retrospective improvement and illustration harmonisation gate in §11.7.
 
 - **v0.26 — 2026-12-10:** Records independently verified C01–C09 Exchange package and local platform results; preserves hosted and editorial acceptance gates.
 

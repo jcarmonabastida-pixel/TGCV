@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.6  
+**Version:** 2.7  
 **Date:** 2026-12-10  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
@@ -996,3 +996,29 @@ Synchronization is unidirectional, reproducible and versioned. Do not merge enti
 ## Chapter 6 to Part II content continuity
 
 Owner decision 2026-12-09: all concepts, principles, methods and other content deliberately deferred from Chapter 6 to Part II must be collected and maintained in [Chapter 6 Part II transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md). Reconcile at Chapter 6 closure and before Part II design; assign primary destination or justified supplementary treatment, preserving bilingual parity and avoiding duplication with Part III. Proposed mappings are not amendments to chapter structure or validation of methods.
+
+## Part I editorial closure plan — owner decision 2026-12-10
+
+After Chapter 6 internal editorial approval, complete the following ordered gates before Part II design:
+
+1. Review the paired Part I synthesis.
+2. Verify the twelve synthesis and reflection questions.
+3. Improve and harmonise earlier chapters through two required blocks: **3A**, holistic reread and improvement of Chapter 5 using the same seven controls as Chapter 6; **3B**, evaluate illustration needs in Chapters 1–4 and design, produce, validate and integrate justified illustrations using the criteria and procedures developed in Chapters 5–6.
+4. Integrated review of Chapters 1–6 and their synthesis.
+5. Final Part I verdict, explicit owner approval, persistence and remote verification.
+
+This is an explicit, bounded retrospective review, not automatic reopening of other approved chapters. Both blocks must be resolved before step 4. The operational requirements are in the Content Model & Editorial Workflow §11.7. No public release, Core changes or new scientific claims are authorised by this decision.
+
+```mermaid
+flowchart TD
+ A[Chapter 6 approved] --> B[1. Paired synthesis review] --> C[2. Twelve reflection questions] --> D[3. Editorial harmonisation]
+ D --> E[3A. Chapter 5 holistic reread]
+ D --> F[3B. Chapters 1–4 illustration assessment and integration]
+ E --> G[4. Integrated Chapters 1–6 review]
+ F --> G
+ G --> H[5. Part I verdict and owner approval] --> I[Part II design]
+```
+
+### Version history
+
+- **v2.7 — 2026-12-10:** Records the owner-directed Part I closure plan and mandatory retrospective improvement blocks.
