@@ -5,9 +5,9 @@ title: "cambio"
 language: es
 content_type: glossary_entry
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Definición canónica de cambio."
@@ -19,6 +19,8 @@ license: null
 ---
 
 # cambio
+
+Diferencia entre dos momentos o situaciones comparables en una propiedad, condición, relación o configuración del sistema, de uno de sus elementos o de su entorno.
 
 Diferenciarlo de una transformación del sistema: puede afectar a un elemento o al entorno y no implica una acción del sistema ni identifica su causa.
 
