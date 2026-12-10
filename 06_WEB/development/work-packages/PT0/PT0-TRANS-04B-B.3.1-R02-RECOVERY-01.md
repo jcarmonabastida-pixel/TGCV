@@ -4,7 +4,7 @@
 
 ## Causa conocida y causa aún desconocida
 
-- Comprobado independientemente: J01 success (150? job real `149315707495`), J02 fail `149316624553`, J03/J04 skipped. J02 pasó aprovisionamiento AppArmor (origen SHA256, carga, etiquetas disponibles, política global Y/1); falló en menos de un segundo en la observación externa, sin propuesta.
+- Comprobado independientemente: J01 success (job real `149315707495`), J02 fail `149316624553`, J03/J04 skipped. J02 pasó aprovisionamiento AppArmor (origen SHA256, carga, etiquetas disponibles, política global Y/1); falló en menos de un segundo en la observación externa, sin propuesta.
 - Defecto de observabilidad confirmado en código: `web/feedback-poc/b_sandbox.py:130–142` retiene stderr de `linux/b_observe.py` y lanza `j02-external-observation` por rc !=0 antes de leerlo. `linux/b_observe.py:135–147` emite causas específicas a stderr. El error real **no está identificado**. Una etiqueta de perfil cargado **no** prueba confinamiento efectivo.
 - `test_r02.py` utiliza fixtures y mocks para etiquetas y provisión; `test_b_guards.py` prueba seccomp fuera de Bubblewrap/AppArmor. Ambas son evidencia valiosa pero no sustituyen observación del proceso real hospedado.
 - Custodia fuente privada ya realizada: `jcarmonabastida-pixel/TGCV-Evidence` commit `30531e3812b65494a2bf21c51c7dfad98f926051`, directorio `06_WEB/PT0/PT0-FEEDBACK-LINUX-002/R02-H01-48592418709/`, ZIP original J01 y logs completos J01/J02. TAR original temporal Codex no recuperado.
@@ -41,3 +41,7 @@ Una vez publicado un candidato validado y autorizado, ejecutar 1 `workflow_dispa
 ## Entregables e información a Dirección
 
 Un informe único por paquete (no minientregas fragmentadas), trazas, diff, resultados y regresiones, run IDs, artefactos, dictamen, carencias, enlaces permanentes, custodia privada y actualización de ficha/Progress/Decision Register previa relectura. Mantener `main` y el circuito de producción sin modificaciones. **La autorización de H01 ya consumida no se reutiliza para ninguna ejecución nueva.**
+
+
+### RECOVERY-01 — autorización expresa (2026-12-10)
+Dirección aprueba el paquete integrado: implementación y validación Cloud hasta 90 minutos y dos ciclos, publicación técnica condicionada y hasta dos despachos hospedados de máximo 30 minutos cada uno, segundo únicamente tras causa acreditada y reparación validada. Mantener todos los controles, vigilancia, custodia y límites de la ficha. No main, B.3.2, F1 ni TinyFish. E01/E02 anteriores no se amplían automáticamente; nuevas excepciones de seguridad o preservación fuera del alcance requieren decisión expresa. Estado AUTORIZADO, pendiente ejecución. No fragmentar en autorizaciones menores dentro del perímetro.
