@@ -31,6 +31,12 @@ Informe Cloud del 2026-12-10: checkout local tv-illustration-validation limpio e
 
 Next gate: make ZIP or at least exact report and unified diff available for independent review, verify original base and diff, check dependencies, error handling, manifest semantics, font availability and current template consistency. Do not silently adopt a candidate change from a summary alone. Await explicit authorization for technical integration and full validation.
 
+## Transfer blockade and recorded administrative confirmation
+
+2026-12-10 transfer TV-ILLUSTRATION-TRANSFER-001: Codex Cloud BLOCKED before commit because GitHub Actions settings query returned HTTP 403. Existing prior Director administrative confirmation is explicitly recorded in TGCV Web Development Progress (06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md, strategy/tgcv-web-master, T03 and T04): TGCV-Exchange Actions disabled, administrative API inaccessible; T04 text bidirectional PASS under this confirmation. ChatGPT reverified TGCV-Exchange private, main, push permission on 2026-12-10; direct current Actions setting remains inaccessible, not reverified. No new administrative decision or permission change required on current evidence; Codex should recover recorded confirmation and use it as policy's alternative, stopping if there is conflicting/new evidence. ZIP reported integrity PASS, 525127 bytes, SHA-256 b63f0ffc5cf23b72ca7c57d2befc40254f70a0b39daf9dd993bdab6dc50851ce; original at /workspace/shared/downloads/TV-ILLUSTRATION-VALIDATION-001-rsvg.zip and editorial HEAD 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5 preserved. Transfer remains NOT EXECUTED, do not claim binary transfer PASS until exact commit readback and independent byte/hash verification.
+
+Transfer is authorized only to private TGCV-Exchange `BOOK/CH06/TV-ILLUSTRATION-TRANSFER-001/` on main under EXCHANGE_POLICY.md; verify exact ZIP and manifest, commit, record commit SHA, read back and compare SHA-256 and size. Do not write to TGCV or TGCV-Evidence, activate Actions, or clean transfer files.
+
 ## Scope
 
 Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and current content registry. Use original tracked SVGs only.
