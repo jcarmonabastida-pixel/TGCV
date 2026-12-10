@@ -108,3 +108,7 @@ Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and curre
 6. Return report and candidate diff, with evidence access instructions. Do not commit or push until reviewed and separately authorized. Do not declare control 5 closed.
 
 GitHub Actions template remains inactive. Technical reproducibility and durable evidence custody remain separate pending steps.
+
+## Autorización de la iteración O1–O2
+
+2026-12-10: Dirección autoriza expresamente la iteración O1–O2: corregir numeración editorial de subconjuntos mediante mapeo autorizado o parámetro de inicio verificado, añadir regresiones de subconjunto no inicial y otros capítulos; comprobar compatibilidad efectiva de librsvg y fuentes 400/500/600 en Ubuntu 24.04 aislado, con prueba focalizada y procedencia de dependencias. Si no existe entorno Ubuntu 24.04 autorizado, declarar O2 BLOCKED; no sustituir por Debian ni activar Actions. Entregar candidato, diff, pruebas y manifiesto por TGCV-Exchange en ruta nueva BOOK/CH06/TV-ILLUSTRATION-VALIDATOR-O1-O2/. Mantener base editorial 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5 y candidato V01–V10 de Exchange bcbfa00410cd56541bd4117e21fd409fdc895713. No integración, main, ejecución completa de capítulo, ampliación de permisos ni cierre del control 5 autorizados.
