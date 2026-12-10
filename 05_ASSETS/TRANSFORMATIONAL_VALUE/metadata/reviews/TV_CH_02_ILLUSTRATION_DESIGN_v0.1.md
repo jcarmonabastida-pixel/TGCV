@@ -1,7 +1,7 @@
 # TV-CH-02 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
-Version: 0.3
-Status: DETAILED DESIGN OWNER APPROVED — PRODUCTION PACKAGE PREPARED
+Version: 0.4
+Status: CANDIDATE INDEPENDENTLY REVIEWED — INSERTION ORDER ADJUSTMENT PENDING
 Date: 2026-12-10
 Baseline: 312b601601305242ff3be7da586dc0a63f756dbb
 
@@ -70,3 +70,8 @@ Detailed proposal pending owner approval and asset inventory. No manuscript chan
 
 ## Owner approval — 2026-12-10
 Owner explicitly approved detailed design of all eleven pairs, including anchors, captions, alt text and acceptance criteria. Production package: [CODEX_TASK_CH02.md](illustration-validation/CODEX_TASK_CH02.md). Proposed IDs 057–067 remain conditional on collision check in canonical registry and Git tree before production. No manuscript changes or production yet.
+
+## Independent candidate review — 2026-12-10
+Candidate transfer in TGCV-Exchange commit `04c1c42dc13eb3e0dde7e5629d48c455d384d286` has been independently retrieved, decompressed, integrity-tested and all 11 paired PNGs visually inspected. All 70 internal hashes and 55 manifest source/render hash assertions passed; visual assessment favourable. See [independent review](illustration-validation/TV-ILLUSTRATION-CH02-PRODUCTION-001_INDEPENDENT_REVIEW.md).
+
+**One insertion discrepancy to resolve before integration:** figure 2.7 TV-DIA-063 is anchored after manuscript line 497, but figure 2.8 TV-DIA-064 is anchored after line 489. Literal insertion would put 2.8 before 2.7. Proposed minimal correction, requiring owner approval: move 2.7 to after line 473 (end of “Niveles: componente, subsistema y sistema” / “Levels: component, subsystem and system”) in both languages; keep 2.8 after line 489. Captions, SVG IDs, meaning and all other anchors remain unchanged. No integration or chapter acceptance yet.
