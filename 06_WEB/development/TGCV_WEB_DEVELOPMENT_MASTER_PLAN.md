@@ -172,6 +172,18 @@ Identificar todos los expedientes recogidos en la matriz de evidencias. Localiza
 
 Matriz de evidencias → expediente científico original en GitHub → verificación de resultados, alcance y artefactos → ficha pública y artefactos verificables → integración en Starlight.
 
+La ubicación editorial canónica de las fichas detalladas ES/EN será `06_WEB/content/research/evidence/` en `strategy/tgcv-web-master`, con `README.md`, `EVIDENCE_INDEX.md`, `es/` y `en/`. Una ficha por identidad de evidencia e idioma, independiente de los capítulos. SP3 recopila las fichas existentes, conserva procedencia y estado editorial y registra carencias sin duplicar contenidos ni trasladar originales científicos. SP2 enlaza desde los capítulos a las mismas páginas Starlight de Investiga; Experimenta reutiliza esas páginas cuando corresponda. La ubicación es una decisión documental, no acredita que la biblioteca esté ya recopilada ni autoriza publicación.
+
+```mermaid
+flowchart TD
+ A["TGCV · Autoridad científica<br/>Matriz · expedientes · resultados · auditorías"] -->|Selección y síntesis editorial| B["06_WEB/content/research/evidence/<br/>Fuente editorial única ES/EN · índice maestro"]
+ B --> C["Starlight · páginas de detalle compartidas"]
+ C --> D["Investiga · catálogo de evidencias"]
+ C --> E["Aprende · enlaces desde capítulos"]
+ C --> F["Experimenta · evidencias relacionadas"]
+```
+
+
 | Campo | Contenido |
 | --- | --- |
 | Pregunta científica | Qué se investiga |
