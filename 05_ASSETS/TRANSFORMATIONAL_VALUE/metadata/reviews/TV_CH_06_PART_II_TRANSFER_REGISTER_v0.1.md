@@ -1,6 +1,6 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.8
+**Version:** 0.9
 **Date:** 2026-12-10
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.35, commit 3a7cf98abe9c196b342a251580d9593a600fd52c
@@ -65,3 +65,30 @@ Owner approved integrated design and documentary reconciliation. Current source 
 ## Manuscript review reconciliation — 2026-12-10
 
 Reviewed explicit Part II deferrals in both v0.23 manuscripts against inventory and refinements. Intertemporal appraisal remains TR06-11; availability and double counting TR06-03; broader methodological transition covered by existing inventory. Retain all 17 units and existing provisional destinations; no independent new unit identified in explicit deferrals. Enrichments on criteria/indicators, causal designs, contingencies, trade-offs and hypothetical compensation fall within TR06-01/05/07/09/12/16. Scientific generalisation and prediction limits remain TR06-17. All units remain open; authoritative VALUE alignment and destination approval required before Part II design. No method validation or TOC amendment implied.
+
+
+## Chapter closure reconciliation — 2026-12-10
+
+Reviewed paired v0.24 manuscripts at `351eb3e59b34f97a8f7b1cc40fc4dd88392cca54`, source map v0.35 and detailed TOC. All 17 units retained, including explicit refinements. The correction C6-BIL-001 creates no new transfer. The following single primary anchors are proposed for planning, not approved changes to the TOC; existing secondary links and refinements remain applicable. TR06-03 operational appraisal is anchored in 10.4, with conceptual treatment in 7.2 and comparison in 14.3. All units remain open for authoritative VALUE alignment and owner approval before Part II design.
+
+| Unit | Proposed primary section | Disposition |
+|---|---|---|
+| TR06-01 | 9.4 | Retained; open |
+| TR06-02 | 9.3 | Retained; open |
+| TR06-03 | 10.4 | Retained; open |
+| TR06-04 | 14.3 | Retained; open |
+| TR06-05 | 15.6 | Retained; open |
+| TR06-06 | 12.5 | Retained; open |
+| TR06-07 | 13.2 | Retained; open |
+| TR06-08 | 13.4 | Retained; open |
+| TR06-09 | 14.2 | Retained; open |
+| TR06-10 | 14.3 | Retained; open |
+| TR06-11 | 14.3 | Retained; open |
+| TR06-12 | 12.6 | Retained; open |
+| TR06-13 | 16.3 | Retained; open |
+| TR06-14 | 7.6 | Retained; open |
+| TR06-15 | 14.3 | Retained; open |
+| TR06-16 | 14.2 | Retained; open |
+| TR06-17 | 13.9 | Retained; open |
+
+Chapter 18 retains cross-phase synthesis of causal evaluation, temporal and distributional effects, rather than duplicating operational procedures. Advanced economic and welfare formalism remains a supplementary candidate subject to source verification and scope approval. No method validation, publication or architecture amendment implied.
