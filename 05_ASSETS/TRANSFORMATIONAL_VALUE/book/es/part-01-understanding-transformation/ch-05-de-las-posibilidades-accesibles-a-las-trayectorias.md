@@ -4,10 +4,10 @@ language_pair_id: TV-CH-05
 title: "De las posibilidades accesibles a las trayectorias"
 language: es
 content_type: chapter
-status: approved
-version: 1.0
+status: draft
+version: 1.1
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Examina cómo las transformaciones accesibles se relacionan con las secuencias admisibles y la evolución efectiva del sistema."
@@ -84,6 +84,13 @@ El almacenamiento local podría permitir continuar, siempre que las imágenes es
 
 Conviene distinguir, por tanto, qué transformación estaba al alcance del sistema, cuál se seleccionó, cuál se intentó realizar y qué cambio se produjo efectivamente. Estas distinciones ayudan a analizar lo ocurrido, pero no constituyen una secuencia obligatoria de etapas.
 
+| Transformación | Pregunta de análisis |
+|---|---|
+| Accesible | ¿Puede realizarse bajo las condiciones consideradas? |
+| Seleccionada | ¿Se ha elegido realizarla? |
+| Intentada | ¿Se ha emprendido su realización? |
+| Realizada | ¿Se ha producido efectivamente el cambio correspondiente? |
+
 ### Transiciones deliberadas y no deliberadas
 
 No todos los cambios que experimenta un sistema responden a una elección consciente. Algunos se producen mediante mecanismos automáticos; otros son cambios no previstos o no deseados.
@@ -124,6 +131,8 @@ Mientras que la accesibilidad se refiere a una transformación evaluada en una s
 
 S₅ no puede alcanzarse mediante una única transición desde S₀, pero es alcanzable mediante cualquiera de las dos secuencias de tres transiciones representadas. Si el horizonte se redujera a dos transiciones, S₅ dejaría de ser alcanzable dentro de ese horizonte y modelo.
 
+En la figura 5.1, las transiciones disponibles desde S₀ solo permiten llegar directamente a S₁ o S₂. Para determinar si S₅ es alcanzable debemos examinar también las posibilidades desde esos estados intermedios y desde S₃ o S₄. La accesibilidad inmediata no describe por sí sola el conjunto de estados alcanzables mediante varios pasos: este depende de las condiciones y reglas aplicables en cada estado y del horizonte elegido.
+
 ### Las trayectorias del sistema
 
 > **[Trayectoria](../../../glossary/es/trayectoria.md)**
@@ -161,6 +170,8 @@ También puede ocurrir que secuencias diferentes conduzcan a un mismo estado rep
 *Figura 5.3. Ramificación y convergencia.* Bajo condiciones y reglas deterministas estipuladas, las dos secuencias A → B → D y A → C → D son admisibles en un horizonte de dos transiciones. D representa el mismo estado según las variables seleccionadas. Las flechas no demuestran que las secuencias hayan ocurrido.
 
 La convergencia no implica que ambas secuencias hayan requerido los mismos recursos, consumido el mismo tiempo o producido las mismas consecuencias. Si alguna de esas diferencias es relevante para la pregunta de análisis, deberá incorporarse a la descripción del sistema.
+
+Si dos recorridos convergen según las variables seleccionadas, pero dejan capacidades, recursos o compromisos diferentes que afectan a las posibilidades posteriores, puede ser necesario enriquecer la representación del estado para distinguir esas condiciones. La convergencia depende de la representación elegida y no equivale a recuperar todas las condiciones anteriores.
 
 ### Dependencia de la trayectoria
 
@@ -218,7 +229,7 @@ Una demora no tiene por qué modificar la duración de las operaciones posterior
 
 Algunas operaciones requieren que otras hayan finalizado previamente. Otras pueden desarrollarse de forma simultánea o parcialmente solapada, siempre que sus requisitos y efectos sean compatibles. Por ejemplo, la preparación de un equipo y la revisión de documentación podrían realizarse en paralelo si no compiten por recursos indispensables.
 
-En planificación temporal, [Fox y Long (2003, apartado 5.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016) distinguen las condiciones exigidas en los extremos temporales de una acción de aquellas que deben mantenerse durante su desarrollo. También establecen restricciones de compatibilidad para acciones concurrentes en PDDL2.1. Esta formulación ilustra la importancia de especificar cuándo deben cumplirse las condiciones; no constituye una regla universal de TGCV.
+En planificación temporal, [Fox y Long (2003, apartado 5.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-016) distinguen las condiciones exigidas en los extremos temporales de una acción de aquellas que deben mantenerse durante su desarrollo. También establecen restricciones de compatibilidad para acciones concurrentes en PDDL2.1 (Planning Domain Definition Language, lenguaje de definición de dominios de planificación). Esta formulación ilustra la importancia de especificar cuándo deben cumplirse las condiciones; no constituye una regla universal de TGCV.
 
 ### Ventanas de oportunidad
 
@@ -287,6 +298,8 @@ La adquisición de conocimientos, la utilización de recursos o el establecimien
 *Figura 5.7. Reconfiguración del espacio de transformaciones accesibles.* Se comparan dos evaluaciones bajo las condiciones estipuladas para cada estado. Tras realizar τ₁, el conjunto pasa de {τ₁, τ₂, τ₃, τ₄} a {τ₁, τ₂, τ₄, τ₅}. Se supone que τ₁ es repetible y sigue siendo accesible. Las líneas verticales relacionan cada evaluación con su estado y condiciones; la flecha horizontal representa una transformación realizada, no una demostración de que esta haya causado todas las diferencias observadas.
 
 La comparación permite identificar qué posibilidades se mantienen, cuáles se pierden y cuáles aparecen. Explicar por qué se han producido esos cambios requiere examinar los mecanismos y otras modificaciones de las condiciones que hayan podido intervenir.
+
+En la figura 5.7 se conservan tres transformaciones, se pierde τ₃ y se incorpora τ₅. El número de elementos sigue siendo cuatro, pero la composición del espacio cambia. Por ello, comparar únicamente cantidades puede ocultar cambios relevantes en las secuencias admisibles o en sus consecuencias. Para valorar esos cambios se necesitan criterios y evidencias adicionales.
 
 ### Realimentación
 
@@ -401,6 +414,14 @@ TGCV distingue así entre caracterizar las posibilidades accesibles, analizar la
 
 Estas distinciones nos permiten explorar posibilidades de evolución sin confundirlas con predicciones, y formular explicaciones sin presentarlas como demostraciones causales antes de disponer de evidencia suficiente.
 
+| Propósito del análisis | Información necesaria, entre otras |
+|---|---|
+| Reconstruir posibilidades pasadas | Estados, condiciones y requisitos de las alternativas en aquel momento. |
+| Anticipar trayectorias futuras | Reglas de transición, posibles condiciones futuras y mecanismos de selección. |
+| Establecer relaciones causales | Evidencias del mecanismo, condiciones relevantes y examen de explicaciones alternativas. |
+
+Estas tareas requieren evidencias diferentes; disponer de información suficiente para una no garantiza que sea suficiente para las demás.
+
 ## 5.9 Síntesis del capítulo y preguntas de reflexión
 
 ### De las posibilidades a la evolución del sistema
@@ -491,6 +512,43 @@ Se estipula que completar cualquiera de las dos secuencias dentro del horizonte,
 7. **Límites de la inferencia.** Para E, identificar qué información adicional sería necesaria para evaluar la accesibilidad de la alternativa remota, anticipar futuras trayectorias y sostener una explicación causal de la elección de la recuperación local. Distinguir estas tres tareas.
 
 Justificar las respuestas mediante las condiciones, reglas y horizontes del modelo. Cuando se introduzcan hipótesis adicionales, declararlas expresamente. No extrapolar las conclusiones a una inspección real ni interpretar la alcanzabilidad del objetivo como demostración de valor.
+
+### Orientaciones para las respuestas
+
+Contrasta tu razonamiento con estas orientaciones después de resolver las actividades.
+
+1. En A, a la hora 3, son accesibles la transferencia remota y el almacenamiento local. Su disponibilidad no demuestra selección ni realización; hacen falta registros de ejecución y del cambio producido.
+2. La secuencia remota dura 5,5 h; la local original, 6,5 h; la local con recuperación rápida, 5,5 h.
+
+| Escenario y horizonte | Secuencias admisibles completas | Estado objetivo alcanzable |
+|---|---|---|
+| A, 7 h | Remota y local original | Sí |
+| B, 7 h | Local original | Sí |
+| C, 6 h | Ninguna | No |
+| D, 7 h | Local rápida; también original si se conserva | Sí |
+| D, 6 h | Local rápida | Sí |
+
+D no especifica si se conserva el medio de recuperación original. Ambas interpretaciones son aceptables si se declaran; no modifican la alcanzabilidad del objetivo.
+
+3. La bifurcación se produce después de la adquisición y las secuencias convergen en el análisis. La equivalencia de información no garantiza igualdad de condiciones. Una pérdida persistente de capacidad o la conservación de conocimientos pueden modificar posibilidades posteriores. Recuperar la información no restablece necesariamente las demás condiciones.
+4. B pierde la transferencia remota, pero conserva la alcanzabilidad. En C, el horizonte impide completar la secuencia local, sin que necesariamente deje de ser accesible el almacenamiento inmediato. D recupera la alcanzabilidad a 6 h mediante la recuperación rápida, no mediante la restauración de comunicaciones.
+5. De A a B se pierde la transferencia remota; de B a D se incorpora la recuperación rápida desde el estado posterior al almacenamiento. No se presupone que desaparezca la recuperación original. La información diagnóstica influye en la elección de inspección, esta produce nueva información y se cierra el bucle estipulado. La adaptación no demuestra mejora.
+6. En B, la secuencia remota prevista deja de ser admisible y la local realizada es admisible. En E solo constan adquisición, recuperación y análisis; no se establecen todas las operaciones, estados, tiempos ni alternativas.
+7. Para reconstruir la accesibilidad hacen falta registros contemporáneos de comunicaciones, plataforma, imágenes, recursos y plazos. Para anticipar trayectorias se requieren además reglas, condiciones futuras y mecanismos de selección. Para sostener una explicación causal se necesitan evidencias del mecanismo de decisión y una comparación o contrafactual creíble, no solo el orden observado.
+
+### Autoevaluación del aprendizaje
+
+Comprueba si puedes, sin consultar las orientaciones:
+
+- Distinguir transformaciones accesibles, seleccionadas, intentadas y realizadas.
+- Determinar la alcanzabilidad bajo condiciones y horizontes estipulados.
+- Explicar ramificación, convergencia, dependencia de la trayectoria y reversibilidad.
+- Analizar demoras, interrupciones y sustituciones.
+- Explicar cómo la realimentación y la adaptación pueden reconfigurar posibilidades.
+- Distinguir trayectorias admisibles, previstas, realizadas y observadas.
+- Diferenciar los límites de reconstrucción, anticipación y atribución causal.
+
+Si alguna distinción no está clara, vuelve al apartado correspondiente y justifica tu respuesta con el ejemplo de inspección.
 
 ## Referencias
 

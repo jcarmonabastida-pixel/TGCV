@@ -4,10 +4,10 @@ language_pair_id: TV-CH-05
 title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
-status: approved
-version: 1.0
+status: draft
+version: 1.1
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Examines how accessible transformations relate to admissible sequences and the actual evolution of a system."
@@ -84,6 +84,13 @@ Local storage may provide a way to continue, provided the images remain availabl
 
 It is therefore useful to distinguish which transformation was within reach, which was selected, which was attempted and what change actually occurred. These distinctions support analysis; they are not a mandatory sequence of stages.
 
+| Transformation | Analytical question |
+|---|---|
+| Accessible | Can it be realised under the conditions being considered? |
+| Selected | Has it been chosen for realisation? |
+| Attempted | Has an attempt to realise it begun? |
+| Realised | Has the corresponding change actually occurred? |
+
 ### Deliberate and non-deliberate transitions
 
 Not every change a system undergoes results from a conscious choice. Some arise through automatic mechanisms; others are unintended or unwanted changes.
@@ -124,6 +131,8 @@ Accessibility concerns a transformation assessed in a particular situation, wher
 
 S₅ cannot be reached in a single step from S₀, but it is reachable through either of the two three-transition sequences shown. If the horizon were reduced to two transitions, S₅ would no longer be reachable within that horizon and model.
 
+In Figure 5.1, the transitions available from S₀ lead directly only to S₁ or S₂. To determine whether S₅ is reachable, we must also examine the possibilities from those intermediate states and from S₃ or S₄. Immediate accessibility does not in itself describe the set of states reachable through multiple steps: that set depends on the conditions and rules applicable at each state and the chosen horizon.
+
 ### System trajectories
 
 > **[Trajectory](../../../glossary/en/trajectory.md)**
@@ -161,6 +170,8 @@ Different sequences may also lead to the same represented state. We then speak o
 *Figure 5.3. Branching and convergence.* Under stipulated conditions and deterministic rules, both sequences A → B → D and A → C → D are admissible within a two-transition horizon. D represents the same state according to the selected variables. The arrows do not demonstrate that either sequence occurred.
 
 Convergence does not imply that both sequences required the same resources, took the same time or produced the same consequences. If any of those differences matters to the analytical question, it should be incorporated into the system description.
+
+If two paths converge according to the selected variables but leave different capabilities, resources or commitments that affect subsequent possibilities, the state representation may need to be enriched to distinguish those conditions. Convergence depends on the chosen representation and does not imply restoration of all earlier conditions.
 
 ### Path dependence
 
@@ -218,7 +229,7 @@ A delay need not alter the duration of subsequent operations to affect their adm
 
 Some operations require others to have been completed first. Others may proceed simultaneously or partially overlap, provided their requirements and effects are compatible. For example, equipment preparation and documentation review might proceed in parallel if they do not compete for indispensable resources.
 
-In temporal planning, [Fox and Long (2003, section 5.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016) distinguish conditions required at an action's temporal endpoints from those that must hold throughout its execution. They also specify compatibility restrictions for concurrent actions in PDDL2.1. This formulation illustrates the importance of specifying when conditions must hold; it is not a universal TGCV rule.
+In temporal planning, [Fox and Long (2003, section 5.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-016) distinguish conditions required at an action's temporal endpoints from those that must hold throughout its execution. They also specify compatibility restrictions for concurrent actions in PDDL2.1 (Planning Domain Definition Language). This formulation illustrates the importance of specifying when conditions must hold; it is not a universal TGCV rule.
 
 ### Windows of opportunity
 
@@ -287,6 +298,8 @@ Acquiring knowledge, using resources or establishing new relationships may enabl
 *Figure 5.7. Reconfiguration of the accessible transformation space.* Two assessments are compared under the stipulated conditions for each state. After realising τ₁, the set changes from {τ₁, τ₂, τ₃, τ₄} to {τ₁, τ₂, τ₄, τ₅}. We assume that τ₁ is repeatable and remains accessible. Vertical lines associate each assessment with its state and conditions; the horizontal arrow represents a realised transformation, not proof that it caused all observed differences.
 
 The comparison identifies which possibilities remain, which are lost and which emerge. Explaining why these changes occurred requires examining the mechanisms and other changes in conditions that may have contributed.
+
+In Figure 5.7, three transformations remain, τ₃ is lost and τ₅ is added. The number of elements remains four, but the composition of the space changes. Comparing quantities alone may therefore conceal relevant changes in admissible sequences or their consequences. Evaluating those changes requires additional criteria and evidence.
 
 ### Feedback
 
@@ -401,6 +414,14 @@ TGCV thus distinguishes characterising accessible possibilities, analysing traje
 
 These distinctions allow us to explore possibilities for evolution without confusing them with predictions, and to formulate explanations without presenting them as causal demonstrations before sufficient evidence is available.
 
+| Analytical purpose | Information needed, among other things |
+|---|---|
+| Reconstructing past possibilities | States, conditions and requirements of alternatives at the relevant time. |
+| Anticipating future trajectories | Transition rules, possible future conditions and selection mechanisms. |
+| Establishing causal relationships | Evidence of the mechanism, relevant conditions and examination of alternative explanations. |
+
+These tasks require different evidence; sufficient information for one does not guarantee sufficient information for the others.
+
 ## 5.9 Chapter synthesis and reflection questions
 
 ### From possibilities to system evolution
@@ -491,6 +512,43 @@ Completing either sequence within the horizon while satisfying its conditions is
 7. **Limits of inference.** For E, identify additional information needed to assess accessibility of the remote alternative, anticipate future trajectories and support a causal explanation of the choice of local retrieval. Distinguish these three tasks.
 
 Justify answers using the conditions, rules and horizons of the model. State any additional hypotheses explicitly. Do not extrapolate conclusions to an actual inspection or interpret target reachability as a demonstration of value.
+
+### Answer guidance
+
+Compare your reasoning with this guidance after completing the activities.
+
+1. In A, at hour 3, remote transfer and local storage are accessible. Availability does not establish selection or realisation; records of execution and the resulting change are needed.
+2. The remote sequence takes 5.5 h; the original local sequence, 6.5 h; the local sequence with faster retrieval, 5.5 h.
+
+| Scenario and horizon | Complete admissible sequences | Target state reachable |
+|---|---|---|
+| A, 7 h | Remote and original local | Yes |
+| B, 7 h | Original local | Yes |
+| C, 6 h | None | No |
+| D, 7 h | Faster local; also original if retained | Yes |
+| D, 6 h | Faster local | Yes |
+
+D does not specify whether the original retrieval means remains available. Either interpretation is acceptable if stated; neither changes target reachability.
+
+3. Branching occurs after acquisition and the sequences converge at analysis. Equivalent information does not guarantee identical conditions. Persistent capability loss or retained knowledge may alter subsequent possibilities. Recovering information does not necessarily restore other conditions.
+4. B loses remote transfer but retains reachability. In C, the horizon prevents completion of the local sequence without necessarily making immediate storage inaccessible. D restores reachability within 6 h through faster retrieval, not restored communications.
+5. From A to B, remote transfer is lost; from B to D, faster retrieval is added from the post-storage state. Removal of original retrieval is not assumed. Diagnostic information influences inspection choice, which produces new information, closing the stipulated loop. Adaptation does not establish improvement.
+6. In B, the intended remote sequence ceases to be admissible and the realised local sequence is admissible. E records only acquisition, retrieval and analysis; not all operations, states, timings or alternatives are established.
+7. Reconstructing accessibility requires contemporaneous records of communications, platform, images, resources and deadlines. Anticipating trajectories additionally requires rules, future conditions and selection mechanisms. Supporting a causal explanation requires evidence of the decision mechanism and a credible comparison or counterfactual, not merely observed ordering.
+
+### Learning self-assessment
+
+Check whether you can, without consulting the guidance:
+
+- Distinguish accessible, selected, attempted and realised transformations.
+- Determine reachability under stipulated conditions and horizons.
+- Explain branching, convergence, path dependence and reversibility.
+- Analyse delays, disruptions and substitution.
+- Explain how feedback and adaptation may reconfigure possibilities.
+- Distinguish admissible, intended, realised and observed trajectories.
+- Differentiate the limits of reconstruction, anticipation and causal attribution.
+
+If any distinction remains unclear, revisit the corresponding section and justify your answer using the inspection example.
 
 ## References
 

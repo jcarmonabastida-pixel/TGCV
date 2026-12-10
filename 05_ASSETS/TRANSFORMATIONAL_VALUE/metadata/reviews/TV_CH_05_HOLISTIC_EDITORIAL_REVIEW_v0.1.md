@@ -36,3 +36,7 @@ No manuscript or asset changes at control 1. Original approval remains historica
 | CH05-HOL-007 | 5.8 | Compact comparison of retrospective accessibility reconstruction, future anticipation and causal attribution, with distinct evidence needs; existing prose already covers all three. |
 
 5.5 and 5.7 sufficient as written; reconcile 5.9 after accepted changes. These are didactic enrichments, not established scientific defects. No new figures or canonical terms proposed at this gate. No fresh external source audit, visual rendering or manuscript changes. Control 2 review findings recorded; implementation and final disposition pending owner decision. Control 3 remains pending.
+
+## Owner decision and implementation — 2026-12-10
+
+Owner explicitly approved CH05-HOL-001–007. Integrated all seven in paired candidate v1.1 (draft pending renewed closure), preserving original v1.0 approval history, canonical definitions, figures and references. Answer guidance derived from prior verification §6; scenario D ambiguity explicitly retained and qualified. Seven self-assessment prompts aligned with objectives. No new figures or scientific claims. Control 2 implementation complete subject to remote verification; controls 3–7 remain pending.
