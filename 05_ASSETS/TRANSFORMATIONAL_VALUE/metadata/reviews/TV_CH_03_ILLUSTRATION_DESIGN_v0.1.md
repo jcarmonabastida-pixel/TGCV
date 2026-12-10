@@ -23,3 +23,24 @@ Registry and complete Git tree checked: TV-DIA-001–067 occupied; 068–078 fre
 
 ## Production and acceptance
 Follow illustration-validation/PROCEDURE.md and established CH02 design. Native SVG ES/EN, IBM Plex Sans, common TGCV palette, white background, redundant non-colour encoding, accessible title/desc, readable at 1440 px, no clipped text or overlapping connectors. Use fictional examples explicitly; no invented empirical findings. Figure 3.4 retains both original Mermaid sources unchanged and displays only enriched SVG. Show optional realisation and independently changing conditions, no necessary removal or addition of identities. Figure 3.12 must not reveal solution. Exact paragraph anchors, final captions/alt text, render inspection and registry integration remain to be verified before acceptance. No main changes or publication.
+
+## Verified insertion anchors
+
+Insert immediately before the unique paragraph/list opening below, except 3.1, 3.3, 3.4, 3.5, 3.6 and 3.7 which go immediately after the complete anchored paragraph. Figure 3.12 goes after the scenario table and before tasks. Anchors checked once in each manuscript at ES 0.27 / EN 1.9. Preserve order and no duplicated figures.
+
+| Figure | ES unique anchor | EN unique anchor |
+|---|---|---|
+| 3.1 | El propósito de este paso | The purpose of this step |
+| 3.2 | El predicado debe establecerse | The predicate must be specified |
+| 3.3 | El predicado expresa una condición binaria | The predicate expresses a binary |
+| 3.4 | Esta secuencia representa | This sequence provides |
+| 3.5 | Estas dimensiones se relacionan | These dimensions are related |
+| 3.6 | La accesibilidad se determina para una transformación concreta | Accessibility is assessed for a specific transformation |
+| 3.7 | La distinción puede resumirse así | The distinction can be summarised as follows |
+| 3.8 | En ocasiones se habla de **posibilidades latentes** | The term **latent possibilities** |
+| 3.9 | Cuando las transformaciones pueden identificarse de forma consistente entre dos momentos | Where transformations can be identified consistently across two points |
+| 3.10 | La comparación entre dominios exige | Cross-domain comparison requires |
+| 3.11 | Ningún nivel debe definirse retrospectivamente | No level should be defined retrospectively |
+| 3.12 | 1. Delimita el universo candidato | 1. Delimit the candidate universe |
+
+Caption and alt columns above constitute production wording; translate no identifiers or equations. For 3.4 preserve original Mermaid source topology and explicitly distinguish external changes and optional realisation. For 3.10 use solid accessible transition arrows, not execution arrows. For 3.12 show conditions only, no classifications. Final rendered visual and editorial acceptance remain pending.
