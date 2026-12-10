@@ -880,6 +880,30 @@ Los cinco maestros existentes permanecen en 06_WEB junto al archivo histórico f
 | Development Decision Register | Decisiones, justificación, aprobación, alcance y documentos afectados |
 | Codex Initial Prompt | Incorporación inicial de solo lectura |
 
+### 15.1 Organización física y ciclo de vida documental
+
+La raíz de `06_WEB/development/` se reserva a los doce documentos maestros vigentes. Los recursos auxiliares se organizan en subdirectorios: `figures/` para ilustraciones, `work-packages/` para expedientes operativos y `archive/` para documentación histórica. Los expedientes de cada bloque se agrupan en `work-packages/PT0/`, `work-packages/SP1/`, `work-packages/SP2/`, `work-packages/SP3/` y `work-packages/SP4/`. Cada directorio conserva fichas autorizadas, contratos específicos, dictámenes y registros de ejecución, sin duplicar la autoridad de los maestros.
+
+```mermaid
+flowchart TD
+ M["Documentos maestros vigentes<br/>development/ · raíz"] --> P["Expedientes operativos activos<br/>development/work-packages/"]
+ P --> PT0[PT0]
+ P --> SP1[SP1]
+ P --> SP2[SP2]
+ P --> SP3[SP3]
+ P --> SP4[SP4]
+ PT0 --> C["Cierre formal del bloque<br/>Integridad y referencias verificadas"]
+ SP1 --> C
+ SP2 --> C
+ SP3 --> C
+ SP4 --> C
+ C --> A["Expedientes cerrados<br/>development/archive/ por bloque"]
+```
+
+Al cierre formal de cada bloque, trasladar su carpeta de expedientes a `development/archive/<bloque>/`, previa comprobación de integridad, inventario de referencias y actualización de enlaces vigentes. Preservar el contenido de los expedientes, las autorizaciones y referencias históricas fijadas a commits; verificar las rutas y contenidos tras el commit. Los maestros permanecen vigentes y reflejan el estado consolidado.
+
+**Transición PT0 (2026-12-10):** crear ahora las cinco carpetas con README de propósito. Mantener los expedientes PT0 existentes en sus rutas actuales mientras B.2.7 esté activo. Tras su cierre, preparar la reorganización física con inventario de dependencias y verificación; no trasladar archivos en esta actuación. No modificar contratos activos, autorizaciones ni código.
+
 Las instrucciones de Codex se organizan en tres niveles:
 
 | Nivel | Persistencia | Función |
