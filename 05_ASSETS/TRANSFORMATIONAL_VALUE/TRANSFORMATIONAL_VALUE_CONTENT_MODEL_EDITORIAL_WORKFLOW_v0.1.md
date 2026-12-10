@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.21  
+**Version:** 0.22  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -871,7 +871,25 @@ For managed Cloud checkouts, verify authorized source branch provenance, exact r
 
 Rendering environment preparation requires explicit authorization, isolated pinned dependencies, official font provenance and effective font resolution, and a preliminary render gate. Preserve the verified execution base when subsequent commits only record authorization; record the authorization revision separately. See TV-ILLUSTRATION-VALIDATION-001.
 
+### 24.8 Cloud evidence exchange and custody for editorial reviews
+
+Use the approved three-repository arrangement in TGCV Web Development Master Plan §11.3 (DEC-CLOUD-EXCHANGE-002): TGCV is canonical; private TGCV-Exchange is a temporary bidirectional handoff channel; TGCV-Evidence stores only selected, expressly authorized permanent records. An Exchange transfer is bounded to an approved operation and unique path, requires source identity, size, SHA-256, delivery commit and independent exact-commit readback, and must not run transmitted code. Verify the prior Director administrative confirmation when the Actions settings API is inaccessible, and stop on contradictory evidence. Treat binary handoff as independently verified only after byte/hash validation; textual T04 accreditation alone does not prove a ZIP transfer.
+
+```mermaid
+flowchart TD
+ A[Codex Cloud: candidate and ZIP] --> B[TGCV-Exchange: private temporary handoff]
+ B --> C[ChatGPT: exact commit and SHA-256 verification]
+ C --> D{Independent editorial review}
+ D -->|Canonical approved results| E[TGCV: editorial source of truth]
+ D -->|Selected permanent evidence with approval| F[TGCV-Evidence]
+ D -->|Review still open| G[Keep temporary package and track pending decisions]
+```
+
+Chapter 6 transfer TV-ILLUSTRATION-TRANSFER-001 independently passed on 2026-12-10 (Exchange commit `c2cb1bf28e601a16ef4cf713cf4c71aedc143b52`, ZIP 525127 bytes, SHA-256 `b63f0ffc5cf23b72ca7c57d2befc40254f70a0b39daf9dd993bdab6dc50851ce`). See [independent review](metadata/reviews/illustration-validation/TRANSFER_001_INDEPENDENT_REVIEW.md). The focused visual pass does not authorize validator integration, full-chapter validation, Actions activation, cleanup or final custody. Preserve original evidence until these gates close.
+
 ## 25. Version history
+
+- **v0.22 — 2026-12-10:** Integrates approved Cloud Exchange/custody model and Chapter 6 binary-transfer independent accreditation, with Mermaid flow and remaining gates.
 
 - **v0.21 — 2026-12-10:** Records rendering environment authorization and gates; Cloud source preparation reported successful.
 
