@@ -1,7 +1,7 @@
 # TV-CH-02 — Retrospective illustration design / Diseño retrospectivo de ilustraciones
 
 Version: 0.4
-Status: CANDIDATE INDEPENDENTLY REVIEWED — INSERTION ORDER ADJUSTMENT PENDING
+Status: CANDIDATE INDEPENDENTLY REVIEWED — FIGURE 2.7 ANCHOR CORRECTION APPROVED; EDITORIAL INTEGRATION PENDING
 Date: 2026-12-10
 Baseline: 312b601601305242ff3be7da586dc0a63f756dbb
 
@@ -74,4 +74,10 @@ Owner explicitly approved detailed design of all eleven pairs, including anchors
 ## Independent candidate review — 2026-12-10
 Candidate transfer in TGCV-Exchange commit `04c1c42dc13eb3e0dde7e5629d48c455d384d286` has been independently retrieved, decompressed, integrity-tested and all 11 paired PNGs visually inspected. All 70 internal hashes and 55 manifest source/render hash assertions passed; visual assessment favourable. See [independent review](illustration-validation/TV-ILLUSTRATION-CH02-PRODUCTION-001_INDEPENDENT_REVIEW.md).
 
-**One insertion discrepancy to resolve before integration:** figure 2.7 TV-DIA-063 is anchored after manuscript line 497, but figure 2.8 TV-DIA-064 is anchored after line 489. Literal insertion would put 2.8 before 2.7. Proposed minimal correction, requiring owner approval: move 2.7 to after line 473 (end of “Niveles: componente, subsistema y sistema” / “Levels: component, subsystem and system”) in both languages; keep 2.8 after line 489. Captions, SVG IDs, meaning and all other anchors remain unchanged. No integration or chapter acceptance yet.
+**One insertion discrepancy to resolve before integration:** figure 2.7 TV-DIA-063 is anchored after manuscript line 497, but figure 2.8 TV-DIA-064 is anchored after line 489. Literal insertion would put 2.8 before 2.7. Proposed minimal correction, approved by owner on 2026-12-10: move 2.7 to after line 473 (end of “Niveles: componente, subsistema y sistema” / “Levels: component, subsystem and system”) in both languages; keep 2.8 after line 489. Captions, SVG IDs, meaning and all other anchors remain unchanged. No integration or chapter acceptance yet.
+
+## Explicit owner authorization — 2026-12-10 · figure 2.7 insertion
+
+Owner answered **“Sí”** to the bounded correction proposed after independent reception. **APPROVED**: relocate TV-DIA-063 (figure 2.7) to immediately after manuscript v0.3 line **473** at the end of “Niveles: componente, subsistema y sistema” / “Levels: component, subsystem and system”, in both ES and EN. Keep TV-DIA-064 (figure 2.8) at its originally checked insertion point after line **489**. This produces the intended ascending sequence 2.7 then 2.8. The previous TV-DIA-063 placement after line 497 is superseded; do not use it for integration.
+
+This owner authorization allows **controlled editorial integration** of the accepted visual candidate with this corrected anchor, subject to normal manuscript, asset and reference validation. It does **not** itself attest that integration was executed or grant final chapter acceptance or publication. Preserve all figure IDs, SVG/PNG contents, approved captions, alt text and other anchors. Do not modify `main`, trigger workflows or publish.

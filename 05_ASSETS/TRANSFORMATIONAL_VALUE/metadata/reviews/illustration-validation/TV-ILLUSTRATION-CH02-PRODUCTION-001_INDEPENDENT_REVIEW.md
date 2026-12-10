@@ -1,7 +1,7 @@
 # TV-ILLUSTRATION-CH02-PRODUCTION-001 — Independent editorial reception
 
 Date: 2026-12-10
-Status: VISUAL AND INTEGRITY REVIEW FAVOURABLE — ONE INSERTION ORDER CORRECTION PENDING OWNER APPROVAL
+Status: VISUAL AND INTEGRITY REVIEW FAVOURABLE — FIGURE 2.7 CORRECTION APPROVED, INTEGRATION PENDING
 Editorial repository: jcarmonabastida-pixel/TGCV
 Editorial branch and unchanged baseline: strategy/transformational-value-learning @ `35097b382eb08e5fbf03fa9004f61656ad71ebaa`
 Producer repository: jcarmonabastida-pixel/TGCV-Exchange
@@ -41,8 +41,12 @@ Read both complete CH02 v0.3 manuscripts at the canonical baseline and independe
 - TV-DIA-064, figure 2.8, time scales: proposed placement after line **489** in ES and EN.
 - Consequently a literal integration would render figure 2.8 before figure 2.7.
 
-**Recommended minimal adjustment**: for TV-DIA-063 move the insertion point to immediately after line **473**, the final paragraph of “Niveles: componente, subsistema y sistema” / “Levels: component, subsystem and system”; retain TV-DIA-064 after line 489. This preserves ascending numbering and improves the placement of the levels illustration alongside its first substantial explanation. Neither SVG nor caption, alt text, identifier or manuscript prose needs alteration. Treat as a bounded change to the already approved anchor, requiring explicit owner approval before integration. No other changes proposed.
+**Recommended minimal adjustment**: for TV-DIA-063 move the insertion point to immediately after line **473**, the final paragraph of “Niveles: componente, subsistema y sistema” / “Levels: component, subsystem and system”; retain TV-DIA-064 after line 489. This preserves ascending numbering and improves the placement of the levels illustration alongside its first substantial explanation. Neither SVG nor caption, alt text, identifier or manuscript prose needs alteration. Treat as a bounded change to the already approved anchor, explicitly approved by owner on 2026-12-10 before integration. No other changes proposed.
 
 ## Decision and limits
 
 Candidate technically intact and **visually suitable for controlled editorial integration once the insertion-order correction is approved**. This does not constitute final chapter approval or publication. SVG XML validity, font rendering reproduction, PNG pixel-by-pixel recomposition and browser accessibility remain producer-accredited/not independently repeated in this review. No sources, diagrams, chapter manuscripts, content registry, main, workflows or publication were altered. Independent report and addendum only.
+
+## Owner approval of the bounded correction — 2026-12-10
+
+**APPROVED** by explicit “Sí” in the review conversation: place figure 2.7 / TV-DIA-063 **immediately after v0.3 line 473** in **both ES and EN**, at the end of the component/subsystem/system levels subsection. Retain figure 2.8 / TV-DIA-064 **after line 489** in both manuscripts. The obsolete 2.7 anchor after line 497 is withdrawn. No renumbering or SVG re-render is required. All other figure placements, figure texts, captions, alt text, identifiers and visual semantics remain as reviewed. Controlled editorial integration is now authorized, but **not yet performed or accepted**; completion requires cross-language insertion/order and asset/registry checks. No publication or changes to `main` authorized.
