@@ -1,10 +1,10 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.9
+**Version:** 0.10
 **Date:** 2026-12-10
 **Status:** ACTIVE — owner-mandated collection; destination mapping provisional
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.35, commit 3a7cf98abe9c196b342a251580d9593a600fd52c
-**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.5.
+**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.7.
 
 Owner instruction: collect and persist every concept, principle, method or other content deferred from Chapter 6 to Part II. Maintain this register as Chapter 6 preparation, drafting and review progress. No deferred item may disappear without a documented disposition. Preserve bilingual development and distinguish explicit deferrals from candidate operational elaborations inferred from source coverage. Proposed chapter destinations do not amend the approved architecture or establish a validated VALUE method.
 
@@ -92,3 +92,7 @@ Reviewed paired v0.24 manuscripts at `351eb3e59b34f97a8f7b1cc40fc4dd88392cca54`,
 | TR06-17 | 13.9 | Retained; open |
 
 Chapter 18 retains cross-phase synthesis of causal evaluation, temporal and distributional effects, rather than duplicating operational procedures. Advanced economic and welfare formalism remains a supplementary candidate subject to source verification and scope approval. No method validation, publication or architecture amendment implied.
+
+## Part I closure handoff — 2026-12-10
+
+Owner accepted the proposal to close the Part I preservation and traceability control while retaining all 17 units as open entry obligations for Part II design. Reviewed v0.9 inventory and all primary anchors against Detailed TOC v1.4 and Master Architecture v2.7 at c748d2c850321daa40547bfca5f5c7ceb917bee9. All 17 primary sections exist; inventory, source references, explicit/candidate distinctions, refinements and secondary links retained. No destination is newly approved. Before Part II design, reconcile with authoritative VALUE sources, approve destinations or justified supplementary treatment, and preserve Chapter 18 coordination. This closes only the Part I handoff control, not the individual obligations, method validation, integrated Part I approval or publication. No TOC amendment.
