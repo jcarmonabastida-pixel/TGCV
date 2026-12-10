@@ -318,3 +318,7 @@ Run GitHub completed/failure: J01 success, J02 fail credential-environment (114m
 
 ### Autorización expresa E01-R2 y E02-R2 — 2026-12-10
 Dirección aprueba ambas excepciones exclusivamente para el árbol `1028bf252dd89456dfa97ed5a155826dc8078ebb`, base técnica `3f8ccb18defb0b73f57328f42f8c64e54cc290ff`. E01-R2 conserva B12 ERROR histórico condicionado a workflow idéntico a H01. E02-R2 acepta visibilidad administrativa residual exclusivamente para un push fast-forward vigilado, sin automatismo concreto incompatible. Autorizada continuación RECOVERY-01 bajo límites existentes: reconstrucción exacta desde custodia, comprobaciones previas, publicación condicionada y segundo y último despacho correction de máximo 30 minutos, vigilancia, custodia durable y dictamen causal. Sin tercer despacho, nuevos ciclos fuera del presupuesto, cambios main, B.3.2, F1 ni relajación de seguridad. Estado AUTORIZADO, pendiente ejecución.
+
+### RECOVERY-01 — PASS del segundo y último despacho (2026-12-10)
+
+Publicado y releído `fc7e9a939fb3757e4ddf440aa79142f79e9cfd84`, árbol autorizado `1028bf252dd89456dfa97ed5a155826dc8078ebb`. Run `48603795806`, J01–J04 success, confinamiento efectivo de J02, integración acotada y revalidación real de los tres motores. Custodia completa verificada. B12 sigue ERROR histórico y B.3 queda en revisión humana. Ver [resultado integrado](work-packages/PT0/PT0-TRANS-04B-B.3.1-R02-RECOVERY-01.md).
