@@ -192,6 +192,17 @@ content:
       - TV-TERM-025
       - TV-TERM-026
       - TV-TERM-027
+    assets:
+      - TV-DIA-003
+      - TV-DIA-004
+      - TV-DIA-005
+      - TV-DIA-006
+      - TV-DIA-007
+      - TV-DIA-008
+      - TV-DIA-009
+      - TV-DIA-010
+      - TV-DIA-011
+      - TV-DIA-012
     references:
       - TV-REF-007
       - TV-REF-016
@@ -241,6 +252,40 @@ content:
       - TV-TERM-041
       - TV-TERM-042
       - TV-TERM-043
+    assets:
+      - TV-DIA-013
+      - TV-DIA-014
+      - TV-DIA-015
+      - TV-DIA-016
+      - TV-DIA-017
+      - TV-DIA-018
+      - TV-DIA-019
+      - TV-DIA-020
+      - TV-DIA-021
+      - TV-DIA-022
+      - TV-DIA-023
+      - TV-DIA-024
+      - TV-DIA-025
+      - TV-DIA-026
+      - TV-DIA-027
+      - TV-DIA-028
+      - TV-DIA-029
+      - TV-DIA-030
+      - TV-DIA-031
+      - TV-DIA-032
+      - TV-DIA-033
+      - TV-DIA-034
+      - TV-DIA-035
+      - TV-DIA-036
+      - TV-DIA-037
+      - TV-DIA-038
+      - TV-DIA-039
+      - TV-DIA-040
+      - TV-DIA-041
+      - TV-DIA-042
+      - TV-DIA-043
+      - TV-DIA-044
+      - TV-DIA-045
     references:
       - TV-REF-021
       - TV-REF-022
