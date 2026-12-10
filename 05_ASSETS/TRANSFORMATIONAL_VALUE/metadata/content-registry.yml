@@ -125,8 +125,8 @@ content:
       es: book/es/part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md
       en: book/en/part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     source_readiness: bounded_drafting_ready
     prerequisites:
       - TV-CH-04
@@ -154,6 +154,9 @@ content:
 
     # 2026-12-10: Control 3 favourable; paired v1.2 candidate, answer guidance presentation and calculation transparency refined; controls 4–7 pending.
     # 2026-12-10: Controls 4–6 favourable within recorded scopes; control 7 integrated verification favourable. ES/EN v1.2 remain draft awaiting renewed owner approval; see holistic review and illustration acceptance record.
+
+
+    # 2026-12-10: Owner explicitly approved ES/EN v1.2, ten figure pairs and seven controls; block 3A closed. Publication not authorised.
 
   - content_id: TV-CH-06
     content_type: chapter

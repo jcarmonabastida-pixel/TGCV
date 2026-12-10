@@ -1,6 +1,6 @@
 # TV-CH-05 — Retrospective holistic editorial review
 
-Date: 2026-12-10. Part I closure step 3A. Status: FINAL VERIFICATION COMPLETE — OWNER APPROVAL PENDING.
+Date: 2026-12-10. Part I closure step 3A. Status: CLOSED — OWNER APPROVED.
 
 ## Baseline and prior evidence
 
@@ -66,3 +66,7 @@ Reviewed paired v1.1 at `6d98abe86a661776a9ca70d59717fcd2b0f0afca`, including tr
 ## Control 7 — Final integrated verification: favourable; owner decision pending
 
 2026-12-10. Exact reviewed baseline `283ab8088a0183ccc76dcee5935e1146a82f4ae4`. Both v1.2 draft manuscripts unchanged since control 3 commit d56df4f68aa782d4f05c608055be76a545f7a397: ES blob 6a09d381e3ad6fbcf183330d35fcafe3edb06f24; EN blob db4a903ad85d89f6ff4eef1c222e7c60f9d54dc3. Each has nine sections and ten figure references. Compared intervening changes: nine paths, exclusively four accepted SVGs and five review/registry/task records. Reviewed canonical illustration acceptance, source map v0.15, registry, master architecture v2.7 and workflow v0.27 §11.7. Controls 1–6 favourable within recorded scopes. Registry draft statuses agree with manuscripts; current review progress reconciled. No manuscript changes or publication. Prior scientific evidence reused, not a fresh Core/evidence audit; browser accessibility and narrow viewport enlargement remain WEB acceptance obligations. Recommend renewed editorial approval of paired v1.2 and ten illustration pairs, followed by metadata-only approval promotion and remote verification. Block 3A remains open until explicit owner approval; block 3B not started.
+
+## Owner approval and closure — 2026-12-10
+
+Owner explicitly answered “Sí” to approval of paired v1.2 manuscripts, ten illustration pairs, seven controls and closure of Part I block 3A. Approved candidate reference `4275d0ce9b4edf7120ac3cc4c1029526e36e4b6c`. Promote only manuscript status to approved, preserving v1.2 and all body text. All seven controls closed. Original v1.0 approval retained historically. Block 3B is next; no publication authorised. Browser accessibility and narrow viewport enlargement remain WEB acceptance obligations.

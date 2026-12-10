@@ -3,7 +3,7 @@
 **Record ID:** TV-CH-05-SOURCE-MAP-001
 **Version:** 0.15
 **Date:** 2026-12-10
-**Status:** SOURCE MAP RECONCILED — OWNER APPROVAL PENDING
+**Status:** SOURCE MAP RECONCILED — OWNER APPROVED
 **Branch:** strategy/transformational-value-learning
 
 ## Governing sources
@@ -45,3 +45,6 @@ All nine sections, seven objectives, nine conceptual figures and integrative exe
 ## Control 4 — Scientific and bibliographic traceability: focused documentary review
 
 2026-12-10; paired v1.2 baseline `d56df4f68aa782d4f05c608055be76a545f7a397`. Reopened source map v0.14, source/asset verification v1.0, paired manuscripts and both consolidated bibliographies. Compared ordered Markdown link destinations and all blockquote definition lines with approved v1.0 at c57b28edc48c0e3b08b713eaf6198cebf60171ce: identical in both languages. All five bibliography anchors per language explicitly present. Prior original-source provenance and focused Core/evidence/reachability review reused within their documented scope, not independently repeated. HOL-001/008 exercise guidance and arithmetic trace to verification §6; HOL-002 to map 5.1; HOL-003 to 5.2; HOL-004 to 5.3; HOL-005 to 5.4; HOL-006 to 5.6 and existing Fig. 5.7 caption (equal cardinality, changed membership, no causal proof); HOL-007 to 5.8 and prior exercise solution. No new empirical finding, predictive guarantee or universal causal claim introduced by these additions. Existing figure 5.1 caption retains stipulated deterministic rules and three-transition horizon. Five disciplinary sources retained; no additional bibliography needed for the bounded enrichments. No manuscript changes. Focused documentary check favourable; direct current Core and evidence matrix retrieval, fresh external source retrieval and exhaustive scientific audit not performed in this control. Historical source map closure describes v1.0; v1.2 remains draft pending renewed approval. Control 5 pending.
+
+
+2026-12-10: Renewed owner approval of paired chapter v1.2 and block 3A closure; source map scope and limitations unchanged.

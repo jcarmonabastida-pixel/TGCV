@@ -4,7 +4,7 @@ language_pair_id: TV-CH-05
 title: "From Accessible Possibilities to Trajectories"
 language: en
 content_type: chapter
-status: draft
+status: approved
 version: 1.2
 created: 2026-12-08
 updated: 2026-12-10
