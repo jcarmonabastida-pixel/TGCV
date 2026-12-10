@@ -213,8 +213,6 @@ This introduces an important distinction: **the number of transformations does n
 
 Comparisons of cardinality are meaningful only when the system boundaries, candidate universes, transformation identities and levels of granularity are sufficiently compatible. Otherwise, an apparent difference in the number of accessible transformations may reflect differences in how the spaces were delimited or represented rather than a change in the system itself. Even when cardinalities are comparable, a larger space does not necessarily indicate greater capability or improvement.
 
-### Composition and change indicators
-
 Where transformations can be identified consistently across time, it is useful to distinguish:
 
 - added transformations;
@@ -245,7 +243,9 @@ These decisions must be explicit and defensible. It will not always be possible 
 
 The accessible transformation space is a representation derived from system state and relevant conditions. It is not an additional force acting on the system, nor an independent ontological component. Its value lies in making analytically visible which changes are available under a particular configuration.
 
-Nor should it be confused with a general measure of capability. A system may have many accessible transformations in one domain and be severely constrained in another. Quantity, diversity, importance and distribution are different questions. Interpreting them requires understanding what each transformation means and the context in which it can be realised.
+Nor should it be confused with a general measure of capability. A system may have many accessible transformations in one domain and be severely constrained in another. Quantity, diversity, importance and distribution are different questions. Interpreting them requires understanding what each transformation means and the context in which it can be realised. Even comparing counts requires caution: they depend on the candidate universe and the identification and grouping of transformations. Greater cardinality under one representation does not necessarily imply greater system capability.
+
+### Composition and change indicators
 
 First consider a fictional example with comparable identities: A, B, C and D are initially accessible; subsequently C, D, E and F are accessible. Two identities are added, two removed and two persist. The total number remains unchanged, but the available options change. The following indicators formalise this comparison.
 
@@ -263,7 +263,7 @@ D_t &= A_{t+1}-A_t = G_t-Q_t
 \end{aligned}
 \]
 
-Here, \(A_t\) and \(A_{t+1}\) are the initial and successor cardinalities; \(G_t\) counts added identities; \(Q_t\), removed identities; \(P_t\), persistent identities; \(R_t\), the combined volume of added and removed identities; and \(D_t\), the net change in cardinality. These quantities describe different aspects of change: net change alone does not reveal how many identities have been replaced, while the combined volume of added and removed identities does not indicate whether the space has increased or decreased overall.
+Here, \(A_t\) and \(A_{t+1}\) are the initial and successor cardinalities; \(G_t\) counts added identities; \(Q_t\), removed identities; \(P_t\), persistent identities; \(R_t\), the combined volume of added and removed identities; and \(D_t\), the net change in cardinality. These operations presuppose compatible identification criteria across both moments. Changes in granularity, transformation definition or identification procedure may reflect changes in representation rather than in the system itself. These quantities describe different aspects of change: net change alone does not reveal how many identities have been replaced, while the combined volume of added and removed identities does not indicate whether the space has increased or decreased overall.
 
 These quantities are related by the following identities:
 
@@ -277,6 +277,8 @@ A_t=P_t+Q_t
 They show that the successor cardinality consists of persistent and added transformations, while the initial cardinality consists of persistent and removed transformations. \(R_t\) is not a normalised turnover rate: it expresses the absolute total of added and removed identities. It should therefore not be compared directly across spaces of very different sizes as though it were a relative measure.
 
 There is no need to reduce all dynamics to a single indicator. A system may retain the same number of transformations while undergoing substantial substitution. Another may expand its space by adding options that barely alter the trajectories it can actually follow. The choice of descriptors should respond to the analytical question, data quality and domain semantics. None of these descriptors is, by itself, a score of quality, capability or value.
+
+### One-step potential reach
 
 Some analyses also examine **potential one-step reach**: the set of structurally possible successor states from a given state, under a specified representation and set of transition rules. Its composition and cardinality depend on how states and transitions are defined in the model. This construct is not equivalent to observed execution or effective runtime reachability. Available evidence shows that changes in the accessible space and changes in potential one-step reach can be distinguished; they should therefore not be treated as the same quantity.
 
