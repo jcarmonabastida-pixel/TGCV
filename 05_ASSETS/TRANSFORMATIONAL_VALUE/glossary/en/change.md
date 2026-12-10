@@ -5,9 +5,9 @@ title: "change"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Canonical definition of change."
@@ -19,6 +19,8 @@ license: null
 ---
 
 # change
+
+A difference between two comparable moments or situations in a property, condition, relationship or configuration of the system, one of its elements or its environment.
 
 Distinguish it from a system transformation: it may affect an element or the environment and does not imply a system action or identify its cause.
 
