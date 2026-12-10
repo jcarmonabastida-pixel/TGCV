@@ -4,7 +4,7 @@ language_pair_id: TV-TERM-004
 title: "Entorno"
 language: es
 content_type: glossary_entry
-status: draft
+status: approved
 version: 0.1
 created: 2026-11-28
 updated: 2026-11-28
