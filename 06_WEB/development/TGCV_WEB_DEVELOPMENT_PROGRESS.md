@@ -226,3 +226,7 @@ Dirección autoriza exclusivamente preflight técnico y preparación aislada con
 
 ### B.3-P02 resultado / B.3-P03 propuesta (2026-12-10)
 P02 reportado APTO condicionado: árbol activado cd8eaf80d3750c4db15606e137cb0ac80fccd2e1, delta único workflow, SHA256 133360f2a814cbc9589449e9fe54d43a1b0ce762424084d3cf4c4b2c3a729742, input único SHA:case, 13/13 casos locales reportados; diff no recibido independientemente. Resultado en ficha P02 commit fc7433e22559b56a2410cd62f526c6b9f6515270. [P03 propuesta](work-packages/PT0/PT0-TRANS-04B-B.3-P03.md) commit a22d50c7730dc3ef91d600059f7fe994d72dd9e7: reconstrucción, verificación material, control de disparadores y publicación de un commit técnico previa autorización expresa; sin main ni despacho Actions. B.2 abierto; P03 ejecución no autorizada.
+
+
+### B.3-P03 — autorización expresa (2026-12-10)
+Dirección autoriza ejecución de [P03](work-packages/PT0/PT0-TRANS-04B-B.3-P03.md), commit 41a2f45c8523185f547e4bb3363ebba73b28b040, Codex Cloud 30 minutos, un ciclo, reconstrucción y verificación exactas, único commit y push fast-forward a web/pt0-feedback-poc, activación manual sin despacho, STOP ante discrepancia o riesgo de ejecución automática, persistencia documental de resultados. Sin main, despacho Actions, F1 ni nueva transferencia Exchange. Ejecución pendiente; B.2 abierto.
