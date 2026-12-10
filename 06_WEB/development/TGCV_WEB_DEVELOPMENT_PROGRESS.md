@@ -284,3 +284,6 @@ Dirección autoriza diagnóstico focalizado de regresiones y webhooks, 30 minuto
 
 ### P01-R01 — dictamen condicionado (2026-12-10)
 Ficha dc6ab52c3998d1eb6c1dd2ba5326c68ccc655a7b. Comparativa Cloud sin nuevas regresiones observadas: B12 ERROR 50/51, Linux 11/11, diagnósticos 20/23. Plataforma falla en worktree enlazado por .git/HEAD, pasa en checkout independiente; fuente comprobada independientemente, pruebas no reejecutadas. Auditoría Cloud 0/13 push aplicables, cobertura externa parcial HTTP403/404. Pendiente aceptación expresa de excepción B12 limitada al workflow y árbol R02 y riesgo externo residual con vigilancia. Sin publicación ni Actions; hosted NOT RUN.
+
+### P01-R02 autorizado (2026-12-10)
+Dirección aprueba E01 B12 ERROR limitado al workflow Linux y árbol exacto R02, E02 riesgo administrativo residual limitado a único push con vigilancia inmediata/+5/+15/+30 min. Autoriza publicación condicionada según ficha 0bd4cde245676b420eeaa229773abfd3b8e4eb2f. Sin main ni despacho manual Actions; hosted NOT RUN. Pendiente ejecución Cloud.
