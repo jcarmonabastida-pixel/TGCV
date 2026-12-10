@@ -211,6 +211,8 @@ content:
     # 2026-12-10 V01–V10 independent review: TGCV-Exchange commit bcbfa00410cd56541bd4117e21fd409fdc895713, 547392-byte ZIP, SHA-256 e1ce29af361c33ecc78356cd4d4c00fb1be0f639554b56872c7a28735d99cb9a. Archive CRC 22/22, declared SHA-256 21/21, no push Actions runs. Local regression log 18/18 PASS but not independently re-executed; preliminary tag/attribute vocabulary of 66 original SVGs compatible. Two outstanding adoption gates: O1 partial-range figure numbering restarts at 1; O2 Debian 13 librsvg binary and dynamic dependencies untested on hosted Ubuntu 24.04. Canonical report metadata/reviews/illustration-validation/V01_V10_INDEPENDENT_REVIEW.md. Candidate not integrated, 66 renderings/33 paired inspections and control 5 remain open.
     # 2026-12-10: owner authorized O1–O2 corrective iteration and isolated Ubuntu 24.04 compatibility test, with new Exchange delivery. No integration, Actions activation, main changes or full chapter execution authorized.
 
+    # 2026-12-10: owner authorized C01–C09 consolidated reusable rendering candidate; diagram and scope in illustration-validation/PROCEDURE.md and CODEX_TASK_CH06.md. Exchange operation TV-ILLUSTRATION-CONSOLIDATION-001; integration, full rendering and control 5 pending.
+
   - content_id: TV-P1-SYN
     content_type: synthesis
     title:
