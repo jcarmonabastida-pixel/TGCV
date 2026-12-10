@@ -113,6 +113,12 @@ Las entradas parametrizadas delimitan capítulo, rango e identidad Git. Los cont
 
 Dirección aprueba expresamente arquitectura y preparación/validación del candidato V01–V10 y entrega temporal. Mantener checkout editorial base acreditado 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5; recuperar documentación vigente en solo lectura y comprobar que las entradas técnicas no han divergido. Conservar originales, preparar diff candidato sin commit/push en TGCV; únicamente se autoriza commit/push del paquete de entrega en Exchange. No modificar SVG editoriales, Core, main de TGCV, ni activar workflows, ejecutar validación completa de 66 SVG, integrar candidato, custodiar permanentemente o cerrar control 5. Si un control falla, informar BLOCKED. Entregar evidencia y revisión independiente antes de nueva autorización.
 
+## V01–V10 · Recepción y revisión independiente (2026-12-10)
+
+Paquete entregado por Codex en TGCV-Exchange, commit exacto [`bcbfa00410cd56541bd4117e21fd409fdc895713`](https://github.com/jcarmonabastida-pixel/TGCV-Exchange/commit/bcbfa00410cd56541bd4117e21fd409fdc895713): ZIP **547392 bytes**, SHA-256 `e1ce29af361c33ecc78356cd4d4c00fb1be0f639554b56872c7a28735d99cb9a`. Recepción independiente: tamaño/hash ZIP PASS; 22 entradas CRC PASS; 21 sumas SHA-256 declaradas PASS; 0 runs por push. Log de 18 pruebas locales PASS, no reejecutadas independientemente. Revisión estática de candidato y comparación preliminar del vocabulario SVG de 66 originales sin etiquetas ni atributos no permitidos, pero sin renderizado general.
+
+**Dictamen:** entrega e integridad PASS; candidato favorable en revisión estática, **pendiente de corregir O1 y acreditar O2 antes de la adopción global**. O1: `generate` reinicia numeración de figuras desde 1 al validar subconjuntos, alterando identidad editorial. O2: ejecutable librsvg Debian 13 y dependencias dinámicas locales no han demostrado compatibilidad real en el runner Ubuntu 24.04 de la plantilla. Estado: NO integrado, 66 SVG y 33 parejas no ejecutados en esta validación, control 5 abierto. Informe canónico [`V01_V10_INDEPENDENT_REVIEW.md`](V01_V10_INDEPENDENT_REVIEW.md). Cualquier prueba hospedada o integración requiere autorización separada; no `main`, no workflow activado.
+
 ## Validación técnica
 
 Ejecutar desde la raíz del repositorio:
