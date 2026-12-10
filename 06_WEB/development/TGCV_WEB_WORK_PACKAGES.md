@@ -269,6 +269,8 @@ Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archi
 
 Incluir procedimiento ejecutable, referencia Git exacta, modalidad, permisos, allowlist, límites de tiempo, iteraciones y presupuesto, evidencia y destino de custodia. Registrar autorización, estado y resultado en Development Progress; persistir avances y verificar relectura remota. No crear una plantilla incompatible.
 
+DEC-CLOUD-EXCHANGE-001: TGCV-Evidence es el canal privado ordinario bidireccional de intercambio Codex Cloud–ChatGPT y custodia permanente. La ficha autorizada delimita archivos, dirección, destino y límites; verificar privacidad, acceso mínimo y Actions deshabilitado (confirmación administrativa si API indisponible). Usar rutas únicas, registrar procedencia, tamaño, SHA-256, manifiesto cuando proceda y commit; recuperar por commit y verificar integridad antes de consumir. Sin secretos, sobrescritura, publicación, ejecución no autorizada ni ampliación de permisos. TGCV conserva autoridad. Detener ante falta de confirmación o integridad. Incluir explícitamente el alcance de intercambio en la ficha cuando sea necesario; no implica autorización de ejecución técnica.
+
 ## Referencias de paquetes preparatorios
 
 Los procedimientos detallados PT0.1–PT0.7, PT0.5.6 y las regresiones de transición se conservan íntegros en la [instantánea histórica de Work Packages](archive/2026-12-09/development/TGCV_WEB_WORK_PACKAGES.md). Recuperar únicamente procedimientos compatibles con el modelo vigente y con autorización propia. Consultar Technical Baseline para comandos y capacidades acreditadas, Development Progress para cierres y Evidence Artifact Register para custodia. No convertir instrucciones históricas en encargos activos.
