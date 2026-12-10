@@ -1,0 +1,9 @@
+# TV-ILLUSTRATION-CH05-EDITORIAL-001 — Codex Cloud task
+
+Repository jcarmonabastida-pixel/TGCV; branch strategy/transformational-value-learning; source baseline 945afdbc83a7f10fa13fb06eef61faec6e0e5589. Scope: TV-DIA-003–012, 20 SVG, 10 ES/EN pairs. Apply PROCEDURE.md at this baseline. Reuse prior evidence in ../TV_CH_05_SOURCE_AND_ASSET_VERIFICATION_v0.1.md §§7–8, run 48196953333. Do not repeat infrastructure accreditation unless environment changes.
+
+1. Verify clean checkout and exact original inventory/blob identities; compare validated baseline dcdeca0f37dff90778cb06c9de6f9e1b748e5f79. Read paired v1.2 manuscripts and procedure.
+2. Reuse accredited librsvg renderer and official IBM Plex Sans 400/500/600; verify versions and effective fonts. No CairoSVG final evidence. If unavailable, report precise blocker; do not broaden permissions.
+3. Render 20 individual PNG at 1440 px width and 10 bilingual comparison sheets on white, in fresh output. Check XML, counts, dimensions, errors, typography, clipping, overlap, contrast, connectors, conceptual and mathematical accuracy, language parity, captions, alt and placement. Inspect each image effectively; technical PASS is not visual acceptance.
+4. If defects found, prepare scoped candidate corrections and rerender affected figures. Preserve IDs and paths; report before/after and rationale. Do not commit corrections to canonical branch before editorial acceptance.
+5. Return report by figure, original and candidate manifest with hashes, individual PNGs, sheets, diff if applicable, renderer/font evidence and reusable script reference. Use private TGCV-Exchange only if needed for transfer; no TinyFish, no main modifications, no GitHub Actions activation, no deployment. Report any missing checks explicitly. Editorial acceptance and verified integration remain separate.
