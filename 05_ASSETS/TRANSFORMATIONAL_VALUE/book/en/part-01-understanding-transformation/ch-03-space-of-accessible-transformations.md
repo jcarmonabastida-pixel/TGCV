@@ -5,7 +5,7 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: draft
-version: 1.9
+version: 1.10
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -299,6 +299,16 @@ D_t &= A_{t+1}-A_t = G_t-Q_t
 \end{aligned}
 \]
 
+| Indicator | Meaning | Example |
+|---|---|---:|
+| Aₜ | Initial cardinality | 4 |
+| Aₜ₊₁ | Subsequent cardinality | 4 |
+| Pₜ | Persistent identities | 2 |
+| Gₜ | Added identities | 2 |
+| Qₜ | Removed identities | 2 |
+| Rₜ | Volume of identity change | 4 |
+| Dₜ | Net change | 0 |
+
 Here, \(A_t\) and \(A_{t+1}\) are the initial and successor cardinalities; \(G_t\) counts added identities; \(Q_t\), removed identities; \(P_t\), persistent identities; \(R_t\), the combined volume of added and removed identities; and \(D_t\), the net change in cardinality. These operations presuppose compatible identification criteria across both moments. Changes in granularity, transformation definition or identification procedure may reflect changes in representation rather than in the system itself. These quantities describe different aspects of change: net change alone does not reveal how many identities have been replaced, while the combined volume of added and removed identities does not indicate whether the space has increased or decreased overall.
 
 These quantities are related by the following identities:
@@ -341,6 +351,16 @@ The available evidence comes from distinct studies and analyses. It is not one c
 **A synthetic illustration of non-equivalence.** In a controlled synthetic environment, an intervention changed the accessible space while the specified realised trajectory remained unchanged and the value outcome defined for that exercise did not change. Its purpose is to show that these levels can vary independently under a specified construction, not to estimate how frequently this situation occurs in real systems. It is not evidence about real-world behaviour and does not demonstrate that accessibility changes generally have no effect on trajectories or value.
 
 **Synthetic causal evidence concerning value construction.** A controlled TGCV experiment assessed the causal contribution of structural changes in accessibility to a predefined value indicator concerning continuity of admission in the system studied. The confirmatory phase comprised 1,800 experimental assignments across nine configurations. In the favourable reference configuration, the estimated positive effect was 17.6 percentage points, with a simultaneous 95% confidence interval of 14.0 to 21.2 points, conditional on the set of synthetic worlds studied. Three configurations showed positive effects, two negative effects, and four did not establish the direction of the effect. These findings provide causal evidence bounded by the synthetic system and the specified identification conditions, with a favourable mechanism built into its design. They do not demonstrate that expanding accessibility necessarily generates positive value, establish a general causal relationship in real systems, or establish predictive capacity. The [companion research note](../../../learning-resources/research-notes/en/causal-contribution-of-accessibility-to-value-construction.md) documents the design, findings and limitations.
+
+| Evidence | Contribution | Main limitation |
+|---|---|---|
+| Rust | Dynamics and composition | Does not establish runtime reachability |
+| Two computational domains | Common operationalisation | Does not establish superiority |
+| Rural financial services | Bounded causal support for trajectories | Not automatically generalisable |
+| Urban infrastructure | Non-detectable effect | Does not establish a zero effect |
+| Urban paving | Identification limits | Full predicate not identified |
+| Synthetic illustration | Non-equivalence between levels | Does not estimate real-world frequency |
+| Synthetic value experiment | Bounded causal contribution | Empirical validation remains open |
 
 Taken together, these results support bounded operations and relationships: the empirical distinction between changes in the accessible space and changes in potential one-step reach; the operationalisation of a common structure across two computational domains; and a bounded causal relationship with subsequent trajectories in one real-world setting. They also show limits of identification and non-detectable results. They also provide bounded synthetic causal evidence concerning a specific measure of value. They do not demonstrate a universal theory of transformation dynamics or resolve the general relationship between accessibility and value.
 
@@ -435,11 +455,14 @@ Assess two points in time:
 | D. Install mobile pump | Pump and qualified staff availability not confirmed | Pump has arrived and qualified, authorised staff are available |
 | E. Use the tank | Tank isolated for maintenance | Remains isolated for maintenance |
 
-Complete these tasks:
 
 ![Schematic of main and alternative routes, valves, unconnected neighbouring network, mobile pump and isolated tank; condition annotations at t₀ and t₁.](../../../assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.en.svg)
 
 *Figure 3.12. Water supply network scenario.*
+
+For this exercise, assume that the listed conditions are sufficient and that all other relevant conditions remain satisfied. A real assessment would need to verify this assumption.
+
+Complete these tasks:
 
 1. Delimit the candidate universe and explain why the alternatives are not automatically accessible.
 2. Specify the conditions required for each alternative to be considered accessible, independently of execution or outcome.

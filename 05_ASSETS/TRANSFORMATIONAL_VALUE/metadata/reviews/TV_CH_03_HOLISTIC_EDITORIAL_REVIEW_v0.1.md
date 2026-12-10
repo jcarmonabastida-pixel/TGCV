@@ -44,3 +44,7 @@ C10 primary sources absent from editorial tree but recovered from main at b77a2f
 ## Illustration integration — 2026-12-10
 
 Twelve bilingual figures were placed at the approved anchors. The [CH03 integration record](illustration-validation/TV-ILLUSTRATION-CH03-INTEGRATION-001.md) records R01–R03 and the SVG and raster evidence. Final chapter approval remains pending.
+
+## Editorial refinements M01–M04 — 2026-12-10
+
+Owner approval: “de acuerdo”. Applied in both manuscripts: numerical indicator table, evidence contribution/limitations table, figure 3.12 before task instructions, and explicit exercise assumptions before tasks. Illustration assets and scientific results unchanged. Final editorial approval remains pending.

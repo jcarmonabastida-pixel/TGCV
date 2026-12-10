@@ -5,7 +5,7 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: draft
-version: 0.27
+version: 0.28
 created: 2026-11-26
 updated: 2026-12-10
 authors: []
@@ -299,6 +299,16 @@ D_t &= A_{t+1}-A_t = G_t-Q_t
 \end{aligned}
 \]
 
+| Indicador | Significado | Ejemplo |
+|---|---|---:|
+| Aₜ | Cardinalidad inicial | 4 |
+| Aₜ₊₁ | Cardinalidad posterior | 4 |
+| Pₜ | Persistencias | 2 |
+| Gₜ | Incorporaciones | 2 |
+| Qₜ | Retiradas | 2 |
+| Rₜ | Volumen de cambio de identidades | 4 |
+| Dₜ | Cambio neto | 0 |
+
 Aquí, \(A_t\) y \(A_{t+1}\) son las cardinalidades inicial y sucesora; \(G_t\), las identidades incorporadas; \(Q_t\), las retiradas; \(P_t\), las que persisten; \(R_t\), el volumen de identidades añadidas y retiradas; y \(D_t\), el cambio neto de cardinalidad. Estas operaciones presuponen que las transformaciones se han identificado con criterios compatibles en ambos momentos y que sus identidades pueden compararse. Si cambia la granularidad, la definición de transformación o el procedimiento de identificación, las diferencias observadas podrían reflejar cambios en la representación y no necesariamente cambios en el sistema.
 
 Las cantidades están relacionadas por las identidades:
@@ -343,6 +353,16 @@ La evidencia disponible procede de estudios y análisis distintos. No constituye
 **Una ilustración sintética de no equivalencia.** En un entorno sintético controlado, una intervención modificó el espacio accesible mientras la trayectoria realizada especificada permanecía igual y el resultado de valor definido para ese ejercicio no cambiaba. Su función es mostrar que estos niveles pueden variar independientemente bajo una construcción especificada, no estimar la frecuencia con que ocurre esa situación en sistemas reales. No es evidencia de comportamiento real ni demuestra que las modificaciones de accesibilidad carezcan de efectos sobre trayectorias o valor en general.
 
 **Evidencia causal sintética sobre la construcción de valor.** En un experimento controlado de TGCV se evaluó la contribución causal de cambios estructurales en la accesibilidad a un indicador de valor definido previamente, relativo a la continuidad de admisión en el sistema estudiado. La fase confirmatoria comprendió 1.800 asignaciones experimentales distribuidas en nueve configuraciones. En la configuración favorable de referencia se estimó un efecto positivo de 17,6 puntos porcentuales, con un intervalo de confianza simultáneo del 95 % de 14,0 a 21,2 puntos, condicionado al conjunto de mundos sintéticos estudiados. Tres configuraciones mostraron efectos positivos, dos negativos y cuatro no permitieron establecer su dirección. Estos resultados aportan evidencia causal acotada al sistema sintético y a las condiciones de identificación establecidas, con un mecanismo favorable incorporado en su diseño. No demuestran que ampliar la accesibilidad genere necesariamente valor positivo, ni establecen una relación causal general en sistemas reales o capacidad predictiva. La [nota de investigación complementaria](../../../learning-resources/research-notes/es/contribucion-causal-de-la-accesibilidad-a-la-construccion-de-valor.md) documenta el diseño, los resultados y sus límites.
+
+| Evidencia | Aportación | Límite principal |
+|---|---|---|
+| Rust | Dinámica y composición | No demuestra alcanzabilidad efectiva |
+| Dos dominios computacionales | Operacionalización común | No demuestra superioridad |
+| Servicios financieros rurales | Apoyo causal acotado sobre trayectorias | No generalizable automáticamente |
+| Infraestructura urbana | Efecto no detectable | No demuestra efecto nulo |
+| Pavimentación urbana | Límites de identificación | Predicado completo no identificado |
+| Ilustración sintética | No equivalencia entre niveles | No estima frecuencia real |
+| Experimento sintético de valor | Contribución causal acotada | Validación empírica pendiente |
 
 En conjunto, estos resultados respaldan operaciones y relaciones delimitadas: la distinción empírica entre cambios en el espacio accesible y en el alcance potencial a un paso; la operacionalización de una estructura común en dos dominios computacionales; y una relación causal acotada con trayectorias posteriores en un contexto real. También muestran límites de identificación y resultados no detectables. Aportan además evidencia causal sintética acotada sobre una medida específica de valor. No demuestran una teoría universal de la dinámica de transformaciones ni resuelven la relación general entre accesibilidad y valor.
 
@@ -437,11 +457,14 @@ Evalúa dos momentos:
 | D. Instalar bomba móvil | No se ha confirmado la disponibilidad de bomba ni de personal habilitado | La bomba ha llegado y hay personal habilitado y autorizado |
 | E. Usar el depósito | Depósito aislado por mantenimiento | Continúa aislado por mantenimiento |
 
-Realiza estas tareas:
 
 ![Esquema de rutas principal y alternativa, válvulas, red vecina sin conexión, bomba móvil y depósito aislado; anotaciones de condiciones en t₀ y t₁.](../../../assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.es.svg)
 
 *Figura 3.12. Escenario de la red de suministro.*
+
+Para este ejercicio, supone que las condiciones enumeradas son suficientes y que las restantes condiciones relevantes se mantienen satisfechas. En una evaluación real habría que verificar esta hipótesis.
+
+Realiza estas tareas:
 
 1. Delimita el universo candidato y explica por qué las alternativas no son automáticamente accesibles.
 2. Especifica para cada alternativa las condiciones necesarias para considerarla accesible, con independencia de su ejecución o resultado.
