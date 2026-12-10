@@ -21,6 +21,18 @@ content:
       - TV-TERM-020
       - TV-TERM-021
       - TV-TERM-022
+    assets:
+      - TV-DIA-057
+      - TV-DIA-058
+      - TV-DIA-059
+      - TV-DIA-060
+      - TV-DIA-061
+      - TV-DIA-062
+      - TV-DIA-063
+      - TV-DIA-064
+      - TV-DIA-065
+      - TV-DIA-066
+      - TV-DIA-067
     references:
       - TV-REF-007
       - TV-REF-008
@@ -1330,6 +1342,138 @@ content:
     status: draft
     related:
       - TV-CH-01
+
+  - content_id: TV-DIA-057
+    content_type: diagram
+    title:
+      es: "Cambio, acción, operación y transformación"
+      en: "Change, action, operation and transformation"
+    sources:
+      es: assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.es.svg
+      en: assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-058
+    content_type: diagram
+    title:
+      es: "Estados comparables y transición"
+      en: "Comparable states and transition"
+    sources:
+      es: assets/diagrams/TV-DIA-058/source/comparable-states-transition.es.svg
+      en: assets/diagrams/TV-DIA-058/source/comparable-states-transition.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-059
+    content_type: diagram
+    title:
+      es: "Anatomía de la descripción de una transformación"
+      en: "Anatomy of a transformation description"
+    sources:
+      es: assets/diagrams/TV-DIA-059/source/transformation-description.es.svg
+      en: assets/diagrams/TV-DIA-059/source/transformation-description.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-060
+    content_type: diagram
+    title:
+      es: "De los recursos a la capacidad de transformar"
+      en: "From resources to the ability to transform"
+    sources:
+      es: assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.es.svg
+      en: assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-061
+    content_type: diagram
+    title:
+      es: "Mecanismos y dependencias de una transformación"
+      en: "Transformation mechanisms and dependencies"
+    sources:
+      es: assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.es.svg
+      en: assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-062
+    content_type: diagram
+    title:
+      es: "Las cuatro dimensiones de análisis de una transformación"
+      en: "Four dimensions of transformation analysis"
+    sources:
+      es: assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.es.svg
+      en: assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-063
+    content_type: diagram
+    title:
+      es: "Una transformación en distintos niveles del sistema"
+      en: "A transformation at different system levels"
+    sources:
+      es: assets/diagrams/TV-DIA-063/source/transformation-system-levels.es.svg
+      en: assets/diagrams/TV-DIA-063/source/transformation-system-levels.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-064
+    content_type: diagram
+    title:
+      es: "Escalas temporales y efectos diferidos"
+      en: "Time scales and delayed effects"
+    sources:
+      es: assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.es.svg
+      en: assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-065
+    content_type: diagram
+    title:
+      es: "De la posibilidad al resultado confirmado"
+      en: "From possibility to confirmed outcome"
+    sources:
+      es: assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.es.svg
+      en: assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-066
+    content_type: diagram
+    title:
+      es: "Ejecución parcial, interrupción y reversión"
+      en: "Partial execution, interruption and reversal"
+    sources:
+      es: assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.es.svg
+      en: assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.en.svg
+    status: draft
+    related:
+      - TV-CH-02
+
+  - content_id: TV-DIA-067
+    content_type: diagram
+    title:
+      es: "Ejercicio integrador: reconfiguración de una red de suministro"
+      en: "Integrative exercise: reconfiguring a water supply network"
+    sources:
+      es: assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.es.svg
+      en: assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.en.svg
+    status: draft
+    related:
+      - TV-CH-02
 
   - content_id: TV-TERM-028
     content_type: glossary_entry

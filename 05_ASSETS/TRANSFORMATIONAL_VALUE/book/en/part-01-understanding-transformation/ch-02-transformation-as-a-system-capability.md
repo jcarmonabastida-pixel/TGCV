@@ -122,6 +122,11 @@ The four concepts support different questions:
 | Operation | What organised activity does the system perform? | The network regulates and distributes flow |
 | Transformation | Which condition or configuration has been modified? | Flow is redirected along an alternative route |
 
+![Four panels distinguish pressure decrease, control command, coordinated regulation and route change.](../../../assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.en.svg)
+
+*Figure 2.1. Four complementary perspectives on a network situation.*
+
+
 They do not form a mandatory sequence. A change may occur without an action by the system; an action may fail to produce a transformation; an operation may maintain the system in stable conditions; and a transformation may result from several coordinated actions or external factors. Sometimes the same situation can legitimately be described using more than one of these concepts, provided that the aspect being analysed is made explicit.
 
 The distinction also helps prevent premature inference. Observing a difference does not establish what caused it. Recording an action does not prove that it was executed correctly. Describing an operation does not by itself identify every modification it produced. And establishing that a transformation occurred does not, without additional criteria and evidence, justify concluding that the result is better or valuable.
@@ -206,6 +211,11 @@ A useful comparison should indicate at least which system or part is being descr
 | Flow distribution | Main route | Alternative route |
 | Pressure in the affected area | Within the observed operating range | Recovering after reconfiguration |
 
+![Active main route and available alternative versus isolated main and active alternative; pressure recovering.](../../../assets/diagrams/TV-DIA-058/source/comparable-states-transition.en.svg)
+
+*Figure 2.2. Comparing states using equivalent properties.*
+
+
 The table is not a hydraulic model and does not demonstrate that reconfiguration was sufficient to restore the service. It is an illustrative representation that makes some differences between two situations explicit. Evaluating actual performance would require appropriate data, operating criteria and a more complete description of network conditions.
 
 ### Key idea
@@ -253,6 +263,11 @@ As a practical guide, a transformation description can be organised around the f
 | Operation or process | Relevant activities and actions, distinguishing planned from executed | How was the modification attempted or brought about? |
 | Resulting state | Subsequent situation described using comparable criteria | What situation was obtained? |
 | Evidence and limitations | Available observations, uncertainties and undetermined aspects | What is known and what remains uncertain? |
+
+![Scope, initial conditions, modification, operation, resulting state and evidence delimit the description.](../../../assets/diagrams/TV-DIA-059/source/transformation-description.en.svg)
+
+*Figure 2.3. Six elements for describing a transformation and its limits.*
+
 
 This structure is deliberately descriptive. By itself, it does not establish that the operation was the sole cause of the resulting state or that the transformation was effective. Such conclusions require further analysis appropriate to the system and the question.
 
@@ -312,6 +327,11 @@ Three questions that are often confused should be distinguished:
 A capability may exist without being available at all times. A pump may be part of the configuration that can support a reconfiguration but be temporarily out of service. Likewise, the availability of resources does not guarantee that the capability can be exercised effectively: coordination, information or suitable operating conditions may be missing.
 
 Nor is observed performance a direct and complete measure of capability. A system may perform below expectations because of adverse conditions even though it retains the relevant capability; conversely, a good result in one situation does not demonstrate that the system can reproduce it under other conditions. Interpreting performance requires knowledge of the context and conditions in which it occurred.
+
+![Four panels separate coordinated aptitude, available conditions, observed performance and performed manoeuvre.](../../../assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.en.svg)
+
+*Figure 2.4. Capability, availability, performance and execution are distinct claims.*
+
 
 ### Capability is not the same as an executed transformation
 
@@ -374,6 +394,11 @@ Mechanisms and dependencies provide complementary perspectives. A mechanism desc
 For example, the sequence of manoeuvres used to divert flow forms part of the mechanism's description. The need for power to operate a pump, communication between the control system and actuators, or sufficient pressure in the inlet pipeline expresses dependencies that condition the operation of that mechanism. If one of these conditions is no longer met, the mechanism may fail to operate, operate only partially or produce a result different from the one intended.
 
 This distinction helps identify sensitive points in a transformation. It can also indicate where redundancy may need to be introduced, an interface modified, an operating sequence changed or operating conditions reviewed. However, identifying a dependency does not prove that it is the sole cause of an outcome, nor that removing it will guarantee completion of the transformation.
+
+![Coordinated isolation, valves, pumping and monitoring; energy, information and alternative route as dependencies.](../../../assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.en.svg)
+
+*Figure 2.5. Diversion mechanism and dependencies conditioning its operation.*
+
 
 ### Critical dependencies, alternatives and the propagation of effects
 
@@ -455,6 +480,11 @@ When documenting a case, it is useful to record separately:
 
 This separation makes it possible to review expectations and intentions without confusing them with observed facts or their assessment. It also avoids attributing intention to outcomes that arose from distributed interactions or presenting every effect whose explanation is still unknown as emergent.
 
+![Intention, anticipation, desirability and emergence surround the analysed outcome as different questions.](../../../assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.en.svg)
+
+*Figure 2.6. Four distinct and combinable dimensions of analysis.*
+
+
 ### Key idea
 
 Intention indicates whether actors sought to produce an outcome; anticipation, whether they had included it in their expectations or models; desirability, how they assess it against their objectives and preferences; and emergence, whether a pattern arises from system interactions. These are distinct dimensions that may combine and should be analysed from an explicit perspective, system level and time horizon. The next section examines how a transformation may affect different system levels and scales.
@@ -472,6 +502,11 @@ In a water supply network, operating a valve may constitute a transformation at 
 
 These levels do not necessarily describe three independent transformations. They may be different descriptions of the same sequence of related modifications. However, it should not be assumed that every local change translates into a relevant change in the system as a whole. Effects at higher levels depend on connections, interactions, constraints and operating conditions.
 
+![Valve, distribution subsystem and network service connected through conditional effects.](../../../assets/diagrams/TV-DIA-063/source/transformation-system-levels.en.svg)
+
+*Figure 2.7. Effects across levels depend on system relationships.*
+
+
 ### Spatial scale and functional scope
 
 Spatial scale indicates the physical extent being considered. A modification may affect a point in the network, a distribution zone, a city or a regional infrastructure. **Functional scope**, in turn, defines the function or set of functions included in the analysis: for example, pressure control, flow distribution or continuity of supply. It is not an additional scale in the same sense as spatial extent or temporal resolution; it specifies which aspects of system operation are being examined.
@@ -487,6 +522,11 @@ Transformations also differ in temporal scale. Some occur in seconds or minutes,
 The duration of an operation does not necessarily match the duration of its effects. A brief manoeuvre may change the network configuration for a long time; a prolonged intervention may produce a change that is reversed when it ends. Delayed effects may also arise when an initial modification changes conditions that influence the system's subsequent behaviour.
 
 Describing a transformation therefore requires stating the relevant time horizon: when it begins, how long the operation lasts, when the resulting state is observed and how long its effects persist. A single observation may be insufficient to distinguish a stable change from a temporary fluctuation.
+
+![Qualitative time bands show manoeuvre, recovery and possible later effects.](../../../assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.en.svg)
+
+*Figure 2.8. Manoeuvre duration, recovery and possible delayed effects.*
+
 
 ### Interactions and effects across levels
 
@@ -544,6 +584,11 @@ These situations do not always form a linear progression. A transformation may b
 
 Terminology should be used carefully. In some contexts, "executed" means that the operating procedure was completed; in others, it may be understood to mean that the transformation actually occurred. Where this distinction matters, it is useful to specify whether the claim concerns completed operations or a verified change of state. This precision prevents a statement about activity from being interpreted as evidence of an outcome.
 
+![Five independent rows relate possibility, planning, attempt, execution and confirmation to their evidence.](../../../assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.en.svg)
+
+*Figure 2.9. Each claim requires evidence proportionate to its scope.*
+
+
 ### Conditions mediating between possibility and execution
 
 The fact that a transformation is possible under certain conditions does not imply that those conditions are present when it is considered for execution. A resource may be missing, equipment may be unavailable, authorisation may not exist, demand may have changed or a constraint may arise that makes the intervention unsuitable.
@@ -559,6 +604,11 @@ Transformations are not always executed completely. An operation may achieve onl
 In the network example, the intended pipeline may be isolated while the opening of the alternative route is not completed. A temporary configuration may also restore supply and later be reversed. Each case represents a different history of operations and states and should be documented according to what actually occurred.
 
 Reversal does not necessarily mean that no transformation took place. A temporary change may have occurred and subsequently been undone. Describing it requires identifying the temporal sequence: initial state, intermediate modification, subsequent state and, where relevant, a return to an earlier configuration. The duration of the change and the persistence of its effects are part of the description.
+
+![Three paths show completion, interrupted partial modification and later return to an earlier configuration.](../../../assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.en.svg)
+
+*Figure 2.10. Complete execution, interruption and configuration reversal.*
+
 
 ### Evidence proportionate to the claim
 
@@ -638,6 +688,11 @@ The following questions provide an opportunity to check and deepen understanding
 ### Application exercise: analysing a transformation in a water supply network
 
 **Fictional situation.** An incident requires a section of the main pipeline to be isolated. An alternative route is available. The procedure calls for closing the isolation valves, opening those on the alternative route and adjusting pumping. The control log confirms that the commands were issued and that the valves reached the commanded positions. Sensors show that flow is moving through the alternative route and pressure is gradually recovering. No inspection is yet available to determine whether the damaged pipeline has been repaired.
+
+![Alternative route with observed flow, confirmed valve positions and recovering pressure; repair unverified.](../../../assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.en.svg)
+
+*Figure 2.11. Fictional exercise situation: available data and unverified aspects.*
+
 
 Prepare an analysis that:
 

@@ -1,0 +1,667 @@
+{
+  "git_base": "35097b382eb08e5fbf03fa9004f61656ad71ebaa",
+  "renderer": "rsvg-convert version 2.60.0",
+  "fonts": {
+    "400": {
+      "file": "IBMPlexSans-Regular.ttf",
+      "sha256": "b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6"
+    },
+    "500": {
+      "file": "IBMPlexSans-Medium.ttf",
+      "sha256": "a494d5a69fa094f7071a9ffbc98e86c85337d1a29f3fc1ff7c2e1c46161ddf27"
+    },
+    "600": {
+      "file": "IBMPlexSans-SemiBold.ttf",
+      "sha256": "c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d"
+    }
+  },
+  "width_px": 1440,
+  "figures": [
+    {
+      "figure": "2.1",
+      "id": "TV-DIA-057",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.es.svg",
+          "title": "Cambio, acción, operación y transformación",
+          "alt": "Cuatro paneles distinguen descenso de presión, orden de control, regulación coordinada y cambio de ruta.",
+          "caption": "Cuatro perspectivas complementarias sobre una situación de la red.",
+          "anchor": "Cómo se relacionan los cuatro conceptos",
+          "anchor_line": 114,
+          "insert_after_line": 123,
+          "placement": "Tras la tabla",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "2c5a77a5f010d59bf2778adb22f2bd14e66dd1c6a6f21c32648bdf1ea95675e7",
+          "svg_dimensions": [
+            960,
+            420
+          ],
+          "png": "png/change-action-operation-transformation.es.png",
+          "png_sha256": "d94dd0fb018b22244a8ee1daa8ebebc089cb2df9e56239cf1ebc59784f3a0d4e",
+          "png_dimensions": [
+            1440,
+            630
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.en.svg",
+          "title": "Change, action, operation and transformation",
+          "alt": "Four panels distinguish pressure decrease, control command, coordinated regulation and route change.",
+          "caption": "Four complementary perspectives on a network situation.",
+          "anchor": "How the four concepts relate",
+          "anchor_line": 114,
+          "insert_after_line": 123,
+          "placement": "After the table",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "257e90883702d2eeaf616b935e7ff05a9eaacb78ea19bad56310274aa488ac43",
+          "svg_dimensions": [
+            960,
+            420
+          ],
+          "png": "png/change-action-operation-transformation.en.png",
+          "png_sha256": "09a1af95288ac0c4a10550ba037a6487477eac5e7e130904f8096672face700f",
+          "png_dimensions": [
+            1440,
+            630
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-057.png",
+        "sha256": "15be46d74f97736c931ea2fbd48dc1f68b7bd74a46935da62328d4f10ed98055",
+        "dimensions": [
+          2952,
+          726
+        ]
+      }
+    },
+    {
+      "figure": "2.2",
+      "id": "TV-DIA-058",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-058/source/comparable-states-transition.es.svg",
+          "title": "Estados comparables y transición",
+          "alt": "Ruta principal activa y alternativa disponible frente a principal aislada y alternativa activa; presión en recuperación.",
+          "caption": "Comparación de estados mediante propiedades equivalentes.",
+          "anchor": "Representar una comparación de estados",
+          "anchor_line": 197,
+          "insert_after_line": 207,
+          "placement": "Tras la tabla",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "6c9d8c538db0f27be23387947d26e1b4bd8daebe24be1f28b832530c29dcef38",
+          "svg_dimensions": [
+            960,
+            454
+          ],
+          "png": "png/comparable-states-transition.es.png",
+          "png_sha256": "998de41d9c2b1fa9abdf52a131614ceb7afb8df61b4aacb3083a7c74d263219a",
+          "png_dimensions": [
+            1440,
+            681
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-058/source/comparable-states-transition.en.svg",
+          "title": "Comparable states and transition",
+          "alt": "Active main route and available alternative versus isolated main and active alternative; pressure recovering.",
+          "caption": "Comparing states using equivalent properties.",
+          "anchor": "Representing a comparison of states",
+          "anchor_line": 197,
+          "insert_after_line": 207,
+          "placement": "After the table",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "6eb468045af5f3eb25777e4c2a3efc66f9126ddedc6c3a0af46b6cc92443abee",
+          "svg_dimensions": [
+            960,
+            454
+          ],
+          "png": "png/comparable-states-transition.en.png",
+          "png_sha256": "dafbb96cfcd333adb64f5d946c0b3b2cfa9d25c9847d928a7224860a1b7db41e",
+          "png_dimensions": [
+            1440,
+            681
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-058.png",
+        "sha256": "dc870957e3d9c35762ab8a1604c301eb9bcd4795b77647086630904f17b8fad3",
+        "dimensions": [
+          2952,
+          777
+        ]
+      }
+    },
+    {
+      "figure": "2.3",
+      "id": "TV-DIA-059",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-059/source/transformation-description.es.svg",
+          "title": "Anatomía de la descripción de una transformación",
+          "alt": "Alcance, condiciones iniciales, modificación, operación, estado resultante y evidencia delimitan la descripción.",
+          "caption": "Seis elementos para describir una transformación y sus límites.",
+          "anchor": "Una estructura mínima de descripción",
+          "anchor_line": 244,
+          "insert_after_line": 255,
+          "placement": "Tras la tabla",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "4eed71f8bba96a597637e6ccc9aec6f489545f198cd07f1492615d64cfd3cd57",
+          "svg_dimensions": [
+            960,
+            418
+          ],
+          "png": "png/transformation-description.es.png",
+          "png_sha256": "4a2d64a16e384dfe81098dd580f57cbf115bb46d9edf0cdb5844c0ad04bd1f29",
+          "png_dimensions": [
+            1440,
+            627
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-059/source/transformation-description.en.svg",
+          "title": "Anatomy of a transformation description",
+          "alt": "Scope, initial conditions, modification, operation, resulting state and evidence delimit the description.",
+          "caption": "Six elements for describing a transformation and its limits.",
+          "anchor": "A minimum description structure",
+          "anchor_line": 244,
+          "insert_after_line": 255,
+          "placement": "After the table",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "62a64226549d3ddea556e35b4c72fbad0ea44cea9751d4f38c2f629c0639a23c",
+          "svg_dimensions": [
+            960,
+            418
+          ],
+          "png": "png/transformation-description.en.png",
+          "png_sha256": "01671db029e6dc0a52fb5634e4453aba03d274d1d0c700c60c7001e52b31f11c",
+          "png_dimensions": [
+            1440,
+            627
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-059.png",
+        "sha256": "684ae356b4b83ef286adc99771a9296d1694568d1e4a8537771560611f258c82",
+        "dimensions": [
+          2952,
+          723
+        ]
+      }
+    },
+    {
+      "figure": "2.4",
+      "id": "TV-DIA-060",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.es.svg",
+          "title": "De los recursos a la capacidad de transformar",
+          "alt": "Cuatro paneles separan aptitud coordinada, condiciones disponibles, rendimiento observado y maniobra realizada.",
+          "caption": "Capacidad, disponibilidad, rendimiento y ejecución son afirmaciones distintas.",
+          "anchor": "Capacidad, disponibilidad y rendimiento",
+          "anchor_line": 304,
+          "insert_after_line": 314,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "f0d4d2dc2305521c82e3107c853465ad32793f0245b62584ae7f213f9f6a79d3",
+          "svg_dimensions": [
+            960,
+            399
+          ],
+          "png": "png/capability-availability-performance-execution.es.png",
+          "png_sha256": "1cc9ddf9211e8c8cd1656abf31a4c422e5b971b0252c2a57225a37834a96a037",
+          "png_dimensions": [
+            1440,
+            599
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.en.svg",
+          "title": "From resources to the ability to transform",
+          "alt": "Four panels separate coordinated aptitude, available conditions, observed performance and performed manoeuvre.",
+          "caption": "Capability, availability, performance and execution are distinct claims.",
+          "anchor": "Capability, availability and performance",
+          "anchor_line": 304,
+          "insert_after_line": 314,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "4f98245c1ed1452eab300372d46c6a9118dc01a4e0212384446203b272a114cd",
+          "svg_dimensions": [
+            960,
+            399
+          ],
+          "png": "png/capability-availability-performance-execution.en.png",
+          "png_sha256": "858e88efd5c46ff5288a9126bcd39f0d901d12ac80e2908c466b36fa2e338c24",
+          "png_dimensions": [
+            1440,
+            599
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-060.png",
+        "sha256": "7719f3b446f7c7479cd2ab9ba6ea647ad9a92f1268aaa729f0a07fce2d4ae5b4",
+        "dimensions": [
+          2952,
+          695
+        ]
+      }
+    },
+    {
+      "figure": "2.5",
+      "id": "TV-DIA-061",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.es.svg",
+          "title": "Mecanismos y dependencias de una transformación",
+          "alt": "Aislamiento, válvulas, bombeo y supervisión coordinados; energía, información y ruta alternativa como dependencias.",
+          "caption": "Mecanismo de desvío y dependencias que condicionan su funcionamiento.",
+          "anchor": "La relación entre mecanismos y dependencias",
+          "anchor_line": 370,
+          "insert_after_line": 376,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "42325b98146979caf02c3878ae9220a1ea354f012179978c858df38ad19d048b",
+          "svg_dimensions": [
+            960,
+            447
+          ],
+          "png": "png/transformation-mechanisms-dependencies.es.png",
+          "png_sha256": "de621b0db117569712fa6ef1953b11428c9870b5e0129ba3263020c7bc436c1b",
+          "png_dimensions": [
+            1440,
+            671
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.en.svg",
+          "title": "Transformation mechanisms and dependencies",
+          "alt": "Coordinated isolation, valves, pumping and monitoring; energy, information and alternative route as dependencies.",
+          "caption": "Diversion mechanism and dependencies conditioning its operation.",
+          "anchor": "The relationship between mechanisms and dependencies",
+          "anchor_line": 370,
+          "insert_after_line": 376,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "2105b7c7ee8293aa8e9088067b2ebd54e3f1741dee3a4b91c58f3e4230001e3d",
+          "svg_dimensions": [
+            960,
+            447
+          ],
+          "png": "png/transformation-mechanisms-dependencies.en.png",
+          "png_sha256": "4066987f1cba10a2a4178e35043cd477c4f2dac500ce3090733f9bc834439db5",
+          "png_dimensions": [
+            1440,
+            671
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-061.png",
+        "sha256": "bcbc23c58efae5cf71917f7e5c51b739b80e4f1e5adb4450df3d3e0269326697",
+        "dimensions": [
+          2952,
+          767
+        ]
+      }
+    },
+    {
+      "figure": "2.6",
+      "id": "TV-DIA-062",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.es.svg",
+          "title": "Las cuatro dimensiones de análisis de una transformación",
+          "alt": "Intención, anticipación, deseabilidad y emergencia rodean el resultado analizado como preguntas diferentes.",
+          "caption": "Cuatro dimensiones distintas y combinables de análisis.",
+          "anchor": "Cómo combinar las dimensiones al analizar una transformación",
+          "anchor_line": 439,
+          "insert_after_line": 456,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "7d32d7bf7aace0e512c4fbdd9b31dcefb6938491da6e55107aef1e4cfe33d1eb",
+          "svg_dimensions": [
+            960,
+            448
+          ],
+          "png": "png/transformation-analysis-dimensions.es.png",
+          "png_sha256": "2e478136414a3acd4502c521722a359519a466803ddb094b5002297a714f395b",
+          "png_dimensions": [
+            1440,
+            672
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.en.svg",
+          "title": "Four dimensions of transformation analysis",
+          "alt": "Intention, anticipation, desirability and emergence surround the analysed outcome as different questions.",
+          "caption": "Four distinct and combinable dimensions of analysis.",
+          "anchor": "Combining the dimensions when analysing a transformation",
+          "anchor_line": 439,
+          "insert_after_line": 456,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "4a2de33fbd07fed37c6410b98cc6d025703e69f68bdfbd6870c9b6d2ab4c0d21",
+          "svg_dimensions": [
+            960,
+            448
+          ],
+          "png": "png/transformation-analysis-dimensions.en.png",
+          "png_sha256": "1b359a483f5feb46bc4392ae16536feb9bdb085ceb8826e5d8b84a5ea05d6557",
+          "png_dimensions": [
+            1440,
+            672
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-062.png",
+        "sha256": "ae939712c8d8d7fe91cb21aa0e67f8f68c620d46fef370c483b49309f70c712a",
+        "dimensions": [
+          2952,
+          768
+        ]
+      }
+    },
+    {
+      "figure": "2.7",
+      "id": "TV-DIA-063",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-063/source/transformation-system-levels.es.svg",
+          "title": "Una transformación en distintos niveles del sistema",
+          "alt": "Válvula, subsistema de distribución y servicio de red conectados mediante efectos condicionados.",
+          "caption": "Los efectos entre niveles dependen de las relaciones del sistema.",
+          "anchor": "Interacciones y efectos entre niveles",
+          "anchor_line": 491,
+          "insert_after_line": 497,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "9ffc501579edde6084bce4c82b88b6883d404e33553484d25aea1fb6d1ae626c",
+          "svg_dimensions": [
+            960,
+            457
+          ],
+          "png": "png/transformation-system-levels.es.png",
+          "png_sha256": "2509e8c71047adffcab91c5db244a656bad2e9e946279a8d92fde4836010ebf8",
+          "png_dimensions": [
+            1440,
+            686
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-063/source/transformation-system-levels.en.svg",
+          "title": "A transformation at different system levels",
+          "alt": "Valve, distribution subsystem and network service connected through conditional effects.",
+          "caption": "Effects across levels depend on system relationships.",
+          "anchor": "Interactions and effects across levels",
+          "anchor_line": 491,
+          "insert_after_line": 497,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "d0a19eac424929c6bf40baf56d2be7a0873d2efa6f20d1170f8075f792d0c5ff",
+          "svg_dimensions": [
+            960,
+            457
+          ],
+          "png": "png/transformation-system-levels.en.png",
+          "png_sha256": "9e51d36958280f2bc01f01d232e9f2b4250e6a1a48a6bae2aa01e453296b29df",
+          "png_dimensions": [
+            1440,
+            686
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-063.png",
+        "sha256": "11d5124f06622e7456920a87c6a16ae20ff3bc91f37b882d496e8ac7e9dad9e0",
+        "dimensions": [
+          2952,
+          782
+        ]
+      }
+    },
+    {
+      "figure": "2.8",
+      "id": "TV-DIA-064",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.es.svg",
+          "title": "Escalas temporales y efectos diferidos",
+          "alt": "Bandas temporales cualitativas muestran maniobra, recuperación y posibles efectos posteriores.",
+          "caption": "Duración de la maniobra, recuperación y posibles efectos diferidos.",
+          "anchor": "Escalas temporales: duración, secuencia y efectos diferidos",
+          "anchor_line": 483,
+          "insert_after_line": 489,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "2346fdcf693ea4d38265616f223e3d3317a77ab65587f53eeef146a4967674c0",
+          "svg_dimensions": [
+            960,
+            418
+          ],
+          "png": "png/time-scales-delayed-effects.es.png",
+          "png_sha256": "283869113f1060b5d87269aa789e62b9ee87d87ae6fcf96c209d2c8f7f88a836",
+          "png_dimensions": [
+            1440,
+            627
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.en.svg",
+          "title": "Time scales and delayed effects",
+          "alt": "Qualitative time bands show manoeuvre, recovery and possible later effects.",
+          "caption": "Manoeuvre duration, recovery and possible delayed effects.",
+          "anchor": "Temporal scales: duration, sequence and delayed effects",
+          "anchor_line": 483,
+          "insert_after_line": 489,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "2920e02a77475cd2995bc87635d4bd15926e4e42bfdf140dafa7fe07a5bf886f",
+          "svg_dimensions": [
+            960,
+            418
+          ],
+          "png": "png/time-scales-delayed-effects.en.png",
+          "png_sha256": "aad8ee203de945730656ef7251b5c7792d3cffee569a965b4992285101125619",
+          "png_dimensions": [
+            1440,
+            627
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-064.png",
+        "sha256": "9d5f1dddfbcdf0b71f1076cc52dd068151a69c53f312dcf1458ab7f0760d02a1",
+        "dimensions": [
+          2952,
+          723
+        ]
+      }
+    },
+    {
+      "figure": "2.9",
+      "id": "TV-DIA-065",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.es.svg",
+          "title": "De la posibilidad al resultado confirmado",
+          "alt": "Cinco filas independientes relacionan posibilidad, planificación, intento, ejecución y confirmación con sus evidencias.",
+          "caption": "Cada afirmación requiere evidencia proporcionada a su alcance.",
+          "anchor": "Una secuencia de afirmaciones distintas",
+          "anchor_line": 533,
+          "insert_after_line": 545,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "691bdcab5208640044f8c89a6a644872aed027bf27ec206011e55fbe84f9c19a",
+          "svg_dimensions": [
+            960,
+            474
+          ],
+          "png": "png/possibility-confirmed-outcome.es.png",
+          "png_sha256": "7341644f4fd0caba7ac66421086005a13aaf26d60624c11b59505018d681dc0b",
+          "png_dimensions": [
+            1440,
+            711
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.en.svg",
+          "title": "From possibility to confirmed outcome",
+          "alt": "Five independent rows relate possibility, planning, attempt, execution and confirmation to their evidence.",
+          "caption": "Each claim requires evidence proportionate to its scope.",
+          "anchor": "A sequence of distinct claims",
+          "anchor_line": 533,
+          "insert_after_line": 545,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "3d8629c3df287646200c754c9c495a170ecd084e8adb72f92d86501120f9c728",
+          "svg_dimensions": [
+            960,
+            474
+          ],
+          "png": "png/possibility-confirmed-outcome.en.png",
+          "png_sha256": "ce1ba8ef957a0611c70a6f3380cf50e2ced33240e7a2863933921b7a59d60ead",
+          "png_dimensions": [
+            1440,
+            711
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-065.png",
+        "sha256": "2ad700c1faf049f3b321bd58088c2543ae7bcf5d77c9e0bd582775462eeecaa8",
+        "dimensions": [
+          2952,
+          807
+        ]
+      }
+    },
+    {
+      "figure": "2.10",
+      "id": "TV-DIA-066",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.es.svg",
+          "title": "Ejecución parcial, interrupción y reversión",
+          "alt": "Tres trayectorias muestran finalización, modificación parcial interrumpida y retorno posterior a una configuración anterior.",
+          "caption": "Ejecución completa, interrupción y reversión de configuración.",
+          "anchor": "Ejecución parcial, interrupción y reversión",
+          "anchor_line": 555,
+          "insert_after_line": 561,
+          "placement": "Al final del apartado",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "8342747d3cf910cf812a00911f29f3d80e0bcf915cfb653136f45e0bf982bef0",
+          "svg_dimensions": [
+            960,
+            476
+          ],
+          "png": "png/partial-execution-interruption-reversal.es.png",
+          "png_sha256": "2e6bbb5eb199cc67180c6cf4203f39e18c1510c56c9d260713f2c8fc3d7931f8",
+          "png_dimensions": [
+            1440,
+            714
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.en.svg",
+          "title": "Partial execution, interruption and reversal",
+          "alt": "Three paths show completion, interrupted partial modification and later return to an earlier configuration.",
+          "caption": "Complete execution, interruption and configuration reversal.",
+          "anchor": "Partial execution, interruption and reversal",
+          "anchor_line": 555,
+          "insert_after_line": 561,
+          "placement": "At the end of the subsection",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "14cea3c795f93cd56cfb35dc1bb1daf0333a98b0e29970f1cf2b2b0d2abc3d9d",
+          "svg_dimensions": [
+            960,
+            476
+          ],
+          "png": "png/partial-execution-interruption-reversal.en.png",
+          "png_sha256": "42ba7bfc0678a45c4f65c0b75c00f18000fdc35611505a565decfcc6d4e51503",
+          "png_dimensions": [
+            1440,
+            714
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-066.png",
+        "sha256": "ac9e690c2b7f5738f7a9061704c7fa546d2b0d79ea761847cf568170d3b98605",
+        "dimensions": [
+          2952,
+          810
+        ]
+      }
+    },
+    {
+      "figure": "2.11",
+      "id": "TV-DIA-067",
+      "languages": {
+        "es": {
+          "source": "assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.es.svg",
+          "title": "Ejercicio integrador: reconfiguración de una red de suministro",
+          "alt": "Ruta alternativa con caudal observado, válvulas confirmadas y presión en recuperación; reparación no verificada.",
+          "caption": "Situación ficticia del ejercicio: datos disponibles y aspectos no verificados.",
+          "anchor": "Ejercicio de aplicación: analizar una transformación en una red de suministro",
+          "anchor_line": 638,
+          "insert_after_line": 640,
+          "placement": "Tras el escenario, antes de las actividades",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+          "source_sha256": "d6f62eae0ac62936088873462801a2220d52f589345ce3059251bfd3ac38fd12",
+          "svg_dimensions": [
+            960,
+            529
+          ],
+          "png": "png/water-network-reconfiguration-exercise.es.png",
+          "png_sha256": "76507881dad48e4969c20d2cfd73dcf4ed856ce0edb3f9ce4c36b39c2a6809f4",
+          "png_dimensions": [
+            1440,
+            794
+          ]
+        },
+        "en": {
+          "source": "assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.en.svg",
+          "title": "Integrative exercise: reconfiguring a water supply network",
+          "alt": "Alternative route with observed flow, confirmed valve positions and recovering pressure; repair unverified.",
+          "caption": "Fictional exercise situation: available data and unverified aspects.",
+          "anchor": "Application exercise: analysing a transformation in a water supply network",
+          "anchor_line": 638,
+          "insert_after_line": 640,
+          "placement": "After the scenario, before the activities",
+          "manuscript": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+          "source_sha256": "4df45303082ca84e4d17ee2584237a048d6fc685ec7650543e9ae6286330af9a",
+          "svg_dimensions": [
+            960,
+            529
+          ],
+          "png": "png/water-network-reconfiguration-exercise.en.png",
+          "png_sha256": "5a55ba0fd4586f775fbd4b080b62450cfa7c820dde9389f91ded3f94d86621f3",
+          "png_dimensions": [
+            1440,
+            794
+          ]
+        }
+      },
+      "pair": {
+        "png": "pairs/TV-DIA-067.png",
+        "sha256": "d99812c04ae7c8dfb843523caf7c99786339974c017299668684513199fce2dc",
+        "dimensions": [
+          2952,
+          890
+        ]
+      }
+    }
+  ],
+  "status": "candidate_pending_independent_editorial_review",
+  "editorial_repository": "jcarmonabastida-pixel/TGCV",
+  "editorial_branch": "strategy/transformational-value-learning",
+  "patch": {
+    "path": "candidato.diff",
+    "sha256": "af5d6c3b925e6248d4ee1f778e3169a1db132026b3f9f03a56856c1310dfd999"
+  },
+  "design_baseline": "fdee8ce1d34fe7e3903724a369602486b7052d34"
+}

@@ -122,6 +122,11 @@ Los cuatro conceptos permiten formular preguntas diferentes:
 | Operación | ¿Qué actividad organizada desarrolla el sistema? | La red regula y distribuye el caudal |
 | Transformación | ¿Qué condición o configuración se ha modificado? | El caudal pasa a circular por una ruta alternativa |
 
+![Cuatro paneles distinguen descenso de presión, orden de control, regulación coordinada y cambio de ruta.](../../../assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.es.svg)
+
+*Figura 2.1. Cuatro perspectivas complementarias sobre una situación de la red.*
+
+
 No forman una secuencia obligatoria. Un cambio puede producirse sin una acción del sistema; una acción puede no generar una transformación; una operación puede mantener el sistema en condiciones estables; y una transformación puede ser consecuencia de varias acciones coordinadas o de factores externos. En ocasiones, una misma situación puede describirse legítimamente desde más de uno de estos conceptos, siempre que se explicite el aspecto que se está analizando.
 
 La distinción también ayuda a evitar inferencias prematuras. Observar una diferencia no demuestra qué la causó. Registrar una acción no demuestra que se ejecutara correctamente. Describir una operación no identifica por sí mismo todas las modificaciones producidas. Y constatar una transformación no permite concluir, sin criterios y evidencia adicionales, que el resultado sea mejor o valioso.
@@ -206,6 +211,11 @@ Una comparación útil debe indicar, al menos, qué sistema o parte se describe,
 | Distribución del caudal | Ruta principal | Ruta alternativa |
 | Presión en la zona afectada | Dentro del intervalo operativo observado | En recuperación tras la reconfiguración |
 
+![Ruta principal activa y alternativa disponible frente a principal aislada y alternativa activa; presión en recuperación.](../../../assets/diagrams/TV-DIA-058/source/comparable-states-transition.es.svg)
+
+*Figura 2.2. Comparación de estados mediante propiedades equivalentes.*
+
+
 La tabla no constituye un modelo hidráulico ni demuestra que la reconfiguración haya sido suficiente para restablecer el servicio. Es una representación didáctica que hace explícitas algunas diferencias entre dos situaciones. Para evaluar el comportamiento real serían necesarios datos adecuados, criterios operativos y una descripción más completa de las condiciones de la red.
 
 ### Idea clave
@@ -253,6 +263,11 @@ Como guía práctica, una descripción de transformación puede organizarse medi
 | Operación o proceso | Actividades y acciones relevantes, distinguiendo lo previsto de lo ejecutado | ¿Cómo se intentó o se produjo la modificación? |
 | Estado resultante | Situación posterior descrita con criterios comparables | ¿Qué situación se obtuvo? |
 | Evidencia y límites | Observaciones disponibles, incertidumbres y aspectos no determinados | ¿Qué sabemos y qué permanece incierto? |
+
+![Alcance, condiciones iniciales, modificación, operación, estado resultante y evidencia delimitan la descripción.](../../../assets/diagrams/TV-DIA-059/source/transformation-description.es.svg)
+
+*Figura 2.3. Seis elementos para describir una transformación y sus límites.*
+
 
 Esta estructura es deliberadamente descriptiva. No establece por sí sola que la operación sea la causa única del estado resultante ni que la transformación haya sido eficaz. Para sostener esas conclusiones se necesitaría un análisis adicional, adecuado al sistema y a la pregunta.
 
@@ -312,6 +327,11 @@ Conviene distinguir tres cuestiones que a menudo se confunden:
 Una capacidad puede existir sin estar disponible en todo momento. Una bomba puede formar parte de la configuración capaz de apoyar una reconfiguración, pero encontrarse temporalmente fuera de servicio. Del mismo modo, que los recursos estén disponibles no garantiza que la capacidad pueda ejercerse con eficacia: pueden faltar coordinación, información o condiciones operativas apropiadas.
 
 El rendimiento observado tampoco es una medida directa y completa de la capacidad. Un sistema puede rendir por debajo de lo esperado debido a condiciones adversas, aun cuando conserve la capacidad pertinente; o puede mostrar un buen resultado en una situación concreta sin que ello demuestre que pueda repetirlo bajo otras condiciones. Para interpretar el rendimiento es necesario conocer el contexto y las condiciones en que se produjo.
+
+![Cuatro paneles separan aptitud coordinada, condiciones disponibles, rendimiento observado y maniobra realizada.](../../../assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.es.svg)
+
+*Figura 2.4. Capacidad, disponibilidad, rendimiento y ejecución son afirmaciones distintas.*
+
 
 ### La capacidad no equivale a la transformación ejecutada
 
@@ -374,6 +394,11 @@ Los mecanismos y las dependencias ofrecen perspectivas complementarias. El mecan
 Por ejemplo, la secuencia de maniobras para desviar el caudal forma parte de la descripción del mecanismo. La necesidad de disponer de energía para accionar una bomba, de comunicación entre el sistema de control y los actuadores, o de una presión suficiente en la conducción de entrada expresa dependencias que condicionan el funcionamiento de ese mecanismo. Si una de ellas deja de cumplirse, el mecanismo puede no operar, hacerlo de forma parcial o producir un resultado distinto del previsto.
 
 Esta distinción ayuda a localizar puntos sensibles de una transformación. También permite identificar dónde puede ser necesario introducir redundancia, modificar una interfaz, cambiar una secuencia operativa o revisar las condiciones de funcionamiento. No obstante, reconocer una dependencia no demuestra que sea la causa única de un resultado ni que eliminarla garantice que la transformación se complete.
+
+![Aislamiento, válvulas, bombeo y supervisión coordinados; energía, información y ruta alternativa como dependencias.](../../../assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.es.svg)
+
+*Figura 2.5. Mecanismo de desvío y dependencias que condicionan su funcionamiento.*
+
 
 ### Dependencias críticas, alternativas y propagación de efectos
 
@@ -455,6 +480,11 @@ Al documentar el caso, conviene registrar por separado:
 
 Esta separación permite revisar previsiones e intenciones sin confundirlas con los hechos observados ni con su valoración. También evita atribuir intencionalidad a resultados que surgieron de interacciones distribuidas o presentar como emergente cualquier efecto cuya explicación todavía se desconoce.
 
+![Intención, anticipación, deseabilidad y emergencia rodean el resultado analizado como preguntas diferentes.](../../../assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.es.svg)
+
+*Figura 2.6. Cuatro dimensiones distintas y combinables de análisis.*
+
+
 ### Idea clave
 
 La intención indica si los actores buscaban producir un resultado; la anticipación, si lo habían contemplado en sus expectativas o modelos; la deseabilidad, cómo lo valoran respecto de sus objetivos y preferencias; y la emergencia, si un patrón surge de las interacciones del sistema. Son dimensiones distintas que pueden combinarse y deben analizarse desde una perspectiva, un nivel y un horizonte temporal explícitos. La siguiente sección examina cómo una transformación puede afectar a distintos niveles y escalas del sistema.
@@ -472,6 +502,11 @@ En la red de suministro de agua, el accionamiento de una válvula puede constitu
 
 Estos niveles no describen necesariamente tres transformaciones independientes. Pueden ser distintas descripciones de una misma secuencia de modificaciones relacionadas. Sin embargo, tampoco debe suponerse que todo cambio local se traduzca en un cambio relevante del sistema completo. El efecto a niveles superiores depende de las conexiones, las interacciones, las restricciones y las condiciones operativas.
 
+![Válvula, subsistema de distribución y servicio de red conectados mediante efectos condicionados.](../../../assets/diagrams/TV-DIA-063/source/transformation-system-levels.es.svg)
+
+*Figura 2.7. Los efectos entre niveles dependen de las relaciones del sistema.*
+
+
 ### Escala espacial y alcance funcional
 
 La escala espacial indica la extensión física considerada. Una modificación puede afectar a un punto de la red, a una zona de distribución, a una ciudad o a una infraestructura regional. El **alcance funcional**, por su parte, delimita la función o el conjunto de funciones incluidas en el análisis: por ejemplo, el control de presión, la distribución de caudal o la continuidad del suministro. No constituye una escala adicional en el mismo sentido que la extensión espacial o la resolución temporal; especifica qué aspectos del funcionamiento del sistema se examinan.
@@ -487,6 +522,11 @@ Las transformaciones también se distinguen por su escala temporal. Algunas ocur
 La duración de la operación no coincide necesariamente con la duración de sus efectos. Una maniobra breve puede modificar durante mucho tiempo la configuración de la red; una intervención prolongada puede producir un cambio que se revierte al terminar. También pueden aparecer efectos diferidos, cuando una modificación inicial altera condiciones que influyen en el comportamiento posterior del sistema.
 
 Por ello, describir una transformación requiere indicar el horizonte temporal relevante: cuándo comienza, cuánto dura la operación, cuándo se observa el estado resultante y durante cuánto tiempo se mantienen sus efectos. Una observación puntual puede ser insuficiente para distinguir un cambio estable de una fluctuación transitoria.
+
+![Bandas temporales cualitativas muestran maniobra, recuperación y posibles efectos posteriores.](../../../assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.es.svg)
+
+*Figura 2.8. Duración de la maniobra, recuperación y posibles efectos diferidos.*
+
 
 ### Interacciones y efectos entre niveles
 
@@ -544,6 +584,11 @@ Estas situaciones no forman siempre una progresión lineal. Una transformación 
 
 La terminología debe utilizarse con cuidado. En algunos contextos, «ejecutada» se refiere a que se completó el procedimiento operativo; en otros, puede entenderse como que la transformación se produjo efectivamente. Cuando esa diferencia sea relevante, conviene especificar si se habla de operaciones completadas o de un cambio de estado verificado. Esta precisión evita que una afirmación sobre actividad se interprete como evidencia de resultado.
 
+![Cinco filas independientes relacionan posibilidad, planificación, intento, ejecución y confirmación con sus evidencias.](../../../assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.es.svg)
+
+*Figura 2.9. Cada afirmación requiere evidencia proporcionada a su alcance.*
+
+
 ### Condiciones que median entre posibilidad y ejecución
 
 Que una transformación sea posible bajo ciertas condiciones no implica que esas condiciones estén presentes en el momento en que se considera realizarla. Puede faltar un recurso, no estar disponible un equipo, no existir autorización, haber cambiado la demanda o aparecer una restricción que haga inadecuada la intervención.
@@ -559,6 +604,11 @@ Las transformaciones no siempre se ejecutan de forma completa. Una operación pu
 En el ejemplo de la red, puede aislarse la conducción prevista, pero no completarse la apertura de la ruta alternativa. También puede restablecerse temporalmente el suministro mediante una configuración provisional que después se revierte. Cada caso supone una historia distinta de operaciones y estados, y debe documentarse de acuerdo con lo que realmente ocurrió.
 
 La reversión tampoco significa necesariamente que no haya habido transformación. Puede haberse producido un cambio temporal que posteriormente se deshizo. Para describirlo es necesario identificar la secuencia temporal: estado inicial, modificación intermedia, estado posterior y, cuando corresponda, retorno a una configuración anterior. La duración del cambio y la persistencia de sus efectos forman parte de la descripción.
+
+![Tres trayectorias muestran finalización, modificación parcial interrumpida y retorno posterior a una configuración anterior.](../../../assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.es.svg)
+
+*Figura 2.10. Ejecución completa, interrupción y reversión de configuración.*
+
 
 ### Evidencia proporcional a la afirmación
 
@@ -638,6 +688,11 @@ Las preguntas siguientes permiten comprobar y profundizar la comprensión de las
 ### Ejercicio de aplicación: analizar una transformación en una red de suministro
 
 **Situación ficticia.** Una incidencia obliga a aislar un tramo de la conducción principal. Existe una ruta alternativa. El procedimiento contempla cerrar las válvulas de aislamiento, abrir las de la ruta alternativa y ajustar el bombeo. El registro confirma que las órdenes se emitieron y que las válvulas alcanzaron las posiciones ordenadas. Los sensores muestran que el caudal circula por la ruta alternativa y que la presión se recupera gradualmente. Todavía no hay una inspección que permita determinar si la conducción dañada quedó reparada.
+
+![Ruta alternativa con caudal observado, válvulas confirmadas y presión en recuperación; reparación no verificada.](../../../assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.es.svg)
+
+*Figura 2.11. Situación ficticia del ejercicio: datos disponibles y aspectos no verificados.*
+
 
 Prepara un análisis que:
 

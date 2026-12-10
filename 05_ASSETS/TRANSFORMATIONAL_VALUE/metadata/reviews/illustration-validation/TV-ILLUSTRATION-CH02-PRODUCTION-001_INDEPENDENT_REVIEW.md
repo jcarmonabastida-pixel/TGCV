@@ -50,3 +50,11 @@ Candidate technically intact and **visually suitable for controlled editorial in
 ## Owner approval of the bounded correction — 2026-12-10
 
 **APPROVED** by explicit “Sí” in the review conversation: place figure 2.7 / TV-DIA-063 **immediately after v0.3 line 473** in **both ES and EN**, at the end of the component/subsystem/system levels subsection. Retain figure 2.8 / TV-DIA-064 **after line 489** in both manuscripts. The obsolete 2.7 anchor after line 497 is withdrawn. No renumbering or SVG re-render is required. All other figure placements, figure texts, captions, alt text, identifiers and visual semantics remain as reviewed. Controlled editorial integration is now authorized, but **not yet performed or accepted**; completion requires cross-language insertion/order and asset/registry checks. No publication or changes to `main` authorized.
+
+## Controlled integration — 2026-12-10
+
+Editorial integration of the original production candidate on `strategy/transformational-value-learning`. The uploaded original ZIP and the Exchange Git blob were independently identified as SHA-256 `ebb37911fcb709335fb7700797668240b0f2416c45f571c834035593cd093465` and Git SHA-1 `48d1b4162c3e4a5fb33d3e614c6d4a9f67ec07cb`. All 71 ZIP entries decompressed successfully and the 70 internal SHA-256 checks passed independently. The 22 SVG source files were taken from the exact candidate ZIP without changes.
+
+Integrated all 11 ES and all 11 EN figures, captions and alt texts in the v0.3 CH02 manuscripts, using approved placement points from the producer manifest. Figure 2.7 / TV-DIA-063 uses the **owner-approved** corrected insertion immediately after original line 473, preserving numerical order before figure 2.8 / TV-DIA-064 after original line 489. Scientific manuscript prose and draft/version metadata were not intentionally revised. The canonical content registry now assigns TV-DIA-057–067 to TV-CH-02 with bilingual SVG paths, truthful `draft` status and a complete chapter asset list. The diagrams index and original candidate manifest are preserved for provenance.
+
+**Scope restriction:** only the editorial branch; no changes to `main`, CI/workflows or publication. Technical integration is not owner approval of the integrated chapter or browser/mobile accessibility certification. Independent post-commit readback remains an explicit final verification gate.
