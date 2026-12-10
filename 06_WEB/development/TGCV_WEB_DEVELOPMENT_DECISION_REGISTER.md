@@ -91,6 +91,10 @@ Toda decisión nueva o modificada debe incorporar: **ID estable; fecha y autorid
 
 Separar los estados **propuesto**, **aprobado**, **implementado**, **verificado**, **aceptado**, **sustituido**, **suspendido** y **cerrado**. «Aprobado» no significa «implementado»; «PASS» no significa «aceptado»; «cerrado experimentalmente» no equivale a «acreditado operativamente»; «custodiado» no significa «publicable». Registrar autorizaciones **preparadas, concedidas, consumidas y caducadas/revocadas** sin reactivarlas por traslado de texto.
 
+#### Verificación T04 — acreditación funcional (2026-12-10)
+
+T04.1 PASS comunicado por Codex Cloud (challenge.txt 84 bytes, commit d9f553ec69783551e4ac1d807afc99dd83ad797f, SHA-256 25385a1e9cf541cf18457f96acc2e351b06696b0c5e0e869940a1e28cbd7b6d2). T04.2 PASS independiente en ChatGPT: archivo response.txt recuperado por commit 7dcdf1a1fa74bfc1b447d058d825170162fd43ee, 103 bytes, SHA-256 e79d81ead1ab5f6484ec0ff95bddb117d79146ae53ad5bf578ad9b9e062006a1, contenido exacto, única adición del commit, main coincidente, repositorio privado y cero runs push. Intercambio autorizado de texto inocuo acreditado; no inferir transferencia binaria/grande, automatización ni borrado histórico. T05 reconciliación integrada y T06 cierre pendientes. B.2.6 no iniciado.
+
 ### 4.1 Ciclo de incorporación y cierre
 
 ```mermaid
