@@ -99,7 +99,7 @@ Revisar los mecanismos de preparación de contenidos de la PoC Starlight del lib
 Validar preservación de significado, estructura, alcance científico y contenido aprobado; incluir capítulos, traducciones, figuras, glosarios, referencias y recursos didácticos. Mantener navegación contextual, índices, búsqueda, notación matemática y diagramas, experiencias ES/EN equivalentes.
 
 
-Los exploradores Learning se implementarán en SP4 a partir de especificaciones y objetivos aprobados por SP2. Value Explorer no tiene código implementado; recuperar fuentes metodológicas VALUE, no auditar una implementación inexistente.
+Los exploradores Learning se implementarán en SP4 a partir de especificaciones y objetivos aprobados por SP2. Fuente canónica editorial: [TV_INTERACTIVE_RESOURCES_SPECIFICATION.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/f6d7638d675eed11900fb6b4a56f28d9c254bcda/05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md), rama strategy/transformational-value-learning, directorio 05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/. Versión 1.0: TV-CE-001, TV-CE-002 y TV-CE-003 identificados y especificados; catálogo global y aprobación integral pendientes, sin código ejecutable recuperado ni implementación acreditada. Fijar revisión autorizada por paquete; SP2 autoridad editorial, SP4 implementación técnica. Value Explorer no tiene código implementado; recuperar fuentes metodológicas VALUE, no auditar una implementación inexistente.
 
 ### Distribución organizativa objetivo
 
