@@ -262,3 +262,7 @@ Codex reporta APTO para revisión, STOP activación: expediente Cloud PT0-TRANS-
 
 ### B.3.1-R01 — STOP transferencia (2026-12-10)
 Expediente original no localizado en Cloud; destino Exchange HTTP404, sin escritura según Codex. ZIP J01 preservado en Exchange commit 3b486c713e8a98cf2d5f78dc88829cf5980263df. R01 no verificable íntegramente; dependencias comprobadas en fuente publicada. Ficha 4ce2320ec94d9cd8f2b0bcf338abe2fd56ff8860. Propuesta R02 nuevo candidato con alcance ampliado y transferencia en misma sesión, pendiente autorización. Sin activación ni Actions.
+
+
+### B.3.1-R02 — autorizado (2026-12-10)
+Dirección autoriza alcance integrado workflow, plantilla, observador, integrador y pruebas focalizadas; 60 minutos máximo dos ciclos, transferencia obligatoria en misma sesión a Exchange privado incluso STOP. Ficha cb7d37ecd2201794ee54c04eae784dc532c051f7. Sin publicación técnica, Actions, main TGCV, B.3.2 ni F1. Pendiente ejecución Cloud y revisión independiente.
