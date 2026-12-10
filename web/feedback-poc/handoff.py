@@ -67,6 +67,10 @@ def unseal(raw, expected, producer, expected_digest):
 
 
 def read_artifact(directory, artifact_id, archive_digest):
+    return read_members(directory, artifact_id, archive_digest, {"manifest.json": LIMIT})["manifest.json"]
+
+
+def read_members(directory, artifact_id, archive_digest, members, *, archive_limit=LIMIT):
     # The producer's artifact ID and digests come from trusted needs outputs.
     # The pinned download action binds the requested ID to the current run.
     require(ID.fullmatch(artifact_id) and HEX.fullmatch(archive_digest), "artifact-descriptor")
@@ -77,18 +81,21 @@ def read_artifact(directory, artifact_id, archive_digest):
     descriptor = os.open(entries[0], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(descriptor, "rb") as stream:
         metadata = os.fstat(stream.fileno())
-        require(stat.S_ISREG(metadata.st_mode) and metadata.st_size <= LIMIT, "archive-file")
-        zipped = stream.read(LIMIT + 1)
+        require(stat.S_ISREG(metadata.st_mode) and metadata.st_size <= archive_limit, "archive-file")
+        zipped = stream.read(archive_limit + 1)
     require(len(zipped) == metadata.st_size and digest(zipped) == archive_digest, "archive-digest")
     with ZipFile(BytesIO(zipped)) as archive:
-        members = archive.infolist()
-        require(len(members) == 1, "archive-members")
-        item = members[0]
-        mode = item.external_attr >> 16
-        require(item.filename == "manifest.json" and item.orig_filename == item.filename and
-                stat.S_IFMT(mode) in (0, stat.S_IFREG) and not (mode & 0o7111) and
-                item.file_size <= LIMIT, "archive-entry")
-        with archive.open(item) as stream:
-            raw = stream.read(LIMIT + 1)
-        require(len(raw) == item.file_size, "archive-size")
-    return raw
+        entries = archive.infolist()
+        require(len(entries) == len(members), "archive-members")
+        contents = {}
+        for item in entries:
+            mode = item.external_attr >> 16
+            name = item.filename
+            require(name in members and name not in contents and item.orig_filename == name and
+                    stat.S_IFMT(mode) in (0, stat.S_IFREG) and not (mode & 0o7111) and
+                    item.file_size <= members[name], "archive-entry")
+            with archive.open(item) as stream:
+                raw = stream.read(members[name] + 1)
+            require(len(raw) == item.file_size, "archive-size")
+            contents[name] = raw
+    return contents

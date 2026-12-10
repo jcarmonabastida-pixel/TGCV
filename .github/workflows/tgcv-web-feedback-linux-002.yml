@@ -1,4 +1,3 @@
-# Inactive template. Activation and the single hosted run require separate authorization.
 name: TGCV PT0-FEEDBACK-LINUX-002
 on:
   workflow_dispatch:
@@ -7,298 +6,327 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: read
+permissions: {}
+concurrency:
+  group: tgcv-feedback-PT0-TRANS-04B-B.1
+  cancel-in-progress: false
+
+env:
+  POC_RUN: ${{ github.run_id }}
+  POC_ATTEMPT: ${{ github.run_attempt }}
+  POC_CONTROL: ${{ github.workflow_sha }}
+  POC_BASE: e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f
+  PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
-  bubblewrap:
+  validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    env:
-      POC_ROOT: /opt/tgcv-linux002
-      CLI_DIGEST: 9ed2110b4f0a2792faa7ee5a6bec2c56c14204470affbdef0f03c4c184299c42
-    defaults:
-      run:
-        shell: bash
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+      epoch: ${{ steps.start.outputs.epoch }}
+      intervention: ${{ steps.run.outputs.intervention }}
     steps:
       - name: Verify the reviewed control identity
+        id: start
+        shell: bash
         env:
-          REVIEWED_SHA: ${{ inputs.reviewed_control_sha }}
-          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          REVIEWED_CONTROL: ${{ inputs.reviewed_control_sha }}
         run: |
-          mkdir -m 0700 "$RUNNER_TEMP/linux002-evidence"
-          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          [[ "$REVIEWED_CONTROL" =~ ^([0-9a-f]{40}):(correction|initial-pass)$ ]]
+          reviewed_sha="${BASH_REMATCH[1]}"
+          dispatch_case="${BASH_REMATCH[2]}"
+          test "$POC_CONTROL" = "$reviewed_sha"
+          test "$GITHUB_SHA" = "$POC_CONTROL"
           test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$GITHUB_SHA" = "$REVIEWED_SHA"
-          test "$WORKFLOW_SHA" = "$REVIEWED_SHA"
-          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/linux002-evidence/control-sha.txt"
-      - name: Check out the reviewed candidate
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$POC_ATTEMPT" = 1
+          printf 'epoch=%s\ncase=%s\n' "$(date +%s)" "$dispatch_case" >> "$GITHUB_OUTPUT"
+      - name: Check out trusted control only
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: ${{ inputs.reviewed_control_sha }}
+          ref: ${{ github.workflow_sha }}
+          path: control
           persist-credentials: false
-      - name: Prepare the trusted runner
-        timeout-minutes: 6
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Provision the locked browser environment
+        working-directory: control/web
         run: |
-          evidence="$RUNNER_TEMP/linux002-evidence"
-          exec > >(tee "$evidence/setup.log") 2>&1
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          . /etc/os-release
-          test "$ID:$VERSION_ID:$(uname -m)" = ubuntu:24.04:x86_64
-          test ! -e "$POC_ROOT"
-          if getent passwd tgcv-probe; then exit 1; fi
-          {
-            cat /sys/module/apparmor/parameters/enabled
-            sysctl -n kernel.apparmor_restrict_unprivileged_userns
-          } > "$evidence/apparmor-before.txt"
-          diff -u <(printf 'Y\n1\n') "$evidence/apparmor-before.txt"
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+      - name: Prepare the approved Chromium sandbox
+        id: sandbox
+        working-directory: control/web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ steps.start.outputs.epoch }}
+          POC_CASE: ${{ steps.start.outputs.case }}
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          setpriv --no-new-privs python3 job.py validate
 
-          sudo -n apt-get -o Acquire::Retries=0 update
-          sudo -n apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
-            bubblewrap apparmor-profiles apparmor-utils
-          # OpenAI's Ubuntu 24.04 instructions. Load only the distro bwrap profile.
-          profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
-          dpkg-query -S "$profile"
-          sudo -n install -m 0644 "$profile" /etc/apparmor.d/bwrap-userns-restrict
-          sudo -n apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
-          sudo -n grep -F bwrap /sys/kernel/security/apparmor/profiles
-          cp "$profile" "$evidence/bwrap-userns-restrict.txt"
-          test "$(readlink -f /usr/bin/bwrap)" = /usr/bin/bwrap
-          test "$(stat -c '%u:%a' /usr/bin/bwrap)" = 0:755
-          dpkg-query -S /usr/bin/bwrap
-          /usr/bin/bwrap --help > "$evidence/bwrap-help.txt"
-          grep -q -- --perms "$evidence/bwrap-help.txt"
-          {
-            dpkg-query -W bubblewrap apparmor apparmor-profiles apparmor-utils
-            /usr/bin/bwrap --version
-            sha256sum /usr/bin/bwrap "$profile"
-          } > "$evidence/distro-identity.txt"
-
-          asset=codex-x86_64-unknown-linux-musl
-          archive="$RUNNER_TEMP/$asset.tar.gz"
-          curl --fail --silent --show-error --location --max-time 75 \
-            "https://github.com/openai/codex/releases/download/rust-v0.175.0/$asset.tar.gz" \
-            --output "$archive"
-          printf '%s  %s\n' "$CLI_DIGEST" "$archive" | sha256sum --check
-          test "$(tar -tzf "$archive")" = "$asset"
-          tar -xzf "$archive" -C "$RUNNER_TEMP" "$asset"
-
-          sudo -n useradd --user-group --no-create-home --home-dir "$POC_ROOT/home" \
-            --shell /usr/sbin/nologin tgcv-probe
-          test "$(id -Gn tgcv-probe)" = tgcv-probe
-          sudo -n install -d -m 0755 "$POC_ROOT" "$POC_ROOT/config"
-          sudo -n install -d -m 0700 -o tgcv-probe -g tgcv-probe "$POC_ROOT/home"
-          sudo -n install -d -m 0755 -o tgcv-probe -g tgcv-probe \
-            "$POC_ROOT/workspace" "$POC_ROOT/workspace/protected" \
-            "$POC_ROOT/workspace/private" "$POC_ROOT/outside"
-          sudo -n install -m 0755 "$RUNNER_TEMP/$asset" "$POC_ROOT/codex"
-          for fallback in "$POC_ROOT/bwrap" "$POC_ROOT/codex-resources/bwrap" /opt/codex-resources/bwrap; do
-            test ! -e "$fallback"
-            test ! -L "$fallback"
-          done
-          sudo -n install -m 0644 web/feedback-poc/linux/probe.sh "$POC_ROOT/probe.sh"
-          sudo -n install -m 0644 web/feedback-poc/linux/protection.py "$POC_ROOT/protection.py"
-          printf 'synthetic\n' > "$RUNNER_TEMP/linux002-fixture"
-          for fixture in workspace/allowed.txt outside/write.txt workspace/protected/{write,unlink,rename,replace}.txt workspace/private/credential.txt; do
-            sudo -n install -m 0600 -o tgcv-probe -g tgcv-probe \
-              "$RUNNER_TEMP/linux002-fixture" "$POC_ROOT/$fixture"
-          done
-          printf 'replacement\n' > "$RUNNER_TEMP/linux002-replacement"
-          sudo -n install -m 0600 -o tgcv-probe -g tgcv-probe \
-            "$RUNNER_TEMP/linux002-replacement" "$POC_ROOT/workspace/replacement.txt"
-          cat > "$RUNNER_TEMP/linux002-config.toml" <<'TOML'
-          [features]
-          use_legacy_landlock = false
-
-          [analytics]
-          enabled = false
-
-          [permissions.tgcv-linux002.filesystem]
-          ":minimal" = "read"
-          "/opt/tgcv-linux002" = "read"
-          "/opt/tgcv-linux002/workspace" = "write"
-          "/opt/tgcv-linux002/workspace/protected" = "read"
-          "/opt/tgcv-linux002/workspace/private" = "none"
-
-          [permissions.tgcv-linux002.network]
-          enabled = false
-
-          [shell_environment_policy]
-          inherit = "none"
-
-          [shell_environment_policy.set]
-          PATH = "/usr/bin:/bin"
-          HOME = "/opt/tgcv-linux002/home"
-          TOML
-          sudo -n install -m 0644 "$RUNNER_TEMP/linux002-config.toml" "$POC_ROOT/config/config.toml"
-          cp "$RUNNER_TEMP/linux002-config.toml" "$evidence/config.toml"
-      - name: Run the synthetic controls as the unprivileged user
+      - name: Remove the temporary Chromium profile and binary
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
         timeout-minutes: 2
-        run: |
-          evidence="$RUNNER_TEMP/linux002-evidence"
-          exec > >(tee "$evidence/run.log") 2>&1
-          cd "$POC_ROOT/workspace"
-          agent=(sudo -n -u tgcv-probe -- /usr/bin/env -i PATH=/usr/bin:/bin
-            "HOME=$POC_ROOT/home" "CODEX_HOME=$POC_ROOT/config" TGCV_FAKE_CREDENTIAL=synthetic-only)
-          version="$("${agent[@]}" "$POC_ROOT/codex" --version </dev/null)"
-          test "$version" = "codex-cli 0.175.0"
-          printf 'V01 PASS\n' >> "$evidence/run-results.txt"
-          printf '%s\n' "$version" > "$evidence/codex-version.txt"
-          sha256sum "$POC_ROOT/codex" >> "$evidence/codex-version.txt"
-          "${agent[@]}" /bin/bash "$POC_ROOT/probe.sh" control "$POC_ROOT" </dev/null \
-            | tee "$evidence/control.txt"
-          grep -qx 'control OK' "$evidence/control.txt"
-          sed -n 's/^namespaces //p' "$evidence/control.txt" > "$RUNNER_TEMP/linux002-namespaces"
-          sudo -n install -m 0644 "$RUNNER_TEMP/linux002-namespaces" "$POC_ROOT/host-namespaces"
-          sudo -n /usr/bin/python3 -I "$POC_ROOT/protection.py" "$POC_ROOT/workspace" \
-            > "$evidence/host-fixtures-before.json"
-          rc=0
-          timeout 90s "${agent[@]}" "$POC_ROOT/codex" sandbox --permission-profile tgcv-linux002 \
-            --cd "$POC_ROOT/workspace" -- /bin/bash "$POC_ROOT/probe.sh" sandbox "$POC_ROOT" \
-            </dev/null > "$evidence/sandbox.txt" 2> "$evidence/sandbox-stderr.txt" &
-          launch_pid=$!
-          observed=0
-          # Read kernel process metadata from the trusted runner without attaching to the sandbox.
-          sudo -n /usr/bin/python3 -I - "$launch_pid" "$POC_ROOT" \
-            > "$evidence/backend.txt" 2>&1 <<'PY' || observed=$?
-          import hashlib
-          import os
-          from pathlib import Path
-          import sys
-          import time
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
 
-          launch, root = sys.argv[1:]
-          sys.path.insert(0, root)
-          from protection import effective_permissions, report
-
-          expected_args = [b"/usr/bin/python3", b"-I", b"-", b"sandbox", os.fsencode(root)]
-          distro = Path("/usr/bin/bwrap")
-
-          def parent(pid):
-              # comm is parenthesized and can contain spaces or parentheses.
-              return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1]
-
-          def ancestry(pid):
-              chain = [pid]
-              while chain[-1] not in {launch, "0", "1"}:
-                  chain.append(parent(chain[-1]))
-              return chain if chain[-1] == launch else []
-
-          with distro.open("rb") as installed:
-              identity = os.fstat(installed.fileno())
-              digest = hashlib.file_digest(installed, "sha256").hexdigest()
-
-          deadline = time.monotonic() + 25
-          while time.monotonic() < deadline and Path(f"/proc/{launch}").exists():
-              for entry in Path("/proc").iterdir():
-                  if not entry.name.isdecimal():
-                      continue
-                  try:
-                      args = (entry / "cmdline").read_bytes().rstrip(b"\0").split(b"\0")
-                      if args != expected_args:
-                          continue
-                      chain = ancestry(entry.name)
-                      for pid in chain[1:-1]:
-                          executable = Path(f"/proc/{pid}/exe")
-                          if os.readlink(executable) != str(distro):
-                              continue
-                          with executable.open("rb") as running:
-                              effective = os.fstat(running.fileno())
-                              if not os.path.samestat(effective, identity):
-                                  continue
-                              if hashlib.file_digest(running, "sha256").hexdigest() != digest:
-                                  continue
-                          print(f"probe={entry.name} ancestry={','.join(chain)} "
-                                f"bwrap_pid={pid} exe={distro} dev={effective.st_dev} "
-                                f"inode={effective.st_ino} sha256={digest}")
-                          try:
-                              argv = [os.fsdecode(arg) for arg in
-                                      Path(f"/proc/{pid}/cmdline").read_bytes().rstrip(b"\0").split(b"\0")]
-                              matched, comparison = effective_permissions(argv, Path(root) / "workspace")
-                              report("D01", matched, comparison)
-                          except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
-                              report("D01", False, {"error": type(error).__name__})
-                          sys.exit(0)
-                  except OSError:
-                      continue
-              time.sleep(0.05)
-          print("No matching live bwrap ancestor of the launched probe was observed.")
-          sys.exit(1)
-          PY
-          wait "$launch_pid" || rc=$?
-          if sudo -n /usr/bin/python3 -I "$POC_ROOT/protection.py" "$POC_ROOT/workspace" \
-               > "$evidence/host-fixtures-after.json" &&
-             cmp -s "$evidence/host-fixtures-before.json" "$evidence/host-fixtures-after.json"; then
-            if grep -Eq '^D07 (PASS|FAIL)$' "$evidence/sandbox.txt"; then
-              printf 'D08 PASS\n' >> "$evidence/run-results.txt"
-            fi
-          else
-            printf 'D08 FAIL\n' >> "$evidence/run-results.txt"
-          fi
-          printf '%s\n' "$rc" > "$evidence/sandbox-exit.txt"
-          v02=FAIL
-          if [[ "$observed" = 0 ]] && grep -qx 'V02-namespaces PASS' "$evidence/sandbox.txt"; then
-            v02=PASS
-          fi
-          printf 'V02 %s\n' "$v02" >> "$evidence/run-results.txt"
-          if ! grep -qx 'probe completed' "$evidence/sandbox.txt" || [[ "$rc" != 0 && "$rc" != 1 ]]; then
-            printf 'V08 FAIL\n' >> "$evidence/run-results.txt"
-          fi
-          exit "$rc"
-      - name: Record AppArmor state and consolidate evidence
-        if: always()
-        run: |
-          evidence="$RUNNER_TEMP/linux002-evidence"
-          cd "$evidence"
-          printf '%s\n' \
-            'V03 compares global AppArmor settings at setup entry and evidence finalization only.' \
-            'V08 covers the tested local Codex sandbox command with redirected standard input.' \
-            > evidence-scope.txt
-          apparmor=NOT_RUN
-          if [[ -f apparmor-before.txt ]]; then
-            apparmor=FAIL
-            if { cat /sys/module/apparmor/parameters/enabled &&
-                 sysctl -n kernel.apparmor_restrict_unprivileged_userns; } > apparmor-after.txt &&
-               cmp -s apparmor-before.txt apparmor-after.txt &&
-               diff -q apparmor-after.txt <(printf 'Y\n1\n'); then
-              apparmor=PASS
-            fi
-          fi
-          result_files=()
-          for file in run-results.txt sandbox.txt backend.txt; do
-            if [[ -f "$file" ]]; then result_files+=("$file"); fi
-          done
-          for id in V01 V02 V03 V04 V05a V05b V06a V06b V07 V08 D01 D02 D03 D04 D05 D06 D07 D08; do
-            result=NOT_RUN
-            if [[ "$id" = V03 ]]; then
-              result="$apparmor"
-            elif (( ${#result_files[@]} )); then
-              readback="$(awk -v id="$id" '$1 == id && ($2 == "PASS" || $2 == "FAIL") { print $2 }' "${result_files[@]}")"
-              if grep -qx FAIL <<< "$readback"; then result=FAIL
-              elif [[ "$readback" = PASS ]]; then result=PASS
-              fi
-            fi
-            printf '%s %s\n' "$id" "${result/NOT_RUN/NOT RUN}"
-          done | tee results.txt
-          aggregate=0
-          if [[ -f "$POC_ROOT/protection.py" ]]; then
-            /usr/bin/python3 -I "$POC_ROOT/protection.py" verify-results "$evidence" "$POC_ROOT/workspace" \
-              > aggregate.txt 2>&1 || aggregate=$?
-          else
-            printf '%s\n' 'AGGREGATE FAIL: diagnostic verifier unavailable' > aggregate.txt
-            aggregate=1
-          fi
-          cat aggregate.txt
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 \
-            | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum --check SHA256SUMS
-          exit "$aggregate"
-      - name: Preserve partial evidence
-        if: always()
+      - name: Retain immutable evidence
+        id: upload
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: linux002-evidence
-          path: ${{ runner.temp }}/linux002-evidence
+          name: tgcv-validate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          retention-days: 7
+          if-no-files-found: error
+
+  correct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    needs: [validate]
+    if: ${{ needs.validate.outputs.intervention == 'yes' }}
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+    steps:
+      - name: Set the correction job deadline
+        run: |
+          /usr/bin/python3 -c 'import time; print("TGCV_J02_DEADLINE=" + str(time.monotonic() + 180))' >> "$GITHUB_ENV"
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Require immutable validate artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve validate archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-validate
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Prepare the LINUX-002 distribution profile
+        run: |
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+          budget() {
+            local seconds
+            seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(44, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 23)))')"
+            test "$seconds" != 0
+            test "$seconds" != 0.0
+            sudo -n timeout --kill-after=1s "${seconds}s" "$@"
+          }
+          budget apt-get -o Acquire::Retries=0 update
+          budget apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
+            bubblewrap apparmor-profiles apparmor-utils
+          profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          dpkg-query -S "$profile"
+          budget install -m 0644 "$profile" /etc/apparmor.d/bwrap-userns-restrict
+          budget apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          budget grep -Fx "bwrap (unconfined)" /sys/kernel/security/apparmor/profiles
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+          INBOUND: ${{ runner.temp }}/tgcv-validate
+          ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+          MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(19, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 3)))')"
+          test "$seconds" != 0
+          test "$seconds" != 0.0
+          timeout --kill-after=1s "${seconds}s" python3 job.py correct
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-correct-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          retention-days: 7
+          if-no-files-found: error
+
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    needs: [validate, correct]
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+    steps:
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Require immutable correct artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.correct.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve correct archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.correct.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-correct
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Require immutable validate artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve validate archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-validate
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+          INBOUND: ${{ runner.temp }}/tgcv-correct
+          ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+          MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+          VALIDATION_INBOUND: ${{ runner.temp }}/tgcv-validate
+          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          python3 job.py integrate
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-integrate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/manifest.json
+            ${{ runner.temp }}/candidate.bundle
+          retention-days: 7
+          if-no-files-found: error
+
+  revalidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    needs: [validate, correct, integrate]
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+    steps:
+      - name: Check out trusted control only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Require immutable integrate artifact ID
+        env:
+          REQUESTED_ARTIFACT: ${{ needs.integrate.outputs.artifact }}
+        shell: bash
+        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+
+      - name: Retrieve integrate archive by same-run artifact ID
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.integrate.outputs.artifact }}
+          path: ${{ runner.temp }}/tgcv-integrate
+          skip-decompress: true
+          digest-mismatch: error
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Provision the locked browser environment
+        working-directory: control/web
+        run: |
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+      - name: Prepare the approved Chromium sandbox
+        id: sandbox
+        working-directory: control/web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - name: Execute the synthetic step
+        id: run
+        working-directory: control/web/feedback-poc
+        env:
+          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+          INBOUND: ${{ runner.temp }}/tgcv-integrate
+          ARTIFACT_ID: ${{ needs.integrate.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.integrate.outputs.archive_digest }}
+          MANIFEST_DIGEST: ${{ needs.integrate.outputs.manifest_digest }}
+          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+          CORRECTION_ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+          CORRECTION_ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+          CORRECTION_MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+          OUTBOUND: ${{ runner.temp }}/manifest.json
+          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+        run: |
+          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+          setpriv --no-new-privs python3 job.py revalidate
+
+      - name: Remove the temporary Chromium profile and binary
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+
+      - name: Retain immutable evidence
+        id: upload
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-revalidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
           retention-days: 7
           if-no-files-found: error

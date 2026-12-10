@@ -1,5 +1,5 @@
 # Inactive template. Activation and real runners require separate authorization.
-name: TGCV Feedback 4B.3b synthetic
+name: TGCV Feedback B.1 synthetic
 on:
   workflow_dispatch:
     inputs:
@@ -13,20 +13,20 @@ on:
 
 permissions: {}
 concurrency:
-  group: tgcv-feedback-PT0-TRANS-04B.3b.2
+  group: tgcv-feedback-PT0-TRANS-04B-B.1
   cancel-in-progress: false
 
 env:
   POC_RUN: ${{ github.run_id }}
   POC_ATTEMPT: ${{ github.run_attempt }}
   POC_CONTROL: ${{ github.workflow_sha }}
-  POC_CANDIDATE: 0a5995e33539dbcd516e4f834dd5a7ade958e713
+  POC_BASE: e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f
   PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 10
     permissions:
       contents: read
     outputs:
@@ -53,17 +53,39 @@ jobs:
           ref: ${{ github.workflow_sha }}
           path: control
           persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Provision the locked browser environment
+        working-directory: control/web
+        run: |
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+      - name: Prepare the approved Chromium sandbox
+        id: sandbox
+        working-directory: control/web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
       - name: Execute the synthetic step
         id: run
         working-directory: control/web/feedback-poc
         env:
           POC_EPOCH: ${{ steps.start.outputs.epoch }}
           POC_CASE: ${{ inputs.case }}
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
           OUTBOUND: ${{ runner.temp }}/manifest.json
           GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
         run: |
           test "$(git rev-parse HEAD)" = "$POC_CONTROL"
-          python3 job.py validate
+          setpriv --no-new-privs python3 job.py validate
+
+      - name: Remove the temporary Chromium profile and binary
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
 
       - name: Retain immutable evidence
         id: upload
@@ -75,7 +97,7 @@ jobs:
           if-no-files-found: error
 
   correct:
-    runs-on: macos-15-intel
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
       contents: read
@@ -86,6 +108,9 @@ jobs:
       archive_digest: ${{ steps.upload.outputs.artifact-digest }}
       manifest_digest: ${{ steps.run.outputs.manifest_digest }}
     steps:
+      - name: Set the correction job deadline
+        run: |
+          /usr/bin/python3 -c 'import time; print("TGCV_J02_DEADLINE=" + str(time.monotonic() + 180))' >> "$GITHUB_ENV"
       - name: Check out trusted control only
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -105,6 +130,26 @@ jobs:
           path: ${{ runner.temp }}/tgcv-validate
           skip-decompress: true
           digest-mismatch: error
+      - name: Prepare the LINUX-002 distribution profile
+        run: |
+          test "$(cat /sys/module/apparmor/parameters/enabled)" = Y
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+          budget() {
+            local seconds
+            seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(44, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 23)))')"
+            test "$seconds" != 0
+            test "$seconds" != 0.0
+            sudo -n timeout --kill-after=1s "${seconds}s" "$@"
+          }
+          budget apt-get -o Acquire::Retries=0 update
+          budget apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
+            bubblewrap apparmor-profiles apparmor-utils
+          profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          dpkg-query -S "$profile"
+          budget install -m 0644 "$profile" /etc/apparmor.d/bwrap-userns-restrict
+          budget apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          budget grep -Fx "bwrap (unconfined)" /sys/kernel/security/apparmor/profiles
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
       - name: Execute the synthetic step
         id: run
         working-directory: control/web/feedback-poc
@@ -118,7 +163,10 @@ jobs:
           GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
         run: |
           test "$(git rev-parse HEAD)" = "$POC_CONTROL"
-          bash macos-sandbox.sh
+          seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(19, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 3)))')"
+          test "$seconds" != 0
+          test "$seconds" != 0.0
+          timeout --kill-after=1s "${seconds}s" python3 job.py correct
 
       - name: Retain immutable evidence
         id: upload
@@ -196,16 +244,18 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: tgcv-integrate-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/manifest.json
+          path: |
+            ${{ runner.temp }}/manifest.json
+            ${{ runner.temp }}/candidate.bundle
           retention-days: 7
           if-no-files-found: error
 
   revalidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 10
     permissions:
       contents: read
-    needs: [validate, integrate]
+    needs: [validate, correct, integrate]
     outputs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
       archive_digest: ${{ steps.upload.outputs.artifact-digest }}
@@ -230,6 +280,20 @@ jobs:
           path: ${{ runner.temp }}/tgcv-integrate
           skip-decompress: true
           digest-mismatch: error
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Provision the locked browser environment
+        working-directory: control/web
+        run: |
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+      - name: Prepare the approved Chromium sandbox
+        id: sandbox
+        working-directory: control/web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
       - name: Execute the synthetic step
         id: run
         working-directory: control/web/feedback-poc
@@ -239,11 +303,25 @@ jobs:
           ARTIFACT_ID: ${{ needs.integrate.outputs.artifact }}
           ARCHIVE_DIGEST: ${{ needs.integrate.outputs.archive_digest }}
           MANIFEST_DIGEST: ${{ needs.integrate.outputs.manifest_digest }}
+          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+          CORRECTION_ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+          CORRECTION_ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+          CORRECTION_MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
           OUTBOUND: ${{ runner.temp }}/manifest.json
           GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
         run: |
           test "$(git rev-parse HEAD)" = "$POC_CONTROL"
-          python3 job.py revalidate
+          setpriv --no-new-privs python3 job.py revalidate
+
+      - name: Remove the temporary Chromium profile and binary
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
 
       - name: Retain immutable evidence
         id: upload

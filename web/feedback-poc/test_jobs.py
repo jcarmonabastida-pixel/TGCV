@@ -1,5 +1,6 @@
 """B01–B12 local controls. Hosted runner checks remain separately pending."""
 
+from dataclasses import asdict
 from pathlib import Path
 import os
 import subprocess
@@ -10,14 +11,14 @@ import unittest
 from zipfile import ZipFile, ZipInfo
 
 from contract import AUTHORIZED_BASE, Rejected
-from git_adapter import FIXTURE, REF, LocalGitTree
-from handoff import digest, identity, read_artifact, seal, unseal
+from git_adapter import ENV, FIXTURE, REF, LocalGitTree
+from handoff import digest, read_artifact, seal, unseal
 from integration import Proposal
-from job import AUTH, EDIT
+from job import AUTH, BUNDLE_NAME, EDIT, TECHNICAL_BASE, stage_identity
 
 HERE = Path(__file__).resolve().parent
-BASE = "0a5995e33539dbcd516e4f834dd5a7ade958e713"
-PRESERVATION_BASE = "7052a8cd66058cd047e8372d0019e4bd9d70b843"
+PRESERVATION_BASE = TECHNICAL_BASE
+HISTORICAL_BASE = "7052a8cd66058cd047e8372d0019e4bd9d70b843"
 
 
 class JobsTests(unittest.TestCase):
@@ -25,9 +26,10 @@ class JobsTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.identity = identity("22", "1", "a" * 40, BASE)
+        self.identity = stage_identity("22", "1", "a" * 40, TECHNICAL_BASE)
 
-    def archive(self, name, raw, member="manifest.json", mode=0o100644):
+    def archive(self, name, raw, member="manifest.json", mode=0o100644,
+                artifact_id="1", objects=None):
         path = self.root / name
         path.mkdir()
         archive = path / "raw.zip"
@@ -36,38 +38,123 @@ class JobsTests(unittest.TestCase):
         entry.external_attr = mode << 16
         with ZipFile(archive, "w") as bundle:
             bundle.writestr(entry, raw)
-        key = {"INBOUND": str(path), "ARTIFACT_ID": "1",
+            if objects is not None:
+                bundle.writestr(BUNDLE_NAME, objects)
+        key = {"INBOUND": str(path), "ARTIFACT_ID": artifact_id,
                "ARCHIVE_DIGEST": digest(archive.read_bytes()), "MANIFEST_DIGEST": digest(raw)}
         return key
 
-    def stage(self, stage, scope=None, succeed=True, **inputs):
+    def stage(self, stage, scope=None, rejection=None, **inputs):
         root = self.root / stage
         root.mkdir()
         out = root / "manifest.json"
         outputs = root / "outputs"
         env = dict(os.environ, POC_RUN="22", POC_ATTEMPT="1", POC_CONTROL="a" * 40,
-                   POC_CANDIDATE=BASE, POC_EPOCH=str(int(time.time())), GIT_FIXTURE=str(root / "git"),
+                   POC_BASE=TECHNICAL_BASE, POC_EPOCH=str(int(time.time())), GIT_FIXTURE=str(root / "git"),
                    OUTBOUND=str(out), GITHUB_OUTPUT=str(outputs), POC_CASE="correction",
                    PYTHONDONTWRITEBYTECODE="1")
+        env["GITHUB_ACTIONS"] = "false"
         env.update(inputs)
         result = subprocess.run([sys.executable, str(HERE / "job.py"), stage], env=env,
                                 text=True, capture_output=True)
-        self.assertEqual(result.returncode == 0, succeed, result.stderr)
-        if succeed:
+        self.assertEqual(result.returncode == 0, rejection is None, result.stderr)
+        if rejection is not None:
+            self.assertEqual(result.stderr.splitlines()[-1], f"PARADA: {rejection}")
+            self.assertFalse(out.exists())
+        else:
             self.assertIn(f"{stage} PASS", result.stdout)
             self.assertIn(f"manifest_digest={digest(out.read_bytes())}", outputs.read_text())
             if scope:
                 self.assertIn(scope, outputs.read_text())
             return out.read_bytes()
 
-    def test_B01(self):
-        validation = self.archive("v", self.stage("validate", "intervention=yes"))
-        proposal = self.archive("p", self.stage("correct", **validation))
+    def integrated_artifact(self):
+        raw = self.stage("validate", "intervention=yes")
+        validation = self.archive("v", raw)
+        validated = unseal(raw, self.identity, "validate", digest(raw))
+        origin = {"id": validation["ARTIFACT_ID"], "archiveDigest": validation["ARCHIVE_DIGEST"],
+                  "manifestDigest": validation["MANIFEST_DIGEST"]}
+        # A local test vector for J03, independent of the unavailable hosted sandbox.
+        proposal = asdict(Proposal("Defecto", EDIT, ("Fixture",), "Corrección determinista"))
+        manifest = seal(self.identity, "correct", {"proposal": proposal, "iteration": 1,
+                         "validation": validated, "validationOrigin": origin, "isolation": None})
+        correction = self.archive("p", manifest, artifact_id="2")
         trusted = {f"VALIDATION_{key}": value for key, value in validation.items()}
-        integration = self.archive("i", self.stage("integrate", **proposal, **trusted))
-        result = self.stage("revalidate", **integration)
+        integration = self.stage("integrate", **correction, **trusted)
+        objects = (self.root / "integrate" / BUNDLE_NAME).read_bytes()
+        provenance = trusted | {f"CORRECTION_{key}": value for key, value in correction.items()}
+        return integration, objects, provenance
+
+    def test_B01(self):
+        raw, objects, provenance = self.integrated_artifact()
+        integration = self.archive("i", raw, artifact_id="3", objects=objects)
+        result = self.stage("revalidate", **integration, **provenance)
         proof = unseal(result, self.identity, "revalidate", digest(result))
         self.assertEqual(proof["journal"][-1]["state"], "REVISIÓN HUMANA")
+        self.assertEqual(proof["bundle"]["sha256"], digest(objects))
+        self.assertEqual(proof["report"]["observed"], "fixed")
+
+    def test_reject_modified_bundle(self):
+        raw, objects, provenance = self.integrated_artifact()
+        integration = self.archive("i", raw, artifact_id="3", objects=objects + b"bad")
+        self.stage("revalidate", rejection="bundle-digest", **integration, **provenance)
+        self.assertFalse((self.root / "revalidate/manifest.json").exists())
+
+    def test_reject_missing_bundle(self):
+        raw, _, provenance = self.integrated_artifact()
+        integration = self.archive("i", raw, artifact_id="3")
+        self.stage("revalidate", rejection="archive-members", **integration, **provenance)
+
+    def test_reject_truncated_pack_with_matching_digest(self):
+        raw, objects, provenance = self.integrated_artifact()
+        state = unseal(raw, self.identity, "integrate", digest(raw))
+        truncated = objects[:-9]
+        state["bundle"].update(size=len(truncated), sha256=digest(truncated))
+        altered = seal(self.identity, "integrate", state)
+        integration = self.archive("i", altered, artifact_id="3", objects=truncated)
+        self.stage("revalidate", rejection="bundle-pack-invalid", **integration, **provenance)
+
+    def test_reject_foreign_bundle_ref(self):
+        raw, objects, provenance = self.integrated_artifact()
+        state = unseal(raw, self.identity, "integrate", digest(raw))
+        foreign = objects.replace(b"refs/tgcv-transfer/candidate", b"refs/heads/foreign", 1)
+        state["bundle"].update(size=len(foreign), sha256=digest(foreign))
+        altered = seal(self.identity, "integrate", state)
+        integration = self.archive("i", altered, artifact_id="3", objects=foreign)
+        self.stage("revalidate", rejection="bundle-header", **integration, **provenance)
+
+    def test_reject_bundle_with_extra_git_object(self):
+        raw, objects, provenance = self.integrated_artifact()
+        state = unseal(raw, self.identity, "integrate", digest(raw))
+        repo = self.root / "integrate/git"
+        foreign = subprocess.run(["git", "-C", str(repo), "hash-object", "-w", "--stdin"],
+                                 input=b"unrelated synthetic blob", env=ENV,
+                                 check=True, capture_output=True).stdout
+        candidate = state["bundle"]["candidate"]
+        parent = state["bundle"]["parent"]
+        pack = subprocess.run(["git", "-C", str(repo), "pack-objects", "--stdout", "--revs"],
+                              input=f"{candidate}\n^{parent}\n".encode() + foreign,
+                              env=ENV, check=True, capture_output=True).stdout
+        self.assertEqual(int.from_bytes(pack[8:12], "big"), 7)
+        altered_bundle = objects.split(b"\n\n", 1)[0] + b"\n\n" + pack
+        state["bundle"].update(size=len(altered_bundle), sha256=digest(altered_bundle))
+        altered = seal(self.identity, "integrate", state)
+        integration = self.archive("i", altered, artifact_id="3", objects=altered_bundle)
+        self.stage("revalidate", rejection="bundle-foreign-objects", **integration, **provenance)
+
+    def test_reject_stale_artifact_descriptor(self):
+        raw, objects, provenance = self.integrated_artifact()
+        integration = self.archive("i", raw, artifact_id="3", objects=objects)
+        self.stage("revalidate", rejection="stale-origin", **integration,
+                   **(provenance | {"CORRECTION_ARTIFACT_ID": "9"}))
+
+    def test_reject_stale_journal(self):
+        raw, objects, provenance = self.integrated_artifact()
+        state = unseal(raw, self.identity, "integrate", digest(raw))
+        state["journal"][-1]["sha"] = TECHNICAL_BASE
+        altered = seal(self.identity, "integrate", state)
+        integration = self.archive("i", altered, artifact_id="3", objects=objects)
+        self.stage("revalidate", rejection="stale-journal", **integration, **provenance)
 
     def test_B02(self):
         raw = seal(self.identity, "validate", {})
@@ -88,13 +175,53 @@ class JobsTests(unittest.TestCase):
         with self.assertRaisesRegex(Rejected, "manifest-origin"):
             unseal(raw, self.identity, "correct", digest(raw))
 
-    def test_B04(self):
-        script = HERE / "macos-sandbox.sh"
-        subprocess.run(["bash", "-n", script], check=True)
-        if sys.platform != "darwin":
-            result = subprocess.run(["bash", script], capture_output=True)
-            self.assertNotEqual(result.returncode, 0)
-        # macOS UID, credential, network and escalation probes require the hosted runner.
+    def test_B04_launcher_syntax(self):
+        subprocess.run(["bash", "-n", HERE / "linux/b_correct.sh"], check=True)
+
+    def test_safe_stop_on_unsuitable_platform(self):
+        os_release = Path("/etc/os-release").read_text()
+        if 'ID=ubuntu' in os_release and 'VERSION_ID="24.04"' in os_release:
+            self.skipTest("requires a platform outside the authorized Ubuntu runner")
+        validation = self.archive("v", self.stage("validate", "intervention=yes"))
+        self.stage("correct", rejection="j02-platform", **validation)
+
+    def test_bundle_object_ceiling(self):
+        from b_bundle import MAX_OBJECTS, inspect_header
+        candidate, parent = "c" * 40, "a" * 40
+        header = f"# v2 git bundle\n-{parent} base\n{candidate} refs/tgcv-transfer/candidate\n\n"
+        pack = b"PACK" + bytes(4) + (MAX_OBJECTS + 1).to_bytes(4, "big") + bytes(20)
+        with self.assertRaisesRegex(Rejected, "^bundle-object-limit$"):
+            inspect_header(header.encode() + pack, parent, candidate)
+
+    def test_hosted_context_rejects_misattributed_run(self):
+        self.stage("validate", rejection="actions-context", GITHUB_ACTIONS="true",
+                   GITHUB_RUN_ID="23")
+
+    def test_fixture_reports_do_not_fabricate_browser_evidence(self):
+        raw = self.stage("validate")
+        state = unseal(raw, self.identity, "validate", digest(raw))
+        self.assertEqual(state["report"]["kind"], "synthetic-git-fixture")
+        self.assertIsNone(state["report"]["browser"])
+        self.assertIsNone(state["report"]["execution"]["url"])
+
+    def test_browser_observation_must_agree_with_fixture(self):
+        from job import WorkflowValidation, run_report
+        expected = self.identity | {"runUrl": "https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/22"}
+        validation = WorkflowValidation(expected)
+        ticket = validation.request(AUTH, AUTHORIZED_BASE, 0)
+        browser = [{"engine": name, "version": "test-version",
+                    "viewport": {"width": 1440, "height": 900}, "observed": "broken-a", "result": "FAIL"}
+                   for name in ("chromium", "firefox", "webkit")]
+        self.assertEqual(validation.classify(run_report(ticket, "broken-a", expected, browser), ticket),
+                         "FAIL")
+        browser[1]["result"] = "PASS"
+        with self.assertRaisesRegex(Rejected, "^browser-result$"):
+            validation.classify(run_report(ticket, "broken-a", expected, browser), ticket)
+
+    def test_bundle_byte_ceiling(self):
+        from b_bundle import MAX_BUNDLE, inspect_header
+        with self.assertRaisesRegex(Rejected, "^bundle-size$"):
+            inspect_header(bytes(MAX_BUNDLE + 1), "a" * 40, "c" * 40)
 
     def test_B05(self):
         for index, (member, mode) in enumerate((("../manifest.json", 0o100644),
@@ -147,7 +274,7 @@ class JobsTests(unittest.TestCase):
         self.assertEqual(tree.sha, commit)
 
     def test_B10(self):
-        self.stage("validate", succeed=False, POC_EPOCH=str(int(time.time()) - 901))
+        self.stage("validate", rejection="workflow-time-limit", POC_EPOCH=str(int(time.time()) - 1801))
         self.assertFalse((self.root / "validate/manifest.json").exists())
 
     def test_B11(self):
@@ -163,5 +290,19 @@ class JobsTests(unittest.TestCase):
         self.assertEqual(result.testsRun, 15)
         self.assertTrue(result.wasSuccessful(), (result.errors, result.failures))
         subprocess.run(["git", "diff", "--exit-code", PRESERVATION_BASE, "--", ".github", "web/src",
-                        "web/tests", "web/playwright.config.ts", "web/package-lock.json"],
+                        "web/tests", "web/playwright.config.ts", "web/package-lock.json",
+                        "web/package.json", "web/feedback-poc/test_feedback.py",
+                        "web/feedback-poc/linux/probe.sh", "web/feedback-poc/linux/protection.py",
+                        "web/feedback-poc/linux/test_protection.py", "web/feedback-poc/linux/workflow.yml",
+                        "06_WEB", "AGENTS.md", "web/AGENTS.md"],
                        cwd=HERE.parents[1], check=True)
+
+        # These are the only differences in the historical protected paths at the technical base.
+        historical = subprocess.check_output(
+            ["git", "diff", "--name-status", HISTORICAL_BASE, PRESERVATION_BASE, "--",
+             ".github", "web/src", "web/tests", "web/playwright.config.ts",
+             "web/package.json", "web/package-lock.json"], cwd=HERE.parents[1], text=True)
+        self.assertEqual(historical.splitlines(), [
+            "A\t.github/workflows/tgcv-web-feedback-diagnostic-002.yml",
+            "A\t.github/workflows/tgcv-web-feedback-linux-002.yml",
+        ])
