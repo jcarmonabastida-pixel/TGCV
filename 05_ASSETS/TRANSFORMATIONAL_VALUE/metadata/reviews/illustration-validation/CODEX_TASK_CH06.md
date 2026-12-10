@@ -19,6 +19,12 @@ Execute commands separately, checking exit status and SHA between them. Stop if 
 
 Resume the current verified task, not a fresh checkout. The recorded base SHA is fixed for this run; later documentation-only commits recording this authorization do not require switching the checkout. Verify HEAD and clean status again, and retrieve this authorization read-only. Owner authorizes a Python virtual environment outside the editorial tree, CairoSVG 2.8.2 and Pillow 11.3.0 with necessary dependencies, and official IBM Plex Sans user-scope installation (required weights, record source/version/digests). Use existing network and system permissions only; stop if expansion or privileged installation is needed. Verify imports, versions, actual font resolution for required weights and a preliminary PNG render before full validation. Do not accept fallback font. Record dependency versions and font evidence. No commit, push, workflow activation or main changes. If any gate fails, report BLOCKED.
 
+## Typography rendering gate — BLOCKED report
+
+Informe Cloud del 2026-12-10: checkout local tv-illustration-validation limpio en 991f1514e407ea9cc2a9d2c8369d90eb8e096cd5; Python 3.12.14, CairoSVG 2.8.2, Pillow 11.3.0, Cairo 1.18.4, imports y pip check PASS. IBM Plex Sans @ibm/plex-sans 2.0.0, SHA-256 del paquete 2d3fe0bd0261a1941562bf9b793436ca66d97e334759ca316178d1b84cd2cf59; fontconfig detecta Regular/Medium/SemiBold/Bold. PNG preliminar ES 6.1 a 1440x885 PASS técnico, pero traza real 400→Medium, 500→Medium, 600→Bold y prueba de glifos idénticos 400=500 y 600=700; BLOCKED por insuficiente fidelidad tipográfica. No se ha ejecutado validación de los 66 originales ni inspección bilingüe. Propuesta SIN AUTORIZAR: prueba aislada librsvg/rsvg-convert (Pango/Fontconfig), verificar 400/500/600 sobre archivos de fuente reales, comparación visual, integración candidata en validador y plantilla solo tras autorización. No aceptar CairoSVG como prueba final ni cerrar control 5.
+
+Until further authorization, do not install another renderer or edit validator, SVG originals or workflow. Preserve accredited checkout and font environment. The technical PNG smoke test is not a full visual validation.
+
 ## Scope
 
 Chapter 6, TV-DIA-013 through TV-DIA-045, ES/EN. Read both manuscripts and current content registry. Use original tracked SVGs only.
