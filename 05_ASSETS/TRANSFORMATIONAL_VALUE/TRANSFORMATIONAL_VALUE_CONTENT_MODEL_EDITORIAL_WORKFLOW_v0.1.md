@@ -887,7 +887,37 @@ flowchart TD
 
 Chapter 6 transfer TV-ILLUSTRATION-TRANSFER-001 independently passed on 2026-12-10 (Exchange commit `c2cb1bf28e601a16ef4cf713cf4c71aedc143b52`, ZIP 525127 bytes, SHA-256 `b63f0ffc5cf23b72ca7c57d2befc40254f70a0b39daf9dd993bdab6dc50851ce`). See [independent review](metadata/reviews/illustration-validation/TRANSFER_001_INDEPENDENT_REVIEW.md). The focused visual pass does not authorize validator integration, full-chapter validation, Actions activation, cleanup or final custody. Preserve original evidence until these gates close.
 
+### 24.8 Reusable illustration validator architecture
+
+```mermaid
+flowchart TD
+ A[Entradas: capítulo, rango, revisión Git] --> B[Control de originales: Git, XML, inventario]
+ A --> C[Control del entorno: librsvg, IBM Plex Sans, pesos]
+ B --> D[Motor rsvg-convert: resolución controlada]
+ C --> D
+ D --> E[PNG individuales]
+ D --> F[Láminas ES/EN]
+ D --> G[Manifiesto: hashes y metadatos]
+ E --> H[Codex Cloud: inspección y corrección editorial]
+ F --> H
+ G --> H
+ E --> I[GitHub Actions: validación técnica independiente]
+ F --> I
+ G --> I
+ H --> J[Dictamen de aceptación y custodia]
+ I --> J
+ J --> K[TGCV: resultados canónicos]
+ J --> L[TGCV-Evidence: evidencias seleccionadas y autorizadas]
+ H -. Entrega temporal autorizada .-> X[TGCV-Exchange]
+ X --> R[Revisión independiente ChatGPT]
+ R --> J
+```
+
+Parameterized chapter/range/revision inputs pass source identity, XML and inventory gates and isolated renderer/font provenance and effective weight gates before rendering. Individual PNGs, bilingual sheets and hash manifests support iterative Cloud editorial review and separately authorized independent Actions technical validation. Technical success is not visual acceptance. Use private temporary TGCV-Exchange under DEC-CLOUD-EXCHANGE-002 for authorized handoffs, TGCV for canonical results and TGCV-Evidence for selected authorized permanent custody. The owner approved candidate preparation and validation V01–V10 on 2026-12-10, not integration or full chapter execution. Detailed scope and acceptance: [procedure](metadata/reviews/illustration-validation/PROCEDURE.md).
+
 ## 25. Version history
+
+- **v0.22 — 2026-12-10:** Integrates reusable validator architecture and authorized V01–V10 candidate scope.
 
 - **v0.22 — 2026-12-10:** Integrates approved Cloud Exchange/custody model and Chapter 6 binary-transfer independent accreditation, with Mermaid flow and remaining gates.
 
