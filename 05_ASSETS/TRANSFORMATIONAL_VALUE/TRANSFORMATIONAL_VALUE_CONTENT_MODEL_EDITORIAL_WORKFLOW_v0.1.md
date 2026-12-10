@@ -1,7 +1,7 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.22  
+**Version:** 0.23  
 **Date:** 2026-12-10  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
@@ -887,7 +887,7 @@ flowchart TD
 
 Chapter 6 transfer TV-ILLUSTRATION-TRANSFER-001 independently passed on 2026-12-10 (Exchange commit `c2cb1bf28e601a16ef4cf713cf4c71aedc143b52`, ZIP 525127 bytes, SHA-256 `b63f0ffc5cf23b72ca7c57d2befc40254f70a0b39daf9dd993bdab6dc50851ce`). See [independent review](metadata/reviews/illustration-validation/TRANSFER_001_INDEPENDENT_REVIEW.md). The focused visual pass does not authorize validator integration, full-chapter validation, Actions activation, cleanup or final custody. Preserve original evidence until these gates close.
 
-### 24.8 Reusable illustration validator architecture
+### 24.9 Reusable illustration validator architecture
 
 ```mermaid
 flowchart TD
@@ -915,11 +915,13 @@ flowchart TD
 
 Parameterized chapter/range/revision inputs pass source identity, XML and inventory gates and isolated renderer/font provenance and effective weight gates before rendering. Individual PNGs, bilingual sheets and hash manifests support iterative Cloud editorial review and separately authorized independent Actions technical validation. Technical success is not visual acceptance. Use private temporary TGCV-Exchange under DEC-CLOUD-EXCHANGE-002 for authorized handoffs, TGCV for canonical results and TGCV-Evidence for selected authorized permanent custody. The owner approved candidate preparation and validation V01–V10 on 2026-12-10, not integration or full chapter execution. Detailed scope and acceptance: [procedure](metadata/reviews/illustration-validation/PROCEDURE.md).
 
+V01–V10 technical candidate was delivered through TGCV-Exchange (commit `bcbfa00410cd56541bd4117e21fd409fdc895713`) and independently recovered and checked on 2026-12-10: ZIP SHA-256 exact, 21/21 declared file hashes, 18/18 regressions reported by producer, and preliminary static vocabulary compatibility of 66 SVGs. **Do not adopt the reusable pipeline before correcting the figure-numbering defect for non-initial subsets and proving the Debian-packaged renderer on the Ubuntu 24.04 hosted runner.** This does not authorize integration, workflows, 66 renders or Control 5 closure. See [independent V01–V10 review](metadata/reviews/illustration-validation/V01_V10_INDEPENDENT_REVIEW.md).
+
 ## 25. Version history
 
-- **v0.22 — 2026-12-10:** Integrates reusable validator architecture and authorized V01–V10 candidate scope.
+- **v0.23 — 2026-12-10:** Records independent V01–V10 receipt and adoption gates O1/O2, reconciles unique section numbering.
 
-- **v0.22 — 2026-12-10:** Integrates approved Cloud Exchange/custody model and Chapter 6 binary-transfer independent accreditation, with Mermaid flow and remaining gates.
+- **v0.22 — 2026-12-10:** Integrates the Cloud Exchange/custody model, Chapter 6 binary-transfer accreditation, the reusable validator architecture and authorization of candidate V01–V10, with explanatory Mermaid diagrams.
 
 - **v0.21 — 2026-12-10:** Records rendering environment authorization and gates; Cloud source preparation reported successful.
 
