@@ -281,3 +281,6 @@ Codex completó reconstrucción e identidad R02 y validaciones focalizadas; no p
 
 ### P01-R01 autorizado (2026-12-10)
 Dirección autoriza diagnóstico focalizado de regresiones y webhooks, 30 minutos, un ciclo, sin publicación ni Actions. Limitaciones administrativas no deben bloquear indefinidamente: evaluar controles alternativos y documentar riesgo residual.
+
+### P01-R01 — dictamen condicionado (2026-12-10)
+Ficha dc6ab52c3998d1eb6c1dd2ba5326c68ccc655a7b. Comparativa Cloud sin nuevas regresiones observadas: B12 ERROR 50/51, Linux 11/11, diagnósticos 20/23. Plataforma falla en worktree enlazado por .git/HEAD, pasa en checkout independiente; fuente comprobada independientemente, pruebas no reejecutadas. Auditoría Cloud 0/13 push aplicables, cobertura externa parcial HTTP403/404. Pendiente aceptación expresa de excepción B12 limitada al workflow y árbol R02 y riesgo externo residual con vigilancia. Sin publicación ni Actions; hosted NOT RUN.
