@@ -322,3 +322,6 @@ Dirección aprueba ambas excepciones exclusivamente para el árbol `1028bf252dd8
 ### RECOVERY-01 — PASS del segundo y último despacho (2026-12-10)
 
 Publicado y releído `fc7e9a939fb3757e4ddf440aa79142f79e9cfd84`, árbol autorizado `1028bf252dd89456dfa97ed5a155826dc8078ebb`. Run `48603795806`, J01–J04 success, confinamiento efectivo de J02, integración acotada y revalidación real de los tres motores. Custodia completa verificada. B12 sigue ERROR histórico y B.3 queda en revisión humana. Ver [resultado integrado](work-packages/PT0/PT0-TRANS-04B-B.3.1-R02-RECOVERY-01.md).
+
+### RECOVERY-01 · recepción independiente de PASS hospedado (2026-12-10)
+Verificados por consulta directa commit fc7e9a939fb3757e4ddf440aa79142f79e9cfd84 árbol 1028bf252dd89456dfa97ed5a155826dc8078ebb, tres rutas, workflow idéntico, main sin cambios; run 48603795806 completed/success, J01–J04 success y logs con validate/correct/integrate/revalidate PASS. Cuatro artefactos y SHA256 comparados con índice de custodia privada a97c016ecfde5875dd75317d005c3923890ed32b. Dictamen PASS recorrido hospedado; B12 ERROR histórico bajo E01-R2, 3 TypeError auxiliares y pruebas forzadas/negativas hospedadas sin completar; diario REVISIÓN HUMANA, B.3 no cerrado. Ficha independiente commit 59a1b6d022a48f45f48612ad4222f4726b833f6c.
