@@ -1,6 +1,6 @@
 # TV-CH-05 — Retrospective holistic editorial review
 
-Date: 2026-12-10. Part I closure step 3A. Status: IN PROGRESS.
+Date: 2026-12-10. Part I closure step 3A. Status: FINAL VERIFICATION COMPLETE — OWNER APPROVAL PENDING.
 
 ## Baseline and prior evidence
 
@@ -62,3 +62,7 @@ Reviewed paired v1.1 at `6d98abe86a661776a9ca70d59717fcd2b0f0afca`, including tr
 ## Control 6 — Native bilingual editorial equivalence: favourable, complete
 
 2026-12-10. Paired v1.2 manuscripts at `d8bec7a6cc03e18067eb3c3cf75d7edf3fa66a67` reviewed in successive bounded retrievals: metadata, seven learning objectives, introduction, sections 5.1–5.3, 5.4–5.6, 5.7–5.9, nine reflection questions, transition to Chapter 6, integrative exercise and end references. All nine sections preserve conceptual scope, hypotheses, limitations, terminology and native editorial register (British English). Three canonical definitions equivalent; ten figure captions and alt texts correspond, with corrected SVG pairs accepted under control 5. All eight HOL enrichments preserve bilingual meaning. Exercise: seven operations, five scenarios, seven activities and seven answer guidance entries correspond. Remote 5.5 h, original local 6.5 h, faster local 5.5 h; A7/B7/C6/D7/D6 reachability yes/yes/no/yes/yes; scenario D original retrieval retention remains explicitly conditional in both languages. Scenario E independent; no inference of unavailable alternatives from partial records. Seven self-assessment criteria and five final bibliography entries correspond. No substantive translation divergence identified; no manuscript or SVG edits required. This is editorial equivalence, not a new scientific or browser accessibility audit. Control 6 closed; control 7 final verification and renewed owner approval pending. Both manuscripts remain draft v1.2; no publication authorised.
+
+## Control 7 — Final integrated verification: favourable; owner decision pending
+
+2026-12-10. Exact reviewed baseline `283ab8088a0183ccc76dcee5935e1146a82f4ae4`. Both v1.2 draft manuscripts unchanged since control 3 commit d56df4f68aa782d4f05c608055be76a545f7a397: ES blob 6a09d381e3ad6fbcf183330d35fcafe3edb06f24; EN blob db4a903ad85d89f6ff4eef1c222e7c60f9d54dc3. Each has nine sections and ten figure references. Compared intervening changes: nine paths, exclusively four accepted SVGs and five review/registry/task records. Reviewed canonical illustration acceptance, source map v0.15, registry, master architecture v2.7 and workflow v0.27 §11.7. Controls 1–6 favourable within recorded scopes. Registry draft statuses agree with manuscripts; current review progress reconciled. No manuscript changes or publication. Prior scientific evidence reused, not a fresh Core/evidence audit; browser accessibility and narrow viewport enlargement remain WEB acceptance obligations. Recommend renewed editorial approval of paired v1.2 and ten illustration pairs, followed by metadata-only approval promotion and remote verification. Block 3A remains open until explicit owner approval; block 3B not started.

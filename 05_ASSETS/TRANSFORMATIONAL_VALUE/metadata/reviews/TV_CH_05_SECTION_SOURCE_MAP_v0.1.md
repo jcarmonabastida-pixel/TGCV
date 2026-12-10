@@ -3,7 +3,7 @@
 **Record ID:** TV-CH-05-SOURCE-MAP-001
 **Version:** 0.15
 **Date:** 2026-12-10
-**Status:** SOURCE MAP RECONCILED — RETROSPECTIVE REVIEW IN PROGRESS
+**Status:** SOURCE MAP RECONCILED — OWNER APPROVAL PENDING
 **Branch:** strategy/transformational-value-learning
 
 ## Governing sources
