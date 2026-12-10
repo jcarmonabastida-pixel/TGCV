@@ -45,7 +45,7 @@ Las únicas instrucciones permanentes son [AGENTS raíz](../../AGENTS.md) y [AGE
 6. Validar que no se ha alterado el contenido editorial aprobado.
 7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
 
-Evaluar la PoC existente antes de seleccionar el mecanismo de sincronización. SP2 conserva autoridad editorial; SP4 implementa los exploradores definidos por las fuentes canónicas de TRANSFORMATIONAL VALUE. Consultar web/AGENTS.md.
+Evaluar la PoC existente antes de seleccionar el mecanismo de sincronización. SP2 conserva autoridad editorial; SP4 implementa los exploradores definidos por las fuentes canónicas de TRANSFORMATIONAL VALUE. Fuente canónica editorial: [TV_INTERACTIVE_RESOURCES_SPECIFICATION.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/f6d7638d675eed11900fb6b4a56f28d9c254bcda/05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md), rama strategy/transformational-value-learning, directorio 05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/. Versión 1.0: TV-CE-001, TV-CE-002 y TV-CE-003 identificados y especificados; catálogo global y aprobación integral pendientes, sin código ejecutable recuperado ni implementación acreditada. Fijar revisión autorizada por paquete; SP2 autoridad editorial, SP4 implementación técnica. Consultar web/AGENTS.md.
 
 ## 3. Ramas y control de inicio
 
