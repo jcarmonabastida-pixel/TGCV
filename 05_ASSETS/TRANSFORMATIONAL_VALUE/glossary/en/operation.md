@@ -5,9 +5,9 @@ title: "operation"
 language: en
 content_type: glossary_entry
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-10
 authors: []
 reviewers: []
 summary: "Canonical definition of operation."
@@ -19,6 +19,8 @@ license: null
 ---
 
 # operation
+
+An organised activity through which a system performs a function or provides a service, integrating actions, resources, elements and relationships coordinated under specified conditions.
 
 It is organised system activity that may integrate several actions and resources. It may maintain existing conditions or produce changes; it is not itself equivalent to the resulting transformation.
 
