@@ -4,7 +4,7 @@ language_pair_id: TV-TERM-001
 title: "Accessible transformation space"
 language: en
 content_type: glossary_entry
-status: draft
+status: approved
 version: 0.2
 created: 2026-11-26
 updated: 2026-11-26
