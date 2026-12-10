@@ -19,16 +19,23 @@ flowchart TD
  H --> I[Custodia de evidencias y cierre documentado]
 ```
 
-## Identidad del checkout Cloud
+## Identidad y preparación del checkout Cloud
 
-Iniciar una tarea nueva seleccionando la rama de origen autorizada. El nombre local gestionado (por ejemplo, work) no es un criterio de rechazo por sí solo. Verificar identidad del repositorio, rama de origen seleccionada, igualdad exacta de HEAD con el SHA remoto autorizado y limpieza del índice y árbol de trabajo. Registrar ambos SHA. Si no se acredita la identidad, detenerse sin cambiar ramas, refspecs ni crear worktrees. El checkout anterior bloqueado queda intacto.
+Autorizado el 2026-12-10: si no existe selector de rama, iniciar una tarea nueva limpia desde la rama predeterminada y recuperar explícitamente la referencia editorial autorizada. El nombre local no determina la identidad. Comprobar repositorio, integridad Git, índice y árbol limpios (incluidos no rastreados), SHA remoto y HEAD inicial. Si difieren, recuperar únicamente la referencia autorizada, verificar FETCH_HEAD y crear una rama local nueva con git switch --no-track -c, sin seguimiento remoto. Comprobar de nuevo SHA, limpieza y activos requeridos. Si HEAD ya coincide, no cambiar de rama. Los comandos concretos y las condiciones de parada figuran en [el encargo operativo](CODEX_TASK_CH06.md). No modificar refspecs, forzar cambios, limpiar, resetear, crear worktrees ni escribir referencias remotas. Preservar tareas bloqueadas. La preparación aún no está acreditada en Cloud.
 
 ```mermaid
 flowchart TD
- A[Nueva tarea: seleccionar rama de origen] --> B[Verificar repositorio, SHA remoto y HEAD]
- B --> C{Identidad exacta y árbol limpio?}
- C -->|Sí| D[Validar originales]
- C -->|No| E[BLOCKED: conservar checkout]
+ A[Nueva tarea limpia] --> B[Verificar identidad e integridad]
+ B --> C{HEAD coincide con SHA autorizado?}
+ C -->|Sí| F[Verificar activos y limpieza]
+ C -->|No| D[Fetch explícito y verificar FETCH_HEAD]
+ D --> E[Crear rama local sin seguimiento]
+ E --> F
+ F --> G[Validar originales]
+ B -->|Fallo| H[BLOCKED]
+ D -->|Fallo| H
+ E -->|Fallo| H
+ F -->|Fallo| H
 ```
 
 ## Validación técnica
