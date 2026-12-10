@@ -696,3 +696,7 @@ Dirección aprueba plan B.3.1 acreditado → B.3.2 initial-pass (un despacho, 30
 
 ### B.3.2 · revisión independiente del run 48607741068 (2026-12-10)
 GitHub completed/success en 64s, J01 success (initial-pass) J02–J04 skipped, artefacto 16432489826 896B SHA256 ffd23ed06a65d7b2ed5a28df2896daa8da49354fef3a76dc054d9ddfe4f54e69, caduca 2026-12-17T17:45:01Z. B11 PASS corroborado; B02 limitado, B04/B10 parciales, CF03 y B12 no ejercitados. Dos salvedades: Git local desechable de fixture (interpretación del cero Git aún sin decisión) y POST cancelación histórica 48603795806 rechazada HTTP 409, fuera del perímetro y sin efecto, no acredita cancelación real. Custodia permanente no realizada ni autorizada. Acción prioritaria: autorización delimitada o custodia alternativa, conservar evidencia, sin dar por acreditado Actions deshabilitado en Evidence. Referencia ficha 59ea7a48c3e6e8abb1c4e4d9ff79ca6202e282f0. B.3 revisión humana.
+
+
+### Autorización expresa de Dirección — 2026-12-10
+Autorizada custodia delimitada B.3.2 conforme a ficha 0c20a641f7fe2b44f46f5fe070a518eff0a6f3f7, manteniendo condiciones de seguridad y sin nuevos despachos. Depósito condicionado a verificación de política de destino; Actions NO VERIFICADA no equivale a deshabilitada. Sin cambios de permisos, código o main. Vencimiento artefacto 16432489826: 2026-12-17T17:45:01Z. Estado AUTORIZADO CONDICIONAL, pendiente depósito y relectura.
