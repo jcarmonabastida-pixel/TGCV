@@ -1,0 +1,24 @@
+# PT0-C-BOUNDARY-INDEPENDENT-REVIEW-001 — Revisión independiente de frontera CLI y consumidor terminal
+
+**Fecha:** 2026-12-11. **Dictamen:** APTO para someter a decisión una única resolución delimitada de H03/H04 y H01; **STOP** de C01–C04 con API real.
+
+## Fuente y alcance de revisión
+
+Se recuperaron directamente del commit [031992e4c4033a2ad3f6b4f536c2d0564bbb4159](https://github.com/jcarmonabastida-pixel/TGCV/commit/031992e4c4033a2ad3f6b4f536c2d0564bbb4159) el [informe del productor](PT0-CLOSURE-C-BOUNDARY-001.md), `mock_boundary.py`, `consume_c_terminal.py` y `test_consume_c_terminal.py`, además del listado GitHub de los ocho archivos modificados (cuatro maestros y cuatro piezas de evidencia/código). La revisión fue estática y remota: no se repitieron las pruebas 5/5 del productor ni se lanzó Codex, un workflow o API.
+
+## Observaciones técnicas verificadas en el código
+
+1. **Inventario y filtrado de herramientas.** La sonda `mock_boundary.py` configura `shell_tool=false`, `unified_exec=false`, sandbox read-only, web deshabilitada y MCP local. El productor observó `apply_patch` todavía ofrecida por el CLI. El servidor ficticio proyecta al upstream únicamente herramientas autorizadas y rechaza el evento `custom_tool_call` no admitido antes de enviarlo al CLI. La sonda positiva prueba selección de `mcp__pt0__run_reviewed` y no herencia del marcador de credencial por el broker. **No se ha implementado un proxy completo de SSE ni la frontera LINUX-002**; las reglas de filtrado del mock son un prototipo, no prueba de seguridad de una pasarela productiva.
+2. **Alcance de credenciales.** La clave de la sonda es ficticia. La propiedad observada corresponde a un proceso MCP canario que no ejecutó la carga revisada con Bubblewrap/AppArmor/seccomp. El confinamiento sintético LINUX-002 procede de otro ensayo; combinarlos en una misma llamada es condición necesaria. No se puede afirmar que todo comando nativo del CLI quede bloqueado aún.
+3. **Consumidor terminal.** `consume_c_terminal.py` solicita un recibo externo con identidad esperada, consulta el run antes de enumerar artefactos, exige head SHA de rama exacto, revalida run y SHA tras descarga y devuelve estado `provisional-needs-J04`. No mueve referencias ni promueve resultados y no usa un job productor para declarar su propia conclusión terminal. La prueba `test_consume_c_terminal.py` define cinco casos relevantes: estado no terminal, head inicial cambiado, intento cambiado durante descarga, head cambiado durante descarga y árbol provisional con allowlist vacía para C04. El resultado 5/5 está comunicado por el productor, no repetido independientemente. El consumidor aún no es parte del workflow operativo C y J04 debe validar el árbol antes de aceptación; los cotejos previos no eliminan la necesidad de nueva comprobación en promoción.
+4. **Administración.** El informe mantiene protección de escritura de rama y permisos del token como no acreditados: falta visibilidad administrativa (HTTP 403). La política de entorno restringida a `web/pt0-codex-real` no equivale a protección de escritura. El modelo `gpt-5.5` se verificó en el catálogo empaquetado, no como modelo habilitado/financiado para el proyecto TGCV-Web.
+5. **Seguridad de ejecución.** La arquitectura propuesta necesita mediador confiable que no exponga secreto a CLI ni a MCP, valide el inventario de herramientas y el SSE completo sin emitir llamadas no autorizadas, cierre transportes alternativos y obligue cada operación a un broker tipado que ejecute únicamente por LINUX-002, conservando red sin acceso a transporte, AppArmor enforce y seccomp. Especificar y acreditar estas propiedades **antes** de instalar credencial real o gastar API.
+
+## Dictamen y decisión requerida
+
+- **PASS de preparación parcial** para la exploración local de selección MCP, rechazo de llamada nativa de prueba, y diseño del adaptador terminal.
+- **STOP** para afirmar frontera completa o para C01–C04 con API real.
+- **Propuesta de resolución única a Dirección:** autorizar la implementación acotada del mediador de inferencia y broker LINUX-002 con credencial sintética, su validación integrada de extremo a extremo donde exista confinamiento efectivo y recopilación administrativa de solo lectura (rama/reglas, permisos de GitHub, servicio OpenAI, modelo y margen). Sin cambios automáticos de reglas, permisos, secretos, `main` ni infraestructura permanente; sin consumir los cuatro despachos reservados a C. Si es indispensable otro dispatch hospedado o una alteración de controles, elevar antes el cambio y su nuevo límite exacto.
+- **Dos de seis despachos utilizados**, cuatro reservados a C. Sin API real y con política Plus-first y presupuesto objetivo de USD 10 intactos. PT0 abierto y F1 no iniciada.
+
+La aceptación final de PT0 corresponde a Dirección.
