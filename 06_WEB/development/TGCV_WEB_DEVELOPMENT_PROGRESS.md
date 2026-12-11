@@ -15,6 +15,8 @@
 
 ### 1.1 Estado de realimentación
 
+DEC-PT0-CF03-PUBLICATION-01 — Dirección, 2026-12-11: autorizada expresamente la publicación delimitada de la variante CF03/B10 en web/pt0-cf03-timeout sobre fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, exclusivamente .github/workflows/tgcv-web-feedback-linux-002.yml, web/feedback-poc/b_sandbox.py, web/feedback-poc/linux/b_probe.py y web/feedback-poc/cf03_trial.py, según parche PT0-CLOSURE-RESIDUAL-01-CF03-B10.patch (SHA-256 0038ad115efb8b346b01c3a020fe500b8de487b5e3041b7af2770ecb8091c23b). Un único despacho manual del workflow registrado 446927310, condicionado a preflight de disparadores, identidad, registro, alcance y seguridad, máximo 30 min, intento 1, cero reintentos, sin API. No main, permisos, secretos, infraestructura permanente ni cancelación externa experimental. Si falla preflight, STOP; C sigue condicionado a las puertas restantes. B12 APTO en revisión independiente de código y trazabilidad, pruebas reutilizadas.
+
 **Decisión vigente B12 (2026-12-11):** dictamen independiente APTO de código, alcance e identidad del commit 917e73c, con ejecución de pruebas reutilizada de Codex Cloud y no repetida por el revisor. [Evidencia independiente](work-packages/PT0/PT0-B12-INDEPENDENT-REVIEW-001.md). No cierra B.3 ni levanta las demás puertas de C. CF03/B10 hospedado NOT RUN; C01–C04 NOT RUN.
 
 
