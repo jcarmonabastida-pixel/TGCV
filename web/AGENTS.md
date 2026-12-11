@@ -4,7 +4,9 @@ These instructions extend the repository-level `AGENTS.md`. The current authoriz
 
 ## Concurrent planning
 
-Follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 (Playground and Integrated Demonstrator) may proceed concurrently. F4 stage 2 (Learning explorers) requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
+For TGCV Web only, follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 may proceed concurrently. F2 starts when the required Starlight infrastructure is available, without waiting for F1 closure. F4 stage 2 requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
+
+Work is the proposed coordination environment, subject to PT0-TRANS-06 evaluation; use the approved planning and handoff protocol once recorded in GitHub, with human handoff where automation is unverified. GitHub remains authoritative. Respect package ownership and do not write concurrently to another package's assigned files or deliverables. Protect LB0 once established by PT0-TRANS-07: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
 
 ## Platform and operating model
 
@@ -36,11 +38,11 @@ Learning explorers are tied to the book's canonical specifications and objective
 
 ## Engineering, dependencies and validation
 
-Work from the authorized branch and cleanly identified SHA. Inspect existing code and reuse its components before adding dependencies or frameworks. Use npm and the versioned lockfile; obtain authorization for new dependencies, version upgrades, and consequential architecture changes. Never silently run automatic dependency fixes.
+Work from the authorized branch and cleanly identified SHA. Before execution, verify package ID, authorization, predecessor deliverables, base SHA, assigned branch, exclusive file/component scope, shared interfaces, expected outputs, tests and integration conditions against the approved plan. If ownership overlaps or a prerequisite is missing, stop the affected work and coordinate; independent authorized work may continue. Report actual human effort where known, agent elapsed time, calendar duration, costs where available, deviations and remaining effort separately; do not invent measurements. Inspect existing code and reuse its components before adding dependencies or frameworks. Use npm and the versioned lockfile; obtain authorization for new dependencies, version upgrades, and consequential architecture changes. Never silently run automatic dependency fixes.
 
 From `web/`, `npm run validate` checks types, lint, formatting, unit tests and build. It does **not** run browser E2E or accessibility. Prepare and maintain Playwright E2E and axe-core tests in their designated suites; run browser checks through the approved Actions contract only when authorized.
 
-Use the three engines and desktop/tablet/mobile scope defined in the [browser contract](../06_WEB/development/technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md). Do not weaken Chromium sandbox or global protections, bypass failures, remove tests, or mark missing tests as passing. Target WCAG 2.2 AA with keyboard, focus, semantic labels, sufficient contrast, sensible motion, and accessible text alternatives. Automated checks alone are not a certification.
+Use the three engines and desktop/tablet/mobile scope defined in the [browser contract](../06_WEB/development/technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md). Do not weaken Chromium sandbox or global protections, bypass failures, remove tests, or mark missing tests as passing. Target WCAG 2.2 AA with keyboard, focus, semantic labels, sufficient contrast, sensible motion, and accessible text alternatives. Automated checks alone are not a certification. PT1.1 must resolve the selector-of-language `aria-prohibited-attr` incomplete/serious observation, review semantics and revalidate across all three engines and viewport sizes before package acceptance.
 
 Chrome managed from Codex Cloud may support quick fixture inspection but is **not** an equivalent replacement for the Playwright runner. Report PASS, FAIL, BLOCKED, and NOT RUN accurately, with candidate SHA and run references.
 

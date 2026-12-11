@@ -12,6 +12,8 @@ TGCV Web es una aplicación Astro con Starlight para descubrimiento, investigaci
 
 La ingeniería se realiza en Codex Cloud. GitHub es fuente de verdad y las pruebas E2E/accesibilidad se ejecutan en GitHub Actions mediante autorización específica. Los informes vuelven a Codex por revisión humana. El circuito de corrección autónoma está congelado y no condiciona F1.
 
+La coordinación mediante Work está aprobada para evaluación en PT0-TRANS-06, no como automatización acreditada. Antes del diagnóstico, comprobar la aceptación formal de PT0, el resultado de esa evaluación, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
+
 ## Reglas de la tarea
 
 No instalar paquetes, ejecutar builds o tests, modificar archivos, crear ramas, cambiar permisos, abrir servicios o disparar Actions. No utilizar `main` como rama de desarrollo ni tocar materiales científicos o editoriales. Si un acceso no está disponible, registrar la carencia y continuar con la parte verificable.
@@ -33,8 +35,12 @@ En cada punto indicar qué se ha comprobado directamente, qué procede de docume
 
 Identificar dependencias y oportunidades de trabajo independiente para F1, F3 y F4 etapa 1 (Playground y demostrador), así como la infraestructura necesaria para F2. F4 etapa 2 (exploradores) espera la integración aceptada de Parte I en Starlight. Proponer paquetes delimitados sin iniciarlos.
 
+Consultar la WBS, dependencias, cronograma y asignaciones vigentes identificados en GitHub. F2 comienza cuando dispone de infraestructura Starlight, sin esperar al cierre de F1. Identificar archivos compartidos, interfaces, posibles conflictos y entregables que habilitan otros paquetes. Reconocer la corrección obligatoria de `aria-prohibited-attr` del selector de idioma en PT1.1, sin implementarla en este diagnóstico.
+
 ## Entregable
 
 Redactar un informe breve y estructurado con: estado del repositorio, arquitectura y componentes reutilizables, fuentes y versiones, estado de los cuatro subproyectos, riesgos y carencias, pruebas disponibles y propuesta de primer paquete ejecutable. Incluir rutas, SHA y referencias contrastables, junto con un diagrama de dependencias si aclara la continuidad.
+
+Incluir una tabla reutilizable por Work con ID de paquete, predecesores, entregables, archivos/componentes, riesgos, estimación preliminar (o desconocida), referencias y condiciones de aceptación. Distinguir planificación de autorización y hechos de propuestas.
 
 No cerrar PT0, no iniciar PT1.1, no modificar los maestros y no publicar el diagnóstico sin autorización. Presentar resultados para revisión de Dirección y detener la tarea.

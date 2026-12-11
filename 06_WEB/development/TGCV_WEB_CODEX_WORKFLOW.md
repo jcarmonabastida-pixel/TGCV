@@ -8,17 +8,20 @@ Este procedimiento convierte los paquetes aprobados en cambios verificables de l
 
 | Participante | Responsabilidad |
 |---|---|
-| Dirección y ChatGPT | Alcance, decisiones, autorizaciones y aceptación |
+| Dirección | Alcance, decisiones, autorizaciones y aceptación |
+| ChatGPT Work (sujeto a evaluación) | WBS, dependencias, cronograma, coordinación, encargos y seguimiento; relevo humano cuando no exista integración acreditada |
 | Codex Cloud | Análisis, implementación, pruebas técnicas, diagnóstico y corrección |
 | GitHub | Referencias, código, documentación y trazabilidad |
 | GitHub Actions | E2E, responsive y accesibilidad del candidato autorizado |
 | Revisor humano | Comprobación de informes, comunicación de fallos y conformidad |
 
+El modelo de gestión y LB0 se definen en §§7.1 y 8.1 del Plan Maestro. PT0-TRANS-06 acredita la viabilidad de Work y PT0-TRANS-07 establece la línea base recuperable antes de aceptar PT0. No se presupone una integración automática ni una referencia LB0 aún inexistente.
+
 El proceso no activa el corrector autónomo. Tampoco presupone navegación Playwright dentro del ejecutor de Codex Cloud.
 
 ## 2. Inicio de un paquete
 
-Antes de trabajar se recuperan desde GitHub la ficha autorizada, el Plan Maestro, los AGENTS pertinentes, las fuentes y los criterios de aceptación. Se verifica el repositorio, la referencia de integración y el estado del checkout. Una divergencia o modificación ajena se conserva y se comunica, no se elimina automáticamente.
+Antes de trabajar se recuperan desde GitHub la ficha autorizada, el Plan Maestro, los AGENTS pertinentes, las fuentes y los criterios de aceptación. Se verifica el repositorio, la referencia de integración y el estado del checkout. Se contrasta la referencia con el manifiesto LB0 y la planificación vigente, sin restaurar ni alterar la línea base. La ficha identifica ID, predecesores, rama, SHA, archivos exclusivos, interfaces, entregables, pruebas, límites y condiciones de integración. Una divergencia o modificación ajena se conserva y se comunica, no se elimina automáticamente.
 
 El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) es distinto de un paquete de implementación: sirve para realizar el diagnóstico inicial de solo lectura, después de aceptar PT0 y autorizar F1. No instala dependencias, no modifica archivos ni ejecuta workflows.
 
@@ -26,30 +29,32 @@ El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) es distinto de un paquete 
 
 ```mermaid
 flowchart TD
- A[Especificación del paquete] --> B[Autorización y fuentes]
- B --> C[Diagnóstico y diseño técnico]
- C --> D[Implementación en Codex Cloud]
+ A[Work o coordinación humana: WBS y ficha] --> B[Dirección: autorización y fuentes]
+ B --> C[Codex: rama, SHA, alcance y diseño]
+ C --> D[Implementación concurrente delimitada]
  D --> E[Validación técnica y unitarias]
  E --> F[GitHub: candidato SHA autorizado]
  F --> G[Actions: navegadores y accesibilidad]
  G --> H[Revisión humana]
  H -->|fallos| D
- H -->|aceptado| I[Consolidación verificada]
+ H -->|aceptado| I[Consolidación y aceptación]
+ I --> J[Work: seguimiento y replanificación]
+ J --> A
 ```
 
-En la práctica, el trabajo sigue siete pasos: especificar; autorizar; diagnosticar; implementar; comprobar; revisar; consolidar. Cada paso deja una salida contrastable y no transforma una autorización de desarrollo en autorización de push, dispatch o publicación.
+En la práctica, el ciclo integra planificación, autorización, asignación técnica, ejecución, validación, aceptación y seguimiento. Cada paso deja una salida contrastable y no transforma una autorización de desarrollo en autorización de push, dispatch o publicación.
 
 Las correcciones dentro del alcance autorizado pueden realizarse en Codex. Cambiar arquitectura, fuentes científicas, diseño editorial aprobado, dependencias o alcance requiere una decisión nueva.
 
 ## 4. Desarrollo y pruebas
 
-Los paquetes autorizados pueden avanzar concurrentemente conforme al Plan Maestro. Cada línea fija rama, base, responsables de archivos y contratos compartidos; las modificaciones transversales se coordinan antes de integrar. Se revisan conflictos, compatibilidad y pruebas de regresión sobre el candidato integrado. F1, F3 y F4 etapa 1 no requieren esperar sus cierres mutuos; F4 etapa 2 espera la integración aceptada de la Parte I en Starlight. Cada autorización y aceptación conserva su alcance.
+Los paquetes autorizados pueden avanzar concurrentemente conforme al Plan Maestro. Cada línea fija rama, base, responsables de archivos y contratos compartidos; las modificaciones transversales se coordinan antes de integrar. Se revisan conflictos, compatibilidad y pruebas de regresión sobre el candidato integrado. F1, F3 y F4 etapa 1 no requieren esperar sus cierres mutuos; F2 comienza al disponer de infraestructura Starlight; F4 etapa 2 espera la integración aceptada de la Parte I en Starlight. Cada autorización y aceptación conserva su alcance. No se asigna simultáneamente el mismo archivo o entregable a dos encargos; un responsable coordina cambios compartidos. Ante solapamiento o dependencia incumplida, detener el trabajo afectado y resolver la asignación.
 
 Codex utiliza el proyecto `web/`, el lockfile existente y las versiones de referencia. Para paquetes de implementación, `npm run validate` comprueba tipos, lint, formato, unitarias y compilación. No incluye E2E ni accesibilidad.
 
 Cuando el paquete requiere pruebas de navegador, se prepara un candidato identificado por SHA y se comprueba el workflow y la suite disponibles. Solo después de la autorización aplicable se ejecutan las pruebas en Actions. El [contrato de navegadores](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md) define motores, dimensiones, aislamiento y custodia.
 
-El revisor recupera resultados y artefactos, diferencia PASS, FAIL, BLOCKED y NOT RUN, verifica las exclusiones y traslada los fallos a Codex. Cada corrección debe conservar el alcance, el diseño aprobado y las pruebas existentes. Las revalidaciones se solicitan conforme a la autorización vigente; no se presumen automáticas.
+El revisor recupera resultados y artefactos, diferencia PASS, FAIL, BLOCKED y NOT RUN, verifica las exclusiones y traslada los fallos a Codex. Cada corrección debe conservar el alcance, el diseño aprobado y las pruebas existentes. PT1.1 incluye obligatoriamente la corrección semántica ARIA del selector de idioma y su revalidación en los tres motores y tamaños. Las revalidaciones se solicitan conforme a la autorización vigente; no se presumen automáticas.
 
 ## 5. Fuentes editoriales y científicas
 
@@ -68,5 +73,7 @@ La evidencia de pruebas conserva referencia del candidato, run, intento, cobertu
 ## 7. Cierre
 
 Un paquete queda preparado para aceptación cuando tiene entregables verificables, pruebas aplicables ejecutadas, limitaciones explícitas y documentación coherente. La decisión corresponde a Dirección. La aceptación de un paquete no certifica el producto completo, ni equivale a F5 ni a publicación.
+
+El retorno a la planificación incluye ID, SHA, entregables, evidencias, estado de aceptación, incidencias, dependencias desbloqueadas, esfuerzo real conocido, tiempo de agente, duración de calendario, costes disponibles y estimación restante. Registrar desconocidos como tales; actualizar previsiones sin alterar autorizaciones. El protocolo definitivo de transferencia se fijará tras PT0-TRANS-06.
 
 El [seguimiento](TGCV_WEB_DEVELOPMENT_PROGRESS.md) muestra qué está abierto. El [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) contiene el estado normativo. Los episodios anteriores a la arquitectura vigente se consultan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).

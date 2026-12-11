@@ -2,7 +2,9 @@
 
 ## Concurrent planning
 
-Follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 (Playground and Integrated Demonstrator) may proceed concurrently. F4 stage 2 (Learning explorers) requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
+For TGCV Web only, follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 may proceed concurrently. F2 starts when the required Starlight infrastructure is available, without waiting for F1 closure. F4 stage 2 requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
+
+Work is the proposed coordination environment, subject to PT0-TRANS-06 evaluation; use the approved planning and handoff protocol once recorded in GitHub, with human handoff where automation is unverified. GitHub remains authoritative. Respect package ownership and do not write concurrently to another package's assigned files or deliverables. Protect LB0 once established by PT0-TRANS-07: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
 
 ## Authority and scope
 
