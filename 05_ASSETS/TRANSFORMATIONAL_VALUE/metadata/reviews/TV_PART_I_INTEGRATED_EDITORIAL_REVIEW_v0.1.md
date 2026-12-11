@@ -1,6 +1,6 @@
 # Transformational Value — Part I integrated editorial review
 
-Date: 2026-12-11. Status: READY FOR FINAL OWNER APPROVAL — internal editorial closure proposed, not yet approved.
+Date: 2026-12-11. Status: CLOSED — OWNER-APPROVED INTERNAL EDITORIAL CLOSURE.
 
 ## Baseline and scope
 Reviewed paired chapters 1–6, synthesis v0.4, canonical glossary, illustration inventory and Part II transfer register. Manuscript baseline: 69c7442642b785df188b234696ebd396ec2a832d. Scientific source baseline: main b77a2f8e169aa7adc503778dd464888b600fd81b. This is a bounded integrated editorial review building on individual chapter approvals, not a new exhaustive scientific audit.
@@ -29,3 +29,6 @@ All 17 transfer units remain open for Part II design, authoritative VALUE alignm
 
 ## Decision requested
 Approve final internal editorial closure of Part I at the reviewed baseline, including the three retrospective improvements, and authorise persistence and remote verification of that decision. This does not authorise public release, main changes, workflow dispatch, scientific claim upgrades or closure of the 17 Part II obligations. Final lifecycle and master-document reconciliation must be checked when recording approval.
+
+## Owner decision — 2026-12-11
+Dirección respondió «Sí» a la solicitud expresa de aprobación definitiva de la Parte I y autorización de persistencia y verificación en GitHub. All six bilingual chapters, 89 illustration pairs, 43 glossary pairs, synthesis v0.4 and P1-INT-001–003 are approved within the documented scope. All 17 Part II transfer obligations and separate Learning/publication gates remain open. No main changes or workflow dispatch authorised.
