@@ -149,6 +149,8 @@ Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, prue
 
 ### 6.4 Estado y puerta de avance
 
+El adaptador preparado de C consume únicamente un run terminal por ID, relee intento y head al descargar y devuelve un árbol provisional para J04. Su conexión al workflow operativo está pendiente de acreditación. [Frontera CLI y conexión terminal](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md).
+
 El productor hospedado emite una propuesta provisional. En el preflight hospedado el integrador externo solo admitió el artefacto por ID tras conclusión terminal satisfactoria, SHA, intento, digest y vigencia verificados. El workflow de C debe aplicar esta regla y acreditar la frontera obligatoria de sus comandos. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
 
 Antes de admitir un árbol provisional para entrega posterior, el control terminal coteja run, intento, workflow, rama, SHA, conclusión y artefacto por ID y digest con la fuente GitHub de confianza. El ensayo local de este control está registrado en el informe y su conexión al despliegue hospedado queda pendiente. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
