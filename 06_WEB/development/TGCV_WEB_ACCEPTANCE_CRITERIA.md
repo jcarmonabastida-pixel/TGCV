@@ -164,3 +164,5 @@ PT0.3 exige ocho controles resueltos, autoridad por ámbito, referencias exactas
 La [versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_ACCEPTANCE_CRITERIA.md) conserva los criterios específicos de PT0.1–PT0.7, CD1, PT0.5.6 y EXEC-004. Los procedimientos y autorizaciones consumidas no constituyen órdenes vigentes. Recuperar requisitos compatibles durante la auditoría de cobertura; consultar Technical Baseline, Work Packages y Development Progress. No ampliar EXEC-004.
 
 Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral.
+
+**PT0-C-TRUST-W-001 · STOP de preflight.** Árbol candidato y 23 rutas verificados. Persiste la falta de constatación de disparadores externos para la publicación auxiliar. W sigue sin publicar y el despacho no se consumió (3/8 consumidos, cuatro productores reservados y W condicionado). C01–C04 STOP. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).

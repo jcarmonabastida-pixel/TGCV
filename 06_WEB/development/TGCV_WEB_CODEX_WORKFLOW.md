@@ -149,6 +149,8 @@ Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, prue
 
 ### 6.4 Estado y puerta de avance
 
+**PT0-C-TRUST-W-001 · STOP de preflight.** Árbol candidato y 23 rutas verificados. Persiste la falta de constatación de disparadores externos para la publicación auxiliar. W sigue sin publicar y el despacho no se consumió (3/8 consumidos, cuatro productores reservados y W condicionado). C01–C04 STOP. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
+
 [PT0-C-TRUST-CLOSURE-001](work-packages/PT0/PT0-C-TRUST-CLOSURE-001/README.md) prepara emisión y verificación Ed25519 en USD, consumidor posterior hospedado, testigo J04 y preflight de publicación. La propuesta requiere cinco despachos adicionales sin API (uno de testigo y cuatro consumidores) y aceptación expresa del relevo con revisión independiente. El mandato permanece en siete, tres consumidos y cuatro productores reservados. Pendientes ancla de Dirección, testigo positivo, publicación protegida y verificación productiva. C01–C04 STOP, USD 10 y Plus-first. PT0 abierto; Fase 1 sin iniciar.
 
 Corrección R01–R03 preparada para revisión independiente. Recibo económico firmado y verificado por el mediador, vínculo de caso y nonce con el workflow y consumo terminal, lanzador J04 con namespaces y testigos de egress. Pruebas focales PASS local; quedan fijación de la clave pública de Dirección, acreditación positiva del J04 aislado, R04 y R05. C01–C04 operativos siguen STOP. [Candidato corregido y pruebas](work-packages/PT0/PT0-C-OPERATIONAL-CORRECTION-001-REPORT.md).

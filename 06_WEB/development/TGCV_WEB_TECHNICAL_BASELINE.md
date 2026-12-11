@@ -223,3 +223,5 @@ Ubuntu 24.04, Codex CLI 0.175.0, Bubblewrap 0.9.0-1ubuntu0.3, perfil de distribu
 Referencia auditada de este candidato: `95db09b4b6a9c8b859ee2757063e2282f8ed1a7e`. Las versiones declaradas y configuraciones anteriores se recuperaron de esa referencia; no se ejecutaron pruebas nuevas. La [instantánea histórica íntegra](archive/2026-12-09/development/TGCV_WEB_TECHNICAL_BASELINE.md) conserva los procedimientos PT0.1–PT0.5.6.7, configuraciones locales, resultados, controles y regresiones. No ejecutar prescripciones históricas ni ampliar EXEC-004. Los requisitos todavía aplicables deben verificarse en la auditoría exhaustiva de cobertura antes de aceptar la consolidación.
 
 Candidato pendiente de auditoría exhaustiva y aceptación integral.
+
+**PT0-C-TRUST-W-001 · STOP de preflight.** Árbol candidato y 23 rutas verificados. Persiste la falta de constatación de disparadores externos para la publicación auxiliar. W sigue sin publicar y el despacho no se consumió (3/8 consumidos, cuatro productores reservados y W condicionado). C01–C04 STOP. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
