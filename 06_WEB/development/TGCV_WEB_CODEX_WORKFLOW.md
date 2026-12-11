@@ -65,6 +65,10 @@ Líneas de trabajo propuestas:
 
 Cuando el alcance sea grande, crear ramas de paquete de menor duración; por ejemplo web/sp1-shared-layout, web/sp1-explora, web/sp1-investiga, web/sp1-aprende, web/sp1-experimenta y web/sp1-conecta. No crear todas anticipadamente. Cada rama debe partir del último estado consolidado al iniciar el paquete. Evitar ramas divergentes prolongadas y cambios masivos que mezclen trabajos independientes.
 
+### 3.2 Continuidad administrativa y controles compensatorios
+
+**DEC-DEV-ADMIN-CONTINUITY-001 — Continuidad operativa ante limitaciones de visibilidad administrativa (aprobada por Dirección, 2026-12-11).** Para TGCV Web, Dirección acepta permanentemente el riesgo residual de falta de visibilidad administrativa de webhooks y Apps externos en pushes expresamente autorizados a ramas de trabajo y auxiliares delimitadas de TGCV. Un HTTP 403/404 atribuible a lectura administrativa no constituye por sí solo STOP ni prueba de ausencia de integraciones. Reutilizar confirmaciones registradas mientras repositorio, configuración, alcance y política permanezcan sin cambios. Antes de cada push comprobar rama, base, candidato/diff, clasificación pública del contenido, disparadores internos y controles aplicables de permisos, seguridad y coste; registrar comprobaciones inaccesibles y autorización. Tras el push, verificar inmediatamente identidad remota y eventos/runs disponibles; anomalía, cambio efectivo, política contradictoria, fallo de seguridad, imposibilidad de vigilancia compensatoria o ampliación de alcance = STOP y escalado antes de continuar. No reintentar ni eludir escrituras denegadas. No exime aislamiento efectivo, protección de secretos, aplicación de rulesets ni otras puertas sustantivas. No concede por sí misma autorización de commits/pushes, despachos, gasto, API, main, despliegues o cambios administrativos. No extender a otros repositorios ni experimentos científicos; TGCV-Exchange conserva su regla específica.
+
 ## 4. Ciclo obligatorio de cada paquete
 
 ```mermaid
