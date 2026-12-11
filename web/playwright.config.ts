@@ -1,3 +1,4 @@
+import { env } from 'node:process';
 import { defineConfig } from '@playwright/test';
 
 const browsers = ['chromium', 'firefox', 'webkit'] as const;
@@ -34,14 +35,21 @@ export default defineConfig({
       use: {
         browserName,
         viewport: { width, height },
+        launchOptions:
+          browserName === 'chromium'
+            ? { chromiumSandbox: true, executablePath: env.TGCV_CHROMIUM_EXECUTABLE }
+            : {},
       },
     })),
   ),
 
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4322',
+    command:
+      'npm run build && exec ./node_modules/.bin/astro preview --ignore-lock --host 127.0.0.1 --port 4322',
+    env: { TGCV_PLAYWRIGHT_PREVIEW: '1' },
     url: 'http://127.0.0.1:4322',
     reuseExistingServer: false,
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },
     timeout: 120_000,
   },
 });
