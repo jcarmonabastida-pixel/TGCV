@@ -963,3 +963,10 @@ The chapter 6 reusable validator consolidation has a verified [independent accep
 - **v0.13 — 2026-12-01:** Formalises mandatory parallel Spanish–English drafting and approval, unit-by-unit progression, cross-language conceptual-equivalence review, coordinated persistence, and immediate application to Chapter 4.
 - **v0.14 — 2026-12-01:** Establishes a positive definition policy: introduce or clarify concepts when required by prior-chapter coverage or governing architecture and content specifications; distinguish canonical, explanatory and operational definitions; preserve bilingual equivalence and terminology governance.
 - **v0.15 — 2026-12-01:** Clarifies that previously defined concepts should be linked to their glossary entry and/or earlier chapter explanation rather than redefined; permits focused operational analysis without repeating canonical definitions.
+
+
+## Part II design decision — 2026-12-11
+
+Owner approved enriched self-contained depth for Part II: concepts, principles, procedures, worked examples and exercises in the book; specialised advanced formalism in linked supplements; manipulable scenarios in Learning; complete operational templates in VALUE resource library. Supplements must not replace explanations needed to understand and apply the method. Preserve bilingual parity, source provenance and distinction between canonical functions and complementary techniques. Track all 17 transfers through drafting, review and verification.
+
+Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
