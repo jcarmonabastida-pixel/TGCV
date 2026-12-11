@@ -68,4 +68,9 @@ Las protecciones del navegador y del ejecutor no se relajan para salvar una prue
 
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). El cierre de PT0-TRANS-06 exige conservar entrega, reconciliar fichas y comprobar Excel; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Las capacidades automáticas no acreditadas se evalúan durante el piloto, sin reducir puertas de autorización; PT0 permanece abierto.
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). PT0-TRANS-06 está cerrado con reservas operativas conforme a su acta; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Las capacidades automáticas no acreditadas se evalúan durante el piloto, sin reducir puertas de autorización; PT0 permanece abierto.
+
+
+### Reconciliación posterior · 2026-12-11
+
+PT0-TRANS-06 cerrado con reservas operativas conforme al [acta de Dirección](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/decisions/PT0-TRANS-06_ACTA_DE_CIERRE.md); PT0-TRANS-07 cerrado conforme a su acta en `06_WEB/development/work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md`. Las condiciones históricas de cierre de ambos paquetes han sido satisfechas a efectos de recepción. Reservas de planificación: actualizar D01–D06 en versión operativa derivada, descontar esfuerzo completado y calibrar capacidades, festivos y esperas antes de fijar fechas. La observación ARIA se traslada obligatoriamente a PT1.1 por decisión ya aprobada. PT0 sigue abierto hasta aceptación global expresa; no se autoriza implementación ni nuevos despachos.
