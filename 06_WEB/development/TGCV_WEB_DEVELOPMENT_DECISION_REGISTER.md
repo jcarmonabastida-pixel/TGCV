@@ -781,3 +781,7 @@ Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE,
 ### Estado de implementación C (2026-12-11)
 
 Candidato operativo C preparado para revisión independiente. El parche conecta mediador de presupuesto y TLS, productor J01/J02 y consumidor terminal externo J03/J04. Validación local sin API; producción pendiente. C01–C04 operativos siguen STOP. Tres de siete despachos consumidos, cuatro C reservados. [Candidato operativo y matriz de puertas](work-packages/PT0/PT0-C-OPERATIONAL-INTEGRATION-001-REPORT.md).
+
+### Corrección operativa R01–R03 (2026-12-11)
+
+Corrección R01–R03 preparada para revisión independiente. Recibo económico firmado y verificado por el mediador, vínculo de caso y nonce con el workflow y consumo terminal, lanzador J04 con namespaces y testigos de egress. Pruebas focales PASS local; quedan fijación de la clave pública de Dirección, acreditación positiva del J04 aislado, R04 y R05. C01–C04 operativos siguen STOP. [Candidato corregido y pruebas](work-packages/PT0/PT0-C-OPERATIONAL-CORRECTION-001-REPORT.md).

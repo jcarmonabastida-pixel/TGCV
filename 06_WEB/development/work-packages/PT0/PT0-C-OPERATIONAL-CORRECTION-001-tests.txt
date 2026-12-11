@@ -1,0 +1,24 @@
+test_j04_launcher_requires_namespaces_and_read_only_inputs (test_correction.CorrectionTests.test_j04_launcher_requires_namespaces_and_read_only_inputs) ... ok
+test_signed_receipt_and_tampered_financial_fields (test_correction.CorrectionTests.test_signed_receipt_and_tampered_financial_fields) ... ok
+test_terminal_identity_and_stale_artifact (test_correction.CorrectionTests.test_terminal_identity_and_stale_artifact) ... ok
+test_J04_rejects_non_loopback_network (test_operational.OperationalTests.test_J04_rejects_non_loopback_network) ... ok
+test_budget_reserve_and_usage_fail_closed (test_operational.OperationalTests.test_budget_reserve_and_usage_fail_closed) ... ok
+test_production_destination_and_429_with_transport_stub (test_operational.OperationalTests.test_production_destination_and_429_with_transport_stub) ... PT0 mediator refused (upstream-auth-or-rate-limit)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "upstream-auth-or-rate-limit"}
+PT0 mediator refused (session-closed)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "session-closed"}
+ok
+test_request_pins_model_and_excludes_native_tools (test_operational.OperationalTests.test_request_pins_model_and_excludes_native_tools) ... ok
+test_terminal_to_exact_tree_and_controlled_negative (test_operational.OperationalTests.test_terminal_to_exact_tree_and_controlled_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.815s
+
+OK
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+AppArmor indicator unavailable
+bwrap: setting up uid map: Read-only file system
+Bubblewrap witness blocked before payload
+unshare: unshare failed: Operation not permitted
+Direct network namespace test blocked

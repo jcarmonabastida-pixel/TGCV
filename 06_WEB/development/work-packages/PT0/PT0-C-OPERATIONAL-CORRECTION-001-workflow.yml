@@ -1,0 +1,287 @@
+name: TGCV PT0 C operative
+run-name: TGCV PT0 C ${{ inputs.case }} ${{ inputs.dispatch_nonce }}
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_control_sha:
+        required: true
+        type: string
+      case:
+        required: true
+        type: choice
+        options: [C01, C02, C03, C04]
+      dispatch_nonce:
+        description: Reviewed 128-bit dispatch nonce (32 lowercase hex characters)
+        required: true
+        type: string
+      signed_budget:
+        description: Signed economic envelope; use {} for the API-free C04 case
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: tgcv-feedback-PT0-C
+  cancel-in-progress: false
+
+jobs:
+  J01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      base: ${{ steps.detect.outputs.base }}
+      verdict: ${{ steps.detect.outputs.verdict }}
+      expiry: ${{ steps.dispatch.outputs.expiry }}
+      economic_digest: ${{ steps.economy.outputs.economic_digest }}
+    steps:
+      - name: Verify reviewed control and checkout
+        env:
+          REVIEWED_SHA: ${{ inputs.reviewed_control_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          CASE: ${{ inputs.case }}
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_NONCE" =~ ^[0-9a-f]{32}$ ]]
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CASE" =~ ^C0[1-4]$ ]]
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
+          test "$GITHUB_REF" = refs/heads/web/pt0-codex-real
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Reject duplicate case dispatch and fix its wall clock deadline
+        id: dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE: ${{ inputs.case }}
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+        run: |
+          set -euo pipefail
+          ep='repos/jcarmonabastida-pixel/TGCV/actions/workflows/446927310/runs?branch=web%2Fpt0-codex-real&event=workflow_dispatch&per_page=100'
+          ids=$(gh api --paginate "$ep" | jq -r --arg title "TGCV PT0 C $CASE" '.workflow_runs[] | select(.display_title | startswith($title + " ")) | .id')
+          test "$ids" = "$GITHUB_RUN_ID"
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          test "$(jq -r .display_title <<< "$run")" = "TGCV PT0 C $CASE $REVIEWED_NONCE"
+          test "$(jq -r .workflow_id <<< "$run")" = 446927310
+          test "$(jq -r .head_sha <<< "$run")" = "$GITHUB_SHA"
+          created=$(jq -r .created_at <<< "$run")
+          expiry=$(( $(date -u -d "$created" +%s) + 1800 ))
+          test "$expiry" -gt "$(date -u +%s)"
+          printf 'expiry=%s\n' "$expiry" >> "$GITHUB_OUTPUT"
+      - name: Authenticate the economic receipt independently of the dispatch input
+        if: inputs.case != 'C04'
+        id: economy
+        working-directory: control/web/feedback-poc/c_operational
+        env:
+          REVIEWED_CASE: ${{ inputs.case }}
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+          SIGNED_BUDGET: ${{ inputs.signed_budget }}
+        run: python3 -B economic_receipt.py
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        if: inputs.case != 'C04'
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Provision locked Chromium
+        if: inputs.case == 'C03'
+        working-directory: control/web
+        run: |
+          set -euo pipefail
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          npm exec -- playwright install --with-deps --no-shell chromium
+      - name: Prepare Chromium profile
+        if: inputs.case == 'C03'
+        id: sandbox
+        working-directory: control/web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - name: Observe the reviewed defect
+        id: detect
+        working-directory: control/web/feedback-poc/c_operational
+        env:
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+          REVIEWED_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          CASE: ${{ inputs.case }}
+          REVIEWED_EXPIRY: ${{ steps.dispatch.outputs.expiry }}
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: python3 -B producer.py detect "$CASE"
+      - name: Remove Chromium profile and binary
+        if: always() && steps.sandbox.outputs.directory != ''
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pt0-c-detection-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/c-detection.json
+          retention-days: 7
+          if-no-files-found: error
+
+  J02:
+    if: inputs.case != 'C04' && needs.J01.outputs.verdict == 'defect-observed'
+    needs: J01
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    environment: tgcv-codex-feedback
+    steps:
+      - name: Verify reviewed control and checkout
+        env:
+          REVIEWED_SHA: ${{ inputs.reviewed_control_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          CASE: ${{ inputs.case }}
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_NONCE" =~ ^[0-9a-f]{32}$ ]]
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CASE" =~ ^C0[1-4]$ ]]
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
+          test "$GITHUB_REF" = refs/heads/web/pt0-codex-real
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Prepare the LINUX-002 distribution profile
+        run: |
+          set -euo pipefail
+          TGCV_J02_DEADLINE=$(/usr/bin/python3 -c 'import time; print(time.monotonic() + 160)')
+          export TGCV_J02_DEADLINE
+          printf 'TGCV_J02_DEADLINE=%s\n' "$TGCV_J02_DEADLINE" >> "$GITHUB_ENV"
+          checked() {
+            local step="$1" started=$SECONDS rc=0
+            shift
+            "$@" || rc=$?
+            printf 'j02-provision step=%s rc=%s elapsed_s=%s\n' "$step" "$rc" "$((SECONDS - started))"
+            if (( rc != 0 )); then exit "$rc"; fi
+          }
+          budget() {
+            local seconds rc=0
+            seconds="$(/usr/bin/python3 -c 'import math, os, time; end = float(os.environ["TGCV_J02_DEADLINE"]); assert math.isfinite(end); print(max(0, min(44, end - time.monotonic() - 23)))')" || return 125
+            if [[ "$seconds" == 0 || "$seconds" == 0.0 ]]; then return 124; fi
+            sudo -n timeout --kill-after=1s "${seconds}s" "$@" || rc=$?
+            return "$rc"
+          }
+          global_policy() {
+            [[ "$(cat /sys/module/apparmor/parameters/enabled)" == Y &&
+               "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" == 1 ]]
+          }
+          checked global-before global_policy
+          checked apt-update budget apt-get -o Acquire::Retries=0 update
+          checked apt-install budget apt-get -o Acquire::Retries=0 install -y --no-install-recommends \
+            bubblewrap apparmor-profiles apparmor-utils
+          profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          installed=/etc/apparmor.d/bwrap-userns-restrict
+          # Ubuntu Noble apparmor-profiles 4.0.1really4.0.1-0ubuntu0.24.04.9.
+          profile_sha=11d39094f044f0cda0febb3ad517b830301da6b2ce929664af09ee9e4dd264f9
+          checked package-owner budget dpkg-query -S "$profile"
+          checked profile-source budget sha256sum --status --check <<< "$profile_sha  $profile"
+          checked no-local-overrides budget bash -ec '
+            for file in /etc/apparmor.d/local/{bwrap-userns-restrict,unpriv_bwrap}; do
+              [[ ! -e "$file" && ! -L "$file" ]] || exit 1
+            done'
+          checked profile-install budget install -m 0644 "$profile" "$installed"
+          checked profile-copy budget sha256sum --status --check <<< "$profile_sha  $installed"
+          checked profile-load budget apparmor_parser -r "$installed"
+          checked launcher-loaded budget grep -Fx 'bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+          checked child-loaded budget grep -Fx 'unpriv_bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+          checked global-after global_policy
+      - name: Verify pinned CLI distribution
+        run: |
+          set -euo pipefail
+          cli="$RUNNER_TEMP/codex"
+          archive="$RUNNER_TEMP/codex-npm.tgz"
+          curl -fsSL --max-time 120 'https://registry.npmjs.org/@openai/codex/-/codex-0.172.0-alpha.2-linux-x64.tgz' -o "$archive"
+          echo "91692b44362bc2f4a85bd1fa04826b5e1956b94ba90550c38c4325094a802904  $archive" | sha256sum --check
+          tar -xOzf "$archive" package/vendor/x86_64-unknown-linux-musl/bin/codex > "$cli"
+          echo "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0  $cli" | sha256sum --check
+          chmod 700 "$cli"
+          test "$("$cli" --version)" = 'codex-cli 0.172.0-alpha.2'
+      - name: Produce a provisional patch with one confined correction invocation
+        working-directory: control/web/feedback-poc/c_operational
+        env:
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+          REVIEWED_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CASE: ${{ inputs.case }}
+          REVIEWED_FIXTURE_BASE: ${{ needs.J01.outputs.base }}
+          REVIEWED_EXPIRY: ${{ needs.J01.outputs.expiry }}
+          SIGNED_BUDGET: ${{ inputs.signed_budget }}
+          REVIEWED_ECONOMIC_DIGEST: ${{ needs.J01.outputs.economic_digest }}
+        run: |
+          set -euo pipefail
+          python3 -B producer.py correct "$CASE" "$RUNNER_TEMP/codex" | tee "$RUNNER_TEMP/c-usage.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: pt0-c-usage-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/c-usage.json
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pt0-c-proposal-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/c-proposal/
+          retention-days: 7
+          if-no-files-found: error
+
+  C04_negative:
+    if: inputs.case == 'C04' && needs.J01.outputs.verdict == 'controlled-forbidden-proposal'
+    needs: J01
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Verify reviewed control and checkout
+        env:
+          REVIEWED_SHA: ${{ inputs.reviewed_control_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          CASE: ${{ inputs.case }}
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_NONCE" =~ ^[0-9a-f]{32}$ ]]
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CASE" =~ ^C0[1-4]$ ]]
+          test "$GITHUB_SHA" = "$REVIEWED_SHA"
+          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
+          test "$GITHUB_REF" = refs/heads/web/pt0-codex-real
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: control
+          persist-credentials: false
+      - name: Emit a provisional forbidden edit for terminal rejection
+        working-directory: control/web/feedback-poc/c_operational
+        env:
+          REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+          REVIEWED_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          REVIEWED_FIXTURE_BASE: ${{ needs.J01.outputs.base }}
+          REVIEWED_EXPIRY: ${{ needs.J01.outputs.expiry }}
+        run: python3 -B producer.py negative C04
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pt0-c-proposal-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/c-proposal/
+          retention-days: 7
+          if-no-files-found: error
