@@ -18,6 +18,8 @@
 
 ### 1.1 Estado de realimentación
 
+**2026-12-11 · Preparación del cierre de confianza C.** [PT0-C-TRUST-CLOSURE-001](work-packages/PT0/PT0-C-TRUST-CLOSURE-001/README.md) prepara emisión y verificación Ed25519 en USD, consumidor posterior hospedado, testigo J04 y preflight de publicación. La propuesta requiere cinco despachos adicionales sin API (uno de testigo y cuatro consumidores) y aceptación expresa del relevo con revisión independiente. El mandato permanece en siete, tres consumidos y cuatro productores reservados. Pendientes ancla de Dirección, testigo positivo, publicación protegida y verificación productiva. C01–C04 STOP, USD 10 y Plus-first. PT0 abierto; Fase 1 sin iniciar.
+
 **Dictamen independiente R01–R03 (2026-12-11):** candidato corregido `fa05f833`, parche de 18 rutas con SHA-256 recalculado y coincidente; ocho pruebas locales PASS comunicadas, no repetidas; árbol Git reconstruido por productor, no repetido por revisor. **R01** firma Ed25519 PASS con clave de prueba, pero ancla pública productiva sigue siendo marcador inerte; **R02** vinculación caso/run/workflow/nonce y rechazos PASS locales, falta orquestación hospedada confiable J03/J04; **R03** lanzador J04 PASS de construcción/rechazo, sin ejecución positiva confinada. **R04** rama protegida ausente y **R05** transporte API productivo sin acreditar. **C01–C04 API real STOP**, 3/7 despachos consumidos y cuatro C reservados, 10 USD objetivo, Plus-first. [Dictamen independiente](work-packages/PT0/PT0-C-OPERATIONAL-CORRECTION-INDEPENDENT-REVIEW-001.md).
 
 **Dictamen independiente C-OPERATIONAL (2026-12-11):** parche documental de 13 rutas, SHA-256 recalculado y coincidente; 5/5 pruebas locales comunicadas, no repetidas; árbol anunciado no reconstruido independientemente. Workflow J01/J02 manual y consumidor terminal J03/J04 revisados estáticamente, C04 sin inferencia. **APTO para corrección focalizada, STOP publicación en web/pt0-codex-real y C01–C04 API real** hasta resolver: recibo económico con origen confiable, vínculo caso/run/workflow en consumidor, aislamiento J04 realmente acreditado (red/credenciales/offline/navegador), preflight de árbol/branches y transporte productivo. 3/7 despachos consumidos y 4 C reservados; Plus-first, objetivo USD 10. [Revisión independiente](work-packages/PT0/PT0-C-OPERATIONAL-INDEPENDENT-REVIEW-001.md).
@@ -473,3 +475,7 @@ Candidato operativo C preparado para revisión independiente. El parche conecta 
 ### Corrección operativa R01–R03 (2026-12-11)
 
 Corrección R01–R03 preparada para revisión independiente. Recibo económico firmado y verificado por el mediador, vínculo de caso y nonce con el workflow y consumo terminal, lanzador J04 con namespaces y testigos de egress. Pruebas focales PASS local; quedan fijación de la clave pública de Dirección, acreditación positiva del J04 aislado, R04 y R05. C01–C04 operativos siguen STOP. [Candidato corregido y pruebas](work-packages/PT0/PT0-C-OPERATIONAL-CORRECTION-001-REPORT.md).
+
+### 2026-12-11 · PT0-C-TRUST-CLOSURE-001
+
+Preparación contra `d1ed88e1`. Relectura del dictamen, reconstrucción del candidato corregido y pruebas focalizadas del nuevo paquete. Cero despachos y cero API real. Ver identidad, presupuesto y decisiones pendientes en [PT0-C-TRUST-CLOSURE-001](work-packages/PT0/PT0-C-TRUST-CLOSURE-001/README.md).

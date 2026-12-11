@@ -1,0 +1,13 @@
+test_exact_usd_and_invalid_amounts (test_trust_closure.TrustClosureTests.test_exact_usd_and_invalid_amounts) ... ok
+test_handoff_clears_credentials_and_checks_deadline_and_tree (test_trust_closure.TrustClosureTests.test_handoff_clears_credentials_and_checks_deadline_and_tree) ... ok
+test_issue_signed_admission_and_refuse_overwrite_or_wrong_anchor (test_trust_closure.TrustClosureTests.test_issue_signed_admission_and_refuse_overwrite_or_wrong_anchor) ... ok
+test_reviewed_receipt_is_canonical_and_digest_bound (test_trust_closure.TrustClosureTests.test_reviewed_receipt_is_canonical_and_digest_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.044s
+
+OK
+
+PASS YAML, modos, permisos, pins y sintaxis Bash.
+PASS reaplicación contra 1c44bba en índice independiente y ancla inerte conservada.
+NOT RUN testigo hospedado, API, despachos y publicación técnica.
