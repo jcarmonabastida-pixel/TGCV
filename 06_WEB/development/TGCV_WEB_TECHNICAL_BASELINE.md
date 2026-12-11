@@ -29,6 +29,8 @@ Configuración API reportada por Dirección: proyecto TGCV-Web, cuenta tgcv-web-
 
 Preflight de C parcial. Codex CLI local 0.172.0-alpha.2 hizo una única petición a un proveedor loopback desechable y terminó con error ante cada 401, 403 y 429 con ambos reintentos configurados a cero. La protección de la rama técnica, aislamiento de la credencial y compatibilidad del binario definitivo siguen pendientes. [Continuación DEC-PT0-CLOSURE-RESIDUAL-01](work-packages/PT0/PT0-CLOSURE-RESIDUAL-01-REPORT.md).
 
+CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1, 44 s, evidencia 16474576545 verificada. Contención ante cancelación externa acreditada parcialmente. C01–C04 NOT RUN y C sigue STOP. [Ejecución hospedada CF03/B10](work-packages/PT0/PT0-CLOSURE-CF03-48685796796.md).
+
 ## 2. Herramientas y versiones
 
 Versiones declaradas en [web/package.json](../../web/package.json) de la referencia auditada. No confundir declaración con instalación efectiva.
