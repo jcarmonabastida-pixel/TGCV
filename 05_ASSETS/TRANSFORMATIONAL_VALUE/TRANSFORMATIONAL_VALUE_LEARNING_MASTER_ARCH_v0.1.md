@@ -1026,3 +1026,10 @@ flowchart TD
 ## Part I editorial closure — owner decision 2026-12-11
 
 **CLOSED — internal editorial approval.** All five closure gates completed; Dirección explicitly approved the integrated Part I and authorised persistence and remote verification. See [integrated editorial review](metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md). Six bilingual chapters, 89 illustration pairs, 43 glossary pairs and paired synthesis v0.4 are approved, including P1-INT-001–003. Part II design may proceed subject to reconciliation of all 17 open transfer units with authoritative VALUE sources and owner approval of destinations. Learning integration, accessibility and publication remain separate gates. No Core or scientific claim changes.
+
+
+## Part II design decision — 2026-12-11
+
+Owner decision: Part II architecture contrast and transfer destination matrix approved. Retain provisional chapters 7–17; distinguish TGCV foundations, canonical VALUE, complementary knowledge and separately governed methodological evolution. Teach progressively from evaluation foundations through evidence and decision to execution and learning. All 17 transfer obligations remain open for drafting and verification.
+
+Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
