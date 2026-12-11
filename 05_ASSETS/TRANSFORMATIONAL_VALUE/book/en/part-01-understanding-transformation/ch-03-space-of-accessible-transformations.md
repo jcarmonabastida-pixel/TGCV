@@ -5,9 +5,9 @@ title: "The Space of Accessible Transformations"
 language: en
 content_type: chapter
 status: approved
-version: 1.13
+version: 1.14
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 authors: []
 reviewers: []
 summary: "Explains how to represent the transformations available for realisation by a system under specified conditions, and why accessibility, realisation, trajectory, outcome and value must remain distinct."
@@ -487,6 +487,18 @@ The candidate universe is {A, B, C, D, E}. For this exercise, assume that the li
 A persists and B is removed. D is established as accessible at the second point, but actual addition cannot be asserted without resolving its initial condition. The sets compatible with initial evidence are {A, B} and {A, B, D}; the subsequent set is {A, D}. In the first case, \(P_t=1\), \(G_t=1\), \(Q_t=1\), \(R_t=2\) and \(D_t=0\); in the second, \(P_t=2\), \(G_t=0\), \(Q_t=1\), \(R_t=1\) and \(D_t=-1\). Initial cardinality is therefore 2 or 3, not necessarily 2.
 
 This example shows why absence of evidence is not inaccessibility and why set comparisons must declare uncertainty. We do not know which alternative was selected, whether it was executed successfully, how supply evolved or what value resulted.
+
+### Learning self-assessment
+
+Check whether you can justify each statement without consulting the answer guidance:
+
+1. I delimit the candidate universe without confusing it with the accessible set.
+2. I state the accessibility criterion and its conditions.
+3. I distinguish accessibility from the evidence and justify undetermined cases.
+4. I compare additions, removals and persistence, stating uncertainty and the limits of cardinality.
+5. I explain why accessibility does not establish selection, execution, trajectory, outcome or value.
+
+If any criterion is not met, revisit the relevant section and revise your reasoning.
 
 ### Transition to the next chapter
 
