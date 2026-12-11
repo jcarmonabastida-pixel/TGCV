@@ -1,0 +1,54 @@
+{
+  "base": [
+    {
+      "project": "chromium-tablet",
+      "proof": {
+        "expected": [],
+        "matches": [],
+        "passes": [
+          "button-name"
+        ],
+        "rule": "button-name"
+      }
+    },
+    {
+      "project": "chromium-mobile",
+      "proof": {
+        "expected": [],
+        "matches": [],
+        "passes": [
+          "button-name"
+        ],
+        "rule": "button-name"
+      }
+    }
+  ],
+  "mutant": [
+    {
+      "project": "chromium-tablet",
+      "proof": {
+        "expected": [
+          "button-name"
+        ],
+        "matches": [
+          "button-name"
+        ],
+        "passes": [],
+        "rule": "button-name"
+      }
+    },
+    {
+      "project": "chromium-mobile",
+      "proof": {
+        "expected": [
+          "button-name"
+        ],
+        "matches": [
+          "button-name"
+        ],
+        "passes": [],
+        "rule": "button-name"
+      }
+    }
+  ]
+}

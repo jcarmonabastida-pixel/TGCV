@@ -1,0 +1,7 @@
+cancelled: rejected before list/download
+missing: rejected before list/download
+stale-attempt: rejected before list/download
+stale-sha: rejected before list/download
+absent: rejected before download
+ambiguous: rejected before download
+Actual terminal artifact integrated to provisional tree 6b798ef8cf70ba4e6486b017b0084f3a32c685fc

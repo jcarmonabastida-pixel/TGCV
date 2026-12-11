@@ -19,7 +19,7 @@ DEC-PT0-C-PREFLIGHT-HOSTED-001 — Dirección, 2026-12-11: autorizado un único 
 
 **Revisión independiente del preflight C (2026-12-11):** APTO para continuar preparación sin API, no para ejecutar C01–C04. Código remoto de control terminal y pruebas reproducibles inspeccionado, 17/17 atribuibles al productor, integración hospedada no acreditada; CLI y credencial simulados, C03 navegador bloqueado. Persisten STOP de seguridad, permisos, rama y conexión real. [Dictamen independiente](work-packages/PT0/PT0-C-PREFLIGHT-INDEPENDENT-REVIEW-001.md).
 
-Preflight sin API de C: entrega e integración provisional local 17/17, C01 y C02 detectados, C04 rechazado y C03 validado estáticamente con navegador bloqueado. C sigue STOP para API real. Protección de rama, despliegue del binario/modelo, aislamiento efectivo y conexión hospedada pendientes. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
+Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
 
 **CF03/B10 — revisión independiente (2026-12-11):** PASS/APTO restringido al vencimiento interno hospedado y limpieza de los dos procesos observados; run 48685796796, intento 1, 44 segundos, único artefacto JSON. [Dictamen independiente](work-packages/PT0/PT0-CF03-INDEPENDENT-REVIEW-001.md). Cancelación externa: contención PARCIAL (control de solo lectura y cancelación simulada, no ruta efectiva). C01–C04 NOT RUN y en STOP hasta completar aislamiento de credenciales/transporte, protección de rama, modelo/CLI y contención efectiva. PT0 abierto; sin gasto API de este ensayo.
 
@@ -428,3 +428,7 @@ CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1
 ### Preflight sin API de C (2026-12-11)
 
 Preflight sin API de C: entrega e integración provisional local 17/17, C01 y C02 detectados, C04 rechazado y C03 validado estáticamente con navegador bloqueado. C sigue STOP para API real. Protección de rama, despliegue del binario/modelo, aislamiento efectivo y conexión hospedada pendientes. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
+
+### Preflight hospedado sin API (2026-12-11)
+
+Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
