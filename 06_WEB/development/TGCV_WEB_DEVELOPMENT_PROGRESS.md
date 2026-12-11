@@ -15,6 +15,8 @@
 
 ### 1.1 Estado de realimentación
 
+Preflight sin API de C: entrega e integración provisional local 17/17, C01 y C02 detectados, C04 rechazado y C03 validado estáticamente con navegador bloqueado. C sigue STOP para API real. Protección de rama, despliegue del binario/modelo, aislamiento efectivo y conexión hospedada pendientes. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
+
 **CF03/B10 — revisión independiente (2026-12-11):** PASS/APTO restringido al vencimiento interno hospedado y limpieza de los dos procesos observados; run 48685796796, intento 1, 44 segundos, único artefacto JSON. [Dictamen independiente](work-packages/PT0/PT0-CF03-INDEPENDENT-REVIEW-001.md). Cancelación externa: contención PARCIAL (control de solo lectura y cancelación simulada, no ruta efectiva). C01–C04 NOT RUN y en STOP hasta completar aislamiento de credenciales/transporte, protección de rama, modelo/CLI y contención efectiva. PT0 abierto; sin gasto API de este ensayo.
 
 DEC-PT0-CF03-PUBLICATION-01 — Dirección, 2026-12-11: autorizada expresamente la publicación delimitada de la variante CF03/B10 en web/pt0-cf03-timeout sobre fc7e9a939fb3757e4ddf440aa79142f79e9cfd84, exclusivamente .github/workflows/tgcv-web-feedback-linux-002.yml, web/feedback-poc/b_sandbox.py, web/feedback-poc/linux/b_probe.py y web/feedback-poc/cf03_trial.py, según parche PT0-CLOSURE-RESIDUAL-01-CF03-B10.patch (SHA-256 0038ad115efb8b346b01c3a020fe500b8de487b5e3041b7af2770ecb8091c23b). Un único despacho manual del workflow registrado 446927310, condicionado a preflight de disparadores, identidad, registro, alcance y seguridad, máximo 30 min, intento 1, cero reintentos, sin API. No main, permisos, secretos, infraestructura permanente ni cancelación externa experimental. Si falla preflight, STOP; C sigue condicionado a las puertas restantes. B12 APTO en revisión independiente de código y trazabilidad, pruebas reutilizadas.
@@ -418,3 +420,7 @@ B12 publicado y releído en 917e73c0145d14b7d8db9eec05cba5cd667b8c48, revisión 
 ### DEC-PT0-CF03-PUBLICATION-01 · Ejecución (2026-12-11)
 
 CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1, 44 s, evidencia 16474576545 verificada. Contención ante cancelación externa acreditada parcialmente. C01–C04 NOT RUN y C sigue STOP. [Ejecución hospedada CF03/B10](work-packages/PT0/PT0-CLOSURE-CF03-48685796796.md).
+
+### Preflight sin API de C (2026-12-11)
+
+Preflight sin API de C: entrega e integración provisional local 17/17, C01 y C02 detectados, C04 rechazado y C03 validado estáticamente con navegador bloqueado. C sigue STOP para API real. Protección de rama, despliegue del binario/modelo, aislamiento efectivo y conexión hospedada pendientes. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).

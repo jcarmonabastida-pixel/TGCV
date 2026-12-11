@@ -31,6 +31,8 @@ Preflight de C parcial. Codex CLI local 0.172.0-alpha.2 hizo una única petició
 
 CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1, 44 s, evidencia 16474576545 verificada. Contención ante cancelación externa acreditada parcialmente. C01–C04 NOT RUN y C sigue STOP. [Ejecución hospedada CF03/B10](work-packages/PT0/PT0-CLOSURE-CF03-48685796796.md).
 
+Preflight sin API de C: entrega e integración provisional local 17/17, C01 y C02 detectados, C04 rechazado y C03 validado estáticamente con navegador bloqueado. C sigue STOP para API real. Protección de rama, despliegue del binario/modelo, aislamiento efectivo y conexión hospedada pendientes. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
+
 ## 2. Herramientas y versiones
 
 Versiones declaradas en [web/package.json](../../web/package.json) de la referencia auditada. No confundir declaración con instalación efectiva.

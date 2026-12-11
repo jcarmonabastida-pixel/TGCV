@@ -82,6 +82,8 @@ C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorizaci�
 
 ### PT0-TRANS-04B — Realimentación automática
 
+Preflight local sin API completado parcialmente. C01/C02 detectados, C04 rechazado y C03 pendiente de navegador operativo. Continúan pendientes la conexión hospedada del control terminal, la protección de rama, la equivalencia del binario/modelo desplegado y el aislamiento de la credencial y transporte. C01–C04 con API real siguen NOT RUN. [Preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
+
 | Hito | Alcance | Estado y condición de avance |
 |---|---|---|
 | 4B.3a | Simulación S01–S14 | Aceptada; preservar regresión |
